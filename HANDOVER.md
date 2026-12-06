@@ -12,11 +12,14 @@
   `docs/handover/2026-12-06-session-summary.md` (the conversation so
   far, the owner's turn on media, what is in flight);
   `LEDGER.md` (every owner decision; later sections override
-  earlier ones; 4ab to 4af are the newest);
+  earlier ones; 4ao to 4bc are the newest);
   `docs/briefs/s3-media-in-flight.md`.
 - The integration branch is `claude/zen-fermi-i987q2`. `main` holds
-  only the first commit. No pull request is opened unless the owner
-  says "open the pull request".
+  the work: the lead opens a pull request from the integration
+  branch and merges it once its own checks and the pull request's
+  quick check pass (`LEDGER.md` 4bb). Pull request 1 was merged on
+  2026-12-06; after a merge the integration branch is moved forward
+  to `main`.
 - The way of working is in `CLAUDE.md`: a lead session plans, briefs,
   monitors, reviews and merges; Sonnet 5.5 sub-sessions build.
 - A new account cannot reach the old account's sub-sessions: their
@@ -263,7 +266,31 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
     (`docs/briefs/s4-ev-live-evals.md`); `claude/s4-gm`, made
     pictures, film, voice and music behind the Media port, with
     nothing bought (`docs/briefs/s4-gm-made-media.md`).
-  - HK was read by an independent reader and is NOT merged. Its
+  - MERGED after the lead's joined tests (every package passes):
+    HK with HV (the case for attention written once in the
+    creative brief, machine rules, a failed field can only be
+    declined, the viewer's report read by reference, a hold when
+    the viewer faults the first frame, the creative director
+    reviews the calendar and the social media manager each
+    design), GM (`packages/media-gen`: made pictures, film, voice
+    and music behind the Media port, the model a setting; nothing
+    bought, no live call), EV (`packages/eval-run`: the agents'
+    tests run for real; scores stay outside the repository).
+  - NOT merged: the families with render speed
+    (`claude/s3-join-fam`: a draft rendered twice gave two files
+    on the lead's machine; back with its worker). Reported and
+    waiting for the lead's join: AS1 with the three pack parts
+    (`claude/s4-as1`), RD (`claude/s4-rd`, second round). In
+    hand: AS2 (`site_look`, rivals' sites, sign-in walls), AB
+    (`claude/s3-ab`: the Arabic brand sheet is never started, a
+    step must wait for its needs, an escalation must reach its
+    agent), ED, WA (a viewer that watches and hears).
+  - Owner's rulings since: 4ax (the five leaders of the field in
+    the city are the standard for rivals), 4ay, 4az (the client's
+    part is the set-up only; full control by the platforms' own
+    interfaces, no scheduling service as the main route).
+  - Earlier line, kept for the record: HK was read by an
+    independent reader and was not merged at that time. Its
     second round runs in two parts
     (`docs/briefs/s3-hk2-the-case-written-once.md`): part A on
     `claude/s3-hk`, part B on `claude/s3-hv`; A merges B at the
@@ -329,10 +356,10 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
   fetched the fonts and test pictures; with them, 299 studio tests
   pass. The 3D package's Blender tests skip until
   `packages/studio/three-d/scripts/install-blender.sh` has run.
-- Owner's words: `docs/direction/` files 2 to 35. Rulings and the
-  lead's reading: `LEDGER.md` 4 to 4an. Later sections override
-  earlier ones; 4ab to 4an (the media bar, the studio, the public
-  repository, the new lead) are the newest.
+- Owner's words: `docs/direction/` files 2 to 48. Rulings and the
+  lead's reading: `LEDGER.md` 4 to 4bc. Later sections override
+  earlier ones; 4ao to 4bc (the aim, the film bar, the edit suite,
+  rivals, the client's set-up, the repository) are the newest.
 - Design: `docs/superpowers/specs/` (product, core, studio). Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Briefs:
   `docs/briefs/s3-*.md`. Facts: `docs/research/`.

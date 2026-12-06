@@ -67,6 +67,106 @@
         ]
       }
     },
+    "attentionReview": {
+      "platformExpertRead": {
+        "by": "social-media-manager",
+        "date": "2027-02-13",
+        "read": {
+          "$lines": [
+            "The beans pour in frame one and the line on the",
+            "roast promises a sped-up film, which the film keeps;",
+            "Arabic titles are on screen from 3 seconds."
+          ]
+        }
+      },
+      "fields": [
+        {
+          "field": "hook",
+          "verdict": "pass",
+          "reason": {
+            "$lines": [
+              "The promise is on screen at 1 second and the film keeps it."
+            ]
+          }
+        },
+        {
+          "field": "who-stops",
+          "verdict": "pass",
+          "reason": {
+            "$lines": [
+              "Arabic-speaking home brewers; the whole roast, sped up, is the",
+              "surprise."
+            ]
+          }
+        },
+        {
+          "field": "why-stay",
+          "verdict": "pass",
+          "reason": {
+            "$lines": [
+              "The first crack at the midpoint and the cup at the end hold",
+              "them."
+            ]
+          }
+        },
+        {
+          "field": "share-save-comment",
+          "verdict": "pass",
+          "reason": {
+            "$lines": [
+              "Share is stated; save is none with its reason; comment is",
+              "asked."
+            ]
+          }
+        },
+        {
+          "field": "origin",
+          "verdict": "pass",
+          "reason": {
+            "$lines": [
+              "It rests on the strategy's five-day promise and names what",
+              "rivals post."
+            ]
+          }
+        },
+        {
+          "field": "pattern-and-asset",
+          "verdict": "pass",
+          "reason": {
+            "$lines": [
+              "Result first, with the head roaster and drum no rival has."
+            ]
+          }
+        }
+      ],
+      "besideTheCase": {
+        "$lines": [
+          "The viewer's answers match the stated case: the roast, sped up, and",
+          "the cup at the end. No field fails."
+        ]
+      },
+      "viewer": {
+        "report":
+          "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+      },
+      "onViewer": [
+        {
+          "question": "about-after-two-seconds",
+          "stance": "stands",
+          "reason": "Beans pouring and a line about a roast."
+        },
+        {
+          "question": "first-frame-stops-a-scroll",
+          "stance": "stands",
+          "reason": "Moving beans and a line, not a logo."
+        },
+        {
+          "question": "one-thing-remembered",
+          "stance": "stands",
+          "reason": "A whole roast, sped up, ending in a cup."
+        }
+      ]
+    },
     "rightsLine": {
       "sourceLogComplete": true,
       "missing": []

@@ -173,6 +173,21 @@
 - Title and description: Not applicable: not a video or an article.
 - Variant: `sah_trans_consult-reminder`; control.
 
+## Attention case
+
+The case is in the `creative-brief`; each row adds the hook as written.
+
+- `sah_c0305_doc_en_v1`, `sah_c0305_doc_ar_v1`
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Laser hair removal in Jumeirah, planned by a doctor";
+    ar "إزالة الشعر بالليزر في جميرا بخطة يضعها طبيب"
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
+- `sah_trans_consult-reminder_en`, `sah_trans_consult-reminder_ar`
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Hello {{1}}, your Sahaab consultation is booked."; ar
+    "أهلاً {{1}}، تم حجز استشارتك في عيادة سحاب."
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
+
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |
 |---|---|---|---|---|

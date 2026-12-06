@@ -2,6 +2,13 @@
 
 Part 6 of 6.
 
+#### `video-deliverable`
+Service: always. Cadence: per-campaign.
+Client approval: always. Release: yes, by person.
+Screen: batch.
+Needs: production-plan, copy-deliverable (asset-carries-copy),
+arabic-brand-sheet (piece-carries-arabic).
+
 #### `optimisation-plan`
 Service: always. Cadence: weekly.
 Client approval: none. Release: no.
@@ -57,7 +64,7 @@ Needs: none.
 Service: organic-social. Cadence: monthly.
 Client approval: always. Release: yes, by person.
 Screen: plan.
-Needs: content-pillars, marketing-strategy, arabic-brand-sheet
+Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
 (piece-carries-arabic).
 
 #### `video-brief`

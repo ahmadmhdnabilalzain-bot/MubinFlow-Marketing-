@@ -13,6 +13,18 @@ written in the deliverable with the reason it stands.
 - [ ] The voice guide's traits show up at least twice; none of its
       banned habits appear.
 
+## The case for attention (must pass)
+
+- [ ] Every asset is named in a row (the Arabic and English twins may
+      share one) that points to the case in the `creative-brief`
+      (`caseOf`) and gives the hook as written in each language of the
+      asset, with what changed from the brief's hook and why, or
+      "nothing".
+- [ ] A hook that makes a claim names the rows of the claims log that
+      hold its proof; no hook is a generality or promises reach.
+- [ ] Nothing is invented to earn a stop: no fact, figure, scarcity or
+      testimonial.
+
 ## Facts and claims
 
 - [ ] Every number, date, name, price, phone and link was checked

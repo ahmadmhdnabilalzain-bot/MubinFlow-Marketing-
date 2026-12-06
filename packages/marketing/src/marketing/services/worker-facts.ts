@@ -13,6 +13,7 @@ import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import {
   marketingWorkerReadFlags, type MarketingWorkerActionFlags,
 } from "./worker-flags";
+import { marketingAttentionHoldOf } from "./toolhost-review";
 import type { MarketingWorkerDeps } from "./worker-tell";
 
 /** The facts of one client on one day. */
@@ -25,6 +26,8 @@ export type MarketingWorkerFacts = {
   flags: Record<string, MarketingWorkerActionFlags>;
   /** The new total each raise-campaign-total action names. */
   newTotals: Record<string, string>;
+  /** Actions whose piece the viewer holds for a person. */
+  attention?: Record<string, boolean>;
   releases: MarketingRelease[];
   campaigns: MarketingPlatformCampaign[]; entries: MarketingSpendEntry[];
   actions: MarketingAction[];
@@ -72,11 +75,21 @@ const heads = (store: MarketingStore, client: string, period: string) =>
     store.get(client, "settings", client),
     store.get(client, "period-budget", period)]);
 
+async function heldOf(store: MarketingStore,
+  actions: readonly MarketingAction[]) {
+  const out: Record<string, boolean> = {};
+  for (const a of actions) {
+    out[a.id] = await marketingAttentionHoldOf(store, a.client, a.item);
+  }
+  return out;
+}
+
 async function extras(deps: MarketingWorkerDeps,
   all: readonly MarketingAction[], candidates: readonly MarketingAction[],
   now: string) {
   return { flags: await flagsOf(deps, candidates, now),
-    newTotals: await raisesOf(deps.store, all) };
+    newTotals: await raisesOf(deps.store, all),
+    attention: await heldOf(deps.store, candidates) };
 }
 
 /** Reads a client's facts, and the flags against `candidates`; a

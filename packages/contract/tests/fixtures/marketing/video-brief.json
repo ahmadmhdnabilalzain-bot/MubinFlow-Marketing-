@@ -9,6 +9,10 @@
     "status": "signed-off",
     "builtFrom": [
       {
+        "artifact": "creative-brief",
+        "version": 1
+      },
+      {
         "artifact": "content-calendar",
         "version": 1
       },
@@ -86,6 +90,19 @@
         ]
       },
       "whyNow": "February sun is rising and outdoor plans start."
+    },
+    "attentionCase": {
+      "caseOf": {
+        "artifact": "creative-brief",
+        "version": 1
+      },
+      "copyAsset": "sah_c0306_vid_9x16_en_v1",
+      "firstFrame": {
+        "$lines": [
+          "a hand applies sunscreen; the hook line is on screen in the first",
+          "second."
+        ]
+      }
     },
     "deliverySpecification": {
       "masterRatio": "9x16",

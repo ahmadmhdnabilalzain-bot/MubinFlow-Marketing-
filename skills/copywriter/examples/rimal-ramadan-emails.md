@@ -4,43 +4,39 @@
 - Version: v1, 2026-12-06
 - Author: `copywriter`
 - Status: in review
-- Built from: `creative-brief` v1, `creative-direction` v1,
-  `lifecycle-map` v1
+- Built from: `creative-brief` v1, `creative-direction` v1, `lifecycle-map` v1
 - Reviews: `crm-email-specialist`: agree, 2026-12-06
-- Sign-off: `creative-director`, Not known: date, set when the creative
-  director signs off after review
-- Client approval: Not known: Layla, founder, requested with this
-  deliverable; the reply is filed with the claims log
+- Sign-off: `creative-director`, Not known: date, set when the creative director
+  signs off after review
+- Client approval: Not known: Layla, founder, requested with this deliverable;
+  the reply is filed with the claims log
 - Release: Not known: a person releases after sign-off, at level 1
 
 ## Brief
-- Job: email copy, the three emails of a Ramadan and Eid flow; the
-  WhatsApp templates are the separate deliverable `rim_flow_ramadan_wa`. Dates
-  are written as "Ramadan" and "Eid":
-  the `uae-market` calendar holds the estimates, and the dates are set
-  after the announcement [S75].
-- Reader: past buyers, English first, the Arabic segment tagged in
-  Klaviyo.
+- Job: email copy, the three emails of a Ramadan and Eid flow; the WhatsApp
+  templates are the separate deliverable `rim_flow_ramadan_wa`. Dates are
+  written as "Ramadan" and "Eid": the `uae-market` calendar holds the estimates,
+  and the dates are set after the announcement [S75].
+- Reader: past buyers, English first, the Arabic segment tagged in Klaviyo.
 - Awareness stage: most aware; they know Rimal and have bought.
-- Single action: order the Ramadan evening box (email 1), reorder
-  (email 2), choose an Eid gift box (email 3).
-- Language and address: English and Arabic for every message; Arabic
-  uses the plural address fixed once in Rimal's voice guide, as in the
-  captions.
+- Single action: order the Ramadan evening box (email 1), reorder (email 2),
+  choose an Eid gift box (email 3).
+- Language and address: English and Arabic for every message; Arabic uses the
+  plural address fixed once in Rimal's voice guide, as in the captions.
 - UTM: utm_source=klaviyo, utm_medium=email, utm_campaign=rim_flow_ramadan,
-  utm_content as position, hyphen, link (`e1-hero`, `e2-cta`); WhatsApp
-  links use utm_source=whatsapp, utm_medium=whatsapp.
-- Names: `rim_flow_ramadan_e1_en` and the others in the assets below.
-  Send only to the 6,100 addresses with consent on record; the other
-  3,300 are not mailed until consent is recorded. WhatsApp goes to
-  customers who gave their number and agreed to messages [S15].
+  utm_content as position, hyphen, link (`e1-hero`, `e2-cta`); WhatsApp links
+  use utm_source=whatsapp, utm_medium=whatsapp.
+- Names: `rim_flow_ramadan_e1_en` and the others in the assets below. Send only
+  to the 6,100 addresses with consent on record; the other 3,300 are not mailed
+  until consent is recorded. WhatsApp goes to customers who gave their number
+  and agreed to messages [S15].
 
 ## Voice of customer
-- Phrases used: "I drink coffee after iftar, not before" (two Google
-  reviews, 2026-02 and 2026-03, and a direct message, 2026-03-02);
-  "Need a gift that isn't chocolates" (Google reviews, 2025-12-14).
-- Gaps: Not known: Arabic review phrases; Omar, operations, exports the
-  Arabic messages for the next flow.
+- Phrases used: "I drink coffee after iftar, not before" (two Google reviews,
+  2026-02 and 2026-03, and a direct message, 2026-03-02); "Need a gift that
+  isn't chocolates" (Google reviews, 2025-12-14).
+- Gaps: Not known: Arabic review phrases; Omar, operations, exports the Arabic
+  messages for the next flow.
 
 ## Assets
 
@@ -66,8 +62,8 @@
   > date. Unsubscribe any time with the link below.
 - Arabic register, digits and route: Not applicable: English.
 - Call to action: Order the Ramadan evening box
-- Form text: Not applicable: no form; every email carries an unsubscribe line.
-- Title and description: Not applicable: not a video or an article.
+- Form text, title and description: Not applicable: no form; every email carries
+  an unsubscribe line; not a video or an article.
 - Variant: `rim_flow_ramadan_e1`; the subject, greeting against specific, is the
   one variable.
 
@@ -94,8 +90,8 @@
   bag. Order the Ramadan evening box.
 - Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: اطلبوا علبة سهرة رمضان, "Order the Ramadan evening box"
-- Form text: Not applicable: no form; every email carries an unsubscribe line.
-- Title and description: Not applicable: not a video or an article.
+- Form text, title and description: Not applicable: no form; every email carries
+  an unsubscribe line; not a video or an article.
 - Variant: `rim_flow_ramadan_e1`; control.
 
 ### rim_flow_ramadan_e2_en
@@ -121,8 +117,8 @@
   > with the link below.
 - Arabic register, digits and route: Not applicable: English.
 - Call to action: Reorder my box
-- Form text: Not applicable: no form; every email carries an unsubscribe line.
-- Title and description: Not applicable: not a video or an article.
+- Form text, title and description: Not applicable: no form; every email carries
+  an unsubscribe line; not a video or an article.
 - Variant: `rim_flow_ramadan_e2`; control.
 
 ### rim_flow_ramadan_e2_ar
@@ -150,8 +146,8 @@
   single box is also available.
 - Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: أعيدوا طلب صندوقي, "Reorder my box"
-- Form text: Not applicable: no form; every email carries an unsubscribe line.
-- Title and description: Not applicable: not a video or an article.
+- Form text, title and description: Not applicable: no form; every email carries
+  an unsubscribe line; not a video or an article.
 - Variant: `rim_flow_ramadan_e2`; control.
 
 ### rim_flow_ramadan_e3_en
@@ -180,8 +176,8 @@
   > suggest a box.
 - Arabic register, digits and route: Not applicable: English.
 - Call to action: Choose a box
-- Form text: Not applicable: no form; every email carries an unsubscribe line.
-- Title and description: Not applicable: not a video or an article.
+- Form text, title and description: Not applicable: no form; every email carries
+  an unsubscribe line; not a video or an article.
 - Variant: `rim_flow_ramadan_e3`; control.
 
 ### rim_flow_ramadan_e3_ar
@@ -214,10 +210,33 @@
   schedule confirmed daily.
 - Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: اختاروا صندوقاً, "Choose a box"
-- Form text: Not applicable: no form; every email carries an unsubscribe line.
-- Title and description: Not applicable: not a video or an article.
+- Form text, title and description: Not applicable: no form; every email carries
+  an unsubscribe line; not a video or an article.
 - Variant: `rim_flow_ramadan_e3`; control.
 
+
+## Attention case
+
+The case is in the `creative-brief`; each row adds the hook as written.
+
+- `rim_flow_ramadan_e1_en`, `rim_flow_ramadan_e1_ar`
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Coffee for after iftar, roasted this week"; ar "رمضان
+    كريم من رمال"
+  - Changed from the brief's hook, and why: the English challenger is the
+    brief's hook; the Arabic control is a greeting.
+- `rim_flow_ramadan_e2_en`, `rim_flow_ramadan_e2_ar`
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Running low on the evening roast?"; ar "تنتهي تحميصة
+    السهرة؟"
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
+- `rim_flow_ramadan_e3_en`, `rim_flow_ramadan_e3_ar`
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Eid gift boxes: order by the 12th, at the door before
+    Eid"; ar "صناديق هدايا العيد: اطلبوا قبل الثاني عشر"
+  - Changed from the brief's hook, and why: nothing: the 12th is the cut-off of
+    the delivery data.
+  - Proof: claims-log rows `cut-off`.
 
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |
@@ -229,39 +248,37 @@
 | Cut-off | offer | Not known: Open items | needs document | Omar, operations |
 
 ### Claim checks
-- Same week: none held; operations not yet asked; 2026-12-06; uncertain; ask
-  for approval.
-- Five days: none held; operations not yet asked; 2026-12-06; uncertain; ask
-  for approval.
+- Same week: none held; operations not yet asked; 2026-12-06; uncertain; ask for
+  approval.
+- Five days: none held; operations not yet asked; 2026-12-06; uncertain; ask for
+  approval.
 - Subscribers save 10%: offer sheet, valid dates on page 1; 2026-12-06;
   confirmed; use.
-- Smooth, low bitterness: roaster's tasting note; taste is opinion;
-  2026-12-06; qualified; qualify; qualifier: our roaster's tasting note.
+- Smooth, low bitterness: roaster's tasting note; taste is opinion; 2026-12-06;
+  qualified; qualify; qualifier: our roaster's tasting note.
 - Cut-off: none held; operations not yet asked; 2026-12-06; uncertain; ask for
   approval.
 
 ## Policy and compliance
 - Platform rules: an unsubscribe link in every email; Gmail and Yahoo
-  bulk-sender rules require one-click unsubscribe and low complaint
-  rates [S21][S22], which the `crm-email-specialist` sets in the
-  headers. Subject lines promise nothing the body omits. No false
-  scarcity: the Eid cut-off is real, not a countdown, and comes from
-  the announced Eid date [S75]. The Ramadan greeting is used from the
-  day the month is announced [S77].
-- Sector rules: Not applicable: roast coffee has no sector advertising
-  rule here; consent and sender rules are in the compliance pack.
+  bulk-sender rules require one-click unsubscribe and low complaint rates
+  [S21][S22], which the `crm-email-specialist` sets in the headers. Subject
+  lines promise nothing the body omits. No false scarcity: the Eid cut-off is
+  real, not a countdown, and comes from the announced Eid date [S75]. The
+  Ramadan greeting is used from the day the month is announced [S77].
+- Sector rules: Not applicable: roast coffee has no sector advertising rule
+  here; consent and sender rules are in the compliance pack.
 - Client must hold: consent on record for the 6,100 addresses.
 
 ## Test plan
-- Hypothesis: if the subject names the evening roast instead of the
-  greeting, clicks rise, because buyers asked for an after-iftar coffee.
-- Metric and source: click-to-order rate, from the measurement pack;
-  one variable, the subject of email 1; random split of the 6,100 with
-  consent.
+- Hypothesis: if the subject names the evening roast instead of the greeting,
+  clicks rise, because buyers asked for an after-iftar coffee.
+- Metric and source: click-to-order rate, from the measurement pack; one
+  variable, the subject of email 1; random split of the 6,100 with consent.
 
 ## Self-check
-- Pre-handoff checklist: passed except the native Arabic review and the
-  claims marked needs document.
+- Pre-handoff checklist: passed except the native Arabic review and the claims
+  marked needs document.
 
 ## Open items
 | Item | Owner | Due |

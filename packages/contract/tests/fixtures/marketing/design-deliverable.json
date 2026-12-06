@@ -116,6 +116,18 @@
         }
       }
     },
+    "attentionCase": {
+      "caseOf": {
+        "artifact": "creative-brief",
+        "version": 1
+      },
+      "copyAsset": "sah_c0310_img_4x5_en_v1",
+      "firstFrame": {
+        "$lines": [
+          "the reception image with the question line across its top third."
+        ]
+      }
+    },
     "assets": {
       "files": [
         {

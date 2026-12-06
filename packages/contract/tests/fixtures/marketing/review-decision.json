@@ -203,6 +203,109 @@
         "check": "licence line in the source log."
       }
     ],
+    "attentionReview": {
+      "platformExpertRead": {
+        "by": "social-media-manager",
+        "date": "2027-04-13",
+        "read": {
+          "$lines": [
+            "A named person at a door in the first second is the",
+            "right stop on a Reel. The case promises a window and",
+            "a price that the 14 seconds never show."
+          ]
+        }
+      },
+      "fields": [
+        {
+          "field": "hook",
+          "verdict": "pass",
+          "reason": {
+            "$lines": [
+              "The name and the door are in frame one and say the idea at",
+              "once."
+            ]
+          }
+        },
+        {
+          "field": "who-stops",
+          "verdict": "pass",
+          "reason": {
+            "$lines": [
+              "Abu Dhabi households with a stopped AC; the named technician",
+              "opens the tension of who is coming."
+            ]
+          }
+        },
+        {
+          "field": "why-stay",
+          "verdict": "fail",
+          "reason": {
+            "$lines": [
+              "Nothing keeps them to the end: no window or price appears, so",
+              "there is nothing to take away."
+            ]
+          }
+        },
+        {
+          "field": "share-save-comment",
+          "verdict": "fail",
+          "reason": {
+            "$lines": [
+              "All three are marked none with no reason given; a window and a",
+              "price would give a reason to save."
+            ]
+          }
+        },
+        {
+          "field": "origin",
+          "verdict": "pass",
+          "reason": {
+            "$lines": [
+              "It rests on the review finding that a call before arrival wins",
+              "trust, and names what rivals post."
+            ]
+          }
+        },
+        {
+          "field": "pattern-and-asset",
+          "verdict": "pass",
+          "reason": {
+            "$lines": [
+              "Named audience, with Yusuf as the brand asset no competitor can",
+              "copy."
+            ]
+          }
+        }
+      ],
+      "besideTheCase": {
+        "$lines": [
+          "The case says the viewer takes away the name, the window and the",
+          "price. The viewer remembered the name only, so the why-stay field",
+          "fails and the piece goes back with it."
+        ]
+      },
+      "viewer": {
+        "report":
+          "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "onViewer": [
+        {
+          "question": "about-after-two-seconds",
+          "stance": "stands",
+          "reason": "A man at a door, his name on screen: it reads at once."
+        },
+        {
+          "question": "first-frame-stops-a-scroll",
+          "stance": "stands",
+          "reason": "A named person at a door is rare in the category."
+        },
+        {
+          "question": "one-thing-remembered",
+          "stance": "stands",
+          "reason": "The name Yusuf only; no window and no price."
+        }
+      ]
+    },
     "rightsLine": {
       "sourceLogComplete": false,
       "missing": [

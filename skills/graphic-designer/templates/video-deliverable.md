@@ -34,6 +34,16 @@ Examples follow this block heading for heading.
 - Job: one line, what was made and where it runs.
 - Leading piece: yes or no, as in the production plan.
 
+## Attention case
+
+The case is written once, in the `creative-brief`; this document points to
+it and adds only its own part. No promise of reach.
+
+- Case of: `creative-brief` v<n> (it is in Built from).
+- Copy asset whose hook is shown: the asset id.
+- First frame (first two seconds): what is seen and read, in a line.
+
+
 ## Files
 The delivery sheet: one list item per file, in this order: destination id,
 file name, placement, right size, resolution, duration, frame rate,

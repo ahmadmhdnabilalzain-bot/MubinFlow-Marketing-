@@ -27,15 +27,18 @@ assets, approval limits.
    segment cares about and that links to a purchase reason. Done when
    each pillar has a one-line purpose, a segment, a funnel stage and a
    proof source.
-3. **Set the mix.** Allocate share of output across stages: reach (new
-   people), consideration (proof and education), conversion (offer),
-   retention (use, community). A starting split for a small account is
-   40 / 30 / 20 / 10, adjusted by the strategy's brand and activation
-   split. [judgment] Then plan size and type with
-   [content planning](../frameworks/content-planning.md) and label each
-   piece organic-first, paid-first or organic-only
-   ([organic and paid](../frameworks/organic-and-paid.md)). Done when
-   the split matches the strategy and every piece has a type.
+3. **Set the mix.** First read the intake sizing (`intake_read`, part `sizing`):
+   how many pieces of which kind the client's budget and days hold. Plan no more
+   pieces and no more days than it gives; when it is not available, say so in
+   the document and ask through the Account Manager, never guess a count.
+   Allocate share of output across stages: reach (new people), consideration
+   (proof and education), conversion (offer), retention (use, community). A
+   starting split for a small account is 40 / 30 / 20 / 10, adjusted by the
+   strategy's brand and activation split. [judgment] Then plan size and type
+   with [content planning](../frameworks/content-planning.md) and label each
+   piece organic-first, paid-first or organic-only ([organic and
+   paid](../frameworks/organic-and-paid.md)). Done when the split matches the
+   strategy and every piece has a type.
 4. **Assign pillars to channels.** Use each channel's job from the
    [channel plan](journey-channel-plan.md); the same idea changes shape
    per channel. Done when no pillar sits in a channel with no
@@ -45,7 +48,8 @@ assets, approval limits.
    mechanism (story, offer, event, proof), channels, KPI and effort. Tie
    at least one idea to each calendar peak ([UAE](../uae.md)). Done when
    each idea can be briefed to the Creative Director in one paragraph.
-6. **Score and cut.** Score ideas 1 to 5 on reach potential, fit with
+6. **Score and cut.** Score ideas 1 to 5 on reason to watch (the case
+   for attention, with its finding by reference), reach potential, fit with
    positioning, proof availability, effort and approval risk; keep the
    top third. Done when the kept list fits the capacity of the team.
 7. **Plan the test slate.** Mark which ideas test a hypothesis (hook,

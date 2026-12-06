@@ -4,7 +4,8 @@
 - Version: v2, 2026-12-06
 - Author: `copywriter`
 - Status: in review
-- Built from: `creative-brief` v1, `creative-direction` v1,
+- Built from: `brand-guidelines` v1, `creative-brief` v1,
+  `creative-direction` v1,
   `paid-media-plan` v1, `keyword-map` v2, `landing-page-spec` v1
 - Reviews: `ppc-specialist`: agree, 2026-12-06
 - Sign-off: `creative-director`, Not known: date, set when the creative
@@ -100,6 +101,17 @@
 - Form text: Not applicable: a search ad has no form.
 - Title and description: Not applicable: not a video or an article.
 - Variant: `dal_c0412`; control, as the English ad.
+
+## Attention case
+
+The case is in the `creative-brief`; each row adds the hook as written.
+
+- `dal_c0412_rsa_en_v1`, `dal_c0412_rsa_ar_v1`
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Warm Air From Your Vents?"; ar "هل يخرج هواء دافئ من
+    المكيف؟"
+  - Changed from the brief's hook, and why: nothing: the question is the brief's
+    hook, in the headline slot.
 
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |

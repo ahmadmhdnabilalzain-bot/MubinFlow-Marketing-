@@ -286,6 +286,9 @@ profiles of 15 posts). Arithmetic mine, from the makers' pages.
   choice is a licensed ad and social service (`s4-sc.md`), after
   written answers, not scrapers. Decide before the tenth client.
 
+For the owner's standard of "the five leaders of a field in a
+city" (LEDGER 4ax), see `s4-sg-five-leaders.md`.
+
 Business discovery's rate limit and review burden (shared with
 Part SA) are the first checks; neither could be read.
 

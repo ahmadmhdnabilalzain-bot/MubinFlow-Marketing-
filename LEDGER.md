@@ -1808,3 +1808,101 @@ The owner's words are in
   ours for the study of rivals. The frames viewer stays as a
   second opinion. Nothing is bought in the unit; using it needs
   the provider account the owner has been asked about.
+
+### 4az. The client's part is the set-up only; full control (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-45.md`. He restates
+earlier rulings (the checkboxes, the two budgets, the set-up
+screen of 4o) and corrects the lead:
+
+- **The client confirms no list of rivals.** The line in 4ax
+  that the client confirms the five leaders is withdrawn: the
+  agency names them on evidence and stands by them. The client
+  is not asked to check the agency's study.
+- **The client's whole part** is the one-time set-up: the
+  platforms that matter (boxes), the kinds of content (boxes, or
+  "as per the expert"), the two budgets (boosting, content
+  creating), each platform's access, and the setting for whether
+  the agents comment and answer messages.
+- **Full control through each platform's own interface.** Not a
+  scheduling service: those are too limited. The lead's earlier
+  recommendation of such a service as the first route (after
+  scout SA) is withdrawn; the platforms' own interfaces are
+  built first, Meta first, and a scheduling service is at most a
+  stopgap the owner may refuse. Control means publishing,
+  commenting, answering messages where the client's setting
+  allows, and campaigns set up in full as a senior specialist
+  would (objective, destination, offer, audiences, placements,
+  creative, tracking, budget and bids), never a daily budget
+  alone. It does not mean changing an account's name or
+  ownership.
+- **For the recommendation stage (4at):** the client's choice at
+  its end is a choice of what to buy, not a review of the
+  agency's work.
+
+### 4ba. The rival study is ours; a library by field (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-46.md`.
+
+- **Never shown to the client.** The study of a client's rivals
+  is the agency's own working paper. It is not put in front of
+  the client and the client is not told who was studied. The
+  recommendation of 4at speaks of what the agency will do, not
+  of whom it studied.
+- **Better, never a copy.** The study exists to find what the
+  leaders do not do.
+- **Every quarter, and beforehand.** A library is kept for every
+  kind of business that could be a client, city by city across
+  the Emirates, so that when a client's profile and licence
+  arrive the field is already known
+  (`docs/briefs/s4-fl-field-library.md`). The map and the
+  method live in the repository; the named businesses and what
+  was learnt of them are kept outside it while it is public.
+- **The client is read whole**: the profile, the licence, the
+  website and its own pages: what it posts, what it sells, how
+  often it makes offers (4aw; its own pages are read through the
+  access it gives at set-up).
+- **No offer is ever made up.** A discount, a sale, a price or a
+  deadline appears in content only when the client entered that
+  offer at set-up or when starting the campaign. The lead ties
+  this to the rule that a claim needs its proof (4ap): the proof
+  of an offer is the client's own entry.
+
+### 4bb. The repository is the lead's to set up properly (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-47.md`.
+
+- **The lead may do what a proper repository needs**, while it
+  stays public until the product is finished and running: the
+  default branch holds the work, a readme, a quick check on
+  every pull request, pull requests opened and merged by the
+  lead once its own checks pass. This replaces the earlier rule
+  that a pull request waits for the owner's word.
+- **What does not change:** no client's name, figures or secrets
+  in any pushed file (4ag). The owner has said he does not mind
+  the library of fields and leaders (4ba) living here; the lead
+  keeps it to what was observed, with its source and date, and
+  out of it any judgement of a named business that a reader
+  could take as a statement of fact about its quality.
+
+### 4bc. A field is a speciality and a grade, never a sector (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-48.md`.
+
+- **The rule.** A client's rivals are the businesses its own
+  customers would choose between: the same speciality (a pizza
+  restaurant against pizza restaurants), the same grade (luxury
+  against luxury, a value brand against value brands), the same
+  form (new cars against new, used against used). A sector such
+  as "food and drink" or "automotive" is never a field.
+- **How the library follows it.** Each leaf of the map is fixed
+  by what is sold, its grade, its form, and the marks particular
+  to its sector. The five leaders are taken from the same leaf
+  and grade in the city. Only where fewer than five exist does
+  the choice widen, one step at a time to the nearest kinds, and
+  the record says so and puts the same kind first. A grade is
+  read from signals that can be shown, or left "not known".

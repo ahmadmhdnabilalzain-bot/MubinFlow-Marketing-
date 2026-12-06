@@ -236,6 +236,32 @@ describe("the hold for any deliverable that cites a final", () => {
   });
 });
 
+describe("the words of the hold say why the viewer held it back", () => {
+  it("names a problem the viewer found, not a missing answer", async () => {
+    const r = await t9Rig({ viewer: { deaf: true, firstFrame: "problem" } });
+    const { host } = await maker(r);
+    const o = ask(await host.call("media_render", { ...scene(), ...final }))
+      .output;
+    const s = submission("design-deliverable", 1, "draft", "demo-bakery",
+      true);
+    const body = s.document.body as any;
+    body.assets.files[0].mediaType = "video";
+    body.assets.files[0].fileHash = o.fileHash;
+    const qs = o.checks.heldForClient as string[];
+    const words = (f: (q: string) => string) =>
+      qs.map(f).join(" ").slice(0, 600);
+    body.summary.limits = words((q) => `viewer not answered: ${q}`);
+    const d = await r.run("graphic-designer", "design-deliverable");
+    const m = said(ask(await d.host.call("artifact_submit", s)));
+    expect(m).toMatch(/the viewer found a problem: first-frame-stops-a-scroll/);
+    body.summary.limits = words((q) => q === "first-frame-stops-a-scroll"
+      ? `the viewer found a problem: ${q}` : `viewer not answered: ${q}`);
+    const again = await r.run("graphic-designer", "design-deliverable");
+    const a = ask(await again.host.call("artifact_submit", s));
+    expect(a.ok, a.message).toBe(true);
+  });
+});
+
 describe("sound questions on a file with a sound track", () => {
   const ask8 = async (media: object, viewer: object) => {
     const r = await t9Rig({ media, viewer });
@@ -292,7 +318,7 @@ describe("failures of the ports", () => {
       const a = ask(await host.call("media_render", { ...scene(), ...final }));
       expect(a.ok).toBe(true);
       expect(a.output.checks.viewer).toBe("not-available");
-      expect(a.output.checks.heldForClient).toHaveLength(8);
+      expect(a.output.checks.heldForClient).toHaveLength(11);
     });
 });
 

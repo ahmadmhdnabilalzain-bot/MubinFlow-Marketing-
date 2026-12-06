@@ -10,6 +10,16 @@ Use for any first line, subject line, headline, hook or button.
 
 A first line fails when it could sit on a competitor's page unchanged.
 
+The case for attention is written once, in the creative brief. The
+copy deliverable points to it (`caseOf`) and, per asset, gives the hook
+as written in each language and what changed from the brief's hook, or
+"nothing". A hook that makes a claim (a figure with a percent or
+currency, a superlative, a guarantee, scarcity, a deadline, certified,
+licensed, approved, number one) names the claims-log rows that prove
+it. The hook is honest: no invented fact, figure, scarcity or
+testimonial; no promise of reach. See the Social Media Manager's hooks
+framework.
+
 ## Eight headline forms, with the condition for each
 
 - **Result plus time**: "Cooler rooms by tonight" (needs a real

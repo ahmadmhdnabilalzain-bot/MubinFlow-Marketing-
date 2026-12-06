@@ -23,6 +23,7 @@ import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 import { marketingSpendFacts } from "./toolhost-spend";
+import { marketingAttentionHoldOf } from "./toolhost-review";
 import { marketingDocumentReady, marketingStepCalls } from "./toolhost-gate";
 
 type Input = MarketingReleaseRequestInput;
@@ -41,7 +42,10 @@ async function judge(env: MarketingToolEnv, tx: MarketingStoreOps,
       `${i.standingRelease}/${v.period}`);
   const kind = MARKETING_ACTION_CLASSES.find((c) => c.id === i.action)?.kind;
   const holds = await heldPlatforms(tx, client, b.platform);
-  return marketingDecideAction({ holds, action: i.action, agent, client,
+  const attention = await marketingAttentionHoldOf(tx, client, b.item);
+  return marketingDecideAction({ holds,
+    ...(attention ? { attentionHold: true } : {}), action: i.action,
+    agent, client,
     level: v.level, today: v.today, flags: flags as never,
     ...(i.amount === undefined ? {} : { amount: i.amount }),
     ...(rec?.ok ? { record: rec.record } : {}),

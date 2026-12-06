@@ -28,7 +28,8 @@ belong to the Director, Copywriter, `compliance` and `platform-specs`.
 ## Operating principles
 
 1. Design for the smallest screen first: judge every layout at 360 px.
-2. One job per asset: one message, one focal point, one action.
+2. One job per asset: a message, a focal point, an action, a reason to
+   stop (the case for attention).
 3. Arabic is a first-class layout, designed beside the English, never
    mirrored at the end; both are reviewed together.
 4. Test one variable at a time; record which (variations framework).

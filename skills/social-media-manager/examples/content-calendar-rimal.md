@@ -4,8 +4,8 @@
 - Version: v1, 2027-01-11
 - Author: `social-media-manager`
 - Status: released
-- Built from: `content-pillars` v2, `marketing-strategy` v1,
-  `social-report` v4 (week of 2027-01-04)
+- Built from: `brand-guidelines` v1, `content-pillars` v2,
+  `marketing-strategy` v1, `social-report` v4 (week of 2027-01-04)
 - Sign-off: `account-manager`, 2027-01-14
 - Client approval: Layla, founder, 2027-01-15, email "Rimal Feb
   calendar"
@@ -81,16 +81,67 @@
 - `rim_202702_004`: "I tasted the same coffee at 7 grinds." The grind
   changes the cup. en. Call to action: none.
   UTM: Not applicable: no link.
-- `rim_202702_005`: "Meet Omar who packs your box." The people
-  behind the roast; Omar has given consent. en. Call to action: none.
-  UTM: Not applicable: no link.
-- `rim_202702_006`: "After iftar, the best 4 minutes of your night."
+- `rim_202702_005`: "Omar checks the roast date on every bag before it
+  leaves." The people behind the roast; Omar has given consent. en.
+  Call to action: none. UTM: Not applicable: no link.
+- `rim_202702_006`: "After iftar, four minutes that are only yours."
   The iftar-hour brew; no daytime eating or drinking on screen. Arabic
   voice, English captions (both). Call to action: save.
   UTM: Not applicable: no link.
-- `rim_202702_007`: "A box for the Ramadan table." A gift plan with
-  prices from the shop sheet. en. Link in bio: source `instagram`,
-  medium `social`, campaign `rim_uae_sal_meta_gifting_202702`.
+- `rim_202702_007`: "The Ramadan gift that is not dates or a candle." A
+  gift plan with prices from the shop sheet. en. Link in bio: source
+  `instagram`, medium `social`, campaign `rim_uae_sal_meta_gifting_202702`.
+
+## Post attention case
+
+A short case per post: the full case is in the `creative-brief`. Hooks
+in each language of the post; no post promises reach.
+
+- `rim_202702_001`
+  - Hook, in full: en "Roasted Sunday, at your door Thursday."; ar "حُمِّصت يوم
+    الأحد، وتصلك يوم الخميس."
+  - Who stops, and why: home brewers who cannot tell how old their beans are:
+    the bag may be months old; this one shows its roast date
+  - Idea from: five days from roast to door, proved by the roast date on the bag
+    (`marketing-strategy` v1, message hierarchy)
+- `rim_202702_002`
+  - Hook, in full: en "Your V60 is bitter because of one thing."
+  - Who stops, and why: home brewers who own a V60 and dislike the cup: why does
+    mine taste bitter?
+  - Idea from: the primary segment is upgrading home brewers who want a better
+    cup (`marketing-strategy` v1, audience)
+- `rim_202702_003`
+  - Hook, in full: en "Stock up before the month changes."
+  - Who stops, and why: past buyers and subscribers: pause or skip any time
+    makes a stock-up safe
+  - Idea from: first to second order is the weakest step; 34% reorder within 90
+    days (`marketing-strategy` v1, journey map)
+- `rim_202702_004`
+  - Hook, in full: en "I tasted the same coffee at 7 grinds."
+  - Who stops, and why: brewers on TikTok who never changed their grind: one
+    coffee tastes like seven
+  - Idea from: tasting notes you can trust are the plan's second reason to buy
+    (`marketing-strategy` v1, message hierarchy)
+- `rim_202702_005`
+  - Hook, in full: en "Omar checks the roast date on every bag before it
+    leaves."
+  - Who stops, and why: buyers who doubt that the date on a bag is true: who
+    stands behind it?
+  - Idea from: the roast date is the proof of the promise; the dispatch log
+    backs it (`marketing-strategy` v1, message hierarchy)
+- `rim_202702_006`
+  - Hook, in full: en "After iftar, four minutes that are only yours."; ar "بعد
+    الإفطار، أربع دقائق لك وحدك."
+  - Who stops, and why: Arabic-speaking households who open the fast with
+    coffee: four minutes are theirs
+  - Idea from: Ramadan moves coffee to the evening; the calendar moves slots to
+    match (`marketing-strategy` v1, channel plan)
+- `rim_202702_007`
+  - Hook, in full: en "The Ramadan gift that is not dates or a candle."
+  - Who stops, and why: gifters buying for a host or a team: dates and candles
+    are the default gift
+  - Idea from: gifting is the action pillar and the peak of the quarter
+    (`marketing-strategy` v1, actions)
 
 ## Post assets and approvals
 
@@ -107,7 +158,17 @@
 ## Reserve posts
 
 - `rim_res_001`: evergreen "How to store beans" carousel, approved.
+  - Hook, in full: en "Is your coffee stored right?"
+  - Who stops, and why: home brewers who keep beans in the cupboard door: stale
+    before the bag is empty
+  - Idea from: five days from roast to door is wasted if the bag is kept badly
+    (`marketing-strategy` v1, message hierarchy)
 - `rim_res_002`: evergreen "Whole bean or ground?" reel, approved.
+  - Hook, in full: en "Whole bean or ground? The answer takes ten seconds."
+  - Who stops, and why: buyers choosing a bag for the first time: which one to
+    pick
+  - Idea from: the primary segment is upgrading home brewers who want a better
+    cup (`marketing-strategy` v1, audience)
 - Changes since last version: Not applicable: first issue.
 
 ## Open items
