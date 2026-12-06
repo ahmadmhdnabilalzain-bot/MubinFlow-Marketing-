@@ -12,6 +12,8 @@ import { loadSources, tierCounts } from './sources.mjs';
 import { checkCitations, countTags } from './citations.mjs';
 import { checkPlaceholders } from './placeholders.mjs';
 import { checkEvals } from './evals.mjs';
+import { checkFrame } from './frame.mjs';
+import { checkWords } from './words.mjs';
 
 const EMPTY_STATS = {
   files: 0,
@@ -75,6 +77,8 @@ export function validatePack({ root, packDir, packs }) {
     ...checkCitations(ctx, src.sources),
     ...checkPlaceholders(ctx),
     ...checkEvals(ctx),
+    ...checkFrame(ctx),
+    ...checkWords(ctx),
   ];
   return {
     pack: id,

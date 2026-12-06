@@ -9,6 +9,7 @@
     "lines": "node tools/check-lines.mjs",
     "validate": "node tools/validate-pack.mjs --all",
     "test": "node --test tools/*.test.mjs",
-    "check": "npm run lines && npm test && npm run validate"
+    "org": "node tools/check-org.mjs",
+    "check": "npm run lines && npm run org && npm test && npm run validate"
   }
 }
