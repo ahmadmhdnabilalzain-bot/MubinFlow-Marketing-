@@ -145,7 +145,6 @@ describe("speed", () => {
     for (const mode of both) {
       const small = Math.max(best(make(30_000), mode), 5);
       const big = best(make(300_000), mode);
-      if (process.env.RATIO) console.log("RATIO", _n, mode, big / small);
       expect(big).toBeLessThan(10_000);
       expect(big).toBeLessThan(60 * small);
     }
