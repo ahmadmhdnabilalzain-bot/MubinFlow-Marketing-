@@ -116,7 +116,7 @@ exists, and where scenario 1 and scenario 2 are one codebase.
   is metered for that client at its actual cost: the agents' model
   usage, voice, generated pictures and video, rendering, and any fee
   a platform charges the operator for a post. Cost times the
-  multiplier is taken from this budget. Costs in dollars are turned
+  multiplier is the basis of the price. Costs in dollars are turned
   into dirhams at a stored daily rate.
 - **The expectation.** A table says what one piece of each kind
   typically costs to make, by length, with the date of its figures;
