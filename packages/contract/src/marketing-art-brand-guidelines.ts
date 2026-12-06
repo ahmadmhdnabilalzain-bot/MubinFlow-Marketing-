@@ -65,6 +65,7 @@ const Colours = marketingSection({
     pair: text(1, 200),
     reason: text(1, 300),
   })),
+  cmykBasis: marketingProse(400),
 });
 
 const Typography = marketingSection({
@@ -145,6 +146,7 @@ const Governance = marketingSection({
   contact: text(1, 200),
   changeLog: text(1, 300),
   spotCheck: text(1, 200),
+  clientApprovalOfNewDirections: text(1, 200),
 });
 
 /** The body of the brand identity guidelines, one key per section. */
