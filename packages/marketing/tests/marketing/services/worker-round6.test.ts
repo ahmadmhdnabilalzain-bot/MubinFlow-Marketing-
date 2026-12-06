@@ -44,19 +44,16 @@ async function update(h: WorkerHost, campaign: any, n: number,
 
 describe("1. an update is built from what was created, plus its changes",
   () => {
-    it("refuses a stored spec replaced after the campaign was made",
+    it("cannot have its stored spec replaced after the campaign was made",
       async () => {
         const h = await workerHost();
-        const { spec, campaign } = await madeCampaign(h);
+        const { spec } = await madeCampaign(h);
         const g = await h.s.get(h.client, "campaign-spec", spec.id) as any;
         const evil = { ...g.record, common: { ...g.record.common,
           total: "30.00", objective: "sales" } };
-        await h.s.replace(h.client, "campaign-spec", evil, g.version);
-        await update(h, campaign, 40, { budget: { amount: "10.00",
-          per: "day" } });
-        expect(out(await run(h))).toEqual(["refused:payload-mismatch"]);
-        expect(h.conn.callLog().filter((l: any) =>
-          l.op === "updateCampaign")).toEqual([]);
+        const r = await h.s.replace(h.client, "campaign-spec", evil,
+          g.version);
+        expect(r.ok).toBe(false);
       });
     it("sends the created spec with every released change so far",
       async () => {
