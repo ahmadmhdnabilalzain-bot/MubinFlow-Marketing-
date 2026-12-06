@@ -11,7 +11,7 @@ their facts re-tagged unverified.
 
 ## Coverage map
 
-- People: people.md (thin, platform data only)
+- People: people.md (FCSC totals; nationality, income not sourced)
 - Languages: languages.md (unsourced)
 - Culture: culture.md
 - Fixed calendar: calendar-fixed.md

@@ -275,3 +275,19 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: X
 - supports: Ramadan digital activity peaks 8pm to 2am
+## S56
+- title: UAE population crosses 12 million: how many are men and women?
+- publisher: Gulf News (reporting FCSC figures)
+- url: https://gulfnews.com/uae/uae-population-crosses-12-million-how-many-are-men-and-how-many-women-1.500748187
+- published: 2026-11-15
+- retrieved: 2026-12-06
+- tier: S
+- supports: UAE population 12.06m in 2025, 64% male
+## S57
+- title: UAE population hits 11.3 million in 2024
+- publisher: Gulf News (reporting FCSC and SCAD figures)
+- url: https://gulfnews.com/uae/government/uae-population-hits-113-million-in-2024-1.500261527
+- published: 2025-09-08
+- retrieved: 2026-12-06
+- tier: S
+- supports: 2024 population; Abu Dhabi and Dubai figures
