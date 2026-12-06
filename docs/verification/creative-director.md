@@ -2,7 +2,7 @@
 
 ## What was built
 
-A role pack for the Creative Director: router, 10 playbooks, 15
+A role pack for the Creative Director: router, 11 playbooks, 15
 frameworks, 4 templates, 4 examples on the four fixture clients, 3
 checklists, UAE angle, tools, 36 sources, and evals (10 scenarios and
 a rubric) kept outside the pack.
@@ -25,7 +25,8 @@ a rubric) kept outside the pack.
 - Rights: playbooks/rights-clearance, frameworks/ai-asset-direction
 - Cultural review and representation: frameworks/cultural-sensitivity
 - Production budgets: frameworks/production-budgets
-- Jobs 1 to 9: the ten playbooks (voice is playbooks/brand-voice-messaging;
+- Review of a strategy's brand direction: playbooks/strategy-brand-review
+- Jobs 1 to 9: the eleven playbooks (voice is playbooks/brand-voice-messaging;
   consistency is playbooks/consistency-governance)
 - UAE angle: uae.md and frameworks/cultural-sensitivity
 

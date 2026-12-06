@@ -7,8 +7,8 @@ or the account manager requests an asset or campaign.
 
 ## Inputs
 
-`marketing-strategy`, `content-pillars`, the client's existing
-`brand-guidelines` if any, the budget, the calendar.
+`marketing-strategy`, `content-pillars`, `research-dossier`, the
+client's existing `brand-guidelines` if any, the budget, the calendar.
 
 ## Steps
 

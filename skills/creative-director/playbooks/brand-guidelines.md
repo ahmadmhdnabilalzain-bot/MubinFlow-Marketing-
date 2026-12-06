@@ -7,8 +7,8 @@ client launching a new offer or market.
 
 ## Inputs
 
-`marketing-strategy`, the client brief, existing assets, competitor
-set, languages and markets.
+`marketing-strategy`, `research-dossier`, the client brief, existing
+assets, competitor set, languages and markets.
 
 ## Steps
 
@@ -31,7 +31,9 @@ set, languages and markets.
    ([type](../frameworks/typography-arabic-latin.md)); confirm
    licences ([rights](rights-clearance.md)).
 8. **Set imagery and motion** ([imagery](../frameworks/imagery-motion.md)).
-9. **Write the voice and messaging** with the copywriter
+9. **Brief the copywriter** to draft the verbal identity section
+   (voice guide and messaging framework), delivered as a
+   `copy-deliverable`; you review, own and sign it
    ([voice](brand-voice-messaging.md)).
 10. **Write the rules:** one rule and one misuse example per element.
     Done when a freelancer can check an asset with the page alone.
