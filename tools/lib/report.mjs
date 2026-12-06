@@ -1,7 +1,8 @@
 // Formats a validation result as text or JSON.
 
 export const CHECKS = ['frontmatter', 'files', 'length', 'router', 'links',
-  'structure', 'sources', 'citations', 'placeholders', 'evals'];
+  'structure', 'sources', 'citations', 'placeholders', 'evals', 'frame',
+  'words'];
 
 export function problemLine(p) {
   const where = p.line ? `${p.path}:${p.line}` : p.path;

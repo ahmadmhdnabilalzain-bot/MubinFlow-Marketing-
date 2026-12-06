@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+// Cross-checks the org files and the skills tree. Exit 1 on any problem.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  checkArtifacts, checkTemplates, checkReporting, checkSkillNames,
+} from './lib/org.mjs';
+
+const readJson = (root, name) =>
+  JSON.parse(fs.readFileSync(path.join(root, 'org', name), 'utf8'));
+
+export function problems(root) {
+  const org = readJson(root, 'org.json');
+  const arts = readJson(root, 'artifacts.json').artifacts;
+  const packs = readJson(root, 'packs.json').packs;
+  return [
+    ...checkArtifacts(arts, org),
+    ...checkTemplates(arts, org, packs),
+    ...checkReporting(org),
+    ...checkSkillNames(root),
+  ];
+}
+
+export function main(argv) {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const i = argv.indexOf('--root');
+  const root = i >= 0 ? path.resolve(argv[i + 1]) : path.resolve(here, '..');
+  let found;
+  try {
+    found = problems(root);
+  } catch (err) {
+    found = [`cannot read org files: ${err.message}`];
+  }
+  for (const p of found) console.log(p);
+  console.log(found.length ? `${found.length} problems` : 'org ok');
+  return found.length ? 1 : 0;
+}
+
+if (process.argv[1]
+  && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = main(process.argv.slice(2));
+}

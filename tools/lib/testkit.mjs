@@ -23,6 +23,21 @@ const PACKS = {
   },
 };
 
+const ARTIFACTS = { artifacts: [
+  { id: 'brief', producer: 'role-pack', signOff: 'signer-pack' },
+  { id: 'plain', producer: 'role-pack', signOff: null },
+  { id: 'other', producer: 'someone-else', signOff: null },
+] };
+
+// A template with the standard frame, inside a fenced block.
+export const frame = (id, signOff = 'signer-pack') => [
+  `# ${id}`, '', '```', `# Name (\`${id}\`)`, '', '- Client: Fixture',
+  '- Version: v1, 2026-12-06', '- Author: `role-pack`', '- Status: draft',
+  ...(signOff ? [`- Sign-off: \`${signOff}\`, 2026-12-06`] : []),
+  '', '## Open items', '| Item | Owner | Due |', '', '## Hand-off',
+  '| To | What they do next | By |', '```', '',
+].join('\n');
+
 const source = (n) => [
   `## S${n}`, `- title: Source ${n}`, '- publisher: Example Body',
   `- url: https://example.com/${n}`, '- published: 2024-05',
@@ -61,10 +76,12 @@ export function build() {
     fs.writeFileSync(abs, text);
   };
   write('org/packs.json', JSON.stringify(PACKS));
+  write('org/artifacts.json', JSON.stringify(ARTIFACTS));
   const role = (rel, text) => write(`skills/role-pack/${rel}`, text);
   role('SKILL.md', skill('role-pack', ROLE_FILES));
   for (const f of ROLE_FILES) role(f, `# ${f}\n\nBody text.\n`);
   role('playbooks/one.md', '# One\n\nA fact. [S1]\n');
+  role('templates/brief.md', frame('brief'));
   role('uae.md', '# UAE\n\nA fact. [S2]\n');
   role('sources.md', sources());
   write('evals/role-pack/scenarios.md', scenarios(8));
