@@ -1,0 +1,117 @@
+# Playbook: paid ad copy with a variant matrix
+
+Verified: 2026-12-06
+
+## Trigger
+
+A `creative-brief` or `paid-media-plan` asks for ad text for search,
+social or video placements.
+
+## Inputs
+
+`creative-brief`, `creative-direction`, `keyword-map` (search),
+`landing-page-spec` (the page the ad lands on), audience and offer
+from the brief, and the claims the client can prove.
+
+## Steps
+
+1. **Read the limits first.** Open the `platform-specs` entry for each
+   placement ([platform specs](../../platform-specs/SKILL.md)) and
+   list field names and limits in the deliverable header. Done when
+   every field you will write has a limit beside it.
+2. **Set the stage and the angle list.** Using
+   [awareness stages](../frameworks/awareness-stages.md) and customer
+   phrases ([voice of customer](../frameworks/voice-of-customer.md)),
+   write four to six angles: price, speed, trust, convenience,
+   outcome experience, risk reversal. Done when each angle has one
+   customer phrase behind it.
+3. **Build the matrix.** Rows are angles, columns are placements. For
+   each cell write the fields. Variants in one test differ on one
+   variable ([testing copy](../frameworks/testing-copy.md)). Done when
+   every cell has text, a count and a variable label.
+4. **Search specifics.** Responsive search ads combine assets in any
+   order, so each headline must read alone and with any other. Write
+   assets across types: query-match, benefit, proof, offer, CTA,
+   location. Vary them; Google advises against heavy pinning and, if
+   pinning, 2 to 3 assets per position [S11]. Put the keyword in at
+   least two headlines. Do not repeat the same phrase across assets;
+   repeated words are an editorial issue [S7]. Done when no two
+   assets share more than a stem word.
+5. **Social specifics.** The first line carries the thought; the
+   truncation point comes before the second line on most feeds, so
+   test the first 125 characters as a standalone ad [judgment]. Match
+   the creative: if the image says the offer, the text adds the
+   reason. Done when the first line works with the image removed.
+6. **Video specifics.** Write the first-line hook, the on-screen text
+   and the end-card line together with the script
+   ([video scripts](video-and-reel-scripts.md)). Done when the
+   message survives with sound off.
+7. **Policy pass.** Run the
+   [claims and policy checklist](../checklists/claims-and-policy.md).
+   Check wording against [policy-safe wording](../frameworks/policy-safe-wording.md).
+   Done when every claim has a log row.
+8. **Landing match.** The ad's promise, offer and wording appear in
+   the first screen of the landing page. If not, flag a mismatch for
+   the CRO Specialist or fix the ad. Done when you can point to the
+   line.
+9. **Write the test plan.** Which cell is the control, what the
+   challengers change, what metric decides. Done when the PPC
+   Specialist can load the matrix without questions.
+
+## Decision points
+
+- **Many variants, small budget**: with AED 18,000 a month across a
+  few campaigns, run three angles, not six. More assets fragment data
+  [judgment].
+- **Dynamic keyword insertion**: use only where the keyword reads
+  naturally in every case, and never for restricted or sensitive
+  terms; otherwise write the keyword by hand.
+- **Price in the ad**: include it when price is the objection and the
+  client will honour it; add dates and conditions
+  ([UAE](../uae.md) for permits).
+- **Superlatives**: replace with a fact unless the claims log holds
+  the ranking source. Google's misrepresentation policy bars
+  inaccurate claims and improbable outcomes [S8]; TikTok restricts
+  absolutes and before-and-after effect claims [S18]; LinkedIn
+  requires factual support for claims [S20].
+- **Personal-attribute wording**: Meta does not allow ads that assert
+  or imply a person's health, finances or similar attributes, so
+  write "Laser hair removal in Jumeirah", not "Tired of your
+  embarrassing hair?" [S12].
+- **Arabic ads**: write natively, not from the English
+  ([Arabic copy](arabic-copy-and-transcreation.md)). Note that
+  double-width languages count differently in some search fields; read
+  the current rule in `platform-specs` rather than assume that
+  Arabic counts one per character [S11].
+
+## Quality gate
+
+- All fields inside limits; all claims logged; matrix labelled;
+  the page matches; the Arabic checklist passed.
+
+## Output
+
+A `copy-deliverable` ([template](../templates/copy-deliverable.md))
+with the matrix as the Copy section.
+
+## Failure modes
+
+- Ten headlines that are one headline reworded; the platform has
+  nothing to combine.
+- Every asset front-loaded with the brand; none carries a benefit.
+- Copy approved in a doc, truncated in the placement: always view the
+  preview.
+- Ad promises "free quote" and the page asks for payment details.
+
+## When results are bad
+
+1. Read search terms or audience first: is the wrong person clicking?
+   Fix targeting before copy.
+2. Check ad-to-page match.
+3. Look at asset-level ratings and the lowest performing angle;
+   replace it with a new angle, not a reworded one.
+
+## Effort
+
+A six-cell matrix with Arabic: one working session for a senior;
+allow a second for the claims log and revisions.
