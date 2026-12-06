@@ -1,0 +1,73 @@
+# Framework: signal against noise
+
+Verified: 2026-12-06 (statistics definitions).
+
+## When to use
+Before saying a metric rose, fell, won or lost. Always for scorecard
+status, anomaly rules and experiment reads.
+
+## Three tools, in order of effort
+1. **Control-limit rule for routine metrics.** Take 8 to 12 recent
+   comparable periods. Mean plus or minus three standard deviations
+   gives control limits; points outside, or a run of points on one side
+   of the mean, signal a real shift [S69]. For small accounts use
+   two standard deviations as "watch" and three as "act"
+   `[judgment]`.
+2. **Interval for a rate.** For a conversion rate with n visits and x
+   outcomes, the approximate 95% interval is p plus or minus
+   1.96 x sqrt(p(1-p)/n). If last period's rate sits inside it, there
+   is no reliable change.
+3. **Test for a planned comparison.** Two-proportion test with sample
+   size set in advance (see below).
+
+## Minimum counts `[judgment]`
+- Do not report a rate change on fewer than 30 outcomes per period.
+  At 20 bookings a week, a swing of plus or minus 4 is ordinary noise
+  (the standard deviation of a count near 20 is about 4.5).
+- Do not rank campaigns on fewer than about 100 clicks each.
+- Never call a daily movement on a low-volume client.
+
+## Sample size
+- Required sample depends on baseline rate, the smallest effect worth
+  detecting, power and alpha. Example from a standard calculator:
+  baseline 10.2% and a detectable lift to 13.2% needs 2,545 visitors
+  per variation [S56].
+- Roughly, n per arm = 16 x sigma squared / delta squared, where
+  delta is the absolute difference to detect [S57].
+- Small UAE accounts rarely reach this in a month. Choose bolder
+  changes, larger effects, or lead-quality proxies; or accept a
+  before-and-after read and label it weaker evidence.
+
+## Peeking
+- Stopping a test when significance first appears makes the stated
+  significance meaningless: in one worked case the false positive rate
+  rose to 26.1% against the 5% assumed [S57]. Fix sample size and end
+  date in the plan, or use a sequential design built for early stopping.
+
+## Scorecard status rules
+- **On pace:** inside the control limits and at or above target.
+- **Watch:** beyond two standard deviations once, or a drifting run of
+  four points, target not yet at risk.
+- **Act:** beyond three standard deviations, or two consecutive
+  periods beyond two, or pace projects a miss.
+- **No reliable change:** inside limits; write exactly that.
+
+## Real, or just recent?
+Check four things before accepting a change as real:
+1. Did tracking, consent, site or budget change on that date?
+2. Does a control (another channel, market, product) move too?
+3. Is the count large enough (above)?
+4. Does it persist in the next period?
+
+## Worked mini-example
+Sahaab books 62, 55, 71, 58, 64, 49, 60, 66 consultations over eight
+weeks: mean 60.6, standard deviation about 6.7. Limits 40.5 to 80.7.
+This week's 52 is inside the limits: report "no reliable change from
+the 8-week mean" and do not trigger a budget cut. A 38 would be
+outside and would trigger the anomaly playbook.
+
+## Failure modes
+- Treating every red arrow as news.
+- Reading a regression-to-the-mean rebound as the effect of last
+  week's optimisation (see [analysis traps](analysis-traps.md)).
+- Using percent change on tiny bases (2 to 4 is +100%).

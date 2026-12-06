@@ -11,52 +11,52 @@ number is late or truncated. Operating detail per tool is in
 ## Freshness and limits by source
 - **Google Analytics 4 Data API.** Standard property quota: 200,000
   tokens a day, 40,000 an hour, 10 concurrent requests; a core request
-  returns up to 250,000 rows [S17][S18]. Request `returnPropertyQuota`
+  returns up to 250,000 rows [S17][unverified]. Request `returnPropertyQuota`
   to see the cost of a query [S17]. Realtime covers the last 30 minutes
-  only [S19].
-- **Google Ads API.** Reports use GAQL [S113]. Clicks, impressions and
+  only [unverified].
+- **Google Ads API.** Reports use GAQL [unverified]. Clicks, impressions and
   cost target a one-hour delay; other attribution models take longer;
-  impression share arrives daily [S115]. Conversions sit on the click
-  date unless you use the `by_conversion_date` metrics [S116][S117].
+  impression share arrives daily [unverified]. Conversions sit on the click
+  date unless you use the `by_conversion_date` metrics [S116][unverified].
   Daily quotas depend on the access level (Explorer 2,880 production
-  operations a day, Basic 15,000, Standard unlimited) [S114]; the page
+  operations a day, Basic 15,000, Standard unlimited) [unverified]; the page
   also says developer tokens ended on 9 September 2026 and access is
-  now per Cloud project [S114]: confirm the current regime before
+  now per Cloud project [unverified]: confirm the current regime before
   building.
 - **Meta Insights API.** Data refreshes about every 15 minutes and may
   keep changing for a couple of days, with no change after 28 days
-  [S111]. Totals are kept for 37 months; unique-count fields and hourly
+   [S111]. Totals are kept for 37 months; unique-count fields and hourly
   breakdowns for 13 months; frequency for 6 [S110]. Heavy queries run as
   asynchronous jobs that can take up to an hour [S111]. Watch the
   `x-fb-ads-insights-throttle` header: 100 means the limit is hit
-  [S111]. Attribution windows available: 1-day click, 7-day click,
+   [S111]. Attribution windows available: 1-day click, 7-day click,
   28-day click, 1-day view and 1-day engaged view [S110].
 - **LinkedIn adAnalytics.** Performance data 10 years, demographics 2
   years; daily granularity for 6 months; responses up to 15,000
   elements with no pagination; demographic metrics lag 24 to 48 hours
   and are approximate; 45 million metric values per five minutes
-  [S122].
+  [unverified].
 - **Search Console API.** Up to 50,000 rows a day per site per search
   type, 25,000 rows per request at most, data 2 to 3 days late
-  [S123][S125]. Anonymised queries are left out of query rows
-  [S124]. The console export stops at 1,000 rows [S124]. Keep your own
-  daily copy; a 16-month window is widely reported but not confirmed on
-  an opened page [unverified].
+  [S123]. Anonymised queries are left out of query rows, and the
+  console export stops at 1,000 rows [unverified]. Keep your own
+  daily copy; a 16-month window is widely reported but not confirmed
+  on an opened page [unverified].
 - **Instagram insights.** Some metrics need over 100 followers, and
-  unavailable data returns an empty set, not zero [S128]. Treat empty
+  unavailable data returns an empty set, not zero [unverified]. Treat empty
   as missing.
 - **TikTok.** Reporting delay about 11 hours and a three-day window for
   incremental syncs are reported by an integration vendor only
   [unverified]. Re-read TikTok's own documentation before automating.
 - **Shopify.** Admin GraphQL has cost-based leaky-bucket limits; back
-  off about a second when throttled [S129]. ShopifyQL queries run via
-  the Admin API [S130].
+  off about a second when throttled [unverified]. ShopifyQL queries run via
+  the Admin API [unverified].
 - **Klaviyo.** Rate tiers from 1 per second and 15 per minute (XS) to
-  350 per second and 3,500 per minute (XL) [S131].
+  350 per second and 3,500 per minute (XL) [unverified].
 - **Google Sheets.** 20 million cells per spreadsheet since September
-  2026 [S105]. IMPORTRANGE allows 10 MB per request [S108]. Apps Script
+  2026 [S105]. IMPORTRANGE allows 10 MB per request [unverified]. Apps Script
   allows 20,000 URL fetches a day for consumer and 100,000 for
-  Workspace accounts [S109].
+  Workspace accounts [unverified].
 
 ## Design rules
 1. **Pull late, settle later.** Schedule the main pull after the

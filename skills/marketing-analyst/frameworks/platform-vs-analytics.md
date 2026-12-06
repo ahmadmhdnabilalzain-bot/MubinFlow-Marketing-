@@ -13,14 +13,14 @@ Always run it before telling a client a channel "underperforms".
 2. **Different attribution.** Meta windows are 1-day click, 7-day
    click, 28-day click and 1-day view, with 7-day and 28-day view
    removed on 12 January 2026 [S110]. Google Ads defaults to
-   data-driven attribution and reports on the click date [S118][S116].
+   data-driven attribution and reports on the click date [unverified][S116].
    GA4 uses its own model and a 30-day acquisition or 90-day other
    lookback [S10]. Platforms credit themselves; analytics gives each
    sale to one source. Platform totals summed across channels exceed
    real orders.
 3. **Different dates.** Google Ads assigns a conversion to the date of
    the click, so recent days look low and later get revised [S116].
-   "By conversion time" fields give the other view [S117]. Meta
+   "By conversion time" fields give the other view [unverified]. Meta
    insights settle after about 28 days [S111].
 4. **Different time zones.** Account time zone against Gulf time
    (UTC+4, no daylight saving) [S47]. Check that a known order lands

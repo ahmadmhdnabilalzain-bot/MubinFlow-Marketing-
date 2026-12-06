@@ -18,12 +18,12 @@ use a sheet; for heavy joins use a warehouse view.
   viewer can refresh only if the editor allows it, with a one-minute
   cooldown [S102].
 - Extracted sources have no freshness setting; an extract holds at most
-  100 MB and truncates beyond 750,000 rows [S102][S103].
+  100 MB and truncates beyond 750,000 rows [S102][unverified].
 
 ## Blending limits
 - A blend takes up to 5 data sources and joins on equality only; join
   types are inner, left, right, full outer and cross, plus union
-  [S101].
+   [S101].
 - Rule of thumb `[judgment]`: if a blend needs more than three sources,
   or a key you must clean on the fly, prepare one table in a sheet or
   warehouse instead. Blends recompute on every view and fail in ways
@@ -57,10 +57,10 @@ use a sheet; for heavy joins use a warehouse view.
   view for owners who read on mobile `[judgment]`.
 - Arabic labels need right-to-left text handling: set direction on the
   element that holds Arabic and its punctuation, and test numbers
-  inside Arabic text [S73].
-- Contrast: text at 4.5:1 or better against its background [S72].
+  inside Arabic text [unverified].
+- Contrast: text at 4.5:1 or better against its background [unverified].
 - Use one colour for "ours" and grey for comparison; use status colours
-  only with a rule and a second cue (icon or text) [S72].
+  only with a rule and a second cue (icon or text) [unverified].
 
 ## Pitfalls
 - Report owned by a staff account: when that person leaves, schedules
