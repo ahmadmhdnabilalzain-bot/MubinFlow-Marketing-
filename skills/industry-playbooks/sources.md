@@ -193,7 +193,8 @@ practitioner or vendor.
 - published: 2026-02
 - retrieved: 2026-12-06
 - tier: X
-- supports: 2025 new vehicle sales 335,772 units, up 5.3 per cent; the page says the growth is partly due to the addition of BMW and Mini to the figures
+- supports: 2025 new vehicle sales 335,772 units, up 5.3 per cent; the page says
+  the growth is partly due to the addition of BMW and Mini to the figures
 
 ## S22
 - title: Ramadan 2027: shoppers set to plan earlier
@@ -357,8 +358,10 @@ practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: S
 - supports: SCA Decision 3 of 2017 promotion rule (2017 text; CMA succeeds SCA)
+
 ## S71
-- title: Executive Council Resolution No. (2) of 2014 approving the Tourism Dirham Fee
+- title: Executive Council Resolution No. (2) of 2014 approving the Tourism
+  Dirham Fee
 - publisher: Supreme Legislation Committee, Dubai
 - url: https://dlp.dubai.gov.ae/Legislation%20Reference/2014/Executive%20Council%20Resolution%20No.%20(2)%20of%202014.html
 - published: 2014-01-24
@@ -373,7 +376,8 @@ practitioner or vendor.
 - published: 2020-04-26
 - retrieved: 2026-12-06
 - tier: S
-- supports: restaurateurs' quoted 25 to 35 per cent aggregator charges; discount burden
+- supports: restaurateurs' quoted 25 to 35 per cent aggregator charges; discount
+  burden
 
 ## S73
 - title: UAE's restaurants get a lift as Careem, noon drop commissions
@@ -382,7 +386,8 @@ practitioner or vendor.
 - published: 2021-02-02
 - retrieved: 2026-12-06
 - tier: S
-- supports: Careem fixed monthly charge; noon commission cut; 20 to 35 per cent claims
+- supports: Careem fixed monthly charge; noon commission cut; 20 to 35 per cent
+  claims
 
 ## S74
 - title: Keeta's UAE launch sparks a GCC delivery shakeup
@@ -391,10 +396,12 @@ practitioner or vendor.
 - published: 2025-11-26
 - retrieved: 2026-12-06
 - tier: S
-- supports: Talabat 15 to 25 per cent reported range; Keeta founding vendor programme
+- supports: Talabat 15 to 25 per cent reported range; Keeta founding vendor
+  programme
 
 ## S75
-- title: Launch Event Licensing Guidelines in the Emirate of Abu Dhabi (Circular 9/2024)
+- title: Launch Event Licensing Guidelines in the Emirate of Abu Dhabi (Circular
+  9/2024)
 - publisher: Department of Culture and Tourism Abu Dhabi
 - url: https://dct.gov.ae/DataFolder/Circulars/Circular%209_2024_Launch%20Event%20Licensing%20Guidelines%20in%20the%20Emirate%20of%20Abu%20Dhabi.pdf
 - published: 2024-11-12
@@ -409,7 +416,8 @@ practitioner or vendor.
 - published: 2025-04-15
 - retrieved: 2026-12-06
 - tier: P
-- supports: ticket adverts barred before registration; mandatory seller linkage; inspections
+- supports: ticket adverts barred before registration; mandatory seller linkage;
+  inspections
 
 ## S77
 - title: Abu Dhabi: how to get an event licence; conditions, process explained
@@ -418,7 +426,8 @@ practitioner or vendor.
 - published: 2024-12-01
 - retrieved: 2026-12-06
 - tier: S
-- supports: Abu Dhabi event licence fees, 10 per cent ticket fee, late-change fee
+- supports: Abu Dhabi event licence fees, 10 per cent ticket fee, late-change
+  fee
 
 ## S78
 - title: Dubai Star to accept applications from restaurants from January 2022
@@ -481,7 +490,8 @@ practitioner or vendor.
 - published: 2023-08-11
 - retrieved: 2026-12-06
 - tier: S
-- supports: Abu Dhabi tourism fee 4 per cent and municipality fee 4 per cent from 2023
+- supports: Abu Dhabi tourism fee 4 per cent and municipality fee 4 per cent
+  from 2023
 
 ## S85
 - title: Abu Dhabi updates hotel classification manual with new categories
@@ -509,6 +519,7 @@ practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: X
 - supports: DET for Dubai, DCT for Abu Dhabi; permit cost range; vendor guide
+
 ## S111
 - title: How does pricing work for Tabby?
 - publisher: Tabby (merchant help)
@@ -516,7 +527,8 @@ practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: X
-- supports: pay-later merchant pricing: variable commission set by contract plus a fixed fee per transaction, gateway charges included; no rate published
+- supports: pay-later merchant pricing: variable commission set by contract plus
+  a fixed fee per transaction, gateway charges included; no rate published
 
 ## S112
 - title: Key Facts Statement
@@ -528,7 +540,8 @@ practitioner or vendor.
 - supports: consumer-side processing fee on some plans; no merchant rate shown
 
 ## S113
-- title: Dubai Mall becomes most visited place on earth with record 105m visitors in 2023
+- title: Dubai Mall becomes most visited place on earth with record 105m
+  visitors in 2023
 - publisher: Dubai Media Office
 - url: https://www.mediaoffice.ae/en/news/2024/March/05-03/Dubai-Mall-becomes-most
 - published: 2024-03-05
@@ -543,7 +556,8 @@ practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: Dubai Mall 111 million visitors in 2024; DET data: 99 per cent of visitors stopped at Dubai Mall
+- supports: Dubai Mall 111 million visitors in 2024; DET data: 99 per cent of
+  visitors stopped at Dubai Mall
 
 ## S115
 - title: DubiCars home page
@@ -552,7 +566,8 @@ practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: X
-- supports: portal lists over 30,000 new and used cars from over 350 dealerships; dealer and showroom admin
+- supports: portal lists over 30,000 new and used cars from over 350
+  dealerships; dealer and showroom admin
 
 ## S116
 - title: Presidio: auto dealers enjoying new normal of higher profit era
@@ -561,7 +576,8 @@ practitioner or vendor.
 - published: 2026-02-02
 - retrieved: 2026-12-06
 - tier: S
-- supports: fixed operations over 52 per cent of average dealership gross profit in 2025; country not stated, context US
+- supports: fixed operations over 52 per cent of average dealership gross profit
+  in 2025; country not stated, context US
 
 ## S117
 - title: How to Start a Cleaning Business in Dubai and the UAE
@@ -570,7 +586,8 @@ practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: X
-- supports: DET mainland licence and activity codes; Dubai Municipality approval for 8129 family; Tadbeer for maid supply; Abu Dhabi activity via TAMM
+- supports: DET mainland licence and activity codes; Dubai Municipality approval
+  for 8129 family; Tadbeer for maid supply; Abu Dhabi activity via TAMM
 
 ## S118
 - title: Movers and Packers License Dubai 2026: Cost and RTA Rules
@@ -579,7 +596,8 @@ practitioner or vendor.
 - published: 2026-09-27
 - retrieved: 2026-12-06
 - tier: X
-- supports: moving firm needs DET and MOHRE approval, RTA commercial vehicle permits and goods-in-transit insurance
+- supports: moving firm needs DET and MOHRE approval, RTA commercial vehicle
+  permits and goods-in-transit insurance
 
 ## S119
 - title: Abu Dhabi Licensing Requirements
@@ -591,7 +609,8 @@ practitioner or vendor.
 - supports: economic licences and permits are applied for through TAMM eServices
 
 ## S120
-- title: Noon and Urban Company Limited partner to deliver home services across UAE and KSA
+- title: Noon and Urban Company Limited partner to deliver home services across
+  UAE and KSA
 - publisher: Zawya (press release)
 - url: https://www.zawya.com/en/press-release/companies-news/noon-and-urban-company-limited-partner-to-deliver-home-services-across-uae-and-ksa-nybq7b5v
 - published: n.d.
@@ -606,7 +625,8 @@ practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: X
-- supports: home-services app: cleaning, AC cleaning, pest control, move in and out cleaning; claims 4.78 average professional rating
+- supports: home-services app: cleaning, AC cleaning, pest control, move in and
+  out cleaning; claims 4.78 average professional rating
 
 ## S122
 - title: Cheapest used car platforms in the UAE: 2026 update
@@ -615,7 +635,9 @@ practitioner or vendor.
 - published: 2026
 - retrieved: 2026-12-06
 - tier: X
-- supports: Dubizzle and Facebook Marketplace hold most private-seller stock; Dubizzle sets no inspection requirement or price floor
+- supports: Dubizzle and Facebook Marketplace hold most private-seller stock;
+  Dubizzle sets no inspection requirement or price floor
+
 ## S151
 - title: Dubai Fitness Challenge 2025 concludes with over 3 million participants
 - publisher: Dubai Media Office

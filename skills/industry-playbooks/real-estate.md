@@ -58,7 +58,7 @@ if the client is both broker and developer: the two buy differently.
 - Marketing meaning: no registration and escrow, no campaign. A
   "register your interest with a deposit" ad before registration is
   the highest-risk wording; see
-  [compliance](../compliance/real-estate-advertising.md).
+  [compliance](../compliance/SKILL.md), file `real-estate-advertising.md`.
 
 ## The portals and what they do to the funnel
 
@@ -148,7 +148,7 @@ All figures are judgement, to be replaced by the client's own data by day 45.
   the commission and close-rate logic, not from a survey.
 - Global search benchmark for real estate: CPC USD 3.22, conversion
   rate 3.70 per cent, cost per lead USD 102.51 [S1]; country and
-  sample not stated by the source, US-centred. At about AED 3.67 per
+  sample not stated by the source. At about AED 3.67 per
   dollar that is about AED 376 a lead, over ten times Marsa's ceiling:
   a broker cannot buy search leads at that price [judgment].
 - The KPI that matters is cost per viewing held, then cost per deal.
@@ -191,19 +191,21 @@ break-even rule, not forecasts; cost per lead rises as spend scales.
 - Dubai: the Dubai Land Department and its regulator RERA require a
   permit, applied for through Trakheesi, before any property
   advertisement; permit types run from newspapers to social campaigns
-  and events [S2]. See [compliance](../compliance/real-estate-advertising.md).
+  and events [S2]. See [compliance](../compliance/SKILL.md), file
+  `real-estate-advertising.md`.
 - Abu Dhabi onshore: ADREC's Madhmoun permit through the DARI portal,
   mandatory for online property adverts from 7 July 2025 [S34][S33];
   ownership is verified against the register, and one listing may
   have at most three brokers [S34]. See
-  [compliance](../compliance/real-estate-advertising.md).
+  [compliance](../compliance/SKILL.md), file `real-estate-advertising.md`.
 - Abu Dhabi Global Market (Al Maryah and Reem islands) has its own
   permit service, linked to Madhmoun [S34]. Same compliance link.
 - Abu Dhabi permit fees reported in 2025: sales AED 125 to 250 plus
   VAT, rentals AED 50 to 115 plus VAT [S33]. Confirm on DARI.
 - Sharjah and the northern emirates: not verified in this pack; ask the
   client for written proof of what the local registry requires
-  [unverified]. See [compliance](../compliance/real-estate-advertising.md).
+  [unverified]. See [compliance](../compliance/SKILL.md), file
+  `real-estate-advertising.md`.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 

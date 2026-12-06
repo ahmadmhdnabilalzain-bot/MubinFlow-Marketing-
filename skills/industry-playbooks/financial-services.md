@@ -54,8 +54,8 @@ regulated sector in the pack: read the flags before the channels.
   remarketing to people who declined for eligibility reasons.
 - Global search benchmark: finance and insurance CPC USD 3.39, CVR
   2.64 per cent, CPL USD 74.44 [S1]. Country and sample not stated by
-  the source; US-centred and low conversion because of eligibility; use
-  customer lifetime value, not CPL.
+  the source; conversion is low because of eligibility; use customer
+  lifetime value, not CPL.
 
 ## Offers that work and the usual mistakes
 
@@ -138,29 +138,30 @@ cost per activated card rises past the AED 450 ceiling when spend grows.
   institution may tailor it to that language [S24]. Ads must be
   identifiable as promotion and show the institution's name, logo and
   contact details [S24]. See
-  [compliance](../compliance/financial-promotion.md).
+  [compliance](../compliance/SKILL.md), file `financial-promotion.md`.
 - Securities, funds, brokers: the Capital Market Authority, successor to
   the Securities and Commodities Authority [S38]. The 2017 promotion rule
   bars promoting financial products unless licensed or exempt [S39].
   Finfluencers must register with the CMA before giving recommendations
-  [S38]. See [compliance](../compliance/financial-promotion.md).
+  [S38]. See [compliance](../compliance/SKILL.md), file
+  `financial-promotion.md`.
 - Virtual assets: marketing must be by, or approved by, a VARA-licensed
   provider [S16], with a prominent risk disclaimer that assets may
   lose value in full or in part [S25]. See
-  [compliance](../compliance/financial-promotion-regimes.md).
+  [compliance](../compliance/SKILL.md), file `financial-promotion-regimes.md`.
 - Dubai International Financial Centre: the Dubai Financial Services
   Authority runs its own promotion regime [S38]; Abu Dhabi Global
   Market: the Financial Services Regulatory Authority runs another,
   rulebook not opened [unverified]. A free-zone firm aiming at mainland
   residents is not automatically outside UAE rules [S38]. See
-  [compliance](../compliance/financial-promotion-regimes.md).
+  [compliance](../compliance/SKILL.md), file `financial-promotion-regimes.md`.
 - Insurance: the Central Bank rulebook carries the former Insurance
   Authority's resolution that requires its prior written approval of
   advertising for electronic insurance operations [S37]; whether it
   still applies as worded is unconfirmed [unverified]. See
-  [compliance](../compliance/financial-promotion.md).
+  [compliance](../compliance/SKILL.md), file `financial-promotion.md`.
 - Platforms and creators are drawn in; see
-  [compliance](../compliance/financial-promotion.md).
+  [compliance](../compliance/SKILL.md), file `financial-promotion.md`.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 

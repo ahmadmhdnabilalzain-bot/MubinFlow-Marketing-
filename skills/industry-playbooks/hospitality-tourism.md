@@ -205,6 +205,6 @@ A four-star, 120 rooms, Dubai. Assumptions [judgment] unless sourced.
 
 - No UAE search benchmark for hotels was found. Global figure: travel,
   CPC USD 2.14, CVR 5.83 per cent, CPL USD 44.70 [S1]; country and
-  sample not stated here, US-centred; hotel booking value is far
+  sample not stated by the source; hotel booking value is far
   higher, so cost per booking is the better measure.
 - UAE: occupancy and visitor figures above [S5][S30].

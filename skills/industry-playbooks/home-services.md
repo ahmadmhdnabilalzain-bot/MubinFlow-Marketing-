@@ -40,10 +40,11 @@ technicians in Abu Dhabi and Al Ain.
   awareness video; Meta lead forms for urgent trades.
 - Global search benchmark: home and home improvement CPC USD 8.33, CVR
   8.05 per cent, CPL USD 90.92; automotive repair CPL USD 29.96 [S1].
-  US-centred. USD 90.92 is about AED 334 (at 3.6725); the Daleel cap
-  of AED 45 per booked job (about AED 21 per lead) is a booked-job
-  target far below it, so it cannot come from paid search alone. No UAE
-  cost-per-lead benchmark with a stated sample was found.
+  Country and sample not stated by the source. USD 90.92 is about AED
+  334 (at 3.6725); the Daleel cap of AED 45 per booked job (about AED 21
+  per lead) is a booked-job target far below it, so it cannot come from
+  paid search alone. No UAE cost-per-lead benchmark with a stated sample
+  was found.
 
 ## Booking apps and marketplaces
 

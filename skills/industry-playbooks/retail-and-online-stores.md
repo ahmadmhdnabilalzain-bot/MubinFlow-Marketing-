@@ -39,8 +39,9 @@ direct-to-consumer coffee roaster in Al Quoz, Dubai.
   confirmation call.
 - Global search benchmark: apparel, fashion and jewellery CPC USD 4.44,
   CVR 4.50 per cent, CPL USD 97.51; shopping, collectibles and gifts
-  CPC USD 4.14, CVR 4.01 per cent [S1]. US-centred, lead-based; do not
-  convert to a revenue target without the client's own order data.
+  CPC USD 4.14, CVR 4.01 per cent [S1]. Country and sample not stated by
+  the source; lead-based, so do not convert to a revenue target without
+  the client's own order data.
 - No UAE retail cost-per-order benchmark with a stated sample was
   found; use the client's own order data.
 
@@ -51,25 +52,25 @@ only the marketing consequence is stated here.
 
 - Marketplaces (Amazon.ae, noon): a referral fee on each sale plus a
   fulfilment fee; rates by category are in
-  [marketplace listings](../ecommerce/marketplace-listings.md). The
-  consequence: the fee is a cost per sale paid even with no ad, so an
-  organic marketplace sale often earns about what a paid own-store
-  first order earns (worked below), but the marketplace keeps the
-  customer record. Use it for single items and discovery; keep
-  subscriptions and bundles on the own store [judgment].
+  [marketplace listings](../ecommerce/SKILL.md), file
+  `marketplace-listings.md`. The consequence: the fee is a cost per sale
+  paid even with no ad, so an organic marketplace sale often earns about
+  what a paid own-store first order earns (worked below), but the
+  marketplace keeps the customer record. Use it for single items and
+  discovery; keep subscriptions and bundles on the own store [judgment].
 - Pay later (Tabby, Tamara): Tabby charges the merchant a variable
   commission set in the contract plus a fixed fee per transaction,
   gateway charges included; no rate is published [S111]. Tamara's
   published statement shows a processing fee to the shopper on some
   plans and no merchant rate [S112]. Ask the client for the signed
   rate before promoting instalments; see
-  [payments](../ecommerce/payments.md).
-- Cash on delivery: see [payments](../ecommerce/payments.md). The
-  marketing rule: a COD order is not a sale until confirmed. Report
-  ad return on confirmed and delivered orders, and show the prepaid
-  incentive in the ad, not at checkout [judgment].
+  [payments](../ecommerce/SKILL.md), file `payments.md`.
+- Cash on delivery: see [payments](../ecommerce/SKILL.md), file
+  `payments.md`. The marketing rule: a COD order is not a sale until
+  confirmed. Report ad return on confirmed and delivered orders, and show
+  the prepaid incentive in the ad, not at checkout [judgment].
 - Couriers: speed and cash-handling terms differ by carrier; see
-  [delivery and returns](../ecommerce/delivery-returns.md). The
+  [delivery and returns](../ecommerce/SKILL.md), file `delivery-returns.md`. The
   consequence: the delivery promise in the ad must be the slowest
   emirate's promise, or refusals and complaints rise [judgment].
 - Shops with a physical store: mall footfall is huge but it is not
@@ -139,11 +140,12 @@ only the marketing consequence is stated here.
   through TAMM and lists a consumer-protection page [S119]. Sharjah
   and the northern emirates: no different rule found, not checked on
   a primary page [unverified]. Authorities
-  and instruments: [map of regulators](../compliance/map-of-regulators.md).
+  and instruments: [map of regulators](../compliance/SKILL.md), file
+  `map-of-regulators.md`.
 - Discount and "was price" claims: [consumer
-  protection](../compliance/consumer-protection.md).
+  protection](../compliance/SKILL.md), file `consumer-protection.md`.
 - Influencer content needs the advertiser permit [S7]; see
-  [permits](../compliance/advertiser-and-creator-permits.md).
+  [permits](../compliance/SKILL.md), file `advertiser-and-creator-permits.md`.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 
@@ -151,7 +153,8 @@ only the marketing consequence is stated here.
 
 Inputs for Rimal (contribution before ads AED 55.87 per order, 34 per
 cent reorder in 90 days) are derived in
-[unit economics](../ecommerce/unit-economics.md) from assumed costs.
+[unit economics](../ecommerce/SKILL.md), file `unit-economics.md`, from
+assumed costs.
 
 - Most to pay for a new customer: first order AED 55.87 plus 0.34
   reorders at AED 55.87 = AED 74.9 over 90 days. Spending all of it

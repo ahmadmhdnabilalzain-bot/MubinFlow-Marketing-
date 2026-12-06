@@ -201,6 +201,6 @@ One Dubai kitchen, no dine-in. All figures are assumptions [judgment].
 
 - No UAE search benchmark for restaurants was found. Global figure:
   restaurants and food, CPC USD 2.05, CVR 8.05 per cent, CPL USD 30.57
-  [S1]; country and sample not stated here, US-centred; a sanity check
+  [S1]; country and sample not stated by the source; a sanity check
   only.
 - UAE: delivery share and Ramadan hours above [S18][S81].

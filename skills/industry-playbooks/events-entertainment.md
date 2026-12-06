@@ -186,6 +186,6 @@ Abu Dhabi, 5,000 capacity, average ticket AED 250. Assumptions
 
 - No UAE search benchmark for events was found. Global figure: arts
   and entertainment, CPC USD 1.63, CVR 5.91 per cent, CPL USD 26.84
-  [S1]; country and sample not stated here, US-centred; ticket revenue
-  per click is the better measure.
+  [S1]; country and sample not stated by the source; ticket revenue per
+  click is the better measure.
 - UAE: calendar facts above [S27][S28].

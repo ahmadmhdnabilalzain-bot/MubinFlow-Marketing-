@@ -34,8 +34,9 @@ Verified: 2026-12-06. No fixture client sits here.
   answered after an hour.
 - Global search benchmark: automotive for sale CPC USD 2.27, CVR 6.01
   per cent, CPL USD 44.26; repair, service and parts CPC USD 4.35, CVR
-  15.51 per cent, CPL USD 29.96 [S1]. US-centred. No UAE cost-per-lead
-  benchmark with a stated sample was found.
+  15.51 per cent, CPL USD 29.96 [S1]. Country and sample not stated by
+  the source. No UAE cost-per-lead benchmark with a stated sample was
+  found.
 
 ## Named players and what they do to the funnel
 
@@ -130,9 +131,9 @@ with the client's CRM and ledger.
 - Price and finance claims, vehicle history claims and warranties; rental
   deposit terms. See [compliance](../compliance/SKILL.md).
 - Finance and insurance offers are financial promotion: see
-  [financial promotion](../compliance/financial-promotion.md). The
-  federal regulator is the Central Bank of the UAE [unverified, page
-  not opened for this file].
+  [financial promotion](../compliance/SKILL.md), file
+  `financial-promotion.md`. The federal regulator is the Central Bank of
+  the UAE [unverified, page not opened for this file].
 - Consumer-protection authority: Dubai DET, Abu Dhabi ADDED
   [unverified]; ADDED licenses through TAMM [S119]. Vehicle dealer and
   rental permits sit with the transport authority of each emirate

@@ -93,8 +93,9 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
 - Global search benchmark (country and sample not stated by the source):
   physicians and surgeons CPC USD 4.76, CVR 12.43 per cent, CPL USD
   40.04; dentists CPC USD 8.00, CVR 10.67 per cent, CPL USD 72.97 [S1].
-  US-centred and not aesthetics-specific. No UAE clinic benchmark with
-  a stated sample was found; use the client's own data by day 45.
+  Country and sample not stated by the source; not aesthetics-specific.
+  No UAE clinic benchmark with a stated sample was found; use the
+  client's own data by day 45.
 
 ## Seasonality
 
@@ -118,21 +119,21 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
   written consent obtained and documented for pictures, images and
   videos [S3]. The facility's official account must show the
   federal advertisement licence number [S3]. See
-  [compliance](../compliance/healthcare-advertising.md).
+  [compliance](../compliance/SKILL.md), file `healthcare-advertising.md`.
 - Abu Dhabi (Department of Health): a media and advertising system
   with a training programme for facilities was announced in circular
   26/2023; I could not open the circular [unverified]. See
-  [compliance](../compliance/healthcare-advertising.md).
+  [compliance](../compliance/SKILL.md), file `healthcare-advertising.md`.
 - Federal route (Ministry of Health and Prevention): health
   advertisements are licensed under Cabinet Resolution 7 of 2007, which
   bars claims of no side effects and puffery such as "unique" [S36];
   it serves facilities outside Dubai and Abu Dhabi and non-medical
   companies [unverified]. See
-  [compliance](../compliance/healthcare-advertising.md).
+  [compliance](../compliance/SKILL.md), file `healthcare-advertising.md`.
 - Medical products (botulinum toxin, fillers): approval sits with the
   federal drug body, not the facility; advertise the consultation, not
   the brand [judgment]. See
-  [compliance](../compliance/healthcare-advertising.md).
+  [compliance](../compliance/SKILL.md), file `healthcare-advertising.md`.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 
