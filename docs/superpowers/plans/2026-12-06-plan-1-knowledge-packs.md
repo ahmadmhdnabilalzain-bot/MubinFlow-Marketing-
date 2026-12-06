@@ -71,7 +71,7 @@ Role packs:
 - `operations-manager`: running
 - `creative-director`: running
 - `copywriter`: running
-- `graphic-designer`: running
+- `graphic-designer`: merged (reviewed at 4142242, fixed at fda6847)
 - `social-media-manager`: running
 - `performance-lead`: running
 - `ppc-specialist`: running
