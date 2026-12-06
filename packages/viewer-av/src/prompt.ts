@@ -21,9 +21,27 @@ export const WATCH_PROMPT = [
   + "could not judge is `not-answered` with a reason.",
 ].join("\n\n");
 
+/** Questions the frames viewer words for stills: for a whole film
+ * they are asked of the opening and the end, with sound. */
+const WHOLE: Record<string, string> = {
+  "about-after-two-seconds": "Looking only at the first two seconds of "
+    + "the film (00:00 to 00:02), picture and sound, what is this "
+    + "about, in one plain sentence? If you cannot tell, say so: that "
+    + "is a problem found.",
+  "first-frame-stops-a-scroll": "Would the first frame stop someone "
+    + "scrolling a feed, and why: what in it would catch the eye, or "
+    + "why it would be passed? Judge it from the first frame, and say "
+    + "what the first two seconds, with their sound, add. If it would "
+    + "not, that is a problem found.",
+  "one-thing-remembered": "After the film ends, what is the one thing "
+    + "a viewer would remember? If nothing stands out, say so: that is "
+    + "a problem found.",
+};
+
 /** The prompt with every question, sound included. */
 export function watchPrompt(): string {
-  const q = QUESTIONS.map((x) => `- ${x.id}: ${x.ask}`).join("\n");
+  const q = QUESTIONS.map((x) => `- ${x.id}: ${WHOLE[x.id] ?? x.ask}`)
+    .join("\n");
   return `${WATCH_PROMPT}\n\nQuestions:\n${q}`;
 }
 

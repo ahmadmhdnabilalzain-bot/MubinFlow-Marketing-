@@ -1,7 +1,7 @@
 # @payroll/marketing-viewer-av
 
 A viewer that takes a film whole, picture and sound together, and
-answers the contract's eight questions in the contract's report.
+answers the contract's questions in the contract's report.
 
 - `createAvViewer(config)`: `watch` and `listen` (one viewing, paid
   once; the second call returns the same answers at cost 0) and

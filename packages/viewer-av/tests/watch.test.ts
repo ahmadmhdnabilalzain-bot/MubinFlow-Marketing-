@@ -1,13 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { MarketingViewerReport } from "@payroll/contract";
+import { QUESTIONS } from "@payroll/marketing-viewer-frames";
 import { createAvViewer } from "../src";
 import type { AvEvent } from "../src";
 import {
   allGood, clip, good, ok, raw, rig, scripted,
 } from "./kit";
-
-const SOUND = ["lips-and-sound", "names-and-prices-said", "voice-tone",
-  "music-mood-and-tempo"];
 
 async function run(reply: unknown, over: Record<string, unknown> = {}) {
   const { cfg, file, files } = await rig(over);
@@ -36,7 +34,10 @@ describe("watch", () => {
           mime_type?: string; text?: string }[] };
       expect(body.input[0]!.type).toBe("video");
       expect(body.input[0]!.mime_type).toBe("video/mp4");
-      for (const q of SOUND) expect(body.input[1]!.text).toContain(q);
+      for (const q of QUESTIONS) {
+        expect(body.input[1]!.text).toContain(q.id);
+      }
+      expect(body.input[1]!.text).not.toContain("the first message");
       expect(body.input[1]!.text).not.toMatch(/made by|intended|demo-cafe/i);
       expect(out.report.model).toBe(body.model);
       expect(out.report.cost).toBeGreaterThan(0);
@@ -78,8 +79,8 @@ describe("watch", () => {
     a[1] = good("artefacts", { to: "09:59" });
     a[2] = good("lips-and-sound", { from: "00:01", to: "00:00" });
     a[3] = { ...good("product-true"), problemFound: "no" } as never;
-    a.pop();
-    const { v, file } = await run({ answers: a });
+    const some = a.filter((x) => x.question !== "words-on-screen-readable");
+    const { v, file } = await run({ answers: some });
     const out = await v.watch("demo-cafe", file);
     if (!out.ok) throw new Error("refused");
     const by = (q: string) => out.report.answers

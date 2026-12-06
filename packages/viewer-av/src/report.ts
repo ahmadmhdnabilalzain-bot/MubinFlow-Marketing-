@@ -54,7 +54,7 @@ export function allNone(why: string): Answer[] {
   return QUESTIONS.map((q) => none(q.id, why));
 }
 
-/** All eight answers, in the contract's order. */
+/** Every answer, in the contract's order. */
 export function buildAnswers(said: string, lengthMs: number): Answer[] {
   const o = objectIn(said) as { answers?: unknown } | undefined;
   const list = Array.isArray(o?.answers)

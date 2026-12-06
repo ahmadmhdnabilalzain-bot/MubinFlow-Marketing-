@@ -1,6 +1,6 @@
 // The viewer that watches the whole film and hears it. One model
-// call takes picture and sound together and answers all eight
-// questions; watching and listening are one viewing.
+// call takes picture and sound together and answers every
+// question; watching and listening are one viewing.
 import { MarketingFileRef, MarketingViewerReport } from "@payroll/contract";
 import {
   marketingRefuse, type MarketingViewer,
