@@ -2,9 +2,9 @@
 
 Verified: 2026-12-06
 
-A leader's film is heard as much as seen. A piece with a music bed
-alone is unfinished and is not accepted as a finished film: it is a
-sketch of the idea (route-decision.md). Mixing, EQ, ducking and
+A top-five film is heard as much as seen. A piece with a music bed
+alone is unfinished and is not accepted as a finished film: its
+sound lacks finish (route-decision.md). Mixing, EQ, ducking and
 loudness are editing's (the video-editing material in
 [video-production](../video-production/SKILL.md)); what the generating
 agent contributes is the right sound material, requested per

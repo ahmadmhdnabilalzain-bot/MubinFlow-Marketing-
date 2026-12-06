@@ -103,15 +103,15 @@ picture content and the mark only. If no destination crops to a grid,
 the safe zone alone decides and the hook may start at its top. Write
 which case applies in the spec header.
 
-## Worked example (a layout sketch)
+## Worked example (a layout animatic)
 
-This frame is a layout sketch for placing real picture material: the
-bean is a slot for the client's photograph of the product or hero, and
-the tan floor stands for the photograph's real floor and light (or a
-generated one built on the client's pictures); the numbers fix where
-they go and how big. A drawn hero is the finished picture only where
-illustration is the brand's documented style
-([product-and-hook-frame.md](product-and-hook-frame.md)).
+This frame places the picture: the bean is a slot for the hero, built
+as the client's own product (photograph, lit model or shot), and the
+tan floor stands for a lit floor with a matching contact shadow; the
+numbers fix where they go and how big. A hero drawn flat is finished
+only where illustration is the brand's documented style
+([product-and-hook-frame.md](product-and-hook-frame.md)); otherwise the
+craft list of [code-or-generation.md](code-or-generation.md) applies.
 
 Case frame 1 (hook), Rimal Roastery, zone x 65 to 1015, y 269 to 1248.
 Was: a 250 px bean at (540, 520), hook at 100 to 110 px, lower half

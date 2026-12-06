@@ -9,11 +9,10 @@ rule: the 3D object matches the real product.
 
 ## The product comes first
 
-A 3D product render is not the default way to show a product: a finished
-product film uses the client's photographs or footage, or generated shots
-built on them. A render from the client's own CAD with real materials and
-photographic light is allowed only where the client supplies the CAD and
-a person has compared it with reference pieces.
+A 3D product render is one route among others for showing a product.
+It is built from the client's CAD, photographs and artwork, with real
+materials and photographic light, and a viewer or a person lays it
+beside reference pieces before it has a score for craft.
 
 A 3D product must be built from the client's own data: CAD, technical
 drawings, measured dimensions and the supplied artwork for labels.

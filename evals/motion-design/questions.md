@@ -252,10 +252,11 @@ File: `faults-and-diagnosis.md`
 When may code be replaced by generation, and what may never be asked of
 generation?
 
-Expected answer: Only after the ladder fails: code, photo with motion, client or
-licensed footage, a shoot. Never text, logos, Arabic lettering, real software
-screens, charts or a real person's likeness without consent. The choice is
-written 'code: <why>'.
+Expected answer: When code, a photo with motion, client or licensed footage or
+a shoot cannot make the shot well; the route is chosen for a reason of the job,
+and none is a sketch by nature. Never text, logos, Arabic lettering, real
+software screens, charts or a real person's likeness without consent. The
+choice is written 'code: <why>'.
 File: `code-or-generation.md`
 
 ### Q29

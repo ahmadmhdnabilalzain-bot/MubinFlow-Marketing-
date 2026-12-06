@@ -22,10 +22,9 @@ rule exists to prevent. Never "submit to see".
 ## A2. The route and the references
 
 - The route table is filled with measured `exists` values and the
-  route follows route-decision.md: an illustration route for a
-  product, food or place piece is refused unless the brand's documented
-  style is illustration. With no usable picture of the product,
-  the piece is held and the client asked for pictures.
+  route follows route-decision.md: a reason of the job, and the
+  craft list met on that route. With no usable picture of the
+  client's product, the piece is held and the client asked for pictures.
 - The reference sheet exists (reference-method.md) with observed, not
   remembered, entries.
 - For any product shot, product-fidelity.md's pre-flight passes.
