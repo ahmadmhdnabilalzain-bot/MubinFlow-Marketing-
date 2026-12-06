@@ -19,10 +19,13 @@ site is a release by a person, or applied under a standing release.
 - Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>
 
 ## Scope and purpose
-- Change set id and class: content, template, redirect, robots,
-  structured data or speed.
-- Answers: finding ids and cluster ids it responds to.
-- Planned launch: YYYY-MM-DD, and who applies it (agent id).
+- Change set id: CS-n.
+- Site: the address the changes apply to.
+- Classes: one or more of content, template, redirect, robots, indexing,
+  structured data, speed.
+- Answers: finding ids and cluster ids it responds to, ids only.
+- Planned launch: YYYY-MM-DD.
+- Applied by: an agent id.
 - Test or rollout: one of test, rollout with monitoring.
 
 ## Changes
@@ -40,8 +43,10 @@ effort in hours.
   the paired URL and carry the Arabic text with an English gloss.
 
 ## Template rules
-- Pattern and the fields it draws on, with five sample outputs and the
-  edge cases (missing field, long name, Arabic).
+- Pattern: the rule that builds the value, one line per template.
+- Fields drawn on: the CMS fields the pattern reads.
+- Samples: five rendered outputs, one per line.
+- Edge cases: one line each (missing field, long name, Arabic).
 
 ## Redirects
 | Old URL | New URL | Status | Reason |
@@ -52,18 +57,24 @@ One hop only; status 301 or 308; "Not applicable:" and why if none.
 - Pages that already perform and are not to be edited, with why.
 
 ## Checks and rollback
-- The checks run from the change-set review checklist and who runs them.
-- Rollback: how to revert within a day, and who decides.
+- Checks: the checks run from the change-set review checklist.
+- Checks run by: an agent id.
+- Rollback: how to revert within a day.
+- Rollback decided by: an agent id or a named person and role.
 
 ## Measurement
-- Metric, comparison set, window start and end (YYYY-MM-DD), and the
-  decision rule: what result keeps the change, what reverses it.
+- Metric and comparison set: one line each.
+- Window: from YYYY-MM-DD to YYYY-MM-DD.
+- Excluded dates: dates not read, or "none".
+- Keep if: the result that keeps the change.
+- Reverse if: the result that reverses it.
+- If inconclusive: what happens next.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
 Dependencies, copy still to be written, regulator or expert checks;
-owner an agent id or a named role; due a date.
+owner an agent id or a named person and role; due a date or a dash.
 
 ## Hand-off
 | To | What they do next | By |

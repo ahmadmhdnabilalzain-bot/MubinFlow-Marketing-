@@ -4,9 +4,7 @@
 - Version: v1, 2026-12-03
 - Author: `seo-specialist`
 - Status: released
-- Built from: `measurement-plan` v2, `seo-change-set` v1,
-  then Search Console and GA4 exports for November 2026; the
-  optimisation plan is also useful, since it is written from this report
+- Built from: `measurement-plan` v2, `seo-change-set` v2
 - Sign-off: `performance-lead`, 2026-12-03
 - Release: Arjun, business development, 2026-12-04, level 1
 
@@ -27,14 +25,16 @@
 |-----|------------|------------|-----------|--------|
 | Non-brand clicks | 410 | 331 | 255 | 450 |
 | Impressions | 21,300 | 16,300 | 11,900 | 24,000 |
-| Organic conversions | 11 | 8 | Not known | 12 |
-| Indexed valid pages | 41 of 44 | 40 of 44 | 28 | 44 |
-| Vitals pass rate | 100% | 100% | Not known | 100% |
-| Referring domains won | 2 | 1 | Not known | 2 |
+| Conversions | 11 | 8 | Not known: ask agency | 12 |
+| Indexed pages | 41 | 40 | 28 | 44 |
+| Vitals pass | 100% | 100% | Not known: use GSC | 100% |
+| Domains won | 2 | 1 | Not known: link tool | 2 |
 
-Last year, conversions and vitals: the 2025 tracking and the Search
-Console vitals history are not in the export; Arjun will ask the
-previous agency for them by 2026-12-20.
+- Last-year conversions: the 2025 tracking is not in the export; Arjun,
+  business development, asks the previous agency by 2026-12-20.
+- Last-year vitals: Search Console history before 2026-02 is not in the
+  export; the 16-month window is exported monthly from now.
+- Last-year referring domains: pull from the link tool by 2026-12-20.
 
 ## What changed and why
 - Clicks rose 24 per cent: the new guide (130 clicks) and title changes
@@ -48,10 +48,13 @@ previous agency for them by 2026-12-20.
   cent: more impressions on informational queries with answer boxes.
 
 ## Work shipped
-- CS-01, titles on three service pages, 2026-10-12: non-brand clicks to
-  the group up 18 per cent against a seasonal forecast; positive, not
-  yet conclusive because the control group is four pages.
-- Guide with dated rules and a "last reviewed 2 November 2026" line.
+| Change set | Date made live | What changed | First read |
+|------------|----------------|--------------|------------|
+| CS-01 | 2026-10-12 | Titles, three service pages | +18% vs forecast |
+| CS-02 | 2026-11-03 | New dated tax guide | 130 clicks |
+
+CS-01 is positive but not yet conclusive: the control group is four
+pages. CS-02 is too early to read beyond its first month.
 
 ## Rankings
 | Cluster | Terms tracked | In top 3 | In top 10 | Change |
@@ -61,16 +64,27 @@ previous agency for them by 2026-12-20.
 | Bookkeeping (English) | 10 | 1 | 4 | 0 |
 
 ## Local and links
-- Business Profile: one office listing, 38 reviews, rating 4.8; views,
-  calls and direction requests not yet tracked.
-- Links won: a free zone newsletter feature (nofollow) and a trade
-  association member listing (followed); one data piece offered to two
-  publications, no reply yet; no manual action in Search Console.
+- Business Profile views: Not known: tracking set up by 2026-12-10.
+- Calls: Not known: tracking set up by 2026-12-10.
+- Direction requests: Not known: tracking set up by 2026-12-10.
+- Review count: 38; rating: 4.8; reply rate: 82%.
+
+| Link won | Followed | Page lifted |
+|----------|----------|-------------|
+| Free zone newsletter feature | no | /corporate-tax-registration/ |
+| Trade association member listing | yes | /about/ |
+
+- Outreach in progress: a data piece offered to two publications; no
+  reply yet; no manual action in Search Console.
 
 ## Method note
-- Search Console domain property, final data; GA4 key events from the
-  `measurement-plan`; tracker set to UAE, mobile, Dubai, English; brand
-  term list unchanged since March; 40 terms tracked.
+- Data sources: Search Console domain property, final data.
+- Data sources: GA4 key events from the `measurement-plan`.
+- Date range: from 2026-11-01 to 2026-11-30
+- Tracker: UAE, mobile, Dubai, English
+- Terms tracked: 40
+- Brand term list version: v3, last changed 2026-03-12
+- Collection changes: none
 
 ## Open items
 | Item | Owner | Due |
