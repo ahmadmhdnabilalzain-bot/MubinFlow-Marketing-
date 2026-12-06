@@ -1,0 +1,145 @@
+// Validation: a composition is refused with reasons a writer can act
+// on: which clip, which property, what is allowed.
+import type { z } from 'zod';
+import { COMPONENTS } from './registry';
+import { resolveProps, schemaOf, type ComponentDef } from './component';
+import { compositionSchema, type Composition } from './schema';
+
+export interface Refusal {
+  where: string;
+  message: string;
+}
+
+export type Validation =
+  | { ok: true; composition: Composition }
+  | { ok: false; refusals: Refusal[] };
+
+export const format = (r: Refusal): string => `${r.where}: ${r.message}`;
+
+function issueText(i: z.core.$ZodIssue, allowed: string[]): string {
+  const path = i.path.join('.');
+  if (i.code === 'unrecognized_keys') {
+    const keys = (i as { keys: string[] }).keys.join(', ');
+    return `unknown property ${keys}; allowed: ${allowed.join(', ')}`;
+  }
+  if (i.code === 'invalid_type' && i.message.startsWith('Invalid input')) {
+    return `property "${path}" is missing or has the wrong type`;
+  }
+  return path ? `property "${path}": ${i.message}` : i.message;
+}
+
+function topLevel(raw: unknown): Refusal[] | Composition {
+  const r = compositionSchema.safeParse(raw);
+  if (r.success) return r.data;
+  return r.error.issues.map((i) => ({
+    where: i.path.length ? i.path.join('.') : 'composition',
+    message: i.message }));
+}
+
+const KINDS: Record<string, string[]> = {
+  source: ['footage', 'photograph', 'image', 'sequence'],
+};
+
+function checkClip(
+  c: Composition, clipIdx: [number, number], def: ComponentDef,
+): Refusal[] {
+  const clip = c.tracks[clipIdx[0]]?.clips[clipIdx[1]];
+  if (!clip) return [];
+  const where = `clip "${clip.id}" (${clip.component})`;
+  const parsed = schemaOf(def).safeParse(resolveProps(def, clip.props));
+  const allowed = def.props.map((s) => s.name);
+  if (!parsed.success) {
+    return parsed.error.issues.map((i) =>
+      ({ where, message: issueText(i, allowed) }));
+  }
+  const props = parsed.data as Record<string, unknown>;
+  const out: Refusal[] = [];
+  for (const s of def.props.filter((x) => x.kind === 'source')) {
+    const id = props[s.name];
+    const src = c.sources.find((x) => x.id === id);
+    if (!src || !(KINDS.source ?? []).includes(src.kind)) {
+      out.push({ where, message: `property "${s.name}": "${String(id)}" is `
+        + 'not a photograph, image, footage or sequence source of this '
+        + 'composition; '
+        + `sources are: ${c.sources.map((x) => x.id).join(', ') || 'none'}` });
+    }
+  }
+  const env = { fps: c.canvas.fps, canvas: c.canvas, safe: c.safe,
+    clipFrames: clip.to - clip.from + 1 };
+  const extra = (def.check?.(props, env) ?? []).map((m) =>
+    ({ where, message: m }));
+  return [...out, ...extra];
+}
+
+function languages(value: unknown, into: Set<string>): void {
+  if (Array.isArray(value)) value.forEach((v) => languages(v, into));
+  else if (value && typeof value === 'object') {
+    const o = value as Record<string, unknown>;
+    if (typeof o.text === 'string' && typeof o.lang === 'string') {
+      into.add(o.lang);
+    }
+    Object.values(o).forEach((v) => languages(v, into));
+  }
+}
+
+function checkClips(c: Composition): Refusal[] {
+  const out: Refusal[] = [];
+  const seen = new Set<string>();
+  c.tracks.forEach((t, ti) => t.clips.forEach((clip, ci) => {
+    const where = `clip "${clip.id}"`;
+    if (seen.has(clip.id)) {
+      out.push({ where, message: 'clip ids must be unique' });
+    }
+    seen.add(clip.id);
+    if (clip.to < clip.from || clip.to >= c.canvas.frames) {
+      out.push({ where, message: `frames ${clip.from} to ${clip.to}: `
+        + `"to" must be at least "from" and under ${c.canvas.frames}` });
+    }
+    const def = COMPONENTS[clip.component];
+    if (!def) {
+      out.push({ where, message: `unknown component "${clip.component}"; `
+        + `known: ${Object.keys(COMPONENTS).join(', ')}` });
+      return;
+    }
+    out.push(...checkClip(c, [ti, ci], def));
+    const langs = new Set<string>();
+    languages(clip.props, langs);
+    for (const l of langs) {
+      if (!c.fonts.some((f) => f.lang === l)) {
+        out.push({ where, message: `text in "${l}" but no font for "${l}" `
+          + 'in "fonts"' });
+      }
+    }
+  }));
+  return out;
+}
+
+function checkRest(c: Composition): Refusal[] {
+  const out: Refusal[] = [];
+  const { width, height } = c.canvas;
+  if (c.safe.left + c.safe.right >= width
+    || c.safe.top + c.safe.bottom >= height) {
+    out.push({ where: 'safe', message: 'the safe zone leaves no room '
+      + `inside the ${width} x ${height} canvas` });
+  }
+  for (const cue of c.cues) {
+    const src = c.sources.find((s) => s.id === cue.source);
+    if (!src || src.kind !== 'sound') {
+      out.push({ where: `cue "${cue.id}"`, message: `source `
+        + `"${cue.source}" is not a sound source of this composition` });
+    }
+    if (cue.at >= c.canvas.frames) {
+      out.push({ where: `cue "${cue.id}"`, message: `"at" ${cue.at} is `
+        + `after the last frame ${c.canvas.frames - 1}` });
+    }
+  }
+  return out;
+}
+
+export function validateComposition(raw: unknown): Validation {
+  const top = topLevel(raw);
+  if (Array.isArray(top)) return { ok: false, refusals: top };
+  const refusals = [...checkClips(top), ...checkRest(top)];
+  return refusals.length
+    ? { ok: false, refusals } : { ok: true, composition: top };
+}
