@@ -1,0 +1,175 @@
+[
+  {
+    "path": "envelope.release.level",
+    "example": "standing release T2 and T3, no level",
+    "fixture": 1,
+    "why": {
+      "$lines": [
+        "the envelope requires a level; level 1 is the one that allows",
+        "standing releases for message flows"
+      ]
+    }
+  },
+  {
+    "path": "envelope.openItems.0.due",
+    "example": "monthly",
+    "fixture": null,
+    "why": "not a date; the field is left out"
+  },
+  {
+    "path": "envelope.builtFrom.hubspot",
+    "example": "HubSpot export",
+    "fixture": null,
+    "why": "not an artifact id"
+  },
+  {
+    "path": "body.scope.businessModel",
+    "example": {
+      "$lines": [
+        "B2B services with a 30 to 60 day cycle to proposal; email",
+        "supports Arjun's calls and does not replace them"
+      ]
+    },
+    "fixture": "b2b",
+    "why": "one of four words"
+  },
+  {
+    "path": "body.scope.goal",
+    "example": {
+      "$lines": [
+        "from 8 to 25 qualified leads a month ... 22 per cent become",
+        "clients ... about 5 clients"
+      ]
+    },
+    "fixture": "25 qualified leads a month with its definition",
+    "why": "the 8, the 22 per cent and the 5 clients have no field here"
+  },
+  {
+    "path": "body.scope.sendableList",
+    "example": "0 today; 1,900 contacts in HubSpot never emailed",
+    "fixture": "count 0, definition, counted 2026-12-14",
+    "why": "restructured"
+  },
+  {
+    "path": "body.stages.owner",
+    "example": {
+      "$lines": [
+        "Arjun owns stages from Discovery held onwards; the specialist",
+        "owns the stages before it"
+      ]
+    },
+    "fixture": "one owner per row",
+    "why": "the template line is a table column"
+  },
+  {
+    "path": "body.flows.releaseGate",
+    "example": {
+      "$lines": [
+        "every send to more than 300 contacts is released by Hessa",
+        "after a content accuracy read"
+      ]
+    },
+    "fixture": "threshold 300, releaser Hessa, review",
+    "why": "restructured"
+  },
+  {
+    "path": "body.flows.standingRelease",
+    "example": {
+      "$lines": [
+        "T2 and T3 for enquiries and downloads, hours ..., ends",
+        "2027-03-18"
+      ]
+    },
+    "fixture": "parts split",
+    "why": {
+      "$lines": [
+        "the template line joins them; no trigger given beyond the",
+        "flows"
+      ]
+    }
+  },
+  {
+    "path": "body.timingAndFrequency.delays",
+    "example": "T1, T3, T6 only",
+    "fixture": "three rows",
+    "why": "the example gives delays for three flows"
+  },
+  {
+    "path": "body.timingAndFrequency.frequencyCap",
+    "example": "2 emails a week per contact; clients 1 a month",
+    "fixture": {
+      "value": 2,
+      "unit": "emails a week per contact"
+    },
+    "why": "the client cap has no field"
+  },
+  {
+    "path": "body.segments.minimumTestSize",
+    "example": "minimum 100 for the first only",
+    "fixture": "notKnown for the others",
+    "why": "the example gives none"
+  },
+  {
+    "path": "body.segments.refresh",
+    "example": null,
+    "fixture": "not stated for two segments",
+    "why": "the example gives none"
+  },
+  {
+    "path": "body.segments.noInferredSensitive",
+    "example": "No segmentation on inferred sensitive data",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.leadScoring.fit.grades",
+    "example": "Grades: A 17 to 20, B 11 to 16, C below 11",
+    "fixture": null,
+    "why": "the template has no field for the grade bands"
+  },
+  {
+    "path": "body.leadScoring.engagement.bands",
+    "example": "Bands: 1 under 15, 2 15 to 39, 3 40 or more",
+    "fixture": null,
+    "why": "the template has no field for the engagement bands"
+  },
+  {
+    "path": "body.leadScoring.firstTouch",
+    "example": {
+      "$lines": [
+        "5 minutes in working hours for high intent, 30 minutes for",
+        "others"
+      ]
+    },
+    "fixture": "two measures",
+    "why": "restructured"
+  },
+  {
+    "path": "body.channelsAndConsent.record",
+    "example": null,
+    "fixture": "not stated",
+    "why": {
+      "$lines": [
+        "the example gives no record location, sender, cap or hand-over",
+        "for most channels"
+      ]
+    }
+  },
+  {
+    "path": "body.channelsAndConsent.whatsapp",
+    "example": {
+      "$lines": [
+        "booking reminders only, opt-in at the booking form; Arjun",
+        "takes every reply"
+      ]
+    },
+    "fixture": "optIn and handOver",
+    "why": "restructured"
+  },
+  {
+    "path": "body.dataAndTracking.events.system",
+    "example": "from HubSpot and the site",
+    "fixture": "HubSpot and the site",
+    "why": "the example does not pair events and systems"
+  }
+]

@@ -65,135 +65,401 @@
   },
   "body": {
     "accountSettings": {
-      "platformAndAccount": "Google Ads, Abu Dhabi account",
+      "platform": "Google Ads",
+      "accountName": "Abu Dhabi account",
       "currency": "AED",
       "timeZone": "Asia/Dubai",
-      "trackingTemplate": {
+      "trackingTemplate": "Auto-tagging on",
+      "utmRules": {
         "$lines": [
-          "Auto-tagging on; UTM from the measurement pack's naming",
-          "rules; the campaign name equals `utm_campaign`."
+          "UTM from the measurement pack's naming rules; the campaign",
+          "name equals `utm_campaign`"
         ]
       },
-      "attribution": {
-        "$lines": [
-          "data-driven, 30-day click. Calls of 60 seconds or more",
-          "count; a WhatsApp click is a secondary action; booked jobs",
-          "are imported weekly and are the primary action."
-        ]
-      }
+      "attribution": "data-driven, 30-day click",
+      "conversions": [
+        {
+          "action": "calls of 60 seconds or more",
+          "primary": false
+        },
+        {
+          "action": "WhatsApp click",
+          "primary": false
+        },
+        {
+          "action": "booked jobs, imported weekly",
+          "primary": true
+        }
+      ]
     },
     "campaignTable": [
       {
-        "name": "`dal_auh_sal_goog_ac-repair_always` (English)",
+        "name": "`dal_auh_sal_goog_ac-repair_always`",
+        "objective": "sales",
+        "statusAtUpload": "paused",
+        "bidStrategy": "Maximise conversions, no target for 30 days",
         "dailyBudget": "220.00",
-        "settings": {
-          "$lines": [
-            "Maximise conversions, no target for 30 days; Abu Dhabi",
-            "emirate, presence only because the service area is strict",
-            "[S48]; schedule 07:00 to 22:00; paused at upload."
-          ]
-        }
+        "startDate": "2026-12-13",
+        "endDate": {
+          "notKnown": "no end date given; the campaign is always on"
+        },
+        "locations": "Abu Dhabi emirate",
+        "locationOption": "presence only, the service area is strict [S48]",
+        "languages": [
+          "en"
+        ],
+        "schedule": "07:00 to 22:00",
+        "devices": "not stated"
       },
       {
-        "name": "`dal_auh_sal_goog_ac-repair-ar_always` (Arabic)",
+        "name": "`dal_auh_sal_goog_ac-repair-ar_always`",
+        "objective": "sales",
+        "statusAtUpload": "paused",
+        "bidStrategy": "Maximise conversions, no target for 30 days",
         "dailyBudget": "120.00",
-        "settings": "same settings."
+        "startDate": "2026-12-13",
+        "endDate": {
+          "notKnown": "no end date given; the campaign is always on"
+        },
+        "locations": "Abu Dhabi emirate",
+        "locationOption": "presence only, the service area is strict [S48]",
+        "languages": [
+          "ar"
+        ],
+        "schedule": "07:00 to 22:00",
+        "devices": "not stated"
       },
       {
         "name": "`dal_auh_sal_goog_brand_always`",
+        "objective": "sales",
+        "statusAtUpload": "paused",
+        "bidStrategy": "not stated",
         "dailyBudget": "20.00",
-        "settings": "exact brand terms."
+        "startDate": "2026-12-13",
+        "endDate": {
+          "notKnown": "no end date given; the campaign is always on"
+        },
+        "locations": "not stated",
+        "locationOption": "not stated",
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "schedule": "not stated",
+        "devices": "not stated"
       },
       {
         "name": "`dal_aln_sal_goog_ac-repair_always`",
+        "objective": "sales",
+        "statusAtUpload": "paused",
+        "bidStrategy": "not stated",
         "dailyBudget": "90.00",
-        "settings": {
-          "$lines": [
-            "Al Ain; (reviews 4.1 from 73, so the review request goes",
-            "first)."
-          ]
-        }
+        "startDate": "2026-12-13",
+        "endDate": {
+          "notKnown": "no end date given; the campaign is always on"
+        },
+        "locations": "Al Ain",
+        "locationOption": "not stated",
+        "languages": [
+          "en"
+        ],
+        "schedule": "not stated",
+        "devices": "not stated"
       }
     ],
     "adGroupOrAdSetTable": [
       {
         "name": "`kw-exact_search_en_auh` and `kw-phrase_search_en_auh`",
-        "theme": "the core repair terms, one theme per group"
+        "theme": "the core repair terms, one theme per group",
+        "bidControl": "not stated",
+        "placements": "Search",
+        "optimisationEvent": "not stated",
+        "attributionWindow": "30-day click"
       },
       {
         "name": "`kw-exact_search_ar_auh` and `kw-phrase_search_ar_auh`",
-        "theme": "the Arabic terms"
+        "theme": "the Arabic terms",
+        "bidControl": "not stated",
+        "placements": "Search",
+        "optimisationEvent": "not stated",
+        "attributionWindow": "30-day click"
       },
       {
         "name": "`kw-exact_search_en_aln`",
-        "theme": "Al Ain terms"
+        "theme": "Al Ain terms",
+        "bidControl": "not stated",
+        "placements": "Search",
+        "optimisationEvent": "not stated",
+        "attributionWindow": "30-day click"
       }
     ],
-    "targetingDetail": [
-      {
-        "$lines": [
-          "Phrase and exact, English: \"ac repair abu dhabi\", \"air",
-          "conditioner repair abu dhabi\", \"ac not cooling abu dhabi\",",
-          "\"ac maintenance abu dhabi\", \"split ac service abu dhabi\"."
-        ]
+    "targetingDetail": {
+      "keywords": [
+        {
+          "keyword": "ac repair abu dhabi",
+          "matchTypes": [
+            "phrase",
+            "exact"
+          ],
+          "sourceRow": "keyword-map v1"
+        },
+        {
+          "keyword": "air conditioner repair abu dhabi",
+          "matchTypes": [
+            "phrase",
+            "exact"
+          ],
+          "sourceRow": "keyword-map v1"
+        },
+        {
+          "keyword": "ac not cooling abu dhabi",
+          "matchTypes": [
+            "phrase",
+            "exact"
+          ],
+          "sourceRow": "keyword-map v1"
+        },
+        {
+          "keyword": "ac maintenance abu dhabi",
+          "matchTypes": [
+            "phrase",
+            "exact"
+          ],
+          "sourceRow": "keyword-map v1"
+        },
+        {
+          "keyword": "split ac service abu dhabi",
+          "matchTypes": [
+            "phrase",
+            "exact"
+          ],
+          "sourceRow": "keyword-map v1"
+        },
+        {
+          "keyword": "تصليح مكيفات ابو ظبي",
+          "matchTypes": [
+            "phrase",
+            "exact"
+          ],
+          "sourceRow": "keyword-map v1"
+        },
+        {
+          "keyword": "صيانة مكيفات ابوظبي",
+          "matchTypes": [
+            "phrase",
+            "exact"
+          ],
+          "sourceRow": "keyword-map v1"
+        },
+        {
+          "keyword": "مكيف لا يبرد",
+          "matchTypes": [
+            "phrase",
+            "exact"
+          ],
+          "sourceRow": "keyword-map v1"
+        }
+      ],
+      "negatives": [
+        {
+          "term": "jobs",
+          "level": "account"
+        },
+        {
+          "term": "vacancy",
+          "level": "account"
+        },
+        {
+          "term": "salary",
+          "level": "account"
+        },
+        {
+          "term": "course",
+          "level": "account"
+        },
+        {
+          "term": "training",
+          "level": "account"
+        },
+        {
+          "term": "free",
+          "level": "account"
+        },
+        {
+          "term": "diy",
+          "level": "account"
+        },
+        {
+          "term": "wholesale",
+          "level": "account"
+        },
+        {
+          "term": "وظائف",
+          "level": "account"
+        },
+        {
+          "term": "مجانا",
+          "level": "account"
+        },
+        {
+          "term": "dubai",
+          "level": "account"
+        },
+        {
+          "term": "sharjah",
+          "level": "account"
+        },
+        {
+          "term": "ajman",
+          "level": "account"
+        }
+      ],
+      "audiences": {
+        "notApplicable": "Search campaigns; the example names no audiences"
       },
-      {
-        "$lines": [
-          "Arabic: \"تصليح مكيفات ابو ظبي\" (AC repair Abu Dhabi), \"صيانة",
-          "مكيفات ابوظبي\" (AC maintenance Abu Dhabi), \"مكيف لا يبرد\"",
-          "(AC not cooling)."
-        ]
-      },
-      {
-        "$lines": [
-          "Negatives, account level: jobs, vacancy, salary, course,",
-          "training, free, diy, wholesale, \"وظائف\", \"مجانا\"; other",
-          "emirates: dubai, sharjah, ajman. Broad match: none until the",
-          "volume in [bidding](../frameworks/bidding.md) and a test."
-        ]
+      "exclusions": {
+        "notApplicable": "the example names no exclusions beyond the negatives"
       }
-    ],
+    },
     "ads": [
       {
-        "$lines": [
-          "English RSA (30 and 90 character limits [S26]): headlines",
-          "\"AC Repair Abu Dhabi, 2hr Visit\" (30), \"Technician Within 2",
-          "Hours\" (25), \"Free Quote, Fixed Prices\" (24), \"Villa and",
-          "Apartment AC Care\" (27), \"Rated 4.6 by 540 Customers\" (26).",
-          "Description: \"Call or WhatsApp now. Licensed technicians",
-          "across Abu Dhabi, 7am to 10pm. Clear price before work.\"",
-          "(about 69)."
-        ]
+        "language": "en",
+        "finalUrl": {
+          "notKnown": "the repair page; the example gives no URL"
+        },
+        "headlines": [
+          {
+            "text": "AC Repair Abu Dhabi, 2hr Visit",
+            "characters": 30
+          },
+          {
+            "text": "Technician Within 2 Hours",
+            "characters": 25
+          },
+          {
+            "text": "Free Quote, Fixed Prices",
+            "characters": 24
+          },
+          {
+            "text": "Villa and Apartment AC Care",
+            "characters": 27
+          },
+          {
+            "text": "Rated 4.6 by 540 Customers",
+            "characters": 26
+          }
+        ],
+        "descriptions": [
+          {
+            "text": {
+              "$lines": [
+                "Call or WhatsApp now. Licensed technicians across Abu",
+                "Dhabi, 7am to 10pm. Clear price before work."
+              ]
+            },
+            "characters": 69
+          }
+        ],
+        "assets": [],
+        "pins": [],
+        "callToAction": "Call or WhatsApp now",
+        "copy": {
+          "artifact": "copy-deliverable",
+          "version": 1
+        }
       },
       {
-        "$lines": [
-          "Arabic RSA: headline \"تصليح مكيفات خلال ساعتين\" (AC repair",
-          "within two hours); description \"اتصل أو راسلنا واتساب الآن.",
-          "فنيون في أبوظبي من 7 صباحاً إلى 10 مساءً.\" (Call or WhatsApp",
-          "us now. Technicians in Abu Dhabi, 7 am to 10 pm.)"
-        ]
-      },
-      {
-        "$lines": [
-          "Final URL: the repair page, with call and WhatsApp buttons",
-          "above the fold and a three-field form ([message",
-          "match](../frameworks/message-match.md)). Copy from",
-          "`copy-deliverable` v1. The \"4.6 by 540\" claim matches the",
-          "Business Profile on the build date."
-        ]
+        "language": "ar",
+        "finalUrl": {
+          "notKnown": "the repair page; the example gives no URL"
+        },
+        "headlines": [
+          {
+            "text": "تصليح مكيفات خلال ساعتين",
+            "characters": 24
+          }
+        ],
+        "descriptions": [
+          {
+            "text": {
+              "$lines": [
+                "اتصل أو راسلنا واتساب الآن. فنيون في أبوظبي من 7",
+                "صباحاً إلى 10 مساءً."
+              ]
+            },
+            "characters": 69
+          }
+        ],
+        "assets": [],
+        "pins": [],
+        "callToAction": "اتصل أو راسلنا واتساب الآن",
+        "copy": {
+          "artifact": "copy-deliverable",
+          "version": 1
+        }
       }
     ],
     "extensionsAndAssets": [
-      "Call asset with the dispatcher number, hours 07:00 to 22:00.",
-      "Sitelinks: Emergency AC, Annual contract, Plumbing, Reviews.",
       {
-        "$lines": [
-          "Callouts: \"Same-day visits\", \"Fixed price quote\", \"Arabic",
-          "and English\"."
-        ]
+        "kind": "call",
+        "text": "dispatcher number, hours 07:00 to 22:00",
+        "url": {
+          "notKnown": "a call asset has no URL"
+        }
+      },
+      {
+        "kind": "sitelink",
+        "text": "Emergency AC",
+        "url": {
+          "notKnown": "the example gives no URL"
+        }
+      },
+      {
+        "kind": "sitelink",
+        "text": "Annual contract",
+        "url": {
+          "notKnown": "the example gives no URL"
+        }
+      },
+      {
+        "kind": "sitelink",
+        "text": "Plumbing",
+        "url": {
+          "notKnown": "the example gives no URL"
+        }
+      },
+      {
+        "kind": "sitelink",
+        "text": "Reviews",
+        "url": {
+          "notKnown": "the example gives no URL"
+        }
+      },
+      {
+        "kind": "callout",
+        "text": "Same-day visits",
+        "url": {
+          "notKnown": "a callout has no URL"
+        }
+      },
+      {
+        "kind": "callout",
+        "text": "Fixed price quote",
+        "url": {
+          "notKnown": "a callout has no URL"
+        }
+      },
+      {
+        "kind": "callout",
+        "text": "Arabic and English",
+        "url": {
+          "notKnown": "a callout has no URL"
+        }
       }
     ],
     "trackingVerification": {
+      "tag": "not stated",
+      "event": "test call, WhatsApp click, form, booked-job import",
       "testDate": "2026-12-09",
       "tester": "marketing-analyst",
       "evidence": {
@@ -215,30 +481,24 @@
     "launchConditions": {
       "goLiveDate": "2026-12-13",
       "goLiveTime": "09:00",
-      "conditions": [
-        {
-          "$lines": [
-            "Go live Sunday after the release above; checks at hours 4,",
-            "24 and 72 ([launch](../playbooks/launch-72h.md)); Search",
-            "cap AED 450 a day in total."
-          ]
-        },
-        {
-          "$lines": [
-            "Capacity: Mariam sets a daily job cap. If bookings reach",
-            "90% of technician capacity by 14:00, the agent pauses or",
-            "cuts Search budgets by 50% as a safe stop under this rule,",
-            "tells the performance lead and account manager, and",
-            "restarting is a person's release."
-          ]
-        },
-        {
-          "$lines": [
-            "Summer peak: any raise is prepared for release, up to 20%",
-            "a week."
-          ]
-        }
-      ]
+      "guardrails": "Search cap AED 450 a day in total",
+      "releaser": {
+        "person": "Khalid"
+      },
+      "checksAtHours": [
+        4,
+        24,
+        72
+      ],
+      "stopRule": {
+        "$lines": [
+          "Capacity: Mariam sets a daily job cap. If bookings reach 90%",
+          "of technician capacity by 14:00, the agent pauses or cuts",
+          "Search budgets by 50% as a safe stop under this rule, tells",
+          "the performance lead and account manager, and restarting is",
+          "a person's release."
+        ]
+      }
     }
   }
 }

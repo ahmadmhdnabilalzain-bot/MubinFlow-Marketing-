@@ -12,6 +12,10 @@ import {
   MARKETING_CAMPAIGN_BUILD_SECTIONS,
   MarketingCampaignBuild,
 } from "./marketing-art-campaign-build";
+import {
+  MARKETING_LIFECYCLE_MAP_SECTIONS,
+  MarketingLifecycleMap,
+} from "./marketing-art-lifecycle-map";
 
 // Artifact ids that belong in this map:
 // paid-media-plan, campaign-build, cro-audit, experiment-plan,
@@ -19,6 +23,11 @@ import {
 // email-campaign.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_CONVERT = {
+  "lifecycle-map": {
+    schema: MarketingLifecycleMap,
+    sections: MARKETING_LIFECYCLE_MAP_SECTIONS,
+    header: [],
+  },
   "campaign-build": {
     schema: MarketingCampaignBuild,
     sections: MARKETING_CAMPAIGN_BUILD_SECTIONS,

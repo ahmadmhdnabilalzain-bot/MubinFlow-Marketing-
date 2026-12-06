@@ -26,6 +26,14 @@ describe("campaign-build", () => {
       "morning"],
     ["a permit line that is a number", "body.policyReview.permits", 12],
     ["no ads", "body.ads", []],
+    ["a match type outside the three",
+      "body.targetingDetail.keywords.0.matchTypes.0", "wide"],
+    ["an ad headline count that is text",
+      "body.ads.0.headlines.0.characters", "30"],
+    ["a launch check hour that is text",
+      "body.launchConditions.checksAtHours.0", "4h"],
+    ["a campaign without a status at upload",
+      "body.campaignTable.0.statusAtUpload", undefined],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });

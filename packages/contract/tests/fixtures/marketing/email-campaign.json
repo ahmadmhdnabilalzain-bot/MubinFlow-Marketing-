@@ -64,15 +64,19 @@
       "name": "Laser hair removal, winter booking window",
       "channel": "mixed",
       "sendAt": "2026-12-17 11:00",
-      "sendNote": "in daily batches of 250 for four days",
       "objective": {
-        "$lines": [
-          "40 booked laser consultations in 14 days at no more than AED",
-          "260 each. At 72 per cent attending and 48 per cent of those",
-          "buying a treatment, 40 bookings give about 29 visits and 14",
-          "treatments; the cost cap is read against contribution per",
-          "patient (measurement pack, unit economics file)."
-        ]
+        "outcome": {
+          "$lines": [
+            "40 booked laser consultations in 14 days at no more than",
+            "AED 260 each"
+          ]
+        },
+        "decision": {
+          "$lines": [
+            "the cost cap is read against contribution per patient",
+            "(measurement pack, unit economics file)"
+          ]
+        }
       }
     },
     "inputs": {
@@ -94,16 +98,19 @@
           "version": 2
         }
       ],
-      "missing": "none at this version"
+      "missing": []
     },
     "audience": {
       "segment": {
-        "$lines": [
-          "opted in on WhatsApp for offers and asked about laser or",
-          "visited the laser page in 180 days"
-        ]
+        "rule": {
+          "$lines": [
+            "opted in on WhatsApp for offers and asked about laser or",
+            "visited the laser page in 180 days"
+          ]
+        },
+        "source": "WhatsApp opt-in list",
+        "count": 1140
       },
-      "segmentCount": 1140,
       "exclusions": [
         {
           "reason": "opted out",
@@ -124,81 +131,129 @@
       ],
       "finalCount": 892,
       "consent": {
-        "$lines": [
-          "WhatsApp opt-in at the booking form and reception QR,",
-          "wording v2, date stored; a sample of 20 checked. Screened",
-          "against the Do Not Call register as the compliance pack",
-          "reads it."
-        ]
+        "basis": {
+          "$lines": [
+            "WhatsApp opt-in at the booking form and reception QR,",
+            "wording v2; screened against the Do Not Call register as",
+            "the compliance pack reads it"
+          ]
+        },
+        "proof": "date stored; a sample of 20 checked"
       },
-      "seedList": "Faisal and the reception phone, on an iPhone and an Android"
-    },
-    "message": {
-      "sender": "Sahaab Skin Clinic, reply to reception",
-      "content": {
-        "$lines": [
-          "Template `laser_winter_offer_en` and",
-          "`laser_winter_offer_ar`, category marketing.",
-          "",
-          "English: \"Hi {{1}}, our laser hair removal consultations are",
-          "open at Sahaab until 30 January. Book a 20-minute",
-          "consultation with our doctor team: AED 650 first visit.",
-          "Reply BOOK or tap below.\"",
-          "",
-          "Arabic: \"أهلاً {{1}}، حجوزات استشارات إزالة الشعر بالليزر",
-          "مفتوحة في سحاب حتى ٣٠ يناير. احجزي استشارة مدتها ٢٠ دقيقة مع",
-          "فريق الأطباء: ٦٥٠ درهماً للزيارة الأولى. اكتبي احجز أو اضغطي",
-          "الزر.\" (Laser consults open until 30 January; 20-minute",
-          "doctor-team consultation, AED 650 first visit; reply BOOK or",
-          "tap.)"
-        ]
-      },
-      "body": {
-        "$lines": [
-          "one call to action, the Book now URL button with UTM source",
-          "`whatsapp`, medium `whatsapp`, a campaign name per the",
-          "measurement pack; a Not interested button that opts the",
-          "contact out."
-        ]
-      },
-      "languageAndDirection": {
-        "$lines": [
-          "English and Arabic right-to-left; the male laser segment",
-          "gets a masculine Arabic template."
-        ]
-      }
-    },
-    "buildChecks": {
-      "$lines": [
-        "Both templates approved and the category fits (offer",
-        "language); the variable matches the approved sample; link",
-        "tested on iPhone and Android; Arabic renders right-to-left in",
-        "the chat view; business name and number verified; footer",
-        "\"Reply STOP to stop offers\"."
+      "seedList": [
+        {
+          "recipient": "Faisal",
+          "device": "iPhone"
+        },
+        {
+          "recipient": "reception phone",
+          "device": "Android"
+        }
       ]
     },
+    "message": {
+      "sender": {
+        "name": "Sahaab Skin Clinic",
+        "address": "WhatsApp business number",
+        "replyTo": "reception"
+      },
+      "versions": [
+        {
+          "language": "en",
+          "template": "laser_winter_offer_en",
+          "category": "marketing",
+          "variables": [
+            "{{1}}"
+          ],
+          "text": {
+            "$lines": [
+              "Hi {{1}}, our laser hair removal consultations are open",
+              "at Sahaab until 30 January. Book a 20-minute",
+              "consultation with our doctor team: AED 650 first visit.",
+              "Reply BOOK or tap below."
+            ]
+          }
+        },
+        {
+          "language": "ar",
+          "template": "laser_winter_offer_ar",
+          "category": "marketing",
+          "variables": [
+            "{{1}}"
+          ],
+          "text": {
+            "$lines": [
+              "أهلاً {{1}}، حجوزات استشارات إزالة الشعر بالليزر مفتوحة",
+              "في سحاب حتى ٣٠ يناير. احجزي استشارة مدتها ٢٠ دقيقة مع",
+              "فريق الأطباء: ٦٥٠ درهماً للزيارة الأولى. اكتبي احجز أو",
+              "اضغطي الزر."
+            ]
+          }
+        }
+      ],
+      "body": {
+        "callToAction": "Book now",
+        "url": {
+          "notKnown": "the example names the URL button but not the URL"
+        },
+        "utm": {
+          "source": "whatsapp",
+          "medium": "whatsapp",
+          "campaign": "S-03"
+        }
+      },
+      "languageAndDirection": {
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "arabicRightToLeft": true
+      }
+    },
+    "buildChecks": [
+      {
+        "$lines": [
+          "Both templates approved and the category fits (offer",
+          "language)"
+        ]
+      },
+      "the variable matches the approved sample",
+      "link tested on iPhone and Android",
+      "Arabic renders right-to-left in the chat view",
+      "business name and number verified",
+      "footer \"Reply STOP to stop offers\""
+    ],
     "sendPlan": {
       "schedule": {
         "$lines": [
           "four daily batches of 250 at 11:00, inside the 09:00 to",
-          "18:00 working window; time zone Asia/Dubai; cap of one",
-          "marketing message a week per contact."
+          "18:00 working window"
         ]
       },
+      "timeZone": "Asia/Dubai",
+      "frequencyCap": "cap of one marketing message a week per contact",
       "releaseGate": {
-        "$lines": [
-          "a person releases each day's batch after the previous day's",
-          "quality rating shows green; releaser Faisal. A new business",
-          "portfolio starts at 250 unique contacts in a rolling 24",
-          "hours."
-        ]
+        "threshold": {
+          "value": 250,
+          "unit": "count"
+        },
+        "releaser": {
+          "person": "Faisal"
+        }
       },
       "stopRules": {
-        "$lines": [
-          "quality rating falls to medium, blocks above 2 per cent of a",
-          "batch, or any complaint about content. Safe stop: pause, log",
-          "it and tell the performance lead; restarting is a release."
-        ]
+        "thresholds": {
+          "$lines": [
+            "quality rating falls to medium, blocks above 2 per cent of",
+            "a batch, or any complaint about content"
+          ]
+        },
+        "safeStop": {
+          "$lines": [
+            "pause, log it and tell the performance lead; restarting is",
+            "a release"
+          ]
+        }
       },
       "holdout": {
         "notApplicable": "the list is too small for a holdout"
@@ -208,8 +263,7 @@
       "primaryMetric": {
         "$lines": [
           "confirmed bookings from the link and from replies, with the",
-          "source recorded by reception; source field whatsapp,",
-          "campaign S-03"
+          "source recorded by reception"
         ]
       },
       "guardrails": "opt-out rate under 1.5 per cent and the quality rating",
