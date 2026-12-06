@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
+import { MARKETING_ARABIC_REVIEWER } from "@payroll/contract";
 import { marketingArabicReady } from "../../src/marketing/arabic";
 
+const ARABIC_REVIEWER = MARKETING_ARABIC_REVIEWER;
 const HASH = "a".repeat(64);
 const OTHER = "b".repeat(64);
 const AT = "2026-12-06T10:00:00Z";
@@ -10,10 +12,11 @@ const GOOD = {
   texts: { caption: "عرض خاص هذا الاسبوع", speechScript: SCRIPT,
     onScreen: ["خصم خاص"] },
   brandSheetConfirmed: true,
-  review: { author: "copywriter", reviewer: "arabic-editor",
-    verdict: "passed", findings: [] },
+  textsVersion: 3,
+  review: { author: "copywriter", reviewer: ARABIC_REVIEWER,
+    verdict: "passed", findings: [], textsVersion: 3 },
   speech: { transcript: SCRIPT,
-    compare: { transcriptThresholds: { pass: 0.1, fail: 0.4 },
+    compare: { transcriptThresholds: { fail: 0.4 },
       protectedTerms: ["نور"] },
     minViewerConfidence: 0.8, fileHash: HASH,
     viewer: { question: "names-and-prices-said", result: "answered",
@@ -42,11 +45,13 @@ describe("marketingArabicReady", () => {
     expect(problems(r).sort()).toEqual([
       "brand-sheet-unconfirmed:client", "client-has-not-looked:client",
       "lettering-drawn-by-model:maker", "lettering-unconfirmed:client",
-      "review-missing:arabic-editor", "transcript-missing:operator",
+      "review-missing:arabic-editor", "texts-version-missing:operator",
+      "transcript-missing:operator",
       "viewer-missing:operator"].sort());
   });
   const review = (author: string, reviewer: string, verdict = "passed",
-    findings: string[] = []) => ({ author, reviewer, verdict, findings });
+    findings: string[] = [], textsVersion = 3) => ({ author, reviewer,
+    verdict, findings, textsVersion });
   it("refuses a review by the author itself, however it is written", () => {
     for (const reviewer of ["copywriter", "Copywriter", " copywriter ",
       "ＣＯＰＹＷＲＩＴＥＲ", "COPYWRITER"]) {
@@ -113,13 +118,47 @@ describe("marketingArabicReady", () => {
       clientConfirmed: { fileHash: HASH, at: AT } }) });
     expect(problems(r)).toEqual(["transcript-failed:maker"]);
   });
+  it("counts only a review that names the current texts version", () => {
+    const r = (v: number | undefined, current: number | undefined = 3) => {
+      const named = review("copywriter", ARABIC_REVIEWER, "passed", [], 3);
+      const rv = v === undefined ? (({ textsVersion: _t, ...x }) => x)(named)
+        : { ...named, textsVersion: v };
+      return problems(ready({ textsVersion: current, review: rv }));
+    };
+    expect(r(3)).toEqual([]);
+    expect(r(2)).toEqual(["review-stale:arabic-editor"]);
+    expect(r(4)).toEqual(["review-stale:arabic-editor"]);
+    expect(r(undefined)).toEqual(["review-stale:arabic-editor"]);
+    expect(problems(ready({ textsVersion: undefined }))).toEqual(
+      ["texts-version-missing:operator"]);
+    expect(problems(ready({ textsVersion: 4 }))).toEqual(
+      ["review-stale:arabic-editor"]);
+    expect(ready({ textsVersion: 0 })).toMatchObject({ ok: false });
+  });
+  it("takes the reviewer from the contract", () => {
+    expect(ARABIC_REVIEWER).toBe("arabic-editor");
+    expect(problems(ready({ review: review("copywriter",
+      "graphic-designer") }))).toEqual(
+      ["review-not-by-arabic-editor:arabic-editor"]);
+  });
+  it("accepts only `fail` in the transcript thresholds", () => {
+    const t = (th: object) => ready({ speech: speech({ compare: {
+      ...GOOD.speech.compare, transcriptThresholds: th } }) });
+    expect(t({ fail: 0.4 })).toMatchObject({ ready: true });
+    for (const th of [{ pass: 0.1, fail: 0.4 }, {}, { pass: 0.1 }]) {
+      expect(t(th)).toMatchObject({ ok: false, code: "invalid-input" });
+    }
+    expect(ready({ speech: speech({ compare: { ...GOOD.speech.compare,
+      maxDiffer: 3 } }) })).toMatchObject({ ok: false });
+  });
   it("needs protected terms and the Arabic editor as reviewer", () => {
     const noTerms = speech({ compare: { ...GOOD.speech.compare,
       protectedTerms: [] } });
     expect(ready({ speech: noTerms })).toMatchObject(
       { ok: false, code: "invalid-input" });
     expect(problems(ready({ review: { author: "copywriter",
-      reviewer: "social-media-manager", verdict: "passed", findings: [] } })))
+      reviewer: "social-media-manager", verdict: "passed", findings: [],
+      textsVersion: 3 } })))
       .toEqual(["review-not-by-arabic-editor:arabic-editor"]);
   });
   it("does not accept a verdict string for the comparison", () => {
@@ -147,12 +186,12 @@ describe("marketingArabicReady", () => {
     expect(problems(ready({ speech: hi }))).toEqual(
       ["viewer-unsure:client"]);
     const strict = speech({ compare: { ...GOOD.speech.compare,
-      transcriptThresholds: { pass: 0, fail: 0.01 } },
+      transcriptThresholds: { fail: 0.01 } },
     transcript: SCRIPT.replace("الان", "الانا") });
     expect(problems(ready({ speech: strict }))).toEqual(
       ["transcript-failed:maker"]);
     const loose = speech({ compare: { ...GOOD.speech.compare,
-      transcriptThresholds: { pass: 0.98, fail: 0.99 } },
+      transcriptThresholds: { fail: 0.99 } },
     transcript: SCRIPT.replace("الان", "الانا") });
     expect(problems(ready({ speech: loose }))).toEqual(
       ["transcript-unsure:client"]);
@@ -218,9 +257,9 @@ describe("marketingArabicReady", () => {
         const transcript = { same: SCRIPT, other: "ا ب ت ث ج ح خ د ذ",
           extra: SCRIPT + " شكرا لكم", none: undefined }[t];
         const r = marketingArabicReady({ texts: GOOD.texts,
-          brandSheetConfirmed: sheet,
+          brandSheetConfirmed: sheet, textsVersion: 3,
           review: present ? { author: "copywriter", reviewer: by,
-            verdict: rv, findings: ["p#1"] } : undefined,
+            verdict: rv, findings: ["p#1"], textsVersion: 3 } : undefined,
           speech: { transcript, compare: GOOD.speech.compare,
             minViewerConfidence: 0.8, fileHash: HASH,
             viewer: res === "answered" ? { question: "names-and-prices-said",
