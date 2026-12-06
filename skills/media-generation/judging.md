@@ -86,6 +86,36 @@ the sheet.
 - Sound: starts and ends cleanly; no stray words in the transcript.
 - Speech length within about 5 per cent of the slot (voice.md).
 
+## Defect list: input or marker
+
+Check each against the whole length, not one frame. "Looks impressive
+in one frame" is not acceptance: the clip must hold for its full
+duration and fit the cut. Each defect names the input that can show
+it; where it is a viewer or person item the marker says so.
+
+- Geometry, perspective and reflections that disagree (a table edge
+  that bends, a mirror that shows another room): sampled frames show
+  it where it is large; otherwise the viewer or a person.
+- Objects that morph or vanish: compare each sampled frame to the one
+  before and to the plate; a jump in the difference scores marks the
+  frame to inspect; between samples, the viewer or a person.
+- Warping and ghosting (doubled edges, smeared limbs): sampled
+  frames at the edges of moving things; difference scores that stay
+  high show instability; the viewer or a person.
+- Flicker and temporal inconsistency: difference scores at full frame
+  rate show jumps; smoothness is the viewer's or a person's.
+- Background changes between shots: first and last samples of each
+  shot against the continuity sheet (references-consistency.md).
+- Camera movement that was not asked for: the sampled frames' framing
+  against the request; shot boundaries; a locked-camera plate must
+  show the same framing in first, middle and last samples.
+- Watermarks and generation artefacts: sampled frames; a clean
+  sample does not prove the frames between; say so.
+- Text, logos, labels, UI: sampled frames (the existing gate).
+- Fit to the cut: duration and ratio from technical data; first and
+  last frames suit the neighbouring shots; the viewer or a person for
+  rhythm.
+
 ## Step 3: the verdict
 
 - Accept: all gates pass; checks pass or fail only in ways editing

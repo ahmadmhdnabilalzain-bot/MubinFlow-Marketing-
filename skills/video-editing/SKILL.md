@@ -7,7 +7,8 @@ description: >-
   titles and Arabic titles, media management, export and delivery,
   problem-solving and the final check. Load it when editing, reviewing,
   briefing or checking any video; it says what the agent can judge from
-  the data it holds and what a person must hear or see.
+  the data it holds and what the viewer's report or a person must
+  hear or see.
 ---
 
 # Video editing
@@ -30,22 +31,28 @@ given and never reports a check it had no means to make.
 
 - It can look at a sampled frame as a still: framing, exposure, focus,
   what is in shot, whether text is present and where. It cannot judge
-  motion, sound, tone of voice, lip sync, or whether Arabic lettering is
-  shaped correctly; a person confirms those, written `person to confirm`
-  at the step itself.
-- Thirteen inputs feed its decisions: timed transcript, frames, shot
+  motion, sound, tone of voice or lip sync: those are confirmed by the
+  viewer's report (input 14) when one is given and sure, otherwise by a
+  person, written `viewer-or-person` at the step. Arabic lettering and
+  the final listen before a paid broadcast stay with a person
+  (`person to confirm`).
+- Fourteen inputs feed its decisions: timed transcript, frames, shot
   boundaries, loudness, clipping and silence, file data, scopes, mono
   loudness, sound-to-picture offset, cut difference scores, speech rate
-  and pauses, stem levels, per-frame luminance. [inputs.md](inputs.md)
+  and pauses, stem levels, per-frame luminance, the viewer's report.
+  [inputs.md](inputs.md)
   says which decision needs which and what to do when one is missing.
 - It produces, each exact enough for a renderer or a human editor:
   selects log, paper edit and edit decision list
   ([artifacts-picture.md](artifacts-picture.md)); grade notes and title
   sheet ([artifacts-look-and-titles.md](artifacts-look-and-titles.md));
   mix sheet, delivery sheet and check report
-  ([artifacts-sound-and-delivery.md](artifacts-sound-and-delivery.md)).
-- A person must: film, record, listen on real speakers and phones, look
-  at a calibrated screen, read the Arabic, and give any release.
+  ([artifacts-sound-and-delivery.md](artifacts-sound-and-delivery.md));
+  feedback notes and a cut score ([feedback-notes.md](feedback-notes.md),
+  [scoring-sheet.md](scoring-sheet.md)).
+- A person must: film, record, read the Arabic, do the final listen of a
+  paid broadcast spot, and give any release. Other ears-and-eyes items
+  are `viewer-or-person`.
 - Tool-neutral: tools appear only as examples of where a control lives.
 
 ## Operating principles
@@ -91,60 +98,42 @@ sent to real people waits for a person's release.
 
 ## Router
 
-- [Inputs the agent needs](inputs.md): read first, before judging any
-  footage, audio or export, and when an input is missing.
-- [Picture-side artifacts](artifacts-picture.md): read when writing a
-  selects log, a paper edit or an edit decision list.
-- [Look and title artifacts](artifacts-look-and-titles.md): read when
-  writing grade notes or a title sheet.
+- [Inputs](inputs.md): read first; the fourteen inputs and gaps.
+- [Picture artifacts](artifacts-picture.md): read for selects, paper edit, EDL.
+- [Look and title artifacts](artifacts-look-and-titles.md): read for grade
+  notes and the title sheet.
 - [Sound and delivery artifacts](artifacts-sound-and-delivery.md): read
-  when writing a mix sheet, delivery sheet or check report.
-- [Choosing takes](choosing-takes.md): read when logging footage,
-  picking between takes or judging coverage.
-- [Sync and multicamera](sync-and-multicam.md): read when picture and
-  sound were recorded apart, or several cameras filmed one scene.
-- [Structure](structure.md): read when building a narrative from
-  selects, writing a paper edit, or rescuing a script that did not
-  survive the shoot.
-- [Rhythm by format](rhythm-by-format.md): read when pacing an advert,
-  a short social video, a long YouTube video or a corporate film.
-- [Cutting craft](cutting-craft.md): read when choosing a cut,
-  dissolve, J or L cut, or joining interview answers.
-- [Storytelling judgement](storytelling.md): read when deciding what
-  to cut, and when emotion and clarity pull apart.
-- [Dialogue and audio clean-up](dialogue-cleanup.md): read when speech
-  has noise, hum, clicks, breaths, bad edits or clipping.
-- [Music editing](music-editing.md): read when cutting, shortening or
-  ending a music track.
-- [Sound finishing](sound-finishing.md): read when de-essing, setting
-  side-chain ducking, converting sample rate, or making stems.
-- [Mixing](mixing-and-loudness.md): read when balancing speech, music
-  and effects, ducking, equalising or compressing.
-- [Loudness standards](loudness-standards.md): read when setting or
-  checking a loudness target for broadcast, streaming or social.
-- [Colour correction](colour-correction.md): read when exposure, white
-  balance, matching, skin tones, log footage or colour tags need work.
-- [Scopes and transforms](colour-scopes-and-transforms.md): read when
-  matching a pair from readings, converting log or HDR, or fixing banding.
-- [Colour grading](colour-grading.md): read when building a look from
-  a brand, keeping it across a series, or deciding not to grade.
-- [Motion graphics and titles](motion-and-titles.md): read when
-  building lower thirds, name cards, text, animation or logo stings.
-- [Motion numbers](motion-numbers.md): read when writing easing,
-  legibility, scaling or font-pair numbers for a renderer.
-- [Arabic and bilingual titles](arabic-titles.md): read when any title
-  holds Arabic, or Arabic and Latin on one line or one screen.
-- [Media management](media-management.md): read when ingesting,
-  naming, storing, proxying, backing up or handing over a project.
-- [Conform and interchange](conform-and-interchange.md): read when
-  fixing frame rates, handing over timelines or relinking media.
-- [Export and delivery](export-and-delivery.md): read when exporting,
-  reframing one edit for several destinations or writing a delivery
-  sheet.
-- [Problem-solving](problem-solving.md): read when footage is limited,
-  audio is flawed, pacing drags, a shot is missing or the ending is
-  weak.
-- [Final check](final-check.md): read before any edit goes to
-  sign-off.
-- [Sources](sources.md): read when a fact needs its source or its
-  retrieval date.
+  for mix sheet, delivery sheet, check report.
+- [Feedback notes](feedback-notes.md): read when returning notes on a cut.
+- [Scoring sheet](scoring-sheet.md): read before sign-off to score a cut.
+- [Choosing takes](choosing-takes.md): read when logging or picking takes.
+- [Sync and multicamera](sync-and-multicam.md): read for sync, slates, cameras.
+- [Structure](structure.md): read for paper edits, openings, endings.
+- [Rhythm by format](rhythm-by-format.md): read when pacing a format.
+- [Cutting craft](cutting-craft.md): read for cuts, dissolves, J and L cuts.
+- [Storytelling judgement](storytelling.md): read when deciding what to cut.
+- [Dialogue clean-up](dialogue-cleanup.md): read for noise, hum, clicks, edits.
+- [Music editing](music-editing.md): read when cutting or ending music.
+- [Sound design](sound-design.md): read for ambience, effects, silence.
+- [Sound finishing](sound-finishing.md): read for de-essing, ducking, stems.
+- [Mixing](mixing-and-loudness.md): read when balancing speech and music.
+- [Loudness standards](loudness-standards.md): read for loudness targets.
+- [Colour correction](colour-correction.md): read for exposure, matching, skin.
+- [Scopes and transforms](colour-scopes-and-transforms.md): read for scopes,
+  log, HDR, range.
+- [Colour theory](colour-theory.md): read for hue, brand palettes, meaning.
+- [Colour grading](colour-grading.md): read for looks and series.
+- [Motion and titles](motion-and-titles.md): read for lower thirds and text.
+- [Motion numbers](motion-numbers.md): read for easing and legibility numbers.
+- [Arabic titles](arabic-titles.md): read when a title holds Arabic.
+- [Media management](media-management.md): read for ingest, naming, backups.
+- [Conform and interchange](conform-and-interchange.md): read for rates, relink.
+- [Export and delivery](export-and-delivery.md): read when exporting.
+- [Problem-solving](problem-solving.md): read when footage or pace is weak.
+- [Diagnosis: picture](diagnosis-picture.md): read for picture and file faults.
+- [Diagnosis: sound](diagnosis-sound.md): read for sound faults.
+- [Worked decisions](worked-decisions.md): read for models 1 to 5.
+- [More worked decisions](worked-decisions-2.md): read for models 6 to 10.
+- [Tool map](tool-map.md): read when a person edits in a named application.
+- [Final check](final-check.md): read before any edit goes to sign-off.
+- [Sources](sources.md): read when a fact needs its source.

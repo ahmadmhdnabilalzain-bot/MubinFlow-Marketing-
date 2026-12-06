@@ -1,0 +1,36 @@
+{
+  "client": "sample-cafe",
+  "version": 1,
+  "entries": [
+    {
+      "subject": "brand",
+      "written": {
+        "en": "Sample Cafe",
+        "ar": "مقهى العينة"
+      },
+      "said": {
+        "en": "sam-pul ka-fay",
+        "ar": "مقهى العينة"
+      }
+    },
+    {
+      "subject": "product",
+      "written": {
+        "en": "Date Latte",
+        "ar": "لاتيه التمر"
+      },
+      "said": {
+        "en": "date lah-tay",
+        "ar": "لاتيه التمر"
+      }
+    }
+  ],
+  "confirmed": {
+    "by": {
+      "userId": "u-owner-1",
+      "name": "Sam Owner",
+      "role": "client-owner"
+    },
+    "at": "2026-12-06T09:00:00Z"
+  }
+}

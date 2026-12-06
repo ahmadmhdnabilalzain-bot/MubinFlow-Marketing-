@@ -1,0 +1,109 @@
+// A piece (one deliverable slot), its reservation and the operator's
+// answer when a further attempt is refused.
+import { z } from "zod";
+import { Id, IsoDate, Money, Timestamp, text } from "./primitives";
+import { MarketingPeriod } from "./marketing-fields";
+import {
+  MarketingClientId,
+  MarketingContentKind,
+  MarketingMediaStep,
+  MarketingOperatorRelease,
+  MarketingSigner,
+  MarketingStepId,
+  MarketingUsdMicros,
+} from "./marketing-product-ids";
+
+type Ctx = z.RefinementCtx;
+const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
+  ctx.addIssue({ code: "custom", path, message });
+
+/** A step declared before the first paid call, with its estimate. */
+const Step = z.strictObject({
+  id: MarketingStepId,
+  kind: MarketingMediaStep,
+  estimate: MarketingUsdMicros,
+});
+
+/** Where a piece stands. */
+export const MarketingPieceState = z.enum([
+  "planned", "reserved", "in-production", "ready", "approved",
+  "scheduled", "published", "dropped", "settled",
+]);
+
+/** One deliverable slot of the plan. Key: its id. A piece with a job
+ * or a cost and no declared step is refused. */
+export const MarketingPiece = z.strictObject({
+  id: Id,
+  client: MarketingClientId,
+  period: MarketingPeriod,
+  kind: MarketingContentKind,
+  state: MarketingPieceState,
+  steps: z.array(Step),
+  jobs: z.array(Id),
+  estimate: MarketingUsdMicros,
+  price: Money,
+  actualCost: MarketingUsdMicros,
+  operatorRelease: MarketingOperatorRelease.optional(),
+}).superRefine((p, ctx) => {
+  if ((p.jobs.length > 0 || p.actualCost > 0) && p.steps.length === 0) {
+    fail(ctx, ["steps"], "steps are declared before the first paid call");
+  }
+  if (new Set(p.steps.map((s) => s.id)).size !== p.steps.length) {
+    fail(ctx, ["steps"], "one declaration for each step id");
+  }
+  if (p.actualCost > 2 * p.estimate && !p.operatorRelease) {
+    fail(ctx, ["actualCost"],
+      "a piece past twice its estimate needs the operator's release");
+  }
+  if (p.operatorRelease && p.operatorRelease.piece !== p.id) {
+    fail(ctx, ["operatorRelease", "piece"], "the release names this piece");
+  }
+});
+export type MarketingPiece = z.infer<typeof MarketingPiece>;
+
+/** A piece's estimate and its price, reserved at plan approval. The
+ * piece is named by id. Key: the piece. */
+export const MarketingPieceReservation = z.strictObject({
+  piece: Id,
+  client: MarketingClientId,
+  period: MarketingPeriod,
+  planApproval: Id,
+  estimate: MarketingUsdMicros,
+  reservedPrice: Money,
+  actualCost: MarketingUsdMicros,
+  operatorRelease: MarketingOperatorRelease.optional(),
+  reservedAt: Timestamp,
+}).superRefine((p, ctx) => {
+  if (p.actualCost > 2 * p.estimate && !p.operatorRelease) {
+    fail(ctx, ["actualCost"],
+      "a piece past twice its estimate needs the operator's release");
+  }
+  if (p.operatorRelease && p.operatorRelease.piece !== p.piece) {
+    fail(ctx, ["operatorRelease", "piece"], "the release names this piece");
+  }
+});
+export type MarketingPieceReservation =
+  z.infer<typeof MarketingPieceReservation>;
+
+/** What was refused. */
+export const MarketingRefusal = z.enum([
+  "third-attempt", "undeclared-step", "past-ceiling",
+]);
+
+/** The operator's answer to a refused attempt. A refused attempt is
+ * recorded here, never as a media job. Key: its id. */
+export const MarketingAttemptDecision = z.strictObject({
+  id: Id,
+  client: MarketingClientId,
+  piece: Id,
+  step: MarketingStepId,
+  refused: MarketingRefusal,
+  why: text(1, 300),
+  choice: z.enum(["allow-one", "make-another-way", "drop"]),
+  by: MarketingSigner,
+  at: Timestamp,
+}).refine((d) => d.by.role === "operator",
+  { message: "the operator decides", path: ["by", "role"] });
+export type MarketingAttemptDecision =
+  z.infer<typeof MarketingAttemptDecision>;
+

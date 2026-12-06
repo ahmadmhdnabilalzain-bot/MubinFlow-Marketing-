@@ -1,11 +1,9 @@
 # Scopes and transforms
-
-Read when matching a pair of shots from readings, converting log or HDR
-footage, setting legal range, or fixing banding and shadow noise. The
-order of work and tolerances are in colour-correction.md. Inputs:
-frames, scope readings (input 7), file data with colour tags (input 6).
-Looking at moving picture on a calibrated screen is `person to
-confirm`. Numbers are starting points. [judgment]
+ Read when matching a pair of shots from readings, converting log or HDR
+footage, setting legal range, or fixing banding and shadow noise. The order of
+work and tolerances are in colour-correction.md. Inputs: frames, scope readings
+(input 7), file data with colour tags (input 6). Looking at moving picture on a
+calibrated screen is `viewer-or-person`. Numbers are starting points. [judgment]
 
 ## Matching a pair from readings: procedure
 
@@ -26,7 +24,7 @@ Take shot A (the hero) and shot B. Read each at the same subject area.
 4. **Re-read both** after the three moves; a move in one step shifts
    another. Done when all readings agree and a flip of the two frames
    shows no visible jump (looking at the still frames; motion is
-   `person to confirm`).
+   `viewer-or-person`).
 
 Worked pair: A face 62 per cent, B face 50 per cent. Raise B's gain
 by 1.24 (62 / 50), check blacks, then B's parade shows red +5 per cent;

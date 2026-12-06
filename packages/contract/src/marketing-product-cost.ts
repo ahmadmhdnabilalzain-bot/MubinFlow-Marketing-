@@ -1,0 +1,85 @@
+// What the operator pays for a client, and what platforms spend.
+import { z } from "zod";
+import { Id, IsoDate, Money, Timestamp, text } from "./primitives";
+import { MarketingPeriod } from "./marketing-fields";
+import {
+  MarketingAdPlatformId,
+  MarketingClientId,
+  MarketingRate,
+  MarketingUsdMicros,
+} from "./marketing-product-ids";
+
+type Ctx = z.RefinementCtx;
+const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
+  ctx.addIssue({ code: "custom", path, message });
+const cents = (n: number) => Math.round(n * 100);
+
+/** The sources of a cost the operator pays for a client. */
+export const MarketingCostSource = z.enum([
+  "job", "run", "viewer", "platform-fee", "scheduler-fee", "other",
+]);
+
+/** The AED a dollar cost comes to at a rate, to the cent. */
+function aedOf(micros: number, aedPerUsd: string): number {
+  return cents((micros / 1e6) * Number(aedPerUsd));
+}
+
+/** The actual cost of one call or fee, for one client. Key: its id. */
+export const MarketingCostEntry = z.strictObject({
+  id: Id,
+  client: MarketingClientId,
+  period: MarketingPeriod,
+  piece: Id.optional(),
+  provider: text(1, 60),
+  source: z.strictObject({
+    type: MarketingCostSource,
+    id: Id.optional(),
+  }),
+  cost: MarketingUsdMicros,
+  rate: MarketingRate,
+  costAed: Money,
+  recordedAt: Timestamp,
+}).superRefine((c, ctx) => {
+  const needsId = ["job", "run", "viewer"].includes(c.source.type);
+  if (needsId && !c.source.id) {
+    fail(ctx, ["source", "id"], "a job, a run or a viewer call has an id");
+  }
+  const want = aedOf(c.cost, c.rate.aedPerUsd);
+  if (Math.abs(cents(Number(c.costAed)) - want) > 1) {
+    fail(ctx, ["costAed"], "the AED amount follows from the rate");
+  }
+});
+export type MarketingCostEntry = z.infer<typeof MarketingCostEntry>;
+
+/** What an advertising platform reports as spent on one day. */
+const Reported = z.strictObject({
+  value: z.string().regex(/^\d{1,12}(\.\d{1,6})?$/),
+  currency: z.string().regex(/^[A-Z]{3}$/),
+});
+
+/** A platform's actual spend for one campaign and day, as Sync read
+ * it. Key: client, platform, campaign and day. */
+export const MarketingSpendEntry = z.strictObject({
+  client: MarketingClientId,
+  period: MarketingPeriod,
+  platform: MarketingAdPlatformId,
+  campaign: Id,
+  day: IsoDate,
+  reported: Reported,
+  aed: Money,
+  rate: MarketingRate,
+  readAt: Timestamp,
+}).superRefine((s, ctx) => {
+  const v = Number(s.reported.value);
+  const cur = s.reported.currency;
+  const want = cur === "AED" ? cents(v)
+    : cur === "USD" ? cents(v * Number(s.rate.aedPerUsd)) : null;
+  if (want !== null && Math.abs(cents(Number(s.aed)) - want) > 1) {
+    fail(ctx, ["aed"], "the AED amount follows from the amount and rate");
+  }
+  if (s.day.slice(0, 7) !== s.period) {
+    fail(ctx, ["day"], "the day falls in the period");
+  }
+});
+export type MarketingSpendEntry = z.infer<typeof MarketingSpendEntry>;
+

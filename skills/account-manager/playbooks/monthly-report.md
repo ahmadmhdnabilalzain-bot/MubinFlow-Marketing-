@@ -41,9 +41,9 @@ notes on what changed in campaigns, invoice and media-spend status.
    draft 24 hours before the client.
 6. **Pre-wire bad news** by phone or message before the report arrives. Done
    when the client contact says "I understand" or asks questions.
-7. **Prepare the delivery for release**: a cover note (five lines: headline, one
+7. **Show the delivery to the client**: a cover note (five lines: headline, one
    win, one problem, the fix, the decision needed) and an offer of a 20-minute
-   walk-through. Done when the report and note are queued for a person's release
+   walk-through. Done when the report and note are shown in the client's inbox
    and a walk-through is booked or declined.
 8. **Log reactions and actions** in the CRM and the next `client-update`.
 

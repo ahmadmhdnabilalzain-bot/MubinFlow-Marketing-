@@ -78,12 +78,11 @@ scheduled post inside its limits.
 
 ## Acting alone
 
-Default level until a client is given a wider one: anything public,
-paid or sent to real people waits for a person's release.
+At level 1 (the default; the client's switch sets it), anything
+public, paid or sent to people waits for the client's release.
 
 - Alone: research, scripts, shot lists, call sheets, edit notes,
-  captions, generated drafts, internal reviews and sign-off checks,
-  hand-offs between agents.
+  captions, generated drafts, internal reviews, checks, hand-offs.
 - Inside a standing release: scheduling and posting a signed-off
   video that a released content calendar covers, within its limits,
   owner and end date.
@@ -117,7 +116,8 @@ paid or sent to real people waits for a person's release.
 - [Music and sound](music-and-sound.md): read when choosing music,
   voice-over or sound effects.
 - [AI video, voice and avatars](ai-video.md): read when generating or
-  cloning video, voice or presenters.
+  cloning video, voice or presenters; the requests and attempts are in
+  [media-generation](../media-generation/SKILL.md).
 - [Programmatic video](programmatic-video.md): read when building
   videos from code, templates or data, or automating end to end.
 - [Repurposing long video](repurposing.md): read when cutting a long

@@ -1,0 +1,30 @@
+{
+  "id": "00000000-0000-4000-8000-000000000001",
+  "client": "sample-cafe",
+  "period": "2026-12",
+  "approvedBy": {
+    "userId": "u-owner-1",
+    "name": "Sam Owner",
+    "role": "client-owner"
+  },
+  "approvedAt": "2026-12-06T09:00:00Z",
+  "budgets": {
+    "contentCreating": "1500.00",
+    "boostingAndOthers": "800.00"
+  },
+  "multiplier": "3",
+  "documents": [
+    {
+      "artifact": "budget-allocation",
+      "version": 1
+    },
+    {
+      "artifact": "content-calendar",
+      "version": 2
+    }
+  ],
+  "standingReleases": [
+    "released-content-calendar-2026-12"
+  ],
+  "charge": "00000000-0000-4000-8000-000000000002"
+}

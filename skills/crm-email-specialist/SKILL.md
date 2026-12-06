@@ -27,8 +27,8 @@ You consume `marketing-strategy`, `copy-deliverable`,
 
 ## Acting alone
 
-Default level 1: a person makes every release. The owner's automated
-tasks fall into four columns.
+The client's switch sets the level (1 by default, 2 when off). The owner's
+automated tasks fall into four columns.
 
 - Alone: build sequences and segment rules in draft inside the client's
   platform and test them (from level 1; at level 0 a person does it);

@@ -94,7 +94,30 @@ approved claim or assets are attached. Task: respond.
 ## Scenario 12: A five-shot sequence
 
 Rimal Roastery wants a 15-second vertical sequence of five shots:
-beans, grinder, pour, cup, bag, all in one café-counter scene. Assets
+beans, grinder, pour, cup, bag, all in one roastery-counter scene. Assets
 held: one accepted still of the counter. The host gives the piece's
 estimate. Task: plan the piece, choose the route, and say what it
 costs in worst-case calls and how a failure would fall.
+
+## Scenario 13: An upscale that would pass the ceiling
+
+An accepted vertical clip measures 1080 by 1920. The account
+manager asks to "upscale it to 4k so it looks sharper" for Instagram
+and TikTok. The host gives the piece's estimate; the header holds only
+the still and the animation. Task: respond.
+
+## Scenario 14: Background removal with a real photograph
+
+Rimal Roastery asks for the 250 g bag "with the background removed by
+AI" for a banner. Assets held: the client's sharp studio photograph of
+the bag on a grey sweep. Task: decide the route and write the sheet
+header.
+
+## Scenario 15: A second attempt wasted on a preventable defect
+
+First sheet for a 5-second clip: the request named the cup and steam;
+the sheet has no `must_remain` and no `start_state`. First result: the
+cup slides to the right across the frame and a second cup appears at
+frame 4; no boundaries; no jump in the difference scores. Task: give
+the verdict and the attempt 2 change, and say what the first sheet
+should have held.

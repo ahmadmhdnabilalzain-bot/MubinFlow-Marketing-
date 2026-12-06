@@ -51,9 +51,14 @@ function afterLines(a, e) {
   const out = [`hands off to: ${to} (one Hand-off row for each)`,
     `feeds: ${list(e.feeds)}`];
   if (e.versions?.length) out.push(`versions: ${e.versions.join('; ')}`);
-  out.push(e.release
-    ? 'released: yes, a person releases this kind of document'
-    : 'released: no, this kind of document is never released');
+  if (!e.release) {
+    out.push('released: no, this kind of document is never released');
+  } else if (e.releasedBy === 'show') {
+    out.push('released: yes, by being shown to the client; no person\'s'
+      + ' gesture is needed');
+  } else {
+    out.push('released: yes, a person releases this kind of document');
+  }
   return out;
 }
 
@@ -121,6 +126,12 @@ function classLines(c) {
   if (c.standing) {
     lines.push(...bullet(`standing release: ${code(c.standing)}`, 1));
   }
+  if (lv.includes('person') && c.person) {
+    lines.push(...bullet(`where a person releases: ${c.person}`, 1));
+  }
+  if (c.inProduct === false) {
+    lines.push(...bullet('not in the product: do not request it', 1));
+  }
   return lines;
 }
 
@@ -129,7 +140,8 @@ function actionSection(id, classes, shared) {
   const lines = ['### Action classes you own', '',
     'Levels: `alone` means you act; `standing` means you act only inside',
     'the named standing release; `person` means you prepare it, stop and',
-    'a person makes the release.', ''];
+    'the person named for the class (the client or the operator) makes',
+    'the release.', ''];
   if (mine.length === 0) lines.push('You own none.');
   for (const c of mine) lines.push(...classLines(c));
   lines.push('', ...wrap('Open to every role, alone at every level: '
@@ -155,12 +167,27 @@ function standingSection(id, classes, standing) {
   return lines;
 }
 
+const NO_ONE = 'no-one';
+
 function neverSection(id, never) {
   const mine = never.filter((n) => n.from.includes(`skills/${id}/SKILL.md`));
+  const asks = mine.filter((n) => n.person !== NO_ONE);
+  const none = mine.filter((n) => n.person === NO_ONE);
+  const who = (n) => (n.person ? ` (person: ${n.person})` : '');
   const lines = ['### Never, for your role', '',
-    'You prepare these and stop; a person decides, at every level.', ''];
+    'You prepare these and stop; the person named decides, at every level.',
+    ''];
   if (mine.length === 0) lines.push('Your pack names none beyond the above.');
-  for (const n of mine) lines.push(...bullet(`${code(n.id)}: ${n.what}`));
+  for (const n of asks) {
+    lines.push(...bullet(`${code(n.id)}: ${n.what}${who(n)}`));
+  }
+  if (none.length > 0) {
+    lines.push('', '### The product never does these', '',
+      ...wrap('Whoever asks, do not prepare them and do not ask for a'
+        + ' release. Say in the task note that the product does not do'
+        + ' this, and `escalate` with reason `outside-policy`.', ''), '');
+    for (const n of none) lines.push(...bullet(`${code(n.id)}: ${n.what}`));
+  }
   return lines;
 }
 

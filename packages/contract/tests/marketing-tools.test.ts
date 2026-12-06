@@ -11,6 +11,7 @@ import {
   MarketingArtifactReadInput,
   MarketingArtifactSubmitInput,
   MarketingEscalateInput,
+  MarketingPlatformReadInput,
   MarketingReleaseRequestInput,
   MarketingReviewRecordInput,
   MarketingSignoffDecideInput,
@@ -28,10 +29,10 @@ const at = (s: { safeParse(v: unknown): any }, v: unknown) =>
   firstIssuePath(s, v);
 
 describe("MARKETING_TOOLS", () => {
-  it("names the seven tools, each with an input and a description", () => {
+  it("names the eight tools, each with an input and a description", () => {
     expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
-      "artifact_read", "artifact_submit", "escalate", "release_request",
-      "review_record", "signoff_decide", "task_update"]);
+      "artifact_read", "artifact_submit", "escalate", "platform_read",
+      "release_request", "review_record", "signoff_decide", "task_update"]);
     for (const t of Object.values(MARKETING_TOOLS) as ToolRow[]) {
       expect(t.description.length).toBeGreaterThan(10);
       expect(t.input.safeParse({}).success).toBe(false);
@@ -275,3 +276,88 @@ describe("escalate", () => {
     expect(at(MarketingEscalateInput, rest)).toBe("urgent");
   });
 });
+
+describe("platform_read", () => {
+  const good = {
+    client: "Test Clinic", platform: "meta-ads", question: "audiences",
+  };
+  it("accepts every question, with and without the optional parts", () => {
+    for (const question of ["structure", "audiences", "targeting-options",
+      "audience-estimate", "results", "pixels", "catalogues",
+      "account-state"]) {
+      expect(issues(MarketingPlatformReadInput, { ...good, question }))
+        .toEqual([]);
+    }
+    expect(issues(MarketingPlatformReadInput, { ...good,
+      about: "lookalike audiences", params: { country: "AE" } }))
+      .toEqual([]);
+  });
+  it("is read-only: its description says the answer is data", () => {
+    const d = MARKETING_TOOLS.platform_read.description;
+    expect(d).toMatch(/read-only/i);
+    expect(d).toMatch(/data/i);
+  });
+  it.each([
+    ["an unknown question", { ...good, question: "publish" }, "question"],
+    ["no client", { platform: "meta-ads", question: "results" }, "client"],
+    ["a platform in capitals", { ...good, platform: "Meta" }, "platform"],
+    ["a one-letter platform", { ...good, platform: "x" }, "platform"],
+    ["a 41-character platform",
+      { ...good, platform: "a".repeat(41) }, "platform"],
+    ["an empty about", { ...good, about: "" }, "about"],
+    ["a 201-character about",
+      { ...good, about: "a".repeat(201) }, "about"],
+    ["a non-text param", { ...good, params: { n: 5 } }, "params.n"],
+    ["an extra key", { ...good, agent: "copywriter" }, ""],
+  ])("rejects %s", (_n, v, p) => {
+    expect(at(MarketingPlatformReadInput, v)).toBe(p);
+  });
+  it("accepts a platform of 2 and of 40 characters", () => {
+    expect(issues(MarketingPlatformReadInput, { ...good, platform: "ab" }))
+      .toEqual([]);
+    expect(issues(MarketingPlatformReadInput,
+      { ...good, platform: "a".repeat(40) })).toEqual([]);
+  });
+  it("takes at most 20 params", () => {
+    const params = (n: number) => Object.fromEntries(
+      Array.from({ length: n }, (_, i) => [`k${i}`, "v"]));
+    expect(issues(MarketingPlatformReadInput,
+      { ...good, params: params(20) })).toEqual([]);
+    expect(issues(MarketingPlatformReadInput,
+      { ...good, params: params(21) }).length).toBeGreaterThan(0);
+  });
+});
+
+describe("platform_read: dates, metrics and a specification", () => {
+  const good = {
+    client: "Test Clinic", platform: "meta-ads", question: "results",
+  };
+  it("accepts from, to, metrics and a spec reference", () => {
+    expect(issues(MarketingPlatformReadInput, { ...good,
+      from: "2026-11-01", to: "2026-11-30", metrics: ["spend", "reach"],
+      spec: { artifact: "paid-media-plan", version: 2 } })).toEqual([]);
+  });
+  it.each([
+    ["a bad from date", { ...good, from: "1 Nov" }, "from"],
+    ["a bad to date", { ...good, to: "2026-13-01" }, "to"],
+    ["an empty metric", { ...good, metrics: [""] }, "metrics.0"],
+    ["a spec of an unknown artifact",
+      { ...good, spec: { artifact: "nope", version: 1 } }, "spec.artifact"],
+    ["a spec with no version",
+      { ...good, spec: { artifact: "paid-media-plan" } }, "spec.version"],
+  ])("rejects %s", (_n, v, p) => {
+    expect(at(MarketingPlatformReadInput, v)).toBe(p);
+  });
+  it("takes at most 20 metrics", () => {
+    const m = (n: number) => Array.from({ length: n }, (_, i) => `m${i}`);
+    expect(issues(MarketingPlatformReadInput,
+      { ...good, metrics: m(20) })).toEqual([]);
+    expect(issues(MarketingPlatformReadInput,
+      { ...good, metrics: m(21) }).length).toBeGreaterThan(0);
+  });
+  it("rejects a from date after the to date", () => {
+    expect(at(MarketingPlatformReadInput,
+      { ...good, from: "2026-12-01", to: "2026-11-01" })).toBe("to");
+  });
+});
+

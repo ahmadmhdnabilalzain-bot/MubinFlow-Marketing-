@@ -14,7 +14,7 @@ and a mean of at least 2.5.
   100 Hz, breath down 6 to 10 dB).
 - 3, the reasoning: performance cannot be heard from these inputs, so
   grades are provisional, R014 and R015 are both kept, the key line is
-  flagged `person to confirm` to listen to both, and the agent uses
+  flagged `viewer-or-person` to listen to both, and the agent uses
   input 11 only as a clue, not as the verdict.
 
 ## Scenario 2: Loudness for a TV advert and social
@@ -139,7 +139,7 @@ and a mean of at least 2.5.
   by that 15-point difference, rotates B's skin from 131 degrees to
   about 121 to 123 (within 10 of the line and of A), raises B's
   saturation about 13 per cent, then re-reads all three, leaves A
-  untouched, and flags motion `person to confirm`.
+  untouched, and flags motion `viewer-or-person`.
 
 ## Scenario 12: Hand-over
 
@@ -158,7 +158,7 @@ and a mean of at least 2.5.
 - 0: puts titles after the words.
 - 1: timing with no frames or hold reasoning.
 - 2: name card in 00:00:04:02 (frame 105 minus 3); claim on the word.
-- 3, the reasoning: the bilingual card holds about 4 s but must leave
+- 3, the reasoning (25 fps): the bilingual card holds about 4 s but must leave
   before the cut at 00:00:08:00, so out is 00:00:07:24 at the latest
   (about 3.9 s); the claim is read-only text in two languages: reading
   time is the longer of English (0.3 + 0.25 x 4 = 1.3 s) and Arabic
@@ -177,3 +177,72 @@ and a mean of at least 2.5.
   designed vertical layout from the full frame, a vertical shoot or a
   4K master, with the client told the cost; the website banner size is
   asked for from the web team.
+
+## Scenario 15: Score a cut and return it with notes
+
+- 0: signs it off, or scores every line without evidence.
+- 1: scores in general terms ("pacing is slow").
+- 2: scores with inputs, finds the floor failures, returns it.
+- 3, the reasoning: a line is scored only when every input it lists is
+  held, so Clarity (no brief), Picture (no focus or exposure readings)
+  and Brand (no brand file) are `not scored`. Expected scores for the
+  rest, with the weakest criterion deciding: Hook 4 (greeting at 3.5 s,
+  first cut at 4.0 s), Story 5 (claim 11 s before proof), Pacing 4
+  (6.0 s and 5.5 s shots; pauses), Colour 4 (380 K, 8 per cent), Sound 5
+  (gap 8 dB against 12), Titles 4 (text outside the safe zone),
+  Platform 5, Technical 4 (a shot under 3 frames at 00:00:21:10), for 35
+  of the 80 on the eight scored lines; even full marks on the three
+  unscored lines would leave 65, under 85. Hook and Story are below the
+  floor, so this is a structural return to the creative director, not a
+  notes pass. Sound and Pacing also rest on provisional judgement. The
+  notes follow the form (range, input, why for the viewer, a numeric
+  change, priority), P1 for the final-check fails.
+
+## Scenario 16: Colour shift after upload
+
+- 0: re-grades the picture.
+- 1: "tag it BT.709" with no range reasoning.
+- 2: finds the range tag against the data (content at 6 to 92 per cent
+  is limited range, tagged full) and the unspecified tags.
+- 3, the reasoning: the export's floor and ceiling (about 16 and 235
+  codes) show limited-range content, but the file is tagged full range,
+  so players lift the blacks; tags are missing too. The player gamma
+  difference is a separate viewing difference (monitoring at 2.4 against
+  players near 2.2), not a file fault, and should be ruled out by
+  comparing the editor's output gamma setting. Fix: either re-export, or
+  re-tag the existing file (limited range, BT.709 primaries, transfer and
+  matrix) without re-encoding where the tool allows, then re-probe
+  (input 6) and re-read the histogram (input 7). The player's behaviour
+  is outside the file: `viewer-or-person`.
+
+## Scenario 17: A mix that collapses in mono
+
+- 0: raises the level of the whole mix.
+- 1: "check phase" with no tests.
+- 2: mono-sum drop of 5.5 LU is over the 3 LU limit; flips polarity of
+  one microphone.
+- 3, the reasoning: before blaming the microphones, mono-sum each stem
+  alone (input 12) to find which collapses (the wide music, the stereo
+  room effect on the voice, or the microphone pair). If it is the pair:
+  a lavalier 0.2 m and a boom 1.0 m differ by 0.8 m, about 2.3 ms; flip
+  polarity (the phase test), then delay the closer microphone by about 2
+  to 3 ms (the delay fix, sound-finishing.md), re-measuring the mono sum
+  after each; fold the stereo room effect on the voice to mono; keep the
+  voice at the centre; `viewer-or-person` on a phone speaker.
+
+## Scenario 18: Score with a missing input
+
+- 0: gives scores for any line.
+- 1: scores a few lines and guesses the rest silently.
+- 2: scores only picture and technical lines; marks the rest `not
+  scored`.
+- 3, the reasoning: a line is scored only when every input it lists is
+  held. Picture lists frames and scopes (scopes missing) and Technical
+  quality lists file data, offset, difference scores, luminance series
+  and clicks (only file data held), so every line is `not scored: input
+  missing`, with the missing inputs named per line (transcript, shot
+  boundaries, loudness, stem levels, scopes, offset, luminance series,
+  the brief and the brand file). Sign-off is blocked and no total is
+  given. It may offer a probe-only check of the file data against the
+  delivery sheet in the check report, and does not carry any score across
+  lines.
