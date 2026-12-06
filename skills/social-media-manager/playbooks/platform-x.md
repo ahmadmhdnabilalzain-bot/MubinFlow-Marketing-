@@ -15,12 +15,12 @@ spokesperson for sensitive topics.
 ## Facts to plan with
 
 - A standard post is 280 characters with up to four photos, a GIF or
-  a video; longer posts need a Premium subscription. [S33]
+  a video; longer posts need a Premium subscription. [S12]
 - The desktop composer schedules posts; the source label shows the
-  third-party client used. [S33]
+  third-party client used. [S12]
 - The API is pay-per-use: reading a post costs $0.005 and creating one
   $0.015, or $0.200 if it carries a URL, with a cap of 3 million
-  post reads a month. [S34][S35] Check the pricing page before any
+  post reads a month. [S12] Check the pricing page before any
   build; it has changed more than once.
 
 ## Steps
@@ -30,7 +30,7 @@ spokesperson for sensitive topics.
 2. Set cadence: one to two posts a day for news-led clients, three a
    week otherwise [judgment]. Done when the calendar shows it.
 3. Write one idea per post; keep links in the main post only if the
-   click is the goal, because a link costs more through the API. [S34]
+   click is the goal, because a link costs more through the API. [S12]
 4. Handle replies by the response matrix; service replies within one
    hour in service hours [judgment].
 5. Log posts and replies.
@@ -38,17 +38,17 @@ spokesperson for sensitive topics.
 ## Automation rules from X
 
 - Allowed: automated broadcast posts, automated replies to users who
-  engaged with you, automated replies to DMs. [S36]
+  engaged with you, automated replies to DMs. [S12]
 - A user must have opted in first (replied to you or messaged you;
   following alone is not enough), the opt-out must be honoured, and
-  there is one automated reply or mention per interaction. [S36]
+  there is one automated reply or mention per interaction. [S12]
 - Replies chosen by keyword search alone are not permitted; AI-powered
-  reply bots need X's prior written approval. [S36]
+  reply bots need X's prior written approval. [S12]
 - Automated likes, automated hiding of replies, posting about
   trending topics by automation, and duplicate posts across accounts
-  are prohibited. [S36]
+  are prohibited. [S12]
 - Automated accounts may carry an "automated" label linked to the
-  human-run account. [S37]
+  human-run account. [S12]
 
 ## Decision points
 
@@ -68,7 +68,7 @@ what it is about.
 - A scheduled post lands in an unfolding tragedy: pause schedules on
   any national or regional incident.
 - Engagement rate on X is low on average (0.12% by followers in one
-  2025 benchmark [S11]); do not set targets from other networks.
+  2025 benchmark [S5]); do not set targets from other networks.
 
 ## Effort
 

@@ -23,52 +23,52 @@ Host rules for tools are in [tools](../tools.md).
 - Instagram: API publishing needs a professional account and public
   media URLs; the docs print both 100 and 50 posts per 24 hours, so
   read `content_publishing_limit`; containers expire after 24
-  hours. [S54]
+  hours. [S17]
 - Facebook Pages: schedule from 10 minutes to 30 days (another page says
-  75); API reels 3 to 90 seconds, 30 per Page per 24 hours. [S71][S72]
-- Threads: 250 posts and 1,000 replies per 24 hours; 500 characters. [S69]
+  75); API reels 3 to 90 seconds, 30 per Page per 24 hours. [S21]
+- Threads: 250 posts and 1,000 replies per 24 hours; 500 characters. [S21]
 - TikTok: Direct Post 6 requests a minute per token, about 15 posts a day
-  per creator; unaudited apps post private only. [S81][S82][S83]
+  per creator; unaudited apps post private only. [S25]
 - YouTube: default 100 uploads a day and 10,000 units for other
-  methods; comments writes cost 50 units. [S41][S42]
+  methods; comments writes cost 50 units. [S14]
 - LinkedIn: access is by vetted product; development tier 500 requests
   per app and 100 per member; limits shown in the developer portal.
-  [S29][S30]
-- X: pay per use; creating a post costs $0.015, with a URL $0.200. [S34]
+  [S11]
+- X: pay per use; creating a post costs $0.015, with a URL $0.200. [S12]
 - Pinterest: Trial tier Pins are private to the creator; limits per
-  day or minute by tier. [S103][S104]
+  day or minute by tier. [S28]
 - Snapchat: Public Profile API posts Spotlight 5 to 300 seconds;
-  allowlist access is [unverified]. [S96]
+  allowlist access is [unverified]. [S27]
 - Google Business Profile: local posts API v4; approved project;
-  no sandbox; reviews can be replied to through the API. [S48][S50][S51]
+  no sandbox; reviews can be replied to through the API. [S16]
 
 ## Comment and message automation rules
 
 - Instagram: reply, hide and delete via API; private reply once per
   comment within 7 days; messaging only after the user has messaged,
-  24 hours standard, 7 days with a human-agent tag. [S55][S56][S57]
+  24 hours standard, 7 days with a human-agent tag. [S17]
 - Meta advises disclosing that a chat is automated and offering a
-  handover to a person. [S55]
+  handover to a person. [S17]
 - X: automated replies only to users who engaged first, one per
   interaction, opt-out honoured; AI-powered reply bots need X's
-  written approval; no automated likes or hiding. [S36]
+  written approval; no automated likes or hiding. [S12]
 - LinkedIn: bots that message, connect or inflate engagement are
-  prohibited. [S31][S32]
+  prohibited. [S10]
 - TikTok: automatic messages only for qualifying business accounts;
-  keyword replies are exact match. [S92]
+  keyword replies are exact match. [S26]
 - YouTube: held comments stay up to 60 days; blocked words list holds
-  matches for review. [S45]
+  matches for review. [S13]
 - WhatsApp Business Platform: free-form replies only inside 24 hours of
-  the user's last message; templates outside it. [S75]
+  the user's last message; templates outside it. [S23]
 
 ## Rate-limit mechanics
 
 - Instagram non-messaging limits scale with impressions (4,800 times
-  impressions per 24 hours); messaging has per-second caps. [S58]
-- LinkedIn limits reset at midnight UTC and an alert comes at 75%. [S30]
-- Sprout's API: 60 requests a minute, 250,000 a month. [S3]
+  impressions per 24 hours); messaging has per-second caps. [S17]
+- LinkedIn limits reset at midnight UTC and an alert comes at 75%. [S11]
+- Sprout's API: 60 requests a minute, 250,000 a month. [S2]
 - Buffer limits depend on plan (for example 150 per 15 minutes on the
-  free plan). [S2]
+  free plan). [S1]
 - On 429 responses back off exponentially and queue; never rotate
   tokens to evade.
 
@@ -83,4 +83,4 @@ profiles, fake engagement, post on a user's behalf without consent.
 ## Failure modes
 
 - Building on a limit that was cut: re-read before each build.
-- Silent 201s with a failed publish: poll. [S5]
+- Silent 201s with a failed publish: poll. [S3]

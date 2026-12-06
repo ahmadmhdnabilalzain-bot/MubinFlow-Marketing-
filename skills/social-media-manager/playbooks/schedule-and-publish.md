@@ -51,9 +51,9 @@ The [pre-publish checklist](../checklists/pre-publish.md) passes.
 - Scheduler timezone error.
 - Link or UTM broken: check on the live post, not in preview.
 - Instagram or TikTok scheduling by API that needs a manual
-  confirmation in the app: check status, not just the 201. [S4][S5]
+  confirmation in the app: check status, not just the 201. [S3]
 - Publishing the Arabic caption right-to-left with a trailing
-  English hashtag that flips punctuation. [S20]
+  English hashtag that flips punctuation. [S8]
 
 ## Effort
 

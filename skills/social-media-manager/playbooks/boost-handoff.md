@@ -17,11 +17,11 @@ rights, approvals.
    metric.
 2. Screen: claims approved for paid use; sector ad rules checked (for
    clinics, regulator approval is needed before healthcare ads run; for
-   TikTok, prohibited categories [S86]); music and talent cleared for
+   TikTok, prohibited categories [S26]); music and talent cleared for
    paid use; creator partnership ad access granted.
 3. Check technical fit: scheduled LinkedIn Page posts cannot be
-   promoted until published [S25]; Instagram partnership ads accept up
-   to two sponsor tags. [S54]
+   promoted until published [S9]; Instagram partnership ads accept up
+   to two sponsor tags. [S17]
 4. Write the boost brief: post link, objective, audience in plain
    words, region, language, duration, the metric that judges it, the
    copy to keep, the creative to rotate, what to avoid, who approves.

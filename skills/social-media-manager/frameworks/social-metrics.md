@@ -23,7 +23,7 @@ of them and says which metric answers which question.
 
 1. Compare with the account's four-week median, never with another
    brand. Platform definitions of engagement differ, so cross-platform
-   or cross-account comparison misleads. [S11]
+   or cross-account comparison misleads. [S5]
 2. Reading a post before 24 hours (48 for stories and TikTok) is
    reading noise [judgment].
 3. A metric needs a decision. If no outcome would change what you do,
@@ -33,7 +33,7 @@ of them and says which metric answers which question.
    rebuild a strategy on it. Wait for three repeats.
 6. Mark samples: fewer than 10 posts in a window means low confidence.
 7. Platform insights can change definitions; for example YouTube
-   changed what a Shorts view counts as on 2025-03-31. [S38] Note
+   changed what a Shorts view counts as on 2025-03-31. [S13] Note
    definition changes in the report.
 
 ## Benchmarks: how to use them
@@ -41,13 +41,13 @@ of them and says which metric answers which question.
 - Treat studies as context. A 2025 study of brand accounts of 1,000
   to 1 million followers gave average engagement by followers of 3.70%
   TikTok, 0.48% Instagram, 0.15% Facebook, 0.12% X, with platform
-  specific definitions. [S11]
+  specific definitions. [S5]
 - Rival IQ's 2025 report defines engagement rate as interactions over
   total followers and reported year-on-year declines on every network it
-  covered (Facebook -36%, Instagram -16%, TikTok -34%, X -48%). [S10]
+  covered (Facebook -36%, Instagram -16%, TikTok -34%, X -48%). [S5]
 - Consumer response expectations: about three-quarters say they expect
   a reply within a day or sooner (Sprout's Index 2025, no sample size
-  shown). [S13][S14]
+  shown). [S6]
 
 ## Conversion path
 

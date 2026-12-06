@@ -17,12 +17,12 @@ Calendar, reels and photos, community rules.
 - Meta says content filmed or produced by the Page owner is original;
   duplicated or lightly edited content is deprioritised in Feed and
   Reels, and repeat offenders can lose recommendation and
-  monetisation. [S73]
+  monetisation. [S22]
 - API reels: 3 to 90 seconds, 9:16, 1080 x 1920 recommended, 24 to 60
-  frames per second. [S72]
+  frames per second. [S21]
 - API scheduling for Reels: more than 10 minutes and at most 29 days
-  ahead; 30 API reels per Page per rolling 24 hours. [S72] For other
-  posts one page says 30 days and another 75; plan with 30. [S71]
+  ahead; 30 API reels per Page per rolling 24 hours. [S21] For other
+  posts one page says 30 days and another 75; plan with 30. [S21]
 - Meta Business Suite scheduling window and comment keyword filters
   could not be read on a primary page. [unverified] Check the tool.
 
@@ -40,13 +40,13 @@ Calendar, reels and photos, community rules.
 ## Automation
 
 Pages API posting needs `pages_manage_posts`, and an app can edit
-only posts it created. [S71] Do not build comment auto-hiding without
+only posts it created. [S21] Do not build comment auto-hiding without
 the response matrix.
 
 ## Failure modes
 
 - Cross-posting an Instagram reel with its watermark: it is
-  deprioritised; export clean. [S73]
+  deprioritised; export clean. [S22]
 - Letting an old Page run empty: it still appears in search; keep
   hours, address and links correct.
 

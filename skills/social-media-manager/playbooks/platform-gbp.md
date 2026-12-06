@@ -17,19 +17,19 @@ rules in `community-rules`.
 ## Facts to plan with
 
 - Post types: update, offer (title, dates and times required) and
-  event (title, start and end). [S46]
+  event (title, start and end). [S15]
 - Posts older than 6 months are archived unless a date range is set;
-  posts can be scheduled and repeated weekly, monthly or custom. [S46]
+  posts can be scheduled and repeated weekly, monthly or custom. [S15]
 - Posts about regulated goods such as pharmaceuticals, alcohol,
-  gambling or financial services are not allowed. [S46] A clinic
+  gambling or financial services are not allowed. [S15] A clinic
   posts about services and education, never product promotion that the
   rule restricts; the doctor reviews wording.
 - Photos: JPG or PNG, 10 KB to 5 MB, 720 x 720 recommended; videos up
   to 30 seconds and 75 MB; media can take 24 to 48 hours to appear.
-  [S47]
+  [S15]
 - The post character limit was not found on the help page; keep text
   short and test on the profile preview. [unverified]
-- Repetitive content and off-topic links are not allowed. [S53]
+- Repetitive content and off-topic links are not allowed. [S15]
 
 ## Steps
 
@@ -39,13 +39,13 @@ rules in `community-rules`.
 3. Add a clear call-to-action button type (book, call, learn more).
 4. Reply to every review within 48 hours [judgment], personalised and
    short, no promotion, no personal details; flag policy-violating
-   reviews. [S52]
+   reviews. [S15]
 5. Log posts and replies.
 
 ## Rules on reviews
 
 Incentives for reviews, gating (asking only happy customers), and
-pressure on premises are prohibited. [S52][S53] Asking all customers
+pressure on premises are prohibited. [S15] Asking all customers
 for honest reviews with no reward is allowed. Never pay or reward for
 a removal.
 
@@ -54,13 +54,13 @@ a removal.
 Local posts use the Business Profile API v4 with the
 `business.manage` scope, an approved project and OAuth 2.0; post
 types STANDARD, EVENT, OFFER, ALERT; media by source URL; product posts
-cannot be created through it. [S48][S49][S50] Reviews can be listed
-and replied to through the API. [S51] There is no sandbox. [S50]
+cannot be created through it. [S16] Reviews can be listed
+and replied to through the API. [S16] There is no sandbox. [S16]
 
 ## Quality gate
 
 Medical or legal claims reviewed; no phone numbers that cannot be
-verified in post text [S46]; repeat posts avoided.
+verified in post text [S15]; repeat posts avoided.
 
 ## Failure modes
 

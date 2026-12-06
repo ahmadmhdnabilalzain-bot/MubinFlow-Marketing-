@@ -20,13 +20,13 @@ service hours, the [response matrix](../frameworks/response-matrix.md).
    avoid, Arabic register. Done when the Copywriter confirms.
 3. Fill the response matrix: types, handler level, window, pattern.
    Windows: start from the consumer expectation that about
-   three-quarters want a reply within a day [S13][S14], then set
+   three-quarters want a reply within a day [S6], then set
    tighter windows for service businesses (see the matrix) because the
    expectation is a floor [judgment]. Done when every type has a window
    and an owner.
 4. Write moderation rules: hide, delete, block, report; keyword lists
    in Arabic, English and transliterated forms; set the platform filters
-   ([S45] for YouTube, [S91] for TikTok ad comments). Done when the
+   ([S13] for YouTube, [S26] for TikTok ad comments). Done when the
    filters are on and the list has a review date.
 5. Write escalation paths from the
    [crisis severity ladder](../frameworks/crisis-severity.md) with named
@@ -46,9 +46,9 @@ service hours, the [response matrix](../frameworks/response-matrix.md).
 - Public reply or private: reply publicly once with an acknowledgement
   and a way to reach you, then move details private; 51% of people
   who reach out publicly expect a public acknowledgement before moving
-  to DM (Sprout Pulse, Q4 2025). [S14]
+  to DM (Sprout Pulse, Q4 2025). [S6]
 - Review replies on Google: public, short, personal; never reveal
-  customer details; flag policy-breaking reviews. [S52]
+  customer details; flag policy-breaking reviews. [S15]
 - Praise: reply with one specific line; ask for permission before
   reposting.
 - Hostile but within rules: reply once with facts, then stop.

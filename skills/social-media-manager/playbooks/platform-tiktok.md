@@ -13,12 +13,12 @@ regularly, or that sits in a prohibited paid category (see below).
 - Signals from the user (videos watched, finished, liked, skipped,
   follows), the video (captions, sounds, hashtags, length, post time)
   and, with lower weight, device and account settings such as language
-  and country. [S79][S80]
+  and country. [S24]
 - The system predicts the chance a viewer will like, share, comment,
   follow, finish or skip; content from the viewer's region is included,
-  and a similarity check adds variety. [S79]
+  and a similarity check adds variety. [S24]
 - TikTok states that follower count and past hits are not direct
-  factors, and that finishing a longer video is a strong signal. [S80]
+  factors, and that finishing a longer video is a strong signal. [S24]
   The newsroom text is from 2020; weigh it with the Transparency page.
 
 ## Steps
@@ -29,15 +29,15 @@ regularly, or that sits in a prohibited paid category (see below).
    first second, one idea, finishable length; shorter is safer until
    completion rate is known [judgment]. Done when the brief is signed.
 3. Write a search-led caption: what the video is, in the words the
-   viewer would type, in the language of the voice. [S79]
+   viewer would type, in the language of the voice. [S24]
 4. Use sounds from the Commercial Music Library for a business
-   account; business accounts see only commercial sounds. [S88]
+   account; business accounts see only commercial sounds. [S26]
 5. Switch on the commercial content disclosure for any paid or
    own-brand promotional post: "Your brand" or "Branded content";
-   branded content cannot be private. [S81][S87] TikTok may remove or
-   restrict undisclosed posts. [S87]
+   branded content cannot be private. [S25][S26] TikTok may remove or
+   restrict undisclosed posts. [S26]
 6. Label realistic AI content; TikTok auto-labels uploads that carry
-   C2PA credentials. [S89][S90]
+   C2PA credentials. [S26]
 7. Publish and log; check comments in the first hour.
 
 ## Prohibited paid categories
@@ -45,7 +45,7 @@ regularly, or that sits in a prohibited paid category (see below).
 TikTok's branded content policy lists prohibited industries that
 include some pharma, healthcare and cosmetic clinic content,
 professional services such as legal and accounting, weight loss and
-sensitive religious content. [S86] A clinic or an advisory firm does
+sensitive religious content. [S26] A clinic or an advisory firm does
 not run branded content or paid creators on TikTok until the policy
 page is re-read for that category; organic educational posts follow
 the community guidelines and client sign-off.
@@ -53,33 +53,33 @@ the community guidelines and client sign-off.
 ## Automation
 
 - Direct Post API: 6 init requests a minute per user token, 2,200
-  character caption, about 15 posts a day per creator account. [S81][S82]
+  character caption, about 15 posts a day per creator account. [S25]
 - Unaudited apps can only post private (SELF_ONLY) content, to at
-  most 5 users in 24 hours; an audit lifts it. [S81][S83]
+  most 5 users in 24 hours; an audit lifts it. [S25]
 - Video: MP4 recommended, 23 to 60 fps, up to 4 GB; API accepts up to
-  10 minutes but the creator's own cap may be 3 minutes. [S84]
+  10 minutes but the creator's own cap may be 3 minutes. [S25]
 - The posting UI must show the user consent, privacy choice and no
-  default; promotional watermarks are not allowed. [S81]
+  default; promotional watermarks are not allowed. [S25]
 - Automatic messages exist only for advanced-access and verified
   business accounts: welcome message, keyword reply, suggested
-  question, prompts. [S92]
-- Ad comments can be filtered by blocked words. [S91]
+  question, prompts. [S26]
+- Ad comments can be filtered by blocked words. [S26]
 
 ## Decision points
 
 - Client wants trends daily: no; two trend-led posts a month inside
   the brand, see [trend monitoring](trend-monitoring.md).
 - Client wants to post the same file as Instagram with its watermark:
-  export clean from the master. [S59]
+  export clean from the master. [S18]
 - Creator-led work: TikTok One is TikTok's channel for vetted creators
-  and agencies. [S93]
+  and agencies. [S26]
 
 ## Failure modes
 
 - Views high, enquiries nil: the hook sold entertainment, not the
   product; add the offer in the payoff.
 - A song cleared for personal use in a business post: use the library.
-  [S88]
+  [S26]
 
 ## Effort
 

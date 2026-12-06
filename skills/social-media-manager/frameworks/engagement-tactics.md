@@ -20,7 +20,7 @@ goal when the goal is bookings; read it as a signal that content lands.
   value unless the answer changes something.
 - Reply to comments with a video reply on TikTok or Instagram to reuse
   questions as content; limit: needs a camera slot.
-- Collaborate: Instagram collab posts publish to both audiences. [S68]
+- Collaborate: Instagram collab posts publish to both audiences. [S20]
 - Respond to people who mention the brand in their stories; limit:
   needs listening.
 
@@ -33,7 +33,7 @@ goal when the goal is bookings; read it as a signal that content lands.
   prize-seekers, inflate numbers and need a permit in the UAE (see the
   [UAE file](../uae.md)); run only with a stated goal and permit.
 - Pods and bought engagement: LinkedIn bans inauthentic engagement
-  [S31]; Google calls paid or fake reviews fake engagement. [S53]
+  [S10]; Google calls paid or fake reviews fake engagement. [S15]
 - Auto-comment tools: banned or limited on several networks; see
   [API limits](api-limits.md).
 
@@ -42,9 +42,9 @@ goal when the goal is bookings; read it as a signal that content lands.
 - Engagement rate by followers varies by platform; a 2025 benchmark of
   brand accounts put averages at 3.70% on TikTok, 0.48% Instagram,
   0.15% Facebook and 0.12% X, using different interaction definitions
-  per platform, so cross-platform comparison is invalid. [S11]
+  per platform, so cross-platform comparison is invalid. [S5]
 - A 2025 industry report found year-on-year declines in engagement on
-  every major platform it tracked. [S10] Set targets from the
+  every major platform it tracked. [S5] Set targets from the
   account's own history.
 
 ## Worked mini-example

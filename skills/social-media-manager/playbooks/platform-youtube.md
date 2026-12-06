@@ -15,17 +15,17 @@ Graphic Designer, `content-pillars`.
 ## Facts to plan with
 
 - Shorts can run up to 3 minutes, vertical, up to 1080p; title up to
-  100 characters. [S38]
+  100 characters. [S13]
 - Since 2025-03-31 a Short's view counts every start or replay with no
-  minimum watch time; "engaged views" is the old definition. [S38]
+  minimum watch time; "engaged views" is the old definition. [S13]
 - YouTube says Shorts are ranked on performance and viewer
   personalisation: percentage of viewers who chose to watch, average
   view duration and percentage viewed, likes and survey results; no
   minimum posting cadence; Shorts do not hurt long-form
-  recommendations. [S39]
+  recommendations. [S13]
 - Recommendation signals include watch and search history,
   subscriptions, likes, dislikes, "not interested" and surveys; AI-made
-  video can be recommended as widely as other video. [S40]
+  video can be recommended as widely as other video. [S13]
 
 ## Steps
 
@@ -35,11 +35,11 @@ Graphic Designer, `content-pillars`.
    English as the audience searches it; a thumbnail with one idea and
    readable text at phone size. Done when both are approved.
 3. Set the disclosures in YouTube Studio: paid promotion label for any
-   sponsorship [S44]; "AI use" for realistic AI-made or altered
-   content. [S43]
+   sponsorship [S13]; "AI use" for realistic AI-made or altered
+   content. [S13]
 4. Moderation: set comments to Basic or "hold all" for sensitive
    topics, add blocked words, hold links. Held comments stay in Studio
-   up to 60 days. [S45]
+   up to 60 days. [S13]
 5. Publish; reuse the cut-down as a Short through
    [repurposing](../frameworks/repurposing.md).
 6. Log it.
@@ -49,15 +49,15 @@ Graphic Designer, `content-pillars`.
 The Data API gives each project 10,000 units a day for general
 endpoints and, as listed in current documentation, a separate bucket
 of 100 uploads a day at 1 unit each; comment writes cost 50 units.
-[S41][S42] An omitted privacy status uploads as public and
-`notifySubscribers` defaults to true, so set both in code. [S42]
+[S14] An omitted privacy status uploads as public and
+`notifySubscribers` defaults to true, so set both in code. [S14]
 
 ## Decision points
 
 - Reach goal and a camera team: Shorts weekly plus one long-form a
   month. No team: long-form only if it can be filmed in one session.
 - Do not chase the Shorts partner threshold (1,000 subscribers and 10
-  million qualified views in 90 days [S38]) for a local service
+  million qualified views in 90 days [S13]) for a local service
   business; it is not the goal.
 
 ## Quality gate
@@ -68,7 +68,7 @@ Pre-publish checklist plus title, thumbnail, captions, end screen.
 
 - Landscape clips posted as Shorts with black bars: shoot vertical.
 - Disclosure missed on a sponsored video: repeated non-disclosure can
-  bring labels, removal or partner suspension. [S43]
+  bring labels, removal or partner suspension. [S13]
 
 ## Effort
 

@@ -14,18 +14,18 @@ category terms in Arabic and English.
 ## Sources and their limits
 
 - Google Trends shows relative search interest scaled 0 to 100 for a
-  sample of searches; low volumes show as 0. [S7] Use it for timing and
+  sample of searches; low volumes show as 0. [S4] Use it for timing and
   seasonality, not size.
 - Platform trend surfaces (TikTok's, Instagram's audio page, X's
   trending list) are the fastest signal; none has a public API worth
   relying on; read by hand. [unverified]
 - Paid listening tools exist (Brandwatch, Meltwater and others); check
   Arabic coverage before buying: Brandwatch's product page lists five
-  European languages in its selector and no Arabic [S8]; Meltwater
+  European languages in its selector and no Arabic [S4]; Meltwater
   offers an Arabic interface but the page does not list Arabic search
-  coverage. [S9]
+  coverage. [S4]
 - Meta Content Library is for academic and non-profit researchers, not
-  commercial listening. [S6]
+  commercial listening. [S4]
 
 ## Steps
 
@@ -53,13 +53,13 @@ sign-off of the Account Manager.
 
 - A trend tied to tragedy, politics or religion: skip.
 - A trend that needs the brand to change its voice: skip.
-- A sound from a restricted library: use the cleared version. [S88]
+- A sound from a restricted library: use the cleared version. [S26]
 - Regulated sectors: skip trend formats that imply outcomes.
 
 ## Failure modes
 
 - Late: a trend more than five days old looks like a miss; skip.
-- Auto-posting about trending topics: X prohibits it. [S36]
+- Auto-posting about trending topics: X prohibits it. [S12]
 
 ## Effort
 
