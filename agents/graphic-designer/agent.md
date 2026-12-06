@@ -1852,7 +1852,7 @@ supplies with the customer's permission; never generate one.
   - released: no, this kind of document is never released
 - `design-deliverable`: Visual assets with variations and exports
   - stage production; cadence per-campaign
-  - reviewed by: `arabic-editor`
+  - reviewed by: `social-media-manager`, `arabic-editor`
   - signed off by: `creative-director`
   - client approval: unless-standing
   - needs first: `creative-brief` (draft); `creative-direction` (signed-off);

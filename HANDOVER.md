@@ -263,7 +263,31 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
     (`docs/briefs/s4-ev-live-evals.md`); `claude/s4-gm`, made
     pictures, film, voice and music behind the Media port, with
     nothing bought (`docs/briefs/s4-gm-made-media.md`).
-  - HK was read by an independent reader and is NOT merged. Its
+  - MERGED after the lead's joined tests (every package passes):
+    HK with HV (the case for attention written once in the
+    creative brief, machine rules, a failed field can only be
+    declined, the viewer's report read by reference, a hold when
+    the viewer faults the first frame, the creative director
+    reviews the calendar and the social media manager each
+    design), GM (`packages/media-gen`: made pictures, film, voice
+    and music behind the Media port, the model a setting; nothing
+    bought, no live call), EV (`packages/eval-run`: the agents'
+    tests run for real; scores stay outside the repository).
+  - NOT merged: the families with render speed
+    (`claude/s3-join-fam`: a draft rendered twice gave two files
+    on the lead's machine; back with its worker). Reported and
+    waiting for the lead's join: AS1 with the three pack parts
+    (`claude/s4-as1`), RD (`claude/s4-rd`, second round). In
+    hand: AS2 (`site_look`, rivals' sites, sign-in walls), AB
+    (`claude/s3-ab`: the Arabic brand sheet is never started, a
+    step must wait for its needs, an escalation must reach its
+    agent), ED, WA (a viewer that watches and hears).
+  - Owner's rulings since: 4ax (the five leaders of the field in
+    the city are the standard for rivals), 4ay, 4az (the client's
+    part is the set-up only; full control by the platforms' own
+    interfaces, no scheduling service as the main route).
+  - Earlier line, kept for the record: HK was read by an
+    independent reader and was not merged at that time. Its
     second round runs in two parts
     (`docs/briefs/s3-hk2-the-case-written-once.md`): part A on
     `claude/s3-hk`, part B on `claude/s3-hv`; A merges B at the

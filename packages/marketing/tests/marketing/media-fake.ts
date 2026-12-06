@@ -84,6 +84,8 @@ export type FakeViewerOptions = {
   deaf?: boolean; off?: boolean; wrongFile?: boolean;
   /** Sound questions marked not applicable; the viewer throws. */
   soundNotApplicable?: boolean; throws?: boolean;
+  /** What the viewer says of the first frame (an attention question). */
+  firstFrame?: "problem" | "not-applicable" | "not-answered";
 };
 
 /** A fake viewer that answers the fixed list for the file. */
@@ -94,7 +96,11 @@ export function fakeViewer(o: FakeViewerOptions = {}): MarketingViewer {
     const r = marketingFixture("viewer-report") as { answers: any[] };
     const SOUND = ["lips-and-sound", "names-and-prices-said", "voice-tone",
       "music-mood-and-tempo"];
-    const answers = r.answers.map((a) => o.soundNotApplicable
+    const frame = (a: any) => a.question !== "first-frame-stops-a-scroll"
+      || o.firstFrame === undefined ? a : o.firstFrame === "problem"
+      ? { ...a, problemFound: true } : { question: a.question,
+        result: o.firstFrame, reasonData: "No answer." };
+    const answers = r.answers.map(frame).map((a) => o.soundNotApplicable
       && SOUND.includes(a.question) ? { question: a.question,
         result: "not-applicable", reasonData: "No sound." }
       : o.deaf && SOUND.includes(a.question)

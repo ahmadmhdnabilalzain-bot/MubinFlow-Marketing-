@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { marketingViewerHolds } from "../../src/marketing";
+import {
+  marketingAttentionHolds, marketingViewerHolds,
+} from "../../src/marketing";
 
 const ALL = ["motion", "voice-tone", "artefacts"];
 const a = (question: string, result: string) => ({ question, result });
@@ -31,5 +33,32 @@ describe("marketingViewerHolds", () => {
     expect(marketingViewerHolds(answers, ALL, sound(true)))
       .toEqual(["voice-tone"]);
     expect(marketingViewerHolds(answers, ALL, sound(false))).toEqual([]);
+  });
+});
+
+describe("marketingAttentionHolds", () => {
+  const IDS = ["about", "stops", "remembered"];
+  const ans = (question: string, result: string, problemFound?: boolean) =>
+    ({ question, result, ...(problemFound === undefined ? {}
+      : { problemFound }) });
+  const clear = [ans("about", "answered", false),
+    ans("stops", "answered", false), ans("remembered", "answered", false)];
+  it("holds nothing when all three are answered with no problem", () => {
+    expect(marketingAttentionHolds(clear, IDS)).toEqual([]);
+  });
+  it("holds a problem found, not applicable and not answered", () => {
+    expect(marketingAttentionHolds([ans("about", "answered", true),
+      ans("stops", "not-applicable"), ans("remembered", "not-answered")],
+    IDS)).toEqual(IDS);
+  });
+  it("holds a question the report leaves out, and all with no report",
+    () => {
+      expect(marketingAttentionHolds(clear.slice(0, 2), IDS))
+        .toEqual(["remembered"]);
+      expect(marketingAttentionHolds(undefined, IDS)).toEqual(IDS);
+    });
+  it("ignores the other questions of the report", () => {
+    expect(marketingAttentionHolds([...clear,
+      ans("motion", "answered", true)], IDS)).toEqual([]);
   });
 });

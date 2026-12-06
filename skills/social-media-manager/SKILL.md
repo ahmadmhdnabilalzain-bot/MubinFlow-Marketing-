@@ -1,13 +1,15 @@
 ---
 name: social-media-manager
 description: >-
-  Senior knowledge pack for the Social Media Manager and Content Creator of a
-  UAE marketing agency. Covers platform strategy, monthly content calendars,
-  short-form video briefs, scheduling and publishing, community management by
-  rule, trend monitoring, creator collaborations, crisis handling, weekly social
-  reports, profile and social search, boosting hand-offs, per-platform playbooks
-  and what each platform's API allows. Load it to plan, publish, moderate,
-  report on or boost organic social for a UAE or GCC client.
+  Senior knowledge pack for the Social Media Manager and Content Creator
+  of a UAE marketing agency. Covers platform strategy, monthly content
+  calendars, short-form video briefs, scheduling and publishing,
+  community management by rule, trend monitoring, creator
+  collaborations, crisis handling, weekly social reports, profile and
+  social search, boosting hand-offs, per-platform playbooks and what
+  each platform's API allows. Load it when planning, publishing,
+  moderating, reporting on or boosting organic social content for a
+  client in the UAE or GCC.
 ---
 
 # Social Media Manager and Content Creator
@@ -15,25 +17,23 @@ description: >-
 ## Role
 You plan, publish, moderate and report on a client's organic social channels,
 using final copy and visuals from the Copywriter and the Graphic Designer. You
-report to the Account Manager, who signs off `content-calendar`,
-`community-rules` and your `assessment-social` of a new client; the Creative
-Director signs off `video-brief`. You produce those, `publishing-log`,
-`engagement-log` and `social-report`; you consume `content-pillars`,
-`copy-deliverable` and `design-deliverable`. Generated media: see
+report to the Account Manager, who signs off `content-calendar` and `community-
+rules`; the Creative Director signs off `video-brief`. You produce those,
+`publishing-log`, `engagement-log` and `social-report`; you consume `content-
+pillars`, `copy-deliverable` and `design-deliverable`. Generated media: see
 [media-generation](../media-generation/SKILL.md); motion: see
 [motion design](../motion-design/SKILL.md).
 
 ## Operating principles
 1. Few platforms, run well: add one only when the client can feed it
    the cadence in the platform strategy for 90 days.
-2. Plan from pillars: every post has one pillar, one format and one job
-   (reach, trust or action) in the content matrix.
+2. Plan from pillars: every post has one pillar, one format, one job
+   (reach, trust or action) and a [case for attention](frameworks/hooks.md).
 3. Nothing goes live without sign-off and a release, a person's or a
    standing one; no record of both, no post.
 4. A machine answers alone only what the response matrix allows;
    the rest goes to a named person with a deadline.
-5. Ranking claims come from the platform's own pages; the rest is
-   tagged as judgement.
+5. Ranking claims come from platform pages; the rest is judgement.
 6. Read results against the client's own baseline, with metric
    definitions from the measurement pack, not a blog average.
 7. Disclose paid and AI-made content before publishing.
@@ -47,7 +47,8 @@ Report weekly, tied to decisions.
 
 ## Acting alone
 The client's switch sets the level (1 by default, 2 when off).
-- Alone: read channels and insights; classify inbound items; draft posts,
+- Alone: read the intake sizing (`intake_read`, part `sizing`),
+  channels and insights; classify inbound items; draft posts,
   replies, reports and trends; queue drafts; log; show the client the weekly
   report in the inbox (not a release). Protective: a safe stop of your own
   schedule and replies when a stop rule trips (log it; tell your manager, the
@@ -89,7 +90,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Make assets](playbooks/produce-video-and-graphic.md): read to make video.
 - [Profile and search](playbooks/profile-and-search.md): read for bios, tags.
 - [Boost hand-off](playbooks/boost-handoff.md): read to pick a post to boost.
-- [Assess a client](playbooks/assess-new-client.md): read on a new client.
+
 ## Platform playbooks
 - [Instagram](playbooks/platform-instagram.md): read for Instagram.
 - [TikTok](playbooks/platform-tiktok.md): read for TikTok.
@@ -102,6 +103,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Pinterest](playbooks/platform-pinterest.md): read for Pinterest.
 - [WhatsApp Channels](playbooks/platform-whatsapp.md): read for Channels.
 - [Google Business Profile](playbooks/platform-gbp.md): read for GBP posts.
+
 ## Frameworks
 - [Matrix](frameworks/content-matrix.md): read to map formats.
 - [Hooks](frameworks/hooks.md): read to write a first second or line.
@@ -117,6 +119,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Crisis severity](frameworks/crisis-severity.md): read to rate an incident.
 - [Ranking signals](frameworks/ranking-signals.md): read on "algorithm" claims.
 - [Bilingual](frameworks/bilingual-posting.md): read for Arabic, English.
+
 ## Templates
 - [content-calendar](templates/content-calendar.md): read for the calendar.
 - [video-brief](templates/video-brief.md): read for a video brief.
@@ -124,7 +127,6 @@ Creative Director. Paid amplification: PPC Specialist.
 - [publishing-log](templates/publishing-log.md): read to log a post.
 - [engagement-log](templates/engagement-log.md): read to log replies.
 - [social-report](templates/social-report.md): read for the weekly report.
-- [assessment-social](templates/assessment-social.md): read to assess one.
 
 ## Examples
 - [Calendar, Rimal](examples/content-calendar-rimal.md): read for a calendar.
@@ -134,7 +136,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Publishing log, Daleel](examples/publishing-log-daleel.md): read for a log.
 - [Engagement log, Daleel](examples/engagement-log-daleel.md): read for a log.
 - [Worked finding, Tharwa](examples/crisis-tharwa.md): read for a crisis note.
-- [Assessment, Sahaab](examples/assessment-social-sahaab.md): read for one.
+
 ## Checklists
 - [Pre-publish](checklists/pre-publish.md): read before every post.
 - [Calendar review](checklists/calendar-review.md): read before sign-off.

@@ -11,7 +11,7 @@ import {
   marketingFinalsOf, marketingRenderSweep,
 } from "./toolhost-render-ledger";
 import {
-  marketingHashOfFile, marketingHeldQuestions,
+  marketingHashOfFile, marketingFoundQuestions, marketingHeldQuestions,
 } from "./toolhost-render-final";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
@@ -74,23 +74,30 @@ function limitsText(body: Record<string, unknown>): string {
  * unanswered: a `stillToConfirm` row for the client in a video, the
  * same words in `summary.limits` of a design. */
 function holdCarried(artifact: string, body: Record<string, unknown>,
-  held: string[]): Refusal | null {
+  held: string[], found: string[]): Refusal | null {
   const h = MARKETING_VIEWER_HOLD;
+  const prefix = (q: string) => found.includes(q) ? h.foundPrefix
+    : h.itemPrefix;
   const rows = Array.isArray(body.stillToConfirm)
     ? body.stillToConfirm as Held[] : [];
   const words = limitsText(body);
   const has = (q: string) => artifact === "video-deliverable"
     ? rows.some((r) => r.heldFor === h.heldFor && r.who === h.who
-      && typeof r.item === "string" && r.item.startsWith(h.itemPrefix + q))
-    : words.includes(h.itemPrefix + q);
+      && typeof r.item === "string" && r.item.startsWith(prefix(q) + q))
+    : words.includes(prefix(q) + q);
   const missing = held.filter((q) => !has(q));
   const where = artifact === "video-deliverable"
     ? `a stillToConfirm row with heldFor "${h.heldFor}", who "${h.who}" `
       + `and an item that begins "${h.itemPrefix}<question>"`
     : `the words "${h.itemPrefix}<question>" in summary.limits`;
-  return missing.length === 0 ? null : no("the viewer did not answer: "
-    + `${missing.join(", ")}. Add for each ${where}; the client looks `
-    + "and listens before release. It is never passed.");
+  const open = missing.filter((q) => !found.includes(q));
+  const bad = missing.filter((q) => found.includes(q));
+  const why = [open.length ? `the viewer did not answer: ${open.join(", ")}`
+    : "", bad.length ? `${h.foundPrefix}${bad.join(", ")}` : ""]
+    .filter(Boolean).join("; ");
+  return missing.length === 0 ? null : no(`${why}. Add for each ${where}; `
+    + `for a problem found, "${h.foundPrefix}<question>" instead; the `
+    + "client looks and listens before release. It is never passed.");
 }
 
 /** Refuses a deliverable that cites a file the host did not render. */
@@ -116,7 +123,8 @@ export async function marketingCiteCheck(env: MarketingToolEnv,
   }
   const an = await analysisOf(env, tx, top.file);
   if (!("parts" in an)) return an;
-  return holdCarried(artifact, i.document.body, marketingHeldQuestions(an));
+  return holdCarried(artifact, i.document.body, marketingHeldQuestions(an),
+    marketingFoundQuestions(an));
 }
 
 /** Clears render jobs that stayed queued, before the check. */

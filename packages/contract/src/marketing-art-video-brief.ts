@@ -10,6 +10,11 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import {
+  MarketingCasePointer,
+  checkBuiltFrom,
+  requireBuiltFrom,
+} from "./marketing-attention-case";
 
 const Span = z.strictObject({ start: z.number().min(0), end: z.number() });
 
@@ -90,6 +95,7 @@ const Rights = marketingSection({
 /** The body of a short-form video brief, one key per template section. */
 export const MarketingVideoBriefBody = z.strictObject({
   briefSummary: Summary,
+  attentionCase: MarketingCasePointer,
   deliverySpecification: Delivery,
   script: marketingSection({
     hook: marketingProse(500),
@@ -107,13 +113,19 @@ export const MarketingVideoBriefBody = z.strictObject({
 export type MarketingVideoBriefBody = z.infer<typeof MarketingVideoBriefBody>;
 
 /** The whole video brief: frame and body. */
-export const MarketingVideoBrief =
-  marketingArtifact("video-brief", MarketingVideoBriefBody);
+export const MarketingVideoBrief = marketingArtifact(
+  "video-brief", MarketingVideoBriefBody,
+).superRefine((doc, ctx) => {
+  requireBuiltFrom(doc, ctx, ["brand-guidelines"], "a video brief");
+  checkBuiltFrom(doc, doc.body.attentionCase.caseOf, ctx,
+    ["body", "attentionCase", "caseOf"]);
+});
 export type MarketingVideoBrief = z.infer<typeof MarketingVideoBrief>;
 
 /** Template heading -> body key. */
 export const MARKETING_VIDEO_BRIEF_SECTIONS = {
   "Brief summary": "briefSummary",
+  "Attention case": "attentionCase",
   "Delivery specification": "deliverySpecification",
   "Script": "script",
   "Shot list": "shotList",

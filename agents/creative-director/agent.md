@@ -1859,7 +1859,9 @@ supplies with the customer's permission; never generate one.
   - signed off by: `account-manager`
   - client approval: always
   - needs first: `creative-brief` (draft); `marketing-strategy` (signed-off);
-    `content-pillars` (signed-off); `research-dossier` (signed-off)
+    `content-pillars` (signed-off); `research-dossier` (signed-off);
+    `brand-guidelines` (signed-off)
+  - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `social-media-manager` (one
     Hand-off row for each)
   - feeds: none
@@ -1870,9 +1872,11 @@ supplies with the customer's permission; never generate one.
   - signed off by: none
   - client approval: none
   - needs first: `marketing-strategy` (signed-off); `content-pillars`
-    (signed-off); `research-dossier` (signed-off)
+    (signed-off); `research-dossier` (signed-off); `brand-guidelines`
+    (signed-off)
   - needs first when the work is asked for by a client's request: `work-request`
     (draft)
+  - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `copywriter`, `graphic-designer` (one Hand-off row for each)
   - feeds: none
   - released: no, this kind of document is never released
@@ -1893,7 +1897,7 @@ supplies with the customer's permission; never generate one.
   `marketing-strategy`, `content-pillars`, `project-plan`, `work-request`,
   `copy-deliverable`, `production-plan`, `learning-log`, `sop`,
   `agency-scorecard`.
-- You review: `agency-recommendation`, `marketing-strategy`.
+- You review: `agency-recommendation`, `marketing-strategy`, `content-calendar`.
 - You sign off: `arabic-brand-sheet`, `assessment-copy`, `assessment-design`,
   `assessment-arabic`, `copy-deliverable`, `design-deliverable`,
   `production-plan`, `video-deliverable`, `video-brief`.

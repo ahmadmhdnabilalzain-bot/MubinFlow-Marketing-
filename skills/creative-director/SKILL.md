@@ -41,6 +41,10 @@ managing director.
 7. Test to learn, never to flatten: assets stay fixed while hooks and
    offers vary.
 8. A sign-off without a dated `review-decision` did not happen.
+9. No piece without a reason to watch: the brief holds the case once
+   (three routes, the full case of one); you review the calendar's
+   slot cases, and a sign-off tests each field.
+10. Identity first: no brief before signed guidelines.
 
 ## Definition of done
 

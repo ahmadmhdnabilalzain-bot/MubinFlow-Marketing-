@@ -7,8 +7,9 @@ description: Social Media Manager and Content Creator. Senior knowledge pack for
   scheduling and publishing, community management by rule, trend monitoring,
   creator collaborations, crisis handling, weekly social reports, profile and
   social search, boosting hand-offs, per-platform playbooks and what each
-  platform's API allows. Load it to plan, publish, moderate, report on or boost
-  organic social for a UAE or GCC client.
+  platform's API allows. Load it when planning, publishing, moderating,
+  reporting on or boosting organic social content for a client in the UAE or
+  GCC.
 model: claude-sonnet-5-5
 skills:
   - "../../skills/social-media-manager"
@@ -1852,11 +1853,11 @@ supplies with the customer's permission; never generate one.
   - released: no, this kind of document is never released
 - `content-calendar`: Monthly social content calendar
   - stage production; cadence monthly
-  - reviewed by: `arabic-editor`
+  - reviewed by: `creative-director`, `arabic-editor`
   - signed off by: `account-manager`
   - client approval: always
   - needs first: `content-pillars` (signed-off); `marketing-strategy`
-    (signed-off)
+    (signed-off); `brand-guidelines` (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `project-manager` (one
     Hand-off row for each)
@@ -1924,7 +1925,8 @@ supplies with the customer's permission; never generate one.
   `measurement-plan`, `project-plan`, `brand-guidelines`, `creative-direction`,
   `review-decision`, `copy-deliverable`, `design-deliverable`,
   `production-plan`, `video-deliverable`, `learning-log`, `sop`.
-- You review: `copy-deliverable`, `production-plan`, `video-deliverable`.
+- You review: `copy-deliverable`, `design-deliverable`, `production-plan`,
+  `video-deliverable`.
 - You sign off: none.
 - You approve: none.
 

@@ -9,6 +9,14 @@
     "status": "in-review",
     "builtFrom": [
       {
+        "artifact": "brand-guidelines",
+        "version": 1
+      },
+      {
+        "artifact": "creative-brief",
+        "version": 1
+      },
+      {
         "artifact": "production-plan",
         "version": 1
       },
@@ -75,6 +83,19 @@
         ]
       },
       "leadingPiece": false
+    },
+    "attentionCase": {
+      "caseOf": {
+        "artifact": "creative-brief",
+        "version": 1
+      },
+      "copyAsset": "rim_c0142_vid_9x16_ar_v2",
+      "firstFrame": {
+        "$lines": [
+          "beans pour into the drum; the line about the 22-second roast is on",
+          "screen at 1 second."
+        ]
+      }
     },
     "files": [
       {

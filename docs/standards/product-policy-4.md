@@ -1,6 +1,6 @@
 # The product policy map, part 4
 
-Part 4 of 6.
+Part 4 of 7.
 
 #### `share-one-clients-data-with-another`
 Share one client's data with another

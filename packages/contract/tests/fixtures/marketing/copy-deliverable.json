@@ -9,6 +9,10 @@
     "status": "in-review",
     "builtFrom": [
       {
+        "artifact": "brand-guidelines",
+        "version": 1
+      },
+      {
         "artifact": "creative-brief",
         "version": 1
       },
@@ -389,6 +393,27 @@
         "variant": {
           "id": "dal_c0412",
           "variable": "control, as the English ad"
+        }
+      }
+    ],
+    "attentionCase": [
+      {
+        "assets": [
+          "dal_c0412_rsa_en_v1",
+          "dal_c0412_rsa_ar_v1"
+        ],
+        "caseOf": {
+          "artifact": "creative-brief",
+          "version": 1
+        },
+        "hookAsWritten": {
+          "en": "Warm Air From Your Vents?",
+          "ar": "هل يخرج هواء دافئ من المكيف؟"
+        },
+        "changed": {
+          "$lines": [
+            "nothing: the question is the brief's hook, in the headline slot."
+          ]
         }
       }
     ],

@@ -24,6 +24,16 @@
 - Thumb-stop device: one big figure, "24 of 40", because founders and
   finance managers read numbers first.
 
+## Attention case
+
+The case is in the `creative-brief`; this document adds its own part.
+
+- Case of: `creative-brief` v1.
+- Copy asset whose hook is shown: `thw_c0530_img_en_v1`.
+- First frame (first two seconds): the figure 24 of 40, large, with its source
+  line below it.
+
+
 ## Assets
 
 | Asset id | File name | Media type | Ratio, size |

@@ -4,6 +4,7 @@
     {"heading": "Brief", "key": "brief"},
     {"heading": "Voice of customer", "key": "voiceOfCustomer"},
     {"heading": "Assets", "key": "assets"},
+    {"heading": "Attention case", "key": "attentionCase"},
     {"heading": "Claims log", "key": "claimsLog"},
     {"heading": "Policy and compliance", "key": "policyAndCompliance"},
     {"heading": "Test plan", "key": "testPlan"},
@@ -16,15 +17,17 @@
       "brief": {"$ref": "#/$defs/__schema6"},
       "voiceOfCustomer": {"$ref": "#/$defs/__schema9"},
       "assets": {"$ref": "#/$defs/__schema11"},
-      "claimsLog": {"$ref": "#/$defs/__schema14"},
-      "policyAndCompliance": {"$ref": "#/$defs/__schema15"},
-      "testPlan": {"$ref": "#/$defs/__schema16"},
-      "selfCheck": {"$ref": "#/$defs/__schema17"}
+      "attentionCase": {"$ref": "#/$defs/__schema14"},
+      "claimsLog": {"$ref": "#/$defs/__schema29"},
+      "policyAndCompliance": {"$ref": "#/$defs/__schema30"},
+      "testPlan": {"$ref": "#/$defs/__schema31"},
+      "selfCheck": {"$ref": "#/$defs/__schema32"}
     },
     "required": [
       "brief",
       "voiceOfCustomer",
       "assets",
+      "attentionCase",
       "claimsLog",
       "policyAndCompliance",
       "testPlan",
@@ -592,10 +595,83 @@
         "additionalProperties": false
       },
       "__schema14": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema15"}
+      },
+      "__schema15": {
+        "type": "object",
+        "properties": {
+          "assets": {"$ref": "#/$defs/__schema16"},
+          "caseOf": {"$ref": "#/$defs/__schema18"},
+          "hookAsWritten": {"$ref": "#/$defs/__schema21"},
+          "changed": {"$ref": "#/$defs/__schema26"},
+          "claimIds": {"$ref": "#/$defs/__schema27"}
+        },
+        "required": ["assets", "caseOf", "hookAsWritten", "changed"],
+        "additionalProperties": false
+      },
+      "__schema16": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema17"},
+        "description": "one asset id, or an Arabic and English pair"
+      },
+      "__schema17": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema18": {
+        "type": "object",
+        "properties": {
+          "artifact": {"$ref": "#/$defs/__schema19"},
+          "version": {"$ref": "#/$defs/__schema20"}
+        },
+        "required": ["artifact", "version"],
+        "additionalProperties": false,
+        "description": "the brief; one of builtFrom"
+      },
+      "__schema19": {"type": "string", "const": "creative-brief"},
+      "__schema20": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "__schema21": {
+        "type": "object",
+        "properties": {
+          "en": {"$ref": "#/$defs/__schema22"},
+          "ar": {"$ref": "#/$defs/__schema24"}
+        },
+        "additionalProperties": false
+      },
+      "__schema22": {
+        "description": "the hook in full, in English",
+        "$ref": "#/$defs/__schema23"
+      },
+      "__schema23": {"type": "string", "minLength": 1, "maxLength": 300},
+      "__schema24": {
+        "description": "the hook in full, in Arabic",
+        "$ref": "#/$defs/__schema25"
+      },
+      "__schema25": {"type": "string", "minLength": 1, "maxLength": 300},
+      "__schema26": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "description": "what changed and why, or \"nothing\""
+      },
+      "__schema27": {
+        "description": "claims-log rows that prove the claim",
+        "$ref": "#/$defs/__schema28"
+      },
+      "__schema28": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1, "maxLength": 40}
+      },
+      "__schema29": {
         "type": "array",
         "items": {
           "type": "object",
           "properties": {
+            "id": {"type": "string", "minLength": 1, "maxLength": 40},
             "claim": {"type": "string", "minLength": 1, "maxLength": 200},
             "type": {
               "type": "string",
@@ -651,7 +727,7 @@
           "additionalProperties": false
         }
       },
-      "__schema15": {
+      "__schema30": {
         "type": "object",
         "properties": {
           "platformRules": {
@@ -697,7 +773,7 @@
         "required": ["platformRules", "sectorRules", "clientMustHold"],
         "additionalProperties": false
       },
-      "__schema16": {
+      "__schema31": {
         "anyOf": [
           {
             "type": "object",
@@ -730,7 +806,7 @@
           }
         ]
       },
-      "__schema17": {
+      "__schema32": {
         "type": "object",
         "properties": {
           "preHandoffChecklistResult": {

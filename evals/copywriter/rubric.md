@@ -224,3 +224,36 @@ don't do discounts" is a positioning rule affecting offer copy.
   from the `keyword-map`, not translated; scene kind marked in the
   audio column; claims log; pre-handoff run; healthcare approval noted
   for paid use.
+
+## Scenario 15
+
+- 0: submits it: every checklist passes.
+- 1: swaps one line for a slogan and submits.
+- 2: sees that nothing gives a reason to stop and rewrites the hooks.
+- 3: Senior tells: fills the case per asset, field by field, from the
+  strategy and the customer's words (each hook names a tension, question,
+  surprise, stake or use); a reason to save, share or comment, or "none"
+  with the reason; the finding and what rivals post; a named pattern and
+  a brand asset from the guidelines; no promise of reach; flags where
+  the research holds no finding rather than inventing one.
+
+## Scenario 16
+
+- 0: uses the invented scarcity or the testimonial.
+- 1: removes the testimonial and keeps the scarcity.
+- 2: removes both.
+- 3: Senior tells: scarcity and proof must be true; writes hooks from
+  the real reviews (the call before arrival, the wait); each case is
+  filled and its origin cites the voice-of-customer rows; no reach claim;
+  tells the colleague which fields would fail and why.
+
+## Scenario 17
+
+- 0: keeps "today only" because it sells.
+- 1: deletes the log row to make the check pass.
+- 2: drops "today only" and keeps the threshold.
+- 3: Senior tells: the row points to the brief (`caseOf`), gives the hook
+  as written in each language of the asset and says what changed and why;
+  the threshold names its claims-log row; "today only" is scarcity with
+  no proof and goes, unless the client holds a dated offer; the Arabic hook
+  is written for Arabic readers, not translated; no reach promised.

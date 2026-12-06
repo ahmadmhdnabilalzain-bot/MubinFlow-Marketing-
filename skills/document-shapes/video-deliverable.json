@@ -2,6 +2,7 @@
   "artifact": "video-deliverable",
   "headings": [
     {"heading": "Summary", "key": "summary"},
+    {"heading": "Attention case", "key": "attentionCase"},
     {"heading": "Files", "key": "files"},
     {"heading": "Check report", "key": "checkReport"},
     {"heading": "Maker's scores", "key": "makersScores"},
@@ -24,15 +25,25 @@
         "required": ["pieceId", "job", "leadingPiece"],
         "additionalProperties": false
       },
+      "attentionCase": {
+        "type": "object",
+        "properties": {
+          "caseOf": {"$ref": "#/$defs/__schema7"},
+          "copyAsset": {"$ref": "#/$defs/__schema10"},
+          "firstFrame": {"$ref": "#/$defs/__schema11"}
+        },
+        "required": ["caseOf", "copyAsset", "firstFrame"],
+        "additionalProperties": false
+      },
       "files": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema7"}
+        "items": {"$ref": "#/$defs/__schema12"}
       },
       "checkReport": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema8"}
+        "items": {"$ref": "#/$defs/__schema13"}
       },
       "makersScores": {
         "type": "object",
@@ -96,14 +107,14 @@
           "manifest": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema9"}
+            "items": {"$ref": "#/$defs/__schema14"}
           },
           "aiUse": {
             "anyOf": [
               {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema10"}
+                "items": {"$ref": "#/$defs/__schema15"}
               },
               {
                 "type": "object",
@@ -122,7 +133,7 @@
           "disclosure": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema11"}
+            "items": {"$ref": "#/$defs/__schema16"}
           }
         },
         "required": ["manifest", "aiUse", "disclosure"],
@@ -132,10 +143,10 @@
         "type": "object",
         "properties": {
           "pieceRecord": {"type": "string", "minLength": 1, "maxLength": 60},
-          "estimate": {"$ref": "#/$defs/__schema12"},
+          "estimate": {"$ref": "#/$defs/__schema17"},
           "actual": {
             "anyOf": [
-              {"$ref": "#/$defs/__schema12"},
+              {"$ref": "#/$defs/__schema17"},
               {
                 "type": "object",
                 "properties": {
@@ -165,7 +176,7 @@
           {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema13"}
+            "items": {"$ref": "#/$defs/__schema18"}
           },
           {
             "type": "object",
@@ -184,11 +195,12 @@
       "changelog": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema14"}
+        "items": {"$ref": "#/$defs/__schema19"}
       }
     },
     "required": [
       "summary",
+      "attentionCase",
       "files",
       "checkReport",
       "makersScores",
@@ -458,6 +470,34 @@
       "__schema7": {
         "type": "object",
         "properties": {
+          "artifact": {"$ref": "#/$defs/__schema8"},
+          "version": {"$ref": "#/$defs/__schema9"}
+        },
+        "required": ["artifact", "version"],
+        "additionalProperties": false,
+        "description": "the brief; one of builtFrom"
+      },
+      "__schema8": {"type": "string", "const": "creative-brief"},
+      "__schema9": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "__schema10": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80,
+        "description": "the copy asset whose hook is shown"
+      },
+      "__schema11": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "description": "seen and read in the first two seconds"
+      },
+      "__schema12": {
+        "type": "object",
+        "properties": {
           "destinationId": {"type": "string", "minLength": 1, "maxLength": 20},
           "fileName": {
             "type": "string",
@@ -517,7 +557,7 @@
         ],
         "additionalProperties": false
       },
-      "__schema8": {
+      "__schema13": {
         "type": "object",
         "properties": {
           "item": {"type": "integer", "minimum": 1, "maximum": 40},
@@ -540,7 +580,7 @@
         "required": ["item", "inputUsed", "result", "evidence"],
         "additionalProperties": false
       },
-      "__schema9": {
+      "__schema14": {
         "type": "object",
         "properties": {
           "id": {"type": "string", "minLength": 1, "maxLength": 60},
@@ -552,7 +592,7 @@
         "required": ["id", "kind", "covers", "holder", "limits"],
         "additionalProperties": false
       },
-      "__schema10": {
+      "__schema15": {
         "type": "object",
         "properties": {
           "part": {"type": "string", "minLength": 1, "maxLength": 200},
@@ -563,7 +603,7 @@
         "required": ["part", "provider", "model", "step"],
         "additionalProperties": false
       },
-      "__schema11": {
+      "__schema16": {
         "type": "object",
         "properties": {
           "destinationId": {"type": "string", "minLength": 1, "maxLength": 20},
@@ -572,12 +612,12 @@
         "required": ["destinationId", "disclosure"],
         "additionalProperties": false
       },
-      "__schema12": {
+      "__schema17": {
         "type": "integer",
         "minimum": 0,
         "maximum": 9007199254740991
       },
-      "__schema13": {
+      "__schema18": {
         "type": "object",
         "properties": {
           "item": {"type": "string", "minLength": 1, "maxLength": 300},
@@ -595,7 +635,7 @@
         "required": ["item", "heldFor", "who"],
         "additionalProperties": false
       },
-      "__schema14": {
+      "__schema19": {
         "type": "object",
         "properties": {
           "version": {

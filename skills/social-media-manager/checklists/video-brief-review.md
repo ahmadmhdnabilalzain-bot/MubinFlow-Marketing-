@@ -2,6 +2,16 @@
 
 Run before sending a `video-brief` to the Creative Director.
 
+## Must pass: the case for attention
+
+- [ ] The brief points to the case in the `creative-brief` (`caseOf`),
+      names the copy asset whose hook is shown, and states the first
+      frame: what is seen and read in the first two seconds.
+- [ ] The first frame would stop a scroll with the sound off; the hook
+      is kept by the script and nothing is invented or promised as reach.
+
+## The rest
+
 - [ ] One message, stated in one sentence.
 - [ ] Hook written out for the first second, picture and words; it is
       judged later on 3-second views (hook rate, measurement pack).

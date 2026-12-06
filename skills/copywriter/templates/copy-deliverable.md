@@ -15,7 +15,8 @@ A person makes every release.
 - Version: v<n>, <YYYY-MM-DD>; whole number, up on every revision
 - Author: `copywriter`
 - Status: draft | in review | changes requested | signed off | released
-- Built from: `creative-brief` v<n>, `creative-direction` v<n>; also
+- Built from: `brand-guidelines` v<n>, `creative-brief` v<n>,
+  `creative-direction` v<n>; also
   useful, each with its version: `content-calendar`, `keyword-map`,
   `landing-page-spec`, `lifecycle-map`, `research-dossier`,
   `content-pillars`, `brand-guidelines`, `video-brief`,
@@ -64,6 +65,22 @@ A person makes every release.
 - Title and description: for video and articles; or Not applicable.
 - Variant: the creative id of the variant, and the one variable it changes
   from the control, or "control".
+
+## Attention case
+
+The case is written once, in the `creative-brief`; this document points
+to it. One row per asset, or per pair of assets (the Arabic and English
+twins); a row that names no asset fails. Hooks in each language of the
+asset (en, ar). A hook that makes a claim names the rows of the claims
+log (`id`) that hold its proof. No promise of reach.
+
+- `asset id`, `its twin`
+  - Case of: `creative-brief` v<n> (it is in Built from).
+  - Hook as written: en "..."; ar "...".
+  - Changed from the brief's hook, and why: or "nothing".
+  - Proof: claims-log rows `id` (the row's short name in the Claim column),
+    when the hook makes a claim.
+
 
 ## Claims log
 - One row per claim. Type: fact | number | comparison | superlative |

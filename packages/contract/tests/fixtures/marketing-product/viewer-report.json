@@ -83,6 +83,39 @@
       "question": "words-on-screen-readable",
       "result": "not-applicable",
       "reasonData": "No words on screen."
+    },
+    {
+      "question": "about-after-two-seconds",
+      "result": "answered",
+      "answerData": "A cup of coffee being poured.",
+      "confidence": 0.8,
+      "range": {
+        "startMs": 0,
+        "endMs": 5000
+      },
+      "problemFound": false
+    },
+    {
+      "question": "first-frame-stops-a-scroll",
+      "result": "answered",
+      "answerData": "The first frame shows the pour, close and moving.",
+      "confidence": 0.8,
+      "range": {
+        "startMs": 0,
+        "endMs": 5000
+      },
+      "problemFound": false
+    },
+    {
+      "question": "one-thing-remembered",
+      "result": "answered",
+      "answerData": "The pour.",
+      "confidence": 0.8,
+      "range": {
+        "startMs": 0,
+        "endMs": 5000
+      },
+      "problemFound": false
     }
   ],
   "cost": 30000,

@@ -16,6 +16,7 @@ import { marketingReadView } from "./orchestrator-facts";
 import { marketingSizeCheck } from "./toolhost-size";
 import { marketingRecommendCheck } from "./toolhost-recommend";
 import { marketingCiteCheck, marketingCiteSweep } from "./toolhost-cite";
+import { marketingReviewCheck } from "./toolhost-review";
 import {
   marketingAuditMove, marketingMoveFacts, marketingMoveStored,
   marketingMajorOf,
@@ -139,6 +140,8 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
       const cite = await marketingCiteCheck(env, tx, i);
       if (cite) return marketingRefuse("not-rendered", cite.message
         .replace(/^not-rendered: /, ""));
+      const rev = await marketingReviewCheck(env, tx, i);
+      if (rev) return rev;
       const size = await marketingSizeCheck(env, tx, i);
       if (size) return marketingRefuse("over-size", size.message
         .replace(/^over-size: /, ""));

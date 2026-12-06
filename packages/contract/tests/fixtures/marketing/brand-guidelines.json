@@ -114,7 +114,24 @@
         "$lines": [
           "Roasted this week. At your door in five days."
         ]
-      }
+      },
+      "provenance": [
+        {
+          "element": "name and logo",
+          "madeBy": "client",
+          "note": "supplied by Layla, kept as drawn"
+        },
+        {
+          "element": "roast-date stamp",
+          "madeBy": "agency",
+          "note": "made for the kraft label, from the dispatch log"
+        },
+        {
+          "element": "palette and type",
+          "madeBy": "agency",
+          "note": "the client had a green; the agency set the full palette"
+        }
+      ]
     },
     "logoSystem": {
       "versions": [

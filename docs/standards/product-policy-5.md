@@ -1,6 +1,6 @@
 # The product policy map, part 5
 
-Part 5 of 6.
+Part 5 of 7.
 
 #### `website`
 Website: not available yet.
@@ -82,6 +82,16 @@ Holds when in scope: the released plan says so.
 Row: creative-brief needs work-request (draft).
 When: the work is asked for by a client's request.
 Holds when in scope: the producing agent only.
+
+#### `piece-carries-arabic`
+Row: creative-brief needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `piece-carries-arabic`
+Row: creative-direction needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
 
 #### `piece-carries-arabic`
 Row: copy-deliverable needs arabic-brand-sheet (signed-off).
@@ -275,15 +285,3 @@ Service: always. Cadence: weekly.
 Client approval: none. Release: no.
 Screen: none.
 Needs: project-plan, task-log.
-
-#### `task-log`
-Service: always. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.
-
-#### `work-request`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief, proposal, roadmap-90d.

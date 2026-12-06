@@ -122,6 +122,16 @@
   check your position, what to prepare, and when to ask an adviser."
 - Variant: `thw_c0311`; control; single version.
 
+## Attention case
+
+The case is in the `creative-brief`; each row adds the hook as written.
+
+- `thw_c0311_doc_en_v2`
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Corporate tax registration in the UAE: what free zone
+    founders need to check"
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
+
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |
 |---|---|---|---|---|

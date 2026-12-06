@@ -174,9 +174,20 @@ export type MarketingRenderOutput = z.infer<typeof MarketingRenderOutput>;
  * A design deliverable has no such table: its `summary.limits` holds
  * the same text. */
 export const MARKETING_VIEWER_HOLD = {
-  itemPrefix: "viewer not answered: ", heldFor: "final-listen",
+  itemPrefix: "viewer not answered: ",
+  /** For a question the viewer answered and found a problem in. */
+  foundPrefix: "the viewer found a problem: ",
+  heldFor: "final-listen",
   who: "client", designField: ["summary", "limits"],
 } as const;
+
+/** Whether a deliverable's words carry a hold of the viewer: of a
+ * question it did not answer, or one it found a problem in. The one
+ * place that reads both prefixes. */
+export function marketingHoldWords(words: string): boolean {
+  return words.includes(MARKETING_VIEWER_HOLD.itemPrefix)
+    || words.includes(MARKETING_VIEWER_HOLD.foundPrefix);
+}
 
 /** The questions that need sound. For a file that has a sound track
  * they are held unless answered; `not-applicable` is accepted only

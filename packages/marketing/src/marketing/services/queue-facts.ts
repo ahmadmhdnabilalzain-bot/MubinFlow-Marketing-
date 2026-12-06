@@ -16,6 +16,7 @@ import {
 import {
   marketingActRefuse, type MarketingActAnswer,
 } from "./queue-types";
+import { marketingAttentionHoldOf } from "./toolhost-review";
 
 type Reads = Pick<MarketingStoreOps, "get" | "list">;
 type Judged = MarketingCarryInput["facts"];
@@ -84,7 +85,9 @@ async function oneItem(r: Reads, client: string, a: MarketingAction,
   const usage = record && usages.find((u) => u.record === record.id);
   const total = kindOf(a)?.kind === "paid"
     ? { totalEnforced: await totalEnforced(r, client, a) } : {};
-  return { facts: { ...base, ...total, ...(record ? { record } : {}) },
+  const held = await marketingAttentionHoldOf(r, client, a.item);
+  return { facts: { ...base, ...total, ...(record ? { record } : {}),
+    ...(held ? { attentionHold: true } : {}) },
     flags: f.records.map((x) => ({ id: x.record.never,
       raisedAt: x.record.raisedAt })), ...(usage ? { usage } : {}) };
 }
