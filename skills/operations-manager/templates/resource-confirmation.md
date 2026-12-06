@@ -1,10 +1,12 @@
 # Template: resource-confirmation
 
-Producer: `operations-manager`. No sign-off step: it stays inside the
-agency. Readers: `project-manager` (agents, seats and start date),
-`account-manager`, `managing-director` (people, hours and tools). Made
-after the onboarding pack; the `project-plan` is built from it later.
-Risks and decisions are rows of Open items.
+Producer: `operations-manager`. No sign-off and no release step: it
+stays inside the agency. Readers: `project-manager` (agents, seats and
+start date), `account-manager`, `managing-director` (people, hours and
+tools). Made after the onboarding pack; the `project-plan` is built from
+it later. In every table each column has a value in each row; a cell is
+a dash only where the template says so. People named are an agent id,
+`client` or a named person with their role.
 
 ```
 # Resources confirmed for a client (`resource-confirmation`)
@@ -12,38 +14,49 @@ Risks and decisions are rows of Open items.
 - Client: <client>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `operations-manager`
-- Status: draft | in review | released | superseded
+- Status: draft | in review | superseded
 - Built from: `proposal` v<n>, `client-brief` v<n>,
   `access-checklist` v<n>, `onboarding-pack` v<n>
 
 ## People
-Table: person, agent or freelancer; role; weekly available hours;
-planned hours weeks 1 to 4; load (%); decision for each above 80 per
-cent and who decides it. Include the releasers and reviewers whose
-time the plan needs.
+Table: person or agent (agent id, freelancer or named person with
+role), role, available hours per week, planned hours per week (average
+of weeks 1 to 4), load (%), decision, who decides (agent id or named
+person with role). For an agent, available hours and load may be a
+dash (elastic capacity); planned hours is then the human review time its
+output needs. Every row above 80 per cent has a decision other than
+"hold".
 
 ## Hours
-Scope summary in one paragraph. Table: role, hours per week in months
-1, 2 and 3; the overrun ratio used and where it came from. Cost to
-serve per month in AED against the retainer (internal only).
+Scope summary (one paragraph). Table: role, hours per week in month 1,
+month 2, month 3. Overrun ratio used and where it came from. Cost to
+serve in AED per month for months 1 and 3, the retainer in AED, and the
+margin (%) each month. Internal only.
 
 ## Tools
-Table: tool, need, owner, seat held or requested, cost per month in
-AED, data classes and region, renewal date (YYYY-MM-DD). Then access:
-per asset, owner, second admin, role granted per person (least
-privilege), grant date, expiry for freelancers and agents.
+Two tables. Seats: tool, need, owner (agent id), seat (held | requested
+| excluded). Terms: tool, cost per month (AED), data classes (what
+personal or client data enters it), region, renewal date (YYYY-MM-DD).
+Cost and renewal date may be a dash
+only for a tool marked excluded. Then two access tables. Owners: asset,
+owner (`client` or named person with role), second admin. Grants:
+asset, person or agent, role granted, grant date (YYYY-MM-DD), expiry
+(YYYY-MM-DD for freelancers; a dash for staff and agents, whose access
+ends at the leaver steps).
 
 ## Start date
-The earliest date (YYYY-MM-DD) at which People, Hours and Tools are all
-true, plus the client's approval time, and the reason for that date.
+The date (YYYY-MM-DD); the earliest date at which People, Hours and
+Tools are all true; the client's approval time in working days; the
+date of the first review by the client; the reason for the date.
 
 ## Open items
 | Item | Owner | Due |
 Decisions needed (hire, later start, smaller first phase), dependencies
-(access not granted, tools awaiting purchase), risks.
+(access not granted, tools awaiting purchase) and risks. Due is a date
+or a dash.
 
 ## Hand-off
 | To | What they do next | By |
-One row each for `project-manager`, `account-manager`,
-`managing-director`.
+One row each for `project-manager`, `account-manager` and
+`managing-director`. By is a date or a dash.
 ```

@@ -1,23 +1,23 @@
 # Standard operating procedure (`sop`)
 
 - Client: Daleel Home Care (fixture client 2, fictional)
-- Version: v1.0, 2026-12-06
+- Version: v1, 2026-12-06
 - Author: `operations-manager`
 - Status: signed off
-- Built from: three past capacity days in the dispatch spreadsheet and
-  the paid media plan as read
+- Built from: `task-log` v3, `project-plan` v2, and three past capacity
+  days in the dispatch spreadsheet
 - Sign-off: `managing-director`, 2026-12-06
 
 ## Identity
 
-```
-SOP id:       OPS-PPC-07
-Title:        Slow down and restart paid search when technicians are full
-Owner:        `operations-manager`   Backup: `project-manager`
-Review date:  2027-06-06
-Applies to:   Daleel Home Care, Google Ads search campaigns, Abu Dhabi
-              and Al Ain. Not to Google Business Profile or organic.
-```
+- SOP id: OPS-PPC-07
+- Title: Slow down and restart paid search when technicians are full
+- Owner: `operations-manager`
+- Backup: `project-manager`
+- Review date: 2027-06-06
+- Applies to: Daleel Home Care, Google Ads search campaigns, Abu Dhabi
+  and Al Ain.
+- Does not apply to: Google Business Profile, organic work.
 
 ## Purpose
 
@@ -35,12 +35,13 @@ dispatch spreadsheet, the campaign list with daily budgets.
 
 ## Roles
 
-- Dispatcher (client): reports capacity; confirms Green for a restart.
-- PPC specialist agent: owns the campaigns; changes budgets inside its
-  standing release (the limits in the `paid-media-plan`, signed by the
-  performance lead). It safe-stops its own campaigns under this SOP.
-- Operations Manager: owns this SOP, checks the log.
-- Account manager: tells Khalid (owner) of any stop.
+- Mariam, dispatcher (`client`): reports capacity; confirms Green for a
+  restart.
+- `ppc-specialist`: owns the campaigns; changes budgets inside its
+  standing release (the limits in the `paid-media-plan`, signed by a
+  person); safe-stops its own campaigns under this SOP.
+- `operations-manager`: owns this SOP, checks the log.
+- `account-manager`: tells Khalid, owner (`client`), of any stop.
 
 ## Tools and access
 
@@ -115,26 +116,29 @@ brand search); the dispatcher confirmed.
 
 ## Outputs and records
 
-Output: the capacity log (fields: time, state, action, before, after,
-signer). Kept for 12 months in agency storage, references to
+Capacity log: one row per check with time, state, action, before,
+after, signer. Kept 12 months in agency storage; references to
 campaigns only, no customer data.
 
 ## Time and service level
 
 Each check takes 10 minutes. Response to a status change: within 30
-minutes during working hours.
+minutes during working hours (08:00 to 17:00, Monday to Friday).
 
 ## Change log
 
 | Date | Version | Change | Reason | Signer |
 |------|---------|--------|--------|--------|
-| 2026-12-06 | v1.0 | First version | Capacity peak | `managing-director` |
+| 2026-12-06 | v1 | First version | Capacity peak | `managing-director` |
 
 ## Test record
 
-2026-12-06: the project manager followed steps 1 to 5 on a past Amber
-day without help. Two questions about the 24 and 48 hour rule were
-fixed in step 1.
+- Tester: `project-manager`
+- Date: 2026-12-06
+- Asked: what the 24 and 48 hour rule counts from; whether call
+  extensions stay on in Red.
+- Fixed: step 1 now states the time the state is read from; step 4
+  says call extensions stay on.
 
 ## Open items
 | Item | Owner | Due |
@@ -145,5 +149,6 @@ fixed in step 1.
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| all roles | Read the SOP; `ppc-specialist` runs it | 2026-12-07 |
-| `account-manager` | Tell Khalid of an emergency stop | on event |
+| `all` | Read the SOP | 2026-12-07 |
+| `ppc-specialist` | Run steps 1 to 8 per status change | 2026-12-07 |
+| `account-manager` | Tell Khalid, owner (client), of an emergency stop | - |

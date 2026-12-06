@@ -1,10 +1,12 @@
 # Template: sop
 
 Producer: `operations-manager`. Sign-off: `managing-director`. Readers:
-every agent. An `sop` signed off by the Managing Director is adopted by
-the Operations Manager alone; a change that widens a release level, a
-limit or a standing release is outside it and goes to a person.
-Risks, decisions and dependencies are rows of Open items.
+every agent. A signed-off `sop` is adopted by the Operations Manager
+alone; a change that widens a release level, a limit or a standing
+release is outside it and goes to a person. In every table each column
+has a value in each row; a cell is a dash only where the template says
+so. People named are an agent id, `client` or a named person with their
+role.
 
 ```
 # Standard operating procedure (`sop`)
@@ -14,13 +16,13 @@ Risks, decisions and dependencies are rows of Open items.
 - Author: `operations-manager`
 - Status: draft | in review | changes requested | signed off |
   superseded
-- Built from: <artifact ids and v<n>>, then plain words for observed
+- Built from: `<artifact-id>` v<n>, ..., then plain words for observed
   runs and logs
 - Sign-off: `managing-director`, <YYYY-MM-DD>
 
 ## Identity
-SOP id, title (verb and object), owner and backup (agent ids), review
-date (YYYY-MM-DD), who and what it applies to and does not apply to.
+Bullets: SOP id; title (verb and object); owner and backup (agent
+ids); review date (YYYY-MM-DD); applies to; does not apply to.
 
 ## Purpose
 One sentence: the outcome and the error it prevents.
@@ -30,7 +32,8 @@ What starts it (event, time, request) and the artifact ids needed
 before step 1.
 
 ## Roles
-Who does, who signs off, who releases, who is told. Name roles.
+Who does, who signs off, who releases, who is told. Name roles as agent
+ids, `client` or a named person with role.
 
 ## Tools and access
 Each tool, the account type and the permission level used.
@@ -44,7 +47,6 @@ If-then rules with thresholds and who to hand to.
 
 ## Quality gate
 What is checked, by whom, with what evidence, and the fail action.
-Link the checklist.
 
 ## Guardrails
 Hard "never" rules only.
@@ -53,22 +55,27 @@ Hard "never" rules only.
 What goes wrong, how to spot it, what to do.
 
 ## Outputs and records
-Artifact id produced, where stored, what is logged, retention.
+Artifact id or log produced, where stored, what is logged, retention in
+months.
 
 ## Time and service level
-Expected effort and the longest wait at each hand-off.
+Expected effort per run, and the longest wait at each hand-off.
 
 ## Change log
-Table: date, version, change, reason, signer.
+Table: date (YYYY-MM-DD), version (v<n>), change, reason, signer (agent
+id).
 
 ## Test record
-Who tested, when (YYYY-MM-DD), what they asked, what was fixed.
+Bullets: tester (agent id or named person with role); date
+(YYYY-MM-DD); what they asked; what was fixed.
 
 ## Open items
 | Item | Owner | Due |
-Risks, decisions still open and dependencies the reader must know.
+Risks, decisions still open and dependencies the reader must know. Due
+is a date or a dash.
 
 ## Hand-off
 | To | What they do next | By |
-One row for the roles that follow the SOP and who trains them.
+One row: `all` (the consumers are every agent) and what they do next.
+Add rows for roles with a specific next action. By is a date or a dash.
 ```
