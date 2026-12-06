@@ -47,8 +47,8 @@ proof: held out of marketing, kept for order messages. Sendable now:
   leaves room, but a blanket code trains waiting).
 - F4 skipped for subscribers (their own cadence).
 - F7: 14 per cent of COD orders are refused at the door, so a confirmation
-  before dispatch is worth more than a basket email. WhatsApp utility message for COD confirmation using phone opt-in
-  at checkout; undelivered COD orders exit F5 and F3 upsell.
+  before dispatch is worth more than a basket email. WhatsApp utility message for COD
+  confirmation, using the phone opt-in at checkout; undelivered COD orders exit F5 and F3 upsell.
 - Priority: F7 and order updates, then F2, F6, F4, F3, F5, F1. A contact
   sits in one promotional flow at a time.
 - Release gate for any flow: first week capped at 100 entrants a day;
