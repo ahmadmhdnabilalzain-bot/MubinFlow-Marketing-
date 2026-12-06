@@ -59,12 +59,17 @@
   },
   "body": {
     "reference": {
-      "name": "Corporate tax, dated and plain",
+      "name": "\"Corporate tax, dated and plain\".",
+      "assets": {
+        "$lines": [
+          "a LinkedIn carousel series and a landing-page hero."
+        ]
+      },
       "makers": [
         "copywriter",
         "graphic-designer"
       ],
-      "rounds": [
+      "roundDates": [
         {
           "round": 1,
           "due": "2026-12-14"
@@ -76,19 +81,18 @@
       ]
     },
     "objective": {
-      "objective": {
+      "metric": "qualified leads a month.",
+      "target": {
         "$lines": [
-          "Raise qualified leads from 8 to 25 a month at no",
-          "more than AED 900 each (strategy goal). This brief",
-          "serves the first four weeks: generate 40",
-          "discovery-call requests from founders and finance",
-          "managers, at no more than AED 900 each."
+          "25 a month (from 8), at no more than AED 900 each."
         ]
       },
-      "metric": "qualified leads a month",
-      "target": {
-        "value": 25,
-        "unit": "count"
+      "briefGoal": {
+        "$lines": [
+          "40 discovery-call requests from founders and finance",
+          "managers in the first four weeks, at no more than",
+          "AED 900 each."
+        ]
       }
     },
     "audience": {
@@ -132,16 +136,23 @@
     },
     "toneAndVoice": {
       "traits": [
-        "Direct",
+        "direct",
         "calm",
         "exact"
       ],
       "sampleLine": {
         "$lines": [
-          "From 1 July, check this one thing before you file."
+          "\"From 1 July, check this one thing before you file.\""
         ]
       },
-      "languageMix": "both"
+      "language": "both",
+      "languageMix": {
+        "$lines": [
+          "English first; an Arabic version of the landing hero",
+          "for owners who prefer Arabic, written in Arabic by",
+          "the copywriter, not translated."
+        ]
+      }
     },
     "deliverables": [
       {
@@ -264,32 +275,25 @@
         {
           "reference": {
             "$lines": [
-              "a dated regulatory bulletin with one big number per",
+              "A dated regulatory bulletin with one big number per",
               "card"
             ]
           },
           "reason": {
             "$lines": [
-              "calm and exact builds trust; alarm sells fear and",
-              "breaks the voice."
+              "it shows the date and the rule first."
             ]
           }
         },
         {
-          "reference": "a clean newsletter masthead",
-          "reason": {
-            "$lines": [
-              "calm and exact builds trust; alarm sells fear and",
-              "breaks the voice."
-            ]
-          }
+          "reference": "A clean newsletter masthead",
+          "reason": "it keeps the layout calm."
         },
         {
-          "reference": "a partner-signed note",
+          "reference": "A partner-signed note",
           "reason": {
             "$lines": [
-              "calm and exact builds trust; alarm sells fear and",
-              "breaks the voice."
+              "it carries personal accountability."
             ]
           }
         }
@@ -298,32 +302,31 @@
         {
           "reference": {
             "$lines": [
-              "a tax-season \"countdown\" with red alarms"
+              "A tax-season \"countdown\" with red alarms"
             ]
           },
           "reason": {
             "$lines": [
-              "calm and exact builds trust; alarm sells fear and",
-              "breaks the voice."
+              "it sells fear and breaks the voice."
             ]
           }
         },
         {
-          "reference": "a stock icon grid of coins",
-          "reason": {
-            "$lines": [
-              "calm and exact builds trust; alarm sells fear and",
-              "breaks the voice."
-            ]
-          }
+          "reference": "A stock icon grid of coins",
+          "reason": "it is generic and says nothing."
         }
       ]
     },
     "success": {
-      "primaryMetric": "discovery calls per AED",
-      "target": {
+      "primaryMetric": {
         "$lines": [
-          "40 calls at AED 900 or less each by 2027-01-12"
+          "discovery calls per AED; target 40 calls at AED 900",
+          "or less each by 2027-01-12."
+        ]
+      },
+      "guardrail": {
+        "$lines": [
+          "no corrections needed after publication."
         ]
       },
       "reviewCriteria": [
