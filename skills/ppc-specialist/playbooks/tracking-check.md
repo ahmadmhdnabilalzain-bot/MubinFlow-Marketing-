@@ -6,7 +6,8 @@ Before every launch, and after any site, tag, form or payment change.
 
 ## Inputs
 
-`measurement-plan`, `campaign-build`, `qa-report` (page and form
+`measurement-plan`, `access-checklist` (who holds which account
+role), `campaign-build`, `qa-report` (page and form
 checks), tag manager access via the
 client's granted role (never a shared login), test device.
 
@@ -36,13 +37,13 @@ client's granted role (never a shared login), test device.
    [S35].
 9. Reconcile five test conversions with the client's record (sheet,
    CRM). Done when the counts match.
-10. Write the result in the build sheet, section 8.
+10. Write the result in the build sheet, section 7.
 
 ## Decision points
 
 - Any outcome not tracked: do not launch the campaign that optimises
   to it. Launch with a proxy only if the plan says so and the
-  performance lead approves.
+  performance lead signs off.
 - Sahaab case: "page views only" tracking means no launch until booking
   events work.
 

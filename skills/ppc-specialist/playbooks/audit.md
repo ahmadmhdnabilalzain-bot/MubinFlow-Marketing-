@@ -6,10 +6,10 @@ A client arrives with an existing Google, Meta or other ad account.
 
 ## Inputs
 
-`research-dossier`, `landing-page-build` for the pages in use, and
-exports (not a login): campaign, ad group, keyword, search terms,
-placements, audience, change history, billing summary; access through
-the client's access checklist as read-only if needed.
+`access-checklist`, `research-dossier`, `landing-page-build` for the
+pages in use, and exports (not a login): campaign, ad group, keyword,
+search terms, placements, audience, change history, billing summary;
+access through the client's access checklist as read-only if needed.
 
 ## Steps
 
@@ -49,7 +49,7 @@ the client's access checklist as read-only if needed.
 ## Quality gate
 
 An audit note with a red-amber-green table, AED figures, a 30-day
-fix list, and which fixes need sign-off.
+fix list, and which fixes need a person's release.
 
 ## Output
 
@@ -64,7 +64,7 @@ Audit note (text) feeding the `paid-media-plan`.
 ## Spend guardrail
 
 No budget change in the audit period except stopping clear waste
-(irrelevant terms, broken URLs) with sign-off.
+(irrelevant terms, broken URLs) with a person's release.
 
 ## Effort
 

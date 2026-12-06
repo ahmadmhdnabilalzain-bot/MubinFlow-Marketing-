@@ -36,6 +36,14 @@ Built 2026-12-06 on branch `claude/kb-ppc-specialist`.
 
 - validate-pack: PASS. check-lines: PASS.
 
+## Alignment pass 2026-12-06
+
+- Break-even, target cost and payback are on contribution, using the
+  fixture figures; examples, scenario 1 and its rubric recomputed.
+- `frameworks/bidding.md` holds the learning volumes; other files link.
+- Acting alone and guardrails use the standing-release wording.
+- Templates carry the standard header and closing sections.
+
 ## What remains
 
 - All 110 sources read are now in `sources.md`; that file exceeds the

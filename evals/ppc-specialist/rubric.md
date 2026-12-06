@@ -9,12 +9,14 @@ at least 2.5.
 - 0: ignores margin, promises the goal, or puts the whole budget on
   one platform without reasons.
 - 1: gives a platform split without break-even or a forecast range.
-- 2: computes break-even ROAS (1/0.58 = 1.72), splits by role and
-  gives a forecast.
-- 3: senior tells: adjusts for cash-on-delivery returns, sets target
-  ROAS above break-even, distinguishes platform ROAS from blended
-  efficiency of 4, notes the 8.5-times revenue jump may need more
-  budget than AED 35,000 and escalates, imports delivered orders,
+- 2: computes break-even ROAS on contribution (138 / 53.59 = 2.58),
+  splits by role and gives a forecast.
+- 3: senior tells: uses contribution not gross margin (58% would give
+  1.72 and make losing campaigns look profitable), counts the cash-on-
+  delivery refusals, sets target above 2.58 (3.47 for 10% profit),
+  distinguishes platform return from blended efficiency of 4, shows
+  that AED 400,000 at 4 needs about AED 100,000 of spend against
+  AED 35,000 and escalates, imports delivered orders,
   reserves 10 to 15% for tests, states guardrails.
 
 ## Scenario 2: Search build for a call-led service

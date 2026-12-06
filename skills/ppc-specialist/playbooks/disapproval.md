@@ -40,7 +40,9 @@ sector rules, the approvals held.
   services) [S56][S57].
 - Alcohol ads are not allowed on Meta in the UAE [S101].
 - Licensed operators may advertise gaming on Google in the UAE from
-  10 March 2026 [S102].
+  10 March 2026 [S102]. It remains a compliance stop (see the
+  stop rules in the [compliance pack](../../compliance/SKILL.md))
+  whatever the platform allows.
 - Sensitive categories cannot use customer lists or lookalikes on
   Google [S58].
 

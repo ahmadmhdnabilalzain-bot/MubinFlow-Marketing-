@@ -30,8 +30,8 @@ wants to replace Display campaigns.
    value-based [S30]. Minimum average daily budget is USD 5 or its
    equivalent, and a target CPA wants a budget of 10 times the
    target [S30].
-6. Value-based target ROAS needs 50 conversions in 35 days, 10 in the
-   last 7, per campaign (or 100 account-wide) [S18].
+6. Value-based target ROAS: use the Demand Gen volume in
+   [bidding](../frameworks/bidding.md).
 7. Frequency: for video reach choose target frequency where offered
    ([frequency](../frameworks/frequency-placements.md)).
 8. Measure: judge on assisted and lift, not on last click

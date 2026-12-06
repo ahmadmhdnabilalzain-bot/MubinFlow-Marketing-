@@ -49,7 +49,7 @@ creative), client outcome sheet, change log, plan targets.
 - Fix: 10 to 30% over target for two weeks; fix one thing at a time:
   landing page, then audience, then creative, then bid.
 - Cut: over 30% above target for 30 or more conversions, or two
-  conversion cycles; pause or reduce 30%.
+  conversion cycles; reduce 30% (prepared for release at level 1).
 - Never cut a campaign inside learning.
 
 ## What to check first when results are bad

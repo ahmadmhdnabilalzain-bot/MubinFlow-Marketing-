@@ -7,9 +7,8 @@ campaigns; split only for a reason from the list below.
 
 ## Principle
 
-Automated bidding learns from conversions. Each campaign (Google) or ad
-set (Meta) needs enough of them: about 30 a month on Google and about
-50 a week on Meta [S16][S2]. Spreading AED 18,000 over
+Automated bidding learns from conversions. Each campaign or ad set needs
+the volume stated in [bidding](bidding.md). Spreading AED 18,000 over
 twelve campaigns starves all of them.
 
 ## Split only for
@@ -27,7 +26,8 @@ twelve campaigns starves all of them.
 
 - Match types alone, devices alone, or every keyword theme when the
   volume per theme is under 100 clicks a month [judgment].
-- Audiences inside Meta when each would get under 50 results a week:
+- Audiences inside Meta when each would fall short of the learning
+  volume in [bidding](bidding.md):
   merge them and let the platform broaden.
 
 ## Volume test

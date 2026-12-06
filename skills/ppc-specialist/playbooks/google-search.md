@@ -44,7 +44,8 @@ be live and checked), tracking status.
 
 - Daily budget under AED 60 per campaign: use one campaign with two ad
   groups, not three campaigns [judgment].
-- Broad match: only after 30 conversions a month and a test.
+- Broad match: only after the volume in
+  [bidding](../frameworks/bidding.md) and a test.
 - Dynamic search ads: only when the site is large and well structured.
 
 ## Quality gate

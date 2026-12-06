@@ -43,7 +43,7 @@ the sizes and windows below were read today.
    (booked patients, purchasers in the last 30 days), employees where
    a list exists, and existing customers from new-customer goals.
 5. Lookalike size: smallest percentage that still delivers 50 results
-   a week; widen when learning is limited [S3].
+   a week ([bidding](bidding.md)); widen when learning is limited [S3].
 6. Keep audience overlap low: two ad sets targeting the same people
    bid against each other and cause learning limited [S3].
 

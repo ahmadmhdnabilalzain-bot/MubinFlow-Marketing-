@@ -2,12 +2,13 @@
 
 ## Trigger
 
-A signed `marketing-strategy` and `budget-allocation` arrive, or a
+A signed-off `budget-allocation` and `marketing-strategy` arrive, or a
 quarter ends and a new plan is due.
 
 ## Inputs
 
-`marketing-strategy`, `budget-allocation`, `measurement-plan`,
+`budget-allocation` (signed off; the plan turns it into campaigns),
+`marketing-strategy`, `measurement-plan`, `access-checklist`,
 `keyword-map`, `research-dossier`, `optimisation-plan` (when one
 exists), client brief baseline, last report if any.
 
@@ -16,7 +17,8 @@ exists), client brief baseline, last report if any.
 1. Restate the goal as a number and a date, and the stage the client
    pays for (booked consultation, qualified lead, purchase). Done when
    one sentence holds goal, number, date and stage.
-2. Compute break-even ([break-even](../frameworks/break-even.md)).
+2. Compute break-even on contribution
+   ([break-even](../frameworks/break-even.md)).
    Done when target CPA or ROAS sits at or below break-even.
 3. Back-solve the budget the goal needs: leads required divided by
    conversion rates, times forecast CPA. Done when you can say whether
@@ -54,7 +56,7 @@ exists), client brief baseline, last report if any.
 
 ## Quality gate
 
-Sign-off checklist passes; performance lead approves.
+Sign-off checklist passes; performance lead signs off.
 
 ## Output
 
@@ -69,8 +71,8 @@ Sign-off checklist passes; performance lead approves.
 
 ## Spend guardrail
 
-The plan sets the caps; nothing is spent until sign-off and the
-[pre-launch checklist](../checklists/pre-launch.md).
+The plan sets the caps; nothing is spent until sign-off, a person's
+release and the [pre-launch checklist](../checklists/pre-launch.md).
 
 ## Effort
 

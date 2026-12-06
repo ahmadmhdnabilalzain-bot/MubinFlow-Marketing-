@@ -5,6 +5,28 @@ Verified: 2026-12-06
 Use to pick a strategy, to decide whether a campaign has enough data,
 and to decide whether to change something or wait.
 
+## Home: learning volumes and bidding behaviour
+
+This file is the one place that states how many results each platform's
+bidding needs and how long learning lasts. Other files name it. Each
+figure was read on the platform's own page on 2026-12-06 (sources
+below); platforms revise them, so re-check before quoting a client.
+
+- Google: judge a strategy over periods with at least 30 conversions,
+  and 50 for return-based strategies [S16]. Learning status lasts
+  at most 7 days [S19].
+- Google Demand Gen return bidding: 50 conversions in 35 days (10 in
+  the last 7) per campaign, or 100 in 35 days account-wide [S18].
+- Meta: learning ends after about 50 results in the week after the last
+  significant edit [S2].
+- TikTok: volatility falls after about 25 results or 7 days; 50
+  conversions is the key sign of leaving learning [S75][S76].
+- LinkedIn: run at least 7 days with four or more creatives per ad set
+  [S61].
+- Rule for this agency: a campaign or ad set that cannot reach its
+  platform's volume in the window is merged or moved to a more frequent
+  event ([structure](structure.md)).
+
 ## Google Smart Bidding
 
 - Strategies: Target CPA and Target ROAS (named "Max conversions with
@@ -31,21 +53,16 @@ and to decide whether to change something or wait.
 
 ## Meta
 
-- Learning ends usually after about 50 results in the week after the
-  last significant edit [S2].
 - Significant edits (reset learning): any targeting or creative
   change, optimisation event change, a new ad, a pause of 7 days or
   more, a bid strategy change [S4].
-- "Learning limited" means the ad set is unlikely to reach 50 events;
-  causes are small audience, low budget, low bid, auction overlap, a
-  rare optimisation event and too many ads [S3].
+- "Learning limited" means the ad set is unlikely to reach the learning
+  volume above; causes are small audience, low budget, low bid, auction
+  overlap, a rare optimisation event and too many ads [S3].
 
 ## Other platforms
 
-- TikTok: volatility falls after about 25 results or 7 days; 50
-  conversions is the key signal to pass learning [S75][S76].
-- LinkedIn: run at least 7 days; four or more creatives per ad set
-  [S61].
+- TikTok and LinkedIn: see the volumes at the top of this file.
 
 ## Choosing a strategy
 

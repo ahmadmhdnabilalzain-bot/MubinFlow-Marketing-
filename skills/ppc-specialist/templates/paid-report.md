@@ -1,9 +1,16 @@
-# Template: paid-report
+# Paid report (`paid-report`)
 
-Artifact id `paid-report`. Producer: PPC Specialist. Sign-off:
-performance lead. Inputs: platform exports, client records of leads and
-sales, `measurement-plan`. Weekly summary or monthly report; same
-structure, different depth.
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `ppc-specialist`
+- Status: draft | in review | changes requested | signed off | released
+- Built from: platform exports, client outcome records,
+  `measurement-plan` v<n>
+- Reviews: `marketing-analyst`: agree | change | object, <date>
+- Sign-off: `performance-lead`, <date>
+- Release: <who>, <date>, level <n> | standing release <name>
+
+Weekly summary or monthly report; same structure, different depth.
 
 ## 1. Headline
 
@@ -38,9 +45,22 @@ structure, different depth.
 
 ## 7. Next period
 
-- Plan, budget request, tests, risks, and the decision needed from the
-  client, if any.
+- Plan, budget request and tests; the decision needed from the client
+  goes to Open items.
 
 ## 8. Appendix
 
 - Platform tables by campaign; definitions; data-quality notes.
+
+## Open items
+
+| Item | Owner | Due |
+| --- | --- | --- |
+| Decision needed from the client; risks for next period | | |
+
+## Hand-off
+
+| To | What they do next | By |
+| --- | --- | --- |
+| `account-manager` | Prepare the report for release to the client | <date> |
+| `marketing-analyst` | Use the reconciliation in the monthly review | <date> |
