@@ -19,6 +19,10 @@ export type EngineTag = { id: string; tier: "draft" | "professional";
   note: string };
 
 export type Rendered = { ok: true; mode: Mode; engine?: EngineTag;
+  /** True for a draft: of the engine's tier, or of the mode asked. */
+  draft?: boolean;
+  /** What the engine says about how it ran (device, version). */
+  report?: Record<string, unknown>;
   file: string | null;
   frames: { path: string; atMs: number }[]; measures: {
     frames: number; seconds: number; width: number; height: number;
@@ -27,10 +31,10 @@ export type Rendered = { ok: true; mode: Mode; engine?: EngineTag;
     seconds: number }[] };
 export type Refused = { ok: false; refusals: Refusal[] };
 
-type Ctx = { files: Map<string, string>; infos: Map<string, SourceInfo> };
+export type Ctx = { files: Map<string, string>; infos: Map<string, SourceInfo> };
 
 /** Resolves and measures the sources; refuses what is missing. */
-async function sources(t: Timeline, base: string):
+export async function sources(t: Timeline, base: string):
 Promise<Ctx | Refused> {
   const files = new Map<string, string>();
   const infos = new Map<string, SourceInfo>();

@@ -37,12 +37,22 @@ string {
 
 type Plan = { graph: string; args: string[] };
 
+/** The reframe window as a crop of the source (before the scale). */
+export function reframeFilter(c: Clip): string[] {
+  const r = c.reframe;
+  if (!r) return [];
+  const z = r.zoom;
+  const at = (s: string, c0: number) => `clip(${c0}*${s}-${s}/(2*${z}),`
+    + `0,${s}-${s}/${z})`;
+  return [`crop=iw/${z}:ih/${z}:${at("iw", r.x)}:${at("ih", r.y)}`];
+}
+
 /** The picture filters up to the colour, as one chain. */
 function headOf(t: Timeline, c: Clip, fix: string[]): string[] {
   const { width: w, height: h } = t.canvas;
   const grade = c.grade ? gradeFilter(c.grade) : "";
   const film = t.grade ? gradeFilter(t.grade) : "";
-  return ["setpts=PTS-STARTPTS", ...fix,
+  return ["setpts=PTS-STARTPTS", ...fix, ...reframeFilter(c),
     `scale=${w}:${h}:force_original_aspect_ratio=increase`,
     `crop=${w}:${h}`, "setsar=1", ...(grade ? [grade] : []),
     ...(film ? [film] : [])];

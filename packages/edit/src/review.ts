@@ -18,7 +18,7 @@ export type Change = { clip: string; sheet: string; times: number[];
   timeline: Timeline };
 
 /** The timeline reduced to one clip (no join, no position). */
-function only(t: Timeline, clip: Clip): Timeline {
+export function only(t: Timeline, clip: Clip): Timeline {
   const { join: _j, at: _a, ...rest } = clip;
   void _j; void _a;
   const next = structuredClone(t);
@@ -26,6 +26,9 @@ function only(t: Timeline, clip: Clip): Timeline {
   next.layers = []; next.finish = []; next.decisions = [];
   return timelineSchema.parse(next);
 }
+
+export type Conformer = (t: Timeline, clip: Clip, base: string,
+  dir: string) => Promise<string>;
 
 async function conformed(t: Timeline, clip: Clip, base: string,
   dir: string): Promise<string> {
@@ -41,15 +44,15 @@ async function conformed(t: Timeline, clip: Clip, base: string,
  * the "after" side is cut in, where the change is to the film (a look
  * over everything) and not to the clip. */
 export async function tryChange(t: Timeline, base: string, work: string,
-  clipId: string, patch: Partial<Clip>, whole: Timeline = t, n = 4):
-Promise<Change> {
+  clipId: string, patch: Partial<Clip>, whole: Timeline = t, n = 4,
+  conform: Conformer = conformed): Promise<Change> {
   const clip = (videoTrack(t)?.items ?? []).find((c) => c.id === clipId);
   if (!clip) throw new Error(`no clip "${clipId}"`);
   const dir = path.join(work, "review");
   fs.mkdirSync(dir, { recursive: true });
   const after: Clip = { ...clip, ...patch };
-  const [bf, af] = [await conformed(t, clip, base, dir),
-    await conformed(whole, after, base, dir)];
+  const [bf, af] = [await conform(t, clip, base, dir),
+    await conform(whole, after, base, dir)];
   const secs = layout(only(t, clip))[0]!.frames / t.canvas.fps;
   const times = Array.from({ length: n }, (_, i) =>
     Number(((i + 0.5) * secs / n).toFixed(3)));

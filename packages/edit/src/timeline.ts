@@ -44,6 +44,15 @@ const audio = z.strictObject({
   mute: z.boolean().default(false),
 });
 
+/** A window into the source: its centre as shares of the source's
+ * width and height, and a zoom (1 is the whole frame). One source
+ * becomes several angles with different windows. */
+export const reframeSchema = z.strictObject({
+  x: z.number().min(0).max(1).default(0.5),
+  y: z.number().min(0).max(1).default(0.5),
+  zoom: z.number().min(1).max(4).default(1),
+});
+
 export const clipSchema = z.strictObject({
   id, kind: z.literal("clip").default("clip"), source: id,
   in: sec, out: sec,
@@ -54,6 +63,7 @@ export const clipSchema = z.strictObject({
   /** Freeze the frame at `in` for this many seconds (out is ignored). */
   hold: z.number().min(0.1).max(30).optional(),
   grade: gradeSchema.optional(),
+  reframe: reframeSchema.optional(),
   local: z.strictObject({ mask: maskSchema, grade: gradeSchema })
     .optional(),
   fix: fix.optional(),
@@ -69,6 +79,10 @@ export const soundItemSchema = z.strictObject({
   id, source: id, in: sec.default(0), out: sec.optional(), at: sec,
   gainDb: z.number().min(-60).max(12).default(0),
   fadeIn: sec.default(0), fadeOut: sec.default(0),
+  /** Lower this item while `by` (an item or a clip) is heard. */
+  duck: z.strictObject({ by: id, db: z.number().min(-40).max(0)
+    .default(-12), attack: sec.default(0.15), release: sec.default(0.4) })
+    .optional(),
 });
 export type SoundItem = z.infer<typeof soundItemSchema>;
 
