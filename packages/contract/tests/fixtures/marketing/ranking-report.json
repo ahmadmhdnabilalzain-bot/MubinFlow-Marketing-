@@ -129,7 +129,7 @@
         }
       },
       {
-        "kpi": "Conversions",
+        "kpi": "Organic conversions",
         "thisMonth": {
           "value": 11,
           "unit": "count"
@@ -139,7 +139,7 @@
           "unit": "count"
         },
         "lastYear": {
-          "notKnown": "ask agency"
+          "notKnown": "ask agency by 2026-12-20"
         },
         "target": {
           "value": 12,
@@ -166,7 +166,7 @@
         }
       },
       {
-        "kpi": "Vitals pass",
+        "kpi": "Vitals pass rate",
         "thisMonth": {
           "value": 100,
           "unit": "percent"
@@ -176,7 +176,7 @@
           "unit": "percent"
         },
         "lastYear": {
-          "notKnown": "use GSC"
+          "notKnown": "GSC from 2026-02"
         },
         "target": {
           "value": 100,
@@ -184,7 +184,7 @@
         }
       },
       {
-        "kpi": "Domains won",
+        "kpi": "Referring domains won",
         "thisMonth": {
           "value": 2,
           "unit": "count"
@@ -194,7 +194,7 @@
           "unit": "count"
         },
         "lastYear": {
-          "notKnown": "link tool"
+          "notKnown": "link tool 2026-12-20"
         },
         "target": {
           "value": 2,
@@ -251,14 +251,14 @@
       {
         "changeSet": "CS-01",
         "date": "2026-10-12",
-        "change": "Titles, three service pages",
-        "firstRead": "+18% vs forecast"
+        "change": "Titles, 3 service pages",
+        "firstRead": "+18% vs forecast, unproven"
       },
       {
         "changeSet": "CS-02",
         "date": "2026-11-03",
         "change": "New dated tax guide",
-        "firstRead": "130 clicks"
+        "firstRead": "130 clicks; first month only"
       }
     ],
     "rankings": [

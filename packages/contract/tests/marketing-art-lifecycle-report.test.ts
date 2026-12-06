@@ -22,6 +22,9 @@ describe("lifecycle-report", () => {
   });
   it.each([
     ["two headline lines", "body.headline", ["a", "b"]],
+    ["no sent count", "body.whatsappAndSms.whatsapp.sent", undefined],
+    ["a refusal rate with no after", "body.whatsappAndSms.refusalRate",
+      { before: { value: 14, unit: "percent" } }],
     ["a missing held-out reason", "body.listHealth.heldOut.why", undefined],
     ["a missing flags line", "body.crmAndPipeline.flags", undefined],
     ["a missing cut-off date", "body.period.dataCutOff", undefined],

@@ -262,6 +262,10 @@
     },
     "whatsappAndSms": {
       "whatsapp": {
+        "sent": {
+          "value": 410,
+          "unit": "count"
+        },
         "delivered": {
           "value": 372,
           "unit": "count"
@@ -286,11 +290,31 @@
         "spend": "160.00",
         "rateCardDate": "2027-01-02"
       },
+      "refusalRate": {
+        "before": {
+          "value": 14,
+          "unit": "percent"
+        },
+        "after": {
+          "value": 11,
+          "unit": "percent"
+        }
+      },
       "sms": {
         "notApplicable": "Rimal does not use SMS."
       }
     },
     "crmAndPipeline": {
+      "dataQuality": {
+        "duplicateRate": {
+          "value": 1.8,
+          "unit": "percent"
+        },
+        "unknownSourceShare": {
+          "value": 9,
+          "unit": "percent"
+        }
+      },
       "leadStage": {
         "notApplicable": {
           "$lines": [
@@ -298,14 +322,6 @@
             "win rate and first-touch time do not apply."
           ]
         }
-      },
-      "duplicateRate": {
-        "value": 1.8,
-        "unit": "percent"
-      },
-      "unknownSourceShare": {
-        "value": 9,
-        "unit": "percent"
       },
       "reconciliation": [
         {

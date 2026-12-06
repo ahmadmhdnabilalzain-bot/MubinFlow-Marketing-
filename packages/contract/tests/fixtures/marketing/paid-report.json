@@ -94,18 +94,28 @@
     "scorecard": {
       "figures": [
         {
-          "measure": {
-            "$lines": [
-              "Media spend (Meta 21,000, Google 11,000, TikTok",
-              "3,000)"
-            ]
-          },
+          "measure": "Media spend",
           "value": "35000.00",
           "target": "35000.00",
+          "direction": "at-most",
           "previousPeriod": {
-            "notKnown": "read the February `paid-report`"
+            "notKnown": {
+              "$lines": [
+                "read the Scorecard of the February `paid-report`"
+              ]
+            }
           },
           "basis": "Platform billing, March 2027, excluding VAT"
+        },
+        {
+          "measure": "Total marketing spend",
+          "value": "41500.00",
+          "target": "41500.00",
+          "direction": "at-most",
+          "previousPeriod": {
+            "notKnown": "February `paid-report`"
+          },
+          "basis": "Billing and tool invoices, March 2027"
         },
         {
           "measure": "Paid-source orders",
@@ -114,19 +124,38 @@
             "unit": "count"
           },
           "target": {
-            "notKnown": "no monthly order target in the plan"
+            "notKnown": {
+              "$lines": [
+                "the plan sets no monthly order target,",
+                "`performance-lead` adds one by 2027-04-10"
+              ]
+            }
           },
+          "direction": "at-least",
           "previousPeriod": {
-            "notKnown": "February report"
+            "notKnown": "February `paid-report`"
           },
           "basis": "Shopify orders by source, March 2027"
+        },
+        {
+          "measure": "Revenue from paid-source orders",
+          "value": "80730.00",
+          "target": {
+            "notKnown": "as above"
+          },
+          "direction": "at-least",
+          "previousPeriod": {
+            "notKnown": "February `paid-report`"
+          },
+          "basis": "Shopify, March 2027"
         },
         {
           "measure": "Cost per paid order",
           "value": "59.83",
           "target": "53.59",
+          "direction": "at-most",
           "previousPeriod": {
-            "notKnown": "February report"
+            "notKnown": "February `paid-report`"
           },
           "basis": "Platform billing over Shopify orders"
         },
@@ -140,10 +169,27 @@
             "value": 2.58,
             "unit": "ratio"
           },
+          "direction": "at-least",
           "previousPeriod": {
-            "notKnown": "February report"
+            "notKnown": "February `paid-report`"
           },
           "basis": "Shopify revenue over platform billing"
+        },
+        {
+          "measure": "Return on paid orders, profit target",
+          "value": {
+            "value": 2.31,
+            "unit": "ratio"
+          },
+          "target": {
+            "value": 3.47,
+            "unit": "ratio"
+          },
+          "direction": "at-least",
+          "previousPeriod": {
+            "notKnown": "February `paid-report`"
+          },
+          "basis": "As above"
         },
         {
           "measure": "Meta return",
@@ -155,10 +201,16 @@
             "value": 2.58,
             "unit": "ratio"
           },
+          "direction": "at-least",
           "previousPeriod": {
-            "notKnown": "Not known"
+            "notKnown": "February `paid-report`, Meta row"
           },
-          "basis": "Meta Ads Manager, March 2027"
+          "basis": {
+            "$lines": [
+              "Meta Ads Manager, 7-day click, 1-day view, March",
+              "2027"
+            ]
+          }
         },
         {
           "measure": "Google return",
@@ -170,10 +222,16 @@
             "value": 2.58,
             "unit": "ratio"
           },
+          "direction": "at-least",
           "previousPeriod": {
-            "notKnown": "Not known"
+            "notKnown": "February `paid-report`, Google row"
           },
-          "basis": "Google Ads, March 2027"
+          "basis": {
+            "$lines": [
+              "Google Ads, data-driven, 30-day click, brand",
+              "included, March 2027"
+            ]
+          }
         },
         {
           "measure": "TikTok return",
@@ -185,8 +243,9 @@
             "value": 2.58,
             "unit": "ratio"
           },
+          "direction": "at-least",
           "previousPeriod": {
-            "notKnown": "Not known"
+            "notKnown": "February `paid-report`, TikTok row"
           },
           "basis": "TikTok Ads Manager, March 2027"
         },
@@ -200,8 +259,9 @@
             "value": 4.0,
             "unit": "ratio"
           },
+          "direction": "at-least",
           "previousPeriod": {
-            "notKnown": "February report"
+            "notKnown": "February `paid-report`"
           },
           "basis": "Shopify revenue over all marketing spend"
         }
@@ -224,6 +284,7 @@
         "value": 651,
         "unit": "count"
       },
+      "platformValue": "89800.00",
       "clientRecords": {
         "value": 585,
         "unit": "count"
@@ -333,7 +394,11 @@
     "diagnosis": [
       {
         "outcome": "wasted",
-        "where": "Meta prospecting, below break-even",
+        "where": {
+          "$lines": [
+            "Meta as a whole, below break-even (split below)"
+          ]
+        },
         "amount": "4690.00"
       },
       {
@@ -345,6 +410,29 @@
         "outcome": "recovered",
         "where": "Brand exclusions, off brand searches",
         "amount": "1400.00"
+      },
+      {
+        "outcome": "wasted",
+        "where": {
+          "$lines": [
+            "Meta prospecting (return 1.5), against contribution"
+          ]
+        },
+        "amount": "5845.00"
+      },
+      {
+        "outcome": "recovered",
+        "where": {
+          "$lines": [
+            "Meta retargeting (return 3.6), above break-even"
+          ]
+        },
+        "amount": "1990.00"
+      },
+      {
+        "outcome": "wasted",
+        "where": "Meta gifting set (return 1.5)",
+        "amount": "835.00"
       }
     ],
     "nextPeriod": {
