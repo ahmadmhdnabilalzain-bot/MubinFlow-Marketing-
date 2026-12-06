@@ -43,9 +43,23 @@ export function taskFor(root: string, agent: string, s: Scenario,
     todo: `${text}`.slice(0, 1990) });
 }
 
+/** A document as plain text: keys and their words, strings unescaped. */
+export function render(v: unknown, depth = 0): string {
+  const pad = "  ".repeat(depth);
+  if (Array.isArray(v)) {
+    return v.map((x) => `${pad}- ${render(x, depth + 1).trimStart()}`)
+      .join("\n");
+  }
+  if (v && typeof v === "object") {
+    return Object.entries(v).map(([k, x]) => typeof x === "object" && x
+      ? `${pad}${k}:\n${render(x, depth + 1)}` : `${pad}${k}: ${String(x)}`)
+      .join("\n");
+  }
+  return `${pad}${String(v)}`;
+}
+
 function bodyOf(input: unknown): string {
-  const d = (input as { document?: unknown } | undefined)?.document;
-  return JSON.stringify(d, null, 1) ?? "";
+  return render((input as { document?: unknown } | undefined)?.document);
 }
 
 /** The answer: the last accepted submitted document, else the last

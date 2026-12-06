@@ -25,7 +25,7 @@ export type EvalOptions = {
 };
 
 const AGENT: RunLimits = { maxTurns: 40, maxSeconds: 600,
-  maxCostMicros: 1_500_000 };
+  maxCostMicros: 2_500_000 };
 const JUDGE: RunLimits = { maxTurns: 4, maxSeconds: 240,
   maxCostMicros: 400_000 };
 

@@ -172,3 +172,14 @@ describe("the result file", () => {
     expect(table([back])).toContain("| copywriter |");
   });
 });
+
+describe("quoting", () => {
+  it("matches a quote through punctuation and case, not a paraphrase",
+    async () => {
+      const { quoted } = await import("../src");
+      const ans = "Line one:\n- \"Roast date\" on every bag, AED 40.";
+      expect(quoted("roast date on every bag", ans)).toBe(true);
+      expect(quoted("Line one ... AED 40", ans)).toBe(true);
+      expect(quoted("a date on each bag", ans)).toBe(false);
+    });
+});

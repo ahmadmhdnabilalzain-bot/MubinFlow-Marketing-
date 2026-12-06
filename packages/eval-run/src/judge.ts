@@ -56,13 +56,14 @@ const Out = z.strictObject({ scores: z.array(z.strictObject({
     z.literal("not-shown")]),
   ground: z.string().max(4000) })) });
 
-const squash = (s: string) => s.replace(/\s+/g, " ").toLowerCase().trim();
+const squash = (s: string) => s.normalize("NFKC").toLowerCase()
+  .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /** True when every quoted fragment is found in the answer. */
 export function quoted(ground: string, answer: string): boolean {
   const hay = squash(answer);
   const parts = ground.split(/\s*(?:\.\.\.|…)\s*/).map(squash)
-    .map((p) => p.replace(/^["“”']+|["“”']+$/g, "")).filter(Boolean);
+    .filter((p) => p.length > 0);
   return parts.length > 0 && parts.every((p) => hay.includes(p));
 }
 
@@ -70,7 +71,11 @@ export function quoted(ground: string, answer: string): boolean {
 export function readScores(raw: unknown, lines: RubricLine[],
   answer: string): { scores: Scored[] } | { error: string } {
   const p = Out.safeParse(raw);
-  if (!p.success) return { error: "the answer was not the asked shape" };
+  if (!p.success) {
+    return { error: `the answer was not the asked shape: ${p.error.issues
+      .slice(0, 3).map((i) => `${i.path.join(".")} ${i.message}`)
+      .join("; ").slice(0, 200)}` };
+  }
   const got = p.data.scores;
   if (got.length !== lines.length
     || got.some((g, i) => g.id !== lines[i]!.id)) {

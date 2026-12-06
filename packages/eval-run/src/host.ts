@@ -13,8 +13,9 @@ export type Action = {
   name: string; input: unknown; accepted: boolean; note: string;
 };
 
-const NO_DATA = "nothing is stored or linked in this test; the task "
-  + "text holds everything you are given";
+const NO_DATA = "this is a test: nothing is stored or linked, so no such "
+  + "artifact exists. The task text holds everything you are given; "
+  + "work from it, state what you assumed, and do not wait for more";
 
 function says(name: string, input: unknown): unknown {
   const i = (input ?? {}) as Record<string, unknown>;
