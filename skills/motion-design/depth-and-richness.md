@@ -14,8 +14,20 @@ Count the tones. Take a sampled frame's luminance histogram (input 7
 in video-editing `inputs.md` holds one per sampled frame) as 16 equal
 bins; count the bins that hold at least 1 per cent of the pixels. Flat
 clip-art gives 4 to 6 bins; a piece with light and texture gives 9 or
-more. [judgment] Also count the hard edges: if every edge of the hero
-is a clean vector line with the same contrast, nothing is lit.
+more.
+
+A deliberately dark scene (a night sky, a roast black ground) cannot reach
+9 bins over the whole frame, and lifting its ground to get there breaks
+text contrast. Do both of these. Light the scene away from the text: put
+the light, the rim and the glow on the hero and its surroundings, and keep
+the ground behind every text box dark enough for the contrast the text
+needs. Count the bins on the lit area only: the hero's bounding box grown
+by half its size on each side, which is where the light falls. For a scene
+whose median luminance is under 25 per cent of full scale the floor on the
+lit area is 7 bins; any other scene keeps 9 over the frame. [judgment]
+
+Also count the hard edges: if every edge of the hero is a clean vector
+line with the same contrast, nothing is lit.
 
 ## The moves, in order of value
 
@@ -64,6 +76,21 @@ is a clean vector line with the same contrast, nothing is lit.
     5 to 10 per cent toward the palette's second hue; highlights toward
     the lightest tone. The cast of colour must not push text or logo
     colours off the sheet's values: sample them after.
+
+## A hero graphic is never crossed
+
+A hero graphic (a ring, a badge, a counter, the product) sits above every
+background shape in the layer order. Background shapes pass behind it
+whole or stop short of it; none cuts through it or shows through it. The
+case's skyline crossed the lower part of a ring and read as an error.
+
+- Check from a frame: grow the hero's bounding box by 16 px; edges inside
+  that margin that are not the hero's own (find them by rendering the frame
+  with the hero layer off and comparing edges) must number zero.
+- Give a hero its own plate or soft contact shadow where it overlaps
+  texture, so it separates from its ground.
+- Keep the layer order in the spec: ground, far shapes, mid shapes, hero
+  graphic, foreground accents, grain.
 
 ## How the renderer does it
 

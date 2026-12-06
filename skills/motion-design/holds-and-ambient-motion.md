@@ -73,6 +73,28 @@ median `d` over the hold, and the declared hold's frames.
 If the check is run on small frames, run it on full-size ones: a 0.2
 px shift disappears at quarter size.
 
+## A numeral that changes in place
+
+A numeral that changes by sliding, rolling or wiping (a day, a count, a
+price tick) is a series of holds. Rules, at 30 fps: [judgment]
+
+- The change itself takes 6 to 9 frames. Between changes the numeral is
+  fully drawn and still for at least the reading time of its text: 0.3
+  s plus 0.25 s a word, so 17 frames for a number read as one word
+  (video-editing `rhythm-by-format.md`).
+- So a numeral cycle is at least 26 frames, and at most 35 per cent of
+  its frames are mid-change.
+- During a change the outgoing and incoming digits overlap, so at every
+  frame a complete digit is on screen: never a blank frame, never a
+  half-drawn one at rest.
+- Test presence on the final file frame by frame
+  ([in-code.md](in-code.md), "Presence of every element"): in a piece
+  where the numeral was absent or half-drawn in about a third of the
+  sampled frames, the change was longer than the rest and the
+  frames between did not hold it.
+- A numeral that counts up as a sweep is a different case
+  ([animated-data.md](animated-data.md)).
+
 ## Worked example
 
 Rimal Roastery end card, f411 to f449 (38 frames). Text, lockup and pill

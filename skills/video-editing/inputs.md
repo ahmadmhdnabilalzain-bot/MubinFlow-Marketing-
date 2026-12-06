@@ -67,8 +67,12 @@ or `not checked`.
 7. **Scopes or pixel statistics**: per shot luma minimum, maximum and
    average, and chroma averages of skin and neutral areas; also a
    luminance histogram and a shadow-noise estimate per sampled frame.
-8. **Loudness of the mono sum**: integrated loudness of the mix with
-   channels summed to mono.
+8. **Loudness of the mono sum**: integrated loudness (BS.1770) of the
+   dual-mono fold-down: M = (L + R) / 2 (each channel at half
+   amplitude), M played on both channels, both measured. Stereo
+   loudness is measured on the same file, same gating. Report both
+   values and the difference stereo minus mono, in LU. A one-channel
+   measure of M reads 3 LU lower by construction and is not input 8.
 9. **Sound-to-picture offset**: measured offset in milliseconds, where
    a detector can compute it (a clap, a slate, or correlation of a
    reference track with the camera track).

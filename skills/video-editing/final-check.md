@@ -81,8 +81,10 @@ never delivered.
     the 8 to 10 dB of a music-led advert recorded as such in the mix
     sheet (mixing-and-loudness.md). [judgment] Without input 12:
     `not checked`.
-14. **Mono**: input 8 within 3 LU of stereo. [judgment] Without input
-    8: `not checked`.
+14. **Mono**: input 8, the dual-mono fold-down M = (L + R) / 2 on
+    both channels, against the stereo mix of the same file: stereo
+    minus mono at most 3 LU. A single-channel M reads 3 LU low and
+    fails nothing. [judgment] Without input 8: `not checked`.
 
 ## Colour
 

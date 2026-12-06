@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "sectors": [
+    {
+      "id": "health",
+      "advertising": "regulated",
+      "termsEn": [
+        "clinic",
+        "medicine"
+      ],
+      "termsAr": [
+        "عيادة",
+        "دواء"
+      ]
+    },
+    {
+      "id": "gambling",
+      "advertising": "prohibited",
+      "termsEn": [
+        "casino"
+      ],
+      "termsAr": [
+        "كازينو"
+      ]
+    }
+  ],
+  "ordinaryTerms": {
+    "en": [
+      "coffee",
+      "bakery"
+    ],
+    "ar": [
+      "قهوة",
+      "مخبز"
+    ]
+  }
+}

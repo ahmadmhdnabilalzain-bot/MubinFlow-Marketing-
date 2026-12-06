@@ -16,8 +16,10 @@ the idea forbids it. A deliberate reveal (a teaser) must say so in the
 spec's header, and then the mark is on screen from frame 0 and the
 product by 40 per cent of the piece's length. [judgment]
 
-"Large" means at least 25 per cent of the frame's width, or 12 per cent
-of its area ([vertical-composition.md](vertical-composition.md)).
+"Large" is the scale rule of
+[vertical-composition.md](vertical-composition.md), item 2: the hero
+floor when the product is the hero, the lower product floor when it
+is shown beside another hero. The numbers live there only.
 
 ## The hook frame
 
@@ -36,7 +38,9 @@ crops are in platform-specs): stills there, motion here.
    can say what is offered and by whom. Write the answer in the spec; if
    it cannot be written in one sentence, the frame fails.
 5. **Grid crop**: the centre 1:1 (y 420 to 1500 on 1080 x 1920) carries the
-   subject and the hook, because a profile grid crops to it.
+   subject and the hook, because a profile grid crops to it. Where the
+   hook sits when this and the safe zone both apply is decided in
+   vertical-composition.md ("Where the hook goes").
 6. **Quarter size** (270 x 480): the subject and the hook still read.
 
 Measure from frame 0: hook height as a share of frame height; subject

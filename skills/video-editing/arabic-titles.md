@@ -87,6 +87,18 @@ hold. [judgment]
    stacked (below).
 5. The piece is silent, or its speech is in one language and the text in
    the other; speech in two languages needs two files.
+How the items are counted, so two people get one answer. A word is a
+space-separated token of letters. A logo lockup (mark with wordmark)
+counts as one word for the cap in item 1 and adds 0.5 s to reading
+time; its tagline counts word by word. A web address or a handle counts
+as one word for the cap and three words of reading time, since it is
+read slowly. A numeral group (9:30, 17:00, AED 450) is no word for the
+cap and adds 0.5 s. [judgment] Worked line: "Book now at
+mubincafe.example, 9:30-17:00": cap 3 + 1 = 4 words; reading words
+3 + 3 = 6, so 0.3 + 0.25 x 6 = 1.8 s, plus 0.5 s for the numerals =
+2.3 s. The Arabic twin "احجز الآن عبر mubincafe.example، 9:30-17:00":
+cap 4; 0.3 + 0.3 x 6 = 2.1 s, plus 0.5 = 2.6 s. Shared hold = 2.6 +
+0.5 = 3.1 s.
 When the formula cannot fit the fixed lines into the length, the answer is
 two files or fewer words. Do not shorten the hold below the formula, and do
 not shrink the type below the minimums.

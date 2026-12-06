@@ -1,0 +1,12 @@
+{
+  "choice": "replace",
+  "piece": "00000000-0000-4000-8000-000000000003",
+  "client": "sample-cafe",
+  "by": {
+    "userId": "u-op-1",
+    "name": "Olu Operator",
+    "role": "operator"
+  },
+  "at": "2026-12-06T09:00:00Z",
+  "replacement": "00000000-0000-4000-8000-000000000080"
+}
