@@ -34,42 +34,42 @@ unless the definitions in this file match.
 ### Platform definitions
 
 - Google Ads impression: each time an ad appears on a results page or
-  network site [unverified].
+  network site [S89].
 - Instagram (API): `views` = times the content was played or displayed;
-  it replaces the deprecated `impressions` [S6]. `reach` = unique accounts
-  that saw it at least once, an estimate [S6]. `accounts engaged` =
-  unique accounts that interacted [S6].
+  it replaces the deprecated `impressions` [S7]. `reach` = unique accounts
+  that saw it at least once, an estimate [S6][S7]. `accounts engaged` =
+  unique accounts that interacted [S7].
 - Facebook Page (API): `page_impressions` = times content from or about
   the Page entered a screen, not unique; reach exists only as approximate
-  unique metrics and many Page metrics are being retired [unverified].
+  unique metrics and many Page metrics are being retired [S8].
 - TikTok (ads): reach = unique accounts that saw an impression, estimated
-  by sampling [unverified]. Video views = times a video started playing,
+  by sampling [S15]. Video views = times a video started playing,
   replays excluded; 2-second views and 6-second views are separate
   counts [S14]. Do not carry ad definitions to organic analytics: the
   organic definitions were not confirmable [unverified].
 - YouTube: a view is counted when a video starts to play; low-quality
-  plays are discarded and counts can be adjusted later [unverified].
+  plays are discarded and counts can be adjusted later [S26].
   Impressions click-through rate counts only views that followed a shown
-  thumbnail, so views and impressions will not reconcile [unverified]. For paid
+  thumbnail, so views and impressions will not reconcile [S28]. For paid
   video, a skippable in-stream view is 30 seconds or the full ad,
   whichever is first, or a click; in-feed and Shorts views need 10
-  seconds [unverified].
+  seconds [S92].
 - LinkedIn: impressions are times content was displayed; sponsored
   content counts once at least 50 percent is in view for a set time
-  [unverified]. "Members reached" is the nearest unique measure [unverified].
+  [S18]. "Members reached" is the nearest unique measure [S24].
 - X: an impression is the post appearing on a screen; repeat views by
-  one person count again [unverified].
+  one person count again [S29].
 - Snapchat ads: impressions = times the ad was seen; a video view =
-  2 seconds watched or a click on the Top Snap [unverified].
+  2 seconds watched or a click on the Top Snap [S30].
 - Google Business Profile: views = unique people viewing the profile on
-  Search and Maps, counted once per person per day [unverified].
+  Search and Maps, counted once per person per day [S31].
 - Search Console: an impression = a link to the site appeared in results
-  [unverified]. It does not mean the user scrolled to it.
+  [S32]. It does not mean the user scrolled to it.
 
 Pitfalls:
 - Instagram "views" now replaces impressions; a report that compares
   last year's impressions with this year's views compares two metrics
-  [S6].
+  [S7].
 - Reach summed across days or posts is not reach: summing double-counts
   people. Use the platform's period reach.
 - A viewable rate below about 50 percent on display means placement
@@ -85,7 +85,7 @@ Pitfalls:
   [judgment].
 - **Average watch time** and **completion rate** (views at 100 percent /
   views). YouTube defines average view duration among engaged views
-  [unverified].
+  [S27].
 - Compare video metrics only across the same threshold and the same
   video length band (under 15s, 15 to 30s, over 30s) [judgment].
 
@@ -97,7 +97,7 @@ on paid posts when the platform includes them. Name which are in. Meta
 and other platforms define their own totals: Instagram total
 interactions = likes, saves, comments, shares minus removals [S6];
 LinkedIn engagements (page) = reactions + comments + saves + sends +
-reposts [unverified].
+reposts [S24].
 
 ### The variants of engagement rate
 
@@ -109,7 +109,7 @@ All are engagements / base x 100. They are not interchangeable.
 2. **ER by impressions** = engagements / impressions. Lower than ER by
    reach when frequency exceeds 1. The platform-native definition for
    paid campaigns on LinkedIn: paid and free clicks / impressions [S17].
-   LinkedIn Page engagement rate = interactions / impressions [unverified].
+   LinkedIn Page engagement rate = interactions / impressions [S23].
 3. **ER by followers** = engagements / followers on the post date. Used
    to compare accounts of different size. Distorted by reach that comes
    mostly from non-followers.
@@ -160,7 +160,7 @@ Require a minimum reach (for example 500 accounts) before ranking
   net of unfollows and name the paid share. Followers are not reach.
 - **Net promoter score** = percentage of promoters (9 to 10) minus
   percentage of detractors (0 to 6) on the 0 to 10 recommend question
-  . Passives count in the base only .
+  [S41]. Passives count in the base only [S41].
 
 ## Failure modes and what to check first
 
@@ -169,7 +169,7 @@ Require a minimum reach (for example 500 accounts) before ranking
 - ER up, clicks flat: engagement bait (giveaways, "tag a friend");
   check comment text and the share of non-target-market commenters.
 - Different totals in the platform app and in an API export: the API
-  metric may have changed or be marked in development [S6]; use one
+  metric may have changed or be marked in development [S7]; use one
   source consistently and note the pull date.
 - Impressions in Search Console far above clicks for a query: ranking
-  low on a page with few clicks; not a visibility win [unverified].
+  low on a page with few clicks; not a visibility win [S32].

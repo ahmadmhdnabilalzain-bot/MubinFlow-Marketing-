@@ -43,14 +43,14 @@ conversions than the order system. Stack context:
 - **Snapchat**: pixel `client_dedup_id` equals the API `event_id` for
   the same event name; for purchases a fallback matches
   `transaction_id` to `order_id`. The window is 48 hours from the
-  first event [unverified].
+  first event [S25].
 - **Google Analytics**: purchases are counted once per `transaction_id`;
   empty or constant ids break it [S61]. The Measurement Protocol does
   not add other de-duplication; do not send an event from both the tag
   and the server unless you rely on `transaction_id` [S82].
 - **Google Ads**: conversions from the tag and imports share an order
   id field for sales; a duplicate gclid plus conversion name and time
-  is not reported twice on offline import [S73].
+  is not reported twice on offline import [S74].
 
 Pattern: generate one id when the action occurs (an order number, or a
 uuid created at submit time) and pass the same value to the browser
@@ -61,7 +61,7 @@ event and to the server payload. Never generate the id twice.
 1. Place a test order or submit a test lead. Note the id sent.
 2. In the platform's test tool (Meta Events Manager Test Events; the
    TikTok and LinkedIn test tools) confirm the browser event and the
-   server event both arrive with the same id and the same name [unverified].
+   server event both arrive with the same id and the same name [S2].
 3. Check the platform's deduplication indicator: events should appear
    once in the reporting, with both sources listed where the tool shows
    it. [Meta's separate "deduplication diagnostics" view is unverified.]
@@ -93,11 +93,11 @@ Browser purchase events 640; server purchase events 905; order system
   On Meta, Event Match Quality is scored out of 10 per server event,
   applies to web events only, and rises as more good parameters (email,
   phone, name, IP address and user agent) are sent; only matched events
-  help attribution and delivery [unverified].
+  help attribution and delivery [S2].
 - Hashing rules (Meta): email trimmed, lowercased, then SHA-256; phone
   with symbols, letters and leading zeros removed and the country code
   included (UAE numbers start 971), then SHA-256; `fbp` and `fbc` are
-  cookie values and are not hashed [unverified].
+  cookie values and are not hashed [S3].
 - Google's enhanced conversions normalise and hash the same kinds of
   fields with SHA-256 [S72]; send only data the person agreed to share.
 - Pass the browser identifiers (click ids and platform cookies) to the
@@ -108,7 +108,7 @@ Browser purchase events 640; server purchase events 905; order system
 - **Direct from the shop platform**: native connectors; fast to set up;
   less control.
 - **From a tagging server**: one browser event feeds several vendors
-  through a server container on a first-party domain [S81].
+  through a server container on a first-party domain [S80][S81].
 - **From the back end or CRM**: the right place for qualified, won and
   refunded stages; send with the stored click id and hashed data.
 - Whatever the route: log what you send (event, id, time, status) so a
@@ -129,7 +129,7 @@ Browser purchase events 640; server purchase events 905; order system
 - **Counts double after launch**: id missing or different; fix the id.
 - **Server events rejected**: missing required fields, wrong timestamp
   (older than the platform window) or unmatched users.
-  LinkedIn accepts conversion times within the past 90 days only [unverified];
+  LinkedIn accepts conversion times within the past 90 days only [S20];
   GA4 Measurement Protocol backdates up to 72 hours [S82].
 - **Events arrive minutes late**: the pixel event arrives first, so
   the fallback matching works; if the server event arrives first the

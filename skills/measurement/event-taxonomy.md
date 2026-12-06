@@ -26,13 +26,13 @@ duplication is in [server-side events](server-side-and-dedup.md).
    [consent and privacy](consent-and-privacy.md)).
 7. Every event and parameter is in the measurement plan with an owner;
    an event not in the plan is removed at the next audit.
-8. A standard property allows 30 key events [unverified]; mark far fewer.
+8. A standard property allows 30 key events [S125]; mark far fewer.
 
 ## What counts as a conversion
 
 A **primary conversion** is an outcome the client would pay for. It
 feeds bidding and reporting. A **secondary** conversion is a signal on
-the way; it is observed, never optimised for [unverified].
+the way; it is observed, never optimised for [S75].
 
 - Keep primary conversions to one to three per client, in the same
   order as the funnel's main outcome [judgment].
@@ -47,18 +47,19 @@ the way; it is observed, never optimised for [unverified].
 - Do not set page views, scrolls or time on page as primary: bidding
   on them buys cheap, low-intent traffic.
 - Counting: leads count once per click or session; sales count every
-  time [S67].
+  time [S67] [S59].
 
 ### Giving a lead a value
 
 When leads differ in value, send a value so bidding can prefer the
 better ones. Expected value = probability of becoming a customer x
 contribution of that customer (see [unit economics](unit-economics.md)).
-- Tharwa Advisory: qualified lead to client 15 percent; first-year
-  contribution per client AED 30,000 x 0.60 = AED 18,000; expected
-  value per qualified lead = 0.15 x 18,000 = AED 2,700.
-- Sahaab: booked consultation to patient 46.8 percent; 12-month
-  contribution AED 2,310; expected value = 0.468 x 2,310 = AED 1,081.
+- Tharwa Advisory: qualified lead to client 22 percent; first-year
+  contribution per client AED 30,000 x 0.52 = AED 15,600; expected
+  value per qualified lead = 0.22 x 15,600 = AED 3,432.
+- Sahaab: booked consultation to patient 0.72 x 0.48 = 34.6 percent;
+  12-month contribution AED 4,200 x 0.60 = AED 2,520; expected value =
+  0.3456 x 2,520 = AED 871.
 - Use one fixed value per lead type until at least 100 closed leads
   exist, then replace it with the observed rate [judgment].
 - Without a value, say so: the platform treats all leads as equal.

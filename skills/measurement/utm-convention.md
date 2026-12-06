@@ -63,9 +63,9 @@ reports.
 
 Why these names: the analytics channel rules read source and medium. A
 paid search click needs medium `cpc` (or similar) to be grouped as Paid
-Search; other channel rules were not confirmed [unverified]. After
-tagging a new medium, check that sessions land in the intended channel
-group and add a custom channel if not.
+Search; other channel rules were not confirmed on an opened page [S66]
+[unverified]. After tagging a new medium, check that sessions land in
+the intended channel group and add a custom channel if not.
 
 `utm_campaign`: the campaign name from the naming convention, for
 example `rim_uae_sal_meta_eid-gifting_202703`.
@@ -146,7 +146,7 @@ TikTok and YouTube follow the Meta pattern: source `tiktok` or
 ## Platform tagging mechanics
 
 - **Google Ads**: auto-tagging adds a click id (gclid) to the landing
-  URL [S65]. In GA4, auto-tagged values win for source, medium and
+  URL [S39]. In GA4, auto-tagged values win for source, medium and
   related fields; manual `utm_content` and `utm_term` still fill their
   own dimensions [S65]. Exception: if the gclid cannot be used and any
   UTM is present, all values come from the UTMs, and missing ones show
@@ -166,10 +166,10 @@ TikTok and YouTube follow the Meta pattern: source `tiktok` or
 - **Mixed case** (`Facebook`, `facebook`, `FB`): sources split. Detect:
   list distinct source and medium values; any pair that differs only
   by case or spelling.
-- **Missing medium**: traffic falls into Unassigned or (not set) [unverified].
+- **Missing medium**: traffic falls into Unassigned or (not set) [S88].
   Detect: filter sessions where medium is (not set).
 - **Stripped parameters** by redirects, shorteners, in-app browsers and
-  tracking-protection features: sessions fall to Direct [unverified].
+  tracking-protection features: sessions fall to Direct [S87].
   Detect: a rise in direct and a fall in tagged campaigns on the
   same day a link or redirect changed.
 - **Tagging internal links** (see rule 5): self-referral and lost
@@ -178,7 +178,7 @@ TikTok and YouTube follow the Meta pattern: source `tiktok` or
   The month suffix prevents it.
 - **UTM on a destination that rejects unknown parameters**: the page
   errors. Click the link once before launch; Google notes some sites
-  reject unrecognised parameters [S65].
+  reject unrecognised parameters [S39].
 - **Dark social**: shares in private messages carry no source; WhatsApp
   shares of a clean link appear as Direct. Add a tagged "share" button
   for key pages [judgment].

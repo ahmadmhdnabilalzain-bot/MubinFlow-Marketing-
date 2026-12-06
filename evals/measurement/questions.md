@@ -63,12 +63,12 @@ contribution margin at 42.5 percent. What is the target ROAS?
 - File: unit-economics.md
 
 ### Q9
-Tharwa Advisory: qualified lead to proposal 50 percent, proposal to
-client 30 percent, goal AED 900 per qualified lead, client value AED
-30,000 a year for 3.4 years at 60 percent contribution. Give media CAC,
-LTV, LTV/CAC and payback.
-- Answer: lead to client 15 percent; CAC AED 6,000; LTV AED 61,200;
-  LTV/CAC 10.2; monthly contribution AED 1,500; payback 4 months.
+Tharwa Advisory: 22 percent of qualified leads become clients, goal
+AED 900 per qualified lead, client value AED 30,000 a year for 3.4
+years at 52 percent gross margin. Give media CAC, LTV, LTV/CAC and
+payback.
+- Answer: CAC 900 / 0.22 = AED 4,091; LTV AED 53,040; LTV/CAC 13.0;
+  monthly contribution AED 1,300; payback 3.1 months.
 - File: unit-economics.md
 
 ### Q10
@@ -114,7 +114,7 @@ What is `value`, and what must `transaction_id` never be?
 
 ### Q16
 What is the expected value of a Tharwa qualified lead for bidding?
-- Answer: 0.15 x AED 18,000 first-year contribution = AED 2,700.
+- Answer: 0.22 x AED 15,600 first-year contribution = AED 3,432.
 - File: event-taxonomy.md
 
 ### Q17
@@ -246,3 +246,23 @@ What is the Gmail spam-rate guidance for bulk senders?
 - Answer: keep it under 0.30 percent in Postmaster Tools and aim for
   under 0.10 percent.
 - File: kpi-cost-revenue-retention.md
+
+### Q36
+Rimal Roastery: 28 percent of orders are cash on delivery and 14
+percent of those are refused at the door; a refused order loses the sale
+and costs AED 24; contribution per delivered order is AED 58.59 on AED
+138. What is the break-even ROAS on placed orders?
+- Answer: 3.9 percent of orders fail; contribution per placed order
+  0.961 x 58.59 - 0.039 x 24 = AED 55.36; break-even ROAS 138 / 55.36 =
+  2.49.
+- File: unit-economics.md
+
+### Q37
+Sahaab Skin Clinic: 72 percent of booked consultations attend, 48
+percent of attendees buy, margin 60 percent, patient value AED 4,200,
+goal AED 260 per booking. What is the cost per new patient and the
+contribution per booked consultation?
+- Answer: booked to patient 34.6 percent; cost per patient AED 752;
+  contribution per booking 0.3456 x 2,520 = AED 871 (3.4 times the AED
+  260 cost).
+- File: unit-economics.md

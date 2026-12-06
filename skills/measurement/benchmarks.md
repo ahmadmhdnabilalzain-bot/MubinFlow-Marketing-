@@ -62,7 +62,7 @@ identities (110 percent of population) and 23.0 million cellular
 connections (202 percent) [S50]. The publisher says social identities
 may not represent unique individuals and connections can be several per
 person [S50]; it takes almost all its data from third parties and tells
-readers to check each partner's method [unverified].
+readers to check each partner's method [S51].
 - A client slide saying "110 percent of the UAE is on social media" is
   wrong. Correct: "12.5 million social media user identities, which can
   include several accounts per person and other counting differences".
@@ -87,9 +87,9 @@ readers to check each partner's method [unverified].
    year, aligned by days relative to the event (see
    [reporting cadence](reporting-cadence.md) and the calendar in
    [UAE market](../uae-market/SKILL.md)). The Dubai 2027 retail calendar
-   lists the festival periods for planning [unverified]; Ramadan 2027 is
+   lists the festival periods for planning [S52]; Ramadan 2027 is
    expected to start on 8 February 2027 by astronomical calculation and
-   depends on moon sighting [unverified].
+   depends on moon sighting [S53].
 4. With less than 13 weeks, use the first weeks as the baseline, label the
    result "provisional", and attach a wide range.
 5. Set the target as an improvement on the baseline justified by the

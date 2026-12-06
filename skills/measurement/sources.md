@@ -6,6 +6,30 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: event id and name match rule, 48-hour window, fallback matching
+## S2
+- title: Best practices: Conversions API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/best-practices
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Event Match Quality score, Test Events tool
+## S3
+- title: Customer information parameters
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/customer-information-parameters/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: hashing rules for email and phone, fbp and fbc format
+## S4
+- title: Graph API reference: Ads Action Stats
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/reference/ads-action-stats
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: attribution window values in Meta reporting
 ## S5
 - title: Ads Insights API metric availability updates
 - publisher: Meta for Developers
@@ -22,6 +46,38 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Instagram views, reach and interactions at media level
+## S7
+- title: Instagram account insights
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/api-reference/instagram-user/insights
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Instagram views, reach, accounts engaged at account level
+## S8
+- title: Graph API reference: Page insights
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/graph-api/reference/page/insights
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Facebook Page impressions, views, engagements
+## S9
+- title: Lift Study
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/guides/lift-studies
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Meta lift study design and access
+## S10
+- title: Robyn: open-source marketing mix modelling
+- publisher: Meta Marketing Science (GitHub)
+- url: https://github.com/facebookexperimental/Robyn
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Robyn is an open-source marketing mix model
 ## S11
 - title: About event deduplication
 - publisher: TikTok Ads Manager
@@ -38,6 +94,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: TikTok click, engaged-view and view windows
+## S13
+- title: About engaged view-through attribution
+- publisher: TikTok Ads Manager
+- url: https://ads.tiktok.com/help/article/about-engaged-view-through-attribution
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: TikTok engaged view definition
 ## S14
 - title: Video play metrics
 - publisher: TikTok Ads Manager
@@ -46,6 +110,22 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: TikTok video views, 2-second and 6-second views
+## S15
+- title: About the reach metric
+- publisher: TikTok Ads Manager
+- url: https://ads.tiktok.com/resources/help/article/what-is-reach
+- published: 2024-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: TikTok reach definition and estimation
+## S16
+- title: About Conversion Lift Study
+- publisher: TikTok Ads Manager
+- url: https://ads.tiktok.com/help/article/about-conversion-lift-study
+- published: 2025-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: TikTok conversion lift study
 ## S17
 - title: Engagement metrics in Campaign Manager
 - publisher: LinkedIn Help
@@ -54,6 +134,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: LinkedIn campaign engagement rate formula
+## S18
+- title: Performance metrics in Campaign Manager
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/80921
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn impressions and clicks definitions
 ## S19
 - title: LinkedIn conversion window
 - publisher: LinkedIn Help
@@ -62,6 +150,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: LinkedIn click and view window options
+## S20
+- title: Conversions API
+- publisher: Microsoft Learn (LinkedIn Marketing)
+- url: https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversions-api
+- published: 2026-11-16
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn conversions API requirements
 ## S21
 - title: Deduplication
 - publisher: Microsoft Learn (LinkedIn Marketing)
@@ -70,6 +166,94 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: LinkedIn de-duplication of tag and server events
+## S23
+- title: Content analytics for your LinkedIn Page
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a564051
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn Page impressions and engagement rate
+## S24
+- title: Combined post analytics
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a701208
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn post reach and engagements
+## S25
+- title: Deduplication (Conversions API)
+- publisher: Snap for Developers
+- url: https://developers.snap.com/marketing-api/Conversions-API/Deduplication
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Snapchat de-duplication rule
+## S26
+- title: Views on YouTube
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/2991785
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: YouTube view counting
+## S27
+- title: YouTube Analytics metrics
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9314415
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: watch time, average view duration, retention
+## S28
+- title: Impressions and click-through rate FAQs
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/7628154
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: YouTube impressions click-through rate
+## S29
+- title: Metrics
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/fundamentals/metrics
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: X impression definition and public metrics
+## S30
+- title: Snapchat ads measurement
+- publisher: Snapchat for Business
+- url: https://forbusiness.snapchat.com/advertising/measurement
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Snapchat paid impressions, clicks, video views
+## S31
+- title: Understand your Business Profile performance
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/9918094
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: profile views, calls, directions, website clicks
+## S32
+- title: What are impressions, position, and clicks?
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/7042828
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Search Console impressions, clicks, position
+## S33
+- title: A deep dive into Search Console performance data filtering and limits
+- publisher: Google Search Central
+- url: https://developers.google.com/search/blog/2022/10/performance-data-deep-dive
+- published: 2022-10-19
+- retrieved: 2026-12-06
+- tier: P
+- supports: anonymised queries, export limits
 ## S34
 - title: Mail Privacy Protection and privacy
 - publisher: Apple
@@ -78,6 +262,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Apple Mail Privacy Protection loads remote content
+## S35
+- title: Apple Mail Privacy Protection FAQs
+- publisher: Mailchimp Help
+- url: https://mailchimp.com/help/apple-privacy-faq
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: effect of Apple protection on email open rate
 ## S36
 - title: Email sender guidelines
 - publisher: Google Workspace Admin Help
@@ -102,6 +294,30 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: UTM parameter meanings and case sensitivity
+## S39
+- title: About auto-tagging
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3095550
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: gclid auto-tagging and its priority over UTMs
+## S40
+- title: Web Vitals
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/vitals
+- published: 2024-10-31
+- retrieved: 2026-12-06
+- tier: P
+- supports: Core Web Vitals thresholds at the 75th percentile
+## S41
+- title: Measuring your Net Promoter Score
+- publisher: Bain and Company
+- url: https://www.netpromotersystem.com/about/measuring-your-net-promoter-score/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: NPS definition
 ## S42
 - title: Data protection laws
 - publisher: u.ae (UAE government portal)
@@ -126,6 +342,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: opt-in consent and unsubscribe for marketing messages
+## S45
+- title: Unsolicited electronic communications: mobile annex v1.1
+- publisher: TDRA
+- url: https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/cellular-phone-spam-regulatory-policy-English.ashx
+- published: 2022-06-13
+- retrieved: 2026-12-06
+- tier: P
+- supports: marketing text message hours and records
 ## S46
 - title: Viewable ad impression measurement guidelines v1.0
 - publisher: Media Rating Council
@@ -134,6 +358,30 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: display and video viewability thresholds
+## S47
+- title: Tracking prevention in WebKit
+- publisher: WebKit (Apple)
+- url: https://webkit.org/tracking-prevention/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Safari cookie lifetime caps
+## S48
+- title: Next steps for Privacy Sandbox and tracking protections in Chrome
+- publisher: Google Privacy Sandbox
+- url: https://privacysandbox.google.com/blog/privacy-sandbox-next-steps
+- published: 2025-04-22
+- retrieved: 2026-12-06
+- tier: P
+- supports: Chrome keeps third-party cookie choice
+## S49
+- title: If an app asks to track your activity
+- publisher: Apple Support
+- url: https://support.apple.com/en-us/102420
+- published: 2025-12-19
+- retrieved: 2026-12-06
+- tier: P
+- supports: App Tracking Transparency effect on identifiers
 ## S50
 - title: Digital 2026: United Arab Emirates
 - publisher: DataReportal (Kepios)
@@ -142,6 +390,30 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: UAE internet and social media identity figures
+## S51
+- title: About DataReportal
+- publisher: DataReportal (Kepios)
+- url: https://datareportal.com/about
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: data comes from third-party partners
+## S52
+- title: Dubai unveils 2027 retail calendar with 19 festivals and events
+- publisher: Gulf News
+- url: https://gulfnews.com/business/retail/dubai-unveils-2027-retail-calendar-with-19-festivals-and-events-1.500771435
+- published: 2026-12-04
+- retrieved: 2026-12-06
+- tier: S
+- supports: Dubai 2027 retail calendar dates
+## S53
+- title: Ramadan 2027 dates and Eid Al Fitr holiday
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2026/10/06/ramadan-2027-uae-dates-eid-al-fitr-holiday/
+- published: 2026-10-06
+- retrieved: 2026-12-06
+- tier: S
+- supports: expected Ramadan 2027 start
 ## S55
 - title: [GA4] Engagement rate and bounce rate
 - publisher: Google Analytics Help
@@ -150,6 +422,38 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: GA4 engaged session, engagement rate, bounce rate
+## S56
+- title: About Analytics sessions
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9191807
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: GA4 session and 30-minute timeout
+## S57
+- title: [GA4] Understand user metrics
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12253918
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: total, active and new users
+## S58
+- title: Conversions vs. key events in Google Analytics
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13965727
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: key events renamed from conversions
+## S59
+- title: Change the counting method of key events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13366706
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: once per event versus once per session
 ## S60
 - title: Recommended events
 - publisher: Google Analytics developer guides
@@ -174,6 +478,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: GA4 attribution models available
+## S63
+- title: Scopes of traffic-source dimensions
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11080067
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: default attribution by dimension scope
 ## S64
 - title: Change the key event lookback window
 - publisher: Google Analytics Help
@@ -190,6 +502,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: auto-tagging priority over UTMs
+## S66
+- title: Default channel group
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9756891
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: GA4 channel rules for direct, organic and paid search
 ## S67
 - title: About conversion counting options
 - publisher: Google Ads Help
@@ -206,6 +526,30 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Google Ads click, engaged-view and view windows
+## S69
+- title: About engaged-view conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10048752
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: engaged-view conversion definition
+## S70
+- title: About attribution models
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6259715
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: data-driven default in Google Ads
+## S71
+- title: About enhanced conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9888656
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: hashed first-party data for conversion matching
 ## S72
 - title: Configure the Google tag for enhanced conversions for leads
 - publisher: Google Ads Help
@@ -222,6 +566,30 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: offline conversion import with gclid
+## S74
+- title: Offline conversion imports FAQs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10029210
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: import time limits and duplicate handling
+## S75
+- title: About conversion goals
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10995103
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: primary versus secondary conversion actions
+## S76
+- title: Consent mode reference
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13802165
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: four consent mode signals
 ## S77
 - title: Consent mode overview
 - publisher: Google tag platform developer guides
@@ -238,6 +606,22 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: modelling eligibility thresholds
+## S79
+- title: About consent mode modeling
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10548233
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Google Ads conversion modelling eligibility
+## S80
+- title: Server-side tagging fundamentals
+- publisher: Google tag platform developer guides
+- url: https://developers.google.com/tag-platform/learn/sst-fundamentals/2-what-is-sst
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: what server-side tagging is
 ## S81
 - title: Custom domain configuration
 - publisher: Google tag platform developer guides
@@ -254,6 +638,118 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Measurement Protocol limits
+## S83
+- title: [GA4] About data thresholds
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9383630
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: data thresholds hide small rows
+## S84
+- title: About data sampling
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13331292
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: sampling quota for explorations
+## S85
+- title: Data retention
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: event data retention of 2 or 14 months
+## S86
+- title: BigQuery Export
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: daily export cap on standard properties
+## S87
+- title: [GA4] Understand (direct) / (none) traffic
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/15258820
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: causes of direct traffic
+## S88
+- title: What the value (not set) means in your reports
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13504892
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: causes of not set
+## S89
+- title: Impressions: definition
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6320
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Google Ads impression definition
+## S90
+- title: Understand your conversion tracking data
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6270625
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: conversion rate, cost per conversion, view-through
+## S91
+- title: About impression share
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2497703
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: impression share formula
+## S92
+- title: About YouTube ads and view metrics
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375431
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: YouTube ad view and engagement definitions
+## S93
+- title: Set up Conversion Lift based on users
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12005564
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Google conversion lift requirements
+## S94
+- title: Collect and organize your data
+- publisher: Google Meridian documentation
+- url: https://developers.google.com/meridian/docs/pre-modeling/collect-data
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Meridian data requirements
+## S95
+- title: An introduction to Meridian GeoX
+- publisher: Google Meridian documentation
+- url: https://developers.google.com/meridian/geox/intro-to-geox
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: geo experiment framework
+## S96
+- title: Amount of data needed
+- publisher: Google Meridian documentation
+- url: https://developers.google.com/meridian/docs/pre-modeling/amount-data-needed
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: marketing mix model data guidance
 ## S97
 - title: All about sample-size calculations for A/B testing
 - publisher: Zhou, Lu and Shallah (arXiv)
@@ -272,6 +768,38 @@
 - tier: P
 - supports: 16 sigma squared over delta squared rule, duration, novelty
   effects
+## S99
+- title: Sample sizes required: means
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc222.htm
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: sample size formula for a mean
+## S100
+- title: Sample sizes required: proportion defective
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: sample size for a proportion, continuity correction
+## S101
+- title: Critical values of the normal distribution
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/eda/section3/eda3671.htm
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: normal cutoffs 1.645, 1.960, 2.326
+## S102
+- title: ASA statement on statistical significance and p-values
+- publisher: American Statistical Association
+- url: https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf
+- published: 2016-03-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: six principles on p-values
 ## S103
 - title: Always valid inference: bringing sequential analysis to A/B testing
 - publisher: Johari, Pekelis and Walsh (arXiv)
@@ -280,6 +808,22 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: peeking inflates false positives, always-valid p-values
+## S104
+- title: Holm-Bonferroni method
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Holm%E2%80%93Bonferroni_method
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: Bonferroni and Holm corrections
+## S105
+- title: False discovery rate
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/False_discovery_rate
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: Benjamini-Hochberg procedure
 ## S106
 - title: Diagnosing sample ratio mismatch in A/B testing
 - publisher: Microsoft Research
@@ -288,6 +832,94 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: SRM definition, chi-square test, alarm threshold, causes
+## S107
+- title: Sample ratio mismatch
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Sample_ratio_mismatch
+- published: 2026-01-19
+- retrieved: 2026-12-06
+- tier: S
+- supports: chi-square test for sample ratio mismatch
+## S108
+- title: Setting the duration of online A/B experiments
+- publisher: Li and Yu (arXiv)
+- url: https://arxiv.org/html/2408.02830v1
+- published: 2024-08-05
+- retrieved: 2026-12-06
+- tier: P
+- supports: run at least a full week
+## S109
+- title: Twyman's law
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Twyman%27s_law
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: surprising results are usually wrong
+## S110
+- title: Rule of three (statistics)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Rule_of_three_(statistics)
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: interval when zero events are seen
+## S111
+- title: Simpson's paradox
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Simpson%27s_paradox
+- published: 2026-09-27
+- retrieved: 2026-12-06
+- tier: S
+- supports: pooled trend can reverse the group trends
+## S112
+- title: Regression toward the mean
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Regression_toward_the_mean
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: extreme results drift back towards the average
+## S113
+- title: Measuring ad effectiveness using geo experiments
+- publisher: Vaver and Koehler (Google)
+- url: https://research.google/pubs/measuring-ad-effectiveness-using-geo-experiments/
+- published: 2011
+- retrieved: 2026-12-06
+- tier: P
+- supports: geo experiment design
+## S114
+- title: Synthetic control method
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Synthetic_control_method
+- published: 2026-11-30
+- retrieved: 2026-12-06
+- tier: S
+- supports: synthetic control definition
+## S115
+- title: Difference in differences
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Difference_in_differences
+- published: 2026-11-27
+- retrieved: 2026-12-06
+- tier: S
+- supports: difference-in-differences and parallel trends
+## S116
+- title: The unfavorable economics of measuring the returns to advertising
+- publisher: Lewis and Rao (Quarterly Journal of Economics)
+- url: https://ideas.repec.org/a/oup/qjecon/v130y2015i4p1941-1973.html
+- published: 2015
+- retrieved: 2026-12-06
+- tier: P
+- supports: power limits of advertising experiments
+## S117
+- title: An analyst's guide to MMM
+- publisher: Meta Robyn project
+- url: https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Robyn data requirements
 ## S118
 - title: LTV/CAC ratio
 - publisher: Wall Street Prep
@@ -296,3 +928,51 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: LTV, CAC and LTV to CAC ratio formulas
+## S119
+- title: Customer lifetime value
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Customer_lifetime_value
+- published: 2026-11-27
+- retrieved: 2026-12-06
+- tier: S
+- supports: customer lifetime value formula with churn
+## S121
+- title: P-value
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/P-value
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: p-value definition and misreadings
+## S122
+- title: Power (statistics)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Statistical_power
+- published: 2026-11-22
+- retrieved: 2026-12-06
+- tier: S
+- supports: statistical power definition
+## S123
+- title: Confidence interval
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Confidence_interval
+- published: 2026-11-26
+- retrieved: 2026-12-06
+- tier: S
+- supports: confidence interval interpretation
+## S124
+- title: Click: definition
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/31799
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Google Ads click definition
+## S125
+- title: [GA4] Configuration limits
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12229528
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: limit of 30 key events per standard property

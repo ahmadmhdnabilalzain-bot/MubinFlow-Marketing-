@@ -38,7 +38,7 @@ the cause.
   recordable, and an unsubscribe route in every marketing message
   [S44]. Consent obtained through silence is not valid [S44]. The mobile
   annex bars marketing text messages between 9 pm and 7 am and expects
-  consent evidence on request [unverified]. These policies bind licensees
+  consent evidence on request [S45]. These policies bind licensees
   (operators); whether they bind an advertiser sending its own email was
   not clear from the text [unverified]. Treat them as the standard to
   meet and confirm with counsel. No regulator text on WhatsApp marketing
@@ -66,12 +66,12 @@ counsel before acting.
   [data-quality checklist](data-quality-checklist.md), item 17). The
   gap blends consent loss, blockers and failures.
 - Report observed conversions as a floor. Where a platform adds modelled
-  conversions, label them as modelled [S78].
+  conversions, label them as modelled [S78][S79].
 - Test the banner every quarter: reject all blocks ad tags; accept
   fires them; changing a choice updates signals. A banner that fires ad
   tags before consent is a compliance risk, not only a data question
   [judgment].
-- Consent mode passes the choice to Google tags (four signals) [S77]
+- Consent mode passes the choice to Google tags (four signals) [S76]
   and, in advanced mode, allows modelling from cookieless pings [S77].
   Modelling thresholds are in the [tracking stack](tracking-stack.md);
   small clients usually miss them, so do not expect the gap to be filled.
@@ -82,21 +82,21 @@ counsel before acting.
   are deleted after 7 days without user interaction with the site; where
   link decoration from a tracker is detected, script-set cookies on the
   landing page are capped at 24 hours; cookies set by server responses
-  detected as cloaked are capped at 7 days [unverified]. Effect: a returning
+  detected as cloaked are capped at 7 days [S47]. Effect: a returning
   buyer after 8 days looks like a new visitor, and the source is lost.
   Server-set first-party cookies on your own domain last longer
   [S81], within the consent given.
 - **Chrome**: in April 2025 Google said it would keep its approach, add no
   new standalone third-party cookie prompt, and leave the choice in
   Chrome settings; some Privacy Sandbox technologies are being phased
-  out [unverified]. I found no later Google statement; confirm the current
+  out [S48]. I found no later Google statement; confirm the current
   state before advising [unverified for after April 2025].
 - **Firefox**: tracking protection has presets that block some trackers
   and, in the strict preset, strip some query parameters; the Standard
   preset detail was not confirmed [unverified].
 - **Apple App Tracking Transparency**: when a person chooses not to be
   tracked, the app cannot use the advertising identifier or other
-  identifiers such as email for tracking [unverified]. Effect on Meta and
+  identifiers such as email for tracking [S49]. Effect on Meta and
   TikTok app-event measurement: fewer matched events; platforms model
   the gap.
 - **Apple Mail Privacy Protection**: downloads remote email content in
@@ -106,7 +106,7 @@ counsel before acting.
   [KPIs: cost, revenue and retention](kpi-cost-revenue-retention.md).
 - **Ad blockers and in-app browsers**: they remove or strip tags and
   parameters. No authoritative loss figure; the analytics help lists ad
-  blockers among causes of direct traffic [unverified].
+  blockers among causes of direct traffic [S87].
 - **Parameter stripping**: some privacy features remove click
   identifiers from links; the exact behaviour of Apple's link
   protections was not confirmed on an Apple page [unverified]. Mitigation:
