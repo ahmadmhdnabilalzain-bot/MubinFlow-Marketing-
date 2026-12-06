@@ -221,13 +221,23 @@ Stage 3 is designed and planned; part 3A has begun.
   2); M4, the action worker (`claude/s3-m4`, round 2); M5 round 3
   (`claude/s3-m5`). Each is merged only after the lead has re-run
   its checks on a merge trial.
-- Running: C5 on `claude/s3-c1` (the flag record, the payload hash
-  and payload types, the conversation record, operator settings
-  fields, a platform's kind and which paid service an ad platform
-  serves, which payloads a class may carry, an action's latest
-  time); V1, the second finished piece (`claude/s3-v1`).
-- When C5 is merged: tell the M3, M4, E4 and E7 workers, whose
-  files mark what they wait for with `// contract: missing`.
+- Merged since: C5, items 1 to 12 (the flag record, the payload
+  hash and the remaining payload types, the conversation record, the
+  `awaiting-holder` state, operator settings fields, a withdrawn
+  operator release, the dropped-piece decision, the Arabic review
+  and the regulated-sector table as records, a client's users, a
+  platform's kind and which paid service an ad platform serves).
+  The four workers above were told. Still out with the same worker:
+  which payloads an action class may carry, and an action's latest
+  time (`notAfter`).
+- V1, the second finished piece (`claude/s3-v1`), is reported and
+  stays on its branch, as V0 does. The lead looked at its frames: a
+  clear step up (the product from the first frame, depth, readable
+  type, an Arabic file of its own). It is in a second round for what
+  the frames showed. Two areas of its scorecard cannot be scored
+  without ears and a client photograph, so it is not a pass. What
+  it taught went to `motion-design` (round 3) and `video-editing`
+  (round 7).
 - Then: M2 (tool host, orchestrator, release queue, plan approval,
   batches) after E4; it derives each document's trigger from the
   released plan and creates a standing record's usage row with the
