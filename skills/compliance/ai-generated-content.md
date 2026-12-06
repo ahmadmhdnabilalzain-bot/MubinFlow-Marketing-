@@ -1,0 +1,190 @@
+# AI-generated content: labels, likeness and UAE position
+
+Verified: 2026-12-06
+
+Scope: when AI-made or AI-altered images, video, audio or text in
+marketing must be labelled, which uses of a real person's face or voice
+need a person to decide, and what the UAE says. Platform ad categories
+are in [platform-ad-policies-other.md](platform-ad-policies-other.md).
+
+Currency warning: AI rules moved several times in 2025 and 2026. Meta
+and Google changed theirs in June and July 2026 [S107][S109]. Re-open
+each page before a launch and note its date in the brief.
+
+## 1. The UAE position (read first)
+
+What is confirmed on a primary page opened 2026-12-06
+- Federal Decree-Law No. 55 of 2023 on Media Regulation sets content
+  standards: respect for beliefs, the state, its symbols and
+  institutions, privacy; no rumours or "false and misleading news"
+  [S110].
+- The same u.ae page also names Federal Decree-Law No. 34 of 2021 on
+  combatting rumours and cybercrimes [S110].
+- That page does not mention artificial intelligence or deepfakes
+  [S110]. So no UAE AI-label rule for advertising is confirmed. That is
+  a gap, not proof that none exists.
+- The page lists penalties as fines, closure or licence cancellation,
+  without figures [S110]. Quote no figure.
+
+Reported, not confirmed on a primary page
+- Press reports (September 2025, with one page stamped 29 September
+  2026) say the UAE media authority warned that generating images or
+  video of national symbols or public figures with AI needs prior
+  official approval, and treated breaches as violations of media
+  content standards. The reports cite no law number or article and
+  name the issuer as Media Council or National Media Authority
+  inconsistently. The primary post on X was not opened. [unverified]
+- The UAE Charter for the Development and Use of AI (u.ae page dated
+  July 2026) lists twelve principles including transparency; the page
+  did not state binding force and did not mention labelling AI content
+  [unverified; page opened, no source id].
+- Deepfake provisions in Decree-Law 34 of 2021: a law-firm note
+  points to Articles 43 and 44 on defamation using altered recordings
+  or images, with higher penalties when done digitally. The official
+  text was not opened; no penalty is stated here. [unverified]
+
+Rule for the agent
+- Treat any AI depiction of a UAE leader, national symbol, flag,
+  landmark of state, or a named public figure as a STOP case.
+- Treat any AI depiction of a real private person as a STOP case
+  until written consent exists.
+- Treat "does the UAE require an AI label on this ad?" as unresolved:
+  apply the strictest platform rule and ask counsel if the ad is
+  political, financial, medical or uses a recognisable person.
+
+## 2. Platform rules by platform
+
+Meta
+- "AI info" is applied to ads fully created or significantly edited
+  with Meta's own generative tools; placement is behind the three-dot
+  menu, or next to "Sponsored" if a photorealistic AI human is
+  included [S107].
+- Meta says it will detect ads made with third-party AI tools through
+  "industry-standard signals" and label them under "About this ad"
+  (update dated 1 June 2026) [S107].
+- Experience "may vary in certain regions due to legal requirements"
+  [S107]. Meta's separate rule for political ads (disclose realistic
+  AI-altered content) was found only in a search summary: [unverified].
+- Consequence for you: stripping metadata does not avoid the label.
+  Label first on the creative when a person or event looks real.
+
+TikTok (ads)
+- Significantly edited or AI-generated ad media is allowed if labelled
+  with the AIGC label or your own disclaimer, caption, watermark or
+  sticker [S101].
+- Significant means fully AI images, video or audio, or real footage
+  substantially altered. Lighting, colour, background removal and
+  denoising are minor [S101].
+- Unsure: the page says "use caution and label it accordingly" [S101].
+- Undisclosed: "your ad will be rejected or restricted" [S101].
+- Public figure likeness (audio or visual) without permission is
+  prohibited, "particularly in misleading contexts"; so are false
+  endorsements; private figures' likeness is removed once TikTok knows
+  [S101]. Voice-cloning a subject saying what they did not say is an
+  example of identity misuse [S101].
+- The Ads Manager disclaimer toggle and Spark Ads handling: the
+  disclaimer page was opened but has no source id here, and a
+  third-party source says Spark Ads follow organic labelling; unclear.
+  Label both the post and the ad [judgment][unverified].
+
+YouTube and Google
+- Creators disclose realistic content that makes a real person appear
+  to say or do something, alters real events or places, or generates a
+  realistic scene that did not occur [S108].
+- Not needed: beauty filters, captions, upscaling, audio repair,
+  cloning your own voice for voiceover, scripting help [S108].
+- YouTube may label automatically (its own tools, C2PA metadata,
+  detection); a label from those causes cannot be switched off by the
+  creator [S108]. Repeat non-disclosure risks removal or loss of
+  Partner Programme access [S108].
+- Google Ads (July 2026): text or visual AI labels inside image and
+  video creatives are allowed and do not breach the text overlay or
+  watermark policies; an AI label setting rolls out in Google Ads,
+  DV360, CM360, Merchant Center and Ads Editor [S109].
+- Google ties the change to EU, India and New York AI-transparency
+  rules and says the setting "doesn't guarantee compliance" [S109].
+- Election advertisers tick "Altered or synthetic content" in campaign
+  settings [S109]. UAE clients are rarely election advertisers.
+
+Snapchat
+- The advertising policies bar deception "whether through generative
+  AI or through deceptive editing" and bar a person's likeness or voice
+  without consent and false celebrity endorsement [S105].
+- Political ads may not use synthetic avatars or manipulated likenesses
+  for misleading purposes [S105].
+- The page has no dedicated AI-label section [S105]. Snap's own
+  watermark on its AI images and Spotlight limits for fully synthetic
+  video come from news coverage only [unverified].
+
+LinkedIn
+- The ads policy has no AI or synthetic-media rule; it bars deceptive
+  ads and implying endorsement by others without permission [S106].
+- LinkedIn announced a C2PA "CR" content credentials icon on
+  15 May 2024. Newsroom page opened; no source id [unverified].
+- Do not read silence as permission. Label anyway on a personal
+  profile post by a managing partner [judgment].
+
+## 3. Decision rules
+
+Label when any of these is true [judgment, aligned to S101][S108]
+1. A real-looking person, place or event never existed or never did
+   that.
+2. A real person is made to say or do something they did not.
+3. A voice is synthetic and could pass as a real person's.
+4. The ad is for finance, health or a legal claim and the picture
+   suggests a real result.
+Do not label for: grammar or caption help, resizing, colour
+correction, background clean-up [S101][S108].
+
+When to stop and ask a person
+- The face or voice belongs to a real, identifiable person who has no
+  signed consent covering AI and paid advertising.
+- A public figure, politician, clergy, athlete or influencer is shown,
+  even flattering.
+- A UAE leader, national symbol or government body is involved.
+- The ad depicts a minor, even as a synthetic child.
+- Results shown (skin, weight, money) are produced, not photographed.
+
+Likeness and voice consent
+- Get written consent that names AI use, the platforms, term and
+  territory, and edit rights. A verbal agreement is not enough.
+- A staff member or client doctor still needs their own consent;
+  employer ownership of the photo is not consent to AI edits.
+- For creators, the UAE advertiser permit question is separate. See
+  the permits file.
+
+Copyright of AI output
+- No UAE primary source on ownership of AI output was opened.
+  Treat output as possibly unprotected and tell the client the
+  generator's terms decide commercial use. Ask counsel before using
+  AI output as a trade mark or core brand asset. [judgment]
+
+Health and finance claims
+- AI imagery of treatment results is a fabricated result. TikTok bars
+  cosmetics promising permanent change and medical claims in the
+  UAE group [S104]. Use real, consented photos, within the sector file.
+- AI "testimonials" or invented customer quotes are misleading; never
+  produce them [judgment].
+
+## 4. Failure modes and checks
+
+- Label stripped on export: check the file for visible label after
+  every edit. Done when the label is on the final asset.
+- Auto-label appears on a "real" video: ask the producer for the
+  source files; do not remove the credentials.
+- Ad rejected for AI: re-submit with a visible label and the
+  toggle, keep the rejection text in the log [S101].
+- Reach falls after disclosure: TikTok says labelling does not change
+  recommendation for branded content [S102]. Check the creative first.
+
+## 5. Worked example
+
+Rimal Roastery asks for an AI image of a barista pouring coffee for a
+TikTok ad. Fully AI, no real person: label under the AIGC rule [S101].
+Layla then asks to add a famous local chef's face. STOP: no consent on
+file, public figure rule [S101], and a possible UAE approval issue
+(see section 1). Offer a synthetic, non-identifiable barista labelled
+as such, or a real photoshoot.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

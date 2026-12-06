@@ -184,8 +184,8 @@ Pages carry no "last updated" date unless stated.
 ## 9. YouTube ads
 
 - YouTube ads follow Google ad policies plus YouTube-specific
-  policies and format rules [S99 search summary; page not opened]
-  [unverified].
+  policies and format rules (from a search summary; the YouTube
+  page was not opened) [unverified].
 - Content set as made for kids: no personalised ads, no third-party
   trackers [S99] (answers 9683742, 15416897).
 - Alcohol, gambling, HFSS and other restricted ads are further
