@@ -1,7 +1,6 @@
-import { writeFileSync } from "node:fs";
-import path from "node:path";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadFixture } from "../../contract/tests/marketing-fixture";
+import { buildPage } from "../src/page";
 import { drive } from "../src/driver";
 import { openPilot } from "../src/host";
 import { readEntered } from "../src/ledger";
@@ -19,12 +18,12 @@ const at = () => new Date().toISOString();
 function fileOf(extra: Partial<Decisions> = {}): Decisions {
   return { client: CLIENT, period: "2026-12",
     people: { owner: OWNER }, platforms: [], only: ONLY,
-    documents: [{ path: "proposal.json" }],
     intake: { by: "owner", at: "2026-12-06T08:00:00+04:00",
       website: "https://demo-bakery.example/",
       notes: "A made-up bakery. Nothing else is entered." },
     choices: { contentChoice: { mode: "experts" },
-      profile: { names: { en: "Kestrel Bakery", ar: "مخبز الباشق" },
+      profile: { cameBy: "self-serve",
+        names: { en: "Kestrel Bakery", ar: "مخبز الباشق" },
         sector: "Bakery",
         regulated: { verdict: "not-regulated", value: false,
           source: "licence-activity", tableVersion: 1, sectors: [],
@@ -40,19 +39,10 @@ function fileOf(extra: Partial<Decisions> = {}): Decisions {
     ...extra } as Decisions;
 }
 
-function proposal(folder: string) {
-  const f = loadFixture("proposal") as { envelope: object; body: object };
-  const { clientApproval: _c, release: _r, signOff: _s, approval: _a,
-    ...env } = f.envelope as Record<string, unknown>;
-  writeFileSync(path.join(folder, "proposal.json"), JSON.stringify(
-    { envelope: { ...env, status: "draft" }, body: f.body }));
-}
-
 describe("a client with no budget yet", () => {
   it("goes to the recommendation and stops for the client's choice",
     async () => {
       const folder = tempRun();
-      proposal(folder);
       const o = await openPilot({ folder, root: ROOT, session: scripted(),
         parallel: 12 });
       if (!o.ok) throw new Error(o.message);
@@ -101,7 +91,6 @@ describe("a client with no budget yet", () => {
 
   it("keeps nothing of the sample, and shows no budget", async () => {
     const folder = tempRun();
-    proposal(folder);
     const o = await openPilot({ folder, root: ROOT, session: scripted() });
     if (!o.ok) throw new Error(o.message);
     await drive(o.pilot, fileOf());
@@ -128,7 +117,6 @@ describe("a client with no budget yet", () => {
   it("refuses a file with no profile or no content choice", async () => {
     for (const drop of ["profile", "contentChoice"] as const) {
       const folder = tempRun();
-      proposal(folder);
       const o = await openPilot({ folder, root: ROOT, session: scripted() });
       if (!o.ok) throw new Error(o.message);
       const d = fileOf();
@@ -143,7 +131,6 @@ describe("a client with no budget yet", () => {
   it("refuses a tier that names one piece more than its sum holds",
     async () => {
       const folder = tempRun();
-      proposal(folder);
       const o = await openPilot({ folder, root: ROOT, parallel: 12,
         session: scripted([], { excess: 1 }) });
       if (!o.ok) throw new Error(o.message);
@@ -154,4 +141,64 @@ describe("a client with no budget yet", () => {
       expect(s.lines.join(" ")).toMatch(/agency-recommendation/);
       await o.pilot.close();
     }, 240_000);
+
+  it("writes the budget from the choice, then the strategy starts",
+    async () => {
+      const folder = tempRun();
+      const o = await openPilot({ folder, root: ROOT, parallel: 12,
+        session: scripted() });
+      if (!o.ok) throw new Error(o.message);
+      const st = o.pilot.ports.store;
+      const d = fileOf();
+      const first = await drive(o.pilot, d);
+      expect(first.waiting.map((w) => w.artifact))
+        .toEqual(["agency-recommendation"]);
+      // nothing waits on the strategy before the choice
+      const before = await st.list(CLIENT, "document", (x) =>
+        ["measurement-plan", "marketing-strategy"]
+          .includes(x.envelope.artifact));
+      expect(before.ok && before.records.length).toBe(0);
+      expect((await st.get(CLIENT, "period-budget", "2026-12")).ok)
+        .toBe(false);
+      d.decisions.push({ kind: "approve-document", id: "c-rec",
+        by: "owner", at: at(), artifact: "agency-recommendation",
+        version: 1, tier: "standard" } as never);
+      d.only = [...ONLY, "access-checklist", "measurement-plan",
+        "marketing-strategy"];
+      const next = await drive(o.pilot, d);
+      const b: any = await st.get(CLIENT, "period-budget", "2026-12");
+      expect(b.record.via).toBe("tier-choice");
+      expect(b.record.budgets).toEqual({ contentCreating: "1500.00",
+        boostingAndOthers: "800.00" });
+      const sc: any = await st.get(CLIENT, "scope", "2026-12");
+      expect(JSON.stringify(sc.record.out))
+        .not.toContain("No budget is entered yet.");
+      const after = await st.list(CLIENT, "document", (x) =>
+        ["measurement-plan", "marketing-strategy"]
+          .includes(x.envelope.artifact));
+      expect(after.ok && after.records.length).toBeGreaterThan(0);
+      expect(next.lines.join(" ")).toMatch(/chose the standard tier/);
+      await o.pilot.close();
+      const page = await buildPage(folder);
+      if (!page.ok) throw new Error(page.message);
+      const html = readFileSync(page.file, "utf8");
+      expect(html).toContain("written from the client's choice");
+      expect(html).toContain("Tier chosen: standard.");
+    }, 240_000);
+
+  it("says plainly when the client chooses to buy nothing", async () => {
+    const folder = tempRun();
+    const o = await openPilot({ folder, root: ROOT, parallel: 12,
+      session: scripted() });
+    if (!o.ok) throw new Error(o.message);
+    const d = fileOf();
+    d.decisions.push({ kind: "approve-document", id: "c-rec", by: "owner",
+      at: at(), artifact: "agency-recommendation", version: 1,
+      tier: "none" } as never);
+    const s = await drive(o.pilot, d);
+    expect(s.lines.join(" ")).toMatch(/chose to buy nothing/);
+    expect((await o.pilot.ports.store.get(CLIENT, "period-budget",
+      "2026-12")).ok).toBe(false);
+    await o.pilot.close();
+  }, 240_000);
 });
