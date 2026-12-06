@@ -67,7 +67,22 @@ function signOff(c: Ctx, m: Move<"sign-off">): Out {
   });
 }
 
+/** The approver of a major, signed-off document sends it back. */
+function approverReturn(c: Ctx, m: Move<"return">): Out {
+  if (c.entry.approval === null) return wrongStatus(c, "be returned");
+  if (c.entry.approval.by !== m.by) {
+    return no("wrong-actor", "Only the named approver returns it now.");
+  }
+  if (!c.facts.major) return no("not-major", "The document is not major.");
+  if (c.env.approval) return no("already-approved", "Already approved.");
+  const bad = badDate(c, m.date);
+  if (bad) return bad;
+  const { signOff: _s, clientApproval: _c, ...rest } = c.env;
+  return { ok: true, envelope: { ...rest, status: "changes-requested" } };
+}
+
 function giveBack(c: Ctx, m: Move<"return">): Out {
+  if (c.env.status === "signed-off") return approverReturn(c, m);
   const bad = decider(c, m.by) ?? badDate(c, m.date);
   return bad ?? done(c.env, { status: "changes-requested" });
 }

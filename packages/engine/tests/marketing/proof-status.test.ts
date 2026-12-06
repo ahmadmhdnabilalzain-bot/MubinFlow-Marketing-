@@ -39,6 +39,8 @@ function moveArb(e: Entry): fc.Arbitrary<MarketingMove> {
       by: who(exact(e.signOff)), date }),
     fc.record({ kind: fc.constant("return" as const),
       by: who(exact(e.signOff)), date }),
+    fc.record({ kind: fc.constant("return" as const),
+      by: who(exact(e.approval?.by ?? null)), date }),
     fc.record({ kind: fc.constant("approve" as const),
       by: who(exact(e.approval?.by ?? null)), date }),
     fc.record({ kind: fc.constant("client-approve" as const),
