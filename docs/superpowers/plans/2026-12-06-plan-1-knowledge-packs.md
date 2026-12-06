@@ -84,7 +84,7 @@ Shared packs:
 
 - `uae-market`: running
 - `compliance`: merged (reviewed at a64a558, fixed at 4d7bdef)
-- `measurement`: running
+- `measurement`: merged (reviewed at dc1553f, fixed at b055890)
 - `platform-specs`: queued
 - `ecommerce`: queued
 - `video-production`: queued
