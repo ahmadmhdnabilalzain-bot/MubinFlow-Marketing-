@@ -67,8 +67,8 @@ delivery and 14 percent of those are refused.
    300, contribution 300 x 0.3883 = AED 116.5, profit AED 16.5 before
    fixed cost. At ROAS 2.58 profit is zero.
 6. Goal MER of 4 means marketing is 25 percent of revenue. At AED
-   400,000 revenue: spend AED 100,000; contribution 400,000 x 0.3883 =
-   AED 155,336; contribution after marketing AED 55,336.
+   400,000 revenue: spend AED 100,000; contribution 400,000 / 138 x
+   53.59 = AED 155,333; contribution after marketing AED 55,333.
 7. Repeat buyers: 34 percent of customers reorder within 90 days (the
    90-day reorder rate; fixture). Ninety-day contribution per customer
    = 1.34 x 53.59 = AED 71.8. A first-order CPA of AED 80 loses 26.4 on

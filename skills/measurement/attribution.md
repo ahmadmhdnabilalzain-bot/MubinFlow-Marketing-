@@ -97,6 +97,8 @@ for the example: 7-day click, 1-day view); Google Ads claims 520
 channels.
 - Sum of platform claims = 640 + 520 + 95 + 310 = 1,565 against 1,310
   real orders: over-claim of 255, or 19.5 percent.
+  The claim ratio is 1,565 / 1,310 = 1.19: inside the normal band of
+  1.0 to 1.3 in the tolerance list of the data-quality checklist.
 - GA4 total 1,090 / 1,310 = 83.2 percent: 16.8 percent of orders are
   not visible in analytics (consent, blockers, cash on delivery
   confirmation flows).

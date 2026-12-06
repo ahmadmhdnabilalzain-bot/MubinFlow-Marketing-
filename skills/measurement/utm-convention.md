@@ -87,6 +87,22 @@ analytics default channel group rules, which are not case sensitive
 After tagging any new medium, check in the realtime report that the
 session lands in the intended channel.
 
+**Traffic from AI assistants.** Opened on 2026-12-06, Google's default
+channel group has an AI Assistant channel: the medium is exactly
+`ai-assistant`, or the visit's referrer matches Google's own list of
+assistants (named there: ChatGPT, Gemini, Deepseek, Copilot, Grok); it
+excludes Google's AI Overviews and AI Mode, which count as Organic
+Search [S66]. So the default group does cover assistants whose referrer
+is on that list, and the list is Google's to change. A visit with no
+referrer and no tag falls into Direct [S87]. For assistants not on the
+list, for stricter reporting, or to keep the history stable if the
+default changes, create a custom channel group with a rule on the
+source values you see in the realtime and source reports. Known source
+values: `chatgpt.com` is reported by trade press as set by one
+assistant itself; treat it as reported, not confirmed, and check your
+own source report before building a rule on it [unverified]. Never tag
+your own links with these values.
+
 `utm_campaign`: the campaign name from the naming convention, for
 example `rim_uae_sal_meta_eid-gifting_202703`.
 

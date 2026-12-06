@@ -927,7 +927,8 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: limit of 30 key events per standard property
+- supports: limits of a standard property: 30 key events, 50 event-scoped
+  dimensions
 ## S126
 - title: Controlling the false discovery rate: a practical and powerful
   approach to multiple testing (record)
