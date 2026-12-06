@@ -19,7 +19,9 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: daily spend up to 75 per cent over budget; weekly flexibility
+- supports: daily spend up to 75 per cent over budget (175 per
+  cent cap); weekly cap of 7 times the daily budget; 25 per cent
+  flexibility after a mid-week change
 
 ## S3
 - title: About the learning phase for ad sets

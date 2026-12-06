@@ -46,8 +46,9 @@ For a month with D days, a media budget B and a pacing target by day t:
   budget is normal, not a fault. Count on the monthly cap, not the
   daily number.
 - Meta: with a daily budget, spend can run up to 75 per cent over on
-  a good day [S2]. Across a full week, plan on seven times the daily
-  budget [unverified]. In a partial week (an end date, a start
+  a good day, and no more than 175 per cent of it on any day; for a
+  Sunday-to-Saturday week the cap is 7 times the daily budget [S2].
+  In a partial week (an end date, a start
   mid-week or a budget change mid-week) the limit is the daily budget
   times the days left plus up to 25 per cent of one daily budget [S2].
 - Months are not 30.4 days: a 28-day month is planned at 28 times the
