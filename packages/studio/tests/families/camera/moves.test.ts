@@ -45,8 +45,9 @@ describe('zoomToCover', () => {
       const k = 1 + (z - 1) / d;
       const c = Math.cos(roll * Math.PI / 180);
       const s = Math.sin(roll * Math.PI / 180);
-      for (const [cx, cy] of [[540, 960], [-540, 960], [540, -960],
-        [-540, -960]]) {
+      const corners: [number, number][] = [[540, 960], [-540, 960],
+        [540, -960], [-540, -960]];
+      for (const [cx, cy] of corners) {
         // Back through rotate, scale, shift: must land inside the plate.
         const u = (c * cx + s * cy) / k + x / d;
         const v = (c * cy - s * cx) / k + y / d;
@@ -102,7 +103,8 @@ describe('shot', () => {
   it('refuses a fast, a short or a heavily rolled move', () => {
     const run = (o: Record<string, unknown>, n: number) =>
       shot.check?.(props(shot, o), env(n)) ?? [];
-    expect(run({ move: 'push', amount: 15 }, 50).join()).toMatch(/per cent a second/);
+    expect(run({ move: 'push', amount: 15 }, 50).join())
+      .toMatch(/per cent a second/);
     expect(run({ move: 'push', amount: 3 }, 30).join()).toMatch(/jolt/);
     expect(run({ move: 'roll-left', amount: 3 }, 120).join())
       .toMatch(/degrees of roll/);
@@ -117,7 +119,7 @@ describe('shot', () => {
 });
 
 describe('parallax', () => {
-  it('moves near planes more than far, and the hero not less than ground', () => {
+  it('moves near planes more than far; hero not less than ground', () => {
     const s = at(parallax, {}, 1, 150);
     const px = (d: number) => cameraBox({ x: s.x as number, y: 0,
       zoom: s.zoom as number, roll: 0 }, d, false, 1080);
@@ -206,7 +208,8 @@ describe('handheld', () => {
 
   it('a hit decays: later swings are smaller', () => {
     const swing = (t: number) => Math.abs(
-      at(handheld, { amplitude: 0.1, impact: 2, impactAt: 0.3 }, t).x as number);
+      at(handheld, { amplitude: 0.1, impact: 2, impactAt: 0.3 }, t)
+        .x as number);
     const early = Math.max(...[0.31, 0.32, 0.33, 0.34].map(swing));
     const late = Math.max(...[0.6, 0.61, 0.62, 0.63].map(swing));
     expect(early).toBeGreaterThan(late);

@@ -193,6 +193,35 @@ steps, by family. Open the file of the family you need.
   drift, from the camera at rest to the end state on a curve, then held.
   Tracks at different depths move by different amounts, which gives parallax;
   set focus and aperture for depth of field.
+- [shot](camera.md#shot-camera-move): One named camera move over a whole shot:
+  push in, pull out, truck left or right, pedestal up or down, or a slight
+  roll. Planes at other depths move by their own share, so a layered shot has
+  parallax. Slow, ends at rest, and the zoom needed to keep the picture
+  covering the frame is worked out for you (trucks, pedestals and rolls start
+  already framed in). Give the move the window of the whole shot: outside its
+  window the camera is neutral.
+- [parallax](camera.md#parallax-camera-move): A slow push with a sideways
+  truck for a layered shot. Each track is moved by its own depth, so the
+  foreground travels furthest, the hero less, the ground least: the planes
+  slide against each other and the picture gains depth. Depths to use:
+  foreground 0.7, hero 1, mid 1.6, far 3.3 (PLANE_DEPTHS). The covering zoom
+  is worked for the nearest plane so no plate shows its edge.
+- [dolly-zoom](camera.md#dolly-zoom-camera-move): The dolly zoom: the subject
+  holds its size while the world behind it swells (the camera backs away and
+  the lens zooms in) or collapses. Built for a layered shot: put the subject
+  on a fixed track, which the camera never moves, and the backdrop on a track
+  of depth "plane"; the backdrop is moved by the exact dolly-zoom law for that
+  depth.
+- [handheld](camera.md#handheld-camera-move): A camera that is never quite
+  still: slow drift and breath, a hair of roll, as if held by hand, and
+  optionally one hit that shakes and settles. Seeded, so the same numbers give
+  the same shot. It fades in and out at the ends of its window, and the
+  covering zoom is worked for the movement. Keep type on a fixed track.
+- [focus-pull](camera.md#focus-pull-camera-move): A rack focus: one plane
+  sharp, the others softly blurred by their distance from it, and focus moves
+  from one plane to another in a short pull, holding before and after. The
+  blur is by depth (a plane twice as far from the focus is twice as soft), not
+  one flat blur. Does not move the picture.
 
 ### Picture
 
