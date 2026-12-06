@@ -201,23 +201,40 @@ Stage 3 is designed and planned; part 3A has begun.
   lifecycle rows (`LEDGER.md` 4y; a video deliverable needs the
   client's approval always, until the owner rules otherwise); the
   Arabic editor's second and third rounds; the join step.
-- In its third and last fix round: E5, outward actions in the engine
-  (`claude/s3-e5`). Two independent reviews: the first broke three
-  things, all fixed; the second found a paid action carried out
-  with no spend check when the spend facts were empty and not
-  absent, functions that throw on bad input, and spent money
-  forgotten across two level switches. Before merging, the lead
-  runs those attacks itself (the list is in the lead's notes).
-- Running: A6 on `claude/s3-a0` (the budget standing releases must
-  state their platforms and campaigns; the checker enforces it); V1,
-  the second finished piece (`claude/s3-v1`); M1, the core's ports
-  and an in-memory host (`claude/s3-m1`, brief `s3-m1-ports.md`):
-  the first unit of `packages/marketing`, on which M2 to M8 build.
-- Then: E4 after E5; a field for tappable digits in the Arabic brand
-  sheet's schema (a phone link and a button price are in Western
-  digits whatever the sheet's digit style); a native Gulf Arabic
-  reader's pass over the `arabic-editor` pack before a real client
-  (the owner's to arrange).
+- Merged since: E5, outward actions in the engine, after three fix
+  rounds, two independent reviews and the lead's own attacks (the
+  last hole, two platform words satisfied by one, was found by the
+  property written from the rule's own sentence once the data
+  changed under it); A6 (the budget standing releases state their
+  platforms and campaigns); C4 (records the ports needed; a machine
+  form for digits in the Arabic brand sheet); M1, the core's ports
+  and an in-memory host (`packages/marketing`, the third package).
+- In a fix round after an independent security review: M1
+  (`claude/s3-m1`): the same idempotency key used at the same instant
+  acted more than once (a triple charge on the demo payments), the
+  audit accepted an entry for another client, enforced totals were
+  not enforced on an update or a boost, and linking, unlinking and
+  forgetting a secret needed no capability.
+- In independent review, not merged: M5, the meter and billing
+  (`claude/s3-m5`, brief `s3-m5-meter-billing.md`). Its second round
+  will also take M1's changed signatures.
+- Running: E4, scope, periods, level and next steps
+  (`claude/s3-e4`; independent review before merge); V1, the second
+  finished piece (`claude/s3-v1`).
+- Then: M2 (tool host, orchestrator, release queue, plan approval,
+  batches), M3 (flagger), M4 (action worker), M6 (sync), now that E5
+  is merged; M7 (intake) and M8 (the Arabic check), which need a
+  small engine unit first (Arabic detection and the comparison of a
+  transcript with its script; the regulated flag from a licence's
+  activity); the Arabic editor's examples to use the new machine
+  form for digits; a native Gulf Arabic reader's pass over the
+  `arabic-editor` pack before a real client (the owner's to
+  arrange).
+- Waiting for the owner (the cautious form stands meanwhile): a video
+  is always shown to the client before it goes public (`LEDGER.md`
+  4y); a piece dropped after the client has paid is treated as owed
+  to the client, not as spent, until the owner says whether it is
+  replaced or refunded.
 - The applied sample V0 (`claude/s3-v0`) is finished and NOT
   accepted: correct in measurement and in its Arabic lettering, weak
   in picture (composition, depth, type scale, no product shown). It
