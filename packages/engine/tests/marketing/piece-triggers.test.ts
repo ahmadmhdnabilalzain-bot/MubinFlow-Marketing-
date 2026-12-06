@@ -200,3 +200,32 @@ describe("a piece's documents share a key, the direction does not", () => {
     });
   });
 });
+
+describe("a piece's design waits for its copy when the asset carries it",
+  () => {
+    const have = (artifact: string, status = "signed-off") => ({ artifact,
+      version: 1, status, clientApproved: true, period: "2026-12",
+      key: "a" });
+    const docs = [...["marketing-strategy", "content-pillars",
+      "research-dossier", "brand-guidelines", "content-calendar",
+      "creative-direction"].map((a) => ({ ...have(a), key: undefined })),
+    have("creative-brief", "draft")];
+    const go = (conditions: string[]) => marketingCanStart(
+      "design-deliverable", docs as never, { scope: FULL_SCOPE,
+        period: "2026-12", key: "a", conditions });
+    it("waits for the copy draft when the slot says it has copy", () => {
+      const r = go(["asset-carries-copy"]);
+      expect(r.ok).toBe(false);
+      expect(r.missing.map((m) => m.artifact)).toEqual(["copy-deliverable"]);
+    });
+    it("starts, as it did before, when nothing says so", () => {
+      expect(go([]).ok).toBe(true);
+    });
+    it("is told so by every slot the calendar lists", () => {
+      const t = marketingPlanTriggers([calendar(TYPES.map((t, i) =>
+        slot(i + 1, t, "en")))]);
+      for (const x of t.filter((x) => x.artifact === "design-deliverable")) {
+        expect(x.conditions).toContain("asset-carries-copy");
+      }
+    });
+  });

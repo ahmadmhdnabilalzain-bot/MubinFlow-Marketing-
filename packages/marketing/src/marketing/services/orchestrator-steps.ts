@@ -38,7 +38,10 @@ function released(v: MarketingView) {
 }
 
 /** The triggers: a released calendar's slots, a released plan's
- * campaigns, the events that call for a document, and the requests. */
+ * campaigns, the events that call for a document, and the requests. A
+ * slot's trigger carries what the calendar declares of its piece (a
+ * video, Arabic, copy), which the engine adds to the client's own
+ * conditions when it judges the start. */
 export async function marketingTriggers(ops: MarketingStoreOps,
   v: MarketingView):
   Promise<MarketingTrigger[]> {
