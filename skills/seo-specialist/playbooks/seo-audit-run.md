@@ -33,11 +33,13 @@ logs if obtainable, staging access if a build is planned.
    each template (home, category, article, product, location) has a
    field-data status or "insufficient data".
 7. Judge architecture: depth from home, orphan pages, link equity to
-   money pages, navigation labels ([architecture](../frameworks/architecture-linking.md)).
+   money pages, navigation labels
+   ([architecture](../frameworks/architecture-linking.md)).
    Done when the ten most valuable pages have their inlink counts and
    click depth.
 8. Judge content against the results page: for the top 20 clusters,
-   does the page type match what ranks ([intent](../frameworks/search-intent-serp.md))?
+   does the page type match what ranks
+   ([intent](../frameworks/search-intent-serp.md))?
    Done when each mismatch is listed with the proposed fix.
 9. Check structured data, titles, descriptions and media against
    [structured data](../frameworks/structured-data.md) and

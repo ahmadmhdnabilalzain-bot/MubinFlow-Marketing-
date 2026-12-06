@@ -14,7 +14,8 @@ Feeds the web-developer and the copywriter.
 2. For each page, read the live results page for its head term and the
    page itself. Done when you can name what is missing against the page
    type that ranks.
-3. Write the title, description and H1 ([titles](../frameworks/titles-media.md)),
+3. Write the title, description and H1
+   ([titles](../frameworks/titles-media.md)),
    one set per language. Done when each has a before and after.
 4. Specify body changes: add the missing sections, answer the question
    first, remove duplicate or off-topic text, add proof (credentials,

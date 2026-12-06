@@ -25,7 +25,8 @@ Verified: 2026-12-06.
 5. Seasonality: compare with last year's same weeks and Ramadan, summer
    and holiday effects ([UAE](../uae.md)).
 6. Demand and SERP: did impressions fall (demand or ranking) or only
-   clicks (CTR, features, AI answers, [zero-click](../frameworks/zero-click-ai.md))?
+   clicks (CTR, features, AI answers,
+   [zero-click](../frameworks/zero-click-ai.md))?
    Check the results page for the lost terms.
 7. Competitors: did someone new take the position (new page, brand)?
 8. Google updates: check the Search Status Dashboard for core, spam or

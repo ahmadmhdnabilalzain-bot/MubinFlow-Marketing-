@@ -36,7 +36,8 @@ copywriter produces `copy-deliverable`).
   technician's notes, local specifics. Content without this should not
   be commissioned [judgment].
 - Sources to cite and facts that must be dated.
-- Author and reviewer names for the byline ([trust](../frameworks/clusters-eeat.md)).
+- Author and reviewer names for the byline
+  ([trust](../frameworks/clusters-eeat.md)).
 - Internal links to include and where it must be linked from.
 - Title, description and H1 proposals; structured data type.
 - Do-not list: claims the client cannot make (see the

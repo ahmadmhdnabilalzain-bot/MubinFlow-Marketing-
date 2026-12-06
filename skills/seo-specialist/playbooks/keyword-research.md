@@ -63,7 +63,8 @@ matched to the results, an export date for volumes, and a language.
   volumes are suspiciously proportional to English.
 - Ignoring location terms: "dubai" and neighbourhoods differ by
   intent ([local](local-seo.md)).
-- Using tool volumes as forecasts ([forecasting](../frameworks/forecasting-testing.md)).
+- Using tool volumes as forecasts
+  ([forecasting](../frameworks/forecasting-testing.md)).
 
 ## Effort
 

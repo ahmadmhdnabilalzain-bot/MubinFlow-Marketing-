@@ -20,7 +20,8 @@ Verified: 2026-12-06.
 ## Steps
 
 1. Scope early: join planning before design is final. Done when the
-   SEO requirements are in the brief ([template](../templates/seo-change-set.md)).
+   SEO requirements are in the brief
+   ([template](../templates/seo-change-set.md)).
 2. Baseline: crawl the old site; export Search Console and analytics
    by URL; list top URLs by clicks, conversions and links. Done when
    saved with a date.

@@ -37,7 +37,7 @@ this report; report what Google shows (see
 ## Limits that change how you work
 
 - The API returns at most 50,000 rows per day per search type per site
-  (sorted by clicks), with up to 25,000 rows per request. [S19][S21]
+  (sorted by clicks), with up to 25,000 rows per request. [S19]
   The web interface exports 1,000 rows. [S19]
 - Anonymised queries (asked by only a few users) never appear in query
   tables but count in totals, so query rows can sum to less than the

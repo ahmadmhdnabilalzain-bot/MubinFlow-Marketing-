@@ -279,7 +279,7 @@
 - tier: S
 - supports: UAE search engine shares
 ## S44
-- title: Google users are less likely to click on links when an AI summary appears
+- title: Google users less likely to click links when an AI summary appears
 - publisher: Pew Research Center
 - url: https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
 - published: 2025-07-22
