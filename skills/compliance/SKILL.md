@@ -16,6 +16,12 @@ description: >-
 Verified: 2026-12-06. UAE rules moved fast from 2023 to 2026. Treat
 every dated fact as a lead to re-check, not a permanent answer.
 
+## Naming note
+
+The National Media Authority (NMA) replaced the UAE Media Council on
+1 January 2026 [S10]. Older sources and some laws still say "Media
+Council"; read it as the NMA unless a file says otherwise.
+
 ## What this pack is
 
 The reference an agent reads before it drafts or publishes anything

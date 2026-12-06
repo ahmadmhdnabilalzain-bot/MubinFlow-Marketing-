@@ -412,6 +412,96 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: organic label thresholds 95 and 70 per cent, control body label
 
+## S51
+- title: Real Estate Ad Permit (Trakheesi e-service)
+- publisher: Dubai Land Department
+- url: https://dubailand.gov.ae/en/eservices/request-a-real-estate-permit
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Dubai ad permit types, fees, documents, 1 day, off-plan exhibits
+
+## S52
+- title: RERA Circular 2-2022, real estate ads terms and conditions
+- publisher: Dubai Land Department (RERA)
+- url: https://dubailand.gov.ae/media/daylptgk/الشروط-والاحكام-الخاصة-بالإعلانات-العقارية-1.pdf
+- published: 2022-07-20
+- retrieved: 2026-12-06
+- tier: P
+- supports: permit number on ad, company name, off-plan elements, calls
+
+## S53
+- title: RERA Circular 02-2025, compliance with Law 8 of 2007 on marketing
+- publisher: Dubai Land Department (RERA)
+- url: https://dubailand.gov.ae/media/ekpflxkw/compliance-with-law-no-8-of-2007-regarding-the-marketing-of-real-estate-projects.pdf
+- published: 2025-03-19
+- retrieved: 2026-12-06
+- tier: P
+- supports: no marketing before registration, escrow, permit, QR code
+
+## S54
+- title: Issue Real Estate Advertisement Permits (Madhmoun)
+- publisher: Abu Dhabi Real Estate Centre (ADREC), DARI services
+- url: https://services.dari.ae/company-services/madhmoun-en/request-permit-to-advertise-on-websites-2/
+- published: 2025-03-27
+- retrieved: 2026-12-06
+- tier: P
+- supports: Abu Dhabi ad permit service, who may apply, fee schedule
+
+## S55
+- title: Madhmoun permit system comes into force
+- publisher: Aletihad newspaper (reporting an ADREC notice)
+- url: https://en.aletihad.ae/news/business/4588598/madhmoun-permit-system-comes-into-force--aims-to-promote-tra
+- published: 2025-07-08
+- retrieved: 2026-12-06
+- tier: S
+- supports: Madhmoun mandatory 7 July 2025, three brokers, exclusions
+
+## S56
+- title: ZR03 Real Estate Advertisement Permit (Ras Al Khaimah)
+- publisher: Ras Al Khaimah Municipality, Sanad service cards
+- url: https://sanad.mun.rak.ae/docs/en/services-card-english-temp-34
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: RAK ad permit steps, fees, validity, project licence
+
+## S57
+- title: Guidelines for advertising and marketing materials
+- publisher: Knowledge and Human Development Authority (KHDA), Dubai
+- url: https://www.khda.gov.ae/CMS/WebParts/TextEditor/Documents/Guidelinesforadvertisingandmarketing.pdf
+- published: 2020
+- retrieved: 2026-12-06
+- tier: P
+- supports: KHDA ad content rules, exemptions, three-month validity
+
+## S58
+- title: School Policy on Marketing, version 1.1
+- publisher: Department of Education and Knowledge (ADEK), Abu Dhabi
+- url: https://adek.gov.ae/-/media/Project/TAMM/ADEK/Policies/School-Policies/Governance-and-Operations/ADEK_S_Marketing-Policy_EN.pdf
+- published: 2024-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: Abu Dhabi school marketing duties, dates, logo, name and number
+
+## S59
+- title: Executive Council Resolution No. 2 of 2017, Private Schools
+- publisher: Government of Dubai, Legislation portal
+- url: https://dlp.dubai.gov.ae/Legislation%20Reference/2017/Executive%20Council%20Resolution%20No.%20%282%29%20of%202017.html
+- published: 2017
+- retrieved: 2026-12-06
+- tier: P
+- supports: school duty to get KHDA approval; approval fee; fine table
+
+## S60
+- title: Responsibilities of higher-education institutions
+- publisher: Knowledge and Human Development Authority (KHDA), Dubai
+- url: https://web.khda.gov.ae/en/Guides/Education-Providers/Responsibilities/Responsibilities-of-higher-education-institutions
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: free-zone HE approval, CAA licensing, no advertising before approval
+
 ## S61
 - title: VARA Regulations on Marketing of Virtual Assets 2024
 - publisher: Virtual Assets Regulatory Authority (VARA), Dubai
