@@ -37,9 +37,31 @@ describe("generated services", () => {
 describe("generated screens", () => {
   const classes: string[] = MARKETING_ACTION_CLASSES.map((c) => c.id);
   const standing: string[] = MARKETING_STANDING_RELEASES.map((s) => s.id);
-  it("has the five screens", () => {
+  it("has the seven screens, each with its person", () => {
     expect(Object.keys(MARKETING_SCREENS).sort()).toEqual(
-      ["batch", "flagged", "link", "plan", "switch"]);
+      ["batch", "flagged", "intake", "link", "plan", "setup", "switch"]);
+    for (const [id, s] of Object.entries(MARKETING_SCREENS)) {
+      expect(s.person).toBe(id === "flagged" ? "named-on-item" : "client");
+    }
+  });
+  it("every listed document names a known artifact and a when", () => {
+    const whens = ["always", "in-scope", "new-or-major", "first-or-changed"];
+    const screens = [MARKETING_SCREENS.intake, MARKETING_SCREENS.setup,
+      MARKETING_SCREENS.plan, MARKETING_SCREENS.batch];
+    for (const sc of screens) {
+      for (const d of sc.documents) {
+        expect(artifactIds).toContain(d.artifact);
+        expect(whens).toContain(d.when);
+      }
+    }
+  });
+  it("every service without documents is part of one with documents", () => {
+    for (const s of MARKETING_SERVICES) {
+      if (s.artifacts.length > 0) continue;
+      const part = (s as { partOf?: string }).partOf;
+      const whole = MARKETING_SERVICES.find((x) => x.id === part);
+      expect(whole?.artifacts.length).toBeGreaterThan(0);
+    }
   });
   it("the plan names known documents and standing releases", () => {
     for (const d of MARKETING_SCREENS.plan.documents) {
@@ -50,9 +72,6 @@ describe("generated screens", () => {
     }
   });
   it("the batch names known documents and classes", () => {
-    for (const d of MARKETING_SCREENS.batch.documents) {
-      expect(artifactIds).toContain(d);
-    }
     for (const a of MARKETING_SCREENS.batch.actions) {
       expect(classes).toContain(a);
     }

@@ -93,8 +93,8 @@ describe("generated policy: people and the product", () => {
       MARKETING_ACTION_CLASSES.find((c) => c.id === id)!;
     const wanted: [string, string][] = [
       ["launch-or-unpause-campaign", "released-paid-plan"],
-      ["run-creative-in-paid", "released-paid-creative"],
-      ["send-boost-brief", "released-boost-plan"],
+      ["run-creative-in-paid", "released-paid-plan"],
+      ["send-boost-brief", "released-paid-plan"],
     ];
     for (const [id, st] of wanted) {
       const c = find(id);
@@ -103,7 +103,6 @@ describe("generated policy: people and the product", () => {
       const s = MARKETING_STANDING_RELEASES.find((x) => x.id === st)!;
       expect(s.basedOn).toBe("paid-media-plan");
       expect(s.fromLevel).toBe(2);
-      expect(s.owner).toBe(c.owner);
     }
   });
   it("every never-automatic item names a person", () => {

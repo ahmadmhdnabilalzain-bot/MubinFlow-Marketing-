@@ -12,13 +12,15 @@ function serviceRow(s) {
   need(typeof s.available === 'boolean', `service ${s.id}: available is `
     + 'not true or false');
   need(Array.isArray(s.artifacts), `service ${s.id}: no artifacts list`);
-  return { id: s.id, name: s.name, available: s.available,
-    artifacts: s.artifacts };
+  const row = { id: s.id, name: s.name, available: s.available };
+  if (s.partOf !== undefined) row.partOf = s.partOf;
+  return { ...row, artifacts: s.artifacts };
 }
 
 function screensRow(p) {
   const s = p.screens ?? {};
-  for (const k of ['plan', 'batch', 'flagged', 'link', 'switch']) {
+  for (const k of ['intake', 'setup', 'plan', 'batch', 'flagged', 'link',
+    'switch']) {
     need(s[k] !== undefined, `screen ${k} is missing`);
   }
   return s;

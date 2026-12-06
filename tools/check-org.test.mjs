@@ -36,18 +36,22 @@ const POLICY = {
   never: { never: [{ id: 'no-price', what: 'a price', person: 'operator',
     from: ['skills/x/SKILL.md'] }] },
 };
-const SERVICES = { services: ['always', 'organic-social', 'paid-social',
-  'paid-search', 'local-profile', 'search-optimisation',
+const SERVICES = { services: ['always', 'organic-social', 'paid',
+  'paid-social', 'paid-search', 'search-optimisation',
   'email-and-messaging', 'conversion', 'website', 'agency-only'].map(
   (id) => ({ id, available: id !== 'agency-only',
-    artifacts: id === 'always' ? ['plan'] : [] })) };
+    ...(id === 'always' ? { artifacts: ['plan'] }
+      : { artifacts: [], partOf: 'always' }) })) };
+const doc = { artifact: 'plan', when: 'always' };
 const PRODUCT = { screens: {
-  plan: { documents: [{ artifact: 'plan', when: 'always' }],
-    standing: [] },
-  batch: { documents: ['plan'], actions: ['draft'] },
-  flagged: { holds: ['never-automatic'] },
-  link: { stores: 'platform-consents' },
-  switch: { on: 1, off: 2, default: 'on', level0: 'no approved plan' },
+  intake: { person: 'client', documents: [doc] },
+  setup: { person: 'client', documents: [doc] },
+  plan: { person: 'client', documents: [doc], standing: [] },
+  batch: { person: 'client', documents: [doc], actions: ['draft'] },
+  flagged: { person: 'named-on-item', holds: ['never-automatic'] },
+  link: { person: 'client', stores: 'platform-consents' },
+  switch: { person: 'client', on: 1, off: 2, default: 'on',
+    level0: 'no approved plan' },
 } };
 const PACKS = { worker: { templates: ['plan'] }, boss: { templates: [] } };
 
@@ -314,6 +318,6 @@ test('an artifact in no service fails', () => {
 });
 
 test('the product file naming an unknown artifact fails', () => {
-  fails((s) => { s.product.screens.batch.documents = ['ghost']; },
+  fails((s) => { s.product.screens.batch.documents[0].artifact = 'ghost'; },
     'batch: "ghost" is not an artifact');
 });

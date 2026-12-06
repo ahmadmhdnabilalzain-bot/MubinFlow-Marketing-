@@ -19,14 +19,24 @@ const data = (classes = [cls('draft')]) => ({
   never: [{ id: 'overspend', what: 'Spend above a limit',
     person: 'client' }],
   product: { screens: {
-    plan: { gesture: 'Approve.', documents: [
+    intake: { person: 'client', gesture: 'Confirm.',
+      documents: [{ artifact: 'brief', when: 'always' }] },
+    setup: { person: 'client', gesture: 'Link.',
+      documents: [{ artifact: 'access', when: 'always' }] },
+    plan: { person: 'client', gesture: 'Approve.', documents: [
       { artifact: 'plan', when: 'new-or-major' }], standing: ['cal'] },
-    batch: { gesture: 'Release.', documents: ['copy'], actions: ['post'] },
-    flagged: { gesture: 'Decide.', holds: ['platform-rule'] },
-    link: { gesture: 'Link.' },
-    switch: { on: 1, off: 2, default: 'on', level0: 'No plan.' } } },
+    batch: { person: 'client', gesture: 'Release.',
+      documents: [{ artifact: 'copy', when: 'always' }],
+      actions: ['post'] },
+    flagged: { person: 'named-on-item', gesture: 'Decide.',
+      holds: ['platform-rule'] },
+    link: { person: 'client', gesture: 'Link.' },
+    switch: { person: 'client', on: 1, off: 2, default: 'on',
+      level0: 'No plan.' } } },
   services: [{ id: 'always', name: 'Always', available: true,
-    artifacts: ['plan'] }],
+    artifacts: ['plan'] },
+  { id: 'part', name: 'Part', available: true, partOf: 'always',
+    artifacts: [] }],
   life: { artifacts: { plan: { needsWhen: [{ artifact: 'copy',
     status: 'draft', when: 'it has copy', whenId: 'has-copy',
     holdsWhen: 'agent' }] } } },
@@ -48,7 +58,9 @@ test('every part of the table says each row and stays within 80', () => {
   for (const need of ['#### `post`', 'Kind: public', 'Person: client',
     'level 2 standing', 'Standing release: cal', 'In product: no',
     '#### `overspend`', '#### `has-copy`', 'the producing agent only',
-    'plan (new-or-major)', 'Documents: copy']) {
+    'plan (new-or-major)', 'Documents: copy', 'Part of: always.',
+    'In scope when any part is: part.', 'Performed by: the client.',
+    'the person the held item names', 'own grant, never by the plan']) {
     assert.ok(text.includes(need), need);
   }
 });

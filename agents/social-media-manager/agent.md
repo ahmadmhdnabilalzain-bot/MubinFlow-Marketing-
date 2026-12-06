@@ -1237,7 +1237,7 @@ a person makes the release.
   - level 0: person; level 1: person; level 2: person
 - `send-boost-brief`: Hand off a boost for paid release (paid)
   - level 0: person; level 1: person; level 2: standing
-  - standing release: `released-boost-plan`
+  - standing release: `released-paid-plan`
 - `send-creator-brief`: Send a creator brief (sent-to-people)
   - level 0: person; level 1: person; level 2: person
 - `send-social-report-to-client`: Send the social report to the client
@@ -1257,7 +1257,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 - `reply-rules`: Reply rules
   - based on `community-rules`; from level 2
   - it must state: reply classes, platforms, limits, owner, end date
-- `released-boost-plan`: Released boost plan
+- `released-paid-plan`: Released paid plan
   - based on `paid-media-plan`; from level 2
   - it must state: platforms, campaigns, limits, owner, end date
 

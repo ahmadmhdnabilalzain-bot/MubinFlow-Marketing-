@@ -1,5 +1,5 @@
 {
-  "note": "Services and the documents of each; every artifact once.",
+  "note": "Each artifact once; a service is in scope if a part is.",
   "services": [
     {
       "id": "always",
@@ -26,12 +26,9 @@
         "review-decision",
         "copy-deliverable",
         "design-deliverable",
-        "paid-media-plan",
-        "campaign-build",
         "optimisation-plan",
         "performance-dashboard",
         "performance-report",
-        "paid-report",
         "client-report",
         "client-update",
         "escalation",
@@ -52,21 +49,27 @@
       ]
     },
     {
+      "id": "paid",
+      "name": "Paid media",
+      "available": true,
+      "artifacts": [
+        "paid-media-plan",
+        "campaign-build",
+        "paid-report"
+      ]
+    },
+    {
       "id": "paid-social",
       "name": "Paid social",
       "available": true,
+      "partOf": "paid",
       "artifacts": []
     },
     {
       "id": "paid-search",
       "name": "Paid search",
       "available": true,
-      "artifacts": []
-    },
-    {
-      "id": "local-profile",
-      "name": "Local business profile",
-      "available": true,
+      "partOf": "paid",
       "artifacts": []
     },
     {
@@ -84,13 +87,21 @@
       "id": "email-and-messaging",
       "name": "Email and messaging",
       "available": false,
-      "artifacts": ["lifecycle-map", "email-campaign", "lifecycle-report"]
+      "artifacts": [
+        "lifecycle-map",
+        "email-campaign",
+        "lifecycle-report"
+      ]
     },
     {
       "id": "conversion",
       "name": "Conversion",
       "available": false,
-      "artifacts": ["cro-audit", "experiment-plan", "landing-page-spec"]
+      "artifacts": [
+        "cro-audit",
+        "experiment-plan",
+        "landing-page-spec"
+      ]
     },
     {
       "id": "website",

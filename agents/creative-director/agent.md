@@ -1208,7 +1208,7 @@ a person makes the release.
   - level 0: person; level 1: person; level 2: person
 - `run-creative-in-paid`: Load copy or creative into paid media (paid)
   - level 0: person; level 1: person; level 2: standing
-  - standing release: `released-paid-creative`
+  - standing release: `released-paid-plan`
 - `send-creative-to-people`: Send copy or creative to real people
   (sent-to-people)
   - level 0: person; level 1: person; level 2: person
@@ -1221,7 +1221,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 - `released-content-calendar`: Released content calendar
   - based on `content-calendar`; from level 1
   - it must state: platforms, slots, limits, owner, end date
-- `released-paid-creative`: Released paid creative
+- `released-paid-plan`: Released paid plan
   - based on `paid-media-plan`; from level 2
   - it must state: platforms, campaigns, limits, owner, end date
 

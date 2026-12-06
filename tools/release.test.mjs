@@ -227,12 +227,13 @@ test('a never item needs a person', () => {
 const named = (o) => outward({ id: 'launch', level2: 'standing',
   standing: 'calendar', ...o });
 
-test('a standing release a class names must have its owner', () => {
-  has(run((r) => {
+test('a class may name a standing release another agent holds', () => {
+  assert.deepEqual(run((r) => {
     r.standingReleases[0].fromLevel = 2;
     r.standingReleases[0].owner = 'boss';
+    r.standingReleases[0].inProduct = true;
     r.classes = [named()];
-  }), 'is held by boss, not worker');
+  }), []);
 });
 
 test('a class in the product needs a standing release in it', () => {

@@ -9,11 +9,6 @@ export const KINDS = ['public', 'paid', 'sent-to-people', 'live-change',
 export const OUTWARD = KINDS.filter((k) => !['internal', 'protective',
   'shown-to-client'].includes(k));
 export const PERSONS = ['client', 'operator'];
-// Classes whose standing release is held by another agent than the
-// class owner: the writer works inside a release its colleague holds.
-export const SHARED_STANDING = ['write-copy-inside-released-calendar',
-  'write-copy-inside-approved-flow',
-  'create-creative-inside-released-calendar'];
 const LEVELS = {
   level0: ['alone', 'person'],
   level1: ['alone', 'standing', 'person'],
@@ -92,10 +87,6 @@ function standingNameProblems(c, standing) {
   const at = `class ${c.id}`;
   if (!s) return [];
   const out = [];
-  if (s.owner !== c.owner && !SHARED_STANDING.includes(c.id)) {
-    out.push(`${at}: standing release "${s.id}" is held by ${s.owner}, `
-      + `not ${c.owner}`);
-  }
   if (c.inProduct === true && s.inProduct !== true) {
     out.push(`${at}: in product but standing release "${s.id}" is not`);
   }

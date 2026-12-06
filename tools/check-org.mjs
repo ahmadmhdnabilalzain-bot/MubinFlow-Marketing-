@@ -51,7 +51,7 @@ export function problems(root, opts = {}) {
     ...checkRelease(rel.data, agents, artIds, root),
     ...checkServices(services, arts, life.data),
     ...checkProduct(product, arts, rel.data.standingReleases,
-      rel.data.classes),
+      rel.data.classes, services),
     ...checkArtifactFiles(root, arts),
     ...checkAgentFiles(root, org.agents, runtime),
     ...checkReservedNames(root),

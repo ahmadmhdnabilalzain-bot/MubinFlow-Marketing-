@@ -5,7 +5,8 @@ import { checkServices, SERVICE_IDS } from './lib/services.mjs';
 const ARTS = [{ id: 'plan', inProduct: true },
   { id: 'price', inProduct: false }];
 const svc = (id, artifacts = [], available = id !== 'agency-only') =>
-  ({ id, available, artifacts });
+  ({ id, available, artifacts,
+    ...(artifacts.length ? {} : { partOf: 'always' }) });
 const good = () => SERVICE_IDS.map((id) => svc(id,
   id === 'always' ? ['plan'] : id === 'agency-only' ? ['price'] : []));
 const LIFE = () => ({ artifacts: { plan: { needsWhen: [
@@ -37,7 +38,25 @@ test('an unknown or repeated service fails', () => {
 
 test('available must be true or false; agency-only is never available', () => {
   has(run((s) => { delete s.services[1].available; }), 'available');
-  has(run((s) => { s.services[9].available = true; }), 'never available');
+  has(run((s) => {
+    s.services[SERVICE_IDS.length - 1].available = true;
+  }), 'never available');
+});
+
+test('a service with no documents needs partOf, with documents', () => {
+  has(run((s) => { delete s.services[1].partOf; }),
+    'no documents and no partOf');
+  has(run((s) => { s.services[1].partOf = 'ghost'; }),
+    'partOf "ghost"');
+  has(run((s) => { s.services[1].partOf = 'organic-social'; }),
+    'partOf "organic-social"');
+  has(run((s) => { s.services[0].partOf = 'always'; }),
+    'has documents and partOf');
+});
+
+test('local-profile is no longer a service', () => {
+  has(run((s) => { s.services.push(svc('local-profile')); }),
+    'not a known');
 });
 
 test('an artifact in no service fails', () => {

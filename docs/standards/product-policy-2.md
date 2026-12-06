@@ -24,7 +24,7 @@ Standing release: none. Person: client.
 Load copy or creative into paid media
 Agent: creative-director. Kind: paid. In product: yes.
 Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: released-paid-creative. Person: client.
+Standing release: released-paid-plan. Person: client.
 
 #### `send-creative-to-people`
 Send copy or creative to real people
@@ -96,7 +96,7 @@ Standing release: none. Person: client.
 Hand off a boost for paid release
 Agent: social-media-manager. Kind: paid. In product: yes.
 Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: released-boost-plan. Person: client.
+Standing release: released-paid-plan. Person: client.
 
 #### `send-creator-brief`
 Send a creator brief

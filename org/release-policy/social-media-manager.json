@@ -88,7 +88,7 @@
       "level0": "person",
       "level1": "person",
       "level2": "standing",
-      "standing": "released-boost-plan",
+      "standing": "released-paid-plan",
       "person": "client",
       "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]

@@ -204,13 +204,21 @@ test('policy refuses a standing release or never item missing a field', () => {
 const SERVICES = { services: [
   { id: 'always', name: 'Always', available: true, artifacts: ['brief'] },
   { id: 'website', name: 'Website', available: false,
-    artifacts: ['plan'] }] };
+    artifacts: ['plan'] },
+  { id: 'web-part', name: 'Web part', available: false, partOf: 'website',
+    artifacts: [] }] };
+const doc = { artifact: 'plan', when: 'always' };
+const shot = (extra) => ({ person: 'client', gesture: 'Do.',
+  documents: [doc], ...extra });
 const PRODUCT = { screens: {
-  plan: { gesture: 'Approve.', documents: [], standing: [] },
-  batch: { gesture: 'Release.', documents: ['plan'], actions: ['post'] },
-  flagged: { gesture: 'Decide.', holds: ['platform-rule'] },
-  link: { gesture: 'Link.' },
-  switch: { on: 1, off: 2, default: 'on', level0: 'none' } } };
+  intake: shot(), setup: shot(),
+  plan: shot({ standing: [] }),
+  batch: shot({ actions: ['post'] }),
+  flagged: { person: 'named-on-item', gesture: 'Decide.',
+    holds: ['platform-rule'] },
+  link: { person: 'client', gesture: 'Link.' },
+  switch: { person: 'client', on: 1, off: 2, default: 'on',
+    level0: 'none' } } };
 
 test('product: services and screens become typed constants', () => {
   const t = generateProduct(SERVICES, PRODUCT, new Set(['brief', 'plan']));
@@ -218,6 +226,7 @@ test('product: services and screens become typed constants', () => {
   assert.match(t, /export const MARKETING_SERVICES = \[/);
   assert.match(t, /export const MARKETING_SCREENS = \{/);
   assert.match(t, /available: false/);
+  assert.match(t, /partOf: "website"/);
   for (const l of t.split('\n')) assert.ok(l.length <= 80, l);
 });
 
@@ -230,7 +239,7 @@ test('product refuses an unknown artifact, a duplicate or no screen', () => {
     new Set(['brief', 'plan'])), /duplicate service id/);
   const bare = { screens: {} };
   assert.throws(() => generateProduct(SERVICES, bare,
-    new Set(['brief', 'plan'])), /screen plan is missing/);
+    new Set(['brief', 'plan'])), /screen intake is missing/);
 });
 
 function tempRoot() {

@@ -2,18 +2,6 @@
 
 Part 4 of 4.
 
-#### `take-or-store-a-password`
-Take or store a password or card
-Person: client.
-
-#### `start-work-before-signed-scope`
-Start work before signed scope, deposit and approver
-Person: client.
-
-#### `pm-contact-the-client`
-The project manager contacts the client
-Person: operator.
-
 #### `skip-the-gate`
 Skip the gate or change a signed-off plan
 Person: client.
@@ -112,28 +100,45 @@ Person: client.
 
 ## Screens
 
+#### `intake`
+Performed by: the client.
+Confirm the brief the agents drafted.
+Documents: client-brief.
+
+#### `setup`
+Performed by: the client.
+Link accounts and confirm access.
+Documents: access-checklist, onboarding-pack.
+
 #### `plan`
+Performed by: the client.
 Once a period. Approve and release each document; create each release.
-Documents: client-brief, access-checklist, onboarding-pack, marketing-strategy
-(new-or-major), brand-guidelines, budget-allocation, content-calendar,
-community-rules, lifecycle-map, paid-media-plan.
+Documents: marketing-strategy (new-or-major), brand-guidelines
+(first-or-changed), budget-allocation, content-calendar (in-scope),
+community-rules (in-scope), lifecycle-map (in-scope), paid-media-plan
+(in-scope).
 Standing releases: released-content-calendar, approved-message-flow,
-reply-rules, budget-and-bid-limits, budget-move-limits, released-paid-plan,
-released-paid-creative, released-boost-plan.
+reply-rules, budget-and-bid-limits, budget-move-limits, released-paid-plan.
+A release is created only when its base document is on the screen for that
+client.
 
 #### `batch`
+Performed by: the client.
 Review on. Release each post's copy, design and publish action.
 Documents: copy-deliverable, design-deliverable.
 Actions: publish-post-made-after-calendar-release.
 
 #### `flagged`
+Performed by: the person the held item names.
 Release or refuse one held item, as the named person.
 Held by: never-automatic, platform-rule.
 
 #### `link`
+Performed by: the client.
 Link a platform; stores the consents the platform asks.
 
 #### `switch`
+Performed by: the client.
 On is level 1, off is level 2; default on.
 Level 0: No approved plan, or paused by the client or the operator.
 
@@ -145,25 +150,28 @@ Documents: client-brief, access-checklist, onboarding-pack, research-dossier,
 marketing-strategy, roadmap-90d, content-pillars, measurement-plan,
 budget-allocation, project-plan, status-report, task-log, work-request,
 change-order, brand-guidelines, creative-direction, creative-brief,
-review-decision, copy-deliverable, design-deliverable, paid-media-plan,
-campaign-build, optimisation-plan, performance-dashboard, performance-report,
-paid-report, client-report, client-update, escalation, sop.
+review-decision, copy-deliverable, design-deliverable, optimisation-plan,
+performance-dashboard, performance-report, client-report, client-update,
+escalation, sop.
 
 #### `organic-social`
 Organic social: available.
 Documents: content-calendar, video-brief, community-rules, publishing-log,
 engagement-log, social-report.
 
+#### `paid`
+Paid media: available.
+In scope when any part is: paid-social, paid-search.
+Documents: paid-media-plan, campaign-build, paid-report.
+
 #### `paid-social`
 Paid social: available.
+Part of: paid.
 Documents: none.
 
 #### `paid-search`
 Paid search: available.
-Documents: none.
-
-#### `local-profile`
-Local business profile: available.
+Part of: paid.
 Documents: none.
 
 #### `search-optimisation`

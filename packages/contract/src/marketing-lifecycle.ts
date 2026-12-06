@@ -78,8 +78,8 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "research-dossier", status: "signed-off" },
     ],
     cadence: "quarterly",
-    clientApproval: "none",
-    release: false,
+    clientApproval: "always",
+    release: true,
     feeds: [],
   },
   "campaign-build": {

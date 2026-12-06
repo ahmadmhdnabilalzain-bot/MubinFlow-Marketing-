@@ -100,36 +100,6 @@
       "inProduct": true
     },
     {
-      "id": "released-paid-creative",
-      "name": "Released paid creative",
-      "owner": "creative-director",
-      "basedOn": "paid-media-plan",
-      "mustState": [
-        "platforms",
-        "campaigns",
-        "limits",
-        "owner",
-        "end date"
-      ],
-      "fromLevel": 2,
-      "inProduct": true
-    },
-    {
-      "id": "released-boost-plan",
-      "name": "Released boost plan",
-      "owner": "social-media-manager",
-      "basedOn": "paid-media-plan",
-      "mustState": [
-        "platforms",
-        "campaigns",
-        "limits",
-        "owner",
-        "end date"
-      ],
-      "fromLevel": 2,
-      "inProduct": true
-    },
-    {
       "id": "maintenance-mandate",
       "name": "Maintenance mandate for a site",
       "owner": "web-developer",

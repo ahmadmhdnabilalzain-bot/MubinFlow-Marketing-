@@ -85,8 +85,8 @@
         { "artifact": "research-dossier", "status": "signed-off" }
       ],
       "cadence": "quarterly",
-      "clientApproval": "none",
-      "release": false
+      "clientApproval": "always",
+      "release": true
     },
     "campaign-build": {
       "needs": [

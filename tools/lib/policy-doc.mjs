@@ -57,35 +57,53 @@ function whenBlocks(life) {
   return out;
 }
 
-function serviceBlock(s) {
+function serviceBlock(s, all) {
   const names = s.artifacts.join(', ') || 'none';
   const state = s.available ? 'available' : 'not available yet';
+  const parts = all.filter((x) => x.partOf === s.id).map((x) => x.id);
   return [`#### ${code(s.id)}`, `${s.name}: ${state}.`,
+    ...(s.partOf ? [`Part of: ${s.partOf}.`] : []),
+    ...(parts.length ? wrap(`In scope when any part is: ${parts.join(', ')}.`)
+      : []),
     ...wrap(`Documents: ${names}.`)];
 }
 
-function planBlock(plan) {
-  const docs = plan.documents.map((d) => d.when === 'always' ? d.artifact
-    : `${d.artifact} (${d.when})`).join(', ');
-  return [`#### ${code('plan')}`, `Once a period. ${plan.gesture}`,
-    ...wrap(`Documents: ${docs}.`),
-    ...wrap(`Standing releases: ${plan.standing.join(', ')}.`)];
+const WHO = { client: 'the client', 'named-on-item': 'the person the held '
+  + 'item names' };
+
+function docs(list) {
+  return list.map((d) => (d.when === 'always' ? d.artifact
+    : `${d.artifact} (${d.when})`)).join(', ');
+}
+
+function docScreen(id, s, lead = '') {
+  return [`#### ${code(id)}`, `Performed by: ${WHO[s.person]}.`,
+    ...wrap(`${lead}${s.gesture}`),
+    ...wrap(`Documents: ${docs(s.documents)}.`)];
 }
 
 function screenBlocks(p) {
   const s = p.screens;
-  return [planBlock(s.plan),
-    [`#### ${code('batch')}`, `Review on. ${s.batch.gesture}`,
-      ...wrap(`Documents: ${s.batch.documents.join(', ')}.`),
+  const who = (id) => `Performed by: ${WHO[s[id].person]}.`;
+  return [docScreen('intake', s.intake), docScreen('setup', s.setup),
+    [...docScreen('plan', s.plan, 'Once a period. '),
+      ...wrap(`Standing releases: ${s.plan.standing.join(', ')}.`),
+      ...wrap('A release is created only when its base document is on the '
+        + 'screen for that client.')],
+    [...docScreen('batch', s.batch, 'Review on. '),
       ...wrap(`Actions: ${s.batch.actions.join(', ')}.`)],
-    [`#### ${code('flagged')}`, ...wrap(s.flagged.gesture),
+    [`#### ${code('flagged')}`, who('flagged'), ...wrap(s.flagged.gesture),
       ...wrap(`Held by: ${s.flagged.holds.join(', ')}.`)],
-    [`#### ${code('link')}`, ...wrap(s.link.gesture)],
-    [`#### ${code('switch')}`,
+    [`#### ${code('link')}`, who('link'), ...wrap(s.link.gesture)],
+    [`#### ${code('switch')}`, who('switch'),
       `On is level ${s.switch.on}, off is level ${s.switch.off}; `
       + `default ${s.switch.default}.`,
     ...wrap(`Level 0: ${s.switch.level0}`)]];
 }
+
+const STANDING_NOTE = wrap('A standing release with no base document is '
+  + 'created only by the named person\'s own grant, never by the plan '
+  + 'screen.');
 
 const INTRO = [
   '# The product policy map', '',
@@ -104,10 +122,12 @@ export function sections(d) {
     d.classes.filter((c) => c.owner === a).map(classBlock)])
     .filter(([, b]) => b.length);
   return [['## Action classes', byAgent],
-    ['## Standing releases', [['', d.standing.map(standingBlock)]]],
+    ['## Standing releases', [['', [STANDING_NOTE,
+      ...d.standing.map(standingBlock)]]]],
     ['## Never automatic', [['', d.never.map(neverBlock)]]],
     ['## Screens', [['', screenBlocks(d.product)]]],
-    ['## Services', [['', d.services.map((s) => serviceBlock(s))]]],
+    ['## Services', [['', d.services.map((s) =>
+      serviceBlock(s, d.services))]]],
     ['## Conditional needs', [['', whenBlocks(d.life)]]]];
 }
 

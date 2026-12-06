@@ -1,25 +1,39 @@
 // Checks of org/product.json: the screens the client sees, and what one
 // gesture on each performs. It names only known rows.
-export const SCREEN_IDS = ['plan', 'batch', 'flagged', 'link', 'switch'];
-const WHENS = ['always', 'new-or-major'];
+export const SCREEN_IDS = ['intake', 'setup', 'plan', 'batch', 'flagged',
+  'link', 'switch'];
+export const WHENS = ['always', 'in-scope', 'new-or-major',
+  'first-or-changed'];
+const DOC_SCREENS = ['intake', 'setup', 'plan', 'batch'];
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
-function planProblems(plan, arts, standing) {
-  const docs = list(plan.documents);
+function docProblems(screen, docs, arts, service) {
   const out = [];
   for (const d of docs) {
-    if (!arts.has(d.artifact)) {
-      out.push(`plan: "${d.artifact}" is not an artifact`);
-    } else if (arts.get(d.artifact) !== true) {
-      out.push(`plan: "${d.artifact}" is not in the product`);
+    const at = `${screen}: "${d.artifact}"`;
+    if (!arts.has(d.artifact)) out.push(`${at} is not an artifact`);
+    else if (arts.get(d.artifact) !== true) {
+      out.push(`${at} is not in the product`);
     }
     if (!WHENS.includes(d.when)) {
-      out.push(`plan: "${d.artifact}" when "${d.when}" is not allowed`);
+      out.push(`${at} when "${d.when}" is not allowed`);
+    } else if (service.has(d.artifact)) {
+      const always = service.get(d.artifact) === 'always';
+      if ((d.when === 'in-scope') === always) {
+        out.push(`${at} when "${d.when}" does not fit service `
+          + `${service.get(d.artifact)}`);
+      }
     }
   }
-  const named = new Set(docs.map((d) => d.artifact));
+  if (docs.length === 0) out.push(`${screen}: no documents`);
+  return out;
+}
+
+function planProblems(plan, standing) {
+  const named = new Set(list(plan.documents).map((d) => d.artifact));
   const listed = new Set(list(plan.standing));
+  const out = [];
   for (const id of listed) {
     const s = standing.get(id);
     if (!s) out.push(`plan: "${id}" is not a standing release`);
@@ -37,11 +51,8 @@ function planProblems(plan, arts, standing) {
   return out;
 }
 
-function batchProblems(batch, arts, classes) {
+function batchProblems(batch, classes) {
   const out = [];
-  for (const id of list(batch.documents)) {
-    if (!arts.has(id)) out.push(`batch: "${id}" is not an artifact`);
-  }
   for (const id of list(batch.actions)) {
     const c = classes.get(id);
     if (!c) out.push(`batch: "${id}" is not an action class`);
@@ -49,7 +60,6 @@ function batchProblems(batch, arts, classes) {
       out.push(`batch: "${id}" is not in the product`);
     }
   }
-  if (list(batch.documents).length === 0) out.push('batch: no documents');
   if (list(batch.actions).length === 0) out.push('batch: no actions');
   return out;
 }
@@ -65,7 +75,16 @@ function switchProblems(sw) {
   return out;
 }
 
-export function checkProduct(product, arts, standing, classes) {
+function personProblems(screens) {
+  const out = [];
+  for (const [id, s] of Object.entries(screens)) {
+    const want = id === 'flagged' ? 'named-on-item' : 'client';
+    if (s.person !== want) out.push(`screen ${id}: person is not ${want}`);
+  }
+  return out;
+}
+
+export function checkProduct(product, arts, standing, classes, services) {
   const screens = product?.screens ?? {};
   const out = SCREEN_IDS.filter((s) => !screens[s])
     .map((s) => `screen ${s}: missing`);
@@ -75,8 +94,13 @@ export function checkProduct(product, arts, standing, classes) {
   const A = new Map(arts.map((a) => [a.id, a.inProduct]));
   const S = new Map(standing.map((s) => [s.id, s]));
   const C = new Map(classes.map((c) => [c.id, c]));
-  if (screens.plan) out.push(...planProblems(screens.plan, A, S));
-  if (screens.batch) out.push(...batchProblems(screens.batch, A, C));
+  const home = new Map(list(services).flatMap((s) =>
+    list(s.artifacts).map((a) => [a, s.id])));
+  for (const id of DOC_SCREENS.filter((x) => screens[x])) {
+    out.push(...docProblems(id, list(screens[id].documents), A, home));
+  }
+  if (screens.plan) out.push(...planProblems(screens.plan, S));
+  if (screens.batch) out.push(...batchProblems(screens.batch, C));
   if (screens.switch) out.push(...switchProblems(screens.switch));
-  return out;
+  return [...out, ...personProblems(screens)];
 }

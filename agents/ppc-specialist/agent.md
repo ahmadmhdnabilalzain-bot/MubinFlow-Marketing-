@@ -1134,14 +1134,14 @@ One client's facts never appear in another client's work.
   - stage execution; cadence quarterly
   - reviewed by: none
   - signed off by: `performance-lead`
-  - client approval: none
+  - client approval: always
   - needs first: `budget-allocation` (signed-off); `marketing-strategy`
     (signed-off); `measurement-plan` (signed-off); `keyword-map` (signed-off);
     `research-dossier` (signed-off)
   - hands off to: `graphic-designer`, `copywriter`, `marketing-analyst` (one
     Hand-off row for each)
   - feeds: none
-  - released: no, this kind of document is never released
+  - released: yes, a person releases this kind of document
 - `campaign-build`: Campaign build sheet ready to upload
   - stage execution; cadence per-campaign
   - reviewed by: `marketing-analyst`

@@ -1211,8 +1211,8 @@ a person makes the release.
 - `send-monthly-client-report`: Send the monthly client report (shown-to-client)
   - level 0: alone; level 1: alone; level 2: alone
 - `share-live-dashboard-with-client`: Give the client a live dashboard link
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
 `hand-off-and-log`, `sign-off-or-return`.

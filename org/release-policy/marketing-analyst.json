@@ -32,12 +32,12 @@
       "id": "share-live-dashboard-with-client",
       "what": "Give the client a live dashboard link",
       "owner": "marketing-analyst",
-      "kind": "sent-to-client",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
+      "kind": "shown-to-client",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
       "standing": null,
-      "person": "client",
+      "person": null,
       "inProduct": true,
       "from": ["skills/marketing-analyst/SKILL.md"]
     }

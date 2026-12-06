@@ -110,11 +110,14 @@ Standing release: none. Person: none.
 
 #### `share-live-dashboard-with-client`
 Give the client a live dashboard link
-Agent: marketing-analyst. Kind: sent-to-client. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: client.
+Agent: marketing-analyst. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
 
 ## Standing releases
+
+A standing release with no base document is created only by the named person's
+own grant, never by the plan screen.
 
 #### `released-content-calendar`
 Released content calendar.
@@ -156,18 +159,6 @@ Must state: channels, step size, envelope, owner, end date.
 #### `released-paid-plan`
 Released paid plan.
 Agent: ppc-specialist. In product: yes.
-Based on: paid-media-plan. From level 2.
-Must state: platforms, campaigns, limits, owner, end date.
-
-#### `released-paid-creative`
-Released paid creative.
-Agent: creative-director. In product: yes.
-Based on: paid-media-plan. From level 2.
-Must state: platforms, campaigns, limits, owner, end date.
-
-#### `released-boost-plan`
-Released boost plan.
-Agent: social-media-manager. In product: yes.
 Based on: paid-media-plan. From level 2.
 Must state: platforms, campaigns, limits, owner, end date.
 
@@ -284,3 +275,15 @@ Person: operator.
 #### `hold-client-media-money`
 Hold client media money
 Person: client.
+
+#### `take-or-store-a-password`
+Take or store a password or card
+Person: client.
+
+#### `start-work-before-signed-scope`
+Start work before signed scope, deposit and approver
+Person: client.
+
+#### `pm-contact-the-client`
+The project manager contacts the client
+Person: operator.

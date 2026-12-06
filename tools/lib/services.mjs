@@ -2,8 +2,8 @@
 // `whenId` and `holdsWhen` fields of the conditional needs.
 import { KEBAB } from './util.mjs';
 
-export const SERVICE_IDS = ['always', 'organic-social', 'paid-social',
-  'paid-search', 'local-profile', 'search-optimisation',
+export const SERVICE_IDS = ['always', 'organic-social', 'paid',
+  'paid-social', 'paid-search', 'search-optimisation',
   'email-and-messaging', 'conversion', 'website', 'agency-only'];
 export const AGENCY_ONLY = 'agency-only';
 
@@ -27,6 +27,24 @@ function serviceProblems(services) {
   }
   for (const id of SERVICE_IDS.filter((x) => !seen.has(x))) {
     out.push(`service ${id}: missing`);
+  }
+  return [...out, ...partProblems(services)];
+}
+
+// A service with no documents is part of one that has documents.
+function partProblems(services) {
+  const withDocs = new Set(services.filter((s) => list(s.artifacts).length)
+    .map((s) => s.id));
+  const out = [];
+  for (const s of services) {
+    const at = `service ${s.id}`;
+    if (s.partOf !== undefined && !withDocs.has(s.partOf)) {
+      out.push(`${at}: partOf "${s.partOf}" is not a service with documents`);
+    } else if (s.partOf !== undefined && withDocs.has(s.id)) {
+      out.push(`${at}: has documents and partOf`);
+    } else if (s.partOf === undefined && !withDocs.has(s.id)) {
+      out.push(`${at}: no documents and no partOf`);
+    }
   }
   return out;
 }
