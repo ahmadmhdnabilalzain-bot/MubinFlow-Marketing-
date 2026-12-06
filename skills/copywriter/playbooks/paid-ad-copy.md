@@ -48,7 +48,8 @@ from the brief, and the claims the client can prove.
    message survives with sound off.
 7. **Policy pass.** Run the
    [claims and policy checklist](../checklists/claims-and-policy.md).
-   Check wording against [policy-safe wording](../frameworks/policy-safe-wording.md).
+   Check wording against
+    [policy-safe wording](../frameworks/policy-safe-wording.md).
    Done when every claim has a log row.
 8. **Landing match.** The ad's promise, offer and wording appear in
    the first screen of the landing page. If not, flag a mismatch for

@@ -13,12 +13,13 @@ other way) and who does the work. The craft rules for Arabic live in
   tax rules.
 - **Localisation**: adapts a document or product to the language,
   cultural and other requirements of a market, beyond words: formats,
-  currency, legal details [S80].
+ currency, legal details [judgment].
 - **Transcreation**: a form of translation that makes more extensive
   changes to keep the original's intent while being culturally
   appropriate; it can replace everything in the original and adapt
   images and audio too. It costs more and suits slogans, headlines,
-  campaigns and commercials; the source should be final first [S81].
+ campaigns and commercials; the source should be final first
+  [judgment].
 - **Original writing in Arabic**: the brief goes to an Arabic writer
   and no English source exists. Best for campaigns aimed at Arabic
   speakers first.
@@ -50,7 +51,7 @@ terms (brand, product, price); must-avoid; character limit including
 Arabic expansion; the proof it may use. Ask for two options and a
 back-gloss in English. Arabic takes noticeably more horizontal space
 than English in practitioner reports, around a quarter more [S69], and
-short strings expand most [S74]; leave room.
+short strings expand most [judgment]; leave room.
 
 ## Worked mini-example
 

@@ -45,7 +45,8 @@ visual or a description of it, the `platform-specs` limits.
 9. **Alt text.** Write one line of alt text per image describing
    what is shown and any text in it, in the post's language. Done when
    a screen-reader user gets the same information.
-10. **Policy and claims pass** ([checklist](../checklists/claims-and-policy.md)).
+10. **Policy and claims pass**
+    ([checklist](../checklists/claims-and-policy.md)).
     Done when no claim is unlogged and no personal-attribute wording is
     used.
 

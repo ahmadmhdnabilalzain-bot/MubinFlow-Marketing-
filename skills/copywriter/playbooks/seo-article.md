@@ -37,7 +37,7 @@ standard to cite.
    named source in the text.
 6. **Title and description**: unique per page, descriptive, no
    stuffing, matching the page's language; Google may rewrite them and
-   sets no fixed length [S4][S5].
+ sets no fixed length [S4].
 7. **Internal links and CTA**: link to the service page named in the
    brief with a descriptive anchor; one CTA that fits the reader's
    stage, usually a guide download or a call booking, never a hard

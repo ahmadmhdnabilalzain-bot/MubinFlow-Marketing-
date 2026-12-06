@@ -14,13 +14,12 @@ respect. Limits for ad fields live in
   naturalness; a native read is the check.
 - **Readability scoring** (Flesch-style): a smoke alarm. The Flesch
   formula weights word and sentence length only and is built for
-  English [S35]. Do not set targets on it; it is no help for Arabic.
+ English. Do not set targets on it; it is no help for Arabic [judgment].
 - **Style guide checklists**: the house style in
   [British house style](frameworks/british-house-style.md); the
   client's own guide overrides.
-- **AI-text detectors**: never use as a gate; they misclassify
-  non-native writing and were found neither accurate nor reliable
-  [S50][S51].
+- **AI-text detectors**: never use as a gate; one study found them
+  biased against non-native English writers [S50].
 - **Assistants for drafting**: allowed for options and structure; a
   person verifies every fact. Keep the claims log as the record.
 
@@ -33,7 +32,7 @@ respect. Limits for ad fields live in
   see the format that wins and the entities they cover.
 - **Search Console** (via the SEO Specialist): queries, clicks,
   impressions for your pages; use the query list to rewrite titles.
-  Google says titles may be rewritten and sets no fixed length [S4][S5].
+ Google may rewrite titles and snippets and sets no fixed length [S4].
 - **SERP preview**: paste title and description to see truncation;
   confirm in the live result.
 - **Arabic keyword tools**: check variants in the tool the SEO
@@ -58,7 +57,7 @@ field list; this pack does not restate limits.
   accuracy supports ranking and trust.
 - **WhatsApp Business templates**: authored in WhatsApp Manager or via
   API; each template needs a category; templates are reviewed
-  automatically and only approved ones send [S16][S17]. What the API
+ automatically and only approved ones send [S16]. What the API
   lets a program do: create and submit templates, read status. Pitfall:
   a utility-looking template with promotion is categorised as
   marketing [S16].
@@ -71,15 +70,15 @@ field list; this pack does not restate limits.
 - Bulk-sender rules: Gmail and Yahoo require one-click unsubscribe and
   low spam-complaint rates [S21][S22]; the CRM Specialist sets headers,
   you supply the visible unsubscribe copy.
-- Subject-line studies from vendors are correlational or unspecified in
-  method [S23][S24]; test locally.
+- Vendor subject-line studies are correlational or give no method; test
+  locally [judgment].
 
 ## Testing tools
 
 - Platform A/B features and experiments: one variable at a time,
-  hypothesis, metrics fixed first [S48]. Sample-size calculators:
-  baseline and the smallest effect worth detecting [S47]; avoid
-  peeking [S46].
+ hypothesis and metrics fixed first [judgment]. Sample-size
+  calculators take the baseline and the smallest effect worth
+  detecting; avoid peeking [S46].
 
 ## Collaboration and file handling
 

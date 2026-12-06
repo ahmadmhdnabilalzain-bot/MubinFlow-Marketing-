@@ -33,7 +33,8 @@ source), `creative-brief`, voice guide, proofs the client holds,
    when the five most frequent objections each have an answer.
 6. **CTA and microcopy**: repeat the same CTA label after each proof
    block; write form labels, helper text, errors and the
-   confirmation message ([microcopy](../frameworks/readability-scanning-microcopy.md)).
+   confirmation message
+    ([microcopy](../frameworks/readability-scanning-microcopy.md)).
    Done when the thank-you message states what happens next and when.
 7. **Search layer** for organic pages: title, description, h1, subheads
    from the `keyword-map`, per

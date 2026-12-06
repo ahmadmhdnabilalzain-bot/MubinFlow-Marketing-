@@ -31,13 +31,13 @@ aesthetics clients (Sahaab) need all three.
   a set time; no negative self-perception tactics; 18+ targeting for
   weight-loss and cosmetic procedures [S13].
 - **Misleading practices (Meta)**: deceptive pricing, unauthorised
-  endorsements and guaranteed returns are named examples [S14].
+ endorsements and guaranteed returns are named examples [S14].
 - **Google Ads**: no inaccurate claims or improbable promised
   outcomes, and no misleading statements about qualifications [S8];
   gimmicky repetition and misused punctuation are editorial faults
   [S7]; healthcare ads follow country-specific rules and the advertiser
   must know local law for each place targeted [S9]; sensitive
-  categories cannot use advertiser-curated audiences [S10]. Superlative
+ categories cannot use advertiser-curated audiences [S10]. Superlative
   and comparative evidence is not stated on the misrepresentation
   page, so do not cite Google for it; apply the proof rule from
   [specificity and proof](specificity-proof-claims.md) anyway
@@ -76,7 +76,7 @@ regulator governs [S67].
   individual, same conditions, no editing software, a no-guarantee
   statement and the risks in the same size type [S67]. Dubai's
   regulator also reportedly told aesthetic clinics in August 2026 that
-  edited images can bring disciplinary action [S68]. Default for
+ edited images can bring disciplinary action [unverified]. Default for
   Sahaab: do not use before-and-after in paid media; organic use only
   with Dr Reem's sign-off and the client's regulator confirmation.
 - No fear-inducing or need-creating copy; no exploiting vulnerability

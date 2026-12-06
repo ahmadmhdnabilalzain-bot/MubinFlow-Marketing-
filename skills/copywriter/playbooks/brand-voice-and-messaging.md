@@ -13,7 +13,8 @@ Inputs: `brand-guidelines` or `creative-direction` (if they exist),
    writing across channels. Mark each sentence as on voice, off voice
    or neutral. Done when you can list three habits to keep and three
    to drop.
-2. **Gather customer language** ([voice of customer](../frameworks/voice-of-customer.md)).
+2. **Gather customer language** ([voice of
+   customer](../frameworks/voice-of-customer.md)).
    Done when ten phrases are logged.
 3. **Interview the owner for beliefs, not adjectives.** Ask: what do
    you never say; what would you say to a customer who is wrong; what

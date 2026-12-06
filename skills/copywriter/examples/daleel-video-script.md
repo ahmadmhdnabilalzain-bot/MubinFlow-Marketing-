@@ -24,13 +24,23 @@ voice-over with Arabic captions and an Arabic voice-over version.
 
 ## Script, V1 (end-state hook)
 
-| Time | Visual | Voice-over | On-screen text |
-|---|---|---|---|
-| 0 to 3 | Hand on cold air from a vent; resident smiles | "Cold air in the living room, and nobody waiting by the door." | Cold again. |
-| 3 to 9 | Phone buzzes: "Technician Ahmed is on the way" | "Here's how: the technician calls before he comes." | We call first. |
-| 9 to 17 | Door opens; shoe covers; quick unit check | "He arrives in a two-hour window, not 'sometime today'." | 2-hour window |
-| 17 to 22 | Technician shows the quote on his phone | "You agree the price before any work starts." | Price agreed first |
-| 22 to 25 | End card with WhatsApp logo | "Book on WhatsApp. It takes a minute." | Book on WhatsApp |
+Beats (seconds, visual, voice-over, on-screen text):
+
+- **0 to 3**: hand on cold air from a vent; resident smiles.
+  VO: "Cold air in the living room, and nobody waiting by the door."
+  Text: "Cold again."
+- **3 to 9**: phone buzzes, "Technician Ahmed is on the way".
+  VO: "Here's how: the technician calls before he comes."
+  Text: "We call first."
+- **9 to 17**: door opens, shoe covers, quick unit check.
+  VO: "He arrives in a two-hour window, not 'sometime today'."
+  Text: "2-hour window"
+- **17 to 22**: technician shows the quote on his phone.
+  VO: "You agree the price before any work starts."
+  Text: "Price agreed first"
+- **22 to 25**: end card with the WhatsApp logo.
+  VO: "Book on WhatsApp. It takes a minute."
+  Text: "Book on WhatsApp"
 
 Word count of voice-over: about 45 words, about 18 seconds at 2.5 words a
 second with pauses for pictures [judgment]; the final read is timed
@@ -69,7 +79,7 @@ On-screen Arabic: بارد من جديد · نتصل أولاً · نافذة س
 Notes: the Latin word WhatsApp is kept in Arabic script as واتساب in
 text and as the logo in the picture; digits Western; the dialect for a
 non-Emirati presenter stays MSA-leaning because the status of rules on
-Emirati dialect in ads was not confirmed [S70]. The Arabic voice talent
+Emirati dialect in ads was not confirmed [unverified]. The Arabic voice talent
 reads the script aloud before sign-off.
 
 ## Claims log

@@ -34,10 +34,10 @@ hard-code Hijri dates in scheduled copy: write "Ramadan" and set the
 date after the announcement.
 
 - **Ramadan**: "Ramadan Kareem" and "Ramadan Mubarak" are both
-  accepted; the UAE government page lists both [S76], and "Mubarak" is
+  accepted; the UAE government page lists both [S75], and "Mubarak" is
   the more formal [S77]. Arabic: رمضان كريم، رمضان مبارك
   [unverified]. Greet from the evening the month is announced [S77].
-  Working hours are shortened during Ramadan [S76], so evenings carry
+  Working hours are shortened during Ramadan [S75], so evenings carry
   more buying and engagement; avoid food and eating imagery in daytime
   creative where the audience fasts, and keep offers about generosity,
   family and gifting rather than pressure. Evening and suhoor
@@ -51,7 +51,7 @@ date after the announcement.
   respectful.
 - **Commemoration Day** (30 November) honours those who died in
   service; the ministry framing is solemn remembrance, not celebration
-  [S78]. Run no sales or promotion on it; a short, quiet message or
+  [unverified]. Run no sales or promotion on it; a short, quiet message or
   silence is right [judgment].
 - Do not wish "Happy Ramadan" literally or use "Merry Christmas"
   broadly; see the voice guide for each client. Use "Happy holidays" or
@@ -104,9 +104,9 @@ Practical consequences:
 
 - Show prices in AED and say whether VAT is included.
 - Prices must be clear and legible; a surcharge for paying by card is
-  not allowed [S62]. The Ministry of Economy and Tourism describes unit
-  pricing (price per unit, not only selling price) as part of price
-  transparency [S63].
+  not allowed [S62]. Ask the client whether unit pricing (price per
+  unit, not only selling price) applies to their products
+  [unverified].
 - Advertising a discount needs the competent authority's consent
   [S62], and Dubai retail promotions have required an approval
   certificate from the economy department (the details and fees were
@@ -128,9 +128,10 @@ Practical consequences:
   processing without consent except in listed cases [S64]. Secondary
   commentary says it gives a right to object to direct marketing
   [unverified]. Confirm consent records before any send.
-- Telemarketing is regulated: calls need permits, run 9am to 6pm, and
-  the Do Not Call registry applies, with set fines [S65]. Marketing SMS
-  rules expect clear opt-in and opt-out [S66]. These rules do not
+- Telemarketing is regulated: calls need permits and set hours, and
+  the Do Not Call registry applies [unverified]; marketing SMS
+  expects clear opt-in and
+  opt-out [unverified]. These rules do not
   cover WhatsApp or email directly; use the platform rules and
   counsel's advice [S15].
 - Send times: avoid prayer-time clashes for time-critical messages

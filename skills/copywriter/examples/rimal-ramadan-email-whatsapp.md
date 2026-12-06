@@ -108,7 +108,7 @@ Template B, marketing (Eid boxes): "Eid Mubarak {{1}}. The Rimal Eid gift
 boxes are open: three boxes from AED {{2}}. Reply BOXES and we'll
 suggest one, or visit {{3}}. Reply STOP to opt out." Category:
 marketing. Sample values supplied for review; the template is
-submitted for approval, and only approved templates send [S17].
+submitted for approval, and only approved templates send [S16].
 
 Arabic: "عيدكم مبارك {{1}}. صناديق عيدية رمال أصبحت متاحة: ثلاثة صناديق
 تبدأ من {{2}} درهماً. أرسلوا لنا «صناديق» لنقترح لكم الأنسب، أو

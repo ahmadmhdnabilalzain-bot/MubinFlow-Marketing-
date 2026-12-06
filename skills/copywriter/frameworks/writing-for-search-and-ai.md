@@ -54,7 +54,7 @@ sit in [AI search](../../ai-search/SKILL.md).
    descriptive and concise, avoid stuffing, and match the page's
    language [S4]. Descriptions summarise the page accurately; Google
    may rewrite either and sets no fixed length, so front-load the
-   point and check display lengths in a SERP preview tool [S4][S5].
+ point and check display lengths in a SERP preview tool [S4].
 8. Structure for scanning and extraction: one idea per heading, short
    paragraphs, lists for steps and comparisons, tables only where
    the reader compares. Questions as subheadings when readers ask them.
@@ -63,7 +63,7 @@ sit in [AI search](../../ai-search/SKILL.md).
    line. Dated rules go stale; set a review date in the hand-off.
 10. Bilingual sites: each language version needs its own written
     page, not a machine copy, and reciprocal hreflang with a
-    fallback [S6]. Use real Arabic search wording (see
+    fallback [judgment]. Use real Arabic search wording (see
     [Arabic craft](arabic-craft.md)).
 
 ## Entities, answers and citation

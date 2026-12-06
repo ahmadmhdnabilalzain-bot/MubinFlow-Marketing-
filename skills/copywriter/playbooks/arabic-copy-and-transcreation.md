@@ -13,7 +13,8 @@ limits, and a native Gulf reviewer (the client's, or the agency's).
 
 1. **Choose the route** per item: translate, localise, transcreate or
    write original Arabic
-   ([localisation and transcreation](../frameworks/localisation-transcreation.md)).
+   ([localisation and
+    transcreation](../frameworks/localisation-transcreation.md)).
    Done when each field carries its route and reason.
 2. **Fix the register** (MSA, light Khaleeji, or Khaleeji) and the
    address form from the voice guide
