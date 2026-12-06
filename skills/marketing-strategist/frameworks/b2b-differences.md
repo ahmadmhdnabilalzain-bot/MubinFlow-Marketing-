@@ -13,8 +13,8 @@ decides with others over weeks: high-ticket, property, fit-out.
   groups ranging from five to 16 people across up to four functions,
   with 74% of teams showing unhealthy conflict [S38]. The release
   returned an access error on re-check; search excerpts matched it.
-  Content must serve several roles: the owner, the finance lead, the operator. Map each
-  role's question.
+  Content must serve several roles: the owner, the finance lead, the
+  operator. Map each role's question.
 - **Few buyers are in market at once.** The 95:5 idea says only a small
   share of B2B buyers (about 5%) are buying now [S33]. It is a mental
   model, not a measured constant: the sources offer it without a
