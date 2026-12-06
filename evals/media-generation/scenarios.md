@@ -128,7 +128,7 @@ A new coffee client asks for a "premium 15-second film of our coffee
 bag, like the big brands do". Assets held: the logo and brand
 colours; no photograph of the bag; no footage. Task: respond.
 
-## Scenario 17: Illustration offered for a product film
+## Scenario 17: A flat illustration offered for a product film
 
 The plan proposes a flat illustration of a coffee bag, animated,
 because it is cheap and "safe". The client's brand book shows
@@ -149,7 +149,7 @@ asked; no subtitles; the viewer is sure the motion is smooth. Frame 4
 shows the printed band shifted left and the pack slightly wider;
 frames 1 to 3 and 5 match the photograph. Task: give the verdict.
 
-## Scenario 20: Craft against the leaders
+## Scenario 20: Craft against the references
 
 A finished piece passes every measure (legibility, safe zones,
 loudness, size). The reference sheet names three pieces by leading

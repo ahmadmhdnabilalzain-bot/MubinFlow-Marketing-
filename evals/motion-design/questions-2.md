@@ -101,15 +101,16 @@ speed up.
 File: `end-cards.md`
 
 ### Q44
-What does motion design make, by subject, and what is the failure?
+Who chooses the route for a subject, what is judged, and what is the failure?
 
-Expected answer: For software, a service, an offer, an announcement or a
-figure, motion graphics can be the whole finished piece, held to category
-references. For a physical product, food, a place or a person, the subject
-comes from real or photoreal picture material (the client's photographs or
-footage, or generated shots built on them) and motion design dresses and
-assembles it. The failure is a drawn stand-in for a subject that must be seen
-for real, and craft below the references; a drawn product is a layout sketch
-unless illustration is the brand's style. Measures are the floor; the piece
-is judged against reference pieces by someone who did not make it.
+Expected answer: The route is the agent's choice for the job: code (the studio,
+Canvas, SVG, Three.js, WebGL and GLSL, HyperFrames, Blender), filmed or
+photographed material, or generation; none is a sketch by nature, and a piece
+made wholly by code can be finished work. What is judged is the result beside
+its references: would the five leading companies of the client's field put it
+on their own page. The failure is cheap craft on any route: weightless
+movement, no light, shadow or material, no depth of field or motion blur, stiff
+pacing, rough edges, poor colour. Measures are the floor; with no viewer or
+person there is no score for craft, and the judge is someone who did not make
+the piece. The client's own product is shown as it is.
 File: `SKILL.md`, `code-or-generation.md`
