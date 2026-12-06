@@ -21,20 +21,23 @@ has a named section (see Hand-off).
 ## Summary
 - Goal as arithmetic: goal, date, AED budget a month, run rate, gap.
 - Binding limit: capacity, budget, demand or conversion, with the number.
-- Three findings that change a decision, each with its evidence.
+- Three findings that change a decision, each with its evidence on its
+  own line.
 - Diagnosis: one to three sentences naming the cause.
 
 ## Company and offer
 - Products table: product, price AED, contribution per sale AED.
 - Capacity limits per month: staff, sessions, stock, delivery.
-- Sales process: who answers, response time in minutes, hours.
+- Sales process: who answers, response time in minutes, hours; each
+  "Not known:" with how found if not given.
 - Strengths proved today and weaknesses stated plainly.
 
 ## Funnel baseline
 - Stage table: stage, volume a month, rate %, source, grade, date
   (YYYY-MM-DD) of the figure.
 - How the baseline was rebuilt where tracking is absent, error margin.
-- Owned channels with last 90 days of numbers.
+- Owned channels, one line each with the last 90 days of numbers, or
+  "Not known:" and how found.
 
 ## Market and demand
 - Served market in one sentence; top-down and bottom-up size, as a range.
@@ -42,10 +45,11 @@ has a named section (see Hand-off).
   source; or "Not known:" and how it will be found.
 - Seasonality: monthly index for the 12 months, January to December,
   each a number with 1.0 the average, and the peak months.
-- Category trend: growing, flat or shrinking, and why.
+- Category trend: one word, growing, flat or shrinking, then the reason.
 
 ## Audience
-- Segment table: segment, size, value AED, evidence, chosen or excluded.
+- Segment table: segment, size, value AED (a number; the unit goes in
+  evidence), evidence, chosen or excluded.
 - Jobs to be done: situation, motivation, outcome, per target segment.
 - Category entry points, ranked, with evidence.
 - Language and platform behaviour where it changes a decision.
@@ -54,31 +58,34 @@ has a named section (see Hand-off).
 - Set: name, why included, offer, price signal.
 - Positioning map: two axes, the open space and why it is open.
 - Share of search: client and rivals, %, 12-month direction.
-- Live-ad themes and review themes per rival; search presence grid.
+- Live-ad themes and review themes, one line per rival.
+- Search presence grid; or "Not known:" and how it will be found.
 
 ## Keywords
 - Table: term, language, intent, volume range, rival presence, page.
 - Gaps: terms with demand and weak competition.
-- Negatives with the reason; local modifiers; seasonal terms.
+- Negatives, each with its reason; local modifiers; seasonal terms.
 
 ## Voice of customer
 - Verbatim phrases by trigger, anxiety and deciding factor, with source.
 - Words customers use in Arabic and in English, and words they avoid.
 
 ## Diagnosis and implications
-- Obstacles (one to three), each citing evidence.
+- Obstacles (one to three), one line each, each citing evidence.
 - What to match, what to differ on, what to avoid.
 - Recommended actions the strategy must take up.
 
 ## Claims limits
 - Claims the client may make, each with the proof it needs.
-- Claims barred or restricted, with the rule's source.
+- Claims barred or restricted, each with the rule's source.
 - Approval route: name the regulator, and the lead time in days.
 - Who signs off each claim (a named person with their role) and the
   compliance owner (a named person with their role).
 
 ## Method and limits
-- Methods used, sample sizes, date range, tools and their limits.
+- Methods used and sample sizes.
+- Date range: two dates, YYYY-MM-DD to YYYY-MM-DD.
+- Tools used and the limits of each.
 - What is estimated, and what would change the findings.
 
 ## Open items
