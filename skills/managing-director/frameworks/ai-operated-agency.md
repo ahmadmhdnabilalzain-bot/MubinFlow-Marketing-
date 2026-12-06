@@ -25,7 +25,7 @@ responsibility.
 | 0 | Agent drafts; human edits and sends | New clients, regulated sectors |
 | 1 | Agent drafts; human approves; agent publishes | Default |
 | 2 | Agent publishes inside rules; human samples 20% | Mature clients |
-| 3 | Agent acts alone within hard limits; human audits weekly | Internal tasks |
+| 3 | Agent acts alone in hard limits; weekly audit | Internal tasks |
 
 Rules: new clients start at 0 for 30 days. Regulated sectors (health,
 finance, tax, legal, property) stay at 0 or 1 for all claims. Move up a

@@ -50,7 +50,7 @@ reviewer bottleneck on Arabic copy (priority 6).
 | Delivery margin | Reprice Daleel package; cap revisions at 2 | MD | 15th |
 | Overdue | Call Sahaab signer; written notice if unpaid | AM | 10th |
 | Utilisation | Stop new sales for paid media; hire freelancer | OM | 12th |
-| Concentration | Two proposals out; plan to bring Daleel below 25% | MD | 90 days |
+| Concentration | Win two proposals; Daleel under 25% | MD | 90 days |
 | Arabic approval | Add native reviewer step before submission | CD | 20th |
 
 Items for the human owner: none this month; the Daleel price change goes

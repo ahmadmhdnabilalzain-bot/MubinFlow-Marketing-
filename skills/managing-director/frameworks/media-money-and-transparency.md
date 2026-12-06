@@ -52,8 +52,8 @@ bank account unless counsel has set up a client-money arrangement.
 
 Exception rule: use the third row only for clients with a clean payment
 record and a written cap of one month's media; you approve. Principal
-buying needs the client to opt in on paper. The client should always know whether the agency acts as agent or
-principal.
+buying needs the client to opt in on paper. The client should always
+know whether the agency acts as agent or principal.
 
 ## Rebates, mark-ups and disclosure
 

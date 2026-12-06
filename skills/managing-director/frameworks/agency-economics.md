@@ -54,7 +54,8 @@ These are judgement calls built on the sources above. [judgment]
 
 Sources disagree: 20% or less for one client [S5], a buyer's view of 10%
 or less with the top three under 25% [S6]. Some practitioners add that
-delivery concentration matters as much as revenue. [judgment] Rule for this agency: [judgment]
+delivery concentration matters as much as revenue. Rule for this
+agency: [judgment]
 
 - Cap at 25% of revenue for any client; amber from 20%.
 - Top three clients combined under 55%.
