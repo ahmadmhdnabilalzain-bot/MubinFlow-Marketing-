@@ -53,9 +53,9 @@ or counsel before acting.
 ## Disclosure and labels
 
 - Meta labels AI content it detects or that people disclose, so
-  absence of a label proves nothing [judgment].
+  absence of a label proves nothing [S47].
 - TikTok requires creators to label realistic AI-generated content and
-  reads C2PA Content Credentials [S23].
+  reads C2PA Content Credentials [S23][S48].
 - YouTube asks for disclosure of realistic altered or synthetic
   content, such as a real person appearing to say something they did
   not; minor edits, filters and clearly unrealistic content are

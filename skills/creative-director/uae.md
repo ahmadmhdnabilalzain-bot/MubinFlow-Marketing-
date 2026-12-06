@@ -38,8 +38,10 @@ changes in the craft.
   figures need prior official approval [S30]; confirm on the
   official page.
 - Social-media promotional content has needed an advertiser permit,
-  with press-reported dates that conflict; check the Media Council
-  [unverified].
+  with press-reported dates that conflict [S50]; check the Media
+  Council. An older National Media Council
+  guide also asks for respect for emblems and prior approval in
+  health, education and real estate [S49].
 - Photographing identifiable people needs consent; an image is
   personal data [S32]. See
   [rights clearance](playbooks/rights-clearance.md).

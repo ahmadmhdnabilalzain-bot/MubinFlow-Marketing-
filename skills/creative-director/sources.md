@@ -290,3 +290,115 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: what can be registered; state symbols excluded; 10-year term
+## S37
+- title: Understanding SC 1.4.6: Contrast (Enhanced)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html
+- published: 2026-11-16
+- retrieved: 2026-12-06
+- tier: P
+- supports: AAA ratios 7:1 and 4.5:1
+## S38
+- title: Structural markup and right-to-left text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: dir attribute for RTL pages
+## S39
+- title: WCAG 3.0 Working Draft
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG3/
+- published: 2026-09-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: contrast algorithm for WCAG 3 not yet decided
+## S40
+- title: How to Manage Distinct Brand Assets
+- publisher: ANA Marketing Knowledge Center
+- url: https://www.ana.net/miccontent/show/id/aa-2025-02-distinctive-brand-assets
+- published: 2025-02-21
+- retrieved: 2026-12-06
+- tier: S
+- supports: prevalence and uniqueness; asset grading
+## S41
+- title: What drives the sales lift from advertising
+- publisher: Koji, charting Nielsen Catalina Solutions data
+- url: https://www.koji.so/visuals/ad-sales-contribution-by-factor-nielsen
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: creative 47 per cent of sales lift in about 500 campaigns
+## S42
+- title: Methodology
+- publisher: System1 Group
+- url: https://system1group.com/methodology
+- published: 2026
+- retrieved: 2026-12-06
+- tier: X
+- supports: emotion-based ad testing metrics (vendor claims)
+## S43
+- title: Split Testing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/guides/split-testing
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: one variable per test; longer and larger tests
+## S44
+- title: Meta's Creative Testing Tool: Setup, Strategy, and Results
+- publisher: Jon Loomer
+- url: https://www.jonloomer.com/meta-creative-testing/
+- published: 2025-10-13
+- retrieved: 2026-12-06
+- tier: X
+- supports: creative testing tool budget share and duration
+## S45
+- title: Font licensing explained for designers and brands
+- publisher: Monotype
+- url: https://www.monotype.com/font-licensing-explained-designers-and-brands
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: desktop, web, app, embedded and digital-ad font licences differ
+## S46
+- title: Sound Collection Terms
+- publisher: Meta
+- url: https://www.facebook.com/sound/collection/terms/
+- published: 2022-03-16
+- retrieved: 2026-12-06
+- tier: P
+- supports: licence to use Sound Collection audio on Meta products only
+## S47
+- title: Labeling AI Content
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/governance/tracking-impact/labeling-ai-content
+- published: 2025-02-19
+- retrieved: 2026-12-06
+- tier: P
+- supports: Meta AI info labels
+## S48
+- title: Content Credentials: C2PA
+- publisher: Coalition for Content Provenance and Authenticity
+- url: https://c2pa.org/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: open standard for content provenance
+## S49
+- title: Advertising Guide
+- publisher: National Media Council via u.ae
+- url: https://assets.u.ae/api/public/content/895e103ca19241ba9cf15cbad70e86de?v=4ee13341
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: older advertising content standards (superseded in part)
+## S50
+- title: UAE launches advertiser permit for social media users and influencers
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2025/07/30/uae-social-media-advertiser-permit
+- published: 2025-07-30
+- retrieved: 2026-12-06
+- tier: S
+- supports: advertiser permit for promotional content on social media

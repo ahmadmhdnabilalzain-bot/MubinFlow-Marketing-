@@ -27,13 +27,13 @@ asset's source log; client contracts.
 3. **Fonts.** Open licences (SIL OFL) allow use, embedding and bundling
    with software but not selling the font alone [S18]. Commercial
    fonts split licences by desktop, web, app, embedded and digital ad
-   use; read the foundry's terms [judgment]. Done when each font's
+   use [S45]; read the foundry's terms. Done when each font's
    licence covers each use.
 4. **Music.** Meta's Sound Collection is licensed only for use on Meta
-   products [S19]. Commercial use of music generally requires
-   licences [S19]. TikTok bars businesses from the general music library for
-   commercial use and points them to the Commercial Music Library
-   [S20]. Done when each track has a licence that covers ads, or is
+   products [S46]. Commercial use of music generally requires
+   licences [S19]. TikTok bars businesses from the general music
+   library for commercial use and points them to the Commercial Music
+   Library [S20]. Done when each track has a licence that covers ads, or is
    swapped for a licensed one. Never use a trending sound in an ad.
 5. **People.** Photographing or filming identifiable people needs
    consent; an image is personal data and consent must be provable and

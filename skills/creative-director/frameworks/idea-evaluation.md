@@ -36,13 +36,14 @@ and craft break ties [judgment].
   life stage [S12]. Treat it as a starting point for the budget talk,
   not a law.
 - A Nielsen analysis of FMCG campaigns ranks creative among the
-  largest drivers of sales lift and context as the smallest [S13]. The
-  data is FMCG and years old; do not quote it as a UAE figure.
+  largest drivers of sales lift and context as the smallest [S13]. A chart
+  of the same research puts creative at 47 per cent [S41]. The data
+  is FMCG and years old; do not quote it as a UAE figure.
 - Platform frameworks give testable craft rules: YouTube's ABCD
   (attention, branding, connection, direction) reports lifts in
   short-term sales likelihood and long-term brand contribution [S14].
-- Emotion-based testing vendors claim to predict long-term effect.
-  Vendor claims: use as one input, never as the decision.
+- Emotion-based testing vendors claim to predict long-term effect
+  [S42]. Vendor claims: use as one input, never as the decision.
 
 ## How to run a choice
 

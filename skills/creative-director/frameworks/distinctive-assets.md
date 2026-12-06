@@ -19,7 +19,7 @@ more important property [S10].
 
 Measures used in practice are prevalence (how many people link the
 asset to the brand) and uniqueness (how many brands they link it to)
-[judgment]. No primary source found gives a pass mark. Use this agency
+[S40]. No primary source found gives a pass mark. Use this agency
 policy [judgment]:
 
 - Fame: at least 50 per cent of the target audience link it to the

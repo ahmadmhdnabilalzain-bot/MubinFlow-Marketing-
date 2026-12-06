@@ -20,7 +20,7 @@ lead.
    because [reason]." Meta advises choosing a hypothesis before the
    test [S16]. Done when the change is one variable.
 2. **Choose the variable,** one per test: hook, proof, offer, format,
-   or language [judgment]. Never test a new idea against an old execution
+   or language [S43]. Never test a new idea against an old execution
    and call it a hook test.
 3. **Fix the brand assets.** Logo, colour, voice and signature device
    stay constant across variants so the test never erodes distinctive
@@ -32,7 +32,7 @@ lead.
    before launch.
 5. **Set the design.** Same budget per variant [S16]; 2 to 5 variants;
    run for at least a full cycle of the buying week, with test spend
-   capped at about a fifth of the budget [judgment]. Confirm the
+   capped at about a fifth of the budget [S44]. Confirm the
    platform's current test tool limits in its help centre. Check
    duration and sample with
    [measurement](../../measurement/SKILL.md).
@@ -62,7 +62,7 @@ lead.
 ## Using emotion-based testing tools
 
 Vendor testing tools score emotional response and claim to predict
-long-term effects. Those are vendor claims [judgment]; use them as a
+long-term effects. Those are vendor claims [S42]; use them as a
 screening step for hero film, not a verdict.
 
 ## Quality gate

@@ -75,7 +75,7 @@ Read the full licence before client use; default to open fonts.
 - Paragraphs of three or more lines align to their own language; one
   or two lines follow the layout direction [S5].
 - On the web, set `dir="rtl"` on the document element, not with CSS
-  alone; `lang` does not set direction [judgment].
+  alone; `lang` does not set direction [S38].
 - Logos: do not mirror a Latin wordmark. Provide a separate Arabic
   lockup rather than flipping the layout [judgment].
 
