@@ -28,14 +28,16 @@ you own the conversation after a post is live.
    ([intent classes](frameworks/intent-classes.md)); the class decides who
    answers, how fast and what the answer may hold.
 2. A reply names one thing the person said. A line that fits any comment is
-   a template and fails the [pre-send checklist](checklists/reply-before-sending.md).
+   a template and fails the
+   [pre-send checklist](checklists/reply-before-sending.md).
 3. The windows are a promise: a late right answer is worse than a prompt
    holding line that names a person and a time
    ([windows](frameworks/response-windows.md)).
 4. Public once, private after: acknowledge in public, move detail and
    personal data to a private channel, close the loop in the thread.
 5. Law, health, money and safety are referred, never judged: pass them up
-   at the speed their class sets ([matters of law](frameworks/matters-of-law.md)).
+   at the speed their class sets
+   ([matters of law](frameworks/matters-of-law.md)).
 6. Moderate by the written rule only; criticism is never a rule
    ([moderation ladder](frameworks/moderation-ladder.md)).
 7. Write in the language of the person, in the register of the brand sheet;
