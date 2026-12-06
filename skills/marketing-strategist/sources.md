@@ -179,3 +179,185 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: e-commerce law, seller duties, advertiser permit guide link
+
+## S21
+- title: UAE population hits 11.3 million in 2024
+- publisher: Gulf News
+- url: https://gulfnews.com/uae/government/uae-population-hits-113-million-in-2024-1.500261527
+- published: 2025-09
+- retrieved: 2026-12-06
+- tier: S
+- supports: UAE population end-2024 and Abu Dhabi and Dubai figures
+
+## S22
+- title: Digital 2027: The United Arab Emirates
+- publisher: DataReportal
+- url: https://datareportal.com/reports/digital-2027-united-arab-emirates
+- published: 2026-11-04
+- retrieved: 2026-12-06
+- tier: S
+- supports: internet users, social identities and ad reach by platform, caveats
+
+## S23
+- title: Ramadan, Eid Al Fitr and Eid Al Adha 2027 likely dates
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates
+- published: 2026-08-22
+- retrieved: 2026-12-06
+- tier: S
+- supports: expected Ramadan and Eid dates 2027, moon sighting caveat
+
+## S24
+- title: Dubai unveils 2027 retail calendar with 19 festivals and events
+- publisher: Gulf News
+- url: https://gulfnews.com/business/retail/dubai-unveils-2027-retail-calendar-with-19-festivals-and-events-1.500771435
+- published: 2026-12
+- retrieved: 2026-12-06
+- tier: S
+- supports: Dubai Shopping Festival, summer, Home Festival and other event dates
+
+## S25
+- title: Dubai's tourism industry achieves third successive record-breaking year
+- publisher: Government of Dubai Media Office
+- url: https://www.mediaoffice.ae/en/news/2026/february/09-02/dubais-tourism-industry-achieves-third-successive-record-breaking-year
+- published: 2026-02-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: 2025 visitor numbers, source regions, occupancy, winter peak
+
+## S26
+- title: Working hours in the public sector
+- publisher: u.ae, UAE Government portal
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/working-in-uae-government-sector/working-hours-in-the-public-sector
+- published: 2026-08-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: federal working week Monday to Friday with short Friday
+
+## S27
+- title: The UAE fact sheet
+- publisher: u.ae, UAE Government portal
+- url: https://u.ae/en/about-the-uae/fact-sheet
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: official language Arabic, other languages widely spoken
+
+## S28
+- title: The perils of bad strategy
+- publisher: McKinsey Quarterly (Richard Rumelt)
+- url: https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-perils-of-bad-strategy
+- published: 2011-06-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: kernel of strategy: diagnosis, guiding policy, coherent action
+
+## S29
+- title: The long and the short of it: 10 key principles of success
+- publisher: IPA (Binet and Field)
+- url: https://ipa.co.uk/media/14463/long_and_short_of_it_presentation_final_030424.pdf
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 60:40 finding, 996 campaigns in IPA Databank, 2011 UK media base
+
+## S30
+- title: The next chapter for The Long and the Short of It
+- publisher: IPA blog
+- url: https://ipa.co.uk/knowledge/ipa-blog/the-next-chapter-for-the-long-and-the-short-of-it/
+- published: 2023-09-13
+- retrieved: 2026-12-06
+- tier: S
+- supports: 60:40 and 62:38 splits, data predates COVID
+
+## S31
+- title: The 5 Principles of Growth in B2B Marketing
+- publisher: LinkedIn B2B Institute (Binet and Field)
+- url: https://news.linkedin.com/content/dam/me/news/en-us/linkedin-pressroom-page/LIN_B2B-Marketing-Report-Digital.pdf
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: B2B optimum about 46 brand to 54 activation, under 50 cases, caveats
+
+## S32
+- title: Prof Byron Sharp skewers Binet, tells marketers to sack agencies
+  preaching share of voice
+- publisher: Ehrenberg-Bass Institute site, from Mi3
+- url: https://marketingscience.info/news-and-insights/prof-byron-sharp-skewers-binet-tells-marketers-to-sack-agencies-preaching-share-of-voice
+- published: 2022-08-23
+- retrieved: 2026-12-06
+- tier: S
+- supports: critique of 60:40: award-entry data, undefined activation
+
+## S33
+- title: The 95:5 rule is the new 60:40 rule
+- publisher: Ehrenberg-Bass Institute site, from Marketing Week
+- url: https://marketingscience.info/news-and-insights/the-955-rule-is-the-new-6040-rule
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: claim that about 5 per cent of B2B buyers are in market
+
+## S34
+- title: The 95-5 rule
+- publisher: LinkedIn B2B Institute
+- url: https://business.linkedin.com/advertise/resources/b2b-institute/b2b-research/trends/95-5-rule
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: 95:5 as a mental model, no method stated
+
+## S35
+- title: Mental availability is not awareness
+- publisher: Ehrenberg-Bass Institute (Byron Sharp)
+- url: https://marketingscience.info/news-and-insights/mental-availability-is-not-awareness-brand-salience-is-not-awareness
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: definition of mental availability
+
+## S36
+- title: Category entry points: the last two strategic pitfalls unraveled
+- publisher: Ehrenberg-Bass Institute
+- url: https://marketingscience.info/news-and-insights/category-entry-points-the-last-two-strategic-pitfalls-unraveled
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: definition of category entry points
+
+## S37
+- title: Share of search
+- publisher: IPA
+- url: https://ipa.co.uk/news/share-of-search/
+- published: 2021-10-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: share of search study: 30 cases, correlation not causation
+
+## S38
+- title: Gartner sales survey finds 74 percent of B2B buyer teams
+  demonstrate unhealthy conflict
+- publisher: Gartner
+- url: https://www.gartner.com/en/newsroom/press-releases/2025-05-07-gartner-sales-survey-finds-74-percent-of-b2b-buyer-teams-demonstrate-unhealthy-conflict-during-the-decision-process
+- published: 2025-05-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: B2B buying groups of five to 16 people, 632 buyers surveyed
+
+## S39
+- title: Meridian: collect and organise your data
+- publisher: Google Developers
+- url: https://developers.google.com/meridian/docs/pre-modeling/collect-data
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Meridian data granularity and minimum history
+
+## S40
+- title: Analyst's guide to MMM
+- publisher: Meta Marketing Science (Robyn)
+- url: https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Robyn data needs, two years weekly, calibrate with experiments
