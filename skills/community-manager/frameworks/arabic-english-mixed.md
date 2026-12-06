@@ -61,10 +61,10 @@ the words to avoid.
 
 Comment (Rimal): "السلام عليكم، وصلني الطلب ناقص كيس." Reply: "وعليكم
 السلام ورحمة الله. نعتذر عن ذلك. سيتواصل معكم عمر من فريق التوصيل اليوم
-لتعويض الكيس الناقص." Gloss: peace be upon you; we apologise; Omar from
-the delivery team will contact you today about the missing bag. Names
-the harm, a person and a time; no offer of compensation beyond what the
-client released.
+لمتابعة موضوع الكيس الناقص." Gloss: peace be upon you; we apologise;
+Omar from the delivery team will contact you today to follow up the
+missing bag. Names the harm, a person and a time; offers no refund or
+replacement the client has not released.
 
 ## Failure modes
 
