@@ -227,9 +227,10 @@ Stage 3 is designed and planned; part 3A has begun.
   operator release, the dropped-piece decision, the Arabic review
   and the regulated-sector table as records, a client's users, a
   platform's kind and which paid service an ad platform serves).
-  The four workers above were told. Still out with the same worker:
-  which payloads an action class may carry, and an action's latest
-  time (`notAfter`).
+  Items 13 and 14 followed: which payloads an action class may
+  carry (`MARKETING_CLASS_PAYLOADS`) and an action's latest time
+  (`notAfter`). The four workers above were told. Contract tests:
+  2140.
 - V1, the second finished piece (`claude/s3-v1`), is reported and
   stays on its branch, as V0 does. The lead looked at its frames: a
   clear step up (the product from the first frame, depth, readable
