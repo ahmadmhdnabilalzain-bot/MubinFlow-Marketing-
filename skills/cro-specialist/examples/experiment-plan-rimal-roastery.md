@@ -81,9 +81,10 @@ effect would not be detectable at this traffic; see section 5.
   per arm; one read at the end. Early stop only for guardrail harm.
 - No peeking: the result chart is not read before the end date;
   day 3 and day 10 checks are limited to SRM and guardrails.
-- Sample-ratio check: chi-square on arm sizes; stop at p below
-  0.0005 (the measurement pack's default; any value below 0.001 is a
-  hard stop) and do not read the result until resolved [S21].
+- Sample-ratio check: chi-square on arm sizes, by the measurement
+  pack's rule: p below 0.001, do not read the result; 0.001 to 0.01,
+  flag it, find the cause, recheck and read only as provisional; 0.01
+  or above, carry on [S21].
 - Win: primary lift with the interval lower bound above zero and all
   guardrails ok: ship to all pages. Lose or flat: keep control; note
   the learning. Inconclusive with a positive trend: do not ship on
