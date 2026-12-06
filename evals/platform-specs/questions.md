@@ -227,3 +227,12 @@ count?
 - answer: More than 5,000 messages a day; spam rate under 0.30% and
   one-click unsubscribe on marketing mail.
 - file: skills/platform-specs/email.md
+
+### Q50. How many API-published Instagram posts are allowed in 24 hours?
+- answer: 100 in a moving 24 hours, a carousel counting as one post; the
+  page's carousel section says 50.
+- file: skills/platform-specs/api-limits.md
+
+### Q51. What is the Facebook Page API scheduling window?
+- answer: Between 10 minutes and 30 days from the request.
+- file: skills/platform-specs/api-limits.md
