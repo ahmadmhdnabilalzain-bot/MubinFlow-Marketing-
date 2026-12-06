@@ -19,7 +19,12 @@ it wraps. A request for a provider with no adapter is refused
   "Higgsfield" below
 - voice, elevenlabs: `eleven_v4` (`eleven-voice.ts`); `eleven_v4_turbo`
   is refused until its request limit is found
-- music, elevenlabs: `music_v2_5`, `music_v2` (`eleven-music.ts`)
+- music, elevenlabs: `music_v2_5`, `music_v2` (`eleven-music.ts`); the
+  model is always named, `music_v1` (default, removed 2027-01-31) is
+  refused
+- sound, elevenlabs: `eleven_text_to_sound_v3` (`eleven-sound.ts`), 0.5
+  to 30 seconds, optional loop; the v2 default (removed 2027-03-01) is
+  refused. Model names and their pages are data in `eleven-models.ts`
 
 ## Wiring (nothing is bought until a host does this)
 

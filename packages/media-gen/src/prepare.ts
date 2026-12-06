@@ -7,6 +7,7 @@ import {
 import { priceAgeDays } from "./prices";
 import { readSheet } from "./sheet";
 import { elevenMusic } from "./eleven-music";
+import { elevenSound } from "./eleven-sound";
 import { elevenVoice } from "./eleven-voice";
 import { googleFilm } from "./google-film";
 import { googleImage } from "./google-image";
@@ -21,7 +22,7 @@ import type {
 /** The adapters, in the order they are asked. */
 export const ADAPTERS: readonly MediaAdapter[] =
   [googleImage, openaiImage, googleFilm, falFilm, higgsfield,
-    elevenVoice, elevenMusic];
+    elevenVoice, elevenMusic, elevenSound];
 
 const refuse = (m: string) => marketingRefuse("invalid-input" as const, m);
 
@@ -92,7 +93,8 @@ async function sheetChecks(o: GeneratingMediaOptions, client: string,
   if (s.sheet.kind !== r.kind) return refuse(
     `the request sheet is for a ${s.sheet.kind}, the request for a ${r.kind}`);
   const n = s.sheet.references?.length ?? 0;
-  if (n > 0 && (r.kind === "voice" || r.kind === "music")) return refuse(
+  if (n > 0 && (r.kind === "voice" || r.kind === "music"
+    || r.kind === "sound")) return refuse(
     "reference pictures are not used for a voice or music");
   if (n > 0 && !(await (o.mayLeave?.(client, adapter.provider)
     ?? false))) return refuse("the sheet lists reference pictures and "

@@ -114,6 +114,8 @@ export function request(kind: Kind, over: Partial<MarketingMediaRequest>
       asked: { width: 720, height: 1280, lengthSeconds: 5, format: "mp4" } },
     voice: { provider: "elevenlabs", model: "eleven_v4",
       asked: { format: "mp3" } },
+    sound: { provider: "elevenlabs", model: "eleven_text_to_sound_v3",
+      asked: { lengthSeconds: 4, format: "mp3" } },
     music: { provider: "elevenlabs", model: "music_v2_5",
       asked: { lengthSeconds: 30, format: "mp3" } },
   } as Record<string, any>;

@@ -14,7 +14,7 @@ export type ProviderId = "google" | "elevenlabs" | "openai" | "fal"
 export type Purpose = "draft" | "finished";
 
 /** The kinds of paid media. */
-export type Kind = "image" | "video" | "voice" | "music";
+export type Kind = "image" | "video" | "voice" | "music" | "sound";
 
 /** One model of one provider, as the host chooses it. */
 export type ModelChoice = { provider: ProviderId; model: string };
