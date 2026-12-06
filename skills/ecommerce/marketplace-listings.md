@@ -15,11 +15,12 @@ fee pages are the authority.
 - **noon**: referral fees as a percentage of the sale price, minimum
   AED 1; Food and Beverages 9 per cent, Fashion apparel and footwear
   27 per cent, in the structure applying from 10 September 2026.
-  FBN outbound fees start at AED 5.5 a unit (small envelope, items at
-  or under AED 25) and rise with size, weight and price; monthly storage is AED 1.75
-  per cubic foot from 1 October 2026; a return administration fee applies for returns
-  caused by seller-controllable reasons (lesser of AED 15 or 20 per
-  cent of the referral fee). [S7][S8]
+  FBN outbound fees start at AED 5.5 a unit (small envelope, items
+  at or under AED 25) and rise with size, weight and price. Monthly
+  storage is AED 1.75 per cubic foot from 1 October 2026. A return
+  administration fee applies to returns for seller-controllable
+  reasons (lesser of AED 15 or 20 per cent of the referral fee).
+  [S7][S8]
 - Compute the margin per unit after referral, fulfilment, storage,
   returns and ads before listing ([unit economics](unit-economics.md)).
 
