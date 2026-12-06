@@ -17,5 +17,6 @@
   "transcriptThresholds": {
     "fail": 0.3
   },
-  "operatorClient": "operator-own"
+  "operatorClient": "operator-own",
+  "batchMax": 50
 }

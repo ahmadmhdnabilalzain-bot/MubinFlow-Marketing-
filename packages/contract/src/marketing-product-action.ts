@@ -47,6 +47,8 @@ export const MarketingAllowedBy = z.discriminatedUnion("by", [
   }),
   z.strictObject({ by: z.literal("protective") }),
   z.strictObject({ by: z.literal("person"), release: MarketingId }),
+  z.strictObject({ by: z.literal("awaiting"),
+    person: MarketingReleasePerson }),
 ]);
 
 /** Where a stored action stands. */
@@ -83,6 +85,13 @@ function checkAllowed(classId: string, by: Allowed, ctx: Ctx) {
   }
   if (by.by === "standing" && !c.standing) {
     fail(ctx, ["allowedBy", "by"], `${classId} names no standing release`);
+  }
+  if (by.by === "awaiting" && !cells.includes("person")) {
+    fail(ctx, ["allowedBy", "by"], `${classId} never waits for a person`);
+  }
+  if (by.by === "awaiting" && c.person !== by.person) {
+    fail(ctx, ["allowedBy", "person"],
+      `${classId} waits for the ${c.person}`);
   }
   if (by.by === "protective" && c.kind !== "protective") {
     fail(ctx, ["allowedBy", "by"], `${classId} is not protective`);
@@ -149,6 +158,10 @@ export const MarketingAction = z.strictObject({
   if (a.state === "awaiting-holder" && !a.awaitingSince) {
     fail(ctx, ["awaitingSince"],
       "an action awaiting the holder carries when it began to wait");
+  }
+  if (a.allowedBy.by === "awaiting"
+    && ["leased", "done"].includes(a.state)) {
+    fail(ctx, ["state"], "an action that awaits a person is not carried out");
   }
   if (a.state === "done" && a.attempts < 1) {
     fail(ctx, ["attempts"], "a done action was attempted");

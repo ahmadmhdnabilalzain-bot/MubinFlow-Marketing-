@@ -112,6 +112,8 @@ export * from "./marketing-product-piece";
 export * from "./marketing-product-platforms";
 export * from "./marketing-product-post";
 export * from "./marketing-product-regulated";
+export * from "./marketing-product-request";
+export * from "./marketing-product-result";
 export * from "./marketing-product-review";
 export * from "./marketing-product-stored";
 export * from "./marketing-product-switch";

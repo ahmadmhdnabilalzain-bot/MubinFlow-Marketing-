@@ -31,8 +31,9 @@ export function marketingLevelOf(s: {
   return s.review === "on" ? 1 : 2;
 }
 
-/** The switch, the pauses and the level derived from them. Key: the
- * client. */
+/** The switch, the pauses and the level derived from them. `changed`
+ * says what the last change was; the operator may only pause or
+ * resume. Key: the client. */
 export const MarketingSwitch = z.strictObject({
   client: MarketingClientId,
   review: z.enum(["on", "off"]),
@@ -40,15 +41,20 @@ export const MarketingSwitch = z.strictObject({
   pauses: z.array(MarketingPause),
   level: z.union([z.literal(0), z.literal(1), z.literal(2)]),
   changedBy: MarketingSigner,
+  changed: z.enum(["review", "pause", "resume", "plan"]).optional(),
   changedAt: Timestamp,
 }).superRefine((s, ctx) => {
   if (s.level !== marketingLevelOf(s)) {
     ctx.addIssue({ code: "custom", path: ["level"],
       message: "the level follows the switch, the plan and the pauses" });
   }
-  if (s.changedBy.role !== "client-owner") {
+  const pauseOrResume = s.changed === "pause" || s.changed === "resume";
+  const allowed = s.changedBy.role === "client-owner"
+    || (s.changedBy.role === "operator" && pauseOrResume);
+  if (!allowed) {
     ctx.addIssue({ code: "custom", path: ["changedBy", "role"],
-      message: "only the client owner changes the switch" });
+      message: "the client owner changes the switch; the operator only "
+        + "pauses or resumes" });
   }
 });
 export type MarketingSwitch = z.infer<typeof MarketingSwitch>;
