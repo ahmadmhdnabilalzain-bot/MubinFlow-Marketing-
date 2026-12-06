@@ -57,7 +57,7 @@ export async function storeAll(files: MarketingFiles, client: string,
   const frames: MarketingRenderOutput["frames"] = [];
   for (const f of made.frames) {
     const r = await putFile(files, client, f.path,
-      { purpose: "preview", extension: "png" }, max);
+      { purpose: "media", extension: "png" }, max);
     if (!r.ok) return r;
     frames.push({ ref: r.ref, atMs: f.atMs });
   }
@@ -66,7 +66,7 @@ export async function storeAll(files: MarketingFiles, client: string,
     const s = path.join(work, "contact.jpg");
     await sheet(made.frames.map((f) => f.path), s);
     const r = await putFile(files, client, s,
-      { purpose: "preview", extension: "jpg" }, max);
+      { purpose: "media", extension: "jpg" }, max);
     if (!r.ok) return r;
     out.contactSheet = r.ref;
   }
