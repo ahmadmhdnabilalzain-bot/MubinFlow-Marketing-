@@ -1,0 +1,103 @@
+# Playbook: improve Core Web Vitals
+
+Verified: 2026-12-06
+
+**Trigger**: a field report shows a vital outside "good", a client
+complains of slowness (Sahaab's mobile site), or an ad page's bounce is high.
+**Inputs**: URL list, analytics, field data (Search Console, PageSpeed
+Insights), hosting access.
+**Output**: before and after measurements and a change list, in the
+`qa-report` or a change log.
+
+## Targets
+
+LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less at the 75th
+percentile of real visits, mobile and desktop separately. [S1][S2] Search
+Console's report uses real-user data and lets you start a 28-day
+validation after a fix. [S145]
+
+## Steps
+
+1. **Measure field first.** PageSpeed Insights shows 28 days of real-user
+   data for the URL, falling back to the whole origin if it has too few
+   visits. [S5] Done when you have each vital for mobile with its
+   band, and know whether it is URL or origin data.
+2. **Measure lab.** Run a throttled mobile load and record the LCP
+   element, the main-thread blocking, the layout shifts and the largest
+   requests. Done when you can name the LCP element.
+3. **Pick the weakest vital** and use its decision list below. Do one
+   change at a time; re-measure each. Done when the change moves the
+   lab number.
+4. **Ship, then wait.** Field data lags 28 days; check Search Console's
+   validation. Done when the report reaches "good" or you have a reason.
+
+## LCP
+
+LCP splits into server response (time to first byte), resource load
+delay, load time and render delay; the guidance targets about 40% for
+first byte, under 10% for load delay, about 40% for load time and
+under 10% for render delay. [S3] Find the largest part first.
+- Slow first byte: caching, a CDN with a Dubai location [S39], a faster
+  PHP version (8.3+ is recommended on WordPress) [S22], database and
+  plugin cost.
+- Load delay: the LCP image is not in the initial HTML, or is lazy
+  loaded. Make it discoverable; never lazy-load it; add
+  `fetchpriority="high"` to one or two images only. [S3][S37]
+- Load time: resize and compress; AVIF or WebP with fallback. [S38][S7]
+- Render delay: blocking CSS or JavaScript and font blocking. Use
+  `font-display`. [S8][S9]
+
+## INP
+
+INP is good at 200 ms or less and poor above 500 ms. [S2]
+- Find long tasks in the performance panel while clicking the real
+  controls (menu, accordion, form).
+- Remove or defer third-party scripts; tag managers loading many tags are
+  a common cause. [judgment]
+- Split heavy handlers; yield to the browser between steps.
+
+## CLS
+
+- Set `width` and `height` or `aspect-ratio` on every image, embed
+  and ad slot. [S6]
+- Reserve space for banners (consent, offers) so they push nothing
+  down after load.
+- Font swap shifts: size-adjusted fallback or `font-display: optional`
+  for non-critical text. [S8]
+
+## Typical gains per step
+
+Ranges seen on marketing pages; measure, do not promise. [judgment]
+- Hero as discoverable, non-lazy, right-sized AVIF: LCP down 0.5 to
+  1.5 s on mobile when the hero was the LCP element.
+- Font cut (two weights, subset, `font-display`): 0.1 to 0.4 s off LCP
+  and most text-swap shift; saves 50 to 150 KB for Arabic pairs.
+- Tag audit (remove or defer unused tags): INP down 50 to 150 ms and
+  0.2 to 0.8 s less blocking time on a page with 10 or more tags.
+- Reserve space for banners and images: CLS from above 0.25 to under
+  0.1 in most cases.
+- Dubai-location CDN and page caching: first byte down 200 to 600 ms
+  for UAE visitors against a distant origin.
+
+## Decision rules
+
+- Stop when all three are "good" and the business metric (conversion
+  rate, cost per lead) is steady or better. [judgment]
+- If a client-required script blocks the target, show its cost in
+  milliseconds and let the operations-manager decide.
+- Do not chase Lighthouse points: its weights favour blocking time,
+  LCP and CLS (30%, 25%, 25% in version 10). [S4]
+
+## Failure modes
+
+- Fixing the lab test page while field users hit a different template.
+- A speed plugin that combines scripts and breaks the form or tracking:
+  retest tracking after any optimisation.
+- Cache without invalidation: price changes not showing.
+- Image compression so heavy that clinic photos look poor: agree a
+  quality floor with the graphic-designer.
+
+## Effort
+
+Typical WordPress page: half a day to two days. Store theme with apps:
+a day or more, mostly app removal and image work. [judgment]

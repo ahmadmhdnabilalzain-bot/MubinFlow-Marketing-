@@ -1,0 +1,65 @@
+# Staging, deployment and rollback
+
+Use before every change that reaches visitors. Not needed for edits made
+only on a staging copy that nobody can reach.
+
+## The pipeline
+
+1. **Local or branch**: build and test. Done when checks pass locally.
+2. **Staging**: a copy of production with the same PHP or theme
+   version, same plugins, same server rules, blocked from search
+   engines and with email and payment set to test mode. Done when the
+   QA playbook passes here ([pre-launch QA](../playbooks/pre-launch-qa.md)).
+3. **Restore point**: backup of files and database, taken less than
+   an hour before release. Done when you have restored it once on staging
+   at least for this site, and recorded how long it took.
+4. **Release**: out of hours for the audience (UAE evenings after 22:00
+   for B2C stores; Friday afternoon for B2B is fine, Monday morning is
+   not). Done when the release step ends and the live URL answers 200.
+   [judgment]
+5. **Smoke test on live**: home page, the changed page, one form
+   submission, one test order or lead, tag preview. Done when each passes.
+6. **Watch**: check errors and conversions for 60 minutes. Done when no
+   new errors appear and event counts are in line with the prior week.
+
+## Staging must not leak
+
+- Add `noindex` and HTTP authentication on staging; both, because a
+  password alone does not stop a link crawled earlier.
+- Staging must not send real email, charge cards or fire production
+  tags. Use a separate tag manager environment or disable tags with a
+  hostname condition.
+- Never copy production customer data into a shared staging site
+  without removing it; personal data in a test copy is still personal
+  data.
+
+## Rollback
+
+- Know the way back before you release. A rollback is a written step
+  with a time estimate, not an intention.
+- Static or git-based hosts: redeploy the previous build. Many hosts
+  promote an earlier deployment instantly [S149][S148].
+- WordPress: restore files from backup and, only if the database
+  changed, the database too. Restoring a database loses orders and leads
+  made since the backup, so for a shop prefer reverting the code and
+  fixing data forward. [judgment]
+- Shopify: duplicate the live theme before editing and publish the
+  duplicate to roll back; theme files are versioned, store data is not.
+- Decision rule: roll back when a revenue path (form, checkout, call
+  button) fails and the fix is not understood within 15 minutes.
+  [judgment]
+
+## Maintenance mode
+
+Return HTTP 503 with a `Retry-After` header while a site is down for
+work so search engines keep the pages [S147]. Keep it under a few
+hours; show a plain page with the WhatsApp number.
+
+## Failure modes
+
+- Staging that differs from production (different PHP, caching off):
+  tests pass, live fails. Compare versions before trusting a pass.
+- A restore point taken before a database change that you then need
+  to roll back past: take one immediately before the risky step.
+- Deploying on top of a half-synced plugin folder: deploy whole
+  directories or an atomic build, not file by file.

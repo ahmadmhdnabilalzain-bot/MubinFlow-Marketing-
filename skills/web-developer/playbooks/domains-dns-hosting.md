@@ -1,0 +1,86 @@
+# Playbook: domains, DNS, email authentication, certificates, hosting
+
+Verified: 2026-12-06
+
+**Trigger**: new site or move, new sending service, mail going to spam,
+certificate trouble, or domain renewal.
+**Inputs**: registrar and DNS access (via the client's
+`access-checklist`), list of services that send mail, the hosting plan.
+**Output**: a DNS record sheet, change log and tested result.
+
+## Steps
+
+1. **Inventory first.** Export every DNS record before touching any.
+   Done when the export is saved and the registrar, DNS host, web
+   host and mail host are named.
+2. **Domain ownership.** The client owns the registration, in their
+   own registrar account, with two named contacts and a shared role
+   mailbox. Never hold a client's domain in an agency account without
+   a written agreement. [judgment] For `.ae`, see
+   [UAE specifics](../uae.md): registration is through an accredited
+   registrar. [S99]
+3. **Lower the TTL** 24 to 48 hours before a move (to 300 seconds);
+   TTL is the number of seconds a resolver may cache a record. [S118]
+   Cloud DNS guidance also says to wait before name server
+   changes take effect. [S118] Done when the new TTL has been live for
+   one old TTL.
+4. **Make the change** (A, AAAA, CNAME, MX, TXT). A CNAME cannot sit at
+   the zone apex under DNS standards; use the DNS provider's CNAME
+   flattening or an A record. [S117]
+5. **CAA.** Add a CAA record naming the authorities allowed to
+   issue, e.g. `0 issue "letsencrypt.org"`. [S117]
+6. **Certificates.** Automate issuance and renewal; Let's Encrypt
+   certificates last 90 days (a six-day option exists) and are renewed
+   about every 60 days. [S115] Lifetimes across the industry are
+   shrinking. [S114] Done when renewal has run once without help.
+7. **HTTPS and HSTS.** Redirect HTTP to HTTPS, fix mixed content, set
+   HSTS. Preload only if every subdomain serves HTTPS, with
+   `max-age` of at least 31536000, `includeSubDomains` and `preload`;
+   removal is slow. [S116]
+8. **Email authentication.**
+   - SPF: one TXT record listing every sender; one record only.
+   - DKIM: 2048-bit key per sending service (1024 minimum). [S111]
+   - DMARC: TXT at `_dmarc.<domain>`; start with `p=none` and an
+     `rua` mailbox, read reports for two to four weeks, then
+     `quarantine`, then `reject` when all legitimate senders align. [S113]
+     DMARC is specified by RFC 9989, which obsoletes RFC 7489. [S113]
+   - Bulk senders to Gmail need SPF, DKIM and DMARC, spam rate under
+     0.30%, one-click unsubscribe on marketing mail. [S111] Yahoo adds
+     the same expectations and processing unsubscribes within two
+     days. [S112] Hand marketing-email set-up detail to the
+     crm-email-specialist.
+   Done when a test message to a Gmail inbox shows SPF, DKIM and DMARC
+   as pass.
+9. **Hosting location.** Choose near visitors: UAE regions exist at
+   AWS (me-central-1, opt-in) and Azure (UAE North Dubai, UAE Central
+   Abu Dhabi restricted); Google Cloud's Middle East regions listed are
+   Doha and Dammam. [S119][S120][S121] A CDN with a Dubai city location
+   covers static assets. [S122] Measure from UAE mobile.
+10. **Verify.** Check the live site from two networks, the
+    certificate chain, the redirect from `www` to apex (or the reverse),
+    email tests, and the old host kept for a week as fallback.
+11. **Document** the record sheet and renewal dates in the hand-over
+    notes.
+
+## Decision points
+
+- **Move DNS to a new provider?** Only with a reason (speed, features,
+  access); otherwise change records where they are.
+- **Domain transfer**: needs the client's authorisation code and
+  mailbox access; never during a campaign.
+- **DNSSEC**: IANA's record for `.ae` (updated 2021) showed no secure
+  delegation; current status is unconfirmed, so do not enable DNSSEC
+  on a `.ae` zone without checking the registrar. [S102][unverified]
+
+## Failure modes
+
+- Two SPF records (invalid).
+- A forgotten MX or TXT record deleted during migration: mail stops.
+- Certificate bought by a former agency, expiring unseen.
+- Apex CNAME rejected by the DNS panel.
+- Moving DNS and web host the same day; separate them.
+
+## Effort
+
+Site move: half a day plus waiting for propagation. Email records
+for one sender: one hour. [judgment]
