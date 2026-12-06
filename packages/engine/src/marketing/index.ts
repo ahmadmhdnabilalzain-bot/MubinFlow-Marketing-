@@ -13,3 +13,5 @@ export * from "./expectation";
 export * from "./attempts";
 export * from "./right-size";
 export * from "./funding";
+export * from "./arabic";
+export * from "./regulated";
