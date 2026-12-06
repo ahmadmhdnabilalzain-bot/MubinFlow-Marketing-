@@ -85,7 +85,7 @@ describe("the operator's console", () => {
   it("changes language and direction", async () => {
     const { p, ctx } = await page("operator");
     await p.click("header form button[lang=ar]");
-    await p.waitForLoadState("networkidle");
+    await p.waitForSelector("html[dir=rtl]");
     expect(await p.locator("html").getAttribute("dir")).toBe("rtl");
     expect(await p.locator("html").getAttribute("lang")).toBe("ar");
     await ctx.close();
