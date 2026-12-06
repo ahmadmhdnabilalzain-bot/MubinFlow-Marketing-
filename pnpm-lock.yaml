@@ -169,6 +169,25 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/viewer-frames:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-runner':
+        specifier: workspace:*
+        version: link:../runner
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
 packages:
 
   '@anthropic-ai/claude-agent-sdk-darwin-arm64@0.3.337':
