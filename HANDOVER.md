@@ -158,10 +158,16 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
-1. Get the owner's answers to the stage 3 questions (who releases,
-   which platforms first, where agents run, a monthly ceiling for
-   model spend, the first pilot client).
-2. Write plan 3 (the runtime) from `docs/link/mubinflow.md` and the
-   design spec, section 3; then build it the same way: briefs,
-   Sonnet 5.5 sub-sessions, an independent review of anything that
-   can spend, send or publish.
+Stage 3 has begun. The owner's product concept and rulings are in
+`docs/direction/` (2 and 3) and `LEDGER.md` sections 4 to 4b. The
+research on every platform and on connecting services is in
+`docs/research/`.
+
+1. Write the stage 3 design
+   (`docs/superpowers/specs/2026-12-06-stage-3-product-design.md`)
+   and plan 3; have the design read by an independent reviewer.
+2. Build plan 3 the same way: briefs, Sonnet 5.5 sub-sessions, an
+   independent review of anything that can spend, send or publish.
+3. Owner's part, asked once: a payment provider account and developer
+   accounts in the company's name, the rule for unspent budget,
+   content prices, a model usage ceiling, the pilot client.

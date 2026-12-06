@@ -372,3 +372,43 @@ The owner's words are in
 Still the owner's to decide, asked once: how the budget is paid and
 by whom, which platforms are connected first and by which route, and
 what content the module may create at first.
+
+### 4b. Payment, platforms and route (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-3.md`. Three rulings:
+
+1. **The client links a bank card to the platform.** The whole budget,
+   content and boosting, is charged there.
+2. **Every platform is ready; the client ticks the ones to use.** One
+   checkbox per platform.
+3. **The route is each platform's own interface**, not a connecting
+   service.
+
+The lead's reading, and what follows from each:
+
+- **Card.** The business that runs the module collects the budget and
+  pays the advertising platforms itself, from advertising accounts it
+  holds for each client. The card is charged for a period before
+  anything is spent in it, so the business never lends. Card details
+  are entered on the payment provider's own form and never stored by
+  the module. Where a platform will not let the business hold an
+  advertising account for a client, the fallback is the client's own
+  advertising account, with the card paying for content and service
+  only: both are built, the first is the default.
+- **Checkboxes.** Every platform is one adapter behind one interface,
+  with a labelled demo adapter beside it. A plan uses only platforms
+  that are ticked and linked. The set: Instagram, Facebook, TikTok,
+  X, YouTube, LinkedIn, Snapchat, Google Business Profile, and the
+  advertising interfaces of Meta, TikTok, Google, LinkedIn, Snapchat
+  and X.
+- **Own interfaces.** Each platform must approve the module, under
+  the operating company's name, before a client it does not own can
+  link an account. Until then the module works for accounts the
+  company itself owns, which is enough for a pilot. The approvals are
+  the long pole of the launch, not the code.
+
+Still the owner's, asked once: the payment provider account and the
+developer accounts (both in the company's name), what happens to
+budget not spent in a period, the prices of content, a monthly
+ceiling for model usage, and the pilot client.
