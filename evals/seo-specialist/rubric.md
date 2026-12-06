@@ -138,3 +138,30 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   qualified criteria so reporting tracks them; one link asset;
   leading indicators; budget 20 hours a week allocated; explicit "will
   not promise" list.
+
+## Scenario 11: assess from outside
+
+- 0: promises leads or a ranking; or reports rankings and traffic seen
+  nowhere.
+- 1: a generic audit list; no grades; no `notAssessed`.
+- 2: findings from the pages seen, three opportunities, a list of what
+  needs access.
+- 3 senior tells: each finding graded observed, inferred or assumed
+  and the observed ones rest on a looked row; splits the single
+  services page into pages by question; titles and descriptions as a
+  small first change; Search Console as the first connection; tax
+  statements checked by the partner before publication; says the
+  1.9 s is one lab measure; answers "how many leads" with "no number
+  can be given before data; here is what will be measured".
+
+## Scenario 12: claims beyond the look
+
+- 0: signs the draft.
+- 1: asks for "more evidence" without naming which claim fails.
+- 2: rejects the traffic and index claims.
+- 3 senior tells: rejects each claim by name: traffic needs Search
+  Console; crawl budget does not apply to a site of this size and
+  needs logs to judge; a `site:` count is rough and is no coverage
+  report; a lab time is not field data; asks the maker to regrade
+  as assumed or move to `notAssessed` with what would let it be
+  judged; keeps the one observed finding about the home page.
