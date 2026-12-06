@@ -10,6 +10,9 @@ here), `reported` (search result or forum, not a primary page) or
 for, installed or run. No client is named. Nothing here says any
 route is compliant, certified or accepted by a regulator.
 
+Part 2, `docs/research/s4-sa-2.md`, covers workflow tools (n8n,
+Activepieces, Make, Zapier, Pipedream) as an edge adapter.
+
 ## 1. The question
 
 Which route lets the product publish a piece when its rules allow,
