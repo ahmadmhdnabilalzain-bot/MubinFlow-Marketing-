@@ -17,9 +17,7 @@
     "minClassifierSureness": "high",
     "minViewerConfidence": 0.8,
     "transcriptThresholds": {
-      "pass": 0.1,
-      "fail": 0.3,
-      "maxDiffer": 3
+      "fail": 0.3
     },
     "operatorClient": "operator-own"
   },

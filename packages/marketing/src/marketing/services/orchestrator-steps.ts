@@ -4,7 +4,7 @@
 // twice and each document takes the answer that suits it.
 import type { MarketingStoredDocument } from "@payroll/contract";
 import {
-  marketingNextSteps, marketingPlanTriggers, type MarketingBlocked,
+  marketingCarriesArabic, marketingNextSteps, marketingPlanTriggers, type MarketingBlocked,
   type MarketingNextFacts, type MarketingStep,
 } from "@payroll/engine/marketing";
 import {
@@ -58,11 +58,11 @@ export async function marketingTriggers(ops: MarketingStoreOps,
   return out;
 }
 
-function carries(v: MarketingView, s: MarketingStep, arabic:
-  (b: unknown) => boolean): boolean {
+function carries(v: MarketingView, s: MarketingStep): boolean {
   const d = v.docs.find((x: Doc) => x.envelope.artifact === s.artifact
     && x.envelope.version === s.version);
-  return d !== undefined && arabic(d.body);
+  return d !== undefined
+    && marketingCarriesArabic(JSON.stringify(d.body));
 }
 
 type Steps = MarketingAnswer<{ steps: MarketingStep[];
@@ -70,8 +70,7 @@ type Steps = MarketingAnswer<{ steps: MarketingStep[];
 
 /** The open steps now, and what cannot move. */
 export function marketingStepsOf(v: MarketingView,
-  triggers: readonly MarketingTrigger[],
-  arabic: (b: unknown) => boolean): Steps {
+  triggers: readonly MarketingTrigger[]): Steps {
   const facts = (withEditor: boolean) => ({ client: v.client,
     period: v.period, today: v.today, level: v.level,
     ...(v.hold === undefined ? {} : { hold: v.hold }), scope: v.scope,
@@ -84,7 +83,7 @@ export function marketingStepsOf(v: MarketingView,
     return marketingRefuse("facts-unreadable", "the next steps are refused");
   }
   const pick = (s: MarketingStep, own: boolean) => s.kind === "start"
-    || carries(v, s, arabic) === own;
+    || carries(v, s) === own;
   return { ok: true, blocked: plain.blocked,
     steps: [...plain.steps.filter((s) => pick(s, false)),
       ...full.steps.filter((s) => s.kind !== "start"

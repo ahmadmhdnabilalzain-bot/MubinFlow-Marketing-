@@ -4,7 +4,7 @@ import {
   marketingSeedClient, marketingToolHost,
 } from "../../../src/marketing";
 import {
-  CLIENT, carriesArabic, m2aRig, runFor, said, scriptOf, storeDoc,
+  CLIENT, m2aRig, runFor, said, scriptOf, storeDoc,
   submission, walkAll,
 } from "./m2a-kit";
 
@@ -87,8 +87,9 @@ describe("review focus: a document that carries Arabic", () => {
       expect(ASK(await s.host.call("signoff_decide", input)).ok).toBe(true);
     });
   it("needs no Arabic editor when the words carry no Arabic", async () => {
-    const r = await m2aRig({ carries: () => false });
-    await storeDoc(r, "brand-guidelines", 1, "in-review");
+    const r = await m2aRig();
+    await storeDoc(r, "brand-guidelines", 1, "in-review", {}, CLIENT,
+      true);
     const row = await import("@payroll/contract");
     const signer = row.MARKETING_ARTIFACTS.find((a) =>
       a.id === "brand-guidelines")?.signOff as string;
@@ -99,8 +100,6 @@ describe("review focus: a document that carries Arabic", () => {
   });
   it("is decided by the words, never by a flag the author sets",
     async () => {
-      expect(carriesArabic({ a: "مرحبا" })).toBe(true);
-      expect(carriesArabic({ a: "hello" })).toBe(false);
       const r = await m2aRig();
       const s = submission("brand-guidelines", 1, "for-review");
       (s.document.body as any).carriesArabic = false;
@@ -114,7 +113,7 @@ describe("review focus: a document that carries Arabic", () => {
 describe("attack: the same thing asked twenty times at once", () => {
   it("stores one version, one review, one action", async () => {
     const r = await m2aRig();
-    const second = marketingToolHost(r.ports, r.flagger, { carriesArabic });
+    const second = marketingToolHost(r.ports, r.flagger, {});
     const run = await runFor(r, "marketing-strategist", "start",
       "marketing-strategy");
     const other = second.forRun({ client: CLIENT, agent: run.task.agent,
@@ -180,7 +179,7 @@ describe("fuzz: nothing throws", () => {
     const boom = new Proxy({}, { get: () => () => { throw new Error("x"); } });
     const bad = { ...r.ports, store: boom, notify: boom, audit: boom,
       clock: boom, connector: boom } as never;
-    const host = marketingToolHost(bad, r.flagger, { carriesArabic })
+    const host = marketingToolHost(bad, r.flagger, {})
       .forRun({ client: CLIENT, agent: "account-manager", task, step });
     for (const t of tools) {
       const a = await host.call(t, { client: CLIENT });

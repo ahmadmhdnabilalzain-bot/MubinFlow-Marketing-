@@ -32,9 +32,6 @@ export type MarketingToolRun = {
 
 /** What the host is given besides ports. */
 export type MarketingToolOptions = {
-  // engine: missing. `marketingCarriesArabic` is not in the engine yet.
-  /** True when a document's body carries Arabic. */
-  carriesArabic: (body: unknown) => boolean;
   /** Hours a held action may wait past its due time; 168 if unset. */
   notAfterHours?: number;
   /** The most bytes of a platform's answer returned; 8000 if unset. */

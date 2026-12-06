@@ -1,7 +1,8 @@
 // Plan approval, charges and invoices, top-ups, and what each
 // provider's balance must hold.
 import { z } from "zod";
-import { Id, IsoDate, Money, Timestamp, text } from "./primitives";
+import { IsoDate, Money, Timestamp, text } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import { MarketingPeriod, MarketingRef } from "./marketing-fields";
 import { MarketingStandingReleaseRecordId }
   from "./marketing-standing-release";
@@ -28,7 +29,7 @@ const cents = (n: number) => Math.round(n * 100);
  * releases and charges nothing, so `charge` is absent. With a content
  * budget above zero the charge is present. Key: its id. */
 export const MarketingPlanApproval = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   period: MarketingPeriod,
   approvedBy: MarketingSigner,
@@ -37,7 +38,7 @@ export const MarketingPlanApproval = z.strictObject({
   multiplier: MarketingDecimal,
   documents: z.array(MarketingRef).min(1),
   standingReleases: z.array(MarketingStandingReleaseRecordId),
-  charge: Id.optional(),
+  charge: MarketingId.optional(),
 }).superRefine((p, ctx) => {
   if (!p.documents.some((d) => d.artifact === "budget-allocation")) {
     fail(ctx, ["documents"],
@@ -88,12 +89,12 @@ export type MarketingInvoice = z.infer<typeof MarketingInvoice>;
 const ChargeFor = z.discriminatedUnion("kind", [
   z.strictObject({
     kind: z.literal("plan"),
-    planApproval: Id,
+    planApproval: MarketingId,
     contentCreatingBudget: Money,
   }),
   z.strictObject({
     kind: z.literal("top-up"),
-    topUp: Id,
+    topUp: MarketingId,
     topUpAmount: Money,
   }),
 ]);
@@ -114,7 +115,7 @@ const Refund = z.strictObject({
  * amount): the snapshot is held here and the engine checks it against
  * the approval across records. Key: its id. */
 export const MarketingCharge = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   providerRef: text(1, 120),
   amount: MarketingPositiveMoney,
@@ -161,14 +162,14 @@ export type MarketingCharge = z.infer<typeof MarketingCharge>;
 /** More content or more changes in a period, requested by the client
  * owner and charged the same way. Key: its id. */
 export const MarketingTopUp = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   period: MarketingPeriod,
   amount: MarketingPositiveMoney,
   requestedBy: MarketingSigner,
   reason: text(1, 300).refine((v) => !marketingLooksLikeCardNumber(v),
     { message: "no card number in a reason" }),
-  charge: Id.optional(),
+  charge: MarketingId.optional(),
   requestedAt: Timestamp,
 }).refine((t) => t.requestedBy.role === "client-owner",
   { message: "the client owner requests", path: ["requestedBy", "role"] });

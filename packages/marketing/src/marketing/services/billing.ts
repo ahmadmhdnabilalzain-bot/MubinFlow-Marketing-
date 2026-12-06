@@ -37,8 +37,10 @@ type TopIn = ReturnType<typeof MarketingTopUpIn.parse>;
 export function marketingBilling(
   ports: MarketingBillingPorts, cap: MarketingBillingCapability,
   settings: () => Promise<MarketingOperatorSettings>,
+  options: { claimMinutes?: number } = {},
 ) {
-  const env: Env = { ports, cap, settings };
+  const env: Env = { ports, cap, settings,
+    claimMinutes: options.claimMinutes };
   const guard = <R extends { ok: boolean }>(f: (i: unknown) => Promise<R>) =>
     (i: unknown) => marketingSafely(() => f(i), marketingRefuseInternal);
   return {

@@ -5,7 +5,8 @@ import type {
   MarketingAgentId, MarketingEnvelope, MarketingStoredDocument,
 } from "@payroll/contract";
 import {
-  marketingApplyMove, marketingCatalogueEntry, marketingIsMajor,
+  marketingApplyMove, marketingCarriesArabic, marketingCatalogueEntry,
+  marketingIsMajor,
   type MarketingMove, type MarketingMoveFacts,
 } from "@payroll/engine/marketing";
 import {
@@ -26,7 +27,7 @@ type Ports = Pick<MarketingPorts, "clock" | "audit">;
 export function marketingMoveFacts(env: MarketingToolEnv, v: MarketingView,
   d: Doc, major: boolean): MarketingMoveFacts {
   const e = marketingCatalogueEntry(d.envelope.artifact);
-  const arabic = env.opts.carriesArabic(d.body);
+  const arabic = marketingCarriesArabic(JSON.stringify(d.body));
   return { today: v.today, major, newerSignedOff: false,
     requiredReviewers: marketingRequiredReviewers(
       (e?.reviewers ?? []) as MarketingAgentId[], v.scope, arabic) };

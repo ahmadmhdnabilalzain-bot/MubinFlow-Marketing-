@@ -7,6 +7,7 @@ import {
 import type {
   MarketingActionClassId, MarketingActionPayloadType,
 } from "@payroll/contract";
+import { marketingCarriesArabic } from "@payroll/engine/marketing";
 import {
   marketingOk, type MarketingAnswer, type MarketingStoreOps,
   type MarketingToolCode,
@@ -39,7 +40,7 @@ async function report(env: MarketingToolEnv, tx: MarketingStoreOps,
   const body = { type: "report", client, artifact: ref.artifact,
     version: ref.version };
   return marketingOk({ built: { type: "report", arabic:
-    env.opts.carriesArabic(d.record.body), hash: marketingPayloadHash(
+    marketingCarriesArabic(JSON.stringify(d.record.body)), hash: marketingPayloadHash(
       "report", body), ref: marketingKeyedId("report", client,
       ref.artifact, String(ref.version)) } });
 }
@@ -53,7 +54,7 @@ async function post(env: MarketingToolEnv, tx: MarketingStoreOps,
   if (!p) return marketingToolNo("no-payload", "no post is stored for it");
   return marketingOk({ built: { type: "post", ref: p.id,
     hash: marketingPayloadHash("post", p), platform: p.platform,
-    dueAt: p.dueAt, arabic: env.opts.carriesArabic(p.words ?? ""),
+    dueAt: p.dueAt, arabic: marketingCarriesArabic(p.words ?? ""),
     item: { type: "calendar-slot", id: env.run.step.key ?? p.id } } });
 }
 

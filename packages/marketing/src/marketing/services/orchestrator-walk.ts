@@ -46,12 +46,12 @@ async function loop(e: MarketingWalkEnv, client: string,
   period: string): Promise<Walked> {
   const w: MarketingWalk = { skipped: false, ran: [], stopped: [],
     waiting: [], boundReached: false };
-  const { ports, deps, options } = e;
+  const { ports, options } = e;
   for (;;) {
     const v = await marketingReadView(ports, ports.store, client, period);
     if (!v.ok) return failClosed(e, client, period, v.message);
     const trig = await marketingTriggers(ports.store, v.view, options);
-    const s = marketingStepsOf(v.view, trig, deps.carriesArabic);
+    const s = marketingStepsOf(v.view, trig);
     if (!s.ok) return failClosed(e, client, period, s.message);
     w.waiting = s.steps.filter((x) => !isAgent(x));
     const todo = (options.order ?? ((x) => [...x]))(s.steps.filter(isAgent));

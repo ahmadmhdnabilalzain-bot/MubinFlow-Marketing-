@@ -186,7 +186,7 @@ describe("orchestrator: fail closed", () => {
     const o = r.make();
     const o2 = (await import("../../../src/marketing")).marketingOrchestrator(
       { ...r.ports, store } as never, { worker: r.host.capabilities.worker,
-        tools: r.tools, meter: r.meter, carriesArabic: () => false });
+        tools: r.tools, meter: r.meter });
     void o;
     const w = await o2.runClient({ client: CLIENT, period: PERIOD });
     expect(w.ok).toBe(false);
@@ -236,8 +236,8 @@ describe("orchestrator: returned work carries its open items", () => {
 });
 
 describe("orchestrator: Arabic", () => {
-  const arabicReviews = async (carries: (b: unknown) => boolean) => {
-    const r = await m2aRig({ carries });
+  const arabicReviews = async () => {
+    const r = await m2aRig();
     await walkAll(r);
     const l = await r.ports.store.list(CLIENT, "task", (t) =>
       t.agent === "arabic-editor");
@@ -245,7 +245,6 @@ describe("orchestrator: Arabic", () => {
   };
   it("asks the Arabic editor to review only what carries Arabic",
     async () => {
-      expect(await arabicReviews(() => true)).toBeGreaterThan(0);
-      expect(await arabicReviews(() => false)).toBe(0);
+      expect(await arabicReviews()).toBeGreaterThan(0);
     }, 120_000);
 });

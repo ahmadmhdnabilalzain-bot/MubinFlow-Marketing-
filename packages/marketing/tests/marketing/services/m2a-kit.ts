@@ -22,9 +22,6 @@ import {
 export const DATE = "2026-12-06";
 export const PERIOD = "2026-12";
 export const CLIENT = "demo-bakery";
-/** A stand-in for the engine's Arabic rule, which is not merged yet. */
-export const carriesArabic = (b: unknown): boolean =>
-  /[؀-ۿ]/.test(JSON.stringify(b ?? ""));
 
 type Fixture = { envelope: Record<string, unknown>; body: unknown };
 const read = (a: string): Fixture => loadFixture(a) as Fixture;
@@ -82,10 +79,8 @@ export function scriptOf(t: MarketingTask): MarketingScript {
 export async function m2aRig(more: {
   script?: (t: MarketingTask) => MarketingScript | undefined;
   orchestrator?: MarketingOrchestratorOptions;
-  carries?: (body: unknown) => boolean;
   store?: (s: any) => any;
 } = {}) {
-  const carries = more.carries ?? carriesArabic;
   const host = marketingMemoryHost({ scriptFor: (t) =>
     (more.script ?? scriptOf)(t) });
   await marketingSeedClient(host);
@@ -109,10 +104,10 @@ export async function m2aRig(more: {
   const meter = marketingMeter(ports, async () => settings);
   const flagger = marketingFlagger({ ...ports,
     classifier: marketingScriptedClassifier(() => undefined) });
-  const tools = marketingToolHost(ports, flagger, { carriesArabic: carries });
+  const tools = marketingToolHost(ports, flagger, {});
   const make = (o: MarketingOrchestratorOptions = {}) =>
     marketingOrchestrator(ports, { worker: host.capabilities.worker, tools,
-      meter, carriesArabic: carries }, { ...more.orchestrator, ...o });
+      meter }, { ...more.orchestrator, ...o });
   return { host, ports, meter, flagger, tools, make, client: CLIENT };
 }
 export type M2aRig = Awaited<ReturnType<typeof m2aRig>>;
@@ -189,10 +184,12 @@ export const said = (a: { ok: boolean; message?: string }): string =>
 
 /** Stores a document directly, as the Store would hold it. */
 export async function storeDoc(r: M2aRig, artifact: string, version: number,
-  status: string, more: Record<string, unknown> = {}, client = CLIENT) {
+  status: string, more: Record<string, unknown> = {}, client = CLIENT,
+  latin = false) {
   const s = submission(artifact, version, "draft", client);
-  const w = await r.ports.store.create(client, "document", { client,
-    body: s.document.body, envelope: { ...s.document.envelope, status,
+  const body = latin ? JSON.parse(JSON.stringify(s.document.body).replace(
+    /[\u0600-\u06FF]/g, "a")) : s.document.body;
+  const w = await r.ports.store.create(client, "document", { client, body, envelope: { ...s.document.envelope, status,
       ...more } });
   if (!w.ok) throw new Error(w.message);
 }

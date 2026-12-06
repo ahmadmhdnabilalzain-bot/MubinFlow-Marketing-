@@ -89,24 +89,19 @@ export async function marketingRecordCost(
 }
 
 /** Writes what a stored cost is still missing: its audit entry, and for
- * a cost that came after settlement the operator's notice, each once. A
- * retry after a failed write completes them. */
+ * a cost that came after settlement the operator's notice. Each carries
+ * a key made from the entry, so a retry after a failed write adds what
+ * is missing and nothing twice. */
 async function complete(p: MarketingMeterPorts, client: string,
   e: MarketingCostEntry): Promise<MarketingMeterAnswer<never> | null> {
-  const trail = await p.audit.list(client);
-  if (trail.ok && !trail.entries.some((x) => x.refersTo.includes(e.id))) {
-    const a = await marketingAuditNow(p, client, MARKETING_METER_ACTOR,
-      "move", [e.id]);
-    if (a) return a;
-  }
+  const a = await marketingAuditNow(p, client, MARKETING_METER_ACTOR,
+    "move", [e.id], marketingKeyedId("cost-audit", e.id));
+  if (a) return a;
   if (!e.piece) return null;
   const st = await p.store.get(client, "piece-settlement", e.piece);
   if (!st.ok || st.record.settledAt !== e.recordedAt) return null;
-  const inbox = await p.notify.list(client, { kind: "operator" });
-  if (inbox.ok && !inbox.items.some((x) => x.refersTo.includes(e.id))) {
-    await marketingTellOperator(p, client, ["cost-after-settlement",
-      e.piece, e.id]);
-  }
+  await marketingTellOperator(p, client, ["cost-after-settlement",
+    e.piece, e.id], marketingKeyedId("cost-late", e.id));
   return null;
 }
 

@@ -1,7 +1,8 @@
 // A campaign specification: a common part every platform shares and a
 // platform part each adapter validates with its own schema later.
 import { z } from "zod";
-import { Id, Money, Timestamp, text } from "./primitives";
+import { Money, Timestamp, text } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
 import {
   MarketingClientId,
@@ -22,7 +23,7 @@ const Targeting = z.strictObject({
 /** A group of people to reach. A customer list is a file reference,
  * never entries held here. */
 export const MarketingAudienceSpec = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   platform: MarketingPlatformId,
   name: text(1, 120),
@@ -51,13 +52,13 @@ export const MarketingCampaignCommon = z.strictObject({
   }),
   total: Money,
   schedule: z.strictObject({ start: Timestamp, end: Timestamp }),
-  audiences: z.array(Id).min(1),
+  audiences: z.array(MarketingId).min(1),
   placements: z.array(text(1, 80)).min(1),
   bidding: z.strictObject({
     strategy: z.enum(["lowest-cost", "cost-cap", "bid-cap", "manual"]),
     cap: Money.optional(),
   }),
-  creative: z.array(Id).min(1),
+  creative: z.array(MarketingId).min(1),
   tracking: z.strictObject({
     pixel: text(1, 80).optional(),
     conversion: text(1, 80).optional(),
@@ -79,7 +80,7 @@ export const MarketingCampaignPlatformPart = z.strictObject({
 
 /** A campaign as the engine specifies it: paused, with a total. */
 export const MarketingCampaignSpec = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   period: MarketingPeriod,
   statusAtCreation: z.literal("paused"),
@@ -102,11 +103,11 @@ export type MarketingCampaignSpec = z.infer<typeof MarketingCampaignSpec>;
  * from a specification, not the specification. `totalEnforced` is read
  * from the capability at creation. Key: its id. */
 export const MarketingPlatformCampaign = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   platform: MarketingAdPlatformId,
   platformCampaignIdData: marketingData(200),
-  spec: Id,
+  spec: MarketingId,
   total: Money,
   totalEnforced: z.boolean(),
   state: z.enum(["paused", "active", "ended", "removed"]),

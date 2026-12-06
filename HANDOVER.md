@@ -225,23 +225,39 @@ Stage 3 is designed and planned; part 3A has begun.
   0, triggers, regulated clients and held actions); `motion-design`
   round 3 and `video-editing` round 7. Lead head after them: check
   exit 0; contract 2237, engine 714, marketing 344.
-- In fix rounds, none of these merged yet (rulings: `LEDGER.md`
-  4aa): E7, the Arabic comparison, the ready gate and the regulated
-  flag (`claude/s3-e6`, round 3 after its second read: a transcript
-  passes only when it is the script word for word, and an unsure one
-  needs the client's own confirmation); M3, the flagger
-  (`claude/s3-m3`, round 4); M4, the action worker (`claude/s3-m4`,
-  round 3); E5 round 4 (`claude/s3-e5`, the spend rule counts an
-  activation once); M1 round 6 (`claude/s3-m1`); M5's last addition
-  (invoice numbers through the store).
-- In its second independent read: E4, scope, periods, level and
-  next steps (`claude/s3-e4`; its checks pass on a merge trial).
-- Briefed and waiting for E4: M2a (tool host, orchestrator) and M2b
-  (release queue, plan approval, switches),
+- Merged since: E4, scope, periods, level, triggers and next steps
+  (after a second independent read; a short fix round follows on
+  `claude/s3-e4`); E5 round 4 (the spend rule counts each dirham
+  once); M3, the flagger (round 4; its second read is in hand).
+  Lead head after them: check exit 0; contract 2237, engine 1012,
+  marketing 481.
+- Running: M2a, the tool host and the orchestrator
+  (`claude/s3-m2a`), and M2b, the release queue, the plan approval
+  and the switches (`claude/s3-m2b`), both from
   `docs/briefs/s3-m2-run-and-release.md`.
+- Merged since: E7, the Arabic comparison, the ready gate and the
+  regulated flag (round 3, after two independent reads and the
+  lead's own spot check: a transcript passes only when it is the
+  script word for word, and an unsure one needs the client's own
+  confirmation of that file); M4, the action worker (round 4; its
+  second read is in hand); E4 round 4; M5 round 5 (a pending charge
+  settled by asking the provider); M1 round 6. Lead head: check exit
+  0; contract 2237, engine 1319, marketing 575 and one waiting test
+  (an activation inside its campaign's total, for E5 round 5).
+- Running: M2a and M2b (above); M6, sync (`claude/s3-m6`), M7,
+  intake (`claude/s3-m7`) and M8, the Arabic check as a service
+  (`claude/s3-m8`), all three from `docs/briefs/s3-m6-m7-m8.md`.
+- In fix rounds: M3 round 5 (`claude/s3-m3`: an action due in a
+  later period is judged for that period; ids in one letter case);
+  E5 round 5 (`claude/s3-e5`: the judged action counted as the spend
+  rule counts the others); C7 on `claude/s3-c1` (every marketing id
+  a lower-case UUID; the classification, stored payload, piece
+  texts and Arabic confirmation records; the asset's hash).
+- When C7 is merged: M3, M4 and M8 swap their stand-in records
+  (each marked `// contract: missing`) for the contract's.
 - Each unit is merged only after the lead has re-run its checks on
-  a merge trial and, for the money and consent rules, after a second
-  reader has attacked the fixes.
+  a merge trial; the money and consent rules are also attacked by a
+  second reader, and what that reader finds becomes the next round.
 - Merged since: C5, items 1 to 12 (the flag record, the payload
   hash and the remaining payload types, the conversation record, the
   `awaiting-holder` state, operator settings fields, a withdrawn

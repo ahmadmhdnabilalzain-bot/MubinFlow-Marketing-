@@ -13,9 +13,7 @@ import {
   marketingAuditNow, marketingDoor, marketingNow, marketingTellOperator,
   marketingTellUser, MARKETING_METER_ACTOR,
 } from "./common";
-import {
-  marketingInvoiceFor, marketingIssuedNumbers,
-} from "./billing-invoice";
+import { marketingInvoiceFor } from "./billing-invoice";
 import { MarketingEventIn } from "./input";
 import {
   marketingBillingRefuse, type MarketingBillingAnswer,
@@ -87,10 +85,17 @@ async function apply(e: Env, f: Found, id: string, kind: string,
   p: MarketingEventEffect): Promise<MarketingBillingAnswer<{
   fresh: boolean; paid: MarketingCharge | null }>> {
   const now = await marketingNow(e.ports);
-  const [day, s, known] = await Promise.all([e.ports.clock.localDate(),
-    e.settings(), marketingIssuedNumbers(e.ports.store)]);
+  const [day, s] = await Promise.all([e.ports.clock.localDate(),
+    e.settings()]);
   if (!now.ok || !day.ok) {
     return marketingBillingRefuse("no-clock", "no clock");
+  }
+  const issued = p.next === "succeeded"
+    ? await e.ports.store.issueInvoiceNumber(e.cap, { issuer: s.operatorClient,
+      year: Number(day.date.slice(0, 4)), client: f.client,
+      charge: f.charge.id }) : null;
+  if (issued && !issued.ok) {
+    return marketingBillingRefuse("store-failed", issued.message);
   }
   const { client } = f;
   const mark = { id, client, providerRef: f.charge.providerRef, kind,
@@ -101,12 +106,9 @@ async function apply(e: Env, f: Found, id: string, kind: string,
     if (!m.ok || !p.next) return m;
     const cur = await st.get(client, "charge", f.charge.id);
     if (!cur.ok || cur.record.state !== "pending") return cur;
-    const mine = await st.list(client, "charge");
-    const invoice = p.next === "succeeded" ? marketingInvoiceFor({
-      numbers: [...known, ...(mine.ok ? mine.records.flatMap(
-        (x) => x.record.invoice?.number ?? []) : [])],
-      gross: cur.record.amount, date: day.date, tax: s.tax,
-      issuer: s.operatorClient }) : null;
+    const invoice = issued ? marketingInvoiceFor({
+      issued: issued.invoiceNumber, gross: cur.record.amount,
+      date: day.date, tax: s.tax }) : null;
     const next = MarketingCharge.parse({ ...cur.record, state: p.next,
       ...(invoice ? { invoice } : {}) });
     const w = await st.replace(client, "charge", next, cur.version);

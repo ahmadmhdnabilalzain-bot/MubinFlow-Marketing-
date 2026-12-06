@@ -1,7 +1,8 @@
 // A piece (one deliverable slot), its reservation and the operator's
 // answer when a further attempt is refused.
 import { z } from "zod";
-import { Id, IsoDate, Money, Timestamp, text } from "./primitives";
+import { IsoDate, Money, Timestamp, text } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
 import {
   MarketingClientId,
@@ -36,13 +37,13 @@ export const MarketingPieceState = z.enum([
 /** One deliverable slot of the plan. Key: its id. A piece with a job
  * or a cost and no declared step is refused. */
 export const MarketingPiece = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   period: MarketingPeriod,
   kind: MarketingContentKind,
   state: MarketingPieceState,
   steps: z.array(Step),
-  jobs: z.array(Id),
+  jobs: z.array(MarketingId),
   estimate: MarketingUsdMicros,
   price: Money,
   actualCost: MarketingUsdMicros,
@@ -67,10 +68,10 @@ export type MarketingPiece = z.infer<typeof MarketingPiece>;
 /** A piece's estimate and its price, reserved at plan approval. The
  * piece is named by id. Key: the piece. */
 export const MarketingPieceReservation = z.strictObject({
-  piece: Id,
+  piece: MarketingId,
   client: MarketingClientId,
   period: MarketingPeriod,
-  planApproval: Id,
+  planApproval: MarketingId,
   estimate: MarketingUsdMicros,
   reservedPrice: Money,
   actualCost: MarketingUsdMicros,
@@ -96,9 +97,9 @@ export const MarketingRefusal = z.enum([
 /** The operator's answer to a refused attempt. A refused attempt is
  * recorded here, never as a media job. Key: its id. */
 export const MarketingAttemptDecision = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
-  piece: Id,
+  piece: MarketingId,
   step: MarketingStepId,
   refused: MarketingRefusal,
   why: text(1, 300),
@@ -114,7 +115,7 @@ export type MarketingAttemptDecision =
 /** What a piece came to when it was settled: the actual cost, the
  * price and the margin, which may be negative. Key: the piece. */
 export const MarketingPieceSettlement = z.strictObject({
-  piece: Id,
+  piece: MarketingId,
   client: MarketingClientId,
   period: MarketingPeriod,
   actualCost: Money,
@@ -131,7 +132,7 @@ export type MarketingPieceSettlement =
   z.infer<typeof MarketingPieceSettlement>;
 
 const Dropped = {
-  piece: Id,
+  piece: MarketingId,
   client: MarketingClientId,
   by: MarketingSigner,
   at: Timestamp,
@@ -142,10 +143,10 @@ const Dropped = {
  * piece. */
 export const MarketingDroppedPieceDecision = z.discriminatedUnion("choice", [
   z.strictObject({
-    ...Dropped, choice: z.literal("replace"), replacement: Id,
+    ...Dropped, choice: z.literal("replace"), replacement: MarketingId,
   }),
   z.strictObject({
-    ...Dropped, choice: z.literal("refund"), charge: Id,
+    ...Dropped, choice: z.literal("refund"), charge: MarketingId,
     refundAmount: MarketingPositiveMoney,
   }),
 ]).superRefine((d, ctx) => {

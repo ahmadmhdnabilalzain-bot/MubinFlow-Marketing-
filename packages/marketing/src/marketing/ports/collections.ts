@@ -3,8 +3,8 @@
 // against its schema on the way in; one that fails is never stored.
 import { z } from "zod";
 import {
-  Id, MarketingAccountState, MarketingAction, MarketingAgentRun,
-  MarketingClientId, Timestamp,
+  MarketingAccountState, MarketingAction, MarketingAgentRun,
+  Timestamp,
   MarketingAnalysis, MarketingArabicCheck, MarketingAttemptDecision,
   MarketingAudienceSpec, MarketingBatch, MarketingBrandSheet,
   MarketingCampaignSpec, MarketingCapability, MarketingCharge,
@@ -23,7 +23,8 @@ import {
   MarketingRelease,
   MarketingScope, MarketingSpendEntry, MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
-  MarketingTermsAcceptance, MarketingTopUp,
+  MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
+  MarketingConversation, MarketingPayloadBody, Id,
 } from "@payroll/contract";
 
 function def<S extends z.ZodType>(
@@ -31,6 +32,12 @@ function def<S extends z.ZodType>(
 ) {
   return { schema, key, createOnly };
 }
+
+// contract: missing. A payload body has no id of its own: it is stored
+// under the `ref` of the action that carries it, never replaced.
+export const MarketingStoredPayload = z.strictObject({
+  client: MarketingClientId, ref: Id, body: MarketingPayloadBody,
+});
 
 // contract: missing. What was concluded when a comment or message was
 // first classified, kept so a replay is known. Fields it needs: the
@@ -104,6 +111,8 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.customer}/${r.consent}`),
   "provider-charge": def(MarketingProviderCharge, (r) => r.providerRef),
   "callback-event": def(MarketingCallbackEvent, (r) => r.id, true),
+  payload: def(MarketingStoredPayload, (r) => r.ref, true),
+  conversation: def(MarketingConversation, (r) => r.id),
   document: def(MarketingStoredDocument, (r) =>
     `${r.envelope.artifact}/${r.envelope.version}`),
 } as const;

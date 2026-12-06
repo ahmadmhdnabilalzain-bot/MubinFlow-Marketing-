@@ -30,11 +30,13 @@ export async function marketingAuditNow(
   ports: Pick<MarketingPorts, "clock" | "audit">, client: string,
   who: MarketingWho,
   kind: MarketingAuditEntry["kind"], refersTo: string[],
+  idempotencyKey?: string,
 ): Promise<MarketingRefusal<"audit-failed"> | null> {
   const now = await ports.clock.now();
   if (!now.ok) return marketingRefuse("audit-failed", "no clock");
   const r = await ports.audit.append(client,
-    { who, at: now.instant, kind, refersTo });
+    { who, at: now.instant, kind, refersTo,
+      ...(idempotencyKey ? { idempotencyKey } : {}) });
   return r.ok ? null : marketingRefuse("audit-failed", r.message);
 }
 
@@ -63,10 +65,11 @@ export async function marketingTellUser(
 
 /** Tells the operator, in their inbox. */
 export async function marketingTellOperator(
-  p: Notify, client: string, refersTo: string[],
+  p: Notify, client: string, refersTo: string[], idempotencyKey?: string,
 ): Promise<void> {
   await p.notify.put(client, { to: { kind: "operator" },
-    kind: "operator-advice", refersTo });
+    kind: "operator-advice", refersTo,
+    ...(idempotencyKey ? { idempotencyKey } : {}) });
 }
 
 /** The checks at a method's door: the input is parsed first, and what

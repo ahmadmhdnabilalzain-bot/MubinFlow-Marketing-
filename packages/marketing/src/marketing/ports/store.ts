@@ -1,7 +1,9 @@
 // Store: the records of each client. Every read and write names the
 // client. Nothing lists across clients except the operator view,
 // which says so in its name.
-import type { MarketingAction } from "@payroll/contract";
+import type {
+  MarketingAction, MarketingInvoiceNumber,
+} from "@payroll/contract";
 import type {
   MarketingBillingCapability, MarketingWorkerCapability,
 } from "./capability";
@@ -73,17 +75,12 @@ export interface MarketingStoreOps {
   expireLeases(client: string, now: string): R<{ expired: string[] }>;
 }
 
+/** The invoice number record is the contract's. */
+export type { MarketingInvoiceNumber };
+
 /** The run lease of one client: who runs it, and until when. */
 export type MarketingRunLease = {
   client: string; owner: string; expiresAt: string;
-};
-
-// contract: missing
-/** An invoice number issued to a charge: unique by issuer, year and
- * number across all clients. */
-export type MarketingInvoiceNumber = {
-  issuer: string; year: number; number: number; charge: string;
-  client: string; issuedAt: string;
 };
 
 /** The Store: its operations, transactions and the operator view. */

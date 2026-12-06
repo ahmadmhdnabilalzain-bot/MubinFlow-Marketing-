@@ -35,7 +35,9 @@ export type MarketingStep = {
 
 /** A document that cannot move, and why. */
 export type MarketingBlocked = {
-  artifact: MarketingArtifactId;
+  artifact?: MarketingArtifactId;
+  /** Which trigger it is, by its place in the list given. */
+  trigger?: number;
   version?: number;
   period?: string;
   key?: string;
@@ -60,6 +62,8 @@ export type MarketingMoveFactsIn = {
   level: 0 | 1 | 2;
   hold?: "no-plan" | "paused" | undefined;
   scope: readonly string[];
+  /** With no plan: the documents that lead to the first plan. */
+  closure?: ReadonlySet<string> | undefined;
   major: boolean;
   requiredReviewers?: readonly string[] | undefined;
   standing?: readonly unknown[] | undefined;
@@ -143,15 +147,9 @@ function movesOf(d: D, f: F): MarketingStep[] {
   }
 }
 
-const CLIENT_SIDE: readonly string[] = ["client-approve", "release", "show"];
+const CLIENT_SIDE: readonly string[] = ["client-approve", "release"];
 const DRAFTING: readonly string[] = ["submit", "review", "sign-off", "show"];
-const OPENING: readonly string[] = ["strategy", "plan"];
 
-/** The documents the strategy and plan screens list: what a client
- * approves and releases to leave level 0. */
-function opening(id: MarketingArtifactId): boolean {
-  return OPENING.includes(marketingScreenOf(id));
-}
 
 /** The reason a document waiting to be shown has no step. */
 function unshown(d: D): string | null {
@@ -172,8 +170,9 @@ function waiting(steps: readonly MarketingStep[]): string {
 }
 
 /** The steps a document may take, and what holds it back: out of scope
- * keeps only the client's own steps, level 0 keeps drafting (and, with
- * no plan, the approval and release of the opening documents). */
+ * keeps only a person's own steps (an agent's, a show included, waits),
+ * level 0 keeps drafting (and, with no plan, the approval and release of
+ * every document that leads to the first plan). */
 export function marketingMovesFor(d: D, f: F):
   { steps: MarketingStep[]; blocked: MarketingBlocked[] } {
   try {
@@ -207,7 +206,8 @@ function movesFor(d: D, f: F):
     }
   }
   if (f.level === 0) {
-    const open = f.hold === "no-plan" && opening(d.artifact);
+    const open = f.hold === "no-plan"
+      && f.closure?.has(d.artifact) === true;
     const allowed = (s: MarketingStep) => DRAFTING.includes(s.kind)
       || (open && ["approve", "client-approve", "release"].includes(s.kind));
     const held = keep.filter((s) => !allowed(s));

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { marketingPayloadHash } from "@payroll/contract";
 import { marketingToolHost } from "../../../src/marketing";
 import {
-  CLIENT, carriesArabic, m2aRig, runFor, said, storeDoc, submission,
+  CLIENT, m2aRig, runFor, said, storeDoc, submission,
 } from "./m2a-kit";
 import { fx, uid } from "../kit";
 
@@ -178,8 +178,7 @@ describe("tool host: platform_read", () => {
     const r = await m2aRig();
     const { task, step } = await runFor(r, "performance-lead", "start",
       "performance-report");
-    const host = marketingToolHost(r.ports, r.flagger, { carriesArabic,
-      readBytes: 12 }).forRun({ client: CLIENT, agent: "performance-lead",
+    const host = marketingToolHost(r.ports, r.flagger, { readBytes: 12 }).forRun({ client: CLIENT, agent: "performance-lead",
       task, step });
     const a = ASK(await host.call("platform_read", q));
     expect(a.ok).toBe(true);

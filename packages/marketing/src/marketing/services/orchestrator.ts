@@ -27,7 +27,6 @@ export type MarketingOrchestratorPorts = Pick<MarketingPorts,
 export type MarketingOrchestratorDeps = {
   worker: MarketingWorkerCapability; tools: MarketingToolHostFactory;
   meter: Pick<MarketingMeter, "mayAttempt" | "recordCost">;
-  carriesArabic: (body: unknown) => boolean;
 };
 
 /** Its own choices. */
