@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 9; a later file
+owner's words in `docs/direction/` (files 2 to 10; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified
@@ -204,6 +204,12 @@ exists, and where scenario 1 and scenario 2 are one codebase.
   ElevenLabs for voice and sound; Higgsfield for generated pictures
   and video; others as the craft needs. Each reports what a job
   cost.
+- **Right-sized output.** A piece is made at the size its
+  destinations really show, never above. Each adapter states the
+  ceiling per placement (pixels, frame rate, bit rate, length,
+  format); the engine picks the smallest output that serves every
+  destination of the piece, one master and a file cut from it for
+  each, and refuses a job that asks for more.
 - Generated people and voices follow the consent and disclosure
   rules of the `video-production` pack; a platform's own label for
   generated content is set where it has one.

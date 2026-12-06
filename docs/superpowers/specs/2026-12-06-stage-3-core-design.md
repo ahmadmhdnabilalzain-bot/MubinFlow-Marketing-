@@ -112,6 +112,10 @@ Pure rules, added to `packages/engine/src/marketing/`:
   the ticked kinds, the default mix, the cost table and platform
   capabilities: the expected count and length per kind, and what is
   left over. The same inputs always give the same answer.
+- **Right size.** From the destinations of a piece and their
+  capability data: the smallest output profile that serves them all
+  (one master, one file per destination). A media job above that
+  profile is refused.
 - **Content budget.** Estimate, reserve, settle: cost times the
   multiplier against what remains; never below zero.
 - **Spend check** for a paid action against the boosting budget,
@@ -206,7 +210,8 @@ agent run.
 
 `capabilities` (per content kind and operation: offered or not, the
 page and date, limits, quotas, minimum budget, whether a total is
-enforced, whether the holder must confirm each post, the consents to
+enforced, the output ceiling per placement, whether the holder
+must confirm each post, the consents to
 ask at linking, how long data may be kept); `link`, `refresh`,
 `unlink`; `accountState` (payment method present, restricted);
 `publish`, `removePost`; `createCampaign` (always paused, with a

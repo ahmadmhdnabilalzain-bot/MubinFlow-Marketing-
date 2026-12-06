@@ -566,3 +566,24 @@ The owner's words are in
   cost.
 - The split across ticked kinds follows a default mix held as data,
   so the same boxes and budget always give the same expectation.
+
+### 4i. The right output for each platform (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-10.md`. A piece is made
+at the size its destinations will really show, never above: a larger
+render costs more to make and is squeezed by the platform anyway.
+
+- **Knowledge.** The `platform-specs` pack gains, for every platform
+  and placement, the output that loses nothing after the platform
+  has processed it (pixels, frame rate, bit rate, codec, sound,
+  weight) and the rule for choosing it: `delivery-ceilings.md`. The
+  `video-editing` pack's delivery file applies it to video: one
+  master at the highest size any destination needs, each
+  destination's file cut from it.
+- **A rule in the product, not only advice.** Each platform adapter
+  carries the same ceilings as data. Before any render or generation
+  the engine works out the smallest output that serves the piece's
+  destinations, and a job asking for more is refused. Money is the
+  reason it is a rule: the cost of generated video rises with size
+  and length, and the client pays three times that cost.
