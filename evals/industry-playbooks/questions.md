@@ -261,3 +261,63 @@ allowed, and which authority's standard applies?
   available in Arabic and English, but an ad aimed at one linguistic market
   may be tailored to that language; confirm with compliance.
 - File: financial-services.md
+### Q37
+A Dubai four-star hotel sells a 3-night stay at ADR AED 600 on an online agent
+at 18 per cent commission. Direct costs 4 per cent plus a AED 100 perk. What is
+the most media can cost per booking that displaces the agent booking, and what
+is the tourism dirham charge?
+
+- Expected: About AED 150 (commission AED 324 less direct cost AED 172 = AED
+  152). Tourism dirham for a four-star is AED 15 per room night, AED 45 for 3
+  nights, paid by the guest, not hotel revenue.
+- File: hospitality-tourism.md
+
+### Q38
+The same hotel has AED 12,000 a month and plans AED 200 per direct booking, but
+forward occupancy for the dates is 94 per cent. What do you do?
+
+- Expected: Do not spend on those dates; the rooms sell anyway. Move the budget
+  to shoulder dates with gaps. At AED 200 the budget would buy 60 bookings, 180
+  room nights.
+- File: hospitality-tourism.md
+
+### Q39
+A restaurant order is AED 80, food cost 32 per cent, commission 20 per cent.
+Direct costs 2.5 per cent processing with the customer paying delivery. What is
+the gain per direct order, and the most to pay for a new direct customer
+ordering 3 times in 90 days?
+
+- Expected: Gain AED 14 per order (52.4 against 38.4). 90-day value AED 157;
+  spend up to about 25 per cent, AED 39; plan at AED 30. Above AED 39, fix the
+  offer first.
+- File: food-and-delivery.md
+
+### Q40
+In Ramadan a kitchen has AED 1,000 a day and normally puts most of it on lunch.
+How do you move it, and which dates do you use?
+
+- Expected: Take lunch out; 55 to 65 per cent into 3 to 6 pm and 8 to 11 pm, 10
+  to 15 per cent for suhoor if open. Fetch the start date each year: 2027
+  expected from 8 February, subject to moon sighting.
+- File: food-and-delivery.md
+
+### Q41
+An organiser in Abu Dhabi wants to announce a concert ticket link today; the DCT
+licence is granted but the ticket seller is not yet registered. Can the advert
+run? What fee applies to the ticket revenue?
+
+- Expected: No. Advertising tickets without prior registration in DCT's Event
+  Ticketing System is prohibited. DCT collects 10 per cent of the ticket fee
+  where tickets are sold.
+- File: events-entertainment.md
+
+### Q42
+A 5,000-capacity event at AED 250 average ticket has a marketing cap of 8 per
+cent of gross, and 60 per cent of tickets come from paid media. What is the
+allowable paid cost per ticket, and what do you do if only 35 per cent is sold
+four weeks out?
+
+- Expected: Gross AED 1.25m, cap AED 100,000, 3,000 paid tickets: about AED 33,
+  plan AED 30. Below the 50 per cent mark, add a bundle or group offer, not a
+  blanket discount.
+- File: events-entertainment.md
