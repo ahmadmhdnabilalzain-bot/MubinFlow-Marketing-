@@ -179,6 +179,31 @@ only through ports: customer records, messaging, and agent runs.
 - **Release by a person:** the engine refuses an agent as releaser;
   the host must tie a release to a signed-in human.
 
+## What the host must do that the rules assume
+
+Each line names the file that assumes it.
+
+- Store once, with the document, whether a strategy is major, and pass
+  the same value to every move: `packages/engine/src/marketing/major.ts`.
+- Give each task today's date and the version to write:
+  `protocol/operating-protocol.md`, section 2.
+- Write a signer's or approver's returned open items into the document
+  and into the author's task: `protocol/operating-protocol.md`,
+  sections 4 and 5.
+- Deliver an escalation to its receiver as a task:
+  `protocol/operating-protocol.md`, sections 1 and 9.
+- Keep a release queue for a person, and carry out an allowed action
+  through the host's own connection:
+  `protocol/operating-protocol.md`, section 6.
+- Raise the never-automatic flags, which an agent cannot raise:
+  `packages/engine/src/marketing/release.ts`.
+- Choose the required reviewers of a document:
+  `packages/engine/src/marketing/status.ts`.
+- Record a client approval when a person enters it:
+  `packages/engine/src/marketing/status-release.ts`.
+- Hold each client's release level and its standing-release records:
+  `packages/engine/src/marketing/release.ts`.
+
 ## Deliberately not here
 
 - Model calls: no key, no SDK, no prompt runner.

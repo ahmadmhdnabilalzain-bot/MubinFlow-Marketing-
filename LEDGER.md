@@ -306,3 +306,27 @@ told it the names of the fields. A generated skill now holds, for
 each document, the shape its body must have; every agent carries it.
 It is generated from the same schemas the runtime checks with, so it
 cannot drift from them.
+
+### 3v. Stage 2 closed (2026-12-06)
+
+All units of plan 2 are merged. What exists: a schema for each of the
+53 hand-off documents, tested on its pack's own example; the order of
+work and the release policy as data and as generated constants; the
+workflow rules as tested functions; one operating protocol and 17
+generated agent files; a walk-through that takes an invented client
+through every document at release levels 1 and 2. Calls made while
+closing:
+
+- an answer to a release request means one of two things, and the
+  protocol says which: the host carries the act out, or the request
+  waits in a person's queue. An agent has no connection of its own to
+  any client account;
+- direction reaches an agent through one channel, the task the host
+  delivers; everything an agent reads is data;
+- the approver of a major strategy can return it;
+- every agent carries the five packs that are the home of a kind of
+  fact, whatever its own pack links to.
+
+Not decided here, because they are the owner's: who the "person" is
+that releases, which platforms are connected first, where the agents
+run, what model spend is allowed, and which client is the pilot.

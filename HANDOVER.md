@@ -27,8 +27,8 @@ in `org/org.json` and `org/artifacts.json`.
 
 ## Current state (2026-12-06)
 
-Stage 1 of four (knowledge) is built and accepted; stage 2 has
-started.
+Stages 1 and 2 of four are built and accepted: the knowledge, and
+the agents and workflow on paper. Stage 3 (the runtime) is next.
 
 - All 25 knowledge packs are merged: 17 role packs and 8 shared packs,
   about 900 files. Each was examined by an independent reviewer (an
@@ -49,7 +49,7 @@ started.
   template and its examples one contract, and the checker enforces
   the structure. Every pack's writer made its pack pass: all 25 packs
   are merged and `npm run check` passes.
-- Stage 2 (agents and workflow) is almost complete; its unit list and
+- Stage 2 (agents and workflow) is complete; its unit list and
   status are in
   `docs/superpowers/plans/2026-12-06-plan-2-agents-and-workflow.md`.
   Merged and passing `npm run check`: a schema for each of the 53
@@ -77,9 +77,11 @@ started.
   fixture, when an agent lacks its pack, definition or model, or when
   a fixture is patched. `docs/link/mubinflow.md` says where each file
   goes in the main product and what stage 3 must build.
-- In progress, small: a move by which the approver returns a major
-  strategy (`claude/s2-e`); a second independent read of the revised
-  protocol.
+- Each unit that decides something for a client was read by an
+  independent session: the workflow rules once, the protocol and
+  agent files twice. Their findings and the fixes are in
+  `docs/briefs/s2-e2-review-fixes.md`, `s2-f2-review-fixes.md` and
+  `s2-f3-second-review.md`.
 - Not started: the runtime and its link to MubinFlow (stage 3),
   evaluation runs and an end-to-end dry run (stage 4).
 
@@ -141,10 +143,25 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
   them are tagged `[unverified]` in the packs and need a person with a
   browser.
 
+- Nothing here has run against a model or the hosted agent platform:
+  the agent files follow its documented format, but its deploy tool
+  has not been run on them.
+- The rules assume things only a runtime can do (store whether a
+  strategy is major, keep a person's release queue, deliver an
+  escalation as a task): `docs/link/mubinflow.md` lists them.
+- The shape files tell an agent the fields of a document but not the
+  rules across fields (rows that must add up); the host's refusal
+  names those.
+- Every agent may search and read the web. The protocol forbids
+  putting a client's facts in a query; stage 3 should decide whether
+  to limit the sites.
+
 ## Next step
 
-1. Merge the approver's return (`s2-e3: pushed <sha>`) and act on the
-   second read of the protocol (`s2-f2 review:`).
-2. Close stage 2 in plan 2, here and in `LEDGER.md`.
-3. Write plan 3 (the runtime) once the owner has said where agents
-   run and which accounts they may be given.
+1. Get the owner's answers to the stage 3 questions (who releases,
+   which platforms first, where agents run, a monthly ceiling for
+   model spend, the first pilot client).
+2. Write plan 3 (the runtime) from `docs/link/mubinflow.md` and the
+   design spec, section 3; then build it the same way: briefs,
+   Sonnet 5.5 sub-sessions, an independent review of anything that
+   can spend, send or publish.

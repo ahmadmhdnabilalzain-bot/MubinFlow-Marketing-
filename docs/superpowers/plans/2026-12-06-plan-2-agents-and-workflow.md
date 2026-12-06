@@ -129,7 +129,10 @@ test for each:
 5. The work cannot pass a stage with catalogued artifacts alone.
    Unit G: the walk-through for two fixture clients.
 
-## Status (2026-12-06)
+## Status (2026-12-06): closed
+
+Every unit is merged and `npm run check` passes: 1,041 contract
+tests, 327 engine tests, 296 tool tests, 25 packs.
 
 - A, A2, A3: merged. The contract package: frame, registry, field
   kinds, tests that tie each schema to its template and example.
@@ -141,10 +144,12 @@ test for each:
   reviews.
 - D, D2, D3, D4: merged. `org/lifecycle/` (with `needsWhen` and
   `release`), `org/release-policy/`.
-- E, E2: merged after an independent review
-  (`docs/briefs/s2-e2-review-fixes.md`).
-- F, F2: merged. F2 closed the findings of an independent review
-  (`docs/briefs/s2-f2-review-fixes.md`); a second read is running.
+- E, E2, E3: merged after an independent review
+  (`docs/briefs/s2-e2-review-fixes.md`); E3 lets the approver return
+  a major strategy.
+- F, F2, F3: merged after two independent reviews
+  (`docs/briefs/s2-f2-review-fixes.md`,
+  `docs/briefs/s2-f3-second-review.md`).
 - G: merged. The walk passes at both release levels.
 
 How the plan changed while it ran: the schema units were split in
