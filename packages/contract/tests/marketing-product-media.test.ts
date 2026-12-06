@@ -45,6 +45,10 @@ describe("media job (rules 2 and 3)", () => {
     ["a cost that is a float", "estimate", 0.5],
     ["a job that succeeded with no result", "state", "succeeded",
       "result"],
+    ["an accepted job with no asset", "state", "accepted", "result"],
+    ["a queued job that names an asset", "asset", REL, "asset"],
+    ["a web address as the request sheet", "requestSheet",
+      "https://x.example/r.md"],
     ["no piece", "piece", undefined],
   ]);
   it("accepts a third attempt with an operator release", () => {
@@ -52,6 +56,16 @@ describe("media job (rules 2 and 3)", () => {
       "operatorRelease", REL);
     expect(MarketingMediaJob.safeParse(j).success).toBe(true);
   });
+  it("accepts an accepted job with its asset, and a rejected one without",
+    () => {
+      const base = { ...product("media-job"), result: "r/1.mp4" };
+      const acc = { ...base, state: "accepted", asset: REL };
+      expect(MarketingMediaJob.safeParse(acc).success).toBe(true);
+      const rej = { ...base, state: "rejected" };
+      expect(MarketingMediaJob.safeParse(rej).success).toBe(true);
+      const bad = { ...rej, asset: REL };
+      expect(issuePath(MarketingMediaJob, bad)).toBe("asset");
+    });
   it("accepts a profile equal to the right size", () => {
     const j = product("media-job");
     j.asked = { ...j.rightSize };
@@ -122,7 +136,7 @@ describe("task", () => {
   ]);
 });
 describe("agent run", () => {
-  checkRecord("agent-run", MarketingAgentRun, [
+  checkRecord("run-of-agent", MarketingAgentRun, [
     ["a cost that is a float", "actualCost", 0.25],
     ["a negative token count", "usage.inputTokens", -1],
     ["a finished run with no end", "endedAt", undefined],
@@ -130,7 +144,7 @@ describe("agent run", () => {
     ["an agent that does not exist", "agent", "wizard"],
   ]);
   it("accepts a run still going with no end", () => {
-    const r = withPath(withPath(product("agent-run"), "state", "running"),
+    const r = withPath(withPath(product("run-of-agent"), "state", "running"),
       "endedAt", undefined);
     expect(issuePath(MarketingAgentRun, r)).toBe(null);
   });

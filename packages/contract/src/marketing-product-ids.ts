@@ -67,8 +67,11 @@ export const MarketingHash = z.string().regex(/^[0-9a-f]{64}$/);
 export const MarketingSecretRef = z.string()
   .regex(/^[A-Za-z0-9_.:-]{8,120}$/);
 
-/** A reference to a stored file or media result. */
-export const MarketingFileRef = text(1, 300);
+/** A stored file's reference: never a web address a provider lends. */
+export const MarketingFileRef = text(1, 300).refine(
+  (v) => !/^[a-z][a-z0-9+.-]*:\/\//i.test(v) && !/[?&](sig|token|key|expires)/i
+    .test(v),
+  { message: "a stored reference, not a provider's temporary address" });
 
 /** An amount of dirhams above zero. */
 export const MarketingPositiveMoney = Money.refine(

@@ -22,7 +22,8 @@ export type MarketingMediaStep = z.infer<typeof MarketingMediaStep>;
 
 /** Where a media job stands. */
 export const MarketingMediaJobState = z.enum([
-  "queued", "running", "succeeded", "failed", "refused", "cancelled",
+  "queued", "running", "succeeded", "accepted", "rejected", "failed",
+  "refused", "cancelled",
 ]);
 
 /** One paid call that produces or changes media, with its cost. */
@@ -44,6 +45,7 @@ export const MarketingMediaJob = z.strictObject({
   actualCost: MarketingUsdMicros.optional(),
   state: MarketingMediaJobState,
   result: MarketingFileRef.optional(),
+  asset: Id.optional(),
   createdAt: Timestamp,
 }).superRefine((j, ctx) => {
   if (j.attempt >= 3 && !j.operatorRelease) {
@@ -54,9 +56,14 @@ export const MarketingMediaJob = z.strictObject({
     ctx.addIssue({ code: "custom", path: ["asked", ...dim.split(".")],
       message: "the profile asked is above the right size" });
   }
-  if (j.state === "succeeded" && !j.result) {
+  const kept = j.state === "succeeded" || j.state === "accepted";
+  if (kept && !j.result) {
     ctx.addIssue({ code: "custom", path: ["result"],
       message: "a job that succeeded names its result" });
+  }
+  if ((j.state === "accepted") !== (j.asset !== undefined)) {
+    ctx.addIssue({ code: "custom", path: ["asset"],
+      message: "an accepted job names its asset; no other job has one" });
   }
 });
 export type MarketingMediaJob = z.infer<typeof MarketingMediaJob>;

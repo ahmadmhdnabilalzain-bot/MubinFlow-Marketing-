@@ -75,6 +75,7 @@ export * from "./marketing-product";
 export * from "./marketing-product-action";
 export * from "./marketing-product-agent";
 export * from "./marketing-product-analysis";
+export * from "./marketing-product-asset";
 export * from "./marketing-product-billing";
 export * from "./marketing-product-campaign";
 export * from "./marketing-product-client";
