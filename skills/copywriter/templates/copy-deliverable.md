@@ -69,7 +69,8 @@ A person makes every release.
 - One row per claim. Type: fact | number | comparison | superlative |
   offer | outcome | testimonial | price | health | finance | tax.
   Status: supported | needs document | softened | removed.
-  Every cell has a value; "Not known:" and how found where none.
+  Every cell has a value; where no proof is held, "Not known:"
+  then how it is found (an Open items row names who is asked, by when).
 | Claim | Type | Proof held | Status | Approver |
 |---|---|---|---|---|
 | words as written | fact | document, date | supported | person, role |

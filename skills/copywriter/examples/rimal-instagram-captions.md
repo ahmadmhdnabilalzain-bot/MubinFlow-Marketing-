@@ -86,9 +86,7 @@
   French press: coarse, the size of sea-salt crystals. For filter
   coffee: between the two. Save the post for when the coffee tastes
   bitter. The diacritic on "مُرّة" only prevents reading "مرة", once.
-- Arabic register, digits and route: light MSA with a Gulf warmth; Western
-  digits; original Arabic, written first in Arabic. A native reviewer reads it
-  before client use.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: احفظوا المنشور, "save the post"
 - Form text: Not applicable: a caption has no form.
 - Title and description: Not applicable: not a video or an article.
@@ -114,8 +112,7 @@
 - Form text: Not applicable: a caption has no form.
 - Title and description: Reel description: the caption above; title: "Roasted
   Monday, at your door Thursday".
-- Variant: `rim_c0502`; challenger: opens on the freshness proof instead of the
-  grind tip.
+- Variant: `rim_c0502`; the opening, freshness proof instead of the grind tip.
 
 ### rim_c0502_vid_9x16_ar_v1
 - Asset id: `rim_c0502_vid_9x16_ar_v1`
@@ -136,15 +133,13 @@
   Gloss: Coffee is at its best in the first weeks after roasting, so we
   ship within five days of the roast date. The date is written on every
   bag. This week's roast is in the link in bio.
-- Arabic register, digits and route: light MSA with a Gulf warmth; Western
-  digits; original Arabic, written first in Arabic. A native reviewer reads it
-  before client use.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: تحميصة هذا الأسبوع في الرابط بالبايو, "this week's roast in
   the link in bio"
 - Form text: Not applicable: a caption has no form.
 - Title and description: Reel description: the caption above; title: "نحمّص
   الاثنين وتصلك الخميس".
-- Variant: `rim_c0502`; challenger.
+- Variant: `rim_c0502`; the opening, as the English.
 
 ### rim_c0503_img_1x1_en_v1
 - Asset id: `rim_c0503_img_1x1_en_v1`
@@ -162,7 +157,7 @@
 - Call to action: comment black or milk
 - Form text: Not applicable: a caption has no form.
 - Title and description: Not applicable: not a video or an article.
-- Variant: `rim_c0503`; control, question form.
+- Variant: `rim_c0503`; control.
 
 ### rim_c0503_img_1x1_ar_v1
 - Asset id: `rim_c0503_img_1x1_ar_v1`
@@ -178,9 +173,7 @@
   >
   > عندنا سادة، وليلى تضيف الهيل يوم الجمعة.
   Gloss: Here it is black, and Layla adds cardamom on Fridays.
-- Arabic register, digits and route: light MSA with a Gulf warmth; Western
-  digits; original Arabic, written first in Arabic. A native reviewer reads it
-  before client use.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: شاركونا اختياركم في التعليقات, "share your choice in the
   comments"
 - Form text: Not applicable: a caption has no form.
@@ -224,9 +217,7 @@
   Gloss: Subscribers choose first, 48 hours before others. Subscribed?
   The link is in your email. New? Join before the 10th to be in the first
   batch.
-- Arabic register, digits and route: light MSA with a Gulf warmth; Western
-  digits; original Arabic, written first in Arabic. A native reviewer reads it
-  before client use.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: انضموا قبل العاشر, "join before the 10th"
 - Form text: Not applicable: a caption has no form.
 - Title and description: Not applicable: not a video or an article.
@@ -235,10 +226,10 @@
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |
 |---|---|---|---|---|
-| Door within five days | fact | Not known | needs document | Omar, operations |
-| Date on every bag | fact | Not known | needs document | Omar, operations |
+| Five days | fact | Not known: Open items | needs document | Omar, operations |
+| Bag date | fact | Not known: Open items | needs document | Omar, operations |
 | Coffee peaks in first weeks | fact | none | needs document | Layla, founder |
-| Early access 48 hours | offer | Not known | needs document | Layla, founder |
+| 48 hours | offer | Not known: Open items | needs document | Layla, founder |
 
 ## Policy and compliance
 - Platform rules: freshness and delivery promises are the client's
@@ -265,8 +256,8 @@
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Confirm the five-day promise and the date on the bag | Omar, operations | - |
-| Confirm 48-hour access, cut-off, use of her name | Layla, founder | - |
+| Confirm five-day promise and bag date | Omar, operations | 2026-12-13 |
+| Confirm 48-hour access, cut-off, her name | Layla, founder | 2026-12-13 |
 | Native Arabic review of the four captions | `account-manager` | - |
 
 ## Hand-off

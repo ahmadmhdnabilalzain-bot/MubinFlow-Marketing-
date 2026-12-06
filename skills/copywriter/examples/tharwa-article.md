@@ -153,8 +153,8 @@
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Supply each rule, deadline and date | Hessa, managing partner | - |
-| Confirm the documents list | Arjun, business development | - |
+| Supply each rule, deadline and date | Hessa, managing partner | 2026-12-13 |
+| Confirm the documents list | Arjun, business development | 2026-12-13 |
 | Byline: Hessa or the Tharwa team? | `creative-director` | - |
 
 ## Hand-off

@@ -127,9 +127,7 @@
   follow the doctor's plan with aftercare explained each visit. Q: Is it
   suitable for my skin tone? It depends on skin and device; the doctor
   checks at the consultation and says so plainly if laser does not suit.
-- Arabic register, digits and route: MSA with a light Gulf warmth; Western
-  digits; original Arabic, not translated; a native reviewer reads it before
-  client use.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: حجز استشارة, "Book a consultation"; secondary واتساب.
 - Form text: labels "الاسم", "رقم الجوال" (helper: "نتصل لتأكيد الموعد
   فقط"), "اليوم المفضل"; confirmation "شكراً لكم. سنراسلكم عبر واتساب
@@ -157,8 +155,7 @@
 - Form text: Not applicable: a template has no form; {{1}} is the name,
   {{2}} the date, {{3}} the time.
 - Title and description: Not applicable: not a video or an article.
-- Variant: `sah_trans_consult-reminder`; control. Only 72 per cent of
-  booked consultations attend, so a reminder is sent.
+- Variant: `sah_trans_consult-reminder`; control.
 
 ### sah_trans_consult-reminder_ar
 - Asset id: `sah_trans_consult-reminder_ar`
@@ -170,9 +167,7 @@
   > {{3}}. الرد بـ 1 للتأكيد أو بـ 2 لتغيير الموعد.
   Gloss: Hello, your Sahaab consultation is booked for date and time;
   reply 1 to confirm or 2 to change.
-- Arabic register, digits and route: MSA with a light Gulf warmth; Western
-  digits; original Arabic, not translated; a native reviewer reads it before
-  client use.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: الرد بـ 1 للتأكيد أو بـ 2 للتغيير.
 - Form text: Not applicable: a template has no form.
 - Title and description: Not applicable: not a video or an article.
@@ -181,9 +176,9 @@
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |
 |---|---|---|---|---|
-| Planned by a doctor | fact | Not known | needs document | Dr Reem, director |
-| Licensed facility | fact | Not known | needs document | Dr Reem, director |
-| Reply in 15 minutes | fact | Not known | needs document | Faisal, operations |
+| Doctor | fact | Not known: Open items | needs document | Dr Reem, director |
+| Licence | fact | Not known: Open items | needs document | Dr Reem, director |
+| 15 min | fact | Not known: Open items | needs document | Faisal, operations |
 
 ## Policy and compliance
 - Platform rules: ads sending traffic here keep to the personal
@@ -212,8 +207,9 @@
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Confirm doctor workflow and licence number | Dr Reem, director | - |
-| Confirm the regulator's advertising approval | Faisal, operations | - |
+| Confirm doctor workflow and licence number | Dr Reem, director | 2026-12-13 |
+| Confirm the regulator's ad approval | Faisal, operations | 2026-12-13 |
+| Confirm the 15-minute reply time | Faisal, operations | 2026-12-13 |
 | Does the male laser segment need its own page? | `creative-director` | - |
 | Native Arabic review of page and template | `account-manager` | - |
 
