@@ -134,7 +134,7 @@ Properties:
   frame width, capped by the safe width.
 - `maxSize` (number, 80 to 600, default 330): Largest pixel size a line may
   take, so a short word does not grow without limit.
-- `leading` (number, 0.85 to 1.1, default 0.95): Line height as a share of the
+- `leading` (number, 0.85 to 1.1, default 1): Line height as a share of the
   size.
 - `emphasis` (whole number, 0 to 5, default 0): Which line (1 first) is bold
   and the rest regular; 0 sets every line bold.

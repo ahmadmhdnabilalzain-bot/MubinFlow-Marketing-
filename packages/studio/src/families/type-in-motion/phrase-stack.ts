@@ -51,7 +51,7 @@ export function rowsOf(pr: Props, ctx: Ctx, width: number): Row[] {
   });
   // The block never outgrows the safe zone: every line shrinks alike.
   const total = rows.reduce((s, r) => s + r.lineH, 0);
-  const k = Math.min(1, (safeHeight(ctx) * 0.94) / total);
+  const k = Math.min(1, (safeHeight(ctx) * 0.8) / total);
   return rows.map((r) => ({ ...r, size: r.size * k, lineH: r.lineH * k }));
 }
 
