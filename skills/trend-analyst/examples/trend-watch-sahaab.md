@@ -95,9 +95,9 @@ saying no. All figures are invented. Follows the
 ## Slots
 1. Slot: Thu 2027-01-14, Instagram Reels. Idea:
    "ما يحتاجه جلدك قبل رمضان" (what your skin needs before
-   Ramadan), the doctor on the whiteboard. Thing used: Rising 2. Fits education. Leaders post
-   results and offers; this posts a rule, in Arabic. Make time: 3
-   hours after the script is read. Language: Arabic.
+   Ramadan), the doctor on the whiteboard. Thing used: Rising 2.
+   Fits education. Leaders post results and offers; this posts a rule, in
+   Arabic. Make time: 3 hours after the script is read. Language: Arabic.
 2. Slot: Tue 2027-01-19, carousel. Idea: "Skin in Ramadan: five
    questions your doctor hears". Thing used: Rising 1, moved to the
    Ramadan plan. Fits education. Leaders post routines; this answers

@@ -38,7 +38,7 @@ chain before you recommend a ride.
 
 - Weekend is Saturday and Sunday for most; Friday is a short working
   day with prayers at midday. A trend seen on Thursday evening is
-  riden on Friday morning or Monday: say which. See
+  ridden on Friday morning or Monday: say which. See
   [uae](../uae.md) and the working-week file of the market pack.
 - Ramadan moves evening attention late; a ride timed for 9 pm may be
   at its best after iftar and again after midnight [judgment].
