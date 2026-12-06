@@ -15,7 +15,7 @@ known:" and how it will be found where a fact is missing.
 - Author: `creative-director`
 - Status: draft | superseded
 - Built from: `marketing-strategy` v<n>, `content-pillars` v<n>,
-  `work-request`, `research-dossier` v<n>
+  `work-request` v<n>, `research-dossier` v<n>
 
 ## Reference
 Campaign or asset name; the makers addressed; due date per round.

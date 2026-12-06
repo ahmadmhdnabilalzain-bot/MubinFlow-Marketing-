@@ -7,6 +7,9 @@
 - Built from: `creative-brief` v1, `marketing-strategy` v2,
   `content-pillars` v1, `research-dossier` v1
 - Sign-off: `account-manager`, 2026-12-18
+- Client approval: Not known: Faisal, operations manager, due
+  2027-01-20; proof will be his written reply in the account folder
+- Release: Not known: a person releases after client approval, level 1
 
 ## Summary
 
@@ -33,20 +36,22 @@ consultations a month within six months at no more than AED 260 each.
 
 - **A. Skin, understood.** Truth: clarity is the luxury. Tone:
   calm, expert, warm. Fit 3, distinct 2, legs 3, craft 3. Kept.
-- **B. Glow season.** Truth: summer skin. Fit 1 (seasonal, no link
-  to consultations), distinct 0 (any clinic can run it), legs 2,
-  craft 3. Dropped on gate 2.
-- **C. Face of confidence.** Truth: skin shapes confidence. Fit 2,
-  distinct 1, legs 2, craft 2; leans toward outcome promises the
-  regulator may restrict. Dropped.
+- **B. Glow season.** Truth: summer skin. Tone: bright, seasonal,
+  light. Fit 1 (seasonal, no link to consultations), distinct 0 (any
+  clinic can run it), legs 2, craft 3. Dropped on gate 2.
+- **C. Face of confidence.** Truth: skin shapes confidence. Tone:
+  aspirational, personal. Fit 2, distinct 1, legs 2, craft 2; leans
+  toward outcome promises the regulator may restrict. Dropped.
 
 ## The idea
 
-- Headline device: the question on screen in the patient's words,
+- Headline: "Ask Dr Reem". Repeating device: the question on screen
+  in the patient's words,
   then the doctor's answer. Example question: "هل يناسبني الليزر في
   الصيف؟" (Is laser suitable for me in summer?).
-- Why distinct: no local clinic owns a doctor-led answer format; the
-  swap test fails for competitors without a recognisable doctor.
+- Swap test: passed; no local clinic owns a doctor-led answer format; the
+  a competitor without a recognisable doctor cannot run it. What stays
+  fixed is listed under Fixed and flexible.
 
 ## The story
 
@@ -75,7 +80,9 @@ line.
 
 Arabic leads for the Arabic-speaking audience, written by the clinic's
 Arabic copy lead and checked by Dr Reem; English versions are separate
-writes. Digits are Western numerals in both. No letter-spacing on
+writes. Lockups: the Arabic-first clinic mark on Arabic assets and the
+Latin-first mark on English ones. Digits are Western numerals in
+both. No letter-spacing on
 Arabic; subtitles at a 1.7 line height.
 
 ## Look and sound
@@ -88,7 +95,9 @@ per the healthcare advertising file of the
 images and does not ban them; keeping them out for now is the
 agency's stricter rule [judgment]. Teal 1F5C5B,
 warm white F7F3EE, clay C8683F accent. Type: IBM Plex Sans and IBM
-Plex Sans Arabic [S7]. Motion: slow push-in, 1.2-second logo reveal.
+Plex Sans Arabic [S7]. Motion: slow push-in, 1.2-second logo
+reveal. Music: a track from the
+platform's commercial library; no sonic logo.
 
 ## Fixed and flexible
 
@@ -131,10 +140,10 @@ pack's sample-size method before launch.
 
 | Item | Owner | Due |
 |---|---|---|
-| Dr Reem signs each script (claim risk) | Dr Reem | 2027-01-10 |
-| Record in batches (doctor time) | `account-manager` | 2027-01-15 |
-| Client approves idea and Option A | Faisal | 2027-01-20 |
-| Scripts to regulator for approval | Faisal | 2027-01-27 |
+| Sign each script (claim risk) | Dr Reem, medical director | 2027-01-10 |
+| Record answers in batches (doctor time) | `account-manager` | 2027-01-15 |
+| Client approval, idea and Option A | Faisal, operations manager | 2027-01-20 |
+| Send scripts to the regulator | Faisal, operations manager | 2027-01-27 |
 
 ## Hand-off
 
