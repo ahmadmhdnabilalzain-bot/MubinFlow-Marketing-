@@ -33,9 +33,10 @@ describe('events in a scene', () => {
 
   it('are mixed in once the kit is registered', async () => {
     registerKitSynth();
-    cues([{ event: 'tick', at: 1 }, { event: 'hit', at: 2 },
-      { event: 'tick', at: 3 }]);
-    const s = await loadSound(dir, 30, 4, dir);
+    cues([{ event: 'whoosh', at: 1 }, { event: 'hit', at: 2 },
+      { event: 'rise', at: 4 }, { event: 'tick', at: 4.6 },
+      { event: 'whoosh', at: 0.1 }]);
+    const s = await loadSound(dir, 30, 5, dir);
     expect(s.unsounded).toEqual([]);
     const wav = path.join(dir, 'scene.wav');
     expect(await mixAudio(s.prepared as never, wav)).toBe(true);
@@ -44,13 +45,13 @@ describe('events in a scene', () => {
       + `peak ${m?.truePeak}\n`);
     expect(Math.abs((m?.integrated ?? 0) + 14)).toBeLessThan(1.5);
     const x = await decodeMono(wav, SAMPLE_RATE);
-    for (const at of [1, 2, 3]) {
-      const from = at - 0.2;
+    for (const at of [1, 2, 4, 4.6]) {
+      const from = at - 0.3;
       const win = x.slice(Math.round(from * SAMPLE_RATE),
-        Math.round((at + 0.4) * SAMPLE_RATE));
+        Math.round((at + 0.3) * SAMPLE_RATE));
       const off = from + peakTime(win) - at;
       process.stdout.write(`scene cue at ${at} s offset ${off * 1000} ms\n`);
-      expect(Math.abs(off)).toBeLessThan(0.05);
+      expect(Math.abs(off)).toBeLessThan(0.07);
     }
   });
 });

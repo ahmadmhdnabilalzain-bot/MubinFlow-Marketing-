@@ -4,6 +4,7 @@
 // lands on the event. The composition schema stays as it is: the list
 // is taken out and ordinary sources and cues put in its place.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { EVENT_NAMES, kindOf, padFront, renderEvent,
   type KitEvent, type MadeEvent } from './kit';
@@ -111,3 +112,12 @@ export function composeSoundEvents(raw: Raw, dir: string): Composed {
   landings: out.landings, warnings: out.warnings };
 }
 
+
+/** For a composition read from a file: when it has `soundEvents`,
+ * their sounds are written to a folder of their own and the list is
+ * replaced; otherwise the composition comes back as it was. */
+export function expandSoundEvents(raw: unknown): unknown {
+  if (!isObj(raw) || raw.soundEvents === undefined) return raw;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-sound-'));
+  return composeSoundEvents(raw, dir).composition;
+}

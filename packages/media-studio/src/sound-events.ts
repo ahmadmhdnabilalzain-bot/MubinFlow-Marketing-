@@ -1,11 +1,11 @@
 // Sound named by event and time. A composition or a scene may say
-// "a whoosh at 1.2 s" and the made kit supplies the sound. The studio
-// package does not export this yet: it is read from its source, and
-// the import moves to the package's index when the lead adds it.
+// "a whoosh at 1.2 s" and the made kit supplies the sound.
 import fs from "node:fs";
 import path from "node:path";
-import { composeSoundEvents } from "../../studio/src/sound/compose";
-import { registerKitSynth } from "../../studio/src/sound/synth";
+import {
+  marketingStudioComposeSoundEvents as composeSoundEvents,
+  marketingStudioRegisterKitSynth as registerKitSynth,
+} from "@payroll/marketing-studio";
 
 export { registerKitSynth };
 

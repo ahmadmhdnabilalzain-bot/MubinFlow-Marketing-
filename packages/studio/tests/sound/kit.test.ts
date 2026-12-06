@@ -4,6 +4,7 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mixAudio } from '../../src/audio';
 import { measureLoudness } from '../../src/media';
+import { readComposition } from '../../src/render';
 import { composeSoundEvents, KIT, kindOf, renderEvent } from '../../src/sound';
 import { SAMPLE_RATE } from '../../src/sound/rng';
 import { decodeMono } from '../../src/sound/wav';
@@ -67,6 +68,19 @@ describe('the made kit', () => {
     expect('soundEvents' in landed.composition).toBe(false);
     expect((landed.composition.cues as unknown[]).length).toBe(6);
     expect(landed.landings.length).toBe(6);
+  });
+});
+
+describe('a composition file with soundEvents', () => {
+  it('reads as an ordinary composition with its cues', () => {
+    const c = JSON.parse(fs.readFileSync(path.join(__dirname,
+      '../../compositions/test-piece.json'), 'utf8'));
+    const file = path.join(dir, 'c.json');
+    const frames = c.canvas.frames as number;
+    fs.writeFileSync(file, JSON.stringify({ ...c, soundEvents: [
+      { event: 'hit', at: (frames / c.canvas.fps) / 2 }] }));
+    const r = readComposition(file);
+    expect(r.cues.length).toBe((c.cues ?? []).length + 1);
   });
 });
 
