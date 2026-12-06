@@ -139,4 +139,5 @@ Pack files:
 Shared packs: [uae-market](../uae-market/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md),
 [measurement](../measurement/SKILL.md),
-[media-generation](../media-generation/SKILL.md).
+[media-generation](../media-generation/SKILL.md),
+[motion design](../motion-design/SKILL.md).

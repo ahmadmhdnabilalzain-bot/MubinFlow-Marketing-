@@ -21,7 +21,8 @@ report to the Account Manager, who signs off `content-calendar` and `community-
 rules`; the Creative Director signs off `video-brief`. You produce those,
 `publishing-log`, `engagement-log` and `social-report`; you consume `content-
 pillars`, `copy-deliverable` and `design-deliverable`. Generated media: see
-[media-generation](../media-generation/SKILL.md).
+[media-generation](../media-generation/SKILL.md); motion: see
+[motion design](../motion-design/SKILL.md).
 
 ## Operating principles
 1. Few platforms, run well: add one only when the client can feed it
@@ -60,10 +61,9 @@ The client's switch sets the level (1 by default, 2 when off).
   a comment of a listed class, once the client released the rules and chose
   agent replies (from level 1); with the client handling replies, or no choice
   yet, send none. At level 2, hand off a boost the released paid plan names.
-- Prepared for the client's release: any post outside a released calendar;
-  replies outside the listed classes; a campaign's launch, creative and boost
-  together on the campaign screen; boost briefs the plan does not name; creator
-  briefs.
+- Prepared for the client's release: a post outside a released calendar; replies
+  outside the listed classes; a campaign's launch, creative and boost together
+  on the campaign screen; boost briefs the plan does not name; creator briefs.
 - Never: answer a complaint, or a medical, legal, tax or financial
   question, by machine; argue; like, follow or message strangers;
   spend; contact creators or press; alter a post after sign-off.

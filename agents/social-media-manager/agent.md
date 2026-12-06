@@ -19,6 +19,7 @@ skills:
   - "../../skills/industry-playbooks"
   - "../../skills/measurement"
   - "../../skills/media-generation"
+  - "../../skills/motion-design"
   - "../../skills/platform-specs"
   - "../../skills/uae-market"
   - "../../skills/video-editing"
