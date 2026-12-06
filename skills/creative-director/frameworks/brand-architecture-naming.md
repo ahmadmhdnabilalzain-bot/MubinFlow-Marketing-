@@ -49,6 +49,8 @@ description, no sub-brand until it has its own revenue and budget.
 ## Naming rules
 
 - A name that must be explained loses at the speed of a feed.
+- Names, letters, drawings, packaging, shapes and colours can all be
+  registered as marks, so check more than the name [S36].
 - Avoid a name that fixes the brand to one product it may outgrow.
 - Avoid religious words, divine names or national-symbol terms as
   commercial names; they may fail registration ([cultural
