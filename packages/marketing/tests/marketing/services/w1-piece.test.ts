@@ -139,7 +139,7 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
         const r = await w1Rig();
         await planned(r, calendarBody(), ["arabic-brand-sheet"]);
         await walkPieces(r);
-        expect(await startedOf(r, VIDEO_KEY)).toEqual(["creative-brief"]);
+        expect(await startedOf(r, VIDEO_KEY)).toEqual([]);
         expect(await startedOf(r, PICTURE_KEY))
           .toEqual([...PICTURE_CHAIN].sort());
       }, 60_000);
