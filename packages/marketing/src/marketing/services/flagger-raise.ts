@@ -15,7 +15,8 @@ import {
 } from "../ports";
 import type { MarketingClassifier } from "./flagger-classifier";
 import {
-  marketingReadFlags, marketingStoreFlag, type MarketingStoredFlag,
+  marketingFlagAuditKey, marketingReadFlags, marketingStoreFlag,
+  type MarketingStoredFlag, type MarketingSubject,
 } from "./flagger-store";
 
 /** Every reason the flagger refuses. */
@@ -30,11 +31,25 @@ export type MarketingFlaggerPorts =
 
 /** The flagger's own choices. */
 export type MarketingFlaggerOptions = {
-  /** The least sureness an answer is believed at (default high). */
-  minSure?: "medium" | "high";
+  /** The holder id the operator's settings are stored under. */
+  operatorHolder?: string;
   /** How long the classifier is waited for (default 20 seconds). */
   classifierTimeoutMs?: number;
 };
+
+/** The least sureness an answer is believed at: the operator's setting;
+ * with none to read, the strictest, so more is flagged. */
+export async function marketingSureness(
+  env: { ports: Pick<MarketingFlaggerPorts, "store">;
+    options: MarketingFlaggerOptions },
+): Promise<"medium" | "high"> {
+  const l = await env.ports.store.list(env.options.operatorHolder
+    ?? "operator", "operator-settings");
+  const top = l.ok ? l.records.map((r) => r.record)
+    .sort((a, b) => a.version - b.version).pop() : undefined;
+  return top?.settings.minClassifierSureness === "medium" ? "medium"
+    : "high";
+}
 
 /** Runs one thing at a time for each key. */
 export type MarketingSerial = <T>(key: string, fn: () => Promise<T>) =>
@@ -134,8 +149,9 @@ async function audited(ports: MarketingFlaggerPorts, client: string,
 /** Stores and audits each raise; a flag already held is left as it was,
  * and its missing audit entry is written once. */
 export async function marketingRaiseAll(
-  env: MarketingFlaggerEnv, client: string, subject: string,
+  env: MarketingFlaggerEnv, client: string, subject: MarketingSubject,
   raises: readonly MarketingRaise[], who: Who,
+  route: MarketingStoredFlag["route"],
 ): Promise<{ ok: true } | Refusal> {
   const { ports } = env;
   const now = await ports.clock.now();
@@ -145,16 +161,16 @@ export async function marketingRaiseAll(
     if (seen.has(raise.id)) continue;
     seen.add(raise.id);
     const s = await marketingStoreFlag(ports.store, client, subject, raise,
-      now.instant);
+      route, now.instant);
     if (!s.ok) {
       return marketingRefuse(s.unreadable ? "flags-unreadable"
         : "store-failed", s.message);
     }
-    const done = !s.created
-      && await audited(ports, client, s.flag.item);
-    const bad = done ? null : await env.serial(`audit|${s.flag.item}`,
-      async () => await audited(ports, client, s.flag.item) ? null
-        : audit(ports, client, who, now.instant, [subject, s.flag.item]));
+    const key = marketingFlagAuditKey(client, s.flag.item);
+    const done = !s.created && await audited(ports, client, key);
+    const bad = done ? null : await env.serial(`audit|${key}`,
+      async () => await audited(ports, client, key) ? null
+        : audit(ports, client, who, now.instant, [subject.id, key]));
     if (bad) return bad;
   }
   return { ok: true };
@@ -164,8 +180,8 @@ export async function marketingRaiseAll(
  * (again, if the first telling failed). A flag that cannot be read is a
  * refusal, which every caller treats as flagged. */
 export async function marketingSettle(
-  env: MarketingFlaggerEnv, client: string, subjects: readonly string[],
-  kind: MarketingInboxKind,
+  env: MarketingFlaggerEnv, client: string,
+  subjects: readonly MarketingSubject[], kind: MarketingInboxKind,
 ): Promise<{ ok: true; flags: MarketingRaisedFlag[]; told: boolean }
   | Refusal> {
   const read = await marketingReadFlags(env.ports, client, subjects);
@@ -177,7 +193,7 @@ export async function marketingSettle(
     const to = await marketingRecipient(env.ports, client, f.person);
     const told = await marketingTellOnce(env, client, to,
       to.kind === "operator" ? "operator-advice" : kind,
-      [subjects[0] as string, f.item]);
+      [(subjects[0] as MarketingSubject).id, f.item]);
     flags.push({ ...f, told });
   }
   return { ok: true, flags, told: flags.every((f) => f.told) };

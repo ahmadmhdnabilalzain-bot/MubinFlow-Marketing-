@@ -36,14 +36,18 @@ export type Kit = {
 /** A seeded host, a scripted classifier and a flagger over them. */
 export async function flaggerKit(
   options: { minSure?: "medium" | "high"; classifierTimeoutMs?: number;
+    store?: (real: MarketingMemoryHost["ports"]["store"]) =>
+      MarketingMemoryHost["ports"]["store"];
     notify?: (real: MarketingMemoryHost["ports"]["notify"]) =>
       MarketingMemoryHost["ports"]["notify"] } = {},
 ): Promise<Kit> {
   const { host, client } = await seededHost();
   const classifier = marketingScriptedClassifier((t) => SCRIPT[t]);
   const { store, audit, notify, clock } = host.ports;
-  const { notify: own, ...opts } = options;
-  const flagger = marketingFlagger({ store, audit, clock, classifier,
+  const { notify: own, store: ownStore, minSure, ...opts } = options;
+  if (minSure) await setSureness(host, minSure);
+  const flagger = marketingFlagger({ audit, clock, classifier,
+    store: ownStore ? ownStore(store) : store,
     notify: own ? own(notify) : notify }, opts);
   return { host, client, classifier, flagger };
 }
@@ -91,4 +95,15 @@ export async function put(kit: Kit, collection: never, record: unknown) {
   const r = await kit.host.ports.store.create(kit.client, collection,
     record);
   if (!r.ok) throw new Error(`put ${String(collection)}: ${r.message}`);
+}
+
+/** Stores the operator's settings with this least sureness. */
+export async function setSureness(host: MarketingMemoryHost,
+  value: "medium" | "high") {
+  const rec = fx("operator-settings-record", "operator");
+  delete rec.client;
+  rec.settings = { ...rec.settings, minClassifierSureness: value };
+  const r = await host.ports.store.create("operator",
+    "operator-settings" as never, rec);
+  if (!r.ok) throw new Error(r.message);
 }

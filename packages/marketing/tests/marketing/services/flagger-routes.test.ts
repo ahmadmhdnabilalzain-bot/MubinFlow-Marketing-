@@ -72,7 +72,8 @@ describe("every never item has a route, and every route a test", () => {
     async (id, [rule, facts]) => {
       const k = await flaggerKit();
       const r = await k.flagger.flagFacts({ client: k.client,
-        subject: uid(5), agent: "copywriter", rule, facts }) as any;
+        subject: uid(5),
+          subjectType: "action", agent: "copywriter", rule, facts }) as any;
       expect(r.flags.map((f: any) => f.id)).toContain(id);
     });
   it.each(Object.entries(TEXT))("%s is raised by classification",
@@ -87,7 +88,7 @@ describe("every never item has a route, and every route a test", () => {
     "%s is raised by the host, by name", async (id) => {
       const k = await flaggerKit();
       const r = await k.flagger.flagFromHost({ client: k.client,
-        subject: uid(5), agent: "copywriter", flag: id,
+        subject: uid(5), subjectType: "action", agent: "copywriter", flag: id,
         ref: uid(6) }) as any;
       expect(r.flags.map((f: any) => f.id)).toEqual([id]);
     });
@@ -95,7 +96,7 @@ describe("every never item has a route, and every route a test", () => {
     "%s is refused as a host route", async (id) => {
       const k = await flaggerKit();
       expect(await k.flagger.flagFromHost({ client: k.client,
-        subject: uid(5), agent: "copywriter", flag: id,
+        subject: uid(5), subjectType: "action", agent: "copywriter", flag: id,
         ref: uid(6) })).toMatchObject({ ok: false,
         code: "not-a-host-route" });
     });
@@ -103,7 +104,8 @@ describe("every never item has a route, and every route a test", () => {
     async () => {
       const k = await flaggerKit();
       const r = await k.flagger.flagFacts({ client: k.client,
-        subject: uid(5), agent: "copywriter", rule: "spend",
+        subject: uid(5),
+          subjectType: "action", agent: "copywriter", rule: "spend",
         facts: { amount: "not money" } }) as any;
       expect(r.flags.map((f: any) => f.id)).toEqual(
         ["spend-above-a-limit"]);

@@ -24,7 +24,9 @@ import {
   type MarketingFlaggerEnv, type MarketingFlaggerOptions,
   type MarketingFlaggerPorts,
 } from "./flagger-raise";
-import { marketingReadFlags, marketingReadMarker } from "./flagger-store";
+import {
+  marketingReadFlags, marketingReadMarker, type MarketingSubject,
+} from "./flagger-store";
 import { marketingFlagText } from "./flagger-text";
 
 export * from "./flagger-classifier";
@@ -33,11 +35,14 @@ export type { MarketingStoredFlag } from "./flagger-store";
 export type { MarketingTextOutcome } from "./flagger-text";
 
 const Action = z.strictObject({ client: MarketingClientId, action: Id });
+const Type = z.enum(["action", "incoming"]);
 const Facts = z.strictObject({ client: MarketingClientId, subject: Id,
-  agent: MarketingAgentId, rule: z.enum(MARKETING_FLAG_RULES),
+  subjectType: Type, agent: MarketingAgentId,
+  rule: z.enum(MARKETING_FLAG_RULES),
   facts: z.unknown() });
 const Host = z.strictObject({ client: MarketingClientId, subject: Id,
-  agent: MarketingAgentId, flag: MarketingNeverId, ref: Id.optional() });
+  subjectType: Type, agent: MarketingAgentId, flag: MarketingNeverId,
+  ref: Id.optional() });
 
 const RULES: Record<(typeof MARKETING_FLAG_RULES)[number],
   (f: unknown) => MarketingRaised> = {
@@ -74,10 +79,10 @@ export function marketingFlagger(
     const r = await ports.store.get(client, "action", id);
     return r.ok ? r.record : null;
   };
-  const raise = async (client: string, subject: string, agent: string,
-    raises: readonly MarketingRaise[]) => {
+  const raise = async (client: string, subject: MarketingSubject,
+    agent: string, raises: readonly MarketingRaise[]) => {
     const made = await marketingRaiseAll(env, client, subject, raises,
-      { kind: "agent", agent: agent as never });
+      { kind: "agent", agent: agent as never }, "host");
     return made.ok ? marketingSettle(env, client, [subject], "to-release")
       : made;
   };
@@ -91,8 +96,9 @@ export function marketingFlagger(
         evidence: "text-not-classified" }];
   };
   const subjects = (a: { id: string; payload: { type: string;
-    ref: string } }) => a.payload.type === "reply"
-    ? [a.id, a.payload.ref] : [a.id];
+    ref: string } }): MarketingSubject[] => a.payload.type === "reply"
+    ? [{ type: "action", id: a.id }, { type: "incoming",
+      id: a.payload.ref }] : [{ type: "action", id: a.id }];
   return {
     /** Raises the flags a stored action's own facts call for, and says
      * every flag now standing against it (or its comment). */
@@ -105,8 +111,9 @@ export function marketingFlagger(
       if (!day.ok) return marketingRefuse("no-clock", "the clock is down");
       const raises = [...await marketingActionRaises(ports.store, a.client,
         a, day.date), ...await unclassified(a)];
-      const made = await marketingRaiseAll(env, a.client, a.id, raises,
-        { kind: "agent", agent: a.agent });
+      const made = await marketingRaiseAll(env, a.client,
+        { type: "action", id: a.id }, raises, { kind: "agent",
+          agent: a.agent }, "rule");
       return made.ok ? marketingSettle(env, a.client, subjects(a),
         "to-release") : made;
     }),
@@ -128,7 +135,8 @@ export function marketingFlagger(
       if (!p.success) return bad("the rule, subject and agent are needed");
       const raises = marketingRaisesOf(RULES[p.data.rule](p.data.facts),
         marketingGuardOf(p.data.rule));
-      return raise(p.data.client, p.data.subject, p.data.agent, raises);
+      return raise(p.data.client, { type: p.data.subjectType,
+        id: p.data.subject }, p.data.agent, raises);
     }),
     /** Raises a flag whose fact only the host layer can know. The
      * evidence is the item and, if given, one id: no free text. */
@@ -140,8 +148,8 @@ export function marketingFlagger(
           "this flag is raised by its own rule, not by the host");
       }
       const evidence = [p.data.flag, p.data.ref].filter(Boolean).join(" ");
-      return raise(p.data.client, p.data.subject, p.data.agent,
-        [{ id: p.data.flag, evidence }]);
+      return raise(p.data.client, { type: p.data.subjectType,
+        id: p.data.subject }, p.data.agent, [{ id: p.data.flag, evidence }]);
     }),
   };
 }

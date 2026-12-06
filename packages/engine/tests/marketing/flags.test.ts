@@ -220,7 +220,7 @@ describe("classification of outside words", () => {
     fc.assert(fc.property(fc.string(), fc.string(), (a, s) => {
       const r = classify([{ question: "legal", answer: a, sure: s }]);
       return r.ok && r.raises.every((x) =>
-        /^[a-z0-9 .:=-]+$/.test(x.evidence));
+        /^[a-z0-9 -]+$/.test(x.evidence));
     }));
   });
 });
@@ -267,7 +267,7 @@ describe("round 2: the stored action decides some flags itself", () => {
     expect(ids(act({ releases: [{}] }))).toHaveLength(1);
   });
   it("flags a payload that charges or sets an account limit", () => {
-    for (const t of ["charge", "account-limit"]) {
+    for (const t of ["charge", "account-limit", "raise-campaign-total"]) {
       expect(act({ payloadType: t })).toMatchObject({ ok: true,
         raises: [{ id: "change-billing-or-raise-a-cap" }] });
     }
@@ -277,7 +277,7 @@ describe("round 2: the stored action decides some flags itself", () => {
     expect(act({ classId: "nope" })).toMatchObject({ ok: false });
   });
   it("reads the money payloads from the contract", () => {
-    expect(MARKETING_MONEY_PAYLOADS.length).toBe(4);
+    expect(MARKETING_MONEY_PAYLOADS.length).toBe(6);
   });
 });
 

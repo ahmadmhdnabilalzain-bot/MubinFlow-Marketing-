@@ -1,21 +1,20 @@
-// Where flags live. A flag is one queue item that holds one flag, made
-// once under an id taken from the client, the subject and the item. No
-// function here removes or replaces one. Only an item of exactly that
-// shape is a flag; one that has the key and not the shape is a fault,
-// and a fault is never read as "no flag".
+// Where flags live. A flag is the contract's `MarketingFlag` under its
+// own key (client, subject, never id), made once. No function here
+// removes or replaces one. Only a record that parses as a flag, under
+// its own key, is a flag; one that has the key and does not parse is a
+// fault, and a fault is never read as "no flag". The record of a first
+// classification of a comment is kept here too, as an interim queue
+// item (contract: missing).
 import { createHash } from "node:crypto";
-import { MARKETING_NEVER, type MarketingNeverId } from "@payroll/contract";
+import {
+  MARKETING_NEVER, MarketingFlag, marketingFlagId,
+  type MarketingNeverId,
+} from "@payroll/contract";
 import {
   marketingFlagEvidenceOk, marketingFlagPerson, MARKETING_REPLY_CLASSES,
   type MarketingRaise, type MarketingReplyClass,
 } from "@payroll/engine/marketing";
 import type { MarketingAudit, MarketingStoreOps } from "../ports";
-
-/** A flag as read back: what, when, why, and whose it is to decide. */
-export type MarketingStoredFlag = {
-  id: MarketingNeverId; raisedAt: string; evidence: string;
-  person: "client" | "operator" | "no-one"; item: string;
-};
 
 /** A UUID-shaped id made from parts: the same parts, the same id. */
 export function marketingFlagKey(...parts: string[]): string {
@@ -24,63 +23,62 @@ export function marketingFlagKey(...parts: string[]): string {
     + `8${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
-/** The id of the queue item that holds a flag. */
-export const marketingFlagItemId = (
-  client: string, subject: string, id: string,
-) => marketingFlagKey(client, "flag", subject, id);
+/** What a flag is raised on: an action, or something that came in. */
+export type MarketingSubject = { type: "action" | "incoming"; id: string };
 
-const SHAPE = /^flag: ([a-z0-9-]+) \(([a-z0-9=\- ]+)\)$/;
-type Record = { id: string; client: string; for: string; state: string;
-  prepared: { summary: string; documents: unknown[]; actions: string[] };
-  flags: { id: string; raisedAt: string }[]; createdAt: string };
+/** A flag as read back: what, when, why, and whose it is to decide. */
+export type MarketingStoredFlag = {
+  id: MarketingNeverId; raisedAt: string; evidence: string;
+  route: "rule" | "classification" | "host";
+  person: "client" | "operator" | "no-one";
+  /** The id of the stored flag record. */
+  item: string;
+};
 
-/** The flag a queue item holds, or null when it is not one of ours. */
-function parseFlag(client: string, subject: string, id: MarketingNeverId,
-  r: Record): MarketingStoredFlag | null {
-  const person = marketingFlagPerson(id);
-  const m = SHAPE.exec(r.prepared.summary);
-  const f = r.flags[0];
-  const ok = r.id === marketingFlagItemId(client, subject, id)
-    && r.client === client && r.flags.length === 1 && f?.id === id
-    && r.prepared.actions.length === 1 && r.prepared.actions[0] === subject
-    && r.prepared.documents.length === 0 && m !== null && m[1] === id
-    && marketingFlagEvidenceOk(m[2])
-    && r.for === (person === "client" ? "client" : "operator");
-  return ok && f && m ? { id, raisedAt: f.raisedAt, evidence: m[2] as string,
-    person, item: r.id } : null;
+/** The audit trail names a flag by an id of the trail's own shape. */
+export const marketingFlagAuditKey = (client: string, flagId: string) =>
+  marketingFlagKey(client, "flag-audit", flagId);
+
+/** The flag a stored record holds, or null when it is not that flag. */
+function parseFlag(client: string, subject: MarketingSubject,
+  never: MarketingNeverId, raw: unknown): MarketingStoredFlag | null {
+  const p = MarketingFlag.safeParse(raw);
+  const f = p.success ? p.data : null;
+  const ok = f && f.client === client && f.never === never
+    && f.subject.type === subject.type && f.subject.id === subject.id
+    && f.evidence.every((w) => marketingFlagEvidenceOk(w));
+  return ok ? { id: never, raisedAt: f.raisedAt, route: f.route,
+    evidence: f.evidence.join(" "), item: f.id,
+    person: marketingFlagPerson(never) } : null;
 }
 
 type Done = { ok: true; flag: MarketingStoredFlag; created: boolean }
   | { ok: false; message: string; unreadable?: true };
 
-/** Stores a flag once. A flag already stored is returned unchanged; an
- * item under its key that is not a flag is a fault. */
+/** Stores a flag once. A flag already stored is returned unchanged; a
+ * record under its key that is not that flag is a fault. */
 export async function marketingStoreFlag(
   store: Pick<MarketingStoreOps, "create" | "get">,
-  client: string, subject: string, raise: MarketingRaise, now: string,
+  client: string, subject: MarketingSubject, raise: MarketingRaise,
+  route: MarketingStoredFlag["route"], now: string,
 ): Promise<Done> {
-  if (!marketingFlagEvidenceOk(raise.evidence)) {
-    return { ok: false, message: "the evidence is not of the fixed words" };
-  }
-  const item = marketingFlagItemId(client, subject, raise.id);
-  const person = marketingFlagPerson(raise.id);
-  const made = await store.create(client, "queue-item", {
-    id: item, client, for: person === "client" ? "client" : "operator",
-    prepared: { summary: `flag: ${raise.id} (${raise.evidence})`,
-      documents: [], actions: [subject] },
-    flags: [{ id: raise.id, raisedAt: now }], state: "waiting",
-    createdAt: now,
-  });
+  const id = marketingFlagId(client, subject, raise.id);
+  const record = { id, client, subject, never: raise.id, raisedAt: now,
+    route, evidence: raise.evidence.split(" ") };
+  const made = marketingFlagEvidenceOk(raise.evidence)
+    ? await store.create(client, "flag", record) : null;
+  if (!made) return { ok: false, message: "the evidence is not fixed words" };
   if (made.ok) {
-    return { ok: true, created: true, flag: { id: raise.id, raisedAt: now,
-      evidence: raise.evidence, person, item } };
+    const flag = parseFlag(client, subject, raise.id, record);
+    return flag ? { ok: true, created: true, flag }
+      : { ok: false, message: "the flag is not whole" };
   }
   if (made.code !== "exists") return { ok: false, message: made.message };
-  const was = await store.get(client, "queue-item", item);
+  const was = await store.get(client, "flag", id);
   const held = was.ok ? parseFlag(client, subject, raise.id, was.record)
     : null;
   return held ? { ok: true, created: false, flag: held }
-    : { ok: false, message: "a flag's item cannot be read",
+    : { ok: false, message: "a flag's record cannot be read",
       unreadable: true };
 }
 
@@ -89,21 +87,22 @@ export type MarketingFlagRead =
   | { ok: true; flags: MarketingStoredFlag[] } | { ok: false };
 
 async function audited(audit: Pick<MarketingAudit, "list">, client: string,
-  subjects: readonly string[]): Promise<Set<string> | null> {
+  subjects: readonly MarketingSubject[]): Promise<Set<string> | null> {
   const r = await audit.list(client);
   if (!r.ok) return null;
+  const ids = subjects.map((s) => s.id);
   return new Set(r.entries.filter((e) => e.kind === "action"
-    && e.refersTo.length === 2 && subjects.includes(e.refersTo[0] as string))
+    && e.refersTo.length === 2 && ids.includes(e.refersTo[0] as string))
     .map((e) => e.refersTo[1] as string));
 }
 
-/** Every flag standing against these subjects, oldest first. Any item
+/** Every flag standing against these subjects, oldest first. Any record
  * under a flag's key that is not a flag, any flag the audit trail names
  * that the Store lacks, and any read that fails: not readable. */
 export async function marketingReadFlags(
   ports: { store: Pick<MarketingStoreOps, "get">;
     audit: Pick<MarketingAudit, "list"> },
-  client: string, subjects: readonly string[],
+  client: string, subjects: readonly MarketingSubject[],
 ): Promise<MarketingFlagRead> {
   const said = await audited(ports.audit, client, subjects);
   if (!said) return { ok: false };
@@ -111,19 +110,19 @@ export async function marketingReadFlags(
   const found = new Set<string>();
   for (const subject of subjects) {
     for (const { id } of MARKETING_NEVER) {
-      const item = marketingFlagItemId(client, subject, id);
-      const r = await ports.store.get(client, "queue-item", item);
+      const key = marketingFlagId(client, subject, id);
+      const r = await ports.store.get(client, "flag", key);
       if (!r.ok && r.code !== "not-found") return { ok: false };
       if (!r.ok) continue;
       const f = parseFlag(client, subject, id, r.record);
       if (!f) return { ok: false };
-      found.add(item);
+      found.add(marketingFlagAuditKey(client, key));
       out.push(f);
     }
   }
-  const lost = [...said].some((k) => !found.has(k) && subjects.some(
-    (s) => MARKETING_NEVER.some((n) => marketingFlagItemId(client, s,
-      n.id) === k)));
+  const lost = [...said].some((k) => !found.has(k)
+    && subjects.some((s) => MARKETING_NEVER.some((n) =>
+      marketingFlagAuditKey(client, marketingFlagId(client, s, n.id)) === k)));
   return lost ? { ok: false } : { ok: true, flags: out.sort((a, b) =>
     a.raisedAt.localeCompare(b.raisedAt) || a.id.localeCompare(b.id)) };
 }

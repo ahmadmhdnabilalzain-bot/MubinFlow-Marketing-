@@ -118,11 +118,13 @@ describe("a flag stands", () => {
   it("is made once and never changed by a second raise", async () => {
     const k = await flaggerKit();
     const first = await k.flagger.flagFromHost({ client: k.client,
-      subject: uid(5), agent: "copywriter", flag: "bypass-consent"
+      subject: uid(5),
+        subjectType: "action", agent: "copywriter", flag: "bypass-consent"
     }) as any;
     k.host.test.clock.advance(60_000);
     const again = await k.flagger.flagFromHost({ client: k.client,
-      subject: uid(5), agent: "copywriter", flag: "bypass-consent"
+      subject: uid(5),
+        subjectType: "action", agent: "copywriter", flag: "bypass-consent"
     }) as any;
     expect(again.flags).toEqual(first.flags);
     expect(again.flags[0].raisedAt).toBe(first.flags[0].raisedAt);
@@ -137,7 +139,8 @@ describe("a flag stands", () => {
     async () => {
       const k = await flaggerKit();
       const call = () => k.flagger.flagFromHost({ client: k.client,
-        subject: uid(5), agent: "copywriter", flag: "bypass-consent" });
+        subject: uid(5),
+          subjectType: "action", agent: "copywriter", flag: "bypass-consent" });
       await call(); await call();
       const trail = await k.host.ports.audit.list(k.client);
       expect(trail.ok && trail.entries.filter((e) =>
@@ -149,6 +152,7 @@ describe("a flag stands", () => {
   it("tells the client's owner of a flag the client decides", async () => {
     const k = await flaggerKit();
     await k.flagger.flagFromHost({ client: k.client, subject: uid(5),
+      subjectType: "action",
       agent: "copywriter", flag: "edit-a-live-site-itself" });
     const sw = await k.host.ports.store.get(k.client, "switch", k.client);
     const to = { kind: "user", role: "client-owner", userId: sw.ok
@@ -159,6 +163,7 @@ describe("a flag stands", () => {
   it("tells the operator of a flag no one may release", async () => {
     const k = await flaggerKit();
     await k.flagger.flagFromHost({ client: k.client, subject: uid(5),
+      subjectType: "action",
       agent: "copywriter", flag: "promise-a-result",  });
     const r = await k.host.ports.notify.list(k.client, { kind: "operator" });
     expect(r.ok && r.items.map((i) => i.kind)).toEqual(["operator-advice"]);

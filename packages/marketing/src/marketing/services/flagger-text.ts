@@ -14,7 +14,8 @@ import {
 import { marketingRefuse, type MarketingRefusal } from "../ports";
 import {
   marketingRaiseAll, marketingReplyOwner, marketingSettle,
-  marketingTellOnce, marketingRecipient, marketingWithin,
+  marketingTellOnce, marketingRecipient, marketingSureness,
+  marketingWithin,
   type MarketingFlaggerCode, type MarketingFlaggerEnv,
   type MarketingRaisedFlag,
 } from "./flagger-raise";
@@ -39,6 +40,8 @@ export type MarketingTextOutcome = {
 
 const DELETION: MarketingNeverId = "delete-live-data-or-accounts";
 const REPLY: MarketingNeverId = "reply-to-complaint-or-regulated-question";
+const incoming = (e: { id: string }) =>
+  ({ type: "incoming" as const, id: e.id });
 const sha = (t: string) => createHash("sha256").update(t).digest("hex");
 
 type Plan = { replyClass: MarketingReplyClass; raises: MarketingRaise[];
@@ -73,7 +76,7 @@ async function planOf(env: MarketingFlaggerEnv,
   }
   const answers = await ask(env, e.client, e.textData);
   const c = marketingFlagFromAnswers({ answers,
-    minSure: env.options.minSure ?? "high" });
+    minSure: await marketingSureness(env) });
   if (!c.ok) return { replyClass: "unclear", failed: true,
     raises: [{ id: REPLY, evidence: "not-classified" }] };
   const failed = answers === undefined;
@@ -90,7 +93,8 @@ async function firstSight(env: MarketingFlaggerEnv,
   e: MarketingCallbackEvent, textKey: string): Promise<Known | Refusal> {
   const plan = await planOf(env, e);
   const who = marketingReplyOwner();
-  const made = await marketingRaiseAll(env, e.client, e.id, plan.raises, who);
+  const made = await marketingRaiseAll(env, e.client, incoming(e),
+    plan.raises, who, "classification");
   if (!made.ok) return made;
   const now = await env.ports.clock.now();
   if (!now.ok) return marketingRefuse("no-clock", "the clock is down");
@@ -125,8 +129,8 @@ async function run(env: MarketingFlaggerEnv, e: MarketingCallbackEvent) {
     ? [{ id: REPLY, evidence: "classification-unreadable" }]
     : known.textKey === textKey ? []
       : [{ id: REPLY, evidence: "event-changed" }];
-  const more = await marketingRaiseAll(env, e.client, e.id, extra,
-    marketingReplyOwner());
+  const more = await marketingRaiseAll(env, e.client, incoming(e), extra,
+    marketingReplyOwner(), "classification");
   return more.ok ? { known, textKey } : more;
 }
 
@@ -144,7 +148,7 @@ export async function marketingFlagText(
   return env.serial(`text|${e.client}|${e.id}`, async () => {
     const r = await run(env, e);
     if ("ok" in r) return r;
-    const s = await marketingSettle(env, e.client, [e.id], "to-read");
+    const s = await marketingSettle(env, e.client, [incoming(e)], "to-read");
     return s.ok ? finish(env, e, r.known, r.textKey, s) : s;
   });
 }

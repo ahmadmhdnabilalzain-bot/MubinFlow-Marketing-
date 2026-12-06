@@ -117,11 +117,12 @@ const WORDS = new Set<string>([
   "text-not-classified", "event-changed", "classifier-unavailable",
   "classification-unreadable", "strategy-role", "project-manager-role",
   "signer-is-agent", "signer-missing", "charge-payload",
-  "account-limit-payload", "sender-authentication", "site-prices-legal",
+  "account-limit-payload", "raise-total-payload",
+  "sender-authentication", "site-prices-legal",
   "billing-cap", "safeguard", "release-widening", "contract-price",
   ...MARKETING_NEVER.map((n) => n.id),
   ...MARKETING_FLAG_QUESTIONS.flatMap((q) =>
-    VERDICTS.map((v) => `${q}=${v}`)),
+    VERDICTS.map((v) => `${q}-${v}`)),
 ]);
 
 /** Whether evidence is a few words of the fixed list, and at most one
@@ -327,7 +328,8 @@ export function marketingFlagConsent(input: unknown): MarketingRaised {
  * an action carrying one, or an amount, is spend-checked whatever its
  * class says. */
 export const MARKETING_MONEY_PAYLOADS: readonly string[] = [
-  "boost", "campaign", "charge", "account-limit",
+  "boost", "campaign", "charge", "account-limit", "update-campaign",
+  "raise-campaign-total",
 ].filter((t) => (MarketingActionPayload.shape.type.options as string[])
   .includes(t));
 
@@ -379,6 +381,9 @@ export function marketingFlagAction(input: unknown): MarketingRaised {
   }
   if (f.payloadType === "charge") add(BILLING, "charge-payload");
   if (f.payloadType === "account-limit") add(BILLING, "account-limit-payload");
+  if (f.payloadType === "raise-campaign-total") {
+    add(BILLING, "raise-total-payload");
+  }
   const seen = new Set<string>();
   return raised(out.filter((r) => !seen.has(r.id) && seen.add(r.id)));
 }
@@ -455,7 +460,7 @@ export function marketingFlagFromAnswers(input: unknown): MarketingClassified {
     const hit = r.questions.filter((q) => verdicts[q] !== "no");
     if (hit.length === 0) continue;
     raises.push({ id: id as MarketingNeverId, evidence:
-      hit.map((q) => `${q}=${verdicts[q]}`).join(" ") });
+      hit.map((q) => `${q}-${verdicts[q]}`).join(" ") });
   }
   const classes = of("yes").map((q) => CLASS_OF[q]).sort((a, b) =>
     MARKETING_REPLY_CLASSES.indexOf(a) - MARKETING_REPLY_CLASSES.indexOf(b));
