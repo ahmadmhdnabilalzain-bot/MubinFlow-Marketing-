@@ -234,6 +234,14 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
     `docs/plan/stronger-than-any-agency.md`. RUNNING for it: four
     scouts (`claude/s4-scout-sa`, `-sb`, `-sc`, `-sd`;
     `docs/briefs/s4-scouts-stronger-than-any-agency.md`).
+  - Scout SB's note is MERGED (`docs/research/s4-sb.md`); an
+    addendum on the services the owner already uses is coming on
+    its branch. SA and SC have reported and are tightening their
+    notes; SD is at work. RUNNING for the plan's later phases:
+    `claude/s4-ev`, the agents' tests run for real
+    (`docs/briefs/s4-ev-live-evals.md`); `claude/s4-gm`, made
+    pictures, film, voice and music behind the Media port, with
+    nothing bought (`docs/briefs/s4-gm-made-media.md`).
   - HK was read by an independent reader and is NOT merged. Its
     second round runs in two parts
     (`docs/briefs/s3-hk2-the-case-written-once.md`): part A on
