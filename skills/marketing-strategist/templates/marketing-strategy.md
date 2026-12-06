@@ -44,7 +44,10 @@ bridge per scenario. At most three objectives.
   month, a week) is in the KPI's name. Not-known baselines say how found.
 - Targets table: KPI | Floor | Target | Stretch | Date | Basis. One row
   per KPI; the basis is a short phrase naming the source of the numbers.
-- Guardrails table: Guardrail | Limit | Why.
+- Ceiling check: whether the base case meets the client's cost ceiling,
+  with the arithmetic and what closes any gap.
+- Guardrails table: Guardrail | Limit | Why. Include the client's cost
+  ceiling and the same ceiling per customer.
 
 ## Audience and positioning
 - Target segments and excluded segments, each excluded one with a reason.
@@ -53,6 +56,8 @@ bridge per scenario. At most three objectives.
   reason 1 to 3, call to action per journey stage.
 - Language approach: Arabic, English and others, per segment.
 - Claims register table: Claim | Proof | Signed off by.
+- Image and wording rules: the rules on images, before-and-after
+  material and superlatives that bind the claims, and who decides.
 
 ## Journey and channel plan
 - Journey map table: Step | Days | Drop % | Evidence grade. The first
@@ -63,13 +68,23 @@ bridge per scenario. At most three objectives.
 - Rejected channels table: Channel | Rule it failed | Reason.
 
 ## Brand and activation balance
-- Split: reach % and conversion %, with the reasoning.
-- Evidence grade of the split: measured, benchmarked, inferred or assumed.
+- Split: reach % and conversion %, with the reasoning, including what the
+  evidence does not decide.
+- Evidence grade of the split: one word: measured, benchmarked, inferred
+  or assumed.
 
 ## Budget and forecast
 - Funnel table: Stage | Rate | Source | Grade.
-- Unit economics on contribution: contribution per sale AED, break-even
-  return on ad spend, target cost per customer AED, payback months.
+- Contribution per sale: AED per customer over the stated horizon (twelve
+  months for a clinic, one order for a shop).
+- First-sale contribution: AED on the first sale; the same figure as
+  contribution per sale where the first sale is the only one.
+- Break-even return on ad spend: a ratio, with its basis.
+- Target cost per customer: AED at the plan's cost per booking or order;
+  one value.
+- Payback months: cost per customer over monthly contribution.
+- Basis of the unit economics: the working and the assumptions behind the
+  five lines above, in one or two lines, each assumption marked.
 - Revenue bridge table, every scenario itemised (pessimistic, base,
   optimistic): Scenario | Line | Unit | Amount, ending with a total line
   per scenario. Unit is AED (a month), or bookings or jobs (a month) when

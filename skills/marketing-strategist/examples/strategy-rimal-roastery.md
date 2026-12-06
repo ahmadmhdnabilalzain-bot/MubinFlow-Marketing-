@@ -20,7 +20,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 - Situation: AED 210,000 a month; goal AED 400,000 within nine months
   with marketing efficiency of at least 4; media AED 35,000. Contribution
   before advertising is AED 53.59 an order (38.8%), so break-even return
-  on ad spend is 2.58 (138 / 53.59) [fixture].
+  on ad spend is 2.58 (138 / 53.59).
 - Diagnosis: the efficiency target allows AED 100,000 of total marketing
   spend at AED 400,000, so money is not the constraint; growth is. The
   email list of 9,400 (6,100 with consent on record) gets one welcome
@@ -154,9 +154,9 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 
 ## Brand and activation balance
 - Split: about 69% reach (prospecting, TikTok and creator boosts, AED
-  24,000) and 31% conversion (search and retargeting, AED 11,000).
-- Evidence grade: assumed. The 60:40 finding is UK award data and does
-  not decide this case [S29].
+  24,000) and 31% conversion (search and retargeting, AED 11,000). The
+  60:40 finding is UK award data and does not decide this case.
+- Evidence grade: assumed.
 
 ## Budget and forecast
 - Funnel table:
@@ -168,16 +168,19 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | 90-day reorder | 34% | fixture | measured |
 | Email consent on record | 6,100 of 9,400 | fixture | measured |
 
-- Contribution per sale: AED 53.59 per order (38.8 percent of AED 138),
-  after goods, card fee, delivery, packaging and the expected refusal cost
-  of AED 5.45 [fixture].
-- Break-even return on ad spend: 2.58 (138 / 53.59).
-- Target cost per customer: AED 60; the ceiling is AED 71.80, the 90-day
-  contribution per customer (1.34 x 53.59, with 34 percent reordering in
-  90 days). The first-order loss at AED 60 is AED 6.41.
-- Payback months: cost over monthly contribution per customer (AED 23.93,
-  71.80 / 3): AED 60 gives 2.5, AED 50 gives 2.1, AED 90 gives 3.8, beyond
-  90 days (measurement pack, unit economics file).
+- Contribution per sale: AED 53.59 per order.
+- First-sale contribution: AED 53.59, the same as the order.
+- Break-even return on ad spend: 2.58.
+- Target cost per customer: AED 60.
+- Payback months: 2.5.
+- Basis of the unit economics: 53.59 is 38.8 percent of AED 138 after
+  goods, card fee, delivery, packaging and the expected refusal cost of
+  AED 5.45; break-even is 138 / 53.59; the first-order loss at AED 60 is
+  AED 6.41; payback is cost over monthly contribution per customer (AED
+  23.93, which is 1.34 x 53.59 / 3, with 34 percent reordering in 90
+  days): AED 60 gives 2.5, AED 50 gives 2.1, AED 90 gives 3.8, beyond 90
+  days. Method: the [measurement](../../measurement/SKILL.md) pack, unit
+  economics file.
 - Revenue bridge, AED a month, from today's 210,000 (subscriptions
   37,800). Refusals: 3.9% of placed orders bring no revenue. Acquisition
   spend is AED 32,000 of the AED 35,000 media; AED 3,000 retargets.
