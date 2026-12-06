@@ -10,3 +10,6 @@ export * from "./runner-pg";
 export * from "./runner-pglite";
 export * from "./sql";
 export * from "./store";
+export * from "./sigv4";
+export * from "./scope";
+export * from "./stmts";

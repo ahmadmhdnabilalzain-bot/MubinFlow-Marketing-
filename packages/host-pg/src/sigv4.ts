@@ -31,6 +31,14 @@ export function uriEncode(s: string, keepSlash = false): string {
   return out;
 }
 
+/** The key a day's, a Region's and a service's signatures use. */
+export function signingKey(secret: string, day: string, region: string,
+  service: string): Buffer {
+  let k = hmac(`AWS4${secret}`, day);
+  for (const part of [region, service, "aws4_request"]) k = hmac(k, part);
+  return k;
+}
+
 /** The headers that sign a request with no query string. */
 export function signRequest(r: {
   method: string; host: string; path: string; body: Uint8Array;
@@ -52,10 +60,7 @@ export function signRequest(r: {
   const scope = `${day}/${r.region}/${r.service}/aws4_request`;
   const toSign = ["AWS4-HMAC-SHA256", stamp, scope, hex(canonical)]
     .join("\n");
-  let k = hmac(`AWS4${r.keys.secretAccessKey}`, day);
-  for (const part of [r.region, r.service, "aws4_request"]) {
-    k = hmac(k, part);
-  }
+  const k = signingKey(r.keys.secretAccessKey, day, r.region, r.service);
   const signature = createHmac("sha256", k).update(toSign).digest("hex");
   const { host: _host, ...send } = sign;
   return { ...send, authorization: `AWS4-HMAC-SHA256 Credential=`

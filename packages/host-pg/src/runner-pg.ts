@@ -49,9 +49,14 @@ export function pgRunner(pool: PgPoolLike): SqlRunner {
   };
 }
 
-/** Opens a pool on a connection string taken from the environment. */
+/** Opens a pool on a connection string taken from the environment.
+ * `searchPath` puts every connection in one schema (the live proof
+ * gives each test its own). The pool needs two connections at least:
+ * a Store step may call the audit while its transaction is open. */
 export async function connectPg(connectionString: string,
-  max = 10): Promise<SqlRunner> {
+  o: { max?: number; searchPath?: string } = {}): Promise<SqlRunner> {
   const { default: pg } = await import("pg");
-  return pgRunner(new pg.Pool({ connectionString, max }) as PgPoolLike);
+  return pgRunner(new pg.Pool({ connectionString, max: o.max ?? 10,
+    ...(o.searchPath ? { options: `-c search_path=${o.searchPath}` } : {}),
+  }) as unknown as PgPoolLike);
 }

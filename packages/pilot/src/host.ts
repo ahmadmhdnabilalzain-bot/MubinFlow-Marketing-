@@ -10,12 +10,14 @@ import {
   marketingQueue, marketingRefuse, marketingScriptedClassifier,
   marketingSwitches, marketingToolHost, type MarketingClock,
   type MarketingAdapterCapability, type MarketingFiles,
-  type MarketingMedia, type MarketingPorts, type MarketingRunner,
+  type MarketingMedia, type MarketingMemoryHost, type MarketingPorts,
+  type MarketingRunner,
   type MarketingSecrets, type MarketingViewer,
   marketingScreenFromClassifier, type MarketingClassifier,
   type MarketingIntakeScreen, type MarketingIntakeSorter,
 } from "@payroll/marketing/marketing";
-import { openFileHost, type FileHost } from "@payroll/marketing-host-file";
+import { openFileHost } from "@payroll/marketing-host-file";
+import { openPgHost, type SqlRunner } from "@payroll/marketing-host-pg";
 import {
   createRunner, modelSorter, sdkAsk, sdkSession, type ModelSession,
   type RunLimits,
@@ -69,6 +71,9 @@ export type PilotOptions = {
   /** Seconds a walk holds the client; the walk renews it while it
    * runs, and a busy machine must not lose it. 60 if unset. */
   leaseSeconds?: number;
+  /** Keeps the records, trail and files in this database instead of
+   * the folder (`@payroll/marketing-host-pg`). Off by default. */
+  database?: SqlRunner;
   /** Only for tests: lets the folder lie inside the repository. */
   allowInsideRepository?: boolean;
 };
@@ -105,13 +110,16 @@ export type Pilot = Awaited<ReturnType<typeof build>>;
 /** Opens the run folder's host and builds the services over it. */
 export async function openPilot(o: PilotOptions) {
   const clock = o.clock ?? realClock();
-  const r = await openFileHost(hostDir(o.folder), { clock,
-    ...(o.allowInsideRepository ? { allowInsideRepository: true } : {}) });
+  const r = o.database ? await openPgHost(o.database, { clock })
+    : await openFileHost(hostDir(o.folder), { clock,
+      ...(o.allowInsideRepository ? { allowInsideRepository: true } : {}) });
   if (!r.ok) return marketingRefuse(r.code, r.message);
   return marketingOk({ pilot: build(o, r.host, clock) });
 }
 
-function build(o: PilotOptions, host: FileHost, clock: MarketingClock) {
+type Hosted = MarketingMemoryHost & { close(): Promise<void> };
+
+function build(o: PilotOptions, host: Hosted, clock: MarketingClock) {
   const limits = o.limits ?? LIMITS;
   const base = host.ports;
   const runner: MarketingRunner = { run: (client, input) =>

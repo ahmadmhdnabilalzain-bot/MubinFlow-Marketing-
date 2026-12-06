@@ -55,7 +55,8 @@ export function keysFromSecrets(o: {
     } catch { return null; }
   };
   return async () => {
-    const accessKeyId = await open(o.id), secretAccessKey = await open(o.secret);
+    const accessKeyId = await open(o.id);
+    const secretAccessKey = await open(o.secret);
     if (!accessKeyId) return { missing: o.id.name };
     if (!secretAccessKey) return { missing: o.secret.name };
     return { keys: { accessKeyId, secretAccessKey } };
@@ -84,7 +85,8 @@ export function objectBlobs(c: ObjectConfig): BlobStore {
         k.keys));
     }
   };
-  const refused = (r: { status: number; body: Uint8Array; keys: SigningKeys }) =>
+  type Answer = { status: number; body: Uint8Array; keys: SigningKeys };
+  const refused = (r: Answer) =>
     new BlobError("refused", `the object store answered ${r.status}: `
       + words(new TextDecoder().decode(r.body), r.keys));
   return {
