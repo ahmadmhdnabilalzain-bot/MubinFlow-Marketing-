@@ -10,8 +10,9 @@ what is Firm, then what is Plausible and testable.
    memo ([access decision](../access-decision.md)). Done when logs show
    200 responses for search bots; allow ~24 hours for OpenAI and
    Perplexity to reflect changes [S1][S14].
-2. Verify Search Console and Bing Webmaster Tools; set the analytics
-   channel for AI referrers ([measurement](../measurement.md)).
+2. Verify Search Console and Bing Webmaster Tools; check how AI
+   referrals group in analytics ([measurement](../measurement.md); the
+   rules are in the measurement pack, file `utm-convention`).
 3. Correct wrong facts on owned pages and profiles.
 4. Done when the baseline is recorded.
 
