@@ -1840,3 +1840,32 @@ screen of 4o) and corrects the lead:
 - **For the recommendation stage (4at):** the client's choice at
   its end is a choice of what to buy, not a review of the
   agency's work.
+
+### 4ba. The rival study is ours; a library by field (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-46.md`.
+
+- **Never shown to the client.** The study of a client's rivals
+  is the agency's own working paper. It is not put in front of
+  the client and the client is not told who was studied. The
+  recommendation of 4at speaks of what the agency will do, not
+  of whom it studied.
+- **Better, never a copy.** The study exists to find what the
+  leaders do not do.
+- **Every quarter, and beforehand.** A library is kept for every
+  kind of business that could be a client, city by city across
+  the Emirates, so that when a client's profile and licence
+  arrive the field is already known
+  (`docs/briefs/s4-fl-field-library.md`). The map and the
+  method live in the repository; the named businesses and what
+  was learnt of them are kept outside it while it is public.
+- **The client is read whole**: the profile, the licence, the
+  website and its own pages: what it posts, what it sells, how
+  often it makes offers (4aw; its own pages are read through the
+  access it gives at set-up).
+- **No offer is ever made up.** A discount, a sale, a price or a
+  deadline appears in content only when the client entered that
+  offer at set-up or when starting the campaign. The lead ties
+  this to the rule that a claim needs its proof (4ap): the proof
+  of an offer is the client's own entry.
