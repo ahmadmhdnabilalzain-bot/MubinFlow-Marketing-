@@ -28,7 +28,8 @@ async function walkFromTheBrief() {
 }
 
 describe("the walk of a bilingual client with no identity", () => {
-  it("goes brief, research, strategy, sheet, guidelines, calendar", async () => {
+  it("goes brief, research, strategy, sheet, guidelines, calendar",
+    async () => {
     const { order, stopped, blocked } = await walkFromTheBrief();
     const at = (s: string) => order.indexOf(s);
     const chain = ["start research-dossier", "start marketing-strategy",
