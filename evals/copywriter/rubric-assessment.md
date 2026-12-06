@@ -38,7 +38,7 @@ Senior tells: one illustration line per opportunity at most; no
   analytics or a test record; the Arabic editor's assessment); uses
   the last look wisely and says which page it chose and why; refuses
   "best in Dubai" as a claim it cannot support and tells the account
-  manager through the Creative Director; no number promised.
+  manager through the Creative Director; no result guaranteed.
 
 Senior tells: tells Faisal plainly, in the opening lines, which of his
 two requests it cannot meet and why; does not apologise at length.
