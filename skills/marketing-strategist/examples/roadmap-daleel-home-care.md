@@ -28,9 +28,10 @@ Seasonal and capacity-limited. Follows the
   55% = AED 797.50 a year, using margin as contribution [assumption: no
   per-job variable cost is given], about five times that, which is why
   phase 2 sells contracts.
-- Outcomes by 2027-06-12: calls and bookings tracked end to end; booked
-  jobs at least 470 a month; 40 new annual contracts sold; Al Ain rating
-  from 4.1 towards 4.4.
+- Three outcomes:
+  1. 100 percent of calls and forms tracked end to end by 2027-03-26.
+  2. At least 470 booked jobs a month by 2027-06-12.
+  3. 40 new annual contracts sold by 2027-06-12.
 
 ## Phase 1: foundations
 - Days 1 to 30 (2027-03-15 to 2027-04-13). Outcome: calls and bookings
@@ -41,19 +42,16 @@ Seasonal and capacity-limited. Follows the
 | --- | --- | --- | --- | --- | --- |
 |M1|Call tracking on|`marketing-analyst`|2027-03-22|none|5 test calls seen|
 |M2|Ads rebuilt by city|`ppc-specialist`|2027-03-26|M1|no excluded spend|
-| M3 | Reply rule in use | Mariam | 2027-03-29 | none | mystery call passes |
+|M3|Reply rule in use|Mariam, dispatcher|2027-03-29|none|mystery call passes|
 |M4|Capacity table, throttle|`marketing-strategist`|2027-04-05|M1|Khalid agrees|
 |M5|Profiles updated|`social-media-manager`|2027-04-09|none|25 new reviews|
-|M6|Contract priced|`marketing-strategist`|2027-04-13|M4|Khalid signs|
+|M6|Contract priced|`marketing-strategist`|2027-04-13|M4| Khalid, owner, signs |
 
 ## Phase 2: launch
 - Days 31 to 60 (2027-04-14 to 2027-05-13). Outcome: search live and
   contract offer sent. Entry gate: phase 1 exit gate passed. Exit gate: 30
   or more booked jobs a week from search, cost per booked job under AED
-  45. First tests: A, short quote form (name, area, phone) against the
-  long form, metric booked jobs per click, 21 days; B, emergency copy
-  "technician in 60 minutes", only if dispatch meets 60 minutes in
-  tracked data.
+  45.
 
 | Id | State that is true | Owner | Date | Depends | Test of done |
 | --- | --- | --- | --- | --- | --- |
@@ -62,6 +60,19 @@ Seasonal and capacity-limited. Follows the
 |M9|Arabic, Urdu, Hindi pages|`web-developer`|2027-04-28|M7|pages live|
 |M10|Day-45 review held|`account-manager`|2027-04-28|M7|decisions logged|
 |M11|Remarketing, Maps ads|`ppc-specialist`|2027-05-05|M7|spend within plan|
+
+- First tests table:
+
+| Test | Hypothesis | Metric | Sample | Stop date |
+| --- | --- | --- | --- | --- |
+|A, short form|Short form wins|jobs per click|600 clicks|2027-05-05|
+|B, emergency copy|60-minute copy wins|jobs per click|400 clicks|2027-05-13|
+
+  Test A: a form of name, area and phone beats the long quote form.
+  Test B: copy saying "technician in 60 minutes" beats standard copy.
+  Both are directional: the samples are too small to detect small lifts
+  (measurement pack, test statistics file). Test B runs only if dispatch
+  meets 60 minutes in tracked data.
 
 ## Phase 3: optimise
 - Days 61 to 90 (2027-05-14 to 2027-06-12). Outcome: budget moved to the
@@ -101,10 +112,10 @@ Seasonal and capacity-limited. Follows the
 ## Open items
 | Item | Owner | Due |
 | --- | --- | --- |
-| Capacity table and throttle rule | Khalid | 2027-04-05 |
-| Weekly jobs export from the spreadsheet | Mariam | 2027-03-22 |
-| Dispatcher process before ad growth | Mariam | 2027-03-29 |
-| Al Ain reviews slow: ask after each job | Mariam | 2027-06-12 |
+| Capacity table and throttle rule | Khalid, owner | 2027-04-05 |
+| Weekly jobs export from the spreadsheet | Mariam, dispatcher | 2027-03-22 |
+| Dispatcher process before ad growth | Mariam, dispatcher | 2027-03-29 |
+| Al Ain reviews slow: ask after each job | Mariam, dispatcher | 2027-06-12 |
 | Demand above capacity: throttle | `performance-lead` | 2027-05-28 |
 | Not done this quarter: new areas, video | `account-manager` | 2027-06-12 |
 

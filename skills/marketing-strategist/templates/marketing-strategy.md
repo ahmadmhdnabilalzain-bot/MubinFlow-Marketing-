@@ -24,13 +24,14 @@ bridge per scenario. At most three objectives.
 - Sign-off: `account-manager`, YYYY-MM-DD
 - Approval: `managing-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
-- Release: who, YYYY-MM-DD, level <n> | standing release name
+- Release: who, YYYY-MM-DD, level <n>, standing release name if any
 
 ## Page one: the strategy on a page
 - Situation: two sentences and the key number.
 - Diagnosis: the obstacle and its cause.
 - Guiding policy: what we will do and what we will not do.
-- Actions table: Action | Owner | Date; three to five rows, in order.
+- Actions table: Action | Owner | Date. Three to five rows, in order; the
+  owner is an agent id, `client` or a named person with their role.
 - Total monthly budget: amount in AED, media only, and the first 30 days.
 
 ## Objectives and KPI tree
@@ -39,7 +40,10 @@ bridge per scenario. At most three objectives.
   most three rows.
 - KPI tree table: KPI | Parent | Leading or lagging | Unit | Baseline |
   Measure name. One row per node; the name is the measurement pack's.
-- Targets table: KPI | Floor | Target | Stretch | Date, each with basis.
+  Unit is one word: count, percent, AED, ratio or days; the period (a
+  month, a week) is in the KPI's name. Not-known baselines say how found.
+- Targets table: KPI | Floor | Target | Stretch | Date | Basis. One row
+  per KPI; the basis is a short phrase naming the source of the numbers.
 - Guardrails table: Guardrail | Limit | Why.
 
 ## Audience and positioning
@@ -51,7 +55,8 @@ bridge per scenario. At most three objectives.
 - Claims register table: Claim | Proof | Signed off by.
 
 ## Journey and channel plan
-- Journey map table: Step | Days | Drop % | Evidence grade.
+- Journey map table: Step | Days | Drop % | Evidence grade. The first
+  step has no drop: write 0.
 - The weakest step in one line, with the lost volume.
 - Channel table: Channel | Job | Segment | Message | KPI | AED a month |
   Owner. The rows sum to the total monthly budget.
@@ -65,8 +70,10 @@ bridge per scenario. At most three objectives.
 - Funnel table: Stage | Rate | Source | Grade.
 - Unit economics on contribution: contribution per sale AED, break-even
   return on ad spend, target cost per customer AED, payback months.
-- Revenue bridge table, one block per scenario (pessimistic, base,
-  optimistic): Scenario | Line | AED a month, ending with the total.
+- Revenue bridge table, every scenario itemised (pessimistic, base,
+  optimistic): Scenario | Line | Unit | Amount, ending with a total line
+  per scenario. Unit is AED (a month), or bookings or jobs (a month) when
+  the client's goal is a volume.
 - Binding constraint: what limits results, with the number.
 - Decision triggers table: Trigger | Number | Action (scale, hold, stop).
 

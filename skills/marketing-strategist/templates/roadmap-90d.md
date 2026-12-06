@@ -18,7 +18,7 @@ row with its owner, date, dependency and test of done.
 
 ## Quarter
 - Start date and end date (YYYY-MM-DD) and the monthly budget in AED.
-- Three outcomes for the quarter, each with a number and a date.
+- Exactly three outcomes for the quarter, each with a number and a date.
 
 ## Phase 1: foundations
 - Days 1 to 30. Outcome in one line and the exit gate's pass conditions.
@@ -27,8 +27,9 @@ row with its owner, date, dependency and test of done.
 
 ## Phase 2: launch
 - Days 31 to 60. Outcome, the entry gate and the exit gate.
-- Milestones table, as above, with first tests: hypothesis, metric,
-  sample, stop date.
+- Milestones table, as above.
+- First tests table: Test | Hypothesis | Metric | Sample | Stop date.
+  Every test has all five; a sample is a number of units.
 
 ## Phase 3: optimise
 - Days 61 to 90. Outcome; scale and stop rules with numbers.
