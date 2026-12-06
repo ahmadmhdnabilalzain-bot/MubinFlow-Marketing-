@@ -102,8 +102,9 @@ x-height impression at the sizes you set.
 4. In design tools, check mixed lines in the final export; tool
    previews often get brackets and punctuation wrong. Brackets mirror
    in right-to-left text; ornate parentheses ﴾ ﴿ do not [S21].
-5. Size and weight balance: set the Latin run 10 to 15% smaller than
-   the Arabic around it so x-heights feel level [judgment].
+5. Size and weight balance: match the two runs by measured letter
+   heights, by the method in the Creative Director's Arabic and Latin
+   typography framework, with the brand guidelines' value.
 
 ## Worked mini-example
 

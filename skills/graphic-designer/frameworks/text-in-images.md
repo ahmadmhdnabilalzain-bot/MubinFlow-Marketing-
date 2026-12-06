@@ -29,8 +29,8 @@ Copywriter via the Creative Director; this file covers their setting.
    Arabic characters per line [judgment]. Break lines at phrases, not at
    the box edge.
 7. Line height: Latin headlines 1.05 to 1.15; Latin support text 1.3;
-   Arabic headlines 1.3 to 1.4; Arabic support 1.6 [judgment] (see the
-   Arabic typography framework).
+   Arabic line height measured for the family, as the brand guidelines
+   give it (see the Arabic typography framework).
 8. Never put text across a face, a product label or the area the
    platform overlays cover (zones: `platform-specs`).
 9. No text on moving busy backgrounds in animation; hold the text on a
