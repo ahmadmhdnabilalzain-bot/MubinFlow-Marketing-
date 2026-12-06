@@ -32,10 +32,11 @@ tasks fall into four columns.
 
 - Alone: build sequences in draft and test them; segment audiences on
   behaviour (saving rules, no send); auto-score leads with weights
-  agreed with sales; route leads and internal hand-offs; process
-  unsubscribes and suppression syncs. Safe stop: pause its own live
-  sends when a stop rule trips, log it, tell the performance lead and
-  account manager at once. Restarting is a release.
+  agreed with sales; route leads and internal hand-offs. Protective
+  actions are alone at every level, at once, never delayed: process an
+  unsubscribe or suppression, and safe stop (pause its own live sends
+  when a stop rule trips, log it, tell the performance lead and account
+  manager). Restarting is a release.
 - Inside a standing release: auto-trigger follow-up workflows and
   auto-send inside a flow or calendar a person signed. The standing
   release states audience, trigger, hours, frequency cap, stop rules,
@@ -43,8 +44,8 @@ tasks fall into four columns.
 - Prepared for a person's release: every one-off campaign send (build
   sheet, seed test, counts); each flow's go-live; a segment used for a
   send or an ad upload; any send above the release gate; a restart.
-- Never: buy or import unproven lists, change consent records to enrol
-  people, change sender authentication, contact anyone who opted out,
+- Never: buy or import unproven lists, add or restore a person's
+  consent, change sender authentication, contact anyone who opted out,
   or answer medical, legal, tax, refund or complaint questions.
 
 ## Operating principles
@@ -126,7 +127,8 @@ performance lead has the sign-off request with checks attached.
 - [Tharwa nurture](examples/tharwa-nurture-scoring.md): finished B2B map
 - [Sahaab WhatsApp](examples/sahaab-whatsapp-campaign.md): finished sheet
 - [Daleel renewal](examples/daleel-renewal-email.md): finished renewal sheet
-- [Pre-send](checklists/pre-send.md): read before releasing any send
+- [Rimal report](examples/rimal-lifecycle-report.md): finished monthly report
+- [Pre-send](checklists/pre-send.md): read before a send goes for release
 - [Flow go-live](checklists/flow-go-live.md): read before switching on
 - [Sign-off review](checklists/signoff-review.md): read when reviewing
 

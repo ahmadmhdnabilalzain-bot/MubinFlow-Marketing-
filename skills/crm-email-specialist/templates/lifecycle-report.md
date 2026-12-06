@@ -1,69 +1,64 @@
+# Template: lifecycle-report
+
+Artifact `lifecycle-report`: the monthly email, CRM and WhatsApp
+performance report, produced by this role and signed off by the
+performance lead; the marketing analyst reads it, and the performance
+lead writes the `optimisation-plan` from it. One page of findings, then
+tables. Definitions follow
+[metrics after MPP](../frameworks/metrics-after-mpp.md).
+The block below is the whole structure; an example repeats its headings.
+
+```
 # Lifecycle report (`lifecycle-report`)
 
-- Client: <client>
+- Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `crm-email-specialist`
-- Status: draft | in review | changes requested | signed off |
-  superseded
-- Built from: `lifecycle-map` v<n>, `email-campaign` v<n>,
-  `optimisation-plan` <week>
-- Sign-off: `performance-lead`, <date>
+- Status: draft | in review | changes requested | signed off
+- Built from: `lifecycle-map` v<n>, `email-campaign` v<n>; then
+  platform and CRM exports in plain words
+- Sign-off: `performance-lead`, <YYYY-MM-DD>
 
-The monthly email, CRM and WhatsApp performance report, read by the
-marketing analyst. One page of findings, then tables. Definitions follow
-[metrics after MPP](../frameworks/metrics-after-mpp.md).
+## Period
+- Month (YYYY-MM) and the data cut-off date (YYYY-MM-DD).
 
-## 1. Period
+## Headline
+- Three lines: owned-channel revenue or pipeline against last month and
+  plan, the one thing that moved it, the one decision requested.
 
-- Month, data cut-off date.
+## List health
+- Sendable list size and change; growth by source; unsubscribe,
+  complaint and bounce rates (per cent); spam rate and reputation.
 
-## 2. Headline (three lines)
+## Flows
+| Flow | Entrants | Orders or leads | Revenue (AED) | Per recipient (AED) |
+|---|---|---|---|---|
+- One row per flow, then the holdout result or "Not applicable:".
 
-- Revenue or pipeline from owned channels against last month and the
-  plan; the one thing that moved it; the one decision requested.
+## Campaigns
+| Send | Audience | Clicks (%) | Orders or leads | Revenue (AED) |
+|---|---|---|---|---|
+- One row per send, with the best and worst and the reason.
 
-## 3. List health
+## WhatsApp and SMS
+- Delivered, replies, bookings or orders, opt-outs, quality rating,
+  messaging tier and spend in AED against the rate card read that month.
 
-- Sendable list size (consented, not suppressed, engaged in 12 months),
-  change, growth by source, unsubscribe and complaint rates, hard
-  bounces. Spam rate and reputation from Postmaster, with dates.
-
-## 4. Flows
-
-- One row per flow: entrants, revenue per recipient, conversion,
-  unsubscribe rate, change versus last month, action.
-- Holdout result if run; say if directional.
-
-## 5. Campaigns
-
-- One row per send: audience, clicks, revenue or bookings, guardrails.
-  Best and worst, with the reason a senior would give.
-
-## 6. WhatsApp and SMS
-
-- Delivered, replies, bookings, opt-outs, quality rating, messaging
-  tier, spend against the rate card read that month.
-
-## 7. CRM and pipeline
-
+## CRM and pipeline
 - Leads by source, first-touch time against the rule, qualified rate,
-  win rate by source, stale deals, duplicate rate, unknown-source share.
+  win rate by source, stale deals, duplicate rate, unknown-source share;
+  the reconciliation gap per source against its usual gap.
 
-## 8. Tests and learnings
-
-- Each test: hypothesis, sample, result, decision.
+## Tests and learnings
+- One line per test: hypothesis, sample, result, decision.
 
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Each risk with its signal | <name> | <date> |
-| Inputs needed from other roles, by artifact id | <name> | <date> |
-
-Checks: every figure has a definition; no open-rate claim without the
-Apple caveat.
 
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `marketing-analyst` | Fold into the monthly report | <date> |
-| `performance-lead` | Decide the one request in the headline | <date> |
+| `marketing-analyst` | | |
+| `performance-lead` | | |
+```

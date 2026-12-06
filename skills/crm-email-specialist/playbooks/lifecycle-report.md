@@ -3,9 +3,10 @@
 Trigger: the first five working days of each month, or a client request
 for an owned-channel review.
 
-Inputs: `optimisation-plan` (weekly decisions), `lifecycle-map`,
-`email-campaign` sheets for the month, `measurement-plan`, platform and
-CRM exports.
+Inputs: `lifecycle-map`, the `email-campaign` sheets for the month,
+`measurement-plan`, platform and CRM exports. `optimisation-plan` is also
+useful, since the performance lead writes it from this report, so read the last
+one for open decisions.
 
 ## Steps
 

@@ -41,7 +41,7 @@ Picklists only; any new value is added in the measurement plan first.
 ## Worked mini-example
 
 Daleel: a villa owner clicks a Google ad, books by WhatsApp. First-touch
-google/cpc/daleel-2027q1-ac-service is captured on the form; the
+google/cpc/`dal_auh_sal_goog_ac-service_always` is captured on the form; the
 dispatcher records the job; the deal inherits the source, so cost per
 booked job by campaign can be computed.
 

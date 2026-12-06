@@ -27,10 +27,12 @@ for this craft.
 
 ## Calendar
 
-- The federal working week is Monday to Friday with a half day on
-  Friday (7:30 to 12:00); the weekend is Saturday and Sunday
-  [S60]. Sharjah's government week differs [S60]. Many
-  private firms follow a Monday to Friday week; ask the client.
+- The federal government week runs Monday to Thursday with a half day on
+  Friday (7:30 to 12:00); the weekend is Saturday and Sunday [S60].
+  Sharjah's government works four days, and most private companies close
+  only on Sundays, others on Saturday and Sunday: ask the client which
+  days customers are reachable. See the working-week file of the
+  [uae-market](../uae-market/SKILL.md) pack.
 - Ramadan 2027 begins about Mon 8 Feb 2027 and Eid al-Fitr falls on Tue
   9 or Wed 10 Mar; every date is an astronomical estimate until
   announced [S23]. The dates live in the

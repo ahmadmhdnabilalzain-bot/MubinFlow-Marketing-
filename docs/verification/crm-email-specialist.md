@@ -62,6 +62,13 @@ compliance pack's reading of the Do Not Call register and the working
 send window, dates from the calendar files, and contribution used for
 unit economics.
 
+## Final round
+
+Templates hold their whole structure in one fenced block; the four
+examples and a new lifecycle-report example carry the template headings
+exactly. Unsubscribes and suppression are protective actions, alone at
+every level. A timing section was added to the lifecycle map.
+
 ## What remains
 
 - No primary text of the personal-data law or of the telemarketing

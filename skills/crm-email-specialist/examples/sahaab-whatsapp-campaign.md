@@ -1,103 +1,94 @@
 # Email or WhatsApp campaign build sheet (`email-campaign`)
 
 - Client: Sahaab Skin Clinic (fictional)
-- Version: v1, 2027-03-23
+- Version: v1, 2026-12-15
 - Author: `crm-email-specialist`
-- Status: in review
+- Status: signed off
 - Built from: `marketing-strategy` v2, `copy-deliverable` v3,
   `design-deliverable` v1, `measurement-plan` v2
-- Sign-off: `performance-lead`, pending
-- Client approval: Dr Reem (medical director), 2027-03-22, written
+- Sign-off: `performance-lead`, 2026-12-16
+- Client approval: Dr Reem (medical director), 2026-12-15, written
   approval in the project folder
-- Release: Faisal (operations manager), daily, level 1
+- Release: Faisal (operations manager), 2026-12-17, level 1
 
-Example. Contacts: Dr Reem (signs off claims) and Faisal (operations).
-
-## 1. Campaign
-
-- Campaign S-03: "Laser hair removal, spring booking window" (WhatsApp
-  with an email twin). Send: Tuesday 11:00 Gulf time.
+## Campaign
+- Campaign S-03, "Laser hair removal, winter booking window", on WhatsApp
+  with an email twin.
+- Send: 2026-12-17 11:00 Gulf time, in daily batches of 250 for four days.
 - Objective: 40 booked laser consultations in 14 days at no more than
-  AED 260 each in agency effort and media; read date: day 15.
-- Funnel check: 72 per cent of bookings attend and 48 per cent of those
-  buy a treatment, so 40 bookings give about 29 visits and 14
-  treatments. The cost cap is read against contribution per patient,
-  using the measurement pack's unit economics file.
+  AED 260 each. At 72 per cent attending and 48 per cent of those buying
+  a treatment, 40 bookings give about 29 visits and 14 treatments; the
+  cost cap is read against contribution per patient (measurement pack,
+  unit economics file).
 
-## 2. Inputs
+## Inputs
+- `marketing-strategy` v2; `copy-deliverable` v3 in English and Arabic,
+  cleared by Dr Reem; `design-deliverable` v1 (header image, no
+  before-and-after images); `measurement-plan` v2 with the events booking
+  confirmed and attended.
+- The clinic's healthcare advertising approval reference is on the sheet
+  as supplied by Faisal. Missing: none at this version.
 
-`marketing-strategy` v2; `copy-deliverable` v3 (English, Arabic) cleared
-by Dr Reem; `design-deliverable` v1 (header image, no before-and-after
-images); `measurement-plan` events: booking confirmed, attended.
-The clinic's healthcare advertising approval reference is on the sheet
-as supplied by Faisal; no send until it is present.
-
-## 3. Audience
-
-- Segment: contacts who opted in on WhatsApp for offers and asked about
-  laser or visited the laser page in 180 days; 1,140 contacts.
-- Exclusions with counts: opted out 36; messaged in last 7 days 90;
-  open complaint 4; current laser patients mid-course 118. Final 892.
+## Audience
+- Segment: opted in on WhatsApp for offers and asked about laser or
+  visited the laser page in 180 days; 1,140 contacts.
+- Exclusions: opted out 36; messaged in last 7 days 90; open complaint 4;
+  patients mid-course 118. Final count 892.
 - Consent: WhatsApp opt-in at the booking form and reception QR, wording
-  v2, date stored; sample of 20 checked.
+  v2, date stored; a sample of 20 checked. Screened against the Do Not
+  Call register as the compliance pack reads it.
+- Seed list: Faisal and the reception phone, on an iPhone and an Android.
 
-## 4. Message
-
-- Template `laser_spring_offer_ar`, `laser_spring_offer_en`: category
-  Marketing. Body states the consultation price and the booking window;
-  no outcome claims, no "permanent", no guarantees.
+## Message
+- Template `laser_winter_offer_en` and `laser_winter_offer_ar`, category
+  marketing, sender Sahaab Skin Clinic, reply to reception.
 - English: "Hi {{1}}, our laser hair removal consultations are open at
-  Sahaab until 30 April. Book a 20-minute consultation with our doctor
+  Sahaab until 30 January. Book a 20-minute consultation with our doctor
   team: AED 650 first visit. Reply BOOK or tap below."
 - Arabic: "أهلاً {{1}}، حجوزات استشارات إزالة الشعر بالليزر مفتوحة في
-  سحاب حتى ٣٠ أبريل. احجزي استشارة مدتها ٢٠ دقيقة مع فريق الأطباء:
+  سحاب حتى ٣٠ يناير. احجزي استشارة مدتها ٢٠ دقيقة مع فريق الأطباء:
   ٦٥٠ درهماً للزيارة الأولى. اكتبي احجز أو اضغطي الزر." (Laser consults
-  open until 30 April; 20-minute doctor-team consultation, AED 650 first
-  visit; reply BOOK or tap.)
-- Buttons: Book now (URL with UTM), Not interested (opt-out). Footer:
-  "Reply STOP to stop offers."
-- Gender: Arabic uses the feminine form by default for the female
-  segment; the male laser segment gets a masculine template.
+  open until 30 January; 20-minute doctor-team consultation, AED 650
+  first visit; reply BOOK or tap.)
+- Body: one call to action, the Book now URL button with UTM source
+  `whatsapp`, medium `whatsapp`, a campaign name per the measurement
+  pack; a Not interested button that opts the contact out.
+- Language and direction: English and Arabic right-to-left; the male
+  laser segment gets a masculine Arabic template.
 
-## 5. Build checks
+## Build checks
+- Both templates approved and the category fits (offer language); the
+  variable matches the approved sample; link tested on iPhone and
+  Android; Arabic renders right-to-left in the chat view; business name
+  and number verified; footer "Reply STOP to stop offers".
 
-Both templates approved; category matches (offer language, so
-marketing); variable sample matches; link tested on iPhone and Android;
-Arabic renders right-to-left in the chat view; business name and
-number verified.
-
-## 6. Send plan
-
-- Tier: a new business portfolio starts at 250 unique contacts in a
-  rolling 24 hours, shared by all its numbers [S14]: send 250 a day
-  over four days, ordered by recent engagement. Per-user cap unknown;
-  stop if error 131049 appears [S15].
+## Send plan
+- Schedule: four daily batches of 250 at 11:00, inside the 09:00 to 18:00
+  working window; time zone Asia/Dubai; cap of one marketing message a
+  week per contact.
 - Release gate: a person releases each day's batch after the previous
-  day's quality rating shows green. Named releaser: Faisal.
-- Stop rules: quality rating drops to medium, blocks above 2 per cent
-  of a batch, or any complaint about content.
-- Hand-over: any reply other than BOOK or STOP goes to reception,
-  answered inside 10 minutes in clinic hours; medical questions go to a
-  doctor; the bot does not answer them.
-- Cost: marketing conversations at the current UAE rate from the rate
-  card, read on send day [S10]; estimated cost recorded in the sheet.
+  day's quality rating shows green; releaser Faisal. A new business
+  portfolio starts at 250 unique contacts in a rolling 24 hours.
+- Stop rules: quality rating falls to medium, blocks above 2 per cent of
+  a batch, or any complaint about content. Safe stop: pause, log it and
+  tell the performance lead; restarting is a release.
+- Holdout: Not applicable: the list is too small for a holdout.
+- Hand-over: any reply other than BOOK or STOP goes to reception inside
+  10 minutes in clinic hours; medical questions go to a doctor.
 
-## 7. Measurement
-
-Primary: confirmed bookings from the link and from replies (reception
-records the source). Guardrails: opt-out rate under 1.5 per cent,
-quality rating. Source field: whatsapp, campaign S-03.
+## Measurement
+- Primary: confirmed bookings from the link and from replies, with the
+  source recorded by reception. Guardrails: opt-out rate under 1.5 per
+  cent and the quality rating. Window 14 days; read date 2027-01-01.
+- Report goes to `marketing-analyst`; source field whatsapp, campaign S-03.
 
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Healthcare advertising approval reference on the sheet | Faisal | 2027-03-23 |
+| Healthcare advertising approval reference on the sheet | Faisal | 2026-12-16 |
 | Pre-send evidence for each daily batch | `crm-email-specialist` | daily |
-| Performance lead sign-off | `performance-lead` | 2027-03-24 |
 
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| Faisal | Release each day's batch of 250 | daily |
-| Reception | Answer replies inside 10 minutes in clinic hours | live |
-| `marketing-analyst` | Read bookings and source on day 15 | 2027-04-08 |
+| `marketing-analyst` | Read bookings and source on day 15 | 2027-01-01 |
