@@ -41,9 +41,30 @@ Status and Channels have no developer spec; see the end.
 - Media IDs from an upload last 30 days; IDs from webhooks last 7
   days; download URLs last 5 minutes [S47].
 
+## Messaging limits and throughput
+- Limit: unique users a business portfolio can message outside a
+  customer service window in a moving 24 hours; new portfolios start at
+  250, then 2,000 (scaling path), 10,000, 100,000, unlimited [S58].
+- Portfolio level: all numbers in the portfolio share it [S58].
+- Auto-scaling needs high message quality and use of at least half the
+  current limit in the last 7 days; the rise comes within 6 hours [S58].
+- Throughput: 80 messages a second per number by default, up to 1,000;
+  the upgrade needs an unlimited limit and 100,000 or more users in 24
+  hours [S59]. Business-app numbers are fixed at 20 [S59].
+
+## Session messages are not templates
+Inside the 24-hour customer service window a business may send
+interactive messages; their limits differ from templates [S60][S61].
+- Reply buttons: up to 3; label 20 characters; body 1,024; footer 60
+  [S60].
+- List: button 20, body 4,096, header 60, footer 60; up to 10 sections
+  and 10 rows in all; row title 24, row description 72 [S61].
+- Template buttons allow up to 10 and labels of 25 characters [S46].
+
 ## Arabic and character counts
 - Limits are in characters. Test Arabic body text with variables;
-  variable values are substituted after approval and can push the
+  variable values are substituted after the template is accepted and
+  can push the
   rendered message past the visible area [judgment].
 
 ## Status and Channels
@@ -51,5 +72,7 @@ Status and Channels have no developer spec; see the end.
   developer page. Treat them as [unverified]; test the upload in the
   app and record the result with its date.
 
+Law and platform ad policy: see the
+[compliance pack](../../compliance/SKILL.md).
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.

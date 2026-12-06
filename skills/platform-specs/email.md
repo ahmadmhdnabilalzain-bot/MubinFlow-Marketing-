@@ -20,6 +20,11 @@ Verified: 2026-12-06
 - A clipped tracking pixel under-counts opens; put the pixel at the top
   [S49].
 
+## Sender threshold that changes format duties
+- A sender above 5,000 messages a day to Gmail accounts must keep the
+  spam rate under 0.30% and support one-click unsubscribe on marketing
+  mail [S62]. Sender rules themselves sit in the compliance pack.
+
 ## Gmail CSS rules [S48]
 - `<style>` blocks go in `<head>`; all blocks together are capped at
   16,384 characters or the offending and later blocks are dropped.

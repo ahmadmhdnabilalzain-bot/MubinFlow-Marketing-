@@ -199,3 +199,31 @@ count?
 ### Q44. How often must paid placement specs be re-checked?
 - answer: Every 90 days.
 - file: skills/platform-specs/refresh-procedure.md
+
+### Q45. What are the LinkedIn conversation ad subject and intro limits?
+- answer: Subject up to 60 characters; intro message up to 8,000
+  characters; CTA button text 25.
+- file: skills/platform-specs/ads/linkedin-ads.md
+
+### Q46. What is the starting WhatsApp messaging limit for a new portfolio
+  and the first scaling step?
+- answer: 250 unique users per moving 24 hours, then 2,000 by a scaling
+  path.
+- file: skills/platform-specs/organic/whatsapp.md
+
+### Q47. How many reply buttons and list rows can a WhatsApp session
+  message carry?
+- answer: Up to 3 reply buttons (label 20 characters); up to 10 list
+  rows in all.
+- file: skills/platform-specs/organic/whatsapp.md
+
+### Q48. What is the industry initial-load weight for a 728x90 banner,
+  and the Google upload cap for an image ad?
+- answer: 150 KB initial load (IAB); Google's cap is 150 KB for images
+  and 600 KB for the HTML5 ZIP.
+- file: skills/platform-specs/ads/display-banners.md
+
+### Q49. At what daily volume to Gmail do the bulk-sender rules start?
+- answer: More than 5,000 messages a day; spam rate under 0.30% and
+  one-click unsubscribe on marketing mail.
+- file: skills/platform-specs/email.md

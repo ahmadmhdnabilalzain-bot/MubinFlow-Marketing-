@@ -13,6 +13,8 @@ does the posting.
 - Practical master: 1080 x 1350 (4:5) [judgment]. Square 1:1 and 4:5
   both sit in the allowed range.
 - Caption: 2,200 characters, 30 hashtags, 20 @ tags [S38].
+- A cut to five hashtags in captions is reported in the press, not on
+  the platform's page as of 2026-12-06; test before relying on 30.
 - Alt text: up to 1,000 characters, on image posts only [S38].
 - Up to 3 collaborators on a feed image, Reel or carousel [S38].
 
