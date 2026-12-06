@@ -20,10 +20,9 @@ describe("budget-allocation", () => {
     ["a forecast that is words",
       "body.allocation.channelLines.0.forecast.low", "high"],
     ["a checkpoint date that is words",
-      "body.pacing.checkpoints.dates", ["early Feb"]],
+      "body.pacing.checkpoints.0.date", "early Feb"],
   ])("rejects %s, at its path", (_n, p, value) => {
-    const want = p.endsWith("dates") ? `${p}.0` : p;
-    expect(path(p, value)).toBe(want);
+    expect(path(p, value)).toBe(p);
   });
 
   it("rejects lines that do not add to the envelope", () => {
@@ -37,6 +36,14 @@ describe("budget-allocation", () => {
   it("rejects a stated total that is not the sum", () => {
     expect(path("body.allocation.totalsCheck.linesTotal", "34000.00"))
       .toBe("body.allocation.totalsCheck.linesTotal");
+  });
+  it("rejects forecast totals that are not the sum of the lines", () => {
+    expect(path("body.allocation.forecastTotals.base", "80000.00"))
+      .toBe("body.allocation.forecastTotals.base");
+  });
+  it("rejects a calendar window whose latest date is first", () => {
+    expect(path("body.seasonalCapacity.calendar.1.latest", "2027-03-01"))
+      .toBe("body.seasonalCapacity.calendar.1.latest");
   });
   it("rejects an inclusive price basis without its adjustment", () => {
     expect(path("body.unitEconomics.priceBasis", "inclusive"))

@@ -30,7 +30,7 @@
           ]
         },
         "owner": {
-          "person": "Khalid"
+          "person": "Khalid, owner"
         },
         "due": "2027-04-05"
       },
@@ -42,7 +42,7 @@
           ]
         },
         "owner": {
-          "person": "Mariam"
+          "person": "Mariam, dispatcher"
         },
         "due": "2027-03-22"
       },
@@ -53,7 +53,7 @@
           ]
         },
         "owner": {
-          "person": "Mariam"
+          "person": "Mariam, dispatcher"
         },
         "due": "2027-03-29"
       },
@@ -65,7 +65,7 @@
           ]
         },
         "owner": {
-          "person": "Mariam"
+          "person": "Mariam, dispatcher"
         },
         "due": "2027-06-12"
       },
@@ -117,6 +117,18 @@
       "monthlyBudget": "18000.00",
       "outcomes": [
         {
+          "outcome": {
+            "$lines": [
+              "Calls and forms tracked end to end"
+            ]
+          },
+          "measure": {
+            "value": 100,
+            "unit": "percent"
+          },
+          "date": "2027-03-26"
+        },
+        {
           "outcome": "Booked jobs a month, at least",
           "measure": {
             "value": 470,
@@ -129,14 +141,6 @@
           "measure": {
             "value": 40,
             "unit": "count"
-          },
-          "date": "2027-06-12"
-        },
-        {
-          "outcome": "Al Ain rating towards 4.4",
-          "measure": {
-            "value": 4.4,
-            "unit": "stars"
           },
           "date": "2027-06-12"
         }
@@ -177,7 +181,7 @@
           "id": "M3",
           "state": "Reply rule in use",
           "owner": {
-            "person": "Mariam"
+            "person": "Mariam, dispatcher"
           },
           "date": "2027-03-29",
           "dependsOn": [],
@@ -209,7 +213,7 @@
           "dependsOn": [
             "M4"
           ],
-          "testOfDone": "Khalid signs"
+          "testOfDone": "Khalid, owner, signs"
         }
       ]
     },
@@ -235,35 +239,24 @@
       ],
       "firstTests": [
         {
-          "hypothesis": {
-            "$lines": [
-              "A short quote form (name, area, phone)",
-              "beats the long form"
-            ]
-          },
-          "metric": "booked jobs per click",
+          "test": "A, short form",
+          "hypothesis": "Short form wins",
+          "metric": "jobs per click",
           "sample": {
-            "notKnown": "not stated"
+            "value": 600,
+            "unit": "clicks"
           },
-          "stopDate": {
-            "notKnown": "21 days from launch"
-          }
+          "stopDate": "2027-05-05"
         },
         {
-          "hypothesis": {
-            "$lines": [
-              "Emergency copy \"technician in 60",
-              "minutes\", only if dispatch meets 60",
-              "minutes in tracked data"
-            ]
-          },
-          "metric": "not stated in the example",
+          "test": "B, emergency copy",
+          "hypothesis": "60-minute copy wins",
+          "metric": "jobs per click",
           "sample": {
-            "notKnown": "not stated"
+            "value": 400,
+            "unit": "clicks"
           },
-          "stopDate": {
-            "notKnown": "not stated"
-          }
+          "stopDate": "2027-05-13"
         }
       ],
       "milestones": [
