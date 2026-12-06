@@ -12,7 +12,8 @@ Read when sizing an audience or choosing a group.
 - Growth: 3.17m in 2000, 9.3m in 2020 [S56][S57].
 - Abu Dhabi emirate: 4.14m permanent residents at end 2024 [S57].
 - Dubai emirate: 3.825m at end 2024 [S57]. A later Dubai figure of
-  4.58m for end 2025 came from a revised method [unverified].
+  4.58m for end 2025 (up 332,000) came from a revised method, so do not
+  compare it with the 3.825m [S65].
 - Platform view: median age 31.6, 88.3% urban in 2025 [S23]. DataReportal
   shows 11.6m in Oct 2026 [S22], below the FCSC 2025 count: use FCSC
   for population and DataReportal only for platform reach.
@@ -33,13 +34,43 @@ The expatriate community outnumbers nationals. Indians form the largest
 foreign community, followed by Pakistanis, Bangladeshis, other Asians,
 Europeans and Africans [S58]. No percentages are given there.
 
+## Nationals and expatriates
+
+- No official split exists. Nationality totals are not in published
+  FCSC data; the FCSC publishes total population from administrative
+  records, and the Emirati count is a derived estimate [S63].
+- Best named estimate, tier S: the Gulf Research Center's GLMM
+  programme takes the 2010 Emirati count of 962,348, adds Emirati
+  births and subtracts deaths each year, and subtracts the result from
+  the FCSC total. Mid-2022: about 1.33m Emiratis of 10.29m residents,
+  roughly 13%; the rest, about 8.96m, are non-Emiratis [S63]. It
+  assumes little Emirati migration or naturalisation, so treat it as an
+  estimate that is slightly off, not a count [S63].
+- Dubai: reports citing the Dubai Statistics Center put Emiratis near
+  300,000, about 8% of residents, before the 2025 method revision
+  [unverified]. Do not quote it.
+- Abu Dhabi: SCAD's register-based count gives 4.14m residents, 67%
+  male, median age 33, 54% aged 25 to 44 [S64]. Its pages did not show
+  a nationality split on the pages opened.
+- Rule [judgment]: say "roughly one in eight residents is Emirati
+  nationally, fewer in Dubai" only with the S63 method stated.
+
+## Emirates differ
+
+- Abu Dhabi region holds 68% of the emirate, Al Ain 24%, Al Dhafra 8%
+  [S64]. Most populated districts: Musaffah, Al Danah and Mohamed Bin
+  Zayed City in Abu Dhabi region [S64].
+- Dubai is young: 60.4% under 35 [S60]; Abu Dhabi median age is 33
+  [S64]. Both skew male: Dubai 66.4% of under-35s [S60], Abu Dhabi 67%
+  overall [S64].
+
 ## Not sourced
 
-The official nationals share, nationality percentages, income bands
-and other emirate shares were not confirmed on an opened page
-[unverified]. Secondary sites put nationals
-near 11 to 12% of residents [unverified]; do not quote it. Ask the
-client for its own customer data.
+Nationality percentages by country (Indian, Pakistani, and so on),
+income bands and the other emirates' shares were not found on any
+official page. FCSC and Dubai Statistics Center portals refused
+automated access today. Do not quote a figure for them. Ask the client
+for its own customer data [judgment].
 
 ## Rules [judgment]
 
@@ -47,5 +78,5 @@ client for its own customer data.
   before assuming parity.
 - Segment by group (Emirati, Arab resident, South Asian resident,
   Western resident), language and emirate, never "UAE".
-- Emirates differ in local rules and habits, for example Sharjah's
-  conservative rules [unverified].
+- Emirates set some local rules and habits; check the emirate's own
+  authority before a campaign that crosses emirates [judgment].

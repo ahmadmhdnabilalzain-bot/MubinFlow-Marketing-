@@ -497,3 +497,75 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: X
 - supports: WhatsApp preference for contacting businesses, 1,000 UAE residents
+
+## S63
+- title: UAE: a methodology for estimating the Emirati and non-Emirati populations (2010-2022)
+- publisher: Gulf Labour Markets, Migration and Population Programme (GLMM), Gulf Research Center
+- url: https://gulfmigration.grc.net/uae-a-methodology-for-estimating-the-emirati-and-non-emirati-populations-2010-2022/
+- published: 2025-02
+- retrieved: 2026-12-06
+- tier: S
+- supports: no official nationality split is published; Emirati counts are derived from a 2010 base plus births minus deaths; mid-2022 estimate
+
+## S64
+- title: Abu Dhabi population 2024: 4.14 million residents
+- publisher: Statistics Centre Abu Dhabi (SCAD), Abu Dhabi Census
+- url: https://census.scad.gov.ae/home/population
+- published: 2024
+- retrieved: 2026-12-06
+- tier: P
+- supports: Abu Dhabi emirate population, regions, districts, median age, gender split, administrative-register method
+
+## S65
+- title: Dubai population hit 4.58 million in 2025
+- publisher: Emirates 24|7
+- url: https://www.emirates247.com/uae/dubai-population-crossed-4580-million-in-2025-up-75-from-2024/4086
+- published: 2026-07-30
+- retrieved: 2026-12-06
+- tier: S
+- supports: Dubai end-2025 population 4.58m, up 332,000
+
+## S66
+- title: The Emirates
+- publisher: Ministry of Foreign Affairs (UAE)
+- url: https://www.mofa.gov.ae/en/the-uae/the-emirates
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: the seven emirates by name
+
+## S67
+- title: Onwani
+- publisher: Department of Municipalities and Transport, Abu Dhabi
+- url: https://pages.dmt.gov.ae/en/onwani
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Onwani address elements, QR code on building sign, purpose
+
+## S68
+- title: Digital UAE 2023 Factsheet
+- publisher: Telecommunications and Digital Government Regulatory Authority (TDRA), hosted on u.ae
+- url: https://assets.u.ae/api/public/content/2fd5b78d54c4479aad93ecee909b3428
+- published: 2023-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: monthly platform use shares, time spent, social ad reach; underlying data from GWI and others, collection period not stated
+
+## S69
+- title: Official Holidays in Saudi Arabia
+- publisher: Saudipedia (Saudi Ministry of Culture encyclopaedia)
+- url: https://saudipedia.com/en/article/1264/government-and-politics/systems/official-holidays-in-the-kingdom
+- published: 2020-12
+- retrieved: 2026-12-06
+- tier: S
+- supports: Saudi weekend Friday and Saturday since 2013; National Day 23 September; Founding Day 22 February; Eid holiday length rule of 2024
+
+## S70
+- title: Ban on working under direct sunlight effective 15 June 2025
+- publisher: Ministry of Human Resources and Social Development (Saudi Arabia)
+- url: https://www.hrsd.gov.sa/en/media-center/news/%D8%AD%D8%B8%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D8%B9%D9%86-%D8%AA%D8%AD%D8%AA-%D8%A3%D8%B4%D8%B9%D8%A9-%D8%A7%D9%84%D8%B4%D9%85%D8%B3-%D8%A7%D8%B9%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7-%D9%85%D9%86%C2%A015-%D9%8A%D9%88%D9%86%D9%8A%D9%88%C2%A02025
+- published: 2025-06
+- retrieved: 2026-12-06
+- tier: P
+- supports: Saudi private-sector midday work ban 12:00 to 15:00, 15 June to 15 September 2025
