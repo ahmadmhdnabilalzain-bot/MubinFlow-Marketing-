@@ -1,9 +1,9 @@
 // The text a file comes to: its pages in order, each marked taken or
-// seen, what was left out said in the text itself, and the fields the
-// paper states at the head. A trade licence's text stays plain lines,
-// for the service reads its activities line by line; what was cut or
-// unreadable makes it `truncated`, so the verdict is cautious.
-import { fieldsBlock } from "./fields";
+// seen, and what was left out said in the text itself. The fields a
+// paper states travel apart, as data. A trade licence's text stays
+// plain lines, for the service reads its activities line by line;
+// what was cut or unreadable makes it `truncated`, so the verdict is
+// cautious.
 import { UNREADABLE } from "./answer";
 import type { Field, PagePlan } from "./types";
 
@@ -42,8 +42,6 @@ export function compose(i: In): Composed {
     cut = true;
     if (i.purpose !== "licence") out.push(`[${l}]`);
   }
-  const block = i.purpose === "licence" ? "" : fieldsBlock(i.fields);
-  const body = out.join("\n");
-  return { text: [block, body].filter((x) => x !== "").join("\n"),
+  return { text: out.join("\n"),
     truncated: cut || marks > 0, unreadableMarks: marks };
 }

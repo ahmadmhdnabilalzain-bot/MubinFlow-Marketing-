@@ -61,7 +61,7 @@ async function run(
   }
   if (i.bytes.length > lim.maxBytes) {
     rec.leftOut.push("file larger than the reader's size limit");
-    return { ok: false, reason: "unreadable" };
+    return { ok: false, reason: "too-large" };
   }
   const plan = await planOf(i.bytes, rec.extension, lim);
   if (!plan) return { ok: false, reason: "unreadable" };
@@ -83,8 +83,8 @@ async function run(
     return { ok: false, reason: rec.outcome };
   }
   rec.outcome = "read";
-  return { ok: true, text: c.text, ...(c.truncated
-    ? { truncated: true } : {}) };
+  return { ok: true, text: c.text, fields: s.fields,
+    ...(c.truncated ? { truncated: true } : {}) };
 }
 
 function limitPages(plan: Plan, lim: ReaderLimits): Plan {

@@ -39,7 +39,7 @@ describe("attached files", () => {
       expect(await r.list(r.client, "task")).toEqual([]);
     });
   it("cuts the text to the stated size", async () => {
-    const r = await rig({ maxText: 50 });
+    const r = await rig({ maxText: 50, maxFullText: 100 });
     const ref = await r.put("word ".repeat(100));
     const a: any = await r.intake.attach({ session: r.owner,
       client: r.client, files: [{ purpose: "other", ref }] });

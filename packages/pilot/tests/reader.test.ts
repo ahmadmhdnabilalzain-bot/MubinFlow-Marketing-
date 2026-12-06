@@ -47,7 +47,8 @@ describe("the driver reads what the client attached", () => {
     expect(html).toContain("in/licence.png");
     expect(html).toContain("page 1 seen");
     expect(html).toContain("page 1 taken");
-    expect(html).toContain("number: 778899 (page 1)");
+    expect(html).toContain("number: 778899 (page 1, given by the client, "
+      + "not checked)");
     expect(html).toContain("nothing here is checked");
     expect(CLIENT).toBe("demo-bakery");
   }, 120_000);

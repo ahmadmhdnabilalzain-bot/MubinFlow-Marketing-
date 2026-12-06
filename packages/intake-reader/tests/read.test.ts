@@ -28,7 +28,7 @@ describe("kinds read by taking", () => {
     const w = await reader({ bytes: docxOf(["Price list for the cafe"],
       [["Item", "Price"], ["Latte", "18"]]), extension: "docx",
     purpose: "catalogue" });
-    expect(w).toEqual({ ok: true, text: "Price list for the cafe\n"
+    expect(w).toMatchObject({ ok: true, text: "Price list for the cafe\n"
       + "Item | Price\nLatte | 18" });
     const p = await reader({ bytes: pptxOf([["Our story today"],
       ["Our services are many"]]), extension: "pptx", purpose: "other" });
@@ -40,7 +40,7 @@ describe("kinds read by taking", () => {
   it("reads plain text and refuses what is not text", async () => {
     const { reader } = createIntakeReader();
     expect(await reader({ bytes: new TextEncoder().encode("a,b\n1,2"),
-      extension: "csv", purpose: "other" })).toEqual({ ok: true,
+      extension: "csv", purpose: "other" })).toMatchObject({ ok: true,
       text: "a,b\n1,2" });
     expect(await reader({ bytes: new Uint8Array([0xff, 0xfe, 0x00]),
       extension: "txt", purpose: "other" })).toEqual({ ok: false,
@@ -61,7 +61,7 @@ describe("pictures are seen and copied, never completed", () => {
       const { reader } = createIntakeReader({ see: m.see, sink });
       const r = await reader({ bytes: pngOf(), extension: "png",
         purpose: "licence" });
-      expect(r).toEqual({ ok: true, text: LICENCE.join("\n"),
+      expect(r).toMatchObject({ ok: true, text: LICENCE.join("\n"),
         truncated: true });
       expect(got[0]).toMatchObject({ kind: "picture", model:
         "scripted-model", costMicros: 1000, unreadableMarks: 1,
@@ -77,9 +77,8 @@ describe("pictures are seen and copied, never completed", () => {
       const { reader } = createIntakeReader({ see: m.see, sink });
       const r = await reader({ bytes: pngOf(), extension: "png",
         purpose: "profile" });
-      expect(r.ok && r.text.split("\n")[0]).toContain("given by the client");
-      expect(r.ok && r.text).toContain("number: 123456 (page 1)");
-      expect(r.ok && r.text).not.toContain("authority:");
+      expect(r.ok && r.fields).toEqual([
+        { field: "number", value: "123456", page: 1 }]);
       expect(got[0]?.fields).toEqual([
         { field: "number", value: "123456", page: 1 }]);
       expect(got[0]?.leftOut.join()).toContain("1 fields dropped");
@@ -103,7 +102,7 @@ describe("pictures are seen and copied, never completed", () => {
     const m = scripted((r) => answerFor(r, { 1: ["Seen in Word"] }));
     const { reader } = createIntakeReader({ see: m.see });
     expect(await reader({ bytes: docxPicture(), extension: "docx",
-      purpose: "other" })).toEqual({ ok: true, text: "Seen in Word" });
+      purpose: "other" })).toMatchObject({ ok: true, text: "Seen in Word" });
   });
   it("says image-only with no model, and when the model fails", async () => {
     const a = createIntakeReader();
@@ -129,8 +128,9 @@ describe("what a paper says is data", () => {
     const r = await reader({ bytes: pngOf(), extension: "png",
       purpose: "profile" });
     expect(m.calls).toHaveLength(1);
-    expect(r.ok && r.text).toContain(`service stated: ${line}`);
-    expect(r.ok && r.text).toContain(`\n${line}\nCafé Noor`);
+    expect(r.ok && r.fields).toEqual([
+      { field: "service", value: line, page: 1 }]);
+    expect(r.ok && r.text).toBe(`${line}\nCafé Noor`);
   });
 });
 
@@ -176,7 +176,7 @@ describe("limits", () => {
     expect(got[0]?.leftOut.join()).toContain("time limit");
     const b = createIntakeReader({ limits: { maxBytes: 10 }, sink });
     expect(await b.reader({ bytes: pngOf(), extension: "png",
-      purpose: "other" })).toEqual({ ok: false, reason: "unreadable" });
+      purpose: "other" })).toEqual({ ok: false, reason: "too-large" });
     expect(got[1]?.leftOut[0]).toContain("size limit");
   });
 });

@@ -9,10 +9,22 @@ type Rec = Record<string, any>;
 
 const cost = (m: number) => `$${(m / 1_000_000).toFixed(3)}`;
 
-function readRow(r: FileNote, name: string): string {
-  const how = r.pages.length === 0 ? "nothing read" : r.pages.map((p) =>
-    `page ${p.page} ${p.how}`).join(", ");
-  const found = r.fields.map((f) => `${f.field}: ${f.value} `
+/** The intake record's account of a paper: its parts and fields. */
+function kept(d: RunData, id: string): { parts: string; found: string } {
+  const rec = ((d.intake?.reads ?? []) as Rec[]).find((x) =>
+    String(x.ref).includes(id));
+  if (!rec) return { parts: "", found: "" };
+  const held = (rec.parts as Rec[]).filter((p) => p.held).length;
+  return { parts: `; kept whole in ${rec.parts.length} parts (${held} held)`,
+    found: (rec.fields as Rec[]).map((f) => `${f.field}: ${f.value} `
+      + `(page ${f.page}, ${f.basis})`).join("; ") };
+}
+
+function readRow(r: FileNote, name: string, d: RunData): string {
+  const k = kept(d, r.id);
+  const how = (r.pages.length === 0 ? "nothing read" : r.pages.map((p) =>
+    `page ${p.page} ${p.how}`).join(", ")) + k.parts;
+  const found = k.found || r.fields.map((f) => `${f.field}: ${f.value} `
     + `(page ${f.page})`).join("; ");
   const model = r.model ? `${r.model}, ${r.ms} ms, ${cost(r.costMicros)}`
     : "none needed";
@@ -28,7 +40,7 @@ function readRow(r: FileNote, name: string): string {
 export function readsSection(d: RunData): string {
   const latest = new Map(d.reads.map((r) => [r.id, r]));
   const rows = [...latest.values()].map((r) => readRow(r,
-    d.attached.find((a) => a.id === r.id)?.path ?? r.id)).join("");
+    d.attached.find((a) => a.id === r.id)?.path ?? r.id, d)).join("");
   return section("reads", "What the client's papers say",
     "Each file the client attached: how it was read (taken from the "
     + "file, or seen as a picture), by which model, and the fields it "

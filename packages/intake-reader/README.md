@@ -39,11 +39,16 @@ For a trade licence or a company profile the model also lists fields:
 the name in English and in Arabic, the number, the issuing authority,
 the legal form, each activity, the dates, the services, places and
 contacts a profile states. A field is kept only where its page's own
-words hold the value; a field not found stays absent. For a licence
-file the returned text stays plain lines (the intake service reads
-its activities line by line) and the fields go to the record; for any
-other purpose the fields head the text, marked "given by the client,
-not checked".
+words hold the value; a field not found stays absent. The reader
+returns the fields apart from the text; the intake service keeps them
+on the intake record, each with its page and "given by the client, not
+checked", and `intake_read` gives them to the onboarding agent. A
+licence file's text stays plain lines (the service reads its
+activities line by line).
+
+The whole text of a paper is kept in Files by the intake service, in
+parts that `intake_read` returns one at a time (`file` and `n`); every
+part is screened and sorted before an agent reads it.
 
 ## Limits (data, `ReaderLimits`)
 
