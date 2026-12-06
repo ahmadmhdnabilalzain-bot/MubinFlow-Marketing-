@@ -60,7 +60,7 @@ week. Nine items is three weeks of backlog at the current rate
    reviewer reads the facts box and the promise language first, the
    rest by skim. Target review time 50 minutes: `240 / 50 = 4.8` a
    week. Rung 2, report within a day.
-3. Subordinate: the drafting agent releases at most 5 pieces a week
+3. Subordinate: the drafting agent hands over at most 5 pieces a week
    (the constraint's new pace), not 6. Hold new drafts when the review
    queue exceeds 5 items. Rung 1.
 4. Elevate, only if exploit and subordinate fall short after four

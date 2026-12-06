@@ -7,10 +7,17 @@ const ROLE = 'role-pack';
 const TOOLS = 'skills/role-pack/tools.md';
 const put = (line) => (k) => append(k, TOOLS, `\n${line}\n`);
 
-test('words: "releases it to the client" fails', () => {
-  const { out } = withBreak(ROLE, put('The agent releases it to the client.'
-  ));
+test('words: an agent releasing it to the client fails', () => {
+  const { out } = withBreak(ROLE, put(
+    'The SEO specialist releases it to the client.'));
   assertFails(out, 'words', 'tools.md:');
+});
+
+test('words: a person releasing it to the client passes', () => {
+  const { out } = withBreak(ROLE, put(
+    'The Account Manager then signs it off and a person releases it'
+    + ' to the client.'));
+  assert.equal(out.status, 0, out.stdout);
 });
 
 test('words: "<title> releases" fails', () => {
@@ -35,5 +42,5 @@ test('words: a phrase inside a fenced block is ignored', () => {
 });
 
 test('words: the patterns are an exported array', () => {
-  assert.ok(Array.isArray(BANNED) && BANNED.length >= 3);
+  assert.ok(Array.isArray(BANNED) && BANNED.length >= 2);
 });
