@@ -21,18 +21,18 @@ If the table is unreadable, read it as "header: value".
 - HSTS: one year is the value the preload list requires, along with
   `includeSubDomains`. Browsers ignore HSTS sent over plain HTTP, and
   `max-age=0` switches it off. Preload only when every subdomain
-  serves HTTPS; removal from preload takes months. [F4]
+  serves HTTPS; removal from preload takes months. [R89]
 - CSP: send it as a header, not a meta tag, because `frame-ancestors`
-  and reporting do not work in a meta tag. [F3]
+  and reporting do not work in a meta tag. [R88]
 - Prefer a strict CSP built on a per-response nonce, with
   `object-src 'none'` and `base-uri 'none'`, over host allowlists.
-  Avoid `'unsafe-inline'` and `'unsafe-eval'`. [F2][F3]
+  Avoid `'unsafe-inline'` and `'unsafe-eval'`. [R87][R88]
 - Roll out with `Content-Security-Policy-Report-Only`, read the
-  reports for a week, then enforce. [F2]
+  reports for a week, then enforce. [R87]
 - Use `frame-ancestors 'none'` instead of `X-Frame-Options` unless the
-  page must be embedded. [F2]
+  page must be embedded. [R87]
 - Test with the free MDN HTTP Observatory scanner; fix what it flags
-  that your build can fix, and note what the host forbids. [F7]
+  that your build can fix, and note what the host forbids. [R92]
 - On marketing sites a tag manager, pixels and chat widgets all inject
   script. A nonce policy often breaks them. Decide with the client:
   a looser policy with a named allowlist is better than none.
@@ -42,7 +42,7 @@ If the table is unreadable, read it as "header: value".
 
 Set `Secure`, `HttpOnly` and `SameSite=Lax` on every cookie your own
 server sets; `SameSite=None` requires `Secure`. Tracking cookies set by
-platforms are outside your control. [F5]
+platforms are outside your control. [R90]
 
 ## Third-party scripts
 
@@ -51,14 +51,14 @@ platforms are outside your control. [F5]
 - For a script served from a fixed URL (library on a CDN), add an
   `integrity` hash and `crossorigin="anonymous"`; the browser then
   blocks a changed file. Not usable for tag-manager or pixel scripts,
-  which change by design. [F6]
+  which change by design. [R91]
 
 ## Forms and data
 
 1. Validate on the server; browser checks are for helping people.
 2. Protect state-changing requests from cross-site forgery with the
    framework's own protection first; SameSite is only an extra layer;
-   never change state on a GET request. [F11]
+   never change state on a GET request. [R96]
 3. Store as little personal data as the job needs. A lead form needs
    name, phone, one qualifier; do not log full submissions into
    a web server log or an unprotected spreadsheet. [judgment]

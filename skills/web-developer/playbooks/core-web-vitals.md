@@ -12,15 +12,15 @@ Insights), hosting access.
 ## Targets
 
 LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less at the 75th
-percentile of real visits, mobile and desktop separately. [A1][A2] Search
+percentile of real visits, mobile and desktop separately. [S1][S2] Search
 Console's report uses real-user data and lets you start a 28-day
-validation after a fix. [F25]
+validation after a fix. [R109]
 
 ## Steps
 
 1. **Measure field first.** PageSpeed Insights shows 28 days of real-user
    data for the URL, falling back to the whole origin if it has too few
-   visits. [A5] Done when you have each vital for mobile with its
+   visits. [S5] Done when you have each vital for mobile with its
    band, and know whether it is URL or origin data.
 2. **Measure lab.** Run a throttled mobile load and record the LCP
    element, the main-thread blocking, the layout shifts and the largest
@@ -36,20 +36,20 @@ validation after a fix. [F25]
 LCP splits into server response (time to first byte), resource load
 delay, load time and render delay; the guidance targets about 40% for
 first byte, under 10% for load delay, about 40% for load time and
-under 10% for render delay. [A3] Find the largest part first.
-- Slow first byte: caching, a CDN with a Dubai location [A12], a faster
-  PHP version (8.3+ is recommended on WordPress) [D2], database and
+under 10% for render delay. [S3] Find the largest part first.
+- Slow first byte: caching, a CDN with a Dubai location [R3], a faster
+  PHP version (8.3+ is recommended on WordPress) [S22], database and
   plugin cost.
 - Load delay: the LCP image is not in the initial HTML, or is lazy
   loaded. Make it discoverable; never lazy-load it; add
-  `fetchpriority="high"` to one or two images only. [A3][A7]
-- Load time: resize and compress; AVIF or WebP with fallback. [A8][A9]
+  `fetchpriority="high"` to one or two images only. [S3][R1]
+- Load time: resize and compress; AVIF or WebP with fallback. [R2][S7]
 - Render delay: blocking CSS or JavaScript and font blocking. Use
-  `font-display`. [A10][A11]
+  `font-display`. [S8][S9]
 
 ## INP
 
-INP is good at 200 ms or less and poor above 500 ms. [A2]
+INP is good at 200 ms or less and poor above 500 ms. [S2]
 - Find long tasks in the performance panel while clicking the real
   controls (menu, accordion, form).
 - Remove or defer third-party scripts; tag managers loading many tags are
@@ -59,11 +59,11 @@ INP is good at 200 ms or less and poor above 500 ms. [A2]
 ## CLS
 
 - Set `width` and `height` or `aspect-ratio` on every image, embed
-  and ad slot. [A6]
+  and ad slot. [S6]
 - Reserve space for banners (consent, offers) so they push nothing
   down after load.
 - Font swap shifts: size-adjusted fallback or `font-display: optional`
-  for non-critical text. [A10]
+  for non-critical text. [S8]
 
 ## Decision rules
 
@@ -72,7 +72,7 @@ INP is good at 200 ms or less and poor above 500 ms. [A2]
 - If a client-required script blocks the target, show its cost in
   milliseconds and let the operations-manager decide.
 - Do not chase Lighthouse points: its weights favour blocking time,
-  LCP and CLS (30%, 25%, 25% in version 10). [A4]
+  LCP and CLS (30%, 25%, 25% in version 10). [S4]
 
 ## Failure modes
 

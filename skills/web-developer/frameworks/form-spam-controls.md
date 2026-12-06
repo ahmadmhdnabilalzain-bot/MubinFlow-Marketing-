@@ -21,10 +21,10 @@ Verified: 2026-12-06
    per hour; return a friendly message, not a block page. [judgment]
 5. **Challenge.** Cloudflare Turnstile is free with unlimited
    verification requests, 20 widgets and ten hostnames per widget on
-   the free plan. [F9] The token is valid for 300 seconds and works
+   the free plan. [R94] The token is valid for 300 seconds and works
    once, and the widget alone protects nothing: the server must call
-   `siteverify` with the secret and the token. [F8] reCAPTCHA
-   Enterprise is free up to 10,000 assessments a month. [F10]
+   `siteverify` with the secret and the token. [R93] reCAPTCHA
+   Enterprise is free up to 10,000 assessments a month. [R95]
 6. **Content filter.** Reject submissions with links when the form has
    no link field, or with non-matching scripts (Cyrillic or CJK names
    on an Arabic-English clinic form may be real: flag, do not
@@ -53,7 +53,7 @@ const r = await fetch(
 const { success } = await r.json();
 ```
 
-[F8] Reject the submission when `success` is false. A used or expired
+[R93] Reject the submission when `success` is false. A used or expired
 token returns an error code; ask the person to retry.
 
 ## What spam looks like

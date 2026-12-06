@@ -13,7 +13,7 @@ A server container receives events from the page (or from the CRM) and
 forwards them to analytics and ad platforms. It uses the same tag,
 trigger and variable model as a web container, can run on Google Cloud
 (Cloud Run, App Engine or manual) or elsewhere, and should be mapped
-to a custom domain so the endpoint is first party. [C5]
+to a custom domain so the endpoint is first party. [R24]
 
 Costs and duties: a hosting bill, a person who watches it, and the
 data it handles. Raise the cost with the operations-manager before
@@ -26,21 +26,21 @@ platform must be told they are the same.
 
 | Platform | Match on | Window |
 |----------|----------|--------|
-| Meta | `event_id` plus event name | 48 hours [C20] |
-| TikTok | event ID plus event name | 48 hours [C23] |
-| Snap | `event_id` = Pixel `client_dedup_id` | 48 hours [C24] |
+| Meta | `event_id` plus event name | 48 hours [S19] |
+| TikTok | event ID plus event name | 48 hours [R36] |
+| Snap | `event_id` = Pixel `client_dedup_id` | 48 hours [S21] |
 
 Read as "platform: key, window".
 
 1. Generate the ID once in the browser when the action happens (a
    UUID); put it in the data layer and the form payload.
 2. Send the same ID in the browser event (`eventID` as the fourth
-   argument to `fbq('track')`) and in the server event. [C19]
-3. Keep the same event name on both sides, same spelling. [C20]
+   argument to `fbq('track')`) and in the server event. [S18]
+3. Keep the same event name on both sides, same spelling. [S19]
 4. If no ID exists, Meta can fall back to event name plus `fbp` or
    `external_id`, which works mainly when the browser event arrives
-   first. Treat as a backup only. [C20]
-5. For Snap purchases the order or transaction ID is used. [C24]
+   first. Treat as a backup only. [S19]
+5. For Snap purchases the order or transaction ID is used. [S21]
 
 ```js
 const id = crypto.randomUUID();
@@ -54,19 +54,19 @@ in Node 20+; run in a secure context only.
 
 - `fbc` is `fb.<index>.<time>.<fbclid>`; `fbp` is
   `fb.<index>.<time>.<random>`; `fbclid` is case sensitive and must
-  not be lower-cased. [C21]
+  not be lower-cased. [R35]
 - Store `gclid` with the lead; it is case sensitive and offline import
-  needs auto-tagging on. [C14]
+  needs auto-tagging on. [R30]
 - Since 15 June 2026 offline conversion uploads and enhanced
   conversions for leads go through the Data Manager API and are blocked
-  in the Google Ads API; build new imports there. [C14b]
+  in the Google Ads API; build new imports there. [R31]
 - Conversions API: a POST to the Graph API `/{PIXEL_ID}/events` with
   an access token; an `event_time` older than seven days fails the
   request. Use the test event code while testing and remove it for
-  production. [C22]
+  production. [S20]
 - Analytics Measurement Protocol sends events from a server; the
   request body is at most 130 kB with 25 events per call, and events can
-  be backdated up to 72 hours. [C10]
+  be backdated up to 72 hours. [R28]
 
 ## Procedure
 
@@ -94,7 +94,7 @@ in Node 20+; run in a secure context only.
 - A client's CRM re-sends old leads after an import, creating fake
   conversions: reject events older than the platform's window.
 - Hashing done twice (hash of a hash): matching fails silently. Hash
-  once, in one place. [C13]
+  once, in one place. [S17]
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

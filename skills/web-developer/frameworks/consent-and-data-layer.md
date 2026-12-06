@@ -8,18 +8,18 @@ Verified: 2026-12-06
 ## Consent mode essentials
 
 - Four signals: `ad_storage`, `analytics_storage`, `ad_user_data`,
-  `ad_personalization`. [C3]
+  `ad_personalization`. [S15]
 - Set `default` before any tag command and `update` after the visitor
   chooses. Consent mode does not remember choices; the banner must
-  store and replay them on every page. [C3]
+  store and replay them on every page. [S15]
 - `wait_for_update` (milliseconds) lets an asynchronous banner answer
-  before tags read the state; Google's example uses 500. [C3]
+  before tags read the state; Google's example uses 500. [S15]
 - Defaults can differ by region with ISO 3166-2 codes; the most
-  specific region wins. [C3]
+  specific region wins. [S15]
 - With `ad_storage` denied, requests still carry the page URL with
-  click parameters unless you set `ads_data_redaction`. [C3b]
+  click parameters unless you set `ads_data_redaction`. [S15]
 - The two newer signals were added in November 2023 and tie to
-  Google's EEA consent requirements. [C3][C18] Whether a UAE site needs
+  Google's EEA consent requirements. [S15][R34] Whether a UAE site needs
   them depends on whether it serves EEA visitors; a UAE-only
   advertiser serves the same default as any other region. Ask the
   compliance owner via the account-manager. [judgment]
@@ -34,7 +34,7 @@ gtag("consent", "default", { ad_storage: "denied",
 gtag("consent", "update", { analytics_storage: "granted" });
 ```
 
-Checked: ES2015 syntax; command names match Google's guide. [C3]
+Checked: ES2015 syntax; command names match Google's guide. [S15]
 
 ## What waits for consent
 
@@ -66,19 +66,19 @@ that a banner makes a site compliant.
 4. Provide a link to change the choice from every page's footer.
 5. If Google tags will not load until the banner is answered, Google
    may be unable to verify consent and data can be lost; use consent
-   mode so tags load with denied states. [C18]
+   mode so tags load with denied states. [R34]
 
 ## The data layer
 
 1. One object per event: `event` plus flat parameters. Initialise the
-   array before the container snippet; never overwrite it. [C4]
+   array before the container snippet; never overwrite it. [S16]
 2. Variables last for the current page only; push again on each page.
-   [C4]
+   [S16]
 3. Keys are quoted and case sensitive. Agree names with the
    marketing-analyst once, in the plan; see
    [measurement](../../measurement/SKILL.md).
 4. Late pushes may not be visible to the next event; give each push an
-   `event` name and trigger on it with a Custom Event trigger. [C4]
+   `event` name and trigger on it with a Custom Event trigger. [S16]
 5. Never push personal data (name, phone, email) into the data layer
    in clear text unless a tag needs it for hashed matching; if so,
    hash first or send from the server. [judgment]

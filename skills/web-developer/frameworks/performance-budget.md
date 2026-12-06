@@ -11,13 +11,13 @@ Verified: 2026-12-06
 - Core Web Vitals "good": LCP 2.5 s or less, INP 200 ms or less, CLS
   0.1 or less, each at the 75th percentile of real page loads, mobile
   and desktop assessed separately. A page passes when all three do.
-  [A1][A2]
-- LCP above 4.0 s is "poor". [A3] INP above 500 ms is "poor". [A2]
+  [S1][S2]
+- LCP above 4.0 s is "poor". [S3] INP above 500 ms is "poor". [S2]
 - Lighthouse weights (version 10 listing): total blocking time 30%,
   LCP 25%, CLS 25%, first contentful paint 10%, speed index 10%.
-  Check the page for your Lighthouse version before quoting them. [A4]
+  Check the page for your Lighthouse version before quoting them. [S4]
 - Field data is the last 28 days of real-user data; lab data is one
-  simulated load. Lab shows causes, field shows truth. [A5]
+  simulated load. Lab shows causes, field shows truth. [S5]
 
 ## Budget to set on every build
 
@@ -37,7 +37,7 @@ numbers are starting points for a paid landing page on mobile
 
 The public starting point for the critical path is under 170 KB of
 compressed, minified resources, written for a 3G baseline; treat it as
-a floor to beat, not a target. [A17]
+a floor to beat, not a target. [R5]
 
 If a table row is cut off by your reader, read each row as
 "item: landing page figure, store page figure".
@@ -57,9 +57,9 @@ If a table row is cut off by your reader, read each row as
 
 - Lab score 95 but field LCP poor: real users on slow mobile networks
   or far from the server. Check time to first byte and server
-  location first. [A3]
+  location first. [S3]
 - Field data missing: low-traffic URLs fall back to origin-level
-  data and may show none; use lab data plus a real-device test. [A5]
+  data and may show none; use lab data plus a real-device test. [S5]
 - Chasing the 100 score: stop at all three vitals good plus the
   business metrics steady. Extra points cost build time, not revenue.
   [judgment]

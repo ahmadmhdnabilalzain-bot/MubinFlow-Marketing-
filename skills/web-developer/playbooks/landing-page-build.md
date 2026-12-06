@@ -6,8 +6,8 @@ Verified: 2026-12-06
 **Inputs**: `landing-page-spec`, `copy-deliverable` (headline, body,
 form text, both languages), `design-deliverable` (layout, images,
 fonts), `measurement-plan`, access to hosting and tag manager.
-**Output**: `landing-page-build` ([template](../templates/landing-page-build.md))
-plus a `qa-report` ([playbook](pre-launch-qa.md)).
+**Output**: `landing-page-build`
+([template](../templates/landing-page-build.md)) plus a `qa-report` ([playbook](pre-launch-qa.md)).
 
 ## Steps
 
@@ -40,7 +40,8 @@ plus a `qa-report` ([playbook](pre-launch-qa.md)).
 9. **Add the consent gate and tracking**:
    [tracking](tracking-implementation.md).
 10. **Add test hooks**: `data-test` attributes and the experiment
-    event if the spec lists variants. [A/B hooks](../frameworks/ab-test-hooks.md)
+    event if the spec lists variants:
+    [A/B hooks](../frameworks/ab-test-hooks.md).
 11. **Add search basics**: title, description, canonical, `noindex` for
     paid-only pages unless told otherwise, social preview image, schema
     only if the `seo-change-set` asks.
@@ -68,7 +69,7 @@ plus a `qa-report` ([playbook](pre-launch-qa.md)).
   show it in the header on mobile. [judgment]
 - **Social proof, ratings**: only text the client supplied and can
   evidence; never show star markup from the site's own reviews
-  as structured data. [F15]
+  as structured data. [R99]
 - **Time-limited offers**: a countdown must be honest and server-set;
   ask the account-manager to confirm the offer's real end date.
 

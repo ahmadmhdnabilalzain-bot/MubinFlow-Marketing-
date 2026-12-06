@@ -18,34 +18,34 @@ translate and publish), brand fonts from the graphic-designer,
    Done when each language has its own URL that returns 200.
 2. **Set document language and direction.** `<html lang="ar" dir="rtl">`
    for Arabic, `lang="en" dir="ltr"` for English. `lang` does not set
-   direction, so always add `dir`. [B13][B20] Use plain `ar` and `en`;
+   direction, so always add `dir`. [S13][R19] Use plain `ar` and `en`;
    Google does not read `lang` to detect language, and the UAE Design
-   System itself uses plain codes. [B15][B8]
+   System itself uses plain codes. [R15][S12]
 3. **Write the CSS with logical properties** from the start:
    `margin-inline-start`, `padding-inline`, `inset-inline-end`,
-   `text-align: start`. [B10] Never switch direction with CSS; put
-   `dir` in the HTML. [B13] Done when removing every `left` and
+   `text-align: start`. [R13] Never switch direction with CSS; put
+   `dir` in the HTML. [S13] Done when removing every `left` and
    `right` rule from the stylesheet changes nothing for English.
 4. **Mirror what has direction.** Mirror arrows, carets, back and next
    icons and progress bars; do not mirror clocks, magnifying glasses,
-   check marks, play buttons or logos. [B9]
+   check marks, play buttons or logos. [R12]
 5. **Isolate mixed text.** Wrap phone numbers, URLs, brand names and
    user-entered text in `<bdi>` or set `dir="auto"` so punctuation does
-   not jump. [B12][B14] Do not swap parentheses by hand; they mirror.
-   [B14] Set `dir="auto"` on form fields where users may type either
-   language. [B13]
+   not jump. [R14][S14] Do not swap parentheses by hand; they mirror.
+   [S14] Set `dir="auto"` on form fields where users may type either
+   language. [S13]
 6. **Fonts.** Load an Arabic face with a Latin partner, two weights,
    WOFF2, subset; budget 40 to 120 KB per weight and measure.
    [judgment] See [media and fonts](../frameworks/media-and-fonts.md).
 7. **Numerals.** Choose Western (0 to 9) or Arabic-Indic digits for the
    whole page and keep them consistent; ask the copywriter and client
    which. Which style UAE readers prefer was not confirmed, so follow
-   the client's brand and existing materials. [B21][B22] Prices and
+   the client's brand and existing materials. [R20][R21] Prices and
    phone numbers: Western digits are safest for copy-paste and
    `tel:` links. [judgment]
 8. **hreflang.** Each version lists itself and the other, plus
    `x-default`; links must be reciprocal or are ignored; URLs fully
-   qualified; language first, then region (`ar`, `en`, `ar-AE`). [B15]
+   qualified; language first, then region (`ar`, `en`, `ar-AE`). [R15]
 9. **Forms.** Labels and errors in the page language; placeholders are
    hints. Keep the same field names and hidden fields in both languages
    so the CRM sees one structure; add a `language` field.
@@ -84,7 +84,7 @@ page, not return to the home page. [judgment]
 - `text-align: right` hard-coded; flips wrongly in English.
 - Form on the Arabic page with English validation messages.
 - Phone numbers reversed by the bidirectional algorithm: wrap in
-  `<bdi>` or `<span dir="ltr">`. [B14]
+  `<bdi>` or `<span dir="ltr">`. [S14]
 - Different consent banner text or missing Arabic banner.
 
 ## Effort

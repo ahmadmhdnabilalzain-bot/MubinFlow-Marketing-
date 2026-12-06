@@ -34,18 +34,18 @@ Run on staging; repeat the smoke part on live after release.
 6. **Speed.** Measure on a throttled mobile profile against the budget;
    record LCP, INP or total blocking time, CLS, page weight and
    request count. Field data is shown only when enough real visits
-   exist, so use lab data and say so. [A5] Done when the three vitals
+   exist, so use lab data and say so. [S5] Done when the three vitals
    targets (2.5 s, 200 ms, 0.1) are met in lab or the gap is accepted
-   in writing. [A1]
+   in writing. [S1]
 7. **Accessibility.** Automated scan plus keyboard, 200% zoom and a
    screen reader pass: [accessibility](../frameworks/accessibility-aa.md).
-   Done when no failure in the six common categories remains. [B4]
+   Done when no failure in the six common categories remains. [S11]
 8. **Language and direction**: Arabic and English render, switch keeps
    the page, `lang` and `dir` correct, no mixed-direction glitches.
 9. **Search basics**: one h1, title, description, canonical,
    `noindex` as specified, hreflang pairs reciprocal, sitemap and
    robots unaffected, schema validates if present, redirects tested.
-   [F17][F18][F20]
+   [R101][R102][R104]
 10. **Security and privacy**: HTTPS everywhere, no mixed content,
     headers set as agreed, no secrets in source, consent banner works
     in both languages, cookies after reject match the plan.

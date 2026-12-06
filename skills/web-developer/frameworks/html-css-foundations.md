@@ -15,7 +15,7 @@ Verified: 2026-12-06 (syntax run in Chromium)
    keep attention; keep the logo and the call to action. [judgment]
 3. A real `<button>` for actions and `<a href>` for navigation. A `div`
    with a click handler cannot be reached by keyboard, and links
-   without `href` are not followed by crawlers. [F21]
+   without `href` are not followed by crawlers. [R105]
 4. Set `<html lang dir>` and a viewport meta:
    `<meta name="viewport" content="width=device-width, initial-scale=1">`.
 5. Give the page a unique `<title>` and meta description even when
@@ -23,7 +23,7 @@ Verified: 2026-12-06 (syntax run in Chromium)
 6. Use one source for each content item; do not duplicate the same
    block for mobile and desktop (it doubles weight and confuses
    screen readers). Mobile and desktop must carry the same primary
-   content. [F22]
+   content. [R106]
 
 ## Responsive CSS
 
@@ -35,12 +35,12 @@ Verified: 2026-12-06 (syntax run in Chromium)
 - Layout with grid and flexbox; avoid fixed pixel widths.
 - Use logical properties (`margin-inline`, `padding-block`,
   `inset-inline-start`, `text-align: start`) from the first line so
-  Arabic needs no rewrite. [B10][B13]
+  Arabic needs no rewrite. [R13][S13]
 - Respect `prefers-reduced-motion` and set `scroll-margin-top` on
-  anchor targets so a sticky header does not hide them (2.4.11). [B1]
+  anchor targets so a sticky header does not hide them (2.4.11). [S10]
 - Reserve space for images, embeds and banners with `aspect-ratio` or
   width and height; layout shift counts against CLS (0.1 or less).
-  [A1]
+  [S1]
 - Keep CSS under the budget; inline only the critical rules above the
   first screen and load the rest normally.
   [performance budget](performance-budget.md).

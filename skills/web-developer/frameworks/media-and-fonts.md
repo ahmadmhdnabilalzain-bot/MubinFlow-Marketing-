@@ -9,18 +9,18 @@ Verified: 2026-12-06
 ## Images
 
 1. Give every `img` `width` and `height` attributes. Done when the
-   browser reserves the space before load (no layout shift). [A6]
+   browser reserves the space before load (no layout shift). [S6]
 2. Lazy-load only images below the first screen with `loading="lazy"`.
-   Never lazy-load the likely LCP image. [A3][A6]
+   Never lazy-load the likely LCP image. [S3][S6]
 3. Make the LCP image discoverable in the initial HTML. If it is a CSS
-   background or injected by script, preload it. [A3]
+   background or injected by script, preload it. [S3]
 4. Add `fetchpriority="high"` to the one LCP image, at most two images
    per page. It is a hint, and preload alone does not raise priority.
-   [A3][A7]
+   [S3][R1]
 5. Serve several widths with `srcset` and `sizes`. A real example:
-   a 480-wide file at 63 KB against 128 KB at 800 wide. [A9]
+   a 480-wide file at 63 KB against 128 KB at 800 wide. [S7]
 6. Serve AVIF or WebP with a JPEG fallback via `picture`. AVIF is
-   supported in current Chrome, Firefox and Safari. [A8][A9]
+   supported in current Chrome, Firefox and Safari. [R2][S7]
 
 ```html
 <img src="hero-800.jpg" width="800" height="600" alt="Clinic reception"
@@ -46,19 +46,19 @@ agent environment), 2026-12-06.
 ## Fonts
 
 1. Use WOFF2 only; it is about 30% smaller than WOFF and is supported
-   everywhere that matters. [A11]
+   everywhere that matters. [S9]
 2. Subset and use `unicode-range` so only needed scripts download;
    preload ignores `unicode-range`, so preload one or two critical
-   files only. [A11]
+   files only. [S9]
 3. Choose `font-display`: `swap` shows text at once with a later swap;
    `optional` avoids shift but may never show the web font. Use
    `swap` for body text and brand headings; use `optional` for
-   decorative text. [A10]
+   decorative text. [S8]
 4. Do not rely on the default: Chromium and Firefox block text for up
-   to 3 s, Safari without limit. [A11]
+   to 3 s, Safari without limit. [S9]
 5. A variable font beats many static files when you use four or more
    weights; one variable file can be larger than one static file, so a
-   page using two weights is cheaper with statics. [A11]
+   page using two weights is cheaper with statics. [S9]
 6. Match the fallback's metrics with `size-adjust` so the swap does
    not shift the layout (check in the Chrome performance panel). 
    [judgment]
@@ -69,14 +69,14 @@ agent environment), 2026-12-06.
   tables and many glyph forms; budget 40 to 120 KB per weight for
   WOFF2 and measure the real file. [judgment]
 - Candidates on Google Fonts include Cairo (Arabic with Latin, variable
-  axes), Noto Naskh Arabic, Tajawal and IBM Plex Sans Arabic. [A18]
+  axes), Noto Naskh Arabic, Tajawal and IBM Plex Sans Arabic. [R6]
   Their file sizes were not confirmed; download and measure.
 - Limit to two weights: regular (400) and bold (600 or 700). Every
   extra weight is another 40 KB or more. [judgment]
 - Self-host the font files (fewer origins) with long `Cache-Control`
   on hashed filenames: `public, max-age=31536000, immutable`; HTML
-  gets `no-cache`. [A16] Self-hosting alone is not faster; pair it
-  with a CDN and HTTP/2. [A11]
+  gets `no-cache`. [R4] Self-hosting alone is not faster; pair it
+  with a CDN and HTTP/2. [S9]
 - Pair the Arabic face with a Latin face of similar x-height so mixed
   lines do not look uneven; ask the graphic-designer for the pair.
 

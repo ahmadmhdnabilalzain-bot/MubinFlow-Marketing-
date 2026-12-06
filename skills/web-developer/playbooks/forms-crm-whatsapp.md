@@ -18,7 +18,7 @@ controls. Goes into the `landing-page-build` and `qa-report`.
    [judgment] Done when every field has a reason in the field map.
 2. **Use the right controls.** `type="tel"` for the phone, valid
    `autocomplete` tokens, visible labels; `inputmode` only hints the
-   keyboard. [B16][B17][B18]
+   keyboard. [R16][R17][R18]
 3. **Validate phones for the UAE.** Accept `05x xxx xxxx`,
    `+971 5x xxx xxxx` and `00971...`; strip spaces and dashes; store
    E.164 (`+9715xxxxxxxx`). See [UAE specifics](../uae.md). Done
@@ -51,7 +51,7 @@ controls. Goes into the `landing-page-build` and `qa-report`.
 
 - A click-to-chat link has the form `https://wa.me/<number>` with the
   number in full international format and no zeros, brackets, dashes
-  or plus sign; `?text=` carries a URL-encoded first message. [C26]
+  or plus sign; `?text=` carries a URL-encoded first message. [R38]
 - Example: `https://wa.me/971500000000?text=Hello%20Sahaab` (fictional
   number; checked that the format matches the WhatsApp help page).
 - Put campaign context into the pre-filled text in a short code, e.g.
@@ -69,25 +69,24 @@ controls. Goes into the `landing-page-build` and `qa-report`.
 
 ## CRM routes
 
-| CRM | Route | What a program can do |
-|-----|-------|------------------------|
-| HubSpot | forms submission API or form embed | set hidden fields; add submission metadata [D37] |
-| Zoho CRM | Insert Records API for Leads | up to 100 per call; `Last_Name` required [D38] |
-| Bitrix24 | inbound webhook, server side | runs with the creator's permissions [D39] |
-| Other / none | email plus spreadsheet queue | last resort |
-
-Read each row as "CRM: route, capability".
+- HubSpot: forms submission API or embed; hidden fields and
+  submission metadata can be set by script. [S34]
+- Zoho CRM: Insert Records API for Leads; up to 100 per call;
+  `Last_Name` is required. [S35]
+- Bitrix24: inbound webhook, server side; it runs with the creator's
+  permissions. [R61]
+- Other or none: email plus a spreadsheet queue, as a last resort.
 
 - HubSpot's embedded form exposes global form events; `setFieldValue`
   fills a hidden field and `setExtraSubmissionMetadata` adds metadata.
-  [D37] The submit endpoint and UTM handling pages could not be
+  [S34] The submit endpoint and UTM handling pages could not be
   opened; check the live docs before building. [unverified]
 - Zoho Insert Records: `POST /crm/{version}/Leads`; duplicate checks
   are available; the `trigger` key controls workflows (do not trigger
   email automations you have not agreed with the crm-email-specialist).
-  [D38]
+  [S35]
 - A Bitrix24 webhook URL contains a secret: keep it on the server,
-  prefer POST. [D39]
+  prefer POST. [R61]
 - Without a CRM (Sahaab Skin Clinic today): send to a shared mailbox
   and a Google Sheet through the server, tell the account-manager that
   the missing CRM is a risk, and keep the field map ready for the

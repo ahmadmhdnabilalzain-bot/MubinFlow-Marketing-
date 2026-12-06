@@ -10,15 +10,15 @@ and payment decisions.
 
 ## Facts
 
-- WooCommerce stable is 11.3.1 (listed 2026-11-19). [D21] The
+- WooCommerce stable is 11.3.1 (listed 2026-11-19). [R49] The
   requirements page recommends PHP 8.3+, MySQL 8.0+ or MariaDB 10.6+;
-  minimums for 11.x were not confirmed. [D22]
+  minimums for 11.x were not confirmed. [R50]
 - High-performance order storage (HPOS) keeps orders in dedicated
   tables, is on by default for new installs, and plugins must declare
-  compatibility. [D25]
+  compatibility. [S32]
 - The REST API lives at `/wp-json/wc/v3`, uses consumer keys over
   HTTPS with Read, Write or Read/Write permission, and needs pretty
-  permalinks. [D26]
+  permalinks. [S33]
 
 ## Steps
 
@@ -27,19 +27,19 @@ and payment decisions.
    store details are correct.
 2. **Taxes.** Set "Prices entered with tax" and "Display prices in the
    shop" consistently for the client's registration status (see
-   [Gulf commerce](../frameworks/gulf-commerce.md)). [D23]
+   [Gulf commerce](../frameworks/gulf-commerce.md)). [R51]
    Done when product, cart and checkout agree.
 3. **Payments.** Gateway plugin from a vetted provider with UAE
    support ([Gulf commerce](../frameworks/gulf-commerce.md)); Cash on
    Delivery under offline payments, limited to chosen shipping
-   methods; COD orders stay Processing until paid. [D24]
+   methods; COD orders stay Processing until paid. [R52]
 4. **Shipping.** Zones by emirate, rates or carrier plugin; delivery
    notes; cut-off times.
 5. **Checkout fields.** Remove postcode as required; add emirate,
    area, building, notes and a second phone; validate phones to
    E.164. [uae](../uae.md)
 6. **Compatibility.** Before each extension, check it declares HPOS
-   compatibility; reject if not. [D25]
+   compatibility; reject if not. [S32]
 7. **Performance.** Disable cart fragments on pages without a cart,
    cache everything except cart, checkout and account, use object
    caching if the host offers it, compress images. Done when product

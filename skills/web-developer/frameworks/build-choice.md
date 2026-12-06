@@ -39,14 +39,14 @@ figures from here.
 - **Shopify** when the client wants less to maintain, fast launch,
   hosted checkout and security, and the catalogue is simple to medium.
   Its API is versioned quarterly, with each version supported at least
-  12 months. [D11] Checkout changes go through checkout extensibility;
-  the old `checkout.liquid` is unsupported for the main steps. [D16]
+  12 months. [S28] Checkout changes go through checkout extensibility;
+  the old `checkout.liquid` is unsupported for the main steps. [S30]
 - **WooCommerce** when the client already runs WordPress content that
   must sit with the shop, needs unusual product logic, or wants to own
   the data and hosting. You carry updates, performance and PCI-related
   hosting duties yourself. [judgment]
-- Current stable versions at the check date: WordPress 7.1.5 [D1],
-  WooCommerce 11.3.1 [D21]. Recheck before every build.
+- Current stable versions at the check date: WordPress 7.1.5 [R39],
+  WooCommerce 11.3.1 [R49]. Recheck before every build.
 - Rimal Roastery sits on Shopify; moving would cost more than the
   gain. Stay unless a requirement truly cannot be met.
 
@@ -60,9 +60,9 @@ budget. Do not install two builders. [judgment]
 ## Hosting for the choice
 
 - Static: a CDN host with atomic deploys and instant rollback; two
-  such hosts document it. [F28][F29]
+  such hosts document it. [R112][R113]
 - WordPress: managed hosting with staging, daily backups, PHP 8.3 or
-  later (recommended) [D2], and a CDN with a Dubai location. [A12][E25]
+  later (recommended) [S22], and a CDN with a Dubai location. [R3][R86]
 - Shopify: hosted; domain and theme only.
 
 ## When the standard move is wrong

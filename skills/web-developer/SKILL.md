@@ -142,9 +142,8 @@ Templates, examples, checklists, reference:
   domains, payments and Gulf hosting.
 - [Tools](tools.md): read for what each platform's reports, limits and
   programmatic access allow.
-- [Sources](sources.md): read to trace a tag such as `[S1]`.
-
-Shared packs: [uae-market](../uae-market/SKILL.md),
-[compliance](../compliance/SKILL.md),
-[measurement](../measurement/SKILL.md),
-[ecommerce](../ecommerce/SKILL.md).
+- [Sources](sources.md): read to trace a tag `[S..]` to its page.
+- [Register 1](reg-1/sources.md): read to trace tags R1 to R29.
+- [Register 2](reg-2/sources.md): read to trace tags R30 to R58.
+- [Register 3](reg-3/sources.md): read to trace tags R59 to R87.
+- [Register 4](reg-4/sources.md): read to trace tags R88 to R114.

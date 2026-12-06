@@ -11,26 +11,26 @@ What changes in this role in the UAE. General market facts live in the
 - Most clients need English and Arabic; Hindi and Urdu appear on
   service trades (Daleel Home Care customers). Arabic is a separate URL
   and a separate test pass: [bilingual RTL](playbooks/bilingual-rtl-pages.md).
-- Use `lang="ar" dir="rtl"`. `lang` does not set direction. [B13]
-- Logical CSS properties from the first line. [B10]
-- Mirror directional icons only. [B9]
+- Use `lang="ar" dir="rtl"`. `lang` does not set direction. [S13]
+- Logical CSS properties from the first line. [R13]
+- Mirror directional icons only. [R12]
 - The UAE government's own design system says Arabic and English
-  versions must be equally accessible. [B8]
+  versions must be equally accessible. [S12]
 
 ## Phones and addresses
 
 - Mobile numbers are `05Z` plus seven digits nationally; `0` is the
   escape digit in the national plan. Mobile prefixes listed by TDRA:
-  050, 052, 054, 055, 056, 058. [E10][E11] The country code is +971 and
-  callers from abroad omit the leading zero. [E12]
+  050, 052, 054, 055, 056, 058. [R71][R72] The country code is +971 and
+  callers from abroad omit the leading zero. [R73]
 - Validate liberally: accept `05x`, `+9715x`, `009715x`, strip spaces;
   store `+9715xxxxxxxx`. Do not hard-reject prefixes 053 or 057 (not
   confirmed either way) [unverified]; reject only on length.
-- Landlines: area prefixes 02, 03, 04, 06, 07, 09; toll-free 800. [E10]
+- Landlines: area prefixes 02, 03, 04, 06, 07, 09; toll-free 800. [R71]
 - Address forms: do not require a postcode. Ask for emirate (a
   dropdown of the seven), area or community, street or building, and
   unit or villa number, plus a delivery note and a map pin or
-  landmark. [E13] That most UAE addresses work without postcodes, and
+  landmark. [R74] That most UAE addresses work without postcodes, and
   the role of Makani codes and P.O. boxes, was not confirmed on an
   official page; confirm with the courier's own form. [unverified]
 - Capture an alternative phone: delivery drivers call.
@@ -39,7 +39,7 @@ What changes in this role in the UAE. General market facts live in the
 
 - Show prices in AED. The standard VAT rate is 5%; the mandatory
   registration threshold is AED 375,000 of taxable supplies in 12
-  months and the voluntary one AED 187,500. [E6][E7]
+  months and the voluntary one AED 187,500. [R67][R68]
 - Consumer prices are normally shown including VAT in the UAE, and
   the tax invoice has required contents; I could not confirm the
   exact rule on an official page, so set stores to show tax-inclusive
@@ -48,7 +48,7 @@ What changes in this role in the UAE. General market facts live in the
   [Gulf commerce](frameworks/gulf-commerce.md) settings.
 - The consumer protection law is Federal Law 15 of 2020 with executive
   regulation Cabinet Decision 66 of 2023, which the Ministry of Economy
-  lists, along with later amendments. [E9] Whether and how a shop must
+  lists, along with later amendments. [R70] Whether and how a shop must
   show seller details was not confirmed; ask the compliance owner via
   the account-manager. [unverified]
 
@@ -56,28 +56,28 @@ What changes in this role in the UAE. General market facts live in the
 
 - `.ae` second level is open without proof; `co.ae` needs a UAE trade
   licence, free-zone licence or UAE trade mark and a name linked to the
-  business; `net.ae` is for IT service providers. [E1] Registration is
+  business; `net.ae` is for IT service providers. [R62] Registration is
   through an accredited registrar (TDRA lists 28) for 1 to 5 years; a
-  reseller sits behind a registrar. [E2][E3][E4]
+  reseller sits behind a registrar. [R63][R64][R65]
 - Policy version found dated 2010; check TDRA for a newer one before
-  advising on eligibility. [E1]
+  advising on eligibility. [R62]
 - `.com` or `.ae`? A `.ae` signals local presence; do not move an
   existing ranking domain without the seo-specialist's plan.
-- Arabic internationalised domain `.امارات` also exists. [E3]
+- Arabic internationalised domain `.امارات` also exists. [R64]
 
 ## Hosting and speed for Gulf visitors
 
 - Public-cloud regions near the UAE: AWS Middle East (UAE)
   `me-central-1` (opt-in), Azure UAE North in Dubai and UAE Central in
-  Abu Dhabi (restricted access). [E22][E23] Google Cloud's Middle East
+  Abu Dhabi (restricted access). [R83][R84] Google Cloud's Middle East
   regions are Doha and Dammam; no UAE region was on the page read.
-  [E24]
+  [R85]
 - Cloudflare lists Dubai among its cities, so a CDN can serve from in
-  country. [E25] Test time to first byte from a UAE mobile network, not
-  just from a lab in Europe. [A3]
+  country. [R86] Test time to first byte from a UAE mobile network, not
+  just from a lab in Europe. [S3]
 - Do not claim a data-residency position for a client; what the PDPL
   requires for cross-border transfer was not stated on the page read.
-  [E8] Ask counsel.
+  [R69] Ask counsel.
 - Telecom peering means a host in Europe can feel slow on UAE mobile
   networks; measure before choosing. [judgment]
 
@@ -100,7 +100,7 @@ pay later (Tabby, Tamara), cash on delivery, couriers.
 
 The PDPL, Federal Decree-Law 45 of 2021, requires consent for
 processing personal data with listed exceptions and gives owners
-rights to correct and to restrict processing. [E8] Executive
+rights to correct and to restrict processing. [R69] Executive
 regulations and cookie provisions were not confirmed. Build the consent
 gate in [consent](frameworks/consent-and-data-layer.md) and let the
 compliance owner set the wording.
@@ -108,8 +108,8 @@ compliance owner set the wording.
 ## Accessibility
 
 TDRA issued the National Digital Accessibility Policy on 18 March 2024.
-[B7] The UAE Design System states WCAG 2.1 AA is the minimum for public
-services, and that 2.2 AA also meets it. [B8] Build to 2.2 AA:
+[R11] The UAE Design System states WCAG 2.1 AA is the minimum for public
+services, and that 2.2 AA also meets it. [S12] Build to 2.2 AA:
 [accessibility](frameworks/accessibility-aa.md).
 
 Guidance for marketers, not legal advice; confirm with the regulator or

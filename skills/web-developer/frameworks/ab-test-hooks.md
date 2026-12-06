@@ -44,7 +44,7 @@ dataLayer.push({ event: "experiment_exposure",
 - **Client-side tools**: quicker to launch but can flash the control
   before the variant applies, hurt layout shift and add script weight.
   A tool's own SDK notes that initialising after render can flicker.
-  [F24]
+  [R108]
 - Rule: use server-side for anything above the fold and for any page
   whose LCP is borderline; use client-side only for below-the-fold
   text and colours on a page with good field metrics. [judgment]
@@ -52,8 +52,8 @@ dataLayer.push({ event: "experiment_exposure",
 ## Tool landscape
 
 Google Optimize ended on 30 September 2023; Google named AB Tasty,
-Optimizely and VWO as its partners. [F23] GrowthBook is an open-source
-option with SDKs. [F24] Do not recommend a tool; implement the hooks and
+Optimizely and VWO as its partners. [R107] GrowthBook is an open-source
+option with SDKs. [R108] Do not recommend a tool; implement the hooks and
 let the cro-specialist and the client choose.
 
 ## Limits you should state
