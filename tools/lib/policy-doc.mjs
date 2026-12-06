@@ -99,6 +99,9 @@ function screenBlock(id, s) {
   add('Held by', s.holds?.join(', '));
   add('Charges', s.charges);
   add('Review', s.review);
+  add('Shows', s.shows?.join(', '));
+  add('Filters', s.filters?.join(', '));
+  add('A piece leaves when', s.leaves);
   if (s.renews) lines.push(...wrap(`Renews: ${s.note}`));
   if (s.on !== undefined) {
     lines.push(`On is level ${s.on}, off is level ${s.off}; `
@@ -112,11 +115,14 @@ function screenBlock(id, s) {
 }
 
 function settingBlocks(settings) {
-  return Object.entries(settings).map(([id, r]) => [`#### ${code(id)}`,
-    ...wrap(`Options: ${r.options.join(', ')}. Default: none chosen. `
-      + `${r.note}`),
-    ...wrap(`Creates ${r.creates} on the plan screen only when the setting `
-      + `is "${r.when}".`)]);
+  return Object.entries(settings).map(([id, r]) => {
+    const dflt = r.default === null ? 'none chosen' : r.default;
+    return [`#### ${code(id)}`,
+      ...wrap(`Options: ${r.options.join(', ')}. Default: ${dflt}.`),
+      ...wrap(`${r.note} ${r.also ?? ''}`),
+      ...(r.creates ? wrap(`Creates ${r.creates} on the plan screen only `
+        + `when the setting is "${r.when}".`) : [])];
+  });
 }
 
 const STANDING_NOTE = wrap('A standing release with no base document is '

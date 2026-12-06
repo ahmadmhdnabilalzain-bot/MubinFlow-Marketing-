@@ -1158,7 +1158,7 @@ export const MARKETING_ACTION_CLASSES = [
     level2: "alone",
     standing: null,
     person: null,
-    inProduct: true,
+    inProduct: false,
   },
   {
     id: "edit-live-site-for-seo",

@@ -25,7 +25,7 @@
       "level2": "alone",
       "standing": null,
       "person": null,
-      "inProduct": true,
+      "inProduct": false,
       "from": ["skills/project-manager/SKILL.md"]
     }
   ]

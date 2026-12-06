@@ -7,6 +7,12 @@
       "creates": "reply-rules",
       "when": "agents",
       "note": "Until chosen at set-up, no reply is sent."
+    },
+    "arabicCheck": {
+      "options": ["on", "off"],
+      "default": "on",
+      "note": "On: a piece with Arabic is shown to the client before it",
+      "also": "goes public, even at level 2. No one at the operator reads it."
     }
   },
   "screens": {
@@ -107,6 +113,13 @@
       "verb": "approve",
       "gesture": "Approve a change to scope, price or dates.",
       "documents": [{ "artifact": "change-order", "when": "always" }]
+    },
+    "library": {
+      "person": "client",
+      "gesture": "Look through approved media not yet posted.",
+      "shows": ["preview", "piece", "destination", "due"],
+      "filters": ["month", "platform", "kind"],
+      "leaves": "posted on every destination it was made for"
     },
     "flagged": {
       "person": "named-on-item",

@@ -28,7 +28,8 @@ const scr = (o = {}) => ({ person: 'client', verb: 'release',
   documents: [doc('brief')], ...o });
 const good = () => ({
   settings: { replies: { options: ['client', 'agents'], default: null,
-    creates: 'cal-release', when: 'agents' } },
+    creates: 'cal-release', when: 'agents' },
+  arabicCheck: { options: ['on', 'off'], default: 'on', note: 'Shown.' } },
   screens: {
     intake: scr(), setup: scr(), terms: { person: 'client' },
     strategy: scr({ verb: 'approve', documents: [doc('post')] }),
@@ -41,6 +42,7 @@ const good = () => ({
     grant: { person: 'named-on-grant',
       grants: [{ standing: 'mandate', person: 'client' }] },
     change: scr({ verb: 'approve', documents: [doc('post')] }),
+    library: { person: 'client', shows: ['preview'], leaves: 'posted' },
     flagged: { person: 'named-on-item', holds: ['never-automatic'] },
     link: { person: 'client' },
     'top-up': { person: 'client', charges: 'top-up' },
@@ -61,7 +63,7 @@ test('a consistent file passes', () => {
 
 test('a missing or unknown screen fails', () => {
   for (const id of ['link', 'intake', 'campaign', 'queue', 'grant',
-    'change', 'strategy', 'terms', 'top-up']) {
+    'change', 'strategy', 'terms', 'top-up', 'library']) {
     has(run((s) => { delete s[id]; }), `screen ${id}: missing`);
   }
   has(run((s) => { s.extra = {}; }), 'screen extra: not a known');
@@ -165,6 +167,29 @@ test('the replies setting is chosen by the client, with no default', () => {
     'is not an option');
   has(run((s, p) => { p.settings.replies.options = ['client']; }),
     'options are not');
+});
+
+test('the library only shows: no document, action, release or charge', () => {
+  for (const k of ['documents', 'actions', 'standing', 'grants', 'verb',
+    'charges', 'persons']) {
+    has(run((s) => { s.library[k] = k === 'verb' ? 'release' : ['x']; }),
+      `library: ${k} on a screen that only shows`);
+  }
+  has(run((s) => { s.library.shows = []; }), 'library: shows nothing');
+  has(run((s) => { delete s.library.leaves; }), 'when a piece leaves');
+  has(run((s) => { s.library.person = 'operator'; }),
+    'screen library: person is not client');
+});
+
+test('the Arabic check is on or off, on by default', () => {
+  has(run((s, p) => { delete p.settings.arabicCheck; }),
+    'arabicCheck is missing');
+  has(run((s, p) => { p.settings.arabicCheck.default = 'off'; }),
+    'default is not on');
+  has(run((s, p) => { p.settings.arabicCheck.options = ['on']; }),
+    'options are not on and off');
+  has(run((s, p) => { p.settings.arabicCheck.note = ''; }),
+    'says nothing');
 });
 
 test('the switch is on for level 1, off for level 2, default on', () => {

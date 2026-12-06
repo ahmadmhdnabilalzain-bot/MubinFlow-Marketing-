@@ -231,6 +231,13 @@ export const MARKETING_SCREENS = {
     gesture: "Approve a change to scope, price or dates.",
     documents: [{ artifact: "change-order", when: "always" }],
   },
+  library: {
+    person: "client",
+    gesture: "Look through approved media not yet posted.",
+    shows: ["preview", "piece", "destination", "due"],
+    filters: ["month", "platform", "kind"],
+    leaves: "posted on every destination it was made for",
+  },
   flagged: {
     person: "named-on-item",
     gesture: "Release or refuse one held item, as the named person.",
@@ -255,7 +262,7 @@ export const MARKETING_SCREENS = {
   },
 } as const;
 
-/** Settings the client chooses; replies has no default. */
+/** Settings the client chooses; replies has no default, Arabic is on. */
 export const MARKETING_SETTINGS = {
   replies: {
     options: ["client", "agents"],
@@ -263,5 +270,11 @@ export const MARKETING_SETTINGS = {
     creates: "reply-rules",
     when: "agents",
     note: "Until chosen at set-up, no reply is sent.",
+  },
+  arabicCheck: {
+    options: ["on", "off"],
+    default: "on",
+    note: "On: a piece with Arabic is shown to the client before it",
+    also: "goes public, even at level 2. No one at the operator reads it.",
   },
 } as const;
