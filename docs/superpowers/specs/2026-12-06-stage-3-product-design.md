@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 14; a later file
+owner's words in `docs/direction/` (files 2 to 18; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified
@@ -48,16 +48,22 @@ before it is scheduled.
 6. The review switch, on by default. On: the client approves each
    batch of finished posts before it is scheduled. Off: the module
    acts inside the approved plan.
-7. A report each period: what ran, what it cost, what it returned.
-8. Scenario 2: the same module as a tab in MubinFlow, with every
+7. A setting for comments and replies: the client handles them, or
+   the agents do inside reply rules the client approved.
+8. A report each period: what ran, what it cost, what it returned.
+9. Scenario 2: the same module as a tab in MubinFlow, with every
    charge and every platform's spend recorded in the client's books.
 
 ## Not in the first version
 
-Payments to influencers; email and WhatsApp campaigns to the
-client's customers; changes to the client's website; more than one
-brand per client. The packs for these exist; their connections come
-later, and their documents are out of scope until then.
+Payments to influencers; more than one brand per client.
+
+Everything else an agency does for a client is in the product
+(`LEDGER.md` 4o), built in three waves because each connection is
+its own work and often its own approval: first social profiles,
+advertising accounts and measurement; then the website and the
+store; then email, CRM and messaging. A service's documents are out
+of a client's scope until its connections exist.
 
 ## What would make it a failure even if it runs
 
@@ -176,19 +182,36 @@ exists, and where scenario 1 and scenario 2 are one codebase.
 
 ## Platforms
 
-- Adapters: Instagram, Facebook Pages, Meta adverts (one Meta
-  application using Facebook Login, which Pages and adverts need);
-  TikTok posting, messaging and adverts; X; YouTube; LinkedIn pages
-  and adverts; Snapchat; Google Business Profile; Google Ads. Each
-  sits beside a labelled demo adapter that the proofs use.
+- **Set-up is the agency's access checklist**: every line of it is
+  something the client can connect, at the level a specialist needs.
+- Adapters, first wave: Instagram, Facebook Pages, Meta adverts (one
+  Meta application using Facebook Login, which Pages and adverts
+  need); TikTok posting, messaging and adverts; X; YouTube; LinkedIn
+  pages and adverts; Snapchat; Google Business Profile; Google Ads;
+  and measurement: analytics, tags, the search console, each
+  platform's pixel and conversion interface. Second wave: the
+  website and the store with its product feed. Third wave: email,
+  CRM and messaging. Each sits beside a labelled demo adapter that
+  the proofs use.
 - **Three ways in, behind one interface.** A platform is reached
   through the operator's own application on the platform's
   interface; or through a scheduling platform that already holds the
   platforms' approvals (`LEDGER.md` 4l); or with the credentials of
   the client's own developer application, which the client enters in
   a box beside that platform (`LEDGER.md` 4m). The way in is a
-  setting per platform and per client. Boosting goes through a
-  service only where the three guards on spend hold through it.
+  setting per platform and per client. A scheduling platform is
+  used for publishing only; campaigns go through each platform's own
+  advertising interface.
+- **The whole advertising surface** (`LEDGER.md` 4n). An agent can
+  set what a specialist sets in a platform's advertising manager:
+  the type of campaign and its objective, budget and schedule,
+  audiences and targeting, placements, bidding, creative and
+  tracking. A campaign is described in a common form and each
+  adapter adds every parameter its platform offers. An agent can
+  also read a linked platform before deciding: its structure,
+  audiences, targeting options, audience size estimates, results.
+  Linking asks once for every permission the service uses, and none
+  it does not.
 - **The client's own key is the client's alone.** Typed by the
   client, sealed at once, tested with a call that changes nothing,
   never shown again to anyone, replaceable and deletable by the
