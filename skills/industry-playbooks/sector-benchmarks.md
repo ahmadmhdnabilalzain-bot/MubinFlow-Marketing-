@@ -109,6 +109,8 @@ rate, conversion rate, cost per lead.
 - Autos: 335,772 new vehicles sold in 2025 [S21].
 - Education: 17 curricula in Dubai private schools [S11].
 - Tax: corporate tax 0 per cent to AED 375,000, 9 per cent above [S20].
+- Rules on advertising in each sector: see
+  [compliance](../compliance/SKILL.md).
 
 ## Calendar facts
 
@@ -122,3 +124,4 @@ rate, conversion rate, cost per lead.
   [S28]. Planning for Ramadan starts weeks before the first fast [S22].
 - Ramadan shopping peaks 9 pm to 11 pm with a midday burst; baskets
   rise about 10 per cent [S12].
+

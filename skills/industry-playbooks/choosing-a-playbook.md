@@ -54,16 +54,18 @@ month at 60 per cent contribution, so AED 210. The fixture's figures
 are used as they stand: first visit AED 650, twelve-month value AED
 4,200, 72 per cent attend, 48 per cent buy a treatment, cap AED 260.
 
-1. Base value. A booked consultation is worth 0.72 attended x AED 4,200
-   twelve-month value x 60% contribution = AED 1,814. The cap of AED 260 is
-   14.3 per cent of that.
-2. Membership value. Of booked consultations, 0.72 x 0.48 = 34.6 per
-   cent buy a treatment. Assume 30 per cent of those join: 10.4 per
-   cent of booked. Assume 8 months of tenure: 8 x 210 = AED 1,680.
-   Added value per booked consultation: 0.104 x 1,680 = AED 174.
-3. New cap at the same 14.3 per cent share: (1,814 + 174) x 14.3% =
-   AED 285. The membership lifts the cap by AED 25. It is a retention
-   product, not a reason to pay more for leads.
+1. Base value, by the fixture's method. Of booked consultations, 0.72 x
+   0.48 = 34.6 per cent become treated patients. A treated patient's
+   twelve-month value is AED 4,200 x 60% = AED 2,520 of contribution.
+   A booked consultation is worth 0.3456 x 2,520 = AED 871. The cap of
+   AED 260 is 29.8 per cent of that.
+2. Membership value. Assume 30 per cent of treated patients join: 10.4
+   per cent of booked consultations. Assume 8 months of tenure, on top
+   of the 12-month value: 8 x 210 = AED 1,680. Added value per booked
+   consultation: 0.1037 x 1,680 = AED 174.
+3. New cap at the same 29.8 per cent share: (871 + 174) x 29.8% = AED
+   312. The membership lifts the cap by AED 52. It is a retention
+   product, not a reason to pay much more for leads.
 4. Retention target. Tenure of 8 months means churn of 1/8 = 12.5 per
    cent a month, so three-month retention is 0.875 cubed, 67 per cent.
    Track that, not sign-ups.
@@ -126,10 +128,12 @@ cent of booked consultations attend; spend 15 per cent.
   has high digital reach (99 per cent internet penetration [S19]),
   so reach is rarely the limit; trust and speed are.
 - Check influencer use against the advertiser permit regime
-  [S7][S17].
+  [S7][S17]; see [compliance](../compliance/SKILL.md), file
+  `advertiser-and-creator-permits.md`.
 
 ## Stop and escalate when
 
 - The client wants a claim the regulator pack forbids.
 - The client's data shows a funnel the playbook cannot explain.
 - Capacity, not demand, limits growth: slow spend and tell the client.
+
