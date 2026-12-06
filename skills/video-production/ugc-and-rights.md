@@ -31,8 +31,8 @@ the creator can start without a call.
    name and service with it. Done when the permit number is on file.
 2. **Label it.** Use the platform's paid-partnership label. Instagram's
    API supports a "Paid partnership" label with up to two tagged
-   sponsors [S12]; TikTok has a branded-content toggle (check the
-   current policy before use). Phrases such as "in cooperation
+   sponsors [S12]; TikTok has a branded-content setting [unverified]
+   (check its current policy before use). Phrases such as "in cooperation
    with" are weak; say plainly that it is an advertisement. [judgment]
 3. **Set usage rights in writing**: channels, paid use (Spark or
    partnership ads), length of licence, territory, exclusivity,

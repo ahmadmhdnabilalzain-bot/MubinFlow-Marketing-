@@ -19,8 +19,8 @@ Verified: 2026-12-06
 
 - Short vertical video on Reels, TikTok and Shorts: burn in, styled
   and placed by the editor, because the in-app caption styles differ
-  and many viewers watch muted. TikTok advises captions or on-screen text so the story
-  lands without sound [S33].
+  and many viewers watch muted [judgment]. TikTok advises captions or
+  on-screen text so the story lands without sound [S33].
 - Videos on YouTube or a website: upload a sidecar file so the text
   is searchable, translatable and can be switched off. YouTube takes
   uploaded files, typed transcripts that auto-sync, and automatic

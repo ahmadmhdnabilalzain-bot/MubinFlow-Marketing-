@@ -67,6 +67,12 @@ under key lines; check loudness (see [editing.md](editing.md)).
 Music played in a live stream is monitored for rights; use only
 cleared audio in live video (see [live.md](live.md)).
 
+## Why bother with sound
+
+Meta reports that Reels campaigns with music or voice-over showed up
+to 13 per cent higher incremental conversions [S32]. A cleared track
+is therefore worth finding rather than dropping.
+
 ## Failure modes
 
 - A cleared track used in an ad but licensed only for organic: the ad

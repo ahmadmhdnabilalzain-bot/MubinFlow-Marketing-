@@ -102,3 +102,6 @@ takes and selects. [judgment]
 - Voice that sounds like a famous person: remove.
 - Looping, warped Arabic text in a frame: remove or cover with real
   text added in the edit.
+
+Guidance for marketers, not legal advice; confirm with the regulator
+or counsel before acting.

@@ -12,11 +12,12 @@ Verified: 2026-12-06
    or shop listing, feed post, ad, Google Business Profile, website
    banner. Done when every row names a use and a crop.
 2. Shoot wide enough to crop to 1:1, 4:5 and 9:16 from one frame;
-   keep key content in the centre. Sizes: [platform-specs](../platform-specs/SKILL.md).
+   keep key content in the centre. Sizes:
+   [platform-specs](../platform-specs/SKILL.md).
 3. Photograph the real thing. Google asks that Business Profile
    photos be in focus, well lit, without heavy alteration or filters,
-   and represent reality [S17]. Rejected or replaced photos
-   follow from over-retouching.
+   and represent reality [S17]. Heavy retouching risks a
+   "not approved" status on the profile [S17][judgment].
 4. Keep originals; deliver JPG or PNG within the target's file
    limits. Business Profile accepts JPG or PNG between 10 KB and 5 MB,
    recommends 720 by 720 pixels and sets 250 by 250 as minimum

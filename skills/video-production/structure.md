@@ -1,7 +1,8 @@
 # Short-form structure: hook, hold, pay-off
 
 Read when writing a hook, planning pacing, or diagnosing a video from
-its retention curve. Sizes and lengths: [platform-specs](../platform-specs/SKILL.md).
+its retention curve. Sizes and lengths:
+[platform-specs](../platform-specs/SKILL.md).
 
 Verified: 2026-12-06
 
@@ -46,9 +47,8 @@ sound off [S33]. Both platforms say to test several hooks [S32][S33].
 - Frame one must show the subject, not a logo, a fade or a title
   card. [judgment]
 - Put the brand cue (name, product, face) inside the first five
-  seconds; Meta's research linked early brand and message to better
-  purchase-intent ranking, but that figure comes from ad creative,
-  so treat it as direction for organic work. [S32][judgment]
+  seconds, so a viewer who leaves early still knows whose video it
+  was. [judgment]
 - Deliver value or emotion within 10 to 20 seconds on short-form
   platforms [S33]. Most client videos should be 15 to 35 seconds;
   go longer only when each added 5 seconds has its own new beat.
