@@ -9,7 +9,10 @@ in [Brief standard](../checklists/brief-standard.md).
 
 ## Inputs
 
-Artifact ids consumed: `proposal`, `client-brief`, `roadmap-90d`,
+Artifact ids consumed: `proposal` (Scope of work, Exclusions, Change control),
+`client-brief` (Goal, target, ceiling, lead definition; Baseline; Constraints
+and permits), `onboarding-pack` (Project setup and onboarding timeline),
+`resource-confirmation` (People and load, Start date), `roadmap-90d`,
 `content-calendar`, `client-update`.
 
 `client-brief` (the baseline), the signed scope of work or proposal, the current

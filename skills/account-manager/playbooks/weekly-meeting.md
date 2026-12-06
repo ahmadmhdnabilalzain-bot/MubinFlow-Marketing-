@@ -8,8 +8,9 @@ for a catch-up. Output is a `client-update`; the format is in
 
 ## Inputs
 
-Artifact ids consumed: `status-report`, `performance-report`, `social-report`,
-`engagement-log`, `budget-allocation`, `client-update` (last week's).
+Artifact ids consumed: `status-report` (Overall; Red and amber items),
+`performance-report`, `social-report`, `engagement-log`, `budget-allocation`,
+`client-update` (last week's; Open items).
 
 Last `client-update` and its actions; the Project Manager's `status-report`; the
 Marketing Analyst's weekly numbers; open approvals and their age; budget and

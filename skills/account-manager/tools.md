@@ -51,7 +51,7 @@ relying on one.
   attachment; frequency, recipient limits and daily quotas depend on the plan
   [S8]. Recipients see a snapshot, not live data, so state the refresh time.
 - Use: the Marketing Analyst builds; you check against the
-  [Reporting review](checklists/reporting-review.md) and agree who receives it.
+  [Dashboard review](checklists/dashboard-review.md) and agree who receives it.
 - Pitfall: sharing a live link with a client who then compares numbers that have
   since moved. Send a dated PDF with the report.
 

@@ -8,8 +8,9 @@ work for a sister company, "while you are at it".
 
 ## Inputs
 
-Artifact ids consumed: `work-request`, `proposal`, `roadmap-90d`,
-`status-report`, `agency-scorecard`, `account-plan`.
+Artifact ids consumed: `work-request`, `proposal` (Scope of work, Exclusions,
+Change control, Fees and billing), `roadmap-90d`, `status-report`,
+`agency-scorecard`, `account-plan`.
 
 The signed proposal and scope of work, the retainer hours or deliverable counts
 used to date, the `roadmap-90d`, rate card, the Project Manager's effort

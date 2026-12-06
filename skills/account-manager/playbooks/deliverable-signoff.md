@@ -10,13 +10,18 @@ A specialist or the Creative Director hands you a finished deliverable
 
 ## Inputs
 
-Artifact ids consumed: every artifact listed in the trigger, plus
-`status-report` for timing.
+Artifact ids consumed: every artifact in the trigger, among them `client-brief`,
+`access-checklist`, `onboarding-pack`, `community-rules` (Response matrix,
+Escalation paths, Standing release) and `client-report`; plus `status-report`
+(Overall) for timing.
 
 The deliverable; the brief it answers; the family checklist
 ([strategy](../checklists/strategy-review.md),
 [creative](../checklists/creative-review.md),
-[reporting](../checklists/reporting-review.md)); the client's earlier feedback
+[measurement](../checklists/measurement-review.md),
+[client report](../checklists/client-report-review.md),
+[dashboard](../checklists/dashboard-review.md),
+[onboarding](../checklists/onboarding-review.md)); the client's earlier feedback
 and approved decisions; the sign-off of upstream roles (for example the Creative
 Director's sign-off on copy and design).
 

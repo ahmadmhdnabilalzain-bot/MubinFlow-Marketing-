@@ -7,8 +7,8 @@ edited file, or silence past the approval service level.
 
 ## Inputs
 
-Artifact ids consumed: the deliverable under review, `client-brief`,
-`creative-direction`, `brand-guidelines`.
+Artifact ids consumed: the deliverable under review (its Open items),
+`client-brief` (Brand and assets), `creative-direction`, `brand-guidelines`.
 
 The deliverable version, the brief and the approved earlier decisions, the
 revision rounds included in the scope, all feedback received from every client
