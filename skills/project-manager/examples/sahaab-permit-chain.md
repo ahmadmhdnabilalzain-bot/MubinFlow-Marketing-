@@ -1,17 +1,9 @@
-# Project plan (`project-plan`)
+# Worked example: a regulated launch chain and a change request
 
-- Client: Sahaab Skin Clinic (fictional)
-- Version: v1.1, 2027-01-27 (v1.0 issued 2027-01-15)
-- Author: `project-manager`
-- Status: signed off
-- Built from: `roadmap-90d` v1, `marketing-strategy` v1,
-  `resource-confirmation` v1, `change-order` CR-02
-- Sign-off: `operations-manager`, 2027-01-27
-
-A laser hair removal campaign for men and women, Dubai, drawn from
-`roadmap-90d`. This is
-an excerpt of the `project-plan` (version 1.0), then the change
-request that moved it to version 1.1.
+Sahaab Skin Clinic (fictional): a laser hair removal campaign for men
+and women in Dubai, drawn from `roadmap-90d`. This is an excerpt of the
+project plan (version 1.0), then the change request that moved it to
+version 1.1.
 
 ## 1. The chain, version 1.0
 
@@ -101,19 +93,3 @@ days on batch 1, 0 on batch 2".
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
-
-## Open items
-
-| Item | Owner | Due |
-|------|-------|-----|
-| licence number on all batch 1 ads | `account-manager` | 1 Feb |
-| batch 2 filing: 3 revised ads | `account-manager` | 3 Feb |
-| risk: batch 2 has no buffer left (6) | `project-manager` | 8 Feb |
-
-## Hand-off
-
-| To | What they do next | By |
-|----|-------------------|----|
-| `account-manager` | File batch 1; take the CR-02 decision to Faisal | 28 Jan |
-| `ppc-specialist` | Traffic batch 1 after the licence number | 2 Feb |
-| `copywriter` | Fix the 3 ads for batch 2 | 27 Jan |

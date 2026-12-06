@@ -70,3 +70,14 @@ rubric.
   its scheduling rules only.
 - Inputs name the artifacts the role consumes; the `task-log` is
   written in the cadence, brief and unblock playbooks.
+
+## Final round (2026-12-06)
+
+- Templates hold their whole structure in one fenced block, one line
+  per field with its kind; the examples carry the same headings.
+- A task-log example (Daleel) was written; the Sahaab permit chain is a
+  worked example, not an artifact.
+- The project-plan playbook plans only from a signed-off, client
+  approved strategy with the roadmap and content pillars.
+- The Account Manager is the client's only voice; the pack holds no
+  standing release.

@@ -5,9 +5,7 @@
   26 February 2027
 - Author: `project-manager`
 - Status: in review
-- Built from: `project-plan` v2.1, `task-log` to 2027-02-26
-- Release: client version prepared by `account-manager`; a person
-  releases it (level 1)
+- Built from: `project-plan` v2.1, `task-log` v9
 
 Eid gifting campaign. Ramadan is estimated to have begun about 8
 February and Eid al-Fitr to fall on Tue 9 or Wed 10 March, by month

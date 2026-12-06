@@ -4,23 +4,25 @@
 
 Use when drawing the links in a plan. These are the chains that recur
 in agency work. Copy the chain, then delete what the project does not
-need; never invent links from nothing. The order of strategy documents is
-fixed: `measurement-plan` v1, `marketing-strategy`, its reviews and
-sign-off, client approval, `budget-allocation`, `measurement-plan` v2,
-`roadmap-90d`, then the `project-plan`.
+need; never invent links from nothing. The order of strategy documents
+is fixed (data in `org/lifecycle/strategy.json`): `measurement-plan` v1,
+`research-dossier`, `marketing-strategy`, its reviews and sign-off, the
+managing director's approval when the strategy is major, client
+approval, `budget-allocation`, `measurement-plan` v2, `roadmap-90d`,
+`content-pillars`, then the `project-plan`.
 
 Artifact ids are in `org/artifacts.json`; owners are in `org/org.json`.
 
 ## 1. Creative chain
 
-`creative-brief` (creative-director) -> `copy-deliverable`
-(copywriter, signed by creative-director) and `design-deliverable`
-(graphic-designer, signed by creative-director) -> Account Manager
-review -> client approval -> trafficking.
+`creative-brief` (creative-director) -> `creative-direction` ->
+`copy-deliverable` (copywriter, signed by creative-director) ->
+`design-deliverable` (graphic-designer, signed by creative-director) ->
+Account Manager review -> client approval -> trafficking.
 
-- Copy and design start together from one approved brief. Design
-  waits for final copy only where copy sits inside the image; for
-  those, copy is a hard predecessor.
+- The lifecycle data makes design wait for copy. Where the design does
+  not contain the copy, let layout start on the approved outline with a
+  stated lag of one day [judgment]; ask the Creative Director.
 - Arabic and English versions are separate tasks with the same
   predecessors. Arabic is not a translation step at the end; it
   doubles review and layout (right-to-left) work [judgment].
@@ -44,8 +46,9 @@ and the budget allocation) -> tracking build (web-developer or analyst)
 
 `marketing-strategy` signed off and client approved ->
 `budget-allocation` (performance-lead; signed off by the managing
-director) -> `paid-media-plan` (ppc-specialist) -> `campaign-build` ->
-platform ad review -> launch -> first optimisation window.
+director) -> `paid-media-plan` (ppc-specialist; also needs the
+`keyword-map`) -> `campaign-build` (also needs copy, design and the
+keyword map) -> platform ad review -> launch -> first optimisation window.
 
 - The order is fixed: the budget allocation comes before the paid
   media plan, because the plan is built inside the allocation.
@@ -57,8 +60,10 @@ platform ad review -> launch -> first optimisation window.
 
 ## 4. Site and landing-page chain
 
-`cro-audit` -> `landing-page-spec` (cro-specialist) -> copy and design
-for the page -> `landing-page-build` (web-developer) -> `qa-report`
+`cro-audit` -> `landing-page-spec` (cro-specialist; also needs the
+`optimisation-plan`) -> copy and design for the page ->
+`landing-page-build` (web-developer; also needs `measurement-plan`) ->
+`qa-report`
 (web-developer, signed by operations-manager) -> tracking test ->
 client approval -> publish.
 
