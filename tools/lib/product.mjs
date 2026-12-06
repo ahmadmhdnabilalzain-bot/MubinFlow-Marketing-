@@ -2,17 +2,17 @@
 // gesture on each performs, and the settings. It names only known rows.
 import { OUTWARD } from './release.mjs';
 
-export const SCREEN_IDS = ['intake', 'setup', 'terms', 'strategy', 'plan',
-  'batch', 'campaign', 'queue', 'grant', 'change', 'library', 'flagged',
-  'link', 'top-up', 'switch'];
+export const SCREEN_IDS = ['intake', 'recommendation', 'setup', 'terms',
+  'strategy', 'plan', 'batch', 'campaign', 'queue', 'grant', 'change',
+  'library', 'flagged', 'link', 'top-up', 'switch'];
 // A read-only screen shows things; it asks for and creates nothing.
 const ACTS = ['documents', 'actions', 'standing', 'grants', 'verb',
   'charges', 'persons'];
 export const WHENS = ['always', 'in-scope', 'new-or-major',
   'first-or-changed', 'new-campaign'];
-export const VERBS = ['confirm', 'approve', 'release'];
-const DOC_SCREENS = ['intake', 'setup', 'strategy', 'plan', 'batch',
-  'campaign', 'change'];
+export const VERBS = ['confirm', 'approve', 'release', 'choose'];
+const DOC_SCREENS = ['intake', 'recommendation', 'setup', 'strategy', 'plan',
+  'batch', 'campaign', 'change'];
 const WHO = { flagged: 'named-on-item', queue: 'named-on-class',
   grant: 'named-on-grant' };
 const LIVE = ['public', 'paid', 'sent-to-people', 'live-change'];
@@ -37,7 +37,8 @@ function docRow(screen, s, d, ctx) {
   }
   const row = ctx.life.artifacts?.[d.artifact];
   if (row && row.release !== true) out.push(`${at} is not released`);
-  if (row && s.verb === 'approve' && row.clientApproval === 'none') {
+  if (row && ['approve', 'choose'].includes(s.verb)
+    && row.clientApproval === 'none') {
     out.push(`${at} is approved on the screen but needs no approval`);
   }
   return out;

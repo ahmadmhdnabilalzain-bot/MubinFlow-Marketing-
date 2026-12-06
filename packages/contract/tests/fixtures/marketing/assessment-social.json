@@ -1,0 +1,162 @@
+{
+  "_from": "skills/social-media-manager/examples/assessment-social-sahaab.md",
+  "envelope": {
+    "artifact": "assessment-social",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-12-09",
+    "author": "social-media-manager",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2026-12-10"
+    },
+    "openItems": [
+      {
+        "item": "Reach and saves not judged",
+        "owner": "account-manager",
+        "due": "2026-12-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "marketing-strategist",
+        "next": "Take the findings into the strategy",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "account-manager",
+        "next": "Weave it into the recommendation",
+        "by": "2026-12-11"
+      }
+    ]
+  },
+  "body": {
+    "looked": [
+      {
+        "what": "Instagram profile, mobile view",
+        "where": "https://rimalroastery.example/instagram-profile",
+        "how": "seen",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Latest twelve posts",
+        "where": "https://rimalroastery.example/instagram-profile",
+        "how": "read",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Posting habits told at intake",
+        "where": "intake",
+        "how": "given",
+        "when": "2026-12-09"
+      }
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "finding": { "$lines": [
+            "Posts are mostly packshots with no face or process",
+            "on show."
+          ] },
+        "evidence": { "$lines": [
+            "Seen on Instagram profile, mobile view: nine of",
+            "twelve grid tiles are packshots."
+          ] },
+        "restsOn": "Instagram profile, mobile view",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "f2",
+        "finding": "Captions carry no call to action and no Arabic.",
+        "evidence": { "$lines": [
+            "Read in Latest twelve posts: none of twelve captions",
+            "asks for a step."
+          ] },
+        "restsOn": "Latest twelve posts",
+        "grade": "observed",
+        "weight": "medium"
+      },
+      {
+        "id": "f3",
+        "finding": { "$lines": [
+            "Followers likely skew to home brewers, as the client",
+            "says."
+          ] },
+        "evidence": { "$lines": [
+            "The client said so at intake; no audience data was",
+            "seen."
+          ] },
+        "grade": "assumed",
+        "weight": "low"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "o1",
+        "action": "Show the roasting process in short vertical film",
+        "because": [
+          "f1"
+        ],
+        "effect": { "$lines": [
+            "Home brewers want to see the roast; process is",
+            "absent."
+          ] },
+        "effort": "small",
+        "needs": "a live Instagram connection for posting",
+        "canStart": "after-connection"
+      },
+      {
+        "id": "o2",
+        "action": "Add one clear step to every caption",
+        "because": [
+          "f2"
+        ],
+        "effect": "Captions end with no next step.",
+        "effort": "small",
+        "needs": "the caption rules from the brief",
+        "canStart": "now"
+      },
+      {
+        "id": "o3",
+        "action": "Open a monthly question to followers",
+        "because": [
+          "f3"
+        ],
+        "effect": "Audience is not yet heard.",
+        "effort": "medium",
+        "needs": "the client's agreement on tone",
+        "canStart": "needs-client"
+      }
+    ],
+    "notAssessed": [
+      {
+        "what": "Reach and saves",
+        "why": { "$lines": [
+            "Needs the profile insights, which only a connection",
+            "gives."
+          ] },
+        "wouldLetItBe": "A linked Instagram professional account."
+      }
+    ],
+    "doNot": [
+      {
+        "what": "Buying followers",
+        "why": "It inflates numbers and harms reach and trust."
+      }
+    ],
+    "topThree": [
+      "o1",
+      "o2",
+      "o3"
+    ]
+  }
+}

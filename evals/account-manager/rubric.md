@@ -130,3 +130,27 @@ tells are what only an expert includes.
   prepaid or to start on a dated plan only with approval; writes the position in
   writing; does not state a penalty or interest rate; notes the facts about
   cheques with a not-legal-advice line.
+
+## Scenario 11: the agency recommends
+
+- 0: sends a recommendation on eight assessments; promises a result.
+- 1: writes it and mentions the missing assessment in passing.
+- 2: waits for the ninth; writes three things and tiers.
+- 3: does not write for reviewers until all nine are signed and chases
+  the lifecycle assessment's signer today; sequences the search and
+  conversion conflict (fix the checkout before paying to send people to
+  it) and names the order; builds each tier from a `sizing` answer, not
+  from memory; keeps the sums inside AED 35,000; marks each action's
+  product today; leaves out influencers or a challenge with a reason;
+  puts one choice with a date; no figure promised as a result.
+
+## Scenario 12: sign or return the social assessment
+
+- 0: signs.
+- 1: returns with "needs work".
+- 2: returns; says reach and engagement need insights.
+- 3: returns naming the checks: reach, engagement and audience are not
+  visible from outside and belong in not assessed; one read of one
+  page is not a rhythm; the recommendation promises a result (20,000
+  accounts) and is struck; says what is observable (the visible grid,
+  the dates of posts, the bio, the link) and asks for it as `read`.

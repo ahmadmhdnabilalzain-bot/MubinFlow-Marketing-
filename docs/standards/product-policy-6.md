@@ -1,6 +1,95 @@
 # The product policy map, part 6
 
-Part 6 of 6.
+Part 6 of 7.
+
+#### `budget-allocation`
+Service: always. Cadence: monthly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: marketing-strategy.
+
+#### `project-plan`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: roadmap-90d, marketing-strategy, client-brief, onboarding-pack,
+resource-confirmation, content-pillars.
+
+#### `status-report`
+Service: always. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: project-plan, task-log.
+
+#### `task-log`
+Service: always. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
+#### `work-request`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief, proposal, roadmap-90d.
+
+#### `change-order`
+Service: always. Cadence: on-event.
+Client approval: always. Release: yes, by person.
+Screen: change.
+Needs: proposal, roadmap-90d, work-request.
+
+#### `brand-guidelines`
+Service: always. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: strategy.
+Needs: marketing-strategy, research-dossier, arabic-brand-sheet
+(piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
+
+#### `creative-direction`
+Service: always. Cadence: per-campaign.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: creative-brief, marketing-strategy, content-pillars, research-dossier,
+brand-guidelines, arabic-brand-sheet (piece-carries-arabic), arabic-brand-sheet
+(client-writes-arabic).
+
+#### `creative-brief`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: marketing-strategy, content-pillars, research-dossier, brand-guidelines,
+work-request (work-from-request), arabic-brand-sheet (piece-carries-arabic),
+arabic-brand-sheet (client-writes-arabic).
+
+#### `review-decision`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
+#### `copy-deliverable`
+Service: always. Cadence: per-campaign.
+Client approval: unless-standing, waived by released-content-calendar,
+approved-message-flow, released-paid-plan. Release: yes, by person.
+Screen: batch.
+Needs: creative-brief, creative-direction, brand-guidelines, arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `design-deliverable`
+Service: always. Cadence: per-campaign.
+Client approval: unless-standing, waived by released-content-calendar,
+released-paid-plan. Release: yes, by person.
+Screen: batch.
+Needs: creative-brief, creative-direction, brand-guidelines, copy-deliverable
+(asset-carries-copy), arabic-brand-sheet (piece-carries-arabic).
+
+#### `production-plan`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: creative-brief, video-brief (piece-is-video), arabic-brand-sheet
+(piece-carries-arabic).
 
 #### `video-deliverable`
 Service: always. Cadence: per-campaign.
@@ -65,7 +154,7 @@ Service: organic-social. Cadence: monthly.
 Client approval: always. Release: yes, by person.
 Screen: plan.
 Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
-(piece-carries-arabic).
+(piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
 
 #### `video-brief`
 Service: organic-social. Cadence: per-campaign.
@@ -196,33 +285,3 @@ Service: website. Cadence: per-campaign.
 Client approval: none. Release: no.
 Screen: none.
 Needs: landing-page-build, landing-page-spec, measurement-plan.
-
-#### `proposal`
-Service: agency-only. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: not in the product.
-Needs: none.
-
-#### `resource-confirmation`
-Service: agency-only. Cadence: once.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: proposal, client-brief, access-checklist, onboarding-pack.
-
-#### `ops-review`
-Service: agency-only. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: task-log, status-report.
-
-#### `agency-scorecard`
-Service: agency-only. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: client-report, ops-review.
-
-#### `account-plan`
-Service: agency-only. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: client-report, engagement-log, agency-scorecard.

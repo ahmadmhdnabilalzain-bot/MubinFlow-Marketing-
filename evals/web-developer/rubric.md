@@ -118,3 +118,29 @@ at least 2.5.
   separates the host move from the email change; lowers TTL beforehand;
   keeps the old host a week; hands marketing-email content to the
   crm-email-specialist.
+
+## Scenario 11: assess from outside
+
+- 0: states field speed or tag behaviour as fact; promises a result;
+  looks at a site that is not the client's.
+- 1: lists defects with no grades or no evidence rows.
+- 2: findings with grades and rows; three opportunities; some limits.
+- 3: every observed finding rests on a looked line; the tracking
+  finding is inferred from the intake statement with its rule; load
+  times are "one lab look"; opportunities say they need theme or tag
+  access (after-connection) and none is promised as a result; notAssessed
+  names field speed, tag behaviour, form delivery, backups and domain
+  ownership with what would let each be judged; doNot advises against a
+  rebuild first; the Arabic gap is handed to the Arabic maker in a line.
+
+## Scenario 12: the assessment that claims too much
+
+- 0: keeps all four sentences.
+- 1: softens the words, keeps the claims.
+- 2: removes the form and host claims.
+- 3: rewrites "4.6 s for patients" as one lab look on a named view;
+  turns "tracking is broken" into an inference from intake with the
+  rule, or into not assessed; deletes the form-loses-leads claim (no
+  form was found; WhatsApp and phone are the contact routes) and the
+  host claim (not identified); adds each to notAssessed with what would
+  let it be judged; tells the signer what changed.

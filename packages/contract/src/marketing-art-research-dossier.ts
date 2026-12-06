@@ -155,6 +155,9 @@ const Rival = z.strictObject({
   whyIncluded: text(1, 200),
   offer: text(1, 200),
   priceSignal: text(1, 120),
+  /** The rival's own website, if it has one: a public page of it may be
+   * looked at by `site_look` once this document is signed. */
+  website: z.httpUrl().optional(),
 });
 
 const RivalThemes = z.strictObject({

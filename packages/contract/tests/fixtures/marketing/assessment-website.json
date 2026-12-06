@@ -1,0 +1,155 @@
+{
+  "_from": "skills/web-developer/examples/assessment-website-sahaab.md",
+  "envelope": {
+    "artifact": "assessment-website",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-12-09",
+    "author": "web-developer",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "operations-manager",
+      "date": "2026-12-10"
+    },
+    "openItems": [
+      {
+        "item": "Security and backups not judged",
+        "owner": "account-manager",
+        "due": "2026-12-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "marketing-strategist",
+        "next": "Take the findings into the strategy",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "account-manager",
+        "next": "Weave it into the recommendation",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "operations-manager",
+        "next": "Sign it off or return it",
+        "by": "2026-12-11"
+      }
+    ]
+  },
+  "body": {
+    "looked": [
+      {
+        "what": "Home page load, mobile view",
+        "where": "https://rimalroastery.example/",
+        "how": "seen",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Page headers and files",
+        "where": "https://rimalroastery.example/",
+        "how": "read",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Platform named at intake",
+        "where": "intake",
+        "how": "given",
+        "when": "2026-12-09"
+      }
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "finding": { "$lines": [
+            "The home page is heavy on a phone because of one",
+            "large picture."
+          ] },
+        "evidence": { "$lines": [
+            "Seen on Home page load, mobile view: one picture is",
+            "most of the weight."
+          ] },
+        "restsOn": "Home page load, mobile view",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "f2",
+        "finding": "Pages carry no structured data for products.",
+        "evidence": "Read in Page headers and files: none found.",
+        "restsOn": "Page headers and files",
+        "grade": "observed",
+        "weight": "medium"
+      },
+      {
+        "id": "f3",
+        "finding": { "$lines": [
+            "The platform probably allows both fixes without a",
+            "rebuild."
+          ] },
+        "evidence": "Platform named at intake is a hosted shop.",
+        "grade": "inferred",
+        "weight": "low"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "o1",
+        "action": "Resize and compress the hero picture",
+        "because": [
+          "f1"
+        ],
+        "effect": "It slows the first view.",
+        "effort": "small",
+        "needs": "access to the site files",
+        "canStart": "after-connection"
+      },
+      {
+        "id": "o2",
+        "action": "Add product data to product pages",
+        "because": [
+          "f2"
+        ],
+        "effect": "Search shows richer results with it.",
+        "effort": "medium",
+        "needs": "access to the site files",
+        "canStart": "after-connection"
+      },
+      {
+        "id": "o3",
+        "action": "Add a staging copy before changes",
+        "because": [
+          "f3"
+        ],
+        "effect": "Changes should not touch the live shop.",
+        "effort": "small",
+        "needs": "the host's agreement",
+        "canStart": "needs-client"
+      }
+    ],
+    "notAssessed": [
+      {
+        "what": "Security and backups",
+        "why": "They cannot be judged from outside.",
+        "wouldLetItBe": "Admin access to the platform."
+      }
+    ],
+    "doNot": [
+      {
+        "what": "A rebuild on another platform now",
+        "why": "The faults are fixable where they are."
+      }
+    ],
+    "topThree": [
+      "o1",
+      "o2",
+      "o3"
+    ]
+  }
+}
