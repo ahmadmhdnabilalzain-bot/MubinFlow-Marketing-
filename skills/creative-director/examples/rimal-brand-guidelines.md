@@ -27,57 +27,71 @@ section; the creative director owns and signs the whole.
 
 - Versions: horizontal wordmark (primary), stacked, compact mark (an
   "R" inside a roast-date stamp ring), wordmark only.
-- Scripts: Latin wordmark in a geometric sans; Arabic logotype
-  رمال (Rimal, "sands") drawn on a Kufic-based skeleton with the same
-  stroke weight; bilingual lockup stacks Arabic above Latin, aligned
-  on the centre line.
+- Scripts: Latin wordmark in a geometric sans; Arabic logotype رمال
+  (Rimal, "sands") drawn on a Kufic-based skeleton with the same
+  stroke weight; the bilingual lockup stacks Arabic above Latin,
+  aligned on the centre line.
 - Clear space: the height of the stamp ring on all sides.
-- Minimum size: compact mark 24 px high; full logo 120 px wide
-  digital, 25 mm wide print [judgment].
-- Misuse: no stretch, no shadow, no recolour outside the palette, no
-  flag-colour combination, no placement on busy photography without a
-  scrim.
-- Files: SVG, PDF, PNG; positive, reversed, one-colour.
+- Minimum sizes [judgment]:
+  - Horizontal wordmark: 120 px wide digital; 25 mm wide print.
+  - Stacked: 80 px wide digital; 18 mm wide print.
+  - Compact mark: 24 px high digital; 6 mm high print.
+  - Wordmark only: 100 px wide digital; 20 mm wide print.
+- Colour versions: positive, reversed, one-colour.
+- File list: SVG, PDF, PNG.
+- Misuse examples: no stretch; no shadow; no recolour outside the
+  palette; no flag-colour combination; no placement on busy
+  photography without a scrim.
 
 ## Distinctive assets
 
-1. The roast-date stamp (lead asset): appears on every bag, ad and
-   post. Rule: always shows the real roast date.
-2. Burnt-orange C8682F bag colour.
-3. The five-day promise line. Rule: appears on every ad and the bag
-   label, in the brand voice, unchanged.
-Rule for the colour: C8682F is the largest colour area on every bag.
-Proxy test on five recent assets: stamp recognised 4 of 5, colour
-3 of 5, wordmark 1 of 5
-([distinctive assets](../frameworks/distinctive-assets.md)).
+- Assets:
+  - The roast-date stamp (lead asset). Rule: it appears on every bag,
+    ad and post and always shows the real roast date.
+  - Burnt orange C8682F. Rule: it is the largest colour area on every
+    bag.
+  - The five-day promise line. Rule: it appears on every ad and the bag
+    label, in the brand voice, unchanged.
+- Test result: on five recent assets, the stamp was recognised 4 of 5
+  times, the colour 3 of 5 and the wordmark 1 of 5
+  ([distinctive assets](../frameworks/distinctive-assets.md)).
 
 ## Colour
 
-- Core: burnt orange C8682F, RGB 200/104/47, CMYK 0/48/76/22. Neutral:
-  roast black 1B1613, RGB 27/22/19, CMYK 0/19/30/89; cream F5EEE3, RGB
-  245/238/227, CMYK 0/3/7/4. Accent: leaf green 3C6E47, RGB 60/110/71,
-  CMYK 45/0/35/57, used on subscription items only.
-- Pantone: Not known: matched on the printer's proof, due 2026-12-30.
-  CMYK values are starting values from a plain conversion; proof them
-  before any print run.
+- Colours:
+  - Burnt orange C8682F. Role: core. RGB 200/104/47. CMYK 0/48/76/22.
+    Pantone: Not known: matched on the printer's proof by 2026-12-30.
+    Use: bag colour, large headlines, graphics.
+  - Roast black 1B1613. Role: neutral. RGB 27/22/19. CMYK 0/19/30/89.
+    Pantone: Not known: as above. Use: text and dark grounds.
+  - Cream F5EEE3. Role: neutral. RGB 245/238/227. CMYK 0/3/7/4.
+    Pantone: Not known: as above. Use: grounds and light text.
+  - Leaf green 3C6E47. Role: accent. RGB 60/110/71. CMYK 45/0/35/57.
+    Pantone: Not known: as above. Use: subscription items only.
 - Proportion: 60 cream, 30 black, 10 orange or green.
-- Pair ratios (computed): black on cream 15.6:1; orange on cream
-  3.3:1, so orange is for large text 24 px or bigger and graphics;
-  cream on orange 3.3:1, same rule; white on black 17.9:1 [S1].
-- Banned: orange text under 24 px; green and orange adjacent without
-  a neutral between them (colour-blind merge) [S9].
+- Contrast (computed) [S1]:
+  - Black on cream: 15.6:1. Rule: any size.
+  - White on black: 17.9:1. Rule: any size.
+  - Orange on cream: 3.3:1. Rule: large text 24 px or bigger, graphics.
+  - Cream on orange: 3.3:1. Rule: large text 24 px or bigger, graphics.
+- Banned pairs: orange text under 24 px, because it fails 4.5:1;
+  green beside orange without a neutral between, because they merge
+  for colour-blind viewers [S9].
+- CMYK values are starting values from a plain conversion; proof
+  them before any print run.
 
 ## Typography
 
-- Latin: IBM Plex Sans (headings 700, body 400). Arabic: IBM Plex Sans
-  Arabic with matching weights; both under the SIL OFL, which permits
-  use and embedding [S7][S18].
-- Sizes on a 1080 px canvas: headline 72 px, body 32 px; Arabic is set
-  about 6 per cent larger (17 px on 16 px) after overlaying x-heights
-  [S4]; re-measure if the font changes.
-- Line height: Latin 1.4, Arabic 1.7.
-- No letter-spacing on Arabic [S3]. Western numerals in prices and
-  phone numbers.
+- Families: Latin IBM Plex Sans; Arabic IBM Plex Sans Arabic; both
+  under the SIL OFL, which permits use and embedding [S7][S18].
+- Weight pairs: headings 700 and body 400 in Latin; the matching
+  weights in Arabic.
+- Sizes: on a 1080 px canvas, headline 72 px, body 32 px; Arabic is
+  set about 6 per cent larger (17 px on 16 px) after overlaying
+  x-heights [S4]; re-measure if the font changes.
+- Line heights: Latin 1.4, Arabic 1.7.
+- Digits rule: Western numerals in prices and phone numbers.
+- Tracking: none on Arabic [S3].
 
 ## Layout
 
@@ -91,44 +105,53 @@ checked in the platform preview before sign-off.
 ## Imagery
 
 - Subjects: hands, beans, steam, real customers at home, real
-  roasters at work; never staged "coffee lifestyle" with models.
-- Light: window or warm tungsten, soft shadows. Colour grade: warm,
-  lifted blacks.
+  roasters at work.
+- Authenticity: never staged "coffee lifestyle" with models.
+- Light: window or warm tungsten, soft shadows.
+- Colour grade: warm, lifted blacks.
 - Framing: close and low, off-centre, product in the centre third so
   1x1, 4x5 and 9x16 crops all work.
-- References: (1) the roast pouring from the cooling tray; (2) hands
-  on a grinder; (3) steam over a pour-over; (4) a bag on a doorstep at
-  morning light; (5) a roaster reading a sample tray.
-- Anti-references: (1) stock flat-lay with laptop and croissant; (2)
-  neon latte art; (3) models drinking in white studios; (4) beans on a
-  map cliché; (5) heavy vignettes and filters.
-- Rule: every product image shows the roast date stamp.
-- Consent forms: every identifiable person signs one stating purpose,
-  media, duration, region and the way to withdraw; staff included.
+- Imagery rule: every product image shows the roast date stamp.
+- References:
+  - The roast pouring from the cooling tray: it shows freshness.
+  - Hands on a grinder: it shows craft without a face.
+  - Steam over a pour-over: it shows the cup, not a pose.
+  - A bag on a doorstep in morning light: it shows delivery.
+  - A roaster reading a sample tray: it shows expertise.
+- Anti-references:
+  - Stock flat-lay with laptop and croissant: it is generic.
+  - Neon latte art: it is off the palette.
+  - Models drinking in white studios: it is not Rimal's customer.
+  - Beans on a map: it is a category cliché.
+  - Heavy vignettes and filters: they hide the product.
+- Consent forms: every identifiable person, staff included, signs one
+  stating purpose, media, duration, region and the way to withdraw.
 
 ## Motion and sound
 
-Principle: "quick, confident, no bounce". Logo reveal 1.2 seconds,
-ends on a static frame for a second. Sonic asset: a two-note crack
-sound at the roast-date reveal. Subtitles on every video in Arabic
-and English.
+- Principle: "quick, confident, no bounce".
+- Timings: text in 300 ms; transitions 200 ms; hold a caption 2
+  seconds plus 0.3 seconds per extra word [judgment].
+- Logo animation: a 1.2-second reveal, then a static frame for one
+  second.
+- Sonic asset: a two-note crack sound at the roast-date reveal.
+- Subtitle rules: on every video, in Arabic and English.
 
 ## Voice and messaging
 
 - Traits: knowledgeable, not snobbish; warm, not chatty; precise, not
   fussy.
-- Pillars: freshness (roast date, five-day delivery), craft (origin
-  and roasting notes), ease (subscription).
-- Sample line, English: "Roasted Tuesday. Brewed Friday."
-- Sample line, Arabic:
-  "محمّصة يوم الثلاثاء، في فنجانك يوم الجمعة"
-  (Roasted on Tuesday, in your cup on Friday).
-- Tone dial: ad, warm and short; support reply, plain and exact; apology,
-  direct with the fix; delivery notice, brisk.
+- Tone dial: ad, warm and short; support reply, plain and exact;
+  apology, direct with the fix; delivery notice, brisk.
+- Message pillars: freshness (roast date, five-day delivery); craft
+  (origin and roasting notes); ease (subscription).
 - Proof bank: roast date on every bag; five-day roast-to-door promise;
   customer reviews quoted with permission.
-- Words to use: roasted, fresh, delivered; avoid: premium, artisan,
-  best, world-class.
+- English sample: "Roasted Tuesday. Brewed Friday."
+- Arabic sample: "محمّصة يوم الثلاثاء، في فنجانك يوم الجمعة"
+  (Roasted on Tuesday, in your cup on Friday).
+- Words to use and avoid: use roasted, fresh, delivered; avoid
+  premium, artisan, best, world-class.
 
 ## Templates and applications
 
@@ -147,12 +170,14 @@ working copy in the account folder.
 
 ## Governance
 
-Sign-off: the creative director signs off every new asset; locked
-templates may be used without review inside their rules. Turnaround:
-one working day for review. Version rules: whole numbers, v1, v2; the
-change log is kept with the file. Contact: `creative-director`. Spot
-check: ten assets a month. Layla, founder, gives client approval to new
-campaign directions.
+- Sign-off: the creative director signs off every new asset; locked
+  templates may be used without review inside their rules.
+- Turnaround: one working day for review.
+- Version rules: whole numbers, v1, v2.
+- Contact: `creative-director`.
+- Change log: kept with the file.
+- Spot check: ten assets a month.
+- Client approval of new campaign directions: Layla, founder.
 
 ## Open items
 
