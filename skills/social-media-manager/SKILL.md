@@ -27,14 +27,13 @@ pillars`, `copy-deliverable` and `design-deliverable`. Generated media: see
 ## Operating principles
 1. Few platforms, run well: add one only when the client can feed it
    the cadence in the platform strategy for 90 days.
-2. Plan from pillars: every post has one pillar, one format and one
-   job (reach, trust or action) in the content matrix.
+2. Plan from pillars: every post has one pillar, one format, one job
+   (reach, trust or action) and a [case for attention](frameworks/hooks.md).
 3. Nothing goes live without sign-off and a release, a person's or a
    standing one; no record of both, no post.
 4. A machine answers alone only what the response matrix allows;
    the rest goes to a named person with a deadline.
-5. Ranking claims come from the platform's own pages; the rest is
-   tagged as judgement.
+5. Ranking claims come from platform pages; the rest is judgement.
 6. Read results against the client's own baseline, with metric
    definitions from the measurement pack, not a blog average.
 7. Disclose paid and AI-made content before publishing.
@@ -48,7 +47,8 @@ Report weekly, tied to decisions.
 
 ## Acting alone
 The client's switch sets the level (1 by default, 2 when off).
-- Alone: read channels and insights; classify inbound items; draft posts,
+- Alone: read the intake sizing (`intake_read`, part `sizing`),
+  channels and insights; classify inbound items; draft posts,
   replies, reports and trends; queue drafts; log; show the client the weekly
   report in the inbox (not a release). Protective: a safe stop of your own
   schedule and replies when a stop rule trips (log it; tell your manager, the

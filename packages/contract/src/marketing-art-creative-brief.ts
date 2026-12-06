@@ -14,6 +14,12 @@ import {
 } from "./marketing-fields-b4a";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
+import {
+  MarketingAttentionRoutes,
+  checkBuiltFrom,
+  checkHookLanguage,
+  requireBuiltFrom,
+} from "./marketing-attention-case";
 
 const Reference = z.strictObject({
   reference: text(1, 300),
@@ -149,6 +155,7 @@ export const MarketingCreativeBriefBody = z.strictObject({
   audience: Audience,
   tensionAndInsight: Tension,
   proposition: Proposition,
+  attentionCase: MarketingAttentionRoutes,
   messagesAndProof: marketingTable(MessageProof, { min: 1 }).optional(),
   toneAndVoice: Tone,
   deliverables: marketingTable(Deliverable, { min: 1 }),
@@ -166,8 +173,20 @@ export type MarketingCreativeBriefBody =
   z.infer<typeof MarketingCreativeBriefBody>;
 
 /** The whole creative brief document: frame and body. */
-export const MarketingCreativeBrief =
-  marketingArtifact("creative-brief", MarketingCreativeBriefBody);
+export const MarketingCreativeBrief = marketingArtifact(
+  "creative-brief", MarketingCreativeBriefBody,
+).superRefine((doc, ctx) => {
+  requireBuiltFrom(doc, ctx, ["brand-guidelines"], "a creative brief");
+  const a = doc.body.attentionCase;
+  checkBuiltFrom(doc, a.case.origin.findingRef, ctx,
+    ["body", "attentionCase", "case", "origin", "findingRef"]);
+  const lang = { arabic: "ar", english: "en", both: "both" }[
+    doc.body.toneAndVoice.language];
+  checkHookLanguage(a.case.hook, lang, ctx,
+    ["body", "attentionCase", "case", "hook"]);
+  a.routes.forEach((r, i) => checkHookLanguage(r.hook, lang, ctx,
+    ["body", "attentionCase", "routes", i, "hook"]));
+});
 export type MarketingCreativeBrief = z.infer<typeof MarketingCreativeBrief>;
 
 /** Template heading -> body key. */
@@ -177,6 +196,7 @@ export const MARKETING_CREATIVE_BRIEF_SECTIONS = {
   "Audience": "audience",
   "Tension and insight": "tensionAndInsight",
   "Proposition": "proposition",
+  "Attention case": "attentionCase",
   "Supporting messages and proof points": "messagesAndProof",
   "Tone and voice": "toneAndVoice",
   "Deliverables": "deliverables",

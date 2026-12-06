@@ -14,6 +14,11 @@ import {
   checkReleaseRecord,
 } from "./marketing-art-review-decision-release";
 import { marketingArtifact } from "./marketing-envelope";
+import { MARKETING_ATTENTION_FIELDS } from "./marketing-attention-case";
+import {
+  MarketingReviewOnViewer, MarketingReviewPlatformRead, MarketingReviewViewer,
+  checkViewerRows,
+} from "./marketing-art-review-decision-viewer";
 
 const Issue = z.strictObject({
   rank: z.number().int().min(1).max(5),
@@ -37,6 +42,20 @@ const Issues = z.union([
   z.strictObject({ notApplicable: text(1, 300) }),
 ]);
 
+const FieldVerdict = z.strictObject({
+  field: z.enum(MARKETING_ATTENTION_FIELDS),
+  verdict: z.enum(["pass", "fail"]),
+  reason: marketingProse(500),
+});
+
+const AttentionReview = marketingSection({
+  platformExpertRead: MarketingReviewPlatformRead,
+  fields: marketingTable(FieldVerdict, { min: 6, max: 6 }),
+  viewer: MarketingReviewViewer,
+  onViewer: MarketingReviewOnViewer,
+  besideTheCase: marketingProse(600),
+});
+
 const RightsLine = marketingOptionalSection({
   sourceLogComplete: z.boolean(),
   missing: z.array(text(1, 200)),
@@ -48,11 +67,37 @@ const CulturalLine = marketingOptionalSection({
   outcome: marketingProse(600),
 });
 
+function checkAttention(
+  b: { decision: { decision: string }; attentionReview: unknown;
+    issues: unknown },
+  ctx: z.RefinementCtx,
+) {
+  const a = b.attentionReview as z.infer<typeof AttentionReview>;
+  checkViewerRows(a, ctx);
+  const names = a.fields.map((f) => f.field);
+  for (const n of MARKETING_ATTENTION_FIELDS) {
+    if (names.filter((x) => x === n).length !== 1) {
+      ctx.addIssue({ code: "custom", path: ["attentionReview", "fields"],
+        message: `the review gives a verdict on ${n}, once` });
+    }
+  }
+  const failed = a.fields.some((f) => f.verdict === "fail");
+  if (failed && !Array.isArray(b.issues)) {
+    ctx.addIssue({ code: "custom", path: ["issues"],
+      message: "a failed field is named among the issues" });
+  }
+  if (failed && b.decision.decision !== "decline") {
+    ctx.addIssue({ code: "custom", path: ["decision", "decision"],
+      message: "a field that fails leaves one choice: decline" });
+  }
+}
+
 /** The body of a review decision, one key per section. */
 export const MarketingReviewDecisionBody = z.strictObject({
   decision: Decision,
   whatWorks: marketingProse(800),
   issues: Issues,
+  attentionReview: AttentionReview,
   rightsLine: RightsLine,
   culturalLine: CulturalLine,
   releaseScorecard: MarketingReleaseScorecard.optional(),
@@ -70,6 +115,7 @@ export const MarketingReviewDecisionBody = z.strictObject({
       }
     });
   }
+  checkAttention(b, ctx);
   const r = b.rightsLine;
   if ("sourceLogComplete" in r && !r.sourceLogComplete
     && r.missing.length === 0) {
@@ -93,6 +139,7 @@ export const MARKETING_REVIEW_DECISION_SECTIONS = {
   "Decision": "decision",
   "What works": "whatWorks",
   "Issues": "issues",
+  "Attention review": "attentionReview",
   "Rights line": "rightsLine",
   "Cultural line": "culturalLine",
   "Release scorecard": "releaseScorecard",

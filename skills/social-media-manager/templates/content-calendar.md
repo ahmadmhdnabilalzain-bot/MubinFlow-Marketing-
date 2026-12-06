@@ -1,12 +1,13 @@
 # Template: content-calendar
 
-Produced monthly by you; the Account Manager signs it off and prepares
-it for release, and a person releases it. Build it with the
-[monthly calendar playbook](../playbooks/monthly-calendar.md). One
-calendar per client per month; one row per planned post, with the same
-`id` in every table. Consumers read: the Copywriter and Graphic
-Designer read Post content and Post assets; the Project Manager reads
-Post slots and Post assets.
+Produced monthly by you; the Account Manager signs it off and prepares it for
+release, and a person releases it. Build it with the [monthly calendar
+playbook](../playbooks/monthly-calendar.md). Plan no more slots or days than the
+intake sizing gives (`intake_read`, part `sizing`); if it is not available, say
+so in the header and ask through the Account Manager. One calendar per client
+per month; one row per planned post, with the same `id` in every table.
+Consumers read: the Copywriter and Graphic Designer read Post content and Post
+assets; the Project Manager reads Post slots and Post assets.
 
 ```
 # Content calendar (`content-calendar`)
@@ -16,8 +17,8 @@ Post slots and Post assets.
 - Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: `content-pillars` v<n>, `marketing-strategy` v<n>,
-  last month's `social-report` v<n>
+- Built from: `brand-guidelines` v<n>, `content-pillars` v<n>,
+  `marketing-strategy` v<n>, last month's `social-report` v<n>
 - Sign-off: `account-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
 - Release: <person's name and role>, <YYYY-MM-DD>, level <0|1|2>,
@@ -66,6 +67,24 @@ trust or action. Series: series name or one-off.
   points, with the UTM values from the measurement pack's UTM file, or
   "UTM: Not applicable: no link").
 
+## Post attention case
+
+A short case per post, with the same `id`: the full case is written
+once, in the `creative-brief`. Hooks in each language of the post (en,
+ar; both when the post is in both). Every field names this post's
+audience and finding; a generality fails. A hook that makes a claim (a
+figure with a percent or currency, a superlative, a guarantee, scarcity
+or a deadline, certified, licensed, approved, number one) names its
+proof. No post promises reach or a trend.
+
+- `id`
+  - Hook, in full: the hook in each language of the piece, as the viewer meets
+    it (en, ar).
+  - Who stops, and why: who, named, and what it opens.
+  - Idea from: the finding in the signed research (artifact, version, where).
+  - Proof: only when the hook makes a claim: the signed document that holds it.
+
+
 ## Post assets and approvals
 
 | id | asset ids | publish status | client approval |
@@ -80,6 +99,7 @@ role, or "none needed".
 
 - Reserve post ids and one-line descriptions: at least two evergreen
   posts the client has approved, ready to fill a gap.
+- Each reserve post carries a short case too, as above.
 - Changes since last version: list, or "Not applicable: first issue".
 
 ## Open items

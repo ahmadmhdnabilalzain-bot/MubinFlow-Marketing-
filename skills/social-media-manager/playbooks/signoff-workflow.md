@@ -17,6 +17,9 @@ from the Creative Director, `content-calendar`, `community-rules`.
 1. Copy and design: the Copywriter and the Graphic Designer deliver
    `copy-deliverable` and `design-deliverable`, each signed off by the
    Creative Director.
+1b. You review each `design-deliverable` for the platform: the first
+   frame, the safe zones, the hook as it shows in the feed. The Creative
+   Director reviews the calendar's slot cases before it is signed.
 2. You assemble the post; the `content-calendar` row shows asset
    status "final".
 3. Client approval where the content needs it: the client's named

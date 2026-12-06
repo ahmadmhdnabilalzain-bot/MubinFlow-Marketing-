@@ -38,6 +38,9 @@ async function body(r: Reads, a: MarketingAction) {
 /** The entry of a stored action that waits for one kind of person. */
 export async function marketingActionEntry(r: Reads, a: MarketingAction, p: {
   person: MarketingReleasePerson; canAct: boolean; why: MarketingWhy;
+  /** What the viewer said and what the signer answered, when the
+   * viewer holds the piece. */
+  attention?: unknown;
 }): Promise<MarketingQueueEntry> {
   const named = MARKETING_ACTION_CLASSES.find((c) => c.id === a.classId);
   return { client: a.client, kind: "action", id: a.id, for: p.person,
@@ -46,7 +49,8 @@ export async function marketingActionEntry(r: Reads, a: MarketingAction, p: {
       agent: a.agent, payload: a.payload, platform: a.platform ?? null,
       item: a.item ?? null, amount: a.amount ?? null, dueAt: a.dueAt,
       notAfter: a.notAfter ?? null, state: a.state,
-      payloadRecord: await body(r, a) } };
+      payloadRecord: await body(r, a),
+      ...(p.attention === undefined ? {} : { attention: p.attention }) } };
 }
 
 /** The entry of a document step that waits for the client. */

@@ -17,6 +17,7 @@ import {
 import {
   marketingActRefuse, marketingPersonKind, type MarketingActAnswer,
 } from "./queue-types";
+import { marketingAttentionShown } from "./toolhost-review";
 import {
   marketingActionEntry, marketingDocumentEntry, marketingTaskEntry,
   type MarketingQueueEntry,
@@ -111,10 +112,12 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
     if (ans.ok || !("persons" in ans) || !ans.persons) return [];
     const item = g.facts.items.get(a.id)!;
     return stillWaiting(a, item, g.facts, releases, ans.persons)
-      .map((p) => marketingActionEntry(r, a, { person: p,
+      .map(async (p) => marketingActionEntry(r, a, { person: p,
       canAct: seat.kind === p && (p !== "client" || seat.owner),
       why: { code: ans.code, message: ans.message, flags:
-        g.facts.items.get(a.id)!.flags } }));
+        g.facts.items.get(a.id)!.flags },
+      ...(item.facts.attentionHold === true ? { attention:
+        await marketingAttentionShown(r, client, a.item) } : {}) }));
   }));
 }
 

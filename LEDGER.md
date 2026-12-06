@@ -1808,3 +1808,35 @@ The owner's words are in
   ours for the study of rivals. The frames viewer stays as a
   second opinion. Nothing is bought in the unit; using it needs
   the provider account the owner has been asked about.
+
+### 4az. The client's part is the set-up only; full control (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-45.md`. He restates
+earlier rulings (the checkboxes, the two budgets, the set-up
+screen of 4o) and corrects the lead:
+
+- **The client confirms no list of rivals.** The line in 4ax
+  that the client confirms the five leaders is withdrawn: the
+  agency names them on evidence and stands by them. The client
+  is not asked to check the agency's study.
+- **The client's whole part** is the one-time set-up: the
+  platforms that matter (boxes), the kinds of content (boxes, or
+  "as per the expert"), the two budgets (boosting, content
+  creating), each platform's access, and the setting for whether
+  the agents comment and answer messages.
+- **Full control through each platform's own interface.** Not a
+  scheduling service: those are too limited. The lead's earlier
+  recommendation of such a service as the first route (after
+  scout SA) is withdrawn; the platforms' own interfaces are
+  built first, Meta first, and a scheduling service is at most a
+  stopgap the owner may refuse. Control means publishing,
+  commenting, answering messages where the client's setting
+  allows, and campaigns set up in full as a senior specialist
+  would (objective, destination, offer, audiences, placements,
+  creative, tracking, budget and bids), never a daily budget
+  alone. It does not mean changing an account's name or
+  ownership.
+- **For the recommendation stage (4at):** the client's choice at
+  its end is a choice of what to buy, not a review of the
+  agency's work.

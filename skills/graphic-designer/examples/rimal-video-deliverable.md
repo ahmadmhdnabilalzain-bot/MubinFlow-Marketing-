@@ -20,6 +20,16 @@
   Arabic, the landing page in English and an internal clean file.
 - Leading piece: no
 
+## Attention case
+
+The case is in the `creative-brief`; this document adds its own part.
+
+- Case of: `creative-brief` v1.
+- Copy asset whose hook is shown: `rim_c0142_vid_9x16_ar_v2`.
+- First frame (first two seconds): beans pour into the drum; the line about the
+  22-second roast is on screen at 1 second.
+
+
 ## Files
 
 - D1: rim_c0142_vid_9x16_ar_v2.mp4; Instagram Reels, vertical short;

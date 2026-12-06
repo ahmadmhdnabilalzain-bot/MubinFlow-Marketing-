@@ -23,7 +23,7 @@ describe("content-calendar", () => {
     ["a status outside the list",
       "body.postAssetsAndApprovals.0.publishStatus", "done"],
     ["one reserve post", "body.reservePosts.reservePosts",
-      [{ id: "rim_res_001", description: "a" }]],
+      [(good as any).body.reservePosts.reservePosts[0]]],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });

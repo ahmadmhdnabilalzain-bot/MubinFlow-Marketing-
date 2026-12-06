@@ -9,6 +9,7 @@ import {
 } from "./marketing-fields";
 import { MarketingAssetType, MarketingRatio } from "./marketing-fields-b4a";
 import { marketingArtifact } from "./marketing-envelope";
+import { requireBuiltFrom } from "./marketing-attention-case";
 
 const Score = z.number().int().min(0).max(3);
 
@@ -147,8 +148,11 @@ export type MarketingCreativeDirectionBody =
   z.infer<typeof MarketingCreativeDirectionBody>;
 
 /** The whole creative direction document: frame and body. */
-export const MarketingCreativeDirection =
-  marketingArtifact("creative-direction", MarketingCreativeDirectionBody);
+export const MarketingCreativeDirection = marketingArtifact(
+  "creative-direction", MarketingCreativeDirectionBody,
+).superRefine((doc, ctx) => {
+  requireBuiltFrom(doc, ctx, ["brand-guidelines"], "a creative direction");
+});
 export type MarketingCreativeDirection =
   z.infer<typeof MarketingCreativeDirection>;
 

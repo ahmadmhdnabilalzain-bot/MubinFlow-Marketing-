@@ -13,6 +13,10 @@ visual or a description of it, the `platform-specs` limits.
 1. **Read the row.** Pillar, format (image, carousel, Reel, story,
    text post), platform, goal, the single action. Done when you can
    say what the post is for in one line.
+1b. **Read the case for attention** in the calendar row and the brief
+   (it is written there once): the hook, who stops and why. Done when
+   the caption keeps the hook's promise and the deliverable names the
+   brief (`caseOf`) and gives the hook as written per asset.
 2. **Look at the asset.** The caption completes the visual; never
    describe what the picture already says. Done when you can name
    what the caption adds: context, hook, proof, or the action.

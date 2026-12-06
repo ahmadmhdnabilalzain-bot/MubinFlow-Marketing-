@@ -38,6 +38,7 @@ You advise on concepts and channels; you do not run campaigns.
    test that replaces the estimate within 60 days.
 7. Write one page first; the detail must agree with it. Brief
    creative and performance so they can start without asking.
+8. Number findings and rivals' posts so a brief can cite them.
 
 ## Definition of done
 
@@ -145,5 +146,5 @@ Checklists and reference:
 - [Pre-handoff](checklists/pre-handoff.md): read before any hand-off.
 - [Review checks](checklists/review-checks.md): read before reviews.
 - [UAE](uae.md): read for segments, calendar, platforms, benchmarks.
-- [Tools](tools.md): read to choose research or forecasting tools.
+- [Tools](tools.md): read for research tools and the intake sizing.
 - [Sources](sources.md): read to check where a fact came from.

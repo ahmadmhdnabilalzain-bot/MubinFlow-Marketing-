@@ -5,6 +5,10 @@
 A new business, a rebrand, a client with inconsistent assets, or a
 client launching a new offer or market.
 
+Identity comes first. A client with no identity gets guidelines (and
+the Arabic brand sheet, for Arabic work) made and signed before the
+first `creative-brief`; every brief and piece is built from them.
+
 ## Inputs
 
 `marketing-strategy`, `research-dossier`, the client brief, existing

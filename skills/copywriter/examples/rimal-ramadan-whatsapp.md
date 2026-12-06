@@ -115,6 +115,21 @@
 - Title and description: Not applicable: not a video or an article.
 - Variant: `rim_flow_ramadan_wa2`; control.
 
+## Attention case
+
+The case is in the `creative-brief`; each row adds the hook as written.
+
+- `rim_flow_ramadan_wa1_en`, `rim_flow_ramadan_wa1_ar`
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Hi {{1}}, your Rimal order {{2}} has shipped."; ar
+    "أهلاً {{1}}، تم شحن طلبك رقم {{2}} من رمال."
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
+- `rim_flow_ramadan_wa2_en`, `rim_flow_ramadan_wa2_ar`
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Eid Mubarak {{1}}. The Rimal Eid gift boxes are open.";
+    ar "عيدكم مبارك {{1}}. صناديق عيدية رمال أصبحت متاحة."
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
+
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |
 |---|---|---|---|---|

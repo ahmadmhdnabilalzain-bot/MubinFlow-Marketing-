@@ -365,6 +365,7 @@
       ],
       "signOff": "creative-director",
       "reviewers": [
+        "social-media-manager",
         "arabic-editor"
       ]
     },
@@ -415,6 +416,7 @@
       ],
       "signOff": "account-manager",
       "reviewers": [
+        "creative-director",
         "arabic-editor"
       ]
     },

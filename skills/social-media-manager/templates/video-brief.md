@@ -28,6 +28,16 @@ reads Script and Captions.
 - Single message: one sentence a viewer repeats after watching.
 - Why now: the trend, date or client fact that makes it timely.
 
+## Attention case
+
+The case is written once, in the `creative-brief`; this document points to
+it and adds only its own part. No promise of reach.
+
+- Case of: `creative-brief` v<n> (it is in Built from).
+- Copy asset whose hook is shown: the asset id.
+- First frame (first two seconds): what is seen and read, in a line.
+
+
 ## Delivery specification
 
 - Master ratio: one of 9x16, 1x1, 4x5, 16x9.

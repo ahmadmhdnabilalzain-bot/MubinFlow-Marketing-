@@ -246,7 +246,7 @@ describe("viewer report", () => {
       "answers.0"],
     ["a partial report", "answers", [], "answers"],
   ]);
-  it("rejects a report that answers seven of the eight", () => {
+  it("rejects a report that answers seven of the eleven", () => {
     const r = product("viewer-report");
     r.answers = r.answers.slice(0, 7);
     expect(issuePath(MarketingViewerReport, r)).toBe("answers");

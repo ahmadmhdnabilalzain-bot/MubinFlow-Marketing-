@@ -2,10 +2,12 @@
 // by the agent, and both are stored. The file's hash is the host's.
 import { createHash } from "node:crypto";
 import {
-  MARKETING_VIEWER_SOUND_QUESTIONS, MarketingAnalysis,
-  MarketingViewerQuestionId,
+  MARKETING_ATTENTION_QUESTIONS, MARKETING_VIEWER_SOUND_QUESTIONS,
+  MarketingAnalysis, MarketingViewerQuestionId,
 } from "@payroll/contract";
-import { marketingViewerHolds } from "@payroll/engine/marketing";
+import {
+  marketingAttentionHolds, marketingViewerHolds,
+} from "@payroll/engine/marketing";
 import type { MarketingToolEnv } from "./toolhost-types";
 
 const cut = (s: string, n: number) => s.replace(/[^\x20-\x7e]/g, "?")
@@ -79,12 +81,29 @@ function hasSound(a: MarketingAnalysis): boolean {
 
 /** The questions the viewer did not answer: all when it gave no
  * report. They hold the deliverable for the client; none is passed. A
- * sound question marked not applicable holds when the file has sound. */
+ * sound question marked not applicable holds when the file has sound.
+ * An attention question held by a problem found or by `not-applicable`
+ * is held too, so the deliverable carries it, and the rule that lets
+ * the expert decide, which reads what the deliverable carries, leaves
+ * the piece for a person. */
 export function marketingHeldQuestions(a: MarketingAnalysis): string[] {
   const v = a.parts.viewerReport;
-  return marketingViewerHolds(v.status === "present" ? v.report.answers
-    : undefined, MarketingViewerQuestionId.options,
-  { questions: MARKETING_VIEWER_SOUND_QUESTIONS, hasSound: hasSound(a) });
+  const answers = v.status === "present" ? v.report.answers : undefined;
+  const base = marketingViewerHolds(answers,
+    MarketingViewerQuestionId.options, { questions:
+      MARKETING_VIEWER_SOUND_QUESTIONS, hasSound: hasSound(a) });
+  const more = marketingAttentionHolds(answers,
+    MARKETING_ATTENTION_QUESTIONS);
+  return [...new Set([...base, ...more])];
+}
+
+/** The held questions the viewer answered and found a problem in: the
+ * rest are held because it did not answer. */
+export function marketingFoundQuestions(a: MarketingAnalysis): string[] {
+  const v = a.parts.viewerReport;
+  const said = v.status === "present" ? v.report.answers : [];
+  return marketingHeldQuestions(a).filter((q) => said.some((x) =>
+    x.question === q && x.result === "answered" && x.problemFound));
 }
 
 /** What an analysis holds, by part and by viewer question. A question

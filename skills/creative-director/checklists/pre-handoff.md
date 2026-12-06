@@ -28,6 +28,14 @@ evidence.
 - [ ] The audience's awareness stage is named and marked seen or assumed.
 - [ ] Each supporting message has a proof with a date.
 - [ ] One viewer action; it matches the metric and the landing page.
+- [ ] At least three different routes in short form (hook per
+  language, why it stops), the choice with its reason, and the full
+  case of the chosen route only: each field specific, no two fields
+  alike, share/save/comment stated or `{none: reason}`, the finding by
+  artifact, version and place in Built from, every claim in a hook with
+  its proof.
+- [ ] The brief is built from signed `brand-guidelines`; for a client
+  with no identity they were made and signed first.
 - [ ] Each video row has a duration range; each row names the platform.
 - [ ] Required people, products, locations and footage each have a holder.
 - [ ] Each claim has a source, a limit and an approver.
