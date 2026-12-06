@@ -41,14 +41,22 @@ function openItems(s: MarketingStep, v: MarketingView): string[] {
  * says whether to run it. A task that ran and left its step open is
  * stopped, once. */
 export async function marketingEnsureTask(store: MarketingStore,
-  client: string, s: MarketingStep, v: MarketingView, now: string):
-  Promise<Out> {
+  client: string, s: MarketingStep, v: MarketingView, now: string,
+  retries = 1): Promise<Out> {
   const agent = s.by as MarketingAgentId;
   const id = marketingTaskId(client, s);
   const r = await store.transaction(client, async (tx): Promise<Step> => {
     const got = await tx.get(client, "task", id);
-    if (got.ok) return decide(tx, client, got.record, got.version);
+    if (got.ok) {
+      const runs = await tx.list(client, "agent-run",
+        (x) => x.task === id);
+      if (!runs.ok) return marketingRefuse("store-failed", runs.message);
+      return decide(tx, client, got.record, got.version,
+        runs.records.length, retries, now);
+    }
     const task: MarketingTask = { id, client, agent, artifact: s.artifact,
+      step: s.kind, version: s.version,
+      ...(s.key === undefined ? {} : { key: s.key }),
       todo: marketingTodoOf(s, openItems(s, v)),
       builtFrom: builtFrom(s, v), period: s.period ?? v.period,
       state: "queued", createdAt: now };
@@ -61,30 +69,39 @@ export async function marketingEnsureTask(store: MarketingStore,
 
 async function decide(tx: Parameters<Parameters<
   MarketingStore["transaction"]>[1]>[0], client: string,
-task: MarketingTask, version: number): Promise<Step> {
-  if (task.state === "queued" || task.state === "running") {
-    return say({ kind: "run", task });
-  }
-  if (task.state === "done") {
-    const w = await tx.replace(client, "task",
-      { ...task, state: "waiting-for-person" }, version);
+task: MarketingTask, version: number, runs: number,
+retries: number, now: string): Promise<Step> {
+  const open = task.state === "queued" || task.state === "running"
+    || task.state === "failed";
+  if (open && runs <= retries) return say({ kind: "run", task });
+  if (open || task.state === "done") {
+    const reason = open ? "failed-run" as const : "no-progress" as const;
+    const w = await tx.replace(client, "task", { ...task, state: "blocked",
+      blockedReason: reason, blockedAt: now },
+    version);
     if (!w.ok) return marketingRefuse("store-failed", w.message);
     return say({ kind: "stopped", task: task.id, first: true,
-      why: "it ran and the step is still open" });
+      why: open ? `it was run ${runs} times and did not finish`
+        : "it ran and the step is still open" });
   }
   return say({ kind: "stopped", task: task.id, first: false,
-    why: task.state === "failed" ? "its run failed" : "it waits" });
+    why: "it waits" });
 }
 
-/** Sets a task's state; the version read is the one replaced. */
+/** Sets a task's state; the version read is the one replaced. A blocked
+ * task says why, and when. */
 export async function marketingSetTask(store: MarketingStore,
-  client: string, id: string, state: MarketingTask["state"]):
-  Promise<MarketingAnswer<object, "store-failed">> {
+  client: string, id: string, state: MarketingTask["state"],
+  blocked?: { reason: NonNullable<MarketingTask["blockedReason"]>;
+    at: string }): Promise<MarketingAnswer<object, "store-failed">> {
   const r = await store.transaction(client, async (tx) => {
     const t = await tx.get(client, "task", id);
     if (!t.ok) return marketingRefuse("store-failed", t.message);
-    const w = await tx.replace(client, "task", { ...t.record, state },
-      t.version);
+    const { blockedReason: _r, blockedAt: _a, ...rest } = t.record;
+    const next = blocked === undefined ? { ...rest, state }
+      : { ...rest, state, blockedReason: blocked.reason,
+        blockedAt: blocked.at };
+    const w = await tx.replace(client, "task", next, t.version);
     return w.ok ? marketingOk() : marketingRefuse("store-failed", w.message);
   });
   return r.ok ? marketingOk() : marketingRefuse("store-failed", r.message);

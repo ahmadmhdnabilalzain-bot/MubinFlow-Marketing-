@@ -78,9 +78,14 @@ export function marketingToolHost(ports: MarketingToolPorts,
   return {
     /** The tools of one run. A run that is not whole is refused. */
     forRun(run: MarketingToolRun): MarketingToolHost {
-      const ok = Run.safeParse(run);
-      const same = ok.success && run.task.client === run.client
-        && run.task.agent === run.agent;
+      let same = false;
+      try {
+        const ok = Run.safeParse(run);
+        same = ok.success && run.task.client === run.client
+          && run.task.agent === run.agent;
+      } catch {
+        same = false;
+      }
       return { call: async (name, input) => {
         if (!same) return marketingToolNo("not-your-task",
           "the run is not whole", "unavailable");

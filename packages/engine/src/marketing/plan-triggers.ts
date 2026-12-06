@@ -34,13 +34,17 @@ export type MarketingReleasedDoc = z.input<typeof Released>;
 
 const slug = (name: string): string => name.toLowerCase()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+// A stored document's key is letters, digits and hyphens: a post id
+// such as `rim_202612_001` is kept as `rim-202612-001`.
+const KEY = /^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/;
+const keyOf = (id: string): string => id.replace(/_/g, "-");
 
 function rowsOf(d: z.output<typeof Released>): {
   keys: string[]; artifacts: readonly string[] } | null {
   if (d.artifact === "content-calendar") {
     const s = marketingParse(Slots, d.body);
-    return s.ok ? { keys: s.data.postSlots.map((x) => x.id)
-      .filter((k) => k.length <= 80), artifacts: MARKETING_SLOT_DOCUMENTS }
+    return s.ok ? { keys: s.data.postSlots.map((x) => keyOf(x.id))
+      .filter((k) => KEY.test(k)), artifacts: MARKETING_SLOT_DOCUMENTS }
       : null;
   }
   if (d.artifact === "paid-media-plan") {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   CLIENT, m2aRig, runFor, said, storeDoc, submission,
+  getDoc,
 } from "./m2a-kit";
 
 const ASK = (a: unknown) => a as { ok: boolean; message: string;
@@ -26,8 +27,7 @@ const decide = async (r: Rig, agent: string, kind: string, decision:
   "marketing-strategy")).host.call("signoff_decide", { client: CLIENT,
   ref: REF, kind, decision, openItems }));
 const envelope = async (r: Rig) => {
-  const g = await r.ports.store.get(CLIENT, "document",
-    "marketing-strategy/1");
+  const g = await getDoc(r, "marketing-strategy", 1);
   if (!g.ok) throw new Error(g.message);
   return g.record.envelope;
 };

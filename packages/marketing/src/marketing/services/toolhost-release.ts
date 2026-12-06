@@ -15,7 +15,7 @@ import {
 } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingReadView, type MarketingView } from "./orchestrator-facts";
-import { marketingMoveStored } from "./toolhost-moves";
+import { marketingFindDoc, marketingMoveStored } from "./toolhost-moves";
 import {
   marketingBuildPayload, type MarketingBuilt,
 } from "./toolhost-payload";
@@ -23,6 +23,7 @@ import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 import { marketingSpendFacts } from "./toolhost-spend";
+import { marketingDocumentReady, marketingStepCalls } from "./toolhost-gate";
 
 type Input = MarketingReleaseRequestInput;
 type Basis = MarketingAction["allowedBy"];
@@ -64,15 +65,24 @@ async function heldPlatforms(tx: MarketingStoreOps, client: string,
   return held;
 }
 
-function basisOf(d: MarketingActionDecision, i: Input, id: string): Basis {
+/** What a held action waits for: the person its class names, where the
+ * class has a person cell; else the basis the class itself allows. */
+function heldBasis(action: string): Basis {
+  const c = MARKETING_ACTION_CLASSES.find((x) => x.id === action);
+  const cells = [c?.level0, c?.level1, c?.level2] as string[];
+  if (cells.includes("person")) {
+    return { by: "awaiting", person: c?.person ?? "client" };
+  }
+  return cells.includes("alone") ? { by: "alone" } : { by: "protective" };
+}
+
+function basisOf(d: MarketingActionDecision, i: Input): Basis {
   if (d.ok && d.basis === "protective") return { by: "protective" };
   if (d.ok && d.basis === "standing" && i.standingRelease !== undefined) {
     return { by: "standing", record: i.standingRelease };
   }
   if (d.ok) return { by: "alone" };
-  // contract: missing. A held action has no `allowedBy` of its own
-  // before a person releases it: the placeholder names no release yet.
-  return { by: "person", release: marketingKeyedId("awaiting", id) };
+  return heldBasis(i.action);
 }
 
 function actionOf(env: MarketingToolEnv, i: Input, b: MarketingBuilt,
@@ -87,7 +97,7 @@ function actionOf(env: MarketingToolEnv, i: Input, b: MarketingBuilt,
     carriesArabic: b.arabic,
     ...(i.amount === undefined ? {} : { amount: i.amount }),
     dueAt: due, notAfter: iso(Date.parse(due) + late * HOUR),
-    idempotencyKey: `rr-${id}`, allowedBy: basisOf(d, i, id),
+    idempotencyKey: `rr-${id}`, allowedBy: basisOf(d, i),
     state: d.ok ? "stored" : "held", attempts: 0 };
 }
 
@@ -97,23 +107,46 @@ async function store(env: MarketingToolEnv, i: Input) {
     const v = await marketingReadView(ports, tx, run.client,
       run.task.period);
     if (!v.ok) return marketingRefuse("facts-unreadable", v.message);
-    const p = await marketingBuildPayload(env, tx, i.action, i.ref);
+    const gate = await gateOf(env, tx, i, v.view);
+    if (gate) return marketingRefuse("gated", gate.message);
+    const p = await marketingBuildPayload(env, tx, i);
     if (!p.ok) return marketingRefuse("no-payload", p.message);
     const d = await judge(env, tx, v.view, i, p.built, []);
     if (!d.ok && !marketingAsksPerson(d.code)) {
       return marketingRefuse("action-refused", `${d.code}: ${d.message}`);
     }
     const id = marketingKeyedId("action", run.client, i.action,
-      run.task.id, i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-");
+      p.built.ref, p.built.platform ?? "-",
+      i.scheduledFor ?? p.built.dueAt ?? "asap");
     const now = await ports.clock.now();
     const a = actionOf(env, i, p.built, d, id,
       now.ok ? Date.parse(now.instant) : 0);
+    if (p.built.body !== undefined) {
+      const kept = await tx.create(run.client, "payload", { client:
+        run.client, ref: { type: p.built.type, ref: p.built.ref,
+          hash: p.built.hash }, body: p.built.body });
+      if (!kept.ok && kept.code !== "exists") {
+        return marketingRefuse("store-failed", kept.message);
+      }
+    }
     const w = await tx.create(run.client, "action", a);
     if (!w.ok && w.code !== "exists") {
       return marketingRefuse("store-failed", w.message);
     }
     return marketingOk({ id, replay: !w.ok, view: v.view, built: p.built });
   });
+}
+
+async function gateOf(env: MarketingToolEnv, tx: MarketingStoreOps,
+  i: Input, v: MarketingView) {
+  if (i.ref === undefined) return null;
+  const step = marketingStepCalls(env, i.ref);
+  if (step) return step;
+  const g = await marketingFindDoc(tx, env.run.client, i.ref,
+    env.run.step);
+  if (!g) return marketingToolNo("no-such-document", "none stored");
+  return marketingDocumentReady(env, i.action, g.record,
+    g.record.major ?? v.major);
 }
 
 /** `release_request`: judged, stored, flagged and answered. */
@@ -124,6 +157,9 @@ export async function marketingToolRelease(env: MarketingToolEnv,
     return marketingToolNo("other-client", "not the task's client");
   }
   const r = await store(env, i);
+  if (!r.ok && r.code === "gated") {
+    return marketingRefuse("refused" as const, r.message);
+  }
   if (!r.ok) {
     const code = r.code === "action-refused" ? "action-refused"
       : r.code === "no-payload" ? "no-payload"
@@ -153,8 +189,8 @@ async function holdIfFlagged(env: MarketingToolEnv, id: string,
   const a = await store.get(env.run.client, "action", id);
   if (!a.ok) return "stored";
   if (!flagged || a.record.state !== "stored") return a.record.state;
-  const next = { ...a.record, state: "held" as const, allowedBy: {
-    by: "person" as const, release: marketingKeyedId("awaiting", id) } };
+  const next = { ...a.record, state: "held" as const,
+    allowedBy: heldBasis(a.record.classId) };
   const w = await store.replace(env.run.client, "action", next, a.version);
   return w.ok ? "held" : a.record.state;
 }

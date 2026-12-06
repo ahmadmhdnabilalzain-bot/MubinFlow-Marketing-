@@ -109,6 +109,7 @@ export * from "./marketing-product-payload";
 export * from "./marketing-product-payments";
 export * from "./marketing-product-people";
 export * from "./marketing-product-piece";
+export * from "./marketing-product-platform-read";
 export * from "./marketing-product-platforms";
 export * from "./marketing-product-post";
 export * from "./marketing-product-regulated";

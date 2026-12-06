@@ -1237,3 +1237,11 @@ lead's reading in 4ab and 4ac.
   pacing and easing; clean edges (anti-aliasing, enough samples);
   colour and finish.
 
+### 4af. The repository stays public for the whole build (owner, 2026-12-06)
+
+The owner: "Repo will remain public till i am done with the app
+fully". So the rule in `CLAUDE.md` stands for the whole build: no
+client names, figures or secrets in any pushed file or branch. Work
+made for a named client (its site, its brand, the pieces made for
+it) is kept outside the repository.
+

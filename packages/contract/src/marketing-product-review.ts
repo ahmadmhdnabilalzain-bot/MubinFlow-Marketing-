@@ -113,6 +113,13 @@ export const MarketingClientUsers = z.strictObject({
 });
 export type MarketingClientUsers = z.infer<typeof MarketingClientUsers>;
 
+/** The user ids of a client's owners, in the order listed. */
+export function marketingOwnerIds(
+  c: { users: { userId: string; role: string }[] }): string[] {
+  return c.users.filter((u) => u.role === "client-owner")
+    .map((u) => u.userId);
+}
+
 /** The agent id of the Arabic language editor, found in the roster by
  * its title and its place under the creative director, not retyped. */
 export const MARKETING_ARABIC_REVIEWER: MarketingAgentId = (() => {

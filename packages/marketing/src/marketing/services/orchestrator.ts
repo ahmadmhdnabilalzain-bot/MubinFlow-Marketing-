@@ -5,12 +5,13 @@
 import { MarketingClientId, MarketingPeriod } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { z } from "zod";
-import type { MarketingPorts, MarketingStore } from "../ports";
+import {
+  marketingRefuse, type MarketingPorts, type MarketingRunCapability,
+} from "../ports";
 import {
   marketingDoor, marketingRefuseInternal, marketingSafely,
 } from "./common";
 import type { MarketingMeter } from "./meter";
-import type { MarketingTriggerSources } from "./orchestrator-steps";
 import { marketingWalk, type MarketingWalkEnv } from "./orchestrator-walk";
 import type { MarketingToolHostFactory } from "./toolhost";
 
@@ -25,17 +26,19 @@ export type MarketingOrchestratorPorts = Pick<MarketingPorts,
 
 /** What it is given besides ports. */
 export type MarketingOrchestratorDeps = {
-  worker: Parameters<MarketingStore["acquireRunLease"]>[0];
+  run: MarketingRunCapability;
   tools: MarketingToolHostFactory;
   meter: Pick<MarketingMeter, "mayAttempt" | "recordCost">;
 };
 
 /** Its own choices. */
-export type MarketingOrchestratorOptions = MarketingTriggerSources & {
+export type MarketingOrchestratorOptions = {
   /** Who holds the run lease; a fresh id if unset. */
   owner?: string;
   /** Most runs for one client and period; 100 if unset. */
   maxRuns?: number; leaseSeconds?: number;
+  /** Times a failed run is tried again; 1 if unset. */
+  retries?: number;
   /** Which of the steps open now to take first; the first if unset. */
   order?: (steps: readonly MarketingStep[]) => MarketingStep[];
 };
@@ -55,17 +58,25 @@ const In = z.object({ client: MarketingClientId, period: MarketingPeriod });
 export function marketingOrchestrator(ports: MarketingOrchestratorPorts,
   deps: MarketingOrchestratorDeps,
   options: MarketingOrchestratorOptions = {}) {
-  const env: MarketingWalkEnv = { ports, deps, options,
-    owner: options.owner ?? crypto.randomUUID() };
+  let env: MarketingWalkEnv;
+  try {
+    // Read once, so a getter that throws or changes cannot reach a walk.
+    env = { ports, deps: { ...deps }, options: { ...options },
+      owner: options.owner ?? crypto.randomUUID() };
+  } catch {
+    return { runClient: async (_input: unknown) => marketingRefuse(
+      "internal-error" as const, "the options cannot be read") };
+  }
   return {
     /** Walks one client and period until every step open waits for a
      * person, or is stopped; a client another orchestrator holds is
      * skipped. */
     runClient: async (input: unknown) => {
-      const p = marketingDoor(In, input);
-      if (!p.ok) return p;
-      return marketingSafely(() => marketingWalk(env, p.value.client,
-        p.value.period), marketingRefuseInternal);
+      return marketingSafely(async () => {
+        const p = marketingDoor(In, input);
+        if (!p.ok) return p;
+        return marketingWalk(env, p.value.client, p.value.period);
+      }, marketingRefuseInternal);
     },
   };
 }

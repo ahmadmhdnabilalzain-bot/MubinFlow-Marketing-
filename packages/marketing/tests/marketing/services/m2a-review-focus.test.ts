@@ -79,7 +79,7 @@ describe("review focus: a document that carries Arabic", () => {
       const s = await runFor(r, signer, "sign-off", "brand-guidelines");
       void g;
       expect(said(ASK(await s.host.call("signoff_decide", input))))
-        .toMatch(/required review is still missing/);
+        .toMatch(/arabic-review-missing/);
       const e = await runFor(r, "arabic-editor", "review",
         "brand-guidelines");
       expect(ASK(await e.host.call("review_record", { client: CLIENT,

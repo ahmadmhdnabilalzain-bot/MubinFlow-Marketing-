@@ -48,7 +48,12 @@ export type MarketingMove = z.infer<typeof MarketingMoveSchema>;
 export type MarketingMoveFacts = {
   today: string;
   major: boolean;
+  /** The row's own reviewers asked for on this document. */
   requiredReviewers?: readonly MarketingAgentId[];
+  /** True when this document carries Arabic (the caller decides it with
+   * `marketingCarriesArabic`): the Arabic editor then also reviews it,
+   * whatever its row says, and never wrote it. */
+  carriesArabic?: boolean;
   newerSignedOff: boolean;
   standingRelease?: MarketingStandingRelease;
   /** Narrows the row's `waivedBy` list; it never widens it. */

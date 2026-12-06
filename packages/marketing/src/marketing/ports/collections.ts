@@ -27,9 +27,9 @@ import {
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
   MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
-  MarketingClientRequest,
+  MarketingClientRequest, marketingDocumentStorageKey,
+  MarketingArabicLettering,
 } from "@payroll/contract";
-import { MarketingArabicLettering } from "../services/arabic-records";
 import { MarketingPlanShown } from "../services/plan-shown";
 
 function def<S extends z.ZodType>(
@@ -80,7 +80,7 @@ export const MARKETING_COLLECTIONS = {
     [r.platform, r.operation ?? "-", r.contentKind ?? "-",
       r.placement ?? "-"].join("/")),
   "account-state": def(MarketingAccountState, (r) => r.platform),
-  "campaign-spec": def(MarketingCampaignSpec, (r) => r.id),
+  "campaign-spec": def(MarketingCampaignSpec, (r) => r.id, true),
   "platform-campaign": def(MarketingPlatformCampaign, (r) => r.id),
   "audience-spec": def(MarketingAudienceSpec, (r) => r.id),
   "media-job": def(MarketingMediaJob, (r) => r.id),
@@ -112,8 +112,7 @@ export const MARKETING_COLLECTIONS = {
   "callback-event": def(MarketingCallbackEvent, (r) => r.id, true),
   payload: def(MarketingStoredPayload, (r) => r.ref.ref, true),
   conversation: def(MarketingConversation, (r) => r.id),
-  document: def(MarketingStoredDocument, (r) =>
-    `${r.envelope.artifact}/${r.envelope.version}`),
+  document: def(MarketingStoredDocument, marketingDocumentStorageKey),
 } as const;
 
 /** The name of a collection. */

@@ -54,6 +54,7 @@ export function marketingWorkerDueInput(
         q.amount - marketingQuotaCount(q.per, now, appDone[p] ?? [])) }];
     }),
     lastServed: last ? [{ client: f.client, at: last }] : [],
+    replies: [{ client: f.client, replies: f.replies }],
     usage: f.usage, ...(spend ? { spend } : {}) } as MarketingDueInput;
 }
 
@@ -86,6 +87,7 @@ export function marketingWorkerBatchInput(
         releases: f.releases.filter((r) =>
           r.actions.some((x) => x.action === a.id)),
         facts: { level: f.level, today: f.today, replies: f.replies,
+          payloadType: a.payload.type,
           arabicCheck: f.arabicCheck,
           totalEnforced: caps.some((c) => c.totalEnforced === true),
           holds: caps.some((c) => c.holderConfirmsEachPost)
