@@ -9,70 +9,80 @@
 - Sign-off: `account-manager`, 2027-01-08
 
 ## Baseline and tracking audit
-- Baseline: 55 new-patient consultations a month (clinic booking log,
-  2026-10 to 2026-12 mean). Nothing else is recorded by source.
+- Baseline: 55 new-patient consultations a month; source: the clinic's
+  booking log; window 2026-10-01 to 2026-12-31 (monthly mean).
 - Audit result: tracking counts page views only; no conversion event on
   the site; no call tracking; no source on any booking. Severity: blocks
   decisions on cost per booking.
-- Reporting in AED, Gulf Standard Time, week starting Monday.
+- Reporting currency AED; time zone Gulf Standard Time; week starts
+  Monday.
 
 ## Decisions
-- Scale or cut each channel: `performance-lead`, weekly.
-- Move budget between Meta and Google: `performance-lead`, monthly.
-- Judge landing page changes: `cro-specialist`, monthly.
-- Decide on a no-show reminder flow: `crm-email-specialist`, quarterly.
+Each: decision; owner; cadence (weekly, monthly or quarterly).
+- Scale or cut each channel; `performance-lead`; weekly.
+- Move budget between Meta and Google; `performance-lead`; monthly.
+- Judge landing page changes; `cro-specialist`; monthly.
+- Decide on a no-show reminder flow; `crm-email-specialist`; quarterly.
 
 ## KPI map
-Columns: KPI, events, data source, target, basis. KPIs come from
-`marketing-strategy` v1; definitions are in the measurement pack.
+Each KPI of `marketing-strategy` v1: events; data source; target (unit);
+basis. Definitions are in the shared measurement pack.
 - Booked new-patient consultations (outcome): `booking_confirmed`;
   booking log; 95 a month; basis: client goal.
-- Cost per booked consultation (outcome): spend over `booking_confirmed`;
+- Cost per booked consultation (outcome): `booking_confirmed` and spend;
   ad platforms and booking log; at most AED 260; basis: client goal.
-- Leads (driver): `generate_lead`, `click_whatsapp`, `click_to_call`;
-  GA4 and call tracking; Not known: set after four weeks of data; basis:
-  history.
-- Show rate (driver): booking log attendance; 72% (fixture figure);
-  basis: history.
-- Landing page conversion (diagnostic): GA4; Not known: baseline in week
-  2; basis: history.
+- Leads (driver): `generate_lead`, `click_whatsapp`, `click_to_call`; GA4
+  and call tracking; target Not known: set from four weeks of data on
+  2027-02-09; basis: history.
+- Show rate (driver): booking log attendance; booking log; 72% (fixture
+  figure); basis: history.
+- Landing page conversion (diagnostic): `generate_lead`; GA4; target Not
+  known: baseline read on 2027-01-26; basis: history.
 
 ## Events
 Events to expect and what should exist: none exist today; all four are
-built in week 1. Names follow the measurement pack's event taxonomy.
-- `generate_lead`: form submitted; parameters `lead_source`, `service`;
-  key event yes; value AED 0; builder `web-developer`; test: a test
-  lead shows in the debug view.
-- `click_whatsapp`: tap on the chat link; parameter `service`; key
-  event yes; value AED 0; builder `web-developer`; test: debug view.
-- `click_to_call`: tap on the phone link; key event yes; value AED 0;
-  builder `web-developer`; test: debug view.
+built by 2027-01-12. Names follow the measurement pack's event taxonomy.
+Each event: trigger; parameters; key event; value (AED); builder; test.
+- `generate_lead`: form submitted; `lead_source`, `service`; key event
+  yes; value AED 0; builder `web-developer`; test: a test lead shows in
+  the debug view.
+- `click_whatsapp`: tap on the chat link; `service`; key event yes; value
+  AED 0; builder `web-developer`; test: a test tap shows in the debug view.
+- `click_to_call`: tap on the phone link; `service`; key event yes; value
+  AED 0; builder `web-developer`; test: a test tap shows in the debug view.
 - `booking_confirmed`: staff mark a booking in the log, sent by
-  Measurement Protocol; key event yes; value AED 650 (the average first
-  visit) until real values arrive; builder `marketing-analyst`.
+  Measurement Protocol; `service`, `booking_channel`; key event yes; value
+  AED 650 (the average first visit) until real values arrive; builder
+  `marketing-analyst`; test: a test booking row appears in the event
+  list on 2027-01-19.
 - Offline: calls and WhatsApp are captured with numbers per channel and a
   prefilled message code (SK-IG, SK-GA). Web events probably capture 40
   to 60% of bookings `[judgment]`; four weeks of the log give the ratio.
 
 ## UTM rules
-Lower case; medium `paid-social`, `cpc`, `email`; campaign names follow
-the shared pattern, for example `sah_dxb_lgn_meta_laser-hair_202701`.
-The register sits in the plan sheet; nobody tags by hand.
+- Allowed values: source `meta`, `google`, `tiktok`, `email`; medium
+  `paid-social`, `cpc`, `email`; campaign follows the shared pattern, for
+  example `sah_dxb_lgn_meta_laser-hair_202701`; content and term from the
+  ad name and keyword.
+- Case: lower case only. Links are created by `marketing-analyst` and the
+  channel specialists; nobody tags by hand. The register sits in the plan
+  sheet.
 
 ## Data sources and joins
-Columns: source, account id, route, refresh, lag, owner.
-- Meta Ads: account held by Faisal; scheduled pull; daily; about 1 day;
+Each source: account id; route; refresh; lag; owner.
+- Meta Ads: account id Not known: Faisal (operations manager) sends it
+  on 2027-01-09; scheduled pull; daily; about 1 day; `marketing-analyst`.
+- Google Ads: account id Not known: same date; scheduled pull; daily;
+  about 1 day; `marketing-analyst`.
+- GA4: property id Not known: same date; Data API; daily; 1 day;
   `marketing-analyst`.
-- Google Ads: account held by Faisal; scheduled pull; daily; about 1 day;
-  `marketing-analyst`.
-- GA4: property held by Faisal; Data API; daily; 1 day;
-  `marketing-analyst`.
-- Booking log: Faisal's sheet; weekly export; weekly; Faisal.
+- Booking log: Faisal's sheet, id Not known: same date; weekly export;
+  weekly; 7 days; Faisal (operations manager).
 - Join on date and campaign key; money in AED; accounts set to Dubai time.
 
 ## Attribution stance
-- Outcome question: the booking log. Channel question: GA4 first touch plus
-  source codes. Campaign question: platform data calibrated by the log
+- Outcome question: the booking log. Channel question: GA4 first touch
+  plus source codes. Campaign question: platform data calibrated by the log
   ratio.
 - Tolerances: the measurement pack's data-quality checklist.
 
@@ -88,19 +98,22 @@ Columns: source, account id, route, refresh, lag, owner.
 - Recipients: `account-manager` and `performance-lead`.
 
 ## Build list
-Columns: task, owner, due, verified by.
-- Four events built: `web-developer`; 2027-01-12; Analyst, debug view.
-- Call tracking numbers live: Faisal; 2027-01-12; Analyst, test call.
-- Booking log source and attendance columns: Faisal; 2027-01-12; Analyst.
-- Measurement Protocol sender for `booking_confirmed`: `marketing-analyst`;
-  2027-01-19; test booking.
+Each task: owner; due; verified by.
+- Four events built; `web-developer`; 2027-01-12; `marketing-analyst`,
+  debug view.
+- Call tracking numbers live; Faisal (operations manager); 2027-01-12;
+  `marketing-analyst`, test call.
+- Booking log source and attendance columns; Faisal (operations manager);
+  2027-01-12; `marketing-analyst`, sample rows.
+- Measurement Protocol sender for `booking_confirmed`; `marketing-analyst`;
+  2027-01-19; `account-manager`, test booking.
 
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
 | Walk-ins (about 15%) cannot be attributed | `marketing-analyst` | 2027-02-02 |
-| No-show data missing until the log carries attendance | Faisal | 2027-01-19 |
-| Real treatment values replace the AED 650 placeholder | Faisal | 2027-02-16 |
+| Attendance not in the log | Faisal (operations manager) | 2027-01-19 |
+| Real values replace AED 650 | Faisal (operations manager) | 2027-02-16 |
 
 ## Hand-off
 | To | What they do next | By |
@@ -112,4 +125,4 @@ Columns: task, owner, due, verified by.
 | `marketing-strategist` | Check the KPI map | 2027-01-12 |
 | `performance-lead` | Use targets and the weekly rhythm | 2027-01-12 |
 | `cro-specialist` | Use `generate_lead` as the test metric | 2027-01-19 |
-| `social-media-manager` | Use UTM rules for bio and story links | 2027-01-12 |
+| `social-media-manager` | Use the UTM rules for bio links | 2027-01-12 |
