@@ -27,6 +27,8 @@ export type MarketingWorkerResult = {
 export type MarketingWorkerCtx = {
   deps: MarketingWorkerDeps; now: string; owner: string;
   retryMinutes: readonly number[];
+  /** Who holds the client's run, and for how long at a time. */
+  lock: { owner: string; ttlSeconds: number };
 };
 
 type Lease = { action: MarketingAction; version: number };
@@ -86,7 +88,8 @@ async function marketingWorkerSettleAudit(
   c: MarketingWorkerCtx, lease: Lease, answer: Record<string, unknown>,
 ): Promise<void> {
   const a = lease.action;
-  if (!await marketingWorkerAudit(c.deps, a.client, a, c.now)) return;
+  if (!await marketingWorkerAudit(c.deps, a.client, a, c.now,
+    String(answer["outcome"]))) return;
   const g = await c.deps.store.get(a.client, "action", a.id);
   if (!g.ok) return;
   const { auditOwed: _o, ...paid } = answer;

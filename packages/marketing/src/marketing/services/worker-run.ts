@@ -147,13 +147,36 @@ const refused = (r: MarketingWorkerRun, l: Lease,
   v: { [k: string]: unknown }) => stop(r, l, String(v["code"]),
   v["persons"]);
 
+/** Renews the client's run lease; false when it has been lost. */
+async function keepLease(r: MarketingWorkerRun, l: Lease) {
+  const got = await r.c.deps.store.renewRunLease(r.cap, l.action.client,
+    r.c.lock).catch(() => undefined);
+  return got?.ok === true;
+}
+
+/** A worker that lost its lease stops: the action goes back untouched. */
+async function giveBack(r: MarketingWorkerRun, l: Lease):
+Promise<MarketingWorkerResult> {
+  const a = l.action;
+  await r.c.deps.store.returnLease(a.client, a.id, l.version)
+    .catch(() => undefined);
+  return { client: a.client, action: a.id, outcome: "put-back",
+    code: "run-lease-lost" };
+}
+
 /** Carries out each allowed action in order. */
 async function carryAll(r: MarketingWorkerRun, chosen: Lease[],
   verdicts: { action: string; answer: { ok: boolean;
     [k: string]: unknown } }[], payloads: Map<string,
   MarketingWorkerPayload>) {
   const out: MarketingWorkerResult[] = [];
+  let held = true;
   for (const l of chosen) {
+    held = held && await keepLease(r, l);
+    if (!held) {
+      out.push(await giveBack(r, l));
+      continue;
+    }
     const v = verdicts.find((x) => x.action === l.action.id)!.answer;
     const res = await safely(r, l, () => v.ok
       ? carryOne(r, l, payloads.get(l.action.id)!)

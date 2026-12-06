@@ -10,7 +10,7 @@ import {
 import { marketingWorkerAudit } from "./worker-tell";
 import { marketingWorkerSettle } from "./worker-store";
 
-type Data = { code?: string; outcome?: string; auditOwed?: boolean;
+type Data = { code?: string; outcome?: string; at?: string; auditOwed?: boolean;
   auditFails?: number } | null;
 const data = (a: MarketingAction) => a.answerData as Data;
 const FAILS = 3;
@@ -22,14 +22,14 @@ function late(a: MarketingAction, now: string): boolean {
 }
 
 /** Appends the audit entries earlier runs owed. */
-// contract: missing. The Audit port has no key, so a retry cannot be
-// made idempotent; a crash between append and clear may repeat one entry.
 async function payDebts(c: MarketingWorkerCtx, client: string,
   rows: { record: MarketingAction; version: number }[]) {
   for (const { record: a, version } of rows) {
     if (data(a)?.auditOwed !== true) continue;
-    const ok = await marketingWorkerAudit(c.deps, client, a, c.now);
-    const d = data(a)!, n = (d.auditFails ?? 0) + 1;
+    const d = data(a)!;
+    const ok = await marketingWorkerAudit(c.deps, client, a,
+      d.at ?? c.now, d.outcome ?? "done");
+    const n = (d.auditFails ?? 0) + 1;
     const next = ok ? (({ auditOwed: _o, auditFails: _f, ...x }) => x)(d)
       : { ...d, auditFails: n };
     await c.deps.store.replace(client, "action", { ...a,

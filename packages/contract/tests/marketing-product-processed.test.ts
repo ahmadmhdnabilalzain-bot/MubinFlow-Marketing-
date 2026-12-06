@@ -9,20 +9,51 @@ import { withPath } from "./marketing-fixture";
 const CARDS = ["4111111111111111", "4242424242424242",
   "5555555555554444", "378282246310005", "6011111111111117",
   "3530111333300000", "4000056655665556"];
-const spaced = (n: string) => n.replace(/(\d{4})(?=\d)/g, "$1 ");
-const dashed = (n: string) => n.replace(/(\d{4})(?=\d)/g, "$1-");
+const group = (n: string, sep: string) => n.replace(/(\d{4})(?=\d)/g,
+  `$1${sep}`);
+const SEPS = [" ", "-", "  ", " - ", ".", "/", "_", ",", ", "];
+const wide = (n: string) => n.replace(/\d/g,
+  (d) => String.fromCharCode(0xff10 + Number(d)));
+const arabic = (n: string) => n.replace(/\d/g,
+  (d) => String.fromCharCode(0x660 + Number(d)));
+const persian = (n: string) => n.replace(/\d/g,
+  (d) => String.fromCharCode(0x6f0 + Number(d)));
 
 describe("card number in free text", () => {
-  it.each(CARDS)("finds %s plain, spaced and dashed, in a sentence",
+  it.each(CARDS)("finds %s plain, with every separator, in a sentence",
     (n) => {
-      for (const t of [n, spaced(n), dashed(n), `pay with ${spaced(n)}.`]) {
-        expect(marketingLooksLikeCardNumber(t)).toBe(true);
+      expect(marketingLooksLikeCardNumber(n)).toBe(true);
+      for (const sep of SEPS) {
+        const t = group(n, sep);
+        expect(marketingLooksLikeCardNumber(t), t).toBe(true);
+        expect(marketingLooksLikeCardNumber(`pay with ${t}.`), t)
+          .toBe(true);
       }
     });
-  it.each(["+971 50 123 4567", "00971501234567", "2026-12-06",
-    "2026-12-06T09:00:00Z", "INV-2026-0001", "INV-2026-1234567890123",
-    "Two more short videos", "4111111111111112", "12345678901",
-    "order 1234567890 shipped", ""])("passes %s", (t) => {
+  it.each(CARDS)("finds %s in other digits, with other digits around it",
+    (n) => {
+      const sp = group(n, " ");
+      for (const t of [`on 2026-12-06 ${sp}`, `ref 12 ${n}`,
+        `${sp} 2026`, `${sp} 2026-12-06`, `No 7 / ${sp} / 9`,
+        `${n}12345`.replace(/^/, "")]) {
+        expect(marketingLooksLikeCardNumber(t), t).toBe(true);
+      }
+    });
+  it.each(CARDS)("finds %s in full-width, Arabic-Indic and Persian digits",
+    (n) => {
+      for (const f of [wide, arabic, persian]) {
+        expect(marketingLooksLikeCardNumber(f(n))).toBe(true);
+        expect(marketingLooksLikeCardNumber(group(f(n), " "))).toBe(true);
+      }
+    });
+  it("finds a window inside one long group of digits", () => {
+    expect(marketingLooksLikeCardNumber(`99${CARDS[0]}99`)).toBe(true);
+    expect(marketingLooksLikeCardNumber(`12345${CARDS[1]}`)).toBe(true);
+  });
+  it.each(["+971 50 123 4567", "2026-12-06", "2026-12-06T09:00:00Z",
+    "INV-2026-0001", "Two more short videos", "4111111111111112",
+    "12345678901", "order 1234567890 shipped", "10 20 30 40 50 60", "",
+    "call 04 123 4567 or 050 987 6543"])("passes %s", (t) => {
     expect(marketingLooksLikeCardNumber(t)).toBe(false);
   });
   it("passes 10,000 random UUIDs, alone and in a sentence", () => {
@@ -33,7 +64,8 @@ describe("card number in free text", () => {
     }
   });
   it("refuses a top-up reason that holds one", () => {
-    const t = withPath(product("top-up"), "reason", "4111 1111 1111 1111");
+    const t = withPath(product("top-up"), "reason",
+      "on 2026-12-06 4111 1111 1111 1111");
     expect(issuePath(MarketingTopUp, t)).toBe("reason");
   });
 });

@@ -370,3 +370,65 @@ describe("one run per client, through the lock", () => {
       expect(again.results).toEqual([]);
     });
 });
+
+describe("the run lease across worker instances", () => {
+  const cap = (h: any) => h.host.capabilities.worker;
+  it("skips a client another owner holds, and runs it after release",
+    async () => {
+      const h = await workerHost();
+      const a = await postAction(h, 1);
+      await release(h, 901, [a]);
+      const store = h.host.ports.store;
+      await store.acquireRunLease(cap(h), h.client,
+        { owner: "someone-else", ttlSeconds: 60 });
+      expect((await run(h) as any).results).toEqual([]);
+      await store.releaseRunLease(cap(h), h.client,
+        { owner: "someone-else" });
+      expect(out(await run(h))).toEqual(["done"]);
+      const again = await store.acquireRunLease(cap(h), h.client,
+        { owner: "third", ttlSeconds: 60 });
+      expect(again.ok).toBe(true);
+    });
+  it("stops before its next action when it has lost the lease",
+    async () => {
+      const h = await workerHost();
+      const as = [];
+      for (let n = 1; n <= 3; n++) as.push(await postAction(h, n));
+      await release(h, 901, as);
+      const real = h.host.ports.connector;
+      const w = marketingWorker({ ...h.host.ports, connector: { ...real,
+        publish: async (...x: [any, any, any]) => {
+          h.host.test.clock.advance(60 * 1000);
+          await h.host.ports.store.acquireRunLease(cap(h), h.client,
+            { owner: "usurper", ttlSeconds: 600 });
+          return real.publish(...x);
+        } } } as never, cap(h), { leaseSeconds: 30 });
+      const r = out(await run(h, w));
+      expect(r.filter((x: string) => x === "done")).toHaveLength(1);
+      expect(r.filter((x: string) => x === "put-back:run-lease-lost"))
+        .toHaveLength(2);
+      expect(h.conn.actedCount()).toBe(1);
+      for (const a of as) {
+        expect((await stored(h, a.id)).state).not.toBe("leased");
+      }
+    });
+});
+
+describe("the audit entry of a turn is written once", () => {
+  it("does not repeat an entry when the debt is chased again",
+    async () => {
+      const h = await workerHost();
+      const a = await postAction(h, 1);
+      await release(h, 901, [a]);
+      await run(h);
+      const g = await h.s.get(h.client, "action", a.id) as any;
+      await h.s.replace(h.client, "action", { ...g.record,
+        answerData: { ...g.record.answerData, auditOwed: true } },
+      g.version);
+      h.host.test.clock.advance(MIN);
+      await run(h);
+      const trail = await h.host.ports.audit.list(h.client) as any;
+      expect(trail.entries).toHaveLength(1);
+      expect((await stored(h, a.id)).answerData.auditOwed).toBeUndefined();
+    });
+});

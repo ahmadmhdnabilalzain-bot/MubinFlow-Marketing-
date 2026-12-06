@@ -41,6 +41,6 @@ export async function marketingWorkerConfirm(
       attempts: a.attempts, answer: { at: c.now, outcome: "done",
         answer: marketingWorkerAnswer({ platformPostId: pid,
           confirmed: true }) } }, w, "awaiting-holder");
-  if (ok) await marketingWorkerAudit(c.deps, client, a, c.now);
+  if (ok) await marketingWorkerAudit(c.deps, client, a, c.now, "done");
   return marketingOk({ confirmed: ok });
 }

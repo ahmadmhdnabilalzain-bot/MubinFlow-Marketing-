@@ -2,6 +2,7 @@
 // out on a platform. It takes the ports it needs and the worker
 // capability, asks the engine, and acts on the answer. Every method
 // parses its input at the door and answers `ok` or a refusal.
+import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { Id, MarketingClientId } from "@payroll/contract";
 import {
@@ -33,6 +34,8 @@ export type MarketingWorkerOptions = {
   retryMinutes?: readonly number[];
   /** The id the operator's settings are stored under. */
   operatorHolder?: string;
+  /** Seconds a client's run lease lasts between renewals. */
+  leaseSeconds?: number;
 };
 
 type R<T extends object> = Promise<MarketingAnswer<T, MarketingWorkerCode>>;
@@ -59,19 +62,20 @@ const no = (code: MarketingWorkerCode, message: string) =>
   marketingRefuse(code, message);
 
 type Deps = MarketingWorkerDeps;
+type Lock = { owner: string; ttlSeconds: number };
 type Seen = { c: NonNullable<Awaited<ReturnType<
   typeof marketingWorkerToday>>>; clients: string[] };
 
-async function view(deps: Deps, retry: readonly number[]):
+async function view(deps: Deps, retry: readonly number[], lock: Lock):
 Promise<Seen | undefined> {
-  const [c, all] = await Promise.all([marketingWorkerToday(deps, retry),
+  const [c, all] = await Promise.all([marketingWorkerToday(deps, retry, lock),
     deps.store.operatorViewClientIds()]);
   return c && all.ok ? { c, clients: all.clients } : undefined;
 }
 
 async function runAll(deps: Deps, cap: MarketingWorkerCapability,
-  retry: readonly number[]) {
-  const v = await view(deps, retry);
+  retry: readonly number[], lock: Lock) {
+  const v = await view(deps, retry, lock);
   if (!v) return no("unavailable", "no clock or clients");
   const appDone = await marketingWorkerShared(deps, v.clients);
   const results: MarketingWorkerResult[] = [];
@@ -82,12 +86,19 @@ async function runAll(deps: Deps, cap: MarketingWorkerCapability,
 }
 
 async function runOneClient(deps: Deps, cap: MarketingWorkerCapability,
-  retry: readonly number[], client: string) {
-  const v = await view(deps, retry);
+  retry: readonly number[], lock: Lock, client: string) {
+  const v = await view(deps, retry, lock);
   if (!v) return no("unavailable", "no clock or clients");
   const appDone = await marketingWorkerShared(deps, v.clients);
   return marketingOk({ results: await marketingWorkerOne(v.c, cap,
     client, appDone) });
+}
+
+async function confirm(deps: Deps, retry: readonly number[], lock: Lock,
+  v: { client: string; action: string }) {
+  const c = await marketingWorkerToday(deps, retry, lock);
+  return c ? marketingWorkerConfirm(c, v.client, v.action)
+    : no("unavailable", "no clock");
 }
 
 /** Makes the worker. Only the host passes it the capability. */
@@ -98,27 +109,28 @@ export function marketingWorker(
   const retryOf = () => marketingWorkerRetry(deps,
     options.operatorHolder ?? "marketing-operator",
     options.retryMinutes ?? RETRY);
+  const lock = { owner: `worker-${randomUUID()}`,
+    ttlSeconds: options.leaseSeconds ?? 120 };
   const may = () => marketingHolds(cap, "worker");
   return {
     runDue: async (input) => {
       const p = marketingParse(Run, input, "invalid-input");
       if (!p.ok) return p;
-      return may() ? runAll(deps, cap, await retryOf())
+      return may() ? runAll(deps, cap, await retryOf(), lock)
         : no("not-permitted", "no worker capability");
     },
     runClient: async (input) => {
       const p = marketingParse(Client, input, "invalid-input");
       if (!p.ok) return p;
-      return may() ? runOneClient(deps, cap, await retryOf(), p.value.client)
+      return may() ? runOneClient(deps, cap, await retryOf(), lock,
+        p.value.client)
         : no("not-permitted", "no worker capability");
     },
     confirmHolder: async (input) => {
       const p = marketingParse(Confirm, input, "invalid-input");
       if (!p.ok) return p;
-      if (!may()) return no("not-permitted", "no worker capability");
-      const c = await marketingWorkerToday(deps, await retryOf());
-      if (!c) return no("unavailable", "no clock");
-      return marketingWorkerConfirm(c, p.value.client, p.value.action);
+      return may() ? confirm(deps, await retryOf(), lock, p.value)
+        : no("not-permitted", "no worker capability");
     },
   };
 }

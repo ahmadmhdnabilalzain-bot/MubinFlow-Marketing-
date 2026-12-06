@@ -23,11 +23,12 @@ Promise<MarketingAction[]> {
 /** The instant and the Gulf date, or nothing when the clock fails. */
 export async function marketingWorkerToday(
   deps: MarketingWorkerDeps, retryMinutes: readonly number[],
+  lock: { owner: string; ttlSeconds: number },
 ): Promise<MarketingWorkerToday | undefined> {
   const [n, d] = await Promise.all([deps.clock.now(),
     deps.clock.localDate()]);
   return n.ok && d.ok ? { deps, now: n.instant, owner: "", retryMinutes,
-    today: d.date } : undefined;
+    lock, today: d.date } : undefined;
 }
 
 /** When each platform's actions were carried out, over all clients. */
@@ -54,20 +55,15 @@ export async function marketingWorkerOrder(
     || x[0].localeCompare(y[0])).map((x) => x[0]);
 }
 
-/** The clients being run now, by any worker in this process: one run
- * per client at a time. */
-// contract: missing. The Store has no lease on a client's run, so this
-// holds only within one process; the claim step guards the rest.
-const RUNNING = new Set<string>();
-
-/** Sweeps, leases and runs one client's due actions. A client another
- * worker is running is skipped. */
+/** Sweeps, leases and runs one client's due actions under the client's
+ * run lease. A client another worker holds is skipped. */
 export async function marketingWorkerOne(
   c: MarketingWorkerToday, cap: MarketingWorkerCapability, client: string,
   appDone: Record<string, string[]>,
 ) {
-  if (RUNNING.has(client)) return [];
-  RUNNING.add(client);
+  const got = await c.deps.store.acquireRunLease(cap, client, c.lock)
+    .catch(() => undefined);
+  if (!got?.ok) return [];
   try {
     const swept = await marketingWorkerSweep(c, client);
     const l = await marketingWorkerLease(c, client);
@@ -77,7 +73,8 @@ export async function marketingWorkerOne(
   } catch {
     return [];
   } finally {
-    RUNNING.delete(client);
+    await c.deps.store.releaseRunLease(cap, client,
+      { owner: c.lock.owner }).catch(() => undefined);
   }
 }
 

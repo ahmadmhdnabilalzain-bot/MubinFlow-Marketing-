@@ -5,7 +5,7 @@ import {
 } from "@payroll/contract";
 import {
   marketingAuditCheck, marketingAuditHash, marketingCopy, marketingGuard,
-  marketingOk, marketingRefuse, type MarketingAudit,
+  marketingIsKey, marketingOk, marketingRefuse, type MarketingAudit,
 } from "../ports";
 
 /** The raw storage of a trail, for tamper tests only. */
@@ -14,7 +14,7 @@ export interface MarketingAuditHands {
   tamper(client: string): MarketingAuditEntry[];
 }
 
-const TAKEN = ["who", "at", "kind", "refersTo"];
+const TAKEN = ["who", "at", "kind", "refersTo", "idempotencyKey"];
 
 /** Which refusal an input earns, if any: a client that is not this
  * client first, then anything the trail does not take. */
@@ -47,10 +47,21 @@ export function marketingMemoryAudit():
     if (!t) trails.set(c, t = []);
     return t;
   };
+  const keyed = new Map<string, MarketingAuditEntry>();
   const port: MarketingAudit = {
     append: async (client, input) => {
       const bad = refusal(client, input);
       if (bad) return bad;
+      const key = input.idempotencyKey;
+      if (key !== undefined && !marketingIsKey(key)) {
+        return marketingRefuse("invalid-entry", "a key is a keyed id");
+      }
+      const first = key === undefined ? undefined
+        : keyed.get(`${client}|${key}`);
+      if (first) {
+        return marketingOk({ entry: marketingCopy(first),
+          duplicate: true });
+      }
       const t = trail(client), last = t[t.length - 1];
       const { who, at, kind, refersTo } = input;
       const body = { client, seq: t.length + 1, who, at, kind, refersTo,
@@ -62,7 +73,11 @@ export function marketingMemoryAudit():
       }
       t.push(marketingCopy(ok.data));
       heads.set(client, { seq: ok.data.seq, hash: ok.data.hash });
-      return marketingOk({ entry: marketingCopy(ok.data) });
+      if (key !== undefined) {
+        keyed.set(`${client}|${key}`, marketingCopy(ok.data));
+      }
+      return marketingOk({ entry: marketingCopy(ok.data),
+        duplicate: false });
     },
     list: async (client) => MarketingClientId.safeParse(client).success
       ? marketingOk({ entries: marketingCopy(trail(client)) })

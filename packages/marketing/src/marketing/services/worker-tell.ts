@@ -52,12 +52,22 @@ export async function marketingWorkerTell(
   }
 }
 
-/** Writes one audit entry for a move of an action. */
+/** The key of the entry a turn owes: the action, how the turn ended
+ * and when, so the same turn can never be written twice. */
+export function marketingWorkerAuditKey(
+  a: Pick<MarketingAction, "id">, outcome: string, at: string,
+): string {
+  return `act-${a.id}-${outcome}-${Date.parse(at)}`;
+}
+
+/** Writes one audit entry for a turn of an action, keyed by the turn. */
 export async function marketingWorkerAudit(
   deps: MarketingWorkerDeps, client: string, a: MarketingAction, at: string,
+  outcome: string,
 ): Promise<boolean> {
   const entry = { who: { kind: "agent" as const, agent: a.agent }, at,
-    kind: "action" as const, refersTo: [a.id] };
+    kind: "action" as const, refersTo: [a.id],
+    idempotencyKey: marketingWorkerAuditKey(a, outcome, at) };
   const first = await deps.audit.append(client, entry);
   return first.ok || (await deps.audit.append(client, entry)).ok;
 }

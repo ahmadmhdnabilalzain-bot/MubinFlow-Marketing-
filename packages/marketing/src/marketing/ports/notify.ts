@@ -17,10 +17,13 @@ type R<T extends object> = Promise<MarketingAnswer<T, MarketingNotifyCode>>;
 
 /** Inboxes. */
 export interface MarketingNotify {
-  /** Puts an item in a person's inbox. */
+  /** Puts an item in a person's inbox. With an idempotency key, a
+   * second put with the same key creates nothing and answers the
+   * existing item (`duplicate: true`). Without one, every put adds. */
   put(client: string, input: {
     to: MarketingRecipient; kind: MarketingInboxKind; refersTo: string[];
-  }): R<{ item: MarketingInboxItem }>;
+    idempotencyKey?: string;
+  }): R<{ item: MarketingInboxItem; duplicate: boolean }>;
   /** A person's items, oldest first. */
   list(client: string, to: MarketingRecipient):
   R<{ items: MarketingInboxItem[] }>;
