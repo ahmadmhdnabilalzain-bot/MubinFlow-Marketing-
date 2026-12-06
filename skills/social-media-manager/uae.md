@@ -15,6 +15,9 @@ consequences for a social media manager.
   adults, Facebook 9.70 million, YouTube 8.37 million, Instagram 8.05
   million, Snapchat 5.13 million, X 2.85 million; LinkedIn shows 10.0
   million members (members, not active users). [S131]
+- A later, sourced set of reach figures is in the
+  [UAE market pack](../uae-market/SKILL.md) (its media-platforms
+  file); prefer it over the late-2025 figures here.
 - Those are ad-audience estimates, not unique people or monthly
   actives, and people appear on several platforms; use them to rank
   platforms, not to size audiences. [S131]

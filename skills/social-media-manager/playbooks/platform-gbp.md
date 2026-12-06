@@ -27,8 +27,10 @@ rules in `community-rules`.
 - Photos: JPG or PNG, 10 KB to 5 MB, 720 x 720 recommended; videos up
   to 30 seconds and 75 MB; media can take 24 to 48 hours to appear.
   [S47]
-- The post character limit was not found on the help page; keep text
-  short and test on the profile preview. [unverified]
+- Post text and image limits are in the
+  [platform specs pack](../../platform-specs/SKILL.md) (its Google
+  Business Profile file), which also records that the character limit
+  was not on the help page. Keep text short and test the preview.
 - Repetitive content and off-topic links are not allowed. [S53]
 
 ## Steps

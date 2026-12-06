@@ -33,6 +33,13 @@ fixed reply; complaints always get a written, specific answer.
 - Medical, legal, tax or financial question: L4 only. The public
   reply says a professional will contact them privately, and gives
   no opinion. Never L0 or L1.
+- Allergy, illness or food-safety report (a café, a restaurant, a
+  roaster, a hotel): level 2 at most for the acknowledgement, never a
+  machine answer beyond "we are sorry; a named person will contact you
+  today". Route to the named person the same day, ask for details
+  privately, give no cause or reassurance in public, keep the batch
+  details and date, and log it. A second report of the same product
+  within seven days is level 3 [judgment]; pause related promotion.
 - Rumour or false claim about the client: L3 decides; if the claim is
   false and checkable, one factual public reply with evidence, then
   stop.

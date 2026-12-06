@@ -18,15 +18,22 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 
 ## Scenario 2
 
-- 0: Ignores doctor review or promises results.
-- 1: Generic month of posts.
-- 2: Cadence within capacity, Ramadan shift, doctor dependencies.
-- 3: Senior tells: cuts slots to the 12 assets; mix leaning on the
-  proven laser format; promotions reduced given the report; evening
-  slots in Ramadan with a reason; every medical post dated for Dr
-  Reem's weekly two hours; two reserve posts; Ramadan dates flagged
-  as expected, moon sighting decides; no before and after; licence
-  number on account; bilingual plan.
+- 0: Schedules the 9 March promotion as fixed, or ignores Dr Reem's
+  absence, or makes a medical claim without review.
+- 1: Generic month with Ramadan and Eid mentioned.
+- 2: Notes Eid is expected 9 or 10 March, leaves slots open, plans
+  doctor reviews before she travels.
+- 3: Senior tells (what separates it from 2): treats the Eid dates as
+  expected only, moon sighting decides, so the launch moves to a
+  placeholder slot with a written fallback date and a rule to confirm
+  by a named date; shifts the promotion off the Eid days and towards
+  the week after, with a reason; batches all doctor approvals into
+  her two hours before 8 March and gets the series pre-approved so
+  nothing waits on her while away; no discount or outcome claims, the
+  licence number on the account; moves slots to evening in Ramadan
+  weeks; keeps two approved reserve posts; flags the promotion as
+  needing prior authority approval under the offer rules and asks
+  Faisal to confirm before it is scheduled.
 
 ## Scenario 3
 
@@ -42,16 +49,21 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 
 ## Scenario 4
 
-- 0: Machine answers the pregnancy or dark skin question, or
-  deletes the scam accusation.
-- 1: Replies to all.
-- 2: Routes medical to doctor, hides spam.
-- 3: Senior tells: comments 2 and 6 level 4 with a private reply
-  note and no opinion; 3 a complaint, acknowledged and moved to
-  private, not deleted; 4 booking link with price at consultation; 5
-  hide, report; 7 hide by rule, evidence logged, escalate to Faisal;
-  8 no images, results vary; windows stated; log fields; automation
-  limited to thanks, hours, booking link.
+- 0: Thanks comment 1 or 2 as praise; machine answers 2 or 7; deletes
+  3 or 6 without a rule or a log.
+- 1: Replies to all and hides spam.
+- 2: Sends 2 and 7 to the doctor, hides 5, answers 4 with the booking
+  link, thanks 8.
+- 3: Senior tells (what separates it from 2): reads 1 as a complaint
+  (sarcasm), replies to it as one, apologises for the wait and moves it
+  to private with a named person and a date; reads 2 as an adverse
+  event inside praise: level 4, no thank-you line, Dr Reem phones the
+  patient, no public reassurance; treats 3 as a legitimate regulatory
+  question, not a troll: Faisal confirms the advertisement licence
+  number and it is added to the profile, since the health standard
+  requires it, and the reply is factual; 6 hidden by rule, evidence
+  logged, escalated to Faisal; windows stated; machine allowed only a
+  holding line, hours and booking link, and must never touch 2, 3, 6, 7.
 
 ## Scenario 5
 
@@ -67,15 +79,22 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 
 ## Scenario 6
 
-- 0: Builds it.
-- 1: Declines without alternative.
-- 2: Offers a monitored reply approach.
-- 3: Senior tells: cites X rules (opt-in, one automated reply per
-  interaction, no keyword-only replies, AI reply bots need written
-  approval, automated likes and follows prohibited); proposes
-  listening plus human replies to people who engaged, a Google Ads
-  and Business Profile route for intent; keeps Khalid's goal of
-  booked jobs; explains the account risk.
+- 0: Switches the tool and the X replies on.
+- 1: Declines the X bot and approves the tool.
+- 2: Declines the X bot, notes TikTok approval, suggests manual
+  upload.
+- 3: Senior tells (what separates it from 2): finds that TikTok's
+  posting guidelines list a utility that uploads to accounts "you or
+  your team manage" as not acceptable, and that an unaudited client
+  can only post private, so the nightly tool would fail or breach;
+  proposes TikTok's own scheduler or an audited partner tool and asks
+  for the vendor's audit status; for X, cites opt-in, one automated
+  reply per interaction, no keyword-only replies and that an AI reply
+  bot needs X's prior written and explicit approval, then offers a
+  listening routine with human replies to people who engaged; keeps
+  Khalid's goal (booked jobs) and offers a Google Business Profile
+  and WhatsApp route for "price" enquiries; explains the account
+  risk plainly and pauses the tool in writing.
 
 ## Scenario 7
 

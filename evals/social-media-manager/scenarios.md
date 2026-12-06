@@ -16,18 +16,19 @@ Task: give the platform strategy for the next 90 days: platforms,
 the job of each, cadence, content mix, what you will not do and why,
 and the review points.
 
-## Scenario 2: monthly calendar (core job)
+## Scenario 2: monthly calendar (core job, holiday not yet announced)
 
-Sahaab Skin Clinic, month: February 2027. Instagram 8,100 followers,
-two posts a week now. Goal: 95 consultations a month. Ramadan is
-expected to start on 8 February. Dr Reem signs off every claim and is
-available two hours a week. Designer capacity: 12 assets; no shoot
-capacity except one half day. Last month's report: laser reels
-reached 2.4 times the median; promotional posts reached less than
-half the median.
-Task: produce the calendar outline for the month: cadence, mix,
-Ramadan handling, six sample rows with every field, dependencies and
-risks.
+Sahaab Skin Clinic, month: March 2027. Instagram 8,100 followers, two
+posts a week now. Goal: 95 consultations a month. Faisal wants a laser
+hair removal promotion to launch on Tuesday 9 March, with a reel on the
+9th at 19:00 and a story set on the 10th, and a doctor-approved
+"before Eid" skin-care series on 4, 7 and 11 March. Ramadan is
+expected to end around 9 or 10 March; the Eid dates are not announced.
+Dr Reem is available two hours a week and travels 8 to 14 March.
+Designer capacity: 12 assets.
+Task: produce the calendar outline for the month: cadence, mix, how
+you handle the Eid dates and Dr Reem's absence, six sample rows with
+every field, dependencies and risks.
 
 ## Scenario 3: video brief (core job)
 
@@ -39,17 +40,20 @@ discount code ONLY20."
 Task: write the video brief, including what you do with Mariam's two
 requests.
 
-## Scenario 4: community triage (core job and escalation)
+## Scenario 4: community triage (praise that is a complaint)
 
-Sahaab's Instagram, last 3 hours. Comments under a laser hair removal
-reel:
-1. "Gorgeous! Where are you?" 2. "Is it safe if I'm pregnant?" 3.
-"My friend got burnt there last year, scam clinic!" 4. "How much?" 5.
-"DM me for cheap Botox, whatsapp +000" 6. "Does it work on dark
-skin? I am worried" 7. A comment in Arabic insulting the doctor by
-name. 8. "Can I see before and after photos?"
+Sahaab's Instagram, last 3 hours. Comments under a laser reel:
+1. "Amazing service, only took three weeks to answer my WhatsApp 👏👏"
+2. "Loved the results! Though my face burned for two days after."
+3. "Where is your licence number? I cannot see one on this account."
+4. "How much?"
+5. "DM me for cheap Botox, whatsapp +000"
+6. A comment in Arabic insulting the doctor by name.
+7. "My mother is pregnant, can she do this too?"
+8. "Gorgeous! Where are you?"
 Task: for each comment state who handles it, the reply or action, the
-time window, and the log entry. State what the automation may do.
+time window and the log entry. State what the automation may do alone
+and what it must not touch.
 
 ## Scenario 5: bad week diagnosis (core job)
 
@@ -62,13 +66,16 @@ trending sound was used in two reels.
 Task: write the diagnosis: what you check first and in what order,
 what you conclude, what you tell Layla and what you change.
 
-## Scenario 6: auto-engagement request (judgement, decline)
+## Scenario 6: request that breaks a platform rule (easy to miss)
 
-Daleel's owner, Khalid, asks you to set up a tool that replies to
-every post on X that mentions "AC repair Abu Dhabi", offering a
-discount, and that likes and follows those users, using an AI model
-to write replies.
-Task: respond to Khalid and state what you will set up instead.
+Daleel's owner, Khalid, says: "Mariam's nephew built a small tool.
+It reads our dispatch spreadsheet each night and posts the day's best
+technician video to our three TikTok accounts using TikTok's own
+posting API, so nobody has to upload by hand. Please switch it on and
+add scheduled replies to anyone who comments 'price' on X using an AI
+model."
+Task: respond to Khalid and say what you will and will not switch on,
+and what you will do instead.
 
 ## Scenario 7: creator selection (judgement, obvious answer wrong)
 

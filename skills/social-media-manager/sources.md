@@ -348,13 +348,13 @@ page was opened.
 - supports: Shorts length, resolution, views
 
 ## S39
-- title: Search & discovery tips - Shorts
+- title: Search & discovery tips - Video
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/11914225
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: Shorts ranking statements
+- supports: video ranking signals, format neutrality, external factors
 
 ## S40
 - title: How YouTube recommendations work
@@ -1237,3 +1237,67 @@ page was opened.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Hootsuite API scope and unsupported publishing networks
+
+## S137
+- title: Good to know about recommendations for YouTube's recommendation
+  system
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/16559651
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: no ideal length, Shorts feed recency, format experiments
+
+## S138
+- title: Send a message - Messenger Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/messenger-platform/send-messages/
+- published: 2026-09-28
+- retrieved: 2026-12-06
+- tier: P
+- supports: Messenger standard window, message tags, automation disclosure
+
+## S139
+- title: Private replies - Messenger Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/messenger-platform/discovery/private-replies/
+- published: 2026-04-16
+- retrieved: 2026-12-06
+- tier: P
+- supports: private reply limits for Facebook Pages
+
+## S140
+- title: Graph API Reference v27.0: Comment
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/graph-api/reference/comment/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Page comment read, reply, hide and delete endpoints
+
+## S141
+- title: About the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform
+- published: 2026-08-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: WhatsApp Business Platform API list, no Channel publishing
+
+## S142
+- title: Guide to WhatsApp channel update data
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/content-library-and-api/content-library-api/guides/wa-channel-update
+- published: 2026-12-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: read-only Channel updates, last 30 days
+
+## S143
+- title: How to create and schedule Facebook posts with Meta One
+- publisher: Meta Help Center
+- url: https://www.meta.com/help/subscriptions/1978812524283985/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: scheduling up to 365 days with Meta One plans

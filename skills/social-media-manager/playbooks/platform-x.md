@@ -43,7 +43,7 @@ spokesperson for sensitive topics.
   following alone is not enough), the opt-out must be honoured, and
   there is one automated reply or mention per interaction. [S36]
 - Replies chosen by keyword search alone are not permitted; AI-powered
-  reply bots need X's prior written approval. [S36]
+  reply bots need X's prior written and explicit approval. [S36]
 - Automated likes, automated hiding of replies, posting about
   trending topics by automation, and duplicate posts across accounts
   are prohibited. [S36]

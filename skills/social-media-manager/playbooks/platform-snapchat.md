@@ -6,8 +6,10 @@ Verified: 2026-12-06
 
 A client targets under-30s in the Gulf, local services and retail
 (Daleel's younger renters, a café). Use only after Instagram and
-TikTok are running. No dated UAE audience figure was found on a
-primary page; get the client's own audience data first. [unverified]
+TikTok are running. For sourced UAE and Saudi platform shares read the
+[UAE market pack](../../uae-market/SKILL.md) (its media-platforms file);
+this pack holds no Snapchat audience figure. Get the client's own
+audience data first.
 
 ## Facts to plan with
 

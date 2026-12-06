@@ -15,8 +15,12 @@ Daleel). Keep the two products apart.
   followers react or vote and cannot message. [S76]
 - Analytics cover 30-day growth, reach, top regions and reactions.
   [S76]
-- No official API for Channel posting was found; assume manual
-  posting. [unverified]
+- Meta's Business Platform overview lists messaging, calling, group,
+  account-management and marketing-message APIs and no Channel
+  publishing endpoint. [S141] The one Channels API found is the Meta
+  Content Library, which only reads updates from the last 30 days and
+  is for approved researchers. [S142][S6] Post to a Channel by hand in
+  the app.
 
 ## Inputs
 

@@ -7,7 +7,7 @@ Facts checked on 2026-12-06.
 
 - Router `SKILL.md`; 26 playbooks (15 jobs and 11 platforms), 14
   frameworks, 6 templates, 6 examples on four fixture clients, 5
-  checklists, `uae.md`, `tools.md`, `sources.md` (136 sources).
+  checklists, `uae.md`, `tools.md`, `sources.md` (143 sources).
 - Evals: 11 scenarios and a rubric with senior tells.
 
 ## Coverage map
@@ -43,7 +43,7 @@ Facts checked on 2026-12-06.
 
 ## What remains
 
-- Sources: 136 pages, each with its own id. The 300-line cap does not
+- Sources: 143 pages, each with its own id. The 300-line cap does not
   apply to `sources.md`, so the checker reports one `length` failure
   for it; the lead has accepted this.
 - Second pass re-opened these pages and confirmed the figures: Instagram
@@ -63,3 +63,8 @@ Facts checked on 2026-12-06.
 - Corrections of 2026-12-06 applied: `## Acting alone` section, a
   playbook for producing a video and graphic, artifact ids in playbook
   inputs, fixture margins and conversion rates used in examples.
+- Review fixes applied: YouTube ranking claims re-cited to the pages that
+  state them, Facebook Pages and Messenger automation rules added,
+  X approval wording confirmed on the page, hospitality row added,
+  API limits file reordered, WhatsApp Channels API status stated, three
+  eval scenarios rewritten with rubric tells for scores 2 and 3.

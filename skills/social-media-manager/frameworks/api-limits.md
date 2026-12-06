@@ -9,16 +9,9 @@ messaging. Limits change often; read the platform page again before a
 build, and read live allowances through the API where one exists.
 Host rules for tools are in [tools](../tools.md).
 
-## Principles
+## Limits by platform (read first)
 
-1. Scheduling by an approved tool or the official API is fine on every
-   platform below; engagement automation is where accounts get hurt.
-2. Never automate likes, follows, unsolicited mentions or mass DMs.
-3. Every auto-reply needs an opt-out path and a human handover.
-4. An API "accepted" response is not "published": poll status.
-5. Test with a spare account before the client's.
-
-## Posting limits
+### Posting
 
 - Instagram: API publishing needs a professional account and public
   media URLs; the docs print both 100 and 50 posts per 24 hours, so
@@ -30,8 +23,10 @@ Host rules for tools are in [tools](../tools.md).
 - TikTok: Direct Post 6 requests a minute per token, about 15 posts a day
   per creator; unaudited apps post private only; read endpoints allow
   600 requests a minute and limits can be raised on request. [S81][S82]
-  [S83][S85] An in-house uploader for the agency's own client accounts is
-  listed as not acceptable use of Direct Post. [S81]
+  [S83][S85] The guidelines list a utility that uploads to accounts
+  "you or your team" manage as not acceptable use of Direct Post, so
+  for managed accounts use TikTok's own scheduler or an audited tool;
+  an unaudited client posts private only. [S81]
 - YouTube: default 100 uploads a day and 10,000 units for other
   methods; comments writes cost 50 units. [S41][S42]
 - LinkedIn: access is by vetted product; development tier 500 requests
@@ -45,16 +40,29 @@ Host rules for tools are in [tools](../tools.md).
 - Google Business Profile: local posts API v4; approved project;
   no sandbox; reviews can be replied to through the API. [S48][S50][S51]
 
-## Comment and message automation rules
+### Comments and messages
 
 - Instagram: reply, hide and delete via API; private reply once per
   comment within 7 days; messaging only after the user has messaged,
   24 hours standard, 7 days with a human-agent tag. [S55][S56][S57]
 - Meta advises disclosing that a chat is automated and offering a
   handover to a person. [S55]
+- Facebook Pages: comments can be read, replied to, hidden and deleted
+  through the Graph API (`is_hidden` applies to Page comments). [S140]
+  A private reply is one message, sent within 7 days of the post or
+  comment; the thread continues only if the person answers, inside the
+  24-hour window. [S139] Messenger messages need the person to have
+  started the conversation; the standard window is 24 hours (up to 7
+  days after a click-to-message ad) and may carry promotion. [S138]
+  Outside it, a tagged message must be non-promotional, and the Human
+  Agent tag gives a human 7 days; three older tags returned an error
+  from 27 April 2026. [S138] Promotion outside the window needs
+  Sponsored Messages, One-Time Notifications or Marketing Messages.
+  [S138] Disclose automation where law requires it and as good
+  practice. [S138]
 - X: automated replies only to users who engaged first, one per
-  interaction, opt-out honoured; AI-powered reply bots need X's
-  written approval; no automated likes or hiding. [S36]
+  interaction, opt-out honoured; an AI reply bot needs X's prior
+  written and explicit approval; no automated likes or hiding. [S36]
 - LinkedIn: bots that message, connect or inflate engagement are
   prohibited. [S31][S32]
 - TikTok: automatic messages only for qualifying business accounts;
@@ -64,7 +72,7 @@ Host rules for tools are in [tools](../tools.md).
 - WhatsApp Business Platform: free-form replies only inside 24 hours of
   the user's last message; templates outside it. [S75]
 
-## Rate-limit mechanics
+### Rate-limit mechanics
 
 - Instagram non-messaging limits scale with impressions (4,800 times
   impressions per 24 hours); messaging has per-second caps. [S58]
@@ -74,6 +82,18 @@ Host rules for tools are in [tools](../tools.md).
   free plan). [S2]
 - On 429 responses back off exponentially and queue; never rotate
   tokens to evade.
+
+## Principles
+
+1. Scheduling by an approved tool or the official API is fine on every
+   platform above; engagement automation is where accounts get hurt.
+2. Never automate likes, follows, unsolicited mentions or mass DMs.
+3. Every auto-reply needs an opt-out path and a human handover.
+4. An API "accepted" response is not "published": poll status.
+5. Test with a spare account before the client's.
+6. When two pages of one platform give different limits, plan with the
+   lower figure, read the live allowance through the API where one
+   exists, and tag the conflict in your notes.
 
 ## What a program may and may not do (summary)
 

@@ -18,11 +18,13 @@ explainers) or wants search-driven discovery; or wants Shorts.
   100 characters. [S38]
 - Since 2025-03-31 a Short's view counts every start or replay with no
   minimum watch time; "engaged views" is the old definition. [S38]
-- YouTube says Shorts are ranked on performance and viewer
-  personalisation: percentage of viewers who chose to watch, average
-  view duration and percentage viewed, likes and survey results; no
-  minimum posting cadence; Shorts do not hurt long-form
-  recommendations. [S39]
+- YouTube says videos are ranked on performance and viewer
+  personalisation, including whether viewers choose to watch, average
+  view duration, percentage viewed, likes and survey results, with no
+  preference for a format. [S39] Its recommendation page says the
+  Shorts feed may tune toward recency and that experimenting with
+  Shorts does not inherently hurt a channel. [S137] It states no
+  posting cadence; treat any cadence claim as [judgment].
 - Recommendation signals include watch and search history,
   subscriptions, likes, dislikes, "not interested" and surveys; AI-made
   video can be recommended as widely as other video. [S40]

@@ -11,8 +11,10 @@ change often and none is quoted. Platform limits are in
 
 - Instagram and Facebook apps and Meta Business Suite: scheduling,
   inbox, insights, Account Status for recommendation eligibility. [S60]
-  The scheduling horizon in the suite could not be confirmed on a
-  primary page; check it in the tool. [unverified] API: Graph API for
+  Meta's help page confirms scheduling up to 365 days ahead with a Meta
+  One Advanced plan or above, on mobile, for eligible public Instagram
+  accounts. [S143] The standard horizon is not on a page read today;
+  third-party guides say 75 days. [unverified] API: Graph API for
   publishing, comments and messaging with rules in the API limits
   file. [S54][S57]
   Pitfall: stories with stickers, trial reels and some formats need
@@ -58,8 +60,8 @@ change often and none is quoted. Platform limits are in
   schedules posts with media; its page lists TikTok, YouTube and Bluesky
   as not supported by the publishing API, and also covers inbox, SCIM
   user provisioning and employee-advocacy (Amplify) APIs. [S136]
-- Later: its help pages could not be read today; confirm API access and
-  limits before choosing it. [unverified]
+- Later: no page was readable today, so this pack states nothing about
+  its API; ask the vendor for the documentation before choosing it.
 
 Selecting a scheduler [judgment]: choose the one whose approval flow
 fits the sign-off chain, whose Arabic text handling you tested on a

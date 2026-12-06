@@ -22,9 +22,13 @@ claim as judgement or drop it. Do not build a calendar on a rumour.
 - TikTok: signals are what viewers watch, finish, like, share, follow
   and skip, plus video information and, at lower weight, device and
   settings; follower count is not a direct factor. [S79][S80]
-- YouTube: Shorts ranking uses the share who choose to view, average
-  view duration, percentage viewed, likes and survey results; no
-  cadence rule; format has no bearing. [S39]
+- YouTube: videos are ranked on performance and viewer
+  personalisation: whether viewers choose to watch, average view
+  duration, percentage viewed, likes and survey results; the system
+  states no preference for any format. [S39] Its recommendation page
+  adds that the Shorts feed may tune toward recency, that trying
+  formats such as Shorts does not by itself harm a channel, and that
+  one video's weak result does not penalise the channel. [S137]
 - LinkedIn: sequence models and language models read what a post is
   about and the member's interests; no published weights. [S26]
 - Pinterest: keywords in titles and descriptions; fresh original Pins
@@ -42,8 +46,10 @@ Tag these [judgment] or drop them:
 - "Shadowbans after posting links."
 - "The first hour decides everything."
 - "Engagement pods help."
-- "Posting daily is required" (YouTube says no cadence is required
-  [S39]).
+- "Posting daily is required": the YouTube pages read say nothing on
+  cadence; a Shorts lead is reported in the press as saying upload
+  frequency is not favoured, which was not read on a primary page.
+  [unverified]
 
 ## How to turn a claim into a test
 

@@ -5,8 +5,10 @@ Verified: 2026-12-06
 ## Trigger
 
 A client with a conversational brand voice and an existing Instagram
-audience; low priority for most UAE clients [judgment]. Add only after
-Instagram and one other platform run well.
+audience. Threads' ad reach in the UAE is small beside Instagram and
+TikTok; read the [UAE market pack](../../uae-market/SKILL.md) (its
+media-platforms file) for the sourced figures. Add it only after
+Instagram and one other platform run well [judgment].
 
 ## Facts to plan with
 
