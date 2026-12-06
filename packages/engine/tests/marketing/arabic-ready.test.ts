@@ -175,6 +175,8 @@ describe("marketingArabicReady", () => {
         ["viewer-found-problem:maker"]);
       expect(v({ result: "not-applicable" })).toEqual(
         ["viewer-not-answered:operator"]);
+      expect(v({ result: "not-answered" })).toEqual(
+        ["viewer-not-answered:operator"]);
       expect(ready({ speech: speech({ viewer: { question: "motion",
         result: "answered", confidence: 1, problemFound: false } }) }))
         .toMatchObject({ ok: false });

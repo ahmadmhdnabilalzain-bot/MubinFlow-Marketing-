@@ -16,13 +16,15 @@ export const MARKETING_TOOL_REASONS = [
   "move-refused", "action-refused", "no-payload", "not-your-task",
   "no-link", "over-quota", "facts-unreadable", "store-failed",
   "internal", "arabic-unknown", "not-ready", "arabic-review-missing",
+  "render-refused", "not-rendered", "not-connected",
 ] as const;
 /** A reason a tool call is refused. */
 export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
 
 /** The ports the tool host works through. */
 export type MarketingToolPorts = Pick<MarketingPorts,
-  "store" | "clock" | "audit" | "notify" | "connector">;
+  "store" | "clock" | "audit" | "notify" | "connector" | "files"
+  | "media" | "viewer">;
 
 /** What the host knows of a run, and the input never says. */
 export type MarketingToolRun = {
@@ -36,6 +38,8 @@ export type MarketingToolOptions = {
   notAfterHours?: number;
   /** The most bytes of a platform's answer returned; 8000 if unset. */
   readBytes?: number;
+  /** Renders one task may make, by mode; the contract's if unset. */
+  renders?: { stills: number; draft: number; final: number };
 };
 
 /** Everything a tool needs. */
