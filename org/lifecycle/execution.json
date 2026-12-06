@@ -130,6 +130,7 @@
         }
       ],
       "cadence": "per-campaign",
+      "perCampaignStart": true,
       "clientApproval": "none",
       "release": true,
       "releasedBy": "person"
@@ -181,6 +182,7 @@
         }
       ],
       "cadence": "per-campaign",
+      "perCampaignStart": true,
       "clientApproval": "always",
       "release": true,
       "releasedBy": "person"

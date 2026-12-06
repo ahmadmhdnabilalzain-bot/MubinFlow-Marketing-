@@ -1701,12 +1701,13 @@ supplies with the customer's permission; never generate one.
   - feeds: `social-report`
   - released: yes, a person releases this kind of document
 - `video-brief`: Short-form video brief: script and shot list
-  - stage production; cadence monthly
+  - stage production; cadence per-campaign
   - reviewed by: `arabic-editor`
   - signed off by: `creative-director`
   - client approval: none
   - needs first: `content-calendar` (signed-off); `content-pillars`
-    (signed-off); `brand-guidelines` (signed-off)
+    (signed-off); `brand-guidelines` (signed-off); `creative-brief` (draft);
+    `copy-deliverable` (draft)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `graphic-designer`, `copywriter` (one Hand-off row for each)
   - feeds: none

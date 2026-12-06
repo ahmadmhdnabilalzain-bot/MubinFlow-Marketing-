@@ -53,11 +53,11 @@ Needs: content-pillars, marketing-strategy, arabic-brand-sheet
 (piece-carries-arabic).
 
 #### `video-brief`
-Service: organic-social. Cadence: monthly.
+Service: organic-social. Cadence: per-campaign.
 Client approval: none. Release: no.
 Screen: none.
-Needs: content-calendar, content-pillars, brand-guidelines, arabic-brand-sheet
-(piece-carries-arabic).
+Needs: content-calendar, content-pillars, brand-guidelines, creative-brief,
+copy-deliverable, arabic-brand-sheet (piece-carries-arabic).
 
 #### `community-rules`
 Service: organic-social. Cadence: quarterly.

@@ -1,17 +1,21 @@
 {
   "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
   "stage": "production",
+  "pieceKinds": {
+    "video": ["reel", "short", "video"],
+    "picture": ["carousel", "live", "static", "story-set", "text"]
+  },
   "order": [
     "brand-guidelines",
     "creative-brief",
     "creative-direction",
     "copy-deliverable",
     "design-deliverable",
+    "content-calendar",
+    "video-brief",
     "production-plan",
     "video-deliverable",
-    "review-decision",
-    "content-calendar",
-    "video-brief"
+    "review-decision"
   ],
   "artifacts": {
     "brand-guidelines": {
@@ -42,6 +46,7 @@
         { "artifact": "research-dossier", "status": "signed-off" }
       ],
       "cadence": "per-campaign",
+      "perPiece": ["picture", "video"],
       "clientApproval": "none",
       "release": false
     },
@@ -72,6 +77,7 @@
         }
       ],
       "cadence": "per-campaign",
+      "perPiece": ["picture", "video"],
       "clientApproval": "unless-standing",
       "waivedBy": [
         "released-content-calendar",
@@ -115,6 +121,7 @@
         }
       ],
       "cadence": "per-campaign",
+      "perPiece": ["picture"],
       "clientApproval": "unless-standing",
       "waivedBy": ["released-content-calendar", "released-paid-plan"],
       "release": true,
@@ -140,6 +147,7 @@
         }
       ],
       "cadence": "per-campaign",
+      "perPiece": ["video"],
       "clientApproval": "none",
       "release": false,
       "feeds": ["video-deliverable"]
@@ -163,6 +171,7 @@
         }
       ],
       "cadence": "per-campaign",
+      "perPiece": ["video"],
       "clientApproval": "always",
       "release": true,
       "releasedBy": "person",
@@ -198,7 +207,9 @@
       "needs": [
         { "artifact": "content-calendar", "status": "signed-off" },
         { "artifact": "content-pillars", "status": "signed-off" },
-        { "artifact": "brand-guidelines", "status": "signed-off" }
+        { "artifact": "brand-guidelines", "status": "signed-off" },
+        { "artifact": "creative-brief", "status": "draft" },
+        { "artifact": "copy-deliverable", "status": "draft" }
       ],
       "needsWhen": [
         {
@@ -209,7 +220,8 @@
           "holdsWhen": "plan"
         }
       ],
-      "cadence": "monthly",
+      "cadence": "per-campaign",
+      "perPiece": ["video"],
       "clientApproval": "none",
       "release": false
     }

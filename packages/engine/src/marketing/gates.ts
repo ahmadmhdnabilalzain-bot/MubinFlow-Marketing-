@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  MARKETING_PIECE_DOCUMENTS,
   MarketingArtifactId,
   MarketingPeriod,
   MarketingServiceId,
@@ -93,6 +94,14 @@ export const MarketingStartOptionsShape = z.object({
 const DONE: readonly MarketingStatus[] = ["signed-off", "released"];
 const PERIODIC = ["weekly", "monthly", "quarterly"];
 const TRIGGERED: readonly string[] = MARKETING_TRIGGERED;
+const PIECE = new Set<string>(Object.values(MARKETING_PIECE_DOCUMENTS)
+  .flat());
+
+/** True for a document the data says is made for each piece of a
+ * calendar: it shares its key with the other documents of its piece. */
+export function marketingIsPieceDocument(artifact: string): boolean {
+  return PIECE.has(artifact);
+}
 
 const months = (p: string) => Number(p.slice(0, 4)) * 12
   + Number(p.slice(5, 7));
@@ -200,7 +209,8 @@ export function marketingStartIndex(have: readonly MarketingHave[]):
 }
 
 type Ask = { period: string; week?: string | undefined;
-  consumer: string | undefined; key?: string | undefined };
+  consumer: string | undefined; key?: string | undefined;
+  piece?: boolean | undefined };
 
 /** The versions of a needed artifact that its cadence lets count for
  * the period, best first: monthly by the period itself, weekly by the
@@ -212,8 +222,12 @@ function counting(n: MarketingNeed, live: StartIndex,
   const word = marketingLifecycleRow(n.artifact)?.cadence;
   const sameWeek = word === "weekly" && a.consumer === "weekly"
     && a.week !== undefined;
+  // A piece's document shares its key with the other documents of its
+  // piece, not with a document made for a campaign (the creative
+  // direction), which every piece of that period answers to.
   const sameKey = a.key !== undefined && word === a.consumer
-    && TRIGGERED.includes(word ?? "");
+    && TRIGGERED.includes(word ?? "")
+    && !(a.piece === true && !PIECE.has(n.artifact));
   const inside = own.filter((h) => {
     if (sameKey) return h.key === a.key;
     if (sameWeek) return h.key === a.week;
@@ -270,8 +284,8 @@ export function marketingCanStart(
     return refuse("not-in-product", "The product does not make this.");
   }
   return judge(row, marketingStartIndex(h.data as MarketingHave[]),
-    { period, conditions, version, week, key, consumer: row.cadence },
-    inScope);
+    { period, conditions, version, week, key, consumer: row.cadence,
+      piece: PIECE.has(artifact) }, inScope);
 }
 
 /** Judges a start against documents already read and indexed, and
@@ -300,7 +314,7 @@ export function marketingStartCheck(
     }
     return judge(row, index, { period: o.period, conditions: o.conditions,
       version: o.version, week: o.week, key: o.key,
-      consumer: row.cadence }, inScope);
+      consumer: row.cadence, piece: PIECE.has(artifact) }, inScope);
   } catch {
     return refuse("invalid-input", "The start input is not valid.");
   }

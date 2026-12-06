@@ -25,6 +25,10 @@ export const MarketingTrigger = z.object({
   key: z.string().min(1).max(80),
   period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
   from: MarketingTriggerFrom,
+  /** The conditions (`whenId`s) the thing the trigger names declares:
+   * what a slot of a released calendar says of its piece. They are
+   * added to the client's own when the start is judged. */
+  conditions: z.array(z.string()).optional(),
 });
 /** A trigger. */
 export type MarketingTrigger = z.infer<typeof MarketingTrigger>;
