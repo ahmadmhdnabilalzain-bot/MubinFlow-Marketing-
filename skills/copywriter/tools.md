@@ -1,0 +1,99 @@
+# Tools the copywriter operates
+
+Verified: 2026-12-06
+
+Use for what each tool does for the role, what to set, what limits to
+respect. Limits for ad fields live in
+[platform specs](../platform-specs/SKILL.md); read them there on the day.
+
+## Grammar, style and readability
+
+- **Spell and grammar checkers**: set the language to English (UK).
+  Use them for typos, not for voice; they push toward generic text.
+  For Arabic, a checker catches spelling and spacing but not
+  naturalness; a native read is the check.
+- **Readability scoring** (Flesch-style): a smoke alarm. The Flesch
+  formula weights word and sentence length only and is built for
+  English [S35]. Do not set targets on it; it is no help for Arabic.
+- **Style guide checklists**: the house style in
+  [British house style](frameworks/british-house-style.md); the
+  client's own guide overrides.
+- **AI-text detectors**: never use as a gate; they misclassify
+  non-native writing and were found neither accurate nor reliable
+  [S50][S51].
+- **Assistants for drafting**: allowed for options and structure; a
+  person verifies every fact. Keep the claims log as the record.
+
+## Keyword and search tools
+
+- **Keyword Planner and similar**: you do not own the keyword choice;
+  read the `keyword-map`. Use query data for wording, not volume
+  alone.
+- **Search results pages and autocomplete**: read the top results to
+  see the format that wins and the entities they cover.
+- **Search Console** (via the SEO Specialist): queries, clicks,
+  impressions for your pages; use the query list to rewrite titles.
+  Google says titles may be rewritten and sets no fixed length [S4][S5].
+- **SERP preview**: paste title and description to see truncation;
+  confirm in the live result.
+- **Arabic keyword tools**: check variants in the tool the SEO
+  Specialist uses; verify spellings with a native speaker [unverified].
+
+## Ad platform copy fields
+
+Ask the PPC Specialist or Social Media Manager for the current
+field list; this pack does not restate limits.
+
+- **Google responsive search ads**: 3 to 15 headlines and 2 to 4
+  descriptions, with the character limits in `platform-specs`; assets
+  combine in any order, so each stands alone; asset ratings suggest,
+  not decide; heavy pinning is discouraged [S11]. Editorial rules
+  apply to every asset [S7].
+- **Meta ads**: primary text, headline and description fields, with
+  truncation that varies by placement; read the preview; policy rules
+  on attributes and health apply [S12][S13].
+- **TikTok and LinkedIn ads**: policy-specific; claims need support
+  [S18][S20].
+- **Google Business Profile posts and product text**: short, factual;
+  accuracy supports ranking and trust.
+- **WhatsApp Business templates**: authored in WhatsApp Manager or via
+  API; each template needs a category; templates are reviewed
+  automatically and only approved ones send [S16][S17]. What the API
+  lets a program do: create and submit templates, read status. Pitfall:
+  a utility-looking template with promotion is categorised as
+  marketing [S16].
+
+## Email tools
+
+- Klaviyo, Mailchimp or the client's tool: write in the editor's
+  preview at mobile width; add preheader and plain-text part; check
+  dynamic fields with fallbacks.
+- Bulk-sender rules: Gmail and Yahoo require one-click unsubscribe and
+  low spam-complaint rates [S21][S22]; the CRM Specialist sets headers,
+  you supply the visible unsubscribe copy.
+- Subject-line studies from vendors are correlational or unspecified in
+  method [S23][S24]; test locally.
+
+## Testing tools
+
+- Platform A/B features and experiments: one variable at a time,
+  hypothesis, metrics fixed first [S48]. Sample-size calculators:
+  baseline and the smallest effect worth detecting [S47]; avoid
+  peeking [S46].
+
+## Collaboration and file handling
+
+- Deliver `copy-deliverable` as one document with versions; keep Arabic
+  in UTF-8 and check that pasted Arabic keeps its order and no
+  invisible characters break it.
+- Share design notes with the Graphic Designer: counts, line breaks,
+  RTL order.
+- Use the client's CMS preview for pages; do not paste unreviewed text
+  into live systems.
+
+## Pitfalls
+
+- Pasting text from a document into an ad tool and losing curly quotes
+  or non-breaking spaces; re-check counts.
+- Auto-correct changing brand names or Arabic spelling.
+- Assistant-written text with invented citations: verify each.

@@ -1,0 +1,95 @@
+# Example: video script, Daleel Home Care (fictional)
+
+A finished `copy-deliverable` extract: a 25-second vertical ad, English
+voice-over with Arabic captions and an Arabic voice-over version.
+
+## Header
+
+- **Deliverable**: daleel-reel-callfirst-v1.
+- **Job**: video and reel script.
+- **Inputs**: `video-brief` (25 seconds, vertical, shot in a villa
+  living room with a real technician, subtitles on), `creative-
+  direction`, claims and customer phrases.
+- **Reader**: a household in Abu Dhabi that has had a technician
+  arrive late before.
+- **Stage**: problem aware (2).
+- **Single action**: send the WhatsApp booking message.
+- **Variable**: the hook. V1 opens on the end state (cold home);
+  V2 opens on the pain (a person waiting by the door).
+
+## Voice-of-customer evidence
+
+- "I waited all day and nobody called" (two 3-star reviews).
+- "He called before coming and wore shoe covers" (seven reviews).
+
+## Script, V1 (end-state hook)
+
+| Time | Visual | Voice-over | On-screen text |
+|---|---|---|---|
+| 0 to 3 | Hand on cold air from a vent; resident smiles | "Cold air in the living room, and nobody waiting by the door." | Cold again. |
+| 3 to 9 | Phone buzzes: "Technician Ahmed is on the way" | "Here's how: the technician calls before he comes." | We call first. |
+| 9 to 17 | Door opens; shoe covers; quick unit check | "He arrives in a two-hour window, not 'sometime today'." | 2-hour window |
+| 17 to 22 | Technician shows the quote on his phone | "You agree the price before any work starts." | Price agreed first |
+| 22 to 25 | End card with WhatsApp logo | "Book on WhatsApp. It takes a minute." | Book on WhatsApp |
+
+Word count of voice-over: about 45 words, about 18 seconds at 2.5 words a
+second with pauses for pictures [judgment]; the final read is timed
+with the talent.
+
+## Script, V2 (pain hook)
+
+0 to 3: Person checks the clock by the door. Voice: "Waited all day for
+the AC man?" Text: Waiting all day? Then continues as V1 from the
+second beat: the call first, the window, the price, the WhatsApp
+action. Variable compared: hook only.
+
+Retention is read per second in the platform report; if V2 drops more
+steeply in the first three seconds, the pain hook is too negative for
+this audience.
+
+## Arabic version (written in Arabic first)
+
+Voice-over, Khaleeji-leaning MSA for a friendly local presenter
+voice:
+
+1. هواء بارد في الصالة، ولا أحد ينتظر عند الباب.
+2. السر؟ الفني يتصل بك قبل أن يأتي.
+3. يصل خلال ساعتين، لا «في أي وقت اليوم».
+4. وتتفق على السعر قبل أن يبدأ العمل.
+5. احجز على واتساب. دقيقة واحدة تكفي.
+
+Gloss: 1 Cold air in the living room, and no one waiting at the door. 2 The
+secret? The technician calls you before he comes. 3 He arrives within
+two hours, not "any time today". 4 You agree the price before the work
+starts. 5 Book on WhatsApp. One minute is enough.
+
+On-screen Arabic: بارد من جديد · نتصل أولاً · نافذة ساعتين · السعر
+أولاً · احجز عبر واتساب.
+
+Notes: the Latin word WhatsApp is kept in Arabic script as واتساب in
+text and as the logo in the picture; digits Western; the dialect for a
+non-Emirati presenter stays MSA-leaning because the status of rules on
+Emirati dialect in ads was not confirmed [S70]. The Arabic voice talent
+reads the script aloud before sign-off.
+
+## Claims log
+
+- "Cold again": a demonstration of a repair; the real shoot must
+  show an actual completed job; no timing promise is made in words
+  beyond the arrival window. Status: supported if shot on a real job.
+- "Technician calls before he comes": standing process, Khalid
+  confirms.
+- "Two-hour window": Mariam confirms dispatch can hold it.
+- "Price agreed before work": quote process; confirm no extras.
+
+## Self-check result
+
+Checklist passed except native Arabic review and the three confirms
+above. Open question for the Creative Director: V1 or V2 as the lead.
+
+## Hand-off notes
+
+- Designer: captions inside the platform's safe zone; Arabic text right
+  to left; keep each card under about six words.
+- Social Media Manager: pin the same offer in the first comment; use
+  the same wording as the landing page headline.
