@@ -18,9 +18,9 @@ type shapes the offer. Licensing law belongs to the `compliance` pack:
   that question to `compliance`.
 - More than 40 free zones offer tax exemptions and 100% ownership; no
   official exact count [S42]. A free-zone company may operate in Dubai
-  outside the zone with Dubai economic department permits [unverified].
+  outside the zone with Dubai economic department permits [S43].
 - DIFC and ADGM run English common law [unverified for DIFC].
-- SMEs are 95% of companies [unverified].
+- SMEs are 95% of companies [S44].
 
 Marketing consequence: ask the client where its licence sits before
 promising a service in another emirate or on the mainland
@@ -41,7 +41,7 @@ promising a service in another emirate or on the mainland
   one to two months; about two in five invoices are paid late [S46].
   Do not assume 60 to 90 days [S46].
 - Bounced cheques were largely decriminalised from 2 Jan 2022, with
-  bad faith kept as an offence [unverified].
+  bad faith kept as an offence [S47].
 - Ramadan and summer slow B2B decisions; see
   [working week](working-week.md).
 

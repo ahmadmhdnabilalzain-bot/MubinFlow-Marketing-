@@ -12,7 +12,7 @@ promise or review strategy.
   of total retail [S25]. Estimates vary by source and definition:
   always quote source and year.
 - Online sales grew about 20% in early 2026 on Redseer data, and over a
-  third of consumers buy by smartphone at least weekly [unverified].
+  third of consumers buy by smartphone at least weekly [S26].
 
 ## Payments
 
@@ -24,7 +24,7 @@ promise or review strategy.
   found [unverified]. Still offer it where the product is high-value or
   the customer is new, and measure its refusal rate [judgment].
 - Buy now pay later: Tabby and Tamara data entered UAE credit reports
-  from July 2026 [unverified]. Provider adoption share [unverified]. Show a
+  from July 2026 [S28]. Provider adoption share [unverified]. Show a
   "pay in instalments" line near price on higher-ticket items
   [judgment]; check the affordability message with `compliance`.
 

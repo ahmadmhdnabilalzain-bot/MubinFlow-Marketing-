@@ -16,20 +16,20 @@ are estimates until announced [S7][S8][S9]; see
   (estimate) [S8]; Gulfood 15 to 18 Mar [S18].
 - April: spring break 5 to 11 Apr [S15]; Dubai Esports and Games
   Festival 9 to 25 Apr [S17].
-- May: Arabian Travel Market from 3 May [unverified]; Arafat Day and Eid
+- May: Arabian Travel Market from 3 May [S19]; Arafat Day and Eid
   Al Adha about 15 to 18 May (estimate) [S9]; Eid events 13 to 23 May
   [S17].
 - June: Hijri New Year about Sun 6 Jun (estimate, one source) [S9];
-  midday ban starts 15 Jun [unverified].
+  midday ban starts 15 Jun [S16].
 - July: Dubai Summer Surprises from 1 Jul [S17]; school ends 2 Jul
   [S15].
 - August: Back to School 2 to 29 Aug [S17]; Prophet's Birthday about
   Sat 14 Aug (estimate, one source) [S9]; Emirati Women's Day 28 Aug
-  [unverified]; school starts 30 Aug [S15].
-- September: midday ban ends 15 Sep [unverified]; K-Fest from 30 Sep [S17].
+  [S20]; school starts 30 Aug [S15].
+- September: midday ban ends 15 Sep [S16]; K-Fest from 30 Sep [S17].
 - October: mid-term break 11 to 17 Oct [S15]; Home Festival 7 to 24
   Oct and Festival of Lights 21 to 31 Oct [S17].
-- November: Fitness Challenge to 28 Nov [S17]; Flag Day 3 Nov [unverified];
+- November: Fitness Challenge to 28 Nov [S17]; Flag Day 3 Nov [S21];
   Eid Al Etihad events from 29 Nov [S17].
 - December: National Day 2 and 3 Dec [S1]; winter break from 13 Dec
   [S15]; Dubai Airshow 15 to 19 Nov [unverified].

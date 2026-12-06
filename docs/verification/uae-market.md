@@ -6,8 +6,7 @@ usage limit that stopped further sourcing.
 ## What was built
 
 Router, 14 topic files, 34 sources, 22 questions, 9 scenarios, rubric.
-Sources.md is capped at 300 lines, so 21 verified sources were cut and
-their facts re-tagged unverified.
+sources.md has no line cap; all verified sources are restored.
 
 ## Coverage map
 

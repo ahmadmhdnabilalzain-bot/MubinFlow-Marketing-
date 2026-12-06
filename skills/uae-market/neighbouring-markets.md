@@ -12,10 +12,10 @@ mix changes: check each row.
   TikTok 44.8m, YouTube 27.6m, Instagram 18.3m, X 13.5m [S32]. A
   Snapchat-first market, unlike the UAE [S22].
 - Kuwait: 5.12m people; TikTok 4.75m, YouTube 4.10m, Snapchat 2.44m
-  [unverified].
-- Qatar: 3.19m; Snapchat 1.16m (36.5%, falling) [unverified].
-- Bahrain: 1.68m; Snapchat 1.07m (63%) [unverified].
-- Oman: 5.71m; internet 95.3%, the lowest of the group [unverified].
+  [S33].
+- Qatar: 3.19m; Snapchat 1.16m (36.5%, falling) [S34].
+- Bahrain: 1.68m; Snapchat 1.07m (63%) [S35].
+- Oman: 5.71m; internet 95.3%, the lowest of the group [S36].
 
 ## VAT
 
@@ -25,7 +25,7 @@ none [S31]. Check for an Oman rate update before quoting [unverified].
 ## Calendar
 
 Saudi Founding Day, 22 Feb, is a holiday for private and non-profit
-employees [unverified]. Weekends, national days and pegs for each neighbour
+employees [S39]. Weekends, national days and pegs for each neighbour
 were not confirmed on an official page [unverified]; check before a
 regional launch.
 

@@ -13,11 +13,11 @@ events and retail seasons. Islamic dates are in
 - National Day (Eid Al Etihad), 2 to 3 Dec: an official two-day holiday
   [S1]. In 2026 federal staff got Wed 2 to Fri 4 Dec, so the break can
   be longer than the official two days [S6].
-- Flag Day, 3 Nov: an annual national occasion [unverified]. Whether it is a
+- Flag Day, 3 Nov: an annual national occasion [S21]. Whether it is a
   day off is [unverified]; the holiday page does not list it [S1].
   Plan it as a content moment, not a closure.
 - Emirati Women's Day, 28 Aug: in 2026 it grew into a month-long
-  programme [unverified]. Check the year's programme before planning.
+  programme [S20]. Check the year's programme before planning.
 - Commemoration Day, 30 Nov to 1 Dec: holiday status [unverified].
 
 Rule: when a client asks "is X a day off?", answer from the u.ae list
@@ -41,10 +41,10 @@ break and Eid breaks drive family travel and leisure offers.
 
 ## Summer
 
-- Outdoor midday work is banned 15 Jun to 15 Sep, 12:30 to 15:00 [unverified].
+- Outdoor midday work is banned 15 Jun to 15 Sep, 12:30 to 15:00 [S16].
   Relevant to delivery, field activation and shoot schedules.
 - Dubai government ran a flexible summer pattern 29 Jun to 10 Sep 2026
-  [unverified]; expect slower B2B response in July and August [judgment].
+  [S14]; expect slower B2B response in July and August [judgment].
 - Many residents travel in July and August [unverified]; test local
   audience size before assuming it.
 
@@ -62,8 +62,8 @@ break and Eid breaks drive family travel and leisure offers.
   fashion seasons exist without published dates [S17].
 
 Trade shows: Gulfood 2027, 15 to 18 Mar [S18]. Arabian Travel Market
-2027, 3 May start [unverified beyond S19]; its 2026 edition moved to
-14 to 17 Sep, so confirm each year [unverified]. GITEX, Dubai Airshow and
+2027, 3 May start [S19]; its 2026 edition moved to
+14 to 17 Sep, so confirm each year [S19]. GITEX, Dubai Airshow and
 Art Dubai 2027 dates were not confirmed on an official page
 [unverified].
 

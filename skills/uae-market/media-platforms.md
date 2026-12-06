@@ -61,7 +61,7 @@ number [judgment].
 ## Influencers
 
 The UAE Media Council issues an advertiser permit that influencers
-need [unverified]. The rule and its start date belong to the `compliance`
+need [S38]. The rule and its start date belong to the `compliance`
 pack: [compliance](../compliance/SKILL.md).
 
 Guidance for marketers, not legal advice; confirm with the regulator or

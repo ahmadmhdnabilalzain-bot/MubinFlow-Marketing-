@@ -26,6 +26,8 @@ and why. Every rule below carries its reason.
   required to fast [S53].
 - Digital activity peaks late: much browsing and shopping happens
   between 20:00 and 02:00 [S54].
+- TikTok's Ramadan guidance says to "show up early" and stay top of
+  mind, so start Ramadan messaging before day one [S55].
 - Tone shifts to family, giving and togetherness; avoid hard-sell,
   party and food-indulgence-in-daytime imagery [judgment].
 

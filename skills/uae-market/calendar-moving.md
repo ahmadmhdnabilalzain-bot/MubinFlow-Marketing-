@@ -11,7 +11,7 @@ Islamic holidays follow the lunar Hijri calendar, about 11 days
 shorter than the Gregorian year, so they move earlier each year. The
 UAE sets them by moon sighting, not by calculation alone [S1]. A
 forecast tells you the likely day; the Presidential Court, on the
-decision of the moon sighting committee, confirms it [unverified].
+decision of the moon sighting committee, confirms it [S10].
 
 ## Estimates for 2027
 
@@ -35,12 +35,12 @@ Say "estimate" on every one of these in client documents.
 2026 precedent:
 
 - Ramadan: announced on the evening of Tue 17 Feb for Wed 18 Feb, one
-  evening ahead [unverified].
+  evening ahead [S10].
 - Eid al-Fitr: confirmed on Wed 18 Mar, day 29; Eid began Fri 20 Mar
-  after a 30-day Ramadan [unverified]. Forecasts had pointed to an earlier
-  day, so a forecast can be a day out [unverified].
+  after a 30-day Ramadan [S11]. Forecasts had pointed to an earlier
+  day, so a forecast can be a day out [S10][S11].
 - Eid holiday dates for employees were announced on 23 Feb, about 3.5
-  weeks ahead, with a contingency if Ramadan ran 30 days [unverified].
+  weeks ahead, with a contingency if Ramadan ran 30 days [S12].
 - Hijri New Year fell on 16 or 17 Jun but the holiday was moved to
   Mon 15 Jun, announced 3 Jun [S3].
 - Prophet's Birthday expected Tue 25 Aug was moved to Fri 28 Aug,
@@ -52,7 +52,7 @@ Say "estimate" on every one of these in client documents.
   a holiday if the month has 30 days. Eid al-Adha is 10 to 12 Dhu
   al-Hijjah; Arafat Day is 9 Dhu al-Hijjah [S1].
 - The Cabinet may move other holidays to the start or end of the week.
-  Eid al-Fitr and Eid al-Adha are excluded [unverified]. A midweek holiday
+  Eid al-Fitr and Eid al-Adha are excluded [S2][S5]. A midweek holiday
   can therefore land on a Monday or Friday.
 - The Commemoration Day and Flag Day status as holidays is
   [unverified]: the official holiday page does not list them [S1].

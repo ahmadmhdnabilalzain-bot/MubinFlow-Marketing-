@@ -38,8 +38,8 @@ consumer offers [judgment].
 
 ## Summer
 
-- Dubai government 2026 flexible summer pattern, 29 Jun to 10 Sep [unverified].
-- Midday outdoor ban 15 Jun to 15 Sep, 12:30 to 15:00 [unverified].
+- Dubai government 2026 flexible summer pattern, 29 Jun to 10 Sep [S14].
+- Midday outdoor ban 15 Jun to 15 Sep, 12:30 to 15:00 [S16].
 
 ## Done when
 

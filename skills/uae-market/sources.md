@@ -297,3 +297,179 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Makani address system extended to units
+## S2
+- title: Are UAE public holidays transferable on weekends?
+- publisher: Gulf News
+- url: https://gulfnews.com/living-in-uae/ask-us/are-uae-public-holidays-transferable-on-weekends-1.500238381
+- published: 2025-08-19
+- retrieved: 2026-12-06
+- tier: S
+- supports: Cabinet may move holidays to the start or end of the week
+## S5
+- title: UAE residents hope for long weekend for Prophet's birthday
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2026/07/16/uae-residents-hope-for-long-weekend-for-prophet-mohammeds-birthday-under-public-holiday-law-change/
+- published: 2026-07-16
+- retrieved: 2026-12-06
+- tier: S
+- supports: holiday transfer rule, Eids excluded
+## S10
+- title: Ramadan 2026: UAE confirms first day after crescent moon sighting
+- publisher: Gulf News
+- url: https://gulfnews.com/uae/ramadan/ramadan-2026-uae-confirms-first-day-after-crescent-moon-sighting-1.500446056
+- published: 2026-02-17
+- retrieved: 2026-12-06
+- tier: S
+- supports: Ramadan 2026 announced the eve before day one
+## S11
+- title: Eid Al Fitr 2026 UAE
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2026/03/18/eid-al-fitr-2026-uae/
+- published: 2026-03-18
+- retrieved: 2026-12-06
+- tier: S
+- supports: Eid al-Fitr 2026 confirmed on day 29 for Friday 20 March
+## S12
+- title: UAE announces Eid Al Fitr 2026 holiday for public, private sector
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/uae-announces-eid-al-fitr-2026-holiday-for-public-private-sector-employees
+- published: 2026-02-23
+- retrieved: 2026-12-06
+- tier: S
+- supports: Eid holiday dates announced about 3.5 weeks ahead
+## S14
+- title: Dubai advances flexible government work with Our Flexible Summer
+- publisher: Dubai Government Media Office
+- url: https://mediaoffice.ae/en/news/2026/june/24-06/dubai-advances-flexible-government-work-with-our-flexible-summer
+- published: 2026-06-24
+- retrieved: 2026-12-06
+- tier: P
+- supports: Dubai government summer working pattern 2026
+## S16
+- title: UAE midday break starts June 15
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/uae-midday-break-starts-june-15/uae-midday-break-starts-june-15-work-under-direct-sunlight-banned-during-peak-afternoon-hours
+- published: 2026-06-08
+- retrieved: 2026-12-06
+- tier: S
+- supports: midday outdoor work ban 15 June to 15 September
+## S19
+- title: ATM 2026 confirms revised September dates
+- publisher: RX Global
+- url: https://www.wtm.com/portfolio/en-gb/blog/press-releases/atm-2026-confirms-revised-september-dates.html
+- published: 2026-05-21
+- retrieved: 2026-12-06
+- tier: P
+- supports: Arabian Travel Market 2026 moved to September
+## S20
+- title: Mother of Nation extends Emirati Women's Day to a month
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/mother-of-nation-emirati-womens-day-2026-month
+- published: 2026-07-15
+- retrieved: 2026-12-06
+- tier: S
+- supports: Emirati Women's Day 28 August
+## S21
+- title: A nation united: How the UAE celebrates Flag Day 2026
+- publisher: Gulf News
+- url: https://gulfnews.com/uae/a-nation-united-how-the-uae-celebrates-flag-day-2026-1.500734081
+- published: 2026-11-03
+- retrieved: 2026-12-06
+- tier: S
+- supports: Flag Day 3 November
+## S26
+- title: UAE e-commerce jumps 20pc as mobile shopping spurs retail shift
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/economy/uae-e-commerce-jumps-20pc-as-mobile-shopping-cashless-push-spur-retail-shift
+- published: 2026-04-30
+- retrieved: 2026-12-06
+- tier: S
+- supports: e-commerce growth, weekly smartphone buying
+## S28
+- title: UAE credit reports to include buy now pay later data
+- publisher: Gulf News
+- url: https://gulfnews.com/business/banking/uae-credit-reports-to-include-buy-now-pay-later-data-from-tabby-and-tamara-1.500621675
+- published: 2026-07-27
+- retrieved: 2026-12-06
+- tier: S
+- supports: BNPL data in credit reports from July 2026
+## S33
+- title: Digital 2027: Kuwait
+- publisher: DataReportal (Kepios)
+- url: https://datareportal.com/reports/digital-2027-kuwait
+- published: 2026-11-05
+- retrieved: 2026-12-06
+- tier: S
+- supports: Kuwait population, platform reach
+## S34
+- title: Digital 2027: Qatar
+- publisher: DataReportal (Kepios)
+- url: https://datareportal.com/reports/digital-2027-qatar
+- published: 2026-11-05
+- retrieved: 2026-12-06
+- tier: S
+- supports: Qatar population, platform reach
+## S35
+- title: Digital 2027: Bahrain
+- publisher: DataReportal (Kepios)
+- url: https://datareportal.com/reports/digital-2027-bahrain
+- published: 2026-11-05
+- retrieved: 2026-12-06
+- tier: S
+- supports: Bahrain population, platform reach
+## S36
+- title: Digital 2027: Oman
+- publisher: DataReportal (Kepios)
+- url: https://datareportal.com/reports/digital-2027-oman
+- published: 2026-11-05
+- retrieved: 2026-12-06
+- tier: S
+- supports: Oman population, platform reach
+## S38
+- title: UAE issues more than 1,800 advertiser permits for influencers
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2025/09/10/uae-issues-more-than-1800-advertiser-permits-for-influencers
+- published: 2025-09-10
+- retrieved: 2026-12-06
+- tier: S
+- supports: advertiser permit for influencers exists
+## S39
+- title: Saudi Arabia declares February 22 a public holiday for Founding Day
+- publisher: Gulf News
+- url: https://gulfnews.com/world/gulf/saudi/saudi-arabia-declares-february-22-a-public-holiday-for-founding-day-1.500031483
+- published: 2025-02-08
+- retrieved: 2026-12-06
+- tier: S
+- supports: Saudi Founding Day holiday
+## S43
+- title: Hamdan bin Mohammed issues Resolution on free zone companies
+- publisher: Dubai Government Media Office
+- url: https://www.mediaoffice.ae/en/news/2025/march/17-03/hamdan-bin-mohammed-issues-resolution
+- published: 2025-03-17
+- retrieved: 2026-12-06
+- tier: P
+- supports: free zone companies may operate in Dubai mainland
+## S44
+- title: H.E. Alia Al Mazrouei reviews national entrepreneurship efforts
+- publisher: Ministry of Economy and Tourism
+- url: https://www.moet.gov.ae/en/-/h.e.-alia-al-mazrouei-reviews-uae-s-efforts-to-develop-national-entrepreneurship-environment-and-the-new-economic-model-at-expand-north-star-event
+- published: 2024-10-14
+- retrieved: 2026-12-06
+- tier: P
+- supports: SMEs are 95 per cent of companies
+## S47
+- title: Decriminalisation of cheques without funds
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/media/bjhfhdki/the-central-bank-the-ministry-of-economy-and-the-ministry-of-justice-implement-amendments-to-the-commercial-transactions-law-regarding-decriminalisation-of-cheques-without-funds_en.pdf
+- published: 2021-11-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: bounced cheque amendments from 2 Jan 2022
+## S55
+- title: Ramadan 2026 playbook
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/en/campaign/ramadan-meta
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Ramadan campaign timing guidance
