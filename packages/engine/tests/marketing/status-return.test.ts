@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { marketingArtifact } from "@payroll/contract";
+import { MarketingServiceId, marketingArtifact } from "@payroll/contract";
 import { marketingApplyMove } from "../../src/marketing/status";
 import type { MarketingMove } from "../../src/marketing/status";
 import { marketingNextSteps } from "../../src/marketing/lifecycle";
@@ -44,9 +44,13 @@ describe("the approver returns a major, signed-off document", () => {
     expect(s.ok && s.envelope.reviews).toEqual([]);
   });
   it("next steps propose the author's submit", () => {
-    const steps = marketingNextSteps([{ artifact: e.id, version: 1,
+    const answer = marketingNextSteps([{ artifact: e.id, version: 1,
       status: "changes-requested", clientApproved: false }],
-    { major: true, conditions: [] }).filter((x) => x.kind !== "start");
+    { major: true, conditions: [], client: "walk-client", period: "2026-12",
+      today: "2026-12-20", level: 1, scope: MarketingServiceId.options
+        .filter((x) => x !== "agency-only") });
+    const steps = (answer.ok ? answer.steps : [])
+      .filter((x) => x.kind !== "start");
     expect(steps).toEqual([{ kind: "submit", artifact: e.id, version: 1,
       by: e.producer }]);
   });

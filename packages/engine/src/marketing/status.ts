@@ -9,7 +9,11 @@ import {
   marketingMoveProblem,
 } from "./status-moves";
 import type { MarketingMove, MarketingMoveFacts } from "./status-moves";
-import { marketingClientApprove, marketingRelease } from "./status-release";
+import {
+  marketingClientApprove,
+  marketingRelease,
+  marketingShow,
+} from "./status-release";
 
 export * from "./status-core";
 export * from "./status-moves";
@@ -120,6 +124,7 @@ function dispatch(c: Ctx, move: MarketingMove): Out {
     case "approve": return approve(c, move);
     case "client-approve": return marketingClientApprove(c, move);
     case "release": return marketingRelease(c, move);
+    case "show": return marketingShow(c, move);
     case "supersede": return supersede(c);
   }
 }

@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { MARKETING_LIFECYCLE } from "@payroll/contract";
+import { MARKETING_LIFECYCLE, MarketingServiceId } from "@payroll/contract";
 import type { MarketingArtifactId } from "@payroll/contract";
-import { marketingCanStart } from "../../src/marketing/gates";
+import { marketingCanStart as start } from "../../src/marketing/gates";
+import type { MarketingStartOptions } from "../../src/marketing/gates";
 import type { MarketingHave } from "../../src/marketing/gates";
 import { marketingLifecycleRow } from "../../src/marketing/common";
 import type { MarketingNeed } from "../../src/marketing/common";
+
+const SCOPE = MarketingServiceId.options.filter((x) => x !== "agency-only");
+const marketingCanStart = (id: MarketingArtifactId,
+  have: readonly MarketingHave[], o: Partial<MarketingStartOptions> = {}) =>
+  start(id, have, { scope: SCOPE, period: "2026-12", conditions: [], ...o });
 
 const ids = Object.keys(MARKETING_LIFECYCLE) as MarketingArtifactId[];
 const row = (id: MarketingArtifactId) => marketingLifecycleRow(id)!;
@@ -16,7 +22,7 @@ const hasNeed = (pred: (n: MarketingNeed) => boolean) =>
 /** What exists when every need is met (signed off, approved, v9). */
 const meeting = (needs: readonly MarketingNeed[]): MarketingHave[] =>
   needs.map((n) => ({ artifact: n.artifact, version: 9,
-    status: "signed-off", clientApproved: true }));
+    status: "signed-off", clientApproved: true, period: "2026-12" }));
 const change = (have: MarketingHave[], a: string,
   patch: Partial<MarketingHave>) =>
   have.map((h) => (h.artifact === a ? { ...h, ...patch } : h));
@@ -127,13 +133,13 @@ describe("marketingCanStart: conditions", () => {
   it("a row whose condition is not declared is advice only", () => {
     const r = marketingCanStart(id, ok);
     expect(r.ok).toBe(true);
-    expect(r.advice.map((a) => a.when)).toContain(w.when);
+    expect(r.advice.map((a) => a.whenId)).toContain(w.whenId);
   });
   it("a declared condition makes the row a gate", () => {
-    const opts = { conditions: [w.when!] };
+    const opts = { conditions: [w.whenId!] };
     const r = marketingCanStart(id, ok, opts);
     expect(r.ok).toBe(false);
-    expect(r.advice.map((a) => a.when)).not.toContain(w.when);
+    expect(r.advice.map((a) => a.whenId)).not.toContain(w.whenId);
     expect(marketingCanStart(id, [...ok, ...meeting([w])], opts).ok)
       .toBe(true);
   });
@@ -157,7 +163,7 @@ describe("marketingCanStart: the latest live version", () => {
   const ok = meeting(row(id).needs);
   const mine = (over: Partial<MarketingHave>): MarketingHave =>
     ({ artifact: need.artifact, version: 1, status: "signed-off",
-      clientApproved: true, ...over });
+      clientApproved: true, period: "2026-12", ...over });
   const others = ok.filter((h) => h.artifact !== need.artifact);
   it("takes the highest version whatever the order", () => {
     const a = mine({ version: 1 });

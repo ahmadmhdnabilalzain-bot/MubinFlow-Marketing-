@@ -30,8 +30,9 @@ const pick = (pred: (id: Id) => boolean): Id =>
 
 function expectFinished(w: Walk) {
   const current = new Map(w.docs.map((d) => [d.envelope.artifact, d]));
-  expect(current.size).toBe(MARKETING_ARTIFACTS.length);
-  for (const e of MARKETING_ARTIFACTS) {
+  expect(current.size)
+    .toBe(MARKETING_ARTIFACTS.filter((a) => a.inProduct).length);
+  for (const e of MARKETING_ARTIFACTS.filter((a) => a.inProduct)) {
     const r = row(e.id);
     const docs = w.docs.filter((d) => d.envelope.artifact === e.id);
     const last = docs.sort((a, b) =>
@@ -52,8 +53,9 @@ describe("walk: regulated, level 1", () => {
   it("walks every artifact, the measurement plan twice", () => {
     const w = walked();
     expectFinished(w);
-    expect(w.docs.length).toBe(MARKETING_ARTIFACTS.length + 1);
-    expect(w.moves).toBeGreaterThan(MARKETING_ARTIFACTS.length);
+    expect(w.docs.length).toBe(MARKETING_ARTIFACTS.filter((a) => a.inProduct)
+      .length + 1);
+    expect(w.moves).toBeGreaterThan(40);
   });
   it("is refused at level 1 without the adaptation", () => {
     const bare = { ...settings(1), adapt: [] };
@@ -174,7 +176,10 @@ describe("the walk fails when one step is altered", () => {
     && MARKETING_ARTIFACTS.find((a) => a.id === id)?.signOff != null);
   const reviewed = pick((id) => (MARKETING_ARTIFACTS.find((a) => a.id === id)
     ?.reviewers.length ?? 0) > 0);
-  const gated = pick((id) => (row(id)?.needs.length ?? 0) > 0);
+  const gated = pick((id) => MARKETING_ARTIFACTS.some((a) =>
+    a.id === id && a.inProduct)
+    && MARKETING_ARTIFACTS.some((a) => a.id === row(id)?.needs[0]?.artifact
+      && a.inProduct));
   it("skips a signer", () => {
     expect(fails({ skipSignOff: signed }).artifact).toBe(signed);
   });

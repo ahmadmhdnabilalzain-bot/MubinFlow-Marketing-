@@ -31,6 +31,8 @@ export const MARKETING_STATUS_CODES = [
   "standing-release-invalid",
   "not-a-person",
   "not-releasable",
+  "not-shown",
+  "no-showing-class",
   "already-superseded",
   "no-newer-version",
   "date-too-early",

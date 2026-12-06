@@ -5,8 +5,8 @@ import {
   marketingLifecycleRow as lifecycle,
 } from "../../src/marketing/common";
 import {
-  CONDITIONS, WalkRefusal, assertParses, assertSubmit, dayOf, freshDoc,
-  haveOf, orderedItems, outsiderOf,
+  CONDITIONS, FULL_SCOPE, PERIOD, WalkRefusal, assertParses, assertSubmit,
+  dayOf, freshDoc, haveOf, orderedItems, outsiderOf,
 } from "./walkthrough-kit";
 import type { Doc, Item, Settings } from "./walkthrough-kit";
 import {
@@ -24,13 +24,16 @@ function opened(c: Ctx): boolean {
     return !(d && d.artifact === c.item.id && d.need === h.artifact);
   });
   return marketingCanStart(c.item.id, have, {
-    version: c.item.version, conditions: CONDITIONS }).ok;
+    version: c.item.version, conditions: CONDITIONS, scope: FULL_SCOPE,
+    period: PERIOD }).ok;
 }
 
 function stepsAccepted(c: Ctx, doc: Doc): void {
   const have = haveOf([...c.w.docs.filter((d) => d !== doc), doc]);
-  const steps = marketingNextSteps(have, { major: c.s.major,
-    conditions: CONDITIONS });
+  const answer = marketingNextSteps(have, { major: c.s.major,
+    conditions: CONDITIONS, scope: FULL_SCOPE, period: PERIOD,
+    client: c.s.client, level: c.s.level, today: dayOf(c.w.day + 1) });
+  const steps = answer.ok ? answer.steps : [];
   const date = dayOf(c.w.day + 1);
   for (const st of steps) {
     const e = catalogue(st.artifact);
@@ -93,6 +96,15 @@ function signed(c: Ctx, doc: Doc): Doc {
   return d;
 }
 
+/** The move that sends a document out: a show, or a person's release. */
+function outward(e: ReturnType<typeof catalogue> & object,
+  r: NonNullable<ReturnType<typeof lifecycle>>, date: string,
+  level: 0 | 1 | 2): Parameters<typeof applyOrStop>[1] {
+  return r.releasedBy === "show"
+    ? { kind: "show", by: e.producer, date, level }
+    : releaseMove(e, r, date, level);
+}
+
 function finish(c: Ctx, start: Doc): Doc {
   const id = start.envelope.artifact;
   const e = catalogue(id);
@@ -100,7 +112,7 @@ function finish(c: Ctx, start: Doc): Doc {
   if (!e || !r) throw new WalkRefusal(id, "finish", "unknown-artifact");
   if (e.signOff === null) assertSubmit(start, "draft");
   let d = signed(c, start);
-  if (r.release) d = move(c, d, releaseMove(e, r, at(c), c.s.level));
+  if (r.release) d = move(c, d, outward(e, r, at(c), c.s.level));
   return d;
 }
 
