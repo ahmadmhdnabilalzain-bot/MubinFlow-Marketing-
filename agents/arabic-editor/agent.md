@@ -1837,7 +1837,7 @@ supplies with the customer's permission; never generate one.
   - reviewed by: none
   - signed off by: `creative-director`
   - client approval: always
-  - needs first: `client-brief` (signed-off)
+  - needs first: `client-brief` (signed-off); `marketing-strategy` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `social-media-manager`,
     `creative-director`, `crm-email-specialist`, `ppc-specialist`,
     `account-manager` (one Hand-off row for each)

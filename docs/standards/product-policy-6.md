@@ -2,6 +2,25 @@
 
 Part 6 of 7.
 
+#### `budget-allocation`
+Service: always. Cadence: monthly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: marketing-strategy.
+
+#### `project-plan`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: roadmap-90d, marketing-strategy, client-brief, onboarding-pack,
+resource-confirmation, content-pillars.
+
+#### `status-report`
+Service: always. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: project-plan, task-log.
+
 #### `task-log`
 Service: always. Cadence: weekly.
 Client approval: none. Release: no.
@@ -25,21 +44,23 @@ Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: strategy.
 Needs: marketing-strategy, research-dossier, arabic-brand-sheet
-(piece-carries-arabic).
+(piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
 
 #### `creative-direction`
 Service: always. Cadence: per-campaign.
 Client approval: always. Release: yes, by person.
 Screen: plan.
 Needs: creative-brief, marketing-strategy, content-pillars, research-dossier,
-brand-guidelines, arabic-brand-sheet (piece-carries-arabic).
+brand-guidelines, arabic-brand-sheet (piece-carries-arabic), arabic-brand-sheet
+(client-writes-arabic).
 
 #### `creative-brief`
 Service: always. Cadence: per-campaign.
 Client approval: none. Release: no.
 Screen: none.
 Needs: marketing-strategy, content-pillars, research-dossier, brand-guidelines,
-work-request (work-from-request), arabic-brand-sheet (piece-carries-arabic).
+work-request (work-from-request), arabic-brand-sheet (piece-carries-arabic),
+arabic-brand-sheet (client-writes-arabic).
 
 #### `review-decision`
 Service: always. Cadence: on-event.
@@ -133,7 +154,7 @@ Service: organic-social. Cadence: monthly.
 Client approval: always. Release: yes, by person.
 Screen: plan.
 Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
-(piece-carries-arabic).
+(piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
 
 #### `video-brief`
 Service: organic-social. Cadence: per-campaign.
@@ -264,21 +285,3 @@ Service: website. Cadence: per-campaign.
 Client approval: none. Release: no.
 Screen: none.
 Needs: landing-page-build, landing-page-spec, measurement-plan.
-
-#### `proposal`
-Service: agency-only. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: not in the product.
-Needs: none.
-
-#### `resource-confirmation`
-Service: agency-only. Cadence: once.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: proposal, client-brief, access-checklist, onboarding-pack.
-
-#### `ops-review`
-Service: agency-only. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: task-log, status-report.

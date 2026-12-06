@@ -5,7 +5,8 @@ import type {
   MarketingAction, MarketingRelease, MarketingStoredDocument,
 } from "@payroll/contract";
 import {
-  marketingConditions, marketingLevel, marketingMayCarryOut,
+  marketingClientFacts, marketingConditions, marketingLevel,
+  marketingMayCarryOut,
   marketingMayCarryOutBatch, marketingNextSteps,
   type MarketingBatchInput, type MarketingHaveDoc,
 } from "@payroll/engine/marketing";
@@ -39,14 +40,16 @@ function haveOf(d: MarketingStoredDocument): MarketingHaveDoc {
 
 async function documentEntries(r: Reads, client: string, today: string,
   seat: Seat): Promise<MarketingQueueEntry[]> {
-  const [docs, sw, sc, st] = await Promise.all([r.list(client, "document"),
-    r.get(client, "switch", client), r.get(client, "scope",
-      today.slice(0, 7)), r.list(client, "standing-release")]);
+  const [docs, sw, sc, st, pr] = await Promise.all([
+    r.list(client, "document"), r.get(client, "switch", client),
+    r.get(client, "scope", today.slice(0, 7)),
+    r.list(client, "standing-release"), r.get(client, "profile", client)]);
   if (!docs.ok || !sw.ok || !sc.ok || !st.ok) return [];
   const lvl = marketingLevel({ review: sw.record.review,
     planApproved: sw.record.planApproved, pauses: sw.record.pauses });
   const held = marketingConditions({ inScope: sc.record.inScope,
-    planIds: [], declared: [] });
+    planIds: [], declared: [], clientFacts: marketingClientFacts(
+      pr.ok ? (pr.record as { languages?: string[] }).languages ?? [] : []) });
   if (!lvl.ok || !held.ok) return [];
   const steps = marketingNextSteps(docs.records.map((d) =>
     haveOf(d.record)), { client, period: today.slice(0, 7), today,

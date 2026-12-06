@@ -78,6 +78,11 @@ Row: brand-guidelines needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
 
+#### `client-writes-arabic`
+Row: brand-guidelines needs arabic-brand-sheet (signed-off).
+When: the client writes Arabic.
+Holds when in scope: the client's profile says so.
+
 #### `work-from-request`
 Row: creative-brief needs work-request (draft).
 When: the work is asked for by a client's request.
@@ -88,10 +93,20 @@ Row: creative-brief needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
 
+#### `client-writes-arabic`
+Row: creative-brief needs arabic-brand-sheet (signed-off).
+When: the client writes Arabic.
+Holds when in scope: the client's profile says so.
+
 #### `piece-carries-arabic`
 Row: creative-direction needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
+
+#### `client-writes-arabic`
+Row: creative-direction needs arabic-brand-sheet (signed-off).
+When: the client writes Arabic.
+Holds when in scope: the client's profile says so.
 
 #### `piece-carries-arabic`
 Row: copy-deliverable needs arabic-brand-sheet (signed-off).
@@ -133,6 +148,11 @@ Row: content-calendar needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
 
+#### `client-writes-arabic`
+Row: content-calendar needs arabic-brand-sheet (signed-off).
+When: the client writes Arabic.
+Holds when in scope: the client's profile says so.
+
 #### `piece-carries-arabic`
 Row: video-brief needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
@@ -167,7 +187,7 @@ Needs: client-brief, access-checklist.
 Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: setup.
-Needs: client-brief.
+Needs: client-brief, marketing-strategy.
 
 #### `assessment-social`
 Service: always. Cadence: once.
@@ -266,22 +286,3 @@ Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
 Needs: client-brief, access-checklist.
-
-#### `budget-allocation`
-Service: always. Cadence: monthly.
-Client approval: always. Release: yes, by person.
-Screen: plan.
-Needs: marketing-strategy.
-
-#### `project-plan`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: roadmap-90d, marketing-strategy, client-brief, onboarding-pack,
-resource-confirmation, content-pillars.
-
-#### `status-report`
-Service: always. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: project-plan, task-log.
