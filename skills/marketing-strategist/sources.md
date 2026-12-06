@@ -30,7 +30,8 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: scope of ad library; non-political ads show creative only
+- supports: scope of ad library; non-political ads show creative only;
+  table of data shown and ads kept, by type of ad
 ## S11
 - title: Understand your Business Profile performance and insights
 - publisher: Business Profile Help
@@ -249,7 +250,8 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: Ads Transparency Center scope and filters
+- supports: Ads Transparency Center scope and filters; extra data only
+  in listed countries
 ## S6
 - title: Creative Center: Top Ads
 - publisher: TikTok for Business
@@ -283,3 +285,38 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: 13 effects, 36 samples; flag and currency priming did not replicate
+## S45
+- title: Ad Library (LinkedIn Ad Library and its frequently asked questions)
+- publisher: LinkedIn
+- url: https://www.linkedin.com/ad-library
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: basic ad information, extra detail for EU and Brazil only,
+  ads searchable from 2023-06-01, no account needed
+## S46
+- title: Commercial Content Library: FAQs
+- publisher: TikTok
+- url: https://library.tiktok.com/faq
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ads shown in the last year kept for a year, EEA, United
+  Kingdom, Turkey and Switzerland detail, no UAE statement
+## S47
+- title: Snap Political Ads Library
+- publisher: Snap Inc.
+- url: https://www.snap.com/en-US/political-ads
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: the library covers political and advocacy ads only
+## S48
+- title: RFC 9309: Robots Exclusion Protocol
+- publisher: Internet Engineering Task Force
+- url: https://www.rfc-editor.org/rfc/rfc9309.html
+- published: 2022-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: robots rules ask crawlers to keep out and are not access
+  authorization

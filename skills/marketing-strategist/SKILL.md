@@ -88,6 +88,7 @@ Playbooks, one per job:
 - [Situation](playbooks/situation-analysis.md): read to start the dossier.
 - [Audience](playbooks/audience-segmentation.md): read to define targets.
 - [Competitors](playbooks/competitor-analysis.md): read to map rivals.
+- [Competitor watch](playbooks/competitor-watch.md): read each month.
 - [Positioning](playbooks/positioning-messaging.md): read to write messages.
 - [KPI tree](playbooks/objectives-kpi-tree.md): read to set targets.
 - [Channels](playbooks/journey-channel-plan.md): read to plan channels.
@@ -119,6 +120,7 @@ Frameworks, domain knowledge:
 Templates, one per artifact:
 
 - [research-dossier](templates/research-dossier.md): read to write it.
+- [competitor-watch](templates/competitor-watch.md): read each month.
 - [marketing-strategy](templates/marketing-strategy.md): read to write.
 - [roadmap-90d](templates/roadmap-90d.md): read to write it.
 - [content-pillars](templates/content-pillars.md): read to write it.
@@ -133,6 +135,7 @@ Examples, finished work for fixture clients:
   strategy with a forecast.
 - [Daleel roadmap](examples/roadmap-daleel-home-care.md): seasonal,
   capacity-limited roadmap.
+- [Daleel watch](examples/competitor-watch-daleel.md): a watch.
 - [Tharwa pillars](examples/pillars-tharwa-advisory.md): B2B pillars and
   campaign ideas.
 

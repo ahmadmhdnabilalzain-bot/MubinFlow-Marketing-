@@ -9,8 +9,9 @@ quarter ends and a new plan is due.
 
 `budget-allocation` (signed off; the plan turns it into campaigns),
 `marketing-strategy`, `measurement-plan`, `access-checklist`,
-`keyword-map`, `research-dossier`, `optimisation-plan` (when one
-exists), client brief baseline, last report if any.
+`keyword-map`, `research-dossier`, `competitor-watch` (this month's),
+`optimisation-plan` (when one exists), client brief baseline, last
+report if any.
 
 ## Steps
 

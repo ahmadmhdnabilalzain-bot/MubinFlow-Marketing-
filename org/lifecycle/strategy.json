@@ -4,6 +4,7 @@
   "order": [
     "measurement-plan",
     "research-dossier",
+    "competitor-watch",
     "marketing-strategy",
     "budget-allocation",
     "roadmap-90d",
@@ -34,6 +35,12 @@
       "clientApproval": "none",
       "release": false,
       "feeds": ["measurement-plan"]
+    },
+    "competitor-watch": {
+      "needs": [{ "artifact": "research-dossier", "status": "signed-off" }],
+      "cadence": "monthly",
+      "clientApproval": "none",
+      "release": false
     },
     "marketing-strategy": {
       "needs": [

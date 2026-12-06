@@ -1,0 +1,736 @@
+{
+  "_from": "skills/marketing-strategist/examples/competitor-watch-daleel.md",
+  "envelope": {
+    "artifact": "competitor-watch",
+    "client": "Daleel Home Care (fictional)",
+    "version": 1,
+    "date": "2027-05-04",
+    "author": "marketing-strategist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "research-dossier",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "marketing-analyst",
+        "verdict": "agree",
+        "date": "2027-05-05"
+      }
+    ],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2027-05-06"
+    },
+    "openItems": [
+      {
+        "item": "Decide if Nadeef Now joins the set",
+        "owner": "marketing-strategist",
+        "due": "2027-06-04"
+      },
+      {
+        "item": "Find out if TikTok lists UAE ads",
+        "owner": "marketing-strategist",
+        "due": "2027-05-14"
+      },
+      {
+        "item": "Re-verify the three library pages",
+        "owner": "marketing-strategist",
+        "due": "2027-08-02"
+      },
+      {
+        "item": "Tell Khalid, owner, of Rayyan's price cut",
+        "owner": "account-manager",
+        "due": "2027-05-07"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "social-media-manager",
+        "next": "Plan May's calendar on the carousel",
+        "by": "2027-05-07"
+      },
+      {
+        "to": "creative-director",
+        "next": "Direct May creative on quote, contract",
+        "by": "2027-05-10"
+      },
+      {
+        "to": "ppc-specialist",
+        "next": "Hold bids; plan against Rayyan's ads",
+        "by": "2027-05-07"
+      },
+      {
+        "to": "performance-lead",
+        "next": "Allocate May; start the review test",
+        "by": "2027-05-14"
+      },
+      {
+        "to": "copywriter",
+        "next": "Write May copy on quote and reviews",
+        "by": "2027-05-10"
+      }
+    ]
+  },
+  "body": {
+    "period": "2027-04",
+    "summary": {
+      "$lines": [
+        "In April, Rayyan Cooling cut its call-out visit from AED 150 to",
+        "AED 120 and put it in 5 of its 9 new Meta ads; share of search did",
+        "not move reliably for anyone. Do not match the price: lead May",
+        "with the written quote and the annual contract, add one pre-summer",
+        "check carousel, and test a review request after every job. Nadeef",
+        "Now, a cleaning entrant, is on the watch list."
+      ]
+    },
+    "setWatched": {
+      "rivals": [
+        {
+          "rival": "Rayyan Cooling",
+          "status": "kept",
+          "reason": "Local AC firm; wins head searches"
+        },
+        {
+          "rival": "Sanad Jobs",
+          "status": "kept",
+          "reason": "App marketplace; compares on ease"
+        },
+        {
+          "rival": "Handy Hadi",
+          "status": "kept",
+          "reason": "WhatsApp handymen; cheapest option"
+        },
+        {
+          "rival": "Nadeef Now",
+          "status": "watch-list",
+          "reason": "New cleaning entrant, first month"
+        }
+      ],
+      "newEntrants": [
+        {
+          "entrant": "Nadeef Now",
+          "seen": {
+            "$lines": [
+              "Seen in a Meta Ad Library search for \"home cleaning Abu",
+              "Dhabi\" on 2027-05-03."
+            ]
+          }
+        }
+      ]
+    },
+    "whatTheyPublished": [
+      {
+        "rival": "Rayyan Cooling",
+        "platform": "Instagram",
+        "posts": {
+          "value": 14,
+          "unit": "count"
+        },
+        "themes": {
+          "$lines": [
+            "pre-summer service checks; technician profiles"
+          ]
+        },
+        "formats": "carousels; short videos",
+        "response": {
+          "$lines": [
+            "the pre-summer carousel drew 38 comments, its other posts",
+            "fewer than 8 each"
+          ]
+        },
+        "readOn": "2027-05-03",
+        "readsAs": {
+          "$lines": [
+            "the topic draws interest; comments are not bookings, and",
+            "followers are not used"
+          ]
+        }
+      },
+      {
+        "rival": "Sanad Jobs",
+        "platform": "Instagram",
+        "posts": {
+          "value": 20,
+          "unit": "count"
+        },
+        "themes": "fixed price menu; app tips",
+        "formats": "reels; stills",
+        "response": "fewer than 10 comments a post",
+        "readOn": "2027-05-03",
+        "readsAs": {
+          "$lines": [
+            "steady, low engagement; it says nothing about app bookings"
+          ]
+        }
+      },
+      {
+        "rival": "Sanad Jobs",
+        "platform": "TikTok",
+        "posts": {
+          "value": 11,
+          "unit": "count"
+        },
+        "themes": "cleaning time-lapses; booking steps",
+        "formats": "short videos",
+        "response": "views from 1,200 to 18,000 as shown",
+        "readOn": "2027-05-03",
+        "readsAs": {
+          "$lines": [
+            "views follow the platform's distribution and tell nothing",
+            "about demand"
+          ]
+        }
+      },
+      {
+        "rival": "Handy Hadi",
+        "platform": "Instagram",
+        "posts": {
+          "value": 3,
+          "unit": "count"
+        },
+        "themes": "job photos",
+        "formats": "stills",
+        "response": "fewer than 30 likes a post",
+        "readOn": "2027-05-03",
+        "readsAs": {
+          "$lines": [
+            "a small account; nothing the client must react to"
+          ]
+        }
+      }
+    ],
+    "whatTheyAdvertised": {
+      "libraries": [
+        {
+          "library": "Meta Ad Library",
+          "showsInUae": {
+            "$lines": [
+              "creative, Page and dates of every active ad [S4]"
+            ]
+          },
+          "notShown": {
+            "$lines": [
+              "spend, impressions, reach, targeting; ads that have ended"
+            ]
+          },
+          "verifiedOn": "2027-05-03",
+          "source": "S4"
+        },
+        {
+          "library": "Google Ads Transparency Center",
+          "showsInUae": {
+            "$lines": [
+              "advertiser, its verified location and ads on Search,",
+              "Display, Gmail and YouTube, filtered by date and place [S5]"
+            ]
+          },
+          "notShown": "spend, impressions, targeting",
+          "verifiedOn": "2027-05-03",
+          "source": "S5"
+        },
+        {
+          "library": "TikTok Commercial Content Library",
+          "showsInUae": {
+            "notKnown": {
+              "$lines": [
+                "whether UAE-targeted ads are listed, found by searching a",
+                "known UAE advertiser by 2027-05-14"
+              ]
+            }
+          },
+          "notShown": {
+            "$lines": [
+              "spend and reach, as for other regions [S46]"
+            ]
+          },
+          "verifiedOn": "2027-05-03",
+          "source": "S46"
+        }
+      ],
+      "ads": [
+        {
+          "rival": "Rayyan Cooling",
+          "library": "Meta Ad Library",
+          "activeAds": {
+            "value": 14,
+            "unit": "count"
+          },
+          "newThisMonth": {
+            "value": 9,
+            "unit": "count"
+          },
+          "offers": {
+            "$lines": [
+              "AED 120 call-out in 5 of the 9 new; same-day in 4"
+            ]
+          },
+          "formats": "9 stills, 3 videos, 2 carousels",
+          "longestRun": {
+            "value": 41,
+            "unit": "days"
+          },
+          "leadsTo": {
+            "$lines": [
+              "a WhatsApp chat for 11, the website form for 3"
+            ]
+          }
+        },
+        {
+          "rival": "Rayyan Cooling",
+          "library": "Google Ads Transparency Center",
+          "activeAds": {
+            "value": 7,
+            "unit": "count"
+          },
+          "newThisMonth": {
+            "value": 2,
+            "unit": "count"
+          },
+          "offers": "AED 120 call-out in 3",
+          "formats": "text 5, image 2",
+          "longestRun": {
+            "value": 58,
+            "unit": "days"
+          },
+          "leadsTo": "the website for all 7"
+        },
+        {
+          "rival": "Sanad Jobs",
+          "library": "Meta Ad Library",
+          "activeAds": {
+            "value": 9,
+            "unit": "count"
+          },
+          "newThisMonth": {
+            "value": 1,
+            "unit": "count"
+          },
+          "offers": "fixed price menu; 10% off a first booking",
+          "formats": "6 reels, 3 stills",
+          "longestRun": {
+            "value": 77,
+            "unit": "days"
+          },
+          "leadsTo": "the app store page for all 9"
+        },
+        {
+          "rival": "Sanad Jobs",
+          "library": "Google Ads Transparency Center",
+          "noneFound": {
+            "$lines": [
+              "the advertiser page lists no ads for the UAE"
+            ]
+          },
+          "readOn": "2027-05-03"
+        },
+        {
+          "rival": "Handy Hadi",
+          "library": "Meta Ad Library",
+          "noneFound": "no ads listed",
+          "readOn": "2027-05-03"
+        },
+        {
+          "rival": "Nadeef Now",
+          "library": "Meta Ad Library",
+          "activeAds": {
+            "value": 5,
+            "unit": "count"
+          },
+          "newThisMonth": {
+            "value": 5,
+            "unit": "count"
+          },
+          "offers": "a launch price for the first clean",
+          "formats": "5 videos",
+          "longestRun": {
+            "value": 12,
+            "unit": "days"
+          },
+          "leadsTo": "a WhatsApp chat for all 5"
+        }
+      ]
+    },
+    "offersAndPrices": [
+      {
+        "rival": "Rayyan Cooling",
+        "item": "call-out visit",
+        "lastMonth": "AED 150 (dossier price signal)",
+        "thisMonth": "AED 120",
+        "change": "down",
+        "page": "price page",
+        "readOn": "2027-05-03"
+      },
+      {
+        "rival": "Rayyan Cooling",
+        "item": "annual contract",
+        "lastMonth": "no public price",
+        "thisMonth": "no public price",
+        "change": "no-change",
+        "page": "price page",
+        "readOn": "2027-05-03"
+      },
+      {
+        "rival": "Sanad Jobs",
+        "item": "AC check on the fixed menu",
+        "lastMonth": "AED 175",
+        "thisMonth": "AED 175",
+        "change": "no-change",
+        "page": "the public menu",
+        "readOn": "2027-05-03"
+      },
+      {
+        "rival": "Sanad Jobs",
+        "item": "first-booking offer",
+        "lastMonth": "none",
+        "thisMonth": "10% off a first booking",
+        "change": "new",
+        "page": "its Meta ads (seen in ads only)",
+        "readOn": "2027-05-03"
+      },
+      {
+        "rival": "Handy Hadi",
+        "item": "jobs",
+        "lastMonth": "negotiated",
+        "thisMonth": "negotiated",
+        "change": "no-change",
+        "page": "Instagram bio",
+        "readOn": "2027-05-03"
+      },
+      {
+        "rival": "Nadeef Now",
+        "item": "first clean",
+        "lastMonth": "none",
+        "thisMonth": "AED 149 launch price",
+        "change": "new",
+        "page": "its site",
+        "readOn": "2027-05-03"
+      }
+    ],
+    "reputation": [
+      {
+        "brand": "Daleel Home Care, Abu Dhabi",
+        "platform": "Google Business Profile",
+        "rating": {
+          "value": 4.6,
+          "unit": "stars"
+        },
+        "reviews": {
+          "value": 562,
+          "unit": "count"
+        },
+        "ratingChange": {
+          "value": 0.0,
+          "unit": "stars"
+        },
+        "newReviews": {
+          "value": 14,
+          "unit": "count"
+        },
+        "themes": "punctual technicians; clear quotes"
+      },
+      {
+        "brand": "Daleel Home Care, Al Ain",
+        "platform": "Google Business Profile",
+        "rating": {
+          "value": 4.2,
+          "unit": "stars"
+        },
+        "reviews": {
+          "value": 85,
+          "unit": "count"
+        },
+        "ratingChange": {
+          "value": 0.1,
+          "unit": "stars"
+        },
+        "newReviews": {
+          "value": 9,
+          "unit": "count"
+        },
+        "themes": "fast arrival; one complaint of a late visit"
+      },
+      {
+        "brand": "Rayyan Cooling, Abu Dhabi",
+        "platform": "Google Business Profile",
+        "rating": {
+          "value": 4.3,
+          "unit": "stars"
+        },
+        "reviews": {
+          "value": 410,
+          "unit": "count"
+        },
+        "ratingChange": {
+          "value": -0.1,
+          "unit": "stars"
+        },
+        "newReviews": {
+          "value": 41,
+          "unit": "count"
+        },
+        "themes": {
+          "$lines": [
+            "fast arrival; complaints of a price higher than the call-out"
+          ]
+        }
+      },
+      {
+        "brand": "Sanad Jobs",
+        "platform": "Google Play",
+        "rating": {
+          "value": 4.4,
+          "unit": "stars"
+        },
+        "reviews": {
+          "value": 3180,
+          "unit": "count"
+        },
+        "ratingChange": {
+          "value": 0.0,
+          "unit": "stars"
+        },
+        "newReviews": {
+          "value": 96,
+          "unit": "count"
+        },
+        "themes": "easy booking; complaints of cancelled visits"
+      }
+    ],
+    "search": {
+      "basis": {
+        "$lines": [
+          "brand terms in one Trends query, UAE, 12 months [S3]; every move",
+          "is under 3 points, inside the sample's noise [judgment]."
+        ]
+      },
+      "shareOfSearch": [
+        {
+          "brand": "Daleel Home Care",
+          "thisMonth": {
+            "value": 17,
+            "unit": "percent"
+          },
+          "lastMonth": {
+            "value": 18,
+            "unit": "percent"
+          },
+          "direction": "no-reliable-change"
+        },
+        {
+          "brand": "Rayyan Cooling",
+          "thisMonth": {
+            "value": 38,
+            "unit": "percent"
+          },
+          "lastMonth": {
+            "value": 37,
+            "unit": "percent"
+          },
+          "direction": "no-reliable-change"
+        },
+        {
+          "brand": "Sanad Jobs",
+          "thisMonth": {
+            "value": 31,
+            "unit": "percent"
+          },
+          "lastMonth": {
+            "value": 29,
+            "unit": "percent"
+          },
+          "direction": "no-reliable-change"
+        },
+        {
+          "brand": "Handy Hadi",
+          "thisMonth": {
+            "value": 14,
+            "unit": "percent"
+          },
+          "lastMonth": {
+            "value": 16,
+            "unit": "percent"
+          },
+          "direction": "no-reliable-change"
+        }
+      ],
+      "headTerms": [
+        {
+          "headTerm": "AC repair Abu Dhabi",
+          "language": "en",
+          "ranksOrganically": "Rayyan, Sanad",
+          "runsAds": "Rayyan",
+          "client": "ad only"
+        },
+        {
+          "headTerm": "صيانة مكيفات أبوظبي",
+          "language": "ar",
+          "ranksOrganically": "Rayyan",
+          "runsAds": "Rayyan",
+          "client": "ad only"
+        },
+        {
+          "headTerm": "plumber Al Ain",
+          "language": "en",
+          "ranksOrganically": "Handy Hadi",
+          "runsAds": "none found",
+          "client": "organic 5th"
+        }
+      ]
+    },
+    "implications": {
+      "decisions": [
+        {
+          "kind": "avoid",
+          "for": "ppc-specialist",
+          "decision": {
+            "$lines": [
+              "Do not match the AED 120 call-out in ads; hold bids and the",
+              "offer as planned."
+            ]
+          },
+          "evidence": {
+            "$lines": [
+              "Offers and prices, Rayyan call-out down AED 30; What they",
+              "advertised, 5 of 9 new ads."
+            ]
+          },
+          "by": "2027-05-07"
+        },
+        {
+          "kind": "differ",
+          "for": "creative-director",
+          "decision": {
+            "$lines": [
+              "Lead May creative with the written quote and the annual",
+              "contract."
+            ]
+          },
+          "evidence": {
+            "$lines": [
+              "What they advertised, none of Rayyan's 14 Meta ads mentions",
+              "either."
+            ]
+          },
+          "by": "2027-05-10"
+        },
+        {
+          "kind": "match",
+          "for": "social-media-manager",
+          "decision": {
+            "$lines": [
+              "Add one pre-summer check carousel to the May calendar."
+            ]
+          },
+          "evidence": {
+            "$lines": [
+              "What they published, 38 comments on Rayyan's carousel",
+              "against fewer than 8 on its other posts."
+            ]
+          },
+          "by": "2027-05-07"
+        },
+        {
+          "kind": "test",
+          "for": "performance-lead",
+          "decision": {
+            "$lines": [
+              "Test a review request after every completed job for eight",
+              "weeks, Al Ain first."
+            ]
+          },
+          "evidence": {
+            "$lines": [
+              "Reputation, Rayyan gained 41 reviews against Daleel's 14."
+            ]
+          },
+          "by": "2027-05-14"
+        }
+      ],
+      "overReading": [
+        {
+          "$lines": [
+            "\"Rayyan has doubled its ad budget\": the library shows no",
+            "spend, and most new ads repeat one offer."
+          ]
+        },
+        {
+          "$lines": [
+            "\"Sanad is gaining on Daleel\": +2 points is inside the noise;",
+            "the direction is no reliable change."
+          ]
+        },
+        {
+          "$lines": [
+            "\"The AED 120 offer works\": a 41-day run is an inference; an ad",
+            "can run long and lose money slowly."
+          ]
+        },
+        {
+          "$lines": [
+            "\"Nadeef Now is a rival\": five ads in its first month say only",
+            "that it has started."
+          ]
+        }
+      ]
+    },
+    "methodAndLimits": {
+      "sourcesVisited": [
+        {
+          "$lines": [
+            "the three advert libraries above, read 2027-05-03"
+          ]
+        },
+        {
+          "$lines": [
+            "each rival's public pages and price list, read 2027-05-03"
+          ]
+        },
+        {
+          "$lines": [
+            "Google Business Profile and Google Play listings, read",
+            "2027-05-03"
+          ]
+        },
+        "Google Trends [S3], read 2027-05-03"
+      ],
+      "notSeen": [
+        {
+          "$lines": [
+            "spend, impressions and targeting in every library"
+          ]
+        },
+        "private WhatsApp groups, and in-app prices",
+        {
+          "$lines": [
+            "Not known: Handy Hadi's job volume, asked of Khalid, owner, by",
+            "2027-05-14"
+          ]
+        }
+      ],
+      "pagesHandled": [
+        {
+          "page": "Rayyan Cooling price page",
+          "handled": "read-by-person",
+          "why": {
+            "$lines": [
+              "its robots file asks automated readers to keep out [S48]"
+            ]
+          }
+        },
+        {
+          "page": "Sanad Jobs in-app prices",
+          "handled": "left-out",
+          "why": {
+            "$lines": [
+              "they need an account, and the watch signs in to no rival's",
+              "account"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

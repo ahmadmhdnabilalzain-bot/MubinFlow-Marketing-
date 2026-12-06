@@ -8,6 +8,7 @@ added. Output: `content-calendar`, signed off by the Account Manager.
 ## Inputs
 
 `content-pillars`, platform strategy, last month's `social-report`,
+this month's `competitor-watch`,
 approved offers and events, `copy-deliverable` and
 `design-deliverable` capacity, the UAE calendar.
 
