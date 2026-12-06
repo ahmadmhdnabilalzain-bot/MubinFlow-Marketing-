@@ -83,9 +83,10 @@ points. [judgment]
 - Symptom: the voice or music drops or thins on a phone or mono speaker.
 - Causes: an out-of-phase pair of microphones; a stereo widener; a music
   bed with an inverted channel; a stereo effect on the voice.
-- Test, in order: input 8 mono-sum loudness of the whole mix against
-  stereo; a drop of more than 3 LU is a fail. Then take the mono-sum
-  loudness of each stem alone (input 12) to find which stem collapses.
+- Test, in order: input 8 mono-sum loudness (dual-mono fold-down)
+  of the whole mix against stereo; a drop of more than 3 LU is a
+  fail. Then take the mono-sum loudness of each stem alone (input 12)
+  to find which stem collapses.
 - Fix: for the stem that collapses, flip the polarity of one channel or
   microphone and re-measure; for two microphones on one voice, also the
   delay fix in sound-finishing.md; fold stereo effects on the voice to
