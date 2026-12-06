@@ -193,6 +193,22 @@ steps, by family. Open the file of the family you need.
   and the next picture arrives behind it: a circle opening from a point, an
   iris closing on one, a rectangle, a clock sweep, a diagonal or slices. Set
   the origin on the product or the mark so the wipe has a reason.
+- [zoom-through](joins.md#zoom-through-join): The camera dives into the frame:
+  the old picture scales up into a point, softens and goes to light, and the
+  next appears at that point, a little large, and settles.
+- [cover-reveal-slide](joins.md#cover-reveal-slide-join): Panels that slide:
+  the new picture slides over the old (cover), the old slides off the new
+  (reveal), or both move together with the old a little slower (push), with a
+  soft shadow on the edge that moves.
+- [flash-and-leak](joins.md#flash-and-leak-join): A pass of light over a cut:
+  the old picture is replaced by the new on the brightest frame and the light
+  falls away. A flash fills the frame; a leak is a warm band that sweeps
+  across it. The timing of the piece does not change.
+- [luma-matte-wipe](joins-2.md#luma-matte-wipe-join): A texture decides where
+  the next picture arrives: it shows first where the matte is dark and last
+  where it is light, through a threshold that rises across the window. The
+  mattes are made here from a seed (cloud, grain, streaks), so no stock matte
+  and no licence is involved.
 
 ### Camera and depth
 

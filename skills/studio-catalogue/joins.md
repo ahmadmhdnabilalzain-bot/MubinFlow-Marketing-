@@ -120,3 +120,144 @@ the tracks):
   }
 }
 ```
+
+## zoom-through (join)
+
+Use for: The camera dives into the frame: the old picture scales up into a
+point, softens and goes to light, and the next appears at that point, a little
+large, and settles.
+Never for: A change with no matched shape or bright point to dive into (it
+reads as a zoom effect); repeated jumps; any text on screen through the
+window.
+
+Properties:
+
+- `x` (number, 0.2 to 0.8, default 0.5): Point dived into, across the frame, 0
+  to 1. Keep it in the middle third on a phone.
+- `y` (number, 0.25 to 0.7, default 0.5): Point dived into, down the frame, 0
+  to 1.
+- `scale` (number, 1.4 to 2.4, default 2): How large the old picture grows
+  before it goes.
+- `arrive` (number, 1.05 to 1.8, default 1.4): How large the new picture is
+  when it appears; it settles to its own size, so the dive seems to carry on
+  through. Below 1 it would show the frame edge.
+- `blur` (number, 0 to 24, default 14): Peak softness in pixels, at the
+  middle.
+- `flash` (number, 0 to 0.4, default 0.3): Light laid over the point at the
+  middle, 0 to 0.4.
+- `flashColor` (colour #rrggbb, default "#ffffff"): Colour of that light.
+
+Worked entry, in the composition's "joins" (clips "clip-a" and "clip-b" are on
+the tracks):
+
+```json
+{
+  "id": "example",
+  "kind": "zoom-through",
+  "out": "clip-a",
+  "in": "clip-b",
+  "at": 90,
+  "frames": 15,
+  "props": {
+    "x": 0.5,
+    "y": 0.5,
+    "scale": 2,
+    "arrive": 1.4,
+    "blur": 14,
+    "flash": 0.3,
+    "flashColor": "#ffffff"
+  }
+}
+```
+
+## cover-reveal-slide (join)
+
+Use for: Panels that slide: the new picture slides over the old (cover), the
+old slides off the new (reveal), or both move together with the old a little
+slower (push), with a soft shadow on the edge that moves.
+Never for: A change against the story direction; text on screen through the
+window; energy beyond a clean chapter turn (use whip-blur-push).
+
+Properties:
+
+- `mode` (one of cover | reveal | push, default "cover"): cover, reveal or
+  push.
+- `way` (one of forward | back | up | down, default "forward"): Where the new
+  picture comes from: forward (the end of the line), back, up or down.
+- `reading` (one of ltr | rtl, default "ltr"): Reading direction of the piece:
+  an Arabic piece mirrors forward and back.
+- `drift` (number, 0 to 0.5, default 0.25): In cover, how far the old picture
+  moves while it is covered, and in reveal how far the new one has to travel
+  under the old, as a share of the frame; push ignores it.
+- `shadow` (number, 0 to 1, default 0.7): Strength of the shadow the moving
+  edge casts.
+- `ease` (one of standard | decelerate | sineInOut | expoOut, default
+  "standard"): Curve of the slide.
+
+Worked entry, in the composition's "joins" (clips "clip-a" and "clip-b" are on
+the tracks):
+
+```json
+{
+  "id": "example",
+  "kind": "cover-reveal-slide",
+  "out": "clip-a",
+  "in": "clip-b",
+  "at": 90,
+  "frames": 12,
+  "props": {
+    "mode": "cover",
+    "way": "forward",
+    "reading": "ltr",
+    "drift": 0.25,
+    "shadow": 0.7,
+    "ease": "standard"
+  }
+}
+```
+
+## flash-and-leak (join)
+
+Use for: A pass of light over a cut: the old picture is replaced by the new on
+the brightest frame and the light falls away. A flash fills the frame; a leak
+is a warm band that sweeps across it. The timing of the piece does not change.
+Never for: A flash more than once in two seconds, or a peak above 60 per cent
+(it is a hazard to some viewers, and a cheap one); a serious brand (use
+dissolve).
+
+Properties:
+
+- `look` (one of flash | leak, default "leak"): flash fills the frame, leak is
+  a warm band.
+- `color` (colour #rrggbb, default "#ffb066"): Colour of the light, from the
+  brand palette.
+- `peak` (number, 0.15 to 0.6, default 0.5): Strongest the light gets, 0.15 to
+  0.6.
+- `cut` (number, 0.25 to 0.6, default 0.4): Where in the window the cut falls,
+  on the peak.
+- `x` (number, 0 to 1, default 0.5): Where across the frame a leak is centred
+  at the cut.
+- `blend` (one of screen | plus-lighter, default "screen"): How the light adds
+  to the picture.
+
+Worked entry, in the composition's "joins" (clips "clip-a" and "clip-b" are on
+the tracks):
+
+```json
+{
+  "id": "example",
+  "kind": "flash-and-leak",
+  "out": "clip-a",
+  "in": "clip-b",
+  "at": 90,
+  "frames": 12,
+  "props": {
+    "look": "leak",
+    "color": "#ffb066",
+    "peak": 0.5,
+    "cut": 0.4,
+    "x": 0.5,
+    "blend": "screen"
+  }
+}
+```
