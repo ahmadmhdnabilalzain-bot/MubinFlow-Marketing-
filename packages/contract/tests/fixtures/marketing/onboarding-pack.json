@@ -92,16 +92,15 @@
       "message": {
         "whatHappensNext": {
           "$lines": [
-            "Over the next two weeks we agree your goals, check",
+            "over the next two weeks we agree your goals, check",
             "your tracking and set up."
           ]
         },
         "whatWeNeed": {
           "$lines": [
-            "the access list (about 20 minutes with our",
-            "screen-share if you prefer), your logo files and",
-            "brand colours, and a note on how orders and",
-            "returns are tracked"
+            "we need the access list, your logo files and brand",
+            "colours, and a note on how orders and returns are",
+            "tracked."
           ]
         },
         "by": "2026-12-14"
@@ -128,23 +127,30 @@
       "arabic": {
         "text": {
           "$lines": [
-            "مرحباً بكم في رمال للتحميص. نشكركم على ثقتكم بنا.",
-            "سنجتمع يوم الأربعاء ١٦ ديسمبر الساعة ١١:٠٠ صباحاً",
-            "بتوقيت الخليج لمناقشة أهدافكم وبدء العمل. لن نطلب",
-            "منكم أي كلمات مرور؛ سنرسل لكم خطوات المشاركة",
-            "الرسمية من كل منصة."
+            "خلال أسبوعين سنتفق على أهدافكم ونفحص التتبع ونكمل",
+            "الإعداد. نحتاج إلى قائمة الوصول وملفات الشعار",
+            "وألوان العلامة وملاحظة عن تتبع الطلبات والمرتجعات.",
+            "يرجى إرسالها قبل ١٤ ديسمبر ٢٠٢٦."
           ]
         },
         "gloss": {
           "$lines": [
-            "Welcome to Rimal Roastery. Thank you for your",
-            "trust. We will meet on Wednesday 16 December at",
-            "11:00 Gulf time to discuss your goals and begin.",
-            "We will never ask for passwords; we will send the",
-            "official sharing steps from each platform."
+            "Over the next two weeks we agree your goals, check",
+            "your tracking and set up. We need the access list,",
+            "your logo files and brand colours, and a note on",
+            "how orders and returns are tracked. Please send",
+            "them before 14 December 2026."
           ]
         }
-      }
+      },
+      "clientBrings": [
+        {
+          "person": "Layla, founder"
+        },
+        {
+          "person": "Omar, operations"
+        }
+      ]
     },
     "partBKickoffAgenda": {
       "duration": {
@@ -309,30 +315,73 @@
       }
     },
     "partDAgreedResponseTimes": {
-      "agencyToClient": [
-        {
-          "channel": "any channel",
-          "urgency": "normal",
-          "withinWorkingHours": {
-            "value": 4,
-            "unit": "hours"
-          }
-        },
-        {
-          "channel": "any channel",
-          "urgency": "urgent",
-          "withinWorkingHours": {
-            "value": 1,
-            "unit": "hours"
-          }
-        }
-      ],
-      "clientToAgencyApprovalWorkingDays": 2,
       "clientHours": {
         "workingDays": "Sunday to Thursday",
         "hours": "09:00 to 18:00",
         "fridayHours": "09:00 to 12:00"
-      }
+      },
+      "responses": [
+        {
+          "direction": "agency-to-client",
+          "channel": "whatsapp",
+          "urgency": "normal",
+          "responseTime": {
+            "value": 4,
+            "unit": "hours"
+          },
+          "coverHours": {
+            "firstDay": "sunday",
+            "lastDay": "thursday",
+            "from": "09:00",
+            "to": "18:00"
+          }
+        },
+        {
+          "direction": "agency-to-client",
+          "channel": "email",
+          "urgency": "normal",
+          "responseTime": {
+            "value": 4,
+            "unit": "hours"
+          },
+          "coverHours": {
+            "firstDay": "sunday",
+            "lastDay": "thursday",
+            "from": "09:00",
+            "to": "18:00"
+          }
+        },
+        {
+          "direction": "agency-to-client",
+          "channel": "any",
+          "urgency": "urgent",
+          "responseTime": {
+            "value": 1,
+            "unit": "hours"
+          },
+          "coverHours": {
+            "firstDay": "sunday",
+            "lastDay": "thursday",
+            "from": "09:00",
+            "to": "18:00"
+          }
+        },
+        {
+          "direction": "client-to-agency",
+          "channel": "any",
+          "urgency": "normal",
+          "responseTime": {
+            "value": 2,
+            "unit": "days"
+          },
+          "coverHours": {
+            "firstDay": "sunday",
+            "lastDay": "thursday",
+            "from": "09:00",
+            "to": "18:00"
+          }
+        }
+      ]
     },
     "partEOnboardingTimeline": [
       {
