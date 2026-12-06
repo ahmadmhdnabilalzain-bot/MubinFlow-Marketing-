@@ -60,7 +60,8 @@ variable cost is given].
 ## Market and demand
 - Served market: household air-conditioning, plumbing, electrical and
   cleaning jobs in Abu Dhabi and Al Ain. Top-down and bottom-up sizing
-  not made yet: Not known, to be built from provider counts on maps.
+  not made yet. Not known: to be built from provider counts on maps by
+  2026-12-23.
 - Search demand table:
 
 | Head term | Language | Low | High | Source |
@@ -106,7 +107,7 @@ variable cost is given].
 
 - Positioning map: speed (same hour to next week) against trust
   (reviews and contract); the open space is fast and contract-backed.
-- Share of search: Not known; brand terms read from Trends in week 1.
+- Share of search: Not known: brand terms read from Trends by 2026-12-16.
 - Live-ad themes: speed and price; review themes: punctuality and
   honest quotes. Search presence grid to be filled from the ad library.
 
@@ -117,7 +118,7 @@ variable cost is given].
 |تصليح مكيفات|Arabic|urgent|Not known: export|Not known: export|few|Arabic|
 |AC contract|English|compare|Not known: export|Not known: export|few|contract|
 
-- Volumes: Not known until the planner export on 2026-12-16.
+- Volumes: Not known: found by the planner export on 2026-12-16.
 - Gaps: Arabic urgent terms with few rivals; Al Ain terms.
 - Negatives: jobs, salary, course, wholesale, DIY. Local modifiers:
   Khalifa City, Mussafah, Al Jimi. Seasonal: "before summer service".
