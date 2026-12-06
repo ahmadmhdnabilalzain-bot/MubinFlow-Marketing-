@@ -1,6 +1,8 @@
 // The renewal notice: the next plan awaits approval. It charges
 // nothing; money moves only on the client owner's approval.
-import { marketingDaysLeft } from "@payroll/engine/marketing";
+import {
+  marketingDaysLeft, marketingNextPeriod, marketingRenewalDue,
+} from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
 import { marketingDoor, marketingTellUser } from "./common";
 import { MarketingRenewalIn } from "./input";
@@ -10,11 +12,6 @@ import {
 } from "./billing-types";
 
 type In = ReturnType<typeof MarketingRenewalIn.parse>;
-
-function nextPeriod(period: string): string {
-  const [y, m] = period.split("-").map((x) => parseInt(x, 10));
-  return new Date(Date.UTC(y!, m!, 1)).toISOString().slice(0, 7);
-}
 
 /** Puts the notice in the owner's inbox once the stated number of
  * days before the period's end has come, and not before. */
@@ -28,10 +25,13 @@ export async function marketingRenewalNotice(
   if (!day.ok) return marketingBillingRefuse("no-clock", day.message);
   const left = marketingDaysLeft({ date: day.date, period: i.period });
   if (!left.ok) return marketingBillingRefuse("bad-input", left.message);
-  if (left.days > i.daysBefore) return marketingOk({ sent: false });
+  if (!marketingRenewalDue({ daysLeft: left.days,
+    daysBefore: i.daysBefore })) return marketingOk({ sent: false });
+  const next = marketingNextPeriod(i.period);
+  if (!next.ok) return marketingBillingRefuse("bad-input", next.message);
   const userId = await owner(e, i);
   if (!userId) return marketingBillingRefuse("no-owner", "no owner to tell");
-  const ref = `renewal-${nextPeriod(i.period)}`;
+  const ref = `renewal-${next.period}`;
   const had = await e.ports.notify.list(i.client,
     { kind: "user", userId, role: "client-owner" });
   if (had.ok && had.items.some((x) => x.refersTo.includes(ref))) {

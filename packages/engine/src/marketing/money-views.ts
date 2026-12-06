@@ -1,6 +1,7 @@
 import {
   marketingFilsToMoney, marketingMoneyToFils, marketingSignedMoney,
 } from "./plan-size";
+import { marketingChargeCounts } from "./billing-rules";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 
@@ -53,9 +54,11 @@ function total(xs: readonly string[]): number | null {
   return Number.isSafeInteger(sum) ? sum : null;
 }
 
-/** The month: what was charged less its refunds, what pieces already
- * delivered cost the client, what open pieces hold, what is owed back
- * for dropped pieces, and what is left (never lowered by what is owed). */
+/** The month. It guarantees one sum: charged = spent + reserved + left,
+ * where charged is what was charged less its refunds, spent is the price
+ * of pieces delivered, reserved the price of open pieces, and left may
+ * be negative. Owed (the price of dropped pieces) is shown apart and is
+ * not taken from left, so the money it stands for stays inside left. */
 export function marketingMonthPosition(input: {
   charges: readonly MarketingPositionCharge[];
   delivered: readonly string[]; open: readonly string[];
@@ -69,7 +72,7 @@ export function marketingMonthPosition(input: {
     if (a === null || r === null || r > a) {
       return bad("A charge or its refunds are not amounts.");
     }
-    if (c.state === "succeeded" || c.state === "refunded") {
+    if (marketingChargeCounts(c.state)) {
       charged += a - r;
     }
   }

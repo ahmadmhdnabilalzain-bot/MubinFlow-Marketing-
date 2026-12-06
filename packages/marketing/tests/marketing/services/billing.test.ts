@@ -113,8 +113,11 @@ describe("billing: plan approval", () => {
       const a: any = await go(r, { standingReleases:
         ["released-content-calendar-2026-12"] });
       expect(a).toMatchObject({ ok: false, code: "declined" });
-      for (const c of ["plan-approval", "charge", "standing-release",
+      for (const c of ["plan-approval", "standing-release",
         "standing-usage"]) expect(await count(r, c)).toBe(0);
+      const ch: any = await r.host.ports.store.list(r.client, "charge");
+      expect(ch.records.map((x: any) => x.record.state))
+        .toEqual(["failed"]);
       expect(r.books).toHaveLength(0);
       expect((await inbox(r))[0].refersTo).toContain("charge-failed");
       expect(await r.billing.planInForce({ client: r.client,

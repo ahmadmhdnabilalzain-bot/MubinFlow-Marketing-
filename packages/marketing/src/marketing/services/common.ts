@@ -1,10 +1,9 @@
 // Small helpers the meter and billing share: ids made from a key,
 // audit entries, notices, and the checks every method makes at its door.
 import { createHash } from "node:crypto";
-import {
-  marketingLooksLikeCardNumber, type MarketingAuditEntry,
-} from "@payroll/contract";
+import type { MarketingAuditEntry } from "@payroll/contract";
 import type { z } from "zod";
+import { MARKETING_CARD_ISSUE } from "./input";
 import {
   marketingRefuse, type MarketingAnswer, type MarketingPorts,
   type MarketingRefusal,
@@ -70,31 +69,20 @@ export async function marketingTellOperator(
     kind: "operator-advice", refersTo });
 }
 
-const TEXT_KEYS = new Set(["reason", "creditNote", "provider", "cardRef",
-  "note"]);
-
-function holdsCard(v: unknown, depth: number): boolean {
-  if (depth > 5 || v === null || typeof v !== "object") return false;
-  for (const [k, x] of Object.entries(v)) {
-    if (TEXT_KEYS.has(k) && typeof x === "string"
-      && marketingLooksLikeCardNumber(x)) return true;
-    if (holdsCard(x, depth + 1)) return true;
-  }
-  return false;
-}
-
-/** The checks at a method's door: free text that could be a card number
- * is refused first, then the input is parsed against its schema. */
+/** The checks at a method's door: the input is parsed first, and what
+ * was parsed (never the input read again) is the only thing used. The
+ * schemas refuse a card number in free text, and in any id or reference
+ * whose whole value is one. */
 export function marketingDoor<S extends z.ZodType>(
   schema: S, input: unknown,
 ): MarketingAnswer<{ value: z.infer<S> }, "bad-input"
   | "card-number-refused"> {
-  if (holdsCard(input, 0)) {
-    return marketingRefuse("card-number-refused",
-      "free text may not hold a card number");
-  }
   const r = schema.safeParse(input);
   if (r.success) return { ok: true, value: r.data };
+  if (r.error.issues.some((i) => i.message === MARKETING_CARD_ISSUE)) {
+    return marketingRefuse("card-number-refused",
+      "a value could be a card number");
+  }
   const at = r.error.issues.slice(0, 3)
     .map((i) => i.path.map(String).join(".") || "(input)").join(", ");
   return marketingRefuse("bad-input", `not in its shape: ${at}`);
