@@ -10,111 +10,40 @@
     "fixture": null,
     "why": {
       "$lines": [
-        "no template field for the goal in the summary"
+        "the template's summary is territory, idea and what",
+        "the audience will do; it has no goal"
       ]
     }
   },
   {
-    "path": "body.territoriesExplored.0.name",
-    "example": "A. Skin, understood.",
-    "fixture": "Skin, understood",
-    "why": "the letter is dropped"
-  },
-  {
-    "path": "body.territoriesExplored.1.tone",
-    "example": "The example gives no value",
-    "fixture": "seasonal",
-    "why": {
-      "$lines": [
-        "template names a tone; the example gives none"
-      ]
-    }
-  },
-  {
-    "path": "body.territoriesExplored.2.tone",
-    "example": "The example gives no value",
-    "fixture": "outcome-promising",
-    "why": {
-      "$lines": [
-        "template names a tone; the example gives none"
-      ]
-    }
-  },
-  {
-    "path": "body.territoriesExplored.0.why",
-    "example": "The example gives no value",
-    "fixture": "Kept.",
-    "why": "plainest value the text supports"
-  },
-  {
-    "path": "body.theIdea.headline",
+    "path": "body.executionsByChannel.*",
     "example": {
       "$lines": [
-        "Headline device: the question on screen"
-      ]
-    },
-    "fixture": "Ask Dr Reem",
-    "why": "headline taken from the summary"
-  },
-  {
-    "path": "body.theIdea.repeatingDevice",
-    "example": "joined to the headline",
-    "fixture": "the question on screen ...",
-    "why": "headline and device joined"
-  },
-  {
-    "path": "body.theIdea.swapTest",
-    "example": "Why distinct: ...",
-    "fixture": "the swap test line",
-    "why": "restructured"
-  },
-  {
-    "path": "body.theIdea.fixed",
-    "example": "stated in Fixed and flexible",
-    "fixture": "the fixed list as one line",
-    "why": "plainest value the text supports"
-  },
-  {
-    "path": "body.executionsByChannel",
-    "example": {
-      "$lines": [
-        "paragraph after the table: Reels cut is 20 seconds",
-        "..."
+        "The Reels cut is 20 seconds; the question is on",
+        "screen by second 2 ... card 5 is the booking line."
       ]
     },
     "fixture": null,
-    "why": "no template field for it"
-  },
-  {
-    "path": "body.arabicAndEnglish.lockups",
-    "example": "The example gives no value",
-    "fixture": {
-      "notKnown": "Not in the example"
-    },
-    "why": "lockups not stated"
-  },
-  {
-    "path": "body.lookAndSound.sound",
-    "example": "The example gives no value",
-    "fixture": {
+    "why": {
       "$lines": [
-        "music from the platform's commercial library [S20]"
+        "the template has no field for notes under the table"
       ]
-    },
-    "why": "taken from the Rights bullet"
+    }
   },
   {
     "path": "body.lookAndSound.imagery",
     "example": {
       "$lines": [
-        "Dubai conditions these images ... agency's stricter",
-        "rule [judgment]"
+        "Dubai conditions these images and does not ban them;",
+        "keeping them out for now is the agency's stricter",
+        "rule [judgment]."
       ]
     },
     "fixture": null,
     "why": {
       "$lines": [
-        "no template field for the rationale"
+        "the template has no field for the reason behind a",
+        "rule"
       ]
     }
   },
@@ -126,14 +55,15 @@
     },
     "example": {
       "$lines": [
-        "Medical content reviewed by Dr Reem; regulator",
-        "approval [S29]"
+        "Medical content reviewed by Dr Reem; the regulator's",
+        "approval is required before any advertisement runs",
+        "... [S29]."
       ]
     },
     "fixture": null,
     "why": {
       "$lines": [
-        "no template field for medical review"
+        "the template has no field for a medical review"
       ]
     }
   },
@@ -145,22 +75,37 @@
     },
     "example": {
       "$lines": [
-        "dress modest; no Ramadan overlap; shoot indoors"
+        "dress modest; no Ramadan overlap in the first wave;",
+        "if scheduled in Ramadan, shoot indoors only."
       ]
     },
     "fixture": null,
-    "why": "no template field for these checks"
+    "why": {
+      "$lines": [
+        "each cultural check needs its reviewer and a",
+        "YYYY-MM-DD date; these have neither"
+      ]
+    }
   },
   {
-    "path": "body.productionAndBudget.outputs",
-    "example": "The example gives no value",
-    "fixture": "20 answers",
-    "why": "plainest value the text supports"
+    "path": "body.theIdea.swapTest",
+    "example": {
+      "$lines": [
+        "the a competitor without a recognisable doctor",
+        "cannot run it"
+      ]
+    },
+    "fixture": "the same words",
+    "why": "a stray word: \"the a competitor\""
   },
   {
     "path": "body.testingPlan.guardrail",
     "example": "Guardrail: no medical complaints.",
     "fixture": null,
-    "why": "no template field for a guardrail"
+    "why": {
+      "$lines": [
+        "the template has no field for a guardrail"
+      ]
+    }
   }
 ]

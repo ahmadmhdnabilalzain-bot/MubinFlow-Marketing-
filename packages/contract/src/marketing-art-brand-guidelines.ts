@@ -14,8 +14,8 @@ const Colour = z.strictObject({
   role: z.enum(["core", "neutral", "accent"]),
   name: text(1, 60),
   hex: z.string().regex(/^[0-9A-F]{6}$/),
-  rgb: marketingKnown(text(1, 60)),
-  cmyk: marketingKnown(text(1, 60)),
+  rgb: text(1, 60),
+  cmyk: text(1, 60),
   pantone: marketingKnown(text(1, 60)),
 });
 
@@ -26,6 +26,7 @@ const Family = z.strictObject({
 });
 
 const Reference = z.array(text(1, 300)).min(1);
+const Five = z.array(text(1, 300)).length(5);
 
 const PurposeAndPersonality = marketingSection({
   purpose: text(1, 300),
@@ -73,7 +74,7 @@ const Layout = marketingSection({
   margins: text(1, 200),
   alignment: text(1, 300),
   rtlMirroring: text(1, 400),
-  safeZones: marketingProse(600),
+  safeZones: marketingKnown(marketingProse(600)),
 });
 
 const Imagery = marketingSection({
@@ -81,8 +82,8 @@ const Imagery = marketingSection({
   light: text(1, 300),
   framing: text(1, 300),
   authenticity: text(1, 300),
-  references: Reference,
-  antiReferences: Reference,
+  references: Five,
+  antiReferences: Five,
   consentRules: text(1, 400),
 });
 
@@ -117,14 +118,14 @@ const Rights = marketingSection({
   stockPolicy: text(1, 300),
   musicSource: text(1, 300),
   consentRules: marketingProse(500),
-  fileHolder: marketingKnown(text(1, 200)),
+  fileHolder: marketingProse(300),
 });
 
 const Governance = marketingSection({
   signOffs: marketingProse(600),
-  turnaroundDays: marketingKnown(z.number().int().min(1)),
-  versionRules: marketingKnown(text(1, 300)),
-  contact: marketingKnown(text(1, 200)),
+  turnaroundDays: z.number().int().min(1),
+  versionRules: text(1, 300),
+  contact: text(1, 200),
   changeLog: text(1, 300),
 });
 

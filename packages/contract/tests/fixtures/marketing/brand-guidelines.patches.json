@@ -1,40 +1,36 @@
 [
   {
     "path": "envelope.openItems.2.due",
-    "example": "on change",
+    "example": "-",
     "fixture": null,
     "why": {
       "$lines": [
-        "not a date; the due date is left out"
+        "a dash: no date can be set yet; due is left out"
       ]
     }
   },
   {
-    "path": "body.logoSystem.versions",
+    "path": "body.logoSystem.scripts",
     "example": {
       "$lines": [
-        "Scripts: Latin wordmark ... Arabic logotype ...",
-        "bilingual lockup stacks Arabic above Latin"
+        "Scripts: Latin wordmark in a geometric sans; Arabic",
+        "logotype ... bilingual lockup stacks Arabic above",
+        "Latin, aligned on the centre line."
       ]
     },
     "fixture": null,
     "why": {
       "$lines": [
-        "the template has no field for the scripts line"
+        "the template has no field for a scripts line"
       ]
     }
-  },
-  {
-    "path": "body.logoSystem.minimumSizes",
-    "example": "one line joining both sizes",
-    "fixture": "two entries",
-    "why": "joined two fields in one line"
   },
   {
     "path": "body.logoSystem.colourVersions",
     "example": {
       "$lines": [
-        "Files: SVG, PDF, PNG; positive, reversed, one-colour"
+        "Files: SVG, PDF, PNG; positive, reversed,",
+        "one-colour."
       ]
     },
     "fixture": [
@@ -44,7 +40,7 @@
     ],
     "why": {
       "$lines": [
-        "colour versions and file list joined in one line"
+        "Colour versions and File list are joined in one line"
       ]
     }
   },
@@ -52,7 +48,8 @@
     "path": "body.logoSystem.files",
     "example": {
       "$lines": [
-        "Files: SVG, PDF, PNG; positive, reversed, one-colour"
+        "Files: SVG, PDF, PNG; positive, reversed,",
+        "one-colour."
       ]
     },
     "fixture": [
@@ -62,88 +59,57 @@
     ],
     "why": {
       "$lines": [
-        "colour versions and file list joined in one line"
+        "Colour versions and File list are joined in one line"
       ]
     }
   },
   {
-    "path": {
+    "path": "body.logoSystem.minimumSizes",
+    "example": {
       "$lines": [
-        "body.distinctiveAssets.assets.1.rule"
+        "compact mark 24 px high; full logo 120 px wide",
+        "digital, 25 mm wide print [judgment]."
       ]
     },
-    "example": "The example gives no value",
-    "fixture": "Bag colour is burnt orange C8682F",
-    "why": "the rule for asset 2 is missing"
-  },
-  {
-    "path": {
-      "$lines": [
-        "body.distinctiveAssets.assets.2.rule"
-      ]
-    },
-    "example": "The example gives no value",
-    "fixture": "The promise is five days",
-    "why": "the rule for asset 3 is missing"
-  },
-  {
-    "path": "body.colour.colours.*.rgb",
-    "example": "no RGB",
-    "fixture": {
-      "notKnown": "Not in the example"
-    },
+    "fixture": [
+      "compact mark 24 px high",
+      {
+        "$lines": [
+          "full logo 120 px wide digital, 25 mm wide print",
+          "[judgment]"
+        ]
+      }
+    ],
     "why": {
       "$lines": [
-        "template names RGB; example gives HEX only"
+        "minimum sizes in px and mm: the mm size is given for",
+        "the logo only"
       ]
     }
   },
   {
-    "path": "body.colour.colours.*.cmyk",
-    "example": "no CMYK",
-    "fixture": {
-      "notKnown": "Not in the example"
-    },
-    "why": {
-      "$lines": [
-        "template names CMYK; example gives HEX only"
-      ]
-    }
-  },
-  {
-    "path": "body.colour.colours.*.pantone",
-    "example": "no Pantone",
-    "fixture": {
-      "notKnown": "Not in the example"
-    },
-    "why": {
-      "$lines": [
-        "template names Pantone; example gives HEX only"
-      ]
-    }
-  },
-  {
-    "path": "body.colour.accent.use",
+    "path": "body.colour.colours.3.use",
     "example": "used on subscription items only",
     "fixture": null,
     "why": {
       "$lines": [
-        "no template field for the use of a colour"
+        "the template has no field for where a colour is used"
       ]
     }
   },
   {
-    "path": "body.colour.contrast",
+    "path": "body.colour.contrast.*",
     "example": {
       "$lines": [
         "orange is for large text 24 px or bigger and",
-        "graphics; [S1]"
+        "graphics"
       ]
     },
     "fixture": null,
     "why": {
       "$lines": [
-        "no template field for the rule beside a ratio"
+        "the template has no field for the rule beside a",
+        "ratio"
       ]
     }
   },
@@ -151,7 +117,8 @@
     "path": "body.typography.weightPairs",
     "example": {
       "$lines": [
-        "headings 700, body 400, inside the Latin line"
+        "IBM Plex Sans (headings 700, body 400) ... Arabic",
+        "with matching weights"
       ]
     },
     "fixture": {
@@ -162,127 +129,79 @@
     },
     "why": {
       "$lines": [
-        "weights were joined to the family line"
+        "weight pairs are joined to the family line"
+      ]
+    }
+  },
+  {
+    "path": "body.imagery.authenticity",
+    "example": {
+      "$lines": [
+        "Subjects: ...; never staged \"coffee lifestyle\" with",
+        "models."
+      ]
+    },
+    "fixture": {
+      "$lines": [
+        "never staged \"coffee lifestyle\" with models."
+      ]
+    },
+    "why": {
+      "$lines": [
+        "Subjects and authenticity are joined in one line"
+      ]
+    }
+  },
+  {
+    "path": "body.imagery.light",
+    "example": "Colour grade: warm, lifted blacks.",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for a colour grade"
+      ]
+    }
+  },
+  {
+    "path": "body.imagery.rule",
+    "example": {
+      "$lines": [
+        "Rule: every product image shows the roast date",
+        "stamp."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for an imagery rule"
+      ]
+    }
+  },
+  {
+    "path": "body.motionAndSound.timings",
+    "example": {
+      "$lines": [
+        "Logo reveal 1.2 seconds, ends on a static frame for",
+        "a second."
+      ]
+    },
+    "fixture": {
+      "$lines": [
+        "1.2 seconds reveal, then a static frame for a second"
+      ]
+    },
+    "why": {
+      "$lines": [
+        "timings and logo animation are joined in one line"
       ]
     }
   },
   {
     "path": {
       "$lines": [
-        "body.typography.sizesAndLineHeights"
+        "body.voiceAndMessaging.englishSample"
       ]
     },
-    "example": "two separate lines",
-    "fixture": "one prose field",
-    "why": "sizes and line heights joined"
-  },
-  {
-    "path": "body.layout.rtlMirroring",
-    "example": "no RTL mirroring rule",
-    "fixture": {
-      "$lines": [
-        "paragraphs of three lines or more align to their own",
-        "language [S5]."
-      ]
-    },
-    "why": "plainest value the text supports"
-  },
-  {
-    "path": "body.imagery.framing",
-    "example": "The example gives no value",
-    "fixture": {
-      "$lines": [
-        "Close-ups of hands, beans and steam"
-      ]
-    },
-    "why": "plainest value the text supports"
-  },
-  {
-    "path": "body.imagery.authenticity",
-    "example": "The example gives no value",
-    "fixture": {
-      "$lines": [
-        "Real customers and roasters; no staged coffee",
-        "lifestyle with models"
-      ]
-    },
-    "why": "plainest value the text supports"
-  },
-  {
-    "path": "body.imagery.references",
-    "example": "one reference",
-    "fixture": [
-      {
-        "$lines": [
-          "close-ups of the roast being poured"
-        ]
-      }
-    ],
-    "why": {
-      "$lines": [
-        "template says five; example gives one; not invented"
-      ]
-    }
-  },
-  {
-    "path": "body.imagery.antiReferences",
-    "example": "one anti-reference",
-    "fixture": [
-      {
-        "$lines": [
-          "stock flat-lays with laptop and croissant"
-        ]
-      }
-    ],
-    "why": {
-      "$lines": [
-        "template says five; example gives one; not invented"
-      ]
-    }
-  },
-  {
-    "path": "body.imagery.light",
-    "example": "Colour grade: warm, lifted blacks",
-    "fixture": null,
-    "why": {
-      "$lines": [
-        "no template field for the colour grade"
-      ]
-    }
-  },
-  {
-    "path": "body.imagery.consentRules",
-    "example": "no consent-form rule in Imagery",
-    "fixture": "the assignment rule from Rights",
-    "why": "plainest value the text supports"
-  },
-  {
-    "path": "body.motionAndSound.timings",
-    "example": "joined with the logo reveal line",
-    "fixture": {
-      "$lines": [
-        "1.2 seconds reveal, then a static frame for a second"
-      ]
-    },
-    "why": "timings and logo animation joined"
-  },
-  {
-    "path": "body.voiceAndMessaging.toneDial",
-    "example": "The example gives no value",
-    "fixture": "the three trait pairs joined",
-    "why": "plainest value the text supports"
-  },
-  {
-    "path": "body.voiceAndMessaging.proofBank",
-    "example": "The example gives no value",
-    "fixture": [
-      "roast date",
-      "five-day delivery"
-    ],
-    "why": "taken from the pillars line"
-  },
-  {
-    "path": "body.voiceAndMessaging.sampleLine",
     "example": {
       "$lines": [
         "Sample line, English: \"Roasted Tuesday. Brewed",
@@ -292,40 +211,18 @@
     "fixture": null,
     "why": {
       "$lines": [
-        "no template field for an English sample"
+        "the template has no field for an English sample"
       ]
     }
   },
   {
-    "path": "body.rights.fileHolder",
-    "example": "The example gives no value",
-    "fixture": {
-      "notKnown": "Not in the example"
-    },
-    "why": "who holds the files is not stated"
-  },
-  {
-    "path": "body.governance.turnaroundDays",
-    "example": "The example gives no value",
-    "fixture": {
-      "notKnown": "Not in the example"
-    },
-    "why": "turnaround is not stated"
-  },
-  {
-    "path": "body.governance.versionRules",
-    "example": "The example gives no value",
-    "fixture": {
-      "notKnown": "Not in the example"
-    },
-    "why": "version rules are not stated"
-  },
-  {
-    "path": "body.governance.contact",
-    "example": "The example gives no value",
-    "fixture": {
-      "notKnown": "Not in the example"
-    },
-    "why": "contact is not stated"
+    "path": "body.governance.spotCheck",
+    "example": "Spot check: ten assets a month.",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for a spot check"
+      ]
+    }
   }
 ]
