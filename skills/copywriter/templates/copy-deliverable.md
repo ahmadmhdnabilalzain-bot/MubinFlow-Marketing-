@@ -4,14 +4,35 @@ The artifact the Creative Director signs off. One deliverable per job;
 a campaign with several jobs is several deliverables sharing one
 header. Fill every field; write "none" rather than leave one empty.
 
-## Header
+# Copy deliverable (`copy-deliverable`)
 
-- **Deliverable id and version**: client slug, job, date, v1, v2.
-  Version up on every revision; never overwrite.
+- Client: the client's name
+- Version: v1, YYYY-MM-DD; version up on every revision, never overwrite
+- Author: `copywriter`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `creative-brief` v<n>, `creative-direction` v<n> and any
+  of `content-calendar`, `keyword-map`, `landing-page-spec`,
+  `lifecycle-map`, `research-dossier`, `content-pillars`,
+  `brand-guidelines`, `video-brief`, `paid-media-plan`; say which you
+  did not receive
+- Reviews: `<agent-id>`: agree | change | object, date (SEO, PPC or
+  CRM reviewers where they own the placement)
+- Sign-off: `creative-director`, date, with the `review-decision` id if
+  work was returned
+- Client approval: name and role, date, where the proof is (needed for
+  claims and for medical, tax and finance copy)
+- Release: who, date, level <n> | standing release <name>
+
+The artifact the Creative Director signs off. One deliverable per job;
+a campaign with several jobs is several deliverables sharing one
+header. Fill every field; write "none" rather than leave one empty.
+
+## Brief
+
 - **Job**: one of the ten playbooks, by name.
-- **Inputs used**: artifact ids and versions (`creative-brief`,
-  `creative-direction`, `content-calendar`, `keyword-map`,
-  `landing-page-spec`, `lifecycle-map`). Say which you did not receive.
+- **Asset ids**: one per item, from the creative brief's deliverables
+  table; the designer's deliverable points to the same ids.
 - **Reader**: one sentence. Who, where they are, what they were doing.
 - **Awareness stage**: unaware, problem, solution, product or most
   aware; and the evidence for the call.
@@ -23,6 +44,8 @@ header. Fill every field; write "none" rather than leave one empty.
   order for bilingual pieces; the Arabic form of address fixed in the
   client's voice guide (masculine singular, plural or neutral) and
   why.
+- **Tracking**: UTM values and file names follow the measurement pack's
+  naming and UTM conventions; list the values used for each link.
 
 ## Voice-of-customer evidence
 
@@ -73,16 +96,8 @@ One row per claim, number, comparison or superlative in the copy.
 
 ## Self-check result
 
-- The [pre-handoff checklist](../checklists/pre-handoff.md) outcome,
-  each failed item and how it was fixed.
-- Open questions for the Creative Director, ranked, at most three.
-
-## Hand-off notes
-
-- For the Graphic Designer: text length at each size, line breaks that
-  matter, bilingual order, what must not be cropped.
-- For the PPC, SEO, CRM or Social roles: where each field goes,
-  tracking parameters expected, send or publish window requested.
+The [pre-handoff checklist](../checklists/pre-handoff.md) outcome,
+each failed item and how it was fixed.
 
 ## Fields a senior fills in with care
 
@@ -90,3 +105,22 @@ One row per claim, number, comparison or superlative in the copy.
 - The variable column. "Different wording" is not a variable.
 - The claims log. An empty log on copy that contains any number fails
   review.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Question for the Creative Director (at most three) | agent | date |
+| Claim needing a client document; risk; open decision | owner | date |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| Graphic Designer | lays out to counts, breaks, bilingual order | date |
+| PPC, SEO, CRM or Social role | prepares fields, tracking, window | date |
+
+Notes for the hand-off rows: the designer needs text length at each
+size, line breaks that matter and what must not be cropped; the
+channel roles need where each field goes, the tracking parameters and
+the send or publish window requested. A person makes every release.

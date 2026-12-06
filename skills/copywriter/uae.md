@@ -2,23 +2,23 @@
 
 Verified: 2026-12-06
 
-General facts about people, culture and calendar live in
-[UAE market](../uae-market/SKILL.md); law and platform policy in
+Facts have one home each. People, culture, language and the calendar are
+in [UAE market](../uae-market/SKILL.md) (`calendar-fixed.md`,
+`calendar-moving.md`, `planner-2027.md`, `tone-imagery.md`); law,
+regulators, permits, consent and sender rules are in
 [compliance](../compliance/SKILL.md). This file keeps only what changes
-the copywriter's craft.
+the copywriter's craft and points to the home for the rest.
 
 ## Language
 
 1. Write both languages as separate pieces; Arabic is read by Emiratis,
    other Arabs and many expatriates, English by everyone else. Pick the
    register per [Arabic craft](frameworks/arabic-craft.md).
-2. Arabic is required in some consumer-facing material. The government
-   portal says invoices must be in Arabic (others may be added) and
-   e-commerce businesses must provide product and service information
-   in Arabic [S61]. A law-firm summary of the executive regulations
-   says data, advertising, contracts, website information and invoices
-   must carry Arabic as a minimum [S62]. For a client selling to
-   consumers, assume Arabic is needed and confirm with counsel.
+2. Arabic is required in some consumer-facing material (invoices,
+   e-commerce product information); the rule and its limits are in
+   `consumer-protection.md` of the compliance pack. For a client
+   selling to consumers, assume Arabic is needed and confirm with
+   counsel.
 3. Many audiences are multilingual (Hindi, Urdu, Tagalog, Russian,
    Chinese). Ask the strategist whether the plan includes them; this
    pack does not cover those languages.
@@ -28,66 +28,44 @@ the copywriter's craft.
 
 ## Calendar and greetings
 
-Hijri dates follow moon sighting and shift year to year; the government
-says Islamic holidays are determined by moon sighting [S75]. Do not
-hard-code Hijri dates in scheduled copy: write "Ramadan" and set the
-date after the announcement.
+Islamic dates follow moon sighting and shift year to year. Take every
+date from the `uae-market` pack and keep its wording: a moving date is
+an estimate until announced, and client documents say "estimate". Do
+not hard-code Hijri dates in scheduled copy; write "Ramadan" and set
+the date after the announcement. Pre-approve an Eid greeting without a
+date so either day can go live.
 
-- **Ramadan**: "Ramadan Kareem" and "Ramadan Mubarak" are both
-  accepted; the UAE government page lists both [S76], and "Mubarak" is
-  the more formal [S77]. Arabic: رمضان كريم، رمضان مبارك
-  [unverified]. Greet from the evening the month is announced [S77].
-  Working hours are shortened during Ramadan [S76], so evenings carry
-  more buying and engagement; avoid food and eating imagery in daytime
-  creative where the audience fasts, and keep offers about generosity,
-  family and gifting rather than pressure. Evening and suhoor
-  timing for sends belongs to the Social Media Manager.
-- **Eid Al Fitr and Eid Al Adha**: "Eid Mubarak" (عيد مبارك), also
-  "كل عام وأنتم بخير" [unverified]. Official holidays are set by the
-  government [S75]. Set delivery cut-offs honestly before Eid.
-- **UAE National Day** is 2 December [S75] (the government lists 2 and
-  3 December as the holiday). Arabic greeting forms such as عيد
-  الاتحاد [unverified] need a native check. Keep tone proud and
-  respectful.
-- **Commemoration Day** (30 November) honours those who died in
-  service; the ministry framing is solemn remembrance, not celebration
-  [S78]. Run no sales or promotion on it; a short, quiet message or
-  silence is right [judgment].
-- Do not wish "Happy Ramadan" literally or use "Merry Christmas"
-  broadly; see the voice guide for each client. Use "Happy holidays" or
-  specific greetings for gifting campaigns (for example December
-  gifting at Rimal Roastery) [judgment].
-- Greeting an occasion your client's staff do not observe is fine in
-  a neutral voice; do not borrow religious phrases as sales hooks.
+Greetings (craft, not dates):
 
-## National symbols
+- **Ramadan**: "Ramadan Kareem" and "Ramadan Mubarak" are both used; in
+  Arabic رمضان كريم، رمضان مبارك [unverified]. Greet from the day the
+  month is announced. Evenings carry more buying and engagement, so
+  schedule with the Social Media Manager; keep daytime food imagery
+  out of creative and keep offers about generosity, family and gifting
+  rather than pressure [judgment].
+- **Eid**: "Eid Mubarak" (عيد مبارك), also "كل عام وأنتم بخير"
+  [unverified]. Set delivery cut-offs honestly before Eid, from the
+  confirmed date.
+- **National Day**: the official name is Eid Al Etihad (عيد الاتحاد,
+  [unverified] in Arabic); keep the tone proud and respectful.
+- **Commemoration Day and Flag Day** are not public holidays; they are
+  content moments. On Commemoration Day run no sales or promotion; a
+  short, quiet message or silence is right [judgment].
+- Do not wish "Happy Ramadan" literally; use the standard greetings.
+  For December gifting (Rimal Roastery) use "Happy holidays" or
+  specific greetings, not religious phrases as sales hooks
+  [judgment].
 
-- The UAE flag guidelines list incorrect use: placing a logo or emblem
-  on the flag, altering its proportions for typography or decoration,
-  and use on edible items [S79]. Secondary reports add that the flag
-  cannot be used as a trademark or in advertising [unverified]. Keep
-  the flag unaltered and separate from brand marks; send any flag or
-  emblem layout to the client's counsel. No penalty figure is quoted
-  here because sources conflict.
-- Rulers' images, emblems and government logos need written approval
-  from the owner; the healthcare standard prohibits sovereignty symbols
-  without prior approval and government logos without explicit written
-  approval [S67].
+## National symbols and content that stays out
 
-## Content that stays out of copy
+The flag, emblem and portraits carry guidelines against commercial
+use; the sources and the permit position are in
+`media-content-standards.md` of the compliance pack. In copy and
+layout notes: no flag over or beside a logo, no ruler portrait as a
+sales hook, no flag on products, and send any exception to the
+client's counsel.
 
-The UAE government says media operators must follow national content
-standards, with TDRA monitoring online advertising [S60]. The
-standards in the 2018 guide include respect for God,
-Islamic beliefs and other heavenly religions, the government and its
-emblems, heritage and national unity; nothing against public morality;
-no witchcraft or astrology; no alcohol, narcotics or tobacco
-advertising; no exclusivity or disparagement claims; ads clearly
-identified as ads [S58]. That guide's PDF dates from 2018, and the
-Media Council may have updated it; check the current standards with
-the Account Manager [S58].
-
-Practical consequences:
+Themes the content standards exclude, as consequences for copy:
 
 1. No alcohol, tobacco, gambling, astrology, adult or dating content.
 2. No religious texts or sacred phrases as decoration or sales hooks.
@@ -95,47 +73,36 @@ Practical consequences:
    with a native reviewer.
 4. No images or wording that disrespect modesty norms; keep skincare
    and fitness tone factual.
-5. Disclose paid partnerships clearly at the start, with "#ad" style
-   labels; thanks to an advertiser is not enough per the guide [S58].
-6. Social advertisers and creators: reports say an advertiser permit
-   became mandatory from 1 February 2026 for those promoting products
-   for pay or free, with the permit number shown on the profile
-   [S59]. Check with the client whether their influencers hold one.
+5. Label every ad: put "Ad" or "إعلان" first in the caption or on
+   the creative; a hashtag alone does not label it. The rule and the
+   disclosure of paid or gifted content are in `media-content-standards.md`.
+6. Social advertisers and creators may need a permit from the National
+   Media Authority (formerly the UAE Media Council); see
+   `advertiser-and-creator-permits.md`. Ask the client whether their
+   influencers hold one before you write for them.
 
 ## Price and offer wording
 
 - Show prices in AED and say whether VAT is included.
-- Prices must be clear and legible; a surcharge for paying by card is
-  not allowed [S62]. The Ministry of Economy and Tourism describes unit
-  pricing (price per unit, not only selling price) as part of price
-  transparency [S63].
-- Advertising a discount needs the competent authority's consent
-  [S62], and Dubai retail promotions have required an approval
-  certificate from the economy department (the details and fees were
-  not confirmed on a current official page, so ask the client)
-  [unverified]. Never publish "up to 70%" without the permit and a real
-  price history.
-- Misleading price advertising or unclear labelling is penalised by
-  law; the government page describes imprisonment and fines for it [S61].
-  No figure is quoted here; ask counsel.
+- Price clarity, discounts, unit pricing and sale permits are in
+  `consumer-protection.md` and `promotions-and-competitions.md` of the
+  compliance pack. In copy: never publish "up to 70%" without the
+  permit and a real price history, and show the real "was" price,
+  dates and conditions.
 - Cash on delivery is common (28 per cent of Rimal's orders); say it
-  clearly at checkout and in ads that offer it.
+  clearly at checkout and in ads that offer it. Delivery and returns
+  wording follows the `ecommerce` pack.
 - Gifting and Ramadan offers: describe bundles by contents and price,
   not "worth AED X" unless the worth is true.
 
 ## Messaging and consent
 
-- Personal data, including marketing lists, falls under the federal data
-  protection law (Federal Decree-Law 45 of 2021), which prohibits
-  processing without consent except in listed cases [S64]. Secondary
-  commentary says it gives a right to object to direct marketing
-  [unverified]. Confirm consent records before any send.
-- Telemarketing is regulated: calls need permits and set hours, and
-  the Do Not Call registry applies, with set fines [S65]; marketing SMS
-  expects clear opt-in and
-  opt-out [S66]. These rules do not
-  cover WhatsApp or email directly; use the platform rules and
-  counsel's advice [S15].
+- Consent, marketing lists, telemarketing, marketing SMS, WhatsApp and
+  email are in `electronic-marketing.md` and `data-protection.md` of
+  the compliance pack. Marketing texts and messages on social apps are
+  covered there; read it before you write a template.
+- Confirm consent records before any send: for Rimal, 6,100 of the 9,400
+  addresses have consent on record.
 - Send times: avoid prayer-time clashes for time-critical messages
   [judgment]; follow the CRM Specialist for exact windows.
 
@@ -143,12 +110,12 @@ Practical consequences:
 
 - Healthcare: see
   [policy-safe wording](frameworks/policy-safe-wording.md). Dubai's
-  medical advertising standard requires the medical director's approval
-  and the licence number [S67].
-- Government and regulator logos and names: never use without
-  written approval [S67].
+  medical advertising standard requires the medical director's
+  approval and the licence number [S67].
+- Government and regulator logos and names: never use without written
+  permission [S67].
 - Free-zone companies: confirm which regulator governs the client's
-  advertising.
+  advertising (`map-of-regulators.md` in the compliance pack).
 
 ## Buying behaviour that changes the words
 
@@ -158,8 +125,8 @@ Practical consequences:
   pre-filled messages for it.
 - Delivery, returns and cash-on-delivery terms are objections; answer
   them in the copy.
-- Seasonal peaks: Ramadan (evening), Eid, summer travel exodus, back
-  to school, Dubai Shopping Festival, White Friday, National Day.
+- Seasonal peaks come from the `uae-market` planner; check it before
+  you plan copy volume.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

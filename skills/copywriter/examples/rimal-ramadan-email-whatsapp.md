@@ -1,13 +1,30 @@
-# Example: Ramadan email and WhatsApp, Rimal Roastery (fictional)
+# Copy deliverable (`copy-deliverable`)
+
+Example: Ramadan email and WhatsApp, Rimal Roastery (fictional)
+
+- Client: Rimal Roastery (fictional)
+- Version: v1, 2026-12-06
+- Author: `copywriter`
+- Status: in review
+- Built from: `lifecycle-map` v1,
+  `creative-brief` v1,
+  `creative-direction` v1
+- Reviews: `crm-email-specialist`: agree, 2026-12-06
+- Asset ids: `rim_flow_ramadan-e1_en`, `rim_flow_ramadan-e2_en`,
+  `rim_camp_eid-gift_en` (each with an `_ar` twin); WhatsApp
+  `rim_flow_ramadan-wa1_en` and `rim_camp_eid-gift-wa_en`
+- Sign-off: `creative-director`, pending
+- Client approval: pending, from the client's named approver
 
 Verified: 2026-12-06
 
 A finished `copy-deliverable` extract: a three-message sequence for the
-email list (9,400 contacts) and two WhatsApp templates for opted-in
-customers. Dates are given as "Ramadan" and set after the moon-sighting
-announcement [S75].
+email list (9,400 addresses, 6,100 with consent on record) and two
+WhatsApp templates for opted-in customers. Dates are given as "Ramadan"
+and "Eid": the `uae-market` calendar holds the estimates, and the dates
+are set after the announcement [S75].
 
-## Header
+## Brief
 
 - **Deliverable**: rimal-ramadan-sequence-v1.
 - **Job**: email and WhatsApp copy.
@@ -18,9 +35,15 @@ announcement [S75].
 - **Stage**: 4 to 5 (they know us).
 - **Single action**: order the Ramadan evening box (email 1), reorder
   (email 2), choose an Eid gift box (email 3).
-- **Permission**: list built from checkout opt-in and sign-up forms;
-  WhatsApp to customers who gave their number and agreed to messages
-  [S15]. Layla confirms the consent records before sending.
+- **Permission**: send only to the 6,100 addresses with consent on
+  record; the other 3,300 are not mailed until consent is recorded.
+  WhatsApp goes to customers who gave their number and agreed to
+  messages [S15]. Layla confirms the records before any send.
+- **Tracking**: links carry `utm_source=klaviyo`, `utm_medium=email`,
+  `utm_campaign=rim_flow_ramadan` (flow) or `rim_camp_eid-gift`
+  (campaign) and `utm_content` with the position (`hero`, `e2-cta`),
+  per the measurement pack's UTM convention; WhatsApp links use
+  `utm_source=whatsapp`, `utm_medium=whatsapp`.
 
 ## Voice-of-customer evidence
 
@@ -222,8 +245,15 @@ Checklist passed except Arabic native review and the confirms above.
 Open question: send time on the announcement evening, to be set with
 the CRM Specialist.
 
-## Hand-off notes
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Send only to 6,100 with consent | Layla | pre-release |
+| Confirm offer terms, delivery data | Layla, Omar | pre-release |
+| Native Arabic review | Acct Mgr | pre-release |
 
-- CRM Specialist: fallback for blank first names ("Hi there"); Arabic
-  segment gets the Arabic version; stop rules as listed.
-- Social Media Manager: reuse the Ramadan greeting wording in posts.
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `crm-email-specialist` | Build flow: fallbacks, stops, UTMs | on sign-off |
+| `social-media-manager` | Reuse greeting wording | on sign-off |

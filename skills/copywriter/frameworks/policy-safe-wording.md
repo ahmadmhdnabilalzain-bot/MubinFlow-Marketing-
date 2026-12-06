@@ -26,19 +26,19 @@ aesthetics clients (Sahaab) need all three.
   advertiser knows them. Broad references and a plain "you" are fine
   [S12]. Write "Laser hair removal, Jumeirah", not "Embarrassed by your
   hair?".
-- **Health and wellness (Meta)**: the page says weight-loss ads cannot
-  show side-by-side before-and-after images, and a revision dated July
-  2026 is reported to extend the side-by-side limit to anti-ageing
-  treatments; I could not re-open that revision, so re-read the
-  live page [S13][unverified]. Other cosmetic before-and-after images
-  are allowed for adults when they do not imply negative
-  self-perception [S13]. Also: no exaggerated results in a set time,
-  and 18+ targeting for weight-loss and cosmetic procedures [S13]. In
-  the UAE the local rule is stricter: before-and-after images are
-  conditioned on the same person, lens and no editing, with consent
-  and a no-guarantee statement; see healthcare advertising in the
-  [compliance](../../compliance/SKILL.md) pack
-  (`healthcare-advertising.md`).
+- **Health and wellness (Meta, page dated 23 July 2026)**: ads cannot
+  contain statements of inferiority about physical appearance; weight
+  loss or gain ads cannot depict a close-up on a body area by pinching
+  fat or claim results solely through wearable products; no clickbait
+  promising specific outcomes within a set timeframe without disclaimers
+  or qualifiers [S13]. For people 18 or older, ads may promote cosmetic
+  products, procedures and surgeries (the page lists dermal fillers,
+  injectables, laser and light treatments among others), and general
+  cosmetic products and procedures may depict before-and-after
+  transformation [S13]. In the UAE the local rule conditions such
+  images: same person, same lens, no editing, consent and a
+  no-guarantee statement; see `healthcare-advertising.md` in the
+  [compliance](../../compliance/SKILL.md) pack.
 - **Misleading practices (Meta)**: deceptive pricing, unauthorised
  endorsements and guaranteed returns are named examples [S14].
 - **Google Ads**: no inaccurate claims or improbable promised
@@ -92,9 +92,12 @@ regulator governs [S67].
   individual, same conditions, no editing software, a no-guarantee
   statement and the risks in the same size type [S67]. Dubai's
   regulator also reportedly told aesthetic clinics in August 2026 that
- edited images can bring disciplinary action [S68]. Default for
-  Sahaab: do not use before-and-after in paid media; organic use only
-  with Dr Reem's sign-off and the client's regulator confirmation.
+ edited images can bring disciplinary action [S68]. Agency working
+  rule for Sahaab [judgment]: before-and-after images are not used in
+  paid media; organic use only when Dr Reem has signed off and the
+  conditions in `healthcare-advertising.md` of the compliance pack
+  are met. This is stricter than the law, which conditions the images
+  and does not ban them in Dubai.
 - No fear-inducing or need-creating copy; no exploiting vulnerability
   [S67].
 - Never write a diagnosis or outcome promise. "Acne programme: a

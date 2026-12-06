@@ -13,8 +13,13 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
    to 40 for reel or short ad, 60 or more only to teach), the one
    action, the viewer's stage. Done when seconds per beat are
    budgeted.
-2. **Write the hook as picture plus words.** Two to three seconds:
-   the visual and the first spoken or on-screen line, each strong
+2. **Write the hook as picture plus words.** The hook is the first 3
+   seconds, because the measurement pack counts hook rate on 3-second
+   views (see its reach and engagement file). The first frame and the
+   first second must already carry the subject; open on it, not on a
+   build-up. Link:
+   [measurement](../../measurement/SKILL.md). Write the hook as the
+   visual and the first spoken or on-screen line, each strong
    alone ([hooks](../frameworks/headlines-hooks-ctas.md)). Write three
    hooks and pick one. Done when a muted viewer understands the
    promise.

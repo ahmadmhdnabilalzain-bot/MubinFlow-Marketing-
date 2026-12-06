@@ -1,9 +1,24 @@
-# Example: video script, Daleel Home Care (fictional)
+# Copy deliverable (`copy-deliverable`)
+
+Example: video script, Daleel Home Care (fictional)
+
+- Client: Daleel Home Care (fictional)
+- Version: v1, 2026-12-06
+- Author: `copywriter`
+- Status: in review
+- Built from: `video-brief` v1,
+  `creative-direction` v1,
+  `creative-brief` v1
+- Reviews: `social-media-manager`: agree, 2026-12-06
+- Asset ids: `dal_c0420_vid_9x16_en_v1` and `dal_c0420_vid_9x16_ar_v1`
+  (V2: `dal_c0421_vid_9x16_en_v1`)
+- Sign-off: `creative-director`, pending
+- Client approval: pending, from the client's named approver
 
 A finished `copy-deliverable` extract: a 25-second vertical ad, English
 voice-over with Arabic captions and an Arabic voice-over version.
 
-## Header
+## Brief
 
 - **Deliverable**: daleel-reel-callfirst-v1.
 - **Job**: video and reel script.
@@ -113,9 +128,15 @@ reads the script aloud before sign-off.
 Checklist passed except native Arabic review and the three confirms
 above. Open question for the Creative Director: V1 or V2 as the lead.
 
-## Hand-off notes
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Native Arabic read-aloud | Acct Mgr | pre-shoot |
+| Confirm call-first and window | Khalid, Mariam | pre-shoot |
+| Choose V1 or V2 as lead | `creative-director` | sign-off |
 
-- Designer: captions inside the platform's safe zone; Arabic text right
-  to left; keep each card under about six words.
-- Social Media Manager: pin the same offer in the first comment; use
-  the same wording as the landing page headline.
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `graphic-designer` | Captions in safe zone; Arabic RTL | on sign-off |
+| `social-media-manager` | Prepare post; offer in first comment | on sign-off |

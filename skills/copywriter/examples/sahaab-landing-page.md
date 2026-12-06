@@ -1,4 +1,18 @@
-# Example: bilingual landing page, Sahaab Skin Clinic (fictional)
+# Copy deliverable (`copy-deliverable`)
+
+Example: bilingual landing page, Sahaab Skin Clinic (fictional)
+
+- Client: Sahaab Skin Clinic (fictional)
+- Version: v1, 2026-12-06
+- Author: `copywriter`
+- Status: in review
+- Built from: `landing-page-spec` v1,
+  `creative-brief` v1,
+  `keyword-map` v1
+- Reviews: `seo-specialist`: agree, 2026-12-06
+- Asset ids: `sah_laser-hair_lp_en_v1` and `sah_laser-hair_lp_ar_v1`
+- Sign-off: `creative-director`, pending
+- Client approval: pending, from the client's named approver
 
 Verified: 2026-12-06
 
@@ -8,7 +22,7 @@ copy makes no outcome promise, uses no banned absolute wording and
 needs Dr Reem's sign-off and the regulator's advertising approval
 before it runs [S67].
 
-## Header
+## Brief
 
 - **Deliverable**: sahaab-laser-landing-v1.
 - **Job**: landing page copy.
@@ -164,6 +178,8 @@ and time; reply 1 to confirm or 2 to change.
 - Regulator: written approval before publication; Dr Reem is the
   named approver; no ads run until she approves and the regulator's
   requirement is confirmed with Faisal.
+- Language versions: separate URLs with reciprocal hreflang and a
+  fallback [S6].
 - Disclaimers: "Results and suitability vary; a doctor decides after
   assessment" appear under the how-it-works block.
 
@@ -173,9 +189,16 @@ Checklist passed except: licence number and doctor names to insert
 from the client; native Arabic review pending. Open question: does the
 male laser segment need its own page?
 
-## Hand-off notes
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Confirm workflow, licence number | Dr Reem | pre-release |
+| Regulator advertising approval | Faisal | pre-release |
+| Male laser page needed? | `creative-director` | sign-off |
+| Native Arabic review | Acct Mgr | pre-release |
 
-- Web developer: `lang="en"` and `lang="ar" dir="rtl"` on each page;
- reciprocal hreflang with a fallback [S6].
-- Designer: Arabic block order mirrors; the WhatsApp button text for
-  each language is its own.
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| Web Developer | lang, direction, hreflang per page | on sign-off |
+| `graphic-designer` | Mirror Arabic order; button text | on sign-off |

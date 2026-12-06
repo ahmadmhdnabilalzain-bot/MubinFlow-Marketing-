@@ -5,7 +5,7 @@
 - `skills/copywriter/`: 39 Markdown files: `SKILL.md` (router), 10
   playbooks, 15 frameworks, 1 template (`copy-deliverable`), 6 worked
   examples across all four fixture clients, 3 checklists,
-  `uae.md`, `tools.md` and `sources.md` (81 sources).
+  `uae.md`, `tools.md` and `sources.md` (70 sources).
 - `evals/copywriter/`: `scenarios.md` and `scenarios-2.md` (11
   scenarios) and `rubric.md`.
 
@@ -62,3 +62,15 @@
 - Arabic text in examples has not been reviewed by a native speaker.
 - No Arabic readability check exists in the pack; the English formula
   does not apply.
+
+## Alignment pass
+
+- `SKILL.md`: `## Acting alone` in four columns; release, sign-off and
+  client approval used in the standard's senses.
+- Template and examples carry the hand-off frame (header, Open items,
+  Hand-off).
+- `uae.md` reduced to craft consequences with links to the compliance
+  and `uae-market` packs for law, permits, consent and dates; sources
+  that duplicated those homes were removed (70 remain).
+- Video hook set at 3 seconds; subject lines follow the CRM pack's rule.
+- Meta health page re-stated from its 23 July 2026 wording.

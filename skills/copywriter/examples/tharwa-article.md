@@ -1,4 +1,18 @@
-# Example: SEO article, Tharwa Advisory (fictional)
+# Copy deliverable (`copy-deliverable`)
+
+Example: SEO article, Tharwa Advisory (fictional)
+
+- Client: Tharwa Advisory (fictional)
+- Version: v2, 2026-12-06
+- Author: `copywriter`
+- Status: in review
+- Built from: `keyword-map` v1,
+  `creative-brief` v1,
+  interview notes
+- Reviews: `seo-specialist`: agree, 2026-12-06
+- Asset ids: `thw_corp-tax-registration_art_en_v2`
+- Sign-off: `creative-director`, pending
+- Client approval: pending, from the client's named approver
 
 Verified: 2026-12-06
 
@@ -8,7 +22,7 @@ published version carries the figures the managing partner confirms
 from the Federal Tax Authority on the day, each with its date. The
 claims log shows which figures are pending and who supplies them.
 
-## Header
+## Brief
 
 - **Deliverable**: tharwa-corp-tax-registration-article-v2.
 - **Job**: SEO article from a content brief.
@@ -139,9 +153,15 @@ in your documents and what the authority's guidance says.
 Checklist passed except claims pending from Hessa. Open question: does
 the client want her named as author or a "Tharwa team" byline?
 
-## Hand-off notes
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Supply rules, deadlines, dates | Hessa | pre-release |
+| Confirm documents list | Arjun | pre-release |
+| Byline: Hessa or the team? | `creative-director` | sign-off |
 
-- SEO Specialist: add a table of contents; FAQ schema only if a real
-  FAQ section is added; internal link to the VAT guide; set a review
-  reminder three months after the sign-off date.
-- Designer: callout box for the "Guidance for founders" line.
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `seo-specialist` | Contents list; link VAT guide; reminder | on sign-off |
+| `graphic-designer` | Callout box for guidance line | on sign-off |
