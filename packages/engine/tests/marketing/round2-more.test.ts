@@ -15,10 +15,14 @@ const NOW = "2026-12-20T10:00:00Z";
 const at = (min: number) => new Date(Date.parse(NOW) + min * 60_000)
   .toISOString().replace(".000", "");
 const item = (n: number, client: string, min: number, extra: object = {}) =>
-  ({ action: action(c, { id: uid(n), client, dueAt: at(min) }),
-    platform: "instagram", ...extra });
+  action(c, { id: uid(n), client, dueAt: at(min), ...extra });
+const pd = classBy((x) => x.kind === "paid" && x.level2 === "standing"
+  && x.owner !== "all");
+const money = (n: number, client: string, min: number, rec?: string) =>
+  action(pd, { id: uid(n), client, dueAt: at(min), amount: "10.00",
+    ...(rec ? { allowedBy: { by: "standing", record: rec } } : {}) });
 const base = (over: object = {}): MarketingDueInput => ({ now: NOW,
-  items: [], lastServed: [], shared: [],
+  actions: [], lastServed: [], shared: [],
   connections: ["c-a", "c-b", "c-c"].map((client) => ({ client,
     platform: "instagram", state: "linked" })),
   daily: ["c-a", "c-b", "c-c"].map((client) => ({ client,
@@ -32,19 +36,19 @@ const go = (i: MarketingDueInput) => {
 
 describe("9. due", () => {
   it("refuses the same action id twice", () => {
-    const i = base({ items: [item(1, "c-a", -5), item(1, "c-a", -4)] });
+    const i = base({ actions: [item(1, "c-a", -5), item(1, "c-a", -4)] });
     expect(marketingDue(i)).toMatchObject({ ok: false,
       code: "invalid-request" });
   });
   it("holds a platform action with no daily-limit row", () => {
-    const r = go(base({ items: [item(1, "c-a", -5)], daily: [] }));
+    const r = go(base({ actions: [item(1, "c-a", -5)], daily: [] }));
     expect(r.now).toEqual([]);
     expect(r.held[0]).toMatchObject({ code: "no-limit-known" });
   });
   it("serves the least recently served client first when short", () => {
     const items = [item(1, "c-a", -50), item(2, "c-b", -10),
       item(3, "c-c", -5)];
-    const r = go(base({ items, shared: [{ platform: "instagram",
+    const r = go(base({ actions: items, shared: [{ platform: "instagram",
       remaining: 2 }], lastServed: [
       { client: "c-a", at: "2026-12-20T09:55:00Z" },
       { client: "c-b", at: "2026-12-20T08:00:00Z" }] }));
@@ -54,32 +58,38 @@ describe("9. due", () => {
   });
   it("a client never served goes before one served", () => {
     const items = [item(1, "c-a", -50), item(2, "c-b", -5)];
-    const r = go(base({ items, shared: [{ platform: "instagram",
+    const r = go(base({ actions: items, shared: [{ platform: "instagram",
       remaining: 1 }], lastServed: [{ client: "c-a",
       at: "2026-12-19T08:00:00Z" }] }));
     expect(r.now).toEqual([uid(2)]);
   });
   it("keeps a running spend: ten of 10.00 against 50.00 take five", () => {
-    const items = Array.from({ length: 10 }, (_, n) => item(n + 1, "c-a",
-      -30 + n, { amount: "10.00" }));
-    const r = go(base({ items, spend: spendFacts({ budget: "50.00" }) }));
+    const items = Array.from({ length: 10 }, (_, n) => money(n + 1, "c-a",
+      -30 + n));
+    const r = go(base({ actions: items,
+      spend: spendFacts({ budget: "50.00" }) }));
     expect(r.now.length).toBe(5);
     expect(r.held.every((h) => h.code === "above-budget")).toBe(true);
   });
   it("keeps a running record usage: a cap and a daily limit", () => {
-    const rec = { id: "rec-1", client: CLIENT, budgetCap: "30.00",
+    const rec = { id: "rec-1", client: "c-a", budgetCap: "30.00",
       perDay: 2 };
-    const items = Array.from({ length: 5 }, (_, n) => item(n + 1, "c-a",
-      -30 + n, { amount: "10.00", record: { ...rec, client: "c-a" } }));
+    const items = Array.from({ length: 5 }, (_, n) => money(n + 1, "c-a",
+      -30 + n, "rec-1"));
     const u = { ...usage({ id: "rec-1" }), client: "c-a" };
-    const r = go(base({ items, usage: [u],
+    const r = go(base({ actions: items, records: [rec], usage: [u],
       spend: spendFacts({ budget: "900.00" }) }));
     expect(r.now.length).toBe(2);
     expect(r.held.map((h) => h.code)).toEqual(Array(3).fill("record-limit"));
   });
   it("an amount with no spend facts is invalid", () => {
-    const i = base({ items: [item(1, "c-a", -5, { amount: "1.00" })] });
+    const i = base({ actions: [money(1, "c-a", -5)] });
     expect(marketingDue(i).ok).toBe(false);
+  });
+  it("a standing action with no limits row is held", () => {
+    const i = base({ actions: [money(1, "c-a", -5, "rec-1")],
+      spend: spendFacts() });
+    expect(go(i).held[0]).toMatchObject({ code: "record-limit" });
   });
 });
 

@@ -23,7 +23,7 @@ const run = (e: Entry, status: string, move: MarketingMove, f = {},
   marketingApplyMove(envelope(e, { status, ...patch }), move, facts(e, f));
 const code = (r: ReturnType<typeof run>) => (r.ok ? "ok" : r.code);
 const standingRec = (over: object = {}) => recordOf(
-  coveringKind(unlessStanding()), { id: "calendar-1", client: "Test Client",
+  coveringKind(unlessStanding()), { id: "calendar-1", client: "test-client",
     ...over }) as never;
 const signed = { signOff: { by: "x", date: D1 } };
 const sOff = (e: Entry) => ({ signOff: { by: signer(e), date: D1 } });

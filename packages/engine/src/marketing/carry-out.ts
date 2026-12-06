@@ -46,8 +46,10 @@ const Dates = z.object({ at: Timestamp, withdrawnAt: Timestamp.optional() });
 /** A stored action, today's facts, the flags raised and the releases. */
 export type MarketingCarryInput = {
   action: MarketingAction;
-  facts: Omit<MarketingActionRequest,
-    "action" | "agent" | "client" | "flags">;
+  /** Today's facts. The platform, item, Arabic flag and amount are the
+   * stored action's own. */
+  facts: Omit<MarketingActionRequest, "action" | "agent" | "client"
+    | "flags" | "platform" | "item" | "arabic" | "amount">;
   flags: readonly { id: MarketingNeverId; raisedAt: string }[];
   releases: readonly MarketingRelease[];
 };
@@ -112,9 +114,9 @@ function spendRefusal(i: MarketingCarryInput):
   MarketingRefusal<MarketingCarryCode> | null {
   const c = MARKETING_ACTION_CLASSES.find((x) => x.id === i.action.classId);
   const f = i.facts;
-  if (c?.kind !== "paid" || f.amount === undefined || !f.spend) return null;
-  const s = marketingSpendCheck({ ...f.spend, amount: f.amount,
-    self: i.action.id });
+  const amount = i.action.amount;
+  if (c?.kind !== "paid" || amount === undefined || !f.spend) return null;
+  const s = marketingSpendCheck({ ...f.spend, amount, self: i.action.id });
   return s.ok ? null : no(s.code === "above-budget" ? "above-budget"
     : "invalid-request", s.message);
 }
@@ -139,8 +141,13 @@ export function marketingMayCarryOut(
   }
   const own = input.facts.spend && { ...input.facts.spend,
     actions: input.facts.spend.actions.filter((x) => x.id !== a.data.id) };
+  const x = a.data;
   const d = marketingDecideAction({
     ...input.facts, ...(own ? { spend: own } : {}),
+    ...(x.platform ? { platform: x.platform } : {}),
+    ...(x.item ? { item: x.item.id } : {}),
+    ...(x.carriesArabic === undefined ? {} : { arabic: x.carriesArabic }),
+    ...(x.amount ? { amount: x.amount } : {}),
     action: a.data.classId, agent: a.data.agent,
     client: a.data.client, flags: input.flags.map((f) => f.id),
   });
@@ -183,7 +190,7 @@ type Running = { usage: Map<string, MarketingStandingUsage>;
 function record(run: Running, item: MarketingBatchInput["items"][number],
   answer: MarketingCarryAnswer): void {
   const rec = item.facts.record;
-  const amount = item.facts.amount;
+  const amount = item.action.amount;
   if (answer.ok && answer.via === "decision" && answer.basis === "standing"
     && rec && run.usage.has(rec.id)) {
     run.usage.set(rec.id, bump(run.usage.get(rec.id)!, amount,

@@ -63,7 +63,7 @@ export function envelope(
   patch: Record<string, unknown> = {},
 ): MarketingEnvelope {
   return {
-    artifact: e.id, client: "Test Client", version: 1, date: DAY0,
+    artifact: e.id, client: "test-client", version: 1, date: DAY0,
     author: e.producer, status: "draft", builtFrom: [], reviews: [],
     openItems: [], handOff: [], ...patch,
   } as MarketingEnvelope;

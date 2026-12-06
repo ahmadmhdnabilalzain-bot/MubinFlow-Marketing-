@@ -19,9 +19,11 @@ const noOne = MARKETING_NEVER.find((n) => n.person === "no-one")!
 
 function input(c: Class, over: Partial<MarketingCarryInput> = {},
   facts: object = {}): MarketingCarryInput {
-  const { action: _a, agent: _g, client: _c, flags: _f, ...rest } =
-    request(c, { level: 1, ...facts });
-  return { action: action(c), facts: rest, flags: [], releases: [],
+  const { action: _a, agent: _g, client: _c, flags: _f, platform: _p,
+    item: _i, arabic, amount, ...rest } = request(c, { level: 1, ...facts });
+  const own = { ...(amount && c.kind === "paid" ? { amount } : {}),
+    ...(arabic !== undefined ? { carriesArabic: arabic } : {}) };
+  return { action: action(c, own), facts: rest, flags: [], releases: [],
     ...over };
 }
 const run = (i: MarketingCarryInput) => marketingMayCarryOut(i);

@@ -28,16 +28,17 @@ export function marketingMoneyOf(fils: number): string {
   return `${whole}.${String(fils - whole * 100).padStart(2, "0")}`;
 }
 
-const Campaign = z.strictObject({
+const Campaign = z.looseObject({
   id: Id,
   total: Money,
   totalEnforced: z.boolean(),
 });
-const Stored = z.strictObject({
+const Stored = z.looseObject({
   id: Id,
-  amount: Money,
+  amount: Money.optional(),
   state: MarketingActionState,
   campaign: Id.optional(),
+  item: z.looseObject({ type: z.string(), id: z.string() }).optional(),
 });
 const Input = z.strictObject({
   amount: Money,
@@ -50,6 +51,9 @@ const Input = z.strictObject({
 });
 
 /** What the check reads: the paid action and what is committed.
+ * `campaigns` are `MarketingPlatformCampaign` records and `actions`
+ * are stored `MarketingAction` records (extra fields are ignored); an
+ * action's `campaign` is its `item` when that is a campaign.
  *
  * The host passes, for the period's boosting budget, and so that
  * nothing is counted twice or left out:
@@ -99,9 +103,12 @@ function actionFils(i: Parsed, enforced: Map<string, number>): number {
   for (const a of i.actions) {
     if (a.id === i.self || seen.has(a.id)) continue;
     seen.add(a.id);
-    const inside = a.campaign !== undefined
-      && (enforced.has(a.campaign) || reported.has(a.campaign));
-    if (OPEN.includes(a.state) || (a.state === "done" && !inside)) {
+    const camp = a.campaign
+      ?? (a.item?.type === "campaign" ? a.item.id : undefined);
+    const inside = camp !== undefined
+      && (enforced.has(camp) || reported.has(camp));
+    if (a.amount !== undefined && (OPEN.includes(a.state)
+      || (a.state === "done" && !inside))) {
       sum += marketingFils(a.amount);
     }
   }

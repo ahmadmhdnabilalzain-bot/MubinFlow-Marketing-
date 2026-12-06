@@ -26,7 +26,7 @@ const run = (e: Entry, status: string, move: unknown, f: object = {},
 const code = (r: ReturnType<typeof run>) => (r.ok ? "ok" : r.code);
 const sOff = (e: Entry, date = D1) => ({ signOff: { by: signer(e), date } });
 const rec = (over: object = {}) => recordOf(
-  coveringKind(unlessStanding()), { id: "calendar-1", client: "Test Client",
+  coveringKind(unlessStanding()), { id: "calendar-1", client: "test-client",
     ...over }) as never;
 
 describe("invalid moves", () => {

@@ -4,6 +4,7 @@ import {
   MARKETING_ACTION_CLASSES,
   MARKETING_NEVER,
   MarketingAgentId,
+  MarketingClientId,
   MarketingNeverId,
   MarketingPlatformId,
   MarketingStandingRelease as StandingRecord,
@@ -83,7 +84,7 @@ const Level = z.union([z.literal(0), z.literal(1), z.literal(2)]);
 const RequestShape = z.object({
   action: z.string(),
   agent: MarketingAgentId,
-  client: text(1, 120),
+  client: MarketingClientId,
   level: Level,
   today: IsoDate,
   amount: Money.optional(),

@@ -98,8 +98,15 @@ export const codeOf = (d: { ok: boolean; code?: string }) =>
 
 /** A stored action of a class, with changes. */
 export function action(c: Class, over: object = {}): MarketingAction {
+  const hard = ["public", "paid", "sent-to-people", "live-change"]
+    .includes(c.kind);
   return { id: uid(1), client: CLIENT, classId: c.id, agent: agentOf(c),
     payload: { type: "post", ref: uid(2), hash: HASH },
+    ...(hard ? { platform: "instagram",
+      item: { type: "calendar-slot", id: "slot-1" } } : {}),
+    ...(c.kind === "public" || c.kind === "paid"
+      ? { carriesArabic: false } : {}),
+    ...(c.kind === "paid" ? { amount: "50.00" } : {}),
     dueAt: "2026-12-20T08:00:00Z", idempotencyKey: "idem-0000001",
     allowedBy: { by: "person", release: uid(3) }, state: "stored",
     attempts: 0, ...over } as MarketingAction;

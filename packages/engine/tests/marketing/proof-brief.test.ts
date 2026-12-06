@@ -66,9 +66,9 @@ function build(k: Case) {
       .fromLevel === 2 ? 2 : k.level === 2 ? 2 : 1,
     states: { ...record(c).states, ...k.states }, ...(k.spoil ?? {}) })
     : undefined;
-  const facts = { level: k.level, today: TODAY, amount: money(k.amount),
-    platform: "instagram" as const, item: "slot-1", replies: "agents" as
-    const, totalEnforced: true, arabic: k.arabic, holds: [],
+  const amount = money(k.amount);
+  const facts = { level: k.level, today: TODAY, replies: "agents" as
+    const, totalEnforced: true, holds: [],
     ...(k.arabicCheck === undefined ? {} : { arabicCheck: k.arabicCheck }),
     clientReleasedPiece: k.piece, spend: spendFacts(),
     ...(rec ? { record: rec } : {}),
@@ -79,7 +79,10 @@ function build(k: Case) {
       : []),
     ...(k.hasOpRel ? [operatorRelease({ id: uid(32),
       ...(k.opRel ?? {}) })] : [])];
-  return { c, flags, rec, facts, rels };
+  const own = { ...(c.kind === "paid" ? { amount } : {}),
+    ...(c.kind === "public" || c.kind === "paid"
+      ? { carriesArabic: k.arabic } : {}) };
+  return { c, flags, rec, facts, rels, own, amount };
 }
 
 /** A release that is a person's, of this exact action, in force. */
@@ -117,8 +120,8 @@ describe("nothing outward is allowed without a record or a person", () => {
   it("holds for random actions, records, flags, Arabic and releases", () => {
     const seen = { decision: 0, person: 0 };
     fc.assert(fc.property(arb, (k) => {
-      const { c, flags, rec, facts, rels } = build(k);
-      const out = marketingMayCarryOut({ action: action(c), facts, flags:
+      const { c, flags, rec, facts, rels, own, amount } = build(k);
+      const out = marketingMayCarryOut({ action: action(c, own), facts, flags:
         flags.map((id) => ({ id, raisedAt: FLAG_AT })), releases: rels });
       if (!out.ok) return;
       expect(k.flags.noOne).toBe(false);
@@ -127,7 +130,7 @@ describe("nothing outward is allowed without a record or a person", () => {
         expect(c.standing).not.toBeNull();
         expect(flags).toEqual([]);
         expect(rec).toBeDefined();
-        expect(fitting(rec!, c, k.level, facts.amount,
+        expect(fitting(rec!, c, k.level, c.kind === "paid" ? amount : "0.00",
           facts.usage?.amountSpent)).toBe(true);
         expect(k.level).toBeGreaterThan(0);
         if (c.kind === "public" || c.kind === "paid") {

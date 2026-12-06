@@ -43,12 +43,8 @@ const Limits = z.strictObject({
 });
 const Input = z.strictObject({
   now: Timestamp,
-  items: z.array(z.strictObject({
-    action: MarketingAction,
-    platform: MarketingPlatformId.optional(),
-    amount: Money.optional(),
-    record: Limits.optional(),
-  })),
+  actions: z.array(MarketingAction),
+  records: z.array(Limits).optional(),
   connections: z.array(z.strictObject({
     client: MarketingClientId,
     platform: MarketingPlatformId,
@@ -78,11 +74,12 @@ const Input = z.strictObject({
  * no row is held (`no-limit-known`), never unlimited. `lastServed`
  * is when each client last had an action carried out; when the shared
  * quota cannot serve everyone, clients are served in rotation, the
- * least recently served first. An item with an `amount` is judged
- * against `spend` and, with its `record` limits, against `usage` taken
- * once and kept running: each action taken adds its amount and count
- * to the record's usage and its amount to the committed spend before
- * the next is judged. `spend.actions` leaves out the items listed. */
+ * least recently served first. An action with an `amount` is judged
+ * against `spend` and, when it was allowed by a standing release, the
+ * limits in `records` for that record, against `usage` taken once and
+ * kept running: each action taken adds its amount and count to the
+ * record's usage and its amount to the committed spend before the next
+ * is judged. `spend.actions` leaves out the actions listed. */
 export type MarketingDueInput = z.input<typeof Input>;
 
 /** The actions to carry out now, in order, and those held with why. */
@@ -92,7 +89,9 @@ export type MarketingDueAnswer =
   | MarketingRefusal<MarketingDueCode>;
 
 type Parsed = z.infer<typeof Input>;
-type Item = Parsed["items"][number];
+type Action = z.infer<typeof MarketingAction>;
+type Item = { action: Action; platform: Action["platform"];
+  amount: Action["amount"]; record: z.infer<typeof Limits> | undefined };
 const MESSAGES: Record<MarketingHeldCode, string> = {
   "connection-not-linked": "The platform is not linked: link it again.",
   "no-limit-known": "The platform's daily limit is not known.",
@@ -149,7 +148,9 @@ function platformBlock(p: Parsed, it: Item, run: Running):
 function recordBlock(it: Item, today: string, run: Running):
   MarketingHeldCode | null {
   const rec = it.record;
-  if (!rec) return null;
+  if (!rec) {
+    return it.action.allowedBy.by === "standing" ? "record-limit" : null;
+  }
   const u = run.usage.get(rec.id);
   const fils = marketingFils(it.amount ?? "0.00");
   const spent = u ? marketingFils(u.amountSpent) : 0;
@@ -200,12 +201,12 @@ export function marketingDue(input: MarketingDueInput): MarketingDueAnswer {
   const bad = (m: string) => marketingRefuse("invalid-request" as const, m);
   if (!r.success) return bad("The request is not valid.");
   const p = r.data;
-  const ids = p.items.map((i) => i.action.id);
+  const ids = p.actions.map((a) => a.id);
   if (new Set(ids).size !== ids.length) {
     return bad("An action is listed twice.");
   }
   const spend = p.spend as MarketingSpendFacts | undefined;
-  if (p.items.some((i) => i.amount !== undefined) && !spend) {
+  if (p.actions.some((a) => a.amount !== undefined) && !spend) {
     return bad("An amount needs the spend facts.");
   }
   const run: Running = { used: new Map(),
@@ -216,8 +217,11 @@ export function marketingDue(input: MarketingDueInput): MarketingDueAnswer {
   const today = p.now.slice(0, 10);
   const take: Item[] = [];
   const held: Extract<MarketingDueAnswer, { ok: true }>["held"] = [];
-  const due = p.items.filter((i) => i.action.state === "stored"
-    && time(i.action.dueAt) <= time(p.now));
+  const due: Item[] = p.actions.filter((a) => a.state === "stored"
+    && time(a.dueAt) <= time(p.now)).map((a) => ({ action: a,
+    platform: a.platform, amount: a.amount, record: a.allowedBy.by
+      === "standing" ? p.records?.find((r) => r.id
+        === (a.allowedBy as { record: string }).record) : undefined }));
   for (const it of turns(due, p.lastServed)) {
     const why = platformBlock(p, it, run) ?? recordBlock(it, today, run)
       ?? budgetBlock(it, run);

@@ -31,9 +31,11 @@ const persons = (d: ReturnType<typeof marketingDecideAction>) =>
 
 function carry(c: Class, facts: object, over: Partial<MarketingCarryInput>
   = {}): MarketingCarryInput {
-  const { action: _a, agent: _g, client: _c, flags: _f, ...rest } =
-    request(c, facts);
-  return { action: action(c), facts: rest, flags: [], releases: [],
+  const { action: _a, agent: _g, client: _c, flags: _f, platform: _p,
+    item: _i, arabic, amount, ...rest } = request(c, facts);
+  const own = { ...(amount && c.kind === "paid" ? { amount } : {}),
+    ...(arabic !== undefined ? { carriesArabic: arabic } : {}) };
+  return { action: action(c, own), facts: rest, flags: [], releases: [],
     ...over };
 }
 
@@ -106,7 +108,7 @@ describe("3. one usage snapshot, many actions", () => {
   const item = (n: number) => { const i = carry(c, { level: 2,
     amount: "10.00", record: rec, usage: undefined });
     const { usage: _u, spend: _s, ...facts } = i.facts;
-    return { ...i, action: action(c, { id: uid(100 + n),
+    return { ...i, action: action(c, { id: uid(100 + n), amount: "10.00",
       idempotencyKey: `idem-${String(n).padStart(8, "0")}` }), facts }; };
   const run = (n: number, spend = spendFacts()) =>
     marketingMayCarryOutBatch({ items: Array.from({ length: n }, (_, k) =>
