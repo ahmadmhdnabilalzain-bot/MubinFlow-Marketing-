@@ -15,7 +15,7 @@ Short names for page addresses used below:
 
 1. Anthropic's interface today
 2. Google's Gemini interface today
-3. Other makers with a public interface
+3. Other makers with a public interface (includes Doubao Seed 2.0 Pro)
 4. Narrow tools that measure
 5. What such a model is known to get wrong
 6. Not found
@@ -35,6 +35,8 @@ sections 3 to 5; this file holds sections 6 and 7.
 - Pronunciation scoring for Arabic, open or paid.
 - Judder, flicker and banding tools other than VMAF CAMBI and the
   FFmpeg filters above.
+- Doubao Seed 2.0 Pro: Arabic speech, audio input for Pro, price
+  columns, longest video, UAE sign-up route, data processing page.
 - Music tempo, key and mood tool details (Essentia, librosa, madmom
   not read in depth).
 
@@ -56,3 +58,9 @@ Azure per-locale table, madmom, pyiqa, Whisper, Mistral Voxtral.
   the audio page says it is downsampled to 16 Kbps.
 - Argon: models page treats it as deprecated yet still lists it among
   the Gemini 4 models and gives it the same price as Carbon.
+- Doubao: international catalogue says seed-2-0 models are in
+  `eu-west-1`; the region page lists only `seed-2-0-lite` there.
+- Doubao: base64 video limit given as under 50 MB and under 10 MB on
+  the same page.
+- Doubao: the Seed page says the series understands audio; the
+  domestic audio list omits Pro.
