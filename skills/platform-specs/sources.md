@@ -413,3 +413,48 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: WhatsApp media types and size limits
+
+## S48
+- title: CSS support in HTML emails
+- publisher: Google for Developers (Gmail)
+- url: https://developers.google.com/workspace/gmail/design/css
+- published: 2026-11-24
+- retrieved: 2026-12-06
+- tier: P
+- supports: Gmail CSS limits, style block cap, dark theme handling
+
+## S49
+- title: Why is my email being clipped?
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115000591251
+- published: 2026-10-27
+- retrieved: 2026-12-06
+- tier: X
+- supports: Gmail clipping thresholds
+
+## S50
+- title: Review and decrease the size of marketing emails
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/marketing-email/review-and-decrease-the-size-of-marketing-emails
+- published: 2026-11-10
+- retrieved: 2026-12-06
+- tier: X
+- supports: 102 KB clipping figure and size reduction
+
+## S51
+- title: Word 2007 HTML and CSS Rendering Capabilities in Outlook 2007
+- publisher: Microsoft Learn (archived)
+- url: https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)
+- published: 2006-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: Outlook Word rendering engine limits
+
+## S52
+- title: Dark Mode Support in WebKit
+- publisher: WebKit
+- url: https://webkit.org/blog/8840/dark-mode-support-in-webkit/
+- published: 2019-05-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: Apple Mail dark mode and color-scheme behaviour
