@@ -142,7 +142,8 @@ void main(){ vec2 f=vec2(uv.x,1.-uv.y);
 by the lead's note, [unverified] here) compiled and drew 29 of its 482
 shaders byte-identically in the survey [S66]; the two above are my own,
 so nothing is borrowed. Both compiled and drew under software graphics
-(SwiftShader), twice with the same bytes. The grain is a hash of position and `p`, not a random
+(SwiftShader), twice with the same bytes. The grain is a hash of position and
+`p`, not a random
 call, so it does not shimmer between renders.
 
 ## A capture loop with no framework (30 lines)
