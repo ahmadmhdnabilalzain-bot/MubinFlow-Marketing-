@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { problems } from '../../../src/families/graphics/chart';
+import {
+  pointsOf, sharesOf, spanOf,
+} from '../../../src/families/graphics/chartline';
 import { arcs, swept } from '../../../src/families/graphics/chartdonut';
 import {
   digitsOf, endOf, figure, fmt, growth, labelIn, mix, parseValues,
@@ -95,4 +98,35 @@ describe('refusals', () => {
     expect(problems(with_({ labels }), 90).join(' '))
       .toMatch(/mix no languages/);
   });
+});
+
+describe('line', () => {
+  const ctx = { safe: { top: 269, bottom: 672, left: 65, right: 65 },
+    canvas: { width: 1080, height: 1920 } } as never;
+
+  it('puts the largest value at the top of the plot and zero on the base',
+    () => {
+      const pts = pointsOf(ctx, [0, 50, 100], 100, false);
+      expect(pts[0]?.[1]).toBeGreaterThan(pts[2]?.[1] as number);
+      expect(pts[2]?.[1]).toBeCloseTo(44 + 70, 9);
+      expect(pts[0]?.[1]).toBeCloseTo(760 - 44 - 70, 9);
+    });
+
+  it('runs left to right, and right to left for Arabic labels', () => {
+    const en = pointsOf(ctx, [1, 2, 3], 3, false);
+    const ar = pointsOf(ctx, [1, 2, 3], 3, true);
+    expect((en[0]?.[0] as number)).toBeLessThan(en[2]?.[0] as number);
+    expect((ar[0]?.[0] as number)).toBeGreaterThan(ar[2]?.[0] as number);
+  });
+
+  it('shares of the length rise from 0 to 1, so dots follow the line',
+    () => {
+      const s = sharesOf(pointsOf(ctx, [10, 40, 20, 90], 100, false));
+      expect(s[0]).toBe(0);
+      expect(s[3]).toBeCloseTo(1, 12);
+      for (let i = 1; i < s.length; i++) {
+        expect(s[i] as number).toBeGreaterThan(s[i - 1] as number);
+      }
+      expect(spanOf(T, 6)).toBe(30);
+    });
 });

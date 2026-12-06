@@ -33,10 +33,12 @@ export function rows(ctx: Ctx, d: Data, o: BarOpts): StudioNode[] {
     const far = o.rtl ? 'left' : 'right';
     const value = figure(v, o.decimals, o.unit, o.look.digits);
     return [
-      textAt(ctx, `l${i}`, d.labels[i] as never, { x: PAD, y, w: w * 0.62,
-        px: 38, weight: 400, color: o.look.text, align: side }),
-      textAt(ctx, `v${i}`, value, { x: PAD + w * 0.5, y, w: w * 0.5,
-        px: 38, weight: 700, color: o.look.text, align: far, opacity: a }),
+      textAt(ctx, `l${i}`, d.labels[i] as never, { y, px: 38, weight: 400,
+        x: o.rtl ? PAD + w * 0.38 : PAD, w: w * 0.62, color: o.look.text,
+        align: side }),
+      textAt(ctx, `v${i}`, value, { y, px: 38, weight: 700, opacity: a,
+        x: o.rtl ? PAD : PAD + w * 0.62, w: w * 0.38, color: o.look.text,
+        align: far }),
       { key: `t${i}`, tag: 'div', style: { position: 'absolute', left: PAD,
         top: y + 62, width: w, height: 26, borderRadius: 13,
         background: mix(o.look.panel, o.look.text, 0.12) } },

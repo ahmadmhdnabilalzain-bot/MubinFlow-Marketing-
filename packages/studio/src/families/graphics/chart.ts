@@ -4,12 +4,13 @@ import { p, type TextValue } from '../../props';
 import { exitFade } from '../../textkit';
 import { columns, columnsHeight, rows, rowsHeight } from './chartbar';
 import { donut, donutHeight } from './chartdonut';
+import { lineHeight, lines } from './chartline';
 import {
   endOf, enterOf, panelNode, panelTop, parseValues, type Look, type Timing,
 } from './chartkit';
 
 interface Props {
-  type: 'bar' | 'donut';
+  type: 'bar' | 'line' | 'donut';
   layout: 'rows' | 'columns';
   values: string;
   labels: TextValue[];
@@ -41,6 +42,7 @@ export const axisMax = (pr: Props, values: number[]): number =>
 
 function height(pr: Props, n: number): number {
   if (pr.type === 'donut') return donutHeight(n);
+  if (pr.type === 'line') return lineHeight;
   return pr.layout === 'columns' ? columnsHeight : rowsHeight(n);
 }
 
@@ -50,6 +52,7 @@ function marks(pr: Props, ctx: Ctx, values: number[]): StudioNode[] {
   const o = { look: look(pr), t: timing(pr), max: axisMax(pr, values),
     highlight: pr.highlight, decimals: pr.decimals, unit: pr.unit ?? '', rtl };
   if (pr.type === 'donut') return donut(ctx, d, o);
+  if (pr.type === 'line') return lines(ctx, d, o);
   return pr.layout === 'columns' ? columns(ctx, d, o) : rows(ctx, d, o);
 }
 
@@ -67,7 +70,7 @@ export function problems(pr: Props, clip: number): string[] {
   }
   const out: string[] = [];
   const n = values.length;
-  const cap = pr.type === 'donut' ? 5 : pr.layout === 'columns' ? 6 : 6;
+  const cap = pr.type === 'donut' ? 5 : 6;
   if (n < 2 || n > cap) {
     out.push(`property "values": a ${pr.type} chart takes 2 to ${cap} `
       + `values, not ${n}`);
@@ -81,7 +84,7 @@ export function problems(pr: Props, clip: number): string[] {
   }
   if (values.some((v) => v < 0)) {
     out.push('property "values": a bar starts at zero and a negative '
-      + 'value would hang below it; split the chart or use a line');
+      + 'value would hang below it; split the chart');
   }
   if (pr.max !== undefined && pr.max < Math.max(...values)) {
     out.push(`property "max": ${pr.max} is below the largest value; the `
@@ -99,7 +102,7 @@ export const chart = defineComponent<Props>({
   meta: {
     id: 'gfx-chart',
     family: 'graphics',
-    purpose: 'Bars or a donut that build mark by mark on a solid '
+    purpose: 'Bars, a line or a donut that build mark by mark on a solid '
       + 'designed panel: zero baseline, one scale, no overshoot, the '
       + 'value of each mark in after it settles. Arabic reads right to '
       + 'left; portrait gets rows, not squeezed columns.',
@@ -115,7 +118,8 @@ export const chart = defineComponent<Props>({
     },
   },
   props: [
-    p.oneOf('type', 'bar or donut.', ['bar', 'donut'], 'bar'),
+    p.oneOf('type', 'bar, line or donut.', ['bar', 'line', 'donut'],
+      'bar'),
     p.oneOf('layout', 'Bars: rows (portrait) or columns.',
       ['rows', 'columns'], 'rows'),
     p.str('values', 'Numbers separated by commas, one per label.'),

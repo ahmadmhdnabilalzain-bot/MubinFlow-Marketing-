@@ -42,8 +42,9 @@ export function stripAt(v: number, decimals: number, place: number): number {
   return digit + k * k * (3 - 2 * k);
 }
 
-const SLOT = 0.62;
 const MARK = 0.3;
+const slotOf = (set: 'western' | 'eastern'): number =>
+  (set === 'eastern' ? 0.52 : 0.62);
 
 /** Places of the final text, left to right: digit places or marks. */
 export function places(final: string): (number | null)[] {
@@ -64,14 +65,15 @@ function slot(
   const place = at.place;
   const lang = pr.digits === 'eastern' ? 'ar' : 'en';
   const st = textStyle(ctx, lang, px, { color: pr.color });
-  const box = { display: 'block', width: `${place === null ? MARK : SLOT}em`,
+  const wide = `${place === null ? MARK : slotOf(pr.digits)}em`;
+  const box = { display: 'block', width: wide,
     textAlign: 'center', height: lh, lineHeight: `${lh}px` };
   const one = (key: string, text: string, top = 0): StudioNode => ({ key,
     tag: 'div', text, lang, dir: 'ltr',
     style: { ...st, ...box, position: 'absolute', top } });
   if (place === null || rest) {
     return { key: `k${i}`, tag: 'div', style: { position: 'relative',
-      width: `${place === null ? MARK : SLOT}em`, height: lh,
+      width: `${place === null ? MARK : slotOf(pr.digits)}em`, height: lh,
       fontSize: st.fontSize,
       opacity: place === null && !rest ? shownOf(v, at.left) : 1 } as never,
     children: [{ ...one(`t${i}`, digitsOf(ch, pr.digits)),
@@ -82,7 +84,7 @@ function slot(
     one(`d${i}-${d}`, digitsOf(String(d % 10), pr.digits), d * lh));
   const shown = shownOf(v, place);
   return { key: `k${i}`, tag: 'div', style: { position: 'relative',
-    overflow: 'hidden', width: `${SLOT}em`, height: lh,
+    overflow: 'hidden', width: `${slotOf(pr.digits)}em`, height: lh,
     fontSize: st.fontSize, opacity: shown } as never,
   children: [{ key: `s${i}`, tag: 'div', children: strip,
     style: { position: 'absolute', left: 0, top: 0, width: '100%',
@@ -93,7 +95,8 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
   const lang = pr.digits === 'eastern' ? 'ar' : 'en';
   const final = fmt(pr.to, pr.decimals, 'western');
   const font = pickFont(ctx.fonts, lang, 700);
-  const em = [...final].reduce((n, c) => n + (/[0-9]/.test(c) ? SLOT
+  const dw = slotOf(pr.digits);
+  const em = [...final].reduce((n, c) => n + (/[0-9]/.test(c) ? dw
     : MARK), 0);
   const room = safeWidth(ctx) - 160;
   const px = Math.min(pr.size, (room / em / font.scale) * 0.98);

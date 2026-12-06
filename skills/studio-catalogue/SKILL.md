@@ -217,10 +217,10 @@ steps, by family. Open the file of the family you need.
 - [gfx-stroke](graphics.md#gfx-stroke): A line, outline or path drawn from
   nothing along its length, or a segment that travels along it, with echoes
   that follow at an offset. Arabic lines draw from the right.
-- [gfx-chart](graphics.md#gfx-chart): Bars or a donut that build mark by mark
-  on a solid designed panel: zero baseline, one scale, no overshoot, the value
-  of each mark in after it settles. Arabic reads right to left; portrait gets
-  rows, not squeezed columns.
+- [gfx-chart](graphics.md#gfx-chart): Bars, a line or a donut that build mark
+  by mark on a solid designed panel: zero baseline, one scale, no overshoot,
+  the value of each mark in after it settles. Arabic reads right to left;
+  portrait gets rows, not squeezed columns.
 - [gfx-callout](graphics.md#gfx-callout): A mark drawn round or to the thing
   it points at (a circle, underline, box, bracket, highlight or cross), with a
   leader line to one short label on a solid pill.

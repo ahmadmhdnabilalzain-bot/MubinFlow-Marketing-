@@ -81,16 +81,17 @@ Worked example (frames 0 to 59):
 
 ## gfx-chart
 
-Use for: Bars or a donut that build mark by mark on a solid designed panel:
-zero baseline, one scale, no overshoot, the value of each mark in after it
-settles. Arabic reads right to left; portrait gets rows, not squeezed columns.
+Use for: Bars, a line or a donut that build mark by mark on a solid designed
+panel: zero baseline, one scale, no overshoot, the value of each mark in after
+it settles. Arabic reads right to left; portrait gets rows, not squeezed
+columns.
 Never for: A truncated axis; more than 6 bars or 5 donut slices; a comparison
 that changes scale part-way; negative values.
 Languages: en and ar.
 
 Properties:
 
-- `type` (one of bar | donut, default "bar"): bar or donut.
+- `type` (one of bar | line | donut, default "bar"): bar, line or donut.
 - `layout` (one of rows | columns, default "rows"): Bars: rows (portrait) or
   columns.
 - `values` (text, required): Numbers separated by commas, one per label.
