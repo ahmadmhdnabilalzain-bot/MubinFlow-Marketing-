@@ -2,15 +2,11 @@
 // ask the engine what may go, then for each action in the engine's
 // order read the level and link again, claim, call and store. No
 // failure inside one action ends the run.
-import {
-  MARKETING_ACTION_CLASSES, type MarketingAction,
-} from "@payroll/contract";
+import type { MarketingAction } from "@payroll/contract";
 import {
   marketingDue, marketingLevelStops, marketingMayCarryOutBatch,
 } from "@payroll/engine/marketing";
 import type { MarketingWorkerCapability } from "../ports";
-import { marketingWorkerCarry } from "./worker-carry";
-import { marketingWorkerClaim } from "./worker-claim";
 import {
   marketingWorkerFinish, type MarketingWorkerCtx,
   type MarketingWorkerResult,
@@ -18,9 +14,10 @@ import {
 import {
   marketingWorkerBatchInput, marketingWorkerDueInput,
 } from "./worker-judge";
+import { marketingWorkerFacts } from "./worker-facts";
 import {
-  marketingWorkerFacts, type MarketingWorkerFacts,
-} from "./worker-facts";
+  carryOne, ending, isPaid, kindOf, stop, type MarketingWorkerRun,
+} from "./worker-one";
 import {
   marketingWorkerAlready, marketingWorkerPayload,
   type MarketingWorkerPayload,
@@ -33,30 +30,6 @@ const BATCH_LIMIT = 50;
 const MINUTE = 60_000;
 
 type Lease = { action: MarketingAction; version: number };
-const BACK = ["daily-limit", "shared-quota"];
-const REFUSED = ["unknown-class", "not-in-product", "not-owner",
-  "never-automatic", "policy-fault", "replies-not-agents",
-  "payload-not-carried", "payload-mismatch", "payload-changed",
-  "payload-not-for-class", "amount-mismatch"];
-
-/** How a refusal ends a turn: later, held for a person, or for good. */
-function ending(code: string): "put-back" | "held" | "refused" {
-  return BACK.includes(code) ? "put-back"
-    : REFUSED.includes(code) ? "refused" : "held";
-}
-
-const kindOf = (a: MarketingAction) => MARKETING_ACTION_CLASSES
-  .find((c) => c.id === a.classId)?.kind ?? "";
-const isPaid = (a: MarketingAction) => a.amount !== undefined
-  || kindOf(a) === "paid";
-
-/** What the run holds while it works. */
-export type MarketingWorkerRun = {
-  c: MarketingWorkerCtx; cap: MarketingWorkerCapability;
-  f: MarketingWorkerFacts; appDone: Record<string, string[]>;
-  /** Every action of this run, and those it has already carried out. */
-  all: MarketingAction[]; carried: Set<string>;
-};
 
 /** Runs a step for one action; if it throws, the lease is given back
  * and the run goes on. */
@@ -66,17 +39,17 @@ async function safely(r: MarketingWorkerRun, l: Lease,
     return await step();
   } catch {
     const a = l.action;
-    await r.c.deps.store.returnLease(a.client, a.id, l.version)
+    // The version moved when the claim was written: read it again.
+    const cur = await r.c.deps.store.get(a.client, "action", a.id)
       .catch(() => undefined);
+    if (cur?.ok && cur.record.state === "leased") {
+      await r.c.deps.store.returnLease(a.client, a.id, cur.version)
+        .catch(() => undefined);
+    }
     return { client: a.client, action: a.id, outcome: "put-back" as const,
       code: "worker-fault" };
   }
 }
-
-const stop = (r: MarketingWorkerRun, l: Lease, code: string,
-  persons?: unknown) => marketingWorkerFinish(r.c, l, {
-  outcome: ending(code), code, tell: !BACK.includes(code),
-  ...(persons ? { persons: persons as never } : {}) });
 
 /** Ends the turn of every leased action that cannot be judged at all. */
 async function screen(r: MarketingWorkerRun, leased: Lease[]) {
@@ -109,37 +82,6 @@ async function safelyScreen(r: MarketingWorkerRun, l: Lease,
     return undefined as never;
   });
   return res === undefined ? [] : [res];
-}
-
-/** Judges the one action again on today's level and link, claims it,
- * and carries it out. */
-async function carryOne(r: MarketingWorkerRun, l: Lease,
-  payload: MarketingWorkerPayload) {
-  // What this run holds is judged one action at a time: the others of
-  // the run not yet carried out are left out of what is committed.
-  const pending = r.all.filter((a) => !r.carried.has(a.id));
-  const a = l.action;
-  const fresh = await marketingWorkerFacts(r.c.deps, a.client,
-    r.f.today, r.c.now, [a]);
-  if (!fresh.ok) {
-    await r.c.deps.store.returnLease(a.client, a.id, l.version);
-    return { client: a.client, action: a.id, outcome: "put-back" as const,
-      code: fresh.code };
-  }
-  const f = fresh.facts;
-  const link = f.connections.find((x) => x.platform === a.platform);
-  if (marketingLevelStops(f.level, kindOf(a))) return stop(r, l, "level-zero");
-  if (a.platform && link?.state !== "linked") {
-    return stop(r, l, "connection-not-linked");
-  }
-  const claim = await marketingWorkerClaim(r.c.deps, f, r.c.now, l,
-    pending);
-  if (!claim.ok) {
-    return claim.lost ? { client: a.client, action: a.id,
-      outcome: "lost" as const } : stop(r, l, claim.code, claim.persons);
-  }
-  return marketingWorkerCarry(r.c, r.cap, claim.lease, payload,
-    { budget: f.budget, reserve: claim.reserve });
 }
 
 /** Ends the turn of an action the engine would not allow today. */

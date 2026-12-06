@@ -136,8 +136,7 @@ describe("review focus: a campaign starts paused", () => {
     return { h, campaign: camps.records[0].record };
   }
   const activate = (h: any, campaign: any, n: number, more = {}) => {
-    const body = (({ state: _s, total: _t, totalEnforced: _e, ...r }) =>
-      r)(campaign);
+    const body = (({ state: _s, totalEnforced: _e, ...r }) => r)(campaign);
     return fx("action", h.client, { id: uid(n),
       idempotencyKey: `key-go-${n}`, classId: "launch-or-unpause-campaign",
       agent: "ppc-specialist", platform: "meta-ads", carriesArabic: false,

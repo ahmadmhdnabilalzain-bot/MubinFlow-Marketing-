@@ -106,6 +106,26 @@ const retryFor = (deps: Deps, o: MarketingWorkerOptions) =>
   marketingWorkerRetry(deps, o.operatorHolder ?? "marketing-operator",
     o.retryMinutes ?? RETRY);
 
+/** Parses the input at the door and runs the method; nothing a port
+ * does, and nothing in the input, makes a method throw. */
+async function door<S extends z.ZodType, T extends object>(
+  schema: S, input: unknown,
+  then: (v: z.infer<S>) => Promise<MarketingAnswer<T, MarketingWorkerCode>>,
+): Promise<MarketingAnswer<T, MarketingWorkerCode>> {
+  let p: ReturnType<typeof marketingParse<S, MarketingWorkerCode>>;
+  try {
+    p = marketingParse(schema, input, "invalid-input");
+  } catch {
+    return no("invalid-input", "the input could not be read");
+  }
+  if (!p.ok) return p;
+  try {
+    return await then(p.value);
+  } catch {
+    return no("unavailable", "a port failed");
+  }
+}
+
 /** Makes the worker. Only the host passes it the capability. */
 export function marketingWorker(
   deps: MarketingWorkerDeps, cap: MarketingWorkerCapability,
@@ -114,26 +134,16 @@ export function marketingWorker(
   const retryOf = () => retryFor(deps, options);
   const lock = { owner: `worker-${randomUUID()}`,
     ttlSeconds: options.leaseSeconds ?? 120 };
-  const may = () => marketingHolds(cap, "worker");
+  const may = <T extends object>(f: () => Promise<
+    MarketingAnswer<T, MarketingWorkerCode>>) =>
+    marketingHolds(cap, "worker") ? f()
+      : Promise.resolve(no("not-permitted", "no worker capability"));
   return {
-    runDue: async (input) => {
-      const p = marketingParse(Run, input, "invalid-input");
-      if (!p.ok) return p;
-      return may() ? runAll(deps, cap, await retryOf(), lock)
-        : no("not-permitted", "no worker capability");
-    },
-    runClient: async (input) => {
-      const p = marketingParse(Client, input, "invalid-input");
-      if (!p.ok) return p;
-      return may() ? runOneClient(deps, cap, await retryOf(), lock,
-        p.value.client)
-        : no("not-permitted", "no worker capability");
-    },
-    confirmHolder: async (input) => {
-      const p = marketingParse(Confirm, input, "invalid-input");
-      if (!p.ok) return p;
-      return may() ? confirm(deps, await retryOf(), lock, p.value)
-        : no("not-permitted", "no worker capability");
-    },
+    runDue: (input) => door(Run, input, () => may(async () =>
+      runAll(deps, cap, await retryOf(), lock))),
+    runClient: (input) => door(Client, input, (v) => may(async () =>
+      runOneClient(deps, cap, await retryOf(), lock, v.client))),
+    confirmHolder: (input) => door(Confirm, input, (v) => may(async () =>
+      confirm(deps, await retryOf(), lock, v))),
   };
 }
