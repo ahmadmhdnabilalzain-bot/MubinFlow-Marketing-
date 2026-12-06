@@ -43,6 +43,20 @@ function needs(e) {
   return out;
 }
 
+const everyone = (c) => c === 'all' || (c ?? []).includes('all');
+
+// What follows from an artifact: who receives it, what it feeds.
+function afterLines(a, e) {
+  const to = everyone(a.consumers) ? 'every agent' : list(a.consumers);
+  const out = [`hands off to: ${to} (one Hand-off row for each)`,
+    `feeds: ${list(e.feeds)}`];
+  if (e.versions?.length) out.push(`versions: ${e.versions.join('; ')}`);
+  out.push(e.release
+    ? 'released: yes, a person releases this kind of document'
+    : 'released: no, this kind of document is never released');
+  return out;
+}
+
 function producedLines(a, life) {
   const e = life[a.id] ?? {};
   const sign = a.signOff ? code(a.signOff) : 'none';
@@ -56,12 +70,13 @@ function producedLines(a, life) {
     sub.push(`approved by: ${code(a.approval.by)} when ${a.approval.when}`);
   }
   sub.push(`client approval: ${e.clientApproval ?? 'unknown'}`, ...needs(e));
+  sub.push(...afterLines(a, e));
   for (const s of sub) lines.push(...bullet(s, 1));
   return lines;
 }
 
 const names = (arts) => arts.map((a) => a.id);
-const has = (v, id) => v === 'all' || (v ?? []).includes(id);
+const has = (v, id) => everyone(v) || (v ?? []).includes(id);
 
 function artifactsSection(id, arts, life) {
   const mine = arts.filter((a) => a.producer === id);
@@ -140,6 +155,15 @@ function standingSection(id, classes, standing) {
   return lines;
 }
 
+function neverSection(id, never) {
+  const mine = never.filter((n) => n.from.includes(`skills/${id}/SKILL.md`));
+  const lines = ['### Never, for your role', '',
+    'You prepare these and stop; a person decides, at every level.', ''];
+  if (mine.length === 0) lines.push('Your pack names none beyond the above.');
+  for (const n of mine) lines.push(...bullet(`${code(n.id)}: ${n.what}`));
+  return lines;
+}
+
 function headLines(id, org) {
   const a = org.agents.find((x) => x.id === id);
   const boss = a.reportsTo ? code(a.reportsTo)
@@ -153,11 +177,12 @@ function headLines(id, org) {
 
 // All of the section, as lines; `data` holds the parsed org files.
 export function roleLines(id, data) {
-  const { org, arts, life, classes, shared, standing } = data;
+  const { org, arts, life, classes, shared, standing, never } = data;
   return ['## Your role', '', ...headLines(id, org), '',
     ...artifactsSection(id, arts, life), '',
     ...stageSection(id, org, arts), '',
     ...actionSection(id, classes, shared), '',
     ...standingSection(id, classes, standing), '',
+    ...neverSection(id, never), '',
     `Before any work, open \`skills/${id}/SKILL.md\`.`];
 }
