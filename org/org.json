@@ -62,7 +62,10 @@
       "title": "Operations Manager",
       "group": "operations",
       "reportsTo": "managing-director",
-      "manages": ["project-manager", "web-developer"],
+      "manages": [
+        "project-manager",
+        "web-developer"
+      ],
       "pipelineAgent": "Operations Agent",
       "placedBy": "owner"
     },
@@ -71,7 +74,10 @@
       "title": "Creative Director",
       "group": "creative",
       "reportsTo": "managing-director",
-      "manages": ["graphic-designer", "copywriter"],
+      "manages": [
+        "graphic-designer",
+        "copywriter"
+      ],
       "pipelineAgent": "Creative Director Agent",
       "placedBy": "owner"
     },
@@ -179,8 +185,8 @@
     "copywriter",
     "graphic-designer",
     "social-media-manager",
-    "ppc-specialist",
     "seo-specialist",
+    "ppc-specialist",
     "crm-email-specialist",
     "web-developer",
     "marketing-analyst",

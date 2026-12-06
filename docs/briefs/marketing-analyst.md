@@ -111,3 +111,9 @@ Repository (clone outside this repo, read only, run nothing):
   from a small data table shown in the file, for a fixture client.
 - "Auto-send to clients" needs a stop: the monthly report goes to the
   Account Manager, never straight to a client.
+
+## Additions (2026-12-06, after the independent check)
+
+You consume the new `lifecycle-report` (from the CRM specialist) and
+`task-log` (from the Project Manager). "Acting alone": weekly and monthly
+reports go to the Account Manager, never straight to a client.

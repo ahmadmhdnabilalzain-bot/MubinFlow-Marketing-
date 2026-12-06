@@ -109,3 +109,8 @@ Installed skills: `website-design:landing-page`,
   characters; say which versions they were checked against.
 - "Auto-fix" needs a limit: the pack says what an agent may change on a
   live site alone and what needs a person.
+
+## Additions (2026-12-06, after the independent check)
+
+Add a job "Run automated UX checks: accessibility scan, responsive
+screenshots, form and flow tests, lab Core Web Vitals, broken-link crawl".

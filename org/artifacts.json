@@ -1,11 +1,15 @@
 {
-  "note": "Hand-off artifacts. signOff null = no sign-off step.",
+  "note": "signOff null: no sign-off step. consumers all: every agent.",
   "artifacts": [
     {
       "id": "proposal",
       "name": "Proposal with pricing and scope of work",
       "stage": "onboarding",
       "producer": "managing-director",
+      "consumers": [
+        "account-manager",
+        "client-onboarding"
+      ],
       "signOff": null
     },
     {
@@ -13,6 +17,12 @@
       "name": "Structured client brief with baseline",
       "stage": "onboarding",
       "producer": "client-onboarding",
+      "consumers": [
+        "marketing-strategist",
+        "marketing-analyst",
+        "project-manager",
+        "account-manager"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -20,6 +30,14 @@
       "name": "Account access and asset checklist",
       "stage": "onboarding",
       "producer": "client-onboarding",
+      "consumers": [
+        "web-developer",
+        "marketing-analyst",
+        "ppc-specialist",
+        "seo-specialist",
+        "social-media-manager",
+        "crm-email-specialist"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -27,6 +45,10 @@
       "name": "Welcome message, kickoff agenda, project setup",
       "stage": "onboarding",
       "producer": "client-onboarding",
+      "consumers": [
+        "account-manager",
+        "project-manager"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -34,6 +56,13 @@
       "name": "Market, competitor, audience and keyword research",
       "stage": "strategy",
       "producer": "marketing-strategist",
+      "consumers": [
+        "creative-director",
+        "performance-lead",
+        "seo-specialist",
+        "ppc-specialist",
+        "copywriter"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -41,6 +70,22 @@
       "name": "Marketing strategy: channels, messaging, KPIs",
       "stage": "strategy",
       "producer": "marketing-strategist",
+      "consumers": [
+        "project-manager",
+        "creative-director",
+        "performance-lead",
+        "social-media-manager",
+        "seo-specialist",
+        "ppc-specialist",
+        "cro-specialist",
+        "crm-email-specialist",
+        "marketing-analyst"
+      ],
+      "reviewers": [
+        "creative-director",
+        "performance-lead",
+        "managing-director"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -48,6 +93,9 @@
       "name": "90-day roadmap",
       "stage": "strategy",
       "producer": "marketing-strategist",
+      "consumers": [
+        "project-manager"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -55,6 +103,11 @@
       "name": "Content pillars and campaign ideas",
       "stage": "strategy",
       "producer": "marketing-strategist",
+      "consumers": [
+        "creative-director",
+        "social-media-manager",
+        "copywriter"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -62,6 +115,14 @@
       "name": "Measurement plan: KPI tree, events, UTM rules",
       "stage": "strategy",
       "producer": "marketing-analyst",
+      "consumers": [
+        "web-developer",
+        "ppc-specialist",
+        "seo-specialist",
+        "crm-email-specialist",
+        "marketing-strategist",
+        "performance-lead"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -69,6 +130,12 @@
       "name": "Cross-channel budget allocation and pacing",
       "stage": "strategy",
       "producer": "performance-lead",
+      "consumers": [
+        "ppc-specialist",
+        "seo-specialist",
+        "crm-email-specialist",
+        "account-manager"
+      ],
       "signOff": "managing-director"
     },
     {
@@ -76,6 +143,9 @@
       "name": "Scheduled work plan: tasks, owners, dependencies",
       "stage": "planning",
       "producer": "project-manager",
+      "consumers": [
+        "all"
+      ],
       "signOff": "operations-manager"
     },
     {
@@ -83,6 +153,21 @@
       "name": "Delivery status report and alerts",
       "stage": "planning",
       "producer": "project-manager",
+      "consumers": [
+        "account-manager",
+        "operations-manager"
+      ],
+      "signOff": null
+    },
+    {
+      "id": "task-log",
+      "name": "Task log: one row per task state change",
+      "stage": "planning",
+      "producer": "project-manager",
+      "consumers": [
+        "operations-manager",
+        "marketing-analyst"
+      ],
       "signOff": null
     },
     {
@@ -90,6 +175,12 @@
       "name": "Brand identity guidelines",
       "stage": "production",
       "producer": "creative-director",
+      "consumers": [
+        "graphic-designer",
+        "copywriter",
+        "social-media-manager",
+        "web-developer"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -97,6 +188,11 @@
       "name": "Campaign concepts and creative direction",
       "stage": "production",
       "producer": "creative-director",
+      "consumers": [
+        "copywriter",
+        "graphic-designer",
+        "social-media-manager"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -104,6 +200,10 @@
       "name": "Creative brief for one asset or campaign",
       "stage": "production",
       "producer": "creative-director",
+      "consumers": [
+        "copywriter",
+        "graphic-designer"
+      ],
       "signOff": null
     },
     {
@@ -111,6 +211,11 @@
       "name": "Sign-off or decline note with reasons",
       "stage": "production",
       "producer": "creative-director",
+      "consumers": [
+        "copywriter",
+        "graphic-designer",
+        "social-media-manager"
+      ],
       "signOff": null
     },
     {
@@ -118,6 +223,15 @@
       "name": "Written content: captions, ads, articles, emails",
       "stage": "production",
       "producer": "copywriter",
+      "consumers": [
+        "graphic-designer",
+        "social-media-manager",
+        "ppc-specialist",
+        "crm-email-specialist",
+        "web-developer",
+        "seo-specialist",
+        "creative-director"
+      ],
       "signOff": "creative-director"
     },
     {
@@ -125,6 +239,12 @@
       "name": "Visual assets with variations and exports",
       "stage": "production",
       "producer": "graphic-designer",
+      "consumers": [
+        "social-media-manager",
+        "ppc-specialist",
+        "crm-email-specialist",
+        "web-developer"
+      ],
       "signOff": "creative-director"
     },
     {
@@ -132,6 +252,11 @@
       "name": "Monthly social content calendar",
       "stage": "production",
       "producer": "social-media-manager",
+      "consumers": [
+        "copywriter",
+        "graphic-designer",
+        "project-manager"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -139,6 +264,10 @@
       "name": "Short-form video brief: script and shot list",
       "stage": "production",
       "producer": "social-media-manager",
+      "consumers": [
+        "graphic-designer",
+        "copywriter"
+      ],
       "signOff": "creative-director"
     },
     {
@@ -146,6 +275,9 @@
       "name": "Community response rules and escalation paths",
       "stage": "execution",
       "producer": "social-media-manager",
+      "consumers": [
+        "account-manager"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -153,6 +285,9 @@
       "name": "Log of published posts",
       "stage": "execution",
       "producer": "social-media-manager",
+      "consumers": [
+        "marketing-analyst"
+      ],
       "signOff": null
     },
     {
@@ -160,6 +295,10 @@
       "name": "Log of community replies and escalations",
       "stage": "execution",
       "producer": "social-media-manager",
+      "consumers": [
+        "account-manager",
+        "marketing-analyst"
+      ],
       "signOff": null
     },
     {
@@ -167,6 +306,10 @@
       "name": "Technical and content SEO audit",
       "stage": "execution",
       "producer": "seo-specialist",
+      "consumers": [
+        "web-developer",
+        "copywriter"
+      ],
       "signOff": "performance-lead"
     },
     {
@@ -174,6 +317,11 @@
       "name": "Keyword clusters mapped to pages",
       "stage": "execution",
       "producer": "seo-specialist",
+      "consumers": [
+        "copywriter",
+        "ppc-specialist",
+        "marketing-strategist"
+      ],
       "signOff": "performance-lead"
     },
     {
@@ -181,6 +329,10 @@
       "name": "On-page and technical changes to implement",
       "stage": "execution",
       "producer": "seo-specialist",
+      "consumers": [
+        "web-developer",
+        "copywriter"
+      ],
       "signOff": "performance-lead"
     },
     {
@@ -188,6 +340,11 @@
       "name": "Paid media plan: structure, audiences, budgets",
       "stage": "execution",
       "producer": "ppc-specialist",
+      "consumers": [
+        "graphic-designer",
+        "copywriter",
+        "marketing-analyst"
+      ],
       "signOff": "performance-lead"
     },
     {
@@ -195,6 +352,9 @@
       "name": "Campaign build sheet ready to upload",
       "stage": "execution",
       "producer": "ppc-specialist",
+      "consumers": [
+        "marketing-analyst"
+      ],
       "signOff": "performance-lead"
     },
     {
@@ -202,6 +362,11 @@
       "name": "Conversion audit of a page or funnel",
       "stage": "execution",
       "producer": "cro-specialist",
+      "consumers": [
+        "web-developer",
+        "graphic-designer",
+        "copywriter"
+      ],
       "signOff": "performance-lead"
     },
     {
@@ -209,6 +374,12 @@
       "name": "Test plan: hypothesis, design, sample, decision",
       "stage": "execution",
       "producer": "cro-specialist",
+      "consumers": [
+        "web-developer",
+        "ppc-specialist",
+        "crm-email-specialist",
+        "marketing-analyst"
+      ],
       "signOff": "performance-lead"
     },
     {
@@ -216,6 +387,11 @@
       "name": "Landing page requirements",
       "stage": "execution",
       "producer": "cro-specialist",
+      "consumers": [
+        "web-developer",
+        "copywriter",
+        "graphic-designer"
+      ],
       "signOff": "performance-lead"
     },
     {
@@ -223,6 +399,12 @@
       "name": "Built landing page with tracking",
       "stage": "execution",
       "producer": "web-developer",
+      "consumers": [
+        "ppc-specialist",
+        "seo-specialist",
+        "cro-specialist",
+        "marketing-analyst"
+      ],
       "signOff": "operations-manager"
     },
     {
@@ -230,6 +412,11 @@
       "name": "Pre-launch QA: tracking, links, speed, access",
       "stage": "execution",
       "producer": "web-developer",
+      "consumers": [
+        "ppc-specialist",
+        "cro-specialist",
+        "marketing-analyst"
+      ],
       "signOff": "operations-manager"
     },
     {
@@ -237,6 +424,11 @@
       "name": "Lifecycle flows, segments and lead scoring",
       "stage": "execution",
       "producer": "crm-email-specialist",
+      "consumers": [
+        "copywriter",
+        "graphic-designer",
+        "marketing-analyst"
+      ],
       "signOff": "performance-lead"
     },
     {
@@ -244,6 +436,9 @@
       "name": "Email or WhatsApp campaign build sheet",
       "stage": "execution",
       "producer": "crm-email-specialist",
+      "consumers": [
+        "marketing-analyst"
+      ],
       "signOff": "performance-lead"
     },
     {
@@ -251,6 +446,13 @@
       "name": "Weekly optimisation decisions across channels",
       "stage": "optimisation",
       "producer": "performance-lead",
+      "consumers": [
+        "seo-specialist",
+        "ppc-specialist",
+        "cro-specialist",
+        "crm-email-specialist",
+        "account-manager"
+      ],
       "signOff": null
     },
     {
@@ -258,6 +460,10 @@
       "name": "Dashboard specification",
       "stage": "optimisation",
       "producer": "marketing-analyst",
+      "consumers": [
+        "account-manager",
+        "performance-lead"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -265,6 +471,11 @@
       "name": "Weekly internal performance analysis",
       "stage": "optimisation",
       "producer": "marketing-analyst",
+      "consumers": [
+        "account-manager",
+        "performance-lead",
+        "marketing-strategist"
+      ],
       "signOff": null
     },
     {
@@ -272,6 +483,10 @@
       "name": "Weekly social performance report",
       "stage": "reporting",
       "producer": "social-media-manager",
+      "consumers": [
+        "marketing-analyst",
+        "account-manager"
+      ],
       "signOff": null
     },
     {
@@ -279,6 +494,9 @@
       "name": "Organic search ranking and traffic report",
       "stage": "reporting",
       "producer": "seo-specialist",
+      "consumers": [
+        "marketing-analyst"
+      ],
       "signOff": "performance-lead"
     },
     {
@@ -286,6 +504,20 @@
       "name": "Paid media return report",
       "stage": "reporting",
       "producer": "ppc-specialist",
+      "consumers": [
+        "marketing-analyst"
+      ],
+      "signOff": "performance-lead"
+    },
+    {
+      "id": "lifecycle-report",
+      "name": "Monthly email, CRM and WhatsApp performance report",
+      "stage": "reporting",
+      "producer": "crm-email-specialist",
+      "consumers": [
+        "marketing-analyst",
+        "performance-lead"
+      ],
       "signOff": "performance-lead"
     },
     {
@@ -293,6 +525,13 @@
       "name": "Monthly client report",
       "stage": "reporting",
       "producer": "marketing-analyst",
+      "consumers": [
+        "account-manager",
+        "managing-director"
+      ],
+      "reviewers": [
+        "managing-director"
+      ],
       "signOff": "account-manager"
     },
     {
@@ -300,6 +539,10 @@
       "name": "Weekly client update and meeting notes",
       "stage": "reporting",
       "producer": "account-manager",
+      "consumers": [
+        "project-manager",
+        "marketing-strategist"
+      ],
       "signOff": null
     },
     {
@@ -307,6 +550,9 @@
       "name": "Account health and growth plan",
       "stage": "reporting",
       "producer": "account-manager",
+      "consumers": [
+        "managing-director"
+      ],
       "signOff": "managing-director"
     },
     {
@@ -314,6 +560,9 @@
       "name": "Escalation note: issue, impact, options, ask",
       "stage": "operations",
       "producer": "account-manager",
+      "consumers": [
+        "managing-director"
+      ],
       "signOff": null
     },
     {
@@ -321,6 +570,10 @@
       "name": "Operations review: flow, bottlenecks, workload",
       "stage": "operations",
       "producer": "operations-manager",
+      "consumers": [
+        "managing-director",
+        "project-manager"
+      ],
       "signOff": "managing-director"
     },
     {
@@ -328,6 +581,9 @@
       "name": "Standard operating procedure",
       "stage": "operations",
       "producer": "operations-manager",
+      "consumers": [
+        "all"
+      ],
       "signOff": "managing-director"
     },
     {
@@ -335,6 +591,12 @@
       "name": "Monthly agency review: accounts, margin, quality",
       "stage": "operations",
       "producer": "managing-director",
+      "consumers": [
+        "operations-manager",
+        "account-manager",
+        "creative-director",
+        "performance-lead"
+      ],
       "signOff": null
     }
   ]

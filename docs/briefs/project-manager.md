@@ -93,3 +93,11 @@ Installed skills: `zizi-skills:project-manager`,
 - Turnaround norms are judgement: mark them, and give a range.
 - A plan example with no dependencies proves nothing: show a real chain
   from the fixture client's roadmap.
+
+## Additions (2026-12-06, after the independent check)
+
+You consume `client-brief` and `onboarding-pack`. Add a job "Maintain the
+project dashboard: what it shows, where the data comes from, how often it
+refreshes". You also produce a new artifact, `task-log` (one row per task
+state change: task id, artifact id, owner, from-state, to-state, timestamp,
+reason): add `templates/task-log.md`.

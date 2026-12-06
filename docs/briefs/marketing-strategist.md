@@ -109,3 +109,10 @@ Repository (clone outside this repo, read only, run nothing):
   original study and state its scope.
 - A strategy example that fits any client is not an example. Use the
   fixture client's numbers.
+
+## Additions (2026-12-06, after the independent check)
+
+Add a topic "Consumer psychology and behavioural science: what replicates,
+how to apply it, where it is oversold". `research-dossier` is read by the
+Creative Director, the Performance Lead, the SEO and PPC specialists and the
+copywriter: write its template for them.

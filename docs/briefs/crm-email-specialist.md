@@ -109,3 +109,9 @@ Repositories (clone outside this repo, read only, run nothing):
   the list size above which a person must release it.
 - Cold outreach to people who never opted in is a legal question
   before it is a tactic. Say so, and link to `compliance`.
+
+## Additions (2026-12-06, after the independent check)
+
+You produce a new artifact, `lifecycle-report` (monthly email, CRM and
+WhatsApp performance): add `templates/lifecycle-report.md` and a job for it.
+You consume `optimisation-plan`.

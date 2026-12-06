@@ -2,11 +2,14 @@
   "packs": {
     "managing-director": {
       "kind": "role",
-      "minPlaybooks": 8,
+      "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,
       "minSources": 15,
-      "templates": ["proposal", "agency-scorecard"]
+      "templates": [
+        "proposal",
+        "agency-scorecard"
+      ]
     },
     "account-manager": {
       "kind": "role",
@@ -14,7 +17,11 @@
       "minFrameworks": 6,
       "minExamples": 3,
       "minSources": 15,
-      "templates": ["client-update", "account-plan", "escalation"]
+      "templates": [
+        "client-update",
+        "account-plan",
+        "escalation"
+      ]
     },
     "client-onboarding": {
       "kind": "role",
@@ -22,7 +29,11 @@
       "minFrameworks": 5,
       "minExamples": 3,
       "minSources": 18,
-      "templates": ["client-brief", "access-checklist", "onboarding-pack"]
+      "templates": [
+        "client-brief",
+        "access-checklist",
+        "onboarding-pack"
+      ]
     },
     "marketing-strategist": {
       "kind": "role",
@@ -39,19 +50,26 @@
     },
     "project-manager": {
       "kind": "role",
-      "minPlaybooks": 9,
-      "minFrameworks": 6,
-      "minExamples": 2,
-      "minSources": 15,
-      "templates": ["project-plan", "status-report"]
-    },
-    "operations-manager": {
-      "kind": "role",
       "minPlaybooks": 10,
       "minFrameworks": 6,
       "minExamples": 2,
       "minSources": 15,
-      "templates": ["ops-review", "sop"]
+      "templates": [
+        "project-plan",
+        "status-report",
+        "task-log"
+      ]
+    },
+    "operations-manager": {
+      "kind": "role",
+      "minPlaybooks": 12,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": [
+        "ops-review",
+        "sop"
+      ]
     },
     "creative-director": {
       "kind": "role",
@@ -72,7 +90,9 @@
       "minFrameworks": 9,
       "minExamples": 4,
       "minSources": 22,
-      "templates": ["copy-deliverable"]
+      "templates": [
+        "copy-deliverable"
+      ]
     },
     "graphic-designer": {
       "kind": "role",
@@ -80,7 +100,9 @@
       "minFrameworks": 9,
       "minExamples": 3,
       "minSources": 22,
-      "templates": ["design-deliverable"]
+      "templates": [
+        "design-deliverable"
+      ]
     },
     "social-media-manager": {
       "kind": "role",
@@ -103,7 +125,10 @@
       "minFrameworks": 8,
       "minExamples": 2,
       "minSources": 20,
-      "templates": ["budget-allocation", "optimisation-plan"]
+      "templates": [
+        "budget-allocation",
+        "optimisation-plan"
+      ]
     },
     "seo-specialist": {
       "kind": "role",
@@ -124,7 +149,11 @@
       "minFrameworks": 10,
       "minExamples": 3,
       "minSources": 35,
-      "templates": ["paid-media-plan", "campaign-build", "paid-report"]
+      "templates": [
+        "paid-media-plan",
+        "campaign-build",
+        "paid-report"
+      ]
     },
     "cro-specialist": {
       "kind": "role",
@@ -132,7 +161,11 @@
       "minFrameworks": 8,
       "minExamples": 3,
       "minSources": 22,
-      "templates": ["cro-audit", "experiment-plan", "landing-page-spec"]
+      "templates": [
+        "cro-audit",
+        "experiment-plan",
+        "landing-page-spec"
+      ]
     },
     "crm-email-specialist": {
       "kind": "role",
@@ -140,7 +173,11 @@
       "minFrameworks": 9,
       "minExamples": 3,
       "minSources": 30,
-      "templates": ["lifecycle-map", "email-campaign"]
+      "templates": [
+        "lifecycle-map",
+        "email-campaign",
+        "lifecycle-report"
+      ]
     },
     "web-developer": {
       "kind": "role",
@@ -148,7 +185,10 @@
       "minFrameworks": 8,
       "minExamples": 2,
       "minSources": 30,
-      "templates": ["landing-page-build", "qa-report"]
+      "templates": [
+        "landing-page-build",
+        "qa-report"
+      ]
     },
     "marketing-analyst": {
       "kind": "role",

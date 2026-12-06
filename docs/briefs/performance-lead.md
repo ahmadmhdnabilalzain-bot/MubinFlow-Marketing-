@@ -104,3 +104,12 @@ Repositories (clone outside this repo, read only, run nothing):
 - Do not restate the specialists' craft. This pack is about judging,
   allocating and deciding; link to the shared `measurement` pack for
   definitions.
+
+## Additions (2026-12-06, after the independent check)
+
+Add a job "Run SEO and paid search as one programme: shared query data, when
+to bid on terms already ranked, shared landing pages, testing messages in ads
+before using them in titles". You consume `research-dossier` and the new
+`lifecycle-report` (monthly email, CRM and WhatsApp performance, produced by
+the CRM specialist). `optimisation-plan` is acted on by the SEO, PPC, CRO and
+CRM specialists: write it for them.

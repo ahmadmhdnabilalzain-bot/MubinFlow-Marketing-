@@ -92,3 +92,10 @@ Installed skills: `small-business:smb-onboard`,
   platform's own access grant instead, every time.
 - Goals with no number, and budgets with no link to the goal.
 - Starting work with no baseline: nothing can be proven later.
+
+## Additions (2026-12-06, after the independent check)
+
+You consume `proposal`. Job 8 becomes: send the contract and scope pack for
+e-signature once the Account Manager releases it; the agent never drafts or
+alters legal terms. Hand `client-brief` and `onboarding-pack` to the Project
+Manager. "Acting alone" must cover the welcome email and the contract send.

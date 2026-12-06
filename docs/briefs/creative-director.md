@@ -103,3 +103,10 @@ Installed skills: `design-skills:design-critique`,
   names the criterion that failed and the change wanted.
 - Rules on flags, emblems and images of leaders need the official
   source, not a blog.
+
+## Additions (2026-12-06, after the independent check)
+
+Add a job "Review the brand direction of a `marketing-strategy` before it
+goes to the client". You consume `research-dossier`. The copywriter drafts
+the verbal identity section (voice guide and messaging framework) of
+`brand-guidelines`; you own and sign the guidelines.

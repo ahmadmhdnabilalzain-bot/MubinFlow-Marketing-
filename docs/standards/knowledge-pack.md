@@ -39,7 +39,8 @@ A pack is an Agent Skill: the directory `skills/<pack-id>/` with
   150). Split by job or topic when a file would run longer.
 - Every line is at most 80 characters: prose, lists, tables and code
   alike. The one exception is a `- url:` line in `sources.md`. When a
-  table will not fit in 80 characters, write a list.
+  table will not fit in 80 characters, write a list. Length is counted
+  as JavaScript string length; Arabic lines wrap like any other.
 - File and directory names are lowercase kebab-case. A name never starts
   with `agent`, `environment`, `deployment` or `memory_store` (the
   deploy tool reserves them).
@@ -75,11 +76,20 @@ evals/<pack-id>/
 
 - **`SKILL.md`**: who the agent is and what it owns; five to nine
   operating principles, each a decision rule; the definition of done for
-  its outputs; when to escalate and to whom (from `org/org.json`).
-- **Playbook**: trigger; inputs (artifact ids); numbered steps, each
-  with its completion condition; decision points with the rule or
-  threshold; quality gate; output (artifact id and template link);
-  failure modes; effort expected.
+  its outputs; when to escalate and to whom (from `org/org.json`); and
+  a section `## Acting alone`.
+- **Acting alone**: for every automated task your brief quotes from the
+  owner, what the agent does alone, what it prepares for a person to
+  release, and what it never does. The default, until a client is given
+  a wider level: anything public, paid, or sent to real people waits
+  for a person's release; reading, analysing, drafting and internal
+  hand-offs need none.
+- **Playbook**: trigger; inputs (the artifact ids the role consumes,
+  from `consumers` in `org/artifacts.json`); numbered steps, each with
+  its completion condition; decision points with the rule or threshold;
+  quality gate; output (artifact id and template link, or the output
+  format stated in the playbook when the result is not a catalogued
+  artifact); failure modes; effort expected.
 - **Framework**: when to use it and when not; how; a worked
   mini-example; the numbers, sourced.
 - **Template**: the artifact's full structure with one line per field
@@ -96,13 +106,19 @@ evals/<pack-id>/
 - **`tools.md`**: per tool: what the role uses it for, the settings and
   reports that matter, limits, what its API lets a program do, pitfalls.
 
+The minimum counts in `org/packs.json` are floors for coverage, not
+targets. A file written to reach a count fails review. If a minimum is
+wrong for your pack, write what a senior would and say so in your
+report.
+
 ## 4. What a shared pack contains
 
 `SKILL.md` (scope, how to use the pack, router), topic files at the pack
 root or one directory down, `sources.md`, and
-`evals/<pack-id>/questions.md`: at least 15 factual questions an agent
-must answer from the pack, each under a `### Q` heading with the
-expected answer and the file that holds it.
+`evals/<pack-id>/questions.md`: factual questions an agent must answer
+from the pack (the number is in `org/packs.json`, never fewer than 15),
+each under a `### Q` heading with the expected answer and the file that
+holds it.
 
 ## 5. Sourcing
 
@@ -206,6 +222,8 @@ never links into another role pack: name the artifact id instead.
 1. Read `CLAUDE.md`, this file, your brief, `org/org.json`,
    `org/artifacts.json` and `docs/standards/fixture-clients.md`.
 2. Open the reference material your brief names, for coverage ideas.
+   If cloning a reference repository fails, skip it and say so in your
+   report.
 3. Plan the pack: list every file you will write against the jobs and
    the topic map in your brief. Add what a senior would expect and the
    brief missed; the topic map is a floor.
@@ -230,13 +248,17 @@ Rules of the road:
   verification note.
 - Push only to the branch your kickoff message names. Open no pull
   request.
-- In-session helper agents for web research are welcome. Starting other
-  sessions is not.
+- Do your research yourself, inline, a few requests at a time. Twenty
+  sessions share one rate limit and helper agents exhaust it. On an
+  HTTP 429, wait 90 seconds and continue. Starting other sessions is
+  not allowed.
 - Send no personal or project names to outside services; search with
   generic terms.
 - If a constraint here or in your brief is impossible, or two of them
   conflict, stop and report it instead of working around it.
-- On reaching your timebox: push what you have and report.
+- At 90 minutes push and send the lead one progress line. If the pack
+  is incomplete, keep going until it is complete, up to 150 minutes in
+  total; then push what you have and report.
 
 ## 10. Your report
 

@@ -105,3 +105,9 @@ Repositories (clone outside this repo, read only, run nothing):
   judgement at best.
 - Never recommend a tactic the search engine's spam policies name.
 - Keyword volumes in examples are illustrative: label them so.
+
+## Additions (2026-12-06, after the independent check)
+
+Add a topic "The HTML and CSS a specialist reads and writes". You consume
+`research-dossier` and `optimisation-plan`. "Acting alone" must cover
+"auto-monitor rankings and adjust strategy" and any edit to a live site.

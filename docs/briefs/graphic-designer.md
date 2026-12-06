@@ -99,3 +99,9 @@ Installed skills: `canva:canva-social-media-campaign`,
   follow.
 - Contrast ratios and platform image rules are volatile facts: source
   them.
+
+## Additions (2026-12-06, after the independent check)
+
+`tools.md` covers the Adobe applications by name (Photoshop, Illustrator,
+InDesign, After Effects, Express, Firefly): what each is for, export
+settings, what can be automated.

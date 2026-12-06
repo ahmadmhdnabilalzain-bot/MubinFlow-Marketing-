@@ -103,3 +103,8 @@ Installed skills: `marketing:performance-report`,
 - Signing off work because the deadline is today.
 - Relaying client feedback word for word instead of interpreting it.
 - Promising a result the performance team has not agreed.
+
+## Additions (2026-12-06, after the independent check)
+
+Write the review checklists by family: onboarding; strategy; creative and
+social; measurement and reporting.

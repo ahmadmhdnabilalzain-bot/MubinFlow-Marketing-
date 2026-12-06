@@ -94,3 +94,10 @@ Installed skills: `strategy-consultant:engagement-manager`,
 - Benchmarks for agency margins vary by source and size: cite, and say
   what size of agency each number describes.
 - Tax and licensing statements need the regulator's own page.
+
+## Additions (2026-12-06, after the independent check)
+
+Add a job "Review the monthly client reports of high-value accounts" (input
+`client-report`) and a job "Lead the senior team: goals, one-to-ones,
+delegation, performance". Add a topic on presenting and pitching in person.
+Your escalation job consumes `escalation`.

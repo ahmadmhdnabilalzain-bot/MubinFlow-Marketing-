@@ -122,3 +122,8 @@ do not run its installer).
   limits a person set. Each playbook names its spend guardrail.
 - Start analysis from exported data. The pack never tells the agent to
   ask for a client's login.
+
+## Additions (2026-12-06, after the independent check)
+
+You consume `research-dossier`, `landing-page-build`, `qa-report` and
+`optimisation-plan`.

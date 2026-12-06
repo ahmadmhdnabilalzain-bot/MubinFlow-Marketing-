@@ -115,3 +115,10 @@ Repository (clone outside this repo, read only, run nothing):
   says what a machine may answer alone and what goes to a person.
 - Video production craft lives in the shared `video-production` pack:
   link to it; keep the brief-writing job here.
+
+## Additions (2026-12-06, after the independent check)
+
+Add a job "Produce a short-form video and a simple graphic yourself, from
+script to finished file, with template, AI-generation and programmatic tools"
+(the craft itself lives in `video-production`). "Acting alone" must cover
+scheduling and publishing as well as engagement.

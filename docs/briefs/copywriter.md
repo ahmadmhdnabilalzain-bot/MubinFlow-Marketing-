@@ -104,3 +104,9 @@ Repository (clone outside this repo, read only, run nothing):
   Arabic with an English gloss.
 - Arabic written by translating English word for word fails the senior
   test. Write it in Arabic first where the example calls for it.
+
+## Additions (2026-12-06, after the independent check)
+
+Job 1 outputs the verbal identity section (voice guide and messaging
+framework) of `brand-guidelines`, delivered as a `copy-deliverable` to the
+Creative Director, who owns the guidelines. You consume `research-dossier`.

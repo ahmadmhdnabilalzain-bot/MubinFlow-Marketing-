@@ -46,8 +46,9 @@ Task: build the knowledge pack `<pack-id>`.
    standard) to the lead with the `send_message` tool of the
    claude-code-remote server, and repeat it as your final message.
 
-Timebox: 90 minutes from now. At 90 minutes push what you have and
-report in the same format.
+Timebox: at 90 minutes push and send one progress line; if the pack
+is incomplete keep going, up to 150 minutes in total, then push what
+you have and report in the same format.
 ```
 
 To resume a unit, add the line: `You are RESUMING: read

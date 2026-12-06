@@ -12,7 +12,9 @@ an example needs more. Web addresses use the reserved `.example` domain.
   Fourteen staff, three doctors. Licensed healthcare facility.
 - Sells: consultations, laser hair removal, acne and pigmentation
   programmes, injectables. Average first-visit value AED 650; average
-  twelve-month patient value AED 4,200.
+  twelve-month patient value AED 4,200. Gross margin 60 per cent on
+  treatments. Of booked consultations 72 per cent attend, and 48 per
+  cent of those buy a treatment.
 - Goal: from 55 to 95 new-patient consultations a month within six
   months, at no more than AED 260 per booked consultation.
 - Budget: AED 25,000 a month in media, plus the agency retainer.
@@ -35,7 +37,9 @@ an example needs more. Web addresses use the reserved `.example` domain.
   electrical work, deep cleaning; annual maintenance contracts.
 - Sells: one-off jobs (average AED 290) and annual contracts (average
   AED 1,450 a year). Thirty-one per cent of first-time customers book
-  again within twelve months.
+  again within twelve months. Gross margin 42 per cent on one-off jobs
+  and 55 per cent on annual contracts. Of leads, 46 per cent become
+  booked jobs.
 - Goal: from 380 to 600 booked jobs a month by the end of the summer
   peak, at no more than AED 45 per booked job; 120 new annual contracts
   in the year.
@@ -60,6 +64,8 @@ an example needs more. Web addresses use the reserved `.example` domain.
 - Sells: whole beans, capsules, drip bags, brewing gear and a
   subscription. Average order AED 138. Gross margin 58 per cent.
   Monthly revenue AED 210,000; subscriptions are 18 per cent of it.
+  Fourteen per cent of cash-on-delivery orders are refused at the door.
+  Thirty-four per cent of customers reorder within 90 days.
 - Goal: AED 400,000 a month within nine months with blended marketing
   efficiency (revenue divided by all marketing spend) of at least 4.
 - Budget: AED 35,000 a month in media.
@@ -82,7 +88,8 @@ an example needs more. Web addresses use the reserved `.example` domain.
   zone. Twenty-two staff. Serves small and mid-sized companies.
 - Sells: monthly bookkeeping, VAT filing, corporate tax registration and
   filing, audit support. Average client AED 30,000 a year; clients stay
-  3.4 years on average.
+  3.4 years on average. Gross margin 52 per cent. Of qualified leads,
+  22 per cent become clients.
 - Goal: from 8 to 25 qualified leads a month (a qualified lead is a
   company with at least AED 3 million turnover that has booked a
   discovery call), at no more than AED 900 per qualified lead.

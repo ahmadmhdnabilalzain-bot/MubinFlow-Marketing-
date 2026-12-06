@@ -134,3 +134,28 @@ repositories already on the owner's approved list (marketingskills,
 claude-seo, claude-ads, claude-blog, geo-optimizer-skill,
 resend-skills) plus one small Gulf-specific repository. Read only;
 nothing is copied or run.
+
+### 3j. Corrections after an independent check (2026-12-06)
+
+A fresh reviewer compared the 25 briefs with the owner's direction,
+line by line: 297 of 310 lines covered, 11 weak, 2 missing. Fixed in
+the standard, the briefs and the catalogue, and sent to every running
+sub-session (`docs/briefs/corrections-2026-12-06.md`):
+
+- every role pack states what its agent may do alone and what waits
+  for a person (replaces nothing; makes 3h a rule of the standard);
+- the two missing lines (the Operations Manager supporting hiring and
+  onboarding; the Creative Director reviewing a strategy's brand
+  direction) and the eleven weak ones are now jobs or topics;
+- the catalogue lists who consumes and who reviews each hand-off
+  document, and gains two: `task-log` and `lifecycle-report`;
+- the fixture clients carry margins and conversion rates so every
+  pack computes from the same numbers;
+- the pipeline order matches the owner's numbering (SEO before PPC).
+
+### 3k. Rate limit: no helper agents (2026-12-06)
+
+Twenty sub-sessions each started several research helpers and the
+account returned HTTP 429 within three minutes. Sub-sessions now do
+their research themselves, a few requests at a time, and wait out a
+429 instead of stopping. The standard says so.

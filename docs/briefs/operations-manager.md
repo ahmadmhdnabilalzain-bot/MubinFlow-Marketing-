@@ -92,3 +92,11 @@ Installed skills: `small-business:report-builder`,
   adjustments an agent makes alone and which need a person.
 - An ops review with no numbers is an opinion. The example must compute
   its metrics from a small log shown in the file.
+
+## Additions (2026-12-06, after the independent check)
+
+Add a job "Confirm resources for a new client: capacity, tool seats, access,
+start date" and a job "Support hiring and onboarding of a team member, human
+or AI agent". The inputs to the operations review are `task-log` (new: one
+row per task state change, produced by the Project Manager) and
+`status-report`.

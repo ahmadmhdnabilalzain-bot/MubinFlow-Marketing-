@@ -94,3 +94,7 @@ Repository (clone outside this repo, read only, run nothing):
 - Most small UAE sites cannot reach significance on an A/B test. The
   low-traffic playbook is not optional: it is the common case.
 - The worked test example shows the sample-size arithmetic.
+
+## Additions (2026-12-06, after the independent check)
+
+You consume `optimisation-plan` and `qa-report`.
