@@ -51,9 +51,13 @@ and labelled fictional.
   [unverified].
 - Ticketing platforms: Platinumlist describes itself as the leading
   UAE platform and an official DET partner, offers permit support and
-  lists Dubai Opera among clients [S86]. Its organiser fees and buyer
-  fees are not published on the page read [unverified]; get the fee
-  sheet in writing, since it sets cost per ticket. A buyer sees the
+  lists Dubai Opera among clients [S86]. Ticketmaster UAE lists Abu
+  Dhabi and Dubai events, among them Etihad Arena shows [S92]. Ticmint
+  sells permit handling and ticketing and claims fees up to 35 per
+  cent below the industry standard [S90]; that is a vendor claim.
+  None of the three pages read states organiser or buyer fees
+  [unverified]; get the fee sheet in writing, since it sets cost per
+  ticket. A buyer sees the
   fee on the checkout page, so test one checkout before launch.
 - What the platform does to the funnel: it owns the buyer database,
   placement and checkout; the organiser owns the presale list and the
@@ -124,9 +128,23 @@ Abu Dhabi, 5,000 capacity, average ticket AED 250. Assumptions
   [S6]. Fetch the dates each year.
 - What to shift [judgment]: from December to mid-January the Dubai
   Shopping Festival fills the calendar [S28]; start earlier, or pick
-  weeks around it. In Ramadan, move creative to after sunset, swap
-  club formats for iftar and late-evening formats, and pause daytime
-  ads. In summer, indoor venues and evening starts.
+  weeks around it. In Ramadan, move creative to after sunset, plan
+  iftar and late-evening formats, and pause daytime ads. In summer,
+  indoor venues and evening starts.
+- Ramadan rules for live entertainment: DET's own events page does not
+  state them [unverified]. Two vendors summarise a DET circular: the
+  e-permit system stays open; DJs only as background music; loud or
+  party-style events not permitted; classical, jazz and blues, country
+  and opera, theatre, comedy, circus and award ceremonies allowed
+  [S90][S91]. They differ in detail and date (2023 and 2026). Rule:
+  ask DET in writing for the current Ramadan categories before any
+  announcement. Abu Dhabi: not found; ask DCT [unverified].
+- First weekend after Eid Al Fitr 2027: Eid is 1 to 3 Shawwal, and day
+  30 of Ramadan also counts if the month has 30 days. If Eid starts
+  Tue 9 or Wed 10 March (estimates) the holiday ends by Fri 12, so
+  the first weekend is Sat 13 to Sun 14 March. Sell that weekend only
+  after the announcement; hold two creative versions. See
+  [uae-market](../uae-market/SKILL.md), file `calendar-moving.md`.
 
 ## Regulatory flags
 
@@ -134,14 +152,16 @@ Abu Dhabi, 5,000 capacity, average ticket AED 250. Assumptions
   event licence and ticket registration before any ticket advert
   [S76]. Sequence in Dubai [unverified]; see
   [compliance](../compliance/SKILL.md).
-- Creators and talent posting promotions need the advertiser permit;
-  the deadline was 31 January 2026 [S17]; see
-  the compliance permits file (advertiser-and-creator-permits).
-- Giveaways of tickets need a promotion permit: see
-  the compliance promotions file (promotions-and-competitions).
+- Creators and talent: the advertiser permit from the National Media
+  Authority applies; the deadline was 31 January 2026 [S17]. See
+  [compliance](../compliance/SKILL.md), file
+  `advertiser-and-creator-permits.md`.
+- Giveaways of tickets need a promotion permit. See
+  [compliance](../compliance/SKILL.md), file
+  `promotions-and-competitions.md`.
 - Alcohol at an event needs a special permit in Abu Dhabi where the
-  venue lacks a licence [S77]; see
-  the compliance restricted-categories file.
+  venue lacks a licence [S77]. See
+  [compliance](../compliance/SKILL.md), file `restricted-categories.md`.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 
@@ -184,8 +204,11 @@ Abu Dhabi, 5,000 capacity, average ticket AED 250. Assumptions
 
 ## Benchmarks
 
-- No UAE search benchmark for events was found. Global figure: arts
-  and entertainment, CPC USD 1.63, CVR 5.91 per cent, CPL USD 26.84
-  [S1]; country and sample not stated by the source; ticket revenue per
-  click is the better measure.
+- UAE, one agency's own campaigns, sample not stated: arts and
+  entertainment, CTR 2.78 per cent only; the page gives no CPC or CPA
+  for the sector [S164]. No UAE cost per click for events was found.
+- Global figure: arts and entertainment, CPC USD 1.63, CVR 5.91 per
+  cent, CPL USD 26.84 [S1]; country and sample not stated by the
+  source; ticket revenue per click is the better measure.
+- Money in the worked case is before VAT [judgment].
 - UAE: calendar facts above [S27][S28].

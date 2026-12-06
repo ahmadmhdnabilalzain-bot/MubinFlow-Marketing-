@@ -57,6 +57,7 @@ and labelled fictional.
 - Waste: broad paid reach with no order link; paying aggregator
   commission on every repeat customer without a push to direct.
 - Search benchmark: see Benchmarks below.
+- VAT: the AED figures in the worked case are before VAT [judgment].
 
 ## Offers that work and the usual mistakes
 
@@ -138,21 +139,29 @@ One Dubai kitchen, no dine-in. All figures are assumptions [judgment].
 
 ## Regulatory flags
 
-- Dubai: Dubai Municipality sets food claims such as "healthy" and
-  approves adverts for supplements; Abu Dhabi: the Department of Health
-  runs a food advertising policy, details not confirmed. See
-  [compliance](../compliance/SKILL.md), food-supplements-cosmetics file.
-- Creators and influencers: the advertiser permit applies; the creator
-  deadline was moved to 31 January 2026 [S17]; read
-  the compliance permits file for who
-  needs one and who does not.
+- Dubai: Dubai Municipality sets food claims. A dish claimed healthy,
+  stated or implied (a leaf icon counts), may carry only the Eat
+  Healthy, Live Healthy certification. See
+  [compliance](../compliance/SKILL.md), file `food-supplements-cosmetics.md`.
+- Abu Dhabi: coverage in 2026 said promotion of unhealthy food and
+  fast food is restricted; policy and approval steps are not
+  confirmed, so stop and ask a person before any Abu Dhabi fast-food
+  campaign. Same compliance file.
+- Alcohol: a restaurant or hotel outlet may promote food, not drinks or
+  drink-led offers. See [compliance](../compliance/SKILL.md), file
+  `restricted-categories-more.md`.
+- Creators and influencers: the advertiser permit from the National
+  Media Authority applies; the deadline was 31 January 2026 [S17]. See
+  [compliance](../compliance/SKILL.md), file
+  `advertiser-and-creator-permits.md`, for who needs one and the
+  own-account exemption.
 - Hygiene grade on display: Dubai Municipality has graded outlets A+,
-  A, B, C, D and E [S80] (2016 results, reported in 2018) and runs an
+  A, B, C, D and E [S80] (2016 results, the latest found) and runs an
   optional Dubai Star of one to three stars for restaurants [S78]
   (launched 2021, thresholds from that report). Consecutive A grades are a
-  condition of Dubai Municipality's Food Elite recognition [S79]. Current
-  display rules were not found [unverified]. Abu Dhabi grading: not opened
-  [unverified].
+  condition of Dubai Municipality's Food Elite recognition (2026 call)
+  [S79]. Current display rules were not found [unverified]. Abu Dhabi
+  grading: not opened [unverified].
 - Sharjah and northern emirates: no difference found; the municipality
   of the outlet licenses food [unverified].
 - Guidance for marketers, not legal advice; confirm with the regulator
@@ -199,8 +208,12 @@ One Dubai kitchen, no dine-in. All figures are assumptions [judgment].
 
 ## Benchmarks
 
-- No UAE search benchmark for restaurants was found. Global figure:
-  restaurants and food, CPC USD 2.05, CVR 8.05 per cent, CPL USD 30.57
-  [S1]; country and sample not stated by the source; a sanity check
-  only.
+- UAE, one agency's own campaigns, sample not stated, page dated 2023
+  though titled 2025: food, CPC USD 4.25, CTR 2.29 per cent, CVR 4.34
+  per cent, CPA USD 20.78 [S164]. Treat as one agency's view.
+- Global figure: restaurants and food, CPC USD 2.05, CVR 8.05 per
+  cent, CPL USD 30.57 [S1]; country and sample not stated by the
+  source. The two CPCs differ by half; they use different samples, so
+  use the range as a check, not a target.
+- Money in the worked case is before VAT [judgment].
 - UAE: delivery share and Ramadan hours above [S18][S81].
