@@ -104,19 +104,21 @@ export function matchGrade(from: Measures, to: Measures): Grade {
 }
 
 /** A grade to bring a shot to a target exposure without clipping:
- * gain first, as far as the highlights allow (the 99th percentile may
- * reach `ceiling`), then gamma for the rest of the way. */
+ * gain to reach the target median, no further than the highlights
+ * allow (the 99th percentile may reach `ceiling`), then gamma for any
+ * distance that is left. */
 export function autoExpose(m: Measures, o: { target?: number;
   ceiling?: number } = {}): Grade {
   const target = o.target ?? 0.42;
   const ceiling = o.ceiling ?? 0.93;
+  const want = target / Math.max(0.02, m.luma.p50);
   const room = ceiling / Math.max(0.02, m.luma.p99);
-  const k = Math.min(Math.max(1, room), 3);
+  const k = Math.min(Math.max(want < 1 ? want : 1, Math.min(want, room)),
+    4);
   const mid = Math.min(0.95, m.luma.p50 * k);
-  const gamma = mid < target
+  const gamma = mid < target - 0.01
     ? Math.log(mid) / Math.log(target) : 1;
-  const g = Math.min(3, Math.max(0.3, gamma));
-  const stops = Math.log2(k) * 2.2;
-  return gradeSchema.parse({ exposure: Number(stops.toFixed(4)),
-    gamma: Number(g.toFixed(4)) });
+  return gradeSchema.parse({
+    exposure: Number((Math.log2(k) * 2.2).toFixed(4)),
+    gamma: Number(Math.min(3, Math.max(0.3, gamma)).toFixed(4)) });
 }

@@ -99,7 +99,7 @@ export async function fixFilters(o: { stabilise?: Stabilise | undefined;
     out.push(await hasVidstab()
       ? `vidstabtransform=input='${o.trf}':smoothing=`
         + `${Math.round(o.stabilise.smoothing)}:zoom=${o.stabilise.zoom}:`
-        + "optzoom=0:interpol=bicubic"
+        + "optzoom=1:interpol=bicubic"
       : "deshake=rx=24:ry=24:edge=mirror");
   }
   if (o.denoise) {

@@ -60,19 +60,25 @@ export function speedMap(c: Clip, len: number): SpeedMap {
   return { seconds: t, pieces: thin(raw) };
 }
 
-/** Drops points that lie on a straight line between their neighbours
- * (the slope differs by under 0.5 per cent), keeping every 12th. */
+/** Keeps few points: a point is dropped while every point it
+ * replaces lies within 1.5 ms of the straight line between the points
+ * kept either side (under a tenth of a frame). */
 function thin(raw: [number, number][]): [number, number][] {
-  const slope = (a: [number, number], b: [number, number]) =>
-    (b[1] - a[1]) / Math.max(1e-9, b[0] - a[0]);
-  const out: [number, number][] = [raw[0] as [number, number]];
-  raw.forEach((p, i) => {
-    if (i === 0) return;
-    const next = raw[i + 1];
-    const flat = next && Math.abs(slope(out.at(-1)!, p)
-      - slope(p, next)) < 0.005 * slope(p, next);
-    if (!flat || i === raw.length - 1 || i % 12 === 0) out.push(p);
+  const near = (a: [number, number], b: [number, number],
+    from: number, to: number) => raw.slice(from + 1, to).every((p) => {
+    const k = (b[1] - a[1]) / Math.max(1e-9, b[0] - a[0]);
+    return Math.abs(a[1] + (p[0] - a[0]) * k - p[1]) < 0.0015;
   });
+  const out: [number, number][] = [raw[0] as [number, number]];
+  let from = 0;
+  for (let i = 2; i < raw.length; i++) {
+    if (!near(raw[from] as [number, number], raw[i] as [number, number],
+      from, i)) {
+      out.push(raw[i - 1] as [number, number]);
+      from = i - 1;
+    }
+  }
+  out.push(raw.at(-1) as [number, number]);
   return out;
 }
 
@@ -89,5 +95,5 @@ export function setptsFor(c: Clip, m: SpeedMap): string {
     e = `if(lt(T,${s1.toFixed(5)}),${t0.toFixed(5)}+(T-${s0.toFixed(5)})`
       + `*${k.toFixed(6)},${e})`;
   }
-  return `(${e})/TB`;
+  return `'(${e})/TB'`;
 }

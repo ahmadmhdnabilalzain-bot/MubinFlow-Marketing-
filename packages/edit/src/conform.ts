@@ -23,15 +23,16 @@ export function maskFilter(m: Mask): string {
     : `max(abs(${dx}),abs(${dy}))`;
   const f = Math.max(0.01, m.feather);
   const v = `255*clip((1-${d})/${num(f)},0,1)`;
-  return `geq=lum='${m.invert ? `255-(${v})` : v}',format=gray`;
+  return `format=gray,geq=lum='${m.invert ? `255-(${v})` : v}'`;
 }
 
 /** Applies `grade` only inside `mask`, from the label `in` to `out`. */
 function localGraph(grade: Grade, mask: Mask, from: string, to: string):
 string {
   const g = gradeFilter(grade) || "null";
-  return `[${from}]split=3[l0][l1][l2];[l0]${g}[l3];[l1]format=rgb24[l4];`
-    + `[l2]${maskFilter(mask)}[l5];[l3][l4][l5]maskedmerge[${to}]`;
+  return `[${from}]split=3[l0][l1][l2];[l0]${g},format=gbrp[l3];`
+    + `[l1]format=gbrp[l4];[l2]${maskFilter(mask)},format=gbrp[l5];`
+    + `[l4][l3][l5]maskedmerge[${to}]`;
 }
 
 type Plan = { graph: string; args: string[] };
@@ -82,12 +83,23 @@ Promise<Plan> {
   return { graph: parts.join(";"), args: [...span, "-i", file] };
 }
 
+const sha1 = (v: string | Buffer) =>
+  crypto.createHash("sha1").update(v).digest("hex");
+
+/** What a conformed file depends on: the clip, the film's colour, the
+ * look table's bytes, the canvas and the source file. */
+function cacheKey(t: Timeline, p: Placed, file: string): string {
+  const st = fs.statSync(file);
+  const lut = t.look ? sha1(fs.readFileSync(t.look.lut)) : "";
+  return sha1(JSON.stringify({ c: p.clip, f: p.frames, k: t.canvas,
+    g: t.grade, l: t.look, lut, m: st.mtimeMs, s: st.size, file }))
+    .slice(0, 16);
+}
+
 /** The file a clip conforms to, cached by what made it. */
 export async function conformClip(t: Timeline, p: Placed, file: string,
   dir: string): Promise<string> {
-  const key = crypto.createHash("sha1").update(JSON.stringify({
-    c: p.clip, f: p.frames, k: t.canvas, m: fs.statSync(file).mtimeMs,
-    s: fs.statSync(file).size, file })).digest("hex").slice(0, 16);
+  const key = cacheKey(t, p, file);
   const out = path.join(dir, `${p.clip.id}-${key}.mp4`);
   if (fs.existsSync(out)) return out;
   const trf = path.join(dir, `${p.clip.id}-${key}.trf`);

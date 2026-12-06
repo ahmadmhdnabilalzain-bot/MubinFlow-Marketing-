@@ -37,16 +37,19 @@ async function conformed(t: Timeline, clip: Clip, base: string,
 }
 
 /** Tries `patch` on a clip and shows it against the clip as it was.
- * The returned timeline has the patch applied. */
+ * The returned timeline has the patch applied. `whole` is the film
+ * the "after" side is cut in, where the change is to the film (a look
+ * over everything) and not to the clip. */
 export async function tryChange(t: Timeline, base: string, work: string,
-  clipId: string, patch: Partial<Clip>, n = 4): Promise<Change> {
+  clipId: string, patch: Partial<Clip>, whole: Timeline = t, n = 4):
+Promise<Change> {
   const clip = (videoTrack(t)?.items ?? []).find((c) => c.id === clipId);
   if (!clip) throw new Error(`no clip "${clipId}"`);
   const dir = path.join(work, "review");
   fs.mkdirSync(dir, { recursive: true });
   const after: Clip = { ...clip, ...patch };
   const [bf, af] = [await conformed(t, clip, base, dir),
-    await conformed(t, after, base, dir)];
+    await conformed(whole, after, base, dir)];
   const secs = layout(only(t, clip))[0]!.frames / t.canvas.fps;
   const times = Array.from({ length: n }, (_, i) =>
     Number(((i + 0.5) * secs / n).toFixed(3)));
@@ -58,7 +61,7 @@ export async function tryChange(t: Timeline, base: string, work: string,
     "[0:v][1:v]vstack=inputs=2", "-frames:v", "1", sheet]);
   const side = async (f: string) => ({ file: f, measures:
     await measureSpan(f, 0, secs), shake: await measureShake(f) });
-  const next = structuredClone(t);
+  const next = structuredClone(whole);
   const v = videoTrack(next);
   if (v) v.items = v.items.map((c) => (c.id === clipId ? after : c)) as
     Clip[];

@@ -25,6 +25,11 @@ export const setGrade = (t: Timeline, e: Env, clip: string,
   grade: GradeIn): Promise<Change> => tryChange(t, e.base, e.work, clip,
   { grade: gradeSchema.parse(grade) });
 
+/** A look (a table) over the whole film, shown on one clip. */
+export const setLook = (t: Timeline, e: Env, clip: string,
+  look: NonNullable<Timeline["look"]>): Promise<Change> => tryChange(t,
+  e.base, e.work, clip, {}, { ...t, look });
+
 /** Brightens (or darkens) a clip to a target without clipping. */
 export async function expose(t: Timeline, e: Env, clip: string,
   o: { target?: number; ceiling?: number } = {}) {
