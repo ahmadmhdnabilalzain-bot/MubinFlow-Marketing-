@@ -52,7 +52,7 @@ English voice, Arabic subtitles)
 - The Dubai Health Authority standard requires the facility's
   advertisement licence number on the account and medical director
   approval of content that names the facility, and bans absolute
-  wording such as "best". [S33]
+  wording such as "best". [S120]
 - Talent: Dr Reem signed the release; no patient on screen, so no
   consent form needed.
 - Disclosure: none (not paid); no AI imagery.

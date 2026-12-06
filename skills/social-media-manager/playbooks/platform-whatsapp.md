@@ -12,11 +12,16 @@ Daleel). Keep the two products apart.
 ## Channels
 
 - Admins post text, images, video, stickers, links, audio and polls;
-  followers react or vote and cannot message. [S23]
+  followers react or vote and cannot message. [S76]
 - Analytics cover 30-day growth, reach, top regions and reactions.
-  [S23]
+  [S76]
 - No official API for Channel posting was found; assume manual
   posting. [unverified]
+
+## Inputs
+
+`content-pillars`, `copy-deliverable`, `community-rules`,
+`access-checklist` (business number and admin access).
 
 ## Steps (Channels)
 
@@ -31,11 +36,11 @@ Daleel). Keep the two products apart.
 ## Business Platform rules that affect you
 
 - Outside a 24-hour window from the customer's last message, only
-  approved templates can be sent; opt-in is required. [S23]
+  approved templates can be sent; opt-in is required. [S75]
 - Pricing is per delivered message by category (marketing, utility,
-  authentication) and country, since 1 July 2025. [S23]
+  authentication) and country, since 1 July 2025. [S74]
 - Entry from a Click-to-WhatsApp ad opens a free window of up to
-  7 days. [S23]
+  7 days. [S74]
 Handling and handoffs are in [inbox and DMs](inbox-and-dms.md);
 legal rules on marketing messages sit in the compliance pack.
 

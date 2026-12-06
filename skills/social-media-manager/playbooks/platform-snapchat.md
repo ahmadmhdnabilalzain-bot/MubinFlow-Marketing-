@@ -13,18 +13,23 @@ primary page; get the client's own audience data first. [unverified]
 
 - A Public Profile is created and managed in Ads Manager; it
   supports Spotlight and Snap Map posting and has an Insights tab.
-  [S27] A standard profile has no website, category or chat button.
-  [S27]
+  [S98] A standard profile has no website, category or chat button.
+  [S99]
 - Spotlight content must also meet recommendation guidelines: allowed
   does not always mean recommended, and sensitive content may not be
-  recommended to minors or new users. [S27]
+  recommended to minors or new users. [S94]
 - Spotlight revenue: videos must be at least 30 seconds; eligibility
-  needs 50,000 followers, among other tests. [S27] Most local clients
+  needs 50,000 followers, among other tests. [S95] Most local clients
   will not qualify and need not care.
 - API: the Public Profile API posts Spotlight as MP4 of 5 to 300
   seconds, description up to 160 characters, scheduling up to 30 days
-  ahead. [S27] Access is for approved partners; confirm before
-  promising automation. [S27]
+  ahead. [S96] Access is for approved partners; confirm before
+  promising automation. [S97]
+
+## Inputs
+
+`content-pillars`, `design-deliverable` and TikTok masters,
+`copy-deliverable`, `access-checklist` (Ads Manager profile access).
 
 ## Steps
 

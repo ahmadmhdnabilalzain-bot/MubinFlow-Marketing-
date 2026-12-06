@@ -8,7 +8,8 @@ Output goes into the 90-day roadmap and the first `content-calendar`.
 ## Inputs
 
 `client-brief` (goal, baseline, audience), `marketing-strategy`,
-`content-pillars`, the client's production capacity, existing accounts.
+`content-pillars`, `access-checklist` (existing accounts and access),
+the client's production capacity.
 
 ## Steps
 
@@ -21,8 +22,9 @@ Output goes into the 90-day roadmap and the first `content-calendar`.
      in the [UAE file](../uae.md).
    - Job fit: can the platform's formats do the job?
    - Capacity: can the client feed it at the cadence below for 90 days?
+   - Sector: check the [industry playbooks](../../industry-playbooks/SKILL.md).
    - Rules: do the platform's policies permit the client's category
-     (for example TikTok's restricted paid categories [S26])?
+     (for example TikTok's restricted paid categories [S86])?
    Done when each platform has a score and a reason.
 3. Pick the primary platform (score 9 or more), at most one secondary
    (7 or more), and park the rest with a review date [judgment].
@@ -47,7 +49,7 @@ Output goes into the 90-day roadmap and the first `content-calendar`.
    client's baseline, not benchmarks. Benchmarks give context only: one
    2025 study put average engagement by followers at 3.70% TikTok, 0.48%
    Instagram, 0.15% Facebook and 0.12% X for brand accounts of 1,000 to
-   1 million followers. [S5]
+   1 million followers. [S11]
 8. Set the review: at day 45 and 90, keep, fix or stop each platform.
    Done when dates are in the project plan.
 

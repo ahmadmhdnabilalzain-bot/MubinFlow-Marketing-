@@ -10,17 +10,17 @@ words in captions, titles and profile fields; hashtags are one input.
 ## Rules by platform
 
 - Instagram: keywords and hashtags in the caption count for search; put
-  them in the caption, not in a comment. [S18] Relevant trending tags
-  can help; irrelevant ones can reduce distribution. [S18] Press
+  them in the caption, not in a comment. [S62] Relevant trending tags
+  can help; irrelevant ones can reduce distribution. [S63] Press
   reports Instagram is limiting caption hashtags to five; confirm in
-  the app. [S19] Plan three to five.
+  the app. [S65] Plan three to five.
 - TikTok: captions, sounds and hashtags are part of the video
-  information used for recommendation. [S24]
+  information used for recommendation. [S79][S80]
 - Pinterest: keywords in titles, descriptions, boards and URLs, in
-  natural wording; up to 10 topic tags. [S28]
-- Threads: one topic tag per post. [S21]
+  natural wording; up to 10 topic tags. [S102][S106]
+- Threads: one topic tag per post. [S70]
 - YouTube: search phrases in title and description; the title holds
-  100 characters on Shorts. [S13]
+  100 characters on Shorts. [S38]
 - LinkedIn and X: one to three tags at most; they add little
   [judgment].
 
@@ -28,7 +28,7 @@ words in captions, titles and profile fields; hashtags are one input.
 
 1. Build a keyword list per pillar: five phrases people type, in each
    language. Sources: autocomplete on the platform, the client's
-   customer questions, Google Trends for relative interest [S4].
+   customer questions, Google Trends for relative interest [S7].
 2. Choose tags in three bands: two broad, two niche, one brand or series
    tag. Keep a fixed series tag.
 3. Arabic: write the Arabic tag without spaces; check the Arabic
@@ -45,7 +45,7 @@ words in captions, titles and profile fields; hashtags are one input.
 
 A caption with Arabic, then English, then tags: put each script on its
 own line; a tag at the end of an Arabic line can flip its punctuation.
-[S8]
+[S20]
 
 ## Worked mini-example
 
@@ -53,7 +53,7 @@ Sahaab, a reel on summer pigmentation. Caption starts with the phrase
 "pigmentation treatment Dubai" in English and the Arabic phrase in the
 Arabic caption; tags: #Dubai #SkinCare #pigmentation, a series tag
 #SahaabSkinNotes. No "#before_after" tag: the DHA standard restricts
-before-and-after imagery. [S33]
+before-and-after imagery. [S120]
 
 ## Failure modes
 

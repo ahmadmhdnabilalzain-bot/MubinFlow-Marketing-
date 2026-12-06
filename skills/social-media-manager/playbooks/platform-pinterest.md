@@ -12,20 +12,25 @@ services bought on urgency.
 
 - Image Pins: 2:3, for example 1000 x 1500; taller ratios can be cut
   off; title up to 100 characters (the first 40 may show), description
-  up to 800. [S28]
+  up to 800. [S100][S101]
 - Video: 4 seconds to 5 minutes for organic Pins; 9:16 recommended.
-  [S28]
+  [S101]
 - Up to 10 topic tags; business accounts can schedule up to 30 days
-  ahead; a "mark as AI-modified" option exists. [S28]
+  ahead; a "mark as AI-modified" option exists. [S102][S107]
 - Pinterest says keywords belong in Pin titles and descriptions, board
   titles and descriptions and the site URL, in natural wording; it
   advises about one new original Pin a week, scheduled up to two weeks
   ahead, and warns that resaving the same Pins can look like spam.
-  [S28]
+  [S105][S106]
 - API: Trial tier Pins are visible only to the creator; Standard
-  access needs a review with a recorded demo. [S28] Create-Pin limits
+  access needs a review with a recorded demo. [S104] Create-Pin limits
   seen on the limits page: Trial 300 a day, Standard 100 a minute.
-  [S28]
+  [S103]
+
+## Inputs
+
+`content-pillars`, `design-deliverable` images, `copy-deliverable`
+titles, `access-checklist` (Pinterest business access), tracked URLs.
 
 ## Steps
 
@@ -35,16 +40,16 @@ services bought on urgency.
    product use, with a keyword title. Done when linked to a tracked
    URL.
 3. Add one fresh Pin a week per board; refresh winners with new
-   creative. [S28]
-4. Label AI-modified images. [S28]
+   creative. [S106]
+4. Label AI-modified images. [S107]
 5. Log and read saves and outbound clicks after 30 days; Pins age
-   slowly. [S28]
+   slowly. [S105]
 
 ## Failure modes
 
-- Judging a Pin after a week: Pins take weeks to surface. [S28]
+- Judging a Pin after a week: Pins take weeks to surface. [S105]
 - Keyword stuffing: Pinterest says it is not about adding as many
-  keywords as possible. [S28]
+  keywords as possible. [S106]
 
 ## Effort
 

@@ -28,7 +28,7 @@ Platform insights exports, `publishing-log`, `engagement-log`,
    that will judge it; the experiments running and their decision
    dates.
 7. Check for platform changes: a metric definition change (for example
-   the Shorts view definition on 2025-03-31 [S13]) can look like a
+   the Shorts view definition on 2025-03-31 [S38]) can look like a
    performance change.
 8. Pick boost candidates: posts above 1.5 times their job median with a
    conversion path; hand to the PPC Specialist

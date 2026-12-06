@@ -8,8 +8,8 @@ in the calendar notes.
 
 ## Inputs
 
-Brand guidelines, service list with keywords in each language, the
-link-in-bio destinations, tracking rules.
+`brand-guidelines`, `access-checklist`, service list with keywords in each
+language, the link-in-bio destinations, tracking rules.
 
 ## Steps
 
@@ -20,20 +20,20 @@ link-in-bio destinations, tracking rules.
    handle cannot match, keep the display name identical.
 3. Write the profile name with the main service keyword where the
    platform allows it; Instagram says a handle and profile name that
-   relate to the content, and keywords in the bio, help search. [S18]
+   relate to the content, and keywords in the bio, help search. [S62]
 4. Write the bio: who, for whom, proof, action; one language per line.
    Do not claim awards or numbers you cannot show.
 5. Link in bio: one link to a page that reflects the latest post;
    tracked with UTM; check on mobile. For clinics, the booking page or
    WhatsApp, with the facility licence number shown on the account
-   where required. [S33]
+   where required. [S120]
 6. Highlights and pinned posts: three to five, one per question people
    ask (prices, how it works, results with consent, location, reviews).
 7. Pinterest and YouTube: board and channel descriptions with search
-   phrases. [S28][S13]
+   phrases. [S106][S38]
 8. Google Business Profile: category, hours, services, photos, posts
    cadence ([GBP playbook](platform-gbp.md)).
-9. Check Instagram Account Status for eligibility. [S18]
+9. Check Instagram Account Status for eligibility. [S60]
 10. Re-audit quarterly.
 
 ## Decision points

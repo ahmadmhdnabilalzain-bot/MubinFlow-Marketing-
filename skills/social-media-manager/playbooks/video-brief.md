@@ -9,9 +9,9 @@ the briefing job.
 
 ## Inputs
 
-Calendar row, `content-pillars`, `brand-guidelines`, any
-`creative-direction`, product or service facts, talent, location, sign-off
-owner for claims.
+Calendar row, `content-pillars`, `brand-guidelines`, any `creative-
+direction`, `review-decision` notes, product or service facts, talent,
+location, sign-off owner for claims.
 
 ## Steps
 
@@ -19,12 +19,12 @@ owner for claims.
    the project can repeat it.
 2. Choose the platform and its constraints from the platform
    playbook: length, ratio, safe area. Instagram reels reach
-   non-followers up to 3 minutes [S18]; TikTok's API lets a creator
+   non-followers up to 3 minutes [S63]; TikTok's API lets a creator
    post up to the length their account allows (3 minutes for all
-   creators) [S25]; YouTube Shorts run up to 3 minutes. [S13]
+   creators) [S84]; YouTube Shorts run up to 3 minutes. [S38]
    Done when the master spec is in the brief.
 3. Pick the hook from [hooks](../frameworks/hooks.md); the first
-   second must show the subject or the claim. [S18]
+   second must show the subject or the claim. [S62]
 4. Write the script in beats with timecodes, one idea per beat; read it
    aloud against the target runtime. Done when it fits with 2 seconds
    to spare.
@@ -33,7 +33,7 @@ owner for claims.
    captions and platform interface.
 6. Plan sound: voice, location sound, music from a library cleared for
    business use (TikTok business accounts use the Commercial Music
-   Library [S26]); plan captions in each language.
+   Library [S88]); plan captions in each language.
 7. List risks: claims and their approvers, talent releases, minors,
    disclosure, AI use, sensitive content in the UAE (religion, dress,
    alcohol, gambling, medical outcomes).

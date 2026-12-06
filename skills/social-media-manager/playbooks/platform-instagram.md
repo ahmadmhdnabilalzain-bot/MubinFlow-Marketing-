@@ -18,39 +18,39 @@ strategy cadence.
   poster information, your history with the poster and predicted
   actions; Stories lean on closeness; Explore weighs engagement count
   and speed more heavily; Reels use predicted reshare, watch-through,
-  like and audio-page visits. [S18] The page is dated 2023; no newer
+  like and audio-page visits. [S59] The page is dated 2023; no newer
   full explainer was found.
 - Instagram says it shows less of reels that are low-resolution,
   watermarked, muted, bordered, mostly text, or already on
-  Instagram. [S18]
+  Instagram. [S59]
 - Originality: accounts mainly posting unoriginal content are left out
   of recommendations; this now covers photos and carousels. A border,
   watermark, subtitle or credit on someone else's work does not make
-  it original. [S18] Identical copies are replaced by the original in
-  recommendations. [S18]
+  it original. [S60] Identical copies are replaced by the original in
+  recommendations. [S61]
 - Recommendations use only public accounts; use vertical 9:16, high
   resolution, no borders, and reels of 3 minutes or less for
-  unconnected audiences. [S18]
+  unconnected audiences. [S62][S64]
 - For search: a handle and profile name that relate to the content,
   keywords in the bio, and keywords and hashtags in the caption rather
-  than in comments. [S18]
+  than in comments. [S62]
 - Check Account Status (Settings, Account) for recommendation
-  eligibility. [S18]
+  eligibility. [S60]
 
 ## Format facts
 
-- Reels up to 3 minutes can reach non-followers. [S18] The creation
+- Reels up to 3 minutes can reach non-followers. [S63] The creation
   limit, aspect-range and caption character limit could not be read on
   a primary page today; check in the app before relying on them.
   [unverified]
 - Carousels hold up to 20 items; all crop to the first item's ratio.
-  [S17]
+  [S54]
 - Instagram will gradually cut caption hashtags to five, per press
-  reporting; confirm in the app. [S19] Plan for five or fewer.
+  reporting; confirm in the app. [S65] Plan for five or fewer.
 - Trial reels show a reel to non-followers first and can be shared to
-  followers by hand or automatically after 72 hours. [S20]
-- Collab posts invite up to three co-authors (2023 figure). [S20]
-- Broadcast channels are one-way; followers react and vote. [S20]
+  followers by hand or automatically after 72 hours. [S66]
+- Collab posts invite up to three co-authors (2023 figure). [S68]
+- Broadcast channels are one-way; followers react and vote. [S67]
 
 ## Steps
 
@@ -58,8 +58,8 @@ strategy cadence.
    (stories with link sticker, broadcast). Done when each has a share
    of the calendar.
 2. Brief reels with the [video brief playbook](video-brief.md); hook
-   inside 3 seconds. [S18]
-3. Test risky or new formats as trial reels first. [S20]
+   inside 3 seconds. [S62]
+3. Test risky or new formats as trial reels first. [S66]
 4. Write alt text and a caption with the target keyword in the first
    sentence; put hashtags last, within the limit.
 5. Publish; check the first 30 minutes; reply to every comment in the
@@ -68,28 +68,28 @@ strategy cadence.
 
 ## Decision points
 
-- Reusing a TikTok with its watermark: do not; export clean. [S18]
+- Reusing a TikTok with its watermark: do not; export clean. [S59]
 - Reposting customer content: ask permission and use the share or
-  collab features rather than a screenshot. [S18]
+  collab features rather than a screenshot. [S60]
 - Hashtag stuffing: stop; relevant tags help, irrelevant ones can
-  reduce distribution. [S18]
+  reduce distribution. [S63]
 
 ## Automation (Graph API)
 
 - Publishing needs a professional account linked to a Page; media must
-  be on a public URL; containers expire after 24 hours. [S17]
+  be on a public URL; containers expire after 24 hours. [S54]
 - The page gives both 100 and 50 posts per 24 hours; read the live
-  allowance from `content_publishing_limit` before a batch. [S17]
+  allowance from `content_publishing_limit` before a batch. [S54]
 - Comments: list, reply, hide and delete are supported; Meta
-  recommends webhooks over polling. [S17]
+  recommends webhooks over polling. [S57]
 - Messaging: a business can message only after the user has; the window
   is 24 hours, extended by a human-agent tag to 7 days for human
-  replies. [S17] A private reply to a comment must go within 7 days
-  and allows one message until the person replies. [S17]
+  replies. [S55] A private reply to a comment must go within 7 days
+  and allows one message until the person replies. [S56]
 - Limits: non-messaging calls per 24 hours are 4,800 times the
-  account's impressions; messaging has per-second limits. [S17]
+  account's impressions; messaging has per-second limits. [S58]
 - Disclose automation to users where required and as good practice;
-  hand over to a person on request. [S17]
+  hand over to a person on request. [S55]
 
 ## Quality gate
 
@@ -98,9 +98,9 @@ strategy cadence.
 ## Failure modes
 
 - Recommended reach drops after reposting aggregated content: check
-  Account Status. [S18]
+  Account Status. [S60]
 - Containers fail silently: poll status once a minute for up to five
-  minutes. [S17]
+  minutes. [S54]
 
 ## Effort
 

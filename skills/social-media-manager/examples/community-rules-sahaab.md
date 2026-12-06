@@ -31,7 +31,7 @@ Faisal (operations), Dr Reem (medical director).
   and a doctor discusses expectations in consultation; no images sent.
 - Patient posting their own results: L3; ask permission only through
   Faisal; Dr Reem approves any reuse. The health standard requires
-  written consent for images and statements. [S33]
+  written consent for images and statements. [S120]
 - Allergic reaction or complication reported: L4 immediately; stop
   public replies; Dr Reem phones the patient.
 - Press, regulator or lawyer: L4 immediately.
@@ -65,7 +65,7 @@ Faisal (operations), Dr Reem (medical director).
 - Never: advice on products, dose, risk, suitability, price quotes;
   replying to complaints; any claim of results.
 - Auto-replies state that a person follows up and respect the
-  platform's window rules. [S17]
+  platform's window rules. [S55]
 - Stop switch: Faisal or the Account Manager, by message to me.
 
 ## Review

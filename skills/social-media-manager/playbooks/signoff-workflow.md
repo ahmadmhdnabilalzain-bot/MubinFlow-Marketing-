@@ -4,6 +4,11 @@
 
 Any post, video, reply template, or paid boost. Run it per item.
 
+## Inputs
+
+`copy-deliverable`, `design-deliverable`, `review-decision` notes
+from the Creative Director, `content-calendar`, `community-rules`.
+
 ## Chain
 
 1. Copy and design complete: Copywriter and Graphic Designer deliver

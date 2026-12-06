@@ -7,8 +7,8 @@ a `publishing-log` entry.
 
 ## Inputs
 
-Calendar row, `copy-deliverable`, `design-deliverable`, approvals,
-tracking links, the platform playbook.
+Calendar row, `copy-deliverable`, `design-deliverable`, `review-decision`,
+approvals, tracking links, the platform playbook.
 
 ## Steps
 
@@ -19,7 +19,8 @@ tracking links, the platform playbook.
    media, caption per language, tags, mentions, alt text, cover
    frame, link or link-in-bio slot with UTM from the measurement pack.
    Done when the preview matches the approved artwork.
-3. Set disclosures: paid partnership, commercial content, AI label
+3. Check specs against the [platform specs](../../platform-specs/SKILL.md).
+   Set disclosures: paid partnership, commercial content, AI label
    ([brand safety](../frameworks/brand-safety.md)).
 4. Choose the method: native scheduler where it supports the format;
    a third-party tool when it supports the format and the account's
@@ -51,9 +52,9 @@ The [pre-publish checklist](../checklists/pre-publish.md) passes.
 - Scheduler timezone error.
 - Link or UTM broken: check on the live post, not in preview.
 - Instagram or TikTok scheduling by API that needs a manual
-  confirmation in the app: check status, not just the 201. [S3]
+  confirmation in the app: check status, not just the 201. [S4][S5]
 - Publishing the Arabic caption right-to-left with a trailing
-  English hashtag that flips punctuation. [S8]
+  English hashtag that flips punctuation. [S20]
 
 ## Effort
 

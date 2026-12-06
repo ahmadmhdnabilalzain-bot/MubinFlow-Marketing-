@@ -14,9 +14,9 @@ weeks only.
   November 2025 to late February 2026) found the strongest times
   around 11 a.m. to 6 p.m. on Tuesdays and Wednesdays, with Sundays
   weakest, and calls its result a baseline to test against your own
-  account. [S6]
+  account. [S12]
 - It is weighted to Sprout customers and a Monday to Friday pattern,
-  so it may not fit the UAE week or Gulf audiences. [S6]
+  so it may not fit the UAE week or Gulf audiences. [S12]
 
 ## How
 

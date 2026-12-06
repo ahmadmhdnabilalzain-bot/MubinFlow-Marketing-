@@ -13,24 +13,24 @@ claim as judgement or drop it. Do not build a calendar on a rumour.
 - Instagram (2023 explainer): Feed weighs your activity, post and
   poster information, relationship and predicted actions; Reels weigh
   predicted reshare, watch-through, like and audio-page visits;
-  Explore leans on engagement count and speed. [S18]
+  Explore leans on engagement count and speed. [S59]
 - Instagram: unoriginal content, watermarks and borders reduce
-  recommendations; originality now covers photos and carousels. [S18]
-  [S18]
+  recommendations; originality now covers photos and carousels. [S59]
+  [S60]
 - Facebook: original, produced-by-the-Page content is favoured;
-  duplicated or lightly edited content is deprioritised. [S22]
+  duplicated or lightly edited content is deprioritised. [S73]
 - TikTok: signals are what viewers watch, finish, like, share, follow
   and skip, plus video information and, at lower weight, device and
-  settings; follower count is not a direct factor. [S24]
+  settings; follower count is not a direct factor. [S79][S80]
 - YouTube: Shorts ranking uses the share who choose to view, average
   view duration, percentage viewed, likes and survey results; no
-  cadence rule; format has no bearing. [S13]
+  cadence rule; format has no bearing. [S39]
 - LinkedIn: sequence models and language models read what a post is
-  about and the member's interests; no published weights. [S10]
+  about and the member's interests; no published weights. [S26]
 - Pinterest: keywords in titles and descriptions; fresh original Pins
-  weekly; resaving the same Pins can look like spam. [S28]
+  weekly; resaving the same Pins can look like spam. [S106]
 - Snapchat: allowed does not mean recommended; sensitive content may
-  not be recommended to minors or new users. [S27]
+  not be recommended to minors or new users. [S94]
 
 ## Folklore until a platform says it
 
@@ -38,12 +38,12 @@ Tag these [judgment] or drop them:
 
 - "Posting at 8 p.m. is best everywhere."
 - "Hashtags give reach" (Instagram says relevant tags can help,
-  irrelevant ones can reduce distribution [S18]).
+  irrelevant ones can reduce distribution [S63]).
 - "Shadowbans after posting links."
 - "The first hour decides everything."
 - "Engagement pods help."
 - "Posting daily is required" (YouTube says no cadence is required
-  [S13]).
+  [S39]).
 
 ## How to turn a claim into a test
 

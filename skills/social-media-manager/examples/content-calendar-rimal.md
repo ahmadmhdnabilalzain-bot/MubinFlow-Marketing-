@@ -2,7 +2,7 @@
 
 Fictional client. Version 1, issued 2027-01-11 for sign-off by the
 Account Manager. Ramadan is expected to begin on 8 February 2027;
-the date depends on moon sighting. [S35]
+the date depends on moon sighting. [S126][S127]
 
 ## Header
 
@@ -16,7 +16,7 @@ the date depends on moon sighting. [S35]
   Ramadan begins (tone shift, evening slots); Valentine's Day 14 Feb
   (skip: off pillar, no gifting angle for the audience); Ramadan gifting
   pre-Eid planning from 22 Feb; Eid al-Fitr expected 9 or 10 March
-  (next month). [S35]
+  (next month). [S126]
 - Capacity: designer 14 assets, copywriter 20 captions, 4 shoot days
   with Layla on 2, 9, 16 and 23 Feb.
 - Time zone: Gulf Standard Time. Slots chosen from the last 90 days:

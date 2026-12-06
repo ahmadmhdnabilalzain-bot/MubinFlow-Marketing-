@@ -17,14 +17,14 @@ the client's service hours.
   standard window is 24 hours from the last user message; a human-agent
   tag allows human replies for 7 days; private replies to comments
   must go within 7 days and allow one message until the person
-  replies. [S17]
+  replies. [S55][S56]
 - Meta advises telling people when they are talking to an automated
-  assistant and giving a handover to a person. [S17]
+  assistant and giving a handover to a person. [S55]
 - WhatsApp Business Platform: outside 24 hours only approved
-  templates; opt-in required; pricing is per delivered message. [S23]
-  [S23]
+  templates; opt-in required; pricing is per delivered message. [S74]
+  [S75]
 - TikTok automatic messages are limited to qualifying business accounts
-  and keyword replies are exact match. [S26]
+  and keyword replies are exact match. [S92]
 
 ## Steps
 

@@ -16,20 +16,20 @@ of executives who will post, with their consent in writing.
 ## Facts to plan with
 
 - A post holds up to 3,000 characters; longer text belongs in an
-  article. [S9]
+  article. [S21]
 - Document posts (the carousel format on this network): 100 MB, 300
-  pages, formats PDF, PPT, PPTX, DOC, DOCX. [S9]
+  pages, formats PDF, PPT, PPTX, DOC, DOCX. [S22]
 - Images: 5 MB each, 1080 px wide recommended, up to 20 in one post.
-  [S9]
+  [S23]
 - Page video: 3 seconds to 10 minutes, up to 5 GB, MP4 recommended
-  among several formats; MOV is no longer supported. [S9]
+  among several formats; MOV is no longer supported. [S24]
 - Page posts can be scheduled from 1 hour to 3 months ahead; events,
   multi-photo posts, reshares and polls cannot be scheduled, and a
-  scheduled post cannot be promoted until it is live. [S9]
+  scheduled post cannot be promoted until it is live. [S25]
 - LinkedIn says it is upgrading feed ranking with sequence models and
   language models that read what a post is about and how a member's
   interests move; it names profile details and engagement history as
-  inputs. [S10] It publishes no weights and no Page versus profile
+  inputs. [S26] It publishes no weights and no Page versus profile
   reach figure; treat claims about either as [judgment].
 
 ## Steps
@@ -48,7 +48,7 @@ of executives who will post, with their consent in writing.
    phone. Done when the promise sits above the cut.
 5. Publish through the native scheduler or the approved tool. An
    executive's account is posted from by the executive or by an
-   assistant with consent; never from a shared login. [S10]
+   assistant with consent; never from a shared login. [S31]
 6. Comment on peers' posts as the executive for 15 minutes a day;
    replies in the first hour carry the post (practice, [judgment]).
 7. Log it in the `publishing-log`. Done when the live URL is logged.
@@ -67,14 +67,14 @@ of executives who will post, with their consent in writing.
 
 LinkedIn's agreement bans bots and scripts that scrape, message or
 inflate engagement, and its help page bars third-party software that
-automates activity. [S10] Scheduling inside the native tool or an
+automates activity. [S31][S32] Scheduling inside the native tool or an
 approved API partner is fine; auto-commenting, auto-connecting and
 auto-DM are out. The Community Management API is a vetted product with
 a development tier (500 requests per app and 100 per member) and a
-standard tier needing review. [S11] Limits are per 24 hours, reset at
-midnight UTC, and the numbers are shown in the developer portal. [S11]
+standard tier needing review. [S29] Limits are per 24 hours, reset at
+midnight UTC, and the numbers are shown in the developer portal. [S30]
 The Posts API supports text, image, video, document, article,
-multi-image, poll; it does not scrape links for previews. [S11]
+multi-image, poll; it does not scrape links for previews. [S28]
 
 ## Quality gate
 
@@ -90,7 +90,7 @@ approval recorded; claims dated.
 - Page posts only, no human voices: low reach; detect by flat
   impressions and zero comments for four weeks.
 - Engagement pods: LinkedIn may restrict accounts for inflating
-  engagement [S10]; refuse them.
+  engagement [S31]; refuse them.
 - Reposting the same article link with a one-line caption.
 
 ## Effort

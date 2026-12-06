@@ -9,15 +9,15 @@ rate it first.
 
 ## Inputs
 
-`community-rules`, the evidence, the client contact's facts, approved
-statement templates for each level.
+`community-rules`, `review-decision` history, the evidence, the client
+contact's facts, approved statement templates for each level.
 
 ## Steps
 
 1. Rate the incident; note time; tell the Account Manager for level 2
    and above. Done when the rating is in the log.
 2. Pause scheduled posts and automated replies. Sprout's crisis guidance
-   also advises pausing automated posts at least temporarily. [S6]
+   also advises pausing automated posts at least temporarily. [S17]
    Done when every platform's queue shows paused.
 3. Capture evidence: links, screenshots with timestamps, the first
    mention, the reach; keep them off public drives.
@@ -40,7 +40,7 @@ statement templates for each level.
 10. Close: write a five-line note (cause, response, outcome, change to
     rules, owner); update `community-rules`. Sprout advises reviewing
     the plan after every crisis and judging recovery by mention volume,
-    sentiment and engagement returning to baseline. [S6]
+    sentiment and engagement returning to baseline. [S17]
 
 ## Everyday negative feedback
 
@@ -48,8 +48,8 @@ statement templates for each level.
   what happens next and by when; take details private; follow up
   publicly after resolution only with the customer's agreement.
 - Never delete a complaint for being critical; hide only by written
-  rule; Google reviews cannot be removed by paying or pressuring. [S15]
-  [S15]
+  rule; Google reviews cannot be removed by paying or pressuring. [S52]
+  [S53]
 - Offer a fix, not a template: the reply names the job, the person and
   the time.
 
