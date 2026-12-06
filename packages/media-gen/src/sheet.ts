@@ -34,6 +34,13 @@ export const Sheet = z.strictObject({
   references: z.array(Reference).max(14).optional(),
   voice: Voice.optional(),
   instrumental: z.boolean().optional(),
+  /** A film's own sound, where the model makes it; off if absent. */
+  sound: z.boolean().optional(),
+  /** What the piece is, for the routing table; see `hf-routing.ts`. */
+  job: z.enum(["product-alone", "product-in-scene", "people", "food",
+    "interior", "character-across-shots", "words-on-picture",
+    "film-from-still", "film-from-words", "speaking-to-camera"])
+    .optional(),
   seed: z.number().int().min(0).max(4_294_967_295).optional(),
 });
 export type Sheet = z.infer<typeof Sheet>;

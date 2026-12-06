@@ -7,7 +7,8 @@ import type {
 } from "@payroll/marketing/marketing";
 
 /** The providers this package has an adapter for. */
-export type ProviderId = "google" | "elevenlabs" | "openai" | "fal";
+export type ProviderId = "google" | "elevenlabs" | "openai" | "fal"
+  | "higgsfield";
 
 /** What a piece is for: a draft is cheap, a finished one is the best. */
 export type Purpose = "draft" | "finished";
@@ -27,6 +28,10 @@ export type ModelSettings =
 export type Ceilings = {
   /** Most image output tokens one OpenAI picture may use. */
   openaiImageOutputTokens?: number;
+  /** How many times a Higgsfield "from" rate an estimate may be: the
+   * highest ratio of a quote to the rate, from a measured run. Without
+   * it a "from" row is not estimated. */
+  higgsfieldFromMultiple?: number;
 };
 
 /** What `estimate` is told besides the request. */
@@ -39,6 +44,8 @@ export type EstimateEnv = {
 export type HttpRequest = {
   method: "GET" | "POST" | "PUT"; url: string;
   headers: Record<string, string>; body?: string;
+  /** Raw bytes, for an upload; sent instead of `body`. */
+  bytes?: Uint8Array;
 };
 /** What came back: status, lower-case headers and the raw bytes. */
 export type HttpResponse = {
@@ -99,7 +106,7 @@ export type CallContext = {
 };
 
 /** How the cost of a call was found. */
-export type CostBasis = "usage" | "by table";
+export type CostBasis = "usage" | "by table" | "quote";
 
 /** What a provider made, before it is stored. */
 export type Made = {
