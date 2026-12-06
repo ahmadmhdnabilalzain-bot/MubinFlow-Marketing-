@@ -11,6 +11,11 @@ import {
   MarketingRoadmap90d,
 } from "./marketing-art-roadmap-90d";
 import {
+  MARKETING_CONTENT_PILLARS_HEADER,
+  MARKETING_CONTENT_PILLARS_SECTIONS,
+  MarketingContentPillars,
+} from "./marketing-art-content-pillars";
+import {
   MARKETING_STRATEGY_SECTIONS,
   MarketingStrategy,
 } from "./marketing-art-marketing-strategy";
@@ -29,6 +34,11 @@ export const MARKETING_STAGE_STRATEGY = {
     schema: MarketingRoadmap90d,
     sections: MARKETING_ROADMAP_90D_SECTIONS,
     header: MARKETING_ROADMAP_90D_HEADER,
+  },
+  "content-pillars": {
+    schema: MarketingContentPillars,
+    sections: MARKETING_CONTENT_PILLARS_SECTIONS,
+    header: MARKETING_CONTENT_PILLARS_HEADER,
   },
   "marketing-strategy": {
     schema: MarketingStrategy,

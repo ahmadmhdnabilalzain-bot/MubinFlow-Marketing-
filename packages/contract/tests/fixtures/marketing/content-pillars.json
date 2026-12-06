@@ -1,0 +1,517 @@
+{
+  "_from": "skills/marketing-strategist/examples/pillars-tharwa-advisory.md",
+  "envelope": {
+    "artifact": "content-pillars",
+    "client": "Tharwa Advisory",
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "marketing-strategist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "marketing-strategy",
+        "version": 1
+      },
+      {
+        "artifact": "research-dossier",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2026-12-09"
+    },
+    "openItems": [
+      {
+        "item": "Partner checks every tax post",
+        "owner": {
+          "person": "Hessa"
+        },
+        "due": "2027-01-11"
+      },
+      {
+        "item": {
+          "$lines": [
+            "Consent check on the CRM contacts"
+          ]
+        },
+        "owner": {
+          "person": "Arjun"
+        },
+        "due": "2026-12-14"
+      },
+      {
+        "item": {
+          "$lines": [
+            "Anonymised cases cleared by clients"
+          ]
+        },
+        "owner": {
+          "person": "Arjun"
+        },
+        "due": "2027-01-08"
+      },
+      {
+        "item": "Retire tax posts after 90 days",
+        "owner": "social-media-manager",
+        "due": "2027-04-11"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "social-media-manager",
+        "next": {
+          "$lines": [
+            "Build January `content-calendar`"
+          ]
+        },
+        "by": "2026-12-18"
+      },
+      {
+        "to": "creative-director",
+        "next": {
+          "$lines": [
+            "Concepts from the campaign ideas"
+          ]
+        },
+        "by": "2026-12-18"
+      },
+      {
+        "to": "copywriter",
+        "next": {
+          "$lines": [
+            "Draft pillar A posts and the guide"
+          ]
+        },
+        "by": "2026-12-21"
+      }
+    ]
+  },
+  "body": {
+    "purposeMix": {
+      "objective": {
+        "$lines": [
+          "25 qualified leads a month (turnover",
+          "at least AED 3 million, discovery call",
+          "booked) at no more than AED 900 each",
+          "on AED 12,000 of media, from 8 today"
+        ]
+      },
+      "stages": [
+        {
+          "stage": "reach",
+          "share": 45,
+          "reason": "most buyers not in market"
+        },
+        {
+          "stage": "consideration",
+          "share": 30,
+          "reason": "30 to 60 day cycle"
+        },
+        {
+          "stage": "conversion",
+          "share": 15,
+          "reason": "capture rule-change searches"
+        },
+        {
+          "stage": "retention",
+          "share": 10,
+          "reason": "clients stay 3.4 years"
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "LinkedIn, Hessa",
+          "job": "Reach, trust",
+          "languages": [
+            "en"
+          ]
+        },
+        {
+          "platform": "LinkedIn, company",
+          "job": "Proof",
+          "languages": [
+            "en"
+          ]
+        },
+        {
+          "platform": "Email, 1,900 CRM",
+          "job": "Nurture",
+          "languages": [
+            "en",
+            "ar"
+          ]
+        },
+        {
+          "platform": "Search",
+          "job": "Capture",
+          "languages": [
+            "en"
+          ]
+        }
+      ]
+    },
+    "pillars": {
+      "list": [
+        {
+          "pillar": "A Rule changes",
+          "segment": "Finance managers",
+          "entryPoints": "new deadline",
+          "stage": "conversion",
+          "kpi": "replies",
+          "target": {
+            "value": 12,
+            "unit": "a month"
+          }
+        },
+        {
+          "pillar": "B Month-end close",
+          "segment": "Founders",
+          "entryPoints": "switching provider",
+          "stage": "consideration",
+          "kpi": "calls",
+          "target": {
+            "value": 3,
+            "unit": "a month"
+          }
+        },
+        {
+          "pillar": "C Founder money",
+          "segment": "Founders",
+          "entryPoints": "first free-zone year",
+          "stage": "consideration",
+          "kpi": "downloads",
+          "target": {
+            "value": 30,
+            "unit": "a month"
+          }
+        },
+        {
+          "pillar": "D How we work",
+          "segment": "Owners",
+          "entryPoints": "who will I deal with",
+          "stage": "reach",
+          "kpi": "CRM source",
+          "target": {
+            "value": 40,
+            "unit": "percent"
+          }
+        }
+      ],
+      "details": [
+        {
+          "pillar": "A Rule changes",
+          "purpose": {
+            "$lines": [
+              "Win the moment a rule or deadline",
+              "makes owners search"
+            ]
+          },
+          "proofSources": [
+            {
+              "$lines": [
+                "Federal tax authority pages and the",
+                "partner's reading"
+              ]
+            },
+            {
+              "$lines": [
+                "Corporate tax is 0% up to AED 375,000",
+                "of taxable income and 9% above [S18]"
+              ]
+            },
+            {
+              "$lines": [
+                "The mandatory VAT registration",
+                "threshold is AED 375,000 [S19]"
+              ]
+            }
+          ],
+          "formats": [
+            "LinkedIn posts",
+            "two-minute explainers",
+            "a monthly email"
+          ],
+          "topics": {
+            "notKnown": {
+              "$lines": [
+                "the example gives topic groups only:",
+                "new deadlines, registration tests,",
+                "filing steps, penalties avoided by",
+                "timing"
+              ]
+            }
+          },
+          "constraints": [
+            {
+              "$lines": [
+                "Every post shows \"checked on\" with a",
+                "date and a source link"
+              ]
+            },
+            {
+              "$lines": [
+                "Stale posts retire after 90 days"
+              ]
+            },
+            "No promise of a tax outcome"
+          ]
+        },
+        {
+          "pillar": "B Month-end close",
+          "purpose": {
+            "$lines": [
+              "Show the competence behind the",
+              "bookkeeping promise"
+            ]
+          },
+          "proofSources": [
+            "anonymised case",
+            "checklists",
+            "turnaround times"
+          ],
+          "formats": [
+            "carousels",
+            {
+              "$lines": [
+                "short video by the senior accountant"
+              ]
+            }
+          ],
+          "topics": {
+            "notKnown": {
+              "$lines": [
+                "the example gives topic groups only:",
+                "none listed"
+              ]
+            }
+          },
+          "constraints": [
+            "Client names confidential",
+            "Cases cleared by the client"
+          ]
+        },
+        {
+          "pillar": "C Founder money",
+          "purpose": {
+            "$lines": [
+              "Own entry points such as \"first year",
+              "of a free zone company\" and \"cash flow",
+              "before tax\""
+            ]
+          },
+          "proofSources": {
+            "notKnown": "the example names no proof"
+          },
+          "formats": [
+            "guides",
+            "short Q&A",
+            "partner webinars"
+          ],
+          "topics": {
+            "notKnown": {
+              "$lines": [
+                "the example gives topic groups only:",
+                "none listed"
+              ]
+            }
+          },
+          "constraints": [
+            "Dated facts"
+          ]
+        },
+        {
+          "pillar": "D How we work",
+          "purpose": {
+            "$lines": [
+              "Put faces and standards to the firm,",
+              "with an Arabic summary for owners who",
+              "prefer it"
+            ]
+          },
+          "proofSources": {
+            "notKnown": "the example names no proof"
+          },
+          "formats": {
+            "notKnown": "the example names no formats"
+          },
+          "topics": {
+            "notKnown": {
+              "$lines": [
+                "the example gives topic groups only:",
+                "none listed"
+              ]
+            }
+          },
+          "constraints": {
+            "notKnown": {
+              "$lines": [
+                "the example names no constraints"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "campaignIdeas": {
+      "ideas": [
+        {
+          "idea": "Tax-ready",
+          "organisingIdea": "Checklist, call",
+          "entryPoint": "new deadline",
+          "window": {
+            "from": "2027-01-11",
+            "to": "2027-02-12"
+          },
+          "channels": [
+            "LinkedIn",
+            "CRM"
+          ],
+          "kpi": "20 calls",
+          "baseline": {
+            "value": 8,
+            "unit": "qualified leads a month"
+          }
+        },
+        {
+          "idea": "Partners",
+          "organisingIdea": "Partner pack",
+          "entryPoint": "introductions",
+          "window": {
+            "from": "2027-04-01",
+            "to": "2027-06-30"
+          },
+          "channels": [
+            "meetings"
+          ],
+          "kpi": "5 intros",
+          "baseline": {
+            "value": 8,
+            "unit": "qualified leads a month"
+          }
+        },
+        {
+          "idea": "Wake-up",
+          "organisingIdea": "Four emails",
+          "entryPoint": "rule changes",
+          "window": {
+            "from": "2026-12-14",
+            "to": "2027-01-15"
+          },
+          "channels": [
+            "CRM"
+          ],
+          "kpi": "40 replies",
+          "baseline": {
+            "value": 8,
+            "unit": "qualified leads a month"
+          }
+        }
+      ],
+      "scores": [
+        {
+          "idea": "Tax-ready in 30 days",
+          "reach": 4,
+          "fit": 5,
+          "proof": 4,
+          "effort": 3,
+          "signOffRisk": 2
+        },
+        {
+          "idea": "Referral partners",
+          "reach": 3,
+          "fit": 4,
+          "proof": 4,
+          "effort": 3,
+          "signOffRisk": 1
+        },
+        {
+          "idea": "Dormant contacts",
+          "reach": 3,
+          "fit": 4,
+          "proof": 3,
+          "effort": 2,
+          "signOffRisk": 3
+        }
+      ]
+    },
+    "testSlate": [
+      {
+        "hypothesis": {
+          "$lines": [
+            "Gated checklist beats open guide"
+          ]
+        },
+        "metric": "calls per 100 visits",
+        "stopRule": "600 visits"
+      },
+      {
+        "hypothesis": "Carousel beats single image",
+        "metric": "qualified replies",
+        "stopRule": "4 weeks"
+      }
+    ],
+    "voiceNotes": {
+      "tone": {
+        "$lines": [
+          "Plain, precise, dated; Hessa is the",
+          "voice."
+        ]
+      },
+      "wordsToUse": {
+        "notKnown": {
+          "$lines": [
+            "the example names no words to use"
+          ]
+        }
+      },
+      "wordsToAvoid": [
+        "fear tactics about penalties",
+        {
+          "$lines": [
+            "a penalty figure the source does not",
+            "state"
+          ]
+        }
+      ],
+      "arabicApproach": {
+        "$lines": [
+          "An Arabic summary for owners who",
+          "prefer it"
+        ]
+      },
+      "mandatoryElements": [
+        {
+          "$lines": [
+            "\"checked on\" with a date and a source",
+            "link"
+          ]
+        }
+      ]
+    },
+    "notMaking": [
+      {
+        "item": {
+          "$lines": [
+            "Tax advice for specific cases in",
+            "public posts"
+          ]
+        },
+        "reason": "No promise of a tax outcome"
+      },
+      {
+        "item": "Client logos",
+        "reason": "Client names stay confidential"
+      },
+      {
+        "item": "\"Guaranteed savings\" claims",
+        "reason": "No promise of a tax outcome"
+      },
+      {
+        "item": "Trend memes",
+        "reason": "not stated in the example"
+      }
+    ]
+  }
+}

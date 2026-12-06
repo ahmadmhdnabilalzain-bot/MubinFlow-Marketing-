@@ -1,0 +1,110 @@
+[
+  {
+    "path": "body.purposeMix.objective",
+    "example": "objective and economics in one",
+    "fixture": "objective only",
+    "why": "economics have no field"
+  },
+  {
+    "path": "body.purposeMix.economics",
+    "example": "22% of leads become clients, AED 4,091",
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.purposeMix.stages.stage",
+    "example": "Reach and trust, and 3 more",
+    "fixture": "reach, consideration, conversion, retention",
+    "why": "template: four named stages"
+  },
+  {
+    "path": "body.pillars.list.stage",
+    "example": "Capture, Proof, Educate, Trust",
+    "fixture": "conversion, consideration, consideration, reach",
+    "why": "template stage words"
+  },
+  {
+    "path": "body.pillars.list.target",
+    "example": "12/mo, 3/mo, 30/mo, 40%",
+    "fixture": "value and unit",
+    "why": "template: a target with a unit"
+  },
+  {
+    "path": "body.pillars.details.pillar",
+    "example": "Pillar A, \"What changed...\"",
+    "fixture": "the name from the pillar table",
+    "why": "one name for each pillar"
+  },
+  {
+    "path": "body.pillars.details.topics",
+    "example": "topic groups, not ten topics",
+    "fixture": "notKnown on all four",
+    "why": "template: ten topics"
+  },
+  {
+    "path": "body.pillars.details.proofSources",
+    "example": "none for C and D",
+    "fixture": "notKnown",
+    "why": "template: proof sources"
+  },
+  {
+    "path": "body.pillars.details.formats",
+    "example": "none for D",
+    "fixture": "notKnown",
+    "why": "template: formats"
+  },
+  {
+    "path": "body.pillars.details.constraints",
+    "example": "none for D",
+    "fixture": "notKnown",
+    "why": "template: constraints"
+  },
+  {
+    "path": "body.pillars.details.headline",
+    "example": "Arabic headline with gloss",
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.campaignIdeas.ideas.window",
+    "example": "01-11 to 02-12, no year",
+    "fixture": "full dates from the note under the table",
+    "why": "type is a date"
+  },
+  {
+    "path": "body.campaignIdeas.ideas.baseline",
+    "example": "one baseline for all",
+    "fixture": "same baseline on each idea",
+    "why": "template: KPI and baseline"
+  },
+  {
+    "path": "body.voiceNotes.wordsToUse",
+    "example": "none given",
+    "fixture": "notKnown",
+    "why": "template: words to use"
+  },
+  {
+    "path": "body.voiceNotes.wordsToAvoid",
+    "example": "two rules in a sentence",
+    "fixture": "split into two",
+    "why": "template: words to avoid"
+  },
+  {
+    "path": "body.voiceNotes.arabicApproach",
+    "example": "none in the section",
+    "fixture": "taken from pillar D",
+    "why": "template: Arabic approach"
+  },
+  {
+    "path": "body.voiceNotes.mandatoryElements",
+    "example": "none in the section",
+    "fixture": "taken from pillar A",
+    "why": "template: mandatory elements"
+  },
+  {
+    "path": "body.notMaking.reason",
+    "example": "no reasons given",
+    "fixture": "reasons taken from the preamble",
+    "why": "template: each with a reason"
+  }
+]
