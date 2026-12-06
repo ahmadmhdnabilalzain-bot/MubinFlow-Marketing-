@@ -54,7 +54,7 @@
           "clientApproved": true
         }
       ],
-      "cadence": "quarterly",
+      "cadence": "monthly",
       "clientApproval": "always",
       "feeds": ["performance-report"]
     },

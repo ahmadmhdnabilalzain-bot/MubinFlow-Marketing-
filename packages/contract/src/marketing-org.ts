@@ -359,7 +359,12 @@ export const MARKETING_ARTIFACTS = [
     name: "Content pillars and campaign ideas",
     stage: "strategy",
     producer: "marketing-strategist",
-    consumers: ["creative-director", "social-media-manager", "copywriter"],
+    consumers: [
+      "creative-director",
+      "social-media-manager",
+      "copywriter",
+      "project-manager",
+    ],
     reviewers: [],
     signOff: "account-manager",
     approval: null,

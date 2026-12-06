@@ -45,17 +45,6 @@
       "level2": "person",
       "standing": null,
       "from": ["skills/seo-specialist/SKILL.md"]
-    },
-    {
-      "id": "change-strategy-or-roadmap",
-      "what": "Change the strategy or the roadmap",
-      "owner": "seo-specialist",
-      "kind": "internal",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
-      "standing": null,
-      "from": ["skills/seo-specialist/SKILL.md"]
     }
   ]
 }

@@ -84,9 +84,19 @@
     "campaign-build": {
       "needs": [
         { "artifact": "paid-media-plan", "status": "signed-off" },
-        { "artifact": "copy-deliverable", "status": "signed-off" },
-        { "artifact": "design-deliverable", "status": "signed-off" },
-        { "artifact": "keyword-map", "status": "signed-off" }
+        { "artifact": "copy-deliverable", "status": "signed-off" }
+      ],
+      "needsWhen": [
+        {
+          "artifact": "design-deliverable",
+          "status": "signed-off",
+          "when": "the campaign uses image or video assets"
+        },
+        {
+          "artifact": "keyword-map",
+          "status": "signed-off",
+          "when": "the campaign is a search campaign"
+        }
       ],
       "cadence": "per-campaign",
       "clientApproval": "none"
@@ -110,8 +120,19 @@
     "landing-page-spec": {
       "needs": [
         { "artifact": "marketing-strategy", "status": "signed-off" },
-        { "artifact": "optimisation-plan", "status": "draft" },
         { "artifact": "measurement-plan", "status": "signed-off" }
+      ],
+      "needsWhen": [
+        {
+          "artifact": "optimisation-plan",
+          "status": "draft",
+          "when": "the page comes from an optimisation decision"
+        },
+        {
+          "artifact": "cro-audit",
+          "status": "signed-off",
+          "when": "the page replaces or changes an existing page"
+        }
       ],
       "cadence": "per-campaign",
       "clientApproval": "always"
@@ -148,8 +169,15 @@
       "needs": [
         { "artifact": "marketing-strategy", "status": "signed-off" },
         { "artifact": "copy-deliverable", "status": "signed-off" },
-        { "artifact": "design-deliverable", "status": "signed-off" },
-        { "artifact": "measurement-plan", "status": "signed-off" }
+        { "artifact": "measurement-plan", "status": "signed-off" },
+        { "artifact": "lifecycle-map", "status": "signed-off" }
+      ],
+      "needsWhen": [
+        {
+          "artifact": "design-deliverable",
+          "status": "signed-off",
+          "when": "the email carries designed assets"
+        }
       ],
       "cadence": "per-campaign",
       "clientApproval": "unless-standing"
