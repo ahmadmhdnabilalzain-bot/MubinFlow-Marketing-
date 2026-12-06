@@ -43,7 +43,7 @@ describe("no method throws, whatever it is given", () => {
     async () => {
       const r = await plannedRig();
       const methods = services(r);
-      expect(methods.length).toBe(15);
+      expect(methods.length).toBe(17);
       for (const [name, f] of methods) {
         await fc.assert(fc.asyncProperty(nasty, async (v) => {
           const a = await f(v);
