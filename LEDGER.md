@@ -1031,3 +1031,22 @@ work must meet, and decides:
   step, twice the estimate per piece, the right size and no more,
   nothing public without the client's release or a standing release
   the client created.
+
+### 4y. Which approvals a standing release waives (lead, 2026-12-06)
+
+A technical ruling, with one default that waits for the owner.
+
+- **The link is data.** Each document whose client approval may be
+  waived by a standing release now lists the releases that waive it
+  (`waivedBy`). A release counts only when a document the client
+  released bounds this one (a slot of the released calendar, a
+  campaign of the released paid plan, a message of an approved
+  flow), and a class of the document's producer or of its sign-off
+  agent names that release. Nothing was widened: the classes are
+  those of the policy map.
+- **Video and audio are always shown to the client first.** The lead
+  asked the owner whether, with review off, generated video and
+  voice should still be shown to the client before they go public,
+  and recommended yes. Until the owner answers, the cautious form
+  stands: a video deliverable needs the client's approval every
+  time. The owner can loosen it with one word; it is one field.
