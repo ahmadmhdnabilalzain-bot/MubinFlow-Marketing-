@@ -19,6 +19,7 @@ export const MARKETING_STATUS_CODES = [
   "not-reviewer",
   "already-reviewed",
   "reviews-missing",
+  "reviews-ask-change",
   "no-approver",
   "not-major",
   "already-approved",
