@@ -75,7 +75,8 @@ A device is filmed; its screen should show something else.
    Add a glare layer that the plate had; do not remove the plate's own
    reflections.
 6. **Edges**: the corner edge antialiased, 0.5 to 1 px soft; no black
-   line from the old screen (a fringe, [faults-and-diagnosis.md](faults-and-diagnosis.md)).
+   line from the old screen (a fringe;
+   [faults-and-diagnosis.md](faults-and-diagnosis.md)).
 7. **Moire**: a filmed screen has a pixel grid; a clean replacement
    looks pasted. Add a faint grain and a 0.3 to 0.5 px blur to match.
 
