@@ -56,13 +56,12 @@ use them. General facts live in the shared packs: see
 
 See [seasonality planning](frameworks/seasonality-planning.md) for the
 full overlay. Key facts for 2027:
-- Ramadan expected to begin 8 February; Eid al-Fitr likely 9 or 10
-  March; Eid al-Adha likely 16 or 17 May; all depend on moon sighting
-  and official announcements [S23].
-- Dubai retail calendar: Dubai Shopping Festival 4 December 2026 to
-  17 January 2027; Dubai Summer Surprises 1 July to 29 August 2027;
-  Dubai Home Festival 7 to 24 October 2027 [S24].
-- National Day holiday around 2 and 3 December 2027 [unverified].
+- The dates are the uae-market pack's, and every Islamic date is an
+  estimate until announced: Ramadan about Monday 8 February; Eid
+  al-Fitr Tuesday 9 or Wednesday 10 March; Arafat Day Saturday 15 or
+  Sunday 16 May and Eid al-Adha from Sunday 16 or Monday 17 May.
+- Festival dates (Dubai Shopping Festival, Summer Surprises, Home
+  Festival) are in the same pack's fixed calendar file.
 - Federal government works Monday to Friday with a short Friday [S26];
   private firms vary. B2B outreach: Monday to Thursday. [judgment]
 - White Friday timing: no authoritative dated source was found
@@ -95,22 +94,23 @@ full overlay. Key facts for 2027:
 
 ## Rules that shape strategy
 
-- Social advertising by individuals falls under the Media Council's
-  advertiser permit regime; the government e-commerce page lists the
-  advertiser guide [S20]. Official detail on who needs a permit could not
-  be read in this check, so confirm it before any creator or influencer
-  work [unverified].
-- The Personal Data Protection law requires consent that is specific,
-  clear and unambiguous, and allows people to object to direct
-  marketing [S14][S15]. Check consent before emailing a CRM or
-  messaging on WhatsApp.
-- Consumer protection restricts misleading prices and use of
-  consumer data for marketing [S17].
+The rules themselves live in the [compliance](../compliance/SKILL.md)
+pack. What they change for strategy:
+
+- Creators and individuals who advertise on social media may need an
+  Advertiser Permit from the NMA (formerly UAE Media Council); see the
+  advertiser and creator permits file. Budget the lead time before any
+  creator plan.
+- Consent decides which contacts a CRM or WhatsApp plan may use: size
+  the owned-audience plan on contacts with consent on record, not on
+  list size (Rimal: 6,100 of 9,400 addresses have consent).
+- Promotions and discounts need a permit before they are advertised
+  (promotions and competitions file); put the permit in the roadmap.
 - Healthcare advertising: Dubai's health regulator requires the medical
   director to approve social content and restricts superlatives and
   unrealistic expectations; patient consent is required for any
-  individual shown [S16]. Other emirates and ad types may need regulator
-  approval; confirm with the regulator.
+  individual shown [S16]. Before-and-after images are conditioned, not
+  banned: see the healthcare advertising file.
 - Tax content must be dated: rates and thresholds change; the
   government pages show their update dates [S18][S19].
 

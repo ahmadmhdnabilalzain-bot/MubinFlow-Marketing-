@@ -17,10 +17,11 @@ weather. Skip only for steady-demand businesses, and confirm that from
    use search shape as a proxy and label it.
 2. **Overlay the calendar.** Mark religious and public holidays,
    school terms, tourism peaks, retail festivals and the client's own
-   events. Dates move each year: Ramadan is expected to start on
-   8 February 2027 and Eid al-Fitr around 9 or 10 March, subject to
-   moon sighting [S23]. Eid al-Adha is expected around 16 or 17 May
-   2027 [S23].
+   events. Take Islamic and holiday dates from the
+   [uae-market](../../uae-market/SKILL.md) pack (its moving calendar and
+   2027 planner files) and keep its wording that they are estimates until
+   announced: Ramadan about Monday 8 February 2027, Eid al-Fitr Tuesday
+   9 or Wednesday 10 March, Eid al-Adha from Sunday 16 or Monday 17 May.
 3. **Overlay capacity.** Index capacity by month (technician hours,
    doctor sessions, stock, delivery slots). Where demand index exceeds
    capacity index, the plan throttles; where demand is below, the plan
@@ -36,14 +37,13 @@ weather. Skip only for steady-demand businesses, and confirm that from
 
 - **Ramadan**: evening buying and online late at night; day-time ad
   response falls; charity and family themes; many brands change tone.
-  Expected 8 February to about 9 March 2027 [S23].
+  Estimated from about 8 February to 9 or 10 March 2027 (uae-market).
 - **Eid and holidays**: gifting, travel, long weekends; cancellation
   and delivery cut-offs matter.
-- **Dubai retail calendar 2027**: Dubai Shopping Festival 4 December
-  2026 to 17 January 2027; Dubai Summer Surprises 1 July to
-  29 August 2027, with back-to-school in August; Dubai Home Festival
-  7 to 24 October 2027 [S24]. Event dates are announced by the
-  organisers and can change.
+- **Dubai retail calendar 2027**: festival dates (Dubai Shopping
+  Festival, Summer Surprises, Home Festival and others) are in the
+  [uae-market](../../uae-market/SKILL.md) pack, fixed calendar file;
+  organisers can change them, so check before committing spend.
 - **Tourism**: Dubai received 19.59 million international overnight
   visitors in 2025, with December and January the busiest months
   [S25]. Visitor demand peaks in winter; resident demand in summer shifts

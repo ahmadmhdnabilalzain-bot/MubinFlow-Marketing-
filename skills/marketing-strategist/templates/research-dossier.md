@@ -1,8 +1,13 @@
-# Template: research-dossier
+# Research dossier (`research-dossier`)
 
-Artifact id `research-dossier`. Producer: Marketing Strategist.
-Sign-off: Account Manager. Built by the
-[situation analysis playbook](../playbooks/situation-analysis.md).
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `marketing-strategist`
+- Status: draft | in review | changes requested | signed off | superseded
+- Built from: `client-brief` v<n>, `measurement-plan` v1
+- Sign-off: `account-manager`, <date>
+
+Built by the [situation analysis playbook](../playbooks/situation-analysis.md).
 
 ## Who reads it
 
@@ -25,16 +30,15 @@ before data; keep the dossier under 12 pages with raw data in appendices.
 - Goal as arithmetic: goal, date, budget, run rate, monthly gap.
 - The three findings that change a decision, each with its evidence.
 - The diagnosis in one to three sentences.
-- Unknowns that matter and who closes them by when.
 
 ## 2. Company and offer
-- Products and margin per product: what the client earns per sale.
+- Products and contribution per sale: what the client earns per sale.
 - Capacity limits: technicians, doctor sessions, stock, delivery.
 - Sales process, response speed, who answers, hours.
 - Strengths provable today and weaknesses honestly stated.
 
 ## 3. Funnel baseline
-- Table by stage: volume, rate, source, grade, date.
+- Stage table: volume, rate, source, grade, date.
 - How the baseline was rebuilt where tracking is absent, and error margin.
 - Channel audit: owned channels with last 90 days.
 
@@ -93,3 +97,19 @@ before data; keep the dossier under 12 pages with raw data in appendices.
 ## 10. Appendices
 - Raw tables, interview notes (anonymised), screenshots of rival ads
   with dates.
+
+## Open items
+
+| Item | Owner | Due |
+| --- | --- | --- |
+| Evidence gaps, each with the test or data request that closes it | | |
+| Risks to the findings (tool limits, thin samples) | | |
+
+## Hand-off
+
+| To | What they do next | By |
+| --- | --- | --- |
+| `performance-lead`, `ppc-specialist` | Use sections 3, 4, 7 | |
+| `seo-specialist` | Use sections 4 and 7 | |
+| `creative-director`, `copywriter` | Use sections 5, 6, 7b, 8b | |
+| `marketing-strategist` | Write the strategy from section 8 | |

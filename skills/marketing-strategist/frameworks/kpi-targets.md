@@ -36,16 +36,13 @@ and at every reset.
 
 ## Volume thresholds for reading results
 
-- Meta ad sets usually need about 50 results in the week after the last
-  significant edit to leave the learning phase [S7].
-- Google Smart Bidding for Search and Shopping target-ROAS needs at
-  least 15 conversions in 30 days at the conversion level, with higher
-  requirements for other campaign types, for example Demand Gen at 50
-  in 35 days per campaign [S8].
-- For judging results use 30 or more conversions per channel and period;
-  fewer is directional. [judgment]
-- LinkedIn needs a minimum audience of 300 members per ad set and
-  suggests 50,000 or more to deliver [S9].
+- Platform learning-phase and bidding volumes: the ppc-specialist pack
+  (bidding file) is the home; use its numbers.
+- Audience-size and budget limits: the platform-specs pack.
+- For judging results use 30 or more conversions per channel and
+  period; fewer is directional. [judgment]
+- KPI names, definitions and formulas: the
+  [measurement](../../measurement/SKILL.md) pack.
 
 ## UAE benchmark problem
 

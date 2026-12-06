@@ -30,22 +30,23 @@ volume than the funnel can give.
      trust and may breach rules ([compliance](../../compliance/SKILL.md)).
 5. **Test** with a controlled test where traffic allows
    ([test and learn](test-and-learn.md)).
-6. **Cost the offer in the forecast.** Discounts cut margin: a 15%
-   discount on a 58% gross margin product leaves about 51%
-   ((0.58 - 0.15) / 0.85) and demands about 35% more units to hold the
-   same gross profit. [arithmetic]
+6. **Cost the offer in the forecast, on contribution.** Rimal's
+   contribution is AED 53.59 on a AED 138 order (fixture). A 15% discount
+   (AED 20.70) leaves AED 32.89, so about 63% more orders are needed to
+   hold the same contribution (53.59 / 32.89), and break-even return on
+   ad spend rises from 2.58 to 3.57 (117.30 / 32.89). Method:
+   [measurement](../../measurement/SKILL.md) pack, unit economics file.
 
 ## UAE notes
 
 - Deal culture: discount events (festivals, White Friday, Ramadan
   offers) train customers to wait; plan them as calendar peaks
   ([seasonality](seasonality-planning.md)).
-- Promotions in Dubai may need a permit for the offer [unverified];
-  check current rules with the regulator before launch (see
-  [compliance](../../compliance/SKILL.md)).
-- Prices shown must be the price charged; misleading price advertising
-  is restricted in the UAE consumer protection law as summarised on the
-  government portal [S17].
+- Discounts, promotions and prize offers need a permit before they are
+  advertised: the rule and the route are in the
+  [compliance](../../compliance/SKILL.md) pack (its promotions and
+  competitions file); price and claim wording is in its consumer
+  protection file. Plan the permit lead time into the roadmap.
 - Cash on delivery lowers friction but raises refusals and costs; offer
   a small prepaid incentive and track refusals.
 - Tourism-driven demand tolerates higher prices in winter; resident

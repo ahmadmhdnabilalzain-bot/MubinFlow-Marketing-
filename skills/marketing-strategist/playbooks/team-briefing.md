@@ -1,9 +1,10 @@
-# Playbook: briefing the creative and performance teams
+# Playbook: the hand-off section (briefing creative and performance)
 
-Hands `marketing-strategy` and `content-pillars` to the Creative
-Director and the Performance Lead. Its output is two one-page briefs,
-each with: audience, job, number to hit, constraints, deadlines and
-the questions the reader must answer back. No catalogued artifact.
+Writes the Hand-off section of `marketing-strategy` and of the other three
+artifacts. Its output is the table rows (To, What they do next, By), with
+the briefs for the Creative Director and the Performance Lead as the
+first two rows, each pointing at the sections the reader must use. No
+separate artifact exists.
 
 ## Trigger
 
@@ -12,34 +13,33 @@ launch.
 
 ## Inputs
 
-Artifacts consumed: `marketing-strategy`, `content-pillars`, `roadmap-90d`.
-
-`marketing-strategy`, `content-pillars`, `roadmap-90d`, forecast,
-`measurement-plan`.
+Artifacts consumed: `marketing-strategy`, `content-pillars`,
+`roadmap-90d`, `measurement-plan` v1.
 
 ## Steps
 
-1. **Brief the Creative Director (brand direction).** Send one page:
-   audience, the job the creative must do, the entry points to own,
-   the message hierarchy with proof, tone and language needs, mandatories
-   and constraints (claims, approvals, people in shots), the KPI the
-   work will be judged on, deadlines. Done when the Creative Director has
-   no open question and has replied in writing.
-2. **Brief the Performance Lead (channel plan).** Send: channel jobs,
-   budget and pacing, targets (floor, target, stretch), funnel rates in
-   the model and their grades, conversion events required, audience
-   definitions, tests planned, decision triggers, guardrails. Done when
-   the Performance Lead has confirmed feasibility or listed changes.
-3. **Reconcile.** Where creative and performance disagree (formats,
-   claim limits, platform specs) settle with the evidence in one
-   meeting; record the decision. Done when the plan changed or the
-   disagreement is resolved in writing.
-4. **State what you need back.** Ask creative for concept routes by a
-   date; ask performance for the first test setup and weekly read.
-   Done when each return has a date.
+1. **Row for the Creative Director (brand direction review).** Name the
+   sections: audience, the entry points to own, the message hierarchy
+   with proof, tone and language needs, mandatories and constraints
+   (claims, approvals, people in shots), the KPI the work is judged on.
+   Done when the row has a date and the Creative Director has recorded a
+   verdict (agree, change, object) in the header.
+2. **Row for the Performance Lead (channel plan review).** Name the
+   sections: channel jobs, budget and pacing, targets (floor, target,
+   stretch), funnel rates and their grades, conversion events needed,
+   tests, decision triggers, guardrails. Done when the Performance Lead
+   has recorded a verdict in the header.
+3. **Rows for everyone else who consumes the artifact**, from
+   `org/artifacts.json`: the Marketing Analyst (KPI tree for
+   `measurement-plan` v2), the Project Manager (roadmap), the Social
+   Media Manager, Copywriter, SEO, PPC, CRO and CRM specialists. Done
+   when each consumer has a row with a date.
+4. **Reconcile.** Where reviewers disagree (formats, claim limits,
+   platform specs) settle with the evidence and record the decision as an
+   Open items row. Done when the disagreement is closed in writing.
 5. **Close the loop.** After launch, read results with both leads weekly
-   ([review](review-refresh.md)); feed learnings into the next brief.
-   Done when the learning log is updated.
+   ([review](review-refresh.md)); feed learnings into the next
+   Hand-off. Done when the learning log is updated.
 
 ## Decision points
 
@@ -51,16 +51,16 @@ Artifacts consumed: `marketing-strategy`, `content-pillars`, `roadmap-90d`.
 
 ## Quality gate
 
-Each brief stands alone, carries one number to hit and names who decides
-conflicts (the Account Manager).
+Each row stands alone, names the sections to use and one number to hit,
+and says who decides conflicts (the Account Manager).
 
 ## Failure modes
 
-- Briefs that restate the whole strategy. Fix: one page, linked.
+- Rows that restate the whole strategy. Fix: point at sections.
 - Performance receives channels but not the message hierarchy.
 - Creative judged on likes instead of the stated KPI.
-- Late briefing: creative starts before positioning is signed.
+- Late hand-off: creative starts before positioning is signed off.
 
 ## Effort
 
-Half a day per brief, plus the reconciliation meeting.
+Half a day, plus the reconciliation meeting.

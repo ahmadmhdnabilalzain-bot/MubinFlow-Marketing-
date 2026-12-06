@@ -9,7 +9,9 @@ Targets are set; before the channel plan is final; each quarterly reset.
 
 ## Inputs
 
-Artifacts consumed: `client-brief`, `measurement-plan`, `research-dossier`.
+Artifacts consumed: `client-brief`, `measurement-plan` v1,
+`research-dossier`. The Performance Lead's `budget-allocation` follows
+this forecast.
 
 Revenue or booking target, average value, margin, baseline funnel rates,
 benchmark ranges, capacity, seasonality index.
@@ -38,13 +40,14 @@ benchmark ranges, capacity, seasonality index.
 5. **Apply seasonality.** Multiply by the monthly index
    ([seasonality](../frameworks/seasonality-planning.md)) so spend follows
    demand and capacity. Done when the monthly plan sums to the budget.
-6. **Compute payback.** Payback in months = cost per customer divided
-   by monthly gross profit per customer, where monthly gross profit is
-   average monthly revenue per customer times gross margin. Example:
-   cost AED 80, first-order gross profit AED 80 in month 1: payback 1
-   month. Compare with cash and the client's tolerance; use gross
-   margin, not revenue. Done when payback and 12-month customer value
-   appear next to the cost.
+6. **Compute payback on contribution.** Use the definitions and worked
+   examples in the [measurement](../../measurement/SKILL.md) pack (its
+   unit economics file): contribution per order is revenue less every
+   cost that moves with the order, break-even return on ad spend is
+   order value over contribution, and CAC payback in months is
+   cost per customer over monthly contribution per customer. Gross
+   margin is not used for break-even, target cost or payback. Done when
+   break-even, target cost and payback appear next to each scenario.
 7. **Find the binding constraint.** Is it budget, capacity, conversion or
    creative? State it with the number. Done when the plan names what,
    if relaxed, lifts results most.

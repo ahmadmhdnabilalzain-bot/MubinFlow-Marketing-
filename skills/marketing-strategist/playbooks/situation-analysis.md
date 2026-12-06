@@ -9,9 +9,10 @@ A signed-off `client-brief` arrives, or a quarterly refresh begins
 
 ## Inputs
 
-Artifacts consumed: `client-brief`, `measurement-plan` (if it exists).
+Artifacts consumed: `client-brief`, `measurement-plan` v1 (what can be
+measured today and the baseline).
 
-`client-brief` with baseline; `measurement-plan` if it exists; access to
+`client-brief` with baseline; `measurement-plan` v1; access to
 the client's ad accounts, analytics, Search Console, Business Profile and
 CRM or booking records.
 
@@ -50,7 +51,9 @@ CRM or booking records.
 8. **Check the company.** Interview the owner or operator for 45
    minutes on capacity, margin per product, best customers, what they
    refuse to do and the sales process. Done when you know the unit
-   economics that bound the plan: margin, capacity, payback.
+   economics that bound the plan: contribution per sale, capacity and
+   payback (method in the [measurement](../../measurement/SKILL.md)
+   pack, unit economics file).
 9. **Write the diagnosis.** Name the one to three obstacles that
    explain the gap (see [strategy kernel](../frameworks/strategy-kernel.md)).
    Done when each obstacle cites evidence from steps 1 to 8.
