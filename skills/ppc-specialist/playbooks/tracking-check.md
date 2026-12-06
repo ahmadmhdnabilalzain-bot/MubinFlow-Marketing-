@@ -6,7 +6,8 @@ Before every launch, and after any site, tag, form or payment change.
 
 ## Inputs
 
-`measurement-plan`, `campaign-build`, tag manager access via the
+`measurement-plan`, `campaign-build`, `qa-report` (page and form
+checks), tag manager access via the
 client's granted role (never a shared login), test device.
 
 ## Steps

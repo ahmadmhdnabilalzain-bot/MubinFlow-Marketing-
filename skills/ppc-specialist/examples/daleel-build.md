@@ -11,6 +11,9 @@ month at no more than AED 45 per booked job). Status: ready, paused.
   counted at 60 seconds or more; WhatsApp click counted as a
   secondary action; booked job imported weekly as the primary.
 - Attribution: data-driven; click window 30 days.
+- Economics: 46% of leads become booked jobs, so AED 45 per booked job
+  means at most AED 20.70 per lead (45 x 0.46). Gross margin is 42% on
+  one-off jobs (AED 290, so AED 122 profit) and 55% on annual contracts.
 
 ## 2. Campaigns
 

@@ -9,11 +9,13 @@ lead. Period: January to June 2027.
 - Goal: from 55 to 95 new-patient consultations a month within six
   months, at no more than AED 260 per booked consultation.
 - Value: first visit AED 650; twelve-month patient value AED 4,200.
-  Gross margin is not in the brief: requested from the performance
-  lead. The AED 260 cap is held until margin arrives.
-- If 70% of booked consultations attend [judgment], cost per attended
-  visit at the cap is AED 371, 57% of first-visit value. This pays back
-  on the twelve-month value only; the plan says so to the client.
+  Gross margin 60% on treatments; 72% of booked consultations attend;
+  48% of those buy a treatment.
+- At the cap, cost per attended visit is 260 / 0.72 = AED 361 and per
+  treatment buyer 361 / 0.48 = AED 752, against twelve-month gross
+  profit of AED 2,520 (4,200 x 0.60). It pays back over twelve months,
+  not on the AED 650 first visit (gross profit AED 390); the plan says
+  so to the client.
 - Budget check: AED 25,000 at AED 260 buys 96 bookings a month at the
   cap, so the budget only just covers the goal. Any miss against the
   forecast below means the goal and budget disagree: escalate.

@@ -6,7 +6,8 @@ A client arrives with an existing Google, Meta or other ad account.
 
 ## Inputs
 
-Exports (not a login): campaign, ad group, keyword, search terms,
+`research-dossier`, `landing-page-build` for the pages in use, and
+exports (not a login): campaign, ad group, keyword, search terms,
 placements, audience, change history, billing summary; access through
 the client's access checklist as read-only if needed.
 

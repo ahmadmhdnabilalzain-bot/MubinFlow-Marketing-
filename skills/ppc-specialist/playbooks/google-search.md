@@ -6,7 +6,9 @@ The plan includes Search, or a Search campaign needs rebuilding.
 
 ## Inputs
 
-`paid-media-plan`, `keyword-map`, `copy-deliverable`, tracking status.
+`paid-media-plan`, `keyword-map`, `copy-deliverable`,
+`research-dossier`, `landing-page-build` and `qa-report` (pages must
+be live and checked), tracking status.
 
 ## Steps
 

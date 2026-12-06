@@ -6,7 +6,8 @@ Every live campaign, on the cadence below.
 
 ## Inputs
 
-Platform exports (campaign, search terms, placements, audience,
+`optimisation-plan` (the performance lead's priorities), platform
+exports (campaign, search terms, placements, audience,
 creative), client outcome sheet, change log, plan targets.
 
 ## Daily (10 minutes)

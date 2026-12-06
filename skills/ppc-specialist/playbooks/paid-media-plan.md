@@ -8,7 +8,8 @@ quarter ends and a new plan is due.
 ## Inputs
 
 `marketing-strategy`, `budget-allocation`, `measurement-plan`,
-`keyword-map`, client brief baseline, last report if any.
+`keyword-map`, `research-dossier`, `optimisation-plan` (when one
+exists), client brief baseline, last report if any.
 
 ## Steps
 

@@ -42,20 +42,22 @@ client's margin.
 - Average order AED 138, GM 58%: gross profit per order AED 80.
 - Break-even ROAS 1.72. Goal blended MER 4 means marketing may be
   25% of revenue.
-- Cash on delivery is 28% of orders with high returns: assume 8% of
-  those return unsold [judgment], so effective revenue falls 2.2%.
-  Adjusted break-even ROAS 1.76.
+- Cash on delivery is 28% of orders and 14% of those are refused at
+  the door, so 3.9% of orders never pay (0.28 x 0.14). Effective
+  revenue falls 3.9%; adjusted break-even ROAS is 1.72 / 0.961 = 1.79.
 - First-order target ROAS: 2.2 (about 22% of revenue), because the
   subscription (18% of revenue) repays on later orders.
 
 ## Worked mini-example: Sahaab Skin Clinic
 
-- First visit AED 650; twelve-month value AED 4,200.
-- Booked consultation cost cap AED 260. If 70% of booked attend
-  [judgment], cost per attended visit is AED 371, still 57% of the
-  first-visit value. Fine only because of twelve-month value; say so.
-- Margin is not in the brief: ask the performance lead for it before
-  committing to a ROAS target. Until then, hold the AED 260 cap.
+- First visit AED 650; twelve-month value AED 4,200; gross margin 60%
+  on treatments; 72% of booked consultations attend; 48% of those buy
+  a treatment.
+- Booked consultation cost cap AED 260. Cost per attended visit is
+  260 / 0.72 = AED 361; per treatment buyer 361 / 0.48 = AED 752.
+- Twelve-month gross profit per buyer is 4,200 x 0.60 = AED 2,520, so
+  AED 752 is 30% of it: profitable on twelve-month value, not on the
+  AED 650 first visit (gross profit AED 390). Say so to the client.
 
 ## Numbers that matter
 

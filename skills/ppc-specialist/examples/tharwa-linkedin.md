@@ -6,6 +6,10 @@ test AED 1,000.
 
 ## 1. Objective and break-even
 
+- Gross margin 52%; 22% of qualified leads become clients. Gross
+  profit per client over 3.4 years is about 102,000 x 0.52 = AED
+  53,000; per qualified lead 0.22 x 53,000 = AED 11,700, so the AED 900
+  cap is about 8% of lead value.
 - Goal: from 8 to 25 qualified leads a month at no more than AED 900
   each. A qualified lead is a company with at least AED 3 million
   turnover that has booked a discovery call.

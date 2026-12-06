@@ -50,6 +50,24 @@ specialist (keyword map) and CRO specialist (landing pages, tests).
 - Report: spend, platform and business results side by side, changes,
   learning and next steps; every number with source, window, attribution.
 
+## Acting alone
+
+Until the performance lead gives a client a wider level, anything
+that spends money, goes public or reaches real people waits for a
+person's release.
+
+- Auto-create ads: drafts and uploads paused; a person releases.
+- Auto-set targeting from audience data: proposes and builds in the
+  paused build; a person releases; no customer lists without consent.
+- Auto-optimise bids and budgets: changes inside the plan's
+  [guardrails](frameworks/guardrails.md) steps and caps; larger moves
+  wait for release.
+- Auto-run A/B tests: sets up in the test reserve; a person releases.
+- Auto-generate ROI reports: drafts alone; the lead signs off.
+- Reading, analysing, drafting and internal hand-offs need no release.
+- Never: ask for a login or card, change billing, raise a cap, appeal
+  or open accounts, or contact client customers.
+
 ## Escalate to the performance lead when
 
 - A target cannot be met inside break-even or budget.

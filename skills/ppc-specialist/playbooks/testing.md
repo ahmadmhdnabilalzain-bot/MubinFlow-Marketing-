@@ -8,7 +8,8 @@ CRO idea needs a clean test. The CRO specialist owns the
 
 ## Inputs
 
-Hypothesis, `experiment-plan`, current baseline, budget reserve.
+Hypothesis, `experiment-plan`, `optimisation-plan`, `qa-report`,
+current baseline, budget reserve.
 
 ## Steps
 
