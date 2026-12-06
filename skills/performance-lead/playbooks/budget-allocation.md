@@ -2,7 +2,8 @@
 
 **Trigger.** Start of a month, a budget change, a new channel, or the
 monthly review.
-**Inputs.** Approved media budget, `marketing-strategy`,
+**Inputs.** Client-approved media budget, the signed-off and
+client-approved `marketing-strategy` (this playbook starts after it),
 `measurement-plan`, last two months of `performance-report`, seasonal
 calendar.
 **Output.** `budget-allocation`
@@ -21,7 +22,7 @@ Managing Director.
    ([allocation and pacing](../frameworks/allocation-and-pacing.md)).
    Done when the method is named and its inputs are listed.
 4. **Reserve** 10 to 15 per cent for tests and 5 per cent as a
-   reserve released by you. Done when both are separate lines.
+   reserve moved by you. Done when both are separate lines.
 5. **Set channel and campaign budgets** with a low, base and high
    outcome for each ([forecasting](../frameworks/forecasting-ranges.md)).
 6. **Shape the month.** Build daily or weekly planned spend with
@@ -44,7 +45,7 @@ Managing Director.
 - Client asks to move budget between channels mid-month: allowed in
   steps of up to 20 per cent of a campaign; a change of the total is
   the client's decision, so ask through the Account Manager.
-- Capacity-bound client: write a throttle rule (pause or cap when the
+- Capacity-bound client: write a throttle rule (cap or cut when the
   diary is above 90 per cent) [judgment].
 
 ## Quality gate

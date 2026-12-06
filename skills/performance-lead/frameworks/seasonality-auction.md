@@ -6,15 +6,15 @@ change on your side.
 
 ## The UAE calendar that moves cost and demand
 
-- **Ramadan 2027** is expected to begin on or about Monday
-  8 February 2027 and last 29 or 30 days; the start depends on moon
-  sighting [S18][unverified]; confirm when announced. Buying shifts to the
-  evening and late night;
-  restaurant, gifting, grocery and charity advertisers compete
-  harder; many service searches fall in daytime hours [judgment].
-- **Eid al-Fitr** follows Ramadan, which is expected to end around
-  8 March 2027 [S18]; gifting, travel and fashion peak just before it.
-- **Dubai Shopping Festival** runs 4 December 2026 to 17 January
+- **Ramadan 2027** is forecast to begin about Mon 8 Feb 2027 and
+  **Eid al-Fitr** to fall on Tue 9 or Wed 10 Mar 2027, by month length
+  [S18]; the UAE sets both by moon sighting, so each is an estimate
+  until announced. The dates and wording are those of the UAE market
+  pack (the moving calendar file) [S18]. Buying shifts to the evening
+  and late night; restaurant, gifting, grocery and charity advertisers
+  compete harder; many service searches fall in daytime hours
+  [judgment]. Gifting, travel and fashion peak just before Eid.
+- **Dubai Shopping Festival** (32nd edition) runs 4 Dec 2026 to 17 Jan
   2027 [S17]: retail and tourism competition lifts auction cost in
   Dubai [judgment].
 - **White Friday and year-end sales** compress demand into days;
@@ -64,10 +64,11 @@ Re-check dates each year; they move.
 ## Worked example: Rimal Roastery
 
 Last year's pre-Eid week indexed CPC at 1.35 and conversion rate at
-1.22, so CPA was 1.35 / 1.22 = 1.11 times normal. Normal allowable
-new-customer CPA is AED 61.18; the current CPA is AED 55, so the
-peak CPA of 55 x 1.11 = AED 61.05 still fits under it. Decision: lift
-budget by 25 per cent for the ten days before Eid, then step back
+1.22, so CPA was 1.35 / 1.22 = 1.11 times normal. Allowable
+new-customer CPA is AED 59.84
+([unit economics](unit-economics.md)); the current CPA is AED 52, so
+the peak CPA of 52 x 1.11 = AED 57.54 still fits under it. Decision:
+lift budget by 25 per cent for the ten days before Eid, then step back
 down over a week.
 
 ## Failure modes

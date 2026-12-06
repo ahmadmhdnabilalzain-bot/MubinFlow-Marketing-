@@ -68,6 +68,13 @@ checked on 2026-12-06.
 - Pages that could not be opened on 2026-12-06 are tagged
   `[unverified]` where cited.
 
+## Alignment pass
+
+- Acting alone in four columns; templates carry the standard header,
+  Open items and Hand-off; break-even on contribution with the fixture
+  Rimal costs; dates follow the UAE market pack; the channel review of
+  a strategy is a playbook output; capacity rule and safe stop unified.
+
 ## What remains
 
 - Client figures in the worked examples are fictional assumptions,

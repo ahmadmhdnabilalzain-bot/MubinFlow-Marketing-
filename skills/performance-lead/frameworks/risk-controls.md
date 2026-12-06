@@ -39,8 +39,16 @@ more than one day of a stated limit.
 
 1. Confirm the anomaly in the platform and the bank or card feed.
    Done when you know the amount and the time window.
-2. Contain: pause the campaign or lower the daily budget. Pausing
-   costs a day; a runaway costs the month.
+2. Contain. Under the safe-stop rule only the agent that owns the
+   channel stops it: the PPC specialist for paid campaigns, the CRM
+   specialist for flows, and so on. The Performance Lead orders the
+   stop in the `optimisation-plan` channel and by direct message, and
+   the owner stops or lowers the daily budget and logs it. If the
+   owner has not acted within 1 hour in working hours (15 minutes when
+   daily spend is above 200 per cent of plan), the Performance Lead
+   tells the Account Manager and the Managing Director, who ask a
+   person to stop it. A stop costs a day; a runaway costs the month.
+   Starting again is a release.
 3. Diagnose in order: automated rule or script, someone's budget
    edit, tracking tag misfire, bid-strategy switch, inventory
    expansion (new network or placement), click fraud.
@@ -63,8 +71,8 @@ The change log records time, negatives added and the reason.
 
 ## When the standard move is wrong
 
-Do not pause during the learning period of a new automated campaign
-on a spend alert alone; pausing resets learning. Lower the budget in
+Do not order a stop during the learning period of a new automated
+campaign on a spend alert alone; stopping resets learning. Lower the budget in
 a step of 20 per cent unless the spend is clearly fraudulent or the
 offer is wrong.
 

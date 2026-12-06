@@ -1,9 +1,12 @@
 # Governing platform automation
 
-Verified: 2026-12-06. Use this when a specialist proposes or changes
-an automated bidding strategy, Performance Max, Advantage-style
-campaigns or any platform recommendation. Automation is a tool you
-constrain and audit, not a setting you trust or avoid.
+Verified: 2026-12-06. The learning-phase volumes and bidding behaviour
+of the platforms are kept in the bidding file of the PPC specialist
+pack; the figures below are the ones this role needs to judge a plan,
+and where that file differs, its values win. Use this when a specialist
+proposes or changes an automated bidding strategy, Performance Max,
+Advantage-style campaigns or any platform recommendation. Automation is a tool
+you constrain and audit, not a setting you trust or avoid.
 
 ## When to accept automation
 

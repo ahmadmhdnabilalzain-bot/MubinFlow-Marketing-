@@ -43,7 +43,7 @@ large tests, not ten small ones.
 
 Write, before the test begins: the single metric; the minimum
 detectable lift that would justify the work; the maximum duration;
-the stop-loss (pause if cost per result worsens by more than
+the stop-loss (the owner stops the test if cost per result worsens by more than
 40 per cent after the minimum spend) [judgment]; and the action for
 each outcome (roll out, iterate, abandon).
 

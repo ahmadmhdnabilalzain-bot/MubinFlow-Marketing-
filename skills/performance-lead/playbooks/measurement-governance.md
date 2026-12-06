@@ -60,12 +60,12 @@ reports disagree by over 30 per cent.
 ## Worked example: Rimal Roastery
 
 Retargeting claims ROAS 6.4 on AED 6,000 (17 per cent of media).
-A four-week split by emirate pauses retargeting in Sharjah and
+A four-week split by emirate switches off retargeting in Sharjah and
 Ajman. Business-side orders there end 2 per cent below the control
 emirates' trend, while retargeting had claimed 14 per cent of those
 orders: about one claimed order in seven was incremental
-(2 / 14). Decision: cap retargeting at AED 2,500 and move AED 3,500
-to prospecting.
+(2 / 14). Decision: cap retargeting at AED 1,500 and move AED 4,500
+to prospecting and capture.
 
 ## Decision rules
 

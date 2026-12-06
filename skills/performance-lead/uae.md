@@ -50,7 +50,9 @@ tracking and targeting problem, not a creative one [judgment].
 
 ## Cost swings around Ramadan and the big sales
 
-Ramadan 2027 is expected to start around 8 February [S18]; the Dubai
+Ramadan 2027 is forecast to start about Mon 8 February and Eid
+al-Fitr on Tue 9 or Wed 10 March, estimates until announced [S18]
+(the UAE market pack's moving calendar holds them); the Dubai
 Shopping Festival runs 4 December 2026 to 17 January 2027 [S17].
 White Friday and year-end sales spike auction cost. Use
 [seasonality](frameworks/seasonality-auction.md) and the

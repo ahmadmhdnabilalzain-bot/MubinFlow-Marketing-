@@ -2,7 +2,8 @@
 
 **Trigger.** Weekly briefing to the Account Manager, monthly review,
 or the Managing Director asking for the position on an account.
-**Inputs.** `optimisation-plan`, `performance-report`,
+**Inputs.** `optimisation-plan`, `agency-scorecard` (for the account
+position), `performance-report`,
 reconciled business numbers.
 **Output.** A short brief the Account Manager can put into a
 `client-update` or `client-report`; you do not write to the client.

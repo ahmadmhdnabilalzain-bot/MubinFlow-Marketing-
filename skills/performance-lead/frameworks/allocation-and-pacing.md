@@ -24,7 +24,7 @@ plan through the month. Verified: 2026-12-06 for platform limits.
    evidence for a surge plan at most.
 
 Always hold a **test budget of 10 to 15 per cent** [judgment] and a
-**reserve of 5 per cent** released only by the Performance Lead for a
+**reserve of 5 per cent** moved only by the Performance Lead for a
 proven winner or a seasonal burst.
 
 ## Pacing arithmetic

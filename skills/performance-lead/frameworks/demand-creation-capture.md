@@ -28,7 +28,7 @@ once. Judge each by its own measure.
   incremental share is often small; test it with a holdout before
   funding more than 10 to 15 per cent of media [judgment].
 - Organic search and paid search overlap on the same queries;
-  paid can pause on queries where the brand already ranks first and
+  paid can be stopped on queries where the brand already ranks first and
   the click would have come free, but only after a test.
 
 ## Reading the mix
@@ -47,9 +47,9 @@ Cannibalisation is paying for clicks that would have arrived free.
 1. Check the brand query share: if organic result is position 1 and
    paid brand has an impression share above 90 per cent, the paid
    click is mostly cannibalised.
-2. Run a geo or time holdout: pause brand ads in half the regions
-   (UAE emirates are natural splits) for two to four weeks. Done when
-   total brand-query conversions, paid plus organic, are compared
+2. Run a geo or time holdout: the PPC specialist switches off brand ads in
+   half the regions (UAE emirates are natural splits) for two to four weeks.
+   Done when total brand-query conversions, paid plus organic, are compared
    with the control regions.
 3. Decide. Keep brand ads when a competitor bids on the brand, when
    the organic result is not position 1, or when ads carry offers,

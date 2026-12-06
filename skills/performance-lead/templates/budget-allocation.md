@@ -1,26 +1,32 @@
-# Template: budget-allocation
+# Budget allocation (`budget-allocation`)
 
-Artifact id `budget-allocation`. Producer: Performance Lead. Signed
-off by the Managing Director. Method:
-[budget allocation playbook](../playbooks/budget-allocation.md).
+- Client: client name. Fill in: the client as in the brief.
+- Version: v1, YYYY-MM-DD. Fill in: version number and date; one
+  allocation per calendar month.
+- Author: `performance-lead`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `marketing-strategy` v<n> (signed off and
+  client-approved), `performance-report` v<n>. Fill in: the versions.
+- Sign-off: `managing-director`, date. Fill in when signed off.
+- Client approval: name and role, date, where the proof is. Fill in:
+  who approved the media envelope in writing.
+- Release: who, date, level <n> | standing release <name>. Fill in
+  when the spend is released.
+
+Method: [budget allocation playbook](../playbooks/budget-allocation.md).
 Worked example: [Rimal Roastery](../examples/rimal-budget-allocation.md).
+Order of work: this follows the client-approved `marketing-strategy`
+and comes before `paid-media-plan`; `measurement-plan` v2 follows it.
 
-## 1. Header
-
-- Client, month and version. Fill in: client name, calendar month,
-  version number and date.
-- Approved envelope. Fill in: the media figure in AED, whether it
-  includes VAT, who approved it and when (written).
-- Prepared by, reviewed by. Fill in: names and the sign-off date.
-
-## 2. Verdict and ask
+## Verdict and ask
 
 - One-paragraph summary. Fill in: where the money goes, the result
   range expected, and the biggest risk.
 - Decisions needed from the client. Fill in: each as a question with a
   recommendation and a deadline; write "none" if none.
 
-## 3. Unit economics
+## Unit economics
 
 - Price basis and VAT. Fill in: ex-VAT or inclusive; the 5 per cent
   adjustment if inclusive.
@@ -31,7 +37,7 @@ Worked example: [Rimal Roastery](../examples/rimal-budget-allocation.md).
   the cost ceiling, and whether the budget can buy it
   (budget divided by allowable CPA).
 
-## 4. Allocation table
+## Allocation table
 
 For each channel write a list item:
 
@@ -46,9 +52,9 @@ For each channel write a list item:
 - Stop-loss and owner. Fill in: trigger, action, named person.
 
 Also lines for **test budget** (10 to 15 per cent) and **reserve**
-(about 5 per cent) with the rule for releasing each.
+(about 5 per cent) with the rule for moving each.
 
-## 5. Pacing
+## Pacing
 
 - Planned spend by week and day shape. Fill in: weights for weekends,
   evenings, paydays and any seasonal window.
@@ -57,7 +63,7 @@ Also lines for **test budget** (10 to 15 per cent) and **reserve**
 - Pacing checkpoints. Fill in: dates (7th, 14th, 21st, 25th) and the
   actions at below 0.85 and above 1.10.
 
-## 6. Measurement and counting
+## Measurement and counting
 
 - Conversion definitions per channel. Fill in: what counts, window,
   lag, and where WhatsApp and phone leads are counted.
@@ -65,19 +71,29 @@ Also lines for **test budget** (10 to 15 per cent) and **reserve**
 - Reconciliation. Fill in: business-side source and the expected
   platform over-claim range.
 
-## 7. Seasonal and capacity notes
+## Seasonal and capacity notes
 
 - Calendar. Fill in: dates in the window and their source or
   "to be confirmed".
 - Capacity. Fill in: the throttle rule for capacity-bound clients.
 
-## 8. Assumptions and unknowns
+## Open items
 
-- List each assumption with its owner and the date it will be
-  replaced by data. Fill in: every figure not from client records.
-- Unknowns and what closes them. Fill in: item, action, owner, date.
+Fill in one row for each: decision the client must make (with our
+recommendation), assumption (until the date it is replaced by data),
+unknown (and the action that closes it), risk.
 
-## 9. Sign-off
+| Item | Owner | Due |
+| --- | --- | --- |
+| Decision, assumption, unknown or risk | Named person | Date |
 
-- Managing Director decision and date. Fill in: approved, changes
-  required, or returned, with reasons.
+## Hand-off
+
+| To | What they do next | By |
+| --- | --- | --- |
+| `managing-director` | Signs off the allocation | Date |
+| `account-manager` | Takes client approval of the envelope | Date |
+| `ppc-specialist` | Writes `paid-media-plan` inside the lines | Date |
+| `seo-specialist` | Plans organic work to the stated roles | Date |
+| `crm-email-specialist` | Plans lifecycle work to the lines | Date |
+| `marketing-analyst` | Issues `measurement-plan` v2 | Date |

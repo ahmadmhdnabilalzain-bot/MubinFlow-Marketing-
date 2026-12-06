@@ -1,7 +1,14 @@
 # Example: strategy review for Tharwa Advisory (fictional)
 
 A review of the draft `marketing-strategy` under the
-[strategy review playbook](../playbooks/strategy-review.md).
+[strategy review playbook](../playbooks/strategy-review.md). It is
+recorded on the strategy's `Reviews` line and in its Open items.
+
+- Client: Tharwa Advisory (fictional)
+- Reviewed: `marketing-strategy` v1, 2027-01-12
+- Author of the review: `performance-lead`
+- Reviews: `performance-lead`: change, 2027-01-13
+- Status of the strategy: changes requested
 
 ## Verdict
 
@@ -74,3 +81,19 @@ That arithmetic does not close: 25 x 900 = AED 22,500, which is
 Approve the ceiling of AED 1,800 per qualified lead for months 1 to 3,
 or accept 12 paid leads and a total of about 25 only if the email and
 organic assumptions hold.
+
+## Open items (rows added to the strategy)
+
+| Item | Owner | Due |
+| --- | --- | --- |
+| Re-cut the goal into sources (change 1) | `marketing-strategist` | 15 Jan |
+| Fund paid AED 10,800 plus test 1,200 | `marketing-strategist` | 15 Jan |
+| Ask Hessa to approve AED 1,800 ceiling | `account-manager` | 20 Jan |
+| Confirm consent for the CRM list | `crm-email-specialist` | 20 Jan |
+
+## Hand-off
+
+| To | What they do next | By |
+| --- | --- | --- |
+| `marketing-strategist` | Revises the strategy to v2 | 15 Jan |
+| `account-manager` | Signs off v2, then takes it to the client | 22 Jan |

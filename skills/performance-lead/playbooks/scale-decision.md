@@ -19,8 +19,8 @@ learning status, capacity, `budget-allocation`.
    7 days ([automation governance](../frameworks/automation-governance.md)).
 5. There is spare demand: lost impression share to budget above
    15 per cent on Search, or audience reach not saturated on social.
-6. The business can serve the extra demand and the client approves
-   any rise above the envelope.
+6. The business can serve the extra demand and client approval is on
+   record for any rise above the envelope.
 
 ## Procedure
 
@@ -54,7 +54,8 @@ a saturated audience raises cost.
 Cut by **20 to 30 per cent** first (for capacity, see the steps
 below); a deep cut resets learning and
 loses auction position. If the cut leaves the channel below its
-learning minimum, pause instead and return later.
+learning minimum, the channel owner stops it instead (safe stop); starting it
+again is a release.
 
 ## Capacity steps (one rule, three levels)
 
