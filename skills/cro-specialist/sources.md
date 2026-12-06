@@ -488,3 +488,228 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: mirroring layouts for right-to-left readers
 
+## S55
+- title: Bringing dark patterns to light (staff report)
+- publisher: US Federal Trade Commission
+- url: https://www.ftc.gov/reports/bringing-dark-patterns-light
+- published: 2022-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: catalogue of dark pattern types incl. fake timers and drip pricing
+
+## S56
+- title: Manipulative online practices found on 148 out of 399 online shops screened
+- publisher: European Commission
+- url: https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_23_418/IP_23_418_EN.pdf
+- published: 2023-01-30
+- retrieved: 2026-12-06
+- tier: P
+- supports: EU sweep of fake countdown timers and hidden information
+
+## S57
+- title: Dark patterns at scale: findings from a crawl of 11K shopping websites
+- publisher: Mathur et al. (arXiv)
+- url: https://arxiv.org/abs/1907.07032
+- published: 2019-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: prevalence of dark patterns on shopping sites
+
+## S58
+- title: Average conversion rates for landing pages
+- publisher: Unbounce
+- url: https://unbounce.com/average-conversion-rates-landing-pages/
+- published: 2025-03-04
+- retrieved: 2026-12-06
+- tier: X
+- supports: landing page benchmark sample and caveats
+
+## S59
+- title: Search advertising benchmarks
+- publisher: LocaliQ (WordStream)
+- url: https://www.localiq.com/blog/search-advertising-benchmarks/
+- published: 2026-06-01
+- retrieved: 2026-12-06
+- tier: X
+- supports: Google Ads conversion rate benchmark and its caveats
+
+## S60
+- title: Average ecommerce conversion rate
+- publisher: Littledata
+- url: https://www.littledata.io/average/ecommerce-conversion-rate
+- published: 2026-12-02
+- retrieved: 2026-12-06
+- tier: X
+- supports: Shopify store conversion benchmark, sample and rules
+
+## S61
+- title: Should you really reduce form fields?
+- publisher: CXL
+- url: https://cxl.com/blog/reduce-form-fields/
+- published: 2019-08-28
+- retrieved: 2026-12-06
+- tier: X
+- supports: mixed evidence on form length and lead quality
+
+## S62
+- title: Checkout UX guide
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/checkout-flow-ux-optimization
+- published: 2026-04-23
+- retrieved: 2026-12-06
+- tier: P
+- supports: guest checkout, phone number reluctance, optional fields
+
+## S63
+- title: How online reviews influence sales
+- publisher: Spiegel Research Center, Northwestern University
+- url: https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales
+- published: 2025-12-04
+- retrieved: 2026-12-06
+- tier: S
+- supports: review count and rating effects on purchase likelihood
+
+## S64
+- title: Site seal trust survey
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/site-seal-trust
+- published: 2013-01-22
+- retrieved: 2026-12-06
+- tier: P
+- supports: perceived trust of security seals
+
+## S65
+- title: Information scent: how users decide where to go next
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/information-scent/
+- published: 2020-02-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: scent and relevance of link and page
+
+## S66
+- title: Quality Score
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7050591
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: landing page experience as a Quality Score component
+
+## S67
+- title: Should you remove navigation from your landing pages?
+- publisher: HubSpot
+- url: https://blog.hubspot.com/marketing/landing-page-navigation-ht
+- published: 2025-08-26
+- retrieved: 2026-12-06
+- tier: X
+- supports: vendor test of navigation removal
+
+## S68
+- title: Should you use navigation on landing pages?
+- publisher: CXL
+- url: https://cxl.com/blog/use-navigation-landing-pages-data-driven-consideration/
+- published: 2020-10-13
+- retrieved: 2026-12-06
+- tier: X
+- supports: anecdotal navigation cases and a counter-test
+
+## S69
+- title: Scarcity tactics in marketing: a meta-analysis
+- publisher: Barton, Zlatevska and Oppewal, Journal of Retailing (Monash)
+- url: https://research.monash.edu/en/publications/scarcity-tactics-in-marketing-a-meta-analysis-of-product-scarcity/
+- published: 2022
+- retrieved: 2026-12-06
+- tier: P
+- supports: meta-analysis of scarcity effects on purchase intention
+
+## S70
+- title: Fogg Behavior Model
+- publisher: BJ Fogg
+- url: https://behaviormodel.org/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: motivation, ability, prompt model
+
+## S71
+- title: Can there ever be too many options?
+- publisher: Scheibehenne, Greifeneder and Todd, Journal of Consumer Research
+- url: https://edoc.unibas.ch/48789
+- published: 2010
+- retrieved: 2026-12-06
+- tier: P
+- supports: meta-analysis of choice overload
+
+## S72
+- title: Product page UX best practices
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/current-state-ecommerce-product-page-ux
+- published: 2023-10-24
+- retrieved: 2026-12-06
+- tier: P
+- supports: product page findings on returns, shipping cost, images
+
+## S73
+- title: How many participants for qualitative interviews?
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/interview-sample-size/
+- published: 2021-10-31
+- retrieved: 2026-12-06
+- tier: P
+- supports: interview sample size and saturation
+
+## S74
+- title: Why you only need to test with 5 users
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/
+- published: 2000-03-18
+- retrieved: 2026-12-06
+- tier: P
+- supports: five-user model and its conditions
+
+## S75
+- title: Why 5 participants are okay in a qualitative study
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/5-test-users-qual-quant/
+- published: 2021-07-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: qualitative against quantitative sample sizes
+
+## S76
+- title: Surveys guide
+- publisher: Contentsquare
+- url: https://contentsquare.com/guides/surveys/
+- published: 2024-11-05
+- retrieved: 2026-12-06
+- tier: X
+- supports: post-purchase survey question wording
+
+## S77
+- title: Test tips for low-traffic sites
+- publisher: Optimizely documentation
+- url: https://docs.optimizely.com/experimentation-strategy/docs/test-tips-for-low-traffic-sites
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: testing on low traffic with micro-conversions
+
+## S78
+- title: A/B testing alternatives for low-traffic websites
+- publisher: CXL
+- url: https://cxl.com/blog/ab-testing-alternatives
+- published: 2020-12-16
+- retrieved: 2026-12-06
+- tier: X
+- supports: alternatives to testing and before-after pitfalls
+
+## S79
+- title: Shopify checkout: Shop Pay and conversion claims
+- publisher: Shopify Enterprise blog
+- url: https://www.shopify.com/enterprise/blog/shopify-checkout
+- published: 2026-11-30
+- retrieved: 2026-12-06
+- tier: X
+- supports: vendor claims about accelerated checkout
+
