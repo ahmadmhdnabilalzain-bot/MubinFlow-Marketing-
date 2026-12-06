@@ -45,6 +45,10 @@ describe("budget-allocation", () => {
     expect(path("body.seasonalCapacity.calendar.1.latest", "2027-03-01"))
       .toBe("body.seasonalCapacity.calendar.1.latest");
   });
+  it("rejects a test plan that does not add to the test budget", () => {
+    expect(path("body.allocation.testBudget.plan.0.amount", "2000.00"))
+      .toBe("body.allocation.testBudget.plan");
+  });
   it("rejects an inclusive price basis without its adjustment", () => {
     expect(path("body.unitEconomics.priceBasis", "inclusive"))
       .toBe("body.unitEconomics.vatAdjustment");

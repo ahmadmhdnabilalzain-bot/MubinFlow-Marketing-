@@ -72,6 +72,15 @@
         "item": "Brand pause test by emirate",
         "owner": "ppc-specialist",
         "due": "2027-03-15"
+      },
+      {
+        "item": {
+          "$lines": [
+            "Read the reorder split (cohort report)"
+          ]
+        },
+        "owner": "marketing-analyst",
+        "due": "2027-02-14"
       }
     ],
     "handOff": [
@@ -373,6 +382,21 @@
       "testBudget": {
         "amount": "4500.00",
         "share": 12.9,
+        "plan": [
+          {
+            "test": {
+              "$lines": [
+                "three gifting and subscription angles",
+                "on short video"
+              ]
+            },
+            "amount": "3000.00"
+          },
+          {
+            "test": "a TikTok Spark trial",
+            "amount": "1500.00"
+          }
+        ],
         "forecast": {
           "low": "3000.00",
           "base": "6750.00",
@@ -425,6 +449,15 @@
             "notApplicable": "Google sets none"
           },
           "monthlyCap": "14926.00",
+          "holdRule": {
+            "date": "2027-02-24",
+            "action": {
+              "$lines": [
+                "lower the daily budget if spend is",
+                "above plan, to hold AED 13,750"
+              ]
+            }
+          },
           "source": "S1"
         },
         {
@@ -434,6 +467,9 @@
           "weeklyCap": "2751.00",
           "monthlyCap": {
             "notApplicable": "Meta sets a weekly cap"
+          },
+          "holdRule": {
+            "notApplicable": "the weekly cap binds"
           },
           "source": "S2"
         }
@@ -458,14 +494,15 @@
           "date": "2027-02-14",
           "actionBelow": {
             "$lines": [
-              "find the cause (limits, tracking,",
-              "disapprovals) before raising a budget"
+              "check the Ramadan evening weights and",
+              "ad schedule, then the cause as on",
+              "02-07"
             ]
           },
           "actionAbove": {
             "$lines": [
-              "check for an anomaly and lower the",
-              "daily budget"
+              "lower the daily budget on the",
+              "evening-weighted campaigns first"
             ]
           }
         },
@@ -473,14 +510,15 @@
           "date": "2027-02-21",
           "actionBelow": {
             "$lines": [
-              "find the cause (limits, tracking,",
-              "disapprovals) before raising a budget"
+              "move AED 500 a day from the weakest",
+              "capture line to Shopping if its",
+              "marginal ROAS is above 2.58"
             ]
           },
           "actionAbove": {
             "$lines": [
-              "check for an anomaly and lower the",
-              "daily budget"
+              "cut the daily budget 10 per cent on",
+              "the line that overspends"
             ]
           }
         },
@@ -488,14 +526,15 @@
           "date": "2027-02-25",
           "actionBelow": {
             "$lines": [
-              "find the cause (limits, tracking,",
-              "disapprovals) before raising a budget"
+              "add no new spend and report the",
+              "month-end shortfall as unspent"
             ]
           },
           "actionAbove": {
             "$lines": [
-              "check for an anomaly and lower the",
-              "daily budget"
+              "lower every daily budget to the",
+              "remaining envelope divided by the days",
+              "left"
             ]
           }
         }
@@ -535,9 +574,9 @@
     "seasonalCapacity": {
       "calendar": [
         {
-          "window": "Ramadan starts about",
+          "window": "Ramadan starts",
           "earliest": "2027-02-08",
-          "latest": "2027-02-08",
+          "latest": "2027-02-09",
           "status": "forecast"
         },
         {
