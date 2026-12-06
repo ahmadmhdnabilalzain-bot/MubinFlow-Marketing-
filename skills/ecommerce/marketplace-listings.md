@@ -19,7 +19,8 @@ fee pages are the authority.
   at or under AED 25) and rise with size, weight and price. Monthly
   storage is AED 1.75 per cubic foot from 1 October 2026. A return
   administration fee applies to returns for seller-controllable
-  reasons (lesser of AED 15 or 20 per cent of the referral fee).
+  reasons (lesser of AED 15 or 20 per cent of the referral fee),
+  effective 1 October 2024.
   [S7][S8]
 - Compute the margin per unit after referral, fulfilment, storage,
   returns and ads before listing ([unit economics](unit-economics.md)).

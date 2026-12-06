@@ -8,7 +8,8 @@ Verified: 2026-12-06. Read before choosing channels for a seller.
   billion) in 2025, up from AED 17.6 billion in 2020 (19 per cent a
   year); the report forecasts 9.9 per cent a year to about AED 67.2
   billion by 2030. Online was about 15.7 per cent of retail sales in
-  2025 (Euromonitor International for EZDubai). [S20]
+  2025 and is forecast to pass 20 per cent by 2030 (Euromonitor
+  International for EZDubai). [S20]
 - Estimates differ because publishers define the market differently
   (gross merchandise value, net sales, cross-border included or not).
   Quote one named report with its year; never mix two. [judgment]

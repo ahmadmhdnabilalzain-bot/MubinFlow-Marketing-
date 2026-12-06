@@ -6,8 +6,8 @@ Verified: 2026-12-06. Prices change: re-check the pricing pages.
 
 - Plans on the UAE pricing page: Basic USD 24 a month billed yearly
   (USD 32 monthly), Grow USD 69 (92), Advanced USD 299 (399), Plus
-  from USD 2,300. Card rates start at 2.9 per cent plus AED 1 on
-  Basic and fall to 2.5 per cent plus AED 1 on Plus. [S1]
+  from USD 2,300. Card rates are 2.9 per cent plus AED 1 on Basic,
+  2.8 on Grow, 2.7 on Advanced and 2.5 on Plus. [S1]
 - Using a third-party gateway instead of Shopify Payments adds a
   third-party transaction fee: 2 per cent on Basic, 1 on Grow, 0.6 on
   Advanced, 0.2 on Plus. [S1]

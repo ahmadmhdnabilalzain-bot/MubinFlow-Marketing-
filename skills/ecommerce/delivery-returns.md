@@ -39,10 +39,14 @@ carriers or writing a returns policy.
 - UAE consumers can return goods bought through modern technology
   where they are defective, damaged, not as described or delivered too
   late to be useful; the right is lost if the goods are used, the
-  statutory period (reported as three weeks) passes, or the goods are
-  perishable or listed as non-returnable by the Minister. [S27]
-  The law reaches businesses selling to UAE consumers from outside the
-  UAE. [S28] Check the official text before writing client policy.
+  statutory period passes, or the goods are perishable or listed as
+  non-returnable by the Minister. [S27] The three-week period comes
+  from a law-firm summary; the law's own text could not be opened, so it
+  is [unverified]. The law reaches businesses selling to UAE consumers
+  from outside the UAE. [S28]
+- Whether opened roasted coffee counts as perishable under this rule
+  is unsettled. The client's terms must say how opened or unopened
+  coffee is treated, and counsel should confirm before launch.
 - Write the policy in plain words: window, condition, who pays return
   shipping, refund time, exceptions (opened food, personalised items).
 - Mark non-returnable categories clearly on the product page.

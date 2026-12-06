@@ -30,8 +30,22 @@ delivery capacity at minus 2, brief customer service at minus 1.
 
 - Buying shifts to the evening and late night; schedule ads and
   messages after iftar and until suhoor. [judgment]
+- Eid al-Fitr is forecast to begin on Wednesday 10 March 2027,
+  depending on the Shawwal moon sighting. [S18] Plan to the forecast and
+  re-set the dates once the sighting is announced.
 - Order the stock for gifting and hosting (food, gifts, home) 6 weeks
   ahead; set delivery cut-off dates before Eid and announce them.
+- Cut-off method for a roast-to-door promise of five days: (1) fix the
+  last delivery date from the carrier's own holiday notice; (2) subtract
+  the longest transit (days) to get the last collection day; (3) roast
+  on or the day before collection; (4) the last safe order is the
+  working day before that roast, at the batching time. Check roast to
+  delivery stays within five days.
+- Rimal example (carrier dates assumed): last delivery Monday 8 March;
+  transit up to 2 days gives last collection Friday 5 March; roast
+  Thursday 4 March; last safe order Wednesday 3 March at 2 pm. Roast to
+  door is at most 4 days. Show the date on the product page and in the
+  cart.
 - Messages: warm, no hard-sell tone; Arabic creative first.
 - Rimal Roastery: shift email and ad bids to 9 pm to 1 am; launch an
   Eid gift box; subscribers get a pause option for travel.

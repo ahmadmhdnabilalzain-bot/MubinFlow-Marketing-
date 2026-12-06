@@ -18,14 +18,18 @@ support or return handling for a store.
 
 - Meta charges per delivered message from the business, by category
   (marketing, utility, authentication, service) and market; it does not
-  charge for messages from users to a business. Billing has been
-  per message since 1 July 2025; updated rates apply from 1 January
-  2027. [S13]
+  charge for messages from users to a business. Per-message billing
+  began on 1 July 2025; the rate card in force since 1 October 2026
+  applies now, and a further rate update takes effect on 1 January
+  2027. Meta may change prices only on the first day of a quarter. [S13]
 - Non-template replies are allowed only inside the 24-hour customer
   service window that opens with each user message; outside it, use an
   approved template. [S13]
-- Each business phone number gets 1,000 free service messages a
-  month; after that, they are charged. [S13]
+- Service messages were free until 30 September 2026. Meta resumed
+  charging for them on 1 October 2026 and gives each business phone
+  number 1,000 free service messages a month, charged from the 1,001st;
+  the allowance does not roll over. Without a payment method on the
+  account, messages past the free tier are not delivered. [S13]
 - Ads that click to WhatsApp open a free entry point window, up to 7
   days, in which marketing, utility, authentication and service
   messages are not charged; reply within the service window to open it.

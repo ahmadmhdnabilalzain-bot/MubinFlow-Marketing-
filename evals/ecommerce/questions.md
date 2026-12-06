@@ -31,8 +31,8 @@ File: payments.md.
 
 ### Q7 Why can cash on delivery be more expensive than it looks?
 Refusals add outbound and return shipping, handling, wasted ad spend
-and stock risk; Rimal's 14 per cent refusal rate costs about AED 81 per
-refusal. File: payments.md.
+and lost stock; with assumed costs a Rimal refusal costs AED 138.96
+(AED 81 without the lost coffee). File: payments.md.
 
 ### Q8 What is the Amazon.ae referral fee for Grocery items above AED 50?
 11 per cent (5 per cent up to AED 50), excluding VAT. File:
@@ -114,5 +114,5 @@ reviews-ugc.md.
 ### Q24
 
 What are Rimal's break-even return on ad spend and contribution before ads?
-Contribution AED 55.87 per order (40.5 per cent); break-even return on
-ad spend 2.47. File: unit-economics.md.
+Contribution AED 53.59 per order (38.8 per cent, after the lost-stock
+cost of refusals); break-even return on ad spend 2.58. File: unit-economics.md.

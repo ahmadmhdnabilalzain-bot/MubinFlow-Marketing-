@@ -13,24 +13,27 @@ Average order AED 138 treated as net of VAT; margin 58 per cent.
 - Card fee 2.9 per cent plus AED 1: AED 5.00 [S1]
 - Shipping subsidy AED 12 and packaging AED 4 (assumed)
 - Refused COD cost: 28 per cent of orders are COD and 14 per cent of
-  those are refused: 3.9 per cent of orders at about AED 81 each is
-  AED 3.17 per order (cost derived in [payments](payments.md))
-- Contribution before ads: AED 55.87, which is 40.5 per cent of revenue
+  those are refused: 3.92 per cent of orders at AED 138.96 each (both
+  shipping legs, handling, wasted ad spend and the lost coffee, derived
+  in [payments](payments.md)) is AED 5.45 per order
+- Contribution before ads: AED 53.59, which is 38.8 per cent of revenue
+- Simplification: figures are per order placed; a refused order earns no
+  revenue, so true contribution on delivered orders is a little lower.
 
 ## Break-even and targets
 
 - Break-even return on ad spend = revenue per order divided by
-  contribution before ads: 138 / 55.87 = 2.47. Below it each ad
+  contribution before ads: 138 / 53.59 = 2.58. Below it each ad
   dirham loses money on a first order.
 - Blended marketing efficiency (revenue / all marketing spend): the
-  target of 4 means AED 34.50 of marketing per order, leaving AED 21.37
-  (15.5 per cent) of contribution after ads.
+  target of 4 means AED 34.50 of marketing per order, leaving AED 19.09
+  (13.8 per cent) of contribution after ads.
 - Goal check: AED 400,000 a month is about 2,899 orders; at MER 4 that
   allows AED 100,000 of marketing, above the AED 35,000 media budget,
   so the budget is the binding limit, not the efficiency.
 - Customer acquisition cost versus lifetime value: with a 34 per cent
   90-day repeat rate, one new customer is worth the first-order
-  contribution plus 0.34 repeat orders at AED 55.87, about AED 74.9
+  contribution plus 0.34 repeat orders at AED 53.59, about AED 71.8
   over 90 days; keep new-customer cost under that. [judgment]
 
 ## Marketplace and pay-later versions

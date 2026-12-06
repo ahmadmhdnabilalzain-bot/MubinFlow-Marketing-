@@ -6,7 +6,7 @@ Branch `claude/kb-ecommerce`. Shared pack, built 2026-12-06 to
 ## What was built
 
 - `skills/ecommerce/`: `SKILL.md` (router), 17 topic files, `sources.md`
-  with 32 sources.
+  with 33 sources.
 - `evals/ecommerce/questions.md`: 24 factual questions with answers and
   the file that holds each.
 
@@ -44,5 +44,5 @@ deferred until those packs merge.
 - Marketplace ranking signals, other GCC countries' customs rules,
   festival registration rules and social catalogue requirements are
   tagged `[unverified]` or `[judgment]` where not confirmed on a page.
-- Three-week return period under UAE Decree-Law 14 of 2023 rests on a
+- Three-week return period under UAE Decree-Law 14 of 2023 is tagged [unverified]: it rests on a
   secondary source; the official text was not reachable.
