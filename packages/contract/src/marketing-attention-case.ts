@@ -29,8 +29,10 @@ export const MarketingHookOpens = z.enum([
 
 /** The hook in each language of the piece: at least one. */
 export const MarketingHooks = z.strictObject({
-  en: text(1, 300).optional(),
-  ar: text(1, 300).optional(),
+  en: text(1, 300).optional()
+    .describe("the hook in full, in English"),
+  ar: text(1, 300).optional()
+    .describe("the hook in full, in Arabic"),
 }).refine((h) => h.en !== undefined || h.ar !== undefined, {
   message: "the hook is given in full, in at least one language",
 });
@@ -40,15 +42,15 @@ export type MarketingHooks = z.infer<typeof MarketingHooks>;
 const Reason = z.union([
   text(1, 300),
   z.strictObject({ none: text(1, 300) }),
-]);
+]).describe("a reason, or {none: why}; not a bare none");
 
 /** Where an idea came from: a finding of the signed research. */
 export const MarketingCaseFinding = z.strictObject({
   artifact: z.enum(["research-dossier", "competitor-watch",
     "marketing-strategy", "content-pillars"]),
   version: z.number().int().min(1),
-  where: text(1, 160),
-});
+  where: text(1, 160).describe("the place in that document"),
+}).describe("artifact and version are in builtFrom");
 export type MarketingCaseFinding = z.infer<typeof MarketingCaseFinding>;
 
 /** The fields of the case, in the order a reviewer reads them. */
@@ -90,7 +92,8 @@ export const MarketingAttentionCase = marketingSection({
     patternSource: text(1, 160),
     brandAsset: text(1, 200),
   }),
-  claims: marketingTable(Claim),
+  claims: marketingTable(Claim)
+    .describe("claims in the hook, with their proof"),
 }).superRefine((c, ctx) => {
   checkDistinct({ ...c, claims: undefined }, ctx, []);
   checkReach(c, ctx, []);
@@ -160,22 +163,25 @@ export const MarketingAttentionRow = z.strictObject({
 export const MarketingCaseOf = z.strictObject({
   artifact: z.literal("creative-brief"),
   version: z.number().int().min(1),
-});
+}).describe("the brief; one of builtFrom");
 
 /** What the design, the video brief and the video deliverable add. */
 export const MarketingCasePointer = marketingSection({
   caseOf: MarketingCaseOf,
-  copyAsset: text(1, 80),
-  firstFrame: text(1, 300),
+  copyAsset: text(1, 80).describe("the copy asset whose hook is shown"),
+  firstFrame: text(1, 300)
+    .describe("seen and read in the first two seconds"),
 }).superRefine((p, ctx) => checkReach(p, ctx, []));
 
 /** The copy's row: the hook as written, per asset or pair of assets. */
 export const MarketingCopyCaseRow = z.strictObject({
-  assets: z.array(text(1, 80)).min(1),
+  assets: z.array(text(1, 80)).min(1)
+    .describe("one asset id, or an Arabic and English pair"),
   caseOf: MarketingCaseOf,
   hookAsWritten: MarketingHooks,
-  changed: text(1, 300),
-  claimIds: z.array(text(1, 40)).optional(),
+  changed: text(1, 300).describe("what changed and why, or \"nothing\""),
+  claimIds: z.array(text(1, 40)).optional()
+    .describe("claims-log rows that prove the claim"),
 }).superRefine((r, ctx) => checkReach(r, ctx, []));
 
 export { checkBuiltFrom, checkCues, checkHookLanguage };
