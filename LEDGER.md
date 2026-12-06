@@ -612,3 +612,33 @@ The owner's words are in
 - **The pilot is the owner's own company.** It tests the quality of
   the work and the workflow, on accounts the company owns, which
   work before any platform has approved the application.
+
+### 4k. Buy at cost, and two attempts at most (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-12.md`.
+
+- **Provider balances are funded for actual cost only.** The module
+  never spends a client's payment on credits. It tells the operator
+  what each provider's balance must hold for the plans approved (the
+  estimated cost, with room for one second attempt), and the rest of
+  what the client paid stays with the operator.
+- **Two attempts at most.** A generated component (a picture, a
+  clip, a voice line, a piece of music) may be generated twice, no
+  more, and a piece's actual cost may not pass twice its estimate.
+  This is a rule of the engine, not advice: a third attempt is
+  refused. What then happens is the operator's choice, as a person:
+  allow one more, make the piece another way (a template render from
+  the client's own pictures), or drop it and tell the client why.
+- This narrows a line of 4j: a change the client asks for on a
+  generated piece uses the second attempt when it is still unused;
+  otherwise it is a top-up. Changes to words and to template
+  renders stay inside the price, one round a piece.
+- **The agents must make the first request count.** A new shared
+  pack, `media-generation`, holds the craft: choosing the model for
+  the shot, writing the request, using the client's own pictures as
+  references, never asking a model for text, logos or Arabic
+  lettering (those are laid on by the template renderer), the checks
+  before an attempt is spent, judging the result from analysed
+  frames and sound, and changing one thing only for the second
+  attempt.

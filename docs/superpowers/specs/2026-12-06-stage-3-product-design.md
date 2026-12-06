@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 11; a later file
+owner's words in `docs/direction/` (files 2 to 12; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified
@@ -132,12 +132,22 @@ exists, and where scenario 1 and scenario 2 are one codebase.
   form, into the operator's bank account; the module sends its
   invoice. Nothing is charged in parts and nothing carries into the
   next month (`LEDGER.md` 4j). The approved pieces are delivered
-  even where a job costs more than its estimate, inside a ceiling
-  per job; a job that fails is made again at the operator's cost.
-  One round of changes per piece is inside the price. More content
-  or more changes in the same month is a top-up, charged the same
-  way. The invoice has no tax line until the operator registers for
-  value added tax; a tax number and rate are settings.
+  even where a job costs more than its estimate, inside the ceiling
+  below. One round of changes to words and template renders per
+  piece is inside the price. More content or more changes in the
+  same month is a top-up, charged the same way.
+- **Two attempts at most** (`LEDGER.md` 4k). A generated component
+  may be generated twice, no more, and a piece's actual cost may not
+  pass twice its estimate. A third attempt is refused; the operator,
+  as a person, then allows one more, has the piece made another way
+  or drops it and the client is told. A change the client asks for
+  on a generated piece uses the second attempt if it is unused.
+- **Providers are funded at cost.** The module tells the operator
+  what each provider's balance must hold for the approved plans; it
+  buys nothing itself, and the rest of what the client paid stays
+  with the operator.
+- The invoice has no tax line until the operator registers for value
+  added tax; a tax number and rate are settings.
 - The meter still records the actual cost of every job per client,
   so the operator sees the real margin and the cost table learns.
 - **Boosting and others budget.** Spent on the client's own
@@ -204,6 +214,10 @@ exists, and where scenario 1 and scenario 2 are one codebase.
   generated, with captions, voice and sound, by the `video-editing`
   and `video-production` packs. An agent cannot watch a file: the
   Media port analyses footage first and the agent edits from that.
+- The agents make the first request count, by the
+  `media-generation` pack: the model for the shot, the client's own
+  pictures as references, no text or logo asked of a model, checks
+  before an attempt is spent.
 - Providers, on the operator's own accounts: a template renderer;
   ElevenLabs for voice and sound; Higgsfield for generated pictures
   and video; others as the craft needs. Each reports what a job

@@ -118,7 +118,9 @@ Pure rules, added to `packages/engine/src/marketing/`:
   profile is refused.
 - **Content budget.** Size a plan so that estimated cost times the
   multiplier equals the budget; reserve each piece; record actual
-  cost; hold every job to its ceiling; price a top-up.
+  cost; at most two attempts per generated component and at most
+  twice the estimate per piece, a third only by the operator's
+  release; what each provider's balance must hold; price a top-up.
 - **Spend check** for a paid action against the boosting budget,
   what is committed and what platforms report.
 - **Due.** Which stored actions are due, inside quiet hours rules,
