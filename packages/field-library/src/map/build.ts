@@ -1,4 +1,4 @@
-import type { Leaf, PlaybookId, Watch } from "../types";
+import type { Form, Leaf, PlaybookId, Watch } from "../types";
 
 export const W: Record<string, Watch> = {
   health: { who: "the health ministry and the emirate's health " +
@@ -33,6 +33,29 @@ export function leaf(
   return {
     id, group, en, ar, activities: acts.split("|"), mapCategory,
     playbook, watched: watch ? (W[watch] ?? null) : null,
-    activitySource: NOT_READ,
+    activitySource: NOT_READ, forms: formsOf(group), siblings: [],
   };
+}
+
+const FORMS: Record<string, Form[]> = {
+  "food-and-drink": ["dine-in", "delivery-first", "venue"],
+  health: ["clinic", "hospital", "field-team"],
+  "beauty-wellness": ["studio", "venue"],
+  fitness: ["studio", "venue"],
+  retail: ["showroom", "online"],
+  "real-estate": ["office", "online"],
+  "property-services": ["field-team", "office"],
+  automotive: ["showroom", "venue", "online"],
+  education: ["venue", "online"],
+  professional: ["office", "online"],
+  finance: ["office", "online"],
+  hospitality: ["venue", "online"],
+  events: ["venue", "studio"],
+  technology: ["office", "online"],
+  logistics: ["office", "field-team"],
+  other: ["office", "venue"],
+};
+
+export function formsOf(group: string): Form[] {
+  return FORMS[group] ?? ["venue"];
 }

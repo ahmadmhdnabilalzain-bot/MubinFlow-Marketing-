@@ -5,15 +5,34 @@ client, city by city. Never shown to a client (LEDGER 4ba).
 
 ## What is here and what is not
 
-Here: the map of fields (`src/map/`), the cities (`src/cities.ts`),
+A field is a speciality, a grade and a form (LEDGER 4bc): a pizza
+restaurant's rivals are pizza restaurants of the same grade. Here:
+the map of fields (`src/map/`), the cities (`src/cities.ts`),
 the method (gather, score, keep five, study), the match from a
-licence to a field and city, and the quarter. Not here: any named
-business. The library itself is written only to a folder outside
-every git repository; `writeRecord` refuses a folder inside one.
+licence to a field and city, and the quarter. The library itself is
+written outside every repository or into the top folder `library/`
+(LEDGER 4bb): `writeRecord` refuses any other folder inside a
+repository, and `checkRecord` refuses a record that judges a named
+business, holds a phone number, or lacks its read-again date. A record
+holds what was observed, with where and when; what none of the five
+does and the ways to be better are about the field.
+
+## Grade, form and widening
+
+- `grade.ts` reads a grade only from an official star classification,
+  a published price against a kind's bands (none are set yet: not
+  read), or a map's price level; otherwise "not known".
+- `gather.ts` takes the five from the same kind and grade; where
+  fewer exist it widens one step at a time (same kind with grade not
+  shown, then each nearest kind in `map/siblings.ts`), puts the same
+  kind first, and records each step in `widened`.
+- `client.ts` fixes a client: kind, city, grade, form, scale and marks
+  (condition, origin for cars), each with its reason.
 
 ## Files
 
-- `map/*.ts`: the fields, as leaves of a tree, each with English and
+- `map/*.ts`: the fields (`kinds.ts` holds the specialities), as
+  leaves of a tree, each with English and
   Arabic names, licence activity words, the map category, the sector
   playbook, and who watches its advertising (no rule is stated).
 - `match.ts`: licence activities and place to a leaf and a city, with
@@ -57,7 +76,7 @@ lists when they can be read, then keep the check `tests` green.
 
     MARKETING_FIELD_LIVE=1 pnpm --filter \
       @payroll/marketing-field-library library run \
-      --out <folder outside the repository> --city dubai \
+      --out library --city dubai \
       --fields cafe --candidates <file> [--studies <file>]
 
 The candidate file maps `"<field>|<city>"` to `Place[]`.

@@ -2,63 +2,93 @@ import { mkdtempSync, existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { CITIES, LEAVES, buildRecord, fieldStudy, groups, isDue, listDue,
-  matchLicence, offReader, offSource, readAgainBy, scriptedReader,
-  scriptedSource, writeRecord, adjustedRating, refuseInsideRepo } from "../src";
-import type { Study } from "../src";
-import { GADGETS, TOWN, WIDGETS, place } from "./kit";
+import { CITIES, LEAVES, buildRecord, checkRecord, clientGrade, fieldStudy,
+  fixClient, groups, isDue, listDue, offReader, offSource, readAgainBy,
+  readGrade, refuseInsideRepo, scriptedReader, scriptedSource,
+  writeRecord, adjustedRating } from "../src";
+import type { Method, Study } from "../src";
+import { GADGETS, SIBLING, TOWN, WIDGETS, WITH_SIB, kinds, place } from "./kit";
 
 const TODAY = "2026-01-15";
-const study = (kinds: string[], not: string[] = []): Study => ({
+const study = (kinds: string[]): Study => ({
   positioning: { text: "a line", where: "its page", on: TODAY },
-  offers: [], hooks: [], doesWell: [],
-  doesNot: not.map((t) => ({ text: t, where: "its page", on: TODAY })),
+  offers: [], hooks: [],
   content: kinds.map((kind) => ({ kind, rhythm: "weekly",
     where: "its page", on: TODAY })),
 });
+const method = (sources: Method["sources"], reader = offReader): Method =>
+  ({ sources, reader, today: TODAY, kinds });
+const priced = (id: string, level: number, o = {}) =>
+  place(id, 4.5, 200, { priceLevel: level, ...o });
 
 describe("the map", () => {
-  it("has unique ids, both names and a playbook for every leaf", () => {
+  it("has unique ids, both names, a playbook, forms and siblings", () => {
     const ids = LEAVES.map((l) => l.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const l of LEAVES) {
       expect(l.en && l.ar && l.mapCategory && l.playbook).toBeTruthy();
       expect(l.activities.length).toBeGreaterThan(0);
+      expect(l.forms.length).toBeGreaterThan(0);
       expect(l.activitySource).toMatch(/^not found/);
+      for (const s of l.siblings) expect(ids).toContain(s);
     }
-    expect(LEAVES.length).toBeGreaterThanOrEqual(100);
+    expect(LEAVES.length).toBeGreaterThanOrEqual(140);
     expect(groups().length).toBeGreaterThanOrEqual(15);
   });
-  it("has the eight cities", () => {
-    expect(CITIES.map((c) => c.id)).toHaveLength(8);
+  it("keeps a pizza restaurant's rivals to pizza first", () => {
+    const pizza = LEAVES.find((l) => l.id === "pizza");
+    expect(pizza?.siblings[0]).toBe("restaurant-italian");
+    expect(CITIES).toHaveLength(8);
   });
   it("marks watched advertising with who, never a rule", () => {
-    const dental = LEAVES.find((l) => l.id === "dental");
-    expect(dental?.watched?.who).toMatch(/health/);
-    expect(LEAVES.find((l) => l.id === "cafe")?.watched?.who)
-      .toMatch(/municipality/);
+    expect(LEAVES.find((l) => l.id === "dental")?.watched?.who)
+      .toMatch(/health/);
   });
 });
 
-describe("matching a licence", () => {
-  it("finds a leaf and a city with reasons", () => {
-    const m = matchLicence(["Dental Clinic", "Orthodontics"],
-      "Jumeirah, Dubai");
-    expect(m.leafId).toBe("dental");
-    expect(m.cityId).toBe("dubai");
-    expect(m.confidence).toBeGreaterThan(0.3);
-    expect(m.reasons.join(" ")).toMatch(/dental/);
+describe("fixing a client", () => {
+  it("returns kind, city, grade, form, each with its reason", () => {
+    const f = fixClient({ activities: ["Pizzeria"], place: "Marina, Dubai",
+      profile: "an upscale family pizzeria with dine-in seating" });
+    expect(f.leafId).toBe("pizza");
+    expect(f.cityId).toBe("dubai");
+    expect(f.grade).toBe("premium");
+    expect(f.reasons.grade).toMatch(/upscale/);
+    expect(f.form).toBe("dine-in");
   });
-  it("matches Arabic text", () => {
-    const m = matchLicence(["محمصة بن"], "أبوظبي");
-    expect(m.leafId).toBe("roastery");
-    expect(m.cityId).toBe("abu-dhabi");
+  it("says not known rather than guess a grade or form", () => {
+    const f = fixClient({ activities: ["Dental Clinic"], place: "Dubai" });
+    expect(f.leafId).toBe("dental");
+    expect(f.grade).toBe("not known");
+    expect(f.reasons.grade).toMatch(/asked of the client/);
   });
-  it("says no match where there is none", () => {
-    const m = matchLicence(["zzz qqq"], "nowhere");
-    expect(m.leafId).toBeNull();
-    expect(m.cityId).toBeNull();
-    expect(m.confidence).toBe(0);
+  it("reads origin and condition for cars from the client's words", () => {
+    const f = fixClient({ activities: ["Used car trading"],
+      place: "Sharjah", profile: "pre-owned german cars, one branch" });
+    expect(f.marks).toEqual({ condition: "used", origin: "german" });
+    expect(f.cityId).toBe("sharjah");
+  });
+  it("matches Arabic and says no match where there is none", () => {
+    expect(fixClient({ activities: ["محمصة بن"], place: "أبوظبي" }).leafId)
+      .toBe("roastery");
+    const n = fixClient({ activities: ["zzz qqq"], place: "nowhere" });
+    expect(n.leafId).toBeNull();
+    expect(n.cityId).toBeNull();
+  });
+});
+
+describe("reading a grade", () => {
+  it("uses stars, bands, then price level, and else says not known", () => {
+    const bands = { ...WIDGETS, bands: [20, 60, 150] as [number, number,
+      number] };
+    expect(readGrade(place("a", 4, 50, { stars: 5 }), WIDGETS).grade)
+      .toBe("luxury");
+    expect(readGrade(place("a", 4, 50, { publishedPrice: 100 }), bands)
+      .grade).toBe("premium");
+    expect(readGrade(priced("a", 1), WIDGETS).basis).toMatch(/price level/);
+    const none = readGrade(place("a", 4, 50), WIDGETS);
+    expect(none.grade).toBe("not known");
+    expect(clientGrade("", 80, bands).grade).toBe("premium");
   });
 });
 
@@ -69,84 +99,91 @@ describe("scoring", () => {
   });
 });
 
-describe("an unknown review count", () => {
-  it("is kept but shrunk, and says so", async () => {
-    const src = scriptedSource("maps", { "made-up-widgets|dubai": [
-      place("u", 4.9, 0, { reviews: null }), place("k", 4.95, 500)] });
-    const r = await buildRecord(WIDGETS, TOWN, { sources: [src],
-      reader: offReader, today: TODAY });
-    expect(r.leaders.map((l) => l.placeId)).toEqual(["k", "u"]);
-    expect(r.sourceNotes.join()).toMatch(/unknown/);
-    expect(r.leaders[1]!.evidence[0]!.value).toMatch(/not shown/);
-  });
-});
-
-describe("ties", () => {
-  it("are said to be ties", async () => {
-    const src = scriptedSource("maps", { "made-up-widgets|dubai": [
-      place("p", 4.5, null), place("q", 4.5, 40),
-      place("r", 4.5, 40)] });
-    const r = await buildRecord(WIDGETS, TOWN, { sources: [src],
-      reader: offReader, today: TODAY });
-    expect(r.sourceNotes.join()).toMatch(/tie/);
-  });
-});
-
-describe("a made-up field in a made-up city", () => {
-  const five = ["a", "b", "c", "d", "e", "f"].map((id, i) =>
-    place(id, 4.8 - i * 0.1, 400, { seenIn: ["maps", "search"] }));
+describe("the five within a kind and grade", () => {
   const maps = scriptedSource("maps", {
-    "made-up-widgets|dubai": [...five, place("new", 5, 3),
-      place("shut", 5, 900, { operating: false })],
-    "made-up-gadgets|dubai": [place("x", 4.5, 100), place("y", 4.4, 80)],
+    "made-up-widgets|dubai": [
+      ...["a", "b", "c", "d", "e", "f"].map((id, i) =>
+        place(id, 4.8 - i * 0.1, 400, { priceLevel: 4,
+          seenIn: ["maps", "search"] })),
+      place("new", 5, 3, { priceLevel: 4 }),
+      place("shut", 5, 900, { priceLevel: 4, operating: false }),
+      priced("m1", 2), priced("m2", 2)],
+    "made-up-gadgets|dubai": [priced("x", 3), priced("y", 3)],
   });
-  const search = scriptedSource("search", {
-    "made-up-widgets|dubai": [place("a", 4.8, 400, { seenIn: ["search"] })],
-  });
-  const base = { sources: [maps, search, offSource("register")],
-    reader: offReader, today: TODAY };
+  const base = method([maps, offSource("register")]);
 
-  it("keeps five with evidence, gates the rest, labels the result",
-    async () => {
-      const r = await buildRecord(WIDGETS, TOWN, base);
-      expect(r.leaders.map((l) => l.placeId)).toEqual(
-        ["a", "b", "c", "d", "e"]);
-      expect(r.label).toBe("leaders on these signals");
-      expect(r.leaders[0]!.evidence.every((e) => e.readOn)).toBe(true);
-      expect(r.short).toBe(false);
-      expect(r.sourceNotes.join()).toMatch(/closed|fewer/);
-      expect(r.readAgainBy).toBe("2026-04-15");
+  it("keeps five of one grade with evidence, gates the rest", async () => {
+    const r = await buildRecord(WIDGETS, TOWN, base);
+    const lux = r.grades.find((g) => g.grade === "luxury")!;
+    expect(lux.leaders.map((l) => l.placeId)).toEqual(
+      ["a", "b", "c", "d", "e"]);
+    expect(lux.widened).toEqual([]);
+    expect(lux.leaders[0]!.tier).toBe("same kind and grade");
+    expect(lux.leaders[0]!.evidence.every((e) => e.readOn)).toBe(true);
+    expect(r.label).toBe("leaders on these signals, as read on " +
+      "2026-01-15; to be read again by 2026-04-15");
+    expect(r.sourceNotes.join()).toMatch(/closed|fewer/);
+    const mid = r.grades.find((g) => g.grade === "mid")!;
+    expect(mid.leaders).toHaveLength(2);
+    expect(mid.short).toBe(true);
+    expect(mid.shortNote).toMatch(/only 2/);
+  });
+  it("widens one step at a time and says so, same kind first", async () => {
+    const src = scriptedSource("maps", {
+      "made-up-widgets|dubai": [priced("w1", 3), priced("w2", 3)],
+      "made-up-sprockets|dubai": [priced("s1", 3), priced("s2", 3),
+        priced("s3", 3), priced("s4", 3), priced("s5", 2)],
     });
-  it("says so when fewer than five", async () => {
-    const r = await buildRecord(GADGETS, TOWN, base);
-    expect(r.leaders).toHaveLength(2);
-    expect(r.short).toBe(true);
-    expect(r.shortNote).toMatch(/only 2/);
+    const r = await buildRecord(WITH_SIB, TOWN, method([src]));
+    const g = r.grades.find((x) => x.grade === "premium")!;
+    expect(g.leaders.map((l) => l.placeId.slice(0, 1))).toEqual(
+      ["w", "w", "s", "s", "s"]);
+    expect(g.leaders[0]!.tier).toBe("same kind and grade");
+    expect(g.leaders[2]!.tier).toMatch(/nearest kind made-up-sprockets/);
+    expect(g.widened).toEqual([{ step: "nearest kind made-up-sprockets, " +
+      "same grade", added: 3 }]);
+    expect(g.short).toBe(false);
+  });
+  it("puts places with no shown grade in their own block", async () => {
+    const src = scriptedSource("maps", { "made-up-widgets|dubai": [
+      place("u1", 4.6, 100), place("u2", 4.5, 100)] });
+    const r = await buildRecord(WIDGETS, TOWN, method([src]));
+    expect(r.grades.map((g) => g.grade)).toEqual(["not known"]);
   });
   it("shows single shops beside five that are mostly chains", async () => {
     const mixed = [...["a", "b", "c", "d"].map((id, i) =>
-      place(id, 4.9 - i * 0.05, 900, { chain: true })),
-      place("e", 4.5, 300), place("f", 4.7, 300), place("g", 4.6, 300)];
+      priced(id, 3, { chain: true, rating: 4.9 - i * 0.05, reviews: 900 })),
+      priced("e", 3, { rating: 4.4 }), priced("f", 3, { rating: 4.7 }),
+      priced("g", 3, { rating: 4.6 })];
     const src = scriptedSource("maps", { "made-up-widgets|dubai": mixed });
-    const r = await buildRecord(WIDGETS, TOWN, { ...base, sources: [src] });
-    expect(r.chains).toBeGreaterThanOrEqual(3);
-    expect(r.independentsBeside.length).toBeGreaterThan(0);
-    expect(r.independentsBeside.every((l) => !l.chain)).toBe(true);
+    const r = await buildRecord(WIDGETS, TOWN, method([src]));
+    const g = r.grades[0]!;
+    expect(g.chains).toBeGreaterThanOrEqual(3);
+    expect(g.independentsBeside.length).toBeGreaterThan(0);
+    expect(g.independentsBeside.every((l) => !l.chain)).toBe(true);
   });
   it("finds what all do, what none does, three questions", async () => {
     const studies = Object.fromEntries(["a", "b", "c", "d", "e"].map(
-      (id) => [id, study(["education", "seasonal"], ["answers"])]));
+      (id) => [id, study(["education", "seasonal"])]));
     const r = await buildRecord(WIDGETS, TOWN,
-      { ...base, reader: scriptedReader(studies) });
-    expect(r.field?.allDo).toEqual(["education", "seasonal"]);
-    expect(r.field?.noneDo).toContain("arabic-first");
-    expect(r.field?.betterQuestions).toHaveLength(3);
-    expect(r.field?.betterQuestions.every((q) => q.endsWith("?"))).toBe(true);
+      method([maps], scriptedReader(studies)));
+    const f = r.grades.find((g) => g.grade === "luxury")!.field!;
+    expect(f.allDo).toEqual(["education", "seasonal"]);
+    expect(f.noneDo).toContain("arabic-first");
+    expect(f.betterQuestions).toHaveLength(3);
+    expect(f.betterQuestions.every((q) => q.endsWith("?"))).toBe(true);
   });
   it("makes no field study from fewer than three read", async () => {
-    const r = await buildRecord(WIDGETS, TOWN, base);
-    expect(r.field).toBeNull();
+    const r = await buildRecord(GADGETS, TOWN, base);
+    expect(r.grades[0]!.field).toBeNull();
     expect(fieldStudy([], TOWN)).toBeNull();
+    expect(SIBLING.id).toBe("made-up-sprockets");
+  });
+  it("says when scores tie", async () => {
+    const src = scriptedSource("maps", { "made-up-widgets|dubai": [
+      priced("p", 3), priced("q", 3)] });
+    const r = await buildRecord(WIDGETS, TOWN, method([src]));
+    expect(r.sourceNotes.join()).toMatch(/tie/);
   });
 });
 
@@ -158,16 +195,34 @@ describe("the quarter and the folder", () => {
   });
   it("writes outside a repository and lists what is due", async () => {
     const out = mkdtempSync(path.join(tmpdir(), "fl-"));
-    const r = await buildRecord(WIDGETS, TOWN, { sources: [offSource("maps")],
-      reader: offReader, today: TODAY });
+    const r = await buildRecord(WIDGETS, TOWN, method([offSource("maps")]));
     const file = writeRecord(out, r);
     expect(existsSync(file)).toBe(true);
     expect(JSON.parse(readFileSync(file, "utf8")).leafId).toBe(WIDGETS.id);
     expect(listDue(out, "2026-04-14")).toEqual([]);
     expect(listDue(out, "2026-04-15")).toHaveLength(1);
   });
-  it("refuses a folder inside a repository", () => {
-    expect(() => refuseInsideRepo(path.resolve(__dirname, "..")))
-      .toThrow(/repository/);
+  it("allows only the top folder library/ inside a repository", () => {
+    const pkg = path.resolve(__dirname, "..");
+    expect(() => refuseInsideRepo(pkg)).toThrow(/library/);
+    const root = path.resolve(pkg, "..", "..");
+    expect(() => refuseInsideRepo(path.join(root, "docs"))).toThrow();
+    expect(() => refuseInsideRepo(path.join(root, "library"))).not
+      .toThrow();
+    expect(() => refuseInsideRepo(path.join(root, "library", "x", "y")))
+      .not.toThrow();
+  });
+  it("refuses a record that judges a business or holds a phone", async () => {
+    const src = scriptedSource("maps", { "made-up-widgets|dubai": [
+      priced("a", 3), priced("b", 3), priced("c", 3)] });
+    const reader = scriptedReader({ a: {
+      ...study(["x"]), offers: [{ text: "weak and poor service",
+        where: "p", on: TODAY }] } });
+    const r = await buildRecord(WIDGETS, TOWN, method([src], reader));
+    expect(() => checkRecord(r)).toThrow(/judge/);
+    const r2 = await buildRecord(WIDGETS, TOWN, method([src],
+      scriptedReader({ a: { ...study(["x"]), offers: [{
+        text: "call 0501234567", where: "p", on: TODAY }] } })));
+    expect(() => checkRecord(r2)).toThrow(/phone/);
   });
 });

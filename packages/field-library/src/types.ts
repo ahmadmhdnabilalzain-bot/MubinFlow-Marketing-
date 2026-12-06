@@ -36,7 +36,19 @@ export interface Leaf {
   watched: Watch | null;
   /** Where the activity words were read: "not found" if not read. */
   activitySource: string;
+  /** Forms this kind of business takes. */
+  forms: Form[];
+  /** Nearest kinds, nearest first, for when fewer than five exist. */
+  siblings: string[];
+  /** Price bands in AED for value, mid, premium (top of each), if
+   * a public source gives them; absent where not read. */
+  bands?: [number, number, number];
 }
+
+export type Grade = "luxury" | "premium" | "mid" | "value";
+export type Form = "dine-in" | "delivery-first" | "clinic" | "hospital"
+  | "showroom" | "online" | "venue" | "studio" | "office" | "field-team";
+
 
 export interface Place {
   /** The source's own id for the place. */
@@ -54,6 +66,17 @@ export interface Place {
   followers: number | null;
   query: string;
   readOn: string;
+  /** Address or district, as the source shows it. */
+  address?: string | null;
+  /** A map's price level, 1 (inexpensive) to 4 (very expensive). */
+  priceLevel?: number | null;
+  /** A published price (menu or list) in AED, typical for the kind. */
+  publishedPrice?: number | null;
+  /** An official star classification (hotels). */
+  stars?: number | null;
+  form?: Form | null;
+  /** The kind it was gathered under (set when gathering). */
+  leafId?: string;
 }
 
 export interface Candidates { places: Place[]; note: string }
@@ -79,6 +102,10 @@ export interface Leader {
   chain: boolean;
   score: number;
   evidence: Evidence[];
+  /** How near its kind: "same kind and grade" first. */
+  tier: string;
+  grade: Grade | "not known";
+  gradeBasis: string;
   study: Study | null;
 }
 
@@ -90,8 +117,6 @@ export interface Study {
   offers: Seen[];
   content: { kind: string; rhythm: string; where: string; on: string }[];
   hooks: Seen[];
-  doesWell: Seen[];
-  doesNot: Seen[];
 }
 
 export interface FieldStudy {
@@ -100,21 +125,31 @@ export interface FieldStudy {
   betterQuestions: string[];
 }
 
-export interface FieldRecord {
-  leafId: string;
-  cityId: string;
-  label: "leaders on these signals";
-  readOn: string;
-  readAgainBy: string;
+export interface Widening { step: string; added: number }
+
+/** The five (or fewer) of one kind at one grade in one city. */
+export interface GradeBlock {
+  grade: Grade | "not known";
   leaders: Leader[];
   independents: number;
   chains: number;
-  /** Best single shops outside the five, when the five are mostly
-   * chains. */
+  /** Best single shops outside the five, when mostly chains. */
   independentsBeside: Leader[];
   short: boolean;
   shortNote: string;
+  /** Empty when the five are all of the same kind and grade. */
+  widened: Widening[];
   field: FieldStudy | null;
+}
+
+export interface FieldRecord {
+  leafId: string;
+  cityId: string;
+  /** "leaders on these signals, as read on D; to be read again by D" */
+  label: string;
+  readOn: string;
+  readAgainBy: string;
+  grades: GradeBlock[];
   sourceNotes: string[];
 }
 

@@ -1,7 +1,7 @@
 import path from "node:path";
 import { cityById, CITIES } from "./cities";
 import { buildRecord } from "./gather";
-import { matchLicence } from "./match";
+import { fixClient } from "./client";
 import { LEAVES, leafById } from "./map";
 import { fileReader, fileSource, offReader } from "./sources";
 import { listDue, writeRecord } from "./store";
@@ -36,7 +36,10 @@ async function run(): Promise<void> {
 
 function show(): void {
   const acts = (arg("activities") ?? "").split(";");
-  console.log(JSON.stringify(matchLicence(acts, arg("place") ?? ""), null, 2));
+  const price = arg("price");
+  console.log(JSON.stringify(fixClient({ activities: acts,
+    place: arg("place") ?? "", profile: arg("profile") ?? "",
+    price: price ? Number(price) : null }), null, 2));
 }
 
 const cmd = process.argv[2];

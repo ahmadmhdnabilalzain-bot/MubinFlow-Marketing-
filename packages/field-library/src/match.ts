@@ -16,7 +16,11 @@ function norm(s: string): string {
   return s.toLowerCase().replace(/\s+/g, " ");
 }
 
+const GENERIC = ["clinic", "restaurant", "centre", "center", "services",
+  "trading", "company", "studio", "shop", "store"];
+
 function weight(word: string): number {
+  if (GENERIC.includes(word)) return 1;
   return word.length >= 6 ? 2 : 1;
 }
 
@@ -48,7 +52,7 @@ export function matchLicence(activities: string[], place: string): Match {
   }
   const second = ranked[1]?.r[0] ?? 0;
   const confidence = round((top.r[0] - second) / (top.r[0] + second) *
-    Math.min(1, top.r[0] / 4) * (cityId ? 1 : 0.8));
+    Math.min(1, top.r[0] / 3) * (cityId ? 1 : 0.8));
   const reasons = [`matched ${top.r[1].map((h) => `"${h}"`).join(", ")}`,
     ...cityWhy];
   if (confidence < 0.2) {

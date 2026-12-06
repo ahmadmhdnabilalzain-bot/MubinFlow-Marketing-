@@ -31,23 +31,20 @@ export function fieldStudy(leaders: Leader[], city: City): FieldStudy | null {
   return {
     allDo: [...all, ...common],
     noneDo: none,
-    betterQuestions: questions(none, studied, city),
+    betterQuestions: questions(none, city),
   };
 }
 
-function questions(none: string[], studied: Leader[], city: City): string[] {
+function questions(none: string[], city: City): string[] {
   const out = none.slice(0, 3).map((k) =>
     `What would ${KINDS[k]} look like for this client in ${city.en}, ` +
     "given what it truly has to show?");
-  const gaps = studied.flatMap((l) => l.study?.doesNot ?? []);
-  for (const g of gaps) {
-    if (out.length >= 3) break;
-    out.push(`Where the leaders miss "${g.text}", what is the client's ` +
-      "honest answer?");
-  }
-  while (out.length < 3) {
-    out.push("What does this client know about its own customers that " +
-      "no leader here shows?");
-  }
+  const spare = [
+    "What does this client know about its own customers that the field " +
+      "does not yet show?",
+    "Which real occasion in this city could this client own?",
+    "What can this client prove that a customer would want to see?",
+  ];
+  while (out.length < 3) out.push(spare[out.length]!);
   return out;
 }

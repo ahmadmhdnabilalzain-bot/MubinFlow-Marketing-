@@ -4,19 +4,55 @@ import path from "node:path";
 import { isDue } from "./dates";
 import type { FieldRecord } from "./types";
 
-/** The library is run data: never inside a git working tree. */
-export function refuseInsideRepo(out: string): void {
-  let dir = path.resolve(out);
+function repoRootOf(start: string): string | null {
+  let dir = path.resolve(start);
   while (!existsSync(dir)) dir = path.dirname(dir);
   dir = realpathSync(dir);
   for (;;) {
-    if (existsSync(path.join(dir, ".git"))) {
-      throw new Error("the output folder is inside a repository; the " +
-        "named leaders are never written there");
-    }
+    if (existsSync(path.join(dir, ".git"))) return dir;
     const up = path.dirname(dir);
-    if (up === dir) return;
+    if (up === dir) return null;
     dir = up;
+  }
+}
+
+function realOf(p: string): string {
+  const full = path.resolve(p);
+  let dir = full;
+  while (!existsSync(dir)) dir = path.dirname(dir);
+  return path.join(realpathSync(dir), path.relative(dir, full));
+}
+
+/**
+ * The library goes outside every repository, or into the top folder
+ * `library/` of one: nowhere else inside a repository.
+ */
+export function refuseInsideRepo(out: string): void {
+  const root = repoRootOf(out);
+  if (root === null) return;
+  const abs = realOf(out);
+  const lib = path.join(root, "library");
+  if (abs !== lib && !abs.startsWith(lib + path.sep)) {
+    throw new Error("the output folder is inside a repository but not " +
+      "its top folder library/");
+  }
+}
+
+const JUDGING =
+  /\b(weak|poor|bad at|worst|terrible|awful|incompetent|scam|fraud|fake)\b/i;
+const PHONE = /(\+?\d[\d\s().-]{8,}\d)/;
+
+/** What a record may hold: observations, not judgements; no private data. */
+export function checkRecord(r: FieldRecord): void {
+  const text = JSON.stringify(r.grades.flatMap((b) => [
+    ...b.leaders, ...b.independentsBeside].map((l) => ({
+    study: l.study, name: l.name, evidence: l.evidence.map((e) => e.value
+      .replace(/"[a-z]+":[0-9.]+/g, "")) }))));
+  const bad = JUDGING.exec(text);
+  if (bad) throw new Error(`a record may not judge a business: "${bad[0]}"`);
+  if (PHONE.test(text)) throw new Error("a record holds no phone number");
+  if (!r.label.includes(r.readOn) || !r.label.includes(r.readAgainBy)) {
+    throw new Error("a record carries its read date and its next date");
   }
 }
 
@@ -26,6 +62,7 @@ export function recordPath(out: string, r: FieldRecord): string {
 
 export function writeRecord(out: string, r: FieldRecord): string {
   refuseInsideRepo(out);
+  checkRecord(r);
   const file = recordPath(out, r);
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify(r, null, 2) + "\n");
