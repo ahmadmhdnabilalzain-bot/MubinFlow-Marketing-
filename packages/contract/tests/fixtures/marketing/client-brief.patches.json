@@ -7,39 +7,13 @@
   },
   {
     "path": "body",
-    "example": "(S), (O) and (A) labels on every fact",
+    "example": "(S), (O) and (A) labels after each fact",
     "fixture": null,
     "why": {
       "$lines": [
-        "the template has no field for the labels except the competitors'",
-        "Evidence column"
-      ]
-    }
-  },
-  {
-    "path": "body.people.approver.role",
-    "example": "Approver of content and ads: Dr Reem, 2 working days (S)",
-    "fixture": "Medical director",
-    "why": {
-      "$lines": [
-        "example gives no role; Dr Reem is the medical director in the line",
-        "above"
-      ]
-    }
-  },
-  {
-    "path": "body.people.dayToDayContact",
-    "example": {
-      "$lines": [
-        "Faisal, operations manager; English and Arabic; reachable 10:00 to",
-        "18:00"
-      ]
-    },
-    "fixture": null,
-    "why": {
-      "$lines": [
-        "the languages of the day-to-day contact: the template has no field",
-        "for them"
+        "the template asks every fact to be labelled stated, observed or",
+        "assumed but has a field only for competitor Evidence and for the",
+        "source of customer claims"
       ]
     }
   },
@@ -47,106 +21,61 @@
     "path": "body.snapshot.markets",
     "example": {
       "$lines": [
-        "Markets served: Dubai (S); residents of nearby emirates travel in",
-        "occasionally (A)"
+        "residents of nearby emirates travel in occasionally (A, to check in",
+        "the booking log)"
       ]
     },
-    "fixture": [
-      "Dubai"
-    ],
-    "why": "the occasional visitors are an assumption; left out"
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "an assumption about visitors; the markets line asks for markets",
+        "served"
+      ]
+    }
   },
   {
     "path": "body.goalTargetCeilingLeadDefinition",
     "example": {
       "$lines": [
         "At the ceiling that is AED 361 per attended consultation and AED 752",
-        "per treatment buyer; unit economics are in the measurement pack"
+        "per treatment buyer; the unit economics are in the measurement pack"
       ]
     },
     "fixture": null,
-    "why": "derived figures; the template has no field for them"
+    "why": "derived figures the template has no field for"
   },
   {
-    "path": "body.budget.impliedCostPerResult",
-    "example": {
-      "$lines": [
-        "At the ceiling media buys about 96 booked consultations (25,000 /",
-        "260); 40 more are needed to reach 95."
-      ]
-    },
+    "path": "body.competitors.2.siteAddress",
+    "example": "Not applicable: a category",
     "fixture": {
-      "$lines": [
-        "At the ceiling media buys about 96 booked consultations (25,000 /",
-        "260); 40 more are needed to reach 95."
-      ]
+      "notKnown": "A category, so no single site"
+    },
+    "why": "the template allows only Not known: for a field with no value"
+  },
+  {
+    "path": "body.baseline.numbers.2.value",
+    "example": "4.3 stars, 212",
+    "fixture": {
+      "value": 4.3,
+      "unit": "stars"
     },
     "why": {
       "$lines": [
-        "the example gives bookings bought at the ceiling, not an implied cost",
-        "per result"
+        "two values in one cell (rating and review count); the template asks",
+        "one value with unit per number"
       ]
     }
   },
   {
-    "path": "body.budget.coverage",
-    "example": {
-      "$lines": [
-        "Coverage 2.4 if all 55 current bookings are organic; below 1 if more",
-        "than 40 of them are already paid"
-      ]
-    },
+    "path": "body.baseline.numbers.4.value",
+    "example": "none: GA4 starts now",
     "fixture": {
-      "value": 2.4,
-      "unit": "ratio"
-    },
-    "why": "one value for the field; the second condition is dropped"
-  },
-  {
-    "path": "body.customers.idealCustomer",
-    "example": {
-      "$lines": [
-        "Women 24 to 45 in Dubai, Arabic and English speakers (S). Trigger:",
-        "... Objection: ..."
-      ]
-    },
-    "fixture": "who, where, language, trigger, objection",
-    "why": "the paragraph is split into the five attributes the template names"
-  },
-  {
-    "path": "body.offerAndSalesProcess.responseTime",
-    "example": {
-      "$lines": [
-        "from 25 minutes to 5 hours across the last five WhatsApp enquiries"
-      ]
-    },
-    "fixture": {
-      "fastest": "25 minutes",
-      "slowest": "5 hours"
-    },
-    "why": "split into two measures; the window of five enquiries is not kept"
-  },
-  {
-    "path": "body.brandAndAssets.inventory",
-    "example": {
-      "$lines": [
-        "Logo: raster only ... Photography: 40 images ... No brand guide;",
-        "Instagram posts show a consistent clean tone ... Missing:",
-        "before-and-after consent forms"
-      ]
-    },
-    "fixture": "five inventory rows",
-    "why": "the paragraph is restructured into rows of asset, state, finding"
-  },
-  {
-    "path": "body.channelsAndHistory.claimedResults",
-    "example": "(not stated)",
-    "fixture": {
-      "notKnown": "Not stated; ask Faisal"
+      "notKnown": "GA4 starts now"
     },
     "why": {
       "$lines": [
-        "the template names results the client claims; the example gives none"
+        "the cell says none but gives a how; a value that does not exist yet",
+        "is Not known: with how found"
       ]
     }
   },
@@ -158,65 +87,6 @@
       "$lines": [
         "a statement about a missing event; the template lists events that",
         "exist"
-      ]
-    }
-  },
-  {
-    "path": "body.channelsAndHistory.accounts",
-    "example": {
-      "$lines": [
-        "Accounts are owned by the clinic (S); Instagram ..., Google Business",
-        "Profile ..., WordPress site ..."
-      ]
-    },
-    "fixture": "three account rows",
-    "why": "the example lists the accounts inside the history sentences"
-  },
-  {
-    "path": "body.baseline.numbers.0.trackingClass",
-    "example": {
-      "$lines": [
-        "Bookings 55 a month ... (trusted by hand count) ... Tracking class",
-        "for bookings: broken"
-      ]
-    },
-    "fixture": "broken",
-    "why": {
-      "$lines": [
-        "the example gives two readings; the explicit tracking class line is",
-        "used"
-      ]
-    }
-  },
-  {
-    "path": "body.baseline.numbers.1.window",
-    "example": "Instagram 8,100 followers (trusted)",
-    "fixture": "2026-12-06",
-    "why": "no window given; the date the baseline was taken"
-  },
-  {
-    "path": "body.baseline.numbers.2.trackingClass",
-    "example": {
-      "$lines": [
-        "Google Business Profile 4.3 stars, 212 reviews, six months of metrics",
-        "exported"
-      ]
-    },
-    "fixture": "partial",
-    "why": "no class given; six months of metrics is a partial history"
-  },
-  {
-    "path": "body.baseline",
-    "example": {
-      "$lines": [
-        "Search Console connected, 16 months exported. GA4 event retention set",
-        "to 14 months."
-      ]
-    },
-    "fixture": null,
-    "why": {
-      "$lines": [
-        "setup facts, not baseline numbers; the template has no field for them"
       ]
     }
   },

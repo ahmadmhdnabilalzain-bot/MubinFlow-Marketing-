@@ -26,6 +26,12 @@ describe("marketing-strategy", () => {
     ["a trigger action that is a number",
       "body.budgetAndForecast.decisionTriggers.0.action", 3],
     ["an impact above 5", "body.testAndLearnAgenda.assumptions.0.impact", 6],
+    ["a KPI unit outside the list",
+      "body.objectivesAndKpiTree.kpiTree.0.unit", "count/wk"],
+    ["a target with no basis",
+      "body.objectivesAndKpiTree.targets.0.basis", undefined],
+    ["a bridge unit outside the list",
+      "body.budgetAndForecast.revenueBridge.0.unit", "AED a month"],
     ["a review date that is not a date",
       "body.reportingRhythm.day45Review", "mid February"],
   ])("rejects %s, at its path", (_n, p, value) => {
@@ -93,6 +99,17 @@ describe("marketing-strategy", () => {
       const noBase = list.filter((r) => r.scenario !== "base");
       expect(path("body.budgetAndForecast.revenueBridge", noBase))
         .toBe("body.budgetAndForecast.revenueBridge");
+    });
+    const bridge = "body.budgetAndForecast.revenueBridge";
+    it("rejects a block that does not end with a total line", () => {
+      const cut = list.filter((r) => !/^total/i.test(r.line)
+        || r.scenario !== "base");
+      expect(path(bridge, cut)).toBe(bridge);
+    });
+    it("rejects a total that is not the sum of its lines", () => {
+      const bad = list.map((r) => /^total/i.test(r.line)
+        && r.scenario === "optimistic" ? { ...r, amount: 999 } : r);
+      expect(path(bridge, bad)).toBe(bridge);
     });
     it("accepts all three", () => {
       expect(new Set(list.map((r) => r.scenario)).size).toBe(3);

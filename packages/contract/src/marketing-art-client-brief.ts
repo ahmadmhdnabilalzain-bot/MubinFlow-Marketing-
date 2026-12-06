@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { IsoDate, Lang, Money, text } from "./primitives";
 import {
-  MarketingEvidence,
+  MarketingCount,
   MarketingMeasure,
   marketingKnown,
   marketingProse,
@@ -11,6 +11,10 @@ import {
 import { marketingArtifact } from "./marketing-envelope";
 
 const Who = z.strictObject({ name: text(1, 80), role: text(1, 120) });
+const Reckoning = z.strictObject({
+  results: MarketingCount,
+  arithmetic: text(1, 160),
+});
 const Dated = z.strictObject({ from: IsoDate, to: IsoDate });
 
 const Snapshot = marketingSection({
@@ -33,9 +37,12 @@ const Snapshot = marketingSection({
 const People = marketingSection({
   decisionMaker: Who.extend({ language: Lang }),
   approver: Who.extend({ turnaroundWorkingDays: z.number().int().min(0) }),
-  dayToDayContact: Who.extend({ hoursReachable: text(1, 80) }),
-  brandVoiceOwner: text(1, 80),
-  veto: z.strictObject({ who: text(1, 80), on: text(1, 200) }),
+  dayToDayContact: Who.extend({
+    languages: z.array(Lang).min(1),
+    hoursReachable: text(1, 80),
+  }),
+  brandVoiceOwner: Who,
+  veto: Who.extend({ on: text(1, 200) }),
 });
 
 const BusinessGoal = marketingSection({
@@ -66,24 +73,27 @@ const GoalTargetCeilingLeadDefinition = marketingSection({
 
 const Budget = marketingSection({
   mediaMonthly: Money,
-  vatBasis: marketingKnown(z.enum(["in", "out"])),
+  vatBasis: marketingKnown(z.enum(["included", "excluded"])),
   agencyFee: Money,
   platformPayer: z.enum(["client-card", "agency-card", "invoiced"]),
-  impliedCostPerResult: marketingProse(800),
-  coverage: MarketingMeasure,
+  resultsBoughtAtCeiling: Reckoning,
+  extraResultsNeeded: Reckoning,
+  coverage: z.strictObject({
+    value: MarketingMeasure,
+    assumption: text(1, 300),
+  }),
   verdict: z.enum(["workable", "tight", "unrealistic"]),
 });
 
 const Customers = marketingSection({
-  idealCustomer: z.strictObject({
-    who: text(1, 160),
-    where: text(1, 160),
-    language: text(1, 160),
-    triggerToBuy: text(1, 300),
-    objection: text(1, 300),
-  }),
+  idealCustomerWho: text(1, 160),
+  idealCustomerWhere: text(1, 160),
+  idealCustomerLanguage: z.array(Lang).min(1),
+  idealCustomerTrigger: text(1, 300),
+  idealCustomerObjection: text(1, 300),
   secondSegment: text(1, 300),
-  buyerVersusUser: text(1, 300),
+  buyerVersusUser: z.enum(["same-person", "different-people"]),
+  sourceOfClaims: marketingProse(300),
 });
 
 const Competitor = z.strictObject({
@@ -91,7 +101,7 @@ const Competitor = z.strictObject({
   siteAddress: marketingKnown(text(1, 160)),
   kind: z.enum(["direct", "indirect", "aspirational"]),
   whyListed: text(1, 200),
-  evidence: MarketingEvidence,
+  evidence: text(1, 60),
 });
 
 const OfferAndSalesProcess = marketingSection({
@@ -105,18 +115,19 @@ const OfferAndSalesProcess = marketingSection({
   whoAnswers: text(1, 200),
   openingHours: text(1, 200),
   responseTime: z.strictObject({
-    fastest: MarketingMeasure,
-    slowest: MarketingMeasure,
+    typical: MarketingMeasure,
+    range: text(1, 200),
   }),
   enquiryToSale: marketingProse(600),
 });
 
 const BrandAndAssets = marketingSection({
-  inventory: marketingTable(z.strictObject({
+  inventoryResultPerAsset: marketingTable(z.strictObject({
     asset: text(1, 120),
-    state: z.enum(["present", "poor", "missing"]),
+    result: z.enum(["present", "poor", "missing"]),
     finding: text(1, 300),
   }), { min: 1 }),
+  toneOfVoiceObserved: text(1, 300),
   approvalRoute: text(1, 300),
 });
 
@@ -140,10 +151,9 @@ const ChannelsAndHistory = marketingSection({
 const Baseline = marketingSection({
   takenOn: IsoDate,
   numbers: marketingTable(z.strictObject({
-    name: text(1, 160),
+    number: text(1, 160),
     value: marketingKnown(MarketingMeasure),
-    source: text(1, 200),
-    window: text(1, 120),
+    sourceAndWindow: text(1, 200),
     trackingClass: z.enum(["trusted", "partial", "broken"]),
   }), { min: 1 }),
 });

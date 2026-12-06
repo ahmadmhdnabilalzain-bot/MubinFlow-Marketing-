@@ -1,11 +1,5 @@
 [
   {
-    "path": "envelope.client",
-    "example": "Client: Sahaab Skin Clinic (fictional)",
-    "fixture": "Sahaab Skin Clinic",
-    "why": "the marker (fictional) is not part of the name"
-  },
-  {
     "path": "body",
     "example": {
       "$lines": [
@@ -16,65 +10,30 @@
     "why": "the template has no field for tags or source references"
   },
   {
-    "path": "body.objectivesAndKpiTree.businessGoal",
+    "path": "body.objectivesAndKpiTree.targets",
     "example": {
       "$lines": [
-        "95 booked new-patient consultations a month by 2027-06-30, at no more",
-        "than AED 260 each (client brief)"
+        "The ceiling is blended: all media over all bookings, paid and",
+        "non-paid. 25,000 / 260 = 96.2, so 97 bookings meet it; the base case",
+        "reaches 95 at AED 263 and misses by AED 3. The response-speed test",
+        "closes the gap."
       ]
     },
-    "fixture": {
-      "amount": 95,
-      "unit": "booked new-patient consultations a month"
-    },
+    "fixture": null,
     "why": {
       "$lines": [
-        "split into amount, unit, date, source; 'at no more than AED 260 each'",
-        "is left out (it is a guardrail in the brief)"
+        "a paragraph under the targets table; the template has no field for it"
       ]
     }
   },
   {
-    "path": "body.objectivesAndKpiTree.kpiTree.1.baseline",
-    "example": "Cost per booking: Baseline Not known",
-    "fixture": {
-      "notKnown": "Tracking by 2027-01-22"
-    },
-    "why": {
-      "$lines": [
-        "the cell says Not known with no how; the note under the table gives",
-        "it"
-      ]
-    }
-  },
-  {
-    "path": "body.objectivesAndKpiTree.targetsBasis",
-    "example": "Basis: one paragraph under the table",
-    "fixture": "one paragraph",
-    "why": {
-      "$lines": [
-        "the template says each target has a basis; the example gives one",
-        "paragraph for all"
-      ]
-    }
-  },
-  {
-    "path": "body.audienceAndPositioning.positioningStatement",
-    "example": {
-      "$lines": [
-        "for women who want visible skin results without gimmicks, Sahaab is",
-        "the doctor-led clinic in Jumeirah where ..."
-      ]
-    },
-    "fixture": "four parts",
-    "why": "one sentence split into target, frame, benefit and proof"
-  },
-  {
-    "path": "body.audienceAndPositioning",
+    "path": "body.audienceAndPositioning.claimsRegister",
     "example": {
       "$lines": [
         "Before-and-after images: none until approved and consented, per the",
-        "compliance pack ... [S16]"
+        "compliance pack ... require the medical director to approve social",
+        "content that uses the facility name and restrict words like the best",
+        "[S16]."
       ]
     },
     "fixture": null,
@@ -86,80 +45,80 @@
     }
   },
   {
-    "path": "body.journeyAndChannelPlan.journeyMap.0.dropPercent",
-    "example": "n/a",
-    "fixture": 0,
-    "why": "the first step has no step before it, so no drop"
-  },
-  {
     "path": "body.journeyAndChannelPlan.channels",
-    "example": "AED/mo 12,500 ... 0",
-    "fixture": "Money strings",
-    "why": "amounts rewritten as two-decimal strings; 0 is 0.00"
-  },
-  {
-    "path": "body.journeyAndChannelPlan",
-    "example": "Rows sum to AED 25,000 a month, the total monthly budget.",
-    "fixture": null,
-    "why": "a statement of the sum rule; the schema checks it"
-  },
-  {
-    "path": "body.brandAndActivationBalance",
-    "example": "about 70% conversion and 30% reach and trust",
-    "fixture": {
-      "reachPercent": 30,
-      "conversionPercent": 70
+    "example": {
+      "$lines": [
+        "Rows sum to AED 25,000 a month, the total monthly budget. Segment",
+        "Women is women 24 to 45 in Dubai."
+      ]
     },
-    "why": "split into two figures"
-  },
-  {
-    "path": "body.budgetAndForecast.unitEconomics.contributionPerSale",
-    "example": "first-visit contribution of AED 390 (650 x 60%)",
-    "fixture": "390.00",
+    "fixture": null,
     "why": {
       "$lines": [
-        "the example has no contribution per sale as such; the first-visit",
-        "contribution is the nearest"
+        "a statement of the sum and of what Women means; the template has no",
+        "field for them"
       ]
     }
   },
   {
-    "path": "body.budgetAndForecast.unitEconomics.breakEvenReturnOnAdSpend",
-    "example": "(not given)",
-    "fixture": 1.67,
+    "path": "body.brandAndActivationBalance",
+    "example": {
+      "$lines": [
+        "Evidence grade: assumed. The general 60:40 finding is UK award data",
+        "and does not decide this case [S29]."
+      ]
+    },
+    "fixture": {
+      "evidenceGrade": "assumed"
+    },
     "why": {
       "$lines": [
-        "the example gives no break-even return on ad spend; 1 / 0.60",
-        "contribution margin"
+        "the reasoning for the grade sits in the example; the template has one",
+        "grade field"
+      ]
+    }
+  },
+  {
+    "path": "body.budgetAndForecast.unitEconomics.contributionPerSale",
+    "example": {
+      "$lines": [
+        "AED 2,520 per patient over twelve months; per attended first visit",
+        "AED 390 (650 x 60 percent)"
+      ]
+    },
+    "fixture": "2520.00",
+    "why": {
+      "$lines": [
+        "the template has one contribution per sale; the example gives two",
+        "(twelve-month patient and first visit)"
       ]
     }
   },
   {
     "path": "body.budgetAndForecast.unitEconomics.targetCostPerCustomer",
-    "example": "the cost per new patient is AED 761",
+    "example": {
+      "$lines": [
+        "AED 761 per new patient at AED 263 per booking; AED 752 at the AED",
+        "260 ceiling"
+      ]
+    },
     "fixture": "761.00",
-    "why": "joined to a prose paragraph; split into the four fields"
+    "why": {
+      "$lines": [
+        "the template has one target cost per customer; the example gives two",
+        "(at 263 and at the ceiling)"
+      ]
+    }
   },
   {
     "path": "body.budgetAndForecast.unitEconomics",
     "example": {
       "$lines": [
-        "booked to patient is 0.72 x 0.48 = 34.6%; 4,200 x 60% = AED 2,520;",
-        "AED 365 per attended consultation"
+        "'Pays for itself' per attended consultation: media AED 365 (263 /",
+        "0.72) against AED 390 first-visit contribution"
       ]
     },
     "fixture": null,
-    "why": "workings the template has no field for"
-  },
-  {
-    "path": "body.budgetAndForecast.revenueBridge",
-    "example": "Revenue bridge (bookings, not AED; month 6)",
-    "fixture": "bookings in the AED a month column",
-    "why": {
-      "$lines": [
-        "the column holds bookings, not AED; the pessimistic and optimistic",
-        "blocks hold two rows, the last is the total"
-      ]
-    }
+    "why": "a working the template has no field for"
   }
 ]
