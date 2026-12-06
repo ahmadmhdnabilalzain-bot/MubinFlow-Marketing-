@@ -1,9 +1,10 @@
 // The Arabic editor's review of a piece, the regulated-sector table
 // and the list of a client's users.
 import { z } from "zod";
-import { Id, Timestamp, text } from "./primitives";
+import { Timestamp, text } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import { MarketingRef } from "./marketing-fields";
-import { MarketingAgentId } from "./marketing-org";
+import { MARKETING_AGENTS, MarketingAgentId } from "./marketing-org";
 import {
   MarketingClientId,
   MarketingRole,
@@ -19,14 +20,14 @@ export const MarketingFindingRef = z.string()
 
 /** What a review looked at: a piece, or a document version. */
 export const MarketingReviewSubject = z.union([
-  z.strictObject({ piece: Id }),
+  z.strictObject({ piece: MarketingId }),
   z.strictObject({ document: MarketingRef }),
 ]);
 
 /** The Arabic editor's review. The reviewer is never the author; both
  * are in the record. Key: its id. */
 export const MarketingArabicReview = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   subject: MarketingReviewSubject,
   author: MarketingAgentId,
@@ -102,3 +103,12 @@ export const MarketingClientUsers = z.strictObject({
   });
 });
 export type MarketingClientUsers = z.infer<typeof MarketingClientUsers>;
+
+/** The agent id of the Arabic language editor, found in the roster by
+ * its title and its place under the creative director, not retyped. */
+export const MARKETING_ARABIC_REVIEWER: MarketingAgentId = (() => {
+  const found = MARKETING_AGENTS.filter((a) => /arabic/i.test(a.title)
+    && a.group === "creative" && a.reportsTo === "creative-director");
+  if (found.length !== 1) throw new Error("one Arabic editor in the roster");
+  return (found[0] as { id: MarketingAgentId }).id;
+})();
