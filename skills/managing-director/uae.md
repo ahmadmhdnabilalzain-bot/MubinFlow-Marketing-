@@ -18,14 +18,17 @@ are in [compliance](../compliance/SKILL.md).
   licence or a mainland operating permit. A 2025 Dubai Media Office
   notice described a permit valid six months at AED 5,000, for
   non-regulated activities including consultancy and design [S12]. A
-  branch-licence route also exists; ask counsel which route applies and
-  what it costs before quoting a mainland client from a free zone.
+  KPMG note on Executive Council Resolution 11 of 2025 describes a
+  branch licence at AED 10,000 a year [S45], and the Dubai resolution
+  lets free-zone firms operate outside their zone [S58]. Ask counsel
+  which route applies before quoting a mainland client.
 - The Media Law, Federal Decree-Law 55 of 2023, regulates media
   activity and sets content standards; breaches may bring fines,
   closure or cancellation of a licence or permit [S36].
-- Advertiser permit: the National Media Authority page says permit
-  holders must display the permit number and follow content standards
-  [S27]. Whether a company or agency needs
+- Advertiser permit: a law-firm note says individuals promoting on UAE
+  social media need a permit [S57]; the National Media Authority page
+  says holders must display the permit number and follow content
+  standards [S27]. Whether a company or agency needs
   its own permit was not confirmed. Check with the authority before
   any influencer work is sold. [unverified]
 
@@ -56,6 +59,7 @@ are in [compliance](../compliance/SKILL.md).
   Business Relief for revenue up to AED 3 million now extends to tax
   periods ending on or before 31 December 2029 [S34]. A qualifying free
   zone person gets 0% only on qualifying income [S32].
+- Return and payment: nine months after the end of the period [S59].
 - Pricing consequence: price on a pre-tax margin; do not assume a free
   zone licence means 0% tax on mainland-client revenue.
 
@@ -68,8 +72,9 @@ are in [compliance](../compliance/SKILL.md).
 - In a 2026 credit-insurer survey, about two in five UAE B2B invoices
   were settled late [S14]. Cheques: bounced-cheque enforcement changed
   from 2 January 2022 [S13].
-- Choice of law and forum: ask counsel; options include onshore
-  courts, DIFC or ADGM courts and arbitration. [unverified]
+- Choice of law and forum: DIFC Courts can hear disputes with no DIFC
+  link if the parties agree in writing [S47]. Other options (onshore
+  courts, ADGM, arbitration) need counsel. [unverified]
 
 ## Government-linked clients
 
@@ -78,13 +83,17 @@ are in [compliance](../compliance/SKILL.md).
 - Dubai and Abu Dhabi have their own portals; Abu Dhabi suppliers
   register on the Procurement Gate [S10][S11]. Bid bonds and tender
   fees: read each tender document. [unverified]
+- In-Country Value certificates give advantages in awards to certified
+  suppliers [S44]; whether an agency should certify depends on its
+  target buyers.
 - Expect 30 working days for registration [S10] and slower payment.
 
 ## Calendar
 
 Ramadan 2026 cut private-sector working hours by two hours a day [S15];
 plan proposals for the weeks before it and decisions after Eid; summer
-slows B2B decisions. [judgment]
+slows B2B decisions. [judgment] Awards: Dubai Lynx rules require work
+from a normal paying brief with brand permission [S46].
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

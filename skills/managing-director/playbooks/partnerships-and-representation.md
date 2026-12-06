@@ -35,8 +35,10 @@ brand and claims rules in [client honesty](
 - Google Partner status: optimisation score of at least 70%, USD 10,000
   spend over 90 days, at least half of strategists certified; Premier
   needs the top 3% of companies in a country, set each year [S22].
-- HubSpot, Shopify and Meta publish their own tier and badge rules and
-  change them; read the live page and record the date. [unverified]
+- HubSpot has five partner tiers from 15 July 2026 [S52]; Shopify moves
+  to four tiers from 1 January 2027 [S53]; the thresholds differ and
+  change, so read the live page. A Meta badge needs a verified business
+  and may not imply Meta's endorsement [S60].
 - TikTok marketing partner criteria and thresholds could not be
   confirmed. [unverified]
 
@@ -48,9 +50,9 @@ brand and claims rules in [client honesty](
 - Referral fees: pay a fixed fee for the first year's fee at most, and
   disclose. A fee that depends on the client's media spend invites
   bias; do not accept or pay it. [judgment]
-- Awards: entries cost time and fees; enter at most two a year. Most
-  awards require work from a paid brief and the brand's permission;
-  read the entry rules. [unverified]
+- Awards: entries cost time and fees; enter at most two a year. Dubai
+  Lynx rules require work from a normal paid brief, with permission
+  from the brand [S46].
 - Never claim a tier, award or partner badge you do not hold today.
 
 ## Quality gate

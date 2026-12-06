@@ -295,3 +295,187 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: delay interest on commercial debts
+## S38
+- title: Ownership of agency ideas and work in the new business process
+- publisher: 4As
+- url: https://www.aaaa.org/resource/best-practice-guidance-ownership-of-agency-ideas-plans-and-work-developed-during-the-new-business-process/
+- published: 2018-02-13
+- retrieved: 2026-12-06
+- tier: P
+- supports: ownership of speculative ideas
+## S39
+- title: Cost of the pitch
+- publisher: ANA with 4As
+- url: https://www.ana.net/miccontent/show/id/rr-2023-07-ana-4as-cost-of-the-pitch
+- published: 2023-07-18
+- retrieved: 2026-12-06
+- tier: P
+- supports: cost of a pitch to agency
+## S40
+- title: Agency utilisation rates
+- publisher: Synergist
+- url: https://www.synergist.co.uk/guides/agency-utilisation-rates
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: UK agency utilisation average
+## S41
+- title: BenchPress 2025 key findings
+- publisher: Productive
+- url: https://productive.io/bold/blog/benchpress-2025-key-findings/
+- published: 2025-04-30
+- retrieved: 2026-12-06
+- tier: X
+- supports: UK agency gross profit margin
+## S42
+- title: Why your client concentration number is misleading you
+- publisher: Mktgventures
+- url: https://www.mktgventures.com/post/why-your-client-concentration-number-is-misleading-you
+- published: 2026-10-12
+- retrieved: 2026-12-06
+- tier: X
+- supports: concentration has no universal limit
+## S43
+- title: ISBA and IPA launch Pitch Positive Pledge
+- publisher: WFA
+- url: https://wfanet.org/knowledge/item/2022/05/25/ISBA-and-IPA-launch-Pitch-Positive-Pledge-to-improve-pitching-outcomes
+- published: 2022-05-25
+- retrieved: 2026-12-06
+- tier: S
+- supports: pitch conduct pledge
+## S44
+- title: In-Country Value programme
+- publisher: UAE Ministry of Industry and Advanced Technology
+- url: https://www.moiat.gov.ae/en/icv
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ICV purpose and tender advantage
+## S45
+- title: Dubai resolution letting free zone companies operate on mainland
+- publisher: KPMG UAE
+- url: https://kpmg.com/ae/en/insights/tax-insights/dubai-issues-resolution-enabling-free-zone-companies-to-operate-on-mainland.html
+- published: 2025-03
+- retrieved: 2026-12-06
+- tier: S
+- supports: Executive Council Resolution 11 of 2025
+## S46
+- title: Rules and eligibility
+- publisher: Dubai Lynx
+- url: https://www.dubailynx.com/awards-information/rules-and-eligibility
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: award entry rules
+## S47
+- title: Legal framework
+- publisher: DIFC Courts
+- url: https://demo.difccourts.ae/about/legal-framework
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: written opt-in to DIFC Courts jurisdiction
+## S48
+- title: Industry initiative: media transparency report
+- publisher: ANA
+- url: https://www.ana.net/content/show/id/industry-initiative-media-transparency-report
+- published: 2016-06
+- retrieved: 2026-12-06
+- tier: P
+- supports: K2 finding that rebates were pervasive
+## S49
+- title: Principal media governance
+- publisher: ANA
+- url: https://www.ana.net/content/show/id/pr-2026-03-principalmedia
+- published: 2026-03-19
+- retrieved: 2026-12-06
+- tier: P
+- supports: know whether agency is agent or principal
+## S50
+- title: About monthly invoicing
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375377
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: monthly invoicing for agencies
+## S51
+- title: Business Manager best practices
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/business-management-apis/business-manager/best-practices
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: customer-owned and partner-owned ad accounts
+## S52
+- title: Solutions Partner tiers and benefits 2026
+- publisher: HubSpot
+- url: https://www.hubspot.com/solutions-partners-tiers-and-benefits-2026
+- published: 2026
+- retrieved: 2026-12-06
+- tier: P
+- supports: partner tiers from 15 July 2026
+## S53
+- title: About the Shopify Partner Program
+- publisher: Shopify
+- url: https://help.shopify.com/en/partners/about
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: partner tiers from 1 January 2027
+## S54
+- title: Gen AI transparency in Meta's ads products
+- publisher: Meta
+- url: https://about.fb.com/news/2025/02/gen-ai-transparency-metas-ads-products/
+- published: 2025-02-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: AI info label on Meta ads
+## S55
+- title: AI-generated content labels in ads
+- publisher: Google Ads Help
+- url: https://support.google.com/adspolicy/answer/17257106?hl=en
+- published: 2026-07-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: AI labels in Google ad creatives
+## S56
+- title: Disclosing altered or synthetic content
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/14328491?hl=en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: creator disclosure of realistic AI content
+## S57
+- title: UAE influencer licence deadline looms
+- publisher: Pinsent Masons
+- url: https://www.pinsentmasons.com/out-law/news/uae-influencer-licence-deadline-looms
+- published: 2026
+- retrieved: 2026-12-06
+- tier: S
+- supports: advertiser permit for social media promotion
+## S58
+- title: Resolution on free zone establishments operating outside zones
+- publisher: Dubai Media Office
+- url: https://www.protocol.dubai.ae/en/media-listing/news-events/hamdan-bin-mohammed-issues-resolution-to-regulate-free-zone-establishments-operating-outside-designated-zones/
+- published: 2025-03-17
+- retrieved: 2026-12-06
+- tier: P
+- supports: free zone firms operating in mainland Dubai
+## S59
+- title: Corporate tax
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/en/public-finance/tax/corporate-tax/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: corporate tax return due nine months after period
+## S60
+- title: Meta Business Partner programme product policies
+- publisher: Meta
+- url: https://www.facebook.com/business/marketing-partners/become-a-partner/fmp-product-policies
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: badged partner needs a verified business

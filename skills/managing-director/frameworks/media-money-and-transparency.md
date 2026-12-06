@@ -24,16 +24,18 @@ bank account unless counsel has set up a client-money arrangement.
   business it bills [S21]. Credit lines work the same way in practice.
 - Trust: the largest transparency dispute in advertising came from
   agencies keeping money on media. The ANA's 2016 study found rebates
-  based on media spend to be pervasive in US buying [S16] and
+  based on media spend to be pervasive in US buying [S16][S48] and
   guidance that followed said agency revenue should be only the fees
   and commissions in the contract [S17].
 
 ## How each platform lets you do it
 
-- Google Ads: a separate account per end advertiser [S18]. Partners
+- Google Ads: a separate account per end advertiser [S18]. Monthly
+  invoicing is offered to larger advertisers and agencies, with
+  eligibility such as business age and spend history [S50]. Partners
   must report the exact Google charge, excluding their own fees [S19].
 - Meta: ad accounts can be owned by the client with partner staff
-  given access, or by the partner. From 3 February 2027 an
+  given access, or by the partner [S51]. From 3 February 2027 an
   agency must tell an end advertiser, on request, what it spent on Meta
   advertising separate from fees [S20]. Choose the client-owned model.
 - TikTok: prepayment or invoicing options; the billing party remains
@@ -53,7 +55,8 @@ bank account unless counsel has set up a client-money arrangement.
 Exception rule: use the third row only for clients with a clean payment
 record and a written cap of one month's media; you approve. Principal
 buying needs the client to opt in on paper. The client should always
-know whether the agency acts as agent or principal.
+know whether the agency acts as agent or principal; the ANA's 2026
+guidance says the same [S49].
 
 ## Rebates, mark-ups and disclosure
 

@@ -29,8 +29,9 @@ sources below measure different things on different agency sizes.
   gross income of 55% people, 25% overhead and 20% profit before tax
   and bonuses [S4]. Gross income there means fees less direct costs
   such as freelancers.
-- No utilisation or gross-margin benchmark passed the source check;
-  the targets below are judgement. [unverified]
+- UK agencies above GBP 1m: average gross profit margin 39% in 2024,
+  with a target of 50% or more [S41]. Utilisation about 65% overall;
+  directors about 33% [S40].
 - Revenue per head: no figure here passed the source check; compute
   your own and compare year on year. [unverified]
 
@@ -53,8 +54,9 @@ These are judgement calls built on the sources above. [judgment]
 ## Client concentration
 
 Sources disagree: 20% or less for one client [S5], a buyer's view of 10%
-or less with the top three under 25% [S6]. Some practitioners add that
-delivery concentration matters as much as revenue. Rule for this
+or less with the top three under 25% [S6]. One practitioner says no universal
+number exists and that delivery concentration matters as much as
+revenue [S42]. Rule for this
 agency: [judgment]
 
 - Cap at 25% of revenue for any client; amber from 20%.

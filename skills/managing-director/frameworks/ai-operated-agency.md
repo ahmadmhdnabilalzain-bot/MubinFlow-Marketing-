@@ -47,9 +47,12 @@ proposal-and-sow-anatomy.md)).
 
 ## Labelling AI content
 
-- Meta, Google and YouTube each have AI-content labelling rules that
-  changed during 2025 and 2026; read the live policy page before each
-  launch and keep the page and date in the approval record.
+- Meta labels ads made or significantly edited with its generative
+  tools with an "AI info" label [S54]. Google allows AI labels in ad
+  creatives and says a label does not by itself guarantee compliance
+  with any rule [S55]. YouTube requires creators to disclose realistic
+  AI-generated or altered content [S56]. Read the live page before each
+  launch; keep page and date in the approval record.
 - The EU AI Act's Article 50 transparency duties apply from 2 August
   2026; relevant to any client who markets into the EU [S23].
 - Platform wording changes often; the Creative Director checks the live

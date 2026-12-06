@@ -60,9 +60,14 @@ award. State it in one sentence, without lecture. [judgment]
 The ANA and 4A's do not ban spec work. They say that when it is
 needed, the marketer should give a clear brief, scope and budget and
 agree compensation and ownership first [S1]. A UK design body goes
-further and recommends members do not free pitch [S8]. Take the
-stricter line for strategy work, and keep ownership of unpaid ideas
-until the client pays for the rights. [judgment]
+further and recommends members do not free pitch [S8]. A UK pledge
+asks both sides to cut pitch waste [S43]. Agencies generally keep
+ownership of unpaid ideas until the client pays for the rights [S38].
+Take the stricter line for strategy work. [judgment]
+
+The ANA and 4A's 2023 study put the average cost of a pitch to a
+non-incumbent US agency at about USD 204,000; small agencies spend
+far less, but unbilled hours are the same problem [S39].
 
 ## The decline note
 
