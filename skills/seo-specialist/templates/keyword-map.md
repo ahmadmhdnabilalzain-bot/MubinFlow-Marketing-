@@ -1,11 +1,18 @@
-# Template: keyword-map
+# Keyword clusters mapped to pages (`keyword-map`)
+
+- Client: name of the client
+- Version: v1, date written
+- Author: `seo-specialist`
+- Status: draft | in review | changes requested | signed off | released
+- Built from: `research-dossier` v1, `marketing-strategy` v1
+- Sign-off: `performance-lead`, date
 
 Artifact `keyword-map`: keyword clusters mapped to pages. Built with
 [the keyword playbook](../playbooks/keyword-research.md).
 
 ## Structure
 
-### 1. Header
+### 1. Scope and context
 - Client, market (country, language), date, data sources and the date of
   each volume export, the seed method. Volumes are monthly estimates from
   a tool; say which, and label any example figure "illustrative".
@@ -39,5 +46,14 @@ Artifact `keyword-map`: keyword clusters mapped to pages. Built with
 - Clusters not pursued with the reason (volume too low, intent mismatch,
   out of capacity, no compliant content).
 
-### 6. Hand-offs
-- Copywriter briefs needed with ids; web-developer changes with ids.
+Copywriter briefs and web-developer changes are rows of Hand-off.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Risk, open decision or dependency, one per row | role | date |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| Role receiving the work | The next action | date |

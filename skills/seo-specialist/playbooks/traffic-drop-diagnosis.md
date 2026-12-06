@@ -2,9 +2,9 @@
 
 Trigger: organic clicks or rankings fall by more than 20 per cent
 against the comparable period, or an alert fires [judgment]. Inputs:
-Search Console, analytics, change log, status dashboard. Output: a
-diagnosis note (cause, evidence, plan), and a `seo-change-set` if
-needed.
+`measurement-plan`, `optimisation-plan`, Search Console, analytics, change log,
+status dashboard. Output: a diagnosis note (cause, evidence, plan), and a
+`seo-change-set` if needed.
 
 Verified: 2026-12-06.
 

@@ -1,6 +1,13 @@
-# Example: SEO audit summary for Daleel Home Care (fictional)
+# Technical and content SEO audit (`seo-audit`)
 
-Artifact `seo-audit` built to the [template](../templates/seo-audit.md).
+- Client: Daleel Home Care (fictional)
+- Version: v1, 2026-12-06
+- Author: `seo-specialist`
+- Status: signed off
+- Built from: `client-brief` v1, `access-checklist` v1, `measurement-plan` v1
+- Sign-off: `performance-lead`, 2026-12-08
+
+Example of the [template](../templates/seo-audit.md) (summary).
 Figures are invented for the example. Site: `daleelhome.example`
 (WordPress, English with partial Arabic). Date 2026-12-06.
 
@@ -76,8 +83,18 @@ Missing meta keywords tag (not used by Google) [unverified];
 "multiple H1" warnings
 on three templates where only one H1 is visible.
 
-## Roadmap
-
-CS-01 (F-01, F-02), CS-02 (city pages), CS-03 (Arabic), re-audit in 90
-days. The audit passes the [pre-handoff](../checklists/pre-handoff.md)
+The audit passes the [pre-handoff](../checklists/pre-handoff.md)
 checklist.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Canonicals first, then robots disallow | web-developer | 2026-12-20 |
+| Client decision: one Al Ain profile or two | Khalid | 2026-12-15 |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `web-developer` | CS-01 (F-01, F-02) | 2026-12-22 |
+| `copywriter` | City pages (CS-02) and Arabic copy (CS-03) | 2027-01-15 |
+| `seo-specialist` | Re-audit | 2027-03-06 |

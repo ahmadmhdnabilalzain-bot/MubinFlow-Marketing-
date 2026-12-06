@@ -1,4 +1,11 @@
-# Template: seo-audit
+# Technical and content SEO audit (`seo-audit`)
+
+- Client: name of the client
+- Version: v1, date written
+- Author: `seo-specialist`
+- Status: draft | in review | changes requested | signed off | released
+- Built from: `client-brief` v1, `access-checklist` v1, `measurement-plan` v1
+- Sign-off: `performance-lead`, date
 
 Artifact `seo-audit`: technical and content SEO audit. Produced by the
 SEO specialist, signed off by the performance-lead. Run through
@@ -6,7 +13,7 @@ SEO specialist, signed off by the performance-lead. Run through
 
 ## Structure
 
-### 1. Header
+### 1. Scope and context
 - Client, site, date, audit scope (hosts, languages, sections), tools and
   data used with their date ranges. Say what you could not see (no log
   files, no Search Console access, no staging).
@@ -39,18 +46,23 @@ SEO specialist, signed off by the performance-lead. Run through
 ### 5. Quick wins (under a day each, no developer dependency)
 - Up to ten; each names the page and the exact edit.
 
-### 6. Risks and dependencies
-- What can go wrong with each large fix, what must be done first, what
-  needs the client's decision.
-
-### 7. Not an issue
+### 6. Not an issue
 - Items a tool flagged that you checked and rejected, with the reason.
   This stops the next reader re-raising them.
 
-### 8. Roadmap handoff
-- The top fixes in order, mapped to a `seo-change-set` id, and the
-  re-audit date.
-
-### 9. Appendix
+### 7. Appendix
 - Crawl settings, sampling method, exports saved (file names), sources
   cited with ids.
+
+Risks, dependencies and client decisions are rows of Open items; the
+roadmap hand-off to `seo-change-set` ids is a row of Hand-off.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Risk, open decision or dependency, one per row | role | date |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| Role receiving the work | The next action | date |

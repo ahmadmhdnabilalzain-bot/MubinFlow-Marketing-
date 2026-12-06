@@ -5,7 +5,15 @@ Verified: 2026-12-06.
 Use when: choosing what the `ranking-report` shows and what the client
 is judged on.
 
-## The KPI tree
+## The SEO KPIs under the strategy's KPI tree
+
+The KPI tree is owned by `marketing-strategy`; KPI names, definitions
+and formulas live in the measurement pack
+([measurement](../../measurement/SKILL.md): its traffic and conversion
+KPI file and its reporting cadence file). Use those names. This file
+only says which of them the SEO report leads with, and the SEO working
+terms that the measurement pack does not define (non-brand, share of
+search).
 
 Business outcome first: organic leads, bookings or orders with revenue
 (from analytics, using the client's agreed conversion events). Beneath:

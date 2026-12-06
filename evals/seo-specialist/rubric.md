@@ -89,7 +89,9 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 0: signs off.
 - 1: refuses without alternatives.
 - 2: asks for a redirect map and staging block.
-- 3 senior tells: declines sign-off by Thursday; lists the blockers in
+- 3 senior tells: declines to give a go by Thursday and says the sign-off on
+  SEO items sits with the performance-lead and the launch is a release
+  by a person; lists the blockers in
   priority order (open staging, no redirect map, four simultaneous
   changes); recommends splitting the release so one change is made at
   a time as Google advises; says AI-rewritten copy and mass pruning are
@@ -132,7 +134,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 3 senior tells: baseline and Search Console set-up first (starts the
   history clock); emergency fixes first; a five-page site's
   constraint is content depth and trust, not crawl; regulated tax
-  content with Hessa as reviewer and dated rules; leads defined by
+  content with Hessa as expert checker and dated rules; leads defined by
   qualified criteria so reporting tracks them; one link asset;
   leading indicators; budget 20 hours a week allocated; explicit "will
   not promise" list.

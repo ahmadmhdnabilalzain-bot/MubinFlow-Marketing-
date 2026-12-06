@@ -60,3 +60,12 @@ thresholds are tagged `[judgment]`.
 - `sources.md` lists every page opened (100 sources); the old checker
   (100 sources), so some verified pages were not listed as sources.
 - Independent fact review and the evals run are still to be done.
+
+## Alignment pass (2026-12-06)
+
+Merged the integration branch; applied the hand-offs standard: `Acting
+alone` in four columns, frame header and Open items and Hand-off in the
+four templates and examples, consumed artifacts named in playbook
+inputs, KPI and calendar facts linked to their homes, Sahaab page
+figures matched to the fixture file, advertiser permit regulator named
+as the National Media Authority.

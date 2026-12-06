@@ -40,6 +40,6 @@ the URL and the check method.
 ## One week after launch
 - [ ] Indexed counts and impressions for changed URLs are not falling
   against the control group.
-- [ ] The change log has an entry with the date and release id.
+- [ ] The change log has an entry with the date and change set id.
 - [ ] Rollback is still possible within a day; the decision rule from the
   change set is scheduled for review.

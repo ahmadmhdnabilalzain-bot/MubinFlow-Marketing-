@@ -1,7 +1,9 @@
 # Playbook: on-page optimisation and the change set
 
 Trigger: a `keyword-map` or `seo-audit` yields changes to specify.
-Inputs: both artifacts, CMS access or a page export, the style guide.
+Inputs: `seo-audit`, `keyword-map`, `copy-deliverable`,
+`landing-page-build` where a page is new, CMS access or a page export,
+the style guide.
 Output: `seo-change-set` ([template](../templates/seo-change-set.md)).
 Feeds the web-developer and the copywriter.
 
@@ -33,7 +35,9 @@ Feeds the web-developer and the copywriter.
    performance-lead.
 9. Write the measurement rule: metric, window, decision. Done when the
    test or monitor is stated.
-10. Pass [pre-handoff](../checklists/pre-handoff.md); after
+10. Pass [pre-handoff](../checklists/pre-handoff.md). After the
+    web-developer applies the set, confirm the SEO section of the
+    `qa-report`; after
     implementation run [change-set review](../checklists/change-set-review.md).
 
 ## Decision points

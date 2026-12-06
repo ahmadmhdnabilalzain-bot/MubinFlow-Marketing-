@@ -1,10 +1,9 @@
 # Playbook: monitoring and the ranking report
 
 Trigger: monthly (report), weekly (light monitoring), and after every
-release or update. Inputs: `optimisation-plan`, Search Console,
-analytics, rank tracker,
-change log, `seo-change-set` decision rules. Output: `ranking-report`
-([template](../templates/ranking-report.md)).
+release or update. Inputs: `optimisation-plan`, `measurement-plan`, `qa-report`,
+Search Console, analytics, rank tracker, change log, `seo-change-set` decision
+rules. Output: `ranking-report` ([template](../templates/ranking-report.md)).
 
 ## Setup (once)
 
@@ -38,12 +37,13 @@ change log, `seo-change-set` decision rules. Output: `ranking-report`
    "cause not established" [judgment]. Candidate causes in order: site
    change, tracking change, update, seasonality, competitor, SERP
    feature or AI answer ([zero-click](../frameworks/zero-click-ai.md)).
-4. Read released changes against their decision rules; do not claim an
+4. Read changes made live against their decision rules; do not claim an
    effect inside the window.
 5. Write the headline: five lines at most; one risk; one decision.
 6. Write next month's actions with owners.
 7. Pass [pre-handoff](../checklists/pre-handoff.md); the performance-lead
-   signs off, then the account-manager shares with the client.
+   signs off, then the account-manager prepares it for release to the
+   client.
 
 ## Decision points
 

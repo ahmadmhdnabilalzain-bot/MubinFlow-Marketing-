@@ -1,9 +1,9 @@
 # Playbook: local SEO
 
 Trigger: the client serves customers in a place: clinic, home services,
-shop, office. Inputs: `client-brief`, Business Profile access, NAP
-(name, address, phone) facts. Outputs: profile changes and local pages
-in a `seo-change-set`; local section of the `ranking-report`.
+shop, office. Inputs: `client-brief`, `access-checklist` (Business Profile
+access), NAP (name, address, phone) facts. Outputs: profile changes and local
+pages in a `seo-change-set`; local section of the `ranking-report`.
 
 Verified: 2026-12-06.
 

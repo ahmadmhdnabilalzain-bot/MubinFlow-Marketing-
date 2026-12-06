@@ -107,5 +107,6 @@ bulk, extract markup in the crawler [unverified].
 A scheduled job can: pull Search Console data monthly into storage;
 crawl weekly and diff against last week; run the rank tracker; alert on
 the thresholds in the [monitoring playbook](playbooks/monitoring-report.md).
-Keep a human sign-off before any change reaches the site: the agent
-specifies, the web-developer implements, the review checklist passes.
+Every change to a live site is prepared for a person's release (or
+applied under a standing release): the agent specifies, the
+web-developer implements, the change-set review passes.

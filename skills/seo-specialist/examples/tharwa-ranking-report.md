@@ -1,8 +1,15 @@
-# Example: ranking report for Tharwa Advisory (fictional)
+# Organic search ranking and traffic report (`ranking-report`)
 
-Artifact `ranking-report` built to the
-[template](../templates/ranking-report.md). Month: November 2026. All
-figures illustrative. Site `tharwaadvisory.example`, English.
+- Client: Tharwa Advisory (fictional)
+- Version: v1, 2026-12-03
+- Author: `seo-specialist`
+- Status: released
+- Built from: `optimisation-plan` v4, `measurement-plan` v2
+- Sign-off: `performance-lead`, 2026-12-03
+- Release: Arjun, 2026-12-04, level 1
+
+Example of the [template](../templates/ranking-report.md), November 2026.
+All figures illustrative. Site `tharwaadvisory.example`, English.
 
 ## Headline
 
@@ -11,7 +18,7 @@ figures illustrative. Site `tharwaadvisory.example`, English.
 - Qualified leads from organic: 4 (target path: 25 qualified leads a
   month across all channels; organic contributes a share).
 - Driver: the corporate tax registration guide, published 3 November and
-  reviewed by Hessa on 2 November, reached 130 clicks.
+  checked by Hessa on 2 November, reached 130 clicks.
 - Risk: the November 2026 core update finished on 24 November. Two money
   pages lost positions; cause not established yet. [S33]
 - Decision for the client: approve one new guide per month with Hessa
@@ -58,24 +65,23 @@ Won: a free zone newsletter feature (nofollow); a trade association
 member listing (follow). Outreach: one data piece offered to two
 publications; no reply yet. No manual action in Search Console.
 
-## Risks and technical health
-
-3 mapped pages not indexed ("Crawled - currently not indexed"): the
-three thin FAQ pages; they will be merged into the guides. No server
-errors.
-
-## Next month
-
-1. Wait out the update window, analyse the two lost positions (week of
-   1 December). Owner: SEO specialist.
-2. Publish the corporate tax filing deadlines guide; expert review by
-   Hessa; state the date each rule was checked. Owner: copywriter.
-3. Merge the three thin pages with 301 redirects. Owner: web-developer.
-4. Approve the monthly guide cadence. Owner: client.
-
 ## Method note
 
 Search Console (domain property, final data), GA4 key events defined in
 the `client-brief`, rank tracker set to UAE, mobile, Dubai, English.
 Brand regex unchanged since March. Report passes
 [pre-handoff](../checklists/pre-handoff.md).
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| 3 thin FAQ pages not indexed; merge | web-developer | 2026-12-20 |
+| "vat registration uae" 6 to 9: cause | seo-specialist | 2026-12-15 |
+| Client approval: one guide a month | Hessa | 2026-12-10 |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `seo-specialist` | Analyse the two lost positions | 2026-12-08 |
+| `copywriter` | Tax deadlines guide, rules dated | 2026-12-18 |
+| `web-developer` | Merge three thin pages, 301s | 2026-12-20 |

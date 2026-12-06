@@ -1,9 +1,10 @@
 # Playbook: multilingual SEO (Arabic and English)
 
 Trigger: a site serves, or will serve, Arabic and English; or Arabic
-traffic is weak. Inputs: `client-brief`, site structure, CMS language
-support. Outputs: structure decision in the `seo-audit`, hreflang and
-URL rules in a `seo-change-set`, separate clusters in the `keyword-map`.
+traffic is weak. Inputs: `client-brief`, `copy-deliverable` (Arabic copy), site
+structure, CMS language support. Outputs: structure decision in the `seo-audit`,
+hreflang and URL rules in a `seo-change-set`, separate clusters in the
+`keyword-map`.
 
 Verified: 2026-12-06.
 

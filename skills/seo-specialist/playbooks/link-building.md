@@ -1,9 +1,10 @@
 # Playbook: link building and digital PR
 
 Trigger: strategy calls for authority growth and the technical and
-content layers are healthy. Inputs: `seo-audit` link profile, the
-`marketing-strategy`, assets and spokespeople the client has. Output:
-a link plan within the `seo-change-set`/report cadence, outreach list.
+content layers are healthy. Inputs: `seo-audit` link profile,
+`budget-allocation` (effort and any sponsorship spend), `copy-deliverable`
+(assets), the `marketing-strategy`, assets and spokespeople the client has.
+Output: a link plan within the `seo-change-set`/report cadence, outreach list.
 
 Verified: 2026-12-06. Filter every idea through
 [link quality and spam](../frameworks/link-quality-spam.md).
