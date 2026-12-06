@@ -1,0 +1,81 @@
+# Coordinate a launch
+
+## Trigger
+
+A campaign, site, page, channel or automated flow is within ten
+working days of going live, or the Account Manager sets a go-live date.
+
+## Inputs
+
+The `project-plan` and the `task-log`.
+
+Tracks the status of (does not read): `campaign-build`,
+`measurement-plan`, `budget-allocation`, `landing-page-build`,
+`qa-report`, the approved creative and the content calendar.
+
+## Steps
+
+1. **T-10 working days: open the runbook.** Create the launch tasks
+   with named owners: build complete, QA, tracking test, assets
+   signed, budgets set, permits, client go. Done when each has a date.
+2. **T-5: freeze.** No new scope; changes go through
+   [change control](change-control.md). Done when the freeze is posted
+   to all owners.
+3. **T-3: dry run.** Test the full path: ad click to landing page to
+   form or call to the client's inbox or dispatcher; confirm the
+   lead reaches the person who answers it. Done when a test lead
+   arrives with correct source data.
+4. **T-2: tracking and permits verified.** Tags, conversion events,
+   call tracking and UTM parameters pass; permit or licence numbers
+   present where required ([UAE](../uae.md)). Done when the
+   marketing analyst signs the test and the Account Manager confirms
+   permits.
+5. **T-1: sign-offs, budget and calendar.** Assets signed by their
+   signers; budgets and caps set to the approved plan; the launch
+   day is not a public holiday, the client's closed day or a day of
+   known platform maintenance. Done when the go-live checklist shows no
+   open item ([go-live checklist](../checklists/go-live.md)).
+6. **Launch day: go or no-go call** at an agreed hour, short and
+   written: one line per item, go only if no red. The Account Manager
+   informs the client.
+7. **T+0 to T+3: watch.** Check the first hours for delivery, spend
+   pacing and lead routing; second check at 24 hours; third at 72
+   hours. Done when the PPC Specialist and Marketing Analyst confirm
+   no anomaly.
+8. **T+5: hand over to run-state**: close the launch tasks, move work
+   to the normal cadence and note lessons for the retrospective.
+
+## Decision points
+
+- Tracking fails: delay paid spend, not organic; or launch with a
+  recorded data gap if the client insists and the Account Manager
+  accepts it in writing.
+- Lead routing untested: no-go; a lead that nobody answers wastes the
+  budget the plan was written to protect.
+- Date before a long weekend: launch earlier in the week so that
+  problems are fixable while staff are present ([UAE](../uae.md)).
+- Client requests a launch on the eve of Eid or a closed day: show the
+  response-time cost; propose the next working day.
+- Capacity-limited business (Daleel in summer): set budget caps to the
+  dispatcher's capacity, not the target alone.
+
+## Quality gate
+
+Go-live checklist complete; go or no-go recorded with the decider.
+
+## Output
+
+Launch tasks closed in the tracker; entry in the `status-report`.
+Worked case in [Sahaab permit chain](../examples/sahaab-permit-chain.md).
+
+## Failure modes
+
+- Launching on a Friday afternoon with nobody to fix errors.
+- Testing in a staging environment but not the live tags.
+- Budget set to the full monthly figure on day one with no pacing.
+- Nobody owns the 24-hour check.
+
+## Effort
+
+About 8 to 10 hours spread over the ten working days for a campaign
+launch; a site launch roughly doubles that.
