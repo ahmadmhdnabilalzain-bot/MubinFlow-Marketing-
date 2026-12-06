@@ -44,7 +44,7 @@ Server events and de-duplication are in
 - Restrict publish rights to two named people per client.
 - The Google tag and analytics configuration must fire early (on
   initialisation, before page view) or sessions lose their start event
-  and `(not set)` values appear [S88].
+  and `(not set)` values appear [unverified].
 - Tag firing must obey consent state: marketing tags wait for the
   relevant consent signal.
 
@@ -54,18 +54,18 @@ Server events and de-duplication are in
   domain; cross-domain measurement configured for checkout, booking and
   payment domains.
 - Mark key events per the plan; set the counting method: once per event
-  for sales, and a deliberate choice for leads [S59].
+  for sales, and a deliberate choice for leads [unverified].
 - Linking: link the property to Google Ads (and Search Console) so
   auto-tagging data and audiences flow [S65].
 - Attribution settings: the reporting model and lookback windows are in
   [attribution](attribution.md).
 - Retention: event data in explorations and funnels is kept 2 months by
   default and can be set to 14 months on standard properties; standard
-  reports are not affected [S85]. Set 14 months at setup; it is not
+  reports are not affected [unverified]. Set 14 months at setup; it is not
   retroactive [judgment]. Export to BigQuery for history; the standard
-  daily export is capped at 1 million events per day [S86].
+  daily export is capped at 1 million events per day [unverified].
 - Exclude internal traffic and test purchases; filter or label them.
-- Data thresholds hide small segments and cannot be turned off [S83];
+- Data thresholds hide small segments and cannot be turned off [unverified];
   when a slice is small, use a larger date range or fewer dimensions.
 
 ## Ad-platform pixels and their server counterparts
@@ -77,7 +77,7 @@ Browser pixel and server API pairs, with the de-duplication rule
 - LinkedIn: Insight Tag and Conversions API; same event id; when both
   arrive the Insight Tag event is counted [S21].
 - Snapchat: Pixel and Conversions API; `client_dedup_id` equals the
-  server `event_id` [S25].
+  server `event_id` [unverified].
 - Google: the Google tag plus enhanced conversions and offline import;
   analytics uses `transaction_id` [S61].
 
@@ -89,16 +89,16 @@ data than the plan needs [judgment].
 
 - What: the tag sends hashed first-party data (email, phone, name,
   address) with a conversion so Google can match it to signed-in
-  accounts. Data is hashed with SHA-256 before use [S71].
+  accounts. Data is hashed with SHA-256 before use [S72].
 - For web sales: enhanced conversions for web. For lead forms:
   enhanced conversions for leads, which join hashed lead-form data to
-  offline conversions imported later [S71].
+  offline conversions imported later [S72].
 - Leads setup needs: at least one of email, phone or address, auto-
   tagging on, the customer data terms accepted, and normalised values
   (trim, lowercase, phone in international format with 11 to 15 digits)
   before hashing [S72].
 - Only send data the person has agreed to share for advertising; the
-  `ad_user_data` consent signal governs it [S76].
+  `ad_user_data` consent signal governs it [S77].
 - Check: in Google Ads diagnostics the status shows as recording
   enhanced conversions; if match rates are low, the field mapping or
   normalisation is wrong [judgment].
@@ -106,7 +106,7 @@ data than the plan needs [judgment].
 ## Consent mode (Google)
 
 - Four signals: `ad_storage`, `analytics_storage`, `ad_user_data`
-  and `ad_personalization` [S76].
+  and `ad_personalization` [S77].
 - **Basic mode**: tags are blocked until the visitor uses the banner;
   nothing reaches Google if declined. **Advanced mode**: tags load with
   consent denied by default and send cookieless pings, which allows
@@ -116,11 +116,11 @@ data than the plan needs [judgment].
   least 1,000 daily users with it granted on 7 of the previous 28
   days; meeting this does not guarantee eligibility [S78]. Google Ads
   conversion modelling needs consent mode implemented correctly and 700
-  ad clicks over 7 days per country and domain grouping [S79].
+  ad clicks over 7 days per country and domain grouping [unverified].
 - Small UAE advertisers will often not reach those volumes: report
   observed conversions as a floor, not the total.
 - The default state and the update call must fire before other tags;
-  late updates are a known cause of `(not set)` [S88].
+  late updates are a known cause of `(not set)` [unverified].
 - Whether consent mode is mandatory depends on the audience's
   location; the EEA obligation text was not confirmed on an opened page
   [unverified]. For UAE-only audiences it is a design choice, taken
@@ -131,7 +131,7 @@ data than the plan needs [judgment].
 
 - A tagging server runs tags in a server container as a layer between
   the browser and the vendors; it can improve page speed and reduce the
-  data sent to vendors [S80].
+  data sent to vendors [S81].
 - Put it on your own domain (same origin or a subdomain) so cookies are
   set by the server and last longer; the default cloud domain gives only
   script-set cookies [S81].
@@ -158,11 +158,11 @@ home services).
 3. Create the conversion action for the import first, then upload; wait
    4 to 6 hours after creating it before the first upload [S73].
 4. Upload within 90 days of the click (63 days when enhanced-conversion
-   personal data is used) [S73][S74]. A conversion time earlier than the
-   click is rejected [S74]. Upload on a schedule; daily is typical.
+   personal data is used) [S73]. A conversion time earlier than the
+   click is rejected [S73]. Upload on a schedule; daily is typical.
 5. Import the stage, not just the lead: qualified, attended, won, with a
    value where there is one. LinkedIn's API accepts events within the
-   past 90 days with a matched user identifier [S20].
+   past 90 days with a matched user identifier [unverified].
 6. If no CRM exists (Sahaab, Daleel), start with a shared sheet that the
    reception fills: date, source, click id, outcome. A manual daily
    upload beats no signal.
@@ -190,7 +190,7 @@ code, and upload with matched customer data instead.
 - **Google Business Profile**: calls, directions, website clicks,
   messages and bookings are reported in the profile; they are not tied
   to ad campaigns, so tag the profile website link with a medium for
-  profile traffic (see [UTM convention](utm-convention.md)) [S31].
+  profile traffic (see [UTM convention](utm-convention.md)) [unverified].
 
 ## Build order for a new client (days)
 

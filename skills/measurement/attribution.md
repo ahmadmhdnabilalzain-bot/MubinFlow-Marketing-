@@ -21,14 +21,14 @@ rule allows, so claimed totals normally exceed real totals.
 - **Last click**: all credit to the last click. Simple, undercounts
   upper funnel.
 - **Data-driven**: credit assigned by a model trained on the account's
-  paths; the default in Google Ads and in GA4 event-scoped reports [S62]
-  [S70]. Opaque: you cannot audit the weights.
+  paths; the default in Google Ads and in GA4 event-scoped reports [S62].
+  Opaque: you cannot audit the weights.
 - GA4 now offers data-driven, paid and organic last click, and Google
   paid channels last click; first click, linear, time decay and
   position-based were removed in November 2023 [S62]. In Google Ads the
-  older rule-based models are no longer supported either [S70].
+  older rule-based models are no longer supported either [unverified].
 - GA4's user-scoped and session-scoped traffic-source dimensions use
-  paid and organic last click and ignore the model setting [S63]. A
+  paid and organic last click and ignore the model setting [unverified]. A
   report with a "first user source" dimension is not model-driven.
 
 ## Windows
@@ -40,16 +40,16 @@ rule allows, so claimed totals normally exceed real totals.
   default 3 days (range 1 to 30); view-through default 1 day (range 1 to
   30) [S68]. An engaged view means a viewer watched a skippable in-stream
   ad for 10 seconds (or the full ad if shorter) without clicking, then
-  converted [S69]. Newer notices say click windows can be set to any
+  converted [unverified]. Newer notices say click windows can be set to any
   whole number of days from 1 to 90 [unverified scope].
 - **Meta**: the reporting API lists 1-day, 7-day and 28-day click windows,
   a 1-day view window and a 1-day engaged-view window; 7-day and 28-day
-  view windows stopped being returned from 12 January 2026 [S4][S5]. Ads
+  view windows stopped being returned from 12 January 2026 [S5]. Ads
   Manager's own setting names (for example 7-day click and 1-day view)
   could not be confirmed on an opened page [unverified].
 - **TikTok**: click-through 1 or 7 days, engaged view-through 1 or 7
   days, view-through off or 1 day [S12]. Engaged view needs 6 seconds
-  watched (or the full video if shorter) [S13].
+  watched (or the full video if shorter) [unverified].
 - **LinkedIn**: click and view windows each 1, 7, 30 or 90 days; the
   recommended default is 90-day click and 90-day view [S19].
 - **Snapchat**: windows not confirmed [unverified].
@@ -69,9 +69,9 @@ platform with a 1-day click window cannot be compared on conversions.
 5. **Different event counts**: counting method (every vs one) and
    duplicates [S67].
 6. **Consent and blockers**: analytics tags can be blocked; modelled
-   conversions are added by some platforms [S78][S79].
+   conversions are added by some platforms [S78].
 7. **Timing**: a platform reports a conversion on the click date or the
-   conversion date depending on the column [S90].
+   conversion date depending on the column [unverified].
 8. **Time zone and currency**: a one-hour or one-day shift moves
    conversions between periods.
 
@@ -113,7 +113,7 @@ budget because its platform claims a high ROAS either; run a holdout
 
 - Set analytics to the data-driven or last-click default and leave it;
   changing the model changes history only for event-scoped reports
-  [S63]. Record the setting in the measurement plan with the date.
+  [unverified]. Record the setting in the measurement plan with the date.
 - Set ad windows to match the real buying cycle. Use the time between first
   contact and sale from the client's own data: for Daleel (emergency
   jobs) 1 to 7 days; for Tharwa (30 to 60 day cycle) the 90-day LinkedIn
@@ -130,7 +130,7 @@ budget because its platform claims a high ROAS either; run a holdout
   bookings are only attributed with call tracking, a "how did you hear
   about us" field or imported click ids.
 - Walled gardens report their own touches only.
-- Data-driven models need volume and cannot be inspected [S70].
+- Data-driven models need volume and cannot be inspected [unverified].
 - Modelled conversions are estimates [S78].
 - Last-touch and ads-platform reports reward the channel that closes,
   not the one that created demand.

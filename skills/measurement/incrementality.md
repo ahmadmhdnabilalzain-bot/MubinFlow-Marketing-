@@ -24,29 +24,29 @@ to existing buyers, where many people were already going to buy.
    - Platform lift studies run this for you. Meta's Lift Study splits
      accounts into test (sees ads) and control (does not) to estimate
      incremental conversions; access is limited and breakdowns need at
-     least 100 conversions across test and control [S9]. TikTok's
+     least 100 conversions across test and control [unverified]. TikTok's
      Conversion Lift Study is a managed test against control, set up
      through TikTok representatives, with minimum spend and a run
-     length that the page leaves unstated [S16]. Google's Conversion
+     length that the page leaves unstated [unverified]. Google's Conversion
      Lift based on users is not available to all accounts, needs a
      campaign budget of at least USD 5,000 and at least 1,000 observed
      conversions a month, runs at least 7 days (over 14 days
      recommended), and needs consistent conversions in a 7 to 14 day
-     pre-period [S93].
+     pre-period [unverified].
    - Owned channels: hold out a random 10 to 20 percent of an email or
      messaging list from a campaign; compare purchases in the window.
 2. **Geographic experiment**: non-overlapping regions are assigned at
    random to treatment and control; treatment regions receive the ads
-   through geo-targeting [S113]. Google's open-source Meridian GeoX
+   through geo-targeting . Google's open-source Meridian GeoX
    frames holdback, go-dark and heavy-up designs and needs daily
-   geo-level results before the test [S95].
+   geo-level results before the test [unverified].
 3. **Matched-market or synthetic control**: when you cannot randomise,
    build the control as a weighted blend of untreated regions that
-   matches the treated region before the intervention [S114].
+   matches the treated region before the intervention .
 4. **Difference in differences**: compare the before-and-after change in
    the treated group with the same change in a control group; it needs
    parallel trends, meaning both groups would have moved alike without
-   the treatment [S115].
+   the treatment .
 5. **Time-based on/off (pulse) tests**: switch spend off for a period
    and compare. Cheap, but confounded by seasonality, promotions and
    delayed effects; run at least two full on/off cycles and treat the
@@ -55,10 +55,10 @@ to existing buyers, where many people were already going to buy.
    outcomes over time. Meridian's documentation asks for at least two
    years of weekly data for geo-level models and three years for
    national or monthly data, and calls its sizing guidance "rough and
-   directional" [S94][S96]. Meta's Robyn asks for at least two years of
+   directional" [unverified]. Meta's Robyn asks for at least two years of
    weekly data, four to five years if only monthly, and about one
-   variable per ten observations [S117]. Robyn is open source under an
-   MIT licence [S10]. Not for a client with under two years of data.
+   variable per ten observations [unverified]. Robyn is open source under an
+   MIT licence [unverified]. Not for a client with under two years of data.
 
 ## Can a small advertiser use them?
 
@@ -66,7 +66,7 @@ Rarely at platform level; often at a coarse level. Evidence on power:
 a study of 25 field experiments with about USD 2.8 million in ad spend
 found the median confidence interval for return on investment was more
 than 100 percentage points wide, and informative tests could need
-millions of person-weeks of exposure [S116]. The practical meaning: with
+millions of person-weeks of exposure . The practical meaning: with
 small budgets and low conversion rates, a test often cannot tell a
 profitable channel from an unprofitable one.
 
@@ -74,7 +74,7 @@ Decision rules [judgment]:
 - Platform lift studies: only when the platform's stated minimums are
   met (above). Sahaab at AED 25,000 a month and Daleel at AED 18,000 do
   not meet Google's USD 5,000 campaign-budget and 1,000 conversion
-  minimums [S93]; do not promise a lift study.
+  minimums [unverified]; do not promise a lift study.
 - Randomised email or SMS holdouts: possible for any client with a list
   of several thousand and a meaningful purchase rate; size them first
   (see below).

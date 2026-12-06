@@ -26,13 +26,13 @@ duplication is in [server-side events](server-side-and-dedup.md).
    [consent and privacy](consent-and-privacy.md)).
 7. Every event and parameter is in the measurement plan with an owner;
    an event not in the plan is removed at the next audit.
-8. A standard property allows 30 key events [S125]; mark far fewer.
+8. A standard property allows 30 key events [unverified]; mark far fewer.
 
 ## What counts as a conversion
 
 A **primary conversion** is an outcome the client would pay for. It
 feeds bidding and reporting. A **secondary** conversion is a signal on
-the way; it is observed, never optimised for [S75].
+the way; it is observed, never optimised for [unverified].
 
 - Keep primary conversions to one to three per client, in the same
   order as the funnel's main outcome [judgment].
@@ -47,7 +47,7 @@ the way; it is observed, never optimised for [S75].
 - Do not set page views, scrolls or time on page as primary: bidding
   on them buys cheap, low-intent traffic.
 - Counting: leads count once per click or session; sales count every
-  time [S67] [S59].
+  time [S67].
 
 ### Giving a lead a value
 

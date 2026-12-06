@@ -21,7 +21,7 @@ differ by 5 percent.
   frequency; it is the fairer awareness cost.
 - **CPC** (cost per click) = spend / clicks. Name the click type (link
   clicks or all clicks). Google Ads average CPC = total cost / total
-  clicks [S124].
+  clicks [unverified].
 - **Cost per landing page view** = spend / landing page views.
 - **CPL** (cost per lead) = spend / leads. Define lead: form, call,
   WhatsApp. Counting method matters (see
@@ -31,7 +31,7 @@ differ by 5 percent.
 - **CPA** (cost per acquisition) = spend / acquisitions, where an
   acquisition is the business outcome (new customer, booked
   consultation, sale). Say which. Google Ads cost per conversion =
-  cost / conversions in the Conversions column (primary only) [S90].
+  cost / conversions in the Conversions column (primary only) [unverified].
 - **Cost per booked job or consultation**: the stage cost used by the
   fixture clients; always paired with show rate.
 - **Cost per result** (Meta and others): spend / the optimisation event
@@ -85,9 +85,9 @@ differ by 5 percent.
   email and the retention window.
 - **Customer lifetime value**: in [unit economics](unit-economics.md).
   Simple churn form: average revenue per account x gross margin /
-  churn [S118][S119].
+  churn [S118].
 - **Net promoter score**: question and bands in [reach and
-  engagement](kpi-reach-engagement.md) [S41].
+  engagement](kpi-reach-engagement.md) .
 - **CSAT** = satisfied responses (4 or 5 on a five-point scale) /
   responses [judgment: practitioner convention]. State the scale.
 - **Review count and rating** (Google Business Profile): rating moves
@@ -103,7 +103,7 @@ differ by 5 percent.
 - **Open rate** is unreliable. Apple Mail Privacy Protection downloads
   remote content in the background whether or not the message is opened
   [S34], so opens are inflated; one sender confirms the effect and
-  offers a view that excludes them [S35]. Use click rate, click-to-open
+  offers a view that excludes them [unverified]. Use click rate, click-to-open
   rate (unique clicks / unique opens), conversions and revenue per
   recipient. Do not set open-rate targets or run subject-line tests on
   open rate alone.

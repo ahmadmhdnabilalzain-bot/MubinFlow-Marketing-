@@ -11,11 +11,11 @@ conversion-rate variants and lead-quality metrics. Companion files:
 ## Traffic (Google Analytics 4 definitions)
 
 - **Session**: a period of user activity; 30 minutes without activity
-  ends it by default [S56].
+  ends it by default [unverified].
 - **Total users** = unique users who triggered any event. **Active
   users** = unique users with an engaged session or a first visit-type
   event; this is the "users" in standard reports. **New users** =
-  first visit or first open [S57].
+  first visit or first open [unverified].
 - **Engaged session** = a session that lasts longer than 10 seconds, or
   has a key event, or has two or more page or screen views [S55].
 - **Engagement rate** = engaged sessions / sessions. **Bounce rate** =
@@ -23,31 +23,31 @@ conversion-rate variants and lead-quality metrics. Companion files:
   Universal Analytics bounce rate, which was single-page sessions.
 - **Key event**: an event marked as important to the business. It is the
   renamed "conversion" inside analytics; "conversion" now means an action
-  used for ad measurement and bidding [S58]. Count once per event
+  used for ad measurement and bidding [unverified]. Count once per event
   (recommended) or once per session (legacy); a change applies going
-  forward only [S59].
+  forward only [unverified].
 - **Average engagement time** counts time the page is in focus
   [unverified formula: total engagement time / active users].
 - **Channel**: assigned by the default channel group rules from source
   and medium. Direct = source "(direct)" with medium "(not set)" or
   "(none)"; Organic Search = a listed search site or medium "organic"
-  [S66]. Wrong or missing UTMs push traffic into Direct or Unassigned
+  [unverified]. Wrong or missing UTMs push traffic into Direct or Unassigned
   (see [UTM convention](utm-convention.md)).
 - **Direct** is a residual: links without tags, redirects that strip
   parameters, shorteners, typed URLs, documents, and ad blockers can all
-  land there [S87]. **(not set)** appears when Ads is not linked,
+  land there [unverified]. **(not set)** appears when Ads is not linked,
   auto-tagging is off, UTMs are incomplete or the session start event
-  is missing [S88].
+  is missing [unverified].
 
 Reports also hide small rows with data thresholds, which cannot be
-adjusted [S83], and use sampled data when an exploration exceeds the
-query quota (10 million events on standard properties) [S84]. Standard
+adjusted [unverified], and use sampled data when an exploration exceeds the
+query quota (10 million events on standard properties) [unverified]. Standard
 reports are not sampled.
 
 ## Click metrics
 
 - **Clicks** (Google Ads): counted when someone clicks the ad, even if
-  the visitor never reaches the site [S124]. A gap between ad clicks
+  the visitor never reaches the site [unverified]. A gap between ad clicks
   and analytics sessions is normal: explain it when it exceeds 20
   percent [judgment].
 - **Click-through rate (CTR)** = clicks / impressions. Name the click
@@ -56,15 +56,16 @@ reports are not sampled.
   Use link-click CTR for traffic and conversion work.
 - **Search Console CTR** = clicks / impressions for organic results; a
   click is a visit from Google to the site, an impression a result
-  appearing [S32]. Average position is the topmost result averaged [S32].
+  appearing. Average position is the topmost result averaged
+  [unverified].
   Anonymised queries are missing from query tables but included in
-  totals unless a query filter is used [S33].
+  totals unless a query filter is used [unverified].
 - **Impression share** (Google Ads) = impressions / total eligible
-  impressions [S91].
+  impressions [unverified].
 - **Landing page view** (Meta) = the page actually loaded; link clicks
   minus landing page views is the load-failure gap. A gap above 20
   percent signals slow pages or a redirect problem [judgment].
-- **LinkedIn clicks** are the chargeable clicks for the objective [S18].
+- **LinkedIn clicks** are the chargeable clicks for the objective [unverified].
 
 ## Conversion
 
@@ -73,15 +74,15 @@ reports are not sampled.
   [event taxonomy](event-taxonomy.md)). Say whether a figure counts
   primary conversions only. In Google Ads, primary conversion actions
   feed bidding and the Conversions column; secondary ones are
-  observation only and appear in "All conv." [S75].
+  observation only and appear in "All conv." [unverified].
 - **Counting**: Google Ads "Every" counts each conversion after a click
   (use for sales); "One" counts one per click (use for leads) [S67].
   Counting "Every" on a lead form inflates lead counts and cost per lead
   is understated.
 - **Conversion rate (Google Ads)** = conversions / eligible interactions
-  (clicks) [S90]. **View-through conversions** = the person saw but did
+  (clicks) [unverified]. **View-through conversions** = the person saw but did
   not interact, then converted; "All conversions" adds secondary and
-  view-through [S90].
+  view-through [unverified].
 - **Windows**: Google Ads click-through default 30 days (up to 90),
   engaged-view default 3 days, view-through default 1 day [S68]. Meta
   windows are in [attribution](attribution.md).
@@ -142,7 +143,7 @@ of results.
 - **Core Web Vitals**: Largest Contentful Paint 2.5 seconds or less,
   Interaction to Next Paint 200 milliseconds or less, Cumulative Layout
   Shift 0.1 or less, each at the 75th percentile of page loads, split by
-  mobile and desktop [S40].
+  mobile and desktop [unverified].
 - Speed matters to conversion, but the size of the effect is from case
   studies, not a law; do not promise a lift from a speed fix.
 
@@ -157,4 +158,4 @@ of results.
 - A very high click conversion rate (above 25 percent for leads):
   duplicate firing or a thank-you page reloaded [judgment].
 - Engagement rate collapses to near zero: the tag fires on a single
-  event; session start or page view is missing [S88].
+  event; session start or page view is missing [unverified].

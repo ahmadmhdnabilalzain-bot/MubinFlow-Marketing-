@@ -12,28 +12,28 @@ use for a cause question that has no test design; see
 
 - **Significance level (alpha)**: the false-positive rate you accept;
   5 percent is the usual choice. The **p-value** is the probability of
-  data at least this extreme if there is truly no difference [S121]. It
+  data at least this extreme if there is truly no difference . It
   is not the probability that the result is a fluke or that the variant
   is better; a p-value does not measure effect size or importance, and a
-  threshold alone should not decide [S102].
+  threshold alone should not decide .
 - **Power**: the chance of detecting a real effect of a stated size;
-  80 percent is the usual design value [S122].
+  80 percent is the usual design value .
 - **Minimum detectable effect (MDE)**: the smallest difference the test
   is designed to detect; it is the delta in the sample-size formula
   [S97]. Choose it from the business: the smallest lift that would pay
   for the change.
 - **Confidence interval**: a 95 percent interval describes how often the
   method covers the truth over many repeats; it is not a 95 percent
-  chance that this one interval contains it [S123]. Report the interval
+  chance that this one interval contains it . Report the interval
   with the lift.
 
 ## Sample size
 
-For two equal groups, per group [S97][S99][S100]:
+For two equal groups, per group [S97]:
 
 n = (z_alpha/2 + z_power)^2 x [p1(1-p1) + p2(1-p2)] / (p1 - p2)^2
 
-with z_alpha/2 = 1.96 for a two-sided 5 percent test [S101], and z_power
+with z_alpha/2 = 1.96 for a two-sided 5 percent test , and z_power
 = 0.8416 for 80 percent power or 1.2816 for 90 percent power (standard
 normal quantiles, computed). The rule of thumb is n = 16 x sigma^2 /
 delta^2 per variant for 95 percent confidence and 80 percent power,
@@ -96,7 +96,7 @@ use exact methods or avoid inference.
 ### Zero events: rule of three
 
 If 0 of n trials show an event, an approximate 95 percent upper limit
-for its rate is 3/n [S110]. Example: 0 leads from 1,500 clicks on a
+for its rate is 3/n . Example: 0 leads from 1,500 clicks on a
 channel: the true rate could still be up to 0.2 percent (3/1,500). Do not
 say "this channel does not convert"; say "no leads yet; with this many
 clicks the rate is below about 0.2 percent".
@@ -132,7 +132,7 @@ Rules:
    predefine a stricter stop boundary. Record that you did.
 4. Run in whole weeks and for at least one to two weeks; behaviour
    differs by day of week, and novelty and primacy effects can need
-   several weeks [S98][S108].
+   several weeks [S98].
 
 ## Multiple comparisons
 
@@ -140,13 +140,13 @@ Checking many metrics, variants, segments or creative pairs gives many
 chances for a false positive. With 20 independent tests at 5 percent the
 chance of at least one false positive is 1 - 0.95^20 = 64 percent.
 - **Bonferroni**: test each of m comparisons at alpha / m; controls the
-  chance of any false positive; conservative [S104].
+  chance of any false positive; conservative .
 - **Holm**: sort p-values, compare the k-th smallest with alpha / (m + 1
   - k), stop at the first failure; never less powerful than Bonferroni
-  [S104].
+  .
 - **Benjamini-Hochberg**: controls the false discovery rate (the expected
   share of rejections that are false); find the largest k with p(k) <=
-  (k/m) x alpha and reject the k smallest [S105].
+  (k/m) x alpha and reject the k smallest .
 
 ### Worked example 3: five metrics
 
@@ -164,7 +164,7 @@ analysis after a flat result is a search for noise.
 
 If a test is meant to split 50/50 and the observed split differs by more
 than chance allows, the data are broken, and the result cannot be
-trusted. Check with a chi-square goodness-of-fit test [S106][S107].
+trusted. Check with a chi-square goodness-of-fit test [S106].
 Microsoft Research fails an experiment at p below 0.0005, which it calls
 conservative [S106]; use that threshold.
 
@@ -182,12 +182,12 @@ restart.
 
 ## Other traps
 
-- **Twyman's law**: a result that looks too good is usually wrong [S109];
+- **Twyman's law**: a result that looks too good is usually wrong ;
   check tracking before celebrating.
 - **Regression to the mean**: an extreme week is followed by a more
-  ordinary one [S112]; do not credit the change you made after a bad week.
+  ordinary one ; do not credit the change you made after a bad week.
 - **Simpson's paradox**: a trend in each group can reverse when the groups
-  are pooled [S111]; compare like with like (mobile with mobile) and
+  are pooled ; compare like with like (mobile with mobile) and
   watch traffic-mix shifts.
 - **Novelty effect**: a new design may draw curiosity clicks that fade
   [S98]; check whether the lift persists for returning users.
