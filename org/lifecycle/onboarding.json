@@ -28,16 +28,20 @@
       "releasedBy": "person"
     },
     "client-brief": {
-      "needs": [
-        {
-          "artifact": "proposal",
-          "status": "draft"
-        }
-      ],
+      "needs": [],
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "person",
+      "needsWhen": [
+        {
+          "artifact": "proposal",
+          "status": "draft",
+          "when": "the client came by a proposal",
+          "whenId": "came-by-proposal",
+          "holdsWhen": "client"
+        }
+      ]
     },
     "access-checklist": {
       "needs": [
@@ -69,8 +73,14 @@
     },
     "arabic-brand-sheet": {
       "needs": [
-        { "artifact": "client-brief", "status": "signed-off" },
-        { "artifact": "marketing-strategy", "status": "signed-off" }
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        }
       ],
       "cadence": "once",
       "clientApproval": "always",

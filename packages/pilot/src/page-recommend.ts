@@ -43,6 +43,16 @@ function positions(e: Rec): string {
     + `: ${esc(r.note ?? "no note")}</li>`).join("")}</ul>`;
 }
 
+function budgetOf(d: RunData): string {
+  const b = d.budgets.at(-1);
+  if (!b) return "<p>No budget is entered.</p>";
+  const how = b.via === "tier-choice" ? "written from the client's choice"
+    : "entered by the client";
+  return `<p>The budget, ${how}: AED ${esc(b.budgets.contentCreating)} for `
+    + `content and AED ${esc(b.budgets.boostingAndOthers)} for boosting `
+    + `(${esc(b.period)}).</p>`;
+}
+
 function decision(e: Rec): string {
   const sign = e.signOff ? `The ${esc(e.signOff.by)} signed it on ${esc(
     e.signOff.date)}.` : "It is not signed.";
@@ -64,7 +74,7 @@ export function recommendationSection(d: RunData): string {
     + (rec && e ? `<p><a href="#${docId(rec.key)}">The document</a>, made by `
       + `<b>${esc(e.author)}</b>, status ${esc(e.status)}.</p>`
       + `<h4>The reviewers' positions</h4>${positions(e)}`
-      + `<h4>The signer's decision</h4>${decision(e)}`
+      + `<h4>The signer's decision</h4>${decision(e)}${budgetOf(d)}`
       : "<p class=n>It starts when all nine are signed.</p>");
   return section("recommendation", "The agency's recommendation",
     "What each discipline saw from outside, who signed it, what the "

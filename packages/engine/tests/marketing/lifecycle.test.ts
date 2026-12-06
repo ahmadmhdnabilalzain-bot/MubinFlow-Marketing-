@@ -186,7 +186,8 @@ const has = (artifact: string, status = "signed-off", version = 1,
 describe("version 2 and the roadmap", () => {
   const id = Object.keys(MARKETING_LIFECYCLE).find((x) =>
     row(x).needsV2)! as MarketingArtifactId;
-  const v1 = row(id).needs.map((n) => has(n.artifact));
+  const v1 = row(id).needs.map((n) => has(n.artifact, "signed-off", 1,
+    n.clientApproved === true));
   const v2 = row(id).needsV2!.map((n) => has(n.artifact, "signed-off", 1,
     n.clientApproved === true));
   const mine = (version = 1, status = "signed-off") => has(id, status,
@@ -218,6 +219,7 @@ describe("version 2 and the roadmap", () => {
       has("client-brief", "released", 1, true),
       has("access-checklist"), has("measurement-plan"),
       has("marketing-strategy", "released", 1, true),
+      has("agency-recommendation", "released", 1, true),
       has("budget-allocation"), has("research-dossier"),
     ];
     const first = starts(have).find((s) => s.artifact === "measurement-plan");
