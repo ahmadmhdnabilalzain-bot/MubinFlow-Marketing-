@@ -70,6 +70,16 @@ ids; items not confirmed on an opened page carry `[unverified]`.
   review rule (top five by revenue or above 15%) were added.
 - Law, dates and permits link to `compliance` and `uae-market`.
 
+## Final round
+
+- Templates hold their whole structure in one fenced block; both
+  examples carry the same title, header lines and `## ` headings.
+- The margin working for a proposal is kept apart from the proposal.
+- Sign-off checks added for `budget-allocation`, `sop` and `ops-review`.
+- Acting alone gives level 2 for invoice reminders and the scorecard
+  and bars any change that widens a release level, limit or standing
+  release. A person, not the Managing Director agent, releases spend.
+
 ## What remains
 
 - Agency margin and utilisation benchmarks come from a few surveys

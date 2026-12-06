@@ -12,8 +12,8 @@ responsibility.
 1. A named human is accountable for every client-facing output. NIST's
    framework says accountability presupposes transparency and that human
    oversight processes should be defined, assessed and documented [S26].
-2. The release level is earned per client and per task type, and can be reduced
-   in one step.
+2. The release level is earned per client and per task type, and can
+   be reduced in one step.
 3. Tell clients how AI is used before they sign and in every report.
 4. Log every approval; an item without an approval record does not
    count as approved.
@@ -64,12 +64,14 @@ proposal-and-sow-anatomy.md)).
 
 ## Personal data
 
-The UAE Federal Decree-Law 45 of 2021 requires consent for processing
-subject to exceptions and gives people a right to object to automated
-decisions, with exceptions [S24]. Do not feed customer lists into tools
-without the client's written permission and a data-processing term in the
-contract. Guidance on the UAE national approach: the UAE's AI Charter
-stresses human oversight and accountability [S25].
+The UAE data protection law (Federal Decree-Law 45 of 2021) requires
+consent for processing, with exceptions, and gives people a right to
+object to automated decisions, with exceptions [S24]. The rules, and
+what to do about them, are in the [compliance](../../compliance/SKILL.md)
+pack, file on data protection. Do not feed customer lists into tools
+without the client's written permission and a data-processing term in
+the contract. The UAE's AI Charter stresses human oversight and
+accountability [S25].
 
 ## Accountability for errors
 
