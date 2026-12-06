@@ -2,7 +2,7 @@
 // and the media job that stands for it. A render made on the studio
 // costs nothing to buy, and its job is still written, with its time.
 import {
-  MARKETING_RENDER_LIMITS, MARKETING_RENDER_STALE_MINUTES,
+  marketingIsId, MARKETING_RENDER_LIMITS, MARKETING_RENDER_STALE_MINUTES,
   type MarketingMediaRenderInput, type MarketingRenderMode,
 } from "@payroll/contract";
 import {
@@ -17,9 +17,12 @@ type Mode = MarketingRenderMode;
 const KIND: Record<string, "short-video" | "image"> = {
   "video-deliverable": "short-video", "design-deliverable": "image" };
 
-/** The id of a piece's record, made from the client and the slot key. */
+/** The id of a piece's record: a key that is a lower-case UUID is used
+ * as it is; any other key gives `marketingKeyedId("piece", client,
+ * key)`. This is the rule of `marketingPieceIdOf` in unit W1, so the
+ * two meet when both are merged; use that function here once it is. */
 export const marketingPieceId = (client: string, key: string) =>
-  marketingKeyedId("piece", client, key);
+  marketingIsId(key) ? key : marketingKeyedId("piece", client, key);
 
 /** The step id of the nth render of a mode. Each render is a step of
  * its own, at attempt one, so 4k's attempts never count it and the

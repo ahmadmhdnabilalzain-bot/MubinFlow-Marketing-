@@ -144,3 +144,17 @@ describe("media_render: a job left queued", () => {
     expect(await states(r)).toEqual(["queued", "succeeded"]);
   });
 });
+
+describe("the id of a piece", () => {
+  it("is a UUID key as it is, and any other key keyed", async () => {
+    const { marketingPieceId } = await import(
+      "../../../src/marketing/services/toolhost-render-ledger");
+    const id = "00000000-0000-4000-8000-0000000000aa";
+    expect(marketingPieceId("demo-bakery", id)).toBe(id);
+    const k = marketingPieceId("demo-bakery", "k1");
+    expect(k).toMatch(/^[0-9a-f-]{36}$/);
+    expect(k).not.toBe(marketingPieceId("other-bakery", "k1"));
+    expect(marketingPieceId("demo-bakery", "00000000-0000-4000-8000-"
+      + "0000000000AA")).not.toBe("00000000-0000-4000-8000-0000000000AA");
+  });
+});

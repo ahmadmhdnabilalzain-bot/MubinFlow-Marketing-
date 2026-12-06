@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { MarketingAgentRun } from "@payroll/contract";
 import { END, TASK, fakeHost, make, scripted } from "./kit";
@@ -26,10 +27,14 @@ describe("the prompt and tools", () => {
     const { runner } = make(s);
     await runner.run(TASK.client, { task: TASK, tools: fakeHost().host });
     const r = s.seen[0]!;
+    // The custom tools are the ones the agent file lists, in its order.
+    const file = readFileSync(new URL(
+      "../../../agents/client-onboarding/agent.md", import.meta.url), "utf8");
+    const custom = [...file.matchAll(/^ {4}name: (\w+)$/gm)]
+      .map((m) => m[1]);
+    expect(custom).toHaveLength(10);
     expect(r.tools.map((t) => t.name)).toEqual(["read", "glob", "grep",
-      "artifact_read", "artifact_submit", "review_record",
-      "signoff_decide", "release_request", "task_update", "escalate",
-      "platform_read"]);
+      ...custom]);
     expect(r.native).toEqual(["web_search", "web_fetch"]);
     expect(JSON.stringify(r.tools.find((t) => t.name === "task_update")
       ?.inputSchema)).toContain("started");
