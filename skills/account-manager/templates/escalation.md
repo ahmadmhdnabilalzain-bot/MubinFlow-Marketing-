@@ -16,42 +16,45 @@ One page, sent the same working day the trigger fires. Process:
   `client-update` v<n>, `status-report` v<n>
 
 ## Issue
-Three sentences, facts only: what happened, when, who is affected. Severity:
-red | amber (rules below the block).
+Three sentences, facts only: what happened, when, who is affected; then
+Severity: red | amber (rules below the block).
 
 ## Impact
-Money (AED), time (days), reach or customers, health score change, renewal
-risk. Each with its basis.
+Five labelled lines, each with its basis: money (AED); time (days); reach or
+customers; health score change (from, to); renewal risk (low | medium | high).
 
 ## Known and unknown
-What is confirmed, with evidence; each unknown with who will find out and by
-when (YYYY-MM-DD).
+Known: what is confirmed, with evidence. Unknown: each unknown with who will
+find out (agent id or named person with role) and by when (YYYY-MM-DD).
 
 ## Told to the client
 The exact words, who said them, when, which channel. If nothing yet, the
 planned time.
 
 ## Options
-Two to four: cost (AED), risk, effect on the client, effect on the team.
-Include "do nothing" if it is a real option.
+Two to four, each naming: cost (AED); risk; effect on the client; effect on the
+team. Include "do nothing" if it is a real option.
 
 ## Recommendation
 The option you choose, in one sentence, and what you would say to the client.
 
 ## Timeline
-Dated events (YYYY-MM-DD hh:mm) with links to messages, files and reports.
+| When | What happened | Evidence |
+|---|---|---|
+One row per event: YYYY-MM-DD HH:MM; what; link to the message, file or report.
 
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-One row for the decision needed (the decision, who decides, deadline, what
-happens with no decision), and one per unknown still to resolve and per
-prevention step.
+One row for the decision needed (the decision, who decides, what happens with
+no decision), and one per unknown still to resolve and per prevention step.
+Owner is an agent id, `client` or a named person with role. Due is a date
+(YYYY-MM-DD) or a dash; put an hour in the item's text.
 
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `managing-director` | Decide; call the client where needed | date and time |
+| `managing-director` | Decide; call the client where needed | date |
 ```
 
 Severity rules (outside the block):

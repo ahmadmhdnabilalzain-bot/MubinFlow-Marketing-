@@ -17,32 +17,34 @@ and on any red status; two pages. Process:
 - Sign-off: `managing-director`, YYYY-MM-DD
 
 ## Account summary
-Sector, services, start date, term, fee (AED a month), media budget (AED a
-month), renewal date (YYYY-MM-DD), team. One line of the client's own words.
+Sector; services; start date (YYYY-MM-DD); term in months; fee (AED a month);
+media budget (AED a month); renewal date (YYYY-MM-DD); team as agent ids.
+One line of the client's own words.
 
 ## Goals and results
-Each goal: target, baseline from `client-brief`, actual, status (ahead | on
-track | behind), and whether it is the primary goal.
+Each goal naming: target; baseline from `client-brief`; actual; status (ahead
+| on track | behind); primary or secondary.
 
 ## Health
 Five scores, each 0 to 20 with its evidence; total (0 to 100) and band
-(green | amber | red); last three totals; the weakest dimension; churn signals
-present, each with a date.
+(green | amber | red); the last three monthly totals with their dates
+(YYYY-MM-DD); the weakest dimension; churn signals present, each with a date
+(YYYY-MM-DD).
 
 ## Stakeholders
 Each person: role (economic buyer | day-to-day contact | approver | blocker),
 attitude (champion | neutral | sceptic), last contact (YYYY-MM-DD); gaps.
 
 ## Commercial position
-Invoiced, paid and overdue days; effective hourly rate against target
-(percent); absorbed hours; account margin against target (percentage points);
-pending `change-order` ids.
+Invoiced (AED); paid (AED); overdue days; effective hourly rate against target
+(percent); absorbed hours a month; account margin against target (percentage
+points); pending `change-order` ids, or "none".
 
 ## Growth
-Each opportunity: trigger, business case in the client's goal metric and, for
-money, in contribution (AED), cost (AED), probability (judgment), date to
-raise. Apply the stop rule: none while the primary goal is under 90 percent
-of target or health is under 60.
+Each opportunity naming: trigger; business case in the client's goal metric;
+contribution (AED a year); cost (AED); probability (low | medium | high);
+date to raise (YYYY-MM-DD). Apply the stop rule: none while the primary goal
+is under 90 percent of target or health is under 60.
 
 ## Next quarter
 What we stop, start and continue; the renewal proof pack; the review date
@@ -52,7 +54,8 @@ What we stop, start and continue; the renewal proof pack; the review date
 | Item | Owner | Due |
 |---|---|---|
 One row per risk with its save action, per decision needed (from the Managing
-Director or the client) and per top action. Due is YYYY-MM-DD.
+Director or the client) and per top action. Owner is an agent id, `client` or a
+named person with role. Due is a date (YYYY-MM-DD) or a dash.
 
 ## Hand-off
 | To | What they do next | By |

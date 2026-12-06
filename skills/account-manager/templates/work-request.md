@@ -23,17 +23,18 @@ Voice notes as a transcript; never edited.
 baseline; who judges success (name and role).
 
 ## Ask
-Deliverables with format, size, language and quantity; audience; the one
-message and call to action; mandatories and exclusions.
+Per deliverable: format, size, language, quantity. Then: audience; the one
+message and call to action; mandatories (what must appear); exclusions.
 
 ## Scope check
 One value: in scope | in scope over volume | out of scope; the scope line
-quoted; for out of scope, the `change-order` id.
+quoted; the `change-order` id, or "none" when the value is in scope.
 
 ## Constraints
-Delivery, review and live dates (YYYY-MM-DD); budget (AED) or hours; assets
-supplied and missing; client approver and delegate; regulated reviews with
-lead times in working days.
+Delivery date, review date and live date (YYYY-MM-DD); hours; media budget
+(AED); assets supplied and assets missing with who brings them; client
+approver and delegate (name and role); regulated reviews with lead times in
+working days, or "Not applicable:" and why.
 
 ## Assumptions
 Each assumption, marked confirmed | not confirmed, with how it will be
@@ -43,7 +44,8 @@ confirmed.
 | Item | Owner | Due |
 |---|---|---|
 One row per question sent to the client, risk, dependency on client assets and
-feasibility confirmation still owed by a specialist.
+feasibility confirmation still owed by a specialist. Owner is an agent id,
+`client` or a named person with role. Due is a date (YYYY-MM-DD) or a dash.
 
 ## Hand-off
 | To | What they do next | By |
