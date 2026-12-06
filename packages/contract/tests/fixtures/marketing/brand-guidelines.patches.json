@@ -1,0 +1,331 @@
+[
+  {
+    "path": "envelope.openItems.2.due",
+    "example": "on change",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "not a date; the due date is left out"
+      ]
+    }
+  },
+  {
+    "path": "body.logoSystem.versions",
+    "example": {
+      "$lines": [
+        "Scripts: Latin wordmark ... Arabic logotype ...",
+        "bilingual lockup stacks Arabic above Latin"
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for the scripts line"
+      ]
+    }
+  },
+  {
+    "path": "body.logoSystem.minimumSizes",
+    "example": "one line joining both sizes",
+    "fixture": "two entries",
+    "why": "joined two fields in one line"
+  },
+  {
+    "path": "body.logoSystem.colourVersions",
+    "example": {
+      "$lines": [
+        "Files: SVG, PDF, PNG; positive, reversed, one-colour"
+      ]
+    },
+    "fixture": [
+      "positive",
+      "reversed",
+      "one-colour"
+    ],
+    "why": {
+      "$lines": [
+        "colour versions and file list joined in one line"
+      ]
+    }
+  },
+  {
+    "path": "body.logoSystem.files",
+    "example": {
+      "$lines": [
+        "Files: SVG, PDF, PNG; positive, reversed, one-colour"
+      ]
+    },
+    "fixture": [
+      "SVG",
+      "PDF",
+      "PNG"
+    ],
+    "why": {
+      "$lines": [
+        "colour versions and file list joined in one line"
+      ]
+    }
+  },
+  {
+    "path": {
+      "$lines": [
+        "body.distinctiveAssets.assets.1.rule"
+      ]
+    },
+    "example": "The example gives no value",
+    "fixture": "Bag colour is burnt orange C8682F",
+    "why": "the rule for asset 2 is missing"
+  },
+  {
+    "path": {
+      "$lines": [
+        "body.distinctiveAssets.assets.2.rule"
+      ]
+    },
+    "example": "The example gives no value",
+    "fixture": "The promise is five days",
+    "why": "the rule for asset 3 is missing"
+  },
+  {
+    "path": "body.colour.colours.*.rgb",
+    "example": "no RGB",
+    "fixture": {
+      "notKnown": "Not in the example"
+    },
+    "why": {
+      "$lines": [
+        "template names RGB; example gives HEX only"
+      ]
+    }
+  },
+  {
+    "path": "body.colour.colours.*.cmyk",
+    "example": "no CMYK",
+    "fixture": {
+      "notKnown": "Not in the example"
+    },
+    "why": {
+      "$lines": [
+        "template names CMYK; example gives HEX only"
+      ]
+    }
+  },
+  {
+    "path": "body.colour.colours.*.pantone",
+    "example": "no Pantone",
+    "fixture": {
+      "notKnown": "Not in the example"
+    },
+    "why": {
+      "$lines": [
+        "template names Pantone; example gives HEX only"
+      ]
+    }
+  },
+  {
+    "path": "body.colour.accent.use",
+    "example": "used on subscription items only",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "no template field for the use of a colour"
+      ]
+    }
+  },
+  {
+    "path": "body.colour.contrast",
+    "example": {
+      "$lines": [
+        "orange is for large text 24 px or bigger and",
+        "graphics; [S1]"
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "no template field for the rule beside a ratio"
+      ]
+    }
+  },
+  {
+    "path": "body.typography.weightPairs",
+    "example": {
+      "$lines": [
+        "headings 700, body 400, inside the Latin line"
+      ]
+    },
+    "fixture": {
+      "$lines": [
+        "headings 700, body 400, with matching weights in",
+        "Arabic"
+      ]
+    },
+    "why": {
+      "$lines": [
+        "weights were joined to the family line"
+      ]
+    }
+  },
+  {
+    "path": {
+      "$lines": [
+        "body.typography.sizesAndLineHeights"
+      ]
+    },
+    "example": "two separate lines",
+    "fixture": "one prose field",
+    "why": "sizes and line heights joined"
+  },
+  {
+    "path": "body.layout.rtlMirroring",
+    "example": "no RTL mirroring rule",
+    "fixture": {
+      "$lines": [
+        "paragraphs of three lines or more align to their own",
+        "language [S5]."
+      ]
+    },
+    "why": "plainest value the text supports"
+  },
+  {
+    "path": "body.imagery.framing",
+    "example": "The example gives no value",
+    "fixture": {
+      "$lines": [
+        "Close-ups of hands, beans and steam"
+      ]
+    },
+    "why": "plainest value the text supports"
+  },
+  {
+    "path": "body.imagery.authenticity",
+    "example": "The example gives no value",
+    "fixture": {
+      "$lines": [
+        "Real customers and roasters; no staged coffee",
+        "lifestyle with models"
+      ]
+    },
+    "why": "plainest value the text supports"
+  },
+  {
+    "path": "body.imagery.references",
+    "example": "one reference",
+    "fixture": [
+      {
+        "$lines": [
+          "close-ups of the roast being poured"
+        ]
+      }
+    ],
+    "why": {
+      "$lines": [
+        "template says five; example gives one; not invented"
+      ]
+    }
+  },
+  {
+    "path": "body.imagery.antiReferences",
+    "example": "one anti-reference",
+    "fixture": [
+      {
+        "$lines": [
+          "stock flat-lays with laptop and croissant"
+        ]
+      }
+    ],
+    "why": {
+      "$lines": [
+        "template says five; example gives one; not invented"
+      ]
+    }
+  },
+  {
+    "path": "body.imagery.light",
+    "example": "Colour grade: warm, lifted blacks",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "no template field for the colour grade"
+      ]
+    }
+  },
+  {
+    "path": "body.imagery.consentRules",
+    "example": "no consent-form rule in Imagery",
+    "fixture": "the assignment rule from Rights",
+    "why": "plainest value the text supports"
+  },
+  {
+    "path": "body.motionAndSound.timings",
+    "example": "joined with the logo reveal line",
+    "fixture": {
+      "$lines": [
+        "1.2 seconds reveal, then a static frame for a second"
+      ]
+    },
+    "why": "timings and logo animation joined"
+  },
+  {
+    "path": "body.voiceAndMessaging.toneDial",
+    "example": "The example gives no value",
+    "fixture": "the three trait pairs joined",
+    "why": "plainest value the text supports"
+  },
+  {
+    "path": "body.voiceAndMessaging.proofBank",
+    "example": "The example gives no value",
+    "fixture": [
+      "roast date",
+      "five-day delivery"
+    ],
+    "why": "taken from the pillars line"
+  },
+  {
+    "path": "body.voiceAndMessaging.sampleLine",
+    "example": {
+      "$lines": [
+        "Sample line, English: \"Roasted Tuesday. Brewed",
+        "Friday.\""
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "no template field for an English sample"
+      ]
+    }
+  },
+  {
+    "path": "body.rights.fileHolder",
+    "example": "The example gives no value",
+    "fixture": {
+      "notKnown": "Not in the example"
+    },
+    "why": "who holds the files is not stated"
+  },
+  {
+    "path": "body.governance.turnaroundDays",
+    "example": "The example gives no value",
+    "fixture": {
+      "notKnown": "Not in the example"
+    },
+    "why": "turnaround is not stated"
+  },
+  {
+    "path": "body.governance.versionRules",
+    "example": "The example gives no value",
+    "fixture": {
+      "notKnown": "Not in the example"
+    },
+    "why": "version rules are not stated"
+  },
+  {
+    "path": "body.governance.contact",
+    "example": "The example gives no value",
+    "fixture": {
+      "notKnown": "Not in the example"
+    },
+    "why": "contact is not stated"
+  }
+]

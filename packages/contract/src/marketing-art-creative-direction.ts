@@ -1,0 +1,150 @@
+import { z } from "zod";
+import { IsoDate, Lang, Money, text } from "./primitives";
+import {
+  marketingKnown,
+  marketingProse,
+  marketingSection,
+  marketingTable,
+} from "./marketing-fields";
+import { MarketingAssetType, MarketingRatio } from "./marketing-fields-b4a";
+import { marketingArtifact } from "./marketing-envelope";
+
+const Score = z.number().int().min(0).max(3);
+
+const Territory = z.strictObject({
+  name: text(1, 120),
+  truth: text(1, 300),
+  tone: text(1, 200),
+  scores: z.strictObject({
+    fit: Score, distinct: Score, legs: Score, craft: Score,
+  }),
+  outcome: z.enum(["kept", "dropped"]),
+  why: marketingProse(500),
+});
+
+const Beat = z.strictObject({
+  startSecond: z.number().int().min(0),
+  endSecond: z.number().int().min(1),
+  beat: marketingProse(600),
+});
+
+const Execution = z.strictObject({
+  assetId: text(1, 40),
+  channel: text(1, 120),
+  type: MarketingAssetType,
+  ratio: MarketingRatio,
+  language: z.array(Lang).min(1),
+  hook: text(1, 300),
+  callToAction: text(1, 200),
+});
+
+const Summary = marketingSection({
+  territory: text(1, 200),
+  idea: marketingProse(800),
+  audienceAction: text(1, 300),
+});
+
+const Problem = marketingSection({
+  objective: marketingProse(600),
+  audience: marketingProse(600),
+  obstacle: marketingProse(800),
+  insight: marketingProse(800),
+});
+
+const Idea = marketingSection({
+  headline: text(1, 200),
+  repeatingDevice: marketingProse(800),
+  swapTest: marketingProse(600),
+  fixed: marketingProse(600),
+});
+
+const Languages = marketingSection({
+  howWritten: marketingProse(800),
+  whereArabicLeads: marketingProse(600),
+  lockups: marketingKnown(text(1, 300)),
+});
+
+const LookAndSound = marketingSection({
+  imagery: marketingProse(1200),
+  colour: text(1, 300),
+  typography: text(1, 300),
+  motion: text(1, 300),
+  sound: text(1, 300),
+});
+
+const FixedAndFlexible = marketingSection({
+  fixed: z.array(text(1, 300)).min(1),
+  flexible: z.array(text(1, 300)).min(1),
+});
+
+const Rights = marketingSection({
+  assetRights: marketingTable(z.strictObject({
+    assetType: text(1, 120),
+    licenceStatus: marketingProse(500),
+  }), { min: 1 }),
+  culturalChecks: marketingTable(z.strictObject({
+    check: text(1, 300),
+    reviewer: text(1, 160),
+    date: IsoDate,
+  }), { min: 1 }),
+});
+
+const Production = marketingSection({
+  plan: marketingProse(600),
+  outputs: text(1, 300),
+  estimate: marketingKnown(Money),
+  options: marketingTable(z.strictObject({
+    name: text(1, 80),
+    scope: text(1, 300),
+  }), { min: 2, max: 2 }),
+});
+
+const Testing = marketingSection({
+  hypothesis: marketingProse(500),
+  variable: text(1, 300),
+  primaryMetric: text(1, 300),
+  stopDate: marketingKnown(IsoDate),
+});
+
+/** The body of the creative direction, one key per section. */
+export const MarketingCreativeDirectionBody = z.strictObject({
+  summary: Summary,
+  theProblem: Problem,
+  territoriesExplored: marketingTable(Territory, { min: 3, max: 3 }),
+  theIdea: Idea,
+  theStory: marketingTable(Beat, { min: 1 }),
+  executionsByChannel: marketingTable(Execution, { min: 1 }),
+  arabicAndEnglish: Languages,
+  lookAndSound: LookAndSound,
+  fixedAndFlexible: FixedAndFlexible,
+  rightsAndCulturalRecord: Rights,
+  productionAndBudget: Production,
+  testingPlan: Testing,
+});
+export type MarketingCreativeDirectionBody =
+  z.infer<typeof MarketingCreativeDirectionBody>;
+
+/** The whole creative direction document: frame and body. */
+export const MarketingCreativeDirection =
+  marketingArtifact("creative-direction", MarketingCreativeDirectionBody);
+export type MarketingCreativeDirection =
+  z.infer<typeof MarketingCreativeDirection>;
+
+/** Template heading -> body key. */
+export const MARKETING_CREATIVE_DIRECTION_SECTIONS = {
+  "Summary": "summary",
+  "The problem": "theProblem",
+  "Territories explored": "territoriesExplored",
+  "The idea": "theIdea",
+  "The story": "theStory",
+  "Executions by channel": "executionsByChannel",
+  "Arabic and English": "arabicAndEnglish",
+  "Look and sound": "lookAndSound",
+  "Fixed and flexible": "fixedAndFlexible",
+  "Rights and cultural record": "rightsAndCulturalRecord",
+  "Production and budget": "productionAndBudget",
+  "Testing plan": "testingPlan",
+} as const;
+
+/** Body keys that hold header facts and have no `## ` heading. */
+export const MARKETING_CREATIVE_DIRECTION_HEADER = [] as const;

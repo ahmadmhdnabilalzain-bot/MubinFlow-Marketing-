@@ -1,0 +1,30 @@
+import { describe, expect, it } from "vitest";
+import {
+  MarketingCreativeDirection,
+} from "../src/marketing-art-creative-direction";
+import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
+
+const good = loadFixture("creative-direction");
+const path = (p: string, v: unknown) =>
+  firstIssuePath(MarketingCreativeDirection, withPath(good, p, v));
+
+describe("creative-direction", () => {
+  it("accepts the pack's example", () => {
+    const r = MarketingCreativeDirection.safeParse(good);
+    expect(r.success ? [] : r.error.issues).toEqual([]);
+  });
+  it.each([
+    ["a missing insight", "body.theProblem.insight", undefined],
+    ["a score of 4", "body.territoriesExplored.0.scores.fit", 4],
+    ["a ratio that is not listed", "body.executionsByChannel.0.ratio",
+      "2x3"],
+    ["two territories", "body.territoriesExplored",
+      [(good.body as any).territoriesExplored[0],
+        (good.body as any).territoriesExplored[1]]],
+    ["one option", "body.productionAndBudget.options",
+      [{ name: "A", scope: "x" }]],
+    ["a stop date that is words", "body.testingPlan.stopDate", "soon"],
+  ])("rejects %s, at its path", (_n, p, value) => {
+    expect(path(p, value)).toBe(p);
+  });
+});
