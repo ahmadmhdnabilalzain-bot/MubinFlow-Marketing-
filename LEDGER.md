@@ -1869,3 +1869,21 @@ The owner's words are in
   offer at set-up or when starting the campaign. The lead ties
   this to the rule that a claim needs its proof (4ap): the proof
   of an offer is the client's own entry.
+
+### 4bb. The repository is the lead's to set up properly (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-47.md`.
+
+- **The lead may do what a proper repository needs**, while it
+  stays public until the product is finished and running: the
+  default branch holds the work, a readme, a quick check on
+  every pull request, pull requests opened and merged by the
+  lead once its own checks pass. This replaces the earlier rule
+  that a pull request waits for the owner's word.
+- **What does not change:** no client's name, figures or secrets
+  in any pushed file (4ag). The owner has said he does not mind
+  the library of fields and leaders (4ba) living here; the lead
+  keeps it to what was observed, with its source and date, and
+  out of it any judgement of a named business that a reader
+  could take as a statement of fact about its quality.
