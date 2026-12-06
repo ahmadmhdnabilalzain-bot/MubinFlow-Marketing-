@@ -61,7 +61,7 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: chromakey, despill, premultiply, alphamerge, hqdn3d, minterpolate, delogo options
+- supports: chromakey, despill, premultiply, alphamerge, hqdn3d, minterpolate
 
 ## S8
 - title: ASC CDL
