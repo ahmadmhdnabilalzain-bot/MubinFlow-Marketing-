@@ -1,0 +1,872 @@
+{
+  "note": "Needs, cadence and order of work; rules: hand-offs.md section 4.",
+  "artifacts": {
+    "proposal": {
+      "needs": [],
+      "cadence": "once"
+    },
+    "client-brief": {
+      "needs": [
+        {
+          "artifact": "proposal",
+          "status": "draft"
+        }
+      ],
+      "cadence": "once"
+    },
+    "access-checklist": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once"
+    },
+    "onboarding-pack": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "access-checklist",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once"
+    },
+    "resource-confirmation": {
+      "needs": [
+        {
+          "artifact": "proposal",
+          "status": "draft"
+        },
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "access-checklist",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "onboarding-pack",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once"
+    },
+    "research-dossier": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off",
+          "version": "v1"
+        }
+      ],
+      "cadence": "once"
+    },
+    "measurement-plan": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "access-checklist",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once",
+      "needsV2": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "budget-allocation",
+          "status": "signed-off"
+        }
+      ],
+      "versions": [
+        "v1 before the strategy",
+        "v2 after it"
+      ]
+    },
+    "marketing-strategy": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off",
+          "version": "v1"
+        },
+        {
+          "artifact": "research-dossier",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once"
+    },
+    "budget-allocation": {
+      "needs": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "quarterly"
+    },
+    "roadmap-90d": {
+      "needs": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off",
+          "version": "v2"
+        }
+      ],
+      "cadence": "quarterly"
+    },
+    "content-pillars": {
+      "needs": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "research-dossier",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "quarterly"
+    },
+    "project-plan": {
+      "needs": [
+        {
+          "artifact": "roadmap-90d",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "onboarding-pack",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "resource-confirmation",
+          "status": "draft"
+        }
+      ],
+      "cadence": "once"
+    },
+    "task-log": {
+      "needs": [],
+      "cadence": "weekly"
+    },
+    "status-report": {
+      "needs": [
+        {
+          "artifact": "project-plan",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "task-log",
+          "status": "draft"
+        }
+      ],
+      "cadence": "weekly"
+    },
+    "work-request": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "proposal",
+          "status": "draft"
+        },
+        {
+          "artifact": "roadmap-90d",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "on-event"
+    },
+    "change-order": {
+      "needs": [
+        {
+          "artifact": "proposal",
+          "status": "draft"
+        },
+        {
+          "artifact": "roadmap-90d",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "work-request",
+          "status": "draft"
+        }
+      ],
+      "cadence": "on-event"
+    },
+    "brand-guidelines": {
+      "needs": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "research-dossier",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once"
+    },
+    "creative-brief": {
+      "needs": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "content-pillars",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "work-request",
+          "status": "draft"
+        },
+        {
+          "artifact": "research-dossier",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "per-campaign"
+    },
+    "creative-direction": {
+      "needs": [
+        {
+          "artifact": "creative-brief",
+          "status": "draft"
+        },
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "content-pillars",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "research-dossier",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "per-campaign"
+    },
+    "copy-deliverable": {
+      "needs": [
+        {
+          "artifact": "creative-brief",
+          "status": "draft"
+        },
+        {
+          "artifact": "creative-direction",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "per-campaign"
+    },
+    "design-deliverable": {
+      "needs": [
+        {
+          "artifact": "creative-brief",
+          "status": "draft"
+        },
+        {
+          "artifact": "creative-direction",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "brand-guidelines",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "copy-deliverable",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "per-campaign"
+    },
+    "review-decision": {
+      "needs": [],
+      "cadence": "on-event"
+    },
+    "content-calendar": {
+      "needs": [
+        {
+          "artifact": "content-pillars",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "monthly"
+    },
+    "video-brief": {
+      "needs": [
+        {
+          "artifact": "content-calendar",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "content-pillars",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "brand-guidelines",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "monthly"
+    },
+    "community-rules": {
+      "needs": [
+        {
+          "artifact": "brand-guidelines",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "quarterly"
+    },
+    "engagement-log": {
+      "needs": [
+        {
+          "artifact": "community-rules",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "weekly"
+    },
+    "publishing-log": {
+      "needs": [
+        {
+          "artifact": "content-calendar",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "copy-deliverable",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "design-deliverable",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "on-event"
+    },
+    "seo-audit": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "access-checklist",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off",
+          "version": "v1"
+        }
+      ],
+      "cadence": "quarterly"
+    },
+    "keyword-map": {
+      "needs": [
+        {
+          "artifact": "research-dossier",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "quarterly"
+    },
+    "seo-change-set": {
+      "needs": [
+        {
+          "artifact": "seo-audit",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "keyword-map",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "monthly"
+    },
+    "paid-media-plan": {
+      "needs": [
+        {
+          "artifact": "budget-allocation",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "keyword-map",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "research-dossier",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "quarterly"
+    },
+    "campaign-build": {
+      "needs": [
+        {
+          "artifact": "paid-media-plan",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "copy-deliverable",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "design-deliverable",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "keyword-map",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "per-campaign"
+    },
+    "cro-audit": {
+      "needs": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "performance-report",
+          "status": "draft"
+        }
+      ],
+      "cadence": "quarterly"
+    },
+    "experiment-plan": {
+      "needs": [
+        {
+          "artifact": "cro-audit",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "optimisation-plan",
+          "status": "draft"
+        }
+      ],
+      "cadence": "monthly"
+    },
+    "landing-page-spec": {
+      "needs": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "optimisation-plan",
+          "status": "draft"
+        },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "per-campaign"
+    },
+    "landing-page-build": {
+      "needs": [
+        {
+          "artifact": "landing-page-spec",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "copy-deliverable",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "design-deliverable",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "per-campaign"
+    },
+    "qa-report": {
+      "needs": [
+        {
+          "artifact": "landing-page-build",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "landing-page-spec",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "per-campaign"
+    },
+    "lifecycle-map": {
+      "needs": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "access-checklist",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "quarterly"
+    },
+    "email-campaign": {
+      "needs": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "copy-deliverable",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "design-deliverable",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "per-campaign"
+    },
+    "performance-dashboard": {
+      "needs": [
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once"
+    },
+    "performance-report": {
+      "needs": [
+        {
+          "artifact": "paid-report",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "social-report",
+          "status": "draft"
+        },
+        {
+          "artifact": "ranking-report",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "lifecycle-report",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "weekly"
+    },
+    "optimisation-plan": {
+      "needs": [
+        {
+          "artifact": "performance-report",
+          "status": "draft"
+        },
+        {
+          "artifact": "lifecycle-report",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "paid-report",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "ranking-report",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "budget-allocation",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "weekly"
+    },
+    "paid-report": {
+      "needs": [
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "weekly"
+    },
+    "social-report": {
+      "needs": [
+        {
+          "artifact": "publishing-log",
+          "status": "draft"
+        },
+        {
+          "artifact": "engagement-log",
+          "status": "draft"
+        },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "weekly"
+    },
+    "ranking-report": {
+      "needs": [
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off",
+          "version": "v1"
+        }
+      ],
+      "cadence": "monthly"
+    },
+    "lifecycle-report": {
+      "needs": [
+        {
+          "artifact": "lifecycle-map",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "email-campaign",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "monthly"
+    },
+    "client-report": {
+      "needs": [
+        {
+          "artifact": "performance-report",
+          "status": "draft"
+        },
+        {
+          "artifact": "paid-report",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "lifecycle-report",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "monthly"
+    },
+    "client-update": {
+      "needs": [
+        {
+          "artifact": "status-report",
+          "status": "draft"
+        },
+        {
+          "artifact": "performance-report",
+          "status": "draft"
+        }
+      ],
+      "cadence": "weekly"
+    },
+    "account-plan": {
+      "needs": [
+        {
+          "artifact": "client-report",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "engagement-log",
+          "status": "draft"
+        },
+        {
+          "artifact": "agency-scorecard",
+          "status": "draft"
+        }
+      ],
+      "cadence": "quarterly"
+    },
+    "escalation": {
+      "needs": [
+        {
+          "artifact": "client-report",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "client-update",
+          "status": "draft"
+        },
+        {
+          "artifact": "status-report",
+          "status": "draft"
+        }
+      ],
+      "cadence": "on-event"
+    },
+    "sop": {
+      "needs": [],
+      "cadence": "on-event"
+    },
+    "ops-review": {
+      "needs": [
+        {
+          "artifact": "task-log",
+          "status": "draft"
+        },
+        {
+          "artifact": "status-report",
+          "status": "draft"
+        }
+      ],
+      "cadence": "monthly"
+    },
+    "agency-scorecard": {
+      "needs": [
+        {
+          "artifact": "client-report",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "ops-review",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "monthly"
+    }
+  },
+  "order": {
+    "onboarding": [
+      "proposal",
+      "client-brief",
+      "access-checklist",
+      "onboarding-pack",
+      "resource-confirmation"
+    ],
+    "strategy": [
+      "measurement-plan",
+      "research-dossier",
+      "marketing-strategy",
+      "budget-allocation",
+      "roadmap-90d",
+      "content-pillars"
+    ],
+    "production": [
+      "brand-guidelines",
+      "creative-brief",
+      "creative-direction",
+      "copy-deliverable",
+      "design-deliverable",
+      "review-decision",
+      "content-calendar",
+      "video-brief"
+    ],
+    "execution": [
+      "community-rules",
+      "engagement-log",
+      "publishing-log",
+      "seo-audit",
+      "keyword-map",
+      "seo-change-set",
+      "paid-media-plan",
+      "campaign-build",
+      "cro-audit",
+      "experiment-plan",
+      "landing-page-spec",
+      "landing-page-build",
+      "qa-report",
+      "lifecycle-map",
+      "email-campaign"
+    ],
+    "optimisation": [
+      "performance-dashboard",
+      "performance-report",
+      "optimisation-plan"
+    ],
+    "reporting": [
+      "paid-report",
+      "social-report",
+      "ranking-report",
+      "lifecycle-report",
+      "client-report",
+      "client-update",
+      "account-plan"
+    ],
+    "planning": [
+      "project-plan",
+      "task-log",
+      "status-report",
+      "work-request",
+      "change-order"
+    ],
+    "operations": [
+      "escalation",
+      "sop",
+      "ops-review",
+      "agency-scorecard"
+    ]
+  }
+}

@@ -19,12 +19,25 @@ const art = (o = {}) => ({
   reviewers: ['boss'], signOff: 'boss',
   approval: { by: 'boss', when: 'major' }, ...o,
 });
+const LIFE = {
+  artifacts: { plan: { needs: [], cadence: 'once' } },
+  order: { onboarding: ['plan'], planning: [] },
+};
+const POLICY = {
+  default: 1,
+  classes: [{ id: 'draft', what: 'draft', owner: 'worker',
+    kind: 'internal', level0: 'alone', level1: 'alone', level2: 'alone',
+    standing: null, safeStop: false, from: ['skills/x/SKILL.md'] }],
+  standingReleases: [],
+  never: [{ id: 'no-price', what: 'a price', from: ['skills/x/SKILL.md'] }],
+};
 const PACKS = { worker: { templates: ['plan'] }, boss: { templates: [] } };
 
 // Writes a fixture, lets `fn` change it, runs the CLI.
 function run(fn = () => {}) {
   const s = { org: structuredClone(ORG), arts: [art()],
-    packs: structuredClone(PACKS), files: [] };
+    packs: structuredClone(PACKS), files: [],
+    life: structuredClone(LIFE), policy: structuredClone(POLICY) };
   fn(s);
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'org-'));
   const put = (rel, text) => {
@@ -34,6 +47,8 @@ function run(fn = () => {}) {
   put('org/org.json', JSON.stringify(s.org));
   put('org/artifacts.json', JSON.stringify({ artifacts: s.arts }));
   put('org/packs.json', JSON.stringify({ packs: s.packs }));
+  put('org/lifecycle.json', JSON.stringify(s.life));
+  put('org/release-policy.json', JSON.stringify(s.policy));
   put('skills/x/SKILL.md', '# x\n');
   for (const f of s.files) put(f, 'x\n');
   const out = spawnSync(process.execPath, [CLI, '--root', root],
@@ -98,7 +113,11 @@ test('unknown stage fails', () => {
 });
 
 test('a support stage is accepted', () => {
-  assert.equal(run((s) => { s.arts[0].stage = 'planning'; }).status, 0);
+  const out = run((s) => {
+    s.arts[0].stage = 'planning';
+    s.life.order = { onboarding: [], planning: ['plan'] };
+  });
+  assert.equal(out.status, 0, out.stdout);
 });
 
 test('missing template fails', () => {
@@ -132,4 +151,25 @@ test('approval.when must map to a rule', () => {
 test('a reserved file name under skills fails', () => {
   fails((s) => { s.files.push('skills/x/agent-notes.md'); },
     'reserved name prefix');
+});
+
+test('a lifecycle that lacks an artifact fails', () => {
+  fails((s) => { s.life.artifacts = {}; }, 'artifact plan: no entry');
+});
+
+test('a lifecycle order that omits an artifact fails', () => {
+  fails((s) => { s.life.order.onboarding = []; }, '"plan" is missing');
+});
+
+test('a release class with an unknown owner fails', () => {
+  fails((s) => { s.policy.classes[0].owner = 'ghost'; },
+    'owner "ghost"');
+});
+
+test('a standing release based on an unknown artifact fails', () => {
+  fails((s) => {
+    s.policy.standingReleases.push({ id: 'cal', name: 'Cal',
+      owner: 'worker', basedOn: 'ghost', mustState: ['limits'],
+      fromLevel: 1 });
+  }, 'basedOn "ghost"');
 });

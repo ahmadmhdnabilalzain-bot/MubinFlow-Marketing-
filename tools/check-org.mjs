@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import {
   checkArtifacts, checkTemplates, checkReporting, checkSkillNames,
 } from './lib/org.mjs';
+import { checkLifecycle } from './lib/lifecycle.mjs';
+import { checkRelease } from './lib/release.mjs';
 
 const readJson = (root, name) =>
   JSON.parse(fs.readFileSync(path.join(root, 'org', name), 'utf8'));
@@ -14,11 +16,16 @@ export function problems(root) {
   const org = readJson(root, 'org.json');
   const arts = readJson(root, 'artifacts.json').artifacts;
   const packs = readJson(root, 'packs.json').packs;
+  const agents = new Set(org.agents.map((a) => a.id));
+  const artIds = new Set(arts.map((a) => a.id));
   return [
     ...checkArtifacts(arts, org),
     ...checkTemplates(arts, org, packs),
     ...checkReporting(org),
     ...checkSkillNames(root),
+    ...checkLifecycle(readJson(root, 'lifecycle.json'), arts, org),
+    ...checkRelease(readJson(root, 'release-policy.json'), agents, artIds,
+      root),
   ];
 }
 
