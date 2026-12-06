@@ -66,11 +66,10 @@ placement cannot show it, choose another. Music and footage go through
 ## AI output
 
 - Terms differ by vendor: OpenAI says the user owns output as between
-  the parties but gives no IP indemnity to users [S40]; Adobe offers
+  the parties but gives no IP indemnity to users [unverified]; Adobe offers
   indemnity only to customers on the right entitlement, and excludes
   modified outputs and combination with other material [S39];
-  Stability's community licence is free for commercial use under USD 1
-  million annual revenue [S41].
+  check each vendor's licence tier before use.
 - Copyright: the US Copyright Office says prompts alone do not make a
   person the author; human selection, arrangement and modification can
   [S37]. UAE copyright law is Federal Decree-Law 38 of 2021, in force

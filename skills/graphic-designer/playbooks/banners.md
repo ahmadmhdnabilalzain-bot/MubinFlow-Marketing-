@@ -22,7 +22,7 @@ building), the size list from the ad owner.
   `ad.size` meta tag; account eligibility rules apply.
 - Responsive display ads: landscape 1.91:1 at 1200 x 628 (minimum
   600 x 314), square 1200 x 1200 (minimum 300 x 300), each up to 5,120
-  KB; logos 1200 x 300 and 1200 x 1200 [S62].
+  KB; logos 1200 x 300 and 1200 x 1200 [unverified].
 - IAB lightweight guidance: at most 10 file requests on initial load;
   subload after the load event; weight caps by size group, for example
   150 KB initial for 300 x 250, 150 KB for 728 x 90 in one table and
@@ -49,7 +49,7 @@ Networks change rules; read the live page before export.
    motion past 5 seconds needs a way to stop [S1].
 7. Build the static fallback (the end card) for every size; it is what
    many placements show.
-8. Export: GIF with gifski or ffmpeg palette tools [S57], JPG or PNG
+8. Export: GIF with gifski or ffmpeg palette tools [unverified], JPG or PNG
    with the compression flags in tools; check weight against the
    spec. HTML5: weigh the ZIP.
 9. Preview each size in a browser at 100% on a phone and desktop.

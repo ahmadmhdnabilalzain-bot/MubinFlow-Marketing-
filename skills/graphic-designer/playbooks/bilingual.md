@@ -35,9 +35,9 @@ each for the reading direction and text length.
    (arrows, back and forward), progress bars, list bullets, carousel
    dots order. What does not: numbers and phone numbers, charts and
    graphs, clocks, media controls, logos, photos, and non-directional
-   icons [S23] [S24].
+   icons [S23].
 6. Numbers: Western digits by default in UAE work [S28]; keep digit
-   order intact [S24].
+   order intact [judgment].
 7. Mixed runs: Latin brand names inside Arabic lines get the isolate
    treatment (Arabic typography framework) [S21] [S22].
 8. Bilingual stacked mode: Arabic first when the audience is

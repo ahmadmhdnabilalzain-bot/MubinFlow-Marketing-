@@ -26,7 +26,7 @@ references, licence rules from the client, platform labelling rules.
    (leave a quiet area for text), lens and light, palette in colour
    words and hex hints, style anchors; negative terms if supported.
 4. Keep consistency: reuse the same prompt skeleton, reference images
-   and, where supported, seeds or custom models [S51] [S60]. Gemini
+   and, where supported, seeds or custom models [S51]. Gemini
    accepts up to 14 reference images [S59]; OpenAI's image API accepts
    reference images in edits and has no seed parameter on its docs page
    [S58]. Save every prompt, settings and output ID.
@@ -37,16 +37,17 @@ references, licence rules from the client, platform labelling rules.
    fix artefacts, set the colour to the palette, add real text as live
    text, never rely on generated text.
 7. Rights: record the tool, plan, date, prompt, and the vendor's
-   commercial terms. Keep Content Credentials intact: they are applied
-   automatically when all pixels are Firefly-generated [S31], and
-   Adobe's guidelines forbid removing them [S32].
+   commercial terms. Keep Content Credentials (the C2PA provenance
+   standard [S30]) intact: Firefly applies them when all pixels are
+   generated [unverified], and Adobe's guidelines forbid removing them
+   [S32].
 8. Disclosure: Meta labels ads made with its tools or detected via
    provenance data, and requires disclosure for political and
    social-issue ads with realistic AI media [S33]; YouTube requires
-   creators to disclose realistic altered or synthetic content [S34];
+   creators to disclose realistic altered or synthetic content [unverified];
    Google Ads has AI labelling settings, with a rollout from July 2026
    for some regions [S35]; TikTok labels realistic AI content and reads
-   provenance data [S36]. Platforms update these often: tell the Social
+   provenance data [unverified]. Platforms update these often: tell the Social
    Media Manager which assets contain AI so they can apply the current
    label, and check `compliance` for the UAE position.
 9. UAE norms: AI images follow the same content standards as any

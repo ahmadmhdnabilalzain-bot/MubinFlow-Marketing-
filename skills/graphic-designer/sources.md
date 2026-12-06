@@ -11,52 +11,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: contrast ratios, non-text contrast, alt text, pause rule, flashes,
   text spacing
-
-## S2
-- title: WCAG 3.0 Working Draft
-- publisher: W3C
-- url: https://www.w3.org/TR/wcag-3.0/
-- published: 2026-09-10
-- retrieved: 2026-12-06
-- tier: P
-- supports: WCAG 3 is a draft; contrast algorithm undetermined
-
-## S3
-- title: sRGB profiles registry
-- publisher: International Color Consortium
-- url: https://registry.color.org/rgb-registry/srgbprofiles
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: available sRGB profile versions
-
-## S4
-- title: CSS color() function
-- publisher: MDN Web Docs
-- url: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color
-- published: 2026-10-08
-- retrieved: 2026-12-06
-- tier: S
-- supports: Display P3 in CSS, gamut detection
-
-## S5
-- title: Wide gamut color in CSS with Display P3
-- publisher: WebKit blog
-- url: https://webkit.org/blog/10042/wide-gamut-color-in-css-with-display-p3/
-- published: 2020-03-02
-- retrieved: 2026-12-06
-- tier: S
-- supports: Display P3 larger than sRGB; hex is sRGB
-
-## S6
-- title: FOGRA39 characterisation data
-- publisher: International Color Consortium
-- url: https://registry.color.org/cmyk-registry/fogra39
-- published: 2006-12
-- retrieved: 2026-12-06
-- tier: P
-- supports: coated offset print characterisation
-
 ## S7
 - title: Offset printing colour standards: ICC profiles
 - publisher: ECI
@@ -65,16 +19,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: ISO Coated v2 and PSO Coated v3 profiles
-
-## S8
-- title: SWOP2006 Coated3 v2 profile
-- publisher: ICC registry
-- url: https://registry.color.org/profile-registry/SWOP2006_Coated3v2
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: US web offset profile, total ink 300%
-
 ## S9
 - title: Image file type and format guide
 - publisher: MDN Web Docs
@@ -83,7 +27,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: S
 - supports: when to use JPEG, PNG, WebP, AVIF, SVG, GIF
-
 ## S10
 - title: AVIF image format support
 - publisher: Can I use
@@ -92,16 +35,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: S
 - supports: AVIF browser support share
-
-## S11
-- title: WebP image format support
-- publisher: Can I use
-- url: https://caniuse.com/webp
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: S
-- supports: WebP browser support share
-
 ## S12
 - title: Largest Contentful Paint (LCP)
 - publisher: web.dev
@@ -110,7 +43,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: LCP good, needs improvement and poor thresholds
-
 ## S13
 - title: PDF/X family of formats
 - publisher: Library of Congress
@@ -119,16 +51,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: S
 - supports: PDF/X-1a and PDF/X-4 differences
-
-## S14
-- title: Print-ready file setup guide
-- publisher: AlphaGraphics
-- url: https://www.alphagraphics.com/us/utah/american-fork/blog/the-complete-guide-to-print-ready-file-setup-bleed-resolution-color-mode-and-trim-explained/
-- published: 2026-05-07
-- retrieved: 2026-12-06
-- tier: X
-- supports: bleed, safe area, resolution by product
-
 ## S15
 - title: Large format printing file requirements
 - publisher: Mack Media
@@ -137,16 +59,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: X
 - supports: large-format resolution by viewing distance
-
-## S16
-- title: File prep for large format
-- publisher: IW Banner
-- url: https://iwbanner.com/blog/file-prep-large-format/
-- published: 2026-04-26
-- retrieved: 2026-12-06
-- tier: X
-- supports: large-format resolution, bleed, safe margin
-
 ## S17
 - title: Artwork guide
 - publisher: Inkwell Printing
@@ -155,7 +67,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: X
 - supports: 3 mm bleed, 5 mm safe margin, 300 dpi
-
 ## S18
 - title: Flyer printing artwork requirements
 - publisher: PrintOnline.ae
@@ -164,7 +75,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: X
 - supports: UAE printer: CMYK, 3 mm bleed, 5 mm safe, 300 dpi
-
 ## S19
 - title: Design Tokens Format Module 2025.10
 - publisher: Design Tokens Community Group
@@ -173,7 +83,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: token types and stability of the format
-
 ## S20
 - title: Arabic Layout Requirements
 - publisher: W3C Internationalization Working Group
@@ -182,7 +91,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: kashida and tatweel, numeral sets, justification
-
 ## S21
 - title: Unicode Bidirectional Algorithm (UAX #9)
 - publisher: Unicode Consortium
@@ -191,7 +99,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: isolates, number handling in right-to-left text
-
 ## S22
 - title: Structural markup and right-to-left text in HTML
 - publisher: W3C Internationalization
@@ -200,7 +107,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: dir attribute, dir=auto limits
-
 ## S23
 - title: Material Design: Bidirectionality
 - publisher: Google Material Design
@@ -209,16 +115,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: S
 - supports: what mirrors and what does not in right-to-left
-
-## S24
-- title: Human Interface Guidelines: Right to left
-- publisher: Apple
-- url: https://developer.apple.com/design/human-interface-guidelines/right-to-left
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: paragraph alignment, numerals not reversed
-
 ## S25
 - title: Google Fonts FAQ
 - publisher: Google Fonts
@@ -227,7 +123,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: open licence, commercial use
-
 ## S26
 - title: Adobe Fonts: font licensing
 - publisher: Adobe
@@ -236,16 +131,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: client work, app embedding and server limits
-
-## S27
-- title: Developing OpenType fonts for Arabic script
-- publisher: Microsoft Learn
-- url: https://learn.microsoft.com/en-us/typography/script-development/arabic
-- published: 2022-06-09
-- retrieved: 2026-12-06
-- tier: P
-- supports: Arabic OpenType feature order
-
 ## S28
 - title: UAE Government Media Office: federal committees guideline
 - publisher: UAE Government Media Office
@@ -254,7 +139,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: numerals in Arabic and English
-
 ## S29
 - title: UAE Design System: typography
 - publisher: TDRA UAE Design System
@@ -263,7 +147,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Arabic typefaces and type scale of a government system
-
 ## S30
 - title: C2PA: an open technical standard for content provenance
 - publisher: C2PA
@@ -272,16 +155,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Content Credentials provenance standard
-
-## S31
-- title: Content Credentials in Adobe Firefly
-- publisher: Adobe
-- url: https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/content-credentials-overview.html
-- published: 2026-08-25
-- retrieved: 2026-12-06
-- tier: P
-- supports: Firefly applies credentials to fully generated assets
-
 ## S32
 - title: Adobe Generative AI user guidelines
 - publisher: Adobe
@@ -290,7 +163,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: users must not remove Content Credentials
-
 ## S33
 - title: About AI info labels on ads
 - publisher: Meta Business Help Center
@@ -299,16 +171,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Meta ad AI labels and disclosure cases
-
-## S34
-- title: Disclosing use of altered or synthetic content
-- publisher: YouTube Help
-- url: https://support.google.com/youtube/answer/14328491
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: when creators must disclose realistic AI content
-
 ## S35
 - title: AI labels for ads
 - publisher: Google Advertising Policies Help
@@ -317,16 +179,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Google Ads AI label setting and auto-labelling
-
-## S36
-- title: Partnering with industry to advance AI transparency
-- publisher: TikTok Newsroom
-- url: https://newsroom.tiktok.com/en-us/partnering-with-our-industry-to-advance-ai-transparency-and-literacy
-- published: 2024-05-09
-- retrieved: 2026-12-06
-- tier: P
-- supports: TikTok reads C2PA and labels realistic AI content
-
 ## S37
 - title: Copyright and Artificial Intelligence, Part 2: Copyrightability
 - publisher: U.S. Copyright Office
@@ -335,7 +187,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: prompts alone do not give authorship
-
 ## S38
 - title: United Arab Emirates Federal Decree-Law 38 of 2021 on copyright
 - publisher: WIPO Lex
@@ -344,7 +195,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: UAE copyright law dates and status
-
 ## S39
 - title: Adobe Firefly legal FAQs for enterprise customers
 - publisher: Adobe
@@ -353,25 +203,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Firefly indemnity conditions and exclusions
-
-## S40
-- title: OpenAI Terms of Use
-- publisher: OpenAI
-- url: https://openai.com/policies/terms-of-use/
-- published: 2026-01-01
-- retrieved: 2026-12-06
-- tier: P
-- supports: output ownership, no user indemnity
-
-## S41
-- title: Stability AI licence
-- publisher: Stability AI
-- url: https://stability.ai/license
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: community licence revenue threshold
-
 ## S42
 - title: UAE Media Council advertising guide
 - publisher: National Media Council via u.ae
@@ -380,7 +211,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: advertising content standards on religion, emblems, morality
-
 ## S43
 - title: Adobe Stock additional terms
 - publisher: Adobe
@@ -389,16 +219,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Standard, Enhanced and Extended licence limits
-
-## S44
-- title: Create design autofill job
-- publisher: Canva Developers
-- url: https://www.canva.dev/docs/apps/rest-apis/reference/autofills/create-design-autofill-job/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: autofill from brand templates, plans, rate limit
-
 ## S45
 - title: Create design export job
 - publisher: Canva Developers
@@ -407,16 +227,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Canva export formats, options and rate limits
-
-## S46
-- title: Create design resize job
-- publisher: Canva Developers
-- url: https://www.canva.dev/docs/apps/rest-apis/reference/resizes/create-design-resize-job/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Canva resize limits and plan requirement
-
 ## S47
 - title: Figma REST API: file endpoints (images)
 - publisher: Figma Developers
@@ -425,25 +235,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: image export formats, scale and size limits
-
-## S48
-- title: Figma REST API: variables endpoints
-- publisher: Figma Developers
-- url: https://developers.figma.com/docs/rest-api/variables-endpoints/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: variables API plan requirement
-
-## S49
-- title: Figma REST API: rate limits
-- publisher: Figma Developers
-- url: https://developers.figma.com/docs/rest-api/rate-limits/
-- published: 2025-11-17
-- retrieved: 2026-12-06
-- tier: P
-- supports: Figma API rate limit tiers
-
 ## S50
 - title: Photoshop API
 - publisher: Adobe Developer
@@ -452,7 +243,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Photoshop API v2 capabilities
-
 ## S51
 - title: Firefly API
 - publisher: Adobe Developer
@@ -461,16 +251,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Firefly generation, custom models, seed in response
-
-## S52
-- title: InDesign UXP
-- publisher: Adobe Developer
-- url: https://developer.adobe.com/indesign/uxp/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: InDesign scripting through UXP
-
 ## S53
 - title: sharp: output options
 - publisher: sharp documentation
@@ -479,43 +259,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: image conversion quality options in Node
-
-## S54
-- title: ImageMagick command-line options
-- publisher: ImageMagick
-- url: https://imagemagick.org/command-line-options/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: quality, strip and resize options
-
-## S55
-- title: cwebp
-- publisher: Google WebP documentation
-- url: https://developers.google.com/speed/webp/docs/cwebp
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: WebP encoder quality flags
-
-## S56
-- title: avifenc manual
-- publisher: libavif project
-- url: https://raw.githubusercontent.com/AOMediaCodec/libavif/main/doc/avifenc.1.md
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: AVIF encoder quality and speed flags
-
-## S57
-- title: gifski readme
-- publisher: gifski project
-- url: https://raw.githubusercontent.com/ImageOptim/gifski/main/README.md
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: GIF encoding quality options
-
 ## S58
 - title: Image generation guide
 - publisher: OpenAI Platform
@@ -524,7 +267,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: OpenAI image sizes, formats, transparency, references
-
 ## S59
 - title: Image generation with Gemini
 - publisher: Google AI for Developers
@@ -533,16 +275,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Gemini image sizes, reference images, SynthID
-
-## S60
-- title: Stable Image Ultra API reference
-- publisher: Stability AI
-- url: https://docs.stability.ai/api-reference/generate/stable-image-ultra.md
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Stability seed, aspect ratios, rate limit
-
 ## S61
 - title: Uploaded display ad specifications
 - publisher: Google Ads Help
@@ -551,16 +283,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: image ad weight, animation length, HTML5 limits
-
-## S62
-- title: Responsive display ad specifications
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/7005917
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: responsive display image and logo sizes
-
 ## S63
 - title: New Ad Portfolio: lightweight ad guide
 - publisher: IAB Tech Lab
@@ -569,4 +291,3 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: banner file request and weight guidance
-

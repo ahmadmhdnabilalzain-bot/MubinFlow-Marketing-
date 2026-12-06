@@ -16,7 +16,7 @@ and restate nothing from it.
   photos: do not use for photographic feed posts unless the platform
   recompresses poorly and the size is within the limit.
 - WebP: stills and animation, better compression than JPEG or PNG,
-  transparency [S9]. Global support is about 97% [S11].
+  transparency [S9].
 - AVIF: stills and animation, better compression again, but MDN says
   support is not yet comprehensive and a fallback is needed [S9]; global
   support is about 96.6% [S10]. Use on the web with a WebP or JPEG
@@ -28,7 +28,7 @@ and restate nothing from it.
   weight and loop limits (see banners playbook).
 - PDF: print and documents; PDF/X for print (see print basics).
 
-Share figures change; recheck both caniuse pages at each web hand-off.
+Share figures change; recheck the caniuse page at each web hand-off.
 
 ## Resolution
 
@@ -42,9 +42,8 @@ Share figures change; recheck both caniuse pages at each web hand-off.
 
 ## Colour profile
 
-- Screen deliverables: sRGB with the profile embedded [S3]. v2 and v4
-  sRGB profiles should not be mixed within one job [S3]; pick one
-  per job and keep it.
+- Screen deliverables: sRGB with the profile embedded [judgment].
+  Pick one sRGB profile version per job and keep it [judgment].
 - Strip other metadata (camera, GPS, edit history) from public files
   except the licence or provenance fields you intend to keep.
 
