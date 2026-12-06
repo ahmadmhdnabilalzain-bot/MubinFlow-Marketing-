@@ -1,16 +1,14 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
+  MarketingLooseMeasure,
   MarketingMeasure,
   MarketingOwner,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import {
-  MarketingLooseMeasure,
-  marketingOrNotApplicable,
-} from "./marketing-fields-b6a";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Scope = marketingSection({

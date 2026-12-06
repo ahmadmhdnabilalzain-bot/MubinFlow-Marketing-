@@ -7,16 +7,6 @@ import { MarketingMeasure } from "./marketing-fields";
 export const MarketingGstTime = z.string().regex(new RegExp(
   "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01]) ([01]\\d|2[0-3]):[0-5]\\d$"));
 
-/** A clock time as HH:MM. */
-export const MarketingClock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
-
-/** A measure in a unit the shared unit list lacks (minutes, slides). */
-export const MarketingLooseMeasure = z.strictObject({
-  value: z.number(),
-  unit: text(1, 40),
-});
-export type MarketingLooseMeasure = z.infer<typeof MarketingLooseMeasure>;
-
 /** A whole, non-negative count: `{ value, unit: "count" }`. */
 export const MarketingCount = MarketingMeasure.refine(
   (m) => m.unit === "count" && Number.isInteger(m.value) && m.value >= 0,

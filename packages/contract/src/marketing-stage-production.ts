@@ -20,6 +20,7 @@ import {
   MARKETING_REVIEW_DECISION_HEADER,
   MARKETING_REVIEW_DECISION_SECTIONS,
 } from "./marketing-art-review-decision";
+import {
   MARKETING_COPY_DELIVERABLE_HEADER,
   MARKETING_COPY_DELIVERABLE_SECTIONS,
   MarketingCopyDeliverable,
@@ -64,6 +65,7 @@ export const MARKETING_STAGE_PRODUCTION = {
     schema: MarketingReviewDecision,
     sections: MARKETING_REVIEW_DECISION_SECTIONS,
     header: MARKETING_REVIEW_DECISION_HEADER,
+  },
   "copy-deliverable": {
     schema: MarketingCopyDeliverable,
     sections: MARKETING_COPY_DELIVERABLE_SECTIONS,

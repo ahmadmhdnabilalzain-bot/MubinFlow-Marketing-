@@ -15,10 +15,6 @@ export const MarketingTaskState = z.enum([
 ]);
 export type MarketingTaskState = z.infer<typeof MarketingTaskState>;
 
-/** A time of day, HH:MM, Gulf Standard Time. */
-export const MarketingTime = z.string()
-  .regex(/^([01]\d|2[0-3]):[0-5]\d$/);
-
 /** A date and time, YYYY-MM-DD HH:MM, Gulf Standard Time. */
 export const MarketingStamp = z.string()
   .regex(/^\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d$/);

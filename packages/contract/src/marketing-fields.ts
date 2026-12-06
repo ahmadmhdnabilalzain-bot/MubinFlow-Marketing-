@@ -40,6 +40,13 @@ export const MarketingMeasure = z.strictObject({
   { message: "a percent is from 0 to 100", path: ["value"] });
 export type MarketingMeasure = z.infer<typeof MarketingMeasure>;
 
+/** A measured value whose unit MarketingUnit lacks. */
+export const MarketingLooseMeasure = z.strictObject({
+  value: z.number(),
+  unit: text(1, 40),
+});
+export type MarketingLooseMeasure = z.infer<typeof MarketingLooseMeasure>;
+
 /** Dirhams as the `Money` string, or any other measured value. */
 export const MarketingQuantity = z.union([Money, MarketingMeasure]);
 export type MarketingQuantity = z.infer<typeof MarketingQuantity>;

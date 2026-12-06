@@ -5,11 +5,11 @@ import {
   MarketingOwner,
   MarketingPercent,
   marketingKnown,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import { marketingOrNotApplicable } from "./marketing-fields-b6a";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Objective = marketingSection({

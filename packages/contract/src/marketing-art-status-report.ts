@@ -1,12 +1,13 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
+  MarketingClock,
   MarketingPercent,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import { MarketingColour, MarketingTime } from "./marketing-fields-b3";
+import { MarketingColour } from "./marketing-fields-b3";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 
@@ -75,7 +76,7 @@ const Progress = marketingSection({
 /** The body of a status report, one key per section and header fact. */
 export const MarketingStatusReportBody = z.strictObject({
   reportNumber: z.number().int().min(1),
-  time: MarketingTime,
+  time: MarketingClock,
   period: z.strictObject({ from: IsoDate, to: IsoDate }),
   overall: Overall,
   redAndAmberItems: marketingTable(Item),

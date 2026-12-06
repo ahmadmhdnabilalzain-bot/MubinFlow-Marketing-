@@ -1,9 +1,6 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
-import {
-  MarketingLanguageChoice,
-  MarketingUtm,
-} from "./marketing-fields-b4b";
+import { MarketingLanguageChoice, MarketingUtm } from "./marketing-fields-b4b";
 import {
   marketingKnown,
   marketingProse,

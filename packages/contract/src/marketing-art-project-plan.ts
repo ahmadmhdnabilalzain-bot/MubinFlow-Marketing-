@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
+  MarketingClock,
   MarketingMeasure,
   MarketingOwner,
   MarketingPercent,
@@ -8,7 +9,7 @@ import {
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import { MarketingTime, MarketingWeekday } from "./marketing-fields-b3";
+import { MarketingWeekday } from "./marketing-fields-b3";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 import {
@@ -90,7 +91,7 @@ const Capacity = marketingSection({
 });
 
 const Cadence = marketingSection({
-  dailyCheck: MarketingTime,
+  dailyCheck: MarketingClock,
   weekly: z.strictObject({
     planningDay: MarketingWeekday,
     reportDay: MarketingWeekday,

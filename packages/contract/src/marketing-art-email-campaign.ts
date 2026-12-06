@@ -1,19 +1,17 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
+  MarketingGulfTime,
   MarketingMeasure,
   MarketingOwner,
   MarketingPercent,
   MarketingRef,
   marketingKnown,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import {
-  MarketingGulfTime,
-  marketingOrNotApplicable,
-} from "./marketing-fields-b6a";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 

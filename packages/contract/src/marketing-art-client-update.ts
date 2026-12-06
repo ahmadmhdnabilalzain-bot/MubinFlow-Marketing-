@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
+  MarketingClock,
   MarketingPerson,
   MarketingQuantity,
   marketingKnown,
@@ -8,7 +9,6 @@ import {
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import { MarketingClock } from "./marketing-fields-b7b";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Decision = z.strictObject({

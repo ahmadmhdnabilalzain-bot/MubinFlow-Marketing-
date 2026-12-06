@@ -1,16 +1,14 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
+  MarketingLooseMeasure,
   MarketingOwner,
   marketingKnown,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import {
-  MarketingCheckResult,
-  MarketingLooseMeasure,
-} from "./marketing-fields-b6b";
+import { MarketingCheckResult } from "./marketing-fields-b6b";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Known = (max: number) => marketingKnown(marketingProse(max));

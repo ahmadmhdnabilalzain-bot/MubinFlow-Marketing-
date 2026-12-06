@@ -2,13 +2,6 @@
 import { z } from "zod";
 import { text } from "./primitives";
 
-/** A measured value in a unit `MarketingUnit` lacks (seconds, minutes). */
-export const MarketingLooseMeasure = z.strictObject({
-  value: z.number(),
-  unit: text(1, 40),
-});
-export type MarketingLooseMeasure = z.infer<typeof MarketingLooseMeasure>;
-
 /** A social platform the content calendar and the briefs plan for. */
 export const MarketingPlatform = z.enum([
   "instagram", "tiktok", "facebook", "linkedin", "x", "youtube",

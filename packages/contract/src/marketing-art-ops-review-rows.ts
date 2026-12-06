@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { Money, text } from "./primitives";
 import {
+  MarketingLooseMeasure,
   MarketingMeasure,
   marketingKnown,
 } from "./marketing-fields";
-import { MarketingLooseMeasure } from "./marketing-fields-b7b";
 
 const Day = z.number().int().min(1);
 const Loose = MarketingLooseMeasure;

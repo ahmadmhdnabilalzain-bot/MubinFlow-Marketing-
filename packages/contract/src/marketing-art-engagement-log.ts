@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { text } from "./primitives";
 import {
+  MarketingClock,
+  MarketingLooseMeasure,
   MarketingMeasure,
   MarketingOwner,
   marketingKnown,
@@ -8,11 +10,9 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import {
-  MarketingClock,
   MarketingCount,
   MarketingGstTime,
   MarketingLogId,
-  MarketingLooseMeasure,
   MarketingReplyHandler,
 } from "./marketing-fields-b5";
 import { marketingArtifact } from "./marketing-envelope";

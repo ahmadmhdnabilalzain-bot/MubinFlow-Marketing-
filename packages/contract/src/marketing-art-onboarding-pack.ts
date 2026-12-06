@@ -4,13 +4,13 @@ import {
   MarketingAgentId,
 } from "./marketing-org";
 import {
+  MarketingLooseMeasure,
   MarketingOwner,
   marketingKnown,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import { MarketingLooseMeasure } from "./marketing-fields-b1";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);

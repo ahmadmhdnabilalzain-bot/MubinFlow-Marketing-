@@ -1,17 +1,15 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
+  MarketingClock,
   MarketingOwner,
   MarketingRef,
   marketingKnown,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import {
-  MarketingClock,
-  marketingOrNotApplicable,
-} from "./marketing-fields-b6a";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Account = marketingSection({

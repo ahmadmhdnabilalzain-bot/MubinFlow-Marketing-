@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import { MarketingAgentId } from "./marketing-org";
 import {
+  MarketingLooseMeasure,
   MarketingOwner,
   marketingTable,
 } from "./marketing-fields";
@@ -9,7 +10,6 @@ import {
   MarketingCount,
   MarketingGstTime,
   MarketingLogId,
-  MarketingLooseMeasure,
 } from "./marketing-fields-b5";
 import { marketingArtifact } from "./marketing-envelope";
 

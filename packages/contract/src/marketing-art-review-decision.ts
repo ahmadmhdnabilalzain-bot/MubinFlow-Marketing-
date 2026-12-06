@@ -6,10 +6,7 @@ import {
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import {
-  MarketingAssetId,
-  MarketingCriterion,
-} from "./marketing-fields-b4a";
+import { MarketingAssetId, MarketingCriterion } from "./marketing-fields-b4a";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Issue = z.strictObject({

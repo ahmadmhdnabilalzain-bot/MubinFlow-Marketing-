@@ -67,6 +67,7 @@ export const MARKETING_STAGE_CONVERT = {
     schema: MarketingEmailCampaign,
     sections: MARKETING_EMAIL_CAMPAIGN_SECTIONS,
     header: [],
+  },
   "experiment-plan": {
     schema: MarketingExperimentPlan,
     sections: MARKETING_EXPERIMENT_PLAN_SECTIONS,

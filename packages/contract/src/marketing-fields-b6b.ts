@@ -2,13 +2,6 @@ import { z } from "zod";
 import { text } from "./primitives";
 import { marketingProse } from "./marketing-fields";
 
-/** A measure in a unit `MarketingUnit` lacks (KB, s, ms, MB). */
-export const MarketingLooseMeasure = z.strictObject({
-  value: z.number(),
-  unit: text(1, 40),
-});
-export type MarketingLooseMeasure = z.infer<typeof MarketingLooseMeasure>;
-
 /** The result of one check. */
 export const MarketingCheckResult = z.enum(["pass", "fail"]);
 
