@@ -11,12 +11,23 @@ describe("marketing-strategy", () => {
     const r = MarketingStrategy.safeParse(good);
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
+
+  const rows = (p: string) => p.split(".").reduce(
+    (n: any, k) => n[k], good) as any[];
+  const cut = (list: any[], n: number) =>
+    Array.from({ length: n }, (_x, i) => list[i % list.length]);
+
   it.each([
-    ["a missing KPI tree", "body.objectives.kpis", undefined],
-    ["a scenario cost that is not Money",
-      "body.budgetForecast.scenarios.0.costPerResult", "263"],
-    ["a percent over 100",
-      "body.objectives.kpis.3.baseline.value", 172],
+    ["a missing KPI tree", "body.objectivesAndKpiTree.kpiTree", undefined],
+    ["a channel budget that is not Money",
+      "body.journeyAndChannelPlan.channels.0.aedPerMonth", "12,500"],
+    ["a drop that is not a number",
+      "body.journeyAndChannelPlan.journeyMap.0.dropPercent", "n/a"],
+    ["a trigger action that is a number",
+      "body.budgetAndForecast.decisionTriggers.0.action", 3],
+    ["an impact above 5", "body.testAndLearnAgenda.assumptions.0.impact", 6],
+    ["a review date that is not a date",
+      "body.reportingRhythm.day45Review", "mid February"],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });
@@ -27,38 +38,64 @@ describe("marketing-strategy", () => {
     expect(path("envelope.reviews", [review]))
       .toBe("envelope.reviews.0.by");
   });
-
   it("rejects a sign-off by the wrong agent, at its path", () => {
-    const signed = withPath(good, "envelope.status", "signed-off");
-    const bad = withPath(signed, "envelope.signOff",
-      { by: "creative-director", date: "2026-12-08" });
+    const bad = withPath(good, "envelope.signOff",
+      { by: "creative-director", date: "2026-12-09" });
     expect(firstIssuePath(MarketingStrategy, bad))
       .toBe("envelope.signOff.by");
   });
 
-  describe("three scenarios", () => {
-    const scenarios = good.body.budgetForecast.scenarios;
-    it.each([[1], [2], [4]])("rejects %i, at the list", (n) => {
-      const list = Array.from({ length: n },
-        (_x, i) => scenarios[i % 3]);
-      expect(path("body.budgetForecast.scenarios", list))
-        .toBe("body.budgetForecast.scenarios");
+  describe("at most three objectives", () => {
+    const list = rows("body.objectivesAndKpiTree.objectives");
+    it("rejects four, at the table", () => {
+      expect(path("body.objectivesAndKpiTree.objectives", cut(list, 4)))
+        .toBe("body.objectivesAndKpiTree.objectives");
     });
     it("accepts three", () => {
-      expect(path("body.budgetForecast.scenarios", scenarios)).toBe("");
+      expect(path("body.objectivesAndKpiTree.objectives", cut(list, 3)))
+        .toBe("");
     });
   });
 
   describe("three to five actions", () => {
-    const actions = good.body.pageOne.actions;
-    const make = (n: number) =>
-      Array.from({ length: n }, (_x, i) => actions[i % actions.length]);
-    it.each([[0], [2], [6]])("rejects %i, at the list", (n) => {
-      expect(path("body.pageOne.actions", make(n)))
+    const list = rows("body.pageOne.actions");
+    it.each([[0], [2], [6]])("rejects %i, at the table", (n) => {
+      expect(path("body.pageOne.actions", cut(list, n)))
         .toBe("body.pageOne.actions");
     });
     it.each([[3], [5]])("accepts %i", (n) => {
-      expect(path("body.pageOne.actions", make(n))).toBe("");
+      expect(path("body.pageOne.actions", cut(list, n))).toBe("");
+    });
+  });
+
+  describe("first five tests", () => {
+    const list = rows("body.testAndLearnAgenda.firstFiveTests");
+    it("rejects six", () => {
+      expect(path("body.testAndLearnAgenda.firstFiveTests", cut(list, 6)))
+        .toBe("body.testAndLearnAgenda.firstFiveTests");
+    });
+  });
+
+  describe("channel rows sum to the total monthly budget", () => {
+    it("rejects a total that differs, at the channel table", () => {
+      expect(path("body.pageOne.totalMonthlyBudget", "26000.00"))
+        .toBe("body.journeyAndChannelPlan.channels");
+    });
+    it("rejects a row that changes the sum", () => {
+      expect(path("body.journeyAndChannelPlan.channels.0.aedPerMonth",
+        "12000.00")).toBe("body.journeyAndChannelPlan.channels");
+    });
+  });
+
+  describe("a revenue bridge block for every scenario", () => {
+    const list = rows("body.budgetAndForecast.revenueBridge");
+    it("rejects a missing scenario, at the table", () => {
+      const noBase = list.filter((r) => r.scenario !== "base");
+      expect(path("body.budgetAndForecast.revenueBridge", noBase))
+        .toBe("body.budgetAndForecast.revenueBridge");
+    });
+    it("accepts all three", () => {
+      expect(new Set(list.map((r) => r.scenario)).size).toBe(3);
     });
   });
 });

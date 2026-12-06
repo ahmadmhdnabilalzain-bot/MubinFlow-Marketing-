@@ -58,8 +58,8 @@ describe("MarketingPeriod and MarketingWeek", () => {
 
 describe("MarketingMeasure and MarketingQuantity", () => {
   it("lists the units of the brief", () => {
-    expect(MarketingUnit.options).toEqual(
-      ["count", "percent", "ratio", "days", "hours", "stars", "aed"]);
+    expect(MarketingUnit.options).toEqual(["count", "percent", "ratio",
+      "days", "hours", "stars", "aed", "minutes", "weeks", "months"]);
   });
   it("percent is 0 to 100", () => {
     expect(ok(MarketingMeasure, { value: 72, unit: "percent" })).toBe(true);

@@ -1,0 +1,199 @@
+[
+  {
+    "path": "envelope.client",
+    "example": "Client: Daleel Home Care (fictional)",
+    "fixture": "Daleel Home Care",
+    "why": "the marker (fictional) is not part of the name"
+  },
+  {
+    "path": "envelope.builtFrom",
+    "example": {
+      "$lines": [
+        "performance-report v4, paid-report v1, the dispatcher's job log",
+        "pulled 2026-04-04"
+      ]
+    },
+    "fixture": [
+      {
+        "artifact": "performance-report",
+        "version": 4
+      },
+      {
+        "artifact": "paid-report",
+        "version": 1
+      }
+    ],
+    "why": {
+      "$lines": [
+        "the job log is not an artifact; it is listed as a source in the",
+        "appendix"
+      ]
+    }
+  },
+  {
+    "path": "envelope.release",
+    "example": {
+      "$lines": [
+        "Release: Not known: a person releases it after sign-off, level 1"
+      ]
+    },
+    "fixture": null,
+    "why": "a signed-off report has no release yet; the field is absent"
+  },
+  {
+    "path": "body.executiveSummary.reasons",
+    "example": {
+      "$lines": [
+        "Reasons: Maps and repeat customers carry 53% of jobs; Ramadan-aligned",
+        "growth is +22%, higher than the raw +16.5%."
+      ]
+    },
+    "fixture": "two entries",
+    "why": "one line with two reasons, split at the semicolon"
+  },
+  {
+    "path": "body.resultsAgainstGoal.kpis.1.goal.date",
+    "example": "goal at most AED 45",
+    "fixture": "2026-09-30",
+    "why": "no date given; the date of the booked-jobs goal"
+  },
+  {
+    "path": "body.resultsAgainstGoal.kpis.2.goal.date",
+    "example": "goal 120 in the year",
+    "fixture": "2026-12-31",
+    "why": "no date given; the end of the year"
+  },
+  {
+    "path": "body.resultsAgainstGoal.kpis.2.gap",
+    "example": "gap Not known",
+    "fixture": {
+      "notKnown": {
+        "$lines": [
+          "Contracts are not logged by source; Mariam adds a column by",
+          "2026-04-15"
+        ]
+      }
+    },
+    "why": {
+      "$lines": [
+        "the example gives no how for gap and pace; the same how as the actual"
+      ]
+    }
+  },
+  {
+    "path": "body.resultsAgainstGoal.kpis.1.goal",
+    "example": "at most AED 45",
+    "fixture": {
+      "value": 45,
+      "unit": "AED, at most"
+    },
+    "why": "the limit is a ceiling; its direction is kept in the unit text"
+  },
+  {
+    "path": "body.channelPerformance.rows.0.note",
+    "example": {
+      "$lines": [
+        "Google Ads: 17,600; 214 jobs; 82.2; jobs +9.2%; cost per job -6.3%"
+      ]
+    },
+    "fixture": "Paid",
+    "why": "the row has no note; the plainest word"
+  },
+  {
+    "path": "body.channelPerformance.rows.4.note",
+    "example": "Total: 17,600; 452 jobs; 38.9; jobs +10.2%",
+    "fixture": "All channels",
+    "why": "the total row has no note"
+  },
+  {
+    "path": "body.channelPerformance.rows",
+    "example": "Columns: ... source (all from the client's log)",
+    "fixture": "source: log on each row",
+    "why": "the source is given once for all rows; written on each row"
+  },
+  {
+    "path": "body.channelPerformance",
+    "example": {
+      "$lines": [
+        "Outcomes in the same table: Google Ads reports 301 conversions (calls",
+        "and forms) against 214 booked jobs: ratio 1.41"
+      ]
+    },
+    "fixture": null,
+    "why": "a platform figure beside the log; the template has no field for it"
+  },
+  {
+    "path": "body.theStoryOfTheMonth.0.nowWhat.date",
+    "example": "April week 1",
+    "fixture": "2026-04-07",
+    "why": "a week is not a date; the end of the first week of April"
+  },
+  {
+    "path": "body.theStoryOfTheMonth.1.nowWhat",
+    "example": "Now what: keep event-aligned comparisons in every report.",
+    "fixture": "owner marketing-analyst, date 2026-04-30",
+    "why": {
+      "$lines": [
+        "no owner and no date; the analyst writes the reports; the end of the",
+        "next month"
+      ]
+    }
+  },
+  {
+    "path": "body.theStoryOfTheMonth.2.nowWhat",
+    "example": {
+      "$lines": [
+        "Now what: review programme before more spend; judge Al Ain jobs per",
+        "dirham at 8 weeks."
+      ]
+    },
+    "fixture": "owner ppc-specialist, date 2026-06-02",
+    "why": {
+      "$lines": [
+        "no owner and no date; the PPC specialist moves the spend; eight weeks",
+        "after the sign-off"
+      ]
+    }
+  },
+  {
+    "path": "body.nextMonth.risks",
+    "example": {
+      "$lines": [
+        "Risks: technician capacity in the peak; paid cost above AED 90 for",
+        "two days triggers an alert; call tracking undercount before 6 March"
+      ]
+    },
+    "fixture": "three rows with a response each",
+    "why": {
+      "$lines": [
+        "only the second risk has a response; the others take theirs from",
+        "elsewhere in the example"
+      ]
+    }
+  },
+  {
+    "path": "body.appendix.knownGaps.0.size",
+    "example": {
+      "$lines": [
+        "Known gaps: walk-in and referral source is entered by the dispatcher"
+      ]
+    },
+    "fixture": "Not sized",
+    "why": "the example gives no size"
+  },
+  {
+    "path": "body.appendix.arabicSummary.gloss",
+    "example": {
+      "$lines": [
+        "(Gloss: booked jobs in March were 452 of a goal of 600, at AED 38.9 a",
+        "job.)"
+      ]
+    },
+    "fixture": {
+      "$lines": [
+        "Booked jobs in March were 452 of a goal of 600, at AED 38.9 a job."
+      ]
+    },
+    "why": "the gloss sits in brackets in the example"
+  }
+]

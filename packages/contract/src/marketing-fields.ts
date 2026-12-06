@@ -1,9 +1,9 @@
 // Field kinds shared by the artifact schemas of the marketing module.
 //
 // Rule for optional keys: `.optional()` (or a nullable value) only where
-// the template says the field is optional. A field loosened only because
-// the pack's example lacks it carries `// TIGHTEN: <template wording>`
-// on its line; those lines go back to the packs. A section is never
+// the template says the field is optional. Where a pack's example lacks
+// a field, the fixture is patched and the patch is recorded in
+// `<id>.patches.json`; the schema stays tight. A section is never
 // simply absent: it is a section, a stated `notApplicable`, or the
 // template does not have it.
 import { z } from "zod";
@@ -27,6 +27,7 @@ export const MarketingEvidence = z.enum(["stated", "observed", "assumed"]);
 /** What a measured value counts, so a reader never guesses the unit. */
 export const MarketingUnit = z.enum([
   "count", "percent", "ratio", "days", "hours", "stars", "aed",
+  "minutes", "weeks", "months",
 ]);
 export type MarketingUnit = z.infer<typeof MarketingUnit>;
 
@@ -92,19 +93,6 @@ export function marketingOptionalSection<S extends z.ZodRawShape>(
 export function marketingKnown<T extends z.ZodType>(schema: T) {
   return z.union([schema, z.strictObject({ notKnown: text(1, 300) })]);
 }
-
-/** One KPI of a tree: baseline, floor, target, stretch and the basis. */
-export const MarketingKpiRow = z.strictObject({
-  name: text(1, 120),
-  role: z.enum(["leading", "lagging", "guardrail"]),
-  // TIGHTEN: "baseline, floor, target, stretch ... beside each number"
-  baseline: MarketingQuantity.nullable(),
-  floor: MarketingQuantity.nullable(), // TIGHTEN: same line
-  target: MarketingQuantity,
-  stretch: MarketingQuantity.nullable(), // TIGHTEN: same line
-  basis: text(1, 300),
-});
-export type MarketingKpiRow = z.infer<typeof MarketingKpiRow>;
 
 /** One line of a budget: where the AED goes. */
 export const MarketingBudgetLine = z.strictObject({

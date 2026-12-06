@@ -4,6 +4,7 @@ export * from "./primitives";
 export * from "./marketing-art-client-brief";
 export * from "./marketing-art-client-report";
 export * from "./marketing-art-marketing-strategy";
+export * from "./marketing-art-marketing-strategy-rows";
 export * from "./marketing-entry";
 export * from "./marketing-envelope";
 export * from "./marketing-fields";

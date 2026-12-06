@@ -6,7 +6,7 @@
     "version": 1,
     "date": "2026-12-06",
     "author": "client-onboarding",
-    "status": "in-review",
+    "status": "released",
     "builtFrom": [
       {
         "artifact": "proposal",
@@ -14,28 +14,43 @@
       }
     ],
     "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2026-12-07"
+    },
+    "clientApproval": {
+      "name": "Faisal",
+      "role": "Operations manager",
+      "date": "2026-12-08",
+      "proof": "Email thread \"Brief v1: facts\""
+    },
+    "release": {
+      "by": "Agency account lead",
+      "date": "2026-12-07",
+      "level": 1
+    },
     "openItems": [
       {
-        "item": "Tracking broken for bookings (flag 1)",
+        "item": "Source split of 55 bookings (verdict tight)",
+        "owner": {
+          "person": "Faisal"
+        },
+        "due": "2026-12-11"
+      },
+      {
+        "item": "Booking tracking broken",
         "owner": "marketing-analyst",
         "due": "2026-12-18"
       },
       {
-        "item": "Permit number pending (flag 4); no paid ads before it",
+        "item": "Ad licence number pending; no paid ads",
         "owner": {
           "person": "Faisal"
         },
         "due": "2026-12-11"
       },
       {
-        "item": "Slow lead reply (flag 6); target under 30 minutes",
-        "owner": {
-          "person": "Faisal"
-        },
-        "due": "2026-12-11"
-      },
-      {
-        "item": "Source split unknown; budget verdict conditional",
+        "item": "Slow lead reply; aim under 30 minutes",
         "owner": {
           "person": "Faisal"
         },
@@ -45,88 +60,124 @@
     "handOff": [
       {
         "to": "marketing-strategist",
-        "next": "Start with the source split and claims list",
+        "next": "Source split, claims list",
         "by": "2026-12-14"
       },
       {
         "to": "marketing-analyst",
-        "next": "Fix booking tracking; add call events",
+        "next": "Booking tracking, call events",
         "by": "2026-12-18"
       },
       {
         "to": "project-manager",
-        "next": "GBP role waits 7 days [S9]; permit gates ads",
+        "next": "GBP role waits 7 days; permit gates ads",
+        "by": "2026-12-14"
+      },
+      {
+        "to": "account-manager",
+        "next": "Chase client confirmations",
+        "by": "2026-12-09"
+      },
+      {
+        "to": "seo-specialist",
+        "next": "Goals, Dubai market, two languages",
+        "by": "2026-12-16"
+      },
+      {
+        "to": "operations-manager",
+        "next": "Arabic copy, doctor review hours",
+        "by": "2026-12-14"
+      },
+      {
+        "to": "managing-director",
+        "next": "Read: regulated sector, first strategy",
         "by": "2026-12-14"
       }
     ]
   },
   "body": {
     "snapshot": {
-      "tradeName": "Sahaab Skin Clinic",
+      "legalName": "Sahaab Skin Clinic LLC",
+      "tradeName": "Sahaab",
+      "licenceAuthority": "Dubai Health Authority facility licence",
+      "licenceNumber": {
+        "notKnown": "Copy requested from Faisal by 2026-12-11"
+      },
       "zone": "mainland",
-      "licence": {
-        "status": "held"
+      "address": "Jumeirah, Dubai",
+      "phone": {
+        "notKnown": "The analyst copies it from the site footer by 2026-12-09"
       },
-      "offer": "Dermatology and aesthetics, Jumeirah, Dubai",
-      "decisionMaker": {
-        "name": "Dr Reem",
-        "role": "Medical director"
+      "website": "sahaab.example",
+      "business": {
+        "$lines": [
+          "Dermatology and aesthetics clinic, one branch, 14 staff, three",
+          "doctors; sells consultations, laser hair removal, acne and",
+          "pigmentation programmes, injectables"
+        ]
       },
-      "dayToDay": {
-        "name": "Faisal",
-        "role": "Operations manager"
-      },
-      "approver": {
-        "name": "Dr Reem",
-        "role": "Medical director",
-        "turnaroundDays": 2
-      },
-      "contactLanguages": [
-        {
-          "who": "Dr Reem",
-          "languages": [
-            "en"
-          ]
-        },
-        {
-          "who": "Faisal",
-          "languages": [
-            "en",
-            "ar"
-          ]
-        }
-      ],
-      "serviceLines": [
-        "Paid search",
-        "Paid social",
-        "Content",
-        "Site fixes"
-      ],
-      "startDate": "2027-01-04",
       "markets": [
         "Dubai"
       ],
       "customerLanguages": [
         "ar",
         "en"
-      ]
+      ],
+      "customerLanguageShare": {
+        "notKnown": "Faisal counts from the booking log by 2026-12-11"
+      },
+      "serviceLines": [
+        "Paid search",
+        "Paid social",
+        "Content",
+        "Site fixes"
+      ],
+      "contractStart": "2027-01-04"
+    },
+    "people": {
+      "decisionMaker": {
+        "name": "Dr Reem",
+        "role": "Medical director",
+        "language": "en"
+      },
+      "approver": {
+        "name": "Dr Reem",
+        "role": "Medical director",
+        "turnaroundWorkingDays": 2
+      },
+      "dayToDayContact": {
+        "name": "Faisal",
+        "role": "Operations manager",
+        "hoursReachable": "10:00 to 18:00"
+      },
+      "brandVoiceOwner": "Dr Reem",
+      "veto": {
+        "who": "Dr Reem",
+        "on": "Any medical claim or image"
+      }
     },
     "businessGoal": {
-      "$lines": [
-        "From 55 to 95 new-patient consultations a month within six months, at",
-        "no more than AED 260 per booked consultation (S). Baseline 55 comes",
-        "from the booking sheet for August to October 2026 (O). Split paid vs",
-        "organic: unknown; Faisal to count by source from phone and WhatsApp",
-        "logs by 11 December (A until then)."
-      ]
+      "quote": {
+        "$lines": [
+          "We want the clinic full of the right new patients, and we want",
+          "Instagram to stop being a place we only post to."
+        ]
+      },
+      "successAtDay90": {
+        "$lines": [
+          "A steady flow of booked first consultations and a number the clinic",
+          "trusts."
+        ]
+      }
     },
-    "goalAndCeiling": {
+    "goalTargetCeilingLeadDefinition": {
       "metric": "New-patient consultations a month",
-      "baseline": 55,
-      "target": 95,
-      "horizonMonths": 6,
+      "baselineValue": 55,
+      "baselineSource": "Booking sheet, August to October 2026",
+      "targetValue": 95,
+      "targetDate": "2027-06-30",
       "costCeiling": "260.00",
-      "ceilingLabel": "stated",
+      "resultDefinition": "A booked consultation",
       "leadDefinition": {
         "counts": {
           "$lines": [
@@ -134,241 +185,261 @@
             "number; an attended consultation is a first visit with a doctor."
           ]
         },
-        "excludes": "Staff and repeat patients do not count.",
-        "label": "stated"
+        "doesNotCount": "Staff and repeat patients do not count."
       },
-      "guardrails": [
-        "No ad claim outside the list approved by Dr Reem."
+      "valueFirstVisit": "650.00",
+      "valueTwelveMonth": "4200.00",
+      "closeRates": [
+        {
+          "step": "Booked consultations that attend",
+          "rate": {
+            "value": 72,
+            "unit": "percent"
+          }
+        },
+        {
+          "step": "Attended consultations that buy a treatment",
+          "rate": {
+            "value": 48,
+            "unit": "percent"
+          }
+        }
       ],
-      "notes": {
-        "$lines": [
-          "Of booked consultations 72 per cent attend and 48 per cent of those",
-          "buy a treatment (fixture figures; the client confirmed them as",
-          "recent averages (S)). At the ceiling that is AED 361 per attended",
-          "consultation and AED 752 per treatment buyer; the unit economics",
-          "are worked in the measurement pack (file unit-economics)."
-        ]
+      "capacityCeiling": {
+        "notKnown": "Doctor hours a month; Faisal gives it by 2026-12-11"
       }
     },
     "budget": {
       "mediaMonthly": "25000.00",
-      "vatBasis": "VAT basis to confirm (open)",
-      "verdict": "conditional",
-      "arithmetic": {
+      "vatBasis": {
+        "notKnown": "Faisal confirms by 2026-12-09"
+      },
+      "agencyFee": "12000.00",
+      "platformPayer": "client-card",
+      "impliedCostPerResult": {
         "$lines": [
-          "At the ceiling of AED 260, media buys about 96 bookings. Needed",
-          "increase is 40 bookings (to 95). Verdict: workable if most of the",
-          "55 current bookings are organic; tight if more than half are",
-          "already paid. Ratio check repeats after the source count."
+          "At the ceiling media buys about 96 booked consultations (25,000 /",
+          "260); 40 more are needed to reach 95."
         ]
-      }
+      },
+      "coverage": {
+        "value": 2.4,
+        "unit": "ratio"
+      },
+      "verdict": "tight"
     },
     "customers": {
-      "segments": [
-        {
-          "name": "Women 24 to 45 in Dubai",
-          "description": "Arabic and English speakers (S).",
-          "trigger": {
-            "$lines": [
-              "A skin concern after a social post or a friend's recommendation"
-            ]
-          },
-          "objection": "Fear of results and cost",
-          "label": "stated"
+      "idealCustomer": {
+        "who": "Women 24 to 45",
+        "where": "Dubai",
+        "language": "Arabic and English speakers",
+        "triggerToBuy": {
+          "$lines": [
+            "A skin concern after a social post or a friend's recommendation"
+          ]
         },
-        {
-          "name": "Men, for laser",
-          "description": "Male segment growing for laser (S).",
-          "label": "stated"
-        }
-      ],
-      "notes": "First-visit value AED 650; twelve-month patient AED 4,200 (S)."
+        "objection": "Fear of results and cost"
+      },
+      "secondSegment": "A growing male segment for laser",
+      "buyerVersusUser": "Buyer and user are the same person"
     },
     "competitors": [
       {
-        "name": "Two Jumeirah clinics named by Faisal",
+        "name": "Glow Jumeirah",
+        "siteAddress": "glowjumeirah.example",
         "kind": "direct",
-        "why": {
-          "$lines": [
-            "Both rank above Sahaab for \"laser hair removal Dubai\" (to be",
-            "confirmed by the analyst)"
-          ]
+        "whyListed": "Named by Faisal",
+        "evidence": "observed"
+      },
+      {
+        "name": "Lumen Dermatology",
+        "siteAddress": "lumenderm.example",
+        "kind": "direct",
+        "whyListed": "Ranks above Sahaab",
+        "evidence": "observed"
+      },
+      {
+        "name": "Pharmacy skincare",
+        "siteAddress": {
+          "notKnown": "No single site"
         },
-        "label": "observed"
-      },
-      {
-        "name": "Pharmacies selling skincare",
         "kind": "indirect",
-        "why": "Pharmacies selling skincare",
-        "label": "assumed"
+        "whyListed": "Alternative",
+        "evidence": "assumed"
       },
       {
-        "name": "A Riyadh clinic Dr Reem admires",
+        "name": "Riyadh clinic",
+        "siteAddress": {
+          "notKnown": "Dr Reem to name"
+        },
         "kind": "aspirational",
-        "why": "Admired for tone",
-        "label": "stated"
+        "whyListed": "Tone",
+        "evidence": "stated"
       }
     ],
-    "offerAndProcess": {
-      "offers": [
-        "Consultations",
-        "Laser hair removal",
-        "Acne and pigmentation programmes",
-        "Injectables"
+    "offerAndSalesProcess": {
+      "pricePoints": [
+        {
+          "item": "First visit",
+          "amount": "650.00"
+        },
+        {
+          "item": "Treatments",
+          "amount": {
+            "notKnown": "Faisal sends the price list by 2026-12-11"
+          }
+        }
       ],
+      "marginPercent": {
+        "value": 60,
+        "unit": "percent"
+      },
       "enquiryChannels": [
         "phone",
         "whatsapp"
       ],
-      "hours": "10 am to 9 pm, Saturday to Thursday (assumed; to confirm)",
-      "notes": {
-        "$lines": [
-          "Bookings by phone and WhatsApp; no CRM (S). Two staff answer. Last",
-          "five WhatsApp enquiries: replies took from 25 minutes to 5 hours",
-          "(O)."
-        ]
-      }
+      "whoAnswers": "Two staff answer",
+      "openingHours": "10:00 to 21:00, Saturday to Thursday",
+      "responseTime": {
+        "fastest": {
+          "value": 25,
+          "unit": "minutes"
+        },
+        "slowest": {
+          "value": 5,
+          "unit": "hours"
+        }
+      },
+      "enquiryToSale": "No CRM: bookings are written in a sheet."
     },
     "brandAndAssets": {
-      "assets": [
+      "inventory": [
         {
-          "item": "Logo",
+          "asset": "Logo",
           "state": "poor",
-          "note": "Raster only, no vector master"
+          "finding": "Raster only, no vector master"
         },
         {
-          "item": "Photography",
+          "asset": "Photography",
           "state": "poor",
-          "note": "40 images, 12 of usable size; no model releases on file"
+          "finding": "40 images, 12 of usable size, no model releases on file"
         },
         {
-          "item": "Brand guide",
-          "state": "missing"
+          "asset": "Brand guide",
+          "state": "missing",
+          "finding": "No brand guide"
         },
         {
-          "item": "Before-and-after consent forms",
-          "state": "missing"
+          "asset": "Instagram posts",
+          "state": "present",
+          "finding": "A consistent clean tone"
+        },
+        {
+          "asset": "Before-and-after consent forms",
+          "state": "missing",
+          "finding": "Missing"
         }
       ],
-      "notes": {
-        "$lines": [
-          "Instagram posts show a consistent clean tone (O). Reviews: Google",
-          "4.3 from 212 (O)."
-        ]
-      }
+      "approvalRoute": "Content goes to Dr Reem for approval"
     },
     "channelsAndHistory": {
-      "channels": [
+      "accounts": [
         {
-          "name": "Instagram",
-          "status": "8,100 followers, two posts a week",
-          "label": "observed"
+          "account": "Instagram, 8,100 followers, two posts a week",
+          "owner": "The clinic"
         },
         {
-          "name": "Paid media",
-          "status": "No paid history known",
-          "label": "stated"
+          "account": "Google Business Profile, 4.3 from 212 reviews",
+          "owner": "The clinic"
         },
         {
-          "name": "Google Business Profile",
-          "status": "Exists",
-          "label": "observed"
-        },
-        {
-          "name": "Website",
-          "status": "English only and slow on mobile",
-          "label": "observed"
+          "account": "WordPress site, English only, slow on mobile",
+          "owner": "The clinic"
         }
+      ],
+      "ranBefore": "No paid history known",
+      "claimedResults": {
+        "notKnown": "Not stated; ask Faisal"
+      },
+      "neverTried": [
+        "Paid search",
+        "WhatsApp follow-up flows"
       ],
       "conversionEvents": [
         {
-          "name": "Page view",
-          "firesOn": "Counted as the conversion for bookings"
+          "name": "Page views",
+          "tool": "Site analytics",
+          "firesOn": "Every page",
+          "lastVerified": "2026-12-06"
         }
       ]
     },
     "baseline": {
       "takenOn": "2026-12-06",
-      "measures": [
+      "numbers": [
         {
           "name": "Bookings a month",
-          "value": 55,
-          "unit": "count",
+          "value": {
+            "value": 55,
+            "unit": "count"
+          },
           "source": "Booking sheet",
-          "window": "August to October 2026, average",
-          "label": "observed"
+          "window": "August to October 2026",
+          "trackingClass": "broken"
         },
         {
           "name": "Instagram followers",
-          "value": 8100,
-          "unit": "count",
-          "source": "Instagram",
-          "label": "observed"
-        },
-        {
-          "name": "Instagram average reach per post",
           "value": {
-            "notKnown": "Export from Instagram is pending"
+            "value": 8100,
+            "unit": "count"
           },
-          "unit": "count",
-          "source": "Export pending",
-          "label": "observed"
+          "source": "Instagram",
+          "window": "2026-12-06",
+          "trackingClass": "trusted"
         },
         {
           "name": "Google Business Profile rating",
-          "value": 4.3,
-          "unit": "stars",
+          "value": {
+            "value": 4.3,
+            "unit": "stars"
+          },
           "source": "Google Business Profile",
-          "label": "observed"
+          "window": "Six months",
+          "trackingClass": "partial"
         },
         {
           "name": "Google Business Profile reviews",
-          "value": 212,
-          "unit": "count",
+          "value": {
+            "value": 212,
+            "unit": "count"
+          },
           "source": "Google Business Profile",
-          "label": "observed"
-        }
-      ],
-      "trackingState": {
-        "$lines": [
-          "Conversions count page views only (O). Class: broken for bookings.",
-          "GA4 retention set to 14 months on 6 December. Search Console:",
-          "connected; 16 months exported."
-        ]
-      },
-      "gaps": [
-        "Booking tracking is broken",
-        "Instagram reach per post pending export",
-        {
-          "$lines": [
-            "Business Profile metrics shown for six months only, exported 6",
-            "December"
-          ]
+          "window": "Six months",
+          "trackingClass": "partial"
         }
       ]
     },
-    "constraints": {
+    "constraintsAndPermits": {
       "permits": [
         {
-          "name": "Advertisement licence",
-          "status": "outstanding"
+          "permit": "Advertisement licence",
+          "status": "outstanding",
+          "number": {
+            "notKnown": "Pending from Faisal"
+          }
         }
       ],
       "claimsRestrictions": [
-        {
-          "$lines": [
-            "No before-and-after images until consent forms exist and the",
-            "compliance rules are checked"
-          ]
-        },
-        "A doctor reviews all medical content (S)",
-        "No paid ads before the advertisement licence number is received"
+        "No paid ads before the advertisement licence number",
+        "No before-and-after images until consent forms exist",
+        "A doctor reviews all medical content"
       ],
-      "notes": {
-        "$lines": [
-          "Healthcare advertising rules are in the compliance pack (file",
-          "healthcare-advertising)."
-        ]
+      "seasonality": "Laser demand peaks October to March",
+      "capacityLimits": {
+        "notKnown": "See section 4"
+      },
+      "blackoutDates": {
+        "notKnown": "Faisal lists clinic closures by 2026-12-11"
       }
     }
   }

@@ -11,17 +11,52 @@ describe("client-report", () => {
     const r = MarketingClientReport.safeParse(good);
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
+
   it.each([
-    ["six summary lines", "body.executiveSummary",
-      ["a", "b", "c", "d", "e", "f"]],
-    ["a result that is text", "body.resultsAgainstGoal.measures.0.actual",
-      "452"],
-    ["a review by a non-reviewer", "envelope.reviews",
-      [{ by: "copywriter", verdict: "agree", date: "2026-04-05" }]],
+    ["one reason, not two", "body.executiveSummary.reasons", ["only one"]],
+    ["a status outside the list",
+      "body.resultsAgainstGoal.kpis.0.status", "late"],
+    ["a goal with no date", "body.resultsAgainstGoal.kpis.0.goal.date",
+      undefined],
+    ["a source outside the list", "body.channelPerformance.rows.0.source",
+      "memory"],
+    ["a story's action with no owner",
+      "body.theStoryOfTheMonth.0.nowWhat.owner", undefined],
+    ["a client decision that is not yes or no",
+      "body.recommendations.0.clientDecides", "maybe"],
+    ["a risk with no response", "body.nextMonth.risks.0.response",
+      undefined],
     ["a period that is words", "body.period", "March 2026"],
-    ["spend that is not Money", "body.channelPerformance.0.spend", 17600],
+    ["spend that is not Money", "body.channelPerformance.rows.0.spend",
+      17600],
   ])("rejects %s, at its path", (_n, p, value) => {
-    const want = p === "envelope.reviews" ? "envelope.reviews.0.by" : p;
-    expect(path(p, value)).toBe(want);
+    expect(path(p, value)).toBe(p);
+  });
+
+  it("rejects a review by a non-reviewer, at its path", () => {
+    const review = { by: "copywriter", verdict: "agree",
+      date: "2026-04-06" };
+    expect(path("envelope.reviews", [review]))
+      .toBe("envelope.reviews.0.by");
+  });
+
+  describe("two or three insights", () => {
+    const list = good.body.theStoryOfTheMonth as any[];
+    it("rejects one and four, at the table", () => {
+      expect(path("body.theStoryOfTheMonth", list.slice(0, 1)))
+        .toBe("body.theStoryOfTheMonth");
+      expect(path("body.theStoryOfTheMonth", [...list, list[0]]))
+        .toBe("body.theStoryOfTheMonth");
+    });
+    it("accepts two", () => {
+      expect(path("body.theStoryOfTheMonth", list.slice(0, 2))).toBe("");
+    });
+  });
+
+  it("a skipped Arabic summary is a stated reason", () => {
+    expect(path("body.appendix.arabicSummary",
+      { notApplicable: "The client reads English only" })).toBe("");
+    expect(path("body.appendix.arabicSummary", undefined))
+      .toBe("body.appendix.arabicSummary");
   });
 });
