@@ -87,7 +87,7 @@ worker from the brief where a branch has not moved.
 |---|---|---|
 | S1 studio | `claude/s3-s1` | round 1 merged; round 2 was sent |
 | S2 3D and physics | `claude/s3-s2` | running; no frames pushed yet |
-| T1 toolbox | `claude/s3-t1` | round 1 NOT merged; round 2 sent |
+| T1 toolbox | `claude/s3-t1` | MERGED (round 2, 3e05dae) |
 | Samples V0, V1 | `claude/s3-v0`, `-v1` | never to be merged |
 
 Then, in this order: accept S1 round 2 by rendering its pieces and
@@ -145,7 +145,12 @@ read; then the client piece; then part 3B and the adapters.
    that watches and listens to finished files, a developer account
    per platform. A spending cap for test pieces: the lead
    recommended AED 200.
-5. What "Claude Motion" refers to, if he means something specific.
+5. "Claude Motion" was found: a beta feature of the Claude app on
+   Team and Enterprise plans, in which Claude writes code that
+   animates text, charts, shapes and images and exports a video.
+   Whether an agent run through the API can produce it is NOT
+   verified, so the product does not depend on it. Ask the owner
+   whether his plan has it and whether he wants it tried.
 6. The client terms' wording; the product's name and domain; a
    native Gulf Arabic reader's pass over the `arabic-editor` pack
    before a real client.

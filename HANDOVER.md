@@ -215,9 +215,14 @@ Stage 3, part 3A (the core, with no network) is on this branch and
     (`claude/s3-s1`).
   - S2, 3D and physics with Blender and Three.js (`claude/s3-s2`):
     running at handover, no frames yet.
-  - T1, the toolbox proved by renders (`claude/s3-t1`): round 1 is
-    NOT merged (it conflicts in two files of `motion-design`);
-    round 2 was sent.
+  - T1, the toolbox proved by renders, is MERGED: `toolbox.md` and
+    the `tool-*.md` files of `motion-design` (HyperFrames with
+    anime.js, Remotion, canvas frameworks, Canvas, SVG, WebGL and
+    GLSL, Lottie and Rive, motion libraries, FFmpeg), each with
+    what makes its output look expensive or cheap, measured;
+    `docs/research/s3-toolbox.md`. Three files of the pack still
+    carry the withdrawn rule of 4ac (the opening of `SKILL.md`,
+    `code-or-generation.md`, `product-and-hook-frame.md`).
   - The three briefs as given are in
     `docs/briefs/s3-media-in-flight.md`.
   - Done and merged: the open-source survey
