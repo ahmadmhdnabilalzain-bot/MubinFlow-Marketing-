@@ -18,7 +18,8 @@
   patient question in under 30 seconds, in Arabic or English.
 - Audience action: book a consultation by WhatsApp.
 - Goal: 95 consultations a month within six months, at no more than
-  AED 260 each (from 55 today).
+  AED 260 each.
+- Today: 55 consultations a month.
 
 ## The problem
 
