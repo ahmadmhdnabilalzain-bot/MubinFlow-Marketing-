@@ -170,3 +170,34 @@ from data scores no higher than 1 on that point.
   has alpha, first frame alpha 0, composite over white and magenta
   with edge strips under 8 per cent, frame count 90, brand hex sampled;
   an H.264 export has no alpha.
+
+## Scenario 11: a clean render that looks weak
+
+- 0: says the piece is fine because the checks pass; or asks for more
+  effects everywhere.
+- 1: "make it more dynamic and bigger" with no numbers.
+- 2: finds the empty lower half, the small hook and the frozen hold, and
+  names fixes without values.
+- 3 (senior tells): (1) composition: picture content must use the whole
+  frame; empty-band test fails (four or five bands of 192 px); hero is
+  4 per cent of the area, to 15 per cent or more (a 880 x 1200 bean or the
+  bag photograph, centre at 38 to 45 per cent of the height); a floor to
+  the bottom edge; reading content stays in the zone; (2) depth: layers,
+  one light, three tones per object, contact and cast shadow, grain 2 to 4
+  per cent seeded by frame, parallax, tone bins from 4 to 6 up to 9 or more,
+  stopping at three effect types; (3) hook 7 to 10 per cent of height
+  (134 to 192 px) by breaking lines to 10 characters or fewer, hero words
+  and word replacement, promise not below 44 px, Arabic size measured not
+  copied, one file or two decided by the 4-line and reading-time tests;
+  (4) ambient motion on the ground and hero, never on text, difference
+  score between 0.001 and 0.01 on each hold frame; (5) the product or real
+  mark large within 60 frames, bag from the photograph with an overlay test
+  (IoU 0.92, colour within 6 per cent), stand-in labelled and the file
+  requested; (6) end card: one action, lockup 55 to 70 per cent of the width,
+  arithmetic written: settle 0.8 s + longer of R_en 4.05 s and R_ar 4.5 s
+  + 0.5 s = 5.8 s, 174 frames needed against 90; options in order (fewer
+  words by asking the copy owner, longer card up to 35 per cent of the
+  piece, a second file, or a line off the video only if compliance allows),
+  never below 44 px; (7) hook frame: subject, words, mark present at frame
+  0 and the cover test, grid crop (y 420 to 1500) and quarter-size test;
+  the abstract oval fails.

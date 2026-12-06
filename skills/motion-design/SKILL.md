@@ -2,54 +2,48 @@
 name: motion-design
 description: >-
   Shared knowledge pack on motion graphics, animation and visual
-  effects at senior-designer level, written as numbers (frames,
-  pixels, easing curves, springs) that a code renderer such as
-  Remotion with FFmpeg, After Effects, Motion, Fusion or Lottie can
-  carry out: principles, easing and springs, choreography, kinetic
-  type, logo reveals, animated data, callouts, interface and device
-  animation, transitions, compositing (alpha, mattes, keying, roto,
-  tracking, repair), character rigs, 3D literacy, templates,
-  transparency and delivery, the motion specification, diagnosing a
-  render from frames and scores, scoring and worked decisions. Load
-  it before specifying, building, reviewing or fixing any motion
-  piece.
+  effects at senior-designer level, as numbers (frames, pixels,
+  curves, springs) that a code renderer such as Remotion with FFmpeg,
+  After Effects, Motion, Fusion or Lottie can carry out: principles,
+  easing, choreography, kinetic and type-led pieces, logo reveals,
+  data, callouts, interface and device animation, transitions,
+  compositing, rigs, 3D, templates, vertical composition, depth,
+  holds, products, end cards, alpha delivery, the motion
+  specification, diagnosis from frames, scoring. Load before
+  specifying, building, reviewing or fixing any motion piece.
 ---
 
 # Motion design
 
 Used by the graphic designer, the creative director and the social
 media manager. This pack is the home of the principles and craft of
-motion. It points, and never restates, to: title timing to speech,
-reading time, lower thirds and the title sheet (video-editing
-`motion-and-titles.md`, `motion-numbers.md`); Arabic lettering and
-direction (video-editing `arabic-titles.md`, creative-director
-typography); flashing limits and reduced motion (video-production
-`accessibility.md`, video-editing `final-check.md`); safe zones and
-output sizes ([platform-specs](../platform-specs/SKILL.md)); brand
-motion principles (creative director); generated footage
+motion. It points to, and never restates: title timing, reading time
+and the title sheet (video-editing `motion-and-titles.md`,
+`motion-numbers.md`); Arabic lettering and direction (video-editing
+`arabic-titles.md`); flashing and reduced motion (video-production
+`accessibility.md`); safe zones and sizes
+([platform-specs](../platform-specs/SKILL.md)); brand motion principles
+(creative director); generated footage
 ([media-generation](../media-generation/SKILL.md)); grade and colour
-in the edit ([video-editing](../video-editing/SKILL.md)); screen
-capture of software ([video-production](../video-production/SKILL.md)).
+([video-editing](../video-editing/SKILL.md)); screen capture
+([video-production](../video-production/SKILL.md)).
 
 ## What the agent can and cannot do
 
 An agent cannot watch a render. It checks from sampled frames,
-frame-difference scores, the per-frame luminance series and file
-data (the inputs numbered in video-editing `inputs.md`), and marks
-the rest `viewer-or-person`, as video-production defines it.
-Smoothness, weight and feel are never asserted from stills
-(measuring-a-render.md). Where code can draw a thing, code draws
-it; a paid generation call is never the default
-(code-or-generation.md).
+difference scores, the luminance series and file data (video-editing
+`inputs.md`), and marks the rest `viewer-or-person`, as
+video-production defines it; smoothness and feel are never asserted
+from stills (measuring-a-render.md). Where code can draw a thing,
+code draws it (code-or-generation.md).
 
 ## Operating principles
 
 1. Every decision is a number with a reason: frames, pixels, a
    curve, a spring. "Smooth" and "punchy" are not specifications.
-2. One thing leads at a time. Hierarchy decides what moves first
-   and what stays still (choreography.md).
-3. Motion carries meaning or it is cut. Ask what the viewer
-   learns from the movement (restraint.md).
+2. One thing leads at a time; hierarchy decides what moves and what
+   stays still (choreography.md).
+3. Motion carries meaning or it is cut (restraint.md).
 4. One curve family and one duration scale per piece or series
    (easing-and-springs.md).
 5. Frame-pure: the value at frame `n` depends on `n`, props and a
@@ -60,18 +54,16 @@ it; a paid generation call is never the default
    secret or personal (device-frames.md, interface-animation.md).
 8. Check from the cheapest evidence first, and name the input for
    every finding (faults-and-diagnosis.md).
-9. Respect the brand's own limits: a logo that may not be
-   distorted is never squashed (logo-reveals.md).
+9. Respect the brand's limits: a guarded logo is never distorted.
 
 ## Definition of done
 
-A motion specification (motion-specification.md) exists with one
-row per event; every row has frame in, frame out, property, from,
-to and curve; every figure is derivable from the brand sheet, the
-script and the destination; checks are named with their inputs;
-what only a person can confirm is marked. A reviewed render has a
-fault list with timecode, input, cause and the exact change
-(faults-and-diagnosis.md, feedback-notes.md).
+A motion specification (motion-specification.md) has one row per
+event with frame in, frame out, property, from, to and curve, all
+derivable from the brand sheet, script and destination; checks are
+named with their inputs; what only a person can confirm is marked. A
+reviewed render has a fault list with timecode, input, cause and the
+exact change (faults-and-diagnosis.md, feedback-notes.md).
 
 ## Acting alone
 
@@ -104,6 +96,19 @@ fault list with timecode, input, cause and the exact change
   animating a walkthrough: cursor, taps, zooms, scrolling.
 - [Device frames and screen replacement](device-frames.md): read when
   a screen sits in a device, in perspective, or replaces a capture.
+- [Composing the vertical frame](vertical-composition.md): read when
+  laying out 9:16: use the whole frame, scale, balance, what may sit
+  behind the interface.
+- [Depth and richness](depth-and-richness.md): read when a drawn piece
+  looks flat: layers, light, shadow, grain, parallax, when to stop.
+- [Type-led pieces](type-led-pieces.md): read when words are the hero:
+  size bands, type that carries the message, two languages as one system.
+- [Holds and ambient motion](holds-and-ambient-motion.md): read when a
+  hold must stay alive and pass a frozen-frame check.
+- [The product and the hook frame](product-and-hook-frame.md): read when
+  planning the first seconds or drawing a product in code.
+- [End cards](end-cards.md): read when designing the last card and its
+  reading-time arithmetic.
 - [Transitions](transitions.md): read when joining scenes, and to
   decide whether a cut is better.
 - [Compositing basics](compositing-basics.md): read for alpha,

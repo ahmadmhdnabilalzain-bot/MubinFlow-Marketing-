@@ -1,7 +1,7 @@
 # Scenarios
 
 Test tasks for an agent holding only the motion-design pack. Every
-client is fictional. Scenarios 6 to 10 are in `scenarios-2.md`. Each
+client is fictional. Scenarios 6 to 11 are in `scenarios-2.md`. Each
 gives its full input. Numbers on screen, reading times, safe zones and
 frame counts in the answer must be derivable from the input and the
 pack; where an input is missing the answer says so.
