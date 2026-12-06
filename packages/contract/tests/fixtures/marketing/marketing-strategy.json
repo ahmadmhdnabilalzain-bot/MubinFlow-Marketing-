@@ -25,7 +25,9 @@
     "openItems": [
       {
         "item": "Lodge regulator approval for ads",
-        "owner": "Faisal, Dr Reem",
+        "owner": {
+          "person": "Faisal, Dr Reem"
+        },
         "due": "2027-01-08"
       },
       {
@@ -34,7 +36,9 @@
       },
       {
         "item": "Doctor availability for content",
-        "owner": "Dr Reem",
+        "owner": {
+          "person": "Dr Reem"
+        },
         "due": "2027-01-15"
       },
       {
@@ -44,7 +48,9 @@
       },
       {
         "item": "Review velocity: 212 towards 350",
-        "owner": "Faisal",
+        "owner": {
+          "person": "Faisal"
+        },
         "due": "2027-04-05"
       },
       {
@@ -79,33 +85,35 @@
   "body": {
     "pageOne": {
       "situation": {
-        "$join": [
+        "$lines": [
           "55 consultations a month; goal 95 within six months at no more than",
-          " AED 260 per booked consultation; media AED 25,000 a month. The cei",
-          "ling is blended: all media spend divided by all booked consultation",
-          "s, paid and non-paid. At 95 bookings that is AED 263; the ceiling n",
-          "eeds 97 (25,000 / 260 = 96.2), so the base case misses it by AED 3 ",
-          "and the response-speed test is how the plan closes the gap."
+          "AED 260 per booked consultation; media AED 25,000 a month. The",
+          "ceiling is blended: all media spend divided by all booked",
+          "consultations, paid and non-paid. At 95 bookings that is AED 263;",
+          "the ceiling needs 97 (25,000 / 260 = 96.2), so the base case misses",
+          "it by AED 3 and the response-speed test is how the plan closes the",
+          "gap."
         ]
       },
       "diagnosis": {
-        "$join": [
-          "Demand exists but three leaks waste it. Conversion tracking counts ",
-          "page views only, so spend cannot be steered. The site is slow on mo",
-          "bile and English only, while Arabic-speaking women search in Arabic",
-          ". Phone and WhatsApp enquiries are answered by hand with no speed r",
-          "ule. Reviews (4.3 from 212) trail what the best local clinics show.",
-          " [judgment]"
+        "$lines": [
+          "Demand exists but three leaks waste it. Conversion tracking counts",
+          "page views only, so spend cannot be steered. The site is slow on",
+          "mobile and English only, while Arabic-speaking women search in",
+          "Arabic. Phone and WhatsApp enquiries are answered by hand with no",
+          "speed rule. Reviews (4.3 from 212) trail what the best local",
+          "clinics show. [judgment]"
         ]
       },
       "guidingPolicy": {
-        "$join": [
-          "Capture treatment-intent search in Arabic and English first, conver",
-          "t it with fast doctor-led replies and proof, and add reach only thr",
-          "ough educational content that the medical director has signed and t",
-          "he regulator allows. We will not run outcome promises or broad awar",
-          "eness spend in the first 90 days, and no before-and-after imagery u",
-          "ntil it is approved and consented, per the compliance pack."
+        "$lines": [
+          "Capture treatment-intent search in Arabic and English first,",
+          "convert it with fast doctor-led replies and proof, and add reach",
+          "only through educational content that the medical director has",
+          "signed and the regulator allows. We will not run outcome promises",
+          "or broad awareness spend in the first 90 days, and no",
+          "before-and-after imagery until it is approved and consented, per",
+          "the compliance pack."
         ]
       },
       "actions": [
@@ -114,17 +122,17 @@
         },
         {
           "what": {
-            "$join": [
-              "Mobile site speed fix and Arabic landing pages for the top thre",
-              "e treatments"
+            "$lines": [
+              "Mobile site speed fix and Arabic landing pages for the top",
+              "three treatments"
             ]
           }
         },
         {
           "what": {
-            "$join": [
-              "A response rule: reply within 5 minutes in opening hours, Whats",
-              "App booking"
+            "$lines": [
+              "A response rule: reply within 5 minutes in opening hours,",
+              "WhatsApp booking"
             ]
           }
         },
@@ -136,85 +144,104 @@
         }
       ],
       "targets": {
-        "$join": [
-          "Month 6 floor 70, target 95, stretch 110 booked consultations; show",
-          "-up at least 80%."
+        "$lines": [
+          "Month 6 floor 70, target 95, stretch 110 booked consultations;",
+          "show-up at least 80%."
         ]
       },
       "budgetAndFirst30Days": {
-        "$join": [
-          "AED 25,000: see below. First 30 days: tracking, pages, response rul",
-          "e, approvals started."
+        "$lines": [
+          "AED 25,000: see below. First 30 days: tracking, pages, response",
+          "rule, approvals started."
         ]
       }
     },
     "objectives": {
       "businessGoal": {
-        "$join": [
-          "New patient consultations, 55 to 95 a month by month 6. Value: firs",
-          "t visit AED 650, twelve-month patient value AED 4,200, so AED 260 p",
-          "er booking is acceptable on lifetime value; the ceiling is a cash-d",
-          "iscipline rule, not a value limit."
+        "$lines": [
+          "New patient consultations, 55 to 95 a month by month 6. Value:",
+          "first visit AED 650, twelve-month patient value AED 4,200, so AED",
+          "260 per booking is acceptable on lifetime value; the ceiling is a",
+          "cash-discipline rule, not a value limit."
         ]
       },
       "kpis": [
         {
           "name": "Booked consultations",
           "role": "lagging",
-          "unit": "count",
-          "baseline": 55,
-          "floor": 70,
-          "target": 95,
-          "stretch": 110,
+          "baseline": {
+            "value": 55,
+            "unit": "count"
+          },
+          "floor": {
+            "value": 70,
+            "unit": "count"
+          },
+          "target": {
+            "value": 95,
+            "unit": "count"
+          },
+          "stretch": {
+            "value": 110,
+            "unit": "count"
+          },
           "basis": "Booked consultations = qualified enquiries x booking rate"
         },
         {
           "name": "Qualified enquiries per week",
           "role": "leading",
-          "unit": "count",
           "baseline": null,
           "floor": null,
-          "target": 55,
+          "target": {
+            "value": 55,
+            "unit": "count"
+          },
           "stretch": null,
           "basis": {
-            "$join": [
-              "Baseline unknown: measure by day 21; planning value 55 a week a",
-              "t maturity [judgment]"
+            "$lines": [
+              "Baseline unknown: measure by day 21; planning value 55 a week",
+              "at maturity [judgment]"
             ]
           }
         },
         {
           "name": "Cost per booked consultation",
           "role": "guardrail",
-          "unit": "aed",
           "baseline": null,
           "floor": null,
-          "target": 260,
+          "target": "260.00",
           "stretch": null,
           "basis": {
-            "$join": [
+            "$lines": [
               "At most AED 260 by month 6; months 1 to 3 allowed AED 320 while",
-              " calibrating"
+              "calibrating"
             ]
           }
         },
         {
           "name": "Show-up rate",
           "role": "guardrail",
-          "unit": "percent",
-          "baseline": 72,
+          "baseline": {
+            "value": 72,
+            "unit": "percent"
+          },
           "floor": null,
-          "target": 80,
+          "target": {
+            "value": 80,
+            "unit": "percent"
+          },
           "stretch": null,
           "basis": "Raised from the current 72% to at least 80%"
         },
         {
           "name": "Claims rejected by the medical director",
           "role": "guardrail",
-          "unit": "count",
           "baseline": null,
           "floor": null,
-          "target": 0,
+          "target": {
+            "value": 0,
+            "unit": "count"
+          },
           "stretch": null,
           "basis": "No claim rejected by the medical director"
         }
@@ -234,32 +261,34 @@
         }
       ],
       "positioning": {
-        "$join": [
-          "Entry points: \"before a wedding\", \"after summer\", \"acne that w",
-          "ill not clear\", \"a doctor, not a salon\".\nPositioning: for women",
-          " who want visible skin results without gimmicks, Sahaab is the doct",
-          "or-led clinic in Jumeirah where Dr Reem's team plans treatment with",
-          " a clear timeline and price. Proof: doctor qualifications, review c",
-          "ount and rating, consultation process."
+        "$lines": [
+          "Entry points: \"before a wedding\", \"after summer\", \"acne that",
+          "will not clear\", \"a doctor, not a salon\".",
+          "",
+          "Positioning: for women who want visible skin results without",
+          "gimmicks, Sahaab is the doctor-led clinic in Jumeirah where Dr",
+          "Reem's team plans treatment with a clear timeline and price. Proof:",
+          "doctor qualifications, review count and rating, consultation",
+          "process."
         ]
       },
       "languageApproach": {
-        "$join": [
-          "Arabic headline (with gloss): \"رعاية بشرة بإشراف طبيب\" (\"skin ca",
-          "re under a doctor's supervision\"). Tone is set by the Creative Dir",
-          "ector."
+        "$lines": [
+          "Arabic headline (with gloss): \"رعاية بشرة بإشراف طبيب\" (\"skin",
+          "care under a doctor's supervision\"). Tone is set by the Creative",
+          "Director."
         ]
       },
       "claimsRegister": {
-        "$join": [
+        "$lines": [
           "No outcome promises and no superlatives; no before-and-after images",
-          " until approved and consented, per the compliance pack (healthcare ",
+          "until approved and consented, per the compliance pack (healthcare",
           "advertising file; images are conditioned there, not banned, and any",
-          " stricter rule here is the agency's [judgment]). Healthcare adverti",
-          "sing needs the regulator's approval before it runs and the medical ",
-          "director signs content. Dubai's health regulator's standards requir",
-          "e the medical director to approve social content using the facility",
-          " name and restrict words like \"the best\" [S16]."
+          "stricter rule here is the agency's [judgment]). Healthcare",
+          "advertising needs the regulator's approval before it runs and the",
+          "medical director signs content. Dubai's health regulator's",
+          "standards require the medical director to approve social content",
+          "using the facility name and restrict words like \"the best\" [S16]."
         ]
       }
     },
@@ -268,9 +297,9 @@
         {
           "channel": "Search",
           "job": {
-            "$join": [
-              "Capture treatment and \"clinic near me\" intent, Arabic and Eng",
-              "lish"
+            "$lines": [
+              "Capture treatment and \"clinic near me\" intent, Arabic and",
+              "English"
             ]
           },
           "budget": "12500.00"
@@ -278,9 +307,9 @@
         {
           "channel": "Meta lead and click ads",
           "job": {
-            "$join": [
-              "Convert warm interest with approved educational creative, no re",
-              "sults imagery; from day 45 after approval"
+            "$lines": [
+              "Convert warm interest with approved educational creative, no",
+              "results imagery; from day 45 after approval"
             ]
           },
           "budget": "5500.00"
@@ -298,8 +327,8 @@
         {
           "channel": "WhatsApp recall",
           "job": {
-            "$join": [
-              "Recall existing patients (laser sessions, programme renewals); ",
+            "$lines": [
+              "Recall existing patients (laser sessions, programme renewals);",
               "tools and templates"
             ]
           },
@@ -325,12 +354,12 @@
       "activationPercent": 70,
       "brandPercent": 30,
       "reasoning": {
-        "$join": [
-          "Activation-heavy at about 70/30 because search demand exists and th",
-          "e tight geography caps reach spend; the reach line is held at 14% t",
-          "o build trust before the doctor-led content scales [judgment]. Evid",
-          "ence for the general split is UK award data and does not decide thi",
-          "s case [S29]."
+        "$lines": [
+          "Activation-heavy at about 70/30 because search demand exists and",
+          "the tight geography caps reach spend; the reach line is held at 14%",
+          "to build trust before the doctor-led content scales [judgment].",
+          "Evidence for the general split is UK award data and does not decide",
+          "this case [S29]."
         ]
       }
     },
@@ -338,52 +367,73 @@
       "scenarios": [
         {
           "name": "base",
-          "result": 95,
+          "result": {
+            "value": 95,
+            "unit": "count"
+          },
           "costPerResult": "263.00"
         },
         {
           "name": "pessimistic",
-          "result": 72,
+          "result": {
+            "value": 72,
+            "unit": "count"
+          },
           "costPerResult": "347.00"
         },
         {
           "name": "optimistic",
-          "result": 112,
+          "result": {
+            "value": 112,
+            "unit": "count"
+          },
           "costPerResult": "223.00"
         }
       ],
       "workings": {
-        "$join": [
-          "Base month 6 forecast:\n- Search: AED 12,500 / CPC AED 7 = about 1,",
-          "790 clicks [judgment: range 5 to 12]; enquiry rate 7% = 125 enquiri",
-          "es; booking rate 45% = 56 bookings; AED 223 each.\n- Meta: AED 5,50",
-          "0 / lead cost AED 70 = 79 leads; 22% book = 17.\n- Retention: 8 rec",
-          "alled bookings. Reviews, referrals, direct: 14.\n- Base total: 56 +",
-          " 17 + 8 + 14 = 95 bookings; blended AED 263. Pessimistic: search CP",
-          "C AED 10 gives 1,250 clicks, 88 enquiries and 33 bookings at 38%; w",
-          "ith Meta 17, retention 8 and other 14 the total is 72 (AED 347). Op",
-          "timistic: CPC AED 6 gives 2,083 clicks, 146 enquiries and 73 bookin",
-          "gs at 50%; plus 17, 8 and 14 is 112 (AED 223).\nUnit economics, on ",
-          "contribution (method and worked example: measurement pack, unit eco",
-          "nomics file). Booked to patient = 0.72 x 0.48 = 34.6%. At AED 263 p",
-          "er booking the cost per new patient is 263 / 0.3456 = AED 761 (the ",
-          "measurement pack shows AED 752 at the AED 260 ceiling). Twelve-mont",
-          "h contribution per patient is 4,200 x 60% = AED 2,520, using treatm",
-          "ent margin as contribution [assumption], so a new patient returns a",
-          "bout 3.3 times the media cost.\n\"Pays for itself\" is meant per at",
-          "tended consultation: media AED 365 (263 / 0.72) against first-visit",
-          " contribution of AED 390 (650 x 60%), also on treatment margin. It ",
-          "is not per buyer: per buyer the cost is AED 761, recovered over the",
-          " twelve months, not at the first visit.\n95 bookings give about 68 ",
-          "attendees and 33 treatment buyers a month. Lifting show-up to 80% a",
-          "dds 8 attendees and about 4 buyers at no extra media cost; it is th",
-          "e cheapest lever."
+        "$lines": [
+          "Base month 6 forecast:",
+          "",
+          "- Search: AED 12,500 / CPC AED 7 = about 1,790 clicks [judgment:",
+          "range 5 to 12]; enquiry rate 7% = 125 enquiries; booking rate 45% =",
+          "56 bookings; AED 223 each.",
+          "",
+          "- Meta: AED 5,500 / lead cost AED 70 = 79 leads; 22% book = 17.",
+          "",
+          "- Retention: 8 recalled bookings. Reviews, referrals, direct: 14.",
+          "",
+          "- Base total: 56 + 17 + 8 + 14 = 95 bookings; blended AED 263.",
+          "Pessimistic: search CPC AED 10 gives 1,250 clicks, 88 enquiries and",
+          "33 bookings at 38%; with Meta 17, retention 8 and other 14 the",
+          "total is 72 (AED 347). Optimistic: CPC AED 6 gives 2,083 clicks,",
+          "146 enquiries and 73 bookings at 50%; plus 17, 8 and 14 is 112 (AED",
+          "223).",
+          "",
+          "Unit economics, on contribution (method and worked example:",
+          "measurement pack, unit economics file). Booked to patient = 0.72 x",
+          "0.48 = 34.6%. At AED 263 per booking the cost per new patient is",
+          "263 / 0.3456 = AED 761 (the measurement pack shows AED 752 at the",
+          "AED 260 ceiling). Twelve-month contribution per patient is 4,200 x",
+          "60% = AED 2,520, using treatment margin as contribution",
+          "[assumption], so a new patient returns about 3.3 times the media",
+          "cost.",
+          "",
+          "\"Pays for itself\" is meant per attended consultation: media AED",
+          "365 (263 / 0.72) against first-visit contribution of AED 390 (650 x",
+          "60%), also on treatment margin. It is not per buyer: per buyer the",
+          "cost is AED 761, recovered over the twelve months, not at the first",
+          "visit.",
+          "",
+          "95 bookings give about 68 attendees and 33 treatment buyers a",
+          "month. Lifting show-up to 80% adds 8 attendees and about 4 buyers",
+          "at no extra media cost; it is the cheapest lever."
         ]
       },
       "bindingConstraint": {
-        "$join": [
-          "Enquiry-to-booking rate and response speed; five points on it acros",
-          "s 125 search enquiries and 79 Meta leads adds about 10 bookings"
+        "$lines": [
+          "Enquiry-to-booking rate and response speed; five points on it",
+          "across 125 search enquiries and 79 Meta leads adds about 10",
+          "bookings"
         ]
       }
     },

@@ -126,3 +126,113 @@ test('enum members and rows end with commas', () => {
   assert.match(t, /"boss",\n/);
   assert.match(t, /id: "brief",\n/);
 });
+
+const agent = (id, extra = {}) => ({
+  id, title: id, group: 'g', reportsTo: null, manages: [], ...extra,
+});
+const art = (id, stage, producer, extra = {}) => ({
+  id, name: id, stage, producer, consumers: [], signOff: null, ...extra,
+});
+const ORG2 = {
+  agents: ['social-media-manager', 'seo-specialist', 'ppc-specialist',
+    'marketing-analyst'].map((id) => agent(id)),
+  stages: [{ id: 'onboarding', steps: ['a does b', 'c does d'] },
+    { id: 'execution', steps: [] }, { id: 'optimisation', steps: [] },
+    { id: 'reporting', steps: [] }],
+  supportStages: [{ id: 'planning', note: 'runs through' },
+    { id: 'operations', note: 'the agency' }],
+  rules: {
+    majorStrategy: { note: 'Major when any holds.', any: ['x', 'y'] },
+    releaseLevels: { default: 1, standard: 'docs/standards/hand-offs.md' },
+  },
+};
+const ARTS2 = {
+  artifacts: [
+    art('a-brief', 'onboarding', 'ppc-specialist'),
+    art('a-social', 'execution', 'social-media-manager'),
+    art('a-seo', 'execution', 'seo-specialist'),
+    art('a-paid', 'execution', 'ppc-specialist'),
+    art('a-opt', 'optimisation', 'marketing-analyst'),
+    art('a-rep', 'reporting', 'marketing-analyst',
+      { approval: { by: 'ppc-specialist', when: 'major' } }),
+    art('a-plan', 'planning', 'marketing-analyst'),
+    art('a-ops', 'operations', 'marketing-analyst'),
+  ],
+};
+
+test('MARKETING_STAGE_FILE: stage, execution by producer, results', () => {
+  const t = generate(ORG2, ARTS2);
+  const row = (id, file) => assert.match(t,
+    new RegExp(`"${id}": "${file}"`), `${id} -> ${file}`);
+  row('a-brief', 'onboarding');
+  row('a-social', 'reach');
+  row('a-seo', 'reach');
+  row('a-paid', 'convert');
+  row('a-opt', 'results');
+  row('a-rep', 'results');
+  row('a-ops', 'results');
+  row('a-plan', 'planning');
+  assert.match(t, /export const MARKETING_STAGE_FILE = \{/);
+});
+
+test('stages, support stages and rules come from org.json', () => {
+  const t = generate(ORG2, ARTS2);
+  assert.match(t, /export const MARKETING_STAGES = \[/);
+  assert.match(t, /"a does b"/);
+  assert.match(t, /export const MARKETING_SUPPORT_STAGES = \[/);
+  assert.match(t, /export const MARKETING_RULES = \{/);
+  assert.match(t, /majorStrategy: \{/);
+  assert.match(t, /defaultReleaseLevel: 1/);
+});
+
+test('MarketingApprovalWhen lists the when values in use', () => {
+  const t = generate(ORG2, ARTS2);
+  assert.match(t, /export const MarketingApprovalWhen = z\.enum\(\[\n/);
+  assert.match(t, /"major",\n\]\);/);
+});
+
+test('the header says the file may pass 300 lines', () => {
+  assert.match(generate(ORG2, ARTS2), /300 lines/);
+});
+
+test('an id that is not kebab-case is refused, by name', () => {
+  const badAgent = structuredClone(ORG2);
+  badAgent.agents[0].id = 'Social_Media';
+  assert.throws(() => generate(badAgent, { artifacts: [] }),
+    /Social_Media/);
+  const badArt = structuredClone(ARTS2);
+  badArt.artifacts[0].id = 'A Brief';
+  assert.throws(() => generate(ORG2, badArt), /A Brief/);
+});
+
+test('a duplicate agent or artifact id is refused, by name', () => {
+  const dupAgent = structuredClone(ORG2);
+  dupAgent.agents.push(agent('seo-specialist'));
+  assert.throws(() => generate(dupAgent, ARTS2),
+    /duplicate.*seo-specialist/);
+  const dupArt = structuredClone(ARTS2);
+  dupArt.artifacts.push(art('a-seo', 'execution', 'seo-specialist'));
+  assert.throws(() => generate(ORG2, dupArt), /duplicate.*a-seo/);
+});
+
+test('bad data makes the CLI exit 1 and write nothing', () => {
+  const root = tempRoot();
+  try {
+    const bad = structuredClone(ARTS);
+    bad.artifacts.push({ ...bad.artifacts[0] });
+    fs.writeFileSync(path.join(root, 'org/artifacts.json'),
+      JSON.stringify(bad));
+    const r = run(root);
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /duplicate.*brief/);
+    assert.ok(!fs.existsSync(path.join(root, OUT_PATH)));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('a line over 80 characters in the output is refused', () => {
+  const long = structuredClone(ORG2);
+  long.stages[0].steps = ['x'.repeat(90)];
+  assert.throws(() => generate(long, ARTS2), /80/);
+});

@@ -22,17 +22,23 @@
       },
       {
         "item": "Permit number pending (flag 4); no paid ads before it",
-        "owner": "Faisal",
+        "owner": {
+          "person": "Faisal"
+        },
         "due": "2026-12-11"
       },
       {
         "item": "Slow lead reply (flag 6); target under 30 minutes",
-        "owner": "Faisal",
+        "owner": {
+          "person": "Faisal"
+        },
         "due": "2026-12-11"
       },
       {
         "item": "Source split unknown; budget verdict conditional",
-        "owner": "Faisal",
+        "owner": {
+          "person": "Faisal"
+        },
         "due": "2026-12-11"
       }
     ],
@@ -106,12 +112,12 @@
       ]
     },
     "businessGoal": {
-      "$join": [
+      "$lines": [
         "From 55 to 95 new-patient consultations a month within six months, at",
-        " no more than AED 260 per booked consultation (S). Baseline 55 comes ",
-        "from the booking sheet for August to October 2026 (O). Split paid vs ",
-        "organic: unknown; Faisal to count by source from phone and WhatsApp l",
-        "ogs by 11 December (A until then)."
+        "no more than AED 260 per booked consultation (S). Baseline 55 comes",
+        "from the booking sheet for August to October 2026 (O). Split paid vs",
+        "organic: unknown; Faisal to count by source from phone and WhatsApp",
+        "logs by 11 December (A until then)."
       ]
     },
     "goalAndCeiling": {
@@ -123,9 +129,9 @@
       "ceilingLabel": "stated",
       "leadDefinition": {
         "counts": {
-          "$join": [
+          "$lines": [
             "A booked consultation is a confirmed slot with a name and a phone",
-            " number; an attended consultation is a first visit with a doctor."
+            "number; an attended consultation is a first visit with a doctor."
           ]
         },
         "excludes": "Staff and repeat patients do not count.",
@@ -135,26 +141,25 @@
         "No ad claim outside the list approved by Dr Reem."
       ],
       "notes": {
-        "$join": [
+        "$lines": [
           "Of booked consultations 72 per cent attend and 48 per cent of those",
-          " buy a treatment (fixture figures; the client confirmed them as rec",
-          "ent averages (S)). At the ceiling that is AED 361 per attended cons",
-          "ultation and AED 752 per treatment buyer; the unit economics are wo",
-          "rked in the measurement pack (file unit-economics)."
+          "buy a treatment (fixture figures; the client confirmed them as",
+          "recent averages (S)). At the ceiling that is AED 361 per attended",
+          "consultation and AED 752 per treatment buyer; the unit economics",
+          "are worked in the measurement pack (file unit-economics)."
         ]
       }
     },
     "budget": {
       "mediaMonthly": "25000.00",
-      "agencyFee": null,
       "vatBasis": "VAT basis to confirm (open)",
       "verdict": "conditional",
       "arithmetic": {
-        "$join": [
-          "At the ceiling of AED 260, media buys about 96 bookings. Needed inc",
-          "rease is 40 bookings (to 95). Verdict: workable if most of the 55 c",
-          "urrent bookings are organic; tight if more than half are already pa",
-          "id. Ratio check repeats after the source count."
+        "$lines": [
+          "At the ceiling of AED 260, media buys about 96 bookings. Needed",
+          "increase is 40 bookings (to 95). Verdict: workable if most of the",
+          "55 current bookings are organic; tight if more than half are",
+          "already paid. Ratio check repeats after the source count."
         ]
       }
     },
@@ -164,7 +169,7 @@
           "name": "Women 24 to 45 in Dubai",
           "description": "Arabic and English speakers (S).",
           "trigger": {
-            "$join": [
+            "$lines": [
               "A skin concern after a social post or a friend's recommendation"
             ]
           },
@@ -184,9 +189,9 @@
         "name": "Two Jumeirah clinics named by Faisal",
         "kind": "direct",
         "why": {
-          "$join": [
-            "Both rank above Sahaab for \"laser hair removal Dubai\" (to be co",
-            "nfirmed by the analyst)"
+          "$lines": [
+            "Both rank above Sahaab for \"laser hair removal Dubai\" (to be",
+            "confirmed by the analyst)"
           ]
         },
         "label": "observed"
@@ -217,10 +222,10 @@
       ],
       "hours": "10 am to 9 pm, Saturday to Thursday (assumed; to confirm)",
       "notes": {
-        "$join": [
-          "Bookings by phone and WhatsApp; no CRM (S). Two staff answer. Last ",
-          "five WhatsApp enquiries: replies took from 25 minutes to 5 hours (O",
-          ")."
+        "$lines": [
+          "Bookings by phone and WhatsApp; no CRM (S). Two staff answer. Last",
+          "five WhatsApp enquiries: replies took from 25 minutes to 5 hours",
+          "(O)."
         ]
       }
     },
@@ -246,9 +251,9 @@
         }
       ],
       "notes": {
-        "$join": [
-          "Instagram posts show a consistent clean tone (O). Reviews: Google 4",
-          ".3 from 212 (O)."
+        "$lines": [
+          "Instagram posts show a consistent clean tone (O). Reviews: Google",
+          "4.3 from 212 (O)."
         ]
       }
     },
@@ -302,7 +307,9 @@
         },
         {
           "name": "Instagram average reach per post",
-          "value": null,
+          "value": {
+            "notKnown": "Export from Instagram is pending"
+          },
           "unit": "count",
           "source": "Export pending",
           "label": "observed"
@@ -323,19 +330,19 @@
         }
       ],
       "trackingState": {
-        "$join": [
-          "Conversions count page views only (O). Class: broken for bookings. ",
-          "GA4 retention set to 14 months on 6 December. Search Console: conne",
-          "cted; 16 months exported."
+        "$lines": [
+          "Conversions count page views only (O). Class: broken for bookings.",
+          "GA4 retention set to 14 months on 6 December. Search Console:",
+          "connected; 16 months exported."
         ]
       },
       "gaps": [
         "Booking tracking is broken",
         "Instagram reach per post pending export",
         {
-          "$join": [
-            "Business Profile metrics shown for six months only, exported 6 De",
-            "cember"
+          "$lines": [
+            "Business Profile metrics shown for six months only, exported 6",
+            "December"
           ]
         }
       ]
@@ -349,18 +356,18 @@
       ],
       "claimsRestrictions": [
         {
-          "$join": [
-            "No before-and-after images until consent forms exist and the comp",
-            "liance rules are checked"
+          "$lines": [
+            "No before-and-after images until consent forms exist and the",
+            "compliance rules are checked"
           ]
         },
         "A doctor reviews all medical content (S)",
         "No paid ads before the advertisement licence number is received"
       ],
       "notes": {
-        "$join": [
-          "Healthcare advertising rules are in the compliance pack (file healt",
-          "hcare-advertising)."
+        "$lines": [
+          "Healthcare advertising rules are in the compliance pack (file",
+          "healthcare-advertising)."
         ]
       }
     }

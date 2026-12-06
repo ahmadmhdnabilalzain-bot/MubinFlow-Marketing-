@@ -48,7 +48,8 @@ describe("MarketingEnvelope shape", () => {
       clientApproval: { name: "Faisal", role: "Operations manager",
         date: "2026-12-08", proof: "Email thread" },
       release: { ...release, standingRelease: "Calendar 2027" },
-      openItems: [{ item: "Permit", owner: "Faisal", due: "2026-12-11" }],
+      openItems: [{ item: "Permit", owner: { person: "Faisal" },
+        due: "2026-12-11" }],
       handOff: [{ to: "marketing-analyst", next: "Plan", by: "2026-12-14" }],
     };
     expect(MarketingEnvelope.safeParse(full).success).toBe(true);
@@ -140,13 +141,14 @@ describe("marketingArtifact: the catalogue rules", () => {
       .toEqual([]);
   });
   it("rejects an approval by someone other than the catalogue's", () => {
-    const i = issues(Strategy, doc({ approval: { by: "account-manager",
-      date: "2026-12-07" } }));
-    expect(i.map((x) => x.path.join("."))).toContain("envelope.approval");
+    const i = issues(Strategy, doc({ status: "signed-off", signOff,
+      approval: { by: "account-manager", date: "2026-12-07" } }));
+    expect(i.map((x) => x.path.join("."))).toEqual(["envelope.approval"]);
   });
   it("accepts the managing director's approval", () => {
-    expect(issues(Strategy, doc({ approval: { by: "managing-director",
-      date: "2026-12-07" } }))).toEqual([]);
+    expect(issues(Strategy, doc({ status: "signed-off", signOff,
+      approval: { by: "managing-director", date: "2026-12-07" } })))
+      .toEqual([]);
   });
   it("still validates the body", () => {
     expect(Strategy.safeParse(doc({}, { x: 1 })).success).toBe(false);
@@ -155,5 +157,108 @@ describe("marketingArtifact: the catalogue rules", () => {
     const i = issues(Strategy, doc({ author: "copywriter",
       status: "released" }));
     for (const x of i) expect(x.message.length).toBeGreaterThan(8);
+  });
+});
+
+const paths = (schema: z.ZodType, value: unknown) =>
+  issues(schema, value).map((x) => x.path.join("."));
+const signed = { status: "signed-off", signOff };
+const clientApproval = { name: "Faisal", role: "Operations manager",
+  date: "2026-12-08", proof: "Email" };
+
+describe("marketingArtifact: coherence of the frame", () => {
+  it.each(["draft", "in-review", "changes-requested"])(
+    "%s carries no sign-off, approval, client approval or release",
+    (status) => {
+      for (const [key, val] of Object.entries({
+        signOff, release, clientApproval,
+        approval: { by: "managing-director", date: "2026-12-07" },
+      })) {
+        expect(paths(Strategy, doc({ status, [key]: val })),
+          `${status} ${key}`).toContain(`envelope.${key}`);
+      }
+    });
+  it("the same blocks are fine once signed off", () => {
+    expect(issues(Strategy, doc({ ...signed, clientApproval, release,
+      approval: { by: "managing-director", date: "2026-12-07" } })))
+      .toEqual([]);
+  });
+  it("a client approval or release needs the sign-off", () => {
+    for (const key of ["clientApproval", "release"]) {
+      const val = key === "release" ? release : clientApproval;
+      const p = paths(Strategy, doc({ status: "superseded", [key]: val }));
+      expect(p, key).toEqual([`envelope.${key}`]);
+    }
+  });
+  it("needs no sign-off for them when the catalogue has no signer", () => {
+    expect(issues(Proposal, doc({ artifact: "proposal",
+      author: "managing-director", status: "superseded", release })))
+      .toEqual([]);
+  });
+  it("level 0 carries no standing release", () => {
+    const r = { ...release, level: 0, standingRelease: "Calendar" };
+    expect(paths(Strategy, doc({ ...signed, release: r,
+      status: "released" }))).toEqual(["envelope.release.standingRelease"]);
+    expect(issues(Strategy, doc({ ...signed, status: "released",
+      release: { ...release, level: 0 } }))).toEqual([]);
+  });
+  it("builtFrom has no duplicate", () => {
+    const ref = { artifact: "client-brief", version: 1 };
+    expect(paths(Strategy, doc({ builtFrom: [ref, ref] })))
+      .toEqual(["envelope.builtFrom.1"]);
+    expect(issues(Strategy, doc({ builtFrom: [ref,
+      { artifact: "client-brief", version: 2 }] }))).toEqual([]);
+  });
+  it("builtFrom names its own artifact only at a lower version", () => {
+    const own = (version: number) =>
+      ({ version: 3, builtFrom: [{ artifact: "marketing-strategy",
+        version }] });
+    expect(issues(Strategy, doc(own(2)))).toEqual([]);
+    for (const v of [3, 4]) {
+      expect(paths(Strategy, doc(own(v))), `v${v}`)
+        .toEqual(["envelope.builtFrom.0.version"]);
+    }
+  });
+  it("at most one review per reviewer", () => {
+    const r = { by: "creative-director", verdict: "agree",
+      date: "2026-12-07" };
+    expect(paths(Strategy, doc({ reviews: [r, { ...r, verdict: "change" }] })))
+      .toEqual(["envelope.reviews.1.by"]);
+    expect(issues(Strategy, doc({ reviews: [r,
+      { ...r, by: "performance-lead" }] }))).toEqual([]);
+  });
+  it.each([
+    ["a review", { reviews: [{ by: "creative-director", verdict: "agree",
+      date: "2026-12-05" }] }, "envelope.reviews.0.date"],
+    ["the sign-off", { ...signed, signOff: { ...signOff,
+      date: "2026-12-05" } }, "envelope.signOff.date"],
+    ["the approval", { ...signed, approval: { by: "managing-director",
+      date: "2026-12-05" } }, "envelope.approval.date"],
+    ["the client approval", { ...signed, clientApproval: { ...clientApproval,
+      date: "2026-12-05" } }, "envelope.clientApproval.date"],
+    ["the release", { ...signed, status: "released", release: { ...release,
+      date: "2026-12-05" } }, "envelope.release.date"],
+  ])("%s is not dated before the document", (_n, over, path) => {
+    expect(paths(Strategy, doc(over))).toContain(path);
+  });
+  it("the release is not before the sign-off", () => {
+    const over = { status: "released", signOff: { ...signOff,
+      date: "2026-12-09" }, release: { ...release, date: "2026-12-08" } };
+    expect(paths(Strategy, doc(over))).toEqual(["envelope.release.date"]);
+  });
+  it("a hand-off is not to the author", () => {
+    expect(paths(Strategy, doc({ handOff: [
+      { to: "creative-director", next: "Review" },
+      { to: "marketing-strategist", next: "Self" }] })))
+      .toEqual(["envelope.handOff.1.to"]);
+  });
+  it("an open item owner is a MarketingOwner", () => {
+    const item = (owner: unknown) => ({ item: "x", owner });
+    for (const owner of ["client", "copywriter", { person: "Khalid" }]) {
+      expect(issues(Strategy, doc({ openItems: [item(owner)] })))
+        .toEqual([]);
+    }
+    expect(paths(Strategy, doc({ openItems: [item("Khalid")] })))
+      .toContain("envelope.openItems.0.owner");
   });
 });

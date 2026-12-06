@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
+import { MarketingOwner, MarketingRef } from "./marketing-fields";
 import {
   MARKETING_ARTIFACTS,
   MarketingAgentId,
@@ -20,11 +21,6 @@ export type MarketingStatus = z.infer<typeof MarketingStatus>;
 /** An agent's verdict on a document. */
 export const MarketingVerdict = z.enum(["agree", "change", "object"]);
 export type MarketingVerdict = z.infer<typeof MarketingVerdict>;
-
-const Ref = z.strictObject({
-  artifact: MarketingArtifactId,
-  version: z.number().int().min(1),
-});
 
 const Review = z.strictObject({
   by: MarketingAgentId,
@@ -51,7 +47,7 @@ const Release = z.strictObject({
 
 const OpenItem = z.strictObject({
   item: text(1, 300),
-  owner: text(1, 120),
+  owner: MarketingOwner,
   due: IsoDate.optional(),
 });
 
@@ -69,7 +65,7 @@ export const MarketingEnvelope = z.strictObject({
   date: IsoDate,
   author: MarketingAgentId,
   status: MarketingStatus,
-  builtFrom: z.array(Ref),
+  builtFrom: z.array(MarketingRef),
   reviews: z.array(Review),
   signOff: Decision.optional(),
   approval: Decision.optional(),
@@ -129,6 +125,71 @@ function checkRest(env: MarketingEnvelope, e: Entry, ctx: Ctx) {
   }
 }
 
+const EARLY = ["draft", "in-review", "changes-requested"];
+const LATE_BLOCKS = ["signOff", "approval", "clientApproval", "release"];
+
+function checkStatus(env: MarketingEnvelope, e: Entry, ctx: Ctx) {
+  const early = EARLY.includes(env.status);
+  for (const key of LATE_BLOCKS) {
+    if (early && key in env) {
+      fail(ctx, [key], `status ${env.status} has no ${key} yet`);
+    }
+  }
+  const later = env.clientApproval ? "clientApproval" : "release";
+  if (!early && e.signOff !== null && !env.signOff
+    && (env.clientApproval || env.release)) {
+    fail(ctx, [later], `${later} needs the sign-off first`);
+  }
+  if (env.release?.level === 0 && env.release.standingRelease) {
+    fail(ctx, ["release", "standingRelease"],
+      "a release at level 0 names no standing release");
+  }
+}
+
+function checkRefs(env: MarketingEnvelope, ctx: Ctx) {
+  const seen = new Set<string>();
+  env.builtFrom.forEach((r, i) => {
+    const key = `${r.artifact}@${r.version}`;
+    if (seen.has(key)) fail(ctx, ["builtFrom", i], `${key} is listed twice`);
+    seen.add(key);
+    if (r.artifact === env.artifact && r.version >= env.version) {
+      fail(ctx, ["builtFrom", i, "version"],
+        `a ${r.artifact} is built only from an earlier version of itself`);
+    }
+  });
+  const reviewed = new Set<string>();
+  env.reviews.forEach((r, i) => {
+    if (reviewed.has(r.by)) {
+      fail(ctx, ["reviews", i, "by"], `${r.by} reviews once`);
+    }
+    reviewed.add(r.by);
+  });
+  env.handOff.forEach((h, i) => {
+    if (h.to === env.author) {
+      fail(ctx, ["handOff", i, "to"], "a hand-off goes to someone else");
+    }
+  });
+}
+
+function checkDates(env: MarketingEnvelope, ctx: Ctx) {
+  const early = (d: string, path: (string | number)[], what: string) => {
+    if (d < env.date) {
+      fail(ctx, path, `${what} is dated before the document (${env.date})`);
+    }
+  };
+  env.reviews.forEach((r, i) => early(r.date, ["reviews", i, "date"],
+    "the review"));
+  if (env.signOff) early(env.signOff.date, ["signOff", "date"], "the sign-off");
+  if (env.approval) early(env.approval.date, ["approval", "date"],
+    "the approval");
+  if (env.clientApproval) early(env.clientApproval.date,
+    ["clientApproval", "date"], "the client approval");
+  if (env.release) early(env.release.date, ["release", "date"], "the release");
+  if (env.release && env.signOff && env.release.date < env.signOff.date) {
+    fail(ctx, ["release", "date"], "the release is before the sign-off");
+  }
+}
+
 /** A whole document `{ envelope, body }`, checked against the catalogue. */
 export function marketingArtifact<
   Id extends MarketingArtifactId,
@@ -139,5 +200,8 @@ export function marketingArtifact<
     .superRefine((doc, ctx) => {
       checkRest(doc.envelope, e, ctx);
       checkSignOff(doc.envelope, e, ctx);
+      checkStatus(doc.envelope, e, ctx);
+      checkRefs(doc.envelope, ctx);
+      checkDates(doc.envelope, ctx);
     });
 }
