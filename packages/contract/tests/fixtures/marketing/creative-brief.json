@@ -13,6 +13,10 @@
     "status": "draft",
     "builtFrom": [
       {
+        "artifact": "brand-guidelines",
+        "version": 1
+      },
+      {
         "artifact": "marketing-strategy",
         "version": 1
       },
@@ -147,6 +151,126 @@
         ]
       }
     },
+    "attentionCase": {
+      "routes": [
+        {
+          "route": "One date",
+          "hook": {
+            "en": "From 1 July, check this one thing before you file."
+          },
+          "stopsBecause": {
+            "$lines": [
+              "it names one dated rule and the one check to make today."
+            ]
+          }
+        },
+        {
+          "route": "Ask your accountant",
+          "hook": {
+            "en": {
+              "$lines": [
+                "Five questions to ask your accountant before the next filing."
+              ]
+            }
+          },
+          "stopsBecause": {
+            "$lines": [
+              "owners want to be sure and cannot tell whether their accountant",
+              "is."
+            ]
+          }
+        },
+        {
+          "route": "What changed",
+          "hook": {
+            "en": {
+              "$lines": [
+                "A rule changed this week. Here is what it means for you, by",
+                "when."
+              ]
+            }
+          },
+          "stopsBecause": {
+            "$lines": [
+              "a change they did not hear about, said with its date in one",
+              "line."
+            ]
+          }
+        }
+      ],
+      "chosen": "One date",
+      "whyChosen": {
+        "$lines": [
+          "It scores highest on fit and distinctiveness: it is the proposition",
+          "made visible in one dated line, and a competitor could not run it",
+          "without the partner's signed date. It works as a static, a",
+          "six-second cut and a line of copy. Ask your accountant is out on",
+          "fit: it sets the client against the accountants who refer to it.",
+          "What changed needs a rule change each week, which the research does",
+          "not show."
+        ]
+      },
+      "case": {
+        "hook": {
+          "en": "From 1 July, check this one thing before you file."
+        },
+        "whoStops": {
+          "who": "founders and finance managers who fear missing a deadline",
+          "opens": "stake",
+          "named": {
+            "$lines": [
+              "a dated rule with a filing consequence, and one check they can",
+              "do today"
+            ]
+          }
+        },
+        "whyStay": {
+          "staysFor": {
+            "$lines": [
+              "the post names the check, the date and the official rule page."
+            ]
+          },
+          "takeaway": "one dated action, and where the rule is written."
+        },
+        "share": "to the finance manager at the same company.",
+        "save": {
+          "$lines": [
+            "the date and the check are worth keeping beside the filing",
+            "calendar."
+          ]
+        },
+        "comment": "ask which date they track today, in plain words.",
+        "origin": {
+          "finding": "owners say they do not know what they are missing",
+          "findingRef": {
+            "artifact": "research-dossier",
+            "version": 1,
+            "where": "audience"
+          },
+          "competitorsPost": {
+            "$lines": [
+              "long legal explainers and alerts with no single action"
+            ]
+          },
+          "thisIsNot": "an alert that lists every change"
+        },
+        "make": {
+          "pattern": "Specific number",
+          "patternSource": "hooks.md",
+          "brandAsset": {
+            "$lines": [
+              "the partner's signed date line and the rule-page citation"
+            ]
+          }
+        },
+        "claims": [
+          {
+            "claim": "a rule applies from 1 July",
+            "proof": "the official rule page, read on the day of drafting"
+          }
+        ]
+      }
+    },
     "toneAndVoice": {
       "traits": [
         {
@@ -167,14 +291,7 @@
           "\"From 1 July, check this one thing before you file.\""
         ]
       },
-      "language": "both",
-      "languageMix": {
-        "$lines": [
-          "English first; an Arabic version of the landing hero",
-          "for owners who prefer Arabic, written in Arabic by",
-          "the copywriter, not translated."
-        ]
-      }
+      "language": "english"
     },
     "deliverables": [
       {

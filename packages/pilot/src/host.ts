@@ -9,11 +9,11 @@ import {
   marketingMeter, marketingOk, marketingOrchestrator, marketingPlan,
   marketingQueue, marketingRefuse, marketingScriptedClassifier,
   marketingSwitches, marketingToolHost, type MarketingClock,
-  type MarketingFiles,
+  type MarketingAdapterCapability, type MarketingFiles,
   type MarketingMedia, type MarketingPorts, type MarketingRunner,
-  type MarketingViewer, marketingScreenFromClassifier,
-  type MarketingClassifier, type MarketingIntakeScreen,
-  type MarketingIntakeSorter,
+  type MarketingSecrets, type MarketingViewer,
+  marketingScreenFromClassifier, type MarketingClassifier,
+  type MarketingIntakeScreen, type MarketingIntakeSorter,
 } from "@payroll/marketing/marketing";
 import { openFileHost, type FileHost } from "@payroll/marketing-host-file";
 import {
@@ -45,6 +45,13 @@ export type PilotOptions = {
   media?: MarketingMedia | false | ((f: MarketingFiles) => MarketingMedia);
   viewer?: MarketingViewer | false
   | ((f: MarketingFiles) => MarketingViewer);
+  /** Wraps the media form chosen above with one that also makes what
+   * the studio cannot (`createGeneratingMedia`). Unset: no wrap, and
+   * nothing is bought. */
+  wrapMedia?: (inner: MarketingMedia, deps: {
+    files: MarketingFiles; clock: MarketingClock;
+    secrets: MarketingSecrets; capability: MarketingAdapterCapability;
+  }) => MarketingMedia;
   /** Model session of the viewer; the signed-in client if unset. */
   viewerSession?: ModelSession;
   clock?: MarketingClock;
@@ -116,8 +123,11 @@ function build(o: PilotOptions, host: FileHost, clock: MarketingClock) {
     off: T, def: () => T): T => v === false ? off : v === undefined ? def()
     : typeof v === "function" ? (v as (f: MarketingFiles) => T)(base.files)
       : v;
-  const media = pick(o.media, base.media, () =>
+  const chosen = pick(o.media, base.media, () =>
     createStudioMedia({ files: base.files, clock }));
+  const media = o.wrapMedia ? o.wrapMedia(chosen, { files: base.files,
+    clock, secrets: base.secrets,
+    capability: host.capabilities.adapter }) : chosen;
   const viewer = pick(o.viewer, base.viewer, () => createFrameViewer({
     files: base.files, clock,
       session: o.viewerSession ?? sdkSession(o.claude),

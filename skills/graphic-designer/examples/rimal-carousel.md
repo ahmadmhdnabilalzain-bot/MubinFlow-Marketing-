@@ -25,6 +25,16 @@
 - Thumb-stop device: contrast plus a number on slide 1, because the
   audience of coffee drinkers aged 25 to 44 scrolls past studio shots.
 
+## Attention case
+
+The case is in the `creative-brief`; this document adds its own part.
+
+- Case of: `creative-brief` v1.
+- Copy asset whose hook is shown: `rim_c0201_car_en_v1`.
+- First frame (first two seconds): slide 1: four minutes as one large figure on
+  the cream card.
+
+
 ## Assets
 
 | Asset id | File name | Media type | Ratio, size |

@@ -2,7 +2,10 @@
 // question the model did not answer usably is "not answered" with
 // the reason, never filled in.
 import type { MarketingViewerReport } from "@payroll/contract";
-import { CANNOT_HEAR, QUESTIONS, SEEN } from "./questions";
+import {
+  CANNOT_HEAR, QUESTIONS, SEEN, STILL_NO_MOTION, STILL_NO_SOUND,
+  STILL_SEEN,
+} from "./questions";
 
 type Answer = MarketingViewerReport["answers"][number];
 type Frame = { atMs: number };
@@ -42,11 +45,22 @@ function one(id: Answer["question"], raw: unknown, f: Frame[]): Answer {
     range: { startMs: f[a - 1]!.atMs, endMs: f[b - 1]!.atMs } };
 }
 
-/** All eight answers, in the contract's order. */
-export function buildAnswers(submitted: unknown, f: Frame[]): Answer[] {
+/** A question that does not apply to a still picture. */
+function notApplicable(id: Answer["question"], why: string): Answer {
+  return { question: id, result: "not-applicable", reasonData: why };
+}
+
+/** All the answers, in the contract's order. For a still picture the
+ * questions of motion and of sound are "not applicable". */
+export function buildAnswers(submitted: unknown, f: Frame[],
+  still = false): Answer[] {
   const list = Array.isArray((submitted as { answers?: unknown })?.answers)
     ? (submitted as { answers: Record<string, unknown>[] }).answers : null;
   return QUESTIONS.map((q) => {
+    if (still && q.needsSound) return notApplicable(q.id, STILL_NO_SOUND);
+    if (still && q.id === "motion") {
+      return notApplicable(q.id, STILL_NO_MOTION);
+    }
     if (q.needsSound) return none(q.id, CANNOT_HEAR);
     if (!list) return none(q.id, "the model submitted no report");
     const mine = list.filter((x) => x?.["question"] === q.id);
@@ -57,10 +71,22 @@ export function buildAnswers(submitted: unknown, f: Frame[]): Answer[] {
   });
 }
 
-/** Every question not answered for one reason. */
-export function allNone(why: string): Answer[] {
-  return QUESTIONS.map((q) => none(q.id, q.needsSound ? CANNOT_HEAR : why));
+/** Every question not answered for one reason; for a still picture
+ * motion and sound are not applicable, as they always are. */
+export function allNone(why: string, still = false): Answer[] {
+  return QUESTIONS.map((q) => still && q.needsSound
+    ? notApplicable(q.id, STILL_NO_SOUND) : still && q.id === "motion"
+      ? notApplicable(q.id, STILL_NO_MOTION)
+      : none(q.id, q.needsSound ? CANNOT_HEAR : why));
 }
+
+/** What the model submits, by what it was shown. */
+export const submitSchema = (still: boolean) => ({ ...SUBMIT_SCHEMA,
+  properties: { answers: { ...SUBMIT_SCHEMA.properties.answers,
+    items: { ...SUBMIT_SCHEMA.properties.answers.items, properties: {
+      ...SUBMIT_SCHEMA.properties.answers.items.properties,
+      question: { type: "string", enum: (still ? STILL_SEEN : SEEN)
+        .map((q) => q.id) } } } } } });
 
 export const SUBMIT_SCHEMA = { type: "object", required: ["answers"],
   properties: { answers: { type: "array", items: { type: "object",

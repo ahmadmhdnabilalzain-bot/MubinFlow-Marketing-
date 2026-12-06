@@ -8,6 +8,11 @@ import {
 import { text } from "./primitives";
 import { marketingArtifact } from "./marketing-envelope";
 import {
+  MarketingCasePointer,
+  checkBuiltFrom,
+  requireBuiltFrom,
+} from "./marketing-attention-case";
+import {
   MARKETING_SCORE_LINES,
   MarketingAiUse,
   MarketingCheckItem,
@@ -40,6 +45,7 @@ const Rights = marketingSection({
 /** The body of a video deliverable, one key per template section. */
 export const MarketingVideoDeliverableBody = z.strictObject({
   summary: Summary,
+  attentionCase: MarketingCasePointer,
   files: marketingTable(MarketingDeliveredFile, { min: 1 }),
   checkReport: marketingTable(MarketingCheckItem, { min: 1 }),
   makersScores: Scores,
@@ -104,6 +110,7 @@ function checkFilesAndCost(b: Body, ctx: Ctx) {
 }
 
 const REQUIRED_REFS = ["production-plan"];
+const IDENTITY = ["brand-guidelines", "creative-brief"];
 
 /** The whole video deliverable: frame and body. */
 export const MarketingVideoDeliverable = marketingArtifact(
@@ -112,6 +119,9 @@ export const MarketingVideoDeliverable = marketingArtifact(
   checkReport(doc.body, ctx);
   checkScores(doc.body, ctx);
   checkFilesAndCost(doc.body, ctx);
+  requireBuiltFrom(doc, ctx, IDENTITY, "a video deliverable");
+  checkBuiltFrom(doc, doc.body.attentionCase.caseOf, ctx,
+    ["body", "attentionCase", "caseOf"]);
   const have = doc.envelope.builtFrom.map((r) => r.artifact);
   for (const need of REQUIRED_REFS) {
     if (!have.includes(need as never)) {
@@ -126,6 +136,7 @@ export type MarketingVideoDeliverable =
 /** Template heading -> body key. */
 export const MARKETING_VIDEO_DELIVERABLE_SECTIONS = {
   "Summary": "summary",
+  "Attention case": "attentionCase",
   "Files": "files",
   "Check report": "checkReport",
   "Maker's scores": "makersScores",

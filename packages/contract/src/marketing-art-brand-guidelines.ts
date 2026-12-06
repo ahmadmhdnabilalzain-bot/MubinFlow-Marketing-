@@ -29,6 +29,12 @@ const PurposeAndPersonality = marketingSection({
   purpose: text(1, 300),
   traits: marketingTable(Trait, { min: 3, max: 3 }),
   positioningLine: text(1, 300),
+  /** Who made each element: the client brought it, or the agency made it. */
+  provenance: marketingTable(z.strictObject({
+    element: text(1, 120),
+    madeBy: z.enum(["client", "agency"]),
+    note: text(1, 300),
+  }), { min: 1 }),
 });
 
 const LogoSystem = marketingSection({

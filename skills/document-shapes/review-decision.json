@@ -4,6 +4,7 @@
     {"heading": "Decision", "key": "decision"},
     {"heading": "What works", "key": "whatWorks"},
     {"heading": "Issues", "key": "issues"},
+    {"heading": "Attention review", "key": "attentionReview"},
     {"heading": "Rights line", "key": "rightsLine"},
     {"heading": "Cultural line", "key": "culturalLine"},
     {"heading": "Release scorecard", "key": "releaseScorecard"},
@@ -17,16 +18,18 @@
       "decision": {"$ref": "#/$defs/__schema6"},
       "whatWorks": {"$ref": "#/$defs/__schema7"},
       "issues": {"$ref": "#/$defs/__schema8"},
-      "rightsLine": {"$ref": "#/$defs/__schema10"},
-      "culturalLine": {"$ref": "#/$defs/__schema11"},
-      "releaseScorecard": {"$ref": "#/$defs/__schema12"},
-      "criticalFailuresChecked": {"$ref": "#/$defs/__schema13"},
-      "finalWatch": {"$ref": "#/$defs/__schema14"}
+      "attentionReview": {"$ref": "#/$defs/__schema10"},
+      "rightsLine": {"$ref": "#/$defs/__schema13"},
+      "culturalLine": {"$ref": "#/$defs/__schema14"},
+      "releaseScorecard": {"$ref": "#/$defs/__schema15"},
+      "criticalFailuresChecked": {"$ref": "#/$defs/__schema16"},
+      "finalWatch": {"$ref": "#/$defs/__schema17"}
     },
     "required": [
       "decision",
       "whatWorks",
       "issues",
+      "attentionReview",
       "rightsLine",
       "culturalLine"
     ],
@@ -355,6 +358,102 @@
         "additionalProperties": false
       },
       "__schema10": {
+        "type": "object",
+        "properties": {
+          "platformExpertRead": {
+            "type": "object",
+            "properties": {
+              "by": {
+                "type": "string",
+                "enum": ["social-media-manager", "creative-director"]
+              },
+              "date": {"$ref": "#/$defs/__schema2"},
+              "read": {"type": "string", "minLength": 1, "maxLength": 600},
+              "ownRead": {"type": "boolean"}
+            },
+            "required": ["by", "date", "read"],
+            "additionalProperties": false
+          },
+          "fields": {
+            "minItems": 6,
+            "maxItems": 6,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema11"}
+          },
+          "viewer": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "report": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                },
+                "required": ["report"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "none": {"type": "string", "minLength": 1, "maxLength": 300}
+                },
+                "required": ["none"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "onViewer": {
+            "maxItems": 3,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema12"}
+          },
+          "besideTheCase": {"type": "string", "minLength": 1, "maxLength": 600}
+        },
+        "required": [
+          "platformExpertRead",
+          "fields",
+          "viewer",
+          "onViewer",
+          "besideTheCase"
+        ],
+        "additionalProperties": false
+      },
+      "__schema11": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "hook",
+              "who-stops",
+              "why-stay",
+              "share-save-comment",
+              "origin",
+              "pattern-and-asset"
+            ]
+          },
+          "verdict": {"type": "string", "enum": ["pass", "fail"]},
+          "reason": {"type": "string", "minLength": 1, "maxLength": 500}
+        },
+        "required": ["field", "verdict", "reason"],
+        "additionalProperties": false
+      },
+      "__schema12": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "enum": [
+              "about-after-two-seconds",
+              "first-frame-stops-a-scroll",
+              "one-thing-remembered"
+            ]
+          },
+          "stance": {"type": "string", "enum": ["stands", "overrules"]},
+          "reason": {"type": "string", "minLength": 1, "maxLength": 500}
+        },
+        "required": ["question", "stance", "reason"],
+        "additionalProperties": false
+      },
+      "__schema13": {
         "anyOf": [
           {
             "type": "object",
@@ -382,7 +481,7 @@
           }
         ]
       },
-      "__schema11": {
+      "__schema14": {
         "anyOf": [
           {
             "type": "object",
@@ -408,7 +507,7 @@
           }
         ]
       },
-      "__schema12": {
+      "__schema15": {
         "anyOf": [
           {
             "type": "object",
@@ -489,7 +588,7 @@
           }
         ]
       },
-      "__schema13": {
+      "__schema16": {
         "anyOf": [
           {
             "type": "object",
@@ -542,7 +641,7 @@
           }
         ]
       },
-      "__schema14": {
+      "__schema17": {
         "anyOf": [
           {
             "type": "object",

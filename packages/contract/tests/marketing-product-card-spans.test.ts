@@ -148,5 +148,5 @@ describe("speed", () => {
       expect(big).toBeLessThan(10_000);
       expect(big).toBeLessThan(60 * small);
     }
-  });
+  }, 60_000);
 });

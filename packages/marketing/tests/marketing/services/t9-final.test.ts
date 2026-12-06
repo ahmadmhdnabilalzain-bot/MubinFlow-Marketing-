@@ -19,7 +19,7 @@ describe("media_render: the final", () => {
       expect(o.fileHash).toMatch(/^[0-9a-f]{64}$/);
       expect(o.checks.analysis).toBe("stored");
       expect(o.checks.viewer).toBe("reported");
-      expect(o.checks.answers).toHaveLength(8);
+      expect(o.checks.answers).toHaveLength(11);
       const l = await r.ports.store.list("demo-bakery", "analysis");
       const a = (l as any).records[0].record;
       expect(a.file).toBe(o.file);
@@ -179,7 +179,7 @@ describe("artifact_submit: a deliverable cites what the host rendered", () => {
           .toMatch(/^not-rendered: the viewer did not answer/);
       }
     });
-  it("with the viewer off, renders and analyses, and holds all eight",
+  it("with the viewer off, renders and analyses, and holds all eleven",
     async () => {
       const r = await rig({ viewer: { off: true } });
       const o = await finalOf(r);
@@ -187,7 +187,7 @@ describe("artifact_submit: a deliverable cites what the host rendered", () => {
       expect(o.checks.answers.every((x: any) =>
         x.result === "not answered"
         && /viewer not answered/.test(x.reasonData))).toBe(true);
-      expect(o.checks.heldForClient).toHaveLength(8);
+      expect(o.checks.heldForClient).toHaveLength(11);
       const all = o.checks.heldForClient as string[];
       expect(said(await deliverable(r, o.fileHash)))
         .toMatch(/^not-rendered: the viewer did not answer: /);

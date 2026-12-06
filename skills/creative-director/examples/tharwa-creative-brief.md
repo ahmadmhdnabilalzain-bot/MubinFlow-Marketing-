@@ -4,9 +4,9 @@
 - Version: v1, 2026-12-08
 - Author: `creative-director`
 - Status: draft
-- Built from: `marketing-strategy` v1, `content-pillars` v1,
-  `work-request` v1 (the request's own id is WR-14), `research-dossier`
-  v1
+- Built from: `brand-guidelines` v1, `marketing-strategy` v1,
+  `content-pillars` v1, `work-request` v1 (the request's own id is
+  WR-14), `research-dossier` v1
 
 
 ## Reference
@@ -50,6 +50,57 @@ discovery call, anonymised): "I do not know what I am missing."
 and by when." (15 words). Proof: every post is dated and cites the
 official rule, and the partner Hessa signs it.
 
+## Attention case
+
+The case is written once, here. Three routes in short form, the choice,
+and the full case of the chosen route; every other document points to it.
+
+### Route 1: One date
+
+- Hook, in full: en "From 1 July, check this one thing before you file."
+- Stops because: it names one dated rule and the one check to make today.
+
+### Route 2: Ask your accountant
+
+- Hook, in full: en "Five questions to ask your accountant before the next
+  filing."
+- Stops because: owners want to be sure and cannot tell whether their accountant
+  is.
+
+### Route 3: What changed
+
+- Hook, in full: en "A rule changed this week. Here is what it means for you, by
+  when."
+- Stops because: a change they did not hear about, said with its date in one
+  line.
+
+- Chosen: One date. Why: It scores highest on fit and distinctiveness: it is the
+  proposition made visible in one dated line, and a competitor could not run it
+  without the partner's signed date. It works as a static, a six-second cut and
+  a line of copy. Ask your accountant is out on fit: it sets the client against
+  the accountants who refer to it. What changed needs a rule change each week,
+  which the research does not show.
+
+### The case of the chosen route
+
+- Hook, in full: en "From 1 July, check this one thing before you file."
+- Who stops, and why: founders and finance managers who fear missing a deadline.
+  It opens a stake: a dated rule with a filing consequence, and one check they
+  can do today
+- Why they stay: the post names the check, the date and the official rule page.
+  They take away: one dated action, and where the rule is written.
+- Share: to the finance manager at the same company. Save: the date and the
+  check are worth keeping beside the filing calendar. Comment: ask which date
+  they track today, in plain words.
+- Idea from: owners say they do not know what they are missing
+  (`research-dossier` v1, audience). Competitors post long legal explainers and
+  alerts with no single action. This is not an alert that lists every change
+- Pattern: Specific number (hooks.md). Brand asset: the partner's signed date
+  line and the rule-page citation
+- Claims and their proof: a rule applies from 1 July: the official rule page,
+  read on the day of drafting
+
+
 ## Supporting messages and proof points
 
 | Message | Proof |
@@ -62,10 +113,9 @@ official rule, and the partner Hessa signs it.
 
 - Traits: direct, not blunt; calm, not alarmist; exact, not fussy.
 - Sample line: "From 1 July, check this one thing before you file."
-- Language: both.
-- Language mix: English first; an Arabic version of the landing hero
-  for owners who prefer Arabic, written in Arabic by the copywriter,
-  not translated.
+- Language: english. The Arabic landing hero for owners who prefer
+  Arabic gets its own brief, written in Arabic by the copywriter, not
+  translated.
 
 ## Deliverables
 

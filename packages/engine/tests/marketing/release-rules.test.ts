@@ -119,6 +119,31 @@ describe("the Arabic check", () => {
   });
 });
 
+describe("the attention hold", () => {
+  const held = { attentionHold: true };
+  it("asks the client for public and paid pieces the viewer holds", () => {
+    for (const c of [pub(), paid()]) {
+      const d = decide(c, held);
+      expect(codeOf(d)).toBe("attention-hold");
+      expect(persons(d)).toEqual(["client"]);
+    }
+  });
+  it("holds even at level 2 with a fitting standing release", () => {
+    const c = pub();
+    expect(codeOf(decide(c, { ...held, level: 2, record: record(c) })))
+      .toBe("attention-hold");
+  });
+  it("is not lifted by the Arabic check being off or met", () => {
+    expect(codeOf(decide(pub(), { ...held, arabic: true,
+      arabicCheck: false, clientReleasedPiece: true })))
+      .toBe("attention-hold");
+  });
+  it("does not apply when the viewer holds nothing", () => {
+    expect(codeOf(decide(pub(), { attentionHold: false }))).toBe("ok");
+    expect(codeOf(decide(pub(), {}))).toBe("ok");
+  });
+});
+
 describe("the unenforced total", () => {
   it("asks a person for a paid standing action", () => {
     const c = paid();

@@ -4,6 +4,15 @@ Verified: 2026-12-06. Where a tool's own page shows no date it is tagged
 n.d. in `sources.md`. API notes say what a program can do; confirm in
 the vendor's current documentation before building on them.
 
+## Intake sizing
+
+- **`intake_read`, part `sizing`**: returns, as data, how many pieces
+  of which kind the client's stated budget and days hold (`asked`,
+  `perWeek`, `perMonth`, with reasons, and `askedPieces`), or
+  `available: false` with the reason. Read it before planning pieces.
+  Plan no more pieces or days than it gives; when it is not available,
+  say so in the document and ask through the Account Manager.
+
 ## Search demand
 
 - **Google Keyword Planner**: keyword ideas, estimated monthly searches,

@@ -37,6 +37,16 @@ heading.
 - Register: polished or creator-style, with one line of reasoning.
 - Thumb-stop device: the device chosen, with one line of reasoning.
 
+## Attention case
+
+The case is written once, in the `creative-brief`; this document points to
+it and adds only its own part. No promise of reach.
+
+- Case of: `creative-brief` v<n> (it is in Built from).
+- Copy asset whose hook is shown: the asset id.
+- First frame (first two seconds): what is seen and read, in a line.
+
+
 ## Assets
 One row per file, in every language, as a Markdown table with columns:
 Asset id | File name | Media type | Ratio, size. Below it, one line each:

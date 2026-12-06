@@ -89,6 +89,7 @@ export function marketingWorkerBatchInput(
         facts: { level: f.level, today: f.today, replies: f.replies,
           payloadType: a.payload.type,
           arabicCheck: f.arabicCheck,
+          ...(f.attention?.[a.id] ? { attentionHold: true } : {}),
           totalEnforced: caps.some((c) => c.totalEnforced === true),
           holds: caps.some((c) => c.holderConfirmsEachPost)
             && a.platform ? [a.platform] : [],

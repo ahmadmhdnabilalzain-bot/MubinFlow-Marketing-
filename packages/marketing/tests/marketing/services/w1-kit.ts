@@ -42,6 +42,7 @@ export function calendarBody(): Row {
       contentType: i === 0 ? "reel" : "static" })),
     postMessage: set("postMessage", (r, i) => ({ ...r,
       language: i === 0 ? "both" : "en" })),
+    postAttentionCase: set("postAttentionCase", (r) => r),
     postAssetsAndApprovals: set("postAssetsAndApprovals", (r) => r) };
 }
 
@@ -103,6 +104,13 @@ export const putVersion = (r: M2aRig, version: number, status: string,
 
 type Host = { call: (name: string, input: any) => Promise<any> };
 
+/** A design deliverable whose limits carry the given words. */
+function withLimits(input: any, words: string) {
+  const b = input.document.body;
+  return { ...input, document: { ...input.document, body: { ...b,
+    summary: { ...b.summary, limits: words } } } };
+}
+
 /** The video deliverable as a real maker sends it: the final is rendered
  * through `media_render` first, the file's hash is cited, and each
  * question the viewer did not answer is carried as a hold for the client. */
@@ -125,7 +133,8 @@ async function citing(host: Host, key: string, input: any) {
 /** The rig of `m2aRig`, with a fake renderer and a viewer that cannot
  * hear wired in, and a designer that renders before it submits. */
 export async function w1Rig(viewer: FakeViewerOptions = { deaf: true },
-  o: MarketingOrchestratorOptions = {}, cite = true) {
+  o: MarketingOrchestratorOptions = {}, cite = true,
+  designLimits = "") {
   const r = await m2aRig({ script: (t: MarketingTask) => scriptOf(t) });
   const m = fakeMedia(r.ports.files);
   const ports = { ...r.ports, media: m.media, viewer: fakeViewer(viewer) };
@@ -139,8 +148,10 @@ export async function w1Rig(viewer: FakeViewerOptions = { deaf: true },
       const mine = cite && name === "artifact_submit"
         && run.step.artifact === "video-deliverable"
         && run.step.key !== undefined;
+      const design = designLimits !== "" && name === "artifact_submit"
+        && run.step.artifact === "design-deliverable";
       return host.call(name, mine ? await citing(host, run.step.key
-        ?? "", input) : input);
+        ?? "", input) : design ? withLimits(input, designLimits) : input);
     } };
     return Object.assign(Object.create(host as object), wrapped);
   } } as typeof base;
