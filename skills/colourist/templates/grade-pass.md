@@ -1,0 +1,63 @@
+# Template: grade-pass
+
+One per film, made after the `rough-cut` is signed and beside the
+sound pass and any composite pass. It has no signer: the quality
+reviewer and the Film Editor read it; the `video-deliverable` needs
+it. It stays inside the agency. Fill every field. Where something does
+not apply write "Not applicable:" and why; where it is not yet known
+write "Not known:" and how it will be found. Playbook:
+[grade a film](../playbooks/grade-a-film.md). Examples follow this
+block heading for heading.
+
+```
+# Grade pass (`grade-pass`)
+
+- Client: client name
+- Version: v<n>, YYYY-MM-DD
+- Author: `colourist`
+- Status: draft | in review | changes requested | signed off | superseded
+- Built from: `rough-cut` v<n> (signed off, required);
+  `generation-plan` v<n> where the film is generated; `production-plan`
+  v<n>; `brand-guidelines` v<n>
+- Engine: the finishing engine and version; "draft" if it is the draft
+  engine, which is for checking only
+- Piece id: the id of the piece's record in the product.
+
+## look
+- Name and version: look-name v<n>, with the date and the reason for
+  the version.
+- Spaces: input space of the footage; working space; delivery space;
+  tags the master carries.
+- Direction: one line, in the brand's terms and the sector's.
+- Numbers: white point offset in kelvin; contrast as a percentage of
+  the range; saturation overall and in the hues that matter; tone
+  push for shadows and highlights.
+- Carrier: the CDL or LUT that carries it, by reference and version;
+  strength as a number; skin protection on or off.
+- Reference frames: face, product or space, dark shot, by reference.
+- Delivery checks: peak, floor, clipped share, probe of tags, phone
+  views at two brightnesses.
+
+## perShot
+Markdown table, one row per shot of the rough cut: Shot | Scene hero |
+Correction | Carrier | Cures and notes. Shot is the rough-cut shot id.
+Correction is a line of numbers (exposure, balance, saturation) or "no
+change". Carrier is a CDL file reference or the look's LUT, with the
+space ("CDL in <space>"). Cures names the generated fault cured, or
+"none". A product shot says "product" and gives the measured shift.
+
+## skin
+One list item per person on screen: Person (shot ids), shade on the
+Monk scale, readings (hue angle, level, chroma), the moves, and the
+phone check. "Not applicable:" and why when nobody is on screen.
+
+## consistency
+- Sheet: the before-and-after sheet by reference and version, with
+  the page of shots in cut order.
+- Table: per scene, the strict measures (luma, balance, saturation,
+  skin angle) before and after, and the clipped, crushed and flicker
+  figures.
+- Gaps: each figure outside the tolerance, with the reason.
+- Open: each fault the grade cannot cure, with the shot, the measure
+  and the person it went to.
+```

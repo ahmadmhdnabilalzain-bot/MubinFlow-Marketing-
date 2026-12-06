@@ -37,7 +37,7 @@ and loudness are in the shared packs and are not repeated here.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: HDR needs metadata in the codec or container; non-HDR devices show SDR
+- supports: HDR needs metadata; non-HDR devices show SDR
 
 ## S5
 - title: ACES Documentation: Getting started
@@ -91,7 +91,7 @@ and loudness are in the shared packs and are not repeated here.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: the BT.709 transfer function; the standard does not fix a display gamma
+- supports: BT.709 transfer function; no display gamma fixed
 
 ## S11
 - title: Monk Skin Tone Scale
