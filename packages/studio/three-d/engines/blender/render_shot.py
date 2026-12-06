@@ -80,6 +80,10 @@ def main():
     bodies, objs = scene_build.add_objects(job, tex)
     surface = scene_build.add_surface(job["shot"], tex)
     walls = scene_build.add_walls(job["shot"])
+    backdrop = scene_build.add_backdrop(job)
+    if surface is not None and backdrop is not None \
+            and not job["backdrop"]["unlit"]:
+        surface.hide_render = True
     scene_build.add_env(job["environment"])
     camera_lights.add_camera(job, sc.render.fps)
     camera_lights.add_lights(job)
