@@ -6,8 +6,10 @@ import {
 } from "@payroll/contract";
 import { marketingRefundRoom } from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
-import { marketingAuditNow, marketingDoor, marketingNow,
-  marketingTellOperator } from "./common";
+import {
+  marketingAuditNow, marketingDoor, marketingKeyedId, marketingNow,
+  marketingTellOperator,
+} from "./common";
 import { MarketingRefundIn } from "./input";
 import {
   marketingBillingRefuse, type MarketingBillingAnswer,
@@ -69,7 +71,8 @@ async function refundAndKeep(
   }
   if (!gap) {
     const r = await e.ports.payments.refund(e.cap, i.client, {
-      idempotencyKey: `refund-${ch.id}-${ch.refunds.length}-${i.amount}`,
+      idempotencyKey: marketingKeyedId("refund", ch.id,
+        String(ch.refunds.length), i.amount),
       providerRef: ch.providerRef, amount: i.amount });
     if (!r.ok) {
       const code = r.code === "timeout" ? "timeout" : "payment-failed";

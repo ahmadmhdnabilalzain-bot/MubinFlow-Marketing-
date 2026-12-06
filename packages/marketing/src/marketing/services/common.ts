@@ -2,7 +2,7 @@
 // audit entries, notices, and the checks every method makes at its door.
 import { createHash } from "node:crypto";
 import {
-  marketingHoldsCardNumber, type MarketingAuditEntry,
+  marketingLooksLikeCardNumber, type MarketingAuditEntry,
 } from "@payroll/contract";
 import type { z } from "zod";
 import {
@@ -57,6 +57,7 @@ export async function marketingTellUser(
   p: Notify, client: string, who: { userId: string; role: string },
   kind: MarketingNoticeKind, refersTo: string[],
 ): Promise<void> {
+  if (who.role !== "client-owner" && who.role !== "client-member") return;
   const to = { kind: "user", userId: who.userId, role: who.role } as const;
   await p.notify.put(client, { to, kind, refersTo });
 }
@@ -76,7 +77,7 @@ function holdsCard(v: unknown, depth: number): boolean {
   if (depth > 5 || v === null || typeof v !== "object") return false;
   for (const [k, x] of Object.entries(v)) {
     if (TEXT_KEYS.has(k) && typeof x === "string"
-      && marketingHoldsCardNumber(x)) return true;
+      && marketingLooksLikeCardNumber(x)) return true;
     if (holdsCard(x, depth + 1)) return true;
   }
   return false;

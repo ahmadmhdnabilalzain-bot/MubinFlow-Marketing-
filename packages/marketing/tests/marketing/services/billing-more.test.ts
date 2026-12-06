@@ -51,7 +51,7 @@ describe("billing: refunds", () => {
       const p: any = await r.meter.position({ client: r.client,
         period: "2026-12" });
       expect(p.position.charged).toBe("0.00");
-      expect(r.host.ports.payments.effects()).toBe(4);
+      expect(r.host.test.payments.effects()).toBe(4);
     });
   it("refuses anyone but an operator", async () => {
     const { r, charge } = await paid();
@@ -61,7 +61,7 @@ describe("billing: refunds", () => {
     }
     expect(await refund(r, charge, { session: r.owner })).toMatchObject(
       { code: "wrong-role" });
-    expect(r.host.ports.payments.effects()).toBe(1);
+    expect(r.host.test.payments.effects()).toBe(1);
   });
   it("refuses more than the charge, and a missing reason", async () => {
     const { r, charge } = await paid();
@@ -75,7 +75,7 @@ describe("billing: refunds", () => {
       .toMatchObject({ ok: false, code: "card-number-refused" });
     expect(await refund(r, charge, { creditNote: "4111-1111-1111-1111" }))
       .toMatchObject({ ok: false, code: "card-number-refused" });
-    expect(r.host.ports.payments.effects()).toBe(1);
+    expect(r.host.test.payments.effects()).toBe(1);
   });
   describe("when the store fails after the provider refunded", () => {
     async function broken() {
@@ -88,7 +88,7 @@ describe("billing: refunds", () => {
           : (real as any)(...a) } as any;
       expect(await refund(x.r, x.charge)).toMatchObject(
         { ok: false, code: "store-failed" });
-      expect(x.r.host.ports.payments.effects()).toBe(2);
+      expect(x.r.host.test.payments.effects()).toBe(2);
       return { ...x, up: () => { down = false; } };
     }
     it("completes the record at the same amount, refunding once",
@@ -97,7 +97,7 @@ describe("billing: refunds", () => {
         up();
         const a: any = await refund(r, charge);
         expect(a.ok).toBe(true);
-        expect(r.host.ports.payments.effects()).toBe(2);
+        expect(r.host.test.payments.effects()).toBe(2);
         expect((await stored(r, charge)).refunds).toHaveLength(1);
       });
     it("refuses another amount, and says it is half recorded",
@@ -107,17 +107,20 @@ describe("billing: refunds", () => {
         const a: any = await refund(r, charge, { amount: "50.00" });
         expect(a).toMatchObject({ ok: false, code: "half-recorded" });
         expect(a.message).toMatch(/half|not yet recorded/);
-        expect(r.host.ports.payments.effects()).toBe(2);
+        expect(r.host.test.payments.effects()).toBe(2);
         expect((await stored(r, charge)).refunds).toHaveLength(0);
       });
   });
 });
 
 describe("billing: provider events", () => {
-  const send = (r: any, ev: object, sig?: string) => {
-    const payload = JSON.stringify(ev);
+  const AT = "2026-12-06T09:00:00Z";
+  const send = (r: any, ev: any, sig?: string) => {
+    const { amount: _a, type, ...rest } = ev;
+    const payload = JSON.stringify(type === undefined ? ev
+      : { ...rest, kind: type, at: AT });
     return r.billing.event({ payload,
-      signature: sig ?? r.host.ports.payments.signEvent(payload) });
+      signature: sig ?? r.host.test.payments.signEvent(payload) });
   };
   const ev = (c: any, id: string, type = "charge.succeeded") =>
     ({ id, type, providerRef: c.providerRef });
@@ -194,18 +197,18 @@ describe("billing: renewal", () => {
     const ask = () => r.billing.renewal({ client: r.client,
       period: "2026-12", daysBefore: 5 });
     expect(await ask()).toMatchObject({ ok: true, sent: false });
-    r.host.ports.clock.set("2026-12-27T09:00:00.000Z");
+    r.host.test.clock.set("2026-12-27T09:00:00.000Z");
     expect(await ask()).toMatchObject({ ok: true, sent: true });
     expect(await ask()).toMatchObject({ ok: true, sent: false });
     const n: any = await r.host.ports.notify.list(r.client,
-      { kind: "user", userId: "u-owner-1" });
+      { kind: "user", userId: "u-owner-1", role: "client-owner" });
     expect(n.items.filter((x: any) => x.kind === "to-approve"))
       .toHaveLength(1);
-    expect(r.host.ports.payments.effects()).toBe(1);
+    expect(r.host.test.payments.effects()).toBe(1);
   });
   it("has no one to tell before a first approval", async () => {
     const r = await rig();
-    r.host.ports.clock.set("2026-12-30T09:00:00.000Z");
+    r.host.test.clock.set("2026-12-30T09:00:00.000Z");
     expect(await r.billing.renewal({ client: r.client, period: "2026-12",
       daysBefore: 5 })).toMatchObject({ ok: false, code: "no-owner" });
   });

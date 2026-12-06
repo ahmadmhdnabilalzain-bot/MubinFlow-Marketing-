@@ -45,7 +45,7 @@ export async function rig(more: object = {}) {
   const billing = marketingBilling(ports, host.capabilities.billing,
     settings);
   const sign = (who: object, c: string | null = client) =>
-    (host.ports.identity.signIn(who, c) as any).session as string;
+    (host.test.identity.signIn(who, c) as any).session as string;
   const cards = new Map<string, Promise<string>>();
   const card = (c = client) => {
     if (!cards.has(c)) {

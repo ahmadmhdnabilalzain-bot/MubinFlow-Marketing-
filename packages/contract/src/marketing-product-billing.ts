@@ -5,7 +5,7 @@ import { Id, IsoDate, Money, Timestamp, text } from "./primitives";
 import { MarketingPeriod, MarketingRef } from "./marketing-fields";
 import { MarketingStandingReleaseRecordId }
   from "./marketing-standing-release";
-import { marketingHoldsCardNumber } from "./marketing-product-payments";
+import { marketingLooksLikeCardNumber } from "./marketing-product-payments";
 import { MarketingBudgets } from "./marketing-product-money";
 import {
   MarketingClientId,
@@ -92,9 +92,9 @@ const Refund = z.strictObject({
   amount: MarketingPositiveMoney,
   at: Timestamp,
   by: MarketingSigner,
-  reason: text(1, 300).refine((v) => !marketingHoldsCardNumber(v),
+  reason: text(1, 300).refine((v) => !marketingLooksLikeCardNumber(v),
     { message: "no card number in a reason" }),
-  creditNote: text(1, 40).refine((v) => !marketingHoldsCardNumber(v),
+  creditNote: text(1, 40).refine((v) => !marketingLooksLikeCardNumber(v),
     { message: "no card number in a credit note" }),
 });
 
@@ -155,7 +155,7 @@ export const MarketingTopUp = z.strictObject({
   period: MarketingPeriod,
   amount: MarketingPositiveMoney,
   requestedBy: MarketingSigner,
-  reason: text(1, 300).refine((v) => !marketingHoldsCardNumber(v),
+  reason: text(1, 300).refine((v) => !marketingLooksLikeCardNumber(v),
     { message: "no card number in a reason" }),
   charge: Id.optional(),
   requestedAt: Timestamp,

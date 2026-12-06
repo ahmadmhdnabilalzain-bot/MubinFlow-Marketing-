@@ -135,7 +135,7 @@ describe("meter: position and funding", () => {
       expect(inbox.items.map((x: any) => x.kind))
         .toEqual(["operator-advice"]);
       expect(inbox.items[0].refersTo).toContain("funding-advice");
-      expect(r.host.ports.payments.effects()).toBe(0);
+      expect(r.host.test.payments.effects()).toBe(0);
       const f: any = await r.host.ports.store.get(r.client,
         "provider-funding", "2026-12");
       expect(f.record.label).toBe("advice");

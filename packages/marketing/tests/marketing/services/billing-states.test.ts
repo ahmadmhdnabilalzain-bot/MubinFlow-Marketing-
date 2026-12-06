@@ -5,16 +5,18 @@ const input = (r: any, cardRef: string, id = uid(1)) => ({
   session: r.owner, client: r.client, id, period: "2026-12", cardRef,
   documents: [{ artifact: "budget-allocation", version: 1 }],
   standingReleases: [] });
-const send = (r: any, ev: object) => {
-  const payload = JSON.stringify(ev);
+const send = (r: any, ev: any) => {
+  const { type, ...rest } = ev;
+  const payload = JSON.stringify({ ...rest, kind: type,
+    at: "2026-12-06T09:00:00Z" });
   return r.billing.event({ payload,
-    signature: r.host.ports.payments.signEvent(payload) });
+    signature: r.host.test.payments.signEvent(payload) });
 };
 const list = async (r: any, c: string) =>
   ((await r.host.ports.store.list(r.client, c)) as any).records
     .map((x: any) => x.record);
 const inbox = async (r: any) => ((await r.host.ports.notify.list(r.client,
-  { kind: "user", userId: "u-owner-1" })) as any).items;
+  { kind: "user", userId: "u-owner-1", role: "client-owner" })) as any).items;
 const inForce = async (r: any) => ((await r.billing.planInForce(
   { client: r.client, period: "2026-12" })) as any).inForce;
 
@@ -63,7 +65,7 @@ describe("a pending charge", () => {
       expect((await inbox(r))[0].refersTo[0]).toBe("charge-confirming");
       expect(await r.billing.approvePlan(input(r, card))).toMatchObject(
         { ok: false, code: "charge-pending" });
-      expect(r.host.ports.payments.effects()).toBe(1);
+      expect(r.host.test.payments.effects()).toBe(1);
       expect(r.books).toHaveLength(0);
     });
   it("is marked succeeded by a verified event the provider confirms",

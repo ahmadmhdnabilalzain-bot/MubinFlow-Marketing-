@@ -49,9 +49,9 @@ export async function marketingHandleEvent(e: Env, input: unknown):
     return marketingBillingRefuse(
       v.code === "bad-signature" ? "bad-signature" : "bad-event", v.message);
   }
-  const { id, type, providerRef } = v.event;
+  const { id, kind: type, providerRef } = v.event;
   const kind = MarketingPaymentEventKind.safeParse(type);
-  if (!providerRef || !kind.success) {
+  if (!kind.success) {
     return marketingBillingRefuse("bad-event", "an event we do not take");
   }
   const found = await locate(e, providerRef);

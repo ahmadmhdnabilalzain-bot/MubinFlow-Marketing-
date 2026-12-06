@@ -150,7 +150,7 @@ async function plan(e: Env, i: PlanIn, w: Who,
   }
   return marketingTake(e, { client: i.client, signer: w.signer,
     cardRef: i.cardRef, id: i.id, chargeId, amount,
-    key: `plan-${i.client}-${i.period}-${i.cardRef}`,
+    key: marketingKeyedId("plan", i.client, i.period, i.cardRef),
     part: { kind: "plan", planApproval: i.id,
       contentCreatingBudget: amount },
     bind: (tx) => tx.create(i.client, "plan-approval", ok.data),
@@ -208,7 +208,7 @@ async function charge(e: Env, i: TopIn, w: Who, amount: string,
   chargeId: string) {
   return marketingTake(e, { client: i.client, signer: w.signer,
     cardRef: i.cardRef, id: i.id, chargeId, amount,
-    key: `top-up-${i.id}-${i.cardRef}`,
+    key: marketingKeyedId("top-up", i.client, i.id, i.cardRef),
     part: { kind: "top-up", topUp: i.id, topUpAmount: amount },
     bind: async (tx) => {
       const cur = await tx.get(i.client, "top-up", i.id);

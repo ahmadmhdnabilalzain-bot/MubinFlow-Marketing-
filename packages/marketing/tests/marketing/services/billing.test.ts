@@ -12,7 +12,7 @@ async function go(r: any, over: any = {}, who = r.owner) {
 const count = async (r: any, c: any) =>
   ((await r.host.ports.store.list(r.client, c)) as any).records.length;
 const inbox = async (r: any) => ((await r.host.ports.notify.list(r.client,
-  { kind: "user", userId: "u-owner-1" })) as any).items;
+  { kind: "user", userId: "u-owner-1", role: "client-owner" })) as any).items;
 
 describe("billing: plan approval", () => {
   it("charges the content budget in full, once, and invoices it",
@@ -25,7 +25,7 @@ describe("billing: plan approval", () => {
       expect(a.charge.invoice).toMatchObject(
         { net: "1500.00", gross: "1500.00" });
       expect(a.charge.invoice.tax).toBeUndefined();
-      expect(r.host.ports.payments.effects()).toBe(1);
+      expect(r.host.test.payments.effects()).toBe(1);
       expect(r.books).toHaveLength(1);
       const p: any = await r.host.ports.store.get(r.client,
         "plan-approval", uid(1));
@@ -42,7 +42,7 @@ describe("billing: plan approval", () => {
       await go(r);
       const b: any = await go(r);
       expect(b).toMatchObject({ ok: true, already: true });
-      expect(r.host.ports.payments.effects()).toBe(1);
+      expect(r.host.test.payments.effects()).toBe(1);
       expect(await count(r, "charge")).toBe(1);
       expect(await count(r, "plan-approval")).toBe(1);
       expect(r.books).toHaveLength(1);
@@ -53,14 +53,14 @@ describe("billing: plan approval", () => {
       const all: any[] = await Promise.all([go(r), go(r), go(r)]);
       expect(all.every((x) => x.ok)).toBe(true);
       expect(all.filter((x) => !x.already)).toHaveLength(1);
-      expect(r.host.ports.payments.effects()).toBe(1);
+      expect(r.host.test.payments.effects()).toBe(1);
       expect(await count(r, "charge")).toBe(1);
       expect(await count(r, "plan-approval")).toBe(1);
       expect(r.books).toHaveLength(1);
     });
   it("a time-out then a retry: still one of each", async () => {
     const r = await rig();
-    r.host.ports.payments.script(["timeout"]);
+    r.host.test.payments.script(["timeout"]);
     const a: any = await go(r);
     expect(a).toMatchObject({ ok: false, code: "timeout" });
     expect(await count(r, "plan-approval")).toBe(0);
@@ -68,7 +68,7 @@ describe("billing: plan approval", () => {
     expect((await inbox(r))[0].refersTo).toContain("charge-failed");
     const b: any = await go(r);
     expect(b).toMatchObject({ ok: true, already: false });
-    expect(r.host.ports.payments.effects()).toBe(1);
+    expect(r.host.test.payments.effects()).toBe(1);
     expect(await count(r, "charge")).toBe(1);
     expect(r.books).toHaveLength(1);
   });
@@ -87,7 +87,7 @@ describe("billing: plan approval", () => {
       broken = false;
       const b: any = await go(r);
       expect(b).toMatchObject({ ok: true, already: false });
-      expect(r.host.ports.payments.effects()).toBe(1);
+      expect(r.host.test.payments.effects()).toBe(1);
       expect(await count(r, "charge")).toBe(1);
     });
   it("is refused for a member, an operator, or another client",
@@ -103,13 +103,13 @@ describe("billing: plan approval", () => {
         { ok: false, code: "not-this-client" });
       expect(await go(r, {}, "no-session")).toMatchObject(
         { ok: false, code: "not-signed-in" });
-      expect(r.host.ports.payments.effects()).toBe(0);
+      expect(r.host.test.payments.effects()).toBe(0);
       expect(await count(r, "charge")).toBe(0);
     });
   it("a failed charge leaves no plan in force and no standing release",
     async () => {
       const r = await rig();
-      r.host.ports.payments.script(["fail"]);
+      r.host.test.payments.script(["fail"]);
       const a: any = await go(r, { standingReleases:
         ["released-content-calendar-2026-12"] });
       expect(a).toMatchObject({ ok: false, code: "declined" });
@@ -125,7 +125,7 @@ describe("billing: plan approval", () => {
       const r = await rig();
       expect(await go(r, { documents: [] })).toMatchObject(
         { ok: false, code: "bad-input" });
-      expect(r.host.ports.payments.effects()).toBe(0);
+      expect(r.host.test.payments.effects()).toBe(0);
     });
   it("charges one plan for a client and period", async () => {
     const r = await rig();
@@ -136,7 +136,7 @@ describe("billing: plan approval", () => {
       go(r, { id: uid(4) })]);
     expect(c.every((x: any) => x.code === "period-already-charged"))
       .toBe(true);
-    expect(r.host.ports.payments.effects()).toBe(1);
+    expect(r.host.test.payments.effects()).toBe(1);
     expect(await count(r, "plan-approval")).toBe(1);
   });
   it("two different approvals at once charge once", async () => {
@@ -144,7 +144,7 @@ describe("billing: plan approval", () => {
     const all: any[] = await Promise.all([go(r, { id: uid(2) }),
       go(r, { id: uid(3) })]);
     expect(all.filter((x) => x.ok)).toHaveLength(1);
-    expect(r.host.ports.payments.effects()).toBe(1);
+    expect(r.host.test.payments.effects()).toBe(1);
     expect(await count(r, "plan-approval")).toBe(1);
   });
   it("charges nothing for a zero content budget", async () => {
@@ -156,7 +156,7 @@ describe("billing: plan approval", () => {
         boostingAndOthers: "800.00" } }, cur.version);
     const a: any = await go(r);
     expect(a).toMatchObject({ ok: true, charged: false });
-    expect(r.host.ports.payments.effects()).toBe(0);
+    expect(r.host.test.payments.effects()).toBe(0);
     expect(await count(r, "charge")).toBe(0);
     expect(r.books).toHaveLength(0);
   });
@@ -185,7 +185,7 @@ describe("billing: top-up", () => {
         for: { kind: "top-up", topUp: uid(6), topUpAmount: "22.04" } });
       const b: any = await r.billing.topUp(top(r, { cardRef }));
       expect(b).toMatchObject({ ok: true, already: true });
-      expect(r.host.ports.payments.effects()).toBe(1);
+      expect(r.host.test.payments.effects()).toBe(1);
       const t: any = await r.host.ports.store.get(r.client, "top-up",
         uid(6));
       expect(t.record.charge).toBe(a.charge.id);
@@ -200,13 +200,13 @@ describe("billing: top-up", () => {
     expect(await r.billing.topUp(top(r, { cardRef, pieces:
       [{ id: uid(3), estimate: 0 }] }))).toMatchObject(
       { ok: false, code: "bad-amount" });
-    expect(r.host.ports.payments.effects()).toBe(0);
+    expect(r.host.test.payments.effects()).toBe(0);
   });
   it("fixes its price when first asked: a retry uses the stored one",
     async () => {
       const r = await rig();
       const cardRef = await r.card();
-      r.host.ports.payments.script(["timeout"]);
+      r.host.test.payments.script(["timeout"]);
       const a: any = await r.billing.topUp(top(r, { cardRef }));
       expect(a).toMatchObject({ ok: false, code: "timeout" });
       const t: any = await r.host.ports.store.get(r.client, "top-up",
@@ -217,7 +217,7 @@ describe("billing: top-up", () => {
         [{ id: uid(3), estimate: 9_000_000 }] }));
       expect(b).toMatchObject({ ok: true });
       expect(b.charge.amount).toBe("22.04");
-      expect(r.host.ports.payments.effects()).toBe(1);
+      expect(r.host.test.payments.effects()).toBe(1);
     });
   it("looks at the stored charge before any rate", async () => {
     const r = await rig();
@@ -259,7 +259,7 @@ describe("billing: card data", () => {
         cost: 1 });
       expect(c).toMatchObject({ ok: false, code: "card-number-refused" });
       expect(await count(r, "cost-entry")).toBe(0);
-      expect(r.host.ports.payments.effects()).toBe(0);
+      expect(r.host.test.payments.effects()).toBe(0);
       const p: any = await r.billing.approvePlan(plan(r,
         { cardRef: "4242424242424242" }));
       expect(p).toMatchObject({ ok: false, code: "card-number-refused" });

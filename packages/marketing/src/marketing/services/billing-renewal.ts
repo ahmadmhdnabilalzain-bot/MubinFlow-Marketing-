@@ -33,7 +33,7 @@ export async function marketingRenewalNotice(
   if (!userId) return marketingBillingRefuse("no-owner", "no owner to tell");
   const ref = `renewal-${nextPeriod(i.period)}`;
   const had = await e.ports.notify.list(i.client,
-    { kind: "user", userId });
+    { kind: "user", userId, role: "client-owner" });
   if (had.ok && had.items.some((x) => x.refersTo.includes(ref))) {
     return marketingOk({ sent: false });
   }
