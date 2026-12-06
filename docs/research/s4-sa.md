@@ -10,7 +10,7 @@ here), `reported` (search result or forum, not a primary page) or
 for, installed or run. No client is named. Nothing here says any
 route is compliant, certified or accepted by a regulator.
 
-Part 2, `docs/research/s4-sa-2.md`, covers workflow tools (n8n,
+Part 2, `docs/research/s4-sa-automation-tools.md`, covers workflow tools (n8n,
 Activepieces, Make, Zapier, Pipedream) as an edge adapter.
 
 ## 1. The question
@@ -61,11 +61,6 @@ tasks; LinkedIn: Page or Ad Account role; Google: owner or manager;
 TikTok: the creator authorises each scope; Snapchat: Organization
 Admin; X: the account holder). Carried from the s3 notes.
 
-Token life, carried: Meta user tokens about 60 days (system-user
-tokens do not expire); TikTok 2 hours plus 180-day refresh that
-rotates; LinkedIn 60 days plus 365 for approved partners; X 2 hours
-unless `offline.access`; Google refresh tokens can lapse.
-
 ### What each cannot do (short)
 
 - Meta: no shopping tags on posts; JPEG only for single images; a
@@ -83,20 +78,17 @@ unless `offline.access`; Google refresh tokens can lapse.
   a post with a link $0.200, a plain post $0.015 (USD, page price,
   "subject to change").
 
-### Review timing for Meta: what is actually known
+### Review timing for Meta: what is known
 
 Meta publishes no figure for App Review or Business Verification
-(search of its developer pages, 2026-12-06). Forum posts report
-Business Verification "in review" for 10 days, and for 22 business
-days from 2026-10-01, blocking an Instagram publishing app (reported:
-communityforums.atmeta.com, thread 181550 and thread 177498; two
-anecdotes, not statistics). A Tech Provider access verification was
-reported as about 14 business days against a posted 5 (reported,
-same search). Meta's own page says a successful test call must be made
-within 30 days before submitting for review, and call data appears
-within 2 days (developers.facebook.com/docs/development/release/
-access-verification, via search result). Plan for weeks; the product
-cannot promise a date.
+(its developer pages, 2026-12-06). Forum posts report Business
+Verification "in review" for 10 days and for 22+ business days from
+2026-10-01, blocking an Instagram publishing app (reported:
+communityforums.atmeta.com threads 181550 and 177498; anecdotes). A
+Tech Provider verification was reported at about 14 business days
+against a posted 5. A test call must be made within 30 days before
+submitting (developers.facebook.com/docs/development/release/
+access-verification, via search). Plan for weeks, not a date.
 
 ## 3. Services that reach many platforms through one interface
 
@@ -141,13 +133,10 @@ about 60 posts a month each. So 20, 100 and 400 linked accounts.
 | Postiz cloud | 99 | 99 | quote | Ultimate: 100 channels |
 | Postiz self | server | server | server | AGPL; no account fee |
 | Mixpost Ent. | 1,199 once | same | same | renewal $1,199 a year |
-| Mixpost Pro | 299 once | same | same | not for revenue: below |
 
-Mixpost's own page says Pro is "to use with your own team or agency",
-and that "building a SaaS requires an Enterprise licence, not Pro";
-Enterprise is the one "to generate revenue" (mixpost.app/
-self-hosted, 2026-12-06). Whether this product counts as a SaaS is a
-question for the owner's lawyer.
+Mixpost: Pro is "to use with your own team or agency"; "building a
+SaaS requires an Enterprise licence, not Pro" (mixpost.app/self-hosted,
+2026-12-06). Whether this product is a SaaS is for the owner's lawyer.
 
 ### Terms: automated use, agencies, storage, made content
 
@@ -261,10 +250,9 @@ tokens and being able to suspend "for any reason". The first
 direct approval should be started in the first week because Meta's
 review time is unknown and can run weeks.
 
-Challenge to an assumption in the plan: "real connections to the
-platforms" sounds like eight integrations. It is two decisions: whose
-approved app serves clients, and who holds the tokens. Both are the
-owner's (section 8).
+Challenge to the plan: "real connections to the platforms" is not
+eight integrations but two decisions: whose approved app serves
+clients, and who holds the tokens (section 8).
 
 ## 7. Ranked recommendation
 
@@ -315,23 +303,13 @@ and no API for results, comments and ads at the port's level was seen.
 
 ## 9. What remains unknown
 
-- Any official review time at Meta, LinkedIn, YouTube, Business
-  Profile, Snapchat, and TikTok's ads portal.
-- Whether any vendor's terms allow resale to the agency's clients, and
-  where any vendor stores data (Ayrshare, bundle.social, Post for Me:
-  not found).
-- Whether any vendor passes a model-made-content label through.
-- UAE availability and Arabic handling of each vendor: not stated
-  on any page read.
-- Whether vendors expose each platform's account state and
-  call-back signatures the way the port assumes.
-- Real rate limits and failure behaviour: nothing was called.
-- Postiz and Mixpost: the platform list of Lite, the inbox on
-  self-hosted, ads, and an API for reading comments.
-- TikTok, X, LinkedIn and Snapchat rules on content made by a model:
-  not found.
-- Whether Meta's boost-post call exists for third-party apps: page
-  unreadable (s3-meta-3).
-- A week's test with sandbox accounts would settle the vendor
-  questions faster than any more reading; it needs sign-up, which
-  this unit may not do.
+- Official review times (Meta, LinkedIn, YouTube, Business Profile,
+  Snapchat, TikTok ads).
+- Vendors: resale terms, data location, whether a model-made label is
+  passed through, whether account state and call-back signatures match
+  the port, UAE availability and Arabic handling. Nothing was called.
+- Postiz and Mixpost: Lite's platform list, a self-hosted inbox, ads.
+- TikTok, X, LinkedIn, Snapchat rules on made content; Meta's
+  boost-post call for third-party apps.
+- A week's test with sandbox accounts would settle most of this; it
+  needs sign-up, which this unit may not do.
