@@ -15,7 +15,7 @@ export const MARKETING_ACT_CODES = [
   "facts-missing", "rule-refused", "document-not-ready",
   "newer-version", "not-on-screen", "documents-missing",
   "not-in-force", "no-switch", "pause-held-by-operator",
-  "nothing-to-end", "no-settings", "store-failed", "audit-failed",
+  "nothing-to-end", "store-failed", "audit-failed",
   "internal-error",
 ] as const;
 /** A reason one of the people services refused. */
