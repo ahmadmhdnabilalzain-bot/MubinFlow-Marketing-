@@ -38,7 +38,10 @@ export type MarketingPlatformState = {
   limits: Map<string, string>;
   readData: Map<string, unknown>;
   failures: MarketingScriptedFailure[];
-  memo: Map<string, { shape: string; data: object }>;
+  memo: Map<string, { shape: string;
+    done: Promise<MarketingAnswer<object, MarketingConnectorCode>> }>;
+  seenEvents: Set<string>;
+  boosts: Map<string, { client: string; spent: number; total: number }>;
   log: MarketingCallLog[];
   accounts: Map<string, { paymentMethodPresent: boolean;
     restricted: boolean }>;
@@ -49,6 +52,7 @@ export type MarketingConnectorCtx = {
   store: MarketingStore; secrets: MarketingSecrets;
   adapter: MarketingAdapterCapability; clock: MarketingClock;
   ids: () => string; state: MarketingPlatformState; callbackSecret: Buffer;
+  maxAgeMs: number;
 };
 
 type Code = MarketingConnectorCode;
@@ -59,6 +63,7 @@ type Ans<T extends object> = Promise<MarketingAnswer<T, Code>>;
 export type MarketingGate = {
   client: string; platform: MarketingPlatformId; op: MarketingOperation;
   kind?: MarketingContentKind; cap?: unknown; key?: string; shape?: string;
+  label?: string;
 };
 
 type G = MarketingGate;
@@ -102,7 +107,8 @@ function scripted(ctx: Ctx, g: G) {
 
 function note(ctx: Ctx, g: G, outcome: MarketingCallLog["outcome"],
   code?: string) {
-  ctx.state.log.push({ client: g.client, platform: g.platform, op: g.op,
+  ctx.state.log.push({ client: g.client, platform: g.platform,
+    op: g.label ?? g.op,
     ...(g.key ? { key: g.key } : {}), outcome, ...(code ? { code } : {}) });
 }
 
@@ -111,7 +117,8 @@ function deny(ctx: Ctx, g: G, code: Code, message: string) {
   return marketingRefuse(code, message);
 }
 
-/** Runs one operation through the pipeline. */
+/** Runs one operation through the pipeline. A key is claimed before
+ * the act, so calls made at the same moment with one key act once. */
 export async function marketingRunOp<T extends object>(
   ctx: Ctx, g: G, act: () => Promise<MarketingAnswer<T, Code>>,
 ): Ans<T & { replayed?: boolean }> {
@@ -131,15 +138,26 @@ export async function marketingRunOp<T extends object>(
     if (old.shape !== g.shape) {
       return deny(ctx, g, "idempotency-conflict", "the key was used before");
     }
+    const first = await old.done;
+    if (!first.ok) return deny(ctx, g, first.code, first.message);
     note(ctx, g, "replayed");
-    return marketingOk({ ...(old.data as T), replayed: true });
+    const { ok: _o, ...data } = first;
+    return marketingOk({ ...data, replayed: true } as never);
   }
-  const f = scripted(ctx, g);
-  if (f) return deny(ctx, g, f.code, `the platform said ${f.code}`);
-  const r = await act();
-  if (!r.ok) return deny(ctx, g, r.code, r.message);
+  const done = (async (): Promise<MarketingAnswer<object, Code>> => {
+    const f = scripted(ctx, g);
+    return f ? marketingRefuse(f.code, `the platform said ${f.code}`)
+      : act();
+  })();
+  if (g.key) ctx.state.memo.set(slot, { shape: g.shape ?? "", done });
+  const r = await done;
+  if (!r.ok) {
+    if (g.key && ctx.state.memo.get(slot)?.done === done) {
+      ctx.state.memo.delete(slot);
+    }
+    return deny(ctx, g, r.code, r.message);
+  }
   note(ctx, g, "acted");
   const { ok: _ok, ...data } = r;
-  if (g.key) ctx.state.memo.set(slot, { shape: g.shape ?? "", data });
   return marketingOk(writes ? { ...data, replayed: false } as never : r);
 }

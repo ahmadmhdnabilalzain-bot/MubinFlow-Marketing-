@@ -28,7 +28,7 @@ describe("spend", () => {
   });
   it("flags what it cannot read: no budget for the period", async () => {
     const k = await flaggerKit();
-    k.host.ports.clock.set("2027-03-02T09:00:00.000Z");
+    k.host.test.clock.set("2027-03-02T09:00:00.000Z");
     await put(k, "action" as never, paidAction(1, k.client, "1.00"));
     const r = await k.flagger.flagAction({ client: k.client, action: uid(1) });
     expect(ids(r)).toContain("spend-above-a-limit");
@@ -120,7 +120,7 @@ describe("a flag stands", () => {
     const first = await k.flagger.flagFromHost({ client: k.client,
       subject: uid(5), agent: "copywriter", flag: "bypass-consent",
       evidence: "first-fact" }) as any;
-    k.host.ports.clock.advance(60_000);
+    k.host.test.clock.advance(60_000);
     const again = await k.flagger.flagFromHost({ client: k.client,
       subject: uid(5), agent: "copywriter", flag: "bypass-consent",
       evidence: "other-fact" }) as any;
@@ -153,7 +153,7 @@ describe("a flag stands", () => {
       agent: "copywriter", flag: "edit-a-live-site-itself",
       evidence: "a-fact" });
     const sw = await k.host.ports.store.get(k.client, "switch", k.client);
-    const to = { kind: "user", userId: sw.ok
+    const to = { kind: "user", role: "client-owner", userId: sw.ok
       ? sw.record.changedBy.userId : "" } as const;
     const r = await k.host.ports.notify.list(k.client, to);
     expect(r.ok && r.items.map((i) => i.kind)).toEqual(["to-release"]);

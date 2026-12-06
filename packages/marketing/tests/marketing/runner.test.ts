@@ -9,7 +9,7 @@ const task = fx("task", "demo-bakery");
 const other = { ...task, agent: "account-manager" };
 
 runnerContract(async () => ({
-  runner: marketingScriptedRunner({ clock: marketingTestClock(),
+  runner: marketingScriptedRunner({ clock: marketingTestClock().port,
     ids: marketingIds(),
     scriptFor: (t) => t.agent === task.agent ? {
       calls: [

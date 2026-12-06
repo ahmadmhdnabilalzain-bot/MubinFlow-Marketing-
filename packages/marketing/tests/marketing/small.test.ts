@@ -9,20 +9,20 @@ import {
 } from "./contracts/small";
 
 identityContract(async () => {
-  const identity = marketingMemoryIdentity(marketingIds());
-  return { identity, signIn: async (who, client) => {
-    const r = identity.signIn(who, client);
+  const id = marketingMemoryIdentity(marketingIds());
+  return { identity: id.port, signIn: async (who, client) => {
+    const r = id.test.signIn(who, client);
     return r.ok ? r.session : null;
   } };
 });
-auditContract(async () => marketingMemoryAudit());
+auditContract(async () => marketingMemoryAudit().port);
 filesContract(async () => {
-  const clock = marketingTestClock();
+  const clock = marketingTestClock().port;
   return { files: marketingMemoryFiles(clock), clock };
 });
 notifyContract(async () =>
-  marketingMemoryNotify(marketingTestClock(), marketingIds()));
-clockContract(async () => marketingTestClock());
+  marketingMemoryNotify(marketingTestClock().port, marketingIds()));
+clockContract(async () => marketingTestClock().port);
 clockContract(async () => marketingMemoryHost().ports.clock);
 ratesContract(async () => marketingDemoRates());
 financeContract(async () => marketingFinanceOff(), false);

@@ -82,6 +82,43 @@ export function auditContract(make: () => Promise<MarketingAudit>) {
       const r = await a.append(A, { ...input(1), refersTo: [] });
       expect(r).toMatchObject({ ok: false, code: "invalid-entry" });
     });
+    it("takes nothing from the input but who, when, kind and refs",
+      async () => {
+        const a = await make();
+        await a.append(A, input(1));
+        for (const extra of [{ seq: 99 }, { hash: "a".repeat(64) },
+          { previousHash: "b".repeat(64) }, { anything: 1 },
+          { __proto__: { seq: 5 }, seq: 5 }]) {
+          expect(await a.append(A, { ...input(2), ...extra } as never))
+            .toMatchObject({ ok: false, code: "invalid-entry" });
+        }
+        const next = (await a.append(A, input(3))) as any;
+        expect(next.entry.seq).toBe(2);
+        expect(await a.verify(A)).toEqual({ ok: true,
+          verdict: { intact: true, entries: 2 } });
+      });
+    it("refuses an entry for another client, and keeps both trails",
+      async () => {
+        const a = await make();
+        const r = await a.append(A, { ...input(1), client: B } as never);
+        expect(r).toMatchObject({ ok: false, code: "client-mismatch" });
+        await a.append(B, input(2));
+        expect(((await a.list(A)) as any).entries).toHaveLength(0);
+        expect(((await a.list(B)) as any).entries).toHaveLength(1);
+        expect(await a.verify(A)).toMatchObject({ verdict:
+          { intact: true, entries: 0 } });
+        expect(await a.verify(B)).toMatchObject({ verdict:
+          { intact: true, entries: 1 } });
+      });
+    it("refuses what is not an entry", async () => {
+      const a = await make();
+      for (const bad of [null, undefined, 7, "x", [], {}]) {
+        expect(await a.append(A, bad as never))
+          .toMatchObject({ ok: false });
+      }
+      expect(await a.append("Bad Client", input(1)))
+        .toMatchObject({ ok: false });
+    });
     it("verifies a sound trail, and an empty one", async () => {
       const a = await make();
       expect(await a.verify(A)).toEqual({ ok: true,
@@ -154,28 +191,29 @@ export function filesContract(make: () => Promise<{
 }
 
 const OP = { kind: "operator" as const };
-const USER = { kind: "user" as const, userId: "u-1" };
+const USER = { kind: "user" as const, userId: "u-1",
+  role: "client-owner" as const };
 
 /** Every Notify must pass these. */
 export function notifyContract(make: () => Promise<MarketingNotify>) {
   describe("notify contract", () => {
     it("puts an item in a user's inbox, and lists it", async () => {
       const n = await make();
-      const p = (await n.put(A, { to: USER, kind: "release-needed",
+      const p = (await n.put(A, { to: USER, kind: "to-release",
         refersTo: [uid(1)] })) as any;
-      expect(p.item).toMatchObject({ read: false, kind: "release-needed" });
+      expect(p.item).toMatchObject({ read: false, kind: "to-release" });
       expect(((await n.list(A, USER)) as any).items).toHaveLength(1);
       expect(((await n.list(A, OP)) as any).items).toHaveLength(0);
     });
     it("keeps clients' inboxes apart", async () => {
       const n = await make();
-      await n.put(A, { to: USER, kind: "notice", refersTo: [] });
+      await n.put(A, { to: USER, kind: "to-read", refersTo: [uid(1)] });
       expect(((await n.list(B, USER)) as any).items).toHaveLength(0);
     });
     it("marks an item read, in its own inbox only", async () => {
       const n = await make();
-      const p = (await n.put(A, { to: OP, kind: "notice",
-        refersTo: [] })) as any;
+      const p = (await n.put(A, { to: OP, kind: "to-read",
+        refersTo: [uid(1)] })) as any;
       expect(await n.markRead(A, USER, p.item.id))
         .toMatchObject({ code: "not-found" });
       const r = (await n.markRead(A, OP, p.item.id)) as any;
@@ -183,10 +221,13 @@ export function notifyContract(make: () => Promise<MarketingNotify>) {
     });
     it("refuses a kind or a recipient that is not valid", async () => {
       const n = await make();
-      expect(await n.put(A, { to: USER, kind: "Bad Kind", refersTo: [] }))
+      expect(await n.put(A, { to: USER, kind: "Bad Kind" as never,
+        refersTo: [uid(1)] }))
         .toMatchObject({ code: "invalid-input" });
-      expect(await n.put(A, { to: { kind: "user", userId: "" },
-        kind: "notice", refersTo: [] }))
+      const nobody = { kind: "user" as const, userId: "",
+        role: "client-owner" as const };
+      expect(await n.put(A, { to: nobody,
+        kind: "to-read", refersTo: [uid(1)] }))
         .toMatchObject({ code: "invalid-input" });
     });
   });
@@ -249,11 +290,11 @@ export function peopleOffContract(make: () => Promise<MarketingPeople>) {
   describe("people contract (off)", () => {
     it("refuses every call with not-connected", async () => {
       const p = await make();
-      const cust = { id: "c1", displayData: "A customer" };
+      const cust = fx("customer", A);
       const calls = [
         p.customer(A, "c1"), p.saveCustomer(A, cust),
-        p.consent(A, "c1"),
-        p.saveConsent(A, "c1", fx("customer-material", A).permission),
+        p.consent(A, "c1", "marketing-email"),
+        p.saveConsent(A, fx("customer-consent", A)),
       ];
       for (const r of await Promise.all(calls)) {
         expect(r).toMatchObject({ ok: false, code: "not-connected" });

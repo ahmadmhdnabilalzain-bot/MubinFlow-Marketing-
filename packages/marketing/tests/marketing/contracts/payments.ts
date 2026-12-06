@@ -108,7 +108,8 @@ export function paymentsContract(make: () => Promise<PaymentsRig>) {
     });
     it("verifies a signed event and refuses a forged one", async () => {
       const r = await make();
-      const body = JSON.stringify({ id: "evt_1", type: "charge.succeeded" });
+      const body = JSON.stringify({ id: "evt_1", kind: "charge.succeeded",
+        providerRef: "ch_1", at: "2026-12-06T09:00:00.000Z" });
       expect(await r.payments.verifyEvent(body, r.signEvent(body)))
         .toMatchObject({ ok: true, event: { id: "evt_1" } });
       expect(await r.payments.verifyEvent(body, "0".repeat(64)))

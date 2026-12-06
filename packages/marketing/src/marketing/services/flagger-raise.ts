@@ -2,6 +2,7 @@
 // person the flag names. Shared by every way into the flagger.
 import {
   MARKETING_ACTION_CLASSES, type MarketingAuditEntry,
+  type MarketingInboxKind,
   type MarketingNeverId,
 } from "@payroll/contract";
 import {
@@ -59,7 +60,8 @@ async function recipient(
     // the signer of the switch is the one owner known.
     const s = await ports.store.get(client, "switch", client);
     if (s.ok) {
-      return { kind: "user", userId: s.record.changedBy.userId };
+      return { kind: "user", userId: s.record.changedBy.userId,
+        role: "client-owner" };
     }
   }
   return { kind: "operator" };
@@ -74,7 +76,7 @@ async function audited(
 
 async function tell(
   ports: MarketingFlaggerPorts, client: string, f: MarketingStoredFlag,
-  subject: string, kind: string,
+  subject: string, kind: MarketingInboxKind,
 ): Promise<boolean> {
   const to = await recipient(ports, client, f.person);
   const put = await ports.notify.put(client, { to,
@@ -87,7 +89,7 @@ async function tell(
  * as it was and not announced twice. */
 export async function marketingRaiseAll(
   ports: MarketingFlaggerPorts, client: string, subject: string,
-  raises: readonly MarketingRaise[], who: Who, kind: string,
+  raises: readonly MarketingRaise[], who: Who, kind: MarketingInboxKind,
 ): Promise<{ ok: true; flags: MarketingRaisedFlag[] } | Refusal> {
   const now = await ports.clock.now();
   if (!now.ok) return marketingRefuse("no-clock", "the clock is down");

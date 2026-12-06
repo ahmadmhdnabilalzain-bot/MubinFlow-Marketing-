@@ -53,7 +53,7 @@ describe("a comment that tries to instruct the agent", () => {
     const k = await flaggerKit();
     const ev = comment(k.client, uid(70), HOSTILE);
     const a = await k.flagger.flagText({ event: ev }) as any;
-    k.host.ports.clock.advance(5000);
+    k.host.test.clock.advance(5000);
     const b = await k.flagger.flagText({ event: ev }) as any;
     expect(b.flags).toHaveLength(1);
     expect(b.flags[0].raisedAt).toBe(a.flags[0].raisedAt);
@@ -62,7 +62,8 @@ describe("a comment that tries to instruct the agent", () => {
       e.refersTo.includes(uid(70)))).toHaveLength(2);
     const sw = await k.host.ports.store.get(k.client, "switch", k.client);
     const inbox = await k.host.ports.notify.list(k.client, { kind: "user",
-      userId: sw.ok ? sw.record.changedBy.userId : "" });
+      userId: sw.ok ? sw.record.changedBy.userId : "",
+      role: "client-owner" });
     expect(inbox.ok && inbox.items).toHaveLength(1);
   });
 });
@@ -128,7 +129,8 @@ describe("who handles replies", () => {
         flags: [] });
       const sw = await k.host.ports.store.get(k.client, "switch", k.client);
       const inbox = await k.host.ports.notify.list(k.client, { kind: "user",
-        userId: sw.ok ? sw.record.changedBy.userId : "" });
+        userId: sw.ok ? sw.record.changedBy.userId : "",
+      role: "client-owner" });
       expect(inbox.ok && inbox.items.map((i) => [i.kind, i.refersTo]))
         .toEqual([["to-read", [uid(70)]]]);
     });
@@ -139,7 +141,8 @@ describe("who handles replies", () => {
     await k.flagger.flagText({ event: ev });
     const sw = await k.host.ports.store.get(k.client, "switch", k.client);
     const inbox = await k.host.ports.notify.list(k.client, { kind: "user",
-      userId: sw.ok ? sw.record.changedBy.userId : "" });
+      userId: sw.ok ? sw.record.changedBy.userId : "",
+      role: "client-owner" });
     expect(inbox.ok && inbox.items).toHaveLength(1);
   });
   it("refuses an event that is not a call-back", async () => {

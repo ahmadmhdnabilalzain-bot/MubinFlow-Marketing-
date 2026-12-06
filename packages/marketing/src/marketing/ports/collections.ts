@@ -10,11 +10,15 @@ import {
   MarketingClientIntake, MarketingClientProfile, MarketingClientSettings,
   MarketingConnection, MarketingContentChoice, MarketingCostEntry,
   MarketingCostTable, MarketingCustomerMaterial, MarketingDefaultMix,
-  MarketingEnvelope, MarketingExpectation, MarketingMediaAsset,
+  MarketingCustomer, MarketingCustomerConsent, MarketingInboxItem,
+  MarketingOperatorSettingsRecord, MarketingStoredDocument,
+  MarketingProviderCharge, MarketingCallbackEvent,
+  MarketingExpectation, MarketingMediaAsset,
   MarketingMediaJob, MarketingPeriodBudget, MarketingPiece,
   MarketingPieceReservation, MarketingPieceSettlement,
   MarketingPlanApproval, MarketingPlatformCampaign, MarketingPost,
-  MarketingProviderFunding, MarketingQueueItem, MarketingRelease,
+  MarketingProcessedEvent, MarketingProviderFunding, MarketingQueueItem,
+  MarketingRelease,
   MarketingScope, MarketingSpendEntry, MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
   MarketingTermsAcceptance, MarketingTopUp,
@@ -25,13 +29,6 @@ function def<S extends z.ZodType>(
 ) {
   return { schema, key };
 }
-
-// contract: missing. A stored document: the envelope and its body.
-const MarketingStoredDocument = z.strictObject({
-  client: z.string().min(2).max(63),
-  envelope: MarketingEnvelope,
-  body: z.record(z.string(), z.unknown()),
-});
 
 /** Each collection: its schema and its key. */
 export const MARKETING_COLLECTIONS = {
@@ -50,6 +47,7 @@ export const MARKETING_COLLECTIONS = {
   "plan-approval": def(MarketingPlanApproval, (r) => r.id),
   "top-up": def(MarketingTopUp, (r) => r.id),
   charge: def(MarketingCharge, (r) => r.id),
+  "processed-event": def(MarketingProcessedEvent, (r) => r.id),
   "provider-funding": def(MarketingProviderFunding, (r) => r.period),
   piece: def(MarketingPiece, (r) => r.id),
   "piece-reservation": def(MarketingPieceReservation, (r) => r.piece),
@@ -81,6 +79,14 @@ export const MARKETING_COLLECTIONS = {
   "customer-material": def(MarketingCustomerMaterial, (r) => r.id),
   analysis: def(MarketingAnalysis, (r) => r.id),
   "arabic-check": def(MarketingArabicCheck, (r) => r.id),
+  "operator-settings": def(MarketingOperatorSettingsRecord,
+    (r) => String(r.version)),
+  inbox: def(MarketingInboxItem, (r) => r.id),
+  customer: def(MarketingCustomer, (r) => r.id),
+  "customer-consent": def(MarketingCustomerConsent,
+    (r) => `${r.customer}/${r.consent}`),
+  "provider-charge": def(MarketingProviderCharge, (r) => r.providerRef),
+  "callback-event": def(MarketingCallbackEvent, (r) => r.id),
   document: def(MarketingStoredDocument, (r) =>
     `${r.envelope.artifact}/${r.envelope.version}`),
 } as const;

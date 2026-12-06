@@ -107,7 +107,8 @@ async function finish(
     const sw = await ports.store.get(e.client, "switch", e.client);
     // contract: missing. The client's users are not listed.
     const to = sw.ok ? { kind: "user" as const,
-      userId: sw.record.changedBy.userId } : { kind: "operator" as const };
+      userId: sw.record.changedBy.userId,
+      role: "client-owner" as const } : { kind: "operator" as const };
     await ports.notify.put(e.client, { to, kind: "to-read",
       refersTo: [e.id] });
   }
