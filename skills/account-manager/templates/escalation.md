@@ -1,75 +1,64 @@
-# Escalation note (`escalation`)
+# Template: escalation
 
-- Client: <client>
-- Version: v<n>, <YYYY-MM-DD>
-- Author: `account-manager`
-- Status: draft | in review | changes requested | signed off | superseded
-- Built from: `client-report` v<n>, `client-update` v<n>, `status-report` v<n>
-
-One page, sent the same working day the trigger fires. The note stays inside the
-agency; the Managing Director decides. Process:
+Escalation note, produced by the Account Manager for the Managing Director. It
+has no sign-off step and stays inside the agency; the Managing Director decides.
+One page, sent the same working day the trigger fires. Process:
 [Escalate and hold difficult conversations](../playbooks/escalation-talks.md).
 
-## The issue
+```
+# Escalation note (`escalation`)
 
-What happened, when, who is affected. Three sentences, facts only. Severity: red
-or amber (rules below).
+- Client: client name
+- Version: v<n>, YYYY-MM-DD
+- Author: `account-manager`
+- Status: draft | in review | superseded
+- Built from: `account-plan` v<n>; also useful: `client-report` v<n>,
+  `client-update` v<n>, `status-report` v<n>
+
+## Issue
+Three sentences, facts only: what happened, when, who is affected. Severity:
+red | amber (rules below the block).
 
 ## Impact
-
-Money (AED), time (days), reach or customers, the health score and renewal risk.
-Give the number and its basis.
+Money (AED), time (days), reach or customers, health score change, renewal
+risk. Each with its basis.
 
 ## Known and unknown
+What is confirmed, with evidence; each unknown with who will find out and by
+when (YYYY-MM-DD).
 
-What is confirmed, with evidence. List the unknowns with who will find out and
-when.
-
-## What the client has been told
-
-The exact words, who said them, when, by which channel. If nothing yet, say so
-and give the planned time.
+## Told to the client
+The exact words, who said them, when, which channel. If nothing yet, the
+planned time.
 
 ## Options
-
-Two to four. For each: cost, risk, the effect on the client and on the team.
-Include "do nothing" when it is a real option.
+Two to four: cost (AED), risk, effect on the client, effect on the team.
+Include "do nothing" if it is a real option.
 
 ## Recommendation
+The option you choose, in one sentence, and what you would say to the client.
 
-The one you would choose, in a sentence, and what you would say to the client.
+## Timeline
+Dated events (YYYY-MM-DD hh:mm) with links to messages, files and reports.
 
-## Timeline and evidence
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+One row for the decision needed (the decision, who decides, deadline, what
+happens with no decision), and one per unknown still to resolve and per
+prevention step.
 
-Dated events with links to messages, files and reports.
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `managing-director` | Decide; call the client where needed | date and time |
+```
 
-## Severity rules
+Severity rules (outside the block):
 
 - Red: a client threatens to leave or involves a lawyer, a public mistake, a
   legal or regulatory claim, impact above AED 5,000 or ten percent of a monthly
   fee, or an invoice 60 days overdue [judgment].
 - Amber: a risk to a date or a result with a recovery plan, or a dispute between
   roles after one conversation.
-
-## Rules
-
-- No blame in the note; describe causes and fixes.
-- The ask is in the first three lines and again in Open items.
-- Update the note when facts change and mark the version.
-
-## Open items
-
-| Item | Owner | Due |
-|---|---|---|
-
-Fill with: the decision needed (the decision, who decides, the deadline in
-hours, and what happens if none is made), each unknown still to resolve and each
-prevention step.
-
-## Hand-off
-
-| To | What they do next | By |
-|---|---|---|
-
-Fill with: the Managing Director (decide and, where needed, call the client) and
-the owner of the fix.
+- No blame in the note. Update it when facts change and raise the version.

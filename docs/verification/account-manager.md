@@ -59,3 +59,12 @@ creative and social, reporting, brief standard), `uae.md`, `tools.md`,
   not in a separate note. The Acting alone section uses the four columns.
 - Dates, the working week, data-protection status and learning-phase figures
   now defer to their home packs (UAE market, compliance, ppc-specialist).
+
+## Final round (templates and examples as one contract)
+
+- Each template holds its whole structure in one fenced block; examples carry
+  the template title, headings and header, with no commentary headings.
+- Checklists are now: onboarding, strategy, creative and social, measurement,
+  client report, dashboard, and the brief standard.
+- `Acting alone` names the standing releases `routine-client-updates` and
+  `client-reminder-templates`; the strategy order uses the `Approval` line.

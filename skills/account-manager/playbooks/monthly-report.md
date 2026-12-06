@@ -8,7 +8,8 @@ working days of month end [judgment].
 
 ## Inputs
 
-Artifact ids consumed: `client-report`, `performance-dashboard`,
+Artifact ids consumed: `client-report` (Executive summary; Results against goal;
+Recommendations and decisions needed), `performance-dashboard`,
 `performance-report`, `social-report`, `optimisation-plan`, `budget-allocation`,
 `measurement-plan`.
 
@@ -32,7 +33,7 @@ notes on what changed in campaigns, invoice and media-spend status.
    need. Done when someone who reads only the first paragraph knows the
    position.
 4. **Check for the traps** in
-   [Reporting review](../checklists/reporting-review.md): vanity metrics
+   [Client report review](../checklists/client-report-review.md): vanity metrics
    leading, averages hiding a tail, attribution claims that the measurement plan
    cannot support, a result promised that the Performance Lead did not agree.
 5. **Brief the Managing Director** for high-value accounts (see the reporting
@@ -64,9 +65,9 @@ notes on what changed in campaigns, invoice and media-spend status.
 
 ## Quality gate
 
-[Reporting review](../checklists/reporting-review.md) passes; the client can
-answer "are we on track to hit our goal and what do you need from me?" from the
-first page.
+[Client report review](../checklists/client-report-review.md) passes; the client
+can answer "are we on track to hit our goal and what do you need from me?" from
+the first page.
 
 ## Output
 

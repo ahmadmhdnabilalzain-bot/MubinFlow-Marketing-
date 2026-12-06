@@ -1,56 +1,53 @@
+# Template: change-order
+
+A change to scope, price or dates, produced by the Account Manager and signed
+off by the Managing Director agent before it is prepared for release to the
+client. Work starts only after client approval is on record. Process:
+[Scope and change control](../playbooks/scope-change.md).
+
+```
 # Change to scope, price or dates (`change-order`)
 
-- Client: <client>
-- Version: v<n>, <YYYY-MM-DD>
+- Client: client name
+- Version: v<n>, YYYY-MM-DD
 - Author: `account-manager`
 - Status: draft | in review | changes requested | signed off | released |
   superseded
 - Built from: `proposal` v<n>, `roadmap-90d` v<n>, `work-request` v<n>
-- Sign-off: `managing-director`, <date>
-- Client approval: <name and role>, <date>, <where the proof is>
-- Release: <who>, <date>, level <n>
+- Sign-off: `managing-director`, YYYY-MM-DD
+- Client approval: name and role, YYYY-MM-DD, where the proof is
+- Release: person and date, level <n>
 
-The Managing Director signs off every change order before it is prepared for
-release to the client. Work starts only after the client approval is on record.
-Process: [Scope and change control](../playbooks/scope-change.md).
-
-## The request
-
+## Request
 What the client asked, quoted, with date and channel, and the scope line it
 falls outside.
 
-## The change
-
-What is added, removed or moved: deliverables, hours, AED, dates. Use the rate
-card for hours and show the arithmetic.
+## Change
+What is added, removed or moved: deliverables, hours, price (AED), dates
+(YYYY-MM-DD). Hours at the rate card, with the arithmetic.
 
 ## Effect
+On the schedule (the Project Manager), on resources (the Operations Manager),
+on results or budget (the Performance Lead), on account margin (percentage
+points).
 
-On the schedule (the Project Manager's view), on resources (the Operations
-Manager's view), on results or budget (the Performance Lead's view) and on the
-account margin.
-
-## Options for the client
-
-Two or three: a priced add-on, a swap that keeps the price, a deferral. State
-the trade in each as "we can do X if you do Y".
+## Options
+Two or three for the client, each worded "we can do X if you do Y", with price
+and date.
 
 ## Recommendation
-
-The option you recommend and why, in the client's terms.
+The option recommended and why, in the client's terms.
 
 ## Open items
-
 | Item | Owner | Due |
 |---|---|---|
-
-Fill with: the client's decision and its date, each dependency (assets,
-reviews), and the invoice line to add.
+One row for the client's decision, per dependency (assets, reviews) and for
+the invoice line to add.
 
 ## Hand-off
-
 | To | What they do next | By |
 |---|---|---|
-
-Fill with: the Project Manager (re-plan after the client approval), the
-Operations Manager (resources) and the Managing Director (sign-off).
+| `project-manager` | Re-plan after client approval | date |
+| `operations-manager` | Confirm resources and capacity | date |
+| `managing-director` | Sign off the change order | date |
+```

@@ -1,4 +1,4 @@
-# Playbook: present a strategy or body of work and win sign-off
+# Playbook: present a strategy or body of work and win client approval
 
 ## Trigger
 
@@ -10,7 +10,7 @@ review needs approval for next quarter's work.
 
 Artifact ids consumed: `marketing-strategy`, `roadmap-90d`, `content-pillars`,
 `creative-direction`, `measurement-plan`, `research-dossier`,
-`budget-allocation`.
+`budget-allocation`, `client-brief` (Goal, target, ceiling, lead definition).
 
 The deliverables, the stakeholder map, the client's stated goal and budget, the
 `research-dossier` findings that support the argument, the `account-plan`, prior
@@ -20,14 +20,14 @@ objections from the client.
 
 1. **Check the order.** A `marketing-strategy` is reviewed first by the Creative
    Director (brand) and the Performance Lead (channels), then signed off by you,
-   then approved by the Managing Director when the strategy is major (a first
-   strategy, a shift of a quarter or more in positioning or monthly budget, a
-   regulated-sector client, or one of the largest accounts), and only then goes
-   to the client for client approval. After client approval come
-   `budget-allocation`, `measurement-plan` v2, `roadmap-90d`, `content-pillars`
-   and the `project-plan`. Done when both reviews are on the artifact, your
-   Sign-off line is filled, and the Managing Director's sign-off is there if the
-   strategy is major.
+   then approved by the Managing Director (the `Approval` header line) when the
+   strategy is major (a first strategy, any change of positioning, a change of a
+   quarter or more in the monthly budget, a regulated-sector client, or one of
+   the largest accounts), and only then goes to the client for client approval.
+   After client approval come `budget-allocation`, `measurement-plan` v2,
+   `roadmap-90d`, `content-pillars` and the `project-plan`. Done when both
+   reviews are on the artifact, your Sign-off line is filled, and the Managing
+   Director's approval is there if the strategy is major.
 2. **Pre-wire the approver and the blocker 2 to 5 days ahead**, one to one. Ask
    for their top worry; do not show slides. Done when you know each person's
    likely objection and their one non-negotiable.
@@ -67,7 +67,7 @@ objections from the client.
 - A senior person who was not pre-wired objects: thank them, restate their
   concern, offer a 1:1 within two days, take no decision.
 - Government-linked or family-owned decision cycles: allow three to six weeks
-  and the approval path; plan work that needs no sign-off in the meantime
+  and the approval path; plan work that needs no client approval in the meantime
   [judgment].
 - Approval is partial: approve what is approved in writing, start that work, and
   schedule the rest.
