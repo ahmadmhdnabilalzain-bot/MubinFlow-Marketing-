@@ -8,7 +8,7 @@
 // template does not have it.
 import { z } from "zod";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
-import { Money, text } from "./primitives";
+import { IsoDate, Money, text } from "./primitives";
 
 const PROSE = new RegExp("^[^\\u0000-\\u0008\\u000b-\\u001f" +
   "\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]*$");
@@ -27,7 +27,8 @@ export const MarketingEvidence = z.enum(["stated", "observed", "assumed"]);
 /** What a measured value counts, so a reader never guesses the unit. */
 export const MarketingUnit = z.enum([
   "count", "percent", "ratio", "days", "hours", "stars", "aed",
-  "minutes", "weeks", "months",
+  "minutes", "seconds", "milliseconds", "kilobytes", "weeks", "months",
+  "points",
 ]);
 export type MarketingUnit = z.infer<typeof MarketingUnit>;
 
@@ -64,6 +65,16 @@ export const MarketingPeriod = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
 export const MarketingWeek = z.string()
   .regex(/^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/);
 
+/** A time of day in the Gulf, HH:MM. */
+export const MarketingClock = z.string()
+  .regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+
+/** A Gulf date and time, YYYY-MM-DD HH:MM. */
+export const MarketingGulfTime = z.string()
+  .regex(/^\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d$/)
+  .refine((v) => IsoDate.safeParse(v.slice(0, 10)).success,
+    { message: "the date is not a calendar date" });
+
 /** A table of a template: an array of strict rows, columns are keys. */
 export function marketingTable<R extends z.ZodType>(
   row: R, bounds: { min?: number; max?: number } = {},
@@ -87,6 +98,11 @@ export function marketingOptionalSection<S extends z.ZodRawShape>(
     z.strictObject(shape),
     z.strictObject({ notApplicable: text(1, 300) }),
   ]);
+}
+
+/** A cell or field the template lets a row skip: value, or why not. */
+export function marketingOrNotApplicable<T extends z.ZodType>(schema: T) {
+  return z.union([schema, z.strictObject({ notApplicable: text(1, 300) })]);
 }
 
 /** A field the client may not have yet: the value, or how it is found. */

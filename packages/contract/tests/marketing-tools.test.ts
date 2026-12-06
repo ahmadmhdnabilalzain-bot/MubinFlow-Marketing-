@@ -93,11 +93,11 @@ describe("artifact_submit", () => {
       }
     });
   it("carries the schema's issues under `document`", () => {
-    const bad = withPath(clean(draft), "body.goalAndCeiling.costCeiling",
-      undefined);
+    const key = "body.goalTargetCeilingLeadDefinition.costCeiling";
+    const bad = withPath(clean(draft), key, undefined);
     const got = issues(MarketingArtifactSubmitInput, submit(bad, "draft"));
     expect(got.map((i: any) => i.path.join("."))).toContain(
-      "document.body.goalAndCeiling.costCeiling");
+      `document.${key}`);
   });
   it("says so when no schema exists yet, at the artifact", () => {
     const pending = MARKETING_SCHEMA_PENDING[0] as string;
