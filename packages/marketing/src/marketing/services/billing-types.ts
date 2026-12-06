@@ -37,6 +37,9 @@ export type MarketingBillingEnv = {
   ports: MarketingBillingPorts;
   cap: MarketingBillingCapability;
   settings: () => Promise<MarketingOperatorSettings>;
+  /** The age at which a claim the provider knows nothing of is given
+   * up; five minutes unless set. */
+  claimMinutes?: number | undefined;
 };
 
 /** A refusal of billing. */
