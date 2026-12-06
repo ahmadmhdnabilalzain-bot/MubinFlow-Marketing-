@@ -1,9 +1,11 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
+  MarketingCount,
   MarketingLooseMeasure,
   MarketingMeasure,
   MarketingOwner,
+  MarketingPercent,
   marketingOrNotApplicable,
   marketingProse,
   marketingSection,
@@ -14,23 +16,32 @@ import { marketingArtifact } from "./marketing-envelope";
 const Scope = marketingSection({
   businessModel: z.enum(["e-commerce", "lead-generation", "b2b", "blend"]),
   goal: z.strictObject({
-    number: MarketingLooseMeasure,
-    definition: text(1, 300),
+    number: MarketingCount,
+    definition: marketingProse(400),
   }),
+  funnel: marketingTable(z.strictObject({
+    stage: text(1, 120),
+    percent: MarketingPercent,
+  }), { min: 1 }),
   sendableList: z.strictObject({
     count: z.number().int().min(0),
-    definition: marketingProse(500),
+    definition: text(1, 200),
     countedOn: IsoDate,
   }),
-  today: text(1, 300),
+  today: marketingProse(700),
 });
 
 const Stage = z.strictObject({
   stage: text(1, 80),
   entry: text(1, 160),
   exit: text(1, 160),
-  size: z.number().int().min(0),
   owner: MarketingOwner,
+  size: z.number().int().min(0),
+});
+
+const Stages = marketingSection({
+  rows: marketingTable(Stage, { min: 1 }),
+  counted: IsoDate,
 });
 
 const Flow = z.strictObject({
@@ -44,13 +55,14 @@ const Flows = marketingSection({
   flows: marketingTable(Flow, { min: 1 }),
   suppressionAndPriority: marketingProse(500),
   releaseGate: z.strictObject({
-    threshold: MarketingMeasure,
+    threshold: MarketingCount,
     releaser: MarketingOwner,
     review: text(1, 200),
   }),
   standingRelease: marketingOrNotApplicable(z.strictObject({
-    flows: text(1, 120),
+    name: text(1, 120),
     audience: text(1, 200),
+    trigger: text(1, 200),
     hours: text(1, 120),
     frequencyCap: text(1, 120),
     stopRules: text(1, 200),
@@ -66,13 +78,19 @@ const Flows = marketingSection({
 const Timing = marketingSection({
   delays: marketingTable(z.strictObject({
     flow: text(1, 120),
-    delays: text(1, 300),
+    delay: text(1, 300),
   }), { min: 1 }),
   sendHours: marketingTable(z.strictObject({
     channel: text(1, 60),
     window: text(1, 120),
   }), { min: 1 }),
-  frequencyCap: MarketingLooseMeasure,
+  frequencyCap: z.strictObject({
+    perContact: MarketingLooseMeasure,
+    groups: marketingTable(z.strictObject({
+      group: text(1, 80),
+      cap: text(1, 120),
+    })),
+  }),
   calendar: marketingProse(500),
 });
 
@@ -81,10 +99,12 @@ const Segment = z.strictObject({
   rule: text(1, 200),
   decision: text(1, 200),
   refresh: text(1, 80),
-  minimumTestSize: z.union([
-    z.number().int().min(1),
-    z.strictObject({ notKnown: text(1, 300) }),
-  ]),
+  minimumContacts: MarketingCount,
+});
+
+const Segments = marketingSection({
+  segments: marketingTable(Segment, { min: 1 }),
+  sensitiveData: marketingProse(400),
 });
 
 const Criterion = z.strictObject({
@@ -92,15 +112,19 @@ const Criterion = z.strictObject({
   points: z.number().int().min(0),
 });
 
+const Range = z.strictObject({ name: text(1, 40), range: text(1, 60) });
+
 const Scoring = z.strictObject({
   fit: z.strictObject({
     criteria: marketingTable(Criterion, { min: 1 }),
     total: z.number().int(),
   }),
+  fitGrades: marketingTable(Range, { min: 1 }),
   engagement: z.strictObject({
     criteria: marketingTable(Criterion, { min: 1 }),
     decay: text(1, 200),
   }),
+  engagementBands: marketingTable(Range, { min: 1 }),
   routing: z.strictObject({
     bands: marketingTable(z.strictObject({
       band: text(1, 80),
@@ -109,8 +133,8 @@ const Scoring = z.strictObject({
     owner: MarketingOwner,
   }),
   firstTouch: z.strictObject({
-    highIntent: MarketingLooseMeasure,
-    others: MarketingLooseMeasure,
+    highIntent: MarketingMeasure,
+    others: MarketingMeasure,
     outsideHours: text(1, 200),
   }),
   review: z.strictObject({ date: IsoDate, data: text(1, 200) }),
@@ -158,10 +182,10 @@ const Data = marketingSection({
 /** The body of a lifecycle map, one key per template section. */
 export const MarketingLifecycleMapBody = z.strictObject({
   scope: Scope,
-  stages: marketingTable(Stage, { min: 1 }),
+  stages: Stages,
   flows: Flows,
   timingAndFrequency: Timing,
-  segments: marketingTable(Segment, { min: 1 }),
+  segments: Segments,
   leadScoring: marketingOrNotApplicable(Scoring),
   channelsAndConsent: Channels,
   dataAndTracking: Data,
