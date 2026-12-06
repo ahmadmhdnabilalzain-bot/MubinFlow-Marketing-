@@ -69,8 +69,8 @@ File: signposts.md
 What did the Ahrefs llms.txt study find, and what are its limits?
 
 Expected: 97 per cent of llms.txt files got zero requests across 137,210
-domains. It is a vendor study of requests, not of citation effect, with a
-technical-skewed sample.
+domains. It is a vendor study of requests, not of citation effect, drawn from
+domains in the vendor's own analytics product.
 
 File: signposts.md
 
@@ -122,8 +122,8 @@ File: measurement.md
 ### Q14
 Which tactics did the GEO paper find effective and which did not?
 
-Expected: Citations, quotations and statistics raised visibility by over 40 per
-cent in its setup; keyword stuffing did not help. Academic, 2023-24.
+Expected: Citations, quotations and statistics raised visibility, up to 40% per
+the paper; keyword stuffing showed no gain. Academic, 2023-24.
 
 File: content-that-gets-cited.md
 

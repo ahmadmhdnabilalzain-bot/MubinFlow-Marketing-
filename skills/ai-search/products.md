@@ -31,8 +31,10 @@ about how it picks sources and what a site owner controls.
 
 ## Claude
 
-- Claude can search the web for current information; an organisation
-  owner enables it for a workspace [S41].
+- Claude can search the web for current information. On Team and
+  Enterprise plans an owner must enable it for the workspace; in the
+  newer experience there is no toggle and Claude searches when it
+  helps [S41].
 - Anthropic runs ClaudeBot (training), Claude-SearchBot (search) and
   Claude-User (user requests) [S2].
 
@@ -58,8 +60,13 @@ about how it picks sources and what a site owner controls.
 
 ## Choosing where to spend effort
 
-- Rank by where the client's buyers ask, not by hype. Ask the client
-  and read analytics before picking [judgment].
+- Choose by evidence. Ask the client: which assistants do customers
+  say they used; what do new customers say about how they found you;
+  which questions does the sales team hear. Then open analytics:
+  Acquisition, traffic by session source, filtered to the AI
+  referrers (chatgpt.com, perplexity.ai and similar) to see each
+  assistant's referrals, and Search Console's Generative AI report
+  for Google [S29][S38][judgment].
 - For UAE buyers the practical default is Google (AI Overviews, AI
   Mode, Business Profile), ChatGPT and Perplexity tests, then others
   [judgment]. Check each product's own Arabic and country availability

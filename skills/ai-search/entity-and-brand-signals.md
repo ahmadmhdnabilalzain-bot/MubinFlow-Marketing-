@@ -40,7 +40,10 @@ agreeing sources.
 - Knowledge bases: a Wikipedia or Wikidata entry needs independent
   notability; do not create or edit one for a client you represent
   without following the project's conflict-of-interest rules
-  [judgment]. Where a small business is not notable, skip it.
+  [judgment]. Where an encyclopaedia entry is not warranted, use
+  Wikidata only with independent sources, plus chamber of commerce and
+  industry association listings, which give a checkable third-party
+  record of the legal name and licence [judgment].
 - Reviews on platforms buyers read; reply with facts. Google
   Business Profile feeds local AI answers [S3].
 - Profiles on platforms models cite often, such as YouTube and

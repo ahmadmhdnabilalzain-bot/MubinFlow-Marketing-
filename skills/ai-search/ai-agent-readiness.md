@@ -35,8 +35,11 @@ status plainly and avoid promising adoption.
 - **OpenAI commerce**: browser use follows the existing site flow;
   a plugin exposes structured actions; ChatGPT Wallet and Sign in with
   ChatGPT support account and payment steps where available [S8].
-- Anything else (agent payment protocols, directories of agents):
-  [unverified] here; check the owner's page before use.
+- **A2A and Agent Payments Protocol**: Google names both as protocols
+  UCP is compatible with [S33]; their own specifications were not
+  opened for this pack, so no further claim is made.
+- Other agent protocols: none found on 2026-12-06 beyond the above;
+  search was limited to the sources in this pack.
 
 ## Decision rule
 

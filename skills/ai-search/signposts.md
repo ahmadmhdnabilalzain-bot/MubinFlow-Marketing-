@@ -49,7 +49,9 @@ and last llms.txt.
   one will neither help nor harm Search [S3]. Ahrefs, studying 137,210
   domains, found 97 per cent of existing files got zero requests and
   that AI bots did not look for files that did not exist [S20]. That is
-  a vendor study measuring requests, not citation effect. Coding agents
+  a vendor study measuring requests, not citation effect, and its sample
+  is domains running the vendor's own analytics product (May 2026
+  data), so it may not represent the wider web. Coding agents
   and documentation tools are the clearest users [S19][S20].
 - Risk: Common Crawl found some llms.txt files containing prompt
   injections [S21]. Never put instructions to models in the file.

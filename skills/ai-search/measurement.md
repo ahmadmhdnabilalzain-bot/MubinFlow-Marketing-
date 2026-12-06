@@ -21,15 +21,18 @@ reports, analytics and a fixed prompt set, and say what each cannot see.
 
 ## Referral traffic in analytics
 
-- OpenAI added `utm_source=chatgpt.com` to ChatGPT links in June 2026;
-  in October 2026 tagging briefly disappeared and was restored, with
-  visits landing in direct meanwhile [S38]. So: create a channel group
+- Trade press reports that OpenAI added `utm_source=chatgpt.com` to
+  ChatGPT links in June 2026 and that in October 2026 tagging briefly
+  disappeared and was restored, with visits landing in direct
+  meanwhile; the report relays a social post, not an OpenAI notice
+  [S38]. So: create a channel group
   for known AI referrers, and watch the direct channel for drift.
 - Other products differ and change; sample referrers monthly rather
   than trusting a fixed list [judgment].
 - Many AI answers are read without a click. Pew found 8 per cent of
   visits with an AI summary had a click on a result link, against 15
-  per cent without, and 1 per cent clicked a link in the summary [S25].
+  per cent without, and 1 per cent clicked a link in the summary (US,
+  900 adults, March 2025) [S25].
   Expect fewer clicks and judge by conversions and brand demand.
 - Cloudflare reports AI Search referrals convert at three to five times
   traditional search; vendor claim, unreplicated here [S23].

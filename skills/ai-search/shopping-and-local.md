@@ -35,6 +35,13 @@ AI shopping and place answers.
   categories, services, hours, photos, Arabic name, reply to reviews.
 - Test local questions in both languages from a Dubai or Abu Dhabi IP:
   ChatGPT uses approximate IP location [S40].
+- Also claim Apple Business Connect and Bing Places for Business, the
+  maps and local profiles behind Apple and Microsoft answers
+  [judgment]; confirm each programme's UAE availability on its page.
+- UAE data points to keep identical across profiles [judgment]: the
+  business name in Arabic and English, the trade-licence name as
+  registered (the licence issuer's spelling), the emirate and area,
+  phone with +971, and licensed activity.
 - Hours, phone and address must match everywhere
   ([entity signals](entity-and-brand-signals.md)).
 

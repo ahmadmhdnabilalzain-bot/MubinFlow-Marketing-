@@ -21,9 +21,16 @@ site. Digital PR aims at the sources they already use.
    by citation count for the client's category.
 2. **Sort them.** Owned, earned media, review sites, directories,
    forums, video, government or association pages.
-3. **Choose targets** the client can honestly earn: trade press,
-   association lists, local directories, expert quotes, award pages,
-   original data stories.
+3. **Choose targets** the client can honestly earn. For the UAE and
+   Arabic: English and Arabic news outlets and trade titles,
+   business directories, chambers of commerce and industry
+   associations, review and booking sites, award pages, expert quotes,
+   original data stories [judgment]. Find them from the cited-domain
+   list: for each domain in the top 20, note its language, whether it
+   takes contributions, and whether a competitor appears there. Run
+   the Arabic prompts separately; their cited domains often differ
+   from the English ones [judgment]. Done when each target has a
+   named route (editor, listing form, membership).
 4. **Pitch with a fact worth citing**: a price study, survey or case
    count, with method notes. A pitch without new information earns no
    durable link [judgment].

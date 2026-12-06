@@ -10,7 +10,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: OpenAI bot roles; settings independent; 24-hour adjustment
+- supports: OpenAI bot roles; independent settings; 24 hours; ads bot use
 
 ## S2
 - title: Does Anthropic crawl the web, and how can site owners block it?
@@ -231,11 +231,11 @@ S reputable secondary, X practitioner or vendor.
 ## S26
 - title: GEO: Generative Engine Optimization
 - publisher: arXiv (Aggarwal et al., KDD 2024)
-- url: https://arxiv.org/abs/2311.09735
+- url: https://arxiv.org/html/2311.09735v3
 - published: 2023-11
 - retrieved: 2026-12-06
 - tier: S
-- supports: tested tactics; up to 40 per cent gain; keyword stuffing failed
+- supports: up to 40% gain; GEO-bench 10,000 queries; rank table; stuffing
 
 ## S27
 - title: AI Overview Brand Visibility Factors (75K Brands Studied)
@@ -370,4 +370,4 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: Claude web search; workspace enablement
+- supports: Claude web search; Team and Enterprise owner enablement

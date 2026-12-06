@@ -16,13 +16,14 @@ Verified: 2026-12-06. Evidence level is marked on every tactic: firm
 
 ## What research shows
 
-- The GEO paper tested nine rewriting methods on a 10,000-query
-  benchmark. Adding citations, quotations from relevant sources and
-  statistics raised visibility by over 40 per cent in the paper's
-  setting; keyword stuffing did not help. Lower-ranked sites gained
-  most (a 115 per cent gain for sites ranked fifth, a 30 per cent fall
-  for the top site) [S26]. Academic, 2023-24, simulated engine plus
-  Perplexity; not a guarantee on today's products [S26].
+- The GEO paper (full text) tested nine rewriting methods on GEO-bench,
+  10,000 queries. The authors report visibility gains of "up to 40%"
+  and up to 37 per cent on Perplexity.ai [S26]. In its rank table the
+  Cite Sources method raised visibility 115.1 per cent for sites
+  ranked fifth and cut it 30.3 per cent for the top-ranked site;
+  keyword stuffing showed no gain [S26]. Academic, 2023-24, a
+  simulated engine plus Perplexity; not a guarantee on today's
+  products.
 - Pew found Wikipedia, YouTube and Reddit were the most cited sources in
   both AI summaries and standard results, 15 per cent of sources in
   summaries [S25]. Be where those platforms discuss the brand.

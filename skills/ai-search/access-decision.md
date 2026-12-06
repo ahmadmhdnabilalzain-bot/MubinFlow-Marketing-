@@ -23,7 +23,9 @@ The decision is the client's; you prepare it and they sign it off.
 
 - Allow: Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User,
   Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User,
-  Applebot, Meta-WebIndexer [judgment].
+  Applebot, Meta-WebIndexer [judgment]. Allowing Applebot also lets
+  Apple use its data to help train Apple models unless
+  Applebot-Extended is disallowed [S15].
 - Training bots (GPTBot, ClaudeBot, Google-Extended,
   Applebot-Extended, CCBot): client decides. Record the decision, the
   date and who signed [judgment].

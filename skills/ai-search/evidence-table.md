@@ -13,7 +13,7 @@ study, with its limits; **Plausible** reasoning without direct proof;
 - Google Search ranking and quality systems underlie AI Overviews and
   AI Mode, so SEO still applies. Firm [S3][S5].
 - Adding sourced statistics, quotations and citations raises visibility
-  in a benchmark. Research, 2023-24, one lab setup [S26].
+  "up to 40%" in a benchmark. Research, 2023-24, one lab setup [S26].
 - Keyword stuffing helps AI visibility. Contradicted by the same test
   [S26]. Hype.
 - Brand web mentions track AI Overview brand visibility. Research,

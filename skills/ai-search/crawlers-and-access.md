@@ -8,7 +8,9 @@ Re-check the page before editing a client's robots.txt.
 - **Training**: collects content that may train models.
 - **Search index**: builds the index an AI search product retrieves from.
 - **User fetch**: fetches a page because a person asked. Several owners
-  say robots.txt may not apply to these [S1][S10].
+  say robots.txt may not apply to these: OpenAI for ChatGPT-User
+  [S1], Google for its user-triggered fetchers [S10], and Perplexity
+  says Perplexity-User generally ignores robots.txt rules [S14].
 - **Agent**: acts for a person in a browser [S6][S10].
 
 ## Verified user agents
@@ -16,7 +18,8 @@ Re-check the page before editing a client's robots.txt.
 - OpenAI: `OAI-SearchBot` (search results in ChatGPT; opted-out sites
   can still appear as navigational links), `GPTBot` (training),
   `ChatGPT-User` (user actions; robots.txt rules may not apply),
-  `OAI-AdsBot` (checks pages submitted as ads, not used for training).
+  `OAI-AdsBot` (checks pages submitted as ads; landing-page content
+  may also inform when an ad is shown; not used for training).
   Settings are independent; allow ~24 hours for changes [S1].
 - Anthropic: `ClaudeBot` (training), `Claude-SearchBot` (search
   quality), `Claude-User` (user requests). A separate browser agent,
@@ -30,7 +33,9 @@ Re-check the page before editing a client's robots.txt.
 - Perplexity: `PerplexityBot` (search, not training) and
   `Perplexity-User` (user requests) [S14].
 - Apple: `Applebot` (search; data may give context to AI answers) and
-  `Applebot-Extended` (token for training opt-out) [S15].
+  `Applebot-Extended` (token for training opt-out). Apple says
+  Applebot data may also help train its foundation models, so allowing
+  Applebot without disallowing Applebot-Extended permits that [S15].
 - Meta: `Meta-WebIndexer` (AI search quality), `Meta-ExternalAds`,
   `FacebookExternalHit` (link previews; may bypass robots.txt for
   security checks) [S16].

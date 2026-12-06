@@ -20,7 +20,10 @@ so you can diagnose why a company is or is not named.
    web results, data feeds and the Knowledge Graph before showing a
    response [S5].
 
-Two things are separate and must not be mixed up:
+Of the three, a marketer can influence retrieval eligibility and
+grounding: whether a page can be fetched, indexed and read, and what it
+says. Citation choice and training are not controllable. Keep two things
+separate:
 
 - **Training** shapes what a model "knows" without searching. It is
   slow, opaque and cannot be edited by a client.
@@ -52,7 +55,8 @@ Two things are separate and must not be mixed up:
   [S3][S28]. Classic SEO eligibility comes first.
 - **Chat assistants with search** (ChatGPT, Claude): decide per
   question whether to search; ChatGPT may use partner search providers
-  [S40]; Claude searches when it helps [S41].
+  [S40]; Claude searches when it helps, with a workspace
+  setting on Team and Enterprise plans [S41].
 - **Answer engines** (Perplexity): run their own crawler, PerplexityBot,
   to surface and link sites [S14].
 - **Phone and browser assistants** (Apple Siri and Safari, Meta AI):

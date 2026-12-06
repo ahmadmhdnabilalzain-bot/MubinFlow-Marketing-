@@ -21,22 +21,27 @@ three named competitors.
 3. **Eligibility.** In Search Console, check indexing of the key pages
    and the Search generative AI control setting [S3][S30]. Done when
    every key page is indexed with snippets allowed.
-4. **Content.** Per key page: answer in text, facts sourced and dated,
+4. **Language.** If the client serves Arabic speakers, check each
+   Arabic page has its own URL, hreflang pairs, matching facts and
+   the Arabic brand name, and that the right version is indexed
+   ([Arabic](../arabic-and-bilingual.md)). Done when each key page
+   has an Arabic twin or a logged gap.
+5. **Content.** Per key page: answer in text, facts sourced and dated,
    author shown ([content](../content-that-gets-cited.md)).
-5. **Entity.** Run the consistency audit in
+6. **Entity.** Run the consistency audit in
    [entity signals](../entity-and-brand-signals.md). Done when a fact
    table of 10 facts by 8 sources is complete.
-6. **Prompt set.** Build and run 30 to 50 prompts, English and Arabic
+7. **Prompt set.** Build and run 30 to 50 prompts, English and Arabic
    ([measurement](../measurement.md)). Done when you have a baseline
    mention rate, citation rate and accuracy rate for the client and
    three competitors.
-7. **Sources.** List the top cited domains across the set; mark which
+8. **Sources.** List the top cited domains across the set; mark which
    mention the client ([third-party](../third-party-citations.md)).
-8. **Shopping and local.** Check feeds and profiles
+9. **Shopping and local.** Check feeds and profiles
    ([shopping and local](../shopping-and-local.md)).
-9. **Agent readiness.** Run the checklist in
+10. **Agent readiness.** Run the checklist in
    [agent readiness](../ai-agent-readiness.md).
-10. **Score and prioritise.** For each finding: impact (blocks
+11. **Score and prioritise.** For each finding: impact (blocks
     access, wrong fact, missed opportunity), effort, owner.
 
 ## Decision points
