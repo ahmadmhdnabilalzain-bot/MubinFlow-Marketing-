@@ -47,7 +47,8 @@ One row per post, as a list of these fields:
   [bilingual rules](../frameworks/bilingual-posting.md).
 - `call to action`: one action and where it points.
 - `tracking`: UTM values from the measurement pack's UTM convention
-  (source, medium `organic-social` or `bio`, campaign in its pattern)
+  (source `instagram` or `facebook` by placement, medium `social`,
+  campaign in its pattern)
   or the link-in-bio slot, when a link exists.
 - `asset status`: brief sent, in design, in copy, final, approved.
 - `owner`: who delivers the next step, with a due date.

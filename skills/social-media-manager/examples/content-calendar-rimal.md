@@ -43,7 +43,7 @@ February 2027. Ramadan begins about Monday 8 February 2027
 - rim_202702_001, Mon 1 Feb 12:30, Instagram carousel, pillar
   roastery, job trust, series "Roast day". Hook: "Roasted Sunday,
   at your door Thursday." Message: five days from roast to door. CTA:
-  shop link in bio: source `meta`, medium `bio`, campaign
+  shop link in bio: source `instagram`, medium `social`, campaign
   `rim_uae_eng_meta_roast-day_202702`. Language: English caption,
   Arabic second paragraph. Asset: final. Owner: Omar approves dates.
   Risk: freshness claim must match fulfilment data.
@@ -54,7 +54,7 @@ February 2027. Ramadan begins about Monday 8 February 2027
 - rim_202702_003, Wed 3 Feb 12:30, Instagram story set, pillar
   subscription, job action. Hook: "Stock up before the month changes."
   Message: skip-a-month and pause options. CTA: link sticker to
-  subscription page: source `meta`, medium `organic-social`, campaign
+  subscription page: source `instagram`, medium `social`, campaign
   `rim_uae_sal_meta_subscription_202702`, content `story-sub`.
 - rim_202702_004, Thu 4 Feb 19:30, TikTok, pillar craft, job reach.
   Hook: "I tasted the same coffee at 7 grinds." CTA: none; comment bait
