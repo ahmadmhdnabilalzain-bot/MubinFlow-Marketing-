@@ -18,41 +18,28 @@ is reserve for each?
 
 ## Method and limits
 
-- Pages read by plain fetch, one a second per site. No sign-up, no
-  key, no vendor code run. No sample was generated or listened to,
-  so quality below is what the arenas and vendors state, not what
-  this scout heard or saw.
-- Arabic in Gulf form, text inside pictures, and lip-sync have no
-  independent test that this scout could find. They are listed under
-  "unknown" and need a native reader's sample before any is chosen
-  for a client (plan measure 6).
-- UAE availability of each service: not found on any page read.
-  The owner's account must be tried from the product's own region.
+Plain fetch, one page a second per site; no sign-up, key or vendor
+code. No sample was generated or heard, so quality is what the arenas
+and vendors state. No independent test of Gulf Arabic, text inside
+pictures or lip-sync was found. UAE availability: not found for any
+service; try each account from the product's own region.
 
 ## 1. Pictures
 
-- GPT Image 2.6 (OpenAI):
-  tokens: in $8/M image, out $30/M; arena lists about $210.72 per 1,000
-  pictures at max
-  platform.openai.com/docs/pricing;
-  artificialanalysis.ai/image/leaderboard/text-to-image
-- MAI-Image-2.7: arena lists $34.82 per 1,000; same arena
-- FLUX 3.1 Image (Black Forest Labs):
-  arena lists $30 (quality), $15 (fast) per 1,000
-  same arena
-- Nano Banana 2.1 (Google):
-  $0.067 per 1K picture, $0.151 per 4K
+Price lines name the source after the last semicolon.
+- GPT Image 2.6 (OpenAI): in $8/M image tokens, out $30/M; about
+  $210.72 per 1,000 pictures at max (arena); platform.openai.com/docs/
+  pricing; artificialanalysis.ai/image/leaderboard/text-to-image
+- MAI-Image-2.7: $34.82 per 1,000; same arena
+- FLUX 3.1 Image (Black Forest Labs): $30 quality, $15 fast per 1,000
+  (arena); hosted prices unreadable: not found
+- Nano Banana 2.1 (Google): $0.067 per 1K picture, $0.151 per 4K;
+  Nano Banana Pro $0.134 per 1K or 2K, $0.24 per 4K;
   ai.google.dev/gemini-api/docs/pricing
-- Nano Banana Pro (Google): $0.134 per 1K or 2K, $0.24 per 4K; same
-- Nano Banana 2 Lite: cheapest Google picture model; price not read; same
-- Ideogram:
-  plans and API price page needs a script: not found
+- Ideogram: price page needs a script: not found;
   ideogram.ai/features/api-pricing
-- Stable Image Ultra (Stability):
-  8 credits = $0.08 per picture
-  platform.stability.ai/pricing
-- Seedream 5.5:
-  2 credits ($0.02) per 1K picture via Runway
+- Stable Image Ultra: 8 credits = $0.08; platform.stability.ai/pricing
+- Seedream 5.5: 2 credits ($0.02) per 1K picture via Runway;
   docs.dev.runwayml.com/guides/pricing
 
 Quality, as the arena shows (Elo, human preference, text to picture,
@@ -60,8 +47,7 @@ Nov-Dec 2026): GPT Image 2.6 Sunburst 1266; GPT Image 2.5 1228;
 MAI-Image-2.7 1215; FLUX 3.1 Quality 1185; Kling Image 4.0 1179;
 Nano Banana 2.1 1172; Seedream 5.5 1133. The leader is about 80
 points above the Google option, and costs about six times as much
-per picture. Whether 80 points matters for a client's feed is a
-question for plan measure 2 (blind preference), not for this note.
+per picture. Whether 80 points matters is plan measure 2's question.
 
 Control:
 - Google: up to 14 reference images per request; up to 4 or 5 images
@@ -97,41 +83,32 @@ Ownership and use:
   (docs.bfl.ai/quick_start/pricing). Its hosted models' prices are
   not readable by fetch: not found.
 
-Connect to the port: one HTTPS call per picture; `estimate` from the
-price tables above; `generate` returns a file and the billed cost.
-Google and OpenAI bill by tokens, so the estimate is a range until
-the response reports usage. A thin adapter per provider is enough.
+Port: one HTTPS call per picture, a thin adapter per provider;
+`estimate` from the prices above (token billing gives a range),
+`generate` returns the file and the billed cost.
 
-Recommendation, pictures:
-1. First: Google Nano Banana 2.1 (via the Gemini API). Reasons:
-   mid-table quality, a fraction of the price, up to 14 references
-   and character holding, a watermark that marks made content, and
-   the paid tier does not train on the client's material.
-2. Reserve: OpenAI GPT Image 2.6 for the hero pieces where the arena
-   leader is worth six times the price; owner of output is the user.
+Recommendation, pictures: first Google Nano Banana 2.1 (mid-table
+quality, a fraction of the price, 14 references, SynthID mark, paid
+tier not trained on); reserve OpenAI GPT Image 2.6 for hero pieces
+(arena leader, about six times the price; you own the output).
 
 ## 2. Film
 
-- Gemini Omni Flash 1.2 (Google):
-  about $0.07 a second at 720p; $0.023 at 360p; $0.104 at 1080p; $0.209 at 4K;
-  3-15 s, native audio
-  ai.google.dev pricing, /docs/omni
-- Veo 3.1 (Google API):
-  shut down 22 Oct 2026; still on Runway at 20-40 credits a second
-  ai.google.dev/gemini-api/docs/video; Runway pricing
-- Wan 3.0: arena lists $12.00 a minute; arena
-- MiniMax H3 (768p): $4.80 a minute; arena; Runway 10 credits a second
-- Seedance 2.5: $34.12 a minute; arena; Runway 30 credits a second at 720p
-- Kling 4.0: $12.60 a minute; arena
-- FLUX 3 Max: $8.70 a minute; arena
-- Runway gen4.5: 12 credits a second ($0.12); Runway pricing
-- HeyGen Video 1: $2.40 a minute; arena
-
-Runway Dev is a single interface to many of these (Kling, Seedance,
-Veo, Hailuo, Wan, Grok Imagine, Gemini Omni). One credit costs
-$0.01; the response reports the model used and the realised cost.
-This fits the port's `estimate` and `generate` and the product's
-spending rules: one adapter reaches about a dozen models.
+Price lines: arena = artificialanalysis.ai/video/leaderboard.
+- Gemini Omni Flash 1.2 (Google): about $0.07 a second at 720p
+  ($0.023 at 360p, $0.104 at 1080p, $0.209 at 4K); 3-15 s, native
+  audio; ai.google.dev/gemini-api/docs/pricing, /docs/omni
+- Veo 3.1: Google API shut down 22 Oct 2026 (/docs/video); Runway
+  still lists it at 20-40 credits a second
+- Per minute (arena): Wan 3.0 $12.00; MiniMax H3 768p $4.80;
+  Seedance 2.5 $34.12; Kling 4.0 $12.60; FLUX 3 Max $8.70; HeyGen
+  Video 1 $2.40. Runway gen4.5: 12 credits a second ($0.12);
+  MiniMax H3 10, Seedance 2.5 30 credits a second at 720p
+- Runway Dev (docs.dev.runwayml.com/guides/pricing): one interface
+  to Kling, Seedance, Veo, Hailuo, Wan, Grok Imagine and Gemini Omni;
+  $0.01 a credit; the response reports the model and realised cost,
+  so one adapter fits `estimate` and `generate` for about a dozen
+  models.
 
 Quality, text to video with audio (arena Elo): Wan 3.0 1172; Utopai X
 1172 (no API); MiniMax H3 1163; Seedance 2.5 1151; Gemini Omni Flash
@@ -141,50 +118,34 @@ does not separate them. Image to video: Seedance 2.5 1162; MAGI-2
 1162; Kling 4.0 1138; MiniMax H3 1136.
 
 Control and limits:
-- Google Omni: up to 6 reference images to keep characters and
-  objects; first-frame image; 3 to 15 seconds; reference video up to
-  3 seconds (docs.omni). Editing an uploaded video is not available in
-  all regions (same page). The page does not say whether a mark is
-  added to film: not found.
-- Runway: Seedance and Gemini routes take reference images free;
+- Google Omni: up to 6 reference images to hold characters and
+  objects; first-frame image; 3 to 15 s; reference video up to 3 s
+  (/docs/omni). Video editing of uploads is not in all regions. Mark
+  on film: not found. A 30 s advert is joined from 15 s shots, held
+  by references.
+- Runway: reference images free on the Seedance and Gemini routes;
   start frames cost 1-2 credits.
-- Lip-sync and talking faces: models that make audio with film are
-  scored by the arena only as a whole. A separate lip-sync test:
-  not found. HeyGen Video 1 is listed in the arena as a video model;
-  its avatar terms were not read.
-- A clip is at most 15 s; a 30 s advert is joined from shots, so a
-  character must be held across shots by references.
+- Lip-sync: the arena scores audio-and-film as a whole; a separate
+  test: not found. HeyGen Video 1's avatar terms were not read.
 
 Ownership: Runway as above. Google and others: ownership of film not
 found on pages read.
 
-Recommendation, film:
-1. First: Gemini Omni Flash 1.2 through Google's API. Reasons: mid-
-   table quality, price per second is low and stated, references hold
-   a character, native audio, and the paid tier does not train on the
-   client's material.
-2. Reserve: Runway Dev as the aggregator, so MiniMax H3, Kling or
-   Seedance can be tried against Omni on the same brief without a new
-   agreement each time, and so a model that is shut down (Veo here)
-   is swapped by a setting, not a rewrite.
+Recommendation, film: first Gemini Omni Flash 1.2 (low stated price,
+references hold a character, native audio, paid tier not trained on).
+Reserve: fal.ai if it confirms agency use in writing (section 5),
+else Runway Dev; Runway is the third route.
 
 ## 3. Voice (Arabic and English)
 
-- ElevenLabs v4:
-  $0.08 per 1,000 characters
+- ElevenLabs v4: $0.08 per 1,000 characters; v4 Turbo / Flash $0.04;
   "90+ languages"; Gulf form not stated
-- ElevenLabs v4 Turbo / Flash:
-  $0.04 per 1,000 characters
-  v4 Turbo 90+ languages
-- Gemini 3.8 Flash TTS:
-  $1.00 per M text in, $9 per M audio out (to 31 Dec 2026 half-price text)
-  Standard Arabic and Egyptian Arabic listed; Gulf not listed
-- Azure Speech:
-  price not read
-  ar-AE (UAE): FatimaNeural, HamdanNeural, standard voices
+- Gemini 3.8 Flash TTS: $1.00 per M text in, $9 per M audio out (text
+  half price to 31 Dec 2026); Standard and Egyptian Arabic, not Gulf
+- Azure Speech: price not read; ar-AE voices FatimaNeural, HamdanNeural
+  (standard grade)
 - OpenAI TTS: price not read; Arabic listed, "optimised for English"
-- Fish Audio, Qwen-Audio, Simba:
-  arena prices $6-27 per M characters
+- Fish Audio, Qwen-Audio, Simba: arena $6-27 per M characters; Arabic
   not read
 
 Sources: elevenlabs.io/pricing/api; ai.google.dev pricing and
@@ -198,13 +159,10 @@ Gemini 3.8 Flash TTS 1286. The top four are within the bands. The
 arena is not an Arabic test; it does not say which languages were
 voted on. An Arabic test by native listeners: not found.
 
-Arabic form:
-- Azure is the only service read that names the UAE (ar-AE). Those
-  voices are listed as standard, not as the newer "HD" grade; the page
-  needs reading by a native listener for naturalness.
-- Google lists Standard Arabic and Egyptian Arabic, not Gulf.
-- ElevenLabs states a language count, not dialects; Arabic Gulf
-  quality is unknown until sampled.
+Arabic form: Azure is the only service read that names the UAE; its
+voices are "standard", so a native listener must judge them. Google
+lists Standard and Egyptian Arabic. ElevenLabs gives a language
+count, not dialects.
 
 Ownership and use:
 - OpenAI: usage policy requires a clear disclosure to end users that
@@ -214,29 +172,22 @@ Ownership and use:
   separate OEM licence applies to bundling its service into one's own
   product (elevenlabs.io/terms-of-use). Whether an agency product that
   serves many clients needs the OEM terms: the owner must ask them.
-- Voice cloning of a real person: needs that person's consent under
-  most terms; not covered further here. A legal reader must check
-  UAE rules on voices and likeness.
+- Cloning a real person's voice needs that person's consent; a legal
+  reader must check UAE rules on voices and likeness.
 
-Recommendation, voice:
-1. First: ElevenLabs v4 for both languages, paying for the plan that
-   allows commercial use; sample Gulf Arabic before any client sees it.
-2. Reserve: Azure Speech ar-AE voices, because they are named for the
-   UAE; keep Google Gemini TTS as the cheap draft voice.
+Recommendation, voice: first ElevenLabs v4 on a commercial plan,
+sampled in Gulf Arabic before any client sees it; reserve Azure ar-AE
+voices; Google Gemini TTS as the cheap draft voice.
 
 ## 4. Music
 
-- Google Lyria 3.5: $0.08 per full song; terms not read
-- Google Lyria 3 Clip: $0.04 per 30 s clip; legacy
-- ElevenLabs Music:
-  $0.15 per minute; up to 5 minutes
-  "cleared for nearly all commercial uses", licensing on Starter and above
-- Stable Audio 3.0:
-  8 credits ($0.08); up to 6 minutes
-  community licence under $1M revenue
-- Suno:
-  official API: not found; terms page 74k characters, not parsed
-  not decided
+- Google Lyria 3.5: $0.08 per full song, terms not read; Lyria 3
+  Clip $0.04 per 30 s (legacy)
+- ElevenLabs Music: $0.15 a minute, up to 5 minutes; "cleared for
+  nearly all commercial uses", licensing on Starter and above
+- Stable Audio 3.0: 8 credits ($0.08), up to 6 minutes; community
+  licence under $1M revenue
+- Suno: official API not found; terms (suno.com/terms) not parsed
 
 Sources: ai.google.dev pricing; elevenlabs.io/pricing/api and
 /docs/overview/capabilities/music; platform.stability.ai/pricing;
@@ -246,18 +197,104 @@ ElevenLabs states the music was made with labels, publishers and
 artists, and lists "Arabic Groove" among its styles. No independent
 music arena could be read (the page did not load): quality unknown.
 
-Recommendation, music:
-1. First: ElevenLabs Music, because its commercial clearance is
-   stated and it shares an account and bill with the voice.
-2. Reserve: Google Lyria 3.5, cheapest per song; its use terms must
-   be read before any advert uses it.
+Recommendation, music: first ElevenLabs Music (commercial clearance
+stated, one bill with the voice); reserve Google Lyria 3.5 once its
+use terms are read.
+
+## 5. Services the owner already uses, and two more aggregators
+
+All read 2026-12-06. "Not found" = the page did not say.
+
+Higgsfield (higgsfield.ai/api, /terms):
+- Developer interface: yes, "Official Higgsfield API Platform"; keys,
+  dashboard, billing and pricing pages. Terms s.11 cover "API, MCP,
+  CLI or any programmatic means".
+- Reaches: Seedance 2.5 (up to 30 s), MAGI-2 (from $0.080 a second),
+  Seedream 5.0 Pro ($0.054 a picture), Kling Image 4.0 ($0.063),
+  Ideogram 4.0, its own Soul 2 ($0.003). Voice and music: not found.
+- Commercial use: s.4.4 "does not restrict your commercial use of
+  Outputs" and you "may transfer or sublicense your rights in Outputs
+  to your clients". Adverts: not named.
+- Training: s.4.4 says Content, Inputs and Outputs "may be used by
+  Company to train" its models; enterprise-agreement customers are
+  excluded, so there it does not train (s.1.3).
+- Marking: s.6.4, it "may embed" C2PA watermarks; no promise.
+- Software for clients: s.11.12 makes the key holder "solely
+  responsible" for any agent or automation, and treats its actions
+  as the holder's; s.11.5 makes the holder answerable for End Users.
+  So the Developer terms expect applications. Whether a consumer
+  subscription's allowance may be spent through the API: not found;
+  the API has its own billing page. Assume a separate developer
+  account is needed, and ask in writing.
+
+OpenArt (openart.ai/terms; its developer page needs a script):
+- Developer interface: not found by fetch. The owner's MCP connector
+  exists; whether that counts as an "official app" is not stated.
+- Commercial use: s.4.1, "Plus" plan and above only; no claim of
+  ownership. Marking: s.4.5, a visible watermark on free-plan output
+  that may not be removed.
+- Software: s.4.4 says "Do not access our generation service except
+  through openart.ai or our official app ... No automated access,
+  bots, or scripts". So a consumer subscription may not be driven by
+  the product's software. Training, many-client use: not found.
+- Not a route for the product without a written developer agreement.
+
+Hugging Face Inference Providers (huggingface.co/docs/
+inference-providers):
+- Interface: yes, one token, OpenAI-style and REST; routed to
+  providers (fal and others) "at the provider's price with no
+  markup". Free users buy credits; PRO gets $2 a month of credits.
+- Reaches: whatever open models providers serve; which film, voice or
+  music models exist: not found on the pages read. Top proprietary
+  models are mostly absent.
+- Terms: each provider's own terms also apply; HF's own terms on
+  training and many-client use for this service: not found. Marking:
+  not found.
+
+fal.ai (fal.ai/pricing, /terms):
+- Interface: yes, pay-as-you-go model APIs, and a "Customer Solution"
+  with "End Users" defined in the terms.
+- Reaches: Kling v3 Pro $0.14 a second; MiniMax H3 Max $0.03 a second;
+  Seedance 2 by token; ElevenLabs TTS Multilingual v2 $0.10 per 1,000
+  characters (against $0.08 direct); music: not found.
+- Terms s.6: you own your Input; fal may use anonymised "Usage Data"
+  to "develop ... AI models"; training on Input or Output: not found.
+  Ownership of Output: not found. Marking: not found.
+- Clause (xii) bars you to "resell ... or use the Services on a
+  timesharing, service bureau, or similar arrangement ... or to
+  provide the Services for the benefit of any third party". Read
+  plainly, that conflicts with generating for clients. A lawyer must
+  read it with the End User wording; ask fal in writing.
+
+Replicate (replicate.com/pricing, /terms):
+- Interface: yes. Its price page looks dated (Wan 2.1 at $0.09 a
+  second; Flux dev $0.04 a picture); current prices: not found.
+- Terms s.5.1: Replicate assigns its rights in Output, "including
+  your use of Output for commercial purposes such as sale or
+  publication", subject to each model's own terms. s.5.2 licenses it
+  to use your data to provide Output and to train your own derivative
+  models and create "Resultant Data" (not read). Many-client use:
+  no bar found. Marking: not found.
+
+Does any beat Runway on terms? Runway's terms (not its API terms,
+which were not read) let it use Inputs and Outputs to train its
+models; Higgsfield says the same outside enterprise agreements. fal
+and Replicate say nothing of that kind, but fal's service-bureau
+clause may be the larger problem for an agency. Price: fal MiniMax H3
+Max is $0.03 a second against $0.08 on Runway; Kling v3 Pro is $0.14
+against $0.12. So fal is cheaper on some, not all. Decision: first,
+Google; reserve, fal.ai if it confirms agency use in writing, else
+Runway under an enterprise-style no-training agreement, or Replicate.
+Higgsfield and OpenArt stay with the owner's own creative work.
 
 ## Decisions that are the owner's
 
 - Which provider accounts to open, in the business's name, and the
   monthly limit for each (money).
 - Whether any client's photographs may go to a provider that trains on
-  inputs (Runway says it may). The safe default is Google's paid tier.
+  inputs (Runway and Higgsfield say they may). Default: Google paid.
+- Whether to ask fal.ai, Higgsfield and Runway in writing about agency
+  use and no-training terms before any is the reserve.
 - Whether ElevenLabs' OEM terms are needed, and for which price.
 - Whether made people, voices or film must carry a visible label for
   a client's advert; and who at the client approves a made voice.
@@ -266,16 +303,14 @@ Recommendation, music:
 
 ## What remains unknown
 
-- UAE availability and any region limits of each service.
-- Arabic (Gulf and standard) quality of voice, and Arabic lettering in
+- UAE availability; Gulf Arabic quality of voice and of lettering in
   pictures; lip-sync accuracy; independent text-in-picture scores.
-- Google's output ownership and music terms; Suno API existence;
-  Ideogram, FLUX hosted and Azure prices (pages need a script).
-- Whether Omni film is watermarked; how Runway marks outputs.
-- Music quality: no independent arena read.
+- Google output ownership and music terms; Suno API; Ideogram, FLUX
+  hosted and Azure prices; Runway's API terms; OpenArt's API; Hugging
+  Face film, voice and music models; marking on Omni, Runway, fal.
+- Music quality: no independent arena could be read.
 
-## Next step before connecting anything
+## Next step
 
-A one-day bake-off by native Gulf Arabic readers and viewers: ten
-briefs, three services per kind, blind, scored for plan measures 2 and
-6, with each call logged by the port's `estimate` and `generate`.
+A one-day blind bake-off by native Gulf Arabic readers: ten briefs,
+three services per kind, scored for plan measures 2 and 6.
