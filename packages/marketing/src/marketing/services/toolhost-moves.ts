@@ -14,9 +14,7 @@ import {
   type MarketingStoreOps,
 } from "../ports";
 import { marketingKeyedId } from "./common";
-import {
-  marketingMajorId, marketingReadView, type MarketingView,
-} from "./orchestrator-facts";
+import { marketingReadView, type MarketingView } from "./orchestrator-facts";
 import {
   MARKETING_ARABIC_EDITOR, marketingRequiredReviewers,
 } from "./orchestrator-reviewers";
@@ -48,21 +46,34 @@ export async function marketingAuditMove(p: Ports, client: string,
   return r.ok ? marketingOk() : marketingRefuse("audit-failed", r.message);
 }
 
-/** Decides and stores whether a strategy is major, with it. */
-export async function marketingStoreMajor(env: MarketingToolEnv,
-  v: MarketingView, d: Doc, at: string): Promise<boolean> {
-  if (d.envelope.artifact !== "marketing-strategy") return v.major;
-  const first = !v.docs.some((x) => x.envelope.artifact
-    === "marketing-strategy");
-  const major = marketingIsMajor({ firstStrategy: first,
+/** Whether a strategy is major, decided once, when it is made: it is
+ * stored with the document. Any other document has no such fact. */
+export function marketingMajorOf(v: MarketingView, artifact: string):
+  boolean | undefined {
+  if (artifact !== "marketing-strategy") return undefined;
+  const first = !v.docs.some((x) => x.envelope.artifact === artifact);
+  // engine: missing. A change of positioning, of budget and the largest
+  // account are not known to the host: they are taken as false.
+  return marketingIsMajor({ firstStrategy: first,
     changesPositioning: false, budgetChange: 0, largestAccount: false,
     regulatedSector: v.regulated });
-  await env.ports.audit.append(d.client, { who: { kind: "agent",
-    agent: env.run.agent }, at, kind: "move",
-  refersTo: [marketingMajorId(d.client, d.envelope.artifact,
-    d.envelope.version, major)], idempotencyKey: marketingMajorId(
-    d.client, d.envelope.artifact, d.envelope.version, major) });
-  return major;
+}
+
+type Ref = { artifact: string; version: number };
+
+/** The stored document a reference names. Where the same version is
+ * held for more than one slot or period, the one this run's step is on. */
+export async function marketingFindDoc(ops: MarketingStoreOps,
+  client: string, ref: Ref, step: { artifact: string; period?: string;
+    key?: string }) {
+  const l = await ops.list(client, "document", (d) =>
+    d.envelope.artifact === ref.artifact
+    && d.envelope.version === ref.version);
+  if (!l.ok) return null;
+  const mine = l.records.filter((r) => step.artifact === ref.artifact
+    && r.record.key === step.key && r.record.period === step.period);
+  return (mine[0] ?? l.records.sort((a, b) => (b.record.period ?? "")
+    .localeCompare(a.record.period ?? ""))[0]) ?? null;
 }
 
 // engine: missing. Until the status machine takes the Arabic editor as
@@ -84,21 +95,21 @@ export async function marketingMoveStored(env: MarketingToolEnv,
     const view = await marketingReadView(ports, tx, run.client,
       run.task.period);
     if (!view.ok) return marketingRefuse("facts-unreadable", view.message);
-    const got = await tx.get(run.client, "document",
-      `${ref.artifact}/${ref.version}`);
-    if (!got.ok) return marketingRefuse("no-such-document",
+    const got = await marketingFindDoc(tx, run.client, ref, run.step);
+    if (!got) return marketingRefuse("no-such-document",
       "no such document");
     const d = got.record;
     if (move.kind === "sign-off" && arabicUnreviewed(env, d)) {
       return marketingRefuse("arabic-review-missing", "the Arabic "
         + "editor has not reviewed words that carry Arabic");
     }
-    const facts = marketingMoveFacts(env, view.view, d, view.view.major);
+    const facts = marketingMoveFacts(env, view.view, d,
+      d.major ?? view.view.major);
     const moved = marketingApplyMove(d.envelope, move, facts);
     if (!moved.ok) return marketingRefuse("move-refused", moved.message);
     const next = { ...moved.envelope, ...patch };
-    const w = await tx.replace(run.client, "document", { client: d.client,
-      envelope: next, body: d.body }, got.version);
+    const w = await tx.replace(run.client, "document", { ...d,
+      envelope: next }, got.version);
     if (!w.ok) return marketingRefuse("store-failed", w.message);
     const a = await marketingAuditMove(ports, run.client, run.agent,
       [ref.artifact, String(ref.version), move.kind]);

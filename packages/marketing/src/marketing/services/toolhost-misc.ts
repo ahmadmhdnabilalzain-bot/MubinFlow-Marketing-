@@ -6,6 +6,7 @@ import type {
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingEscalationTodo } from "./orchestrator-todo";
 import { refusal } from "./toolhost-docs";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -73,11 +74,10 @@ async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
   }
   // Only a reference and a reason from the closed list: the escalating
   // agent's own words are never put where another agent reads its task.
-  const todo = JSON.stringify({ step: "start", artifact: "escalation",
-    version: 1, period: run.task.period, key: key.slice(0, 36),
-    reason: i.reason });
+  const todo = marketingEscalationTodo(i.reason);
   const w = await ports.store.create(run.client, "task", { id: key,
     client: run.client, agent: i.to, artifact: "escalation", todo,
+    step: "start", version: 1, key: key.slice(0, 36),
     builtFrom: i.ref ? [i.ref] : [], period: run.task.period,
     state: "queued", createdAt: now.instant });
   const ok = w.ok || w.code === "exists";

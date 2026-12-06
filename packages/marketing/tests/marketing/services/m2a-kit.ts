@@ -2,14 +2,15 @@
 // are scripted, a client with a signed-off brief and no plan, and the
 // documents the scripts submit, made from the contract's fixtures.
 import {
-  MARKETING_ACTION_CLASSES, MARKETING_ARTIFACTS, MarketingOperatorSettings,
+  MARKETING_ACTION_CLASSES, MARKETING_ARTIFACTS, MARKETING_LIFECYCLE,
+  MarketingOperatorSettings,
   type MarketingTask,
 } from "@payroll/contract";
 import {
   loadFixture,
 } from "../../../../contract/tests/marketing-fixture";
 import {
-  marketingApplyMove, type MarketingStep,
+  marketingApplyMove, marketingIsoWeek, type MarketingStep,
 } from "@payroll/engine/marketing";
 import {
   marketingFixture, marketingFlagger, marketingMemoryHost, marketingMeter,
@@ -45,8 +46,7 @@ export function submission(artifact: string, version: number, as:
     status: as === "draft" ? "draft" : "in-review" }, body }, as };
 }
 
-type Todo = { step: string; artifact: string; version: number;
-  key?: string; period?: string };
+type Todo = { step: string; artifact: string; version: number };
 
 function callsFor(t: MarketingTask, todo: Todo) {
   const row = MARKETING_ARTIFACTS.find((a) => a.id === todo.artifact);
@@ -75,7 +75,8 @@ function callsFor(t: MarketingTask, todo: Todo) {
 
 /** The script of an agent on a task: what the step asks, done once. */
 export function scriptOf(t: MarketingTask): MarketingScript {
-  const todo = JSON.parse(t.todo) as Todo;
+  const todo: Todo = { step: t.step, artifact: t.artifact,
+    version: t.version };
   return { calls: callsFor(t, todo) as MarketingScript["calls"],
     usage: { inputTokens: 100, outputTokens: 50, cachedTokens: 0 },
     actualCost: 1000 };
@@ -133,9 +134,8 @@ export async function approveAsClient(r: M2aRig,
   const v = await marketingReadView(r.ports, r.ports.store, CLIENT, PERIOD);
   if (!v.ok) throw new Error(v.message);
   for (const s of steps) {
-    const key = `${s.artifact}/${s.version}`;
-    const g = await r.ports.store.get(CLIENT, "document", key);
-    if (!g.ok) throw new Error(g.message);
+    const g = await docOf(r, s.artifact, s.version);
+    if (!g) throw new Error("no such document");
     const m = marketingApplyMove(g.record.envelope, { kind:
       "client-approve", name: "Faisal", role: "Operations manager",
       date: DATE, proof: "The strategy screen" }, { today: DATE,
@@ -147,15 +147,29 @@ export async function approveAsClient(r: M2aRig,
   }
 }
 
-/** The requests that call for every triggered document of the closure. */
-export const REQUESTS = ["work-request", "creative-brief",
-  "creative-direction"].map((artifact) => ({ id: "req-1", artifact }));
+/** The stored document of an artifact and version, with its version. */
+export async function docOf(r: M2aRig, artifact: string, version: number,
+  client = CLIENT) {
+  const l = await r.ports.store.list(client, "document", (d) =>
+    d.envelope.artifact === artifact && d.envelope.version === version);
+  return l.ok ? l.records[0] ?? null : null;
+}
+
+/** A request the client typed in the app, as the contract keeps it. */
+export async function askAsClient(r: M2aRig, id: string) {
+  const w = await r.ports.store.create(CLIENT, "client-request", { id,
+    client: CLIENT, by: { userId: "u-owner-1", name: "Sam Owner",
+      role: "client-owner" }, wordsData: "Please plan something new.",
+    at: "2026-12-06T09:00:00.000Z" });
+  if (!w.ok && w.code !== "exists") throw new Error(w.message);
+}
 
 /** Walks, lets the client approve what waits for its approval, and
  * walks again, until nothing more is made. */
 export async function walkAll(r: M2aRig,
-  o: MarketingOrchestratorOptions = {}) {
-  const orch = r.make({ requests: async () => REQUESTS, ...o });
+  o: MarketingOrchestratorOptions = {}, asked = true) {
+  if (asked) await askAsClient(r, "00000000-0000-4000-8000-0000000000a1");
+  const orch = r.make(o);
   let last: Awaited<ReturnType<typeof orch.runClient>> | undefined;
   for (let i = 0; i < 40; i += 1) {
     last = await orch.runClient({ client: CLIENT, period: PERIOD });
@@ -176,6 +190,7 @@ export async function runFor(r: M2aRig, agent: string, kind: string,
   const now = await r.ports.clock.now();
   const task = { id: marketingTaskId(client, step), client,
     agent: agent as never, artifact: artifact as never,
+    step: kind, version, ...(o.key === undefined ? {} : { key: o.key }),
     todo: marketingTodoOf(step), builtFrom: [], period: PERIOD,
     state: "running" as const,
     createdAt: now.ok ? now.instant : "2026-12-06T09:00:00.000Z" };
@@ -188,6 +203,15 @@ export async function runFor(r: M2aRig, agent: string, kind: string,
 export const said = (a: { ok: boolean; message?: string }): string =>
   a.ok ? "" : String(a.message);
 
+/** The period and key a stored document of this artifact carries. */
+function identity(artifact: string) {
+  const c = (MARKETING_LIFECYCLE as Record<string, { cadence: string }>)
+    [artifact]?.cadence;
+  return { ...(c === "once" ? {} : { period: PERIOD }),
+    ...(c === "weekly" ? { key: marketingIsoWeek(DATE) as string }
+      : c === "per-campaign" || c === "on-event" ? { key: "k1" } : {}) };
+}
+
 /** Stores a document directly, as the Store would hold it. */
 export async function storeDoc(r: M2aRig, artifact: string, version: number,
   status: string, more: Record<string, unknown> = {}, client = CLIENT,
@@ -196,7 +220,15 @@ export async function storeDoc(r: M2aRig, artifact: string, version: number,
   const body = latin ? JSON.parse(JSON.stringify(s.document.body).replace(
     /[\u0600-\u06FF]/g, "a")) : s.document.body;
   const w = await r.ports.store.create(client, "document", { client, body,
-    envelope: { ...s.document.envelope, status,
+    ...identity(artifact), envelope: { ...s.document.envelope, status,
       ...more } });
   if (!w.ok) throw new Error(w.message);
+}
+
+/** A stored document by artifact and version, shaped as a `get` answers. */
+export async function getDoc(r: M2aRig, artifact: string, version: number,
+  client = CLIENT) {
+  const d = await docOf(r, artifact, version, client);
+  return d ? { ok: true as const, record: d.record, version: d.version }
+    : { ok: false as const, message: "no such document" };
 }

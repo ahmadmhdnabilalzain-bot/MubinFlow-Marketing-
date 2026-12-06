@@ -12,7 +12,6 @@ import {
   marketingDoor, marketingRefuseInternal, marketingSafely,
 } from "./common";
 import type { MarketingMeter } from "./meter";
-import type { MarketingTriggerSources } from "./orchestrator-steps";
 import { marketingWalk, type MarketingWalkEnv } from "./orchestrator-walk";
 import type { MarketingToolHostFactory } from "./toolhost";
 
@@ -33,7 +32,7 @@ export type MarketingOrchestratorDeps = {
 };
 
 /** Its own choices. */
-export type MarketingOrchestratorOptions = MarketingTriggerSources & {
+export type MarketingOrchestratorOptions = {
   /** Who holds the run lease; a fresh id if unset. */
   owner?: string;
   /** Most runs for one client and period; 100 if unset. */

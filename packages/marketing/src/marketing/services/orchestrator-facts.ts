@@ -2,19 +2,18 @@
 // the level and why, the scope, the conditions, the documents that
 // exist. The engine judges these; nothing here is a rule.
 import {
-  marketingMustReleasePublic, type MarketingServiceId,
+  marketingMayAdvertise, marketingMustReleasePublic,
+  type MarketingServiceId,
   type MarketingStoredDocument,
 } from "@payroll/contract";
 import {
-  marketingConditions, marketingIsoWeek, marketingLevel, marketingScope,
+  marketingConditions, marketingLevel, marketingScope,
   type MarketingHaveDoc,
 } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
   type MarketingStoreOps,
 } from "../ports";
-import { marketingKeyedId } from "./common";
-import { marketingMakes, marketingTodoRead } from "./orchestrator-todo";
 
 /** The ports the facts are read through. */
 export type MarketingFactsPorts = Pick<MarketingPorts, "clock" | "audit">;
@@ -26,7 +25,7 @@ export type MarketingView = {
   conditions: string[]; standing: unknown[]; major: boolean;
   docs: MarketingStoredDocument[]; have: MarketingHaveDoc[];
   arabicCheck: boolean; replies: "client" | "agents" | null;
-  regulated: boolean;
+  regulated: boolean; paidAdvertising: "allowed" | "prohibited" | "unknown";
 };
 
 /** Why the facts could not be read. */
@@ -36,58 +35,32 @@ type Doc = MarketingStoredDocument;
 const no = (what: string) => marketingRefuse("facts-unreadable" as const,
   `${what} cannot be read`);
 
-/** The id an audit entry carries to say a strategy is, or is not, major. */
-export const marketingMajorId = (client: string, artifact: string,
-  version: number, major: boolean): string => marketingKeyedId("major",
-  client, artifact, String(version), major ? "yes" : "no");
-
-async function majorOf(p: MarketingFactsPorts, client: string,
-  docs: readonly Doc[]): Promise<boolean | null> {
+/** Whether the current strategy was decided major when it was made. */
+function majorOf(docs: readonly Doc[]): boolean {
   const top = docs.filter((d) => d.envelope.artifact
-    === "marketing-strategy").map((d) => d.envelope.version)
-    .sort((a, b) => b - a)[0];
-  if (top === undefined) return false;
-  const l = await p.audit.list(client);
-  if (!l.ok) return null;
-  const seen = new Set(l.entries.flatMap((e) => e.refersTo));
-  return seen.has(marketingMajorId(client, "marketing-strategy", top,
-    true));
+    === "marketing-strategy").sort((a, b) => b.envelope.version
+    - a.envelope.version)[0];
+  return top?.major === true;
 }
 
-type Made = { period?: string; key?: string };
-
-/** Which period and key each stored document was made for: the task
- * that made it says (the document's own key holds neither). */
-async function identities(ops: MarketingStoreOps, client: string) {
-  const out = new Map<string, Made>();
-  const l = await ops.list(client, "task");
-  if (!l.ok) return null;
-  for (const { record: t } of l.records) {
-    const todo = marketingTodoRead(t.todo);
-    const v = todo ? marketingMakes(todo) : null;
-    if (!todo || v === null) continue;
-    out.set(`${todo.artifact}/${v}`, {
-      ...(todo.period === undefined ? {} : { period: todo.period }),
-      ...(todo.key === undefined ? {} : { key: todo.key }) });
-  }
-  return out;
-}
-
-function haveOf(d: Doc, ids: Map<string, Made>): MarketingHaveDoc {
+function haveOf(d: Doc): MarketingHaveDoc {
   const e = d.envelope;
-  const made = ids.get(`${e.artifact}/${e.version}`);
-  const week = marketingIsoWeek(e.date);
   return { artifact: e.artifact, version: e.version, status: e.status,
     clientApproved: e.clientApproval !== undefined,
-    period: made?.period ?? e.date.slice(0, 7),
-    ...(made?.key !== undefined ? { key: made.key }
-      : week === null ? {} : { key: week }),
+    ...(d.period === undefined ? {} : { period: d.period }),
+    ...(d.key === undefined ? {} : { key: d.key }),
     reviewedBy: e.reviews.map((r) => r.by),
     approved: e.approval !== undefined };
 }
 
+function paidOf(p: Parameters<typeof marketingMayAdvertise>[0]):
+  "allowed" | "prohibited" | "unknown" {
+  if (p?.regulated?.verdict === undefined) return "unknown";
+  return marketingMayAdvertise(p) ? "allowed" : "prohibited";
+}
+
 async function scopeOf(ops: MarketingStoreOps, client: string,
-  period: string) {
+  period: string, paidAdvertising: "allowed" | "prohibited" | "unknown") {
   const [b, c, conn, caps] = await Promise.all([
     ops.get(client, "period-budget", period),
     ops.get(client, "content-choice", client),
@@ -95,7 +68,8 @@ async function scopeOf(ops: MarketingStoreOps, client: string,
   if (!b.ok || !c.ok || !conn.ok || !caps.ok) return null;
   const connections = conn.records.map((r) => ({
     platform: r.record.platform, state: r.record.state }));
-  const s = marketingScope({ client, period, budgets: b.record.budgets,
+  const s = marketingScope({ client, period, paidAdvertising,
+    budgets: b.record.budgets,
     ticked: connections.map((x) => x.platform), connections,
     capabilities: caps.records.map((r) => ({ platform: r.record.platform,
       ...(r.record.contentKind === undefined ? {}
@@ -119,13 +93,10 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     return no("a record of the client");
   }
   const lv = marketingLevel(sw.record);
-  const scope = await scopeOf(ops, client, period);
-  const ids = await identities(ops, client);
+  const scope = await scopeOf(ops, client, period, paidOf(pr.record));
   const stored = docs.records.map((r) => r.record);
-  const major = await majorOf(ports, client, stored);
-  if (!lv.ok || scope === null || ids === null || major === null) {
-    return no("the level, scope or documents");
-  }
+  const major = majorOf(stored);
+  if (!lv.ok || scope === null) return no("the level or scope");
   const held = marketingConditions({ inScope: scope, planIds: [],
     declared: [] });
   if (!held.ok) return no("the conditions");
@@ -135,7 +106,8 @@ export async function marketingReadView(ports: MarketingFactsPorts,
         : "no-plan" as const }),
     scope, conditions: held.held, major,
     standing: standing.records.map((r) => r.record), docs: stored,
-    have: stored.map((d) => haveOf(d, ids)),
+    have: stored.map(haveOf),
     arabicCheck: st.record.arabicCheck, replies: st.record.replies,
-    regulated: marketingMustReleasePublic(pr.record) } });
+    regulated: marketingMustReleasePublic(pr.record),
+    paidAdvertising: paidOf(pr.record) } });
 }

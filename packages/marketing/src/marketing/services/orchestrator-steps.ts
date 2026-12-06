@@ -16,15 +16,6 @@ import {
 import type { MarketingView } from "./orchestrator-facts";
 import { marketingAskedReviewers } from "./orchestrator-reviewers";
 
-/** What may be asked of the orchestrator besides the Store. */
-export type MarketingTriggerSources = {
-  // contract: missing. A client's request has no collection: the
-  // service that stores it (M2b) passes them here, each with its id and
-  // the document it asks for (a work request when it names none).
-  /** The client's requests of the period. */
-  requests?: (client: string, period: string) =>
-  Promise<readonly { id: string; artifact?: string }[]>;
-};
 
 type Doc = MarketingStoredDocument;
 /** What calls a document into being, as the engine reads it. */
@@ -49,7 +40,7 @@ function released(v: MarketingView) {
 /** The triggers: a released calendar's slots, a released plan's
  * campaigns, the events that call for a document, and the requests. */
 export async function marketingTriggers(ops: MarketingStoreOps,
-  v: MarketingView, src: MarketingTriggerSources):
+  v: MarketingView):
   Promise<MarketingTrigger[]> {
   const out: MarketingTrigger[] = marketingPlanTriggers(released(v));
   const ev = await ops.list(v.client, "callback-event");
@@ -61,9 +52,10 @@ export async function marketingTriggers(ops: MarketingStoreOps,
         from: { event: e.kind } });
     }
   }
-  for (const r of await (src.requests?.(v.client, v.period) ?? [])) {
-    out.push({ artifact: r.artifact ?? "work-request", key: r.id,
-      period: v.period,
+  const asked = await ops.list(v.client, "client-request");
+  for (const r of asked.ok ? asked.records.map((x) => x.record) : []) {
+    if (r.at.slice(0, 7) !== v.period) continue;
+    out.push({ artifact: "work-request", key: r.id, period: v.period,
       from: { event: "client-request" } });
   }
   return out;
@@ -102,6 +94,7 @@ export function marketingStepsOf(v: MarketingView,
     period: v.period, today: v.today, level: v.level,
     ...(v.hold === undefined ? {} : { hold: v.hold }), scope: v.scope,
     major: v.major, conditions: v.conditions, standing: v.standing,
+    paidAdvertising: v.paidAdvertising,
     triggers: [...triggers], requiredReviewers:
       marketingAskedReviewers(v.scope, withEditor) });
   const plain = marketingNextSteps(v.have, facts(false));

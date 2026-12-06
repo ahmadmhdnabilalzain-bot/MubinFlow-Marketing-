@@ -122,8 +122,8 @@ export async function marketingRunStep(p: Ports, d: Deps, v: MarketingView,
     return "bound";
   }
   if (!await budgetOk(p, d, v.client, s)) {
-    await marketingSetTask(p.store, v.client, o.task.id,
-      "waiting-for-person");
+    await marketingSetTask(p.store, v.client, o.task.id, "blocked",
+      { reason: "budget", at: now.instant });
     w.stopped.push({ task: o.task.id, why: "the piece is past its "
       + "ceiling or its attempts, or its facts cannot be read" });
     await tellOnce(p, v.client, o.task.id, "budget");

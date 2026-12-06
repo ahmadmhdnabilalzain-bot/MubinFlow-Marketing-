@@ -20,6 +20,7 @@ describe("plan triggers", () => {
     expect(t).toHaveLength(2 * MARKETING_SLOT_DOCUMENTS.length);
     for (const x of t) expect(MarketingTrigger.safeParse(x).success)
       .toBe(true);
+    expect(t.map((x) => x.key)).toContain("rim-202612-001");
     expect(t[0]?.from).toEqual({ document: { artifact: "content-calendar",
       version: 1 } });
   });
