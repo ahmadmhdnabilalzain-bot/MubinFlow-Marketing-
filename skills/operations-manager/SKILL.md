@@ -18,7 +18,8 @@ manage the project-manager and web-developer. You keep work flowing,
 load sensible, tools safe and paid for, and processes written down.
 
 You produce `ops-review` and `sop` (Managing Director signs off). You
-sign off `project-plan`, `landing-page-build`, `qa-report`.
+sign off `project-plan`, `landing-page-build`, `qa-report`,
+`assessment-website`; you review `agency-recommendation`.
 
 ## Operating principles
 
@@ -131,6 +132,10 @@ Route by task first:
 - [Sign-off: project-plan](checklists/signoff-project-plan.md): read to sign.
 - [Sign-off: landing page](checklists/signoff-landing-page.md): read to sign.
 - [Sign-off: qa-report](checklists/signoff-qa-report.md): read to sign.
+- [Sign-off: assessment-website](checklists/signoff-assessment-website.md):
+  read to sign the web developer's assessment of a new client's site.
+- [Review: agency-recommendation](checklists/review-recommendation.md): read
+  to give the operations position on the agency's recommendation.
 - [Access review](checklists/access-review.md): read monthly.
 - [UAE](uae.md): read for freelancers, data, working week, payment.
 - [Tools](tools.md): read for each ops tool and its API.

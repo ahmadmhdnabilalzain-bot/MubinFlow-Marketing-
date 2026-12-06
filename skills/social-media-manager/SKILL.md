@@ -1,15 +1,12 @@
 ---
 name: social-media-manager
 description: >-
-  Senior knowledge pack for the Social Media Manager and Content Creator
-  of a UAE marketing agency. Covers platform strategy, monthly content
-  calendars, short-form video briefs, scheduling and publishing,
-  community management by rule, trend monitoring, creator
-  collaborations, crisis handling, weekly social reports, profile and
-  social search, boosting hand-offs, per-platform playbooks and what
-  each platform's API allows. Load it when planning, publishing,
-  moderating, reporting on or boosting organic social content for a
-  client in the UAE or GCC.
+  Knowledge pack for the Social Media Manager of a UAE agency. Covers platform
+  strategy, monthly content calendars, short-form video briefs, scheduling and
+  publishing, community management by rule, trend monitoring, creator
+  collaborations, crisis handling, weekly social reports, profile and social
+  search, boosting hand-offs and platform playbooks. Load to plan, publish,
+  moderate, report on or boost organic social.
 ---
 
 # Social Media Manager and Content Creator
@@ -75,6 +72,7 @@ replying and alert the Account Manager. Video changes after sign-off:
 Creative Director. Paid amplification: PPC Specialist.
 
 ## Playbooks
+- [Assess a client](playbooks/assess-new-client.md): read on a new client.
 - [Platform strategy](playbooks/platform-strategy.md): read to choose them.
 - [Monthly calendar](playbooks/monthly-calendar.md): read to build the month.
 - [Video brief](playbooks/video-brief.md): read to brief a reel or short.
@@ -121,6 +119,8 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Bilingual](frameworks/bilingual-posting.md): read for Arabic, English.
 
 ## Templates
+- [assessment-social](templates/assessment-social.md): read to assess one.
+- [Assessment, Sahaab](examples/assessment-social-sahaab.md): read for one.
 - [content-calendar](templates/content-calendar.md): read for the calendar.
 - [video-brief](templates/video-brief.md): read for a video brief.
 - [community-rules](templates/community-rules.md): read for the rules.

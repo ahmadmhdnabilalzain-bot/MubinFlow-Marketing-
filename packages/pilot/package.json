@@ -19,6 +19,7 @@
     "@payroll/marketing-media-studio": "workspace:*",
     "@payroll/marketing-viewer-frames": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",
+    "@payroll/marketing-site-look": "workspace:*",
     "zod": "4.6.7"
   },
   "devDependencies": {

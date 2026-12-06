@@ -92,9 +92,10 @@ function coverProblems(services, arts) {
 
 function holdsProblems(at, n, known) {
   const h = n.holdsWhen;
-  if (h === 'agent' || h === 'plan') return [];
+  if (h === 'agent' || h === 'plan' || h === 'client') return [];
   if (!Array.isArray(h) || h.length === 0) {
-    return [`${at}: holdsWhen must be "agent", "plan" or a list of services`];
+    return [`${at}: holdsWhen must be "agent", "plan", "client" or a `
+      + "list of services"];
   }
   return h.filter((x) => !known.has(x) || x === AGENCY_ONLY)
     .map((x) => `${at}: holdsWhen "${x}" is not a service in scope`);

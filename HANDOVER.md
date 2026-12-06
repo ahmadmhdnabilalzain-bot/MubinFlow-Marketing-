@@ -174,11 +174,16 @@ connections, real generation, a finishing engine and the client's
 app come before more depth in rules, and each phase ends with a
 proof on the owner's own company.
 
-- Phase 1 is in hand first. Joined and passing the lead's check,
-  waiting for its last round: the assessment stage with a client
-  who has entered no budget (`claude/s4-as1`;
-  `docs/briefs/s4-nb-a-client-with-no-budget-yet.md`). Reported
-  done and waiting for the lead's join: `claude/s4-rd` (a client's
+- Phase 1 is in hand first. MERGED after the lead's joined check
+  (every package passes): the assessment stage (`claude/s4-as1`
+  with `s4-as2`, `s3-ab` and the three pack branches): nine
+  assessments and the agency's recommendation with three tiers,
+  the client's choice of a tier, the site viewer (`site_look`,
+  `packages/site-look`), a client who has entered no budget as its
+  own state, a seed that takes nothing of a real client's from a
+  sample, a run limited to named documents (`only`). Not yet
+  proved with a real model. Reported done and with the worker who
+  joins them (`claude/int-b`): `claude/s4-rd` (a client's
   papers), `claude/s4-wa` (a viewer that watches and hears),
   `claude/s4-fl` (the field library), `claude/s4-ed` (the edit
   suite), `claude/s3-join-fam` (families and render speed).
@@ -188,6 +193,26 @@ proof on the owner's own company.
   DaVinci Resolve Studio licence, and a key for the model
   provider's metered interface. Keys come only through the secure
   form.
+- RUNNING since 2026-12-06 23:17 UTC, each a Sonnet sub-session on
+  its own branch (`docs/briefs/p-common.md` binds them all):
+  `claude/p1-figures`, `claude/p1-targets`, `claude/p1-meta`,
+  `claude/p1-google`, `claude/p1-provider`
+  (`docs/briefs/p1-market-intelligence.md`, parts A1, A2, B, C,
+  D); `claude/p3-higgsfield` (`p3-higgsfield.md`);
+  `claude/p3-delivery` (`p3-delivery-profiles.md`);
+  `claude/p4-finish` (`p4-finishing-engine.md`);
+  `claude/p6-host-pg` (`p6-host-on-postgres.md`); `claude/int-b`
+  (`int-b-join-finished-units.md`: the five finished units joined
+  on the lead branch). The lead reads each, re-runs its checks and
+  merges; live proofs wait for the owner's keys.
+- Still to brief: the generation specialist and the six agents of
+  4av; the agents' tool for a paid generation; the client's app;
+  publishing through Meta; daily figures and the dashboard; the
+  documents and packs that rest on readings and the internal "how
+  we win" session; the page that shows Phase 1; the site viewer's
+  network guard made stricter; a hold when the viewer answers with
+  a found problem; the strategy after the client's choice, the
+  choice writing the budget, the brief starting from the intake.
 - The lines below are the state before that restatement; they
   stay as the record of what is merged.
 
