@@ -17,7 +17,9 @@ import { marketingKeyedId } from "./common";
 import {
   marketingMajorId, marketingReadView, type MarketingView,
 } from "./orchestrator-facts";
-import { marketingRequiredReviewers } from "./orchestrator-reviewers";
+import {
+  MARKETING_ARABIC_EDITOR, marketingRequiredReviewers,
+} from "./orchestrator-reviewers";
 import type { MarketingToolEnv } from "./toolhost-types";
 
 type Doc = MarketingStoredDocument;
@@ -63,6 +65,16 @@ export async function marketingStoreMajor(env: MarketingToolEnv,
   return major;
 }
 
+// engine: missing. Until the status machine takes the Arabic editor as
+// a reviewer of any document that carries Arabic, the host refuses the
+// sign-off of one the editor has not reviewed. (contract: missing: the
+// envelope refuses a review by an agent its row does not list, so the
+// editor's review cannot be stored for such a document yet.)
+function arabicUnreviewed(env: MarketingToolEnv, d: Doc): boolean {
+  return marketingCarriesArabic(JSON.stringify(d.body))
+    && !d.envelope.reviews.some((r) => r.by === MARKETING_ARABIC_EDITOR);
+}
+
 /** Applies one move to a stored document, in a transaction. */
 export async function marketingMoveStored(env: MarketingToolEnv,
   ref: { artifact: string; version: number }, move: MarketingMove,
@@ -77,6 +89,10 @@ export async function marketingMoveStored(env: MarketingToolEnv,
     if (!got.ok) return marketingRefuse("no-such-document",
       "no such document");
     const d = got.record;
+    if (move.kind === "sign-off" && arabicUnreviewed(env, d)) {
+      return marketingRefuse("arabic-review-missing", "the Arabic "
+        + "editor has not reviewed words that carry Arabic");
+    }
     const facts = marketingMoveFacts(env, view.view, d, view.view.major);
     const moved = marketingApplyMove(d.envelope, move, facts);
     if (!moved.ok) return marketingRefuse("move-refused", moved.message);

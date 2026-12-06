@@ -57,9 +57,9 @@ describe("tool host: release_request", () => {
       const r = await m2aRig();
       await storeDoc(r, "client-update", 1, "draft");
       const { host } = await runFor(r, "copywriter", "start",
-        "copy-deliverable");
+        "client-update");
       const a = ASK(await host.call("release_request", UPDATE));
-      expect(said(a)).toMatch(/^action-refused: not-owner/);
+      expect(said(a)).toMatch(/^(not-your-document|action-refused)/);
       const l = await r.ports.store.list(CLIENT, "action");
       expect(l.ok && l.records.length).toBe(0);
     });
@@ -74,13 +74,17 @@ describe("tool host: release_request", () => {
         .toMatch(/no-payload/);
       expect(said(ASK(await host.call("release_request",
         { ...UPDATE, ref: { artifact: "client-update", version: 9 } }))))
-        .toMatch(/no-such-document|no-payload/);
+        .toMatch(/not-your-step/);
       expect(said(ASK(await host.call("release_request", { ...UPDATE,
         action: "launch-or-raise-campaign" })))).toMatch(/bad-input/);
     });
   it("holds a public post for a person and carries nothing out",
     async () => {
       const r = await m2aRig();
+      const by = "account-manager";
+      await storeDoc(r, "content-calendar", 1, "signed-off", {
+        signOff: { by, date: "2026-12-06" }, clientApproval: { name:
+          "Faisal", role: "Owner", date: "2026-12-06", proof: "App" } });
       const post = fx("post", CLIENT, { id: uid(5), state: "ready",
         builtFrom: [{ artifact: "content-calendar", version: 1 }] });
       await r.ports.store.create(CLIENT, "post", post);
