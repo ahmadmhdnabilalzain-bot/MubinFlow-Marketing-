@@ -204,6 +204,8 @@ function closureOf(f: {
     (screens[k]?.documents ?? []).map((d) => d.artifact)) as
     MarketingArtifactId[];
   const seen = new Set<MarketingArtifactId>();
+  // With no plan, work starts from the client's request.
+  const held = [...f.conditions, "work-from-request"];
   const usable = (id: MarketingArtifactId) => {
     const s = marketingServiceOf(id);
     return s !== undefined && f.scope.includes(s)
@@ -215,7 +217,7 @@ function closureOf(f: {
     seen.add(id);
     const row = marketingLifecycleRow(id);
     for (const n of [...(row?.needs ?? []), ...(row?.needsWhen ?? []).filter(
-      (w) => w.whenId !== undefined && f.conditions.includes(w.whenId))]) {
+      (w) => w.whenId !== undefined && held.includes(w.whenId))]) {
       todo.push(n.artifact);
     }
   }

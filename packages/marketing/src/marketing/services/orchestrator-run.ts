@@ -19,21 +19,30 @@ async function tellOnce(p: Ports, client: string, ref: string, key: string) {
     idempotencyKey: `${key}-${ref}` });
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/** The id of the stored piece a step's key names: a request's id is the
+ * piece's own; a slot's key is hashed, as the render tool makes it. */
+export function marketingPieceIdOf(client: string, key: string): string {
+  return UUID.test(key) ? key : marketingKeyedId("piece", client, key);
+}
+
 /** Whether the run the step asks for may be made. A step on a stored
  * piece is the piece's next declared step with no accepted job; it may
  * not be attempted, or a fact is unreadable, and the run is refused. */
 async function budgetOk(p: Ports, d: Deps, client: string,
   s: MarketingStep): Promise<boolean> {
   if (s.key === undefined) return true;
-  const piece = await p.store.get(client, "piece", s.key);
+  const id = marketingPieceIdOf(client, s.key);
+  const piece = await p.store.get(client, "piece", id);
   if (!piece.ok) return piece.code === "not-found";
   const jobs = await p.store.list(client, "media-job",
-    (j) => j.piece === s.key);
+    (j) => j.piece === id);
   if (!jobs.ok) return false;
   const next = piece.record.steps.find((st) => !jobs.records.some((j) =>
     j.record.stepId === st.id && j.record.state === "accepted"));
   if (next === undefined) return true;
-  const r = await d.meter.mayAttempt({ client, piece: s.key,
+  const r = await d.meter.mayAttempt({ client, piece: id,
     step: next.id, callEstimate: Math.max(1, next.estimate) });
   return r.ok;
 }

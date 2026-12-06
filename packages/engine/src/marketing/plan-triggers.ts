@@ -66,6 +66,18 @@ const kindOf = (type: string | undefined): Kind => {
   return found ?? MARKETING_DEFAULT_PIECE_KIND;
 };
 
+/** The kind of a slot (`video` or `picture`) of a released content
+ * calendar's body, by the slot's key, or null when the body or the slot
+ * cannot be read. The one place a kind is read from a calendar. */
+export function marketingSlotKindOf(body: unknown, key: string):
+  keyof typeof MARKETING_PIECE_DOCUMENTS | null {
+  const s = marketingParse(Slots, body);
+  if (!s.ok) return null;
+  const slot = s.data.postSlots.find((x) => keyOf(x.id) === key);
+  if (!slot) return null;
+  return kindOf(said(s.data.postContent, "contentType").get(slot.id));
+}
+
 /** The documents a slot of this content calls for. */
 export function marketingSlotDocuments(type: string | undefined):
   readonly string[] {

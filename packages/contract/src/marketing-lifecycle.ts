@@ -513,8 +513,16 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "content-pillars", status: "signed-off" },
-      { artifact: "work-request", status: "draft" },
       { artifact: "research-dossier", status: "signed-off" },
+    ],
+    needsWhen: [
+      {
+        artifact: "work-request",
+        status: "draft",
+        when: "the work is asked for by a client's request",
+        whenId: "work-from-request",
+        holdsWhen: "agent",
+      },
     ],
     cadence: "per-campaign",
     clientApproval: "none",

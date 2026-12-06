@@ -46,7 +46,7 @@ function calendar(language: string): Row {
 
 const THERE: Id[] = ["marketing-strategy", "content-pillars",
   "research-dossier", "brand-guidelines", "arabic-brand-sheet",
-  "creative-direction", "work-request"];
+  "creative-direction"];
 const done = (artifact: string, status: string, key?: string) => ({
   artifact: artifact as Id, version: 1, status: status as "draft",
   clientApproved: true, period: PERIOD, ...(key ? { key } : {}) });
@@ -54,9 +54,8 @@ const done = (artifact: string, status: string, key?: string) => ({
 function haveOf(docs: readonly Doc[], keys: readonly string[],
   s: PieceSettings) {
   const base = THERE.filter((a) => !s.alter?.without?.includes(a))
-    .map((a) => done(a, a === "work-request" ? "draft" : "signed-off",
-      a === "work-request" ? "r1" : a === "creative-direction" ? "c1"
-        : undefined));
+    .map((a) => done(a, "signed-off",
+      a === "creative-direction" ? "c1" : undefined));
   return [...base, done("content-calendar", "released"),
     ...docs.map((d, i) => ({ ...done(d.envelope.artifact, d.envelope.status,
       keys[i]), version: d.envelope.version,

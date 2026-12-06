@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingReadView } from "../../../src/marketing";
+import { marketingKeyedId } from "../../../src/marketing/services/common";
+import { fx, job } from "../kit";
 import { marketingTriggers }
   from "../../../src/marketing/services/orchestrator-steps";
 import type { MarketingStep } from "@payroll/engine/marketing";
@@ -157,11 +159,13 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
       }
     }, 60_000);
 
-    it("starts no brief without a request to build it from", async () => {
+    it("starts a slot's brief with no client request", async () => {
       const r = await m2aRig();
       await planned(r, calendarBody(), ["work-request"]);
       await walkPieces(r);
-      expect((await made(r)).all).toEqual([]);
+      expect(await startedOf(r, VIDEO_KEY)).toEqual([...VIDEO_CHAIN].sort());
+      expect(await startedOf(r, PICTURE_KEY))
+        .toEqual([...PICTURE_CHAIN].sort());
     }, 60_000);
 
     it("starts no production plan until the video brief is signed",
@@ -198,3 +202,27 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
           "video-deliverable@signed-off");
       }, 60_000);
   });
+
+describe("the piece of a slot is the one the render tool makes", () => {
+  it("stops a slot's documents when its piece is past its ceiling",
+    async () => {
+      const r = await m2aRig();
+      await planned(r);
+      const id = marketingKeyedId("piece", CLIENT, VIDEO_KEY);
+      const stored = await r.ports.store.create(CLIENT, "piece", fx("piece",
+        CLIENT, { id, jobs: [], actualCost: 0, state: "in-production" }));
+      if (!stored.ok) throw new Error(stored.message);
+      const spent = await r.ports.store.create(CLIENT, "media-job", job(10,
+        CLIENT, { piece: id, stepId: "shot-1-gen", actualCost: 3_500_000,
+          state: "rejected", result: "files/demo-bakery/out.mp4",
+          attempt: 1, createdAt: "2026-12-06T09:10:00Z" }));
+      if (!spent.ok) throw new Error(spent.message);
+      const w = await r.make({ order: onlyPieces })
+        .runClient({ client: CLIENT, period: PERIOD });
+      expect(w.ok && w.walk.stopped.some((s) => /ceiling/.test(s.why)))
+        .toBe(true);
+      const m = await made(r);
+      expect(m.of(VIDEO_KEY)).toEqual([]);
+      expect(m.of(PICTURE_KEY).length).toBeGreaterThan(0);
+    }, 60_000);
+});

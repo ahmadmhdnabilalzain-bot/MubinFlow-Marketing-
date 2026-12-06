@@ -7,10 +7,11 @@ import {
 import { MarketingContentCalendarBody }
   from "../../../contract/src/marketing-art-content-calendar";
 import { marketingCanStart } from "../../src/marketing/gates";
+import { marketingNextSteps } from "../../src/marketing/lifecycle";
 import { FULL_SCOPE } from "./walkthrough-kit";
 import {
   MARKETING_DEFAULT_PIECE_KIND, marketingPlanTriggers,
-  marketingSlotConditions, marketingSlotDocuments,
+  marketingSlotConditions, marketingSlotDocuments, marketingSlotKindOf,
 } from "../../src/marketing/plan-triggers";
 
 const TYPES = MarketingContentCalendarBody.shape.postContent.element.shape
@@ -229,3 +230,49 @@ describe("a piece's design waits for its copy when the asset carries it",
       }
     });
   });
+
+describe("a brief asked for by a client's request waits for the request",
+  () => {
+    const done = (artifact: string, status = "signed-off") => ({ artifact,
+      version: 1, status, clientApproved: true, period: "2026-12" });
+    const base = ["marketing-strategy", "content-pillars",
+      "research-dossier"].map((a) => done(a));
+    const run = (have: object[], from: object) => marketingNextSteps(
+      have as never, { client: "c-1" as never, period: "2026-12",
+        today: "2026-12-05", level: 1, scope: FULL_SCOPE, major: false,
+        conditions: [], triggers: [{ artifact: "creative-brief", key: "r1",
+          period: "2026-12", from }] }) as { ok: true; steps:
+      { artifact: string }[]; blocked: { why: string }[] };
+    const event = { event: "client-request" };
+    it("waits for a request when the work is asked for by one", () => {
+      const r = run(base, event);
+      expect(r.steps.some((s) => s.artifact === "creative-brief"))
+        .toBe(false);
+      expect(r.blocked.some((b) => b.why.includes("work-request")))
+        .toBe(true);
+    });
+    it("starts once the request exists", () => {
+      const r = run([...base, { ...done("work-request", "draft"),
+        key: "r1" }], event);
+      expect(r.steps.some((s) => s.artifact === "creative-brief"))
+        .toBe(true);
+    });
+    it("needs no request when a released calendar's slot asks", () => {
+      const from = { document: { artifact: "content-calendar",
+        version: 1 } };
+      const r = run([...base, done("content-calendar", "released")], from);
+      expect(r.steps.some((s) => s.artifact === "creative-brief"))
+        .toBe(true);
+    });
+  });
+
+describe("the kind of a slot, read from a calendar", () => {
+  it("is video or picture by the slot's content type", () => {
+    const b = calendar([slot(1, "reel", "en"), slot(2, "static", "en")])
+      .body;
+    expect(marketingSlotKindOf(b, "rim-202612-001")).toBe("video");
+    expect(marketingSlotKindOf(b, "rim-202612-002")).toBe("picture");
+    expect(marketingSlotKindOf(b, "rim-202612-009")).toBeNull();
+    expect(marketingSlotKindOf(null, "x")).toBeNull();
+  });
+});

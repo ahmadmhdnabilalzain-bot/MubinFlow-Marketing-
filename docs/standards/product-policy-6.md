@@ -2,6 +2,14 @@
 
 Part 6 of 6.
 
+#### `optimisation-plan`
+Service: always. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: performance-report, budget-allocation, performance-dashboard,
+lifecycle-report (channel-runs-lifecycle), paid-report (channel-runs-paid),
+ranking-report (channel-runs-organic-search).
+
 #### `learning-log`
 Service: always. Cadence: monthly.
 Client approval: none. Release: no.

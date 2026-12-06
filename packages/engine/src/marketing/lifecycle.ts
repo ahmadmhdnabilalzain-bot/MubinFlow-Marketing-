@@ -275,7 +275,8 @@ function triggered(index: MarketingStartIndex, seen: Seen, f: F): Out {
     if (!may(doc.artifact, f)) return no(f.hold === "no-plan"
       ? "No approved plan yet, and this does not lead to one."
       : "The service is paused.", t);
-    const conditions = [...new Set([...f.conditions,
+    const asked = "event" in t.from ? ["work-from-request"] : [];
+    const conditions = [...new Set([...f.conditions, ...asked,
       ...(t.conditions ?? [])])];
     const gate = marketingStartCheck(doc.artifact, index,
       options(f, null, { period: t.period, key: t.key, conditions }));
