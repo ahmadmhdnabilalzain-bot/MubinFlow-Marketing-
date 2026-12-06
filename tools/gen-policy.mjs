@@ -123,6 +123,7 @@ function lifecycleRow(stage, a, id) {
   for (const k of ROW_KEYS) if (a[k] !== undefined) row[k] = a[k];
   row.cadence = a.cadence;
   row.clientApproval = a.clientApproval;
+  if (a.waivedBy !== undefined) row.waivedBy = a.waivedBy;
   row.release = a.release;
   if (a.releasedBy !== undefined) row.releasedBy = a.releasedBy;
   row.feeds = list(a.feeds);

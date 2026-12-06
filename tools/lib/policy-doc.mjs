@@ -149,6 +149,12 @@ function needsLine(row) {
   return [...plain, ...cond].join(', ') || 'none';
 }
 
+function approvalText(row) {
+  return row.waivedBy?.length
+    ? `${row.clientApproval}, waived by ${row.waivedBy.join(', ')}`
+    : row.clientApproval;
+}
+
 function lifeBlocks(d) {
   const out = [];
   for (const s of d.services) {
@@ -157,8 +163,8 @@ function lifeBlocks(d) {
       if (!row) continue;
       out.push([`#### ${code(id)}`,
         `Service: ${s.id}. Cadence: ${row.cadence}.`,
-        `Client approval: ${row.clientApproval}. Release: `
-        + `${row.release ? `yes, by ${row.releasedBy}` : 'no'}.`,
+        ...wrap(`Client approval: ${approvalText(row)}. Release: `
+          + `${row.release ? `yes, by ${row.releasedBy}` : 'no'}.`),
         ...wrap(`Screen: ${whereBlock(id, row, d, s.id)}.`),
         ...wrap(`Needs: ${needsLine(row)}.`)]);
     }

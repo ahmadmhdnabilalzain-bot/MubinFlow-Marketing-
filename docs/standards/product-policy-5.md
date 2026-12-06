@@ -250,14 +250,16 @@ Needs: none.
 
 #### `copy-deliverable`
 Service: always. Cadence: per-campaign.
-Client approval: unless-standing. Release: yes, by person.
+Client approval: unless-standing, waived by released-content-calendar,
+approved-message-flow, released-paid-plan. Release: yes, by person.
 Screen: batch.
 Needs: creative-brief, creative-direction, arabic-brand-sheet
 (piece-carries-arabic).
 
 #### `design-deliverable`
 Service: always. Cadence: per-campaign.
-Client approval: unless-standing. Release: yes, by person.
+Client approval: unless-standing, waived by released-content-calendar,
+released-paid-plan. Release: yes, by person.
 Screen: batch.
 Needs: creative-brief, creative-direction, brand-guidelines, copy-deliverable
 (asset-carries-copy), arabic-brand-sheet (piece-carries-arabic).
@@ -271,7 +273,7 @@ Needs: creative-brief, video-brief (piece-is-video), arabic-brand-sheet
 
 #### `video-deliverable`
 Service: always. Cadence: per-campaign.
-Client approval: unless-standing. Release: yes, by person.
+Client approval: always. Release: yes, by person.
 Screen: batch.
 Needs: production-plan, copy-deliverable (asset-carries-copy),
 arabic-brand-sheet (piece-carries-arabic).
