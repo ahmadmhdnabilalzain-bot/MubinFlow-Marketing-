@@ -78,7 +78,7 @@ Role packs:
 - `cro-specialist`: running
 - `crm-email-specialist`: merged (reviewed at 17a9718, fixed at f46e0c9)
 - `web-developer`: merged (reviewed at c0cd2fc, fixed at 8188ba8)
-- `marketing-analyst`: running
+- `marketing-analyst`: merged (reviewed at 49634cb, fixed at b9ce307)
 
 Shared packs:
 
