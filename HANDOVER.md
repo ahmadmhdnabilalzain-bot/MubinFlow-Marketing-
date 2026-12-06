@@ -2,20 +2,25 @@
 
 ## START HERE
 
-- This repository holds an AI marketing agency for UAE businesses: 17
-  agents, each with a senior-level knowledge pack, working through a
-  client lifecycle from onboarding to reporting. It will link into the
-  MubinFlow platform as the "Social media and digital marketing" module
-  group.
-- Read in this order: this file; `LEDGER.md` (owner decisions and the
-  lead's calls); `docs/standards/knowledge-pack.md`;
-  `docs/superpowers/specs/2026-12-06-marketing-agency-module-design.md`;
-  `docs/superpowers/plans/2026-12-06-plan-1-knowledge-packs.md`.
+- This repository holds an AI marketing agency for UAE businesses: 18
+  agents, each with a senior-level knowledge pack, an org chart, a
+  client workflow, and the core of a self-serve product. It will link
+  into the MubinFlow platform as the "Social media and digital
+  marketing" module group.
+- A new lead reads, in this order: `CLAUDE.md`; this file ("Next
+  step" at the end is the current state);
+  `docs/handover/2026-12-06-session-summary.md` (the conversation so
+  far, the owner's turn on media, what is in flight);
+  `LEDGER.md` (every owner decision; later sections override
+  earlier ones; 4ab to 4af are the newest);
+  `docs/briefs/s3-media-in-flight.md`.
 - The integration branch is `claude/zen-fermi-i987q2`. `main` holds
   only the first commit. No pull request is opened unless the owner
   says "open the pull request".
 - The way of working is in `CLAUDE.md`: a lead session plans, briefs,
   monitors, reviews and merges; Sonnet 5.5 sub-sessions build.
+- A new account cannot reach the old account's sub-sessions: their
+  work is on their branches; see the summary for what to check.
 
 ## What this project is
 
@@ -202,12 +207,19 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   companies of the client's field in the world put it on their own
   page. The tools must be inside the product, not in a developer's
   session. In hand:
-  - S1, the studio pilot, `packages/studio` (`claude/s3-s1`,
-    `docs/briefs/s3-s1-studio-pilot.md`): compositions as data,
-    tested components, a renderer on a headless browser and FFmpeg.
-  - S2, 3D and physics with Blender and Three.js (`claude/s3-s2`).
-  - T1, the toolbox proved and written into `motion-design`
-    (`claude/s3-t1`).
+  - S1, the studio pilot, `packages/studio`
+    (`docs/briefs/s3-s1-studio-pilot.md`): round 1 is MERGED
+    (compositions as data, 12 tested components, a renderer on a
+    headless browser and FFmpeg, a generated catalogue). Its
+    pictures are not good enough yet: round 2 was sent
+    (`claude/s3-s1`).
+  - S2, 3D and physics with Blender and Three.js (`claude/s3-s2`):
+    running at handover, no frames yet.
+  - T1, the toolbox proved by renders (`claude/s3-t1`): round 1 is
+    NOT merged (it conflicts in two files of `motion-design`);
+    round 2 was sent.
+  - The three briefs as given are in
+    `docs/briefs/s3-media-in-flight.md`.
   - Done and merged: the open-source survey
     (`docs/research/s3-studio-open-source*.md`: GSAP may not be
     used in a paid product; Remotion needs a company licence, the

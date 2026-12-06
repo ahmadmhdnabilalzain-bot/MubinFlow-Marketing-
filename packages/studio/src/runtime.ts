@@ -1,0 +1,184 @@
+// Runs inside the page. seek(frame) draws exactly that frame from
+// the prepared data; nothing here reads a clock.
+import { sceneAt, type Prepared } from './scene';
+import type { StudioNode, StyleValue } from './node';
+
+declare global {
+  interface Window {
+    __DATA: Prepared;
+    __studio: {
+      seek: (frame: number) => Promise<void>;
+      ready: () => Promise<void>;
+      ink: () => InkBox[];
+      hideInk: (hidden: boolean) => void;
+      census: () => Record<string, number>;
+      ratio: (en: string, ar: string, weight: number) => Ratio;
+    };
+  }
+}
+
+/** Ink heights at 1000 px: Latin x-height, Arabic joined body. */
+export interface Ratio {
+  latin: number;
+  arabic: number;
+  scale: number;
+}
+
+export interface InkBox {
+  clip: string;
+  key: string;
+  text: string;
+  /** Computed text colour, as css rgb(). */
+  color: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+const UNITLESS = new Set(['opacity', 'zIndex', 'fontWeight', 'lineHeight',
+  'flex', 'order']);
+const SVG = 'http://www.w3.org/2000/svg';
+let ctx2d: CanvasRenderingContext2D | null = null;
+
+function measure(text: string, family: string, weight: number, px: number) {
+  ctx2d ??= document.createElement('canvas').getContext('2d');
+  if (!ctx2d) return 0;
+  ctx2d.font = `${weight} ${px}px ${family}`;
+  return ctx2d.measureText(text).width;
+}
+
+function setStyle(el: HTMLElement, style: Record<string, StyleValue>) {
+  for (const [k, v] of Object.entries(style)) {
+    const name = k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
+    const val = typeof v === 'number' && !UNITLESS.has(k) ? `${v}px` : `${v}`;
+    el.style.setProperty(name, val);
+  }
+}
+
+function gradeFilter(id: string, g: NonNullable<StudioNode['grade']>) {
+  const f = document.createElementNS(SVG, 'filter');
+  f.setAttribute('id', id);
+  f.setAttribute('color-interpolation-filters', 'sRGB');
+  const t = document.createElementNS(SVG, 'feComponentTransfer');
+  for (const ch of ['R', 'G', 'B']) {
+    const fn = document.createElementNS(SVG, `feFunc${ch}`);
+    fn.setAttribute('type', 'gamma');
+    fn.setAttribute('amplitude', String(g.gain));
+    fn.setAttribute('exponent', String(1 / g.gamma));
+    fn.setAttribute('offset', String(g.lift));
+    t.appendChild(fn);
+  }
+  const m = document.createElementNS(SVG, 'feColorMatrix');
+  m.setAttribute('type', 'saturate');
+  m.setAttribute('values', String(g.saturation));
+  f.append(t, m);
+  return f;
+}
+
+function build(n: StudioNode, path: string, defs: SVGDefsElement) {
+  const el = document.createElement(n.tag);
+  el.dataset.key = n.key;
+  if (n.ink) el.dataset.ink = '1';
+  if (n.lang) el.lang = n.lang;
+  if (n.dir) el.dir = n.dir;
+  if (n.src) (el as HTMLImageElement).src = n.src;
+  if (n.tag === 'canvas' && n.size) {
+    (el as HTMLCanvasElement).width = n.size.w;
+    (el as HTMLCanvasElement).height = n.size.h;
+  }
+  if (n.text !== undefined) el.textContent = n.text;
+  if (n.style) setStyle(el, n.style);
+  if (n.grade) {
+    const id = `g-${path}-${n.key}`.replace(/[^a-z0-9-]/gi, '_');
+    defs.appendChild(gradeFilter(id, n.grade));
+    el.style.filter = `url(#${id})`;
+  }
+  for (const c of n.children ?? []) el.appendChild(build(c, path, defs));
+  if (n.draw && n.tag === 'canvas') n.draw(el as HTMLCanvasElement);
+  return el;
+}
+
+async function settle(root: HTMLElement) {
+  await document.fonts.ready;
+  const imgs = [...root.querySelectorAll('img')];
+  await Promise.all(imgs.map((i) => i.decode().catch(() => undefined)));
+  const bad = imgs.filter((i) => !i.complete || i.naturalWidth === 0);
+  if (bad.length > 0) {
+    throw new Error(`image not loaded: ${bad.map((i) => i.src).join(', ')}`);
+  }
+  await new Promise((r) => requestAnimationFrame(() => r(null)));
+}
+
+async function seek(frame: number) {
+  const root = document.getElementById('root') as HTMLElement;
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.setAttribute('width', '0');
+  svg.setAttribute('height', '0');
+  svg.style.position = 'absolute';
+  const defs = document.createElementNS(SVG, 'defs');
+  svg.appendChild(defs);
+  root.replaceChildren(svg);
+  for (const layer of sceneAt(window.__DATA, frame, measure)) {
+    const box = document.createElement('div');
+    box.dataset.clip = layer.clipId;
+    setStyle(box, { position: 'absolute', left: 0, top: 0,
+      width: window.__DATA.composition.canvas.width,
+      height: window.__DATA.composition.canvas.height,
+      zIndex: layer.layer });
+    for (const n of layer.nodes) box.appendChild(build(n, layer.clipId, defs));
+    root.appendChild(box);
+  }
+  await settle(root);
+}
+
+async function ready() {
+  const faces = window.__DATA.composition.fonts;
+  await Promise.all(faces.map((f) =>
+    document.fonts.load(`${f.weight} 40px "studio-${f.id}"`, 'Aa مرحبا')));
+  await document.fonts.ready;
+}
+
+function ink(): InkBox[] {
+  const out: InkBox[] = [];
+  document.querySelectorAll<HTMLElement>('[data-ink]').forEach((el) => {
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    const b = r.getBoundingClientRect();
+    const clip = el.closest<HTMLElement>('[data-clip]')?.dataset.clip ?? '';
+    out.push({ clip, key: el.dataset.key ?? '', text: el.textContent ?? '',
+      color: getComputedStyle(el).color, x: b.x, y: b.y, w: b.width,
+      h: b.height });
+  });
+  return out;
+}
+
+/** Scale that makes an Arabic joined body match the Latin x-height. */
+function ratio(en: string, ar: string, weight: number): Ratio {
+  const c = document.createElement('canvas').getContext('2d');
+  if (!c) throw new Error('no canvas');
+  c.font = `${weight} 1000px "studio-${en}"`;
+  const x = c.measureText('xxxx');
+  c.font = `${weight} 1000px "studio-${ar}"`;
+  const b = c.measureText('ٮٮٮٮ');
+  const latin = x.actualBoundingBoxAscent;
+  const arabic = b.actualBoundingBoxAscent + b.actualBoundingBoxDescent;
+  return { latin, arabic, scale: latin / arabic };
+}
+
+function hideInk(hidden: boolean) {
+  document.querySelectorAll<HTMLElement>('[data-ink]').forEach((el) => {
+    el.style.visibility = hidden ? 'hidden' : 'visible';
+  });
+}
+
+/** Elements drawn for each clip in the current frame. */
+function census(): Record<string, number> {
+  const out: Record<string, number> = {};
+  document.querySelectorAll<HTMLElement>('[data-clip]').forEach((el) => {
+    out[el.dataset.clip ?? ''] = el.querySelectorAll('*').length;
+  });
+  return out;
+}
+
+window.__studio = { seek, ready, ink, ratio, hideInk, census };

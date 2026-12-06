@@ -81,8 +81,7 @@ only a person can confirm is marked. A reviewed render has a fault list
 
 ## Router
 
-- [Principles as numbers](principles-as-numbers.md): read first, for
-  the principles as frames, pixels and percentages.
+- [Principles as numbers](principles-as-numbers.md): read first, for numbers.
 - [Easing and springs](easing-and-springs.md): read when choosing a curve.
 - [Choreography](choreography.md): read when more than one thing moves.
 - [Kinetic typography](kinetic-type.md): read when type itself moves.
@@ -90,27 +89,21 @@ only a person can confirm is marked. A reviewed render has a fault list
 - [Animated data](animated-data.md): read when a chart or counter moves.
 - [Callouts](callouts-and-highlights.md): read when pointing at a part.
 - [Interface animation](interface-animation.md): read for walkthroughs.
-- [Device frames and screen replacement](device-frames.md): read when
-  a screen sits in a device, in perspective, or replaces a capture.
+- [Device frames](device-frames.md): read when a screen sits in a device.
 - [Vertical frame](vertical-composition.md): read when laying out 9:16.
-- [Depth and richness](depth-and-richness.md): read when a drawn piece
-  looks flat: layers, light, shadow, grain, parallax, when to stop.
-- [Type-led pieces](type-led-pieces.md): read when words are the hero:
-  size bands, type that carries the message, two languages as one system.
-- [Holds and ambient motion](holds-and-ambient-motion.md): read when a
-  hold must stay alive and pass a frozen-frame check.
+- [Depth and richness](depth-and-richness.md): read when a piece looks flat.
+- [Type-led pieces](type-led-pieces.md): read when words are the hero.
+- [Holds and ambient motion](holds-and-ambient-motion.md): read for holds.
 - [The product and the hook frame](product-and-hook-frame.md): read when
   planning the first seconds or drawing a product in code.
 - [End cards](end-cards.md): read when designing the last card.
 - [Transitions](transitions.md): read when joining scenes.
-- [Compositing basics](compositing-basics.md): read for alpha,
-  mattes, blend modes, masks, colour matching and layer order.
-- [Keying and roto](keying-and-roto.md): read when removing a background.
+- [Compositing basics](compositing-basics.md): read for alpha, mattes, masks.
+- [Keying and rotoscoping](keying-and-roto.md): read to remove a background.
 - [Tracking and repair](tracking-and-repair.md): read for tracking, plates.
-- [Character animation](character-and-rigs.md): read when a mascot moves.
-- [Three-dimensional literacy](three-d-literacy.md): read when a
-  camera, light, material or product turn is in 3D.
-- [Templates and systems](templates-and-systems.md): read for fields.
+- [Character and object animation](character-and-rigs.md): read for rigs.
+- [Three-dimensional literacy](three-d-literacy.md): read for 3D turns.
+- [Templates and systems](templates-and-systems.md): read for reusable motion.
 - [Transparency and delivery](transparency-and-delivery.md): read
   when a motion element must carry alpha or be handed to an editor.
 - [In code](in-code.md): read when the piece is rendered by a code
@@ -129,6 +122,12 @@ only a person can confirm is marked. A reviewed render has a fault list
   movement, 3D, filtered 2D and charts in a page.
 - [FFmpeg and editly](tool-ffmpeg-assembly.md): read when cutting,
   grading, mixing, compositing or exporting.
+- [Studio catalogue](studio-catalogue.md): read when composing a piece
+  from the product's own studio components; family files:
+  [type in motion](studio-catalogue-type-in-motion.md),
+  [type in motion, part 2](studio-catalogue-type-in-motion-2.md),
+  [picture](studio-catalogue-picture.md),
+  [brand](studio-catalogue-brand.md).
 - [The motion specification](motion-specification.md): read when
   writing the document that carries out a script and brand sheet.
 - [Measuring a render](measuring-a-render.md): read before judging
