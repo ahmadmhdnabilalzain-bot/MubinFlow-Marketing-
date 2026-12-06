@@ -5,7 +5,7 @@ another. Where the client's `brand-guidelines` conflict, theirs win and
 you note it.
 
 Public sector writing guidance on plain English and style informs this
-file [S34].
+file [S33][S34].
 
 ## Spelling and vocabulary
 

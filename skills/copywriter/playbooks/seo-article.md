@@ -6,7 +6,8 @@ Verified: 2026-12-06
 
 A content brief or `keyword-map` row assigns an article. Inputs:
 `keyword-map` (primary query, secondary terms, intent, target URL,
-internal links), `creative-brief`, voice guide, access to a subject
+internal links), `seo-audit` and `seo-change-set` where they name
+the page, `research-dossier`, `creative-brief`, voice guide, access to a subject
 expert at the client, the client's own data, and any regulator or
 standard to cite.
 

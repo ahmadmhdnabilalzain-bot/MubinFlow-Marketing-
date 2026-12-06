@@ -54,8 +54,8 @@ sequence of jobs for the reader's attention, not a template to fill.
 
 Treat every formula as a checklist, not a law. AIDA is a linear model
 attributed to early twentieth-century advertising; reviews of the
-research found little support for strict hierarchy models. The
-other three are practitioner formulas [judgment].
+research found little support for strict hierarchy models [S39]. The
+other three are practitioner formulas [S38].
 
 ## Choosing
 

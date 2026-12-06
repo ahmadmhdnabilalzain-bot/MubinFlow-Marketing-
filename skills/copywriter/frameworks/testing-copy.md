@@ -24,12 +24,13 @@ is specific to words.
    ten peeks turning a nominal 1 per cent into about 5 per cent real
    significance [S46]. Fix the sample size in advance from the
    baseline rate and the smallest effect worth detecting; a common
- setting is 5 per cent significance and 80 per cent power [judgment].
+ setting is 5 per cent significance and 80 per cent power [S47].
    Choose one or two success metrics and state the hypothesis before
-   starting [judgment]. A winner called on a few hundred impressions
-   is usually noise. Use the sample-size and significance rules in the
-   `measurement` pack; where traffic is too small to reach them, say so
-   and treat the result as direction only.
+   starting; one variable at a time [S48]. A winner called on a few
+   hundred impressions is usually noise [judgment]. Use the sample-size
+   and significance rules in the `measurement` pack; where traffic is
+   too small to reach them, say so and treat the result as direction
+   only.
 5. **Run variants at the same time.** Not one in week one and one in
    week two: seasons and paydays change behaviour.
 6. **Keep a control.** The current best copy runs against the

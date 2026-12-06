@@ -32,6 +32,22 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: title link guidance
+## S5
+- title: Control your snippets in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/snippet
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: meta description and snippet guidance
+## S6
+- title: Localized versions of your pages
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: hreflang rules
 ## S7
 - title: Editorial policy
 - publisher: Google Advertising Policies Help
@@ -112,6 +128,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: marketing, utility, authentication categories
+## S17
+- title: Message templates: fundamentals
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: template review and approval
 ## S18
 - title: Misleading and false content
 - publisher: TikTok Advertising Policies
@@ -152,6 +176,30 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: complaint rate, one-click unsubscribe
+## S23
+- title: How to increase your email open rate
+- publisher: MailerLite
+- url: https://www.mailerlite.com/blog/improve-email-open-rate
+- published: 2026-04-15
+- retrieved: 2026-12-06
+- tier: X
+- supports: subject length and preheader correlations
+## S24
+- title: Email subject line best practices
+- publisher: Klaviyo
+- url: https://www.klaviyo.com/blog/email-subject-lines-open-rates
+- published: 2026-09-29
+- retrieved: 2026-12-06
+- tier: X
+- supports: average subject length claim
+## S25
+- title: How Users Read on the Web
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/how-users-read-on-the-web/
+- published: 1997-09-30
+- retrieved: 2026-12-06
+- tier: P
+- supports: scanning share of users
 ## S26
 - title: Concise, SCANNABLE, and Objective: How to Write for the Web
 - publisher: Nielsen Norman Group
@@ -168,6 +216,54 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: eyetracking patterns, Arabic mirrored
+## S28
+- title: Plain Language Is for Everyone, Even Experts
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/plain-language-experts/
+- published: 2017-10-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: reading level, sentence length
+## S29
+- title: Legibility, Readability, and Comprehension
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/legibility-readability-comprehension/
+- published: 2015-11-15
+- retrieved: 2026-12-06
+- tier: P
+- supports: target reading levels
+## S30
+- title: Microcontent: A Few Small Words Have a Mega Impact
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/microcontent-how-to-write-headlines-page-titles-and-subject-lines/
+- published: 2017-01-29
+- retrieved: 2026-12-06
+- tier: P
+- supports: front-loaded headlines and subject lines
+## S31
+- title: UI Copy: UX Guidelines for Command Names
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/ui-copy/
+- published: 2019-03-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: button label guidance
+## S32
+- title: Error-Message Guidelines
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/error-message-guidelines/
+- published: 2023-05-14
+- retrieved: 2026-12-06
+- tier: P
+- supports: error message guidance
+## S33
+- title: A to Z style guide
+- publisher: GOV.UK Government Digital Service
+- url: https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: numbers, dates, spelling conventions
 ## S34
 - title: How to write in plain English
 - publisher: Plain English Campaign
@@ -176,6 +272,46 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: sentence length, active verbs
+## S35
+- title: Flesch-Kincaid readability tests
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests
+- published: 2026-11-27
+- retrieved: 2026-12-06
+- tier: S
+- supports: Flesch formula and its limits
+## S36
+- title: The 7 Principles of Persuasion
+- publisher: Influence at Work
+- url: https://www.influenceatwork.com/7-principles-of-persuasion/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: seven principles of persuasion
+## S37
+- title: Customer awareness: Schwartz stages
+- publisher: Shortform
+- url: https://www.shortform.com/blog/customer-awareness/
+- published: 2022-09-23
+- retrieved: 2026-12-06
+- tier: X
+- supports: five stages of awareness
+## S38
+- title: Copywriting formulas: AIDA, PAS, BAB, FAB
+- publisher: Buffer
+- url: https://buffer.com/resources/copywriting-formulas/
+- published: 2024-05-23
+- retrieved: 2026-12-06
+- tier: X
+- supports: structure definitions
+## S39
+- title: AIDA (marketing)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/AIDA_(marketing)
+- published: 2026-10-23
+- retrieved: 2026-12-06
+- tier: S
+- supports: origin and critique of AIDA
 ## S40
 - title: Bringing Dark Patterns to Light
 - publisher: US Federal Trade Commission
@@ -184,6 +320,46 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: dark pattern definition and examples
+## S41
+- title: Digital Fairness Act impact assessment
+- publisher: European Commission
+- url: https://commission.europa.eu/document/download/59e648ac-aa19-489d-a3a7-0e8a5ded6d91_en
+- published: 2026-11-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: dark pattern prevalence study cited
+## S42
+- title: How online reviews influence sales
+- publisher: Spiegel Research Center, Northwestern
+- url: https://spiegel.medill.northwestern.edu/how-online-reviews-influence-sales/
+- published: 2025-12-04
+- retrieved: 2026-12-06
+- tier: S
+- supports: review count and rating effects
+## S43
+- title: How Language Shapes Word of Mouth's Impact
+- publisher: Journal of Marketing Research (Packard and Berger)
+- url: https://faculty.wharton.upenn.edu/wp-content/uploads/2017/02/Packard-and-Berger-2017.pdf
+- published: 2017
+- retrieved: 2026-12-06
+- tier: P
+- supports: explicit endorsements persuade more
+## S44
+- title: The switch interview
+- publisher: Jobs to be Done
+- url: https://jobstobedone.org/switch-interview/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: switch interview method
+## S45
+- title: Write copy with Amazon review mining
+- publisher: Copyhackers
+- url: https://copyhackers.com/write-copy-amazon-review-mining/
+- published: 2017-03-07
+- retrieved: 2026-12-06
+- tier: X
+- supports: review mining method
 ## S46
 - title: How Not To Run an A/B Test
 - publisher: Evan Miller
@@ -192,6 +368,22 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: peeking inflates false positives
+## S47
+- title: How to calculate sample size of A/B tests
+- publisher: Optimizely
+- url: https://www.optimizely.com/en/field-notes/articles/how-to-calculate-sample-size-of-ab-tests
+- published: 2023-04-26
+- retrieved: 2026-12-06
+- tier: X
+- supports: sample size inputs, common settings
+## S48
+- title: Experiments
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7281575
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: test one variable, hypothesis, metrics
 ## S49
 - title: Wikipedia: Signs of AI writing
 - publisher: Wikipedia
@@ -208,6 +400,62 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: detector bias
+## S51
+- title: Testing of Detection Tools for AI-Generated Text
+- publisher: arXiv (Weber-Wulff et al.)
+- url: https://arxiv.org/abs/2306.15666
+- published: 2023-06
+- retrieved: 2026-12-06
+- tier: P
+- supports: detector accuracy and reliability
+## S52
+- title: Google Search guidance on generative AI content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: generative AI content guidance
+## S53
+- title: Understanding SC 2.4.4 Link Purpose (In Context)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html
+- published: 2026-10-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: link text purpose
+## S54
+- title: Understanding SC 3.1.1 Language of Page
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: page language attribute
+## S55
+- title: Understanding SC 3.1.2 Language of Parts
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: language of passages
+## S56
+- title: Scannable content
+- publisher: Microsoft Learn Style Guide
+- url: https://learn.microsoft.com/en-us/style-guide/scannable-content/
+- published: 2026-10-15
+- retrieved: 2026-12-06
+- tier: P
+- supports: scannable writing rules
+## S57
+- title: Writing for all abilities
+- publisher: Microsoft Learn Style Guide
+- url: https://learn.microsoft.com/en-us/style-guide/accessibility/writing-all-abilities
+- published: 2026-10-15
+- retrieved: 2026-12-06
+- tier: P
+- supports: link text and accessibility wording
 ## S58
 - title: Advertising Guide
 - publisher: National Media Council via u.ae
@@ -224,6 +472,14 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: advertiser permit from February 2026
+## S60
+- title: Media regulation
+- publisher: UAE Government portal
+- url: https://u.ae/en/media/media-in-the-uae/media-regulation
+- published: 2025-11-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: media content standards, TDRA monitoring
 ## S61
 - title: Consumer protection
 - publisher: UAE Government portal
@@ -240,6 +496,14 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: executive regulations: prices, discounts, Arabic
+## S63
+- title: Ministry of Economy reviews the new Consumer Protection Law
+- publisher: Ministry of Economy and Tourism
+- url: https://www.moet.gov.ae/en/-/ministry-of-economy-reviews-the-new-consumer-protection-law-and-its-implementing-regulation
+- published: 2024-01-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: unit pricing for transparency
 ## S64
 - title: Data protection laws
 - publisher: UAE Government portal
@@ -248,6 +512,22 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: personal data law and consent
+## S65
+- title: UAE tightens telemarketing regulations
+- publisher: Clyde and Co
+- url: https://www.clydeco.com/en/insights/2024/07/uae-tightens-telemarketing-regulations-what-you-ne
+- published: 2024-07-18
+- retrieved: 2026-12-06
+- tier: S
+- supports: telemarketing permits and hours
+## S66
+- title: Policies: marketing SMS
+- publisher: TDRA
+- url: https://www.tdra.gov.ae/en/about-tra/information-and-egovernment/policies
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: marketing SMS opt-in expectation
 ## S67
 - title: Standards for Medical Advertisement Content on Social Media
 - publisher: Dubai Health Authority
@@ -256,6 +536,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: medical advertising standard, banned wording, consent
+## S68
+- title: Dubai aesthetic clinics to face disciplinary action over edited images
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2026/09/03/dubai-aesthetic-clinics-to-face-disciplinary-action-over-edited-social-media-images/
+- published: 2026-09-03
+- retrieved: 2026-12-06
+- tier: S
+- supports: regulator circular on edited images
 ## S69
 - title: From English to Arabic: what brands get wrong
 - publisher: Translated
@@ -264,6 +552,30 @@
 - retrieved: 2026-12-06
 - tier: X
 - supports: register choice, Arabic width, numbers
+## S70
+- title: Why UAE is moving to stop non-Emiratis using dialect in ads
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2025/04/25/emirati-dialect-ban-explained/
+- published: 2025-04-25
+- retrieved: 2026-12-06
+- tier: S
+- supports: planned dialect restriction in social ads
+## S71
+- title: Inline markup and bidirectional text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/articles/inline-bidi-markup/index.en.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Latin names in right-to-left text
+## S72
+- title: Setting up the dir attribute
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: dir attribute and logical layout
 ## S73
 - title: CLDR numbers data for ar-AE
 - publisher: Unicode CLDR
@@ -272,6 +584,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: default digits and separators for Arabic in the UAE
+## S74
+- title: Text size in translation
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/articles/article-text-size/index.en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: text expansion in translation
 ## S75
 - title: Public holidays
 - publisher: UAE Government portal
@@ -280,6 +600,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: holiday list, moon sighting, National Day
+## S76
+- title: Ramadan
+- publisher: UAE Government portal
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/ramadan
+- published: 2026-10-29
+- retrieved: 2026-12-06
+- tier: P
+- supports: greetings, hours, moon-sighting committee
 ## S77
 - title: Ramadan Kareem or Ramadan Mubarak: which greeting is right?
 - publisher: Gulf News
@@ -288,6 +616,14 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: greeting usage and timing
+## S78
+- title: Commemoration Day
+- publisher: Ministry of Health and Prevention
+- url: https://mohap.gov.ae/en/w/commemoration-day-1
+- published: 2026-11-30
+- retrieved: 2026-12-06
+- tier: P
+- supports: meaning and tone of Commemoration Day
 ## S79
 - title: United Arab Emirates Flag Guidelines
 - publisher: Federal Authority for Protocol and Strategic Narrative
@@ -296,3 +632,19 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: incorrect uses of the flag
+## S80
+- title: Localization vs. Internationalization
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-i18n
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: definition of localisation
+## S81
+- title: Transcreation
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/globalization/localization/transcreation
+- published: 2026-07-24
+- retrieved: 2026-12-06
+- tier: S
+- supports: definition and use of transcreation

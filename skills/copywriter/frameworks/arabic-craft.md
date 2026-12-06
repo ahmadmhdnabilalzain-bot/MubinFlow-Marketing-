@@ -25,7 +25,7 @@ marked `[unverified]` need a native reviewer's confirmation.
    does not repeat, so treat it as unverified [unverified]. A 2025
    report described a planned policy restricting Emirati dialect and
    national dress in social ads to Emirati citizens; its status was not
- confirmed [unverified]. Do not write in Emirati dialect for a non-Emirati
+ confirmed [S70]. Do not write in Emirati dialect for a non-Emirati
    persona without checking current rules with the Account Manager.
 5. Put the register decision in the voice guide, by channel.
 
@@ -85,9 +85,9 @@ Options, in order of preference [judgment]:
    wrong place, and trailing punctuation or numbers can attach to the
    wrong run. In HTML, wrap each opposite-direction phrase in its own
    element with a direction attribute; where markup is impossible,
- Unicode isolates or direction marks fix it.
+ Unicode isolates or direction marks fix it [S71].
 2. Set the direction of the page or block to right-to-left and use
- logical rather than left/right layout properties.
+ logical rather than left/right layout properties [S72].
 3. In social captions you cannot add markup: place the Latin name
    mid-sentence rather than at the very end, and add a direction mark
    if the platform shows punctuation on the wrong side. Test the
@@ -98,12 +98,12 @@ Options, in order of preference [judgment]:
 ## Layout for bilingual material
 
 - Arabic runs about a quarter wider than English in practitioner
- reports [S69] and needs more line height [judgment]; give designers the
+ reports [S69] and needs more line height [S74]; give designers the
   Arabic text and counts before layout.
 - Mirror the reading order, not the media controls or numerals.
 - Bilingual captions: choose by audience. Arabic first when the account
   is Arabic-led; never alternate sentence by sentence. Mark
- the language of each block for screen readers.
+ the language of each block for screen readers [S54][S55].
 - Put each language's call to action inside its own block.
 
 ## Arabic keywords and hashtags

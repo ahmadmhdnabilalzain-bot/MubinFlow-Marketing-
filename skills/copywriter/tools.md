@@ -19,7 +19,8 @@ respect. Limits for ad fields live in
   [British house style](frameworks/british-house-style.md); the
   client's own guide overrides.
 - **AI-text detectors**: never use as a gate; one study found them
-  biased against non-native English writers [S50].
+  biased against non-native English writers [S50]; another found
+  them neither accurate nor reliable [S51].
 - **Assistants for drafting**: allowed for options and structure; a
   person verifies every fact. Keep the claims log as the record.
 
@@ -32,7 +33,7 @@ respect. Limits for ad fields live in
   see the format that wins and the entities they cover.
 - **Search Console** (via the SEO Specialist): queries, clicks,
   impressions for your pages; use the query list to rewrite titles.
- Google may rewrite titles and snippets and sets no fixed length [S4].
+ Google may rewrite titles and snippets and sets no fixed length [S4][S5].
 - **SERP preview**: paste title and description to see truncation;
   confirm in the live result.
 - **Arabic keyword tools**: check variants in the tool the SEO
@@ -70,15 +71,15 @@ field list; this pack does not restate limits.
 - Bulk-sender rules: Gmail and Yahoo require one-click unsubscribe and
   low spam-complaint rates [S21][S22]; the CRM Specialist sets headers,
   you supply the visible unsubscribe copy.
-- Vendor subject-line studies are correlational or give no method; test
-  locally [judgment].
+- Vendor subject-line studies are correlational or give no method
+  [S23][S24]; test locally.
 
 ## Testing tools
 
 - Platform A/B features and experiments: one variable at a time,
- hypothesis and metrics fixed first [judgment]. Sample-size
+ hypothesis and metrics fixed first [S48]. Sample-size
   calculators take the baseline and the smallest effect worth
-  detecting; avoid peeking [S46].
+  detecting [S47]; avoid peeking [S46].
 
 ## Collaboration and file handling
 

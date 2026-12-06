@@ -11,13 +11,13 @@ inflated, hollow writing, which readers distrust whoever wrote it.
 - AI-text detectors are unreliable: one study found they misclassify
   non-native English writing as machine-made [S50]; another tested a
   dozen public tools plus a commercial one and judged them neither
- accurate nor reliable, with obfuscation lowering accuracy [S50].
+ accurate nor reliable, with obfuscation lowering accuracy [S51].
 - So a detector score is never a pass or fail gate. Use editorial
   checks, and in a client's own text be careful: native Arabic and
   second-language English writers get flagged wrongly.
 - Google's position is that how text is produced matters less than
   whether it has value; mass-produced text with no added value risks
- its spam policy, and the output must be fact-checked [S2].
+ its spam policy, and the output must be fact-checked [S2][S52].
 
 ## The marks
 

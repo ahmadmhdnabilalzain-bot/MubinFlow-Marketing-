@@ -11,7 +11,8 @@ the reader feel tricked if they saw how it worked?
 
 Cialdini's seven principles (reciprocity, scarcity, authority,
 consistency, liking, social proof and unity) are a useful checklist of
-levers, not predicted effect sizes [judgment].
+levers, not predicted effect sizes; the source page's own examples
+come without named studies [S36].
 
 - **Reciprocity**: give something real first (a guide, a free
   diagnostic). Honest if the gift is useful without purchase.
@@ -22,10 +23,12 @@ levers, not predicted effect sizes [judgment].
 - **Consistency**: ask for a small step first (WhatsApp enquiry) before
   the big one. Honest when the small step is optional.
 - **Liking**: be warm and specific, not flattering.
-- **Social proof**: real counts and real words. A quote that says
-  "I recommend it" persuades more than "I liked it" [judgment]. A
-  rating of 4.4 with many reviews reads as more credible than a
-  perfect 5.0 with few [judgment]. Show counts with dates.
+- **Social proof**: real counts and real words. Across five studies, explicit
+  endorsements ("I recommend it") persuaded more than implicit ones
+  ("I liked it") [S43]. One research centre reports purchase
+  likelihood peaking at average ratings of about 4.0 to 4.7, not 5.0;
+  its method is not on the page, so use it as direction [S42]. Show
+  counts with dates.
 - **Unity**: shared identity ("for Abu Dhabi homes") is fine when the
   business really belongs to the group.
 
@@ -35,8 +38,10 @@ The US FTC describes dark patterns as design practices that trick or
 manipulate users into choices they would not otherwise make and that
 may cause harm [S40]. Its examples include false activity messages
 ("24 other people are viewing this"), deceptive testimonials, fake
-countdowns, false discount claims and hidden costs [S40]. The wording
-rules below follow from these.
+countdowns, false discount claims and hidden costs [S40]. A European
+Commission impact assessment of November 2026 cites a study finding
+at least one dark pattern on 97 per cent of popular websites and
+apps [S41]. The wording rules below follow from these.
 
 Never write:
 

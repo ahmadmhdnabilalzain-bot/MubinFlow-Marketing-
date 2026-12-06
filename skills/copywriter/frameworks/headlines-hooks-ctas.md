@@ -56,7 +56,7 @@ an English sound; questions with an obvious "no".
 2. Start with a verb that names the outcome: "Book a consultation",
    "Get my quote", not "Submit" or "Learn more" when a better verb is
    available. Button text guidance: UX writing standards say to be
- specific and predictable [judgment].
+ specific and predictable [S31].
 3. Add the cost of the action when it is low: "Free, takes 2 minutes"
    only if true.
 4. In WhatsApp or click-to-chat, write the pre-filled message the

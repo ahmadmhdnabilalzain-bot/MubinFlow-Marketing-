@@ -160,6 +160,6 @@ male laser segment need its own page?
 ## Hand-off notes
 
 - Web developer: `lang="en"` and `lang="ar" dir="rtl"` on each page;
- reciprocal hreflang with a fallback [judgment].
+ reciprocal hreflang with a fallback [S6].
 - Designer: Arabic block order mirrors; the WhatsApp button text for
   each language is its own.

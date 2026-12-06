@@ -10,6 +10,7 @@ send, subject lines or message templates.
 ## Inputs
 
 `lifecycle-map` (triggers, segments, timing), `creative-brief`,
+`creative-direction`, `research-dossier` (audience),
 `brand-guidelines` voice, offer and claim proofs, consent source for
 each list, send tool.
 
@@ -30,10 +31,11 @@ each list, send tool.
    subject. One main link repeated is fine; five competing links
    are not.
 4. **Subject lines.** Write five per email across two or three
-   angles. Published subject-line length figures come from vendor studies that
-   are correlational or state no method, so do not quote them to a
-   client; write for the front 30 to 40 characters and test locally
-   [judgment]. Done when each subject names
+   angles. One 20,000-campaign vendor study found top-open campaigns were
+   more often 20 to 40 characters long with a custom preheader, but
+   it is correlational [S23]; another vendor cites about seven words
+   with no method [S24]. Do not quote either to a client; write for
+   the front 30 to 40 characters and test locally. Done when each subject names
    something specific and none promises what the body does not
    deliver.
 5. **Check sender requirements** with the CRM and Email Specialist:
@@ -45,7 +47,7 @@ each list, send tool.
    category honestly: marketing, utility or authentication. Mixed
    content counts as marketing, and a utility template judged to be
    marketing is approved as marketing [S16]. Templates are
- automatically reviewed and only approved ones send [S16]. Write
+ automatically reviewed and only approved ones send [S17]. Write
    each template with: opening that names the business, one purpose,
    variable slots with sample values, a clear button or reply
    instruction, and an opt-out line for marketing.

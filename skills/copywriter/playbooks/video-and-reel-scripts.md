@@ -3,8 +3,8 @@
 ## Trigger
 
 A `video-brief`, `content-calendar` row or ad plan needs a script.
-Inputs: `video-brief` (length, format, location, talent), `creative-
-direction`, voice guide, offer and claims, the platform's format
+Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
+`creative-brief`, voice guide, offer and claims, the platform's format
 (`platform-specs`), subtitles language.
 
 ## Steps

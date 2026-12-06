@@ -4,7 +4,8 @@
 
 A `content-calendar` row needs a caption, or a campaign needs a set
 of social posts. Inputs: `content-calendar` (date, pillar, format,
-platform), `creative-brief`, `creative-direction`, voice guide, the
+platform), `creative-brief`, `creative-direction`, `content-pillars`,
+`review-decision` from earlier rounds, voice guide, the
 visual or a description of it, the `platform-specs` limits.
 
 ## Steps

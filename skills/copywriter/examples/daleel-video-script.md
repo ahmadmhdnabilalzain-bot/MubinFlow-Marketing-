@@ -79,7 +79,7 @@ On-screen Arabic: بارد من جديد · نتصل أولاً · نافذة س
 Notes: the Latin word WhatsApp is kept in Arabic script as واتساب in
 text and as the logo in the picture; digits Western; the dialect for a
 non-Emirati presenter stays MSA-leaning because the status of rules on
-Emirati dialect in ads was not confirmed [unverified]. The Arabic voice talent
+Emirati dialect in ads was not confirmed [S70]. The Arabic voice talent
 reads the script aloud before sign-off.
 
 ## Claims log

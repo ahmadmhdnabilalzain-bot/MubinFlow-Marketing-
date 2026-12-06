@@ -8,13 +8,15 @@ read on a phone. Skip for scripts (they are heard, not scanned; see
 
 ## How people read
 
-1. Most readers scan. A classic 1997 web study found that most test
-   users always scanned new pages; it is old and used one fictional
-   site, so treat it as direction [judgment]. Eyetracking research
-   since shows a mirrored pattern in Arabic [S27].
-2. In that study, versions written to be concise, scannable or
-   objective scored higher on usability than a promotional control,
-   and the combination scored highest; the authors note the limits:
+1. Most readers scan. In the original 1997 study, 79 per cent of test
+   users always scanned a new page and 16 per cent read word by word
+   [S25]. It is old and used one fictional site, so treat it as
+   direction. Eyetracking since shows the same default pattern
+   when cues are weak, mirrored in Arabic [S27].
+2. In that study, versions written to be concise (about half the
+   words), scannable or objective scored higher on usability than a
+   promotional control (+58, +47 and +27 per cent), and the
+   combination scored +124 per cent; the authors note the limits:
    directed tasks, one site type [S26]. Use it to justify cutting
    marketese, not to promise a figure to a client.
 3. The F-shaped pattern is a default when nothing guides the eye, not
@@ -25,12 +27,12 @@ read on a phone. Skip for scripts (they are heard, not scanned; see
 ## Reading level and sentence length
 
 - General consumer audiences: aim for roughly an 8th-grade reading
-  level, and about 12th grade for educated B2B audiences
-  [judgment]. Plain English guidance gives 15 to 20 words as the
-  average sentence length [S34].
+  level, and about 12th grade for educated B2B audiences [S29].
+  Plain-language guidance gives 15 to 20 words as the average
+  sentence length [S28][S34].
 - Readability formulas only estimate difficulty from word and
   sentence length, ignore layout and reader differences, and were
-  built for English school texts [judgment]. Use a score as a
+  built for English school texts [S35]. Use a score as a
   smoke alarm (under 50 on a consumer page means find the long
   sentences), never as the target [judgment].
 - No syllable-count formula transfers to Arabic. Check Arabic by
@@ -41,30 +43,30 @@ read on a phone. Skip for scripts (they are heard, not scanned; see
 
 1. Lead with the most important item; keywords at the start of
    headings; short paragraphs; parallel structure in lists
-   [judgment].
+   [S56].
 2. One idea per paragraph; two to four lines on mobile [judgment].
 3. Headings must make sense out of context, because they appear in
- search, feeds and email. Front-load the key term [judgment].
+ search, feeds and email. Front-load the key term [S30].
 4. Links and buttons: link text must tell the destination without
    the surrounding sentence ("Read the VAT guide", not "click here");
- same destination, same text [judgment].
+ same destination, same text [S53][S57].
 5. Do not rely on colour or position words ("the green button
- below") to point at things.
+ below") to point at things [S57].
 6. Page language: set the language of the page and mark Arabic or
    English passages inside it so screen readers pronounce them
- correctly. Hand this to the web developer as a note.
+ correctly [S54][S55]. Hand this to the web developer as a note.
 
 ## Microcopy
 
 - **Buttons**: two to four words, begin with a verb, name the result
   ("Book consultation", "Get my quote"); avoid a bare "OK" or
- "Submit" [judgment].
+ "Submit" [S31].
 - **Form labels**: say what to enter, not what the field is called
   internally. Mark optional fields rather than required ones when most
   are required. Say why you ask for a phone number next to the field.
 - **Error messages**: place near the field, plain words, say what
   went wrong and how to fix it, no blame, no codes, keep what the user
- typed.
+ typed [S32].
 - **Empty states and confirmations**: say what happens next and when
   ("We will WhatsApp you within 15 minutes, 8am to 8pm"), only if ops
   can keep it.

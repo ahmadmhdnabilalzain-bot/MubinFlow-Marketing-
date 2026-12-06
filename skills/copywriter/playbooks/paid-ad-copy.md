@@ -9,7 +9,8 @@ social or video placements.
 
 ## Inputs
 
-`creative-brief`, `creative-direction`, `keyword-map` (search),
+`creative-brief`, `creative-direction`, `paid-media-plan`
+(structure, audiences, budgets), `keyword-map` (search),
 `landing-page-spec` (the page the ad lands on), audience and offer
 from the brief, and the claims the client can prove.
 

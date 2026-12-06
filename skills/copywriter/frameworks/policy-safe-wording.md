@@ -76,7 +76,7 @@ regulator governs [S67].
   individual, same conditions, no editing software, a no-guarantee
   statement and the risks in the same size type [S67]. Dubai's
   regulator also reportedly told aesthetic clinics in August 2026 that
- edited images can bring disciplinary action [unverified]. Default for
+ edited images can bring disciplinary action [S68]. Default for
   Sahaab: do not use before-and-after in paid media; organic use only
   with Dr Reem's sign-off and the client's regulator confirmation.
 - No fear-inducing or need-creating copy; no exploiting vulnerability

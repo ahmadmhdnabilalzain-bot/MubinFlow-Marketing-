@@ -4,7 +4,8 @@
 
 A new client, a rebrand, or a client whose copy varies by writer.
 Inputs: `brand-guidelines` or `creative-direction` (if they exist),
-`client-brief`, research from the strategist, existing client copy
+`research-dossier` (audience, competitors), `content-pillars`,
+`creative-brief`, existing client copy
 (site, posts, emails), voice-of-customer file, competitor samples.
 
 ## Steps
@@ -68,9 +69,9 @@ Arabic voice, word bank, masked test passed.
 
 ## Output
 
-A `copy-deliverable` containing the voice guide and messaging
-framework; hand the voice rules to the Creative Director for inclusion
-in `brand-guidelines`.
+A `copy-deliverable` that is the verbal identity section (voice guide
+and messaging framework) of `brand-guidelines`. The Creative Director
+owns and signs the guidelines; hand the section to them for inclusion.
 
 ## Failure modes
 

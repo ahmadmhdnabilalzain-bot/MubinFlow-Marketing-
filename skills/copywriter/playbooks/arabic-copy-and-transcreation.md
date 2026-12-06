@@ -5,9 +5,10 @@ Verified: 2026-12-06
 ## Trigger
 
 Any deliverable that needs Arabic, or an English text going into
-Arabic (or Arabic into English). Inputs: `creative-brief`, voice guide
-with its Arabic register, the English source if one exists, placement
-limits, and a native Gulf reviewer (the client's, or the agency's).
+Arabic (or Arabic into English). Inputs: `creative-brief`, `creative-direction`,
+`brand-guidelines` (voice and Arabic register), the English source if one
+exists, placement limits, and a native Gulf reviewer (the client's, or the
+agency's).
 
 ## Steps
 

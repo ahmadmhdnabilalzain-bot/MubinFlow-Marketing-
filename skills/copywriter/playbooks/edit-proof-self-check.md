@@ -7,7 +7,8 @@ or proofread someone else's copy.
 
 ## Inputs
 
-The draft and its `creative-brief`; voice guide; claims log; platform
+The draft; its `creative-brief`, `creative-direction` and, when it exists,
+`review-decision` from an earlier round; voice guide; claims log; platform
 limits; the [template](../templates/copy-deliverable.md).
 
 ## Steps

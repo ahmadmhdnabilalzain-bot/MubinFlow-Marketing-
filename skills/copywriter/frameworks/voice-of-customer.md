@@ -34,11 +34,11 @@ as advertising. Judgment from agency practice [judgment].
    interview: someone who bought within the last 30 to 90 days
    (include a near-miss), walked through first thought, looking,
    trigger, decision; patterns often show within five to eight
- interviews, and you record exact words [judgment].
+ interviews, and you record exact words [S44].
 
 Review mining method: pick about six well-reviewed alternatives (few
 reviews means more fakes), read the 2, 3 and 4 star reviews, clip vivid
-snippets verbatim and tag them as problem, agitation or solution [judgment].
+snippets verbatim and tag them as problem, agitation or solution [S45].
 
 ## How
 
