@@ -87,7 +87,7 @@ const NextMonth = marketingSection({
 });
 
 const Appendix = marketingSection({
-  metricDefinitions: marketingTable(z.strictObject({
+  definitions: marketingTable(z.strictObject({
     metric: text(1, 80),
     definition: text(1, 300),
   })),

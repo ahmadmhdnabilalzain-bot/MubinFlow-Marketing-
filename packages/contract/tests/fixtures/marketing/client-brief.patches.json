@@ -1,104 +1,13 @@
 [
   {
-    "path": "envelope.release.by",
-    "example": "Release: agency account lead, 2026-12-07, level 1",
-    "fixture": "Agency account lead",
-    "why": "capitalised to a name field; no figure changed"
-  },
-  {
-    "path": "body",
-    "example": "(S), (O) and (A) labels after each fact",
-    "fixture": null,
+    "path": "body.customers.sourceOfClaims",
+    "example": "Source of these claims: stated, by Dr Reem and Faisal",
+    "fixture": "stated",
     "why": {
       "$lines": [
-        "the template asks every fact to be labelled stated, observed or",
-        "assumed but has a field only for competitor Evidence and for the",
-        "source of customer claims"
+        "the template has one of stated, observed or assumed; the example adds",
+        "who stated it"
       ]
     }
-  },
-  {
-    "path": "body.snapshot.markets",
-    "example": {
-      "$lines": [
-        "residents of nearby emirates travel in occasionally (A, to check in",
-        "the booking log)"
-      ]
-    },
-    "fixture": null,
-    "why": {
-      "$lines": [
-        "an assumption about visitors; the markets line asks for markets",
-        "served"
-      ]
-    }
-  },
-  {
-    "path": "body.goalTargetCeilingLeadDefinition",
-    "example": {
-      "$lines": [
-        "At the ceiling that is AED 361 per attended consultation and AED 752",
-        "per treatment buyer; the unit economics are in the measurement pack"
-      ]
-    },
-    "fixture": null,
-    "why": "derived figures the template has no field for"
-  },
-  {
-    "path": "body.competitors.2.siteAddress",
-    "example": "Not applicable: a category",
-    "fixture": {
-      "notKnown": "A category, so no single site"
-    },
-    "why": "the template allows only Not known: for a field with no value"
-  },
-  {
-    "path": "body.baseline.numbers.2.value",
-    "example": "4.3 stars, 212",
-    "fixture": {
-      "value": 4.3,
-      "unit": "stars"
-    },
-    "why": {
-      "$lines": [
-        "two values in one cell (rating and review count); the template asks",
-        "one value with unit per number"
-      ]
-    }
-  },
-  {
-    "path": "body.baseline.numbers.4.value",
-    "example": "none: GA4 starts now",
-    "fixture": {
-      "notKnown": "GA4 starts now"
-    },
-    "why": {
-      "$lines": [
-        "the cell says none but gives a how; a value that does not exist yet",
-        "is Not known: with how found"
-      ]
-    }
-  },
-  {
-    "path": "body.channelsAndHistory.conversionEvents",
-    "example": "No booking event exists.",
-    "fixture": null,
-    "why": {
-      "$lines": [
-        "a statement about a missing event; the template lists events that",
-        "exist"
-      ]
-    }
-  },
-  {
-    "path": "body.constraintsAndPermits",
-    "example": {
-      "$lines": [
-        "Healthcare advertising rules are in the compliance pack (file",
-        "healthcare-advertising)."
-      ]
-    },
-    "fixture": null,
-    "why": "a pointer to another pack; the template has no field for it"
   }
 ]

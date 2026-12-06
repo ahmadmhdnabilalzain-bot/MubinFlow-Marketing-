@@ -56,6 +56,11 @@
         "due": "2026-04-15"
       },
       {
+        "item": "Judge Al Ain jobs per dirham (8 weeks)",
+        "owner": "marketing-analyst",
+        "due": "2026-06-09"
+      },
+      {
         "item": "Answer: why paid cost is AED 82.2",
         "owner": "marketing-analyst",
         "due": "2026-04-06"
@@ -429,7 +434,7 @@
       ]
     },
     "appendix": {
-      "metricDefinitions": [
+      "definitions": [
         {
           "metric": "Booked job",
           "definition": "A job in the dispatcher's log with a date"
@@ -437,6 +442,15 @@
         {
           "metric": "Blended cost",
           "definition": "Media spend over all booked jobs"
+        },
+        {
+          "metric": "Other KPIs",
+          "definition": {
+            "$lines": [
+              "Other KPI definitions live in the shared measurement pack (KPI",
+              "files)"
+            ]
+          }
         }
       ],
       "sources": [
