@@ -7,7 +7,8 @@ Verified: 2026-12-06
 form text, both languages), `design-deliverable` (layout, images,
 fonts), `measurement-plan`, access to hosting and tag manager.
 **Output**: `landing-page-build`
-([template](../templates/landing-page-build.md)) plus a `qa-report` ([playbook](pre-launch-qa.md)).
+([template](../templates/landing-page-build.md)) plus a
+`qa-report` ([playbook](pre-launch-qa.md)).
 
 ## Steps
 

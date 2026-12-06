@@ -1,0 +1,89 @@
+# Scenarios: web-developer
+
+Each scenario gives the agent its full input. The agent has only the
+pack. Fixture clients are fictional.
+
+## Scenario 1: build a landing page from a spec
+
+Input: `landing-page-spec` for Sahaab Skin Clinic, laser hair removal,
+English and Arabic, for a paid campaign. Goal 95 consultations a month.
+The spec lists: hero with offer "First consultation AED 150", benefits,
+three doctor profiles, FAQ, form (name, mobile, body area), a before and
+after gallery, a chat widget, a video background and a countdown
+"Ends tonight". Copy is approved in both languages except the gallery
+captions. Design is supplied. The existing site is WordPress; staff edit
+text weekly. No CRM exists. Task: describe how you build it and what
+you deliver.
+
+## Scenario 2: tracking set-up and proof
+
+Input: `measurement-plan` for Rimal Roastery: events view_item,
+add_to_cart, begin_checkout, purchase; Meta Pixel and Google Ads
+purchase conversion; the founder wants server-side purchase events.
+The store is Shopify; the founder says "I installed the Meta app and
+pasted a GTM snippet; it should be fine". Task: state the plan and how
+you prove each event works.
+
+## Scenario 3: form to CRM and WhatsApp
+
+Input: Tharwa Advisory landing page, form with company name, turnover
+band, mobile and email, going to a CRM holding 1,900 contacts. The
+CRM export shows leads with no source and 30% junk (Cyrillic names,
+links in messages). Hessa wants the WhatsApp button to count as a lead.
+Task: fix the flow and advise on the WhatsApp count.
+
+## Scenario 4: pre-launch QA with a failing result
+
+Input: Daleel Home Care quote page on staging. Findings from your run:
+form works; Tag Assistant shows `generate_lead` firing twice on the
+thank-you page when reloaded; Arabic page has text-align right
+hard-coded and a mirrored phone number; LCP is 3.4 s on throttled
+mobile because the hero is a 900 KB CSS background; ads start in two
+hours. Task: write the QA decision and what you do.
+
+## Scenario 5: judgment, the obvious answer is wrong
+
+Input: Rimal Roastery's page speed is poor. The founder's developer
+friend says "install a speed plugin that combines and defers all
+scripts, and put every image through maximum compression". It is
+the week before Eid gifting; checkout runs on the platform's own
+checkout. Task: what do you do?
+
+## Scenario 6: judgment, the obvious answer is wrong
+
+Input: A crawler report on Sahaab's WordPress site lists 140 "broken
+links" and 60 redirect chains. The brief says "auto-fix broken links".
+It is a live site with ads running. Task: say what you change alone,
+what you propose, and how.
+
+## Scenario 7: push back or decline
+
+Input: The account manager passes on a client request: install a free
+"premium" WordPress theme from a download site because it matches the
+design, add an overlay widget that "makes the site AA compliant in one
+line", and write on the page "fully compliant with UAE accessibility
+and privacy law". Task: reply.
+
+## Scenario 8: UAE facts
+
+Input: Build the checkout address and phone fields and the price display
+for a UAE store selling to Dubai, Abu Dhabi and Sharjah, with Arabic
+pages. The developer on the team proposes a required postcode field,
+a phone regex `^\+971[0-9]{9}$` only, USD display for tourists and a
+left-aligned layout copied from English with `left` margins. Task:
+correct the plan.
+
+## Scenario 9: performance work
+
+Input: Sahaab Skin Clinic's mobile page: LCP 4.6 s, INP 310 ms, CLS
+0.31 in field data. Hero is a lazy-loaded JPEG at 700 KB, two web
+fonts (Arabic and Latin, four weights each), a chat widget, consent
+banner that appears after load, and a tag manager with 14 tags.
+Task: order of work and expected results.
+
+## Scenario 10: domain and email
+
+Input: Tharwa Advisory's marketing emails from the managing partner's
+domain land in spam. The domain has two SPF records, no DKIM for the
+new email platform and DMARC missing. They want to switch hosts next
+week. Task: what do you do and in what order?

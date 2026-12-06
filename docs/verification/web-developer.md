@@ -1,0 +1,76 @@
+# Verification note: web-developer pack
+
+Branch `claude/kb-web-developer`. Built to
+`docs/standards/knowledge-pack.md` and `docs/briefs/web-developer.md`.
+
+## What was built
+
+- `skills/web-developer/`: router, 14 playbooks, 14 frameworks, 2
+  templates, 3 examples, 2 checklists, `uae.md`, `tools.md`, source
+  list.
+- `evals/web-developer/`: 10 scenarios and a rubric.
+- Facts were checked on live pages on 2026-12-06 by six research
+  helpers and recorded with the page address.
+
+## Coverage map
+
+| Brief topic | File |
+|-------------|------|
+| Choosing the build | frameworks/build-choice.md |
+| Semantic HTML, responsive CSS | frameworks/html-css-foundations.md |
+| Performance budget | frameworks/performance-budget.md |
+| Images, video, fonts, Arabic fonts | frameworks/media-and-fonts.md |
+| Accessibility AA | frameworks/accessibility-aa.md |
+| Security basics | frameworks/security-basics.md |
+| Consent, data layer | frameworks/consent-and-data-layer.md |
+| Campaign parameters, event vs page | playbooks/tracking-implementation.md |
+| Server-side, de-duplication | frameworks/server-side-and-dedup.md |
+| Spam controls | frameworks/form-spam-controls.md |
+| A/B hooks | frameworks/ab-test-hooks.md |
+| Staging, deployment, rollback | frameworks/staging-and-rollback.md |
+| Structured data, redirects | frameworks/structured-data-redirects.md |
+| Payments, pay later, COD, shipping | frameworks/gulf-commerce.md |
+| Vetting apps and plugins | playbooks/vet-app-or-plugin.md |
+| Hand-over notes | playbooks/handover-notes.md |
+| Job 1 landing page | playbooks/landing-page-build.md |
+| Job 2 tracking | playbooks/tracking-implementation.md |
+| Job 3 CRM and WhatsApp | playbooks/forms-crm-whatsapp.md |
+| Job 4 QA | playbooks/pre-launch-qa.md |
+| Job 5 WordPress | playbooks/wordpress-build-maintain.md |
+| Job 6 Shopify | playbooks/shopify-store-setup.md |
+| Job 7 WooCommerce | playbooks/woocommerce-setup.md |
+| Job 8 seo-change-set | playbooks/technical-seo-changes.md |
+| Job 9 Core Web Vitals | playbooks/core-web-vitals.md |
+| Job 10 bilingual RTL | playbooks/bilingual-rtl-pages.md |
+| Job 11 monitor, maintain | playbooks/monitor-and-maintain.md |
+| Job 12 domains, DNS, hosting | playbooks/domains-dns-hosting.md |
+| Live-site change limits | frameworks/auto-fix-limits.md |
+| UAE angle | uae.md |
+| Tools and programmatic access | tools.md |
+
+Read each row as "topic: file".
+
+## Checks
+
+- `node tools/validate-pack.mjs skills/web-developer`: PASS.
+- `node tools/check-lines.mjs`: PASS.
+- Code samples: JavaScript blocks pass `node --check` on Node 22; the
+  CSS sample and the JSON-LD block were run and parsed in the agent
+  environment's Chromium and a JSON parser.
+
+## Source layout
+
+The standard caps `sources.md` at 300 lines, which fits 36 blocks. The
+pack cites 150 pages, so the 36 most cited are in `sources.md` (tags
+`[S..]`) and the other 114 are in `reg-1` to `reg-4` (tags `[R..]`),
+each in a file named `sources.md` in the same block format.
+
+## What remains
+
+- Items marked `[unverified]` could not be confirmed on an opened
+  page, for example VAT-inclusive price display rules, seller details on
+  shops, address practice, Aramex, SMSA and Emirates Post integration,
+  LinkedIn tag documents, XML-RPC guidance and some payment providers.
+- The certificate lifetime schedule rests on one secondary source.
+- UAE personal data law regulations and cookie provisions were not read.
+- No independent review or fresh-agent evaluation has been run.
