@@ -1,14 +1,1 @@
-[
-  {
-    "path": "body.progressAgainstThePlan.milestones.*",
-    "example": "a note after the status, e.g. live 2026-06-19",
-    "fixture": null,
-    "why": "Each milestone with status; no field for a note"
-  },
-  {
-    "path": "body.resultsThisWeek.2.value",
-    "example": "4.3 stars from 212 reviews, 6 new this week",
-    "fixture": "4.3 stars",
-    "why": "Value is one number; the review counts have no field"
-  }
-]
+[]

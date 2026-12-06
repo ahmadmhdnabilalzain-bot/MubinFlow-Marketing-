@@ -1,14 +1,1 @@
-[
-  {
-    "path": "body.goalsAndResults.*",
-    "example": "by end of summer; in the year; after 8 months; 97 needed",
-    "fixture": null,
-    "why": "Each goal naming target, baseline, actual, status, primary"
-  },
-  {
-    "path": "body.growth.opportunities.0.contribution",
-    "example": "(40 contracts at AED 1,450 is AED 58,000 revenue ...)",
-    "fixture": "31900.00",
-    "why": "Contribution (AED a year); no field for the working"
-  }
-]
+[]

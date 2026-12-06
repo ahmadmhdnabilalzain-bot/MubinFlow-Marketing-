@@ -141,29 +141,33 @@
       "milestones": [
         {
           "milestone": "Landing page build",
-          "status": "on-track"
+          "status": "on-track",
+          "date": "2026-06-19"
         },
         {
           "milestone": "Conversion tracking (booking form and calls)",
-          "status": "at-risk"
+          "status": "at-risk",
+          "date": "2026-06-12"
         },
         {
           "milestone": "Google Business Profile photo update",
-          "status": "done"
+          "status": "done",
+          "date": "2026-06-05"
         },
         {
           "milestone": "Instagram content, week 24",
-          "status": "on-track"
+          "status": "on-track",
+          "date": "2026-06-14"
         }
       ],
       "dueNextWeek": [
         {
-          "deliverable": "acne campaign live, if the claims are approved",
-          "date": "2026-06-15"
-        },
-        {
           "deliverable": "call tracking live",
           "date": "2026-06-12"
+        },
+        {
+          "deliverable": "acne campaign live",
+          "date": "2026-06-15"
         },
         {
           "deliverable": "landing page in review",
@@ -217,7 +221,7 @@
           "from": "2026-06-01",
           "to": "2026-06-07"
         },
-        "meaning": "Reviews are growing."
+        "meaning": "212 reviews in all, 6 of them new this week."
       }
     ]
   }
