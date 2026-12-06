@@ -134,11 +134,26 @@ a single day.
   spam filtered out in the CRM. Above it: add call and chat tracking;
   de-duplicate; compare per source. Basis: agency working rule.
 
-- **Platform-claimed conversions against orders (all platforms added)**:
-  up to 1.3 times the orders. Wider: long windows, view-through credit,
-  overlapping channels. Above 1.3: check windows and duplicates; any
-  single platform claiming more than the orders is a fault (see
-  [attribution](attribution.md)). Basis: agency working rule.
+- **Platform-claimed conversions against the system of record**
+  (orders; confirmed leads in the CRM; bookings in the booking system).
+  - Compared: the sum of the conversions every ad platform claims in the
+    period (name each window), divided by the system of record's count
+    for the same period. Call it the claim ratio.
+  - Normal: 1.0 to 1.3 (long windows, view-through credit and
+    overlapping channels explain up to a third over).
+  - Report with a caveat: above 1.3 up to 1.5, only after the two
+    checks below.
+  - Not reported: above 1.5, or any one platform claiming more than the
+    system of record holds. Report the system-of-record figures and
+    blended efficiency only, and do not quote platform ROAS or cost per
+    acquisition to the client until fixed.
+  - First two checks, in order: (1) windows: list every platform's
+    click and view window and bring them to one comparable setting
+    ([attribution](attribution.md)); (2) duplicates: test for one
+    action counted twice, by two tags, tag plus import, or browser plus
+    server events without a shared id
+    ([server-side events](server-side-and-dedup.md)).
+  - Basis: agency working rule.
 
 - **Sessions against ad clicks (same period, same channel)**: sessions
   at least 80 percent of clicks. Wider gap: slow landing pages,

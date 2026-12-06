@@ -28,7 +28,8 @@ to existing buyers, where many people were already going to buy.
      Conversion Lift Study is a managed test against control, set up
      through TikTok representatives, with minimum spend and a run
      length that the page leaves unstated [S16]. Google's Conversion
-     Lift based on users is not available to all accounts, needs a
+     Lift based on users (home for these minimums: the paid specialist
+     pack, bidding file) is not available to all accounts, needs a
      campaign budget of at least USD 5,000 and at least 1,000 observed
      conversions a month, runs at least 7 days (over 14 days
      recommended), and needs consistent conversions in a 7 to 14 day
@@ -72,9 +73,11 @@ profitable channel from an unprofitable one.
 
 Decision rules [judgment]:
 - Platform lift studies: only when the platform's stated minimums are
-  met (above). Sahaab at AED 25,000 a month and Daleel at AED 18,000 do
-  not meet Google's USD 5,000 campaign-budget and 1,000 conversion
-  minimums [S93]; do not promise a lift study.
+  met (above; the home for learning-phase volumes and conversion-lift
+  minimums is the paid specialist pack, its bidding file: quote that
+  file's figures, not these). Sahaab at AED 25,000 a month and Daleel
+  at AED 18,000 do not meet Google's USD 5,000 campaign-budget and
+  1,000 conversion minimums [S93]; do not promise a lift study.
 - Randomised email or SMS holdouts: possible for any client with a list
   of several thousand and a meaningful purchase rate; size them first
   (see below).

@@ -26,7 +26,12 @@ duplication is in [server-side events](server-side-and-dedup.md).
    [consent and privacy](consent-and-privacy.md)).
 7. Every event and parameter is in the measurement plan with an owner;
    an event not in the plan is removed at the next audit.
-8. A standard property allows 30 key events [S125]; mark far fewer.
+8. Analytics limits on a standard property [S125][S82]: 30 key events
+   (mark far fewer); 50 event-scoped custom dimensions and 25
+   user-scoped ones [S125]; 25 parameters per event, each parameter
+   value up to 100 characters, event and parameter names up to 40 [S82].
+   Register a custom parameter as a dimension only when a report needs
+   it, because the 50 are shared by every event.
 
 ## What counts as a conversion
 
@@ -68,7 +73,11 @@ contribution of that customer (see [unit economics](unit-economics.md)).
 
 - `page_view` (automatic).
 - `view_service` (custom): service page viewed; parameter `service`.
-- `form_start` (custom): first field focused. Secondary.
+- `form_start` (custom): first field focused. Secondary. This is the
+  name for a form started but not finished; a form finished is
+  `generate_lead`.
+- `booking_start` (custom): the booking flow opened (a service or slot
+  chosen). Secondary. A booking finished is `booking_confirmed`.
 - `generate_lead` (recommended): form submitted successfully. Optional
   `value`, `currency`, `lead_source` [S60].
 - `click_to_call` (custom): tap on a tel link. Secondary unless call
@@ -76,6 +85,9 @@ contribution of that customer (see [unit economics](unit-economics.md)).
 - `call_connected` (custom): from call tracking, with `duration`; a
   call over a set length (60 seconds as a default [judgment]) is the
   primary call conversion.
+- `chat_started` (custom): a website chat opened by the visitor with
+  a first message. Secondary. `chat_lead`: the chat captured contact
+  details or a booking request. Primary where chat is a lead route.
 - `click_whatsapp` (custom): tap on the chat link. A tap is not a
   conversation; the conversation start is imported from the messaging
   data if it can be.
