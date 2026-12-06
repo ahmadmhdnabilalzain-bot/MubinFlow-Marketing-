@@ -1,0 +1,86 @@
+# Playbook: TikTok
+
+Verified: 2026-12-06
+
+## Trigger
+
+A consumer client with product or personality content to film weekly
+(Rimal has 6,300 followers). Not for a client that cannot film
+regularly, or that sits in a prohibited paid category (see below).
+
+## What TikTok says drives recommendations
+
+- Signals from the user (videos watched, finished, liked, skipped,
+  follows), the video (captions, sounds, hashtags, length, post time)
+  and, with lower weight, device and account settings such as language
+  and country. [S79][S80]
+- The system predicts the chance a viewer will like, share, comment,
+  follow, finish or skip; content from the viewer's region is included,
+  and a similarity check adds variety. [S79]
+- TikTok states that follower count and past hits are not direct
+  factors, and that finishing a longer video is a strong signal. [S80]
+  The newsroom text is from 2020; weigh it with the Transparency page.
+
+## Steps
+
+1. Set the job: discovery of new buyers, not a catalogue. Done when
+   the platform strategy says so.
+2. Brief with the [video brief playbook](video-brief.md): hook in the
+   first second, one idea, finishable length; shorter is safer until
+   completion rate is known [judgment]. Done when the brief is signed.
+3. Write a search-led caption: what the video is, in the words the
+   viewer would type, in the language of the voice. [S79]
+4. Use sounds from the Commercial Music Library for a business
+   account; business accounts see only commercial sounds. [S88]
+5. Switch on the commercial content disclosure for any paid or
+   own-brand promotional post: "Your brand" or "Branded content";
+   branded content cannot be private. [S82][S87] TikTok may remove or
+   restrict undisclosed posts. [S87]
+6. Label realistic AI content; TikTok auto-labels uploads that carry
+   C2PA credentials. [S89][S90]
+7. Publish and log; check comments in the first hour.
+
+## Prohibited paid categories
+
+TikTok's branded content policy lists prohibited industries that
+include some pharma, healthcare and cosmetic clinic content,
+professional services such as legal and accounting, weight loss and
+sensitive religious content. [S86] A clinic or an advisory firm does
+not run branded content or paid creators on TikTok until the policy
+page is re-read for that category; organic educational posts follow
+the community guidelines and client sign-off.
+
+## Automation
+
+- Direct Post API: 6 init requests a minute per user token, 2,200
+  character caption, about 15 posts a day per creator account. [S82][S83]
+- Unaudited apps can only post private (SELF_ONLY) content, to at
+  most 5 users in 24 hours; an audit lifts it. [S83]
+- Video: MP4 recommended, 23 to 60 fps, up to 4 GB; API accepts up to
+  10 minutes but the creator's own cap may be 3 minutes. [S84]
+- The posting UI must show the user consent, privacy choice and no
+  default; promotional watermarks are not allowed. [S83]
+- Automatic messages exist only for advanced-access and verified
+  business accounts: welcome message, keyword reply, suggested
+  question, prompts. [S92]
+- Ad comments can be filtered by blocked words. [S91]
+
+## Decision points
+
+- Client wants trends daily: no; two trend-led posts a month inside
+  the brand, see [trend monitoring](trend-monitoring.md).
+- Client wants to post the same file as Instagram with its watermark:
+  export clean from the master. [S59]
+- Creator-led work: TikTok One is TikTok's channel for vetted creators
+  and agencies. [S93]
+
+## Failure modes
+
+- Views high, enquiries nil: the hook sold entertainment, not the
+  product; add the offer in the payoff.
+- A song cleared for personal use in a business post: use the library.
+  [S88]
+
+## Effort
+
+Three to four videos a week is 10 to 14 hours including editing.
