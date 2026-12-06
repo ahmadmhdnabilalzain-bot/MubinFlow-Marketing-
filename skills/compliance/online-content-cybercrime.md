@@ -12,7 +12,7 @@ this file covers what the content does to people and public order.
 - Federal Decree-Law 34 of 2021 on Combatting Rumours and Cybercrimes.
   In force 2 January 2022. It applies to acts committed outside the UAE
   that affect the UAE, its residents or its interests, or were planned
-  or financed inside it (Art. 69) [S37]. The u.ae portal names it as the
+  or financed inside it (Art. 69) [S37][S83]. The u.ae portal names it as the
   law that applies on social media [S38].
 - Federal Decree-Law 55 of 2023 on Media Regulation, in force
   1 December 2023. Media content standards bind media individuals and
@@ -25,13 +25,13 @@ standards that Article 19 of the Cybercrime law enforces against
 whoever runs a page. Read both for any brand account.
 
 Penalty figures below come from the text of Decree-Law 34 of 2021
-as published on the legislation portal [S37]. Amounts under the Media
+as published on the legislation portal [S37][S83]. Amounts under the Media
 law's penalties resolution (Cabinet Resolution 42 of 2025) were not
 opened; give no figure for it [unverified].
 
 ## 2. Provisions that touch posts and comments
 
-All from [S37]; the portal notes that the Arabic text prevails.
+All from [S37][S83]; the portal notes that the Arabic text prevails.
 
 - Art. 43, defamation and slander: insulting another, or attributing a
   quality that exposes them to punishment or contempt, by network or
@@ -66,18 +66,18 @@ All from [S37]; the portal notes that the Arabic text prevails.
   appeal does not suspend the duty.
 - Art. 55: renting or buying ad space on an account the authorities
   consider offensive is penalised as the account itself is. Check where
-  paid placements run [S37].
+  paid placements run [S37][S83].
 - Art. 48: misleading advertising by network: AED 20,000 to 500,000,
-  imprisonment and/or fine. Detail is in the consumer file [S37].
+  imprisonment and/or fine. Detail is in the consumer file [S37][S83].
 - Art. 34 (public morals) and Art. 37 (blasphemy) are in the law's
-  table of contents; their text was not read for this file [S37].
+  table of contents; their text was not read for this file [S37][S83].
 - Discrimination, hatred and contempt of religion: a separate Federal
   Decree-Law 34 of 2023, named by u.ae; its text was not opened
   [S38][unverified].
 
 "Illegal content" is defined as content that is itself a crime, or
 whose circulation would harm UAE security, public health, public peace
-or foreign relations [S37]. The Media content standards list respect for
+or foreign relations [S37][S83]. The Media content standards list respect for
 religions, national symbols and institutions, privacy, and no rumours or
 false news [S38].
 
@@ -88,7 +88,7 @@ comments. What the text gives:
 
 - The author is liable under Art. 43, 44, 52.
 - The page administrator is exposed under Art. 19 and, once an order
-  arrives, under Art. 53 [S37].
+  arrives, under Art. 53 [S37][S83].
 - Whoever re-posts, quotes or "shares" a defamatory comment becomes a
   publisher. Do not repost an offending comment to rebut it.
 
@@ -121,7 +121,7 @@ paid ad pushed traffic from the wrong audience.
 ## 5. Posting about people, rivals and events
 
 - Never name or show a private person in a post critical of them. Truth
-  is not a defence if the aim is to harm (Art. 44) [S37].
+  is not a defence if the aim is to harm (Art. 44) [S37][S83].
 - Never post a photo of staff, patients, customers or passers-by
   without consent that can be proven (written or logged). Event
   crowds: signage at entry plus a photographer's note, and keep close-ups
@@ -129,11 +129,11 @@ paid ad pushed traffic from the wrong audience.
 - Rival comparisons: factual, dated, sourced; no adjectives about
   people. Hand to a person if a rival is named.
 - News and statistics: link to an official source. If the official line
-  differs, drop the post (Art. 52) [S37].
+  differs, drop the post (Art. 52) [S37][S83].
 - Memes, jokes and satire touching state, religion, rulers or
-  national symbols: do not publish (Art. 25) [S37].
+  national symbols: do not publish (Art. 25) [S37][S83].
 - Do not use an AI image or edited clip of a real person in a way that
-  could insult them (Art. 44 on edited material) [S37].
+  could insult them (Art. 44 on edited material) [S37][S83].
 
 ## 6. Crisis handling: decision rules
 
@@ -142,7 +142,7 @@ Triage in this order; done when the class and owner are recorded.
 1. Safety or an emergency: stop all scheduled posts, follow official
    channels only. During an emergency, post nothing that is not from an
    official source: the false-news penalty rises in crises (Art. 52(2))
-   [S37].
+   [S37][S83].
 2. Illegal content on the page (defamation, privacy, hate): remove,
    preserve evidence, notify a person within the hour.
 3. A false rumour about the client: do not repeat it; publish one
@@ -150,7 +150,7 @@ Triage in this order; done when the class and owner are recorded.
 4. A genuine service failure: acknowledge, state action, name a contact.
    No blame on customers; no deleted complaints.
 5. A government or authority order: comply inside the period stated;
-   asking for review does not suspend the duty (Art. 62, 64) [S37].
+   asking for review does not suspend the duty (Art. 62, 64) [S37][S83].
 6. Pause paid media on the affected posts and automated replies.
 
 Reporting channel for the public: the Media Council's A'men platform

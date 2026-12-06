@@ -53,20 +53,25 @@ licence to post?". Rules here changed in 2025 and 2026; check dates.
   and health, finance, education and food ads need the relevant
   authority's approval [S1][S2][S7].
 
-## Conditions, fees and timing (secondary source, confirm)
+## Conditions, fees and timing
 
-All of this comes from one law firm note [S7]; the NMA service page
-was not opened for this pack. Confirm before quoting to a client.
+The two sources conflict. The regulator's own page [S4] is first and
+governs; the law-firm note [S7] is secondary. Confirm before quoting.
 
-- Applicant at least 18, a valid UAE trade or freelancer licence that
-  permits media or advertising activity, and a police-cleared
-  certificate of good conduct [S7].
+- NMA page [S4]: the permit lasts one year and is renewable; a
+  visitor permit lasts three months and is renewable. Conditions
+  include good conduct and no past media-content violations [S4].
+- Law-firm note [S7], which differs from the page: applicant at least
+  18 with a valid UAE trade or freelancer licence permitting media or
+  advertising activity, and a police-cleared certificate of good
+  conduct [unverified].
 - Apply on the NMA online portal; usually issued within a few working
   days once documents are in order [S7].
 - Fee: free for three years for citizens and residents who registered
-  before the deadline; AED 1,000 annual renewal from year four [S7].
+  before the deadline; AED 1,000 annual renewal from year four. This
+  conflicts with the one-year term on the NMA page [unverified].
 - Visitors: permit through a licensed local agency, AED 500 for three
-  months, renewable once for a further three [S7].
+  months, renewable once for a further three [unverified].
 - Holders display the permit number on the profile, advertise only
   through the registered account, and may not lend the account [S7].
 - Deadline history: announced mid-2025 with an October 2025 deadline,

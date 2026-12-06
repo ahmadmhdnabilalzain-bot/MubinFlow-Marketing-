@@ -12,6 +12,14 @@ Honest summary first: I found no UAE rule that mentions cookies by
 name outside the DIFC. Do not tell a client "the UAE has a cookie law"
 or "the UAE has no cookie rules". Say what is below.
 
+Client wording [judgment]: "We found no UAE-wide rule that names
+cookies. The federal data law still requires a valid basis and clear
+consent for personal data, so we build one consent banner to the
+stricter DIFC standard. It costs a little conversion on consented
+tracking and removes the risk of re-doing the setup if a cookie rule
+arrives. Visitors from the EU and UK are covered by their own laws."
+Say it plainly; do not describe it as legal advice.
+
 Onshore UAE (PDPL, Federal Decree-Law 45 of 2021):
 - No cookie-specific article in the text. [S21]
 - The definition of personal data lists the "electronic identifier"

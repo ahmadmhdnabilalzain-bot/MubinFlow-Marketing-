@@ -113,7 +113,12 @@ UAE-specific entries found [S105]
 - Alcohol: Snap does not permit targeting alcohol ads to the UAE.
 - Dating: the UAE is on the list where dating ads cannot be targeted.
 - Prescription medicines: the UAE is on the allowed-targeting list;
-  supplements and medicines still need Snap pre-approval.
+  supplements and medicines still need Snap pre-approval. WARNING: a
+  platform allowing targeting does not make the ad lawful. Local law
+  is stricter: medical products need Emirates Drug Establishment
+  approval first. Stop and read the medical-products section of
+  [healthcare advertising](healthcare-advertising.md) before any
+  medicine ad.
 - Gambling: the lottery list names other Middle East countries, not
   the UAE. Treat UAE gambling ads as not allowed.
 - Plastic surgery and some other categories need 18+ targeting.

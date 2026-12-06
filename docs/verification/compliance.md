@@ -46,7 +46,7 @@ research: 2026-12-06.
 
 - Line length: pass.
 - Pack validator: all checks pass except the 300-line limit on
-  `sources.md`, which holds 110 source blocks of eight lines each.
+  `sources.md`, which holds 111 source blocks of eight lines each.
   The minimum source count in `org/packs.json` cannot be met within
   300 lines, so the two rules conflict.
 

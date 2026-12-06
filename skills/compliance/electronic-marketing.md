@@ -30,7 +30,8 @@ calls; stop and ask a person before drafting (see section 9) [S31].
 
 ## 2. Telemarketing rules (Cabinet Resolution 56 of 2024)
 
-Hard rules from the text [S31]:
+Hard rules from the text [S31]. Every article below was re-read
+against the resolution text on 2026-12-06 and matches:
 
 - Calling window: 9:00 am to 6:00 pm only (Art. 5(3)).
 - No call-back after a refusal on the first call (Art. 5(4)).
@@ -103,6 +104,24 @@ promotional SMS and WhatsApp inside 09:00 to 18:00 [judgment]. Cost of
 the cautious rule: a lost evening send slot. Cost of the other rule
 being wrong: a breach.
 
+Block commands, as TDRA's FAQ writes them [S35]: send BALL to 7726
+to block all promotional senders; send "B <sender name>" to block one
+(the FAQ's examples are "B eand" and "B duPomo"); send "B <segment
+name>" for a segment. Only senders whose names start with AD- can be
+blocked this way. Expect your own sender to be blocked this way if
+recipients did not opt in, so read the sender-ID points below.
+
+Vendor checklist before the first send [judgment]:
+- Written confirmation that the sender ID is registered to the
+  client's trade licence and approved as promotional.
+- The vendor's current registration documents, fees and review times
+  in writing.
+- Send window set to 09:00 to 18:00 until a person confirms otherwise.
+- Free stop reply on every promotional message, honoured at once.
+- Opt-in log (who, when, wording shown, source) exported with the
+  list.
+- Complaint contact at the vendor and the telco, named.
+
 Sender-ID registration with e& and du (promotional versus transactional
 IDs, trade-licence and no-objection documents, fees, review times,
 dormant-ID blocking) was not found on an operator page that could be
@@ -119,7 +138,9 @@ fastest route to a blocked sender ID [judgment].
 ## 5. Email
 
 - No UAE federal email-marketing statute or TDRA email annex was found
-  in opened sources. The 2009 policy defines electronic communications
+  in opened sources. Ask TDRA or the client's counsel whether the 2009
+  policy reaches a client's own list; until they answer, apply the
+  working rule below. The 2009 policy defines electronic communications
   to include email and requires opt-in unless an annex says otherwise,
   an unsubscribe in every marketing message, and no charge to
   unsubscribe [S34]. Its duties fall on licensed telcos; whether it
@@ -182,15 +203,17 @@ Done when the number is suppressed and the file is assembled.
 - Cross-border senders texting UAE numbers (UAE link applies) [S34].
 - Any regulator, telco or platform notice.
 
-## 10. Worked example: Rimal Roastery
+## 10. Worked example: Rimal Roastery (fictional)
 
-Rimal's founder wants a Friday 8 pm SMS to 6,000 past buyers: "20% off
-beans". The list was collected at checkout with a pre-ticked box.
-Decision: do not send. A pre-ticked box is weak proof of explicit
-consent under both the TDRA test and the Decree-Law [judgment]. Run a
-double opt-in email first, send only to confirmed contacts, schedule
-for 11 am under an AD- sender, add a free stop reply, and log each
-consent. Message to the client: the slot costs little, an unproven list
+Rimal has a 9,400-address email list on Klaviyo that has only ever
+received a welcome email. The founder asks for a Friday 8 pm SMS to
+"everyone" with "20% off beans". Rimal holds no SMS opt-in list, and
+the email consents were never recorded for SMS.
+Decision: do not send. Email consent does not carry over to SMS under
+the TDRA test or the Decree-Law [judgment]. Send a consented email
+asking subscribers to opt in to SMS, record each reply, and text only
+the confirmed numbers, at 11 am under an AD- sender with a free stop
+reply. Message to the client: the slot costs little, an unproven list
 risks the sender ID.
 
 Guidance for marketers, not legal advice; confirm with the regulator or

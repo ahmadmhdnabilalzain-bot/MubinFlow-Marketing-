@@ -72,9 +72,9 @@ snippets of pages that no longer open; do not quote them to a client.
 
 - Regulator licence: 3 working days listed by MOHAP, after the
   documents are complete [S42].
-- Medical director review: agree a fixed turnaround with the client
-  before the calendar starts. Five working days is a sane default
-  for a clinic with three doctors. [judgment]
+- Medical director review: no sourced figure exists. Get the
+  turnaround in writing from the clinic's licensing contact before
+  the calendar starts, and plan to that figure.
 - Medical claims check by the agency: one working day. [judgment]
 - Rule of thumb: a campaign with new treatment claims needs ten
   working days from brief to first publish; a repeat of an approved
@@ -171,8 +171,9 @@ font size" intent. Put the disclaimer on the same image. [judgment]
 - Creator permits are a separate topic: see the permits file in this
   pack.
 - Medical products may not be advertised, promoted or endorsed
-  through social media influencers, as the EDE reiterated in
-  November 2026 [S44].
+  through social media influencers. This rests on press coverage of an
+  EDE statement, not on the EDE page or a law text I could open
+  [unverified]. Treat it as a stop rule regardless.
 
 Failure mode: an influencer films a "day at the clinic" reel with a
 patient visible in the background. The clinic is liable even if the
@@ -183,8 +184,9 @@ posting. [S41][judgment]
 ## Medical products: prescription medicines, botox, fillers
 
 - EDE approval is required before any medical product advertisement
-  is published or circulated, in any medium, including social media
-  [S44].
+  is published, in any medium. The EDE page says it issues approval
+  for advertising medical products [S43]. That it covers social media
+  rests on press coverage only [unverified].
 - MOHAP transferred advertising approvals for medical products to
   the EDE; the page shows a last-updated date of 30 December 2025
   and no transfer date [S43].

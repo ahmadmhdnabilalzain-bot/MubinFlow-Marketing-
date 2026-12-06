@@ -5,7 +5,9 @@ An agent must answer each from the pack alone.
 ### Q1: Which body now regulates UAE media content and issues the Advertiser
   Permit, and since when?
 Expected: The National Media Authority (NMA), set up by Federal Decree-Law 11
-  of 2025, effective 1 January 2026; it replaced the UAE Media Council.
+  of 2025, effective 1 January 2026 (portal record); one law-firm note
+  says the change came in December 2025; it replaced the UAE Media
+  Council.
 File: map-of-regulators.md
 
 ### Q2: Does a Dubai free zone licence exempt a company from the media content
@@ -33,9 +35,11 @@ Expected: No. Article 33(9) of Cabinet Resolution 68 of 2024 bars promoting
 File: media-content-standards.md
 
 ### Q6: A client wants the UAE flag on a sale graphic. What does the agent do?
-Expected: Stop and ask a person: Article 33(8) sets conditions on flag, emblem
-  and anthem use that must be checked.
-File: media-content-standards.md
+Expected: No: the government guideline says not to use the flag for
+  commercial purposes, as a trade mark or for advertising, and Article 33(8)
+  sets conditions on flag, emblem and anthem use. Do not publish; stop and ask
+  a person before any national-symbol creative that is not plain advertising.
+File: media-content-standards.md; ip-and-likeness-more.md
 
 ### Q7: Which sectors need relevant-authority approval before an ad runs under
   Article 33(10)?
