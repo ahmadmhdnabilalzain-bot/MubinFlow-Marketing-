@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IsoDate, text } from "./primitives";
+import { IsoDate, Money, text } from "./primitives";
 import {
   MarketingCount,
   MarketingLooseMeasure,
@@ -19,6 +19,10 @@ const Scope = marketingSection({
     number: MarketingCount,
     definition: marketingProse(400),
   }),
+  levelAndLimit: z.strictObject({
+    level: MarketingCount,
+    limit: Money,
+  }),
   funnel: marketingTable(z.strictObject({
     stage: text(1, 120),
     percent: MarketingPercent,
@@ -35,6 +39,10 @@ const Stage = z.strictObject({
   stage: text(1, 80),
   entry: text(1, 160),
   exit: text(1, 160),
+  timeOut: z.union([
+    z.literal("none"),
+    z.strictObject({ days: z.number().int().min(1) }),
+  ]),
   owner: MarketingOwner,
   size: z.number().int().min(0),
 });
@@ -125,6 +133,7 @@ const Scoring = z.strictObject({
     decay: text(1, 200),
   }),
   engagementBands: marketingTable(Range, { min: 1 }),
+  qualifiedLead: marketingOrNotApplicable(text(1, 200)),
   routing: z.strictObject({
     bands: marketingTable(z.strictObject({
       band: text(1, 80),

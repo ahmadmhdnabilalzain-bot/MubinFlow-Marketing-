@@ -41,6 +41,8 @@ describe("campaign-build", () => {
     ["a go-live that is words", "body.launchConditions.goLive", "morning"],
     ["a launch check hour that is text",
       "body.launchConditions.checksAtHours.0", "4h"],
+    ["a negative gloss that is a number",
+      "body.targetingDetail.negatives.8.gloss", 5],
     ["no ads", "body.ads.ads", []],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);

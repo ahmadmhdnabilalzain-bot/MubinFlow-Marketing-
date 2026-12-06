@@ -81,9 +81,16 @@
           "$lines": [
             "qualified leads a month, a qualified lead being a",
             "company with at least AED 3 million turnover that",
-            "has booked a discovery call"
+            "has booked a discovery call."
           ]
         }
+      },
+      "levelAndLimit": {
+        "level": {
+          "value": 8,
+          "unit": "count"
+        },
+        "limit": "900.00"
       },
       "funnel": [
         {
@@ -111,27 +118,35 @@
           "stage": "Subscriber",
           "entry": "consented form",
           "exit": "reply",
+          "timeOut": "none",
           "owner": "crm-email-specialist",
           "size": 0
         },
         {
           "stage": "Lead",
-          "entry": "enquiry, download",
-          "exit": "booked, 90 d",
+          "entry": "enquiry",
+          "exit": "booked",
+          "timeOut": {
+            "days": 90
+          },
           "owner": "crm-email-specialist",
           "size": 1900
         },
         {
           "stage": "Qualified",
           "entry": "fit B+, band 2+",
-          "exit": "booked, 60 d",
+          "exit": "booked",
+          "timeOut": {
+            "days": 60
+          },
           "owner": "crm-email-specialist",
           "size": 0
         },
         {
           "stage": "Discovery held",
-          "entry": "call took place",
+          "entry": "call held",
           "exit": "proposal",
+          "timeOut": "none",
           "owner": {
             "person": "Arjun (business dev)"
           },
@@ -141,6 +156,7 @@
           "stage": "Proposal",
           "entry": "proposal sent",
           "exit": "won, lost",
+          "timeOut": "none",
           "owner": {
             "person": "Arjun (business dev)"
           },
@@ -148,17 +164,19 @@
         },
         {
           "stage": "Customer",
-          "entry": "engagement signed",
+          "entry": "signed",
           "exit": "ends",
+          "timeOut": "none",
           "owner": {
-            "person": "Hessa (managing partner)"
+            "person": "Hessa (partner)"
           },
           "size": 0
         },
         {
           "stage": "Renewal",
-          "entry": "60 days before end",
-          "exit": "renewed, ended",
+          "entry": "60 d before end",
+          "exit": "renewed",
+          "timeOut": "none",
           "owner": {
             "person": "Arjun (business dev)"
           },
@@ -445,6 +463,7 @@
           "range": "40 or more"
         }
       ],
+      "qualifiedLead": "fit grade B or better and engagement band 2 or more.",
       "routing": {
         "bands": [
           {
