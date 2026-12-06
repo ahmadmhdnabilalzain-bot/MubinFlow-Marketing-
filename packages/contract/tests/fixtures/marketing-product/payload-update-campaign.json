@@ -1,0 +1,10 @@
+{
+  "type": "update-campaign",
+  "campaign": "00000000-0000-4000-8000-000000000050",
+  "changes": {
+    "name": "December traffic",
+    "placements": [
+      "feed"
+    ]
+  }
+}

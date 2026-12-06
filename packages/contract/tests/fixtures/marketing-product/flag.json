@@ -1,0 +1,15 @@
+{
+  "id": "548e4d9d991f9cbaa68cc5feb937f3342e814809c1f7db59472cc5729a293afc",
+  "client": "sample-cafe",
+  "subject": {
+    "type": "action",
+    "id": "00000000-0000-4000-8000-000000000010"
+  },
+  "never": "spend-above-a-limit",
+  "raisedAt": "2026-12-06T09:00:00Z",
+  "route": "rule",
+  "evidence": [
+    "amount-over-limit",
+    "paid-action"
+  ]
+}

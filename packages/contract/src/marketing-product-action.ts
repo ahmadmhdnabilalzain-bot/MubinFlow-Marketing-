@@ -25,7 +25,8 @@ import {
 export const MarketingActionPayload = z.strictObject({
   type: z.enum([
     "post", "campaign", "audience", "boost", "reply", "pause",
-    "activate", "account-limit", "charge", "report",
+    "activate", "account-limit", "charge", "report", "remove-post",
+    "moderate", "update-campaign", "raise-campaign-total",
   ]),
   ref: Id,
   hash: MarketingHash,
@@ -44,7 +45,8 @@ export const MarketingAllowedBy = z.discriminatedUnion("by", [
 
 /** Where a stored action stands. */
 export const MarketingActionState = z.enum([
-  "stored", "held", "leased", "done", "failed", "refused", "cancelled",
+  "stored", "held", "leased", "awaiting-holder", "done", "failed",
+  "refused", "cancelled",
 ]);
 
 /** What an action acts on, by id: a calendar slot, a campaign, a
@@ -122,6 +124,7 @@ export const MarketingAction = z.strictObject({
   state: MarketingActionState,
   attempts: z.number().int().min(0),
   leaseUntil: Timestamp.optional(),
+  awaitingSince: Timestamp.optional(),
   answerData: z.json().refine(
     (v) => JSON.stringify(v).length <= ANSWER_MAX,
     { message: "an answer is at most 16 KB" }).optional(),
@@ -130,6 +133,10 @@ export const MarketingAction = z.strictObject({
   checkTarget(a, ctx);
   if (a.state === "leased" && !a.leaseUntil) {
     fail(ctx, ["leaseUntil"], "a leased action has a lease end");
+  }
+  if (a.state === "awaiting-holder" && !a.awaitingSince) {
+    fail(ctx, ["awaitingSince"],
+      "an action awaiting the holder carries when it began to wait");
   }
   if (a.state === "done" && a.attempts < 1) {
     fail(ctx, ["attempts"], "a done action was attempted");

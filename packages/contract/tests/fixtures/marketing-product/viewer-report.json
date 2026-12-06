@@ -10,7 +10,8 @@
       "range": {
         "startMs": 0,
         "endMs": 5000
-      }
+      },
+      "problemFound": false
     },
     {
       "question": "artefacts",
@@ -20,7 +21,8 @@
       "range": {
         "startMs": 0,
         "endMs": 5000
-      }
+      },
+      "problemFound": false
     },
     {
       "question": "lips-and-sound",
@@ -30,7 +32,8 @@
       "range": {
         "startMs": 0,
         "endMs": 5000
-      }
+      },
+      "problemFound": false
     },
     {
       "question": "product-true",
@@ -40,7 +43,8 @@
       "range": {
         "startMs": 0,
         "endMs": 5000
-      }
+      },
+      "problemFound": false
     },
     {
       "question": "names-and-prices-said",
@@ -50,7 +54,8 @@
       "range": {
         "startMs": 0,
         "endMs": 5000
-      }
+      },
+      "problemFound": false
     },
     {
       "question": "voice-tone",
@@ -60,7 +65,8 @@
       "range": {
         "startMs": 0,
         "endMs": 5000
-      }
+      },
+      "problemFound": false
     },
     {
       "question": "music-mood-and-tempo",
@@ -70,7 +76,8 @@
       "range": {
         "startMs": 0,
         "endMs": 5000
-      }
+      },
+      "problemFound": false
     },
     {
       "question": "words-on-screen-readable",
