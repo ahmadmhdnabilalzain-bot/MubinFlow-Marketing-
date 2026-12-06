@@ -14,9 +14,9 @@ laser hair removal consultation, English and Arabic.
   more than AED 260 each (`marketing-strategy`).
 - Success measure: booked consultations per 100 landing sessions,
   baseline set in the first 4 weeks (tracking counts page views only
-  today, so no baseline exists); lead-quality gate: at least 70% of
-  booked consultations attended [judgment, to be revised with the
-  clinic's own show rate].
+  today, so no baseline exists); lead-quality gate: at least 72% of
+  booked consultations attended, the clinic's current show rate; 48%
+  of attendees buy a treatment, so attendance drives revenue.
 
 ## 2. Message match
 

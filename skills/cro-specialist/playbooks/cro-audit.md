@@ -7,8 +7,9 @@ Effort: 3 to 6 hours for one page, 1 to 2 days for a funnel.
 
 ## Inputs
 
-- `marketing-strategy` (offer, audience, KPIs) and the latest
-  `performance-report`.
+- `marketing-strategy` (offer, audience, KPIs), the latest
+  `performance-report`, the current `optimisation-plan`, and for
+  built pages the `landing-page-build` and `qa-report`.
 - Analytics access, tracking state, ad groups sending traffic.
 - Any recordings, heatmaps, survey answers, sales or chat transcripts.
 - The live page on a real phone and on desktop, in each language.

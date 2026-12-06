@@ -11,7 +11,7 @@ gets about 4,000 sessions a week and few quotes. Audit it."
 Data given: 8 weeks. Sessions 31,500 (mobile 83%). Analytics counts
 page views only. Form: 14 fields, English only. Recordings (20): in 6,
 the phone field shows an error after the visitor types +971 50 123 4567
-or 050 123 4567. Dispatcher log: 214 web form submits, 131 booked jobs.
+or 050 123 4567. Dispatcher log: 214 web form submits, 98 booked jobs.
 Mobile form starts 1,105, mobile submits 150; desktop starts 155,
 submits 64. Ads say "Same-day AC repair"; the headline reads "Welcome
 to Daleel Home Care". The number on the page is plain text. Google

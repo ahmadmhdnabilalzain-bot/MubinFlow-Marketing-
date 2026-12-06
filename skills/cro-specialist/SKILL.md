@@ -44,8 +44,7 @@ and ppc-specialist.
 - Every claim has a source tag or client data; each recommendation
   names its implementer, measure and stop condition.
 - A test plan fixes sample size, duration, stopping rule and
-  sample-ratio check before launch.
-- The artifact passes its checklist and is ready for sign-off.
+  sample-ratio check before launch; artifacts pass their checklist.
 
 ## Acting alone
 

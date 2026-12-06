@@ -27,6 +27,11 @@ question.
 - Review mining: competitor and client reviews for what customers
   value and fear.
 
+## Inputs
+
+`cro-audit` or funnel findings, `marketing-strategy` for the
+audience, `qa-report` for tool installation checks.
+
 ## Steps
 
 1. Write the research question and the decision it will inform. Done

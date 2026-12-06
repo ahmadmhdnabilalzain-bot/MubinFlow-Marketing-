@@ -8,7 +8,8 @@ conversion view.
 
 ## Inputs
 
-Shopify or store analytics, GA4 e-commerce events, payment mix
+`performance-report`, `optimisation-plan`, `qa-report`, Shopify or
+store analytics, GA4 e-commerce events, payment mix
 including cash on delivery (COD), delivery and returns policy,
 reviews, discount history.
 
@@ -41,9 +42,12 @@ reviews, discount history.
    ranked list of fixes.
 5. Payment mix: COD, card, wallets and buy-now-pay-later. COD
    tends to have more failed deliveries and returns (Rimal: 28% of
-   orders, high returns). Decide with the client whether to charge a
-   COD fee, require a deposit, or confirm COD orders by WhatsApp
-   before dispatch. Measure net revenue after returns, not orders.
+   orders; 14% of COD orders are refused at the door). Decide with
+   the client whether to charge a COD fee, require a deposit, or
+   confirm COD orders by WhatsApp before dispatch. Arithmetic: 28%
+   COD x 14% refused = about 3.9% of all orders lost at the door,
+   each with delivery cost and no revenue. Measure net revenue after
+   refusals and returns, not orders.
 6. Email and subscription capture: offer at a point that does not
    block purchase; the subscription option shown as a clear
    choice with the price per delivery.

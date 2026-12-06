@@ -6,7 +6,8 @@ new page. Output: `landing-page-spec`
 
 ## Inputs
 
-`marketing-strategy`, the audience and offer, ad copy and keywords
+`marketing-strategy`, `optimisation-plan`, the audience and offer,
+ad copy and keywords
 from the ppc-specialist, brand rules, proof assets, legal limits.
 
 ## Steps

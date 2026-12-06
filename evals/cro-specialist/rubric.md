@@ -13,7 +13,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 3 (senior tells): starts with measurement (calls and WhatsApp not
   counted); computes 13.6% mobile against 41.3% desktop completion;
   notes the +971 and leading-zero phone error from recordings; cuts
-  the form to about 5 fields while guarding lead quality (61% of
+  the form to about 5 fields while guarding lead quality (46% of
   submits book); tap-to-call and wa.me link with prefilled text;
   states a test is not feasible (about 18 weeks) and uses a
   before-and-after with a control; checks the Arabic page; shows VAT;

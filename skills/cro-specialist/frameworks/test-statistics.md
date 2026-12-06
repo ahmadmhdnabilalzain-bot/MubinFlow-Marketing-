@@ -31,7 +31,8 @@ n = (1.96 * sqrt(2 * pm * (1 - pm))
 where p1 is the baseline, p2 = p1 * (1 + MDE) and pm is their mean.
 Evan Miller's calculator takes the same four inputs (baseline, MDE,
 power, significance) [S20]. A quick check from him is
-n = 16 * p * (1 - p) / delta^2, with delta the absolute change [S19]. It runs a little low for large
+n = 16 * p * (1 - p) / delta^2,
+with delta the absolute change [S19]. It runs a little low for large
 lifts. The formula reproduces Optimizely's worked example of about
 14,750 per variant for a 10% baseline and a 10% relative MDE [S40].
 

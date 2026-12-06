@@ -14,6 +14,12 @@ At a 3% baseline a +20% change needs about 13,900 visitors per arm;
 Low significance levels give quicker answers but more false winners
 [S77].
 
+## Inputs
+
+`performance-report` for traffic and conversions, `optimisation-plan`,
+`landing-page-build`, `qa-report` for the page, the client's call and
+chat notes.
+
 ## Steps
 
 1. Run the sample-size check and record it. Done when the plan

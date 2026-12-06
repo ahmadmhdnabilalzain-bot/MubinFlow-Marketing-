@@ -13,6 +13,11 @@ recordings show phone-number errors (B), accepting any number format
 for mobile visitors will raise form completion from 24% to 30%
 because it removes a blocking error."
 
+## Inputs
+
+The findings of a `cro-audit`, research notes, `optimisation-plan`
+and `performance-report`.
+
 ## Steps
 
 1. One finding becomes one hypothesis. If a finding needs two

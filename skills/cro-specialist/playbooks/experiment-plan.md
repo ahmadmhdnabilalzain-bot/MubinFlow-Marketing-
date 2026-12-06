@@ -5,6 +5,12 @@ Trigger: a Test-lane hypothesis. Output: `experiment-plan`
 Effort: 2 to 3 hours to plan, 1 hour to analyse. Rules and numbers are
 in [test statistics](../frameworks/test-statistics.md).
 
+## Inputs
+
+`optimisation-plan` (what the performance-lead has prioritised), the
+hypothesis from the backlog, `landing-page-build` and `qa-report` for
+the page under test, `performance-report` for the baseline.
+
 ## Steps
 
 1. State the hypothesis and primary metric; one metric only. Done

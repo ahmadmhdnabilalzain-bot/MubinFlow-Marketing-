@@ -4,6 +4,11 @@ Trigger: a test has ended, a fix is ready, or a change must ship.
 Output: a decision note, a roll-out record and a learning-log entry.
 Effort: 1 hour per test.
 
+## Inputs
+
+The signed `experiment-plan`, the test read-out, `qa-report` for
+the shipped page, `optimisation-plan` for what is next.
+
 ## Steps
 
 1. Review the read-out ([checklist](../checklists/test-readout-review.md)):

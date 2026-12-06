@@ -11,7 +11,8 @@ managers and founders into booked discovery calls.
 - Baseline: 16 discovery-call bookings a month across the site; this
   page 1.8% of its sessions book a call (16 of 900).
 - Goal: 25 qualified leads a month at no more than AED 900 each
-  (`marketing-strategy`).
+  (`marketing-strategy`); 22% of qualified leads become clients, so the
+  quality of the call matters more than the number of calls.
 - Sample size per arm at 1.8% baseline, alpha 0.05, power 80%:
   +100% (to 3.6%) needs about 1,270; +50% (to 2.7%) needs about 4,260
   (formula in [test statistics](../frameworks/test-statistics.md)).

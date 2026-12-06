@@ -45,7 +45,7 @@ Fictional client and data, invented for illustration. Follows the
 - Sessions 31,500: mobile 26,145, desktop 5,355.
 - Form starts 1,260 (4.0%): mobile 1,105 (4.2%), desktop 155 (2.9%).
 - Form submits 214: mobile 150 (13.6% of starts), desktop 64 (41.3%).
-- Booked jobs from forms: 131 (61% of submits), per dispatcher log.
+- Booked jobs from forms: 98 (46% of submits), per dispatcher log.
 - Biggest drop: mobile start to submit, 955 lost starts. Segment: Android
   mobile, English page, paid search traffic.
 - All rates above exceed 100 events except Al Ain traffic, which is
@@ -71,7 +71,7 @@ F2. Form has 14 fields on a phone.
   time); the dispatcher asks the rest on WhatsApp.
 - Impact 5, confidence 3, cost 2. Owner: web-developer; copy:
   copywriter. Lead quality guard: share of submits that become booked
-  jobs (61% now).
+  jobs (46% now).
 
 F3. No WhatsApp or call button on the first mobile screen.
 - Evidence (B): taps on the header logo and phone icon image in

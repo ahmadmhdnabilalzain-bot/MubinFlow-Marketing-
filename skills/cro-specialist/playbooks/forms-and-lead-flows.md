@@ -5,6 +5,11 @@ phone-first business. Output: findings and a spec section in a
 `cro-audit` or `landing-page-spec`. Effort: 2 to 4 hours.
 Evidence and rules: [form design](../frameworks/form-design-evidence.md).
 
+## Inputs
+
+`performance-report`, `optimisation-plan`, `qa-report` for the
+current form, the lead log kept by the client.
+
 ## Steps
 
 1. Map every route from interest to contact: form, WhatsApp, call,
