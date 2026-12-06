@@ -234,6 +234,21 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
     `docs/plan/stronger-than-any-agency.md`. RUNNING for it: four
     scouts (`claude/s4-scout-sa`, `-sb`, `-sc`, `-sd`;
     `docs/briefs/s4-scouts-stronger-than-any-agency.md`).
+  - All four scouts' notes are MERGED under `docs/research/`
+    (`s4-sa.md`, `s4-sa-automation-tools.md`, `s4-sb.md`,
+    `s4-sc.md`, `s4-sc-calendar-and-port.md`, `s4-sd.md`,
+    `s4-sd-pieces.md`). Still coming: `s4-sb-leaders.md` (the
+    terms of the highest-ranked models; `LEDGER.md` 4ar) and an
+    owner's checklist with letters to vendors from scout SA
+    (`docs/owner/`). The owner has been asked once for: the first
+    sectors, monthly ceilings, and to start Meta's verification.
+    RUNNING too: `claude/s4-cal`, the Emirates calendar completed
+    (`docs/briefs/s4-cal-uae-calendar.md`). RUNNING for the
+    plan's later phases:
+    `claude/s4-ev`, the agents' tests run for real
+    (`docs/briefs/s4-ev-live-evals.md`); `claude/s4-gm`, made
+    pictures, film, voice and music behind the Media port, with
+    nothing bought (`docs/briefs/s4-gm-made-media.md`).
   - HK was read by an independent reader and is NOT merged. Its
     second round runs in two parts
     (`docs/briefs/s3-hk2-the-case-written-once.md`): part A on

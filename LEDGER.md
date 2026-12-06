@@ -1588,3 +1588,125 @@ The owner's words are in
   what limit, the applications each platform must approve under
   the business's name, when a first piece is published for real,
   and which sectors come first.
+
+### 4aq. No outside workflow tool inside the product (lead, 2026-12-06)
+
+The owner asked whether the product needs n8n workflows, since it
+is to run on its own. The lead's call:
+
+- **No.** The product's own engine is the workflow: the order of
+  work, who may review and sign, the holds for a person, the
+  money rules and the audit chain live there and in one place
+  only. A second tool that also decides what runs next would
+  split those rules in two.
+- **At the edge only, if at all.** A tool of that kind could
+  serve as one adapter behind the Connector port, to reach a
+  platform or a client's own systems. Whether any is worth using
+  turns on its terms for a product that acts on many clients'
+  own account grants, on what it covers and on its price: scout
+  SA brings those back with sources before anything is chosen.
+- **Schedules** (a daily trend note, a weekly rival note, reading
+  results) are jobs of the host platform, entered through the
+  product's own services.
+
+### 4ar. The model for made media is chosen on quality (lead, 2026-12-06)
+
+The owner asked whether the best model of each kind had been
+chosen. It had not: the first choices in the scout's note weighed
+price and terms with quality. The lead's call, for the owner's aim
+(4ap):
+
+- **Quality first.** Price only breaks a tie. A model's terms can
+  rule it out (training on a client's material, no right to use
+  the output in adverts, no use for many clients).
+- **Chosen by test, and chosen again.** The public rankings do
+  not test Arabic, a brand kept true or a product kept true, and
+  they change month by month. The choice for each kind is made
+  by a blind test on our own briefs with native Gulf readers, and
+  re-made on a schedule. In the product the model is a setting;
+  every call records the provider, the model and its version.
+- **What the rankings said on this date** is in
+  `docs/research/s4-sb.md` and its follow-up note on the leaders.
+
+### 4as. The bar for film is a studio's trailer (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-38.md`.
+
+- **The bar.** The owner's standards are "extremely high": the
+  product should be able to make a trailer of the quality a
+  Hollywood studio releases for a superhero film. The film is
+  named as a measure of craft. A known character, a studio's
+  property or a real person's face or voice is never made for a
+  client without the right to it.
+- **What the lead told the owner, and holds to.** The lead is not
+  sure that the models first named are the strongest: one public
+  ranking was read, it leaves well-known makers out, and it does
+  not test what matters most here. No service the lead can
+  verify makes a studio trailer from one request. The best made
+  films are built shot by shot through a pipeline of design,
+  many takes, choice, enlargement, repair, the cut, sound and
+  grade. How close that gets is to be established from sources,
+  never promised.
+- **What follows.** Scout SE
+  (`docs/briefs/s4-scout-se-cinematic.md`) brings back the
+  rankings cross-checked, how the best made films were built,
+  what a studio trailer has that they lack, what may not be
+  made, and a costed pipeline. The plan gains a film unit in
+  its making phase once that is read.
+- **Decisions this will put to the owner:** a tier of film with
+  many takes a shot and its own budget (the two-attempt rule of
+  4k would not hold there), and which services are paid for it.
+
+### 4at. The whole agency recommends, before any content (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-39.md`.
+
+- **The test.** Before any content is generated the owner wants
+  proof that the product works as an agency running on its own
+  with full power: given a client's website, the agency says what
+  it recommends, and every one of the eighteen agents takes part.
+- **What the lead found.** The product could not do this: it
+  starts after a sale, and the search, conversion, email and
+  website services wait for their connections (4o), so their
+  specialists had no part, and the makers of copy and design
+  came in only at a piece.
+- **The lead's call.** A stage is built in the product for it
+  (`docs/briefs/s4-as-the-agency-recommends.md`): nine
+  assessments, each by a specialist and signed by its lead; one
+  recommendation written by the account manager, reviewed by the
+  six heads of the other disciplines and signed by the managing
+  director; a tool that lets an agent see the client's site. The
+  recommendation says plainly what the product can do today and
+  what waits for a connection, and promises no result. The client
+  then chooses.
+- **Content waits.** The client run in hand stops when the plan
+  waits for the client; no piece is generated before the owner
+  has seen the test.
+
+### 4au. Film is edited, not only generated (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-40.md`.
+
+- **The rule.** A client's film may need several shots, from
+  several angles and sources, combined, trimmed, graded,
+  relit, given effects and finished, as an editor does in an
+  editing program. The agents must be able to do all of it.
+- **What the lead found.** No agent is given to editing alone:
+  the knowledge is a shared pack (`video-editing`) held by the
+  graphic designer, who makes the film. The studio can join,
+  ramp speed, grade and finish clips it is handed, but there is
+  no bench for looking at footage, choosing takes, aligning
+  angles, matching colour or steadying a shot, and nothing for
+  relighting or cutting a subject out.
+- **The lead's call.** An agent cannot work a program's
+  windows, so the powers of one are built as data and results
+  it can look at (`docs/briefs/s4-ed-the-edit-suite.md`), on
+  FFmpeg and the studio; what needs a model or a service
+  (relighting, cut-outs, enlargement) is refused until one is
+  connected, and scout SE prices those.
+- **For the owner to decide:** whether the roster gains a film
+  editor of its own, a nineteenth agent under the creative
+  director; the lead recommends it.
