@@ -6,7 +6,13 @@ import { chromium, type Browser, type Page } from 'playwright-core';
 import { findChromium } from './browser';
 import { bundleRuntime, pageHtml } from './page';
 import type { Prepared } from './scene';
-import { averagePngs, blurTimes } from './media';
+import { blurTimes } from './media';
+import { averageFast } from './average';
+import {
+  cdpShooter, playwrightShooter, stepTimes, type Shooter,
+} from './capture';
+import { PROBE_JS, type TextBox } from './layout-probe';
+import { orderedPool } from './ordered';
 import type { InkBox, Ratio } from './runtime';
 import { finishFrame } from './finishrun';
 
@@ -17,6 +23,12 @@ export interface MarketingStudioRenderer {
   readonly name: string;
   /** PNG bytes of each requested frame, in the order given. */
   capture(frames: readonly number[]): Promise<Buffer[]>;
+  /** Every frame in order, handed on one by one as it is ready, with
+   * several pages working ahead. Memory is bounded by a window. */
+  stream(frames: readonly number[],
+    sink: (png: Buffer, index: number) => Promise<void>): Promise<void>;
+  /** Every piece of read text laid out in the page at a frame. */
+  layout(frame: number): Promise<TextBox[]>;
   /** Boxes of the ink (read text) in a frame, in canvas pixels. */
   ink(frame: number): Promise<InkBox[]>;
   /** PNG of a frame with the ink hidden: what the text sits on. */
@@ -33,12 +45,20 @@ const ARGS = ['--no-sandbox', '--font-render-hinting=none',
   '--disable-gpu-vsync', '--hide-scrollbars',
   '--allow-file-access-from-files'];
 
+export interface OpenOptions {
+  /** Draft: pictures at this share of the size (0.25 to 1), no
+   * sub-frame blur, no finish chain. Not for delivery. */
+  draft?: number;
+  /** Capture with Playwright's own screenshot (the reference path). */
+  reference?: boolean;
+}
+
 async function openPage(
-  browser: Browser, pre: Prepared, url: string,
+  browser: Browser, pre: Prepared, url: string, scale: number,
 ): Promise<Page> {
   const { width, height } = pre.composition.canvas;
   const page = await browser.newPage({ viewport: { width, height },
-    deviceScaleFactor: pre.composition.render.scale });
+    deviceScaleFactor: scale });
   page.on('pageerror', (e) => { throw e; });
   await page.goto(url);
   await page.evaluate(() => window.__studio.ready());
@@ -50,50 +70,57 @@ class PageRenderer implements MarketingStudioRenderer {
   constructor(
     private browser: Browser,
     private pages: Page[],
+    private shooters: Shooter[],
     private pre: Prepared,
+    private draft: number | null,
   ) {}
 
-  /** One frame; a load that failed under pressure is retried, and a
-   * frame that still fails stops the render rather than being wrong. */
-  private async shot(page: Page, frame: number): Promise<Buffer> {
-    for (let attempt = 1; ; attempt++) {
-      try {
-        await page.evaluate((f) => window.__studio.seek(f), frame);
-        return await page.screenshot({ type: 'png',
-          animations: 'disabled' });
-      } catch (e) {
-        if (attempt >= 3) throw e;
-      }
-    }
-  }
-
   /** An output frame: the blurred, downscaled picture, then the finish
-   * chain (nothing is decoded when no step is active). */
-  private async frame(page: Page, f: number): Promise<Buffer> {
-    return finishFrame(this.pre.composition, f, await this.blurred(page, f));
+   * chain (nothing is decoded when no step is active). A draft is the
+   * plain picture at its own size. */
+  private async frame(lane: number, f: number): Promise<Buffer> {
+    const shooter = this.shooters[lane] as Shooter;
+    if (this.draft !== null) return shooter.shot(f);
+    const blurred = await this.blurred(shooter, f);
+    const t = Date.now();
+    const done = finishFrame(this.pre.composition, f, blurred);
+    stepTimes.finish += Date.now() - t;
+    return done;
   }
 
-  private async blurred(page: Page, f: number): Promise<Buffer> {
+  private async blurred(shooter: Shooter, f: number): Promise<Buffer> {
     const r = this.pre.composition.render;
     const { width, height } = this.pre.composition.canvas;
     const times = blurTimes(f, r.blurSamples, r.shutter);
     const shots: Buffer[] = [];
-    for (const t of times) shots.push(await this.shot(page, t));
+    for (const t of times) shots.push(await shooter.shot(t));
     if (times.length === 1 && r.scale === 1) return shots[0] as Buffer;
-    return averagePngs(shots, r.scale > 1 ? { w: width, h: height } : null);
+    const t = Date.now();
+    const avg = await averageFast(shots,
+      r.scale > 1 ? { w: width, h: height } : null);
+    stepTimes.average += Date.now() - t;
+    return avg;
   }
 
   async capture(frames: readonly number[]): Promise<Buffer[]> {
     const out: Buffer[] = new Array(frames.length);
-    let next = 0;
-    const work = async (page: Page) => {
-      while (next < frames.length) {
-        const i = next++;
-        out[i] = await this.frame(page, frames[i] as number);
-      }
-    };
-    await Promise.all(this.pages.map(work));
+    await this.stream(frames, async (png, i) => { out[i] = png; });
     return out;
+  }
+
+  async stream(
+    frames: readonly number[],
+    sink: (png: Buffer, index: number) => Promise<void>,
+  ): Promise<void> {
+    await orderedPool(frames.length,
+      (i, lane) => this.frame(lane, frames[i] as number), sink,
+      { workers: this.pages.length });
+  }
+
+  async layout(frame: number): Promise<TextBox[]> {
+    const page = this.pages[0] as Page;
+    await page.evaluate((f) => window.__studio.seek(f), frame);
+    return page.evaluate(PROBE_JS) as Promise<TextBox[]>;
   }
 
   async ink(frame: number): Promise<InkBox[]> {
@@ -129,7 +156,7 @@ class PageRenderer implements MarketingStudioRenderer {
 
 /** Opens the page renderer on a prepared composition (stage folder). */
 export async function openRenderer(
-  pre: Prepared, stage: string, workers = 2,
+  pre: Prepared, stage: string, workers = 2, opts: OpenOptions = {},
 ): Promise<MarketingStudioRenderer> {
   const exe = findChromium();
   if (!exe) throw new Error('no Chromium found; set MARKETING_STUDIO_CHROMIUM');
@@ -137,9 +164,11 @@ export async function openRenderer(
     pageHtml(pre, await bundleRuntime()));
   const browser = await chromium.launch({ executablePath: exe, args: ARGS });
   const url = `file://${path.resolve(stage, 'index.html')}`;
-  const pages: Page[] = [];
-  for (let i = 0; i < workers; i++) {
-    pages.push(await openPage(browser, pre, url));
-  }
-  return new PageRenderer(browser, pages, pre);
+  const scale = opts.draft ?? pre.composition.render.scale;
+  const pages = await Promise.all(Array.from({ length: workers },
+    () => openPage(browser, pre, url, scale)));
+  const shooters = await Promise.all(pages.map((p) => (opts.reference
+    ? playwrightShooter(p) : cdpShooter(p))));
+  return new PageRenderer(browser, pages, shooters, pre,
+    opts.draft ?? null);
 }
