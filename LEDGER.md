@@ -1657,3 +1657,30 @@ The owner's words are in
 - **Decisions this will put to the owner:** a tier of film with
   many takes a shot and its own budget (the two-attempt rule of
   4k would not hold there), and which services are paid for it.
+
+### 4at. The whole agency recommends, before any content (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-39.md`.
+
+- **The test.** Before any content is generated the owner wants
+  proof that the product works as an agency running on its own
+  with full power: given a client's website, the agency says what
+  it recommends, and every one of the eighteen agents takes part.
+- **What the lead found.** The product could not do this: it
+  starts after a sale, and the search, conversion, email and
+  website services wait for their connections (4o), so their
+  specialists had no part, and the makers of copy and design
+  came in only at a piece.
+- **The lead's call.** A stage is built in the product for it
+  (`docs/briefs/s4-as-the-agency-recommends.md`): nine
+  assessments, each by a specialist and signed by its lead; one
+  recommendation written by the account manager, reviewed by the
+  six heads of the other disciplines and signed by the managing
+  director; a tool that lets an agent see the client's site. The
+  recommendation says plainly what the product can do today and
+  what waits for a connection, and promises no result. The client
+  then chooses.
+- **Content waits.** The client run in hand stops when the plan
+  waits for the client; no piece is generated before the owner
+  has seen the test.
