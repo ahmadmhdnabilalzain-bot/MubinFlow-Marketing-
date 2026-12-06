@@ -1,0 +1,149 @@
+import { MarketingAgentId } from "@payroll/contract";
+import type { MarketingEnvelope } from "@payroll/contract";
+import { marketingCatalogueEntry, marketingLifecycleRow } from "./common";
+import { badDate, done, no, wrongStatus } from "./status-core";
+import type { MarketingMoveContext as Ctx, Out, MarketingMoveResult }
+  from "./status-core";
+import {
+  marketingKnownMove,
+  marketingMoveProblem,
+} from "./status-moves";
+import type { MarketingMove, MarketingMoveFacts } from "./status-moves";
+import { marketingClientApprove, marketingRelease } from "./status-release";
+
+export * from "./status-core";
+export * from "./status-moves";
+export * from "./major";
+
+type Move<K extends MarketingMove["kind"]> = Extract<MarketingMove, {
+  kind: K }>;
+
+function submit(c: Ctx, m: Move<"submit">): Out {
+  if (m.by !== c.entry.producer) {
+    return no("wrong-actor", "Only the producer submits the document.");
+  }
+  if (c.entry.signOff === null) {
+    return no("no-signer", "A document with no signer stays as it is.");
+  }
+  if (c.env.status !== "draft" && c.env.status !== "changes-requested") {
+    return wrongStatus(c, "be submitted");
+  }
+  return done(c.env, { status: "in-review", reviews: [] });
+}
+
+function review(c: Ctx, m: Move<"review">): Out {
+  const reviewers: readonly string[] = c.entry.reviewers;
+  if (c.env.status !== "in-review") return wrongStatus(c, "be reviewed");
+  if (!reviewers.includes(m.by)) {
+    return no("not-reviewer", `${m.by} does not review this document.`);
+  }
+  if (c.env.reviews.some((r) => r.by === m.by)) {
+    return no("already-reviewed", `${m.by} has already reviewed it.`);
+  }
+  const bad = badDate(c, m.date);
+  if (bad) return bad;
+  const { kind: _kind, ...rest } = m;
+  return done(c.env, { reviews: [...c.env.reviews, rest] });
+}
+
+function decider(c: Ctx, by: MarketingAgentId): Out | null {
+  if (c.env.status !== "in-review") return wrongStatus(c, "be decided");
+  if (c.entry.signOff !== by) {
+    return no("wrong-actor", "Only the signer decides on the document.");
+  }
+  return null;
+}
+
+function signOff(c: Ctx, m: Move<"sign-off">): Out {
+  const bad = decider(c, m.by) ?? badDate(c, m.date);
+  if (bad) return bad;
+  const have = c.env.reviews.map((r) => r.by);
+  if (!c.required.every((r) => have.includes(r as MarketingAgentId))) {
+    return no("reviews-missing", "A required review is still missing.");
+  }
+  return done(c.env, {
+    status: "signed-off",
+    signOff: { by: m.by, date: m.date },
+  });
+}
+
+function giveBack(c: Ctx, m: Move<"return">): Out {
+  const bad = decider(c, m.by) ?? badDate(c, m.date);
+  return bad ?? done(c.env, { status: "changes-requested" });
+}
+
+function approve(c: Ctx, m: Move<"approve">): Out {
+  if (c.env.status !== "signed-off") return wrongStatus(c, "be approved");
+  if (c.entry.approval === null) {
+    return no("no-approver", "This document has no approver.");
+  }
+  if (c.entry.approval.by !== m.by) {
+    return no("wrong-actor", "Only the named approver approves it.");
+  }
+  if (!c.facts.major) return no("not-major", "The document is not major.");
+  if (c.env.approval) return no("already-approved", "Already approved.");
+  const bad = badDate(c, m.date);
+  return bad ?? done(c.env, { approval: { by: m.by, date: m.date } });
+}
+
+function supersede(c: Ctx): Out {
+  if (c.env.status === "superseded") {
+    return no("already-superseded", "It is already superseded.");
+  }
+  if (!c.facts.newerSignedOff) {
+    return no("no-newer-version", "No newer version is signed off.");
+  }
+  return done(c.env, { status: "superseded" });
+}
+
+function dispatch(c: Ctx, move: MarketingMove): Out {
+  switch (move.kind) {
+    case "submit": return submit(c, move);
+    case "review": return review(c, move);
+    case "sign-off": return signOff(c, move);
+    case "return": return giveBack(c, move);
+    case "approve": return approve(c, move);
+    case "client-approve": return marketingClientApprove(c, move);
+    case "release": return marketingRelease(c, move);
+    case "supersede": return supersede(c);
+  }
+}
+
+function invalidFacts(f: MarketingMoveFacts, reviewers: readonly string[]) {
+  const wrong = (f.requiredReviewers ?? []).some((r) => !reviewers.includes(r));
+  return wrong || !/^\d{4}-\d{2}-\d{2}$/.test(f.today);
+}
+
+/**
+ * Applies one move to a document, or says why it is refused. The host
+ * decides once whether the strategy is major, stores that with the
+ * document and passes the same `major` for every move of it.
+ */
+export function marketingApplyMove(
+  envelope: MarketingEnvelope,
+  move: MarketingMove,
+  facts: MarketingMoveFacts,
+): MarketingMoveResult {
+  const entry = marketingCatalogueEntry(envelope.artifact);
+  const row = marketingLifecycleRow(envelope.artifact);
+  if (!entry || !row) {
+    return no("unknown-artifact", "The artifact is not catalogued.");
+  }
+  if (!marketingKnownMove(move)) {
+    return no("unknown-move", "No such move exists.");
+  }
+  const problem = marketingMoveProblem(move);
+  if (problem !== null || invalidFacts(facts, entry.reviewers)) {
+    return no("invalid-move", problem ?? "The facts are not valid.");
+  }
+  const required = facts.requiredReviewers ?? entry.reviewers;
+  return dispatch({ env: envelope, entry, row, facts, required }, move);
+}
+
+/** False when the envelope holds an approval but `major` is false. */
+export function marketingFactsAgree(
+  envelope: MarketingEnvelope,
+  facts: Pick<MarketingMoveFacts, "major">,
+): boolean {
+  return !(envelope.approval && !facts.major);
+}
