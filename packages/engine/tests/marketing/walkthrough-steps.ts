@@ -47,6 +47,7 @@ export function moveOfStep(
     case "return": return { kind: "return", by, date };
     case "client-approve": return { kind: "client-approve",
       ...clientWords(date) };
+    case "show":
     case "release": return releaseMove(e, r, date, level);
     case "supersede": return { kind: "supersede" };
     case "start": return null;

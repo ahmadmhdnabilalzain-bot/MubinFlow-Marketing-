@@ -5,8 +5,8 @@ import {
   marketingLifecycleRow as lifecycle,
 } from "../../src/marketing/common";
 import {
-  CONDITIONS, WalkRefusal, assertParses, assertSubmit, dayOf, freshDoc,
-  haveOf, orderedItems, outsiderOf,
+  CONDITIONS, FULL_SCOPE, PERIOD, WalkRefusal, assertParses, assertSubmit,
+  dayOf, freshDoc, haveOf, orderedItems, outsiderOf,
 } from "./walkthrough-kit";
 import type { Doc, Item, Settings } from "./walkthrough-kit";
 import {
@@ -24,13 +24,16 @@ function opened(c: Ctx): boolean {
     return !(d && d.artifact === c.item.id && d.need === h.artifact);
   });
   return marketingCanStart(c.item.id, have, {
-    version: c.item.version, conditions: CONDITIONS }).ok;
+    version: c.item.version, conditions: CONDITIONS, scope: FULL_SCOPE,
+    period: PERIOD }).ok;
 }
 
 function stepsAccepted(c: Ctx, doc: Doc): void {
   const have = haveOf([...c.w.docs.filter((d) => d !== doc), doc]);
-  const steps = marketingNextSteps(have, { major: c.s.major,
-    conditions: CONDITIONS });
+  const answer = marketingNextSteps(have, { major: c.s.major,
+    conditions: CONDITIONS, scope: FULL_SCOPE, period: PERIOD,
+    client: c.s.client, level: c.s.level, today: dayOf(c.w.day + 1) });
+  const steps = answer.ok ? answer.steps : [];
   const date = dayOf(c.w.day + 1);
   for (const st of steps) {
     const e = catalogue(st.artifact);

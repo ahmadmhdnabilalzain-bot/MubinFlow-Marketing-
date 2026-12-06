@@ -1,0 +1,118 @@
+import { describe, expect, it } from "vitest";
+import fc from "fast-check";
+import {
+  MARKETING_SERVICES,
+  MarketingScope,
+} from "@payroll/contract";
+import { marketingScope } from "../../src/marketing/scope";
+import { scopeInput, CLIENT } from "./e4-kit";
+
+const run = (over = {}) => {
+  const r = marketingScope(scopeInput(over));
+  if (!r.ok) throw new Error(r.message);
+  return r.scope;
+};
+const services = MARKETING_SERVICES as unknown as readonly {
+  id: string; available: boolean; partOf?: string;
+  inScopeWhenAny?: string[]; artifacts: string[] }[];
+const reason = (s: ReturnType<typeof run>, id: string) =>
+  s.out.find((o) => o.service === id)?.reason;
+
+describe("marketingScope", () => {
+  it("puts the services of a full client in, and says why not the rest", () => {
+    const s = run();
+    for (const id of ["always", "organic-social", "paid", "paid-social",
+      "paid-search", "search-keywords"]) expect(s.inScope).toContain(id);
+    expect(s.out.length + s.inScope.length).toBe(services.length);
+    for (const o of s.out) expect(o.reason.length).toBeGreaterThan(0);
+    expect(MarketingScope.safeParse(s).success).toBe(true);
+  });
+  it("always has `always`, even with nothing else", () => {
+    const s = run({ ticked: [], connections: [], capabilities: [],
+      budgets: { contentCreating: "0.00", boostingAndOthers: "0.00" } });
+    expect(s.inScope).toEqual(["always"]);
+  });
+  it("never has an unavailable or agency-only service", () => {
+    const s = run();
+    for (const x of services.filter((v) => !v.available)) {
+      expect(s.inScope).not.toContain(x.id);
+      expect(reason(s, x.id)).toBeDefined();
+    }
+    expect(reason(s, "agency-only")).toMatch(/agency/);
+  });
+  it("organic social needs content money and a platform that carries it",
+    () => {
+      expect(run().inScope).toContain("organic-social");
+      const noMoney = run({ budgets: { contentCreating: "0.00",
+        boostingAndOthers: "500.00" } });
+      expect(reason(noMoney, "organic-social")).toMatch(/budget/);
+      expect(run({ ticked: ["meta-ads", "google-ads"] }).inScope)
+        .not.toContain("organic-social");
+      expect(run({ connections: [] }).inScope)
+        .not.toContain("organic-social");
+      expect(run({ capabilities: [{ platform: "instagram",
+        contentKind: "image", offered: false }] }).inScope)
+        .not.toContain("organic-social");
+    });
+  it("the ticked kinds must be ones a linked platform can carry", () => {
+    const boxes = (kinds: string[]) => ({ client: CLIENT, mode: "boxes",
+      kinds }) as never;
+    expect(run({ choice: boxes(["image"]) }).inScope)
+      .toContain("organic-social");
+    expect(run({ choice: boxes(["article"]) }).inScope)
+      .not.toContain("organic-social");
+  });
+  it("a paid part needs boosting money and a linked platform of its kind",
+    () => {
+      const none = { contentCreating: "1000.00", boostingAndOthers: "0.00" };
+      const s = run({ budgets: none });
+      expect(s.inScope).not.toContain("paid-social");
+      expect(reason(s, "paid-social")).toMatch(/boosting/);
+      const social = run({ connections: scopeInput().connections
+        .filter((c) => c.platform !== "google-ads") });
+      expect(social.inScope).toContain("paid-social");
+      expect(social.inScope).not.toContain("paid-search");
+      expect(reason(social, "paid-search")).toMatch(/platform/);
+    });
+  it("a service with parts is in when a part is, out when none is", () => {
+    const one = run({ connections: scopeInput().connections
+      .filter((c) => c.platform !== "meta-ads") });
+    expect(one.inScope).toContain("paid");
+    const none = run({ connections: [] });
+    expect(none.inScope).not.toContain("paid");
+    expect(reason(none, "paid")).toMatch(/part/);
+  });
+  it("search keywords follow search optimisation or paid search", () => {
+    expect(run().inScope).toContain("search-keywords");
+    const s = run({ connections: scopeInput().connections
+      .filter((c) => c.platform !== "google-ads") });
+    expect(s.inScope).not.toContain("search-keywords");
+    expect(reason(s, "search-keywords")).toBeDefined();
+  });
+  it("a platform ticked but not linked counts for nothing", () => {
+    const s = run({ connections: [{ platform: "instagram",
+      state: "lapsed" }, { platform: "meta-ads", state: "restricted" }] });
+    expect(s.inScope).toEqual(["always"]);
+  });
+  it("refuses an input that is not valid", () => {
+    for (const bad of [null, {}, scopeInput({ ticked: ["nowhere"] as never }),
+      scopeInput({ budgets: { contentCreating: "x" } as never })]) {
+      expect(marketingScope(bad as never)).toMatchObject({ ok: false,
+        code: "invalid-input" });
+    }
+  });
+  it("is the same answer for the same input, and always parses", () => {
+    fc.assert(fc.property(fc.subarray(["instagram", "meta-ads", "google-ads",
+      "tiktok"]), fc.subarray(["meta-ads", "google-ads"]),
+    fc.constantFrom("0.00", "10.00"), fc.constantFrom("0.00", "10.00"),
+    (ticked, linked, c, b) => {
+      const input = scopeInput({ ticked: ticked as never,
+        connections: linked.map((p) => ({ platform: p as never,
+          state: "linked" })),
+        budgets: { contentCreating: c, boostingAndOthers: b } });
+      const a = marketingScope(input);
+      expect(a).toEqual(marketingScope(input));
+      expect(a.ok && MarketingScope.safeParse(a.scope).success).toBe(true);
+    }));
+  });
+});
