@@ -52,6 +52,10 @@ else is built until the lead and an independent reviewer accept it.
    and the client releases the batch, or single posts, in one step.
    A post shown finished on the plan screen is covered by the
    calendar's release.
+   Replies follow their own setting, chosen by the client at set-up
+   (`LEDGER.md` 4p): the client handles them and the agents send
+   none; or the agents reply inside the released reply rules, from
+   level 1, and everything outside them still asks the client.
 7. **Review off means inside the plan.** At level 2 a public, paid
    or live-change class may be `standing` only when a released
    document names the thing or bounds it. Launching a campaign that
@@ -148,7 +152,7 @@ Ports, each with an in-memory or "off" form used by the proofs:
 | Identity | The signed-in user, the client, the role |
 | Audit | One entry per move, release, action and charge; checked keys |
 | Files | Read an attached file; give a media file a public address |
-| Secrets | Seal and open a token with the client's key |
+| Secrets | Seal and open a token or key with the client's key |
 | Notify | Put an item in a user's inbox; send by the user's channels |
 | Clock | Now, in Gulf time |
 | Payments | Save a card; charge; refund; read a charge; signed events |
@@ -165,7 +169,11 @@ the operator person).
 
 Services:
 
-- **Tool host.** The host side of the seven tools: knows the caller
+- **Tool host.** The host side of the seven tools and of an eighth,
+  `platform_read`, which asks a linked platform a read-only question
+  through its connector (structure, audiences, targeting options, an
+  audience estimate, results), for the client of the task only,
+  inside a quota, with the answer marked as data. It knows the caller
   and the date, applies the engine, writes through the Store. It
   stores whether a strategy is major, chooses the required reviewers
   (every reviewer in scope), writes a returned document's open items
@@ -205,10 +213,11 @@ Client profile and intake; switch, level and pauses; scope; content
 choice; the cost table and default mix; budgets by period; plan
 approval; task; document and its
 versions (the stage 2 envelope); release-queue item and release;
-standing release and its usage; connection, its capabilities, tokens
-(sealed) and consents; post; action; media job; cost entry; charge
-and invoice; spend entry; customer material and its permission;
-agent run.
+standing release and its usage; connection, its way in (operator's
+application, scheduling platform or the client's own credentials),
+its capabilities, tokens and keys (sealed, write-only) and consents;
+post; action; media job; cost entry; charge and invoice; spend
+entry; customer material and its permission; agent run.
 
 ## 6. Connector
 
@@ -218,8 +227,14 @@ enforced, the output ceiling per placement, whether the holder
 must confirm each post, the consents to
 ask at linking, how long data may be kept); `link`, `refresh`,
 `unlink`; `accountState` (payment method present, restricted);
-`publish`, `removePost`; `createCampaign` (always paused, with a
-total), `activate`, `pause`, `setAccountLimit`, `boost`;
+`publish`, `removePost`; `createCampaign` and `updateCampaign` from
+a campaign specification (a common part: objective, budget and
+total, schedule, audiences, placements, bidding, creative, tracking;
+and the platform's own part, with every parameter its interface
+offers, typed), always created paused; `createAudience`; `activate`,
+`pause`, `setAccountLimit`, `boost`; `read` (the read-only questions
+behind `platform_read`: structure, audiences, pixels, catalogues,
+targeting options, estimates);
 `readResults`, `readSpend`, `readInvoices`; `listConversations`,
 `reply`, `moderate`; `handleCallback` for the platform's signed
 call-backs (comments, de-authorisation, deletion). An operation a

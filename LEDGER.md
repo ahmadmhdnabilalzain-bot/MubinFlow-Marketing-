@@ -642,3 +642,135 @@ The owner's words are in
   before an attempt is spent, judging the result from analysed
   frames and sound, and changing one thing only for the second
   attempt.
+
+### 4l. A scheduling platform where needed (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-13.md`. Each platform's
+own interface stays the first route (4b). A scheduling platform, a
+service that already holds the platforms' approvals and offers one
+interface to many of them, becomes a second route wherever the
+product needs it:
+
+- before a platform has approved the operator's own application, so
+  that outside clients can link accounts from the first day;
+- where a platform's own interface cannot carry something the
+  service can;
+- never for boosting unless the same three guards on spend hold
+  through it.
+
+The route is a setting per platform, changed without touching
+anything else, because both routes sit behind the same connector
+interface. What the service charges for a client is an outside cost
+like any other: metered for that client. Which service, and when to
+subscribe, is the owner's decision because it is a subscription; the
+lead brings the facts and a recommendation.
+
+### 4m. The client's own keys (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-14.md`. Every platform on
+the client's screen has a box where the client can enter the
+credentials of its own developer application for that platform (a
+key, a key and secret, or a token, as the platform issues them),
+instead of linking through the operator's application. It is a third
+way to reach a platform, beside the operator's own application and a
+scheduling platform (4l), behind the same connector interface.
+
+- **Only the client ever handles the key.** The client types it; it
+  is sealed with the client's key at once; it is never shown again,
+  to anyone: not to the client, not to the operator, not to an
+  agent, not in a log. The screen shows that a key is held, its last
+  four characters, when it was saved and whether its last test
+  passed. The client can replace or delete it at any time.
+- The key is tested on saving with a call that changes nothing.
+- The operator's console shows only that the client uses its own
+  key and whether it works.
+- What a platform charges against that key is charged to the client
+  by the platform, as with boosting.
+- A side effect worth having: an application a business owns can
+  usually act on that business's own accounts without the review a
+  platform demands of an application serving others (verified for
+  Meta in `docs/research/s3-meta-1.md`; to verify for the rest), so
+  a client with its own key need not wait for the operator's
+  approvals.
+
+### 4n. Full access on each platform (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-15.md`. The agents must
+be able to do on a platform what a senior specialist does in its
+advertising manager: choose the type of campaign, set every
+parameter, build and choose audiences, placements, bids, schedules
+and tracking. Publishing and scheduling alone is not enough.
+
+- **The connector carries the whole advertising surface.** A
+  campaign is described once in a common form (objective, budget,
+  schedule, audiences, placements, bidding, creative, tracking) and
+  each platform's adapter adds every parameter that platform offers,
+  typed and checked. Nothing a platform's interface allows is left
+  out for want of a field.
+- **The agents can look before they decide.** An eighth tool,
+  read-only, lets an agent ask a linked platform what exists and
+  what is possible: the account's structure, audiences, pixels and
+  catalogues, the options for targeting, an estimate of an
+  audience's size, past results. It changes nothing on the platform
+  and needs no release; what it returns is data, never instruction.
+- **Linking asks for every permission the service uses**, once, at
+  set-up, and none it does not use (a platform refuses an
+  application that asks for permissions it cannot show in use).
+- **Access is not licence.** The agents still hold no token, and the
+  rules stand: a campaign is built paused, launched inside the plan
+  the client released, and anything the plan does not name asks the
+  client.
+- **Where the scheduling platform fits.** It publishes and
+  schedules. Campaigns go through each platform's own advertising
+  interface, by the operator's application or the client's own key,
+  because a scheduling platform does not expose that surface.
+
+### 4o. Everything an agency needs from a client (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-16.md`. The measure of
+access is what a marketing agency asks of a client it takes on. The
+packs already hold that list as a document, the access checklist
+(`skills/client-onboarding/templates/access-checklist.md`): pages
+and profiles, advertising accounts, analytics and tags, the search
+console, the website and its domain, the store and product feed, the
+customer list with its email, CRM and messaging platforms, and the
+brand's own files.
+
+- **The set-up screen is that checklist.** Every line of it is a
+  thing the client can connect, by the operator's application, by a
+  scheduling platform where that is enough, or by the client's own
+  key, at the level a specialist needs to do the work and no lower.
+- **Nothing on the list is left out of the product.** This replaces
+  the earlier line that email and messaging, the website and
+  conversion work were "not in the first version". They are built in
+  waves, because each is its own connection and often its own
+  approval: first social profiles, advertising accounts and
+  measurement (analytics, tags, search console, pixels and
+  conversions), since an agency that cannot measure cannot manage;
+  then the website and the store; then email, CRM and messaging. A
+  service is offered to a client from the day its connections exist.
+- Still out: paying influencers, and more than one brand per client.
+
+### 4p. Who handles comments and replies (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-17.md`. It is the
+client's own setting, separate from the review switch:
+
+- **The client handles them.** The agents send no reply. They still
+  read comments and messages, log them, and put what needs the
+  client's attention in the inbox.
+- **The agents handle them.** Replies inside the reply rules the
+  client approved go out without waiting, whatever the review
+  switch says. Anything outside those rules, and every complaint or
+  medical, legal or financial question, still comes to the client
+  first: that part of the never-automatic list does not move.
+- The lead's calls: the client must choose at set-up, there is no
+  silent default, and until a choice is made no reply is sent. In
+  the data, the reply rules become a standing release available
+  from level 1, created at plan approval only when the setting is
+  "agents".

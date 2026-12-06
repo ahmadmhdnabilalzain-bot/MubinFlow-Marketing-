@@ -647,3 +647,102 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: video title and description limits
+
+## S74
+- title: Image resolution of photos you share on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1631821640426723
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Instagram photo width ceiling, scaling and ratio range
+
+## S75
+- title: Video resolution & aspect ratios
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/6375112
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: YouTube playback resolutions and player adapting to shape
+
+## S76
+- title: Video & audio quality enhancements
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/16619284
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: super resolution, stable volume, channel setting
+
+## S77
+- title: Upload YouTube videos
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/57407
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: upload converted to highest resolution; processing time
+
+## S78
+- title: A guide to the newest editing tools on TikTok (High Quality Uploading)
+- publisher: TikTok Newsroom
+- url: https://newsroom.tiktok.com/en-us/new-editing-tools
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: TikTok 1080p HD upload option
+
+## S79
+- title: Best video export settings for Facebook reels
+- publisher: Facebook Help Center
+- url: https://facebook.com/help/1041366099316573
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Facebook video export settings
+
+## S80
+- title: Photos & Videos
+- publisher: Facebook Help Center
+- url: https://facebook.com/help/121317464722113
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Facebook photo weight and PNG guidance; all video is Reels
+
+## S81
+- title: Best practices (media upload)
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/media/quickstart/best-practices
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: X video playback resolution by account, recommended encoding
+
+## S82
+- title: Share videos on LinkedIn
+- publisher: LinkedIn Help
+- url: https://linkedin.com/help/linkedin/answer/a7174587
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn profile video resolution, frame rate, bit rate range
+
+## S83
+- title: Best Camera & Export Settings for High-Quality Instagram Reels
+- publisher: Instagram Creators
+- url: https://creators.instagram.com/blog/best-camera-settings-instagram-reels
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Instagram playback prioritised up to 2K, 60 fps from Edits
+
+## S84
+- title: Control video volume on your device
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/14106294
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: stable volume on by default

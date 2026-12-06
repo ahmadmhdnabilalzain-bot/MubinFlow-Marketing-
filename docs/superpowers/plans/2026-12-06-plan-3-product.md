@@ -87,7 +87,7 @@ column may run at the same time.
 - **A0**: Policy map: person, shown-to-client, level 2 standing releases,
   services, conditions, screens; generated table. After: nothing.
 - **A1**: Words: hand-offs standard version 8, protocol, link document;
-  regenerate agents. After: A0.
+  the eighth tool, `platform_read`; regenerate agents. After: A0.
 - **C1**: Contract: product records, content kinds, platforms, capability,
   consent, cost table and mix. After: A0.
 - **E4**: Engine: scope and period in gates and next steps; level from switch,
@@ -134,6 +134,14 @@ fixed the interfaces.
 - **K8**: Snapchat.
 - **K9**: Google Business Profile.
 - **K10**: Google Ads.
+- **K11**: A scheduling platform as a second route for many platforms
+  (`LEDGER.md` 4l), once the owner has chosen the service.
+- **K12**: Measurement: analytics and the search console (read), tags,
+  pixels and conversion interfaces. A scout reads their interfaces
+  first.
+- **Second wave** (after the proof X1): the website and the store with
+  its product feed. **Third wave**: email, CRM and messaging. Each wave
+  starts with a scout and a short design note (`LEDGER.md` 4o).
 - **P1**: Payments: Stripe (hosted form, saved card, charge, refund, signed
   events).
 - **V1**: Media: analyse (probe, loudness, shots, frames) and right-size
