@@ -114,3 +114,65 @@ Worked example (frames 0 to 119):
   }
 }
 ```
+
+## text-matte
+
+Use for: A heavy word as a window onto the picture: footage or a photograph,
+slowly drifting and growing, shows only through the letters; around them is a
+solid panel colour that belongs to the layout. Lines open from the
+reading-start side, one after the other; Arabic is set whole by the renderer,
+never split.
+Never for: Thin or small type (the picture breaks the letter edge: size 240 or
+more, bold); a picture with no tonal difference from the panel (pick a panel
+colour far from the picture's tones, or lower brightness); body copy; a word
+that must be read at a glance over a busy picture.
+Languages: en and ar.
+
+Properties:
+
+- `text` (text {text, lang}, required): The words; \n starts a new line, each
+  opens in turn.
+- `source` (source id, required): Id of a photograph, image or footage source.
+- `size` (number, 240 to 700, default 320): Pixels at the Latin scale, fitted
+  to the safe width.
+- `y` (number, 0 to 1, default 0.5): Vertical centre in the safe zone, 0 to 1.
+- `panel` (colour #rrggbb, default "#f2ede4"): Solid colour around the
+  letters; far from the picture's tones.
+- `brightness` (number, 0.5 to 1.3, default 0.9): Brightness of the picture
+  inside the letters.
+- `scale` (number, 1 to 1.3, default 1.12): Scale the picture reaches by the
+  last frame.
+- `focusY` (number, 0 to 1, default 0.5): Which part of the picture shows in
+  the letters: 0 top, 1 bottom.
+- `driftX` (number, -200 to 200, default 40): Pixels the picture slides
+  sideways over the clip.
+- `outline` (number, 0 to 3, default 0): Pixels of an outline round the
+  letters; 0 for none.
+- `outlineColour` (colour #rrggbb, default "#14110f"): Colour of that outline.
+- `reveal` (whole number, 6 to 60, default 18): Frames each line takes to
+  open.
+- `stagger` (number, 0 to 12, default 4): Frames between one line and the
+  next.
+- `exitFrames` (whole number, 0 to 60, default 0): Frames of fade at the clip
+  end.
+
+Worked example (frames 0 to 89):
+
+```json
+{
+  "id": "example",
+  "component": "text-matte",
+  "from": 0,
+  "to": 89,
+  "props": {
+    "text": {
+      "text": "SUMMER",
+      "lang": "en"
+    },
+    "source": "scene",
+    "size": 300,
+    "panel": "#f2ede4",
+    "brightness": 0.85
+  }
+}
+```

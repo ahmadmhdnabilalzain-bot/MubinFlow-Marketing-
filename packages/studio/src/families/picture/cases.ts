@@ -27,4 +27,10 @@ export const CASES: Case[] = [
   { name: 'speed-ramp', component: 'speed-ramp', rest: 70,
     length: 90, noInk: true, props: { source: 'scene', rateIn: 1.4,
       rateSlow: 0.3, lead: 15, slow: 24 } },
+  { name: 'text-matte en', component: 'text-matte', rest: 40,
+    length: 90, filled: true, props: { source: 'scene',
+      text: { text: 'SUMMER', lang: 'en' }, size: 300 } },
+  { name: 'text-matte ar', component: 'text-matte', rest: 40, length: 90,
+    filled: true, start: true, props: { source: 'scene',
+      text: { text: 'صيف دبي', lang: 'ar' }, size: 300 } },
 ];

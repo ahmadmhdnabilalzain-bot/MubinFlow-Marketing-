@@ -219,6 +219,11 @@ steps, by family. Open the file of the family you need.
   slight push-in) and eases back out. Rates move on smooth ramps; the frame
   shown is the exact integral of the rate, so nothing repeats or skips outside
   the ramp.
+- [text-matte](picture-2.md#text-matte): A heavy word as a window onto the
+  picture: footage or a photograph, slowly drifting and growing, shows only
+  through the letters; around them is a solid panel colour that belongs to the
+  layout. Lines open from the reading-start side, one after the other; Arabic
+  is set whole by the renderer, never split.
 
 ### Finish
 
