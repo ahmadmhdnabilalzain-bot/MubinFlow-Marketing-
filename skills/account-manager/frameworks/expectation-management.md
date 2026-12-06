@@ -29,10 +29,11 @@ Use these when a client asks "when will we see results?". Quote the learning
 period first, then the decision date.
 
 - **Google Ads (smart bidding)**: a learning status lasts at most seven days and
-  ads keep serving [S1]. Wait one to two conversion cycles before judging a
-  change [S3]. Google advises at least 30 conversions in the measurement window;
-  a month or longer [S2]. So with 10 conversions a week, judge at about four
-  weeks, not day five.
+  ads keep serving [S1]. Evaluate over two conversion cycles or two weeks,
+  whichever is longer [S1]; wait one to two cycles after a change [S3]. Google's
+  measurement guidance cites a conversion volume of 30 on one help page [S2] and
+  50 in other Google tips [unverified], so treat 50 as the safer bar [judgment].
+  With 10 conversions a week, judge at about four to five weeks, not day five.
 - **Meta ads**: the learning phase is generally described as about 50
   optimisation events after the last significant edit [unverified]. Every pause
   or major edit can restart it, so freeze edits for seven days after launch
