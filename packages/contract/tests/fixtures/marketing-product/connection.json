@@ -1,0 +1,21 @@
+{
+  "client": "sample-cafe",
+  "platform": "instagram",
+  "wayIn": "client-key",
+  "state": "linked",
+  "secretRef": "secret:conn:0001",
+  "lapsesOn": "2027-02-01",
+  "consents": [
+    {
+      "wording": "Automated uploads are allowed.",
+      "givenAt": "2026-12-06T09:00:00Z"
+    }
+  ],
+  "ownKey": {
+    "lastFour": "a1b2",
+    "savedAt": "2026-12-06T09:00:00Z",
+    "lastTest": "passed"
+  },
+  "updatedAt": "2026-12-06T09:00:00Z",
+  "accountLabelData": "samplecafe"
+}

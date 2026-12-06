@@ -1,0 +1,16 @@
+{
+  "client": "sample-cafe",
+  "period": "2026-12",
+  "inScope": [
+    "always",
+    "organic-social",
+    "paid",
+    "paid-social"
+  ],
+  "out": [
+    {
+      "service": "website",
+      "reason": "No website connection yet"
+    }
+  ]
+}

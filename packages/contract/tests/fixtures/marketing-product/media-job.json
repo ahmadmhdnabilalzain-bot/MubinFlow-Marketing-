@@ -1,0 +1,30 @@
+{
+  "id": "00000000-0000-4000-8000-000000000005",
+  "client": "sample-cafe",
+  "piece": "00000000-0000-4000-8000-000000000003",
+  "step": "generate",
+  "component": "shot-1",
+  "kind": "video",
+  "provider": "higgsfield",
+  "model": "model-a",
+  "requestSheet": "files/sample-cafe/request-1.md",
+  "asked": {
+    "width": 1080,
+    "height": 1920,
+    "frameRate": 24,
+    "lengthSeconds": 5,
+    "format": "mp4"
+  },
+  "rightSize": {
+    "width": 1080,
+    "height": 1920,
+    "frameRate": 30,
+    "lengthSeconds": 8,
+    "format": "mp4"
+  },
+  "attempt": 1,
+  "estimate": 900000,
+  "state": "queued",
+  "createdAt": "2026-12-06T09:00:00Z",
+  "stepId": "shot-1-gen"
+}
