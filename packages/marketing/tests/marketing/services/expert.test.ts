@@ -3,46 +3,19 @@ import { marketingSwitches, marketingExpertUse } from "../../../src/marketing";
 import { rig } from "./kit";
 import { MARKETING_ARTIFACTS } from "@payroll/contract";
 
-/** The two new collections, kept in memory, behind the real rest. */
-function fakeStore() {
-  const rows = new Map<string, { record: any; version: number }[]>();
-  const ops = {
-    list: async (_c: string, col: string, f?: (r: any) => boolean) =>
-      ({ ok: true, records: (rows.get(col) ?? [])
-        .filter((x) => !f || f(x.record)) }),
-    create: async (_c: string, col: string, record: any) => {
-      const l = rows.get(col) ?? [];
-      if (l.some((x) => x.record.id === record.id)) {
-        return { ok: false, code: "exists", message: "exists" };
-      }
-      rows.set(col, [...l, { record, version: 1 }]);
-      return { ok: true };
-    },
-    replace: async (_c: string, col: string, record: any, v: number) => {
-      const l = rows.get(col) ?? [];
-      const at = l.findIndex((x) => x.record.id === record.id
-        && x.version === v);
-      if (at < 0) return { ok: false, message: "version" };
-      l[at] = { record, version: v + 1 };
-      return { ok: true };
-    },
-  };
-  return { ops, rows,
-    transaction: async (_c: string, step: any) => step(ops) };
-}
-
 async function setup() {
   const r: any = await rig();
-  const store = fakeStore();
-  const ports = { ...r.ports, store };
-  return { r, store, ports, sw: marketingSwitches(ports as any) };
+  const ports = r.ports;
+  const rows = async (col: string) => ((await ports.store.list(r.client,
+    col)) as any).records.map((x: any) => x.record);
+  return { r, rows, ports, sw: marketingSwitches(ports as any) };
 }
 const audits = async (r: any) => ((await r.host.ports.audit
   .list(r.client)) as any).entries;
 
 describe("choosing and ending 'let the expert decide'", () => {
   it("is the client owner's, audited, and idempotent", async () => {
-    const { r, store, sw } = await setup();
+    const { r, rows, sw } = await setup();
     const end = "2026-12-31";
     expect(await sw.chooseExpert({ session: r.member, client: r.client,
       end })).toMatchObject({ ok: false, code: "wrong-role" });
@@ -52,7 +25,7 @@ describe("choosing and ending 'let the expert decide'", () => {
     const b: any = await sw.chooseExpert({ session: r.owner,
       client: r.client, end });
     expect(b).toMatchObject({ ok: true, already: true, choice: a.choice });
-    expect(store.rows.get("expert-choice")).toHaveLength(1);
+    expect(await rows("expert-choice")).toHaveLength(1);
     expect((await audits(r)).filter((e: any) => e.kind === "setting"))
       .toHaveLength(1);
   });
@@ -64,12 +37,12 @@ describe("choosing and ending 'let the expert decide'", () => {
       end: "2000-01-01" })).toMatchObject({ ok: false });
   });
   it("can be ended at any time, then covers nothing", async () => {
-    const { r, store, sw, ports } = await setup();
+    const { r, rows, sw, ports } = await setup();
     await sw.chooseExpert({ session: r.owner, client: r.client,
       end: "2026-12-31" });
     expect(await sw.endExpert({ session: r.owner, client: r.client }))
       .toMatchObject({ ok: true, already: false });
-    expect(store.rows.get("expert-choice")![0]!.record)
+    expect((await rows("expert-choice"))[0])
       .toMatchObject({ status: "ended" });
     expect(await sw.endExpert({ session: r.owner, client: r.client }))
       .toMatchObject({ ok: true, already: true });
@@ -101,28 +74,28 @@ describe("a use of the choice", () => {
     return s;
   }
   it("is kept with whose choice it rests on, and audited", async () => {
-    const { r, store, ports } = await chosen();
+    const { r, rows, ports } = await chosen();
     const u: any = await marketingExpertUse(ports as any, ask(r) as any);
     expect(u).toMatchObject({ ok: true, already: false });
-    const rec = store.rows.get("expert-use")![0]!.record;
+    const rec = (await rows("expert-use"))[0];
     expect(rec.restsOn).toMatchObject({ name: "Sam Owner" });
     expect(rec.chain[0].role).toBe("maker");
-    const ch = store.rows.get("expert-choice")![0]!.record.id;
+    const ch = (await rows("expert-choice"))[0].id;
     const e = (await audits(r)).filter((x: any) => x.kind === "move");
     expect(e).toHaveLength(1);
     expect(e[0].refersTo).toEqual([ch, rec.id]);
     const again: any = await marketingExpertUse(ports as any,
       ask(r) as any);
     expect(again).toMatchObject({ ok: true, already: true });
-    expect(store.rows.get("expert-use")).toHaveLength(1);
+    expect(await rows("expert-use")).toHaveLength(1);
   });
   it("is refused past the budget and keeps nothing", async () => {
-    const { r, store, ports } = await chosen();
+    const { r, rows, ports } = await chosen();
     const u: any = await marketingExpertUse(ports as any, ask(r,
       { money: { stated: "500.00", committed: "499.00", adds: "2.00" } }
     ) as any);
     expect(u).toMatchObject({ ok: false, code: "rule-refused" });
     expect(u.message).toContain("over-budget");
-    expect(store.rows.get("expert-use")).toBeUndefined();
+    expect(await rows("expert-use")).toHaveLength(0);
   });
 });
