@@ -1,0 +1,88 @@
+// The documents one video slot and one picture slot need, as a client
+// that has approved its plan would hold them, and a walk that takes
+// only the steps of the slots' own documents.
+import {
+  MARKETING_ARTIFACTS, MARKETING_LIFECYCLE, MARKETING_PIECE_DOCUMENTS,
+} from "@payroll/contract";
+import type { MarketingStep } from "@payroll/engine/marketing";
+import { loadFixture } from "../../../../contract/tests/marketing-fixture";
+import {
+  CLIENT, DATE, PERIOD, submission, type M2aRig,
+} from "./m2a-kit";
+
+export const VIDEO_KEY = "rim-202612-001";
+export const PICTURE_KEY = "rim-202612-002";
+export const PIECE_IDS: readonly string[] = [...new Set(
+  Object.values(MARKETING_PIECE_DOCUMENTS).flat())];
+
+type Row = Record<string, any>;
+
+/** The calendar fixture, cut to a video slot (English and Arabic) and a
+ * picture slot (English). */
+export function calendarBody(): Row {
+  const b = (loadFixture("content-calendar") as { body: Row }).body;
+  const cut = (k: string, f: (r: Row, i: number) => Row) =>
+    [0, 1].map((i) => f({ ...(b[k][i] as Row) }, i));
+  const ids = ["rim_202612_001", "rim_202612_002"];
+  const set = (k: string, f: (r: Row, i: number) => Row) =>
+    cut(k, (r, i) => f({ ...r, id: ids[i] }, i));
+  return { ...b,
+    postSlots: set("postSlots", (r) => r),
+    postContent: set("postContent", (r, i) => ({ ...r,
+      contentType: i === 0 ? "reel" : "static" })),
+    postMessage: set("postMessage", (r, i) => ({ ...r,
+      language: i === 0 ? "both" : "en" })),
+    postAssetsAndApprovals: set("postAssetsAndApprovals", (r) => r) };
+}
+
+const signOffOf = (artifact: string) => {
+  const by = MARKETING_ARTIFACTS.find((a) => a.id === artifact)?.signOff;
+  return by ? { signOff: { by, date: DATE } } : {};
+};
+
+/** The period and key a stored document carries, by its cadence. */
+function identityOf(artifact: string, key?: string) {
+  const c = (MARKETING_LIFECYCLE as Record<string, { cadence: string }>)
+    [artifact]?.cadence;
+  return { ...(c === "once" ? {} : { period: PERIOD }),
+    ...(key !== undefined ? { key } : {}) };
+}
+
+/** Stores a document as the Store would hold it, with its key. */
+export async function put(r: M2aRig, artifact: string, status: string,
+  more: Row = {}, key?: string) {
+  const s = submission(artifact, 1, "draft", CLIENT, true);
+  const w = await r.ports.store.create(CLIENT, "document", { client: CLIENT,
+    body: more["body"] ?? s.document.body,
+    ...identityOf(artifact, key),
+    envelope: { ...s.document.envelope, status, ...signOffOf(artifact),
+      ...more["envelope"] } });
+  if (!w.ok) throw new Error(`${artifact}: ${w.message}`);
+}
+
+/** What a client that has approved its plan holds before the pieces:
+ * strategy, pillars, research, brand rules, the Arabic sheet, a request,
+ * a creative direction and the released calendar. */
+export async function planned(r: M2aRig, body: Row = calendarBody(),
+  without: readonly string[] = []) {
+  const sw = await r.ports.store.get(CLIENT, "switch", CLIENT);
+  if (!sw.ok) throw new Error(sw.message);
+  await r.ports.store.replace(CLIENT, "switch", { ...sw.record,
+    planApproved: true, pauses: [], level: 1, review: "on" }, sw.version);
+  const all = ["marketing-strategy", "content-pillars", "research-dossier",
+    "brand-guidelines", "arabic-brand-sheet"];
+  const has = (a: string) => !without.includes(a);
+  for (const a of all.filter(has)) await put(r, a, "signed-off");
+  if (has("work-request")) await put(r, "work-request", "draft", {}, "r1");
+  if (has("creative-direction")) {
+    await put(r, "creative-direction", "signed-off", {}, "campaign-1");
+  }
+  await put(r, "content-calendar", "released", { body, envelope: {
+    release: { by: "Faisal", date: DATE, level: 1 },
+    clientApproval: { name: "Faisal", role: "Owner", date: DATE,
+      proof: "App" } } });
+}
+
+/** Takes only the steps of the documents of one piece. */
+export const onlyPieces = (steps: readonly MarketingStep[]) =>
+  steps.filter((s) => PIECE_IDS.includes(s.artifact));
