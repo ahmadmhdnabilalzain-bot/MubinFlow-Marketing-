@@ -1,4 +1,11 @@
-# Example: content-pillars for Tharwa Advisory (fictional)
+# Content pillars (`content-pillars`)
+
+- Client: Tharwa Advisory (fictional)
+- Version: v1, 2026-12-06
+- Author: `marketing-strategist`
+- Status: in review
+- Built from: `marketing-strategy` v1, `research-dossier` v1
+- Sign-off: `account-manager`, pending
 
 B2B accounting and tax advisory. Follows the
 [template](../templates/content-pillars.md). All tax content is dated
@@ -9,11 +16,13 @@ outcome; client names stay confidential, so cases are anonymised.
 
 Goal: 8 to 25 qualified leads a month (turnover at least AED 3 million
 and a discovery call booked) at no more than AED 900 each on AED 12,000.
-Economics: 22% of qualified leads become clients, so 25 leads a month
-mean about 5.5 new clients, and each client is worth about AED 53,000
-gross profit over 3.4 years at 52% margin. The audience is founders and
-finance managers; sales cycle 30 to 60
-days. Mix: reach and trust 45%, education and proof 30%, conversion 15%,
+Economics, on contribution (method: [measurement](../../measurement/SKILL.md)
+pack, unit economics file): 22% of qualified leads become clients, so
+AED 900 per lead is AED 4,091 per client against lifetime contribution
+of 30,000 x 3.4 x 52% = AED 53,040; 25 leads a month mean about 5.5
+new clients. The audience is founders and finance managers; the sales
+cycle is 30 to 60 days. Mix: reach and trust 45%, education and proof 30%,
+conversion 15%,
 client retention 10% [judgment]. Platforms: LinkedIn (Hessa's profile
 first, company page second), email to the 1,900 CRM contacts, search.
 Languages: English first; Arabic summaries for owner-led firms.
@@ -90,3 +99,21 @@ penalties; never state a penalty figure unless the source does.
 
 Tax advice for specific cases in public posts; client logos; "guaranteed
 savings" claims; trend memes.
+
+## Open items
+
+| Item | Owner | Due |
+| --- | --- | --- |
+| Partner checks every tax post | Hessa | Each post |
+| Consent check on the CRM contacts | Arjun | 2026-12-14 |
+| Anonymised cases cleared by clients | Arjun | 2027-01-08 |
+| Retire tax posts after 90 days | `social-media-manager` | Standing |
+
+## Hand-off
+
+| To | What they do next | By |
+| --- | --- | --- |
+| `social-media-manager` | Build January `content-calendar` | 2026-12-18 |
+| `copywriter` | Draft pillar A posts and the guide | 2026-12-21 |
+| `creative-director` | Set voice notes (section 5) | 2026-12-14 |
+| `crm-email-specialist` | Build the four-email sequence | 2026-12-21 |

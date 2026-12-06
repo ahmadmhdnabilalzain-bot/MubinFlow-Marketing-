@@ -30,9 +30,9 @@ client approval times, access status.
    tracking; tracking before paid; approvals before creative). Find the
    critical path. Done when no task starts before its blocker.
 4. **Build in approval time.** Add real lead times: regulator approval
-   for health ads, client sign-off, legal on claims, translation and
+   for health ads, client approval, legal on claims, translation and
    Arabic review. Done when each has days attached from the client's
-   history. [judgment] Lodge every regulator or client approval in
+   history. [judgment] Lodge every regulator or client approval request in
    the first week, in parallel with drafting, with the claims register
    as the submission; never wait until the work is finished to apply.
    Done when each approval has a submission date inside week 1.

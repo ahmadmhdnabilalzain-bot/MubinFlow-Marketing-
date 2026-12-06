@@ -1,11 +1,20 @@
-# Example: roadmap-90d for Daleel Home Care (fictional)
+# 90-day roadmap (`roadmap-90d`)
+
+- Client: Daleel Home Care (fictional)
+- Version: v1, 2027-03-01
+- Author: `marketing-strategist`
+- Status: in review
+- Built from: `marketing-strategy` v1, `measurement-plan` v2
+- Sign-off: `account-manager`, pending
 
 Seasonal and capacity-limited. Follows the
 [template](../templates/roadmap-90d.md). Dates assume a start on
 Monday 15 March 2027, after Eid al-Fitr, with demand peaking April to
-September. Ramadan 2027 is expected to start 8 February [S23]; Eid
-al-Adha is expected around 15 to 18 May and falls in phase 3, so no
-launches are planned for that week.
+September. Islamic dates are the uae-market pack's estimates (see its
+moving calendar file): Eid al-Fitr Tuesday 9 or Wednesday 10 March; Eid
+al-Adha from Sunday 16 or Monday 17 May, with a likely holiday block
+from Saturday 15 to Tuesday 18 May in phase 3, so no launches that
+week.
 
 ## Header
 
@@ -17,12 +26,14 @@ launches are planned for that week.
   headroom and the plan must throttle. Cost comes second: 600 jobs on
   AED 18,000 is AED 30 per job, under the AED 45 ceiling. Confirm jobs
   per technician with Khalid in week 1 [assumed].
-- Economics: 46% of leads become booked jobs, so AED 45 per booked job
-  is AED 20.70 per lead and 600 jobs need about 1,300 leads a month.
-  A one-off job averages AED 290 at 42% margin (AED 122 gross profit);
-  an annual contract averages AED 1,450 at 55% (AED 798 a year). A
-  contract is worth about 6.5 one-off jobs, which is why phase 2
-  sells contracts.
+- Economics (method: [measurement](../../measurement/SKILL.md) pack,
+  unit economics file): 46% of leads become booked jobs, so AED 45 per
+  booked job is AED 20.70 per lead and 600 jobs need about 1,300 leads
+  a month. Twelve-month contribution per first-time customer is 290 x
+  1.31 x 42% = AED 159.6, so the AED 45 ceiling is 28% of it. An annual
+  contract is 1,450 x 55% = AED 797.50 a year, using margin as
+  contribution [assumption: no per-job variable cost is given], about
+  five times that, which is why phase 2 sells contracts.
 - Outcomes by 12 June: calls and bookings tracked end to end; booked
   jobs at least 470 a month; 40 new annual contracts sold; Al Ain
   rating from 4.1 towards 4.4.
@@ -71,22 +82,34 @@ week from search; cost per booked job under AED 45.
 - M11 (21 May): budget moved toward the best service and city by cost
   per booked job.
 - M12 (28 May): throttle rule used if weekly capacity is over 90%
-  booked: pause the lowest-value campaigns first.
+  booked: the Performance Lead, who owns the live channel, pauses the
+  lowest-value campaigns first and logs it (safe stop).
 - M13 (4 June): contract renewal and referral message live for summer.
 - M14 (Thursday 10 June, day 88): day-90 review and the July to
   September plan; Friday is a short working day.
 - Scale rule: raise a campaign's budget 20% a week while cost per
   booked job stays under AED 45 with at least 30 conversions.
 
-## Dependencies and risks
-
-- Tracking before any paid change; dispatcher process before
-  advertising growth; Khalid's approval of capacity numbers.
-- Risk: demand spike beyond capacity: throttle. Risk: Al Ain reviews
-  slow: ask after every job. Risk: spreadsheet jobs data late: agree a
-  weekly export by 22 March.
-
 ## Review rhythm
 
 Weekly Monday operating check; fortnightly client update with Khalid;
 day-45 (Wednesday 28 April) and day-90 (Thursday 10 June) reviews.
+
+## Open items
+
+| Item | Owner | Due |
+| --- | --- | --- |
+| Capacity table and throttle rule | Khalid | 2027-04-05 |
+| Weekly jobs export from the spreadsheet | Mariam | 2027-03-22 |
+| Dispatcher process before ad growth | Mariam | 2027-03-29 |
+| Al Ain reviews slow: ask after each job | Mariam | Ongoing |
+| Demand above capacity: throttle | `performance-lead` | Standing |
+
+## Hand-off
+
+| To | What they do next | By |
+| --- | --- | --- |
+| `project-manager` | Build `project-plan` from M1 to M14 | 2027-03-05 |
+| `performance-lead` | Rebuild the Google Ads account (M2) | 2027-03-26 |
+| `marketing-analyst` | Verify call tracking (M1) | 2027-03-22 |
+| `social-media-manager` | Business Profile updates (M5) | 2027-04-09 |

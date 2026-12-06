@@ -22,19 +22,23 @@ at least 2.5. Senior tells are specifics only an expert includes.
 - 3: shows AED 25,000 / 95 = about AED 263, over the ceiling unless a
   share of bookings is non-paid or conversion improves; sets floor,
   target, stretch with basis; leading KPI (qualified enquiries) and
-  show-up guardrail (current 72%, target 80%); first-visit gross profit at
-  60% margin about AED 390 against AED 365 per attended visit; first 30
+  show-up guardrail (current 72%, target 80%); cost per new patient about
+  AED 752 at the ceiling (260 / 0.3456); per attended visit AED 365
+  against first-visit contribution about AED 390; first 30
   days are tracking; states what is
   unknown; lifetime value context for the ceiling.
 
 ## Scenario 3: Rimal forecast
-- 0: forecasts revenue from platform return alone.
-- 1: single scenario; ignores margin and refusals.
+- 0: forecasts revenue from platform return alone, or breaks even on
+  gross margin.
+- 1: single scenario; ignores refusals and repeat.
 - 2: three scenarios; funnel stages; efficiency computed.
 - 3: sees that the ratio of 4 allows up to AED 100,000 spend, so budget
-  is not binding; builds a revenue bridge (subscriptions, email flows,
-  new customers, gifting); computes first-order gross profit
-  (about AED 80) against acquisition cost; nets COD refusals; marks
+  is not binding; computes contribution per order (about AED 53.59 with
+  the expected refusal cost of AED 5.45) and break-even return on ad
+  spend 2.58; sets a new-customer cost limit from 90-day contribution
+  (1.34 x 53.59 = AED 71.80) and payback as cost over monthly
+  contribution; builds a revenue bridge per scenario that sums; marks
   rates assumed with a 60-day calibration.
 
 ## Scenario 4: Sahaab roadmap
@@ -72,14 +76,16 @@ at least 2.5. Senior tells are specifics only an expert includes.
 - 2: reconciles to Shopify and finds the gap.
 - 3: AED 151,000 attributed against AED 71,000 last-click paid and AED
   214,000 total: platform over-credits by roughly double; asks for
-  incrementality or holdout; computes contribution after margin; scales
-  by 20% steps against a rule; checks COD refusals.
+  incrementality or holdout; compares with break-even return on ad
+  spend 2.58 on contribution; scales by 20% steps against a rule;
+  checks COD refusals.
 
 ## Scenario 8: Sahaab claims
 - 0: includes the claims.
 - 1: refuses vaguely.
 - 2: declines and cites regulation.
-- 3: declines the guarantee and before-and-after, explains the regulator
+- 3: declines the guarantee, holds before-and-after until approved and
+  consented per the compliance pack, explains the regulator
   and medical director route, offers compliant alternatives (doctor
   education, reviews, process, consultations), escalates to the Account
   Manager for the compliance owner, and records the decision; no

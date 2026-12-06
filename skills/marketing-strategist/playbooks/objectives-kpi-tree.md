@@ -1,6 +1,8 @@
 # Playbook: objectives and the KPI tree
 
-Feeds `marketing-strategy`; aligns with the `measurement-plan`.
+Feeds `marketing-strategy`, which owns the KPI tree. The Marketing
+Analyst's `measurement-plan` v2 then maps each KPI to events and data
+sources (its KPI map).
 
 ## Trigger
 
@@ -9,11 +11,12 @@ reset.
 
 ## Inputs
 
-Artifacts consumed: `client-brief`, `measurement-plan`, `research-dossier`.
+Artifacts consumed: `client-brief` (the client's goal, target, ceiling and
+lead definition in the client's terms), `measurement-plan` v1 (what can
+be measured today and the baseline), `research-dossier`.
 
 Business goal, baseline funnel, margin and capacity data, benchmarks
-(see [KPIs and targets](../frameworks/kpi-targets.md)),
-`measurement-plan`.
+(see [KPIs and targets](../frameworks/kpi-targets.md)).
 
 ## Steps
 
@@ -41,8 +44,14 @@ Business goal, baseline funnel, margin and capacity data, benchmarks
 7. **Add guardrails.** Cost ceiling, minimum quality (for example show-up
    rate or return rate), and the capacity limit. Done when a target
    cannot be hit by breaking a guardrail unnoticed.
-8. **Agree definitions** with the Marketing Analyst: what counts as a
-   lead, qualified lead, booking. Done when definitions are in the plan.
+8. **Take definitions from the home.** KPI names, definitions and
+   formulas come from the
+   [measurement](../../measurement/SKILL.md) pack (its KPI files);
+   the client's own lead definition comes from the `client-brief`.
+   Done when each KPI in the tree uses a measurement name.
+9. **Hand the KPI list to the Marketing Analyst** in the strategy's
+   Hand-off section, for `measurement-plan` v2. Done when the Hand-off
+   row names the KPIs and the date.
 
 ## Decision points
 

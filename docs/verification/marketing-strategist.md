@@ -57,6 +57,16 @@ and conversion rates in the examples, the behavioural-science
 framework, and a research-dossier template written for its five
 readers.
 
+## Alignment pass (2026-12-06)
+
+Branch merged with the integrated packs. Release words and `Acting alone`
+follow the hand-offs standard; templates carry the common header, Open
+items and Hand-off; the strategy owns the KPI tree and reads
+`measurement-plan` v1; unit economics use contribution and link to the
+measurement pack; dates and permits link to uae-market and compliance;
+learning-phase volumes point to the ppc-specialist pack. Sources that
+became links to a home were removed.
+
 ## What remains
 
 - Several facts rest on pages that could not be fully read and are

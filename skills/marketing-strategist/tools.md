@@ -57,13 +57,11 @@ the vendor's current documentation before building on them.
 
 ## Platform volume rules the forecast must respect
 
-- Meta: ad sets typically need about 50 results in the week after
-  their last significant edit to leave learning [S7].
-- Google Smart Bidding minimum conversion history varies by campaign
-  type (for example 15 in 30 days for Search target ROAS; 50 in 35 days
-  for Demand Gen campaigns) [S8].
-- LinkedIn: audiences of at least 300 members; recommended sizes are
-  much larger [S9]; the minimum daily budget is USD 10 [S10].
+- Learning-phase volumes and bidding behaviour: the ppc-specialist pack
+  (bidding file) is the home.
+- Audience-size, budget and format limits: the platform-specs pack.
+- Size forecasts so each channel can produce enough conversions to
+  learn; mark channels that cannot as tests.
 
 ## Measurement beyond platform reports
 

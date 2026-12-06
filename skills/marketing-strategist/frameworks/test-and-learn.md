@@ -22,11 +22,9 @@ small to read, and use before-and-after with care instead.
   W".
 - Choose one primary metric, one guardrail, the sample and a stop date
   set before launch.
-- Minimum sample: for a conversion rate near 5%, detecting a 20% relative
-  lift (5.0% to 6.0%) at 95% confidence and 80% power needs roughly
-  8,000 visitors per arm. Use a calculator and the client's real rate;
-  small accounts cannot test small lifts. [judgment on rule; arithmetic
-  from standard two-proportion tests]
+- Sample size, significance and stopping rules come from the
+  [measurement](../../measurement/SKILL.md) pack (its test statistics
+  file). Small accounts cannot test small lifts: plan the sample first.
 - If volume is too low, test bigger changes (offer, price, page type)
   not button colours.
 - One change per test; do not overlap tests on the same audience.
@@ -35,19 +33,18 @@ small to read, and use before-and-after with care instead.
 ## Incrementality
 
 Platform conversions include people who would have bought anyway.
-Where spend exceeds about AED 30,000 a month on a channel, run a lift
-test: Google's Conversion Lift compares groups that see ads with
-control groups, may use a geography variant for offline data, and is
-not available to every account [S12]. Without it use a geo or time
-hold-out: switch brand search off in one area for two weeks. The
-threshold is judgment. [judgment]
+Incrementality methods and rules live in the
+[measurement](../../measurement/SKILL.md) pack. Google's Conversion Lift
+compares exposed and control groups, may use a geography variant for
+offline data, and is not available to every account [S12]. Where spend
+on a channel is large relative to the account (judgment: above about
+AED 30,000 a month), plan a lift test or a geo hold-out. [judgment]
 
 ## Learning phases
 
-Platform optimisation needs volume. Meta ad sets exit learning at about
-50 results in the week after a significant edit, and edits reset it
-[S7]. Avoid changes during learning; consolidate ad sets when volume
-is short.
+Platform optimisation needs volume. Learning-phase volumes and bidding
+behaviour are set out in the ppc-specialist pack (bidding file); take
+the numbers from there and avoid edits during learning.
 
 ## The 60-day calibration
 

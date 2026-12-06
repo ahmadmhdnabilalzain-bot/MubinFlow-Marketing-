@@ -31,7 +31,10 @@ Input: monthly revenue AED 210,000; goal AED 400,000 within nine months
 with marketing efficiency (revenue over all marketing spend) of at
 least 4; media AED 35,000; average order AED 138; gross margin 58%;
 subscriptions 18% of revenue; email list 9,400 with only a welcome
-email; cash on delivery 28% of orders with high returns. Task: build the
+email; cash on delivery 28% of orders, 14% of them refused at the door; 34% of
+customers reorder within 90 days. Costs per order: goods AED 57.96, card
+fee 2.9% plus AED 1, delivery AED 12, packaging AED 4; a refused cash
+order costs AED 138.96. Task: build the
 funnel arithmetic and three scenarios, find the binding constraint and
 state which assumptions are unmeasured.
 

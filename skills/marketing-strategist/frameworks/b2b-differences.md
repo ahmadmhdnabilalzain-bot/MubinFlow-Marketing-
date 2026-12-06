@@ -41,8 +41,8 @@ decides with others over weeks: high-ticket, property, fit-out.
 4. Use account-based lists for the top 200 target companies when the
    average client is AED 30,000 a year and lasts 3.4 years (about
    AED 102,000 revenue per client, before margin).
-5. LinkedIn needs at least 300 members in an audience and works best
-   with tens of thousands [S9]; narrow audiences will not deliver.
+5. LinkedIn audience minimums and budgets are in the platform-specs
+   pack; narrow account lists often fall below them, so check first.
 6. Sales and marketing agree service levels: contact within one working
    day; feedback on every lead within 14 days. [judgment]
 
@@ -50,7 +50,10 @@ decides with others over weeks: high-ticket, property, fit-out.
 
 Tharwa converts 22% of qualified leads into clients, so AED 900 per
 qualified lead is AED 4,091 per client against a client lifetime of
-AED 102,000 revenue, about AED 53,000 gross profit at 52% margin.
+AED 102,000 revenue, about AED 53,040 of contribution (30,000 x 3.4 x
+0.52), so lifetime contribution is 13 times the media cost per client
+and payback is about 3.1 months (method and the full example are in the
+[measurement](../../measurement/SKILL.md) pack, unit economics file).
 Tharwa: 25 qualified leads at AED 900 means AED 22,500 media a month
 at the goal; budget is AED 12,000, so the budget alone funds about
 13 at AED 900. The plan relies on referrals (existing) plus CRM email

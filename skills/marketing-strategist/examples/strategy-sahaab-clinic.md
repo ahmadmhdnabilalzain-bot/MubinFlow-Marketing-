@@ -1,4 +1,14 @@
-# Example: marketing-strategy for Sahaab Skin Clinic (fictional)
+# Marketing strategy (`marketing-strategy`)
+
+- Client: Sahaab Skin Clinic (fictional)
+- Version: v1, 2026-12-06
+- Author: `marketing-strategist`
+- Status: in review
+- Built from: `client-brief` v1, `measurement-plan` v1, `research-dossier` v1
+- Reviews: `creative-director`: pending; `performance-lead`: pending;
+  `managing-director`: pending (regulated sector, so a major strategy)
+- Sign-off: `account-manager`, pending
+- Client approval: pending (Faisal; Dr Reem for claims)
 
 Appointment-based, regulated. Follows the
 [template](../templates/marketing-strategy.md). Figures marked
@@ -20,9 +30,10 @@ Appointment-based, regulated. Follows the
   local clinics show. [judgment]
 - **Guiding policy**: capture treatment-intent search in Arabic and
   English first, convert it with fast doctor-led replies and proof, and
-  add reach only through regulator-approved educational content. We will
-  not run before-and-after imagery, outcome promises or broad
-  awareness spend in the first 90 days.
+  add reach only through educational content that the medical director
+  has signed and the regulator allows. We will not run outcome promises
+  or broad awareness spend in the first 90 days, and no before-and-after
+  imagery until it is approved and consented, per the compliance pack.
 - **Actions**: (1) booking and call tracking by day 21; (2) mobile site
   speed fix and Arabic landing pages for the top three treatments;
   (3) a response rule: reply within 5 minutes in opening hours,
@@ -60,13 +71,15 @@ Goal: new patient consultations, 55 to 95 a month by month 6.
   qualifications, review count and rating, consultation process.
 - Arabic headline (with gloss): "رعاية بشرة بإشراف طبيب" ("skin care under
   a doctor's supervision"). Tone is set by the Creative Director.
-- Claims register: no outcome promises, no before-and-after images
-  and no superlatives; healthcare advertising needs the regulator's
-  approval before it runs, and the medical director signs content
-  (see [compliance](../../compliance/SKILL.md)). Dubai's health
-  regulator's standards require the medical director to approve social
-  content using the facility name and restrict words like "the best"
-  [S16].
+- Claims register: no outcome promises and no superlatives; no
+  before-and-after images until approved and consented, per the
+  [compliance](../../compliance/SKILL.md) pack (healthcare advertising
+  file; images are conditioned there, not banned, and any stricter rule
+  here is the agency's `[judgment]`). Healthcare advertising needs the
+  regulator's approval before it runs and the medical director signs
+  content. Dubai's health regulator's standards require the medical
+  director to approve social content using the facility name and
+  restrict words like "the best" [S16].
 
 ## 3. Channel plan
 
@@ -108,17 +121,44 @@ for the general split is UK award data and does not decide this case
 - Binding constraint: enquiry-to-booking rate and response speed; five
   points on it across 125 search enquiries and 79 Meta leads adds about
   10 bookings.
-- Payback: 72% of booked consultations attend, so AED 263 per booking
-  is AED 365 per attended visit; first-visit gross profit at 60% margin
-  is AED 390, so the first visit roughly pays for itself. 48% of
-  attendees buy a treatment: 95 bookings give about 68 attendees and 33
-  treatment buyers a month. Lifting show-up to 80% adds 8 attendees
-  and about 4 buyers at no extra media cost; it is the cheapest lever.
+- Unit economics, on contribution (method and worked example:
+  [measurement](../../measurement/SKILL.md) pack, unit economics file).
+  Booked to patient = 0.72 x 0.48 = 34.6%. At AED 263 per booking the
+  cost per new patient is 263 / 0.3456 = AED 761 (the measurement pack
+  shows AED 752 at the AED 260 ceiling). Twelve-month contribution per
+  patient is 4,200 x 60% = AED 2,520, using treatment margin as
+  contribution [assumption], so a new patient returns about 3.3 times
+  the media cost.
+- "Pays for itself" is meant per attended consultation: media AED 365
+  (263 / 0.72) against first-visit contribution of AED 390 (650 x 60%),
+  also on treatment margin. It is not per buyer: per buyer the cost is
+  AED 761, recovered over the twelve months, not at the first visit.
+- 95 bookings give about 68 attendees and 33 treatment buyers a month.
+  Lifting show-up to 80% adds 8 attendees and about 4 buyers at no extra
+  media cost; it is the cheapest lever.
 
-## 6. Tests and risks
+## 6. Tests
 
 - Test 1: response within 5 minutes versus current; metric booking
   rate; two weeks.
 - Test 2: entry consultation with transparent price versus standard.
-- Risks: approval delay (start day 1; Meta waits for it); doctor
-  availability; tracking late; review velocity slow.
+
+## Open items
+
+| Item | Owner | Due |
+| --- | --- | --- |
+| Lodge regulator approval for ads | Faisal, Dr Reem | 2027-01-08 |
+| Meta lead ads wait for approval | `performance-lead` | On approval |
+| Doctor availability for content | Dr Reem | 2027-01-15 |
+| Tracking live before any spend | `marketing-analyst` | 2027-01-22 |
+| Review velocity: 212 towards 350 | Faisal | 2027-04-05 |
+| Ceiling: base misses by AED 3 | `account-manager` | 2027-02-15 |
+
+## Hand-off
+
+| To | What they do next | By |
+| --- | --- | --- |
+| `creative-director` | Review brand direction (2) | 2026-12-10 |
+| `performance-lead` | Review channel plan (3, 5) | 2026-12-10 |
+| `marketing-analyst` | KPI tree to events: plan v2 | 2026-12-14 |
+| `copywriter` | Draft Arabic and English copy | 2026-12-21 |

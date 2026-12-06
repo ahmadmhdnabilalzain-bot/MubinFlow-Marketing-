@@ -8,9 +8,11 @@ Research, objectives, positioning, channel plan and forecast are done.
 
 ## Inputs
 
-Artifacts consumed: `client-brief`, `measurement-plan`, `research-dossier`.
+Artifacts consumed: `client-brief`, `measurement-plan` v1,
+`research-dossier`.
 
-All earlier playbook outputs; the `client-brief`; the `measurement-plan`.
+`client-brief`, `measurement-plan` v1 and `research-dossier`; all earlier
+playbook outputs. `measurement-plan` v2 follows the strategy.
 
 ## Steps
 
