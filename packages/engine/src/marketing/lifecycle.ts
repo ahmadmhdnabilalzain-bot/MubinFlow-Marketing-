@@ -47,6 +47,12 @@ export type MarketingNextCode = (typeof MARKETING_NEXT_CODES)[number];
 export type MarketingHaveDoc = MarketingHave & {
   reviewedBy?: readonly MarketingAgentId[];
   approved?: boolean;
+  /** The row's own reviewers asked for on this document; it replaces the
+   * facts' list, which is only a default. */
+  requiredReviewers?: readonly MarketingAgentId[];
+  /** True when the document carries Arabic (the caller decides it with
+   * `marketingCarriesArabic`): the Arabic editor is a required reviewer. */
+  carriesArabic?: boolean;
 };
 
 const Doc = z.object({
@@ -58,6 +64,8 @@ const Doc = z.object({
   key: z.string().min(1).max(80).optional(),
   reviewedBy: z.array(MarketingAgentId).optional(),
   approved: z.boolean().optional(),
+  requiredReviewers: z.array(MarketingAgentId).optional(),
+  carriesArabic: z.boolean().optional(),
 });
 const Facts = z.object({
   client: MarketingClientId,
