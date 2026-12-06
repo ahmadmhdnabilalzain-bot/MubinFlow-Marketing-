@@ -53,17 +53,19 @@ hour".
 Levels 1 to 4 from the crisis severity ladder; a named person's role,
 a phone route and a deadline each; the out-of-hours rule.
 
+- Early review trigger: the incident level that reopens these rules.
+
 ## Machine boundaries
 
 - Reply classes the machine may send alone (level 2 only): one line
-  per class with its limits, owner (agent id or named person with
-  role) and end date (YYYY-MM-DD).
+  per class: its name, what it sends, its limits, owner (agent id or
+  named person with role) and end date (YYYY-MM-DD).
 - What it never does: argue, give medical, legal, tax or financial
   advice, promise outcomes, answer a complaint with a template.
 - Automation disclosure: how an automated reply says a person
   follows up, and the platform's window rule.
 - Safe stop, who may stop: the agent that owns the channel.
-- Safe stop, how it is logged: where, and who is told.
+- Safe stop, how it is logged: where it is logged, and who is told.
 
 ## Open items
 

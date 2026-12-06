@@ -31,7 +31,7 @@
 | hours, parking | machine | 2 h duty hours | dated FAQ answer |
 | price question | machine drafts, I send | 2 h duty hours | price at consult |
 | booking request | me | 1 h duty hours | move to WhatsApp |
-| complaint | me, then client contact | 60 min any hour | acknowledge, date |
+| complaint | me | 60 min any hour | acknowledge, date |
 | medical question | client contact | 4 h duty hours | "clinical team" |
 | before and after | me | 2 h duty hours | results vary |
 | patient's results | client contact | 4 h duty hours | ask via Faisal |
@@ -61,24 +61,28 @@
 | 4 | Dr Reem, medical; Faisal; `account-manager` | phone | 15 minutes |
 
 Out of hours, complication reports wake Dr Reem; others wait for
-08:30. The rules get an early review after any level 3 incident.
+08:30. A complaint goes to level 3 (Faisal) the same day.
+
+- Early review trigger: any level 3 incident.
 
 ## Machine boundaries
 
-- Send alone, class praise: a thanks line; Instagram and WhatsApp only;
+- Class praise. Sends: a thanks line. Limits: Instagram and WhatsApp
+  only;
   owner `social-media-manager`; ends 2027-03-31.
-- Send alone, class hours and booking: hours, location and booking link
-  from the dated FAQ; Instagram and WhatsApp only; owner
+- Class hours and booking. Sends: hours, location and booking link
+  from the dated FAQ. Limits: Instagram and WhatsApp only. Owner
   `social-media-manager`; ends 2027-03-31.
-- Send alone, class out-of-hours holding line: "we will reply by
-  10:00"; WhatsApp only; owner `social-media-manager`; ends 2027-03-31.
+- Class out-of-hours holding line. Sends: "we will reply by 10:00".
+  Limits: WhatsApp only. Owner `social-media-manager`; ends 2027-03-31.
 - Never: advice on products, dose, risk, suitability or price quotes;
-  replies to complaints; any claim of results.
+  replies to complaints; any claim of results; restarting after a safe
+  stop without a person's release.
 - Automation disclosure: an automated reply says that a person follows
   up, and respects the platform's window rule. [S55]
-- Safe stop, who may stop: `social-media-manager`, for its own replies.
-- Safe stop, how it is logged: in the engagement log at once, and the
-  `account-manager` is told; starting again is a release.
+- Safe stop, who may stop: `social-media-manager`.
+- Safe stop, how it is logged: in the engagement log at once; the
+  `account-manager` is told at once.
 
 ## Open items
 
