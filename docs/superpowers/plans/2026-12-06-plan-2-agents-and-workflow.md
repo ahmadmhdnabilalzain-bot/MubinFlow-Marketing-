@@ -143,10 +143,9 @@ test for each:
   `release`), `org/release-policy/`.
 - E, E2: merged after an independent review
   (`docs/briefs/s2-e2-review-fixes.md`).
-- F: merged; its independent review found the protocol wanting; F2
-  (`docs/briefs/s2-f2-review-fixes.md`) is in progress on
-  `claude/s2-f`.
-- G: delivered on `claude/s2-g`; a last push is in progress.
+- F, F2: merged. F2 closed the findings of an independent review
+  (`docs/briefs/s2-f2-review-fixes.md`); a second read is running.
+- G: merged. The walk passes at both release levels.
 
 How the plan changed while it ran: the schema units were split in
 ten, not seven; the units added a loop in which each schema read its

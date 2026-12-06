@@ -67,10 +67,19 @@ started.
   that owns the example; none is left, and
   `packages/contract/tests/fixtures/marketing/<id>.patches.json` is
   an empty list for every document.
-- In progress: fixes to the protocol and the role sections after
-  their independent review, with a generated skill of document shapes
-  (`claude/s2-f`); the end-to-end walk-through, the completeness
-  checks and `docs/link/mubinflow.md` (`claude/s2-g`).
+- The proof: `packages/engine/tests/marketing/walkthrough.test.ts`
+  takes an invented client through all 53 documents in the order of
+  work, at release level 1 (regulated sector) and level 2, 129 moves
+  each, parsing the document after every move, and shows that a
+  skipped signer, a skipped client approval, a missing prerequisite
+  and an outside reviewer are each refused. `node tools/check-org.mjs`
+  fails when a document lacks its template, example, schema or
+  fixture, when an agent lacks its pack, definition or model, or when
+  a fixture is patched. `docs/link/mubinflow.md` says where each file
+  goes in the main product and what stage 3 must build.
+- In progress, small: a move by which the approver returns a major
+  strategy (`claude/s2-e`); a second independent read of the revised
+  protocol.
 - Not started: the runtime and its link to MubinFlow (stage 3),
   evaluation runs and an end-to-end dry run (stage 4).
 
@@ -134,10 +143,8 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
-1. Merge `claude/s2-f` (`s2-f2: pushed <sha>`) after reading the
-   protocol in full; have it read once more by an independent
-   reviewer.
-2. Merge `claude/s2-g` (`s2-g2: pushed <sha>`); the walk must pass at
-   both release levels on the integration branch.
-3. Close stage 2 in plan 2, here and in `LEDGER.md`; write plan 3
-   (the runtime) with the owner's answers on accounts and hosting.
+1. Merge the approver's return (`s2-e3: pushed <sha>`) and act on the
+   second read of the protocol (`s2-f2 review:`).
+2. Close stage 2 in plan 2, here and in `LEDGER.md`.
+3. Write plan 3 (the runtime) once the owner has said where agents
+   run and which accounts they may be given.

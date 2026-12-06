@@ -37,10 +37,11 @@ const POLICY = {
 const PACKS = { worker: { templates: ['plan'] }, boss: { templates: [] } };
 
 // Writes a fixture, lets `fn` change it, runs the CLI.
-function run(fn = () => {}) {
+function run(fn = () => {}, extra = []) {
   const s = { org: structuredClone(ORG), arts: [art()],
     packs: structuredClone(PACKS), files: [],
-    life: structuredClone(LIFE), policy: structuredClone(POLICY) };
+    life: structuredClone(LIFE), policy: structuredClone(POLICY),
+    drop: [], texts: {}, models: { boss: 'm', worker: 'm' } };
   fn(s);
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'org-'));
   const put = (rel, text) => {
@@ -59,8 +60,19 @@ function run(fn = () => {}) {
   put('skills/x/SKILL.md', '# x\n');
   put('skills/worker/templates/plan.md',
     '```\n# P (`plan`)\n\n- Release: who, date, level 1\n```\n');
+  const FIX = 'packages/contract/tests/fixtures/marketing';
+  const base = ['skills/worker/examples/plan-x.md', 'skills/boss/SKILL.md',
+    'skills/worker/SKILL.md', 'packages/contract/src/marketing-art-plan.ts',
+    `${FIX}/plan.json`, 'agents/boss/agent.md', 'agents/worker/agent.md'];
+  for (const f of base) {
+    put(f, f.includes('examples/')
+      ? '# Plan (`plan`)\n\n- Status: signed off\n' : 'x\n');
+  }
+  put('org/runtime.json', JSON.stringify({ models: s.models }));
   for (const f of s.files) put(f, 'x\n');
-  const out = spawnSync(process.execPath, [CLI, '--root', root],
+  for (const [f, t] of Object.entries(s.texts)) put(f, t);
+  for (const f of s.drop) fs.rmSync(path.join(root, f), { force: true });
+  const out = spawnSync(process.execPath, [CLI, '--root', root, ...extra],
     { encoding: 'utf8' });
   fs.rmSync(root, { recursive: true, force: true });
   return out;
@@ -224,4 +236,56 @@ test('a lifecycle row that lacks release fails', () => {
 test('release must agree with the template', () => {
   fails((s) => { s.life.onboarding.artifacts.plan.release = false; },
     'release is false but the template has');
+});
+
+test('an artifact without a template, schema or fixture fails', () => {
+  for (const f of ['skills/worker/templates/plan.md',
+    'packages/contract/src/marketing-art-plan.ts']) {
+    fails((s) => { s.drop.push(f); }, 'artifact plan: no ');
+  }
+  fails((s) => { s.drop.push('packages/contract/tests/fixtures/marketing/'
+    + 'plan.json'); }, 'no fixture');
+});
+
+test('an artifact without a finished example fails', () => {
+  fails((s) => { s.drop.push('skills/worker/examples/plan-x.md'); },
+    'no example');
+});
+
+test('an agent without a pack, definition or model fails', () => {
+  fails((s) => { s.drop.push('skills/boss/SKILL.md'); }, 'no pack');
+  fails((s) => { s.drop.push('agents/boss/agent.md'); }, 'no definition');
+  fails((s) => { delete s.models.boss; }, 'no model in org/runtime.json');
+});
+
+test('a model for a stranger fails', () => {
+  fails((s) => { s.models.ghost = 'm'; }, '"ghost" is not an agent');
+});
+
+test('only agents/<id>/agent.md may sit under agents', () => {
+  fails((s) => { s.files.push('agents/boss/notes.md'); },
+    'only agents/<id>/agent.md');
+  fails((s) => { s.files.push('agents/readme.md'); }, 'only agents/');
+});
+
+test('a reserved name elsewhere fails', () => {
+  for (const n of ['agent-notes.md', 'environment.json',
+    'memory_store.json', 'deployment.yaml']) {
+    fails((s) => { s.files.push(`docs/${n}`); }, 'reserved name prefix');
+  }
+});
+
+test('a patches record fails; --allow-patches turns that off', () => {
+  const file = 'packages/contract/tests/fixtures/marketing/plan.patches.json';
+  const withText = (text) => (s) => { s.texts[file] = text; };
+  const on = run(withText('[{"path":"a"}]'));
+  assert.equal(on.status, 1);
+  assert.ok(on.stdout.includes('holds 1 record'), on.stdout);
+  assert.equal(run(withText('[{"path":"a"}]'), ['--allow-patches']).status, 0);
+  assert.equal(run(withText('[]')).status, 0);
+});
+
+test('an example without a standard status is not finished', () => {
+  fails((s) => { s.texts['skills/worker/examples/plan-x.md'] =
+    '# Plan (`plan`)\n\n- Status: pending\n'; }, 'not a finished artifact');
 });
