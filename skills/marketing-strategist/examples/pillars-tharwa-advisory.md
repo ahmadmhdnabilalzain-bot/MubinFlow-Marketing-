@@ -38,30 +38,35 @@ Languages: English first; Arabic summaries for owner-led firms.
 - Segment: founders unhappy with a current provider.
 - Proof: anonymised case, checklists, turnaround times.
 - Formats: carousels, short video by the senior accountant.
+- KPI: discovery calls citing a post or video; target 3 a month by
+  month 3 from a baseline of none tracked.
 
 ### Pillar C: "Founder money questions" (education)
 - Purpose: own entry points such as "first year of a free zone company",
   "cash flow before tax".
 - Formats: guides, short Q&A, webinars with partners.
-- KPI: guide downloads from target companies; webinar sign-ups.
+- KPI: guide downloads from companies with AED 3 million or more
+  turnover (target 30 a month); webinar sign-ups (target 25 a session).
 
 ### Pillar D: "How we work" (trust)
 - Purpose: put faces and standards to the firm; Arabic summary for
   owners who prefer it. Example headline (with gloss): "ضريبة الشركات:
   ما الذي يتغير على شركتك؟" ("Corporate tax: what changes for your
   company?").
+- KPI: share of qualified leads who say they read the founder's posts
+  (target 40% by month 3, logged in the CRM source field).
 
 ## 3. Campaign ideas
 
-1. **Tax-ready in 30 days** (any quarter): a diagnostic checklist and
+1. **Tax-ready in 30 days** (window 11 January to 12 February 2027): a diagnostic checklist and
    a 20-minute call for firms with AED 3 million or more turnover.
    Mechanism: guide plus offer; channels LinkedIn, CRM email, search.
    KPI: 20 discovery calls; baseline 8 leads a month. Approval risk
    low. Score 4/5 on fit and proof.
-2. **Referral partners** (quarter 2): ten banks, lawyers and business
+2. **Referral partners** (window April to June 2027): ten banks, lawyers and business
    setup consultants each receive a partner pack; KPI: five referral
    introductions in 90 days; effort medium.
-3. **Dormant contacts wake-up** (now): a four-email sequence to the
+3. **Dormant contacts wake-up** (14 Dec 2026 to 15 Jan 2027): a four-email sequence to the
    1,900 CRM contacts, consent confirmed first; KPI: 40 replies and 10
    discovery calls. Approval risk: data consent (see
    [compliance](../../compliance/SKILL.md)).

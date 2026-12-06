@@ -39,7 +39,9 @@ good strategy, with an argument that the actions follow the policy
 
 ## Worked mini-example: Daleel Home Care
 
-Diagnosis: demand peaks April to September but the business pays for
+Diagnosis: capacity binds first (60 technicians at about 10 jobs each
+a month is about 600 jobs, the goal itself); demand peaks April to
+September but the business pays for
 cold clicks on broad keywords with uncounted calls, answers on one
 dispatcher line, and loses emergency jobs to faster rivals. Guiding
 policy: win on speed and reliability for emergencies in Abu Dhabi, build

@@ -57,12 +57,13 @@ on an unmeasured rate.
 
 ## Worked mini-example: Sahaab Skin Clinic
 
-Goal 95 consultations at no more than AED 260 each. Media AED 25,000 a
-month supports at most 96 consultations at AED 260 if every dirham
-produced a booking; with 20% of spend on reach and tracking cost, the
-real target is nearer 75 from paid plus 20 from referrals, reviews and
-organic. Leading KPI: qualified enquiries per week (target 55 once
-mature). Quality KPI: show-up rate from the clinic's current 72% to 80%.
+Goal 95 consultations at no more than AED 260 each. The ceiling is
+blended (all media over all bookings, paid and non-paid): 25,000 / 260
+is 96.2, so 97 bookings meet it; the base plan reaches 95 at AED 263,
+which the target statement admits. Non-paid bookings lower the blended
+cost but not the paid-only cost, so report both. Leading KPI:
+qualified enquiries per week (target 55 once mature). Quality KPI: show-up
+  rate from the clinic's current 72% to 80%.
 Floor 70 consultations, target 95, stretch 110 by month 6.
 
 ## Failure modes

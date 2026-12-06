@@ -338,3 +338,19 @@
 - retrieved: 2026-12-06
 - tier: X
 - supports: 95:5 as a mental model, no method stated
+## S43
+- title: A multilab preregistered replication of the ego-depletion effect
+- publisher: Perspectives on Psychological Science (Hagger and others)
+- url: https://research-portal.uu.nl/en/publications/a-multilab-preregistered-replication-of-the-ego-depletion-effect/
+- published: 2016
+- retrieved: 2026-12-06
+- tier: P
+- supports: 23 labs, N 2,141, ego-depletion effect d 0.04, interval spans zero
+## S44
+- title: Investigating variation in replicability: A Many Labs replication project
+- publisher: Social Psychology (Klein and others)
+- url: https://research.tilburguniversity.edu/en/publications/investigating-variation-in-replicability-a-many-labs-replication-/
+- published: 2014
+- retrieved: 2026-12-06
+- tier: P
+- supports: 13 effects, 36 samples; flag and currency priming did not replicate

@@ -12,9 +12,11 @@ launches are planned for that week.
 - Budget: AED 18,000 a month media. Goal: 380 to 600 booked jobs a
   month by the end of summer at no more than AED 45 per booked job;
   120 new annual contracts in the year.
-- Note: 600 jobs at AED 18,000 is AED 30 per job; the cost ceiling is not
-  the limit, technician capacity is. Capacity of about 700 jobs a
-  month at peak is an assumption to confirm in week 1 [assumed].
+- Binding limit first: capacity. 60 technicians at about 10 jobs each a
+  month is about 600 jobs, which is the goal itself, so there is no
+  headroom and the plan must throttle. Cost comes second: 600 jobs on
+  AED 18,000 is AED 30 per job, under the AED 45 ceiling. Confirm jobs
+  per technician with Khalid in week 1 [assumed].
 - Economics: 46% of leads become booked jobs, so AED 45 per booked job
   is AED 20.70 per lead and 600 jobs need about 1,300 leads a month.
   A one-off job averages AED 290 at 42% margin (AED 122 gross profit);
@@ -57,6 +59,8 @@ week from search; cost per booked job under AED 45.
   and email (consent confirmed; see [compliance](../../compliance/SKILL.md)).
 - M9 (28 April): Arabic and Urdu or Hindi landing variants live.
 - M10 (5 May): remarketing and Maps ads for service-area searches.
+- M10a (Wednesday 28 April, day 45): day-45 review; keep, change or
+  stop each campaign on cost per booked job and capacity.
 - Test A: short form (name, area, phone) versus the long quote form;
   metric booked jobs per click; 21 days.
 - Test B: emergency ad copy "technician in 60 minutes" versus standard;
@@ -64,12 +68,13 @@ week from search; cost per booked job under AED 45.
 
 ## Phase 3: 14 May to 12 June, optimise
 
-- M11 (21 May): day-45 review done; budget moved toward the best
-  service and city by cost per booked job.
+- M11 (21 May): budget moved toward the best service and city by cost
+  per booked job.
 - M12 (28 May): throttle rule used if weekly capacity is over 90%
   booked: pause the lowest-value campaigns first.
 - M13 (4 June): contract renewal and referral message live for summer.
-- M14 (12 June): day-90 review and the July to September plan.
+- M14 (Thursday 10 June, day 88): day-90 review and the July to
+  September plan; Friday is a short working day.
 - Scale rule: raise a campaign's budget 20% a week while cost per
   booked job stays under AED 45 with at least 30 conversions.
 
@@ -84,4 +89,4 @@ week from search; cost per booked job under AED 45.
 ## Review rhythm
 
 Weekly Monday operating check; fortnightly client update with Khalid;
-day-45 (28 April) and day-90 reviews.
+day-45 (Wednesday 28 April) and day-90 (Thursday 10 June) reviews.

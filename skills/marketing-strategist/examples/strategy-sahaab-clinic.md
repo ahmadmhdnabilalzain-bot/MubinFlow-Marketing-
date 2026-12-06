@@ -8,8 +8,10 @@ Appointment-based, regulated. Follows the
 
 - **Situation**: 55 consultations a month; goal 95 within six months at
   no more than AED 260 per booked consultation; media AED 25,000 a month.
-  At 95 bookings the budget gives AED 263 each, so the ceiling holds only
-  if non-paid sources supply about a fifth of bookings.
+  The ceiling is blended: all media spend divided by all booked
+  consultations, paid and non-paid. At 95 bookings that is AED 263; the
+  ceiling needs 97 (25,000 / 260 = 96.2), so the base case misses it
+  by AED 3 and the response-speed test is how the plan closes the gap.
 - **Diagnosis**: demand exists but three leaks waste it. Conversion
   tracking counts page views only, so spend cannot be steered. The site
   is slow on mobile and English only, while Arabic-speaking women
@@ -98,11 +100,14 @@ for the general split is UK award data and does not decide this case
   bookings; AED 223 each.
 - Meta: AED 5,500 / lead cost AED 70 = 79 leads; 22% book = 17.
 - Retention: 8 recalled bookings. Reviews, referrals, direct: 14.
-- Base total: 95 bookings; blended AED 263. Pessimistic: search CPC
-  AED 10 and booking 38% gives 70 bookings (AED 357). Optimistic: 108
-  (AED 231).
-- Binding constraint: enquiry-to-booking rate and response speed; each
-  five points on it adds about 8 bookings.
+- Base total: 56 + 17 + 8 + 14 = 95 bookings; blended AED 263.
+  Pessimistic: search CPC AED 10 gives 1,250 clicks, 88 enquiries and
+  33 bookings at 38%; with Meta 17, retention 8 and other 14 the total
+  is 72 (AED 347). Optimistic: CPC AED 6 gives 2,083 clicks, 146
+  enquiries and 73 bookings at 50%; plus 17, 8 and 14 is 112 (AED 223).
+- Binding constraint: enquiry-to-booking rate and response speed; five
+  points on it across 125 search enquiries and 79 Meta leads adds about
+  10 bookings.
 - Payback: 72% of booked consultations attend, so AED 263 per booking
   is AED 365 per attended visit; first-visit gross profit at 60% margin
   is AED 390, so the first visit roughly pays for itself. 48% of

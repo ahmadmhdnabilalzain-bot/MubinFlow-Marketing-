@@ -17,7 +17,10 @@ CRM or booking records.
 
 ## Steps
 
-1. **Restate the goal as arithmetic.** Write goal, deadline, budget and
+1. **Name the binding limit, then restate the goal as arithmetic.**
+   Check capacity first (staff, doctor sessions, stock, delivery): if
+   the goal sits at or above capacity, the plan is a throttle, not a
+   push, and cost arithmetic comes second. Write goal, deadline, budget and
    current run rate on one line, then compute the gap per month. Done
    when a reader can see what must change and by how much. If the
    budget cannot plausibly close the gap, record that now; it shapes

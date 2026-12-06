@@ -50,10 +50,12 @@ will work for a client.
   not fear-based. Tharwa avoids penalty scare tactics by rule.
 - **Commitment and reciprocity**: free assessment, guide, sample. Useful
   as entry offers; measure whether takers convert.
-- **Priming, willpower depletion and similar lab findings**: several
-  famous results have failed large replications [unverified: confirm
-  against the replication record before citing]; do not build a strategy
-  on them.
+- **Priming and willpower depletion**: in the Many Labs project,
+  flag priming and currency priming did not replicate across 36
+  samples and 6,344 participants [S44]. A preregistered 23-lab
+  replication of ego depletion (N = 2,141) found an effect of d = 0.04
+  with an interval spanning zero [S43]. Do not build a strategy on
+  either.
 - **Cultural fit**: Gulf and South Asian buyers differ from the Western
   samples behind most studies. Check any principle on local traffic;
   community, family and gifting context change what persuades.

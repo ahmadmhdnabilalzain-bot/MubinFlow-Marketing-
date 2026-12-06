@@ -13,16 +13,17 @@ conversion tracking; fix that first.
 - Binet and Field's analysis of the IPA Effectiveness Databank, 996
   campaigns across 700 brands and 83 categories, found that campaigns
   with about 60% of budget on brand building and 40% on activation
-  produced the most very large business effects. Its basis was UK
-  media spending in 2011 and award-entered cases [S29].
+  produced the most very large business effects; the 996 campaigns are
+  IPA Databank cases [S29]. The optimum was read from UK data and is
+  not a measured UAE finding.
 - IPA later cites 60:40 for the 2013 report and 62:38 in
   *Effectiveness in Context* (2018), notes the optimum varies by brand
   type and context, and cautions that the data predates COVID [S30].
 - For B2B, Binet and Field's report for the LinkedIn B2B Institute
   found an efficiency peak near 46% brand and 54% activation, from
-  fewer than 50 cases; the authors call it a guide, not a rule, and
-  note the data is award entries skewed to the UK and large budgets
-  [S31]. A later LinkedIn page restates it as 50/50; use the report.
+  fewer than 50 cases; the authors call the findings tentative and note
+  the data is award entries skewed to the UK and large budgets [S31]. A later
+  LinkedIn page restates it as 50/50; use the report.
 - Critics, including Byron Sharp of the Ehrenberg-Bass Institute, argue
   the split is misleading: the data is award entries and "activation" is
   not defined [S32].

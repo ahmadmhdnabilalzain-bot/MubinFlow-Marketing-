@@ -38,10 +38,13 @@ benchmark ranges, capacity, seasonality index.
 5. **Apply seasonality.** Multiply by the monthly index
    ([seasonality](../frameworks/seasonality-planning.md)) so spend follows
    demand and capacity. Done when the monthly plan sums to the budget.
-6. **Compute payback.** Cost per customer divided by gross margin per
-   month gives months to payback; compare with cash and the client's
-   tolerance. Use gross margin, not revenue. Done when payback and
-   12-month customer value appear next to the cost.
+6. **Compute payback.** Payback in months = cost per customer divided
+   by monthly gross profit per customer, where monthly gross profit is
+   average monthly revenue per customer times gross margin. Example:
+   cost AED 80, first-order gross profit AED 80 in month 1: payback 1
+   month. Compare with cash and the client's tolerance; use gross
+   margin, not revenue. Done when payback and 12-month customer value
+   appear next to the cost.
 7. **Find the binding constraint.** Is it budget, capacity, conversion or
    creative? State it with the number. Done when the plan names what,
    if relaxed, lifts results most.

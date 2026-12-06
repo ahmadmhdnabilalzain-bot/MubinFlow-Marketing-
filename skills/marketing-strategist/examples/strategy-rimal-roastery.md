@@ -23,37 +23,50 @@ E-commerce. Follows the [template](../templates/marketing-strategy.md).
   day 45; Arabic product pages for the top 10 products; gift-box
   landing page before the December peak; Meta prospecting with creator
   content; COD confirmation by WhatsApp.
-- **Targets**: month 9 revenue floor 340,000, target 400,000, stretch
-  440,000; ratio at least 4; subscriptions 30% of revenue.
+- **Targets**: month 9 revenue floor 330,000, target 400,000, stretch
+  445,000 (the three scenarios below); ratio at least 4; subscriptions
+  25% of revenue (AED 100,000 of 400,000, up from 37,800 today).
 
-## Revenue bridge (month 9)
+## Revenue bridge (month 9), AED a month
 
-- Today: 210,000.
-- Subscriptions growth: +60,000.
-- Email flows and repeat: +35,000.
-- New customers from paid: +55,000 (about 400 orders at AED 138).
-- Gifting, organic and creators: +40,000.
-- Total 400,000.
+Today: 210,000, of which subscriptions 18% = 37,800.
+
+- Base (target 400,000): subscriptions +62,200 (to 100,000, 25%);
+  email flows and repeat +35,000; new customers from paid +53,000
+  (400 orders x 138 = 55,200, less 3.9% refused cash-on-delivery
+  orders); gifting, organic and creators +39,800. Check: 62,200 +
+  35,000 + 53,000 + 39,800 = 190,000; 210,000 + 190,000 = 400,000.
+- Pessimistic (floor 330,000): new-customer cost AED 120, so AED 32,000
+  buys 267 orders = 36,800, net 35,400; subscriptions +40,000; email
+  +20,000; gifting and organic +24,600. Check: 40,000 + 20,000 +
+  35,400 + 24,600 = 120,000; 210,000 + 120,000 = 330,000.
+- Optimistic (stretch 445,000): new-customer cost AED 65, so 492 orders
+  = 67,900, net 65,200; subscriptions +75,000; email +45,000; gifting
+  and organic +50,000. Check: 75,000 + 45,000 + 65,200 + 50,000 =
+  235,200; 210,000 + 235,200 = 445,200, shown as 445,000.
 
 ## Forecast
 
 - Gross margin 58% gives AED 80 gross profit per first order; target
   new-customer cost AED 80 or less [judgment]; at AED 80 the first order
   breaks even and repeat gives the profit.
-- Paid new orders: AED 32,000 of the media buys 400 orders at AED 80;
-  AED 3,000 funds retargeting. Split: Meta AED 18,000, TikTok 5,000,
-  Search and Shopping 8,000, creators and seeding 4,000: AED 35,000.
+- Media AED 35,000: Meta 18,000 (15,000 prospecting, 3,000
+  retargeting), TikTok 5,000, Search and Shopping 8,000, creator-content
+  boosts 4,000. Prospecting, TikTok, search and boosts total AED 32,000
+  and buy 400 new customers at AED 80.
 - Net of cash-on-delivery refusal: 28% of orders are COD and 14% of
   those are refused at the door, so 3.9% of orders yield no revenue;
   model 400 gross as about 384 net and test a WhatsApp confirmation.
 - Repeat: 34% of customers reorder within 90 days, so 400 new
   customers add about 136 repeat orders within a quarter; this is why
   a new-customer cost near first-order break-even is acceptable.
-- Other marketing spend (email tool, creators, content): about AED
-  10,000; total about AED 45,000. Efficiency = 400,000 / 45,000 =
-  8.9, above the floor of 4 with room.
-- Scenarios: pessimistic (new-customer cost AED 120, repeat rate down
-  10%): revenue about 330,000; optimistic: 440,000.
+- Non-media marketing: email platform 2,500, creator fees and product
+  seeding 5,000, content production 2,500: AED 10,000. Total marketing
+  AED 45,000, so efficiency is 400,000 / 45,000 = 8.9 in the base
+  case, 330,000 / 45,000 = 7.3 in the pessimistic case, both above 4.
+- Scenarios are the three bridges above; they move new-customer cost,
+  subscription growth, email repeat and gifting together, so treat
+  the range as wide until the 60-day calibration.
 - Binding constraint: demand quality and conversion on the site, not
   budget; therefore the plan spends on flows and pages first.
 - Roast freshness: roast-to-door five days; scale only if fulfilment

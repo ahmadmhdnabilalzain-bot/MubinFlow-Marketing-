@@ -14,7 +14,8 @@ can act without asking:
 - Performance Lead: sections 3 and 4 (funnel, demand, seasonality) and
   the benchmarks with their grades.
 - SEO and PPC specialists: section 7, the keyword table.
-- Copywriter: the voice-of-customer section and the claims limits.
+- Copywriter: the voice-of-customer section (7b) and the claims
+  limits (section 8b).
 
 Rules for every section: each number carries its source tag or grade
 (measured, benchmarked, inferred, assumed) and a date; findings come
@@ -74,6 +75,16 @@ before data; keep the dossier under 12 pages with raw data in appendices.
 ## 8. Diagnosis and implications
 - Obstacles with evidence; what to match, differ on and avoid.
 - Links to the recommended actions in the strategy.
+
+## 8b. Claims limits
+- Claims the client may make, with the proof each needs.
+- Claims barred or restricted by sector rules or platform policy
+  (for example outcome promises, superlatives, before-and-after
+  images, price comparisons), each with the rule's source tag.
+- The regulator or approval route and its lead time.
+- Who signs off each claim (for example the medical director, a
+  partner) and the compliance owner to route to; see the shared
+  [compliance](../../compliance/SKILL.md) pack.
 
 ## 9. Method and limits
 - Methods used, sample sizes, date range, tools and their known
