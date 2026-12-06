@@ -19,6 +19,7 @@
       ],
       "cadence": "once",
       "clientApproval": "always",
+      "release": true,
       "feeds": ["copy-deliverable"]
     },
     "creative-brief": {
@@ -29,7 +30,8 @@
         { "artifact": "research-dossier", "status": "signed-off" }
       ],
       "cadence": "per-campaign",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "creative-direction": {
       "needs": [
@@ -39,7 +41,8 @@
         { "artifact": "research-dossier", "status": "signed-off" }
       ],
       "cadence": "per-campaign",
-      "clientApproval": "always"
+      "clientApproval": "always",
+      "release": true
     },
     "copy-deliverable": {
       "needs": [
@@ -48,6 +51,7 @@
       ],
       "cadence": "per-campaign",
       "clientApproval": "unless-standing",
+      "release": true,
       "feeds": [
         "content-calendar",
         "keyword-map",
@@ -75,12 +79,14 @@
       ],
       "cadence": "per-campaign",
       "clientApproval": "unless-standing",
+      "release": false,
       "feeds": ["video-brief"]
     },
     "review-decision": {
       "needs": [],
       "cadence": "on-event",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "content-calendar": {
       "needs": [
@@ -89,6 +95,7 @@
       ],
       "cadence": "monthly",
       "clientApproval": "always",
+      "release": true,
       "feeds": ["social-report"]
     },
     "video-brief": {
@@ -98,7 +105,8 @@
         { "artifact": "brand-guidelines", "status": "signed-off" }
       ],
       "cadence": "monthly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     }
   }
 }

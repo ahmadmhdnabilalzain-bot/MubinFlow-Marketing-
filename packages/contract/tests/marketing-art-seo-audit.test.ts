@@ -12,6 +12,19 @@ describe("seo-audit", () => {
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it.each([
+    ["a missing platform", "body.scopeAndContext.platform", undefined,
+      "body.scopeAndContext.platform"],
+    ["a rendering mode not listed",
+      "body.appendix.crawlRenderingMode", "js",
+      "body.appendix.crawlRenderingMode"],
+    ["a crawl depth that is text", "body.appendix.crawlLimits.depth",
+      "ten", "body.appendix.crawlLimits.depth"],
+    ["a confidence not listed",
+      "body.findings.effectAndConfidence.0.confidence", "certain",
+      "body.findings.effectAndConfidence.0.confidence"],
+    ["evidence with one URL too few",
+      "body.findings.evidence.0.sampleUrls", ["/a/"],
+      "body.findings.evidence.0.sampleUrls"],
     ["a missing biggest constraint", "body.verdict.biggestConstraint",
       undefined, "body.verdict.biggestConstraint"],
     ["a rating that is not a colour", "body.verdict.indexing.rating",

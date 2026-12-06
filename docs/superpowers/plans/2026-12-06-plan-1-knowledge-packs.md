@@ -65,12 +65,12 @@ Role packs:
 - `seo-specialist`: merged (reviewed at 7d6569c, aligned at c17d7ef)
 - `managing-director`: merged (reviewed at 10954f8, aligned at 08d0ca2)
 - `account-manager`: merged (reviewed at f5ac1aa, aligned at 0e7b340)
-- `client-onboarding`: merged (reviewed at 1ecebae, aligned at 24904c4)
-- `marketing-strategist`: merged (reviewed at 0119c42, aligned at bb3929e)
+- `client-onboarding`: merged (reviewed at 1ecebae, aligned at 8bf37bb)
+- `marketing-strategist`: merged (reviewed at 0119c42, aligned at 40e32ab)
 - `project-manager`: merged (reviewed at 432dcad, aligned at bcb1dea)
-- `operations-manager`: merged (reviewed at 1e0c790, aligned at ea1c17b)
-- `creative-director`: merged (reviewed at 6bbb149, aligned at 3785ee0)
-- `copywriter`: merged (reviewed at b9306af, aligned at e7738bb)
+- `operations-manager`: merged (reviewed at 1e0c790, aligned at f1c5b5d)
+- `creative-director`: merged (reviewed at 6bbb149, aligned at a436896)
+- `copywriter`: merged (reviewed at b9306af, aligned at 5da1566)
 - `graphic-designer`: merged (reviewed at 4142242, aligned at ea5467e)
 - `social-media-manager`: merged (reviewed at 529f656, aligned at 8d1914a)
 - `performance-lead`: merged (reviewed at 35344a1, aligned at 5c2854a)
@@ -78,7 +78,7 @@ Role packs:
 - `cro-specialist`: merged (reviewed at 3a9f1b5, aligned at 5c4a369)
 - `crm-email-specialist`: merged (reviewed at 17a9718, aligned at 5f3a199)
 - `web-developer`: merged (reviewed at c0cd2fc, aligned at ccc1be2)
-- `marketing-analyst`: merged (reviewed at 49634cb, aligned at 2119762)
+- `marketing-analyst`: merged (reviewed at 49634cb, aligned at 44e51e9)
 
 Shared packs:
 

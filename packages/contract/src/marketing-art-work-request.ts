@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
+  MarketingCount,
   MarketingMeasure,
+  MarketingOwner,
   MarketingPerson,
   MarketingQuantity,
   marketingKnown,
@@ -30,9 +32,9 @@ const Purpose = marketingSection({
 const Deliverable = z.strictObject({
   name: text(1, 120),
   format: text(1, 80),
-  size: marketingKnown(text(1, 80)),
+  size: text(1, 120),
   language: text(1, 80),
-  quantity: marketingKnown(MarketingMeasure),
+  quantity: MarketingCount,
 });
 
 const Ask = marketingSection({
@@ -47,11 +49,16 @@ const Ask = marketingSection({
 const ScopeCheck = z.strictObject({
   value: z.enum(["in-scope", "in-scope-over-volume", "out-of-scope"]),
   scopeLine: marketingProse(500),
-  changeOrderId: text(1, 80).optional(), // template: "for out of scope"
+  changeOrder: text(1, 80), // an id, or "none" when in scope
 }).superRefine((s, ctx) => {
-  if (s.value === "out-of-scope" && !s.changeOrderId) {
-    ctx.addIssue({ code: "custom", path: ["changeOrderId"],
+  const none = s.changeOrder === "none";
+  if (s.value === "out-of-scope" && none) {
+    ctx.addIssue({ code: "custom", path: ["changeOrder"],
       message: "an out of scope request names its change-order" });
+  }
+  if (s.value === "in-scope" && !none) {
+    ctx.addIssue({ code: "custom", path: ["changeOrder"],
+      message: "an in scope request has change-order none" });
   }
 });
 
@@ -60,13 +67,19 @@ const Review = z.strictObject({
   leadTimeDays: z.number().int().min(0),
 });
 
+const Missing = z.strictObject({
+  asset: text(1, 200),
+  bringer: MarketingOwner,
+});
+
 const Constraints = marketingSection({
-  deliveryDate: marketingKnown(IsoDate),
-  reviewDate: marketingKnown(IsoDate),
-  liveDate: marketingKnown(IsoDate),
-  budget: MarketingQuantity,
+  deliveryDate: IsoDate,
+  reviewDate: IsoDate,
+  liveDate: IsoDate,
+  hours: MarketingMeasure,
+  mediaBudget: Money,
   assetsSupplied: z.array(text(1, 200)),
-  assetsMissing: z.array(text(1, 200)),
+  assetsMissing: marketingTable(Missing),
   approver: MarketingPerson,
   delegate: MarketingPerson,
   regulatedReviews: z.union([

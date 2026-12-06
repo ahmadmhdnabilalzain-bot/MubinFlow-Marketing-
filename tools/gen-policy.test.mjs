@@ -31,9 +31,10 @@ const STAGES = [
       clientApproved: true, when: 'major' }],
     needsV2: [{ artifact: 'brief', status: 'released' }],
     versions: ['v1', 'v2'], cadence: 'once', clientApproval: 'always',
-    feeds: ['brief'] } } },
+    release: true, feeds: ['brief'] } } },
   { stage: 'onboarding', order: ['brief'], artifacts: { brief: {
-    needs: [], cadence: 'once', clientApproval: 'none' } } },
+    needs: [], cadence: 'once', clientApproval: 'none',
+    release: false } } },
 ];
 
 test('policy: headed, within 80 columns, and the enums exist', () => {
@@ -127,10 +128,22 @@ test('lifecycle: MARKETING_ORDER maps stage to ordered ids', () => {
   assert.match(t, /onboarding: \["brief"\]/);
 });
 
+test('lifecycle: release is carried as a boolean', () => {
+  const t = generateLifecycle(ARTS, STAGES);
+  assert.match(t, /release: true/);
+  assert.match(t, /release: false/);
+});
+
+test('lifecycle refuses a row whose release is not a boolean', () => {
+  const s = structuredClone(STAGES);
+  delete s[0].artifacts.plan.release;
+  assert.throws(() => generateLifecycle(ARTS, s), /release/);
+});
+
 test('lifecycle refuses an artifact that is not catalogued', () => {
   const s = structuredClone(STAGES);
   s[0].artifacts.ghost = { needs: [], cadence: 'once',
-    clientApproval: 'none' };
+    clientApproval: 'none', release: false };
   assert.throws(() => generateLifecycle(ARTS, s), /ghost/);
 });
 

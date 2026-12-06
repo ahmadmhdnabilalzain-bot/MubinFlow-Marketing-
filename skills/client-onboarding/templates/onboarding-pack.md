@@ -22,16 +22,20 @@ it will be found.
   when the contact reads Arabic).
 - Subject line.
 - Greeting by name and title.
-- Three sentences: what happens next, what we need, by when.
+- Exactly three sentences: what happens next, what we need, by when.
 - Kickoff date (YYYY-MM-DD), time in Gulf time (HH:MM), and link.
+- Who the client brings to the kickoff: names with roles.
 - Access request list link, with the one-line reason for each item.
-- Named contacts: account manager, onboarding agent, escalation.
+- Named contacts: account manager, onboarding agent, escalation, each
+  an agent id or a named person with role.
 - What we will not ask for: passwords, card numbers, customer data
   before an NDA.
 
 ## Part B. Kickoff agenda
-- Duration (minutes) and attendees with role.
-- Numbered items with minutes and the decision each must end with.
+- Duration (minutes) and attendees, each an agent id or a named
+  person with role.
+- Numbered items: minutes, and "Ends with" the decision or output
+  each must reach (every item has one).
 - Pre-reads and the date they are sent (YYYY-MM-DD).
 - Items parked, with owner.
 
@@ -43,8 +47,11 @@ it will be found.
   silence means.
 
 ## Part D. Agreed response times
-- Agency to client by channel and urgency, in working hours.
-- Client to agency on approvals, in working days.
+| Direction | Channel | Urgency | Response time | Cover hours |
+One row per case. Direction: agency to client | client to agency.
+Channel: email | WhatsApp | phone | any. Urgency: normal | urgent.
+Response time is one figure with its unit; cover hours are days and
+HH:MM to HH:MM in Gulf time.
 - The client's working days and hours, and Friday hours.
 
 ## Part E. Onboarding timeline

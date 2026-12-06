@@ -32,10 +32,11 @@ describe("research-dossier", () => {
       .toBe("body.summary.findings");
   });
 
-  it("rejects a range whose low end is above its high end", () => {
-    const range = { low: 900, high: 100, unit: "searches a month" };
-    expect(path("body.marketDemand.searchDemand.0.volume", range))
-      .toBe("body.marketDemand.searchDemand.0.volume.high");
+  it("rejects a volume whose low end is above its high end", () => {
+    const row = { ...good.body.marketDemand.searchDemand[0],
+      low: 900, high: 100 };
+    expect(path("body.marketDemand.searchDemand.0", row))
+      .toBe("body.marketDemand.searchDemand.0.high");
   });
 
   it("rejects a sign-off by the wrong agent, at its path", () => {

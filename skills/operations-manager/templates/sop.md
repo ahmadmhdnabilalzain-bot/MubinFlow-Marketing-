@@ -16,13 +16,13 @@ role.
 - Author: `operations-manager`
 - Status: draft | in review | changes requested | signed off |
   superseded
-- Built from: `<artifact-id>` v<n>, ..., then plain words for observed
-  runs and logs
+- Built from: `<artifact-id>` v<n>, ... (ids and versions only)
 - Sign-off: `managing-director`, <YYYY-MM-DD>
 
 ## Identity
 Bullets: SOP id; title (verb and object); owner and backup (agent
-ids); review date (YYYY-MM-DD); applies to; does not apply to.
+ids); review date (YYYY-MM-DD); applies to; does not apply to;
+evidence (the observed runs and logs the steps were written from).
 
 ## Purpose
 One sentence: the outcome and the error it prevents.
@@ -32,8 +32,8 @@ What starts it (event, time, request) and the artifact ids needed
 before step 1.
 
 ## Roles
-Who does, who signs off, who releases, who is told. Name roles as agent
-ids, `client` or a named person with role.
+One line per part, each naming agent ids, `client` or a named person
+with role: Does; Signs off; Releases; Told.
 
 ## Tools and access
 Each tool, the account type and the permission level used.
@@ -46,7 +46,8 @@ naming tool and field, then the done-condition in italics.
 If-then rules with thresholds and who to hand to.
 
 ## Quality gate
-What is checked, by whom, with what evidence, and the fail action.
+One line per part: Checked (what); By (agent id or named person with
+role); Evidence (what proves it); On fail (the action).
 
 ## Guardrails
 Hard "never" rules only.
@@ -59,7 +60,9 @@ Artifact id or log produced, where stored, what is logged, retention in
 months.
 
 ## Time and service level
-Expected effort per run, and the longest wait at each hand-off.
+Expected effort per run in minutes; the longest wait at each hand-off in
+minutes; the hours and days the wait is counted in (HH:MM to HH:MM,
+weekdays).
 
 ## Change log
 Table: date (YYYY-MM-DD), version (v<n>), change, reason, signer (agent

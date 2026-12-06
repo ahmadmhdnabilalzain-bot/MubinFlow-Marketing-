@@ -42,26 +42,16 @@
         "due": "2027-02-02"
       },
       {
-        "item": {
-          "$lines": [
-            "No-show data missing until the log",
-            "carries attendance"
-          ]
-        },
+        "item": "Attendance not in the log",
         "owner": {
-          "person": "Faisal"
+          "person": "Faisal, operations manager"
         },
         "due": "2027-01-19"
       },
       {
-        "item": {
-          "$lines": [
-            "Real treatment values replace the AED",
-            "650 placeholder"
-          ]
-        },
+        "item": "Real values replace AED 650",
         "owner": {
-          "person": "Faisal"
+          "person": "Faisal, operations manager"
         },
         "due": "2027-02-16"
       }
@@ -141,8 +131,8 @@
           },
           "source": "clinic booking log",
           "window": {
-            "from": "2026-10",
-            "to": "2026-12"
+            "from": "2026-10-01",
+            "to": "2026-12-31"
           },
           "value": {
             "value": 55,
@@ -228,7 +218,7 @@
           ]
         },
         "owner": "crm-email-specialist",
-        "cadence": "monthly"
+        "cadence": "quarterly"
       }
     ],
     "kpiMap": [
@@ -269,7 +259,12 @@
         ],
         "dataSource": "GA4 and call tracking",
         "target": {
-          "notKnown": "set after four weeks of data"
+          "notKnown": {
+            "$lines": [
+              "set from four weeks of data on",
+              "2027-02-09"
+            ]
+          }
         },
         "basis": "history"
       },
@@ -277,7 +272,7 @@
         "kpi": "Show rate",
         "kind": "driver",
         "events": [],
-        "dataSource": "booking log attendance",
+        "dataSource": "booking log",
         "target": {
           "value": 72,
           "unit": "percent"
@@ -287,10 +282,12 @@
       {
         "kpi": "Landing page conversion",
         "kind": "diagnostic",
-        "events": [],
+        "events": [
+          "generate_lead"
+        ],
         "dataSource": "GA4",
         "target": {
-          "notKnown": "baseline in week 2"
+          "notKnown": "baseline read on 2027-01-26"
         },
         "basis": "history"
       }
@@ -299,7 +296,7 @@
       "expected": {
         "$lines": [
           "None exist today; all four are built",
-          "in week 1. Names follow the",
+          "by 2027-01-12. Names follow the",
           "measurement pack's event taxonomy."
         ]
       },
@@ -328,16 +325,26 @@
           ],
           "keyEvent": true,
           "builder": "web-developer",
-          "test": "debug view",
+          "test": {
+            "$lines": [
+              "a test tap shows in the debug view"
+            ]
+          },
           "valueAed": "0.00"
         },
         {
           "event": "click_to_call",
           "trigger": "tap on the phone link",
-          "parameters": [],
+          "parameters": [
+            "service"
+          ],
           "keyEvent": true,
           "builder": "web-developer",
-          "test": "debug view",
+          "test": {
+            "$lines": [
+              "a test tap shows in the debug view"
+            ]
+          },
           "valueAed": "0.00"
         },
         {
@@ -348,10 +355,18 @@
               "by Measurement Protocol"
             ]
           },
-          "parameters": [],
+          "parameters": [
+            "service",
+            "booking_channel"
+          ],
           "keyEvent": true,
           "builder": "marketing-analyst",
-          "test": "test booking",
+          "test": {
+            "$lines": [
+              "a test booking row appears in the",
+              "event list on 2027-01-19"
+            ]
+          },
           "valueAed": "650.00"
         }
       ],
@@ -373,19 +388,51 @@
     "utmRules": {
       "allowedValues": [
         {
+          "parameter": "source",
+          "values": [
+            "meta",
+            "google",
+            "tiktok",
+            "email"
+          ]
+        },
+        {
           "parameter": "medium",
           "values": [
             "paid-social",
             "cpc",
             "email"
           ]
+        },
+        {
+          "parameter": "campaign",
+          "values": [
+            {
+              "$lines": [
+                "the shared pattern, for example",
+                "sah_dxb_lgn_meta_laser-hair_202701"
+              ]
+            }
+          ]
+        },
+        {
+          "parameter": "content",
+          "values": [
+            "from the ad name"
+          ]
+        },
+        {
+          "parameter": "term",
+          "values": [
+            "from the keyword"
+          ]
         }
       ],
-      "caseRule": "lower case",
+      "caseRule": "lower case only",
       "linksCreatedBy": {
         "$lines": [
-          "nobody tags by hand; links come from",
-          "the register"
+          "marketing-analyst and the channel",
+          "specialists; nobody tags by hand"
         ]
       },
       "registerLocation": "the plan sheet"
@@ -395,7 +442,12 @@
         {
           "source": "Meta Ads",
           "accountId": {
-            "notKnown": "account held by Faisal"
+            "notKnown": {
+              "$lines": [
+                "Faisal (operations manager) sends it",
+                "on 2027-01-09"
+              ]
+            }
           },
           "route": "api",
           "refresh": "daily",
@@ -408,7 +460,7 @@
         {
           "source": "Google Ads",
           "accountId": {
-            "notKnown": "account held by Faisal"
+            "notKnown": "same date"
           },
           "route": "api",
           "refresh": "daily",
@@ -421,7 +473,7 @@
         {
           "source": "GA4",
           "accountId": {
-            "notKnown": "property held by Faisal"
+            "notKnown": "same date"
           },
           "route": "api",
           "refresh": "daily",
@@ -434,15 +486,16 @@
         {
           "source": "Booking log",
           "accountId": {
-            "notKnown": "Faisal's sheet"
+            "notKnown": "same date"
           },
           "route": "export",
           "refresh": "weekly",
           "lag": {
-            "notKnown": "not stated"
+            "value": 7,
+            "unit": "days"
           },
           "owner": {
-            "person": "Faisal"
+            "person": "Faisal, operations manager"
           }
         }
       ],
@@ -514,7 +567,7 @@
       {
         "task": "Call tracking numbers live",
         "owner": {
-          "person": "Faisal"
+          "person": "Faisal, operations manager"
         },
         "due": "2027-01-12",
         "verifiedBy": "marketing-analyst"
@@ -527,7 +580,7 @@
           ]
         },
         "owner": {
-          "person": "Faisal"
+          "person": "Faisal, operations manager"
         },
         "due": "2027-01-12",
         "verifiedBy": "marketing-analyst"
@@ -541,7 +594,7 @@
         },
         "owner": "marketing-analyst",
         "due": "2027-01-19",
-        "verifiedBy": "marketing-analyst"
+        "verifiedBy": "account-manager"
       }
     ]
   }

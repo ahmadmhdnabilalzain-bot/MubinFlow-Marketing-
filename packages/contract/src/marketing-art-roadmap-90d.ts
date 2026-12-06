@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
+  MarketingLooseMeasure,
   MarketingMeasure,
   MarketingOwner,
   MarketingWeekday,
-  marketingKnown,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -38,10 +38,11 @@ const Quarter = marketingSection({
 });
 
 const Test = z.strictObject({
+  test: text(1, 120),
   hypothesis: text(1, 300),
   metric: text(1, 200),
-  sample: marketingKnown(text(1, 200)),
-  stopDate: marketingKnown(IsoDate),
+  sample: MarketingLooseMeasure,
+  stopDate: IsoDate,
 });
 
 const Foundations = marketingSection({

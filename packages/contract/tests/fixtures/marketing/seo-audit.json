@@ -65,19 +65,19 @@
   },
   "body": {
     "scopeAndContext": {
-      "siteAndHosts": {
-        "hosts": [
-          "daleelhome.example"
-        ],
-        "languages": [
-          "English",
-          "Arabic, partial"
-        ],
-        "sections": [
-          "Abu Dhabi",
-          "Al Ain"
-        ]
-      },
+      "hosts": [
+        "daleelhome.example"
+      ],
+      "platform": "WordPress",
+      "languages": [
+        "English",
+        "partial Arabic"
+      ],
+      "sections": [
+        "Abu Dhabi pages",
+        "Al Ain pages",
+        "blog"
+      ],
       "dataUsed": [
         {
           "tool": "Search Console",
@@ -90,16 +90,17 @@
           "to": "2026-11-30"
         },
         {
-          "tool": "Crawl, raw and rendered",
+          "tool": "crawl, raw and rendered",
           "from": "2026-12-03",
           "to": "2026-12-03"
         }
       ],
       "notSeen": [
-        {
-          "what": "server logs and staging",
-          "why": "the host has not shared them yet"
-        }
+        "server logs",
+        "staging site"
+      ],
+      "whyNotSeen": [
+        "the host has not shared logs or a staging login yet"
       ]
     },
     "verdict": {
@@ -107,25 +108,25 @@
         "rating": "amber",
         "reason": {
           "$lines": [
-            "1,180 crawled URLs, 640 in the sitemap, 410 indexed; 310 URLs",
-            "are parameter duplicates."
+            "1,180 URLs crawled, 640 in the sitemap, 410 indexed, 310 of",
+            "them parameter duplicates."
           ]
         }
       },
       "renderingAndSpeed": {
         "rating": "amber",
-        "reason": "Service pages LCP 3.4 s at the 75th percentile on mobile."
+        "reason": "service pages LCP 3.4 s at the 75th percentile on mobile."
       },
       "architecture": {
         "rating": "red",
-        "reason": "The AC servicing page has 4 inlinks, 3 clicks deep."
+        "reason": "the AC servicing page has 4 inlinks and sits 3 clicks deep."
       },
       "contentAndIntent": {
         "rating": "amber",
         "reason": {
           "$lines": [
-            "Pages match intent but run about 200 words; Arabic pages copy",
-            "the English text."
+            "pages match intent but run about 200 words and Arabic pages",
+            "copy the English text."
           ]
         }
       },
@@ -133,8 +134,8 @@
         "rating": "green",
         "reason": {
           "$lines": [
-            "96 referring domains, no manual action; reviews 4.6 (540) in",
-            "Abu Dhabi, 4.1 (73) in Al Ain."
+            "96 referring domains, no manual action, reviews 4.6 (540) in",
+            "Abu Dhabi and 4.1 (73) in Al Ain."
           ]
         }
       },
@@ -196,10 +197,10 @@
       {
         "measure": "organic-conversions",
         "last3Months": {
-          "notKnown": "calls untracked"
+          "notKnown": "add call tracking"
         },
         "last12Months": {
-          "notKnown": "calls untracked"
+          "notKnown": "same"
         },
         "sourceReport": "GA4"
       }
@@ -274,15 +275,11 @@
       "fixes": [
         {
           "id": "F-01",
-          "fix": "Canonicals, disallow",
+          "fix": "Canonicals, then disallow",
           "owner": "web-developer",
           "effort": {
             "value": 8,
             "unit": "hours"
-          },
-          "effect": "Index, 4-8 wk",
-          "confidence": {
-            "level": "high"
           }
         },
         {
@@ -292,10 +289,6 @@
           "effort": {
             "value": 4,
             "unit": "hours"
-          },
-          "effect": "Reach, 6-10 wk",
-          "confidence": {
-            "level": "medium"
           }
         },
         {
@@ -305,10 +298,6 @@
           "effort": {
             "value": 16,
             "unit": "hours"
-          },
-          "effect": "Not claimed",
-          "confidence": {
-            "level": "medium"
           }
         },
         {
@@ -318,11 +307,70 @@
           "effort": {
             "value": 40,
             "unit": "hours"
-          },
-          "effect": "Clicks, 3-6 mo",
-          "confidence": {
-            "level": "medium"
           }
+        }
+      ],
+      "effectAndConfidence": [
+        {
+          "id": "F-01",
+          "effect": "Cleaner index in 4 to 8 weeks `[judgment]`",
+          "confidence": "high"
+        },
+        {
+          "id": "F-02",
+          "effect": "More impressions in 6 to 10 weeks `[judgment]`",
+          "confidence": "medium"
+        },
+        {
+          "id": "F-03",
+          "effect": "No effect claimed; removes doorway risk",
+          "confidence": "medium"
+        },
+        {
+          "id": "F-04",
+          "effect": "Arabic clicks in 3 to 6 months `[judgment]`",
+          "confidence": "medium"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "F-01",
+          "sampleUrls": [
+            "/ac-servicing/?area=abu-dhabi",
+            "/plumbing/?service=leak",
+            "/?area=al-ain"
+          ],
+          "shownBy": "190 URLs \"Duplicate without user-selected canonical\""
+        },
+        {
+          "id": "F-02",
+          "sampleUrls": [
+            "/ac-servicing/",
+            "/ac-repair/",
+            "/plumbing/"
+          ],
+          "shownBy": {
+            "$lines": [
+              "4, 6 and 5 inlinks, from the rendered crawl inlinks field"
+            ]
+          }
+        },
+        {
+          "id": "F-03",
+          "sampleUrls": [
+            "/abu-dhabi/ac-servicing/",
+            "/al-ain/ac-servicing/"
+          ],
+          "shownBy": "92 per cent of text shared"
+        },
+        {
+          "id": "F-04",
+          "sampleUrls": [
+            "/ar/ac-servicing/",
+            "/ar/plumbing/",
+            "/ar/"
+          ],
+          "shownBy": "titles in English on Arabic pages"
         }
       ]
     },
@@ -365,10 +413,11 @@
       }
     ],
     "appendix": {
-      "crawlSettings": {
-        "userAgent": "Googlebot smartphone agent",
-        "renderingMode": "raw and rendered",
-        "limits": "depth 10"
+      "crawlUserAgent": "Googlebot smartphone",
+      "crawlRenderingMode": "both",
+      "crawlLimits": {
+        "depth": 10,
+        "maxUrls": 2000
       },
       "exportsSaved": [
         {

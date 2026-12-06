@@ -38,7 +38,7 @@ then resource confirmation; the project plan follows the roadmap.
 7. Collect only the personal data the work needs. Customer lists wait
    for an NDA and a stated purpose.
 8. Say "not yet" or "no" early; it costs less than a failed retainer.
-9. Label every claim stated, observed or assumed.
+9. Label claims stated, observed or assumed in notes and Evidence fields.
 
 ## Definition of done
 

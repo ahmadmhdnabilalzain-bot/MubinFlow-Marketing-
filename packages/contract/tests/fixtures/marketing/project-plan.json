@@ -17,6 +17,10 @@
         "version": 1
       },
       {
+        "artifact": "content-pillars",
+        "version": 1
+      },
+      {
         "artifact": "client-brief",
         "version": 1
       },
@@ -83,7 +87,7 @@
         "by": "2027-01-11"
       },
       {
-        "to": "ppc-specialist",
+        "to": "all",
         "next": "Confirm briefed tasks and due dates",
         "by": "2027-01-12"
       }
@@ -117,60 +121,78 @@
       },
       "monthlyMediaBudget": "18000.00"
     },
-    "deliverables": [
-      {
-        "id": "D1",
-        "deliverable": "Tracking",
-        "artifactId": "measurement-plan",
-        "owner": "marketing-analyst",
-        "signer": "account-manager",
-        "due": "2027-01-21",
-        "state": "queued"
-      },
-      {
-        "id": "D2",
-        "deliverable": "Budget",
-        "artifactId": "budget-allocation",
-        "owner": "performance-lead",
-        "signer": "managing-director",
-        "due": "2027-01-18",
-        "state": "queued"
-      },
-      {
-        "id": "D3",
-        "deliverable": "Paid plan",
-        "artifactId": "paid-media-plan",
-        "owner": "ppc-specialist",
-        "signer": "performance-lead",
-        "due": "2027-01-21",
-        "state": "queued"
-      },
-      {
-        "id": "D4",
-        "deliverable": "Quote form",
-        "artifactId": "landing-page-build",
-        "owner": "web-developer",
-        "signer": "operations-manager",
-        "due": "2027-01-27",
-        "state": "queued"
-      },
-      {
-        "id": "D5",
-        "deliverable": "Email",
-        "artifactId": "email-campaign",
-        "owner": "crm-email-specialist",
-        "signer": "performance-lead",
-        "due": "2027-02-12",
-        "state": "queued"
-      }
-    ],
+    "deliverables": {
+      "list": [
+        {
+          "id": "D1",
+          "deliverable": "Tracking",
+          "artifactId": "measurement-plan",
+          "due": "2027-01-21",
+          "state": "queued"
+        },
+        {
+          "id": "D2",
+          "deliverable": "Budget",
+          "artifactId": "budget-allocation",
+          "due": "2027-01-18",
+          "state": "queued"
+        },
+        {
+          "id": "D3",
+          "deliverable": "Paid plan",
+          "artifactId": "paid-media-plan",
+          "due": "2027-01-21",
+          "state": "queued"
+        },
+        {
+          "id": "D4",
+          "deliverable": "Quote form",
+          "artifactId": "landing-page-build",
+          "due": "2027-01-27",
+          "state": "queued"
+        },
+        {
+          "id": "D5",
+          "deliverable": "Email",
+          "artifactId": "email-campaign",
+          "due": "2027-02-12",
+          "state": "queued"
+        }
+      ],
+      "parties": [
+        {
+          "id": "D1",
+          "owner": "marketing-analyst",
+          "signer": "account-manager"
+        },
+        {
+          "id": "D2",
+          "owner": "performance-lead",
+          "signer": "managing-director"
+        },
+        {
+          "id": "D3",
+          "owner": "ppc-specialist",
+          "signer": "performance-lead"
+        },
+        {
+          "id": "D4",
+          "owner": "web-developer",
+          "signer": "operations-manager"
+        },
+        {
+          "id": "D5",
+          "owner": "crm-email-specialist",
+          "signer": "performance-lead"
+        }
+      ]
+    },
     "taskSchedule": {
       "tasks": [
         {
           "id": "T01",
           "task": "Kickoff and input list",
           "owner": "account-manager",
-          "signer": null,
           "days": 1,
           "class": "client-input"
         },
@@ -178,7 +200,6 @@
           "id": "T02",
           "task": "Client access and numbers",
           "owner": "client",
-          "signer": null,
           "days": 3,
           "class": "client-input"
         },
@@ -186,7 +207,6 @@
           "id": "T03",
           "task": "measurement-plan",
           "owner": "marketing-analyst",
-          "signer": "account-manager",
           "days": 3,
           "class": "build"
         },
@@ -194,7 +214,6 @@
           "id": "T04",
           "task": "Sign-off measurement plan",
           "owner": "account-manager",
-          "signer": null,
           "days": 1,
           "class": "sign-off"
         },
@@ -202,7 +221,6 @@
           "id": "T05",
           "task": "Call and form tracking build",
           "owner": "marketing-analyst",
-          "signer": "account-manager",
           "days": 3,
           "class": "build"
         },
@@ -210,7 +228,6 @@
           "id": "T06",
           "task": "Call tracking test",
           "owner": "marketing-analyst",
-          "signer": "account-manager",
           "days": 1,
           "class": "build"
         },
@@ -218,7 +235,6 @@
           "id": "T07",
           "task": "paid-media-plan",
           "owner": "ppc-specialist",
-          "signer": "performance-lead",
           "days": 3,
           "class": "build"
         },
@@ -226,7 +242,6 @@
           "id": "T08",
           "task": "budget-allocation",
           "owner": "performance-lead",
-          "signer": "managing-director",
           "days": 2,
           "class": "build"
         },
@@ -234,7 +249,6 @@
           "id": "T09",
           "task": "MD sign-off budget",
           "owner": "managing-director",
-          "signer": null,
           "days": 1,
           "class": "sign-off"
         },
@@ -242,7 +256,6 @@
           "id": "T10",
           "task": "creative-brief",
           "owner": "creative-director",
-          "signer": null,
           "days": 1,
           "class": "build"
         },
@@ -250,7 +263,6 @@
           "id": "T11",
           "task": "Ad copy AR, EN, UR",
           "owner": "copywriter",
-          "signer": "creative-director",
           "days": 4,
           "class": "copy"
         },
@@ -258,7 +270,6 @@
           "id": "T12",
           "task": "Copy sign-off",
           "owner": "creative-director",
-          "signer": null,
           "days": 1,
           "class": "sign-off"
         },
@@ -266,7 +277,6 @@
           "id": "T13",
           "task": "Client approval of ads",
           "owner": "client",
-          "signer": null,
           "days": 4,
           "class": "client-approval"
         },
@@ -274,7 +284,6 @@
           "id": "T14",
           "task": "landing-page-spec",
           "owner": "cro-specialist",
-          "signer": "performance-lead",
           "days": 3,
           "class": "build"
         },
@@ -282,7 +291,6 @@
           "id": "T15",
           "task": "Form and page microcopy",
           "owner": "copywriter",
-          "signer": "creative-director",
           "days": 2,
           "class": "copy"
         },
@@ -290,7 +298,6 @@
           "id": "T16",
           "task": "landing-page-build",
           "owner": "web-developer",
-          "signer": "operations-manager",
           "days": 5,
           "class": "build"
         },
@@ -298,7 +305,6 @@
           "id": "T17",
           "task": "qa-report",
           "owner": "web-developer",
-          "signer": "operations-manager",
           "days": 2,
           "class": "build"
         },
@@ -306,7 +312,6 @@
           "id": "T18",
           "task": "Form tracking test",
           "owner": "marketing-analyst",
-          "signer": "account-manager",
           "days": 1,
           "class": "build"
         },
@@ -314,7 +319,6 @@
           "id": "T19",
           "task": "Client approval of page",
           "owner": "client",
-          "signer": null,
           "days": 4,
           "class": "client-approval"
         },
@@ -322,15 +326,13 @@
           "id": "T20",
           "task": "campaign-build",
           "owner": "ppc-specialist",
-          "signer": "performance-lead",
           "days": 3,
           "class": "build"
         },
         {
           "id": "T21",
           "task": "Platform ad review",
-          "owner": "client",
-          "signer": null,
+          "owner": "ppc-specialist",
           "days": 1,
           "class": "filing"
         },
@@ -338,7 +340,6 @@
           "id": "T22",
           "task": "Go or no-go",
           "owner": "account-manager",
-          "signer": null,
           "days": 1,
           "class": "sign-off"
         },
@@ -346,7 +347,6 @@
           "id": "T24",
           "task": "lifecycle-map",
           "owner": "crm-email-specialist",
-          "signer": "performance-lead",
           "days": 3,
           "class": "build"
         },
@@ -354,7 +354,6 @@
           "id": "T25",
           "task": "email-campaign build",
           "owner": "crm-email-specialist",
-          "signer": "performance-lead",
           "days": 5,
           "class": "build"
         }
@@ -362,18 +361,24 @@
       "dates": [
         {
           "id": "T01",
+          "signer": null,
+          "outsideParty": null,
           "start": "2027-01-11",
           "end": "2027-01-11",
           "after": []
         },
         {
           "id": "T02",
+          "signer": null,
+          "outsideParty": null,
           "start": "2027-01-11",
           "end": "2027-01-13",
           "after": []
         },
         {
           "id": "T03",
+          "signer": "account-manager",
+          "outsideParty": null,
           "start": "2027-01-12",
           "end": "2027-01-14",
           "after": [
@@ -382,6 +387,8 @@
         },
         {
           "id": "T04",
+          "signer": null,
+          "outsideParty": null,
           "start": "2027-01-15",
           "end": "2027-01-15",
           "after": [
@@ -390,6 +397,8 @@
         },
         {
           "id": "T05",
+          "signer": "account-manager",
+          "outsideParty": null,
           "start": "2027-01-18",
           "end": "2027-01-20",
           "after": [
@@ -399,6 +408,8 @@
         },
         {
           "id": "T06",
+          "signer": "account-manager",
+          "outsideParty": null,
           "start": "2027-01-21",
           "end": "2027-01-21",
           "after": [
@@ -407,6 +418,8 @@
         },
         {
           "id": "T07",
+          "signer": "performance-lead",
+          "outsideParty": null,
           "start": "2027-01-19",
           "end": "2027-01-21",
           "after": [
@@ -415,6 +428,8 @@
         },
         {
           "id": "T08",
+          "signer": "managing-director",
+          "outsideParty": null,
           "start": "2027-01-14",
           "end": "2027-01-15",
           "after": [
@@ -424,6 +439,8 @@
         },
         {
           "id": "T09",
+          "signer": null,
+          "outsideParty": null,
           "start": "2027-01-18",
           "end": "2027-01-18",
           "after": [
@@ -432,6 +449,8 @@
         },
         {
           "id": "T10",
+          "signer": null,
+          "outsideParty": null,
           "start": "2027-01-22",
           "end": "2027-01-22",
           "after": [
@@ -440,6 +459,8 @@
         },
         {
           "id": "T11",
+          "signer": "creative-director",
+          "outsideParty": null,
           "start": "2027-01-25",
           "end": "2027-01-28",
           "after": [
@@ -449,6 +470,8 @@
         },
         {
           "id": "T12",
+          "signer": null,
+          "outsideParty": null,
           "start": "2027-01-29",
           "end": "2027-01-29",
           "after": [
@@ -457,6 +480,8 @@
         },
         {
           "id": "T13",
+          "signer": null,
+          "outsideParty": null,
           "start": "2027-02-01",
           "end": "2027-02-04",
           "after": [
@@ -465,6 +490,8 @@
         },
         {
           "id": "T14",
+          "signer": "performance-lead",
+          "outsideParty": null,
           "start": "2027-01-14",
           "end": "2027-01-18",
           "after": [
@@ -474,6 +501,8 @@
         },
         {
           "id": "T15",
+          "signer": "creative-director",
+          "outsideParty": null,
           "start": "2027-01-19",
           "end": "2027-01-20",
           "after": [
@@ -482,6 +511,8 @@
         },
         {
           "id": "T16",
+          "signer": "operations-manager",
+          "outsideParty": null,
           "start": "2027-01-21",
           "end": "2027-01-27",
           "after": [
@@ -491,6 +522,8 @@
         },
         {
           "id": "T17",
+          "signer": "operations-manager",
+          "outsideParty": null,
           "start": "2027-01-28",
           "end": "2027-01-29",
           "after": [
@@ -499,6 +532,8 @@
         },
         {
           "id": "T18",
+          "signer": "account-manager",
+          "outsideParty": null,
           "start": "2027-02-01",
           "end": "2027-02-01",
           "after": [
@@ -508,6 +543,8 @@
         },
         {
           "id": "T19",
+          "signer": null,
+          "outsideParty": null,
           "start": "2027-02-01",
           "end": "2027-02-04",
           "after": [
@@ -516,6 +553,8 @@
         },
         {
           "id": "T20",
+          "signer": "performance-lead",
+          "outsideParty": null,
           "start": "2027-02-01",
           "end": "2027-02-03",
           "after": [
@@ -525,6 +564,8 @@
         },
         {
           "id": "T21",
+          "signer": null,
+          "outsideParty": "ad platform",
           "start": "2027-02-04",
           "end": "2027-02-04",
           "after": [
@@ -533,6 +574,8 @@
         },
         {
           "id": "T22",
+          "signer": null,
+          "outsideParty": null,
           "start": "2027-02-05",
           "end": "2027-02-05",
           "after": [
@@ -545,6 +588,8 @@
         },
         {
           "id": "T24",
+          "signer": "performance-lead",
+          "outsideParty": null,
           "start": "2027-01-22",
           "end": "2027-01-26",
           "after": [
@@ -553,6 +598,8 @@
         },
         {
           "id": "T25",
+          "signer": "performance-lead",
+          "outsideParty": null,
           "start": "2027-02-08",
           "end": "2027-02-12",
           "after": [
@@ -563,9 +610,10 @@
       ],
       "estimateMethod": {
         "$lines": [
-          "three-point for T16 and T11, the norm range for",
-          "the rest; client tasks T13 and T19 are 4 days, not 3, because",
-          "they fall before the estimated start of Ramadan [judgment]."
+          "three-point for T16 and T11, the norm range for the rest.",
+          "T13 and T19 are 4 days, not 3, because they fall before the",
+          "estimated start of",
+          "Ramadan [judgment]."
         ]
       }
     },
@@ -626,7 +674,10 @@
         {
           "holiday": "Eid al-Fitr",
           "status": "estimate",
-          "dates": "Tue 9 or Wed 10 Mar 2027 by month length"
+          "dates": [
+            "2027-03-09",
+            "2027-03-10"
+          ]
         }
       ],
       "ramadan": {
@@ -710,31 +761,31 @@
       "rows": [
         {
           "agent": "copywriter",
-          "week": "2027-W03",
+          "week": "2027-01-18",
           "plannedHours": 8,
           "availableHours": 20,
-          "percentLoaded": 40
+          "percent": 40
         },
         {
           "agent": "copywriter",
-          "week": "2027-W04",
+          "week": "2027-01-25",
           "plannedHours": 16,
           "availableHours": 20,
-          "percentLoaded": 80
+          "percent": 80
         },
         {
           "agent": "creative-director",
-          "week": "2027-W04",
+          "week": "2027-01-25",
           "plannedHours": 4,
           "availableHours": 22,
-          "percentLoaded": 18
+          "percent": 18
         },
         {
           "agent": "web-developer",
-          "week": "2027-W04",
+          "week": "2027-01-25",
           "plannedHours": 21,
           "availableHours": 30,
-          "percentLoaded": 70
+          "percent": 70
         }
       ],
       "confirmation": {
@@ -759,15 +810,14 @@
         "operations-manager",
         {
           "$lines": [
-            "account-manager and managing-director through the Operations",
-            "Manager"
+            "account-manager and managing-director through",
+            "operations-manager"
           ]
         }
       ],
       "changeIntake": {
         "$lines": [
-          "work-request and change-order through the",
-          "Account Manager."
+          "work-request and change-order through account-manager"
         ]
       }
     }

@@ -6,7 +6,6 @@ import {
 import {
   MarketingMeasure,
   MarketingOwner,
-  MarketingPeriod,
   MarketingQuantity,
   MarketingWeekday,
   marketingKnown,
@@ -22,7 +21,7 @@ const EventName = z.string().regex(/^[a-z][a-z0-9_]*$/);
 const BaselineFigure = z.strictObject({
   figure: text(1, 160),
   source: text(1, 160),
-  window: z.strictObject({ from: MarketingPeriod, to: MarketingPeriod }),
+  window: z.strictObject({ from: IsoDate, to: IsoDate }),
   value: MarketingMeasure,
 });
 
@@ -45,7 +44,7 @@ const BaselineAudit = marketingSection({
 const Decision = z.strictObject({
   decision: text(1, 200),
   owner: MarketingOwner,
-  cadence: z.enum(["weekly", "monthly"]),
+  cadence: z.enum(["weekly", "monthly", "quarterly"]),
 });
 
 const Kpi = z.strictObject({
@@ -79,7 +78,7 @@ const Events = marketingSection({
 const UtmRules = marketingSection({
   allowedValues: marketingTable(z.strictObject({
     parameter: text(1, 60),
-    values: marketingTextList(60),
+    values: marketingTextList(120),
   }), { min: 1 }),
   caseRule: text(1, 120),
   linksCreatedBy: text(1, 200),
@@ -91,7 +90,7 @@ const Source = z.strictObject({
   accountId: marketingKnown(text(1, 120)),
   route: z.enum(["export", "api"]),
   refresh: text(1, 60),
-  lag: marketingKnown(MarketingMeasure),
+  lag: MarketingMeasure,
   owner: MarketingOwner,
 });
 

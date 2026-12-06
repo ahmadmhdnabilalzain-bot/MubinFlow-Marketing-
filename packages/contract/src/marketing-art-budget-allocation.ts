@@ -4,9 +4,11 @@ import {
   MarketingMeasure,
   MarketingOwner,
   MarketingPercent,
+  MarketingPerson,
   MarketingQuantity,
   marketingKnown,
   marketingOptionalSection,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -18,6 +20,7 @@ const Ratio = z.number().min(0);
 const ClientDecision = z.strictObject({
   question: text(1, 300),
   recommendation: text(1, 300),
+  decidedBy: MarketingPerson,
   deadline: IsoDate,
 });
 
@@ -31,6 +34,7 @@ const VerdictAsk = marketingSection({
 
 const UnitEconomics = marketingSection({
   priceBasis: z.enum(["ex-vat", "inclusive"]),
+  averageOrder: Money,
   vatAdjustment: MarketingPercent.optional(),
   contributionPerOrder: z.strictObject({
     amount: Money,
@@ -40,10 +44,14 @@ const UnitEconomics = marketingSection({
   allowableCpa: Money,
   newCustomerRoasFloor: Ratio,
   cushion: Ratio,
-  goalCheck: z.strictObject({
-    goalConversions: marketingKnown(MarketingMeasure),
-    costCeiling: Money,
-    budgetCanBuyIt: marketingProse(600),
+  goalInConversions: z.strictObject({
+    perMonth: MarketingMeasure,
+    arithmetic: marketingProse(1200),
+  }),
+  costCeiling: Money,
+  canTheBudgetBuyIt: z.strictObject({
+    budgetBuys: MarketingMeasure,
+    restComesFrom: marketingProse(800),
   }),
 }).superRefine((s, ctx) => {
   if (s.priceBasis === "inclusive" && s.vatAdjustment === undefined) {
@@ -64,7 +72,7 @@ const ChannelLine = z.strictObject({
   amount: Money,
   share: MarketingPercent,
   evidence: marketingProse(900),
-  target: marketingKnown(MarketingQuantity),
+  target: MarketingQuantity,
   floor: MarketingQuantity,
   ceiling: Money,
   forecast: Forecast,
@@ -72,29 +80,12 @@ const ChannelLine = z.strictObject({
   owner: MarketingOwner,
 });
 
-const Allocation = marketingSection({
-  envelope: Money,
-  channelLines: marketingTable(ChannelLine, { min: 1 }),
-  ownedChannels: marketingKnown(z.strictObject({
-    spend: Money,
-    pacingByWeek: marketingProse(600),
-  })),
-  testBudget: z.strictObject({
-    amount: Money,
-    share: MarketingPercent,
-    promotionRule: marketingProse(500),
-  }),
-  reserve: z.strictObject({
-    amount: Money,
-    share: MarketingPercent,
-    movedBy: MarketingOwner,
-  }),
-  totalsCheck: z.strictObject({ linesTotal: Money, sharesTotal: z.number() }),
-}).superRefine((a, ctx) => {
-  const cents = (m: string) => Math.round(Number(m) * 100);
-  const owned = "spend" in a.ownedChannels ? a.ownedChannels.spend : "0.00";
+const cents = (m: string) => Math.round(Number(m) * 100);
+
+function checkTotals(a: z.infer<typeof Allocation>, ctx: z.RefinementCtx) {
   const lines = a.channelLines.reduce((s, l) => s + cents(l.amount), 0)
-    + cents(a.testBudget.amount) + cents(a.reserve.amount) + cents(owned);
+    + cents(a.testBudget.amount) + cents(a.reserve.amount)
+    + cents(a.ownedChannels.spend);
   if (lines !== cents(a.envelope)) {
     ctx.addIssue({ code: "custom", path: ["envelope"],
       message: "the lines, tests and reserve add to the envelope" });
@@ -109,24 +100,73 @@ const Allocation = marketingSection({
     ctx.addIssue({ code: "custom", path: ["totalsCheck", "sharesTotal"],
       message: `the shares add to ${shares.toFixed(1)}, not 100` });
   }
+  const parts = [...a.channelLines.map((l) => l.forecast),
+    a.testBudget.forecast];
+  (["low", "base", "high"] as const).forEach((k) => {
+    const sum = parts.reduce((s, f) => s + cents(f[k]), 0);
+    if (sum !== cents(a.forecastTotals[k])) {
+      ctx.addIssue({ code: "custom", path: ["forecastTotals", k],
+        message: `the ${k} forecasts add to ${sum / 100}` });
+    }
+  });
+  if (cents(a.forecastTotals.deployed)
+    !== cents(a.envelope) - cents(a.reserve.amount)) {
+    ctx.addIssue({ code: "custom", path: ["forecastTotals", "deployed"],
+      message: "deployed is the envelope less the reserve" });
+  }
+}
+
+const Allocation = marketingSection({
+  envelope: Money,
+  channelLines: marketingTable(ChannelLine, { min: 1 }),
+  ownedChannels: z.strictObject({
+    spend: Money,
+    pacing: marketingProse(600),
+    fees: marketingKnown(Money),
+  }),
+  testBudget: z.strictObject({
+    amount: Money,
+    share: MarketingPercent,
+    forecast: Forecast,
+    rule: marketingProse(500),
+  }),
+  reserve: z.strictObject({
+    amount: Money,
+    share: MarketingPercent,
+    movedBy: MarketingOwner,
+  }),
+  totalsCheck: z.strictObject({ linesTotal: Money, sharesTotal: z.number() }),
+  forecastTotals: z.strictObject({
+    low: Money,
+    base: Money,
+    high: Money,
+    baseFirstOrderContribution: Money,
+    deployed: Money,
+  }),
 });
+const CheckedAllocation = Allocation.superRefine(checkTotals);
 
 const PlatformLimit = z.strictObject({
   platform: text(1, 80),
-  dailyOvershootRule: text(1, 300),
-  monthlyCap: text(1, 300),
+  dailyBudget: Money,
+  overshootRule: text(1, 300),
+  weeklyCap: marketingOrNotApplicable(Money),
+  monthlyCap: marketingOrNotApplicable(Money),
   source: text(1, 40),
+});
+
+const Checkpoint = z.strictObject({
+  date: IsoDate,
+  actionBelow: text(1, 400),
+  actionAbove: text(1, 400),
 });
 
 const Pacing = marketingSection({
   plan: marketingProse(1200),
   platformLimits: marketingTable(PlatformLimit, { min: 1 }),
-  checkpoints: z.strictObject({
-    dates: z.array(IsoDate).min(1),
-    lowRatio: Ratio,
-    highRatio: Ratio,
-    action: text(1, 300),
-  }),
+  checkpoints: marketingTable(Checkpoint, { min: 1 }),
+  lowRatio: Ratio,
+  highRatio: Ratio,
 });
 
 const Counting = marketingSection({
@@ -135,17 +175,30 @@ const Counting = marketingSection({
   reconciliation: z.strictObject({
     businessSource: text(1, 200),
     tolerance: Ratio,
+    latestRatio: Ratio,
+    checkWhenAbove: marketingProse(600),
   }),
 });
 
-const CalendarDate = z.strictObject({
-  event: text(1, 160),
-  date: IsoDate,
+const CalendarWindow = z.strictObject({
+  window: text(1, 160),
+  earliest: IsoDate,
+  latest: IsoDate,
   status: z.enum(["forecast", "confirmed"]),
+}).superRefine((w, ctx) => {
+  if (w.latest < w.earliest) {
+    ctx.addIssue({ code: "custom", path: ["latest"],
+      message: "the latest date is not before the earliest" });
+  }
 });
 
 const Seasonal = marketingSection({
-  calendar: marketingTable(CalendarDate, { min: 1 }),
+  calendar: marketingTable(CalendarWindow, { min: 1 }),
+  seasonalLift: marketingOrNotApplicable(z.strictObject({
+    percent: MarketingPercent,
+    days: z.number().int().min(1),
+    funding: Money,
+  })),
   capacity: marketingOptionalSection({ throttleRule: marketingProse(800) }),
 });
 
@@ -153,7 +206,7 @@ const Seasonal = marketingSection({
 export const MarketingBudgetAllocationBody = z.strictObject({
   verdictAsk: VerdictAsk,
   unitEconomics: UnitEconomics,
-  allocation: Allocation,
+  allocation: CheckedAllocation,
   pacing: Pacing,
   measurementCounting: Counting,
   seasonalCapacity: Seasonal,

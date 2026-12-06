@@ -1,0 +1,163 @@
+// The "Your role" section of an agent file, written from the org data.
+import { WIDTH } from './build-yaml.mjs';
+
+const code = (id) => `\`${id}\``;
+const codes = (ids) => ids.map(code).join(', ');
+const LEVEL = { alone: 'alone', standing: 'standing', person: 'person' };
+
+// Wraps text at WIDTH; `first` starts line one, `rest` the others.
+export function wrap(text, first, rest = ' '.repeat(first.length)) {
+  const lines = [];
+  let cur = first;
+  for (const word of text.split(' ')) {
+    const blank = cur.trim() === '' || cur.endsWith('- ');
+    if (!blank && cur.length + 1 + word.length > WIDTH) {
+      lines.push(cur);
+      cur = rest + word;
+    } else cur += (blank ? '' : ' ') + word;
+  }
+  lines.push(cur);
+  return lines;
+}
+
+const bullet = (text, depth = 0) => wrap(text, `${'  '.repeat(depth)}- `);
+const list = (ids = []) => (ids.length ? codes(ids) : 'none');
+
+function need(n) {
+  const bits = [n.status];
+  if (n.version) bits.push(n.version);
+  if (n.clientApproved) bits.push('client approved');
+  return `${code(n.artifact)} (${bits.join(', ')})`;
+}
+
+function needs(e) {
+  const out = [];
+  const group = (label, rows) => rows?.length
+    && out.push(`${label}${rows.map(need).join('; ')}`);
+  group('needs first: ', e.needs);
+  group('needs first for v2: ', e.needsV2);
+  for (const n of e.needsWhen ?? []) {
+    out.push(`needs first when ${n.when}: ${need(n)}`);
+  }
+  if (out.length === 0) out.push('needs first: nothing');
+  return out;
+}
+
+function producedLines(a, life) {
+  const e = life[a.id] ?? {};
+  const sign = a.signOff ? code(a.signOff) : 'none';
+  const lines = bullet(`${code(a.id)}: ${a.name}`);
+  const sub = [
+    `stage ${a.stage}; cadence ${e.cadence ?? 'unknown'}`,
+    `reviewed by: ${list(a.reviewers)}`,
+    `signed off by: ${sign}`,
+  ];
+  if (a.approval) {
+    sub.push(`approved by: ${code(a.approval.by)} when ${a.approval.when}`);
+  }
+  sub.push(`client approval: ${e.clientApproval ?? 'unknown'}`, ...needs(e));
+  for (const s of sub) lines.push(...bullet(s, 1));
+  return lines;
+}
+
+const names = (arts) => arts.map((a) => a.id);
+const has = (v, id) => v === 'all' || (v ?? []).includes(id);
+
+function artifactsSection(id, arts, life) {
+  const mine = arts.filter((a) => a.producer === id);
+  const lines = ['### Artifacts you produce', ''];
+  if (mine.length === 0) lines.push('You produce none.');
+  for (const a of mine) lines.push(...producedLines(a, life));
+  const rows = [
+    ['consume', arts.filter((a) => has(a.consumers, id))],
+    ['review', arts.filter((a) => (a.reviewers ?? []).includes(id))],
+    ['sign off', arts.filter((a) => a.signOff === id)],
+    ['approve', arts.filter((a) => a.approval?.by === id)],
+  ];
+  lines.push('', '### What else you handle', '');
+  for (const [verb, rs] of rows) {
+    lines.push(...bullet(`You ${verb}: ${list(names(rs))}.`));
+  }
+  return lines;
+}
+
+function stageSection(id, org, arts) {
+  const mentions = (s) => new RegExp(`(^|[^a-z-])${id}($|[^a-z-])`).test(s);
+  const own = new Set(arts.filter((a) => a.producer === id)
+    .map((a) => a.stage));
+  const lines = ['### Stages you work in', ''];
+  for (const st of org.stages) {
+    const steps = st.steps.filter(mentions);
+    if (steps.length === 0 && !own.has(st.id)) continue;
+    lines.push(...bullet(`${st.id}${steps.length ? ':' : ''}`));
+    for (const s of steps) lines.push(...bullet(s, 1));
+  }
+  for (const st of org.supportStages ?? []) {
+    if (own.has(st.id)) lines.push(...bullet(`${st.id}: ${st.note}`));
+  }
+  return lines;
+}
+
+function classLines(c) {
+  const lv = [c.level0, c.level1, c.level2].map((l) => LEVEL[l] ?? l);
+  const lines = bullet(`${code(c.id)}: ${c.what} (${c.kind})`);
+  lines.push(...bullet(`level 0: ${lv[0]}; level 1: ${lv[1]};`
+    + ` level 2: ${lv[2]}`, 1));
+  if (c.standing) {
+    lines.push(...bullet(`standing release: ${code(c.standing)}`, 1));
+  }
+  return lines;
+}
+
+function actionSection(id, classes, shared) {
+  const mine = classes.filter((c) => c.owner === id);
+  const lines = ['### Action classes you own', '',
+    'Levels: `alone` means you act; `standing` means you act only inside',
+    'the named standing release; `person` means you prepare it, stop and',
+    'a person makes the release.', ''];
+  if (mine.length === 0) lines.push('You own none.');
+  for (const c of mine) lines.push(...classLines(c));
+  lines.push('', ...wrap('Open to every role, alone at every level: '
+    + `${codes(shared.map((c) => c.id))}.`, ''));
+  return lines;
+}
+
+function standingLines(s) {
+  const lines = bullet(`${code(s.id)}: ${s.name}`);
+  const base = s.basedOn ? `based on ${code(s.basedOn)}; ` : '';
+  lines.push(...bullet(`${base}from level ${s.fromLevel}`, 1));
+  lines.push(...bullet(`it must state: ${s.mustState.join(', ')}`, 1));
+  return lines;
+}
+
+function standingSection(id, classes, standing) {
+  const used = new Set(classes.filter((c) => c.owner === id && c.standing)
+    .map((c) => c.standing));
+  const mine = standing.filter((s) => s.owner === id || used.has(s.id));
+  const lines = ['### Standing releases you may work inside', ''];
+  if (mine.length === 0) lines.push('None.');
+  for (const s of mine) lines.push(...standingLines(s));
+  return lines;
+}
+
+function headLines(id, org) {
+  const a = org.agents.find((x) => x.id === id);
+  const boss = a.reportsTo ? code(a.reportsTo)
+    : 'no agent: a person is above you';
+  return [...wrap(`Title: ${a.title} (${code(id)})`, '- '),
+    ...wrap(`Group: ${a.group}`, '- '),
+    ...wrap(`You report to: ${boss}`, '- '),
+    ...wrap(`You manage: ${list(a.manages)}`, '- '),
+    `- Your pack: \`skills/${id}/SKILL.md\``];
+}
+
+// All of the section, as lines; `data` holds the parsed org files.
+export function roleLines(id, data) {
+  const { org, arts, life, classes, shared, standing } = data;
+  return ['## Your role', '', ...headLines(id, org), '',
+    ...artifactsSection(id, arts, life), '',
+    ...stageSection(id, org, arts), '',
+    ...actionSection(id, classes, shared), '',
+    ...standingSection(id, classes, standing), '',
+    `Before any work, open \`skills/${id}/SKILL.md\`.`];
+}

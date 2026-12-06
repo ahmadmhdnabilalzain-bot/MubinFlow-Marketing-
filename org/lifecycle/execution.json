@@ -25,12 +25,14 @@
         { "artifact": "marketing-strategy", "status": "signed-off" }
       ],
       "cadence": "quarterly",
-      "clientApproval": "always"
+      "clientApproval": "always",
+      "release": true
     },
     "engagement-log": {
       "needs": [{ "artifact": "community-rules", "status": "signed-off" }],
       "cadence": "weekly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "publishing-log": {
       "needs": [
@@ -39,7 +41,8 @@
         { "artifact": "design-deliverable", "status": "signed-off" }
       ],
       "cadence": "on-event",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "seo-audit": {
       "needs": [
@@ -52,7 +55,8 @@
         }
       ],
       "cadence": "quarterly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "keyword-map": {
       "needs": [
@@ -60,7 +64,8 @@
         { "artifact": "marketing-strategy", "status": "signed-off" }
       ],
       "cadence": "quarterly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "seo-change-set": {
       "needs": [
@@ -68,7 +73,8 @@
         { "artifact": "keyword-map", "status": "signed-off" }
       ],
       "cadence": "monthly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": true
     },
     "paid-media-plan": {
       "needs": [
@@ -79,7 +85,8 @@
         { "artifact": "research-dossier", "status": "signed-off" }
       ],
       "cadence": "quarterly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "campaign-build": {
       "needs": [
@@ -99,7 +106,8 @@
         }
       ],
       "cadence": "per-campaign",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": true
     },
     "cro-audit": {
       "needs": [
@@ -107,7 +115,8 @@
         { "artifact": "performance-report", "status": "draft" }
       ],
       "cadence": "quarterly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "experiment-plan": {
       "needs": [
@@ -115,7 +124,8 @@
         { "artifact": "optimisation-plan", "status": "draft" }
       ],
       "cadence": "monthly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "landing-page-spec": {
       "needs": [
@@ -135,7 +145,8 @@
         }
       ],
       "cadence": "per-campaign",
-      "clientApproval": "always"
+      "clientApproval": "always",
+      "release": false
     },
     "landing-page-build": {
       "needs": [
@@ -145,7 +156,8 @@
         { "artifact": "measurement-plan", "status": "signed-off" }
       ],
       "cadence": "per-campaign",
-      "clientApproval": "always"
+      "clientApproval": "always",
+      "release": true
     },
     "qa-report": {
       "needs": [
@@ -154,7 +166,8 @@
         { "artifact": "measurement-plan", "status": "signed-off" }
       ],
       "cadence": "per-campaign",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "lifecycle-map": {
       "needs": [
@@ -163,7 +176,8 @@
         { "artifact": "access-checklist", "status": "signed-off" }
       ],
       "cadence": "quarterly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": true
     },
     "email-campaign": {
       "needs": [
@@ -180,7 +194,8 @@
         }
       ],
       "cadence": "per-campaign",
-      "clientApproval": "unless-standing"
+      "clientApproval": "unless-standing",
+      "release": true
     }
   }
 }

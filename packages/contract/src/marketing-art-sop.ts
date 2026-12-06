@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
+  MarketingMeasure,
+  MarketingOwner,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -8,10 +10,9 @@ import {
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 
-const Tool = z.strictObject({
-  tool: text(1, 120),
-  accountType: text(1, 300),
-  permissionLevel: text(1, 300),
+const Role = z.strictObject({
+  who: MarketingOwner,
+  responsibility: marketingProse(500),
 });
 
 const Step = z.strictObject({
@@ -19,15 +20,9 @@ const Step = z.strictObject({
   doneWhen: marketingProse(500),
 });
 
-const Failure = z.strictObject({
-  whatGoesWrong: text(1, 200),
-  howToSpot: text(1, 300),
-  whatToDo: text(1, 300),
-});
-
 const Change = z.strictObject({
   date: IsoDate,
-  version: text(1, 20),
+  version: z.string().regex(/^v\d+$/),
   change: text(1, 300),
   reason: text(1, 300),
   signer: MarketingAgentId,
@@ -43,21 +38,6 @@ const Identity = marketingSection({
   doesNotApplyTo: marketingProse(500),
 });
 
-const QualityGate = marketingSection({
-  checked: marketingProse(800),
-  by: text(1, 200),
-  evidence: text(1, 300),
-  failAction: text(1, 300),
-  checklist: text(1, 300),
-});
-
-const Roles = marketingSection({
-  does: marketingProse(800),
-  signsOff: marketingProse(500),
-  releases: marketingProse(500),
-  told: marketingProse(500),
-});
-
 /** The body of the standard operating procedure. */
 export const MarketingSopBody = z.strictObject({
   identity: Identity,
@@ -66,26 +46,26 @@ export const MarketingSopBody = z.strictObject({
     trigger: marketingProse(800),
     inputs: z.array(z.union([MarketingArtifactId, text(1, 200)])).min(1),
   }),
-  roles: Roles,
-  toolsAndAccess: marketingTable(Tool, { min: 1 }),
+  roles: marketingTable(Role, { min: 1 }),
+  toolsAndAccess: marketingProse(800),
   steps: marketingTable(Step, { min: 7, max: 15 }),
   decisionPoints: z.array(marketingProse(500)).min(1),
-  qualityGate: QualityGate,
+  qualityGate: marketingProse(800),
   guardrails: z.array(marketingProse(300)).min(1),
-  failureModes: marketingTable(Failure, { min: 1 }),
+  failureModes: z.array(marketingProse(400)).min(1),
   outputsAndRecords: marketingSection({
-    artifact: text(1, 200),
+    produced: text(1, 200),
     storedAt: text(1, 200),
-    logged: marketingProse(400),
-    retention: text(1, 120),
+    logged: marketingProse(500),
+    retentionMonths: z.number().int().min(1),
   }),
   timeAndServiceLevel: marketingSection({
-    effort: text(1, 200),
-    longestWait: text(1, 200),
+    effortPerRun: MarketingMeasure,
+    longestWait: MarketingMeasure,
   }),
   changeLog: marketingTable(Change, { min: 1 }),
   testRecord: marketingSection({
-    testedBy: text(1, 120),
+    tester: MarketingOwner,
     date: IsoDate,
     asked: marketingProse(500),
     fixed: marketingProse(500),

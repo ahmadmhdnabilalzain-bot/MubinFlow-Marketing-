@@ -21,7 +21,10 @@ missing, or "Not applicable:" and why.
 - Release: who, YYYY-MM-DD, level <n>, standing release name
 
 ## Summary
-The idea in three lines: territory, idea, what the audience will do.
+Territory: the territory chosen.
+Idea: the idea in one line.
+Audience action: what the audience will do.
+Goal: the goal as a number, with its period and ceiling cost in AED.
 
 ## The problem
 Objective, audience, obstacle and insight, citing the strategy lines.
@@ -31,7 +34,10 @@ Three territories, each with a name, a one-line truth, a tone, a score
 of 0 to 3 on each gate, and why it was kept or dropped.
 
 ## The idea
-Headline, the repeating device, the swap-test result, what stays fixed.
+Headline: the line.
+Repeating device: what repeats in every execution.
+Swap test: the result, in one sentence.
+Fixed elements: see Fixed and flexible.
 
 ## The story
 The lead film or sequence in beats, with seconds per beat.
@@ -41,26 +47,38 @@ The lead film or sequence in beats, with seconds per beat.
 |---|---|---|---|---|---|---|
 One row per execution. Asset id: the creative id; type: img, vid, car or
 doc; ratio: 1x1, 4x5, 9x16 or 16x9; hook: the line or image in the
-first 3 seconds or the first frame.
+first 3 seconds or the first frame. Anything else goes in a row.
 
 ## Arabic and English
 How each language is written, where Arabic leads, the lockups used.
 
 ## Look and sound
-Imagery, colour use, typography, motion, music or sonic device.
+Imagery: the photographic direction.
+Imagery rules: each rule with its reason.
+Colour use: the palette in HEX.
+Typography: families and use.
+Motion: the movement and timing.
+Music or sonic device: the track source or none.
 
 ## Fixed and flexible
 What may never change, and what each team may adapt.
 
 ## Rights and cultural record
-Each asset type with licence status; each cultural check with the
-reviewer and YYYY-MM-DD.
+Asset rights: each asset type with its licence status.
+Expert review: who reviewed the claims, the approval route and the
+authority involved.
+Cultural checks: one bullet per check, with the reviewer, YYYY-MM-DD
+and the outcome.
 
 ## Production and budget
 Plan, outputs, estimate in AED, options at two scopes.
 
 ## Testing plan
-The hypothesis, the one variable, the primary metric and the stop date.
+Hypothesis: one sentence.
+Variable: the one thing that changes.
+Primary metric: the metric and its target.
+Guardrail: the metric that must not worsen.
+Stop date: YYYY-MM-DD.
 
 ## Open items
 | Item | Owner | Due |

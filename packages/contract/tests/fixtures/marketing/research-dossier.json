@@ -26,7 +26,7 @@
       {
         "item": "Confirm jobs per technician",
         "owner": {
-          "person": "Khalid"
+          "person": "Khalid, owner"
         },
         "due": "2026-12-16"
       },
@@ -46,7 +46,7 @@
           ]
         },
         "owner": {
-          "person": "Mariam"
+          "person": "Mariam, dispatcher"
         },
         "due": "2026-12-23"
       },
@@ -260,42 +260,25 @@
       "stages": [
         {
           "stage": "Leads",
-          "volume": {
-            "value": 826,
-            "unit": "a month"
-          },
-          "rate": {
-            "notKnown": "n/a"
-          },
+          "volume": 826,
+          "rate": 100,
           "source": "derived",
           "grade": "inferred",
           "date": "2026-12-06"
         },
         {
-          "stage": "Lead to booked job",
-          "volume": {
-            "value": 380,
-            "unit": "a month"
-          },
-          "rate": {
-            "value": 46,
-            "unit": "percent"
-          },
-          "source": "client",
+          "stage": "Booked jobs",
+          "volume": 380,
+          "rate": 46,
+          "source": "client records",
           "grade": "measured",
           "date": "2026-12-06"
         },
         {
-          "stage": "First job to rebook",
-          "volume": {
-            "value": 118,
-            "unit": "a year"
-          },
-          "rate": {
-            "value": 31,
-            "unit": "percent"
-          },
-          "source": "client",
+          "stage": "Rebooked within 12 months",
+          "volume": 118,
+          "rate": 31,
+          "source": "client records",
           "grade": "measured",
           "date": "2026-12-06"
         }
@@ -349,7 +332,7 @@
         "notKnown": {
           "$lines": [
             "to be built from provider counts on",
-            "maps"
+            "maps by 2026-12-23"
           ]
         }
       },
@@ -357,25 +340,34 @@
         {
           "term": "AC repair Abu Dhabi",
           "language": "en",
-          "source": "Keyword Planner",
-          "volume": {
-            "notKnown": "range to be exported in week 1"
+          "source": "Planner [S1]",
+          "low": {
+            "notKnown": "export"
+          },
+          "high": {
+            "notKnown": "export"
           }
         },
         {
           "term": "صيانة مكيفات أبوظبي",
           "language": "ar",
-          "source": "Keyword Planner",
-          "volume": {
-            "notKnown": "range to be exported in week 1"
+          "source": "Planner [S1]",
+          "low": {
+            "notKnown": "export"
+          },
+          "high": {
+            "notKnown": "export"
           }
         },
         {
           "term": "plumber Al Ain",
           "language": "en",
-          "source": "Keyword Planner",
-          "volume": {
-            "notKnown": "range to be exported in week 1"
+          "source": "Planner [S1]",
+          "low": {
+            "notKnown": "export"
+          },
+          "high": {
+            "notKnown": "export"
           }
         }
       ],
@@ -383,26 +375,16 @@
         "monthlyIndex": [
           0.8,
           0.8,
-          0.8,
+          0.9,
           1,
-          {
-            "notKnown": "not stated"
-          },
+          1.2,
           1.3,
+          1.4,
           1.3,
-          1.3,
-          {
-            "notKnown": "not stated"
-          },
-          {
-            "notKnown": "not stated"
-          },
-          {
-            "notKnown": "not stated"
-          },
-          {
-            "notKnown": "not stated"
-          }
+          1.2,
+          0.9,
+          0.6,
+          0.6
         ],
         "peakMonths": [
           6,
@@ -425,7 +407,7 @@
         {
           "segment": "Villa households",
           "size": {
-            "notKnown": "Not known"
+            "notKnown": "interviews"
           },
           "valueAed": "290.00",
           "evidence": "calls",
@@ -434,7 +416,7 @@
         {
           "segment": "Apartment households",
           "size": {
-            "notKnown": "Not known"
+            "notKnown": "interviews"
           },
           "valueAed": "290.00",
           "evidence": "calls",
@@ -443,7 +425,7 @@
         {
           "segment": "Small landlords",
           "size": {
-            "notKnown": "Not known"
+            "notKnown": "interviews"
           },
           "valueAed": "1450.00",
           "evidence": "enquiries",
@@ -452,10 +434,10 @@
         {
           "segment": "Facility managers",
           "size": {
-            "notKnown": "Not known"
+            "notKnown": "interviews"
           },
           "valueAed": {
-            "notKnown": "Not known"
+            "notKnown": "interviews"
           },
           "evidence": "none",
           "choice": "excluded"
@@ -538,7 +520,8 @@
       "shareOfSearch": {
         "notKnown": {
           "$lines": [
-            "brand terms read from Trends in week 1"
+            "brand terms read from Trends by",
+            "2026-12-16"
           ]
         }
       },
@@ -570,13 +553,16 @@
     "keywords": {
       "terms": [
         {
-          "term": "AC repair near me",
+          "term": "AC repair",
           "language": "en",
           "intent": "urgent",
           "rivalPresence": "many",
-          "page": "service page",
-          "volume": {
-            "notKnown": "range to be exported in week 1"
+          "page": "service",
+          "low": {
+            "notKnown": "export"
+          },
+          "high": {
+            "notKnown": "export"
           }
         },
         {
@@ -584,19 +570,25 @@
           "language": "ar",
           "intent": "urgent",
           "rivalPresence": "few",
-          "page": "Arabic page",
-          "volume": {
-            "notKnown": "range to be exported in week 1"
+          "page": "Arabic",
+          "low": {
+            "notKnown": "export"
+          },
+          "high": {
+            "notKnown": "export"
           }
         },
         {
-          "term": "annual AC contract",
+          "term": "AC contract",
           "language": "en",
           "intent": "compare",
           "rivalPresence": "few",
-          "page": "contract page",
-          "volume": {
-            "notKnown": "range to be exported in week 1"
+          "page": "contract",
+          "low": {
+            "notKnown": "export"
+          },
+          "high": {
+            "notKnown": "export"
           }
         }
       ],
@@ -750,13 +742,7 @@
               "the written quote"
             ]
           },
-          "ruleSource": {
-            "notKnown": {
-              "$lines": [
-                "the example names no rule source"
-              ]
-            }
-          }
+          "ruleSource": "the written quote"
         },
         {
           "claim": {
@@ -774,12 +760,17 @@
       "approval": {
         "route": {
           "$lines": [
-            "compliance owner via the Account",
-            "Manager"
+            "Promotion permits, routed by the",
+            "Account Manager"
           ]
         },
         "regulator": {
-          "notKnown": "the example names no regulator"
+          "$lines": [
+            "The local authority, the Abu Dhabi",
+            "Department of Economic Development",
+            "(confirm in the compliance pack,",
+            "promotions file)"
+          ]
         },
         "leadTime": {
           "value": 14,
@@ -791,12 +782,8 @@
         "role": "owner"
       },
       "complianceOwner": {
-        "notKnown": {
-          "$lines": [
-            "not named; route is via the Account",
-            "Manager"
-          ]
-        }
+        "name": "Khalid",
+        "role": "owner"
       }
     },
     "methodLimits": {
@@ -818,13 +805,7 @@
         "from": "2026-09-07",
         "to": "2026-12-06"
       },
-      "toolLimits": {
-        "notKnown": {
-          "$lines": [
-            "the example names no tool limits"
-          ]
-        }
-      },
+      "toolLimits": "search tools",
       "estimated": [
         "leads",
         "capacity",

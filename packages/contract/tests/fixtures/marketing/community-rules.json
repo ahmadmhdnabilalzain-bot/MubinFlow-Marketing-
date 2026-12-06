@@ -23,26 +23,22 @@
       "date": "2027-02-03"
     },
     "clientApproval": {
-      "name": "Faisal and Dr Reem",
-      "role": "operations manager and medical director",
+      "name": "Faisal",
+      "role": "operations manager",
       "date": "2027-02-04",
       "proof": "email \"Sahaab reply rules\""
     },
     "release": {
-      "by": "account lead",
+      "by": "Nadia, account lead",
       "date": "2027-02-05",
       "level": 2,
-      "standingRelease": "sah_rules_2027q1"
+      "standingRelease": "reply-rules"
     },
     "openItems": [
       {
-        "item": "Quarterly review of rules and keyword list",
+        "item": "Quarterly review of rules and keywords",
         "owner": "social-media-manager",
         "due": "2027-03-31"
-      },
-      {
-        "item": "Early review after any level 3 incident",
-        "owner": "social-media-manager"
       }
     ],
     "handOff": [
@@ -64,7 +60,12 @@
         "languages": [
           "ar",
           "en"
-        ]
+        ],
+        "otherLanguages": {
+          "$lines": [
+            "Any other language gets an English reply and a move to phone."
+          ]
+        }
       },
       "dutyHours": {
         "hours": {
@@ -97,18 +98,18 @@
         "handler": "machine",
         "window": {
           "value": 24,
-          "unit": "hours",
-          "counts": "clock"
+          "unit": "h",
+          "hours": "any-hour"
         },
-        "replyPattern": "one specific thank-you line"
+        "replyPattern": "one specific thank-you"
       },
       {
         "type": "hours, parking",
         "handler": "machine",
         "window": {
           "value": 2,
-          "unit": "hours",
-          "counts": "duty-hours"
+          "unit": "h",
+          "hours": "duty-hours"
         },
         "replyPattern": "dated FAQ answer"
       },
@@ -117,8 +118,8 @@
         "handler": "machine-drafts-and-i-send",
         "window": {
           "value": 2,
-          "unit": "hours",
-          "counts": "duty-hours"
+          "unit": "h",
+          "hours": "duty-hours"
         },
         "replyPattern": "price at consult"
       },
@@ -127,8 +128,8 @@
         "handler": "me",
         "window": {
           "value": 1,
-          "unit": "hours",
-          "counts": "duty-hours"
+          "unit": "h",
+          "hours": "duty-hours"
         },
         "replyPattern": "move to WhatsApp"
       },
@@ -136,16 +137,20 @@
         "type": "complaint",
         "handler": "me",
         "window": {
-          "value": 1,
-          "unit": "hours",
-          "counts": "clock"
+          "value": 60,
+          "unit": "min",
+          "hours": "any-hour"
         },
         "replyPattern": "acknowledge, date"
       },
       {
         "type": "medical question",
         "handler": "client-contact",
-        "window": "same-day",
+        "window": {
+          "value": 4,
+          "unit": "h",
+          "hours": "duty-hours"
+        },
         "replyPattern": "\"clinical team\""
       },
       {
@@ -153,27 +158,39 @@
         "handler": "me",
         "window": {
           "value": 2,
-          "unit": "hours",
-          "counts": "duty-hours"
+          "unit": "h",
+          "hours": "duty-hours"
         },
         "replyPattern": "results vary"
       },
       {
-        "type": "patient's own results",
+        "type": "patient's results",
         "handler": "client-contact",
-        "window": "same-day",
+        "window": {
+          "value": 4,
+          "unit": "h",
+          "hours": "duty-hours"
+        },
         "replyPattern": "ask via Faisal"
       },
       {
         "type": "allergic reaction",
         "handler": "client-contact",
-        "window": "at-once",
+        "window": {
+          "value": 15,
+          "unit": "min",
+          "hours": "any-hour"
+        },
         "replyPattern": "stop, Dr Reem calls"
       },
       {
         "type": "press, regulator",
         "handler": "account-manager",
-        "window": "at-once",
+        "window": {
+          "value": 15,
+          "unit": "min",
+          "hours": "any-hour"
+        },
         "replyPattern": "no public reply"
       },
       {
@@ -181,8 +198,8 @@
         "handler": "me",
         "window": {
           "value": 2,
-          "unit": "hours",
-          "counts": "duty-hours"
+          "unit": "h",
+          "hours": "duty-hours"
         },
         "replyPattern": "hide, no argument"
       },
@@ -191,16 +208,16 @@
         "handler": "me",
         "window": {
           "value": 2,
-          "unit": "hours",
-          "counts": "duty-hours"
+          "unit": "h",
+          "hours": "duty-hours"
         },
-        "replyPattern": "courteous, no compare"
+        "replyPattern": "courteous"
       }
     ],
     "moderationRules": {
       "hideDeleteBlockReport": {
         "$lines": [
-          "Hide profanity, discount spam, competitor ads and personal data",
+          "hide profanity, discount spam, competitor ads and personal data",
           "about others. Delete only content on the clinic's own posts that",
           "is illegal or exposes a patient, and log it. Block after three",
           "hides from one user in 30 days, or for threats and scams. Report",
@@ -209,15 +226,12 @@
         ]
       },
       "keywordFilterList": {
-        "terms": {
-          "$lines": [
-            "Arabic and English terms for price baiting, rude words,",
-            "\"free\", \"discount\", and phone-number patterns; reviewed on",
-            "the first of each month"
-          ]
-        },
-        "reviewDate": "2027-03-01"
-      }
+        "$lines": [
+          "Arabic and English terms for price baiting, rude words,",
+          "\"free\", \"discount\", and phone-number patterns."
+        ]
+      },
+      "keywordReviewDate": "2027-03-01"
     },
     "escalationPaths": {
       "levels": [
@@ -225,38 +239,36 @@
           "level": 2,
           "who": [
             {
-              "person": "Faisal"
+              "person": "Faisal, operations"
             }
           ],
           "route": "phone",
           "deadline": {
             "value": 2,
-            "unit": "hours",
-            "counts": "clock"
+            "unit": "hours"
           }
         },
         {
           "level": 3,
           "who": [
             {
-              "person": "Faisal"
+              "person": "Faisal, operations"
             },
             {
-              "person": "Dr Reem"
+              "person": "Dr Reem, medical"
             }
           ],
           "route": "phone",
           "deadline": {
             "value": 30,
-            "unit": "minutes",
-            "counts": "clock"
+            "unit": "minutes"
           }
         },
         {
           "level": 4,
           "who": [
             {
-              "person": "Dr Reem"
+              "person": "Dr Reem, medical"
             },
             {
               "person": "Faisal"
@@ -264,44 +276,40 @@
             "account-manager"
           ],
           "route": "phone",
-          "deadline": "at-once"
+          "deadline": {
+            "value": 15,
+            "unit": "minutes"
+          }
         }
       ],
       "outOfHoursRule": {
         "$lines": [
           "Out of hours, complication reports wake Dr Reem; others wait for",
-          "08:30."
+          "08:30. The rules get an early review after any level 3 incident."
         ]
       }
     },
     "machineBoundaries": {
       "sendAlone": [
         {
-          "replyClass": "thanks for praise",
+          "replyClass": "praise",
+          "sends": "a thanks line",
           "limits": "Instagram and WhatsApp only",
-          "owner": {
-            "person": "account lead"
-          },
+          "owner": "social-media-manager",
           "endsOn": "2027-03-31"
         },
         {
-          "replyClass": "hours, location and booking link from the dated FAQ",
+          "replyClass": "hours and booking",
+          "sends": "hours, location and booking link from the dated FAQ",
           "limits": "Instagram and WhatsApp only",
-          "owner": {
-            "person": "account lead"
-          },
+          "owner": "social-media-manager",
           "endsOn": "2027-03-31"
         },
         {
-          "replyClass": {
-            "$lines": [
-              "a \"we will reply by 10:00\" holding line out of hours"
-            ]
-          },
-          "limits": "Instagram and WhatsApp only",
-          "owner": {
-            "person": "account lead"
-          },
+          "replyClass": "out-of-hours holding line",
+          "sends": "\"we will reply by 10:00\"",
+          "limits": "WhatsApp only",
+          "owner": "social-media-manager",
           "endsOn": "2027-03-31"
         }
       ],
@@ -310,16 +318,18 @@
         "replies to complaints",
         "any claim of results"
       ],
-      "safeStop": {
-        "who": [
-          "social-media-manager"
-        ],
-        "howLogged": {
-          "$lines": [
-            "I stop my own replies when a stop rule trips, log it and tell",
-            "the account manager at once; starting again is a release."
-          ]
-        }
+      "automationDisclosure": {
+        "$lines": [
+          "an automated reply says that a person follows up, and respects",
+          "the platform's window rule. [S55]"
+        ]
+      },
+      "safeStopWhoMayStop": "social-media-manager",
+      "safeStopHowLogged": {
+        "where": "in the engagement log at once",
+        "toldWho": [
+          "account-manager"
+        ]
       }
     }
   }

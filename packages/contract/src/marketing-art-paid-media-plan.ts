@@ -1,9 +1,11 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
+  MarketingCount,
   MarketingMeasure,
   MarketingOwner,
   MarketingPercent,
+  MarketingRef,
   marketingKnown,
   marketingOrNotApplicable,
   marketingProse,
@@ -14,7 +16,7 @@ import { marketingArtifact } from "./marketing-envelope";
 
 const Objective = marketingSection({
   goal: z.strictObject({
-    number: MarketingMeasure,
+    number: MarketingCount,
     date: IsoDate,
     stage: text(1, 120),
   }),
@@ -22,29 +24,30 @@ const Objective = marketingSection({
     amount: Money,
     costSource: text(1, 200),
   })),
-  breakEven: z.strictObject({
+  breakEvenCost: z.strictObject({
     cost: Money,
-    return: marketingProse(700),
+    basis: marketingProse(500),
   }),
-  targets: z.strictObject({
-    costPerStage: marketingTable(z.strictObject({
-      stage: text(1, 120),
-      cost: Money,
-    }), { min: 1 }),
-    targetReturn: marketingOrNotApplicable(MarketingMeasure),
-  }),
-  goalAgainstBudget: z.strictObject({
-    resultsNeeded: MarketingMeasure,
-    spendNeeded: Money,
-    verdict: marketingProse(500),
+  breakEvenReturn: marketingOrNotApplicable(MarketingMeasure),
+  targetCost: marketingTable(z.strictObject({
+    stage: text(1, 120),
+    cost: Money,
+  }), { min: 1 }),
+  targetReturn: marketingOrNotApplicable(MarketingMeasure),
+  resultsNeeded: MarketingCount,
+  spendNeeded: Money,
+  verdict: z.strictObject({
+    word: z.enum(["enough", "tight", "short"]),
+    follows: marketingProse(500),
   }),
 });
 
 const Platform = marketingSection({
   platforms: marketingTable(z.strictObject({
     platform: text(1, 120),
-    role: text(1, 120),
+    role: z.enum(["search", "social", "video", "display"]),
     sharePercent: MarketingPercent,
+    amount: Money,
     reason: text(1, 300),
   }), { min: 1 }),
   leftOut: marketingTable(z.strictObject({
@@ -55,41 +58,56 @@ const Platform = marketingSection({
 
 const CampaignRow = z.strictObject({
   name: text(1, 160),
-  objective: text(1, 200),
+  objective: text(1, 120),
   bidStrategy: text(1, 200),
   language: text(1, 80),
   location: text(1, 120),
   dailyBudget: Money,
-  expectedConversions: marketingKnown(MarketingMeasure),
+  expectedConversions: MarketingCount,
+});
+
+const Structure = marketingSection({
+  campaigns: marketingTable(CampaignRow, { min: 1 }),
+  heldBack: marketingTable(z.strictObject({
+    campaign: text(1, 160),
+    releasedBy: text(1, 200),
+  })),
 });
 
 const Audiences = marketingSection({
   prospecting: marketingTable(z.strictObject({
     platform: text(1, 120),
     audience: text(1, 300),
-    size: marketingKnown(MarketingMeasure).optional(),
+    size: MarketingCount.optional(),
   }), { min: 1 }),
   retargeting: marketingTable(z.strictObject({
-    audience: text(1, 200),
+    platform: text(1, 120),
+    source: text(1, 200),
     windowDays: z.number().int().min(1),
   })),
   exclusions: text(1, 200),
   customerLists: marketingOrNotApplicable(z.strictObject({
-    consentedCount: z.number().int().min(0),
-    consentBasis: text(1, 300),
+    consentedCount: MarketingCount,
+    basis: text(1, 300),
   })),
 });
 
 const Creative = marketingSection({
   offer: text(1, 400),
   callToAction: text(1, 200),
-  adLanguages: z.array(z.enum(["en", "ar"])).min(1),
+  adLanguages: marketingTable(z.strictObject({
+    platform: text(1, 120),
+    languages: z.array(z.enum(["en", "ar"])).min(1),
+  }), { min: 1 }),
   sizes: marketingProse(500),
-  placements: marketingProse(300),
-  claimsNeedingApproval: z.strictObject({
-    claims: text(1, 300),
+  placements: marketingTable(z.strictObject({
+    platform: text(1, 120),
+    placement: marketingOrNotApplicable(text(1, 200)),
+  }), { min: 1 }),
+  claimsNeedingApproval: marketingTable(z.strictObject({
+    claim: text(1, 300),
     approvedBy: MarketingOwner,
-  }),
+  }), { min: 1 }),
 });
 
 const Budget = marketingSection({
@@ -97,9 +115,9 @@ const Budget = marketingSection({
   weekly: Money,
   daily: Money,
   seasonalShape: marketingTable(z.strictObject({
-    event: text(1, 120),
+    period: text(1, 120),
     dates: text(1, 200),
-    shape: text(1, 300),
+    change: text(1, 300),
   }), { min: 1 }),
   testReserve: z.strictObject({ percent: MarketingPercent, amount: Money }),
 });
@@ -107,10 +125,11 @@ const Budget = marketingSection({
 const Scenario = z.strictObject({
   scenario: z.enum(["low", "base", "high"]),
   spend: Money,
-  clicks: marketingKnown(MarketingMeasure),
-  results: MarketingMeasure,
-  cost: Money,
-  return: marketingKnown(MarketingMeasure),
+  clicks: MarketingCount,
+  results: MarketingCount,
+  costPerResult: Money,
+  return: text(1, 200),
+  assumes: text(1, 200),
 });
 
 const Forecast = marketingSection({
@@ -119,6 +138,7 @@ const Forecast = marketingSection({
     assumption: text(1, 300),
     basis: text(1, 300),
   }), { min: 1 }),
+  baseAgainstCap: marketingProse(500),
 }).superRefine((f, ctx) => {
   const seen = f.scenarios.map((s) => s.scenario).sort().join();
   if (seen !== "base,high,low") {
@@ -131,15 +151,19 @@ const Forecast = marketingSection({
 });
 
 const Tracking = marketingSection({
-  events: z.array(text(1, 200)).min(1),
-  primaryActions: text(1, 200),
-  windows: text(1, 300),
-  offlineImport: text(1, 300),
-  serverSide: text(1, 300),
+  currentState: text(1, 300),
+  primaryActions: marketingTable(z.strictObject({
+    platform: text(1, 120),
+    action: text(1, 300),
+  }), { min: 1 }),
   items: marketingTable(z.strictObject({
     item: text(1, 200),
     owner: MarketingOwner,
     testDate: IsoDate,
+  }), { min: 1 }),
+  attribution: marketingTable(z.strictObject({
+    platform: text(1, 120),
+    setting: text(1, 300),
   }), { min: 1 }),
 });
 
@@ -150,27 +174,32 @@ const Policy = marketingSection({
     number: marketingKnown(text(1, 120)),
     holder: MarketingOwner,
   }),
-  stopsLaunch: marketingProse(500),
+  stops: marketingProse(500),
 });
 
 const Guardrails = marketingSection({
   monthlyCap: Money,
   dailyCap: Money,
-  perCampaignDailyCap: Money,
-  budgetChangePercent: MarketingPercent,
-  bidChangePercent: MarketingPercent,
-  releaseAbove: text(1, 200),
+  perCampaignCap: Money,
+  largestChange: z.strictObject({
+    budgetPercent: MarketingPercent,
+    bidPercent: MarketingPercent,
+    frequency: text(1, 120),
+  }),
+  above: z.strictObject({
+    signsOff: MarketingOwner,
+    releases: MarketingOwner,
+  }),
 });
 
 const Hypothesis = z.strictObject({
-  rank: z.number().int().min(1),
   hypothesis: text(1, 300),
-  experimentPlan: marketingKnown(text(1, 120)),
+  experimentPlan: marketingKnown(MarketingRef),
 });
 
 const Rhythm = z.strictObject({
   what: text(1, 200),
-  to: text(1, 120),
+  to: MarketingOwner,
   when: text(1, 120),
 });
 
@@ -178,7 +207,7 @@ const Rhythm = z.strictObject({
 export const MarketingPaidMediaPlanBody = z.strictObject({
   objectiveAndBreakEven: Objective,
   platformChoice: Platform,
-  structure: marketingTable(CampaignRow, { min: 1 }),
+  structure: Structure,
   audiences: Audiences,
   creativeAndOffer: Creative,
   budgetAndPacing: Budget,

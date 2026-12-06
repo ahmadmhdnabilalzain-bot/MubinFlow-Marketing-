@@ -13,34 +13,35 @@
   English gloss below).
 - Subject: Welcome to Rimal Roastery: what happens next.
 - Greeting: Dear Layla, founder and brand voice owner.
-- Body: thank you for choosing us. Over the next two weeks we agree
-  your goals, check your tracking and set up. We need the access list
-  (about 20 minutes with our screen-share if you prefer), your logo
-  files and brand colours, and a note on how orders and returns are
-  tracked, all by 2026-12-14.
+- Body, sentence 1: over the next two weeks we agree your goals, check
+  your tracking and set up.
+- Body, sentence 2: we need the access list, your logo files and brand
+  colours, and a note on how orders and returns are tracked.
+- Body, sentence 3: please send all of it by 2026-12-14.
 - Kickoff: date 2026-12-16, time 11:00 Gulf time, link
-  `meet.example/rimal-kickoff`. Please bring Omar.
+  `meet.example/rimal-kickoff`.
+- Who the client brings: Layla, founder; Omar, operations.
 - Access list link: `docs.example/rimal-access`; each item has its
   reason.
-- Contacts: account manager for decisions; onboarding agent for
-  set-up; escalation to the account manager.
+- Contacts: decisions `account-manager`; set-up `client-onboarding`;
+  escalation `account-manager`.
 - We never ask for passwords, card numbers or customer data before an
   NDA.
 
-Arabic text:
+Arabic text, three sentences:
 
-مرحباً بكم في رمال للتحميص. نشكركم على ثقتكم بنا. سنجتمع يوم الأربعاء
-١٦ ديسمبر الساعة ١١:٠٠ صباحاً بتوقيت الخليج لمناقشة أهدافكم وبدء العمل.
-لن نطلب منكم أي كلمات مرور؛ سنرسل لكم خطوات المشاركة الرسمية من كل منصة.
+خلال أسبوعين سنتفق على أهدافكم ونفحص التتبع ونكمل الإعداد. نحتاج إلى
+قائمة الوصول وملفات الشعار وألوان العلامة وملاحظة عن تتبع الطلبات
+والمرتجعات. يرجى إرسالها قبل ١٤ ديسمبر ٢٠٢٦.
 
-Gloss: Welcome to Rimal Roastery. Thank you for your trust. We will
-meet on Wednesday 16 December at 11:00 Gulf time to discuss your goals
-and begin. We will never ask for passwords; we will send the official
-sharing steps from each platform.
+Gloss: Over the next two weeks we agree your goals, check your tracking
+and set up. We need the access list, your logo files and brand colours,
+and a note on how orders and returns are tracked. Please send them
+before 14 December 2026.
 
 ## Part B. Kickoff agenda
-- 60 minutes. Attendees: Layla, founder; Omar, operations; account
-  manager; onboarding agent; marketing analyst for item 4.
+- 60 minutes. Attendees: Layla, founder; Omar, operations;
+  `account-manager`; `client-onboarding`; `marketing-analyst`.
 1. 5 min: introductions and roles. Ends with who to contact for what.
 2. 10 min: goal and baseline read-back (revenue AED 210,000 a month;
    target AED 400,000 in nine months; blended efficiency of at least
@@ -53,7 +54,9 @@ sharing steps from each platform.
 6. 5 min: reporting rhythm and channel. Ends with the channel chosen.
 7. 5 min: risks: cash on delivery at 28 per cent of orders, 14 per
    cent of them refused at the door; 34 per cent reorder in 90 days.
-8. 5 min: recap of decisions and actions.
+   Ends with the risks stated.
+8. 5 min: recap of decisions and actions. Ends with decisions and
+   actions recorded.
 - Pre-reads: draft brief and the access status table, sent 2026-12-14.
 - Parked: Arabic site scope (owner: Layla, founder).
 
@@ -70,11 +73,13 @@ sharing steps from each platform.
   silence for two working days triggers a call, never approval.
 
 ## Part D. Agreed response times
-- Agency to client: within 4 working hours; urgent (a site or ad
-  fault): within 1 hour, 09:00 to 18:00 Sunday to Thursday.
-- Client to agency on approvals: within 2 working days.
-- Client hours: Sunday to Thursday, 09:00 to 18:00; Friday 09:00 to
-  12:00 (stated by Layla, founder).
+| Direction | Channel | Urgency | Response time | Cover hours |
+| Agency to client | WhatsApp | normal | 4 hours | Sun to Thu 09:00 to 18:00 |
+| Agency to client | email | normal | 4 hours | Sun to Thu 09:00 to 18:00 |
+| Agency to client | any | urgent | 1 hour | Sun to Thu 09:00 to 18:00 |
+| Client to agency | any | normal | 2 working days | Sun to Thu 09:00 to 18:00 |
+- Client working hours: Sunday to Thursday, 09:00 to 18:00; Friday
+  09:00 to 12:00.
 
 ## Part E. Onboarding timeline
 | Milestone | Owner | Depends on | Date |
@@ -93,9 +98,6 @@ sharing steps from each platform.
 | 4 to 7 | Kickoff; baseline; tracking check | `client-onboarding` |
 | 8 to 10 | Welcome flow fixed; Arabic checkout text | `crm-email-specialist` |
 | 11 to 14 | First value: baseline dashboard, flow live | `marketing-analyst` |
-
-Learning-phase volumes are in the ppc-specialist pack (file bidding);
-the budget supports one conversion campaign at first [judgment].
 
 ## Open items
 | Item | Owner | Due |

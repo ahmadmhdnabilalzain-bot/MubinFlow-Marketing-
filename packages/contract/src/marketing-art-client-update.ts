@@ -9,6 +9,7 @@ import {
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
+import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Decision = z.strictObject({
@@ -32,23 +33,18 @@ const Result = z.strictObject({
   name: text(1, 120),
   value: MarketingQuantity,
   target: marketingKnown(MarketingQuantity),
-  window: text(1, 80),
+  window: marketingSection({ from: IsoDate, to: IsoDate }),
   meaning: marketingProse(500),
 });
 
 /** The body of the weekly client update, one key per template section. */
 export const MarketingClientUpdateBody = z.strictObject({
-  headline: marketingSection({
-    text: marketingProse(1000),
-    arabicSummary: z.strictObject({
-      text: marketingProse(600),
-      gloss: marketingProse(600),
-    }).optional(),
-  }),
+  headline: marketingProse(2000),
   meeting: marketingSection({
     date: IsoDate,
     minutes: z.number().int().min(1),
-    attendees: marketingTable(MarketingPerson, { min: 1 }),
+    attendees: marketingTable(
+      z.union([MarketingAgentId, MarketingPerson]), { min: 1 }),
     nextMeeting: marketingSection({ date: IsoDate, time: MarketingClock }),
   }),
   decisionsMade: marketingTable(Decision),
@@ -56,10 +52,7 @@ export const MarketingClientUpdateBody = z.strictObject({
     milestones: marketingTable(Milestone, { min: 1 }),
     dueNextWeek: marketingTable(Deliverable, { min: 3, max: 3 }),
   }),
-  resultsThisWeek: marketingSection({
-    numbers: marketingTable(Result, { min: 3, max: 5 }),
-    dataLag: marketingProse(500),
-  }),
+  resultsThisWeek: marketingTable(Result, { min: 3, max: 5 }),
 });
 export type MarketingClientUpdateBody =
   z.infer<typeof MarketingClientUpdateBody>;

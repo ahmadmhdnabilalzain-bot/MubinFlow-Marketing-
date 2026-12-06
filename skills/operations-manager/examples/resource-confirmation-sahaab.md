@@ -14,17 +14,17 @@ means elastic capacity.
 
 | Person or agent | Role | Avail | Plan | Load | Decision | Decides |
 |---|---|---|---|---|---|---|
-| `graphic-designer` | design | 30 | 24 | 80% | hold | `project-manager` |
-| `copywriter` | drafts | - | 4 | - | hold | `project-manager` |
-| copy reviewer | review | 10 | 9 | 90% | add reviewer | `creative-director` |
-| `web-developer` | booking page | 28 | 12 | 43% | hold | `project-manager` |
-| `ppc-specialist` | paid media | 8 | 5 | 63% | hold | `project-manager` |
-| Dr Reem (`client`) | claims | 4 | 3 | 75% | fix slots | `account-manager` |
+| graphic-designer | design | 30 | 24 | 80% | hold | project-manager |
+| copywriter | drafts | - | 4 | - | hold | project-manager |
+| creative-director | copy | 10 | 9 | 90% | add one | Samira Haddad, director |
+| web-developer | page | 28 | 12 | 43% | hold | project-manager |
+| ppc-specialist | paid | 8 | 5 | 63% | hold | project-manager |
+| Dr Reem, medical director | claims | 4 | 3 | 75% | slots | account-manager |
 
-The copy reviewer sits above 80 per cent: queues grow faster than load
-above that line. The creative director names a second reviewer for 4
-hours a week; Samira Haddad, agency director, releases it. If none, the
-start moves by one week.
+The creative director, who reviews copy, sits above 80 per cent:
+queues grow faster than load above that line. A second reviewer for 4
+hours a week is released by Samira Haddad, director of the agency. If
+none, the start moves by one week.
 
 ## Hours
 
@@ -36,10 +36,10 @@ a month. Hours per week:
 |---|---|---|---|
 | `graphic-designer` | 14 | 10 | 10 |
 | `copywriter` | 4 | 3 | 3 |
-| copy reviewer | 6 | 4 | 4 |
+| `creative-director` | 6 | 4 | 4 |
 | `web-developer` | 12 | 4 | 3 |
 | `ppc-specialist` | 6 | 5 | 5 |
-| Dr Reem (`client`) | 3 | 2 | 2 |
+| Dr Reem, medical director | 3 | 2 | 2 |
 
 Overrun ratio 1.25, from the last quarter's time entries. Cost to
 serve: AED 14,200 in month 1 and AED 9,800 in month 3, against a
@@ -71,16 +71,16 @@ Access owners:
 | Instagram | Faisal, operations manager (client) | `account-manager` |
 | Business Profile | Faisal, operations manager (client) | `account-manager` |
 | Google Ads | Faisal, operations manager (client) | `account-manager` |
-| shared folder | `operations-manager` | `account-manager` |
+| folder | `operations-manager` | `account-manager` |
 
 Access grants:
 
-| Asset | Person or agent | Role | Granted | Expiry |
-|---|---|---|---|---|
-| Instagram | `social-media-manager` | editor | 2026-12-21 | - |
-| Business Profile | `social-media-manager` | manager | 2026-12-21 | - |
-| Google Ads | `ppc-specialist` | standard | 2026-12-21 | - |
-| shared folder | freelance videographer | reader | 2026-12-21 | 2027-02-28 |
+| Asset | Person or agent | Holder | Role | Granted | Expiry |
+|---|---|---|---|---|---|
+| Instagram | `social-media-manager` | agent | editor | 2026-12-21 | - |
+| Business Profile | `social-media-manager` | agent | manager | 2026-12-21 | - |
+| Google Ads | `ppc-specialist` | agent | standard | 2026-12-21 | - |
+| folder | Hana Qureshi, editor | freelancer | view | 2026-12-21 | 2027-02-28 |
 
 ## Start date
 
@@ -94,7 +94,7 @@ Access grants:
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Second copy reviewer named | `creative-director` | 2026-12-18 |
+| Second reviewer for copy named | `creative-director` | 2026-12-18 |
 | Dr Reem's two-day review slots confirmed | `account-manager` | 2026-12-21 |
 | Reporting board seat released | Samira Haddad, agency director | 2026-12-18 |
 
