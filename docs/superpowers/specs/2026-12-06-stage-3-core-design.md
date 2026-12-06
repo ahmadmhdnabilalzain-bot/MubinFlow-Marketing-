@@ -207,9 +207,9 @@ approval; task; document and its
 versions (the stage 2 envelope); release-queue item and release;
 standing release and its usage; connection, its way in (operator's
 application, scheduling platform or the client's own credentials),
-its capabilities, tokens and keys (sealed, write-only) and consents; post; action; media job; cost entry; charge
-and invoice; spend entry; customer material and its permission;
-agent run.
+its capabilities, tokens and keys (sealed, write-only) and consents;
+post; action; media job; cost entry; charge and invoice; spend
+entry; customer material and its permission; agent run.
 
 ## 6. Connector
 
