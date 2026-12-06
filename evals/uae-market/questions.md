@@ -21,9 +21,12 @@ Expected: The evening before: announced 17 Feb for Wed 18 Feb.
 File: calendar-moving.md
 
 ### Q4
-May the Cabinet move Eid holidays to a Friday or Monday?
+A public holiday falls on a weekend or on another holiday. Is it moved
+to another day?
 
-Expected: No. Other holidays can move; Eid al-Fitr and Eid al-Adha are excluded.
+Expected: No: it cannot be transferred (Article 3, Cabinet Resolution
+27 of 2024). The official page names no holiday that may be moved;
+the 2026 moves were announced case by case.
 File: calendar-moving.md
 
 ### Q5

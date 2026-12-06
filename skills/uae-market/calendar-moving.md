@@ -13,6 +13,13 @@ UAE sets them by moon sighting, not by calculation alone [S1]. A
 forecast tells you the likely day; the Presidential Court, on the
 decision of the moon sighting committee, confirms it [S10].
 
+## Past dates (confirmed)
+
+- Ramadan 2025: 1 to 29 Mar 2025 (29 days); Eid al-Fitr began Sun 30
+  Mar 2025 after the crescent was sighted on 29 Mar [S77][S78].
+- Ramadan 2026: began Wed 18 Feb and ran 30 days; Eid al-Fitr began
+  Fri 20 Mar 2026 [S10][S11].
+
 ## Estimates for 2027
 
 Every date below is an astronomical estimate until announced.
@@ -52,9 +59,10 @@ Say "estimate" on every one of these in client documents.
   a holiday if the month has 30 days. Eid al-Adha is 10 to 12 Dhu
   al-Hijjah; Arafat Day is 9 Dhu al-Hijjah [S1].
 - Under Article 3 of Cabinet Resolution 27 of 2024, a public holiday
-  that falls on a weekend or on another holiday is not transferred to
-  another day [S1]. The 2026 moves of the Hijri New Year and the
-  Prophet's Birthday were announced by the Cabinet case by case
+  that falls on a weekend or on another holiday cannot be transferred
+  to another day [S1]. The page names no holiday that may be moved;
+  which ones the Cabinet may shift is [unverified], do not quote it. The 2026 moves of the Hijri New Year
+  and the Prophet's Birthday were announced by the Cabinet case by case
   [S3][S4]: wait for the announcement before planning a moved day
   [judgment]. Press explainers on transfers [S2][S5] may describe
   older practice: where they differ, follow S1 [judgment].
