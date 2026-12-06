@@ -77,7 +77,7 @@ Role packs:
 - `ppc-specialist`: merged (reviewed at 8f7c150, aligned at 6d0b695)
 - `cro-specialist`: merged (reviewed at 3a9f1b5, aligned at 336d1ff)
 - `crm-email-specialist`: merged (reviewed at 17a9718, aligned at 030bba3)
-- `web-developer`: merged (reviewed at c0cd2fc, aligned at 44feda9)
+- `web-developer`: merged (reviewed at c0cd2fc, aligned at d85fb53)
 - `marketing-analyst`: merged (reviewed at 49634cb, aligned at 8a7c6af)
 
 Shared packs:
