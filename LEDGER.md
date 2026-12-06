@@ -798,3 +798,71 @@ The owner's words are in
 - It uses what is public: the platforms' own advert libraries and
   transparency pages, rivals' public pages and price lists, reviews
   and search results. It contacts no one and copies nothing.
+
+### 4r. No one will review the Arabic (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-19.md`. The operator has
+no Arabic reviewer, so the product may not depend on one. The lead's
+way of managing it, in three layers:
+
+1. **Leave as little as possible to chance.** Arabic lettering is
+   never drawn by a model: it is set by the renderer with a proper
+   shaping engine and a known font, which does not misjoin letters.
+   Numbers, dates and prices are written out by rule. At set-up the
+   client confirms, once, how the brand and its products are written
+   and said in Arabic; that sheet is used ever after.
+2. **A second, independent check by machine.** Arabic words are read
+   by a checker that did not write them, against a fixed list
+   (grammar and agreement, register, numerals, mixed-direction
+   lines, a translation back into English compared with the brief).
+   Arabic speech is transcribed by a transcriber that was not told
+   the expected words and compared with the script. A failed or
+   unsure check holds the piece.
+3. **The client is the reader.** A UAE business can read its own
+   Arabic. With review on, the client sees every piece anyway. With
+   review off, a setting, on by default, still shows the client the
+   Arabic pieces before they go out; the client may switch it off
+   and then accepts machine checks alone.
+
+What this does not do is make a guarantee: the terms a client accepts
+should say that Arabic content is checked by machine and that the
+client may review it.
+
+### 4s. What the media agents must master (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-20.md`: knowledge,
+judgement and workflow of a senior editor and creator. Where each
+part lives, and what is added:
+
+- **Editing theory, audio, colour, standards**: the `video-editing`
+  pack. Added: colour theory; sound design; a file that diagnoses
+  technical faults (compression, colour shift, noise, sync) from
+  symptom to cause to fix; where each control lives in Premiere,
+  Resolve, CapCut and Final Cut.
+- **Cinematography** (framing, composition, light, camera movement),
+  **storyboards and shot lists**, **hooks, narrative and retention**
+  as decision frameworks, **trends and formats**: the
+  `video-production` pack. Added: cinematography in depth, a
+  storyboard format, the three frameworks, and how trends are
+  watched each month.
+- **Platform optimisation and export settings**: the `platform-specs`
+  pack and its delivery ceilings; export presets are those figures
+  as ready sets.
+- **Branding and creative direction**: the creative director's pack.
+- **Generation**: the `media-generation` pack.
+- **Judgement that can be shown**: a scoring sheet, one to ten with
+  written anchors, for hook, story, pacing, clarity, picture, colour,
+  sound, titles, brand fit, platform fit and technical quality; a
+  feedback note in a professional's form, with timecodes and
+  reasons; and for each pack ten worked decisions, each with the
+  situation, the options, the senior choice and why.
+- **The stance**: every agent's instructions open by saying it works
+  at the level of a senior practitioner of its craft, holds work to
+  professional standards and justifies its decisions. The lead's
+  note: the stance alone changes little; the knowledge, the worked
+  decisions and the scoring sheets are what make the difference, so
+  all four are built.
+- The knowledge base an agent retrieves from is the packs themselves:
+  each has a router, and an agent opens only the file a task needs.
