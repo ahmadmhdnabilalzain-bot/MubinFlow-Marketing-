@@ -1,0 +1,9 @@
+[
+ { "freq": 2, "decay": 4, "velocity": 1, "peak": 0.0507326 },
+ { "freq": 3, "decay": 5, "velocity": 1, "peak": 0.0362116 },
+ { "freq": 3, "decay": 5, "velocity": 4, "peak": 0.144846 },
+ { "freq": 4, "decay": 8, "velocity": 2.5, "peak": 0.0634158 },
+ { "freq": 2, "decay": 8, "velocity": 0.5, "peak": 0.0177143 },
+ { "freq": 4, "decay": 4, "velocity": 1, "peak": 0.0313808 },
+ { "freq": 3, "decay": 6, "velocity": 3, "peak": 0.101465 }
+]
