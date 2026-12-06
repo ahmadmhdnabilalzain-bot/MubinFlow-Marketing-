@@ -9,57 +9,81 @@
   `account-plan` v2; finance close, time and CRM exports
 
 ## Cut-off and sources
-October 2026; data cut-off 2026-11-05 (fifth working day). Money from the
-finance close, capacity from the time export, pipeline from the CRM,
-delivery from the client reports.
+October 2026; data cut-off 2026-11-05. Money from the finance close,
+capacity from the time export, pipeline from the CRM, delivery from the
+client reports.
 
 ## Headline
-| Metric | Now | Prior | 12-mo | Limit | S | Owner |
+|Metric|Now|Prior|12-mo|Limit|S|Owner|
 |---|---|---|---|---|---|---|
-| Revenue AED k | 262 | 248 | 251 | 250 | G | MD |
-| Delivery margin | 43% | 49% | 50% | 45% | R | MD |
-| Net margin | 9% | 13% | 14% | 8% | A | MD |
-| Cash, months | 2.4 | 2.9 | 2.8 | 2.0 | A | MD |
-| Overdue >45d AED k | 41 | 12 | 15 | 20 | R | AM |
-| Utilisation | 88% | 81% | 77% | 85% | R | OM |
-| Largest client | 27% | 24% | 23% | 25% | R | MD |
-| First-time approval | 68% | 74% | 72% | 70% | A | CD |
+|Revenue|AED 262k|AED 248k|AED 251k|AED 250k|G|`managing-director`|
+|Delivery margin|43%|49%|50%|45%|R|`managing-director`|
+|Net margin|9%|13%|14%|8%|A|`managing-director`|
+|Cash, months|2.4|2.9|2.8|2.0|A|`managing-director`|
+|Overdue >45 days|AED 41k|AED 12k|AED 15k|AED 20k|R|`account-manager`|
+|Utilisation|88%|81%|77%|85%|R|`operations-manager`|
+|Largest client|27%|24%|23%|25%|R|`managing-director`|
+|First-time approval|68%|74%|72%|70%|A|`creative-director`|
 
 ## Money
-Revenue AED 262,000 against a plan of 250,000: Daleel Home Care added a
-summer package and Rimal Roastery a gifting campaign. Delivery margin
-fell six points: Daleel's package ran 40 hours over plan and Rimal's
-video work took two extra revision rounds. Net margin 9% in the month;
-year to date 12%. Overdue above 45 days is AED 41,000, including AED
-30,000 from Sahaab Skin Clinic, 52 days old. Cash 2.4 months of fixed
-cost. Forecast next three months in AED k: committed 240, likely 40,
-possible 30.
+Revenue: AED 262,000: fees AED 214,000, project AED 48,000,
+pass-through AED 0 (clients pay platforms direct).
+Delivery margin: 43% in the month, 47% year to date. Net margin: 9% in
+the month, 12% year to date. Delivery margin fell six points: Daleel's
+summer package ran 40 hours over plan and Rimal's video work took two
+extra revision rounds.
+Cash: invoiced AED 270,000; collected AED 241,000; overdue over 30 days
+AED 63,000; over 60 days AED 0 (AED 30,000 from Sahaab Skin Clinic is
+52 days old); days sales outstanding 41; cash 2.4 months of fixed cost.
+Forecast, AED:
+| Month | Committed | Likely | Possible |
+|---|---|---|---|
+| 2026-11 | 238,000 | 18,000 | 12,000 |
+| 2026-12 | 236,000 | 28,000 | 16,000 |
+| 2027-01 | 230,000 | 38,000 | 24,000 |
 
 ## Accounts
-Top five: Daleel 27%, Rimal 19%, Sahaab 17%, Tharwa 11%, others 26%.
-Daleel is above the 25% cap. Health: Tharwa green; Sahaab amber (late
-invoice, claims review delay); Rimal amber (revision rounds). No
-renewals due in 90 days; no notices.
+Top five clients, share of revenue: Daleel Home Care 27%, Rimal Roastery
+19%, Sahaab Skin Clinic 17%, Tharwa Advisory 11%, a fifth client 7%.
+Largest share 27%; above the 25% cap: Daleel Home Care.
+| Client | Health | Reason | Next action |
+|---|---|---|---|
+| Daleel Home Care | R | 27% share; hours over plan | reprice package |
+| Rimal Roastery | A | extra revision rounds | cap rounds at 2 |
+| Sahaab Skin Clinic | A | late invoice; claims review | call the signer |
+| Tharwa Advisory | G | on plan | none |
+| Fifth client | G | on plan | none |
+Renewals due in 90 days: none. Notices received: none.
 
 ## Delivery
-On-time delivery 91%. First-time approval fell to 68%; four of the
-rejected items were Arabic copy. No client-reported errors. One
-escalation opened and closed (Sahaab claims review).
+On-time delivery 91%; first-time approval 68% (four of the rejected
+items were Arabic copy); client-reported errors 0; escalations opened 1,
+closed 1 (Sahaab claims review).
+| Client | Measure | Result | Target |
+|---|---|---|---|
+| Daleel Home Care | booked jobs | 455 | 450 |
+| Rimal Roastery | store revenue | AED 236,000 | AED 240,000 |
+| Sahaab Skin Clinic | booked consultations | 71 | 70 |
+| Tharwa Advisory | qualified leads | 11 | 12 |
 
 ## People and capacity
-Utilisation 88% for paid media and copy, 71% for design; AI agent
-capacity separate: copy agent at 64%. Hours over plan 40 (Daleel).
-Unplanned work 9%. Freelancers AED 14,000, covering design. No
-vacancies; paid media depends on one person.
+Utilisation: paid media and copy 88%; design 71%; AI agents: copy agent
+64%. Hours over plan: Daleel 40. Unplanned work 9%. Freelancers AED
+14,000, covering design. Vacancies: none; paid media depends on one
+person.
 
 ## Pipeline
-Coverage 104% of next quarter's target. Two proposals out (AED 14,000
-and 9,500 a month). One loss: price-only tender, declined at the gate.
-Pitch hours 22, 6% of delivery hours.
+| Stage | Count | Value a month | Probability |
+|---|---|---|---|
+| Proposal sent | 2 | AED 23,500 | 35% |
+| Verbal yes | 1 | AED 9,000 | 70% |
+Coverage 104% of next quarter's target. Losses: one price-only tender,
+declined at the gate. Pitch hours 22, 6% of delivery hours.
 
 ## Incidents
-One Meta ad rejection for a Rimal gifting creative, fixed in a day. No
-data incidents or legal notices.
+2026-10-21, Rimal Roastery: one Meta ad rejection on a gifting creative;
+fixed within a day; owner `social-media-manager`. No data incidents or
+legal notices.
 
 ## Open items
 | Item | Owner | Due |
@@ -70,7 +94,6 @@ data incidents or legal notices.
 | Concentration: Daleel under 25% | `managing-director` | 2027-02-06 |
 | Arabic: native reviewer step | `creative-director` | 2026-11-20 |
 | Risks: concentration 6, Arabic review 6 | `managing-director` | 2026-12-04 |
-| For the human owner: none this month | `managing-director` | none |
 
 ## Hand-off
 | To | What they do next | By |
@@ -78,4 +101,4 @@ data incidents or legal notices.
 | `operations-manager` | act on utilisation and freelancer rows | 2026-11-12 |
 | `account-manager` | chase Sahaab; take Daleel price change up | 2026-11-10 |
 | `creative-director` | add the Arabic reviewer step | 2026-11-20 |
-| `performance-lead` | none this month; read channel rows | 2026-11-12 |
+| `performance-lead` | read only: channel rows need no action | 2026-11-12 |

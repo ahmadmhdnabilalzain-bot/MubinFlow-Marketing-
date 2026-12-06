@@ -21,27 +21,30 @@ at the annual review; defaults are in [agency economics](
 Month, data cut-off <YYYY-MM-DD>, source of each section.
 
 ## Headline
-Table, one row per metric: metric, now, prior month, 12-month average,
-limit, status (G | A | R), owner. Rows: revenue in AED, delivery
-margin %, net margin %, cash in months of cost, overdue above 45 days in
-AED, utilisation %, largest client share %, first-time approval %.
+Table, one row per metric: metric | now | prior month | 12-month
+average | limit | status (G | A | R) | owner (agent id). Rows: revenue
+in AED thousand, delivery margin %, net margin %, cash in months of
+fixed cost, overdue above 45 days in AED thousand, utilisation %,
+largest client share %, first-time approval %.
 
 ## Money
-Revenue in AED: fees, project, pass-through shown apart.
+Revenue in AED: fees, project, pass-through, each shown apart.
 Delivery margin and net margin: month and year to date, in %.
 Cash: invoiced, collected, overdue over 30 and 60 days in AED, days
 sales outstanding, cash in months of fixed cost.
-Forecast: next three months in AED by committed, likely, possible.
+Forecast: for each of the next three months, AED committed, likely,
+possible.
 
 ## Accounts
 Top five clients by revenue as % of total; largest share; clients above
 the cap.
-Per account: health (G | A | R), reason, next action.
+Per account: client | health (G | A | R) | reason | next action.
 Renewals due in 90 days; notices received.
 
 ## Delivery
 On-time delivery %; first-time approval %; client-reported errors;
-escalations opened and closed; result against target per account.
+escalations opened and closed.
+Result against target per account: client | measure | result | target.
 
 ## People and capacity
 Utilisation % by role, humans and AI agents apart; hours over plan by
@@ -49,8 +52,9 @@ account; unplanned work %; freelancer spend in AED; vacancies and
 key-person dependencies.
 
 ## Pipeline
-Open opportunities by stage, value in AED, probability; coverage % of
-next quarter's target; wins and losses with reasons; pitch hours.
+By stage: stage | count | value in AED a month | probability %.
+Coverage % of next quarter's target; wins and losses with reasons;
+pitch hours.
 
 ## Incidents
 Platform bans, data incidents, complaints, policy rejections, legal
@@ -62,7 +66,6 @@ notices: date, account, effect, owner. "None" if none.
 | red metric: action and expected effect | agent id | date |
 | top five risks and change since last month | agent id | date |
 | decisions taken, with reversal trigger | agent id | date |
-| items for the human owner, with recommendation | agent id | date |
 
 ## Hand-off
 | To | What they do next | By |
