@@ -1,0 +1,89 @@
+# Choosing takes
+
+Read when logging footage, picking between takes or judging coverage.
+Output: a selects log ([artifacts-picture.md](artifacts-picture.md)).
+Inputs: transcript, frames, clipping and silence data
+([inputs.md](inputs.md)).
+
+## Rule order
+
+Grade every take in this order and stop at the first rule that decides.
+
+1. **Meaning**: does the take say or show the thing the paper edit
+   needs, with no claim the client cannot support? If not, `R`.
+2. **Performance**: does the person sound like they mean it? Prefer
+   the take with the lower, slower, more specific delivery over the
+   louder one. [judgment]
+3. **Fixable flaws**: noise, hum, a soft clip, a small exposure error,
+   a white balance drift. Fix these later; they do not outrank
+   performance. [judgment]
+4. **Unfixable flaws**: a clipped voice, a missed focus on the eyes,
+   a head cut off, a person walking through frame, a visible
+   brand that is not the client's. These outrank performance.
+5. **Edit-friendliness**: a clean start and end, a pause of 0.5
+   second before and after, no overlap with another voice. [judgment]
+
+## Performance against technical flaws
+
+- A flawless take that reads flat loses to a take with a fixable
+  flaw and a real laugh, because viewers forgive noise and do not
+  forgive reading. [judgment]
+- Never choose a take on audio defects that a clean-up can remove if
+  the other take has better meaning. Choose the other take only when
+  the defect is on the unfixable list in dialogue-cleanup.md.
+- A take whose best line is in take 3 and whose best end is in take 5
+  is two selects, not one. Log both and note the join.
+- When two takes tie, take the later one: the speaker has settled and
+  the last take usually has the most control. [judgment]
+
+## What makes a take usable
+
+Judge from the inputs. Each line names its input.
+- Words match the script or the paper edit within the allowed change
+  (transcript).
+- No false start in the first 0.5 second and no trailing word after the
+  final beat (transcript timing).
+- Eyes visible and in focus on the main speaker at the key line
+  (sampled frames at that time).
+- No clipping run longer than 3 consecutive samples at full scale on
+  the voice (clipping detection). [judgment]
+- Silence gaps between phrases are under 1.2 seconds unless the pause
+  is the point (silence detection). [judgment]
+- Same wardrobe, light and set across takes that will be joined
+  (frames at the join).
+- Number, price, date, name and phone read correctly; check each
+  against the brief before any other grading.
+
+## Coverage
+
+Coverage is the set of shots that lets you cut without a jump: wide,
+medium, close of the speaker; the object; the hands; the place; reaction
+or cut-away.
+
+- Count the shots per beat in the paper edit. A beat with one shot
+  and no cut-away cannot lose a word without a jump.
+- Minimum for a talking-head piece: two framings of the speaker and
+  three cut-away shots per 30 seconds of speech. [judgment]
+- Minimum for a product piece: a wide, a hero close, a hand or use
+  shot, and a clean end frame with room for text. [judgment]
+- Note cut-aways that show something the speaker says; those can
+  hide a trim and prove a claim at once.
+- If coverage is short, go to problem-solving.md before assembly.
+
+## Worked case
+
+Rimal Roastery, 3 takes of the line "We roast on Monday and ship on
+Tuesday". Take 1: clean, flat. Take 2: slight smile, a breath noise
+before "Tuesday", room hum. Take 3: stumble on "ship". Grade take 2 `A`
+with flags `noise`: the smile carries the claim; the breath and hum are
+fixable (dialogue-cleanup.md). Take 1 `B`, take 3 `R`. The reason is
+logged so the next editor does not reopen the choice.
+
+## Failure modes
+
+- Choosing the take with the best picture for a line whose audio is
+  poor: audio decides first for speech. [judgment]
+- Deleting rejects: keep them in the project; a better take may be
+  needed after a legal change to the words.
+- Choosing by transcript confidence: a high score means clear audio,
+  not good delivery; mark `person-to-confirm` on any key line.
