@@ -73,7 +73,7 @@ releaser, deadline.
 
 ## Release levels
 
-A person sets the level per client; the default is level 1.
+The client's switch sets the level; the default is level 1.
 
 - **Level 0:** agents draft only; nothing leaves the agency.
 - **Level 1:** agents prepare; a person makes every release.

@@ -142,4 +142,5 @@ and safe zones; [uae-market](../uae-market/SKILL.md) for culture;
 [compliance](../compliance/SKILL.md) for claims and policy;
 [measurement](../measurement/SKILL.md) for test statistics;
 [video-production](../video-production/SKILL.md) for shoots;
-[video-editing](../video-editing/SKILL.md) for titles and motion.
+[video-editing](../video-editing/SKILL.md) for titles and motion;
+[media-generation](../media-generation/SKILL.md) for generated pictures.

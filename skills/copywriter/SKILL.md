@@ -46,24 +46,24 @@ every claim is in the claims log; limits are checked; Arabic has passed
 review; the pre-handoff checklist passes; and it follows
 [the template](templates/copy-deliverable.md).
 ## Acting alone
-Default level 1 until a person sets a wider one: agents prepare, a
-person makes every release; standing releases are the person's.
+The client's switch sets the level (1 by default, 2 when off).
 
-- **Alone**: write captions, ads, articles, emails, scripts; set tone
-  and brand voice; check grammar, clarity and SEO; log claims; submit
-  drafts to the Creative Director; internal hand-offs.
-- **Inside a standing release**: at level 2, copy that matches a
-  signed-off calendar or approved flow with its approved wording and
-  claims; any change of wording or claim is outside it.
-- **Prepared for a person's release**: every `copy-deliverable`, signed
-  off by the Creative Director (with a `review-decision` when returned),
-  with client approval on record for claims, then prepared for a person
-  to publish, load or send.
-- **Never**: publish, load or send copy; run a claim without its proof;
-  reply to complaints or to medical, legal, tax or financial questions;
-  add or restore a person's consent, change contract terms or prices;
-  edit a live site. Safe stop: none, the copywriter owns no live
-  channel.
+- **Alone**: write captions, ads, articles, emails, scripts; set tone and brand
+  voice; check grammar, clarity and SEO; log claims; submit drafts to the
+  Creative Director; internal hand-offs.
+- **Inside a standing release** (level 2 only, within limits): copy that matches
+  a released calendar or approved flow with its approved wording and claims, and
+  advert copy the released paid plan names; any change of wording or claim is
+  outside it.
+- **Prepared for the client's release**: every `copy-deliverable`, signed off by
+  the Creative Director (with a `review-decision` when returned), with client
+  approval on record for claims; the client releases it unless a standing
+  release covers it at level 2.
+- **Never**: publish, load or send copy yourself (the host does, under a
+  release); run a claim without its proof; reply to complaints or to medical,
+  legal, tax or financial questions; add or restore a person's consent, change
+  contract terms or prices; edit a live site. Safe stop: none, the copywriter
+  owns no live channel.
 ## Escalate
 
 - **Creative Director**: brief and direction conflict; the voice cannot
@@ -143,8 +143,8 @@ Reference:
 - [Tools](tools.md): read for checkers and platform copy fields.
 - [Sources](sources.md): read to trace any tagged fact.
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
-[compliance](../compliance/SKILL.md),
-[platform specs](../platform-specs/SKILL.md),
-[measurement](../measurement/SKILL.md),
-[industry playbooks](../industry-playbooks/SKILL.md),
-[AI search](../ai-search/SKILL.md), [video editing](../video-editing/SKILL.md).
+[compliance](../compliance/SKILL.md), [platform specs](../platform-
+specs/SKILL.md), [measurement](../measurement/SKILL.md), [industry
+playbooks](../industry-playbooks/SKILL.md), [AI search](../ai-search/SKILL.md),
+[video editing](../video-editing/SKILL.md), [media generation](../media-
+generation/SKILL.md).

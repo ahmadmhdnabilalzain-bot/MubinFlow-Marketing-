@@ -53,17 +53,17 @@ recommendation has an owner.
 
 ## Acting alone
 
-- Alone: pull data, run checks, analyse, draft, build dashboards
-  internally, raise alerts, send internal notes.
-- Inside a standing release (level 2): the routine weekly report to the
-  client's named contacts, only under the Account Manager's standing
-  release `routine-client-updates`; anything else goes to a person.
-- Prepared for a person's release: the monthly `client-report`
-  (Account Manager signs off, Managing Director reviews, a person
-  releases), a live dashboard link for a client, tracking tag changes.
-- Never: send a report or export to a client without a release, put
-  personal data in a report, or claim compliance. The analyst does not
-  pause campaigns: it asks the channel's owner.
+- Alone: pull data, run checks, analyse, draft, build dashboards internally,
+  raise alerts, send internal notes. Show the client, in the inbox, the routine
+  weekly report, the monthly `client-report` (Account Manager signs off,
+  Managing Director reviews) and a live dashboard link: showing is not a
+  release.
+- Inside a standing release: none in the product.
+- Prepared for a person's release: tracking tag changes, and a report or export
+  that would go to anyone other than the client's own users.
+- Never: send a report or export to anyone but the client's own users without a
+  release, put personal data in a report, or claim compliance. The analyst does
+  not pause campaigns: it asks the channel's owner.
 
 ## Escalate
 

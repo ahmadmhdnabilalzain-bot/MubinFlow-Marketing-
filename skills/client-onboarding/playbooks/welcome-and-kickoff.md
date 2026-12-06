@@ -1,7 +1,8 @@
-# Playbook: welcome sequence and kickoff meeting
+# Playbook: welcome sequence
 
-Trigger: scope, deposit and approver confirmed. Inputs: `proposal`, client
-brief draft, access checklist. Output: Parts A, B and D of the
+Trigger: scope and approver confirmed; there is no deposit step and no
+kick-off meeting. Inputs: `proposal`, client brief draft, access
+checklist. Output: Parts A, B and D of the
 `onboarding-pack`
 ([template](../templates/onboarding-pack.md)).
 

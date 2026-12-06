@@ -20,7 +20,7 @@ responsibility.
 
 ## Release levels
 
-Set per client by a person; the default is level 1. The levels follow
+Set by the client's switch; the default is level 1. The levels follow
 the agency's hand-off standard (`docs/standards/hand-offs.md`).
 
 - Level 0: agents draft only; a person does everything that leaves the

@@ -76,5 +76,5 @@ relying on one.
 
 Tool APIs let a program read and write records: create CRM notes and tickets,
 post to project tasks, pull reports. An agent should log every client decision
-through those APIs and never send client messages: a person releases them (see
-Acting alone).
+through those APIs and never send client messages by them: the inbox is the
+only route (see Acting alone).

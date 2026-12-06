@@ -1,10 +1,9 @@
 # Template: client-update
 
-Weekly update and meeting notes, produced by the Account Manager. It has no
-sign-off step. It goes to the client, so it is prepared for release: a person
-releases it, or the standing release `routine-client-updates` covers it at level
-2. Send within one working day of the meeting; one page, 400 words or fewer.
-Process: [Weekly client meeting](../playbooks/weekly-meeting.md).
+Weekly update, produced by the Account Manager. It has no sign-off step. It is
+shown to the client in the app's inbox, which is its release (no person's
+gesture, at every level). Send it on the weekly slot; one page, 400 words or
+fewer. Process: [Weekly update](../playbooks/weekly-meeting.md).
 
 ```
 # Weekly client update and meeting notes (`client-update`)
