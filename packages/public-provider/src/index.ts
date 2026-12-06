@@ -6,7 +6,7 @@ import { ACTORS, ageDays, type Served } from "./actors";
 import { fetchHttp } from "./http";
 import { openToken } from "./keys";
 import { addressOf, itemError, mapAccount, mapPost } from "./map";
-import { DEFAULTS, execute, plan, type Plan } from "./run";
+import { DEFAULTS, execute, plan, pos } from "./run";
 import type {
   AccountQuery, MarketingPublicFigures, MarketingPublicPost, PostsQuery,
   PublicRefusal,
@@ -56,27 +56,37 @@ MarketingPublicFigures {
   const http = o.http ?? fetchHttp;
   const b = o.bounds ?? {};
   let spent = 0;
-  const ms = b.timeoutMs ?? DEFAULTS.timeoutMs;
+  const ms = pos(b.timeoutMs, DEFAULTS.timeoutMs);
+  const maxBytes = pos(b.maxBytes, DEFAULTS.maxBytes);
 
   async function go(p: Served, role: "account" | "posts", input: object,
     n: number) {
     const t = await o.clock.now();
     if (!t.ok) return bad("refused", "the clock did not answer");
     const pl = plan(p, role, input, n, b, t.instant,
-      o.maxPriceAgeDays ?? 45, spent);
+      pos(o.maxPriceAgeDays, DEFAULTS.maxPriceAgeDays), spent);
     if (!("actor" in pl)) return pl;
+    // Reserved at once, before any await, so calls made together see
+    // each other; given back if nothing was charged.
+    spent += pl.micros;
+    const give = () => { spent -= pl.micros; };
     const k = await openToken(o.keys);
-    if (!k.ok) return bad("not-connected", k.message);
-    spent += (pl as Plan).micros;
-    const r = await execute(http, k.token, pl, o.keys.slot.name, ms);
-    if (!r.ok) return r;
+    if (!k.ok) { give(); return bad("not-connected", k.message); }
+    const r = await execute(http, k.token, pl, o.keys.slot.name, ms,
+      maxBytes);
+    if (!r.ok) {
+      if (["not-connected", "invalid-input", "rate-limited"]
+        .includes(r.code)) give();
+      return r;
+    }
     const e = itemError(p, r.items as object[]);
     return e ? bad(e.code, e.message)
       : { ok: true as const, items: r.items as object[],
-        readAt: t.instant, micros: pl.micros };
+        readAt: t.instant, micros: pl.micros, extra: r.extra };
   }
   const spend = (micros: number) =>
     ({ boundMicros: micros, basis: "price table" as const });
+  const more = (n: number) => n > 0 ? { sentMore: n } : {};
 
   return {
     async account(_client, q) {
@@ -86,15 +96,17 @@ MarketingPublicFigures {
         inputs(c.platform, c.handle, "account", 1), 1);
       if (!("items" in r)) return r;
       const account = mapAccount({ ...c, readAt: r.readAt }, r.items);
-      return account ? { ok: true, account, spend: spend(r.micros) }
+      return account ? { ok: true, account, spend: spend(r.micros),
+        ...more(r.extra) }
         : bad("not-found", `${c.platform} gave no account for the handle`);
     },
     async posts(_client, q) {
       const c = check(q);
       if ("ok" in c) return c;
       const since = Date.parse(q.since);
-      if (Number.isNaN(since)) return bad("invalid-input",
-        "since is not a date");
+      const yr = new Date(since).getUTCFullYear();
+      if (Number.isNaN(since) || yr < 2000 || yr > 2100) return bad(
+        "invalid-input", "since is not a date from 2000 to 2100");
       const r = await go(c.platform, "posts", inputs(c.platform, c.handle,
         "posts", q.max, day(new Date(since).toISOString())), q.max);
       if (!("items" in r)) return r;
@@ -102,8 +114,8 @@ MarketingPublicFigures {
       const posts = r.items.map((i) => mapPost(ctx, i)).filter(
         (x): x is MarketingPublicPost => x !== undefined
           && Date.parse(x.postedAt) >= since);
-      return { ok: true, posts, complete: r.items.length < q.max,
-        spend: spend(r.micros) };
+      return { ok: true, posts, complete: r.items.length < q.max
+        && r.extra === 0, spend: spend(r.micros), ...more(r.extra) };
     },
   };
 }

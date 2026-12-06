@@ -20,3 +20,10 @@ refused `not-connected` and names the secret.
   `mediaAddress` is passed on where given; nothing is downloaded.
 - Live proof: `MARKETING_PROVIDER_LIVE=1` with `APIFY_TOKEN` and
   `MARKETING_PROVIDER_TIKTOK`, `_INSTAGRAM`, `_FACEBOOK` (handles).
+
+The total bound (`maxTotalMicros`) lives in one process and is a
+guard, not the product's account of money: the product's meter is.
+Bounds the host gives must be whole numbers above zero; anything
+else takes the default. An answer over `maxBytes` (5 MB) is
+refused, a redirect is refused, and items beyond those asked for are
+dropped and counted in `sentMore`.

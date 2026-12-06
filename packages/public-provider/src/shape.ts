@@ -51,8 +51,8 @@ export type Spend = { boundMicros: number; basis: "price table" };
 export interface MarketingPublicFigures {
   account(client: string, q: AccountQuery):
   Promise<PublicAnswer<{ account: MarketingPublicAccount;
-    spend?: Spend }>>;
+    spend?: Spend; sentMore?: number }>>;
   posts(client: string, q: PostsQuery):
   Promise<PublicAnswer<{ posts: MarketingPublicPost[];
-    complete: boolean; spend?: Spend }>>;
+    complete: boolean; spend?: Spend; sentMore?: number }>>;
 }
