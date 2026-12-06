@@ -59,8 +59,9 @@ describe("compile", () => {
       seconds: 4 })));
     const rows = p.kinematic["pack.000"]!;
     expect(rows).toHaveLength(p.frames + 2);
-    // 90 degrees a second: after 30 frames, y rotation of 90 degrees.
-    expect(rows[30]![4]).toBeCloseTo(Math.sin(Math.PI / 4), 5);
+    // Starts turned -54 degrees, 90 a second: after 30 frames the y
+    // rotation is 36 degrees.
+    expect(rows[30]![4]).toBeCloseTo(Math.sin(Math.PI / 10), 5);
     expect(rows[30]![1]).toBeCloseTo(5.05, 5);
   });
 });

@@ -75,9 +75,11 @@ function lensCamera(f, u, shot, rand, plain) {
   const c = shot.camera;
   const [p0, p1, t] = rowAt(job.cameraPosition, f + 1);
   const p = lerp3(p0, p1, t);
+  const [l0, l1] = rowAt(job.cameraLookAt, f + 1);
+  const [q0, q1] = rowAt(job.cameraFocus, f + 1);
   cam.position.set(...p);
   cam.up.set(0, 1, 0);
-  cam.lookAt(...c.lookAt);
+  cam.lookAt(...lerp3(l0, l1, t));
   cam.updateMatrixWorld();
   cam.clearViewOffset();
   const jx = u[1] - 0.5, jy = u[2] - 0.5;
@@ -85,7 +87,7 @@ function lensCamera(f, u, shot, rand, plain) {
   if (c.dof && !plain) {
     const fwd = new THREE.Vector3();
     cam.getWorldDirection(fwd);
-    const fd = new THREE.Vector3(...c.dof.focus).sub(cam.position).dot(fwd);
+    const fd = new THREE.Vector3(...lerp3(q0, q1, t)).sub(cam.position).dot(fwd);
     const target = cam.position.clone().addScaledVector(fwd, fd);
     const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
     const up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
@@ -109,7 +111,7 @@ function lightsAt(f, u) {
         new THREE.Vector3(0, 1, 0)).normalize();
       const up = new THREE.Vector3().crossVectors(r, dir);
       p.addScaledVector(r, (u[5] - 0.5) * l.size)
-        .addScaledVector(up, (u[6] - 0.5) * l.size);
+        .addScaledVector(up, (u[6] - 0.5) * (l.sizeY ?? l.size));
     }
     L.position.copy(p);
   });
