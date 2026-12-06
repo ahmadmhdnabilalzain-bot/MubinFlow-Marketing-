@@ -64,6 +64,7 @@ async function document(p: Pilot, d: Decisions, x: Decision & {
   const a = await call({ session: s, client: d.client,
     artifact: step.artifact, version: step.version,
     ...(x.proof ? { proof: x.proof } : {}),
+    ...(x.tier ? { tier: x.tier } : {}),
     ...(step.period ? { period: step.period } : {}),
     ...(step.key ? { key: step.key } : {}) });
   return a.ok ? { ok: true, result: `${want} ${step.artifact} version ${
@@ -184,7 +185,8 @@ function covered(d: Decisions, waiting: readonly MarketingStep[]):
     if (rule && marketingIsPieceDocument(s.artifact)) continue;
     const kind = s.kind === "client-approve" ? "approve-document"
       : s.kind === "release" ? "release-document" : undefined;
-    if (!kind || !st.covers.includes(kind) || s.screen === "plan") continue;
+    if (!kind || !st.covers.includes(kind) || s.screen === "plan"
+      || s.artifact === "agency-recommendation") continue;
     out.push({ kind, id: `standing-${kind}-${s.artifact}-${s.version}${
       s.key ? `-${s.key}` : ""}`, by: st.by, at: st.at,
     authority: st.words, artifact: s.artifact, version: s.version,

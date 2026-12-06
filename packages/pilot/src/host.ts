@@ -11,7 +11,7 @@ import {
   marketingSwitches, marketingToolHost, type MarketingClock,
   type MarketingAdapterCapability, type MarketingFiles,
   type MarketingMedia, type MarketingPorts, type MarketingRunner,
-  type MarketingSecrets, type MarketingViewer,
+  type MarketingSecrets, type MarketingSite, type MarketingViewer,
   marketingScreenFromClassifier, type MarketingClassifier,
   type MarketingIntakeScreen, type MarketingIntakeSorter,
 } from "@payroll/marketing/marketing";
@@ -21,6 +21,7 @@ import {
   type RunLimits,
 } from "@payroll/marketing-runner";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
+import { createSiteLook } from "@payroll/marketing-site-look";
 import {
   createFrameViewer, defaultViewerModel, type ViewerEvent,
 } from "@payroll/marketing-viewer-frames";
@@ -28,6 +29,7 @@ import {
   createIntakeReader, sdkSee, type ReaderLimits, type See,
 } from "@payroll/marketing-intake-reader";
 import { hostDir, noteRead, noteViewer } from "./ledger";
+import { withPictures } from "./pictures";
 import { taskSink } from "./sinks";
 
 /** What a viewer that calls a provider needs of the host: the secrets
@@ -58,12 +60,18 @@ export type PilotOptions = {
     files: MarketingFiles; clock: MarketingClock;
     secrets: MarketingSecrets; capability: MarketingAdapterCapability;
   }) => MarketingMedia;
+  /** The site viewer, which sees the client's own pages. Unset: the
+   * browser package over this host's files. `false`: the "off" form. */
+  site?: MarketingSite | false | ((f: MarketingFiles) => MarketingSite);
   /** Model session of the viewer; the signed-in client if unset. */
   viewerSession?: ModelSession;
   clock?: MarketingClock;
   /** Most runs for one client and period in one walk; 100 if unset. */
   maxRuns?: number;
-  /** Most agent steps run side by side in one walk; 4 if unset. */
+  /** Most agent steps run side by side in one walk; 6 if unset. Each
+   * is a model session of its own, so the limits are the machine, the
+   * model client's rate limits and the cost bound; steps on one
+   * document never run together. */
   parallel?: number;
   /** The intake sorter; a model's (`modelSorter(sdkAsk())`) if unset. */
   sorter?: MarketingIntakeSorter;
@@ -87,6 +95,9 @@ export type PilotOptions = {
 /** The kinds of file the intake reader can read. */
 const READABLE = ["pdf", "docx", "pptx", "xlsx", "txt", "md", "csv",
   "png", "jpg", "jpeg", "webp"];
+
+/** Steps side by side when nothing says otherwise. */
+export const PILOT_PARALLEL = 6;
 
 const LIMITS: RunLimits = { maxTurns: 60, maxSeconds: 900,
   maxCostMicros: 5_000_000 };
@@ -151,7 +162,9 @@ function build(o: PilotOptions, host: FileHost, clock: MarketingClock) {
       session: o.viewerSession ?? sdkSession(o.claude),
       model: defaultViewerModel(o.root),
       sink: { event: (e: ViewerEvent) => noteViewer(o.folder, e) } }));
-  const ports: MarketingPorts = { ...base, runner, media, viewer };
+  const site = pick(o.site, base.site, () =>
+    createSiteLook({ files: base.files }));
+  const ports: MarketingPorts = { ...base, runner, media, viewer, site };
   const settings = MarketingOperatorSettings.parse(
     marketingFixture("operator-settings"));
   const read = async () => settings;
@@ -159,15 +172,15 @@ function build(o: PilotOptions, host: FileHost, clock: MarketingClock) {
   const classifier = o.classifier
     ?? marketingScriptedClassifier(() => undefined);
   const flagger = marketingFlagger({ ...ports, classifier });
-  const tools = marketingToolHost(ports, flagger,
-    { pricing: pricingOf(ports, read, clock) });
+  const tools = withPictures(marketingToolHost(ports, flagger,
+    { pricing: pricingOf(ports, read, clock) }), ports.files, o.folder);
   const cap = host.capabilities;
   const billing = marketingBilling(ports, cap.billing, read);
   const rawPlan = marketingPlan(ports, billing, cap.billing);
   const orchestrator = (owner: string, more: { maxRuns?: number } = {}) =>
     marketingOrchestrator(ports, { run: cap.run, tools, meter }, { owner,
       maxRuns: o.maxRuns ?? 100, leaseSeconds: o.leaseSeconds ?? 60,
-      ...(o.parallel === undefined ? {} : { parallel: o.parallel }),
+      parallel: o.parallel ?? PILOT_PARALLEL,
       ...more });
   const r = createIntakeReader({
     see: o.see ?? sdkSee(undefined, o.claude),

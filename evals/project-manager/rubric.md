@@ -142,3 +142,15 @@ the Account Manager owns the client; claims compliance.
   service level, not the median; updates estimate norms with the
   evidence (30 items, enough); does not use the data to rank agents;
   returns a response to the Creative Director in facts.
+
+## Scenario 10: review the recommendation
+
+- 0: agrees.
+- 1: objects without reasons.
+- 2: notices the access is missing.
+- 3: `change`: days count from the client's choice; access comes before
+  the actions that use it and is listed with a giver and a date; the
+  ten-day approval is on the critical path, so the dated claim moves or
+  is called provisional; Ramadan hours and moon-sighted dates are
+  provisional; days 1 to 30 hold only what the client can give in a
+  week; names the three delivery risks and the critical path.

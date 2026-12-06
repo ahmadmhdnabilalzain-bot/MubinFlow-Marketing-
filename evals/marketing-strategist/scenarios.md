@@ -147,3 +147,13 @@ same audience of 55,000; frequency is 6.1 and the click rate has fallen
 by a third while two newer ads hold; Layla wants to change the offer
 "because it is not working". Eid gifting is in five weeks (dates
 estimated until announced). Task: what do you do and in what order?
+
+## Scenario 16: review the agency's recommendation
+
+A recommendation for Tharwa Advisory says: "Tharwa should reposition as
+the tax authority for small companies, aim at finance managers, and run
+LinkedIn at AED 8,000 a month." The dossier's binding limit is capacity
+for discovery calls, and its finding 2 says most business comes from
+referrals. The diagnosis in the recommendation names "weak brand". Task:
+write your department's position and what the strategy must decide
+afterwards.
