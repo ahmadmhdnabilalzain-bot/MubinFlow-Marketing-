@@ -7,7 +7,7 @@ import {
   type MarketingStoredDocument,
 } from "@payroll/contract";
 import {
-  marketingConditions, marketingLevel, marketingScope,
+  marketingCarriesArabic, marketingConditions, marketingLevel, marketingScope,
   type MarketingHaveDoc,
 } from "@payroll/engine/marketing";
 import {
@@ -50,6 +50,7 @@ function haveOf(d: Doc): MarketingHaveDoc {
     ...(d.period === undefined ? {} : { period: d.period }),
     ...(d.key === undefined ? {} : { key: d.key }),
     reviewedBy: e.reviews.map((r) => r.by),
+    carriesArabic: marketingCarriesArabic(JSON.stringify(d.body)),
     approved: e.approval !== undefined };
 }
 

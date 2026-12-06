@@ -24,8 +24,20 @@ export type MarketingFilesCode =
 
 type R<T extends object> = Promise<MarketingAnswer<T, MarketingFilesCode>>;
 
-/** The most bytes one file may hold (the in-memory form's limit). */
+/** The most bytes one file may hold, unless its purpose says more. */
 export const MARKETING_FILE_MAX_BYTES = 8 * 1024 * 1024;
+
+/** The purposes that may hold more than the default: a finished film
+ * is larger than a logo. */
+export const MARKETING_FILE_LIMITS: Readonly<Record<string, number>> = {
+  media: 256 * 1024 * 1024,
+};
+
+/** The most bytes a file of this purpose may hold. */
+export function marketingFileLimit(purpose: string): number {
+  return Object.hasOwn(MARKETING_FILE_LIMITS, purpose)
+    ? MARKETING_FILE_LIMITS[purpose]! : MARKETING_FILE_MAX_BYTES;
+}
 
 /** Stored files. */
 export interface MarketingFiles {
