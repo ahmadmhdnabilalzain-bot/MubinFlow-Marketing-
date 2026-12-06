@@ -5,14 +5,16 @@
 - Author: `operations-manager`
 - Status: signed off
 - Built from: three past capacity days in the dispatch spreadsheet and
-  the `paid-media-plan`
+  the paid media plan as read
 - Sign-off: `managing-director`, 2026-12-06
+
+## Identity
 
 ```
 SOP id:       OPS-PPC-07
 Title:        Slow down and restart paid search when technicians are full
-Review:       2027-06-06
-Owner:        Operations Manager     Backup: Project Manager
+Owner:        `operations-manager`   Backup: `project-manager`
+Review date:  2027-06-06
 Applies to:   Daleel Home Care, Google Ads search campaigns, Abu Dhabi
               and Al Ain. Not to Google Business Profile or organic.
 ```
@@ -39,6 +41,12 @@ dispatch spreadsheet, the campaign list with daily budgets.
   performance lead). It safe-stops its own campaigns under this SOP.
 - Operations Manager: owns this SOP, checks the log.
 - Account manager: tells Khalid (owner) of any stop.
+
+## Tools and access
+
+Google Ads (standard access for the PPC specialist agent; admin stays
+with Khalid and the second agency admin), the shared channel, the
+dispatch spreadsheet (read-only), the capacity log.
 
 ## Steps
 
@@ -71,16 +79,17 @@ dispatch spreadsheet, the campaign list with daily budgets.
 
 ## Decision points
 
+- Capacity Red is the stop rule of the `ppc-specialist` for this client.
 - Heat-wave peak (April to September): expect Amber by 11:00; ask
   Mariam for a morning status at 08:30 daily.
 - Two or more Red days in a week: escalate to the Managing Director
   and the account manager; the fix is capacity (a subcontract
-  technician) or a price change, not more pausing.
+  technician) or a price change, not more stopping.
 - A stop longer than 3 days on emergency campaigns: the account
   manager tells Khalid and the agency checks that the client's
   Google Business Profile hours match.
 - Budget changes above 50 per cent in one day are outside the standing
-  release: prepare them for the performance lead's release.
+  release: a person releases them.
 
 ## Quality gate
 
@@ -104,25 +113,37 @@ brand search); the dispatcher confirmed.
 - Agent changes the wrong account: confirm the account id in the log
   before each change.
 
-## Outputs, time and service level
+## Outputs and records
 
-Output: the capacity log (fields: time, state, action, before,
-after, approver). Each check takes 10 minutes. Response to a status
-change: within 30 minutes during working hours.
+Output: the capacity log (fields: time, state, action, before, after,
+signer). Kept for 12 months in agency storage, references to
+campaigns only, no customer data.
 
-## Change log and test record
+## Time and service level
 
-2026-12-06 | v1.0 | first version | Managing Director signed off.
-Test: the Project Manager followed steps 1 to 5 on a past Amber day
-without help; two questions about the 24 and 48 hour rule were fixed
-in step 1.
+Each check takes 10 minutes. Response to a status change: within 30
+minutes during working hours.
+
+## Change log
+
+| Date | Version | Change | Reason | Signer |
+|------|---------|--------|--------|--------|
+| 2026-12-06 | v1.0 | First version | Capacity peak | `managing-director` |
+
+## Test record
+
+2026-12-06: the project manager followed steps 1 to 5 on a past Amber
+day without help. Two questions about the 24 and 48 hour rule were
+fixed in step 1.
 
 ## Open items
 | Item | Owner | Due |
-| Renew the budget-limits standing release | performance lead | 2027-03-01 |
+|------|-------|-----|
+| Renew the budget-limits standing release | `performance-lead` | 2027-03-01 |
 | Review 24 and 48 hour thresholds | `operations-manager` | 2027-10-01 |
 
 ## Hand-off
 | To | What they do next | By |
-| `ppc-specialist` | Run steps 1 to 8 per status change | 2026-12-07 |
+|----|-------------------|----|
+| all roles | Read the SOP; `ppc-specialist` runs it | 2026-12-07 |
 | `account-manager` | Tell Khalid of an emergency stop | on event |

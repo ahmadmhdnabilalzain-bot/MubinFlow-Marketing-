@@ -67,3 +67,8 @@ Manager (pipeline: Operations Agent).
   regime, working-week and holiday facts now link to the `compliance`
   and `uae-market` packs; seven sources whose claims moved to those
   homes were removed from `sources.md`.
+
+- Final round: templates hold their whole structure in one fenced block
+  and the three examples carry the same headings; `resource-confirmation`
+  has the parts People, Hours, Tools and Start date; release wording
+  follows version 4 of the hand-offs standard.

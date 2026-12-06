@@ -32,7 +32,7 @@ Score 0 to 3 on each; any 0 on the first three stops the purchase
 2. Trial with one client or team for two weeks, one metric
    [judgment]. Done when the metric moved or the trial is closed.
 3. Decision: buy, extend an existing tool, or decline. Above the
-   agency's spend limit, the Managing Director decides.
+   agency's spend limit, a person decides.
 4. Onboard: access by role, inventory entry, renewal date, SOP.
 
 ## Inventory fields

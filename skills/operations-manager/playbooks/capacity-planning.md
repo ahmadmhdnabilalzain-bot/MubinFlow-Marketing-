@@ -26,7 +26,7 @@ rates, UAE calendar.
    (see [utilisation](../frameworks/utilisation-queues.md)).
 4. Mark every cell above 80 per cent. For each: move work, shift a
    date, add a freelancer or an agent, or accept with the reason and
-   the Managing Director's name. Done when no red cell is silent.
+   the name of the person who decides. Done when no red cell is silent.
 5. Check skills fit: Arabic copy, video, development, medical
    review. Done when each task has a named person who can do it.
 6. Check the constraint stage first (see

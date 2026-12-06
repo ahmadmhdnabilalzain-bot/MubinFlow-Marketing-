@@ -20,8 +20,8 @@ checks by number, required fixes, who fixes them, resubmission date.
   first, as the gate below.
 - Signing off is an agent's decision and needs no person. It is not a
   release. A person releases the page to the public (a live site
-  changes); a maintenance mandate, a standing release the Managing
-  Director signs once, covers the web developer's tier-one fixes inside
+  changes); a maintenance mandate, a standing release a person
+  signs once, covers the web developer's tier-one fixes inside
   its limits. Anything outside the mandate goes to a person.
 
 ## project-plan

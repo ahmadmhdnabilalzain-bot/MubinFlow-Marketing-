@@ -64,8 +64,8 @@ week. Nine items is three weeks of backlog at the current rate
    (the constraint's new pace), not 6. Hold new drafts when the review
    queue exceeds 5 items. Rung 1.
 4. Elevate, only if exploit and subordinate fall short after four
-   weeks: a second qualified reviewer, 2 hours a week. Rung 3: the
-   Managing Director approves; Hessa's firm bears the cost, so the
+   weeks: a second qualified reviewer, 2 hours a week. Rung 3: a
+   person releases it; Hessa's firm bears the cost, so the
    account manager raises it with her.
 5. Repeat: at the next review, recompute stage outputs; the
    constraint will probably move to partner approval at 4 a week.
@@ -92,5 +92,5 @@ rate. If the facts box lengthens drafting time by more than a day,
 adapt it.
 
 The change is logged as: 27 Nov | facts box and pre-check, release
-cap 5 | review output | Operations Manager | Managing Director |
+cap 5 | review output | Operations Manager | person at the agency |
 11 Dec | pending | revert to full read.

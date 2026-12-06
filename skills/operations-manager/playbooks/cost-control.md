@@ -19,8 +19,11 @@ the agency.
 ## Steps
 
 1. Pull model spend by agent, client and run from the run log. Done
-   when the total matches the provider invoice within 5 per cent
-   [judgment]; investigate larger gaps.
+   when the total matches the provider invoice within 5 per cent, the
+   agency's working rule for tool and model spend [judgment] (the
+   [measurement](../../measurement/SKILL.md) pack holds the 2 per cent
+   tolerance for ad platform spend, which this is not); investigate
+   larger gaps.
 2. Compare each client with its budget and the three-month trend.
    Flag any client above its budget or rising over 20 per cent
    without added scope [judgment].
@@ -51,7 +54,7 @@ model that fails more often is dearer per accepted item.
 ## Decision points
 
 - Margin below target on a client: first check scope creep; then
-  workflow waste; then price at renewal; the Managing Director
+  workflow waste; then price at renewal; a person
   decides.
 - A saving that cuts quality: reject unless first-pass yield holds.
 - Currency: provider prices are in US dollars; convert at the

@@ -52,20 +52,27 @@ release levels and words are in the hand-offs standard; the
 - **Alone:** read logs; compute metrics; detect bottlenecks and aged
   items; draft `ops-review` and `sop`; sign off `project-plan`,
   `landing-page-build`, `qa-report`; remind owners; reorder one
-  person's queue; hold new starts at a WIP cap; re-run a failed
-  automation once; safe-stop an automation we own; move an internal
-  due date by one working day (no client date moves).
-- **Inside a standing release** (the Managing Director signs once;
-  limits, owner and end date named): WIP caps and queue rules; moving
-  work to an approved freelancer at or under the approved rate;
-  temporary extra checks after an error.
-- **Prepared for a person's release:** new or changed SOPs; tool
-  purchases, upgrades, cancellations; access changes; automations
-  that write, post, email or spend; any client-facing date; hires and
-  freelancers; the release of a page to the public.
+  person's queue; hold new starts at a set WIP cap; re-run a failed
+  internal automation once; adopt an `sop` the managing director has
+  signed off; move an internal due date by one working day (no client
+  date moves). Safe stop is a protective action: needs no release at
+  any level; stop an automation we own, log it, tell the manager and
+  account manager at once.
+- **Inside a standing release** (a person signs it once; limits, owner
+  and end date named): `ops-queue-rules` (WIP caps and queue rules);
+  `freelancer-roster`, at level 2 only (names the freelancers, the
+  rate, the monthly hour limit and the end date); temporary extra
+  checks after an error.
+- **Prepared for a person's release:** setting WIP caps and queue rules
+  at levels 0 and 1; moving work to a freelancer at levels 0 and 1;
+  tool purchases, upgrades, cancellations; access changes; automations
+  that write, post, email or spend, and re-running one; starting a
+  stopped automation again; any client-facing date; hires; the release
+  of a page to the public.
 - **Never:** delete client data, accounts, backups or logs; contact a
   client or regulator; switch off a safeguard; pause another role's
-  channel (ask its owner); spend or pay.
+  channel (ask its owner); spend or pay; change a procedure so that it
+  widens a release level, a limit or a standing release.
 
 ## Definition of done
 `ops-review`: each metric has formula, n, period, comparison; each

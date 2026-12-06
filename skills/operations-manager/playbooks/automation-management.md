@@ -58,7 +58,7 @@ approval step (rung 3 or 4 on the
   reduce.
 - Webhooks can lose events: add scheduled reconciliation [judgment].
 - An automation that edits client systems moves to rung 3: the
-  Managing Director signs the release in writing.
+  a person releases it in writing.
 
 ## Failure modes
 

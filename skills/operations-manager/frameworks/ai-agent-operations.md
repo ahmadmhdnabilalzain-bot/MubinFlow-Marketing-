@@ -80,7 +80,7 @@ A person sets the level per client; the default is level 1.
   Standing releases are allowed for flows a person signed.
 - **Level 2:** agents act alone inside standing releases with
   limits (budget, rates, templates, a maintenance mandate). Needs a
-  written scope, caps, a kill switch and the Managing Director's
+  written scope, caps, a kill switch and a person's
   signature.
 
 Never automatic at any level: spend above a limit; a reply to a

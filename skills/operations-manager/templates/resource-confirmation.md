@@ -1,50 +1,49 @@
+# Template: resource-confirmation
+
+Producer: `operations-manager`. No sign-off step: it stays inside the
+agency. Readers: `project-manager` (agents, seats and start date),
+`account-manager`, `managing-director` (people, hours and tools). Made
+after the onboarding pack; the `project-plan` is built from it later.
+Risks and decisions are rows of Open items.
+
+```
 # Resources confirmed for a client (`resource-confirmation`)
 
 - Client: <client>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `operations-manager`
-- Status: draft | issued | superseded
+- Status: draft | in review | released | superseded
 - Built from: `proposal` v<n>, `client-brief` v<n>,
   `access-checklist` v<n>, `onboarding-pack` v<n>
 
-Producer: Operations Manager. No sign-off step in
-`org/artifacts.json`; it stays inside the agency. Each line below says
-what a senior fills in.
+## People
+Table: person, agent or freelancer; role; weekly available hours;
+planned hours weeks 1 to 4; load (%); decision for each above 80 per
+cent and who decides it. Include the releasers and reviewers whose
+time the plan needs.
 
-## 1. Scope and demand
-- Scope summary from the proposal in one paragraph; hours by role per
-  week for months 1 to 3, with the onboarding peak and the overrun
-  ratio used (say where it came from).
+## Hours
+Scope summary in one paragraph. Table: role, hours per week in months
+1, 2 and 3; the overrun ratio used and where it came from. Cost to
+serve per month in AED against the retainer (internal only).
 
-## 2. People and load
-- Per person, agent and releaser: named resource, role, weekly
-  available hours, planned hours, load per cent, week-by-week for the
-  first eight weeks. Mark every cell above 80 per cent with the fix
-  (freelancer, agent, later start) and who decides it.
+## Tools
+Table: tool, need, owner, seat held or requested, cost per month in
+AED, data classes and region, renewal date (YYYY-MM-DD). Then access:
+per asset, owner, second admin, role granted per person (least
+privilege), grant date, expiry for freelancers and agents.
 
-## 3. Tools and seats
-- Per tool: need, owner, seat held or requested, cost per month in AED,
-  data classes and region, renewal date.
-
-## 4. Access
-- Per asset: owner, second admin, role granted per person (least
-  privilege), grant date, expiry for freelancers and agents.
-
-## 5. Start date
-- The earliest date at which sections 2 to 4 are true, plus the
-  client's own approval time, and why that date.
-
-## 6. Cost to serve
-- Monthly cost (tools, model spend, freelancers, staff hours) against
-  the retainer; margin line. Internal only.
+## Start date
+The earliest date (YYYY-MM-DD) at which People, Hours and Tools are all
+true, plus the client's approval time, and the reason for that date.
 
 ## Open items
 | Item | Owner | Due |
-- Risks, decisions needed (hire, later start, smaller first phase),
-  and dependencies (access not yet granted, tools awaiting purchase).
+Decisions needed (hire, later start, smaller first phase), dependencies
+(access not granted, tools awaiting purchase), risks.
 
 ## Hand-off
 | To | What they do next | By |
-- `project-manager`: schedules from sections 1 to 5.
-- `account-manager`: tells the client the start date.
-- `managing-director`: decides any open item that costs money.
+One row each for `project-manager`, `account-manager`,
+`managing-director`.
+```

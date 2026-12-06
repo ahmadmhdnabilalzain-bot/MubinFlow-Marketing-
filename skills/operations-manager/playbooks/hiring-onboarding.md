@@ -15,7 +15,8 @@ Check in order: is the constraint a policy (fix it); is demand
 temporary (use a freelancer); can an agent take the repeatable part
 (see [resource models](../frameworks/resource-models.md)); is the
 load sustained and skilled (hire). Present the cost per accepted
-item for each option. The Managing Director decides.
+item for each option. A person decides, with the Managing
+Director agent's preparation.
 
 ## Role request
 
@@ -55,7 +56,7 @@ agency storage; reassign scheduled posts and automations.
 - Ramp time: expect two to three months to reach full throughput in
   creative roles [judgment]; plan load at 50 per cent in month one.
 - Probation and legal terms: UAE labour law governs; ask the
-  Managing Director and counsel (see uae.md).
+  a person and counsel (see uae.md).
 
 ## Failure modes
 

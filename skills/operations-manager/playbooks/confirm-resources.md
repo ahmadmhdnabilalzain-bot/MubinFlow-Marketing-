@@ -53,7 +53,7 @@ Operations Manager confirms; the project manager schedules from it.
 - The client needs a tool that fails the data check: propose an
   alternative before the kickoff, not after.
 - Onboarding hours exceed the proposal: tell the Managing Director
-  before the start, since the price is theirs to renegotiate.
+  before the start, since the price is a person's to renegotiate.
 
 ## Failure modes
 

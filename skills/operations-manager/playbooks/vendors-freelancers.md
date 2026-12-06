@@ -7,7 +7,7 @@ renewal, a quality or payment dispute, a vendor change.
 rates card, contracts, [uae.md](../uae.md).
 
 **Output:** an approved-vendor entry, a signed brief and contract
-through the Managing Director, and a record in the inventory.
+released by a person, and a record in the inventory.
 
 ## Steps
 
@@ -23,8 +23,8 @@ through the Managing Director, and a record in the inventory.
 4. Agree commercial terms: fixed price per deliverable or day rate;
    rounds of revision; deadline; payment term; payment method in the
    vendor's own name; IP assignment on payment; confidentiality;
-   data handling; termination; no subcontracting without consent. The
-   Managing Director signs; the account manager confirms any client
+   data handling; termination; no subcontracting without consent. A person
+   signs; the account manager confirms any client
    restriction on outsourcing.
 5. Brief: goal, audience, deliverables with formats, brand material,
    examples, constraints, claims rules, deadline, approver, how to
