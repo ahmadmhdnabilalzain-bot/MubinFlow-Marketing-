@@ -7,6 +7,9 @@ edited file, or silence past the approval service level.
 
 ## Inputs
 
+Artifact ids consumed: the deliverable under review, `client-brief`,
+`creative-direction`, `brand-guidelines`.
+
 The deliverable version, the brief and the approved earlier decisions, the
 revision rounds included in the scope, all feedback received from every client
 contact, the stakeholder map.
@@ -65,8 +68,9 @@ see what changed and why; the round count is recorded.
 
 ## Output
 
-The consolidated list, interpretation notes, a dated response, an approval or a
-next-round declaration in the project tool.
+Not a catalogued artifact. A numbered list, one row per item: sender, original
+words, class, direction, owner, date. Then a dated reply to the client and an
+approval or next-round note, all in the project tool.
 
 ## Failure modes
 

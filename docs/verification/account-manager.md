@@ -4,8 +4,8 @@
 
 A role pack for the Account Manager: router, 9 playbooks, 10
 frameworks, 3 templates (`client-update`, `account-plan`, `escalation`),
-4 worked examples on 4 fixture clients, 4 checklists (strategy,
-creative, reporting, brief standard), `uae.md`, `tools.md`,
+4 worked examples on 4 fixture clients, 5 checklists (onboarding, strategy,
+creative and social, reporting, brief standard), `uae.md`, `tools.md`,
 `sources.md` with 35 sources, and evals (10 scenarios with rubric).
 
 ## Coverage map

@@ -9,6 +9,9 @@ in [Brief standard](../checklists/brief-standard.md).
 
 ## Inputs
 
+Artifact ids consumed: `proposal`, `client-brief`, `roadmap-90d`,
+`content-calendar`, `client-update`.
+
 `client-brief` (the baseline), the signed scope of work or proposal, the current
 `roadmap-90d`, the `content-calendar` and the open actions in the last
 `client-update`.
@@ -70,8 +73,9 @@ specialist who did not attend the call could start from it alone.
 
 ## Output
 
-An internal brief in the project tool (no artifact id; the template is the
-standard in the checklist) plus the client confirmation message.
+An internal brief in the project tool (not a catalogued artifact) with these
+fields: purpose, success measure, the ask, constraints, context and assumptions,
+as in the brief standard; plus the client confirmation message.
 
 ## Failure modes
 

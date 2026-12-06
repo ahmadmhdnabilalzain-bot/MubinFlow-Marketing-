@@ -1,8 +1,8 @@
 # Checklist: creative review
 
-For `brand-guidelines`, `creative-direction`, `content-calendar` and
-`community-rules`. The Creative Director signs off the craft first; this
-checklist covers what the Account Manager must verify. Use in
+For creative and social work: `brand-guidelines`, `creative-direction`,
+`content-calendar` and `community-rules`. The Creative Director signs off the
+craft first; this checklist covers what the Account Manager must verify. Use in
 [Deliverable sign-off](../playbooks/deliverable-signoff.md).
 
 ## Brief and strategy

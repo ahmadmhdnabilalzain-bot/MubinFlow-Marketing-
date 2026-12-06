@@ -8,6 +8,9 @@ work for a sister company, "while you are at it".
 
 ## Inputs
 
+Artifact ids consumed: `proposal`, `roadmap-90d`, `status-report`,
+`agency-scorecard`, `account-plan`.
+
 The signed proposal and scope of work, the retainer hours or deliverable counts
 used to date, the `roadmap-90d`, rate card, the Project Manager's effort
 estimate, the account health score.
@@ -63,8 +66,9 @@ monthly.
 
 ## Output
 
-A change order or a goodwill note, in the project tool, and a one-line update to
-the `account-plan` if the pattern persists.
+Not a catalogued artifact. A change order: request, scope line quoted, hours,
+AED, schedule effect, options, approver, date; or a one-line goodwill note. Both
+in the project tool.
 
 ## Failure modes
 

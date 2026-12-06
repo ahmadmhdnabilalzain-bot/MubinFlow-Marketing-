@@ -1,6 +1,6 @@
 # Checklist: reporting review
 
-For `client-report` and `performance-dashboard`. Use in
+For `measurement-plan`, `performance-dashboard` and `client-report`. Use in
 [Monthly report review](../playbooks/monthly-report.md).
 
 ## Numbers
@@ -29,6 +29,13 @@ For `client-report` and `performance-dashboard`. Use in
 - [ ] No forecast the Performance Lead has not agreed.
 - [ ] Small samples are labelled; no trend from fewer than two periods or fewer
   than the conversion count the plan sets.
+
+## Measurement plan (when relevant)
+
+- [ ] Every KPI in the strategy has a definition, source, owner and cadence;
+  events and UTM rules are specified.
+- [ ] Tracking is live and tested before spend starts.
+- [ ] Tolerances for reconciling tools are stated.
 
 ## Dashboard (when relevant)
 

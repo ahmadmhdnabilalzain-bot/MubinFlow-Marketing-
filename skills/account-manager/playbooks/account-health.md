@@ -9,6 +9,9 @@ fires. Metrics and definitions are in
 
 ## Inputs
 
+Artifact ids consumed: `account-plan` (prior), `client-report`,
+`engagement-log`, `agency-scorecard`, `status-report`.
+
 Contract and renewal date, invoices and payment history, the last three
 `client-report` and `client-update` documents, response-time and approval-time
 logs, satisfaction pulse results, stakeholder map, margin on the account.

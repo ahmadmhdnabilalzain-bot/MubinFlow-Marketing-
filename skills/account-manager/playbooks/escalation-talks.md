@@ -9,6 +9,9 @@ roles. Output: an `escalation` note when internal action is needed. See
 
 ## Inputs
 
+Artifact ids consumed: `client-report`, `client-update`, `status-report`,
+`account-plan`, `engagement-log`.
+
 The facts and timeline (with evidence), contract and scope, the latest
 `client-report` and `client-update`, health score, the people involved, what the
 client has already been told.

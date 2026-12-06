@@ -10,6 +10,9 @@ A specialist or the Creative Director hands you a finished deliverable
 
 ## Inputs
 
+Artifact ids consumed: every artifact listed in the trigger, plus
+`status-report` for timing.
+
 The deliverable; the brief it answers; the family checklist
 ([strategy](../checklists/strategy-review.md),
 [creative](../checklists/creative-review.md),

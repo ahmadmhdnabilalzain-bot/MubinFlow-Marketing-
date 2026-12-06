@@ -8,6 +8,10 @@ working days of month end [judgment].
 
 ## Inputs
 
+Artifact ids consumed: `client-report`, `performance-dashboard`,
+`performance-report`, `social-report`, `optimisation-plan`, `budget-allocation`,
+`measurement-plan`.
+
 `client-report`, `performance-dashboard`, `measurement-plan`, the `client-brief`
 baseline and goals, last month's report, the `account-plan`, Performance Lead
 notes on what changed in campaigns, invoice and media-spend status.

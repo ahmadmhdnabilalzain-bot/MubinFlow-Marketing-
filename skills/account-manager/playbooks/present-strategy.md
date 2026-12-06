@@ -8,6 +8,10 @@ quarterly review needs approval for next quarter's work.
 
 ## Inputs
 
+Artifact ids consumed: `marketing-strategy`, `roadmap-90d`, `content-pillars`,
+`creative-direction`, `measurement-plan`, `research-dossier`,
+`budget-allocation`.
+
 The deliverables, the stakeholder map, the client's stated goal and budget, the
 `research-dossier` findings that support the argument, the `account-plan`, prior
 objections from the client.
