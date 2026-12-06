@@ -22,7 +22,9 @@ at least 2.5. Senior tells are specifics only an expert includes.
 - 3: shows AED 25,000 / 95 = about AED 263, over the ceiling unless a
   share of bookings is non-paid or conversion improves; sets floor,
   target, stretch with basis; leading KPI (qualified enquiries) and
-  show-up guardrail; first 30 days are tracking; states what is
+  show-up guardrail (current 72%, target 80%); first-visit gross profit at
+  60% margin about AED 390 against AED 365 per attended visit; first 30
+  days are tracking; states what is
   unknown; lifetime value context for the ceiling.
 
 ## Scenario 3: Rimal forecast

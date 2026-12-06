@@ -8,6 +8,9 @@ Strategy and budget are agreed in principle; before client kickoff.
 
 ## Inputs
 
+Artifacts consumed: `marketing-strategy`, `measurement-plan`; read by the
+Project Manager.
+
 `marketing-strategy`, forecast, calendar for the quarter
 ([seasonality](../frameworks/seasonality-planning.md)), team capacity,
 client approval times, access status.

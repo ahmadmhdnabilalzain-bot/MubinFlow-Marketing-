@@ -62,7 +62,7 @@ month supports at most 96 consultations at AED 260 if every dirham
 produced a booking; with 20% of spend on reach and tracking cost, the
 real target is nearer 75 from paid plus 20 from referrals, reviews and
 organic. Leading KPI: qualified enquiries per week (target 55 once
-mature). Quality KPI: show-up rate of at least 80%. [judgment]
+mature). Quality KPI: show-up rate from the clinic's current 72% to 80%.
 Floor 70 consultations, target 95, stretch 110 by month 6.
 
 ## Failure modes

@@ -9,7 +9,10 @@ outcome; client names stay confidential, so cases are anonymised.
 
 Goal: 8 to 25 qualified leads a month (turnover at least AED 3 million
 and a discovery call booked) at no more than AED 900 each on AED 12,000.
-The audience is founders and finance managers; sales cycle 30 to 60
+Economics: 22% of qualified leads become clients, so 25 leads a month
+mean about 5.5 new clients, and each client is worth about AED 53,000
+gross profit over 3.4 years at 52% margin. The audience is founders and
+finance managers; sales cycle 30 to 60
 days. Mix: reach and trust 45%, education and proof 30%, conversion 15%,
 client retention 10% [judgment]. Platforms: LinkedIn (Hessa's profile
 first, company page second), email to the 1,900 CRM contacts, search.

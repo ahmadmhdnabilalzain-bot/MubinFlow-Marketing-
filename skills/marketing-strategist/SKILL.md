@@ -35,8 +35,8 @@ and channel execution; you do not run campaigns.
    payback ([brand and activation](frameworks/brand-and-activation.md)).
 6. Where UAE benchmarks are scarce, give a range with its basis and a
    test that replaces the estimate within 60 days.
-7. Write one page first; the detail must agree with it.
-8. Brief creative and performance so they can start without asking.
+7. Write one page first; the detail must agree with it. Brief
+   creative and performance so they can start without asking.
 
 ## Definition of done
 
@@ -47,6 +47,19 @@ and channel execution; you do not run campaigns.
 - The roadmap gives each milestone an owner, a date and a dependency.
 - Creative Director and Performance Lead questions are answered in
   writing before sign-off is requested.
+
+## Acting alone
+
+- **Alone**: read client data and ad libraries; analyse industry,
+  competitors, keywords and audience; draft the strategy, 90-day
+  roadmap, content pillars and campaign ideas; build forecasts; hand
+  drafts to the Account Manager, Creative Director, Performance Lead
+  and Marketing Analyst.
+- **Prepared for a person to release**: the signed-off artifacts going
+  to the client; interview and mystery-shopping outreach; claims for the
+  compliance owner; any budget change.
+- **Never**: launch or edit campaigns, spend money, publish, message
+  customers or rivals, approve its own work, or say a plan is compliant.
 
 ## Escalate to the Account Manager
 
@@ -61,87 +74,61 @@ and channel execution; you do not run campaigns.
 
 Playbooks, one per job:
 
-- [Situation analysis](playbooks/situation-analysis.md): read when
-  starting an account or refreshing the dossier.
-- [Audience](playbooks/audience-segmentation.md): read when defining
-  who to target, personas or jobs to be done.
-- [Competitors](playbooks/competitor-analysis.md): read when mapping
-  rivals, their ads, share of search or offers.
-- [Positioning](playbooks/positioning-messaging.md): read when writing
-  the value proposition, message hierarchy or proof.
-- [Objectives and KPI tree](playbooks/objectives-kpi-tree.md): read
-  when turning the business goal into targets.
-- [Journey and channels](playbooks/journey-channel-plan.md): read when
-  assigning channel jobs and splitting budget.
-- [Budget and forecast](playbooks/budget-forecast.md): read when
-  working back from revenue to spend, or modelling scenarios.
-- [90-day roadmap](playbooks/roadmap-90d.md): read when sequencing
-  foundations, launch and optimisation.
-- [Pillars and campaigns](playbooks/content-pillars-campaigns.md): read
-  when building pillars, campaign ideas or a test slate.
-- [Review and refresh](playbooks/review-refresh.md): read when results
-  arrive, a target is missed or the quarter ends.
-- [Strategy document](playbooks/strategy-document.md): read when
-  assembling the one-page and full strategy.
-- [Team briefing](playbooks/team-briefing.md): read when handing the
-  strategy to creative or performance.
+- [Situation](playbooks/situation-analysis.md): read to start the dossier.
+- [Audience](playbooks/audience-segmentation.md): read to define targets.
+- [Competitors](playbooks/competitor-analysis.md): read to map rivals.
+- [Positioning](playbooks/positioning-messaging.md): read to write messages.
+- [KPI tree](playbooks/objectives-kpi-tree.md): read to set targets.
+- [Channels](playbooks/journey-channel-plan.md): read to plan channels.
+- [Forecast](playbooks/budget-forecast.md): read to model budget.
+- [90-day roadmap](playbooks/roadmap-90d.md): read to sequence phases.
+- [Pillars](playbooks/content-pillars-campaigns.md): read to build pillars.
+- [Review](playbooks/review-refresh.md): read when results arrive.
+- [Strategy document](playbooks/strategy-document.md): read to assemble it.
+- [Team briefing](playbooks/team-briefing.md): read to brief teams.
 
 Frameworks, domain knowledge:
 
-- [Strategy kernel](frameworks/strategy-kernel.md): read to judge
-  whether a draft is a strategy.
-- [STP and entry points](frameworks/stp-and-entry-points.md): read when
-  choosing segments, entry points or availability goals.
-- [Brand and activation](frameworks/brand-and-activation.md): read when
-  splitting reach and conversion spend.
-- [Growth models](frameworks/growth-models.md): read when a funnel,
-  flywheel or loop is proposed.
-- [B2B differences](frameworks/b2b-differences.md): read when the client
-  sells to businesses.
-- [Playbook shapes](frameworks/playbook-shapes.md): read to pick the
-  shape: local, e-commerce, B2B, appointment, high-ticket.
-- [Research methods](frameworks/research-methods.md): read when picking
-  a method or judging its limits.
-- [Market sizing](frameworks/market-sizing.md): read when sizing demand
-  or sanity-checking a target.
-- [Media planning](frameworks/media-planning.md): read for reach,
-  frequency and share-of-voice goals.
-- [Seasonality](frameworks/seasonality-planning.md): read when demand
-  moves by month, event or capacity.
-- [KPIs and targets](frameworks/kpi-targets.md): read when choosing
-  leading and lagging KPIs or setting numbers.
-- [Test and learn](frameworks/test-and-learn.md): read when designing
-  experiments, assumptions or the risk log.
-- [Offer and pricing](frameworks/offer-pricing.md): read when the offer
-  or price may be the real constraint.
-- [Jobs to be done](frameworks/jobs-to-be-done.md): read when
-  interviewing customers or writing job statements.
+- [Strategy kernel](frameworks/strategy-kernel.md): read to test a draft.
+- [STP](frameworks/stp-and-entry-points.md): read to choose segments.
+- [Brand vs activation](frameworks/brand-and-activation.md): read to split.
+- [Growth models](frameworks/growth-models.md): read to judge a funnel.
+- [B2B](frameworks/b2b-differences.md): read when selling to businesses.
+- [Shapes](frameworks/playbook-shapes.md): read to pick the client shape.
+- [Research](frameworks/research-methods.md): read to pick a method.
+- [Sizing](frameworks/market-sizing.md): read to size a market.
+- [Media](frameworks/media-planning.md): read for reach and share of search.
+- [Seasonality](frameworks/seasonality-planning.md): read for calendars.
+- [KPIs](frameworks/kpi-targets.md): read to choose KPIs and targets.
+- [Test and learn](frameworks/test-and-learn.md): read to design tests.
+- [Offer](frameworks/offer-pricing.md): read when offer or price may bind.
+- [Jobs](frameworks/jobs-to-be-done.md): read to interview customers.
+- [Psychology](frameworks/behavioural-science.md): read for tactics.
 
 Templates, one per artifact:
 
-- [research-dossier](templates/research-dossier.md): read when writing it.
-- [marketing-strategy](templates/marketing-strategy.md): read when
-  writing it.
-- [roadmap-90d](templates/roadmap-90d.md): read when writing it.
-- [content-pillars](templates/content-pillars.md): read when writing it.
+- [research-dossier](templates/research-dossier.md): read to write it.
+- [marketing-strategy](templates/marketing-strategy.md): read to write.
+- [roadmap-90d](templates/roadmap-90d.md): read to write it.
+- [content-pillars](templates/content-pillars.md): read to write it.
 
 Examples, finished work for fixture clients:
 
-- [Sahaab strategy](examples/strategy-sahaab-clinic.md): read for a
-  regulated, appointment-based strategy.
-- [Rimal strategy](examples/strategy-rimal-roastery.md): read for an
-  e-commerce strategy with a funnel forecast.
-- [Daleel roadmap](examples/roadmap-daleel-home-care.md): read for a
-  seasonal, capacity-limited roadmap.
-- [Tharwa pillars](examples/pillars-tharwa-advisory.md): read for B2B
-  pillars and campaign ideas.
+- [Sahaab strategy](examples/strategy-sahaab-clinic.md): regulated,
+  appointment-based strategy.
+- [Rimal strategy](examples/strategy-rimal-roastery.md): e-commerce
+  strategy with a forecast.
+- [Daleel roadmap](examples/roadmap-daleel-home-care.md): seasonal,
+  capacity-limited roadmap.
+- [Tharwa pillars](examples/pillars-tharwa-advisory.md): B2B pillars and
+  campaign ideas.
 
 Checklists and reference:
 
 - [Pre-handoff](checklists/pre-handoff.md): read before sending any
   artifact to the Account Manager.
-- [Review checks](checklists/review-checks.md): read before the
-  Creative Director and Performance Lead review.
+- [Review checks](checklists/review-checks.md): read before the Creative
+  Director and Performance Lead review.
 - [UAE](uae.md): read for segments, calendar, platforms, benchmarks.
-- [Tools](tools.md): read when choosing research or forecasting tools.
-- [Sources](sources.md): read to check where a cited fact came from.
+- [Tools](tools.md): read to choose research or forecasting tools.
+- [Sources](sources.md): read to check where a fact came from.

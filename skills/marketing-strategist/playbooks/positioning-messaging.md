@@ -9,6 +9,8 @@ search, sales calls) that customers do not understand the offer.
 
 ## Inputs
 
+Artifacts consumed: `research-dossier`; `client-brief`.
+
 Audience work ([audience](audience-segmentation.md)), competitor map
 ([competitors](competitor-analysis.md)), customer quotes, the client's
 real strengths and proof.

@@ -8,6 +8,8 @@ Objectives and KPI tree are agreed ([objectives](objectives-kpi-tree.md)).
 
 ## Inputs
 
+Artifacts consumed: `research-dossier`, `measurement-plan`; the KPI tree.
+
 Target segments and entry points ([audience](audience-segmentation.md)),
 positioning, baseline funnel, channel audit, budget, capacity.
 

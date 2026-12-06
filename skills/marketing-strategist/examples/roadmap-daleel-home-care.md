@@ -15,6 +15,12 @@ launches are planned for that week.
 - Note: 600 jobs at AED 18,000 is AED 30 per job; the cost ceiling is not
   the limit, technician capacity is. Capacity of about 700 jobs a
   month at peak is an assumption to confirm in week 1 [assumed].
+- Economics: 46% of leads become booked jobs, so AED 45 per booked job
+  is AED 20.70 per lead and 600 jobs need about 1,300 leads a month.
+  A one-off job averages AED 290 at 42% margin (AED 122 gross profit);
+  an annual contract averages AED 1,450 at 55% (AED 798 a year). A
+  contract is worth about 6.5 one-off jobs, which is why phase 2
+  sells contracts.
 - Outcomes by 12 June: calls and bookings tracked end to end; booked
   jobs at least 470 a month; 40 new annual contracts sold; Al Ain
   rating from 4.1 towards 4.4.

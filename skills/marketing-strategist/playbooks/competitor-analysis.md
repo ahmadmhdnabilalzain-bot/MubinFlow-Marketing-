@@ -9,6 +9,8 @@ New account, a positioning change, or a competitor move reported in the
 
 ## Inputs
 
+Artifacts consumed: `client-brief`; `research-dossier` (in progress).
+
 `client-brief` (the client's named rivals), search data, ad libraries,
 review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
 
@@ -21,7 +23,8 @@ review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
    Done when each has a one-line reason for inclusion.
 2. **Map the offer.** For each rival record what is sold, price or price
    signal, guarantee, booking route, hours and speed to respond. Phone
-   or message two of them as a customer where the client agrees. Done
+   or message two of them as a customer only after the client agrees
+   and a person releases it. Done
    when a side-by-side offer table exists with the client in it.
 3. **Map positioning.** Read each home page, top ads and bio. Write the
    promise in one sentence each, then place them on two axes chosen from

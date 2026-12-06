@@ -9,6 +9,8 @@ customer type.
 
 ## Inputs
 
+Artifacts consumed: `client-brief`; `research-dossier` (in progress).
+
 Client customer records (orders, bookings, CRM), review text, search
 data, platform audience reports, sales or front-desk conversations.
 
@@ -28,7 +30,8 @@ data, platform audience reports, sales or front-desk conversations.
    message ([UAE](../uae.md)). Check whether conversion, value or
    repeat rate differs; if not, do not split. Done when each split is
    backed by a number or dropped.
-4. **Interview.** Speak to 8 to 12 customers, including two lost
+4. **Interview.** After a person releases the outreach, speak to 8 to 12
+   customers, including two lost
    ones and two high-value ones; 25 minutes each. Done when you have
    quotes for the trigger event, the alternatives considered, the
    anxieties and the decision criteria.

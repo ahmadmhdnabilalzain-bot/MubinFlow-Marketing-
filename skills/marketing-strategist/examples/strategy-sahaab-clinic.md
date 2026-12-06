@@ -38,8 +38,9 @@ Goal: new patient consultations, 55 to 95 a month by month 6.
 - Leading KPI: qualified enquiries per week (baseline unknown: measure
   by day 21; planning value 55 a week at maturity [judgment]).
 - Guardrails: cost per booked consultation at most AED 260 by month 6
-  (month 1 to 3 allowed AED 320 while calibrating); show-up at least
-  80%; no claim rejected by the medical director.
+  (month 1 to 3 allowed AED 320 while calibrating); show-up raised from
+  the current 72% to at least 80%; no claim rejected by the medical
+  director.
 - Value: first visit AED 650, twelve-month patient value AED 4,200, so
   AED 260 per booking is acceptable on lifetime value; the ceiling is a
   cash-discipline rule, not a value limit.
@@ -102,8 +103,12 @@ for the general split is UK award data and does not decide this case
   (AED 231).
 - Binding constraint: enquiry-to-booking rate and response speed; each
   five points on it adds about 8 bookings.
-- Payback: AED 263 against first-visit AED 650 at what margin the
-  client reports; confirm margin in week 1.
+- Payback: 72% of booked consultations attend, so AED 263 per booking
+  is AED 365 per attended visit; first-visit gross profit at 60% margin
+  is AED 390, so the first visit roughly pays for itself. 48% of
+  attendees buy a treatment: 95 bookings give about 68 attendees and 33
+  treatment buyers a month. Lifting show-up to 80% adds 8 attendees
+  and about 4 buyers at no extra media cost; it is the cheapest lever.
 
 ## 6. Tests and risks
 

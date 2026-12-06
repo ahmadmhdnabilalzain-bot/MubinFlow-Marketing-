@@ -1,5 +1,4 @@
 # Sources
-
 ## S1
 - title: Use Keyword Planner
 - publisher: Google Ads Help
@@ -32,14 +31,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: scope of ad library; non-political ads show creative only
-## S5
-- title: Ads transparency
-- publisher: Google Advertising Policies Help
-- url: https://support.google.com/adspolicy/answer/13733850
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Ads Transparency Center scope and filters
 ## S7
 - title: About the learning phase for ad sets
 - publisher: Meta Business Help Centre
@@ -96,14 +87,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: consent standard, objection to direct marketing
-## S15
-- title: Data protection laws
-- publisher: u.ae, UAE Government portal
-- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
-- published: 2025-12-04
-- retrieved: 2026-12-06
-- tier: P
-- supports: PDPL summary, Data Office role
 ## S16
 - title: Standards for Medical Advertisement Content on Social Media
 - publisher: Dubai Health Authority
@@ -298,3 +281,20 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Robyn data needs, two years weekly, calibrate with experiments
+## S41
+- title: No evidence for nudging after adjusting for publication bias
+- publisher: PNAS (Maier and others)
+- url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9351501/
+- published: 2022-07-19
+- retrieved: 2026-12-06
+- tier: P
+- supports: nudge meta-analysis re-analysed for publication bias
+## S42
+- title: The effectiveness of nudging: A meta-analysis of choice
+  architecture interventions across behavioral domains
+- publisher: PNAS (Mertens and others)
+- url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8740589/
+- published: 2022-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: nudge meta-analysis: d 0.45, over 200 studies, domain variation

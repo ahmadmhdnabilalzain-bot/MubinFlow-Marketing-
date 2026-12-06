@@ -47,6 +47,9 @@ decides with others over weeks: high-ticket, property, fit-out.
 
 ## Worked mini-example
 
+Tharwa converts 22% of qualified leads into clients, so AED 900 per
+qualified lead is AED 4,091 per client against a client lifetime of
+AED 102,000 revenue, about AED 53,000 gross profit at 52% margin.
 Tharwa: 25 qualified leads at AED 900 means AED 22,500 media a month
 at the goal; budget is AED 12,000, so the budget alone funds about
 13 at AED 900. The plan relies on referrals (existing) plus CRM email

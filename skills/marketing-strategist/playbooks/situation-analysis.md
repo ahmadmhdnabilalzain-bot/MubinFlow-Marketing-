@@ -9,6 +9,8 @@ A signed-off `client-brief` arrives, or a quarterly refresh begins
 
 ## Inputs
 
+Artifacts consumed: `client-brief`, `measurement-plan` (if it exists).
+
 `client-brief` with baseline; `measurement-plan` if it exists; access to
 the client's ad accounts, analytics, Search Console, Business Profile and
 CRM or booking records.

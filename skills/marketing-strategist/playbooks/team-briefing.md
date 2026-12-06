@@ -1,7 +1,9 @@
 # Playbook: briefing the creative and performance teams
 
 Hands `marketing-strategy` and `content-pillars` to the Creative
-Director and the Performance Lead; produces briefs, not a template.
+Director and the Performance Lead. Its output is two one-page briefs,
+each with: audience, job, number to hit, constraints, deadlines and
+the questions the reader must answer back. No catalogued artifact.
 
 ## Trigger
 
@@ -9,6 +11,8 @@ Draft strategy ready for review; after sign-off, before production and
 launch.
 
 ## Inputs
+
+Artifacts consumed: `marketing-strategy`, `content-pillars`, `roadmap-90d`.
 
 `marketing-strategy`, `content-pillars`, `roadmap-90d`, forecast,
 `measurement-plan`.

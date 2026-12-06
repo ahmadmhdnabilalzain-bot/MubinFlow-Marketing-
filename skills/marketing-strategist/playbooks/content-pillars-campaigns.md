@@ -9,6 +9,8 @@ Strategy and positioning are agreed; before the first content calendar.
 
 ## Inputs
 
+Artifacts consumed: `research-dossier`, `marketing-strategy`.
+
 Positioning and message hierarchy, segments and entry points, search
 demand, competitor content themes, the client's real expertise and
 assets, approval limits.

@@ -43,9 +43,12 @@ E-commerce. Follows the [template](../templates/marketing-strategy.md).
 - Paid new orders: AED 32,000 of the media buys 400 orders at AED 80;
   AED 3,000 funds retargeting. Split: Meta AED 18,000, TikTok 5,000,
   Search and Shopping 8,000, creators and seeding 4,000: AED 35,000.
-- Net of cash-on-delivery refusal: if 28% of orders are COD and 12% of
-  those are refused [assumed], 3.4% of orders yield no revenue; model
-  400 gross as about 386 net and test a WhatsApp confirmation.
+- Net of cash-on-delivery refusal: 28% of orders are COD and 14% of
+  those are refused at the door, so 3.9% of orders yield no revenue;
+  model 400 gross as about 384 net and test a WhatsApp confirmation.
+- Repeat: 34% of customers reorder within 90 days, so 400 new
+  customers add about 136 repeat orders within a quarter; this is why
+  a new-customer cost near first-order break-even is acceptable.
 - Other marketing spend (email tool, creators, content): about AED
   10,000; total about AED 45,000. Efficiency = 400,000 / 45,000 =
   8.9, above the floor of 4 with room.

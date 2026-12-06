@@ -4,6 +4,18 @@ Artifact id `research-dossier`. Producer: Marketing Strategist.
 Sign-off: Account Manager. Built by the
 [situation analysis playbook](../playbooks/situation-analysis.md).
 
+## Who reads it
+
+The Creative Director, Performance Lead, SEO and PPC specialists and
+the copywriter consume this artifact. Write each section so its reader
+can act without asking:
+- Creative Director: sections 5 and 6 (audience, entry points, rival
+  creative themes) and the voice of customer.
+- Performance Lead: sections 3 and 4 (funnel, demand, seasonality) and
+  the benchmarks with their grades.
+- SEO and PPC specialists: section 7, the keyword table.
+- Copywriter: the voice-of-customer section and the claims limits.
+
 Rules for every section: each number carries its source tag or grade
 (measured, benchmarked, inferred, assumed) and a date; findings come
 before data; keep the dossier under 12 pages with raw data in appendices.
@@ -46,8 +58,18 @@ before data; keep the dossier under 12 pages with raw data in appendices.
 - Live-ad themes per rival; review themes; search presence grid.
 
 ## 7. Keywords
-- Keyword groups by intent with volume ranges in both languages.
-- Gaps: terms with demand and weak competition; terms to exclude.
+- Table per group: term, language (English or Arabic), intent (urgent,
+  compare, learn, brand), volume range and source, rival presence,
+  suggested landing page, match note.
+- Gaps: terms with demand and weak competition; negatives to exclude
+  with the reason.
+- Local modifiers (area, emirate) and seasonal terms.
+
+## 7b. Voice of customer
+- Verbatim phrases from reviews, calls and interviews in the customer's
+  own language, grouped by trigger, anxiety, deciding factor.
+- Words customers use for the service, in Arabic and English, and words
+  they avoid.
 
 ## 8. Diagnosis and implications
 - Obstacles with evidence; what to match, differ on and avoid.

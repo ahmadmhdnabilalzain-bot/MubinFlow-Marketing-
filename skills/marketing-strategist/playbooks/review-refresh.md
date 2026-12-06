@@ -9,6 +9,8 @@ KPI outside its floor for two reads; the quarterly reset.
 
 ## Inputs
 
+Artifacts consumed: `measurement-plan`, `roadmap-90d`, `marketing-strategy`.
+
 Dashboard from the Marketing Analyst, test log, risk log, client
 updates, roadmap, the KPI tree with targets.
 

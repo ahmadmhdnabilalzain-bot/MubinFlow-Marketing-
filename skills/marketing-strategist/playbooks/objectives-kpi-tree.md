@@ -9,6 +9,8 @@ reset.
 
 ## Inputs
 
+Artifacts consumed: `client-brief`, `measurement-plan`, `research-dossier`.
+
 Business goal, baseline funnel, margin and capacity data, benchmarks
 (see [KPIs and targets](../frameworks/kpi-targets.md)),
 `measurement-plan`.

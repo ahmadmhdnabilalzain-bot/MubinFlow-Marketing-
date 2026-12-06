@@ -9,6 +9,8 @@ Targets are set; before the channel plan is final; each quarterly reset.
 
 ## Inputs
 
+Artifacts consumed: `client-brief`, `measurement-plan`, `research-dossier`.
+
 Revenue or booking target, average value, margin, baseline funnel rates,
 benchmark ranges, capacity, seasonality index.
 

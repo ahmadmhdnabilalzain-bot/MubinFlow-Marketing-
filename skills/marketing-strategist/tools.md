@@ -36,8 +36,8 @@ the vendor's current documentation before building on them.
   stated fact [S4]. Pitfall: absence of ads is not proof a rival does
   not advertise.
 - **Google Ads Transparency Center**: advertisers and their ads on
-  Google surfaces, filterable by date and location; shows who pays for
-  ads and a verified badge [S5].
+  Google surfaces, filterable by date and location; use alongside
+  the Meta library [unverified].
 - **TikTok Creative Center, Top Ads**: TikTok's own gallery of ads with
   filters for region and format. Use for ideas, not for effectiveness
   proof; its selection criteria were not verified [unverified].

@@ -5,7 +5,7 @@ Branch `claude/kb-marketing-strategist`. Facts checked on 2026-12-06.
 ## What was built
 
 - `skills/marketing-strategist/`: SKILL.md router; 12 playbooks;
-  14 frameworks; 4 templates; 4 examples on the four fixture clients;
+  15 frameworks; 4 templates; 4 examples on the four fixture clients;
   2 checklists; `uae.md`; `tools.md`; `sources.md` (37 sources).
 - `evals/marketing-strategist/`: `scenarios.md` (10 scenarios) and
   `rubric.md`.
@@ -37,6 +37,8 @@ Branch `claude/kb-marketing-strategist`. Facts checked on 2026-12-06.
 - Seasonality: frameworks/seasonality-planning.md
 - Test agenda, assumptions, risks: frameworks/test-and-learn.md
 - Offer and pricing: frameworks/offer-pricing.md
+- Consumer psychology and behavioural science:
+  frameworks/behavioural-science.md
 - Strategy document, one-page first: playbooks/strategy-document.md
 - Briefing creative and performance: playbooks/team-briefing.md
 - UAE angle: uae.md; tools: tools.md
@@ -46,6 +48,14 @@ Branch `claude/kb-marketing-strategist`. Facts checked on 2026-12-06.
 Results are recorded in the final commit message and the report to the
 lead: `node tools/validate-pack.mjs skills/marketing-strategist` and
 `node tools/check-lines.mjs`.
+
+## Corrections applied
+
+The brief corrections of 2026-12-06 are applied: an `Acting alone`
+section in SKILL.md, artifact ids on playbook inputs, fixture margins
+and conversion rates in the examples, the behavioural-science
+framework, and a research-dossier template written for its five
+readers.
 
 ## What remains
 
