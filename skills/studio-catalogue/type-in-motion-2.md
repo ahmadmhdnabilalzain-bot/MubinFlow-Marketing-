@@ -29,11 +29,11 @@ Properties:
 - `color` (colour #rrggbb, default "#ffffff"): Text colour.
 - `exitFrames` (whole number, 0 to 60, default 0): Frames of fade at the clip
   end.
-- `scrim` (one of auto | none, default "auto"): auto puts a soft plate behind
-  the text, darkened by what the picture under it measured; none leaves the
-  picture alone (for type on a plain ground).
-- `contrast` (number, 3 to 12, default 7): Contrast ratio the plate must reach
-  behind the text. 7 holds on textured pictures; 4.5 is the floor.
+- `panel` (one of none | solid, default "none"): solid sets the words on a
+  flat designed panel with a radius and a soft shadow; none leaves the picture
+  alone (the default: place the text where the picture is calm).
+- `panelColor` (colour #rrggbb, default "#101114"): Colour of the solid panel;
+  text must contrast with it.
 
 Worked example (frames 0 to 74):
 
@@ -75,11 +75,11 @@ Properties:
 - `dim` (number, 0.2 to 1, default 0.45): Opacity of a word not yet said.
 - `exitFrames` (whole number, 0 to 60, default 0): Frames of fade at the clip
   end.
-- `scrim` (one of auto | none, default "auto"): auto puts a soft plate behind
-  the text, darkened by what the picture under it measured; none leaves the
-  picture alone (for type on a plain ground).
-- `contrast` (number, 3 to 12, default 7): Contrast ratio the plate must reach
-  behind the text. 7 holds on textured pictures; 4.5 is the floor.
+- `panel` (one of none | solid, default "none"): solid sets the words on a
+  flat designed panel with a radius and a soft shadow; none leaves the picture
+  alone (the default: place the text where the picture is calm).
+- `panelColor` (colour #rrggbb, default "#101114"): Colour of the solid panel;
+  text must contrast with it.
 
 Worked example (frames 0 to 59):
 
@@ -156,11 +156,11 @@ Properties:
 - `color` (colour #rrggbb, default "#ffffff"): Text colour.
 - `exitFrames` (whole number, 0 to 60, default 0): Frames of fade at the clip
   end.
-- `scrim` (one of auto | none, default "auto"): auto puts a soft plate behind
-  the text, darkened by what the picture under it measured; none leaves the
-  picture alone (for type on a plain ground).
-- `contrast` (number, 3 to 12, default 7): Contrast ratio the plate must reach
-  behind the text. 7 holds on textured pictures; 4.5 is the floor.
+- `panel` (one of none | solid, default "none"): solid sets the words on a
+  flat designed panel with a radius and a soft shadow; none leaves the picture
+  alone (the default: place the text where the picture is calm).
+- `panelColor` (colour #rrggbb, default "#101114"): Colour of the solid panel;
+  text must contrast with it.
 
 Worked example (frames 0 to 89):
 

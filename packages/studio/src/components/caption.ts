@@ -2,7 +2,7 @@ import { defineComponent } from '../component';
 import { ease, progress } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p } from '../props';
-import { SCRIM_PROPS, bandOf, plateFor } from '../scrim';
+import { PANEL_PROPS, bandOf, panelFor } from '../scrim';
 import { exitFade, safeBox, safeWidth, textStyle, widest } from '../textkit';
 
 const widestOf = (ctx: Ctx, text: string, lang: 'en' | 'ar', size: number) =>
@@ -24,8 +24,8 @@ interface Props {
   activeColor: string;
   dim: number;
   exitFrames: number;
-  scrim: 'auto' | 'none';
-  contrast: number;
+  panel: 'none' | 'solid';
+  panelColor: string;
 }
 
 /** The page of words on screen at frame f: each page stays until the
@@ -66,7 +66,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
   const wide = Math.min(safeWidth(ctx), widestOf(ctx, text, lang, pr.size));
   const h = pr.size * (lang === 'ar' ? 1.3 : 1.08)
     * Math.ceil(widestOf(ctx, text, lang, pr.size) / safeWidth(ctx));
-  return [...plateFor(ctx, pr, { y: pr.y, w: wide, h, size: pr.size,
+  return [...panelFor(ctx, pr, { y: pr.y, w: wide, h, size: pr.size,
     lang }, fade),
   { key: 'cap', tag: 'div', ink: true, children: kids, lang,
     dir: lang === 'ar' ? 'rtl' : 'ltr',
@@ -112,7 +112,7 @@ export const caption = defineComponent<Props>({
       { def: 0.45, min: 0.2, max: 1 }),
     p.int('exitFrames', 'Frames of fade at the clip end.',
       { def: 0, min: 0, max: 60 }),
-    ...SCRIM_PROPS,
+    ...PANEL_PROPS,
   ],
   render,
   band: (pr, env) => bandOf(env, pr.y, pr.size * 2.6, pr.size),

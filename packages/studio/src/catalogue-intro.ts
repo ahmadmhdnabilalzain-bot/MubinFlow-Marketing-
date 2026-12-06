@@ -97,11 +97,11 @@ mixed from the cues to -14 LUFS with a true peak under -1 dBTP.
   its \`preroll\`. Type arrives from invisible at the start of its own
   timeline: give the first clip a \`preroll\` at least as long as its
   build if the first frame of the piece must already be composed.
-- Text over a picture: every text clip carries \`scrim: auto\`, a soft
-  plate sized to its block and darkened by what the picture under it
-  measured (bright, textured pictures get more, dark ones none), to a
-  \`contrast\` of 7. Put text clips on a higher layer than the picture
-  they sit on. Turn it off only on a plain ground.
+- Text over a picture: no plate is laid behind words. Place the block
+  where the picture is calm, give it weight and size, and set \`panel:
+  solid\` for a flat designed panel (radius, padding from the type
+  size, one soft shadow) where the picture cannot be calmed. Put text
+  clips on a higher layer than the picture they sit on.
 - Clearance: two text clips on screen together must have 48 px (2.5 per
   cent of the height) between their text, or the composition is
   refused with the pair named; move one with \`y\`.

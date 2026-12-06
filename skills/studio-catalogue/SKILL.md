@@ -95,11 +95,11 @@ mixed from the cues to -14 LUFS with a true peak under -1 dBTP.
   its `preroll`. Type arrives from invisible at the start of its own
   timeline: give the first clip a `preroll` at least as long as its
   build if the first frame of the piece must already be composed.
-- Text over a picture: every text clip carries `scrim: auto`, a soft
-  plate sized to its block and darkened by what the picture under it
-  measured (bright, textured pictures get more, dark ones none), to a
-  `contrast` of 7. Put text clips on a higher layer than the picture
-  they sit on. Turn it off only on a plain ground.
+- Text over a picture: no plate is laid behind words. Place the block
+  where the picture is calm, give it weight and size, and set `panel:
+  solid` for a flat designed panel (radius, padding from the type
+  size, one soft shadow) where the picture cannot be calmed. Put text
+  clips on a higher layer than the picture they sit on.
 - Clearance: two text clips on screen together must have 48 px (2.5 per
   cent of the height) between their text, or the composition is
   refused with the pair named; move one with `y`.
@@ -180,6 +180,23 @@ steps, by family. Open the file of the family you need.
 - [text-mask](type-in-motion-2.md#text-mask): Giant letters filled with the
   picture: footage or a photograph shows through the words, over a dimming
   plate.
+- [line-rise](type-in-motion-3.md#line-rise): Lines of a hero claim or price
+  slide up out of a clipped slot, one after another, with no fade: the line
+  looks cut from the page by its edge.
+- [word-cascade](type-in-motion-3.md#word-cascade): A speech-led line or value
+  proposition whose words arrive one after another, each starting before the
+  last has settled, so the line reads as one gesture.
+- [phrase-stack](type-in-motion-3.md#phrase-stack): Two to five short lines
+  set as one justified poster block: every line is sized to the same width and
+  arrives from its own slot in rhythm. Hooks and one-line offers.
+- [active-caption](type-in-motion-3.md#active-caption): Speech-led captions
+  for 9:16 viewed on mute: two to four words stand on screen, the spoken word
+  takes the accent and a pill slides from word to word.
+- [text-range](type-in-motion-4.md#text-range): One animator behind many
+  looks: a window travels over the lines, words or letters and pushes each
+  unit it covers away from rest by an offset, scale, turn, opacity or blur.
+  The default shape sweeps the window off the end so units settle in order,
+  softly.
 
 ### Transitions and joins
 
