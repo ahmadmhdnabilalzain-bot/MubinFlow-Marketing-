@@ -14,6 +14,7 @@ import type {
 
 export * from "./intake-types";
 export * from "./intake-sort";
+export * from "./intake-sort-screen";
 export type { MarketingIntakeLicenceAnswer } from "./intake-licence";
 
 /** The extensions read when none are given. */

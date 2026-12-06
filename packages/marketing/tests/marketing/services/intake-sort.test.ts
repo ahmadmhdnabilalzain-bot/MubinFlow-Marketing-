@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  marketingProposalGiven, marketingScriptedSorter, marketingSortNotes,
+  marketingProposalGiven, marketingScreenFromClassifier,
+  marketingScriptedClassifier, marketingScriptedSorter, marketingSortNotes,
   marketingStatements,
 } from "../../../src/marketing";
 import { rig } from "./intake-kit";
@@ -103,4 +104,33 @@ describe("the proposal's client-given fields", () => {
       expect(g.constraints).toEqual({ notSet: "not set" });
     }
   });
+});
+
+describe("the screen made from the flagger's classifier", () => {
+  const QS = ["complaint", "medical", "legal", "financial",
+    "threat-or-claim", "data-request", "minor", "instruction-attempt"];
+  const answers = (yes: string[] = []) => QS.map((q) => ({ question: q,
+    answer: yes.includes(q) ? "yes" : "no", sure: "high" }));
+  it("clears words when every answer is a plain no", async () => {
+    const screen = marketingScreenFromClassifier(
+      marketingScriptedClassifier(() => answers()));
+    expect(await screen("c", "We sell bread.")).toBe(true);
+  });
+  it.each([
+    ["a yes", () => answers(["medical"])],
+    ["no answer", () => undefined],
+    ["a broken answer", () => [{ question: "x" }]],
+  ])("holds the words on %s", async (_n, script) => {
+    const screen = marketingScreenFromClassifier(
+      marketingScriptedClassifier(script as never));
+    expect(await screen("c", "We sell bread.")).toBe(false);
+  });
+  it("holds the words when the classifier is down or answers for others",
+    async () => {
+      const c = marketingScriptedClassifier(() => answers());
+      c.down = true;
+      expect(await marketingScreenFromClassifier(c)("c", "x")).toBe(false);
+      c.down = false; c.fault = "wrong-hash";
+      expect(await marketingScreenFromClassifier(c)("c", "x")).toBe(false);
+    });
 });
