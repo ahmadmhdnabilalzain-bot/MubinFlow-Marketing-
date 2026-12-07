@@ -40,8 +40,8 @@ export async function openSession(ctx: MetaCtx, client: string,
     const s = JSON.parse(o.value) as Session;
     if (s.v !== 1 || !s.user || !isId(s.page)
       || (s.ig !== undefined && !isId(s.ig))) throw new Error("form");
-    ctx.known.add(s.user);
-    if (s.pageToken) ctx.known.add(s.pageToken);
+    ctx.known.add(client, platform, s.user);
+    if (s.pageToken) ctx.known.add(client, platform, s.pageToken);
     return marketingOk({ session: s, version: c.version });
   } catch {
     return marketingRefuse("not-linked", "the sealed credential is not "

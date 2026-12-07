@@ -10,6 +10,7 @@ import {
 } from "./ctx";
 import { fetchHttp, withTimeout } from "./http";
 import { memoryLedger } from "./ledger";
+import { Seen } from "./seen";
 import { metaLinks } from "./link";
 import { metaPublicFigures } from "./public";
 import { metaReads } from "./read";
@@ -21,6 +22,9 @@ export type { MetaOptions } from "./ctx";
 export type { Http, HttpRequest, HttpResponse } from "./http";
 export { fetchHttp, withTimeout } from "./http";
 export * from "./shape";
+export { memoryLedger } from "./ledger";
+export type { Entry, MetaLedger } from "./ledger";
+export { Seen } from "./seen";
 
 const NOT_OFFERED = "this connector does not offer it in this release";
 
@@ -31,7 +35,7 @@ export function createMetaConnector(o: MetaOptions): {
 } {
   const ctx: MetaCtx = { o, version: o.version ?? GRAPH_VERSION,
     http: withTimeout(o.http ?? fetchHttp, o.timeoutMs ?? 30_000),
-    blocked: new Map(), known: new Set(), slow: false,
+    blocked: new Map(), known: new Seen(), slow: false,
     ledger: o.ledger ?? memoryLedger(), flying: new Map() };
   const refused = (name: string) => async (...a: unknown[]) => {
     const writes = (MARKETING_WRITING_METHODS as readonly string[])

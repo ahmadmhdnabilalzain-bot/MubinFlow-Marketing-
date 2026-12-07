@@ -68,8 +68,8 @@ async function inspect(ctx: MetaCtx, client: string, platform: P,
   const pick = choosePage(platform, pg.pages, pageId);
   if (!pick.ok) return pick;
   const s = sessionOf(token, pick.page);
-  ctx.known.add(token);
-  ctx.known.add(s.pageToken);
+  ctx.known.add(client, platform, token);
+  ctx.known.add(client, platform, s.pageToken);
   return expected(s, want) ?? marketingOk({ s,
     missing: missingFor(platform, g.granted) });
 }

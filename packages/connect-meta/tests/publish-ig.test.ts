@@ -11,6 +11,7 @@ const polls = { max: 3, everyMs: 1 };
 const build = (m: ReturnType<typeof igMeta>, refs: string[],
   extra: object = {}, host?: object) => rig(m.handlers, undefined, (h) => ({
   files: files(store(...refs)), polls, sleep: async () => {},
+  check: async () => ({ ok: true as const }),
   ...extra, ...(host ?? {}) }));
 const pub = (r: any, post: unknown, key = KEY) => r.connector.publish(
   r.host.capabilities.worker, CLIENT, { idempotencyKey: key, post });
@@ -70,16 +71,14 @@ describe("Instagram publishing", () => {
     expect(m.seen.containers).toHaveLength(1);
     expect(m.seen.published).toHaveLength(1);
   });
-  it("a failure between the steps resumes from the container",
+  it("a failure before publishing resumes from the container",
     async () => {
       const m = igMeta();
       let down = true;
-      const r = build({ ...m, handlers: [at("POST", "2001/media_publish",
-        () => {
-          if (down) throw new Error("socket closed");
-          return undefined;
-        }),
-      ...m.handlers] } as any, ["a.jpg"]);
+      const r = build({ ...m, handlers: [at("GET", /^\d+$/, () => {
+        if (down) throw new Error("socket closed");
+        return undefined;
+      }), ...m.handlers] } as any, ["a.jpg"]);
       await link(r);
       const post = mkPost("instagram", "image", ["a.jpg"], "Fresh");
       const a: any = await pub(r, post);
@@ -90,6 +89,24 @@ describe("Instagram publishing", () => {
       expect(b).toMatchObject({ ok: true, platformPostId: "18001" });
       expect(m.seen.containers).toHaveLength(1);
       expect(m.seen.published).toEqual(["7001"]);
+    });
+  it("a publication with no answer is an unknown outcome, final",
+    async () => {
+      const m = igMeta();
+      const r = build({ ...m, handlers: [at("POST",
+        "2001/media_publish", () => { throw new Error("socket closed"); }),
+      ...m.handlers] } as any, ["a.jpg"]);
+      await link(r);
+      const post = mkPost("instagram", "image", ["a.jpg"], "Fresh");
+      expect(await pub(r, post)).toMatchObject({ ok: false,
+        code: "platform-error" });
+      const n = r.seen.length;
+      for (let i = 0; i < 2; i++) {
+        const b: any = await pub(r, post);
+        expect(b).toMatchObject({ ok: false, code: "platform-error",
+          message: "outcome unknown: look at the account" });
+      }
+      expect(r.seen.length).toBe(n);
     });
   it("a reel goes up as bytes, waits a bounded time, then resumes",
     async () => {

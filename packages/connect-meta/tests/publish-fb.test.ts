@@ -1,51 +1,15 @@
 // Publishing to a Facebook Page, removing a post, and acting once.
 import { describe, expect, it } from "vitest";
 import {
-  at, BYTES, CLIENT, files, healthy, json, link, mkPost, rig, store,
+  BYTES, CLIENT, fbMeta as meta, files, link, mkPost, rig, store,
 } from "./wkit";
 import { PAGES } from "./kit";
 
 const PAGE = PAGES.data[0]!.access_token;
-const dec = (b?: Uint8Array) => b ? new TextDecoder().decode(b) : "";
-
-function meta() {
-  const seen = { posts: [] as { path: string; body: string;
-    auth: string }[] };
-  const mark = (path: string, auth: string, body?: Uint8Array) =>
-    seen.posts.push({ path, body: dec(body), auth });
-  const handlers = [...healthy(),
-    at("POST", "1001/feed", (u, r, f) => {
-      mark(u.pathname, r.headers.authorization!, r.body);
-      return json(200, { id: "1001_501" });
-    }),
-    at("POST", "1001/photos", (u, r) => {
-      mark(u.pathname, r.headers.authorization!, r.body);
-      return json(200, { id: "601", post_id: "1001_602" });
-    }),
-    at("POST", "1001/videos", (u, r, f) => {
-      mark(u.pathname, r.headers.authorization!, r.body);
-      return json(200, { id: "701" });
-    }),
-    at("POST", "1001/video_reels", (u, r, f) => {
-      mark(u.pathname + ":" + (f.get("upload_phase") ?? ""),
-        r.headers.authorization!, r.body);
-      return f.get("upload_phase") === "start"
-        ? json(200, { video_id: "801" }) : json(200, { success: true });
-    }),
-    at("POST", /^\/video-upload\//, (u, r) => {
-      mark(u.pathname, r.headers.authorization!, undefined);
-      seen.posts.at(-1)!.body = `${r.headers.offset}/${r.headers.file_size}`;
-      return json(200, { success: true });
-    }),
-    at("DELETE", /^1001_\d+$/, (u, r) => {
-      mark(`DELETE ${u.pathname}`, r.headers.authorization!);
-      return json(200, { success: true });
-    })];
-  return { seen, handlers };
-}
 const build = (m: ReturnType<typeof meta>, refs: string[],
   extra: object = {}) => rig(m.handlers, undefined, () => ({
-  files: files(store(...refs)), ...extra }));
+  files: files(store(...refs)), check: async () => ({ ok: true as const }),
+  ...extra }));
 const pub = (r: any, post: unknown, key = "key-fb-000001") =>
   r.connector.publish(r.host.capabilities.worker, CLIENT,
     { idempotencyKey: key, post });
@@ -141,20 +105,28 @@ describe("Facebook publishing", () => {
     expect(a).toMatchObject({ ok: false, code: "invalid-input" });
     expect(m.seen.posts).toHaveLength(0);
   });
-  it("a post is removed by its id, once", async () => {
-    const m = meta();
-    const r = build(m, []);
-    await link(r, "facebook");
-    const rm = () => r.connector.removePost(r.host.capabilities.worker,
-      CLIENT, { idempotencyKey: "key-fb-000006", platform: "facebook",
-        platformPostId: "1001_501" });
-    expect(await rm()).toMatchObject({ ok: true });
-    expect(await rm()).toMatchObject({ ok: true, replayed: true });
-    expect(m.seen.posts).toHaveLength(1);
-    expect(m.seen.posts[0]!.path).toContain("DELETE");
-    expect(await r.connector.removePost(r.host.capabilities.worker,
-      CLIENT, { idempotencyKey: "key-fb-000007", platform: "facebook",
-        platformPostId: "../me" })).toMatchObject({ ok: false,
-      code: "invalid-input" });
-  });
+  it("a post is removed by an id this connector recorded, once",
+    async () => {
+      const m = meta();
+      const r = build(m, []);
+      await link(r, "facebook");
+      const made: any = await pub(r, mkPost("facebook", "text", [],
+        "Open today"), "key-fb-000008");
+      const id = made.platformPostId;
+      const rm = (key: string, postId = id) =>
+        r.connector.removePost(r.host.capabilities.worker, CLIENT,
+          { idempotencyKey: key, platform: "facebook",
+            platformPostId: postId });
+      expect(await rm("key-fb-000006")).toMatchObject({ ok: true });
+      expect(await rm("key-fb-000006")).toMatchObject({ ok: true,
+        replayed: true });
+      expect(m.seen.posts.filter((p) => p.path.includes("DELETE")))
+        .toHaveLength(1);
+      expect(await rm("key-fb-000007", "1001_999")).toMatchObject({
+        ok: false, code: "not-found" });
+      expect(await rm("key-fb-000009", "../me")).toMatchObject({
+        ok: false, code: "invalid-input" });
+      expect(m.seen.posts.filter((p) => p.path.includes("DELETE")))
+        .toHaveLength(1);
+    });
 });
