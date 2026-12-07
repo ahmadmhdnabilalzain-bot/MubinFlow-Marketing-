@@ -80,14 +80,34 @@ function toolsOf(d: QueueDeps) {
   } });
 }
 
+/** The run a tool host was made for; it travels in the unit's payload
+ * so that the worker can make the same host (`forRun`) on its side. */
+const RUN = Symbol("tool-run");
+type Inner = ReturnType<typeof toolsOf>;
+type RunOf = Parameters<Inner["forRun"]>[0];
+
+/** The same tool host, marking each host it makes with its run. */
+function tracked(inner: Inner): Inner {
+  return { forRun: (run) => Object.assign(inner.forRun(run),
+    { [RUN]: run }) };
+}
+
+const noRun = { call: async () => ({ ok: false as const,
+  code: "unavailable" as const, message: "the unit carries no run for "
+  + "its tools" }) };
+
 /** The handler of `agent-run`, over the real runner. */
-function agentOf(d: QueueDeps, tools: unknown): Handler {
+function agentOf(d: QueueDeps, inner: Inner): Handler {
   const real: MarketingRunner = createRunner({ root: d.root ?? ROOT,
     limits: { maxTurns: 60, maxSeconds: 900, maxCostMicros:
       RUN_PLAN.costCeilingMicros }, clock: d.ports.clock, ids: d.ids,
     session: d.session, sink: { event: () => undefined } });
   const model = d.config.vendors.model;
-  return agentHandler(real, () => tools as never, () => ({ needs: [{
+  const tools = (u: { payload: unknown }) => {
+    const run = (u.payload as { run?: RunOf } | null)?.run;
+    return (run ? inner.forRun(run) : noRun) as never;
+  };
+  return agentHandler(real, tools, () => ({ needs: [{
     vendor: `anthropic:${model.name}`, keyId: "default", want: {
       requests: RUN_PLAN.requests, "input-tokens": RUN_PLAN.inputTokens,
       "output-tokens": RUN_PLAN.outputTokens } }],
@@ -98,16 +118,16 @@ export function buildQueue(d: QueueDeps) {
   const { kinds, bounds, settings } = kindTable(d.config);
   const push = door(d, Object.fromEntries(kinds.map((k) =>
     [k.kind, k.priority])));
-  const tools = toolsOf(d);
+  const inner = toolsOf(d), tools = tracked(inner);
   const iso = () => new Date(d.now()).toISOString();
   const handlers: Record<string, Handler> = kindHandlers({ ports: d.ports,
-    cap: d.cap, now: iso, agent: agentOf(d, tools), alerts: d.alerts,
+    cap: d.cap, now: iso, agent: agentOf(d, inner), alerts: d.alerts,
     figures: { store: d.ports.store, read: (c, i) =>
       d.ports.connector.read(c, i), now: async () => iso() },
     ...(d.callback ? { callback: d.callback } : {}) });
   const model = d.config.vendors.model;
   return { settings, kinds, bounds, handlers, enqueue: push, tools,
-    runner: queuedRunner(d.db, push, d.now),
+    runner: queuedRunner(d.db, push, d.now, { tools: RUN }),
     /** The vendor limits and budgets the queue binds the kinds by. */
     init: async () => {
       if (model.on) await setLimits(d.db, limitRowsFor(model.name,
@@ -121,9 +141,12 @@ export function buildQueue(d: QueueDeps) {
  * `agent-run`; this waits for it and hands back the run it made. */
 export function queuedRunner(db: SqlRunner,
   push: (w: NewWork) => Promise<{ unit: Unit }>, now: () => number,
-  o: { pollMs?: number; waitMs?: number } = {}): MarketingRunner {
-  return { run: async (client, { task }) => {
-    const unit = await place(push, client, task);
+  o: { pollMs?: number; waitMs?: number; tools?: symbol } = {}):
+MarketingRunner {
+  return { run: async (client, { task, tools }) => {
+    const run = o.tools ? (tools as unknown as Record<symbol, unknown>)
+      ?.[o.tools] : undefined;
+    const unit = await place(push, client, task, run);
     const until = now() + (o.waitMs ?? 30 * MIN);
     for (;;) {
       const u = await getUnit(db, unit.id);
@@ -146,10 +169,10 @@ export function queuedRunner(db: SqlRunner,
 /** The unit of a task: a failed or held one is not reused, a new one
  * takes its place under the next key, so a retry can happen. */
 async function place(push: (w: NewWork) => Promise<{ unit: Unit }>,
-  client: string, task: { id: string }): Promise<Unit> {
+  client: string, task: { id: string }, run?: unknown): Promise<Unit> {
   let unit!: Unit;
   for (let i = 0; i < 5; i++) {
-    unit = (await push({ client, kind: "agent-run", payload: { task },
+    unit = (await push({ client, kind: "agent-run", payload: { task, ...(run ? { run } : {}) },
       key: i === 0 ? `run:${task.id}` : `run:${task.id}:r${i}` })).unit;
     if (unit.state !== "failed" && unit.state !== "held") break;
   }

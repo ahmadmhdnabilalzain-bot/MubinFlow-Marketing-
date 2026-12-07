@@ -9,6 +9,7 @@ import {
   figuresJobs, unjoinedJobs, type JobPorts, type ServiceHost,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { opened } from "./open-client";
 import { studyJobs } from "./study";
 
 /** The service's host: walks use the host's queued runner. */
@@ -17,6 +18,8 @@ export function serviceHost(h: ProdHost): ServiceHost {
   return {
     ports: h.ports, run: h.capabilities.run,
     walk: async (r) => {
+      const open = await opened(h, r.client);
+      if (!open.ok) return open;
       const o = marketingOrchestrator(h.ports, { run: h.capabilities.run,
         tools: h.queue.tools, meter }, { owner: r.owner, maxRuns:
           r.maxRuns, leaseSeconds: 60, parallel: r.parallel,

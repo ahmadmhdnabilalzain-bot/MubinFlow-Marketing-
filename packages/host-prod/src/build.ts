@@ -26,6 +26,7 @@ import { operatorService, type OperatorService } from "./operator";
 import { ledgerService } from "./ledger";
 import { migrateAll } from "./migrate";
 import { partBook, type PartReport } from "./parts";
+import { openClient } from "./open-client";
 import { masterKey, pgSecrets, routedSecrets } from "./secrets";
 import { buildVendors, type Vendors } from "./vendors";
 import { registry } from "./registry";
@@ -59,7 +60,9 @@ export type HostDeps = {
 export type ProdHost = Omit<PgHost, "close"> & {
   config: HostConfig; db: SqlRunner; pg: PgHost; ports: MarketingPorts;
   vault: Vault; built: Built; finishing: Finishing;
-  operator: OperatorService; brandKit: { build: typeof buildKit;
+  operator: OperatorService;
+  /** Opens a client for the walk; sign-up's completion calls it. */
+  openClient(client: string, by: unknown): ReturnType<typeof openClient>; brandKit: { build: typeof buildKit;
     write: typeof writeKit };
   vault2?: never; vendors: Vendors; queue: HostQueue;
   alerts: { book: AlertBook; notifiers: Notifier[]; port:
@@ -204,10 +207,12 @@ Promise<ProdHost> {
   const inner = await core(config, d, db, pg, ports, vault, parts,
     vendors);
   const { close: _c, ...rest } = pg;
-  return { ...rest, ports, config, db, pg, vault, built, vendors,
+  const host = { ...rest, ports, config, db, pg, vault, built, vendors,
     ...inner, report: () => parts.report(at()), close: async () => {
       await pg.close(); if (!d.db) await db.close();
     } } as ProdHost;
+  host.openClient = (client, by) => openClient(host, client, by);
+  return host;
 }
 
 /** The finishing engines, the operator, the alerts and the queue. */
@@ -223,12 +228,14 @@ async function core(config: HostConfig, d: HostDeps, db: SqlRunner,
       { isolation: config.database.isolation }) };
   const operator = operatorService(ports, db, at);
   await operator.seed({ userId: "u-host", name: "Host", role: "operator" });
+  await operator.seedTables();
   const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
     alerts, settings: operator.read, session: model.session,
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.now ?? (() => Date.now()),
     ...(d.callback ? { callback: d.callback } : {}) });
   await queue.init();
+  ports.runner = queue.runner;
   parts.on("files", config.objects.kind === "s3" ? "object store"
     : "database");
   parts.on("health", "the queue's tables and the cost records");

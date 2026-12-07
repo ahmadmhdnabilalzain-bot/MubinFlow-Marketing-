@@ -62,6 +62,21 @@ export function operatorService(ports: MarketingPorts, db: SqlRunner,
       await ports.store.create(OPERATOR, "operator-settings", { version: 1,
         settings: seed(), changedBy: by, changedAt: now() });
     },
+    /** The operator's tables (cost table, default mix, published
+     * figures), from the fixtures as a first seed; the published
+     * figures start empty, none being made up for a real client. */
+    async seedTables(): Promise<void> {
+      const day = now().slice(0, 10);
+      for (const [c, rec] of [["cost-table", marketingFixture(
+        "cost-table")], ["default-mix", marketingFixture("default-mix")],
+      ["published-figures", { version: 1, updatedOn: day, rows: [] }]] as
+        const) {
+        const l = await ports.store.list(OPERATOR, c);
+        if (!(l.ok && l.records.length > 0)) {
+          await ports.store.create(OPERATOR, c, rec as never);
+        }
+      }
+    },
     /** A new version: the settings with `patch` laid over them. */
     async change(who: unknown, patch: Record<string, unknown>):
     Promise<A> {

@@ -1,0 +1,92 @@
+import { describe, expect, it } from "vitest";
+import { marketingFixture } from "@payroll/marketing/marketing";
+import { workRound } from "@payroll/marketing-queue";
+import { serviceHost } from "../src";
+import { freshDb, host } from "./kit";
+
+const C = "walk-bakery";
+const OWNER = { userId: "u-owner", name: "Owner", role: "client-owner" };
+const own = (name: string, extra: object = {}) => ({
+  ...marketingFixture(name), client: C, ...extra });
+
+/** What sign-up and set-up write for a client: its own records. */
+async function setUp(h: Awaited<ReturnType<typeof host>>) {
+  const s = h.ports.store;
+  const rec = own("period-budget") as { period: string };
+  for (const [c, r] of [["period-budget", rec],
+    ["content-choice", own("content-choice")],
+    ["scope", own("scope", { period: rec.period })],
+    ["settings", own("client-settings")],
+    ["profile", own("client-profile")]] as const) {
+    const w = await s.create(C, c, r as never);
+    if (!w.ok) throw new Error(`${c}: ${w.message}`);
+  }
+  return rec.period;
+}
+
+describe("a walk on the built host", () => {
+  it("is refused with a named reason while the client is not opened",
+    async () => {
+      const h = await host(await freshDb());
+      const period = await setUp(h);
+      const w = await serviceHost(h).walk({ client: C, period,
+        owner: "t", parallel: 1, maxRuns: 2 });
+      expect(w.ok).toBe(false);
+      if (!w.ok) expect(w.message).toContain("not opened");
+      await h.close();
+    });
+  it("opens a client once, with the operator's tables and no sample",
+    async () => {
+      const h = await host(await freshDb());
+      await setUp(h);
+      const a: any = await h.openClient(C, OWNER);
+      const b: any = await h.openClient(C, OWNER);
+      expect(a).toMatchObject({ ok: true, already: false });
+      expect(b).toMatchObject({ ok: true, already: true });
+      for (const c of ["cost-table", "default-mix", "published-figures",
+        "switch"] as const) {
+        const l = await h.ports.store.list(C, c);
+        expect(l.ok && l.records.length).toBe(1);
+      }
+      const pub: any = await h.ports.store.list(C, "published-figures");
+      expect(pub.records[0].record.rows).toEqual([]);
+      const nobody: any = await h.openClient("no-profile-co", OWNER);
+      expect(nobody.code).toBe("no-profile");
+      await h.close();
+    });
+  it("puts an agent run on the queue, and a worker runs it with its tools",
+    async () => {
+      const seen: string[] = [];
+      const session = { run: async (r: any) => {
+        const t = await r.dispatch("artifact_read", { client: C,
+          artifact: "client-brief" });
+        seen.push(t.text);
+        return { reason: "finished", turns: 1, costMicros: 10,
+          usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
+      } };
+      const db = await freshDb();
+      const h = await host(db, { session: session as never });
+      const period = await setUp(h);
+      await h.openClient(C, OWNER);
+      const stop = new AbortController();
+      const loop = (async () => {
+        while (!stop.signal.aborted) {
+          await workRound({ db, now: () => Date.now(), handlers:
+            h.queue.handlers, id: "w", slots: 2, settings:
+            h.queue.settings });
+          await new Promise((r) => setTimeout(r, 25));
+        }
+      })();
+      const w = await serviceHost(h).walk({ client: C, period,
+        owner: "t", parallel: 1, maxRuns: 1 });
+      stop.abort(); await loop;
+      const units = await db.query("select kind, state, payload from "
+        + "queue_units where kind = 'agent-run'");
+      expect(units.rows.length).toBeGreaterThan(0);
+      expect(units.rows[0]!.state).toBe("done");
+      expect((units.rows[0]!.payload as any).run.client).toBe(C);
+      expect(seen[0]).not.toContain("the tool host failed");
+      expect(w.ok).toBe(true);
+      await h.close();
+    }, 60_000);
+});
