@@ -6,7 +6,7 @@ const withIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const config: NextConfig = {
   typescript: { ignoreBuildErrors: true },
   poweredByHeader: false,
-  experimental: { agentUpgrade: false },
+  agentRules: false,
   async headers() {
     return [{ source: "/:path*", headers: [
       { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },

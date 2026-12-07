@@ -17,7 +17,8 @@ const human = (k: string) => k.replace(/([a-z0-9])([A-Z])/g, "$1 $2")
 function Prim({ v }: { v: Json }) {
   if (typeof v === "boolean") return <>{v ? "✓" : "–"}</>;
   if (v === null || v === "") return <span className="text-ink-3">–</span>;
-  return <span dir="auto" className="whitespace-pre-line">{String(v)}</span>;
+  return <span dir="auto" className="block whitespace-pre-line">
+    {String(v)}</span>;
 }
 
 function Table({ rows, label }:
@@ -42,7 +43,8 @@ function Table({ rows, label }:
 function Cell({ v, label }: { v: Json; label: T }) {
   if (isPrim(v) || v === undefined) return <Prim v={v ?? null} />;
   if (Array.isArray(v) && v.every(isPrim)) {
-    return <span dir="auto">{v.map(String).join(" · ")}</span>;
+    return <span dir="auto" className="block">
+      {v.map(String).join(" · ")}</span>;
   }
   return <Node v={v} label={label} depth={4} />;
 }
