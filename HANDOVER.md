@@ -298,15 +298,6 @@ proof on the owner's own company.
   resent), `claude/p3-make` (a 14th tool, `media_make`: the
   generation specialist makes what a signed plan names, the
   quality reviewer judges it, every attempt and redo kept).
-- KNOWN FAULT, being fixed on `claude/p-roster-fix`: tests that
-  render skip when the studio's assets are absent, and the
-  lead's check ran without them; with them, one test of
-  `packages/media-studio` fails (it walks a video deliverable by
-  its old maker). The fix also makes the check fetch the assets.
-- NOT MERGED: the edit suite's join (`claude/int-c`) and the
-  finishing engine (`claude/p4-finish`): the draft engine does
-  not render the same film to the same file twice; its worker
-  is changing the studio to encode from frames on disk.
 - MERGED 2026-12-07 03:20 UTC after the lead's joined check:
   `claude/p5-meta-hard` with `claude/p5-meta-ads` (paid work on
   Meta: campaigns made paused from a plan, boosts, limits first,
@@ -324,6 +315,31 @@ proof on the owner's own company.
   site shows. It stopped at the research dossier, whose shape
   demands the client's figures. Round 3 of
   `claude/p1-site-only` audits every study document for this.
+- MERGED 2026-12-07 03:45 UTC after the lead's joined check,
+  which now fetches the studio's assets itself and ends with
+  "rendered tests: 1123 ran, none skipped":
+  `claude/p-roster-fix` (rendered tests can no longer be skipped
+  unseen), `claude/p4-finish` carrying `claude/int-c` (the edit
+  suite, the reader of a client's papers, the viewer that watches
+  and hears, the field library; a finishing engine on Blender
+  with joins, retiming, grade, layers and sound, a Resolve engine
+  written from its document and not yet run on Resolve, export
+  through a delivery profile with its file checker; the same
+  film now renders to the same file every time),
+  `claude/p6-queue` (a queue with leases and fairness, vendor
+  limits kept across workers, budgets by client and day, each
+  client's rows and files apart in the database, the agents on
+  the provider's metered interface when a key is stored),
+  `claude/p5-figures-wire` (alarms and learning notes as agents'
+  tools, a calendar held if it ignores a signed note, daily jobs
+  joined to the service).
+- The queue's load proof, on assumed run times (no real run
+  record exists yet): 50 new clients beside 200 in a day needs 6
+  worker processes; the longest wait of a person-facing step was
+  87 seconds; the first thing to give way is the model
+  provider's limit on tokens a minute for the model the agents
+  name, at about 250 clients on the middle tier of the
+  provider's account.
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on
