@@ -36,6 +36,7 @@ export * from "./records-ledger";
 export * from "./records-attempt";
 export * from "./records-act";
 export * from "./records-price";
+export * from "./machine-rates";
 export * from "./records-cost";
 export * from "./public-route";
 export * from "./figures-learning";

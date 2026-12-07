@@ -16,7 +16,8 @@ export const MARKETING_FINISH_NEEDS: Record<FinishAct, readonly Need[]> = {
   conform: [{ artifact: "production-plan", signed: true }],
   grade: [{ artifact: "rough-cut", signed: true }],
   mix: [{ artifact: "rough-cut", signed: true }],
-  composite: [{ artifact: "rough-cut", signed: true }],
+  composite: [{ artifact: "production-plan", signed: false },
+    { artifact: "rough-cut", signed: true }],
   export: [{ artifact: "rough-cut", signed: true },
     { artifact: "grade-pass", signed: false },
     { artifact: "sound-pass", signed: false }],
@@ -67,5 +68,18 @@ export async function marketingFinishGate(env: MarketingToolEnv,
         + `${d.doc.envelope.status}: a pass needs it signed off`);
     }
   }
+  if (act === "composite") return planned(env, piece);
   return act === "conform" ? generated(env, piece) : null;
+}
+
+/** A composite act is made only where the production plan declares
+ * compositing for the piece; otherwise it is not planned. */
+async function planned(env: MarketingToolEnv, piece: string) {
+  const p = await latest(env, "production-plan", piece);
+  if (!p.ok) return marketingToolNo("store-failed", p.message);
+  const declares = (p.doc?.body as { piece?: { declares?: string[] } })
+    ?.piece?.declares ?? [];
+  return declares.includes("piece-needs-compositing") ? null
+    : marketingToolNo("not-ready", "not planned: the production plan "
+      + "does not declare compositing for this piece");
 }
