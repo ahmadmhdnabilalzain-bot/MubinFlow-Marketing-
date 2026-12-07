@@ -203,7 +203,8 @@ describe("the walk fails when one step is altered", () => {
 describe("walk: a released calendar with a video slot and a picture slot",
   () => {
     const VIDEO_CHAIN = ["creative-brief", "copy-deliverable", "video-brief",
-      "production-plan", "video-deliverable"];
+      "production-plan", "rough-cut", "grade-pass", "sound-pass",
+      "video-deliverable"];
     const PICTURE_CHAIN = ["creative-brief", "copy-deliverable",
       "design-deliverable"];
     const keyed = (w: ReturnType<typeof walkPieces>, key: string) =>
@@ -213,7 +214,7 @@ describe("walk: a released calendar with a video slot and a picture slot",
         .map((x) => x.split("/")[0]);
     const both = once(() => walkPieces({ language: "both" }));
 
-    it("starts the video's five documents in order of work", () => {
+    it("starts the video's eight documents in order of work", () => {
       expect(startsOf(both(), VIDEO)).toEqual(VIDEO_CHAIN);
       expect(startsOf(both(), PICTURE).sort())
         .toEqual([...PICTURE_CHAIN].sort());
@@ -291,4 +292,78 @@ describe("walk: a released calendar with a video slot and a picture slot",
       expect(w.starts.map((x) => x.split("/")[0]).sort())
         .toEqual(["creative-brief", "creative-brief"]);
     });
+  });
+
+describe("walk: a generated picture and a generated film of three shots",
+  () => {
+    const GENERATED = ["piece-is-generated", "piece-needs-compositing"];
+    const FILM = ["creative-brief", "copy-deliverable", "video-brief",
+      "production-plan", "generation-plan", "rough-cut", "grade-pass",
+      "sound-pass", "composite-pass", "video-deliverable"];
+    const STILL = ["creative-brief", "copy-deliverable", "production-plan",
+      "generation-plan", "design-deliverable"];
+    const startsOf = (w: ReturnType<typeof walkPieces>, key: string) =>
+      w.starts.filter((x) => x.endsWith(`/${key}`))
+        .map((x) => x.split("/")[0]);
+    const walked = once(() => walkPieces({ language: "both",
+      declared: GENERATED }));
+
+    it("takes the film from the production plan to the signed film", () => {
+      expect(startsOf(walked(), VIDEO)).toEqual(FILM);
+      const last = walked().docs.find((d, i) => walked().keys[i] === VIDEO
+        && d.envelope.artifact === "video-deliverable");
+      expect(last?.envelope.status).toBe("signed-off");
+    });
+    it("takes the picture through its plans to the design", () => {
+      expect(startsOf(walked(), PICTURE).sort()).toEqual([...STILL].sort());
+    });
+    it("has the film's three shots cut from generated assets", () => {
+      const cut = walked().docs.find((d, i) => walked().keys[i] === VIDEO
+        && d.envelope.artifact === "rough-cut");
+      expect(cut?.body["shots"]).toHaveLength(3);
+      const plan = walked().docs.find((d, i) => walked().keys[i] === VIDEO
+        && d.envelope.artifact === "generation-plan");
+      const films = (plan?.body["assets"] as { kind: string }[])
+        .filter((a) => a.kind === "film-from-still");
+      expect(films).toHaveLength(3);
+    });
+    it("has the plan reviewed by the specialists, the pass unsigned", () => {
+      const doc = (a: string) => walked().docs.find((d, i) =>
+        walked().keys[i] === VIDEO && d.envelope.artifact === a);
+      const by = (a: string) => doc(a)?.envelope.reviews.map((r) => r.by);
+      expect(by("production-plan")).toEqual(expect.arrayContaining([
+        "social-media-manager", "generation-specialist", "film-editor"]));
+      expect(by("generation-plan")).toEqual(expect.arrayContaining([
+        "quality-reviewer", "sound-designer"]));
+      for (const a of ["grade-pass", "sound-pass", "composite-pass"]) {
+        expect(doc(a)?.envelope.signOff, a).toBeUndefined();
+        expect(doc(a)?.envelope.status, a).toBe("draft");
+      }
+      expect(doc("rough-cut")?.envelope.signOff?.by)
+        .toBe("creative-director");
+    });
+    it("starts no cut before the generation plan is signed", () => {
+      const w = walkPieces({ language: "both", declared: GENERATED,
+        alter: { skipSignOff: "generation-plan" } });
+      expect(startsOf(w, VIDEO)).not.toContain("rough-cut");
+      expect(startsOf(w, PICTURE)).not.toContain("design-deliverable");
+    });
+    it("starts no pass before the cut is signed", () => {
+      const w = walkPieces({ language: "both", declared: GENERATED,
+        alter: { skipSignOff: "rough-cut" } });
+      for (const a of ["grade-pass", "sound-pass", "composite-pass",
+        "video-deliverable"]) expect(startsOf(w, VIDEO)).not.toContain(a);
+    });
+    it("starts no generation plan for a piece that is not generated", () => {
+      const w = walkPieces({ language: "both" });
+      expect(startsOf(w, VIDEO)).not.toContain("generation-plan");
+      expect(startsOf(w, PICTURE)).not.toContain("production-plan");
+    });
+    it("starts no composite pass unless the plan declares compositing",
+      () => {
+        const w = walkPieces({ language: "both",
+          declared: ["piece-is-generated"] });
+        expect(startsOf(w, VIDEO)).not.toContain("composite-pass");
+        expect(startsOf(w, VIDEO)).toContain("video-deliverable");
+      });
   });

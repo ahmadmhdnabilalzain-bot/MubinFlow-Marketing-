@@ -85,7 +85,8 @@ async function deliverable(r: T9Rig, hash: string | undefined,
   for (const f of rows) {
     if (hash === undefined) delete f.fileHash; else f.fileHash = hash;
   }
-  const { host } = await r.run("graphic-designer", artifact);
+  const { host } = await r.run(artifact === "video-deliverable"
+    ? "film-editor" : "graphic-designer", artifact);
   return ask(await host.call("artifact_submit", s));
 }
 
@@ -173,7 +174,7 @@ describe("artifact_submit: a deliverable cites what the host rendered", () => {
         const body = s.document.body as any;
         for (const f of body.files) f.fileHash = o.fileHash;
         body.stillToConfirm = qs.map((q) => HELD(q, bad));
-        const { host } = await r.run("graphic-designer",
+        const { host } = await r.run("film-editor",
           "video-deliverable");
         expect(said(ask(await host.call("artifact_submit", s))))
           .toMatch(/^not-rendered: the viewer did not answer/);
@@ -207,7 +208,7 @@ describe("artifact_submit: a deliverable cites what the host rendered", () => {
     const s = submission("video-deliverable", 1, "draft", "demo-bakery",
       true);
     for (const f of (s.document.body as any).files) f.fileHash = o.fileHash;
-    const { host } = await r.run("graphic-designer", "video-deliverable",
+    const { host } = await r.run("film-editor", "video-deliverable",
       "k9");
     expect(said(ask(await host.call("artifact_submit", s))))
       .toMatch(/^not-rendered: no final render/);

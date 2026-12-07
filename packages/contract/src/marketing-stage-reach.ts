@@ -30,10 +30,15 @@ import {
   MARKETING_PUBLISHING_LOG_SECTIONS,
   MarketingPublishingLog,
 } from "./marketing-art-publishing-log";
+import {
+  MARKETING_TREND_WATCH_HEADER,
+  MARKETING_TREND_WATCH_SECTIONS,
+  MarketingTrendWatch,
+} from "./marketing-art-trend-watch";
 
 // Artifact ids that belong in this map:
 // community-rules, publishing-log, engagement-log, seo-audit, keyword-map,
-// seo-change-set.
+// seo-change-set, trend-watch.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_REACH = {
   "community-rules": {
@@ -65,5 +70,10 @@ export const MARKETING_STAGE_REACH = {
     schema: MarketingSeoChangeSet,
     sections: MARKETING_SEO_CHANGE_SET_SECTIONS,
     header: MARKETING_SEO_CHANGE_SET_HEADER,
+  },
+  "trend-watch": {
+    schema: MarketingTrendWatch,
+    sections: MARKETING_TREND_WATCH_SECTIONS,
+    header: MARKETING_TREND_WATCH_HEADER,
   },
 } as const satisfies Partial<Record<MarketingArtifactId, MarketingEntry>>;

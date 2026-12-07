@@ -1,0 +1,42 @@
+# Checklist: final film audit
+
+Before a `video-deliverable` goes to review, and for a reviewer who
+audits one. Items A1 to A14 are for a generated film; they sit beside the
+final check of the [video-editing](../../video-editing/SKILL.md) pack. Each
+result is one of: pass, fail, not checked, viewer confirmed, held for a
+person, person to confirm, not applicable. A pass needs evidence.
+
+1. A1 Opening. The first two seconds read as a cover, muted and with
+   sound. Evidence: three stills and the muted draft.
+2. A2 Faults. No fault of the catalogue shows at phone size or at speed in
+   any file, and no second holds more than three flashes [S6]. Evidence:
+   stills of every join and the draft.
+3. A3 Hidden faults. Each fault noted in the `rough-cut` is unseen in the
+   export. Evidence: the frames named in the notes.
+4. A4 Product. The product is shown as it is: shape, colour, label read
+   against the reference. Evidence: frame ids against the reference.
+5. A5 Lettering. No generated lettering is visible; every word on screen is
+   set type. Evidence: a frame list at every title change.
+6. A6 Pace. No stretch without a change over the limit for the length.
+   Evidence: shot boundaries and `Rhythm`.
+7. A7 Words and voice. Each on-screen line meets its hold and sits on its
+   phrase. Evidence: titles sheet and phrase table.
+8. A8 Sound. The voice reads the approved words; loudness and true peak
+   are measured on each export. Evidence: strings and numbers.
+9. A9 End. One call to action, held at least 24 frames. Evidence: frames.
+10. A10 Cover. Read at 120 pixels wide and at the grid crop; no claim on
+    it that the film lacks. Evidence: the shrunk stills.
+11. A11 Versions. Each version holds the master's claims and no new one.
+    Evidence: strings compared.
+12. A12 Provenance. Content Credentials are kept; the label each
+    destination needs is stated. Evidence: file data [S10] and the table.
+13. A13 Culture. Dress, gesture, setting, food and words are right for the
+    audience; nothing offends the guide's rules [S16]. Evidence: frames
+    and a person's confirmation where the check is judgment.
+14. A14 Passes. Each pass names the signed rough-cut version. Evidence: the
+    three version lines.
+
+Results that need ears or a moving picture are `viewer confirmed` when a
+viewer's report is given and sure, otherwise `held for a person`. Arabic
+lettering and the final listen of a paid spot are always `person to
+confirm`.
