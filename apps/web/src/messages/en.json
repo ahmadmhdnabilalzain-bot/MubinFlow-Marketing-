@@ -1,0 +1,113 @@
+{
+  "shell": {
+    "brand": "MubinFlow Marketing",
+    "language": "Change language",
+    "signOut": "Sign out"
+  },
+  "signIn": {
+    "title": "Sign in",
+    "lead": "This application is private. Sign in to see your work.",
+    "devTitle": "Development sign-in",
+    "devNote": "Only on a development machine. Never offered in production.",
+    "person": "Person",
+    "continue": "Continue",
+    "error": {
+      "dev-off": "The development sign-in is off.",
+      "unknown": "That person is not listed.",
+      "refused": "The sign-in was refused."
+    }
+  },
+  "client": {
+    "soon": "Your side of the work",
+    "soonLead": "Your set-up, what waits for you and your figures are here."
+  },
+  "refusal": {
+    "not-signed-in": "Please sign in again.",
+    "not-this-client": "This client is not yours to open.",
+    "wrong-role": "Your role does not allow this.",
+    "not-permitted": "This is not for you to open.",
+    "not-found": "We could not find that.",
+    "other": "This was refused."
+  },
+  "operator": {
+    "clients": "Clients",
+    "clientsLead": "Every client, what waits and for whom.",
+    "noClients": "No client has records yet.",
+    "noStage": "Not started",
+    "stage": {
+      "onboarding": "Onboarding",
+      "strategy": "Strategy",
+      "planning": "Planning",
+      "production": "Production",
+      "execution": "Execution",
+      "reporting": "Reporting",
+      "optimisation": "Optimisation",
+      "operations": "Operations"
+    },
+    "waitingClient": "For the client: {n}",
+    "waitingOperator": "For you: {n}",
+    "lastAct": "{who}: {kind}, {at}",
+    "noAct": "No act yet",
+    "kind": {
+      "move": "moved a document",
+      "release": "released",
+      "action": "acted",
+      "charge": "charged",
+      "link": "linked an account",
+      "switch": "changed a switch",
+      "setting": "changed a setting",
+      "secret": "stored a secret",
+      "arabic-confirmation": "confirmed Arabic",
+      "arabic-check": "checked Arabic"
+    },
+    "waitingNow": "What waits now",
+    "waitingHint": "Each item says who it waits for and why.",
+    "nothingWaits": "Nothing waits for anyone.",
+    "forClient": "For the client",
+    "forOperator": "For you",
+    "documents": "Documents",
+    "docsHint": "In the order of work, each with its state and who said what.",
+    "noDocs": "No document is on record.",
+    "madeBy": "Made by {who} on {at}",
+    "noReview": "No review is recorded.",
+    "agreed": "agreed",
+    "asked": "asked for a change",
+    "signedBy": "Signed off by {who} on {at}",
+    "notSigned": "Not signed off",
+    "clientApproved": "Approved by {who} on {at}",
+    "released": "Released",
+    "status": {
+      "draft": "Draft",
+      "in-review": "In review",
+      "signed-off": "Signed off",
+      "released": "Released"
+    },
+    "runs": "What each agent did",
+    "runsHint": "In order; steps that ran at the same time name each other.",
+    "noRuns": "No agent has run yet.",
+    "refusedCalls": "{n} refused",
+    "calls": "{n} tool calls",
+    "beside": "beside {list}",
+    "attempt": "Attempt {n}",
+    "turns": "turns",
+    "looks": "Looks at sites",
+    "looksHint": "What the viewer saw. A rival's page is yours only.",
+    "noLooks": "No page was looked at.",
+    "ownSite": "The client's own page",
+    "noPictures": "No picture was kept.",
+    "lookAlt": "A look at {address}",
+    "cost": "Cost so far",
+    "runsCost": "Agent runs",
+    "entriesCost": "Recorded costs",
+    "entries": "{n} entries",
+    "byAgent": "By agent",
+    "versions": "Versions"
+  },
+  "docKeys": {
+    "summary": "Summary",
+    "tiers": "Tiers",
+    "name": "Name",
+    "notes": "Notes",
+    "sources": "Sources"
+  }
+}
