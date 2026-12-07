@@ -100,6 +100,12 @@ describe("agency-recommendation", () => {
     v[1] = { ...v[0] };
     expect(at("body.tiers.2.services", v)).toBe("body.tiers.2.services.1");
   });
+  it("takes prices to follow only with no price stated", () => {
+    expect(at("body.tiers.1.pricesToFollow", true))
+      .toBe("body.tiers.1.pricesToFollow");
+    expect(at("body.tiers.1.plan.0.priceEach", undefined))
+      .toBe("body.tiers.1.pricesToFollow");
+  });
   it("wants the price screen named for work that makes no piece", () => {
     expect(at("body.tiers.2.otherWork", "Priced later."))
       .toBe("body.tiers.2.otherWork");

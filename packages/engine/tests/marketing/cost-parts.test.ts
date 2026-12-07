@@ -38,6 +38,16 @@ describe("the parts of a cost", () => {
     expect(r.ok ? "" : r.message).toMatch(/finishing/);
     expect(sized(row, "2026-07-01").ok).toBe(true);
   });
+  it("never prices a real client from a demonstration figure", () => {
+    const row = { ...image, parts: image.parts.map((p) =>
+      p.part === "agents" ? { ...p, basis: "demonstration" as const }
+        : p) };
+    const r = sized(row);
+    expect(r).toMatchObject({ ok: false, code: "cost-unset" });
+    expect(r.ok ? "" : r.message).toBe("the cost of agents for image is "
+      + "not yet set by the operator or measured");
+    expect(marketingCostFault(row, TODAY, true)).toBeNull();
+  });
   it("does not look at a kind that is not in play", () => {
     const r = marketingExpectation({ budget: "1000.00", multiplier: 3,
       rate: RATE, choice: { mode: "ticked", kinds: ["short-video"] },

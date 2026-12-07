@@ -3,7 +3,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import { MarketingPublishedFigures } from "@payroll/contract";
+import {
+  MarketingCostTable, MarketingPublishedFigures,
+} from "@payroll/contract";
 
 const Role = z.enum(["client-owner", "client-member", "operator"]);
 
@@ -119,6 +121,10 @@ export const Decisions = z.strictObject({
    * the day it was read. Unset: none (a sample client gets one made-up
    * row). */
   publishedFigures: MarketingPublishedFigures.shape.rows.optional(),
+  /** The operator's cost table: each part of the cost of a piece, set
+   * by the operator or measured. Unset: the demonstration figures,
+   * which price a sample client and never a real one. */
+  costTable: MarketingCostTable.optional(),
   /** The public sources and the maps source taken for real. */
   sources: Sources.optional(),
   /** True only for tests and demonstrations: what the file leaves out

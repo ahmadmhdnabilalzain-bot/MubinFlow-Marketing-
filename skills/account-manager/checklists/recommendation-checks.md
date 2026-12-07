@@ -26,6 +26,8 @@ Run it yourself first. Each item passes or fails on evidence.
 - [ ] Each tier's content total is the sum of its priced lines, at or
       under the sum the client entered, with a line on what is left
       unspent where it is under.
+- [ ] Where a cost is not yet set, no price is stated and the tier says
+      its prices are to follow; where it is set, every line is priced.
 - [ ] Each tier says that work making no piece is priced by the
       operator's price screen.
 - [ ] Each tier holds different actions and leaves out something.

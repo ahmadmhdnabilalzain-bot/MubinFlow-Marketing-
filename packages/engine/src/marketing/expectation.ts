@@ -21,6 +21,7 @@ import {
 export const MARKETING_EXPECTATION_CODES = [
   "bad-budget", "bad-multiplier", "bad-rate", "bad-units", "bad-cost",
   "bad-weight", "too-large", "bad-span", "cost-missing", "cost-stale",
+  "cost-unset",
 ] as const;
 export type MarketingExpectationCode =
   (typeof MARKETING_EXPECTATION_CODES)[number];
@@ -40,6 +41,8 @@ export type MarketingExpectationInput = {
   costTable: MarketingCostTable;
   /** The day the figures of the cost table are judged stale against. */
   today: string;
+  /** A made-up client: demonstration figures may price it. */
+  sample?: boolean;
   capabilities: readonly MarketingCapability[];
   unitsEach?: Partial<Record<MarketingContentKind, number>>;
 };
@@ -156,7 +159,7 @@ function badInput(i: MarketingExpectationInput):
   }
   for (const k of kindsOf(i)) {
     const row = i.costTable.rows.find((r) => r.kind === k);
-    const fault = row ? marketingCostFault(row, i.today) : null;
+    const fault = row ? marketingCostFault(row, i.today, i.sample) : null;
     if (fault) return marketingRefuse(fault.code, fault.message);
   }
   const ws = i.mix.weights.map((w) => w.weight);

@@ -108,7 +108,8 @@ function records(d: Decisions) {
     ["switch", { ...marketingFixture("switch"), client: d.client,
       review: "on", planApproved: false, pauses: [], level: 0,
       changedAt: new Date().toISOString(), changedBy: setter(d) }],
-    ["cost-table", marketingFixture("cost-table")],
+    ["cost-table", (d.costTable
+      ?? marketingFixture("cost-table")) as Rec],
     ["published-figures", publishedOf(d)],
     ["default-mix", marketingFixture("default-mix")]];
   const rest = d.sample === true ? { ok: true as const,

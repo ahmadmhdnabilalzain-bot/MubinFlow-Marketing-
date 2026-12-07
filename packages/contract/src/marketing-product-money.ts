@@ -56,7 +56,9 @@ export type MarketingCostPartId = z.infer<typeof MarketingCostPartId>;
 const CostPart = z.strictObject({
   part: MarketingCostPartId,
   micros: MarketingUsdMicros.nullable(),
-  basis: z.enum(["price-table", "setting"]),
+  // `demonstration`: a figure made up to show the product. It prices
+  // a sample client and never a real one.
+  basis: z.enum(["price-table", "setting", "demonstration"]),
   asOf: IsoDate,
   source: text(1, 300),
   /** Generation only: the attempts the figure is priced at. */
