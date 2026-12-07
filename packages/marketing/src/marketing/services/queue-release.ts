@@ -6,6 +6,7 @@ import {
 } from "@payroll/contract";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingAllowByRelease } from "./queue-allow";
 import { marketingAsked, marketingJudge } from "./queue-judge";
 import { marketingPayloadOf } from "./queue-payload";
 import {
@@ -90,10 +91,12 @@ async function asked(s: MarketingStoreOps,
 async function enough(s: MarketingStoreOps,
   ports: Pick<MarketingActPorts, "clock">, a: MarketingReleaseArgs,
   actions: MarketingAction[], all: MarketingRelease[]):
-  Promise<MarketingActAnswer<object>> {
+  Promise<MarketingActAnswer<{ released: string[] }>> {
   const second = await marketingJudge(s, ports, a.client, actions, all);
   if (!second.ok) return second;
+  const released: string[] = [];
   for (const j of second.judged) {
+    if (j.answer.ok && j.answer.via === "release") released.push(j.action);
     const more = marketingAsked(j.answer);
     const waits = more !== null && more.length > 1
       && j.answer.ok === false && j.answer.code === "no-release";
@@ -102,7 +105,7 @@ async function enough(s: MarketingStoreOps,
         `${j.answer.code}: ${j.answer.message}`);
     }
   }
-  return marketingOk();
+  return marketingOk({ released });
 }
 
 async function keepAll(s: MarketingStoreOps, client: string,
@@ -137,6 +140,9 @@ export async function marketingReleaseStep(
   if (!ok.ok) return ok;
   const kept = await keepAll(s, a.client, now);
   if (!kept.ok) return kept;
+  const allowed = await marketingAllowByRelease(s, a.client, ok.released,
+    [...live, ...now]);
+  if (!allowed.ok) return allowed;
   return marketingOk({ releases: made.map((m) => m.record),
     fresh: now.map((r) => r.id) });
 }

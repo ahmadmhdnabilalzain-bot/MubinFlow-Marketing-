@@ -14,13 +14,14 @@ import {
   answerUntilCalendar, chooseTier, openAndStudy, payOrder,
 } from "../src/steps-study";
 import {
-  clientAnswers, makeMedia, piecesWait, publishAtTheHours, silenceLapses,
+  clientAnswers, makeMedia, piecesWait, publishAtTheHours, silenceReleases,
   turnMetaOn,
 } from "../src/steps-pieces";
 import {
   answerAlarm, judgementsAndAlarms, learningNote, nextCalendar,
   nextInvoice, thirtyDays,
 } from "../src/steps-days";
+import { silenceRefused } from "../src/steps-silence";
 import { linkBySignIn, setUp, signUp } from "../src/steps-start";
 
 let r: Road;
@@ -53,7 +54,8 @@ describe("the road", () => {
   it("10 four pieces wait", () => piecesWait(r));
   it("11 the client answers", () => clientAnswers(r));
   it("12 publishes at the hours", () => publishAtTheHours(r), T);
-  it("13 silence lapses", () => silenceLapses(r), T);
+  it("13 silence releases", () => silenceReleases(r), T);
+  it("13b silence is refused", () => silenceRefused(r), T);
   it("14 thirty days", () => thirtyDays(r), 900_000);
   it("15 judged and alarmed", () => judgementsAndAlarms(r));
   it("16 alarms are answered", () => answerAlarm(r));

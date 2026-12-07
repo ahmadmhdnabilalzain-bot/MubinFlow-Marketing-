@@ -25,6 +25,7 @@ export * from "./setup";
 export * from "./changes";
 export * from "./queue";
 export * from "./queue-types";
+export * from "./queue-silence";
 export * from "./queue-view";
 export * from "./plan";
 export * from "./switches";

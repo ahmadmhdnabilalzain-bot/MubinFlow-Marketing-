@@ -5,7 +5,7 @@
 The client proved an e-mail, accepted the terms by version and holds an
 account.
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-e55572
 - terms: placeholder-0
 
 ## Set-up
@@ -13,7 +13,7 @@ account.
 Business, content choice, the two sums, the platforms and the silence rule
 were saved through the set-up service.
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-e55572
 
 ## Link x
 
@@ -24,7 +24,7 @@ linked through the connector port) and the connectors' sign-in (links inside
 the connector, past the port): a client who signs in has no capability rows,
 so nothing is in scope
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-e55572
 - rows: 21
 
 ## Link tiktok
@@ -36,7 +36,7 @@ linked through the connector port) and the connectors' sign-in (links inside
 the connector, past the port): a client who signs in has no capability rows,
 so nothing is in scope
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-e55572
 - rows: 21
 
 ## Open the client
@@ -44,7 +44,7 @@ so nothing is in scope
 The operator set the cost table, and the host opened the client: its switch
 and a copy of the operator's tables.
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-e55572
 - already: false
 
 ## Study
@@ -69,7 +69,7 @@ The client chose the standard tier (an order of priced lines, VAT its own
 line) and paid on the hosted page; the provider's call-back went through the
 queue once and an invoice was numbered.
 
-- order: rimal-cafe-e84d05-2026-12
+- order: rimal-cafe-e55572-2026-12
 - grossFils: 58443
 - invoice: INV-operator-own-2026-00001
 
@@ -111,8 +111,8 @@ turned into a JPEG by the road.
 export is for films, and the host does not hold the finishing engines
 (host-prod builds them and drops them)
 
-- picture: rimal-cafe-e84d05/media/cc66646a46b74ab465c192ba.jpg
-- film: rimal-cafe-e84d05/media/55a3698c30150dd9864652b1.mp4
+- picture: rimal-cafe-e55572/media/cc66646a46b74ab465c192ba.jpg
+- film: rimal-cafe-e55572/media/55a3698c30150dd9864652b1.mp4
 
 ## Meta on
 
@@ -120,7 +120,7 @@ The operator turned Meta on (a second host over the same database); the
 client's Instagram was linked with the operator's app, the way in that needs
 no return address.
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-e55572
 
 ## Pieces wait for the client
 
@@ -136,12 +136,10 @@ the held action the call would have stored
 
 ## The client answers
 
-The owner released two pieces, sent one back with a comment (its post is now
-changes-requested) and left one unanswered.
-
-**Does not fit:** queue.release (stores a release record, leaves the action
-`awaiting`) and the worker (the batch door refuses a leased action that is
-still `awaiting`): nothing turns `awaiting` into `person`; the road did
+The owner released two pieces (each action is now allowed by that person,
+naming the release), sent one back with a comment (its post is now
+changes-requested and its action cancelled with the comment) and left one
+unanswered.
 
 - released: 2
 - returned: changes-requested
@@ -157,15 +155,26 @@ each, through the connectors' own ledgers; asked again, it sent nothing more.
 
 ## Silence
 
-The piece nobody answered was never published: its action expired after its
-latest time.
+The piece nobody answered was released by the client's own rule (48 hours, in
+the setting) and published once; the client's screen says it went out because
+no answer came.
 
-**Does not fit:** the silence rule (acts on the documents of a step, not on a
-held action) and the pieces (their documents cannot be made): silence approves
-nothing here, the piece only lapses
+**Does not fit:** the licence read (a client who has sent none is "unsure",
+which a person must release): the road states the operator's verdict
+"not-regulated" on the profile
 
-- action: cancelled
-- post: ready
+- action: done
+- post: public
+- allowedBy:
+  {"by":"silence-rule","setting":"silenceApprovesAfterHours","hours":48}
+
+## Silence refused
+
+A piece of a client whose licence is unsure, and an action that spends money,
+were left unanswered past the client's hours: neither was released by the
+rule, and nothing was sent.
+
+- sent: 0
 
 ## Thirty days
 
@@ -178,7 +187,7 @@ account totals and a list of videos or nothing, never `days[]` and
 `posts[].figures`) and the figures jobs (read `days[]` and `posts[]`, which
 only Meta's connector gives): every TikTok and X day and post fails to read
 
-- readings: {"instagram":{"read":30},"tiktok":{"failed":30},"x":{"failed":30}}
+- readings: {"instagram":{"read":32},"tiktok":{"failed":32},"x":{"failed":32}}
 - published: 13
 
 ## Judged and alarmed
@@ -189,10 +198,10 @@ once; the week of low reach raised one more.
 
 **Does not fit:** figures jobs (raise `days-not-read` under a subject that
 moves each day: the run's start, found by looking back up to 60 days) and a
-platform never read (TikTok, X): 60 alarms in 30 days instead of one each
+platform never read (TikTok, X): 64 alarms in 30 days instead of one each
 
 - verdicts: {"too-few-to-judge":5,"as-expected":3,"ahead":4,"behind":1}
-- alarms: {"days-not-read":60,"post-behind":1,"week-behind":1}
+- alarms: {"days-not-read":64,"post-behind":1,"week-behind":1}
 
 ## Alarms answered
 
@@ -203,8 +212,8 @@ manager, who answered one.
 - answeredByAccountManager:
   ["week-behind/instagram/Reach/2026-W51","post-behind/00000000-0000-4000-8000-0
   00000c0001d"]
-- sentUp: 54
-- stillOpen: 60
+- sentUp: 58
+- stillOpen: 64
 
 ## Learning note
 
@@ -228,7 +237,7 @@ tool; `learning-note` and even `learning note` are read as the tool
 `learning_note`): no calendar can both cite and be released
 
 - calendarTask: blocked
-- escalationTasksBlocked: 99
+- escalationTasksBlocked: 107
 
 ## The month is invoiced
 
