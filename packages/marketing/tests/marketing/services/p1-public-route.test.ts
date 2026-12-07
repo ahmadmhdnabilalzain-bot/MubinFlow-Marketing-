@@ -1,7 +1,7 @@
 // The composed public-figures port: each route, each refusal.
 import { describe, expect, it } from "vitest";
 import {
-  marketingPublicOff, marketingPublicRoute, marketingRefuse,
+  MARKETING_PUBLIC_LAPSED, marketingPublicOff, marketingPublicRoute, marketingRefuse,
   marketingScriptedPublic, type MarketingClock, type MarketingPublicFigures,
   type MarketingScriptedPublic,
 } from "../../../src/marketing";
@@ -66,6 +66,29 @@ describe("the composed public figures port", () => {
       expect(await asks(port, "instagram", "rival"))
         .toMatchObject({ ok: false, code: "rate-limited" });
       expect(provider.test.calls.account).toBe(0);
+    });
+  it("Instagram: a lapsed Meta link falls through, and says so",
+    async () => {
+      const meta: MarketingPublicFigures = {
+        account: async () => marketingRefuse("not-offered",
+          `${MARKETING_PUBLIC_LAPSED}. Meta said 190`),
+        posts: async () => marketingRefuse("not-offered",
+          `${MARKETING_PUBLIC_LAPSED}. Meta said 190`) };
+      const provider = scripted(account("instagram", "rival"));
+      const port = marketingPublicRoute({ meta, provider: provider.port });
+      const a = await asks(port, "instagram", "rival");
+      expect(a.ok).toBe(true);
+      expect(a.account.notRead.at(-1)).toMatchObject({
+        what: "the client's own Meta link" });
+      expect(a.account.notRead.at(-1).why).toMatch(/lapsed/);
+      const p = await port.posts("c1", { ...who("instagram", "rival"),
+        since: "2026-11-01", max: 3 }) as any;
+      expect(p.ok).toBe(true);
+      expect(p.notRead.at(-1).what).toBe("the client's own Meta link");
+      const off = await asks(marketingPublicRoute({ meta,
+        provider: marketingPublicOff() }), "instagram", "rival");
+      expect(off).toMatchObject({ ok: false, code: "not-connected" });
+      expect(off.message).toMatch(/lapsed.*data provider/);
     });
   it("TikTok and Facebook: the provider", async () => {
     const provider = scripted(account("tiktok", "tt1"),
