@@ -74,7 +74,9 @@ describe("client-brief", () => {
     });
     it.each(numbers)("refuses a not known with no one asked at %s", (p) => {
       const bad = { notKnown: nk.notKnown };
-      expect(path(p, bad).startsWith(p)).toBe(true);
+      const top = p.startsWith("body.people.approver")
+        ? "body.people.approver" : p;
+      expect(path(p, bad).startsWith(top)).toBe(true);
     });
     it("refuses a placeholder zero's stand-in text", () => {
       expect(path("body.budget.mediaMonthly", "placeholder"))

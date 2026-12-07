@@ -31,6 +31,7 @@ import {
   marketingStartIndex,
 } from "./gates";
 import type { MarketingHave, MarketingStartIndex } from "./gates";
+import { marketingWaitsFor } from "./brief-standing";
 import { marketingMovesFor } from "./lifecycle-moves";
 import type { MarketingBlocked, MarketingStep }
   from "./lifecycle-moves";
@@ -82,12 +83,16 @@ const Facts = z.object({
   requiredReviewers: z.array(MarketingAgentId).optional(),
   standing: z.array(z.unknown()).optional(),
   triggers: z.array(z.unknown()).optional(),
+  briefUnknown: z.array(z.string()).optional(),
 });
 
 /** What holds for the client now: the period, the level and, at 0, why
  * (`hold`), the scope, the conditions, the client's local date, its
  * standing releases, and the triggers that call for work. A trigger
- * that does not read is answered in `blocked`, the rest still are. */
+ * that does not read is answered in `blocked`, the rest still are.
+ * `briefUnknown` lists the fields of the signed brief that are still
+ * "not known": a start that needs one of them waits, and `blocked`
+ * names the fields. */
 export type MarketingNextFacts = z.input<typeof Facts>;
 
 /** The answer: every step open now, and what cannot move. */
@@ -325,9 +330,30 @@ function assemble(have: D[], given: z.output<typeof Facts>):
   const moves = live.map((d) => marketingMovesFor(d, f));
   const t = triggered(index, seenOf(have), f);
   const starts = selfStarts(live, index, f);
+  const held = awaiting([...starts, ...t.steps], f.briefUnknown ?? []);
   return { ok: true,
     steps: [...moves.flatMap((m) => m.steps).sort(compare),
-      ...[...starts, ...t.steps].sort(compare)],
-    blocked: [...moves.flatMap((m) => m.blocked), ...t.blocked]
-      .sort(compare) };
+      ...held.go.sort(compare)],
+    blocked: [...moves.flatMap((m) => m.blocked), ...t.blocked,
+      ...held.wait].sort(compare) };
+}
+
+/** Starts split by whether the client's answers are all in: a start
+ * that needs a field still "not known" waits and names the fields. */
+function awaiting(starts: readonly MarketingStep[],
+  unknown: readonly string[]):
+  { go: MarketingStep[]; wait: MarketingBlocked[] } {
+  const go: MarketingStep[] = [];
+  const wait: MarketingBlocked[] = [];
+  for (const s of starts) {
+    const fields = marketingWaitsFor(s.artifact, unknown);
+    if (fields.length === 0) go.push(s);
+    else {
+      wait.push({ artifact: s.artifact, version: s.version,
+        ...(s.period === undefined ? {} : { period: s.period }),
+        ...(s.key === undefined ? {} : { key: s.key }), fields,
+        why: "Waits for the client's answer: " + fields.join(", ") });
+    }
+  }
+  return { go, wait };
 }

@@ -5,6 +5,7 @@
 import {
   MarketingPlatformId, type MarketingArtifactSubmitInput,
 } from "@payroll/contract";
+import { marketingUnassumed } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingSizingFor } from "./plan-sizing";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
@@ -13,7 +14,8 @@ type Saw = { discipline: string; version: number };
 type Tier = { tier: string; monthlyContent: string;
   monthlyBoosting?: string;
   buys: { kind: string; perWeek: number }[] };
-type Body = { whatWeSaw?: Saw[]; tiers?: Tier[] };
+type Body = { whatWeSaw?: Saw[]; tiers?: Tier[];
+  assumed?: { field: string }[] };
 
 const SIGNED = ["signed-off", "released"];
 
@@ -30,6 +32,20 @@ async function unsigned(tx: MarketingStoreOps, client: string,
     }
   }
   return null;
+}
+
+/** The refusal for a recommendation that leans on a field the signed
+ * brief leaves "not known" and states no assumption for it. */
+async function unassumed(tx: MarketingStoreOps, client: string,
+  rows: readonly { field: string }[]): Promise<string | null> {
+  const l = await tx.list(client, "document", (d) =>
+    d.envelope.artifact === "client-brief"
+    && SIGNED.includes(d.envelope.status));
+  const top = l.ok ? l.records.map((r) => r.record).sort((a, b) =>
+    b.envelope.version - a.envelope.version)[0] : undefined;
+  const gaps = top === undefined ? [] : marketingUnassumed(top.body, rows);
+  return gaps.length === 0 ? null : "the brief says not known at "
+    + gaps.join(", ") + ": state what the recommendation assumed there";
 }
 
 async function overSized(env: MarketingToolEnv, tx: MarketingStoreOps,
@@ -200,6 +216,7 @@ export async function marketingRecommendCheck(env: MarketingToolEnv,
   const body = i.document.body as Body;
   const why = artifact === "agency-recommendation"
     ? await unsigned(tx, env.run.client, body.whatWeSaw ?? [])
+      ?? await unassumed(tx, env.run.client, body.assumed ?? [])
       ?? await shaped(env, tx, body.tiers ?? [])
       ?? await overSized(env, tx, body.tiers ?? [])
     : null;

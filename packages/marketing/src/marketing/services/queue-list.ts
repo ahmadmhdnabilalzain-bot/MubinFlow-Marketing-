@@ -12,6 +12,7 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingMajorOf } from "./queue-docs";
+import { marketingBriefUnknownOf } from "./orchestrator-facts";
 import {
   marketingGatherFacts, type MarketingFacts, type MarketingItemFacts,
 } from "./queue-facts";
@@ -57,6 +58,8 @@ async function documentEntries(r: Reads, client: string, today: string,
     level: lvl.level, scope: sc.record.inScope, conditions: held.held,
     major: marketingMajorOf(docs.records.map((x) => x.record)),
     standing: st.records.map((x) => x.record),
+    briefUnknown: marketingBriefUnknownOf(docs.records.map((x) =>
+      x.record)),
     ...(lvl.why ? { hold: lvl.why.reason === "paused" ? "paused" as const
       : "no-plan" as const } : {}) });
   if (!steps.ok) return [];

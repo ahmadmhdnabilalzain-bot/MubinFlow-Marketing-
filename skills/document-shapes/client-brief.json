@@ -15,7 +15,8 @@
     {"heading": "9. Brand and assets", "key": "brandAndAssets"},
     {"heading": "10. Channels and history", "key": "channelsAndHistory"},
     {"heading": "11. Baseline", "key": "baseline"},
-    {"heading": "12. Constraints and permits", "key": "constraintsAndPermits"}
+    {"heading": "12. Constraints and permits", "key": "constraintsAndPermits"},
+    {"heading": "13. Questions for the client", "key": "questionsForClient"}
   ],
   "headerKeys": [],
   "body": {
@@ -24,12 +25,18 @@
       "snapshot": {
         "type": "object",
         "properties": {
-          "legalName": {"type": "string", "minLength": 1, "maxLength": 160},
+          "legalName": {
+            "anyOf": [
+              {"type": "string", "minLength": 1, "maxLength": 160},
+              {"$ref": "#/$defs/__schema6"}
+            ]
+          },
           "tradeName": {"type": "string", "minLength": 1, "maxLength": 120},
           "licenceAuthority": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 160
+            "anyOf": [
+              {"type": "string", "minLength": 1, "maxLength": 160},
+              {"$ref": "#/$defs/__schema6"}
+            ]
           },
           "licenceNumber": {
             "anyOf": [
@@ -37,8 +44,18 @@
               {"$ref": "#/$defs/__schema6"}
             ]
           },
-          "zone": {"type": "string", "enum": ["mainland", "free-zone"]},
-          "address": {"type": "string", "minLength": 1, "maxLength": 200},
+          "zone": {
+            "anyOf": [
+              {"type": "string", "enum": ["mainland", "free-zone"]},
+              {"$ref": "#/$defs/__schema6"}
+            ]
+          },
+          "address": {
+            "anyOf": [
+              {"type": "string", "minLength": 1, "maxLength": 200},
+              {"$ref": "#/$defs/__schema6"}
+            ]
+          },
           "phone": {
             "anyOf": [
               {"type": "string", "minLength": 1, "maxLength": 40},
@@ -68,7 +85,12 @@
             "type": "array",
             "items": {"$ref": "#/$defs/__schema9"}
           },
-          "contractStart": {"$ref": "#/$defs/__schema2"},
+          "contractStart": {
+            "anyOf": [
+              {"$ref": "#/$defs/__schema2"},
+              {"$ref": "#/$defs/__schema6"}
+            ]
+          },
           "businessModel": {"type": "string", "minLength": 1, "maxLength": 300},
           "revenueDrivers": {
             "minItems": 1,
@@ -98,63 +120,88 @@
         "type": "object",
         "properties": {
           "decisionMaker": {
-            "type": "object",
-            "properties": {
-              "name": {"$ref": "#/$defs/__schema11"},
-              "role": {"$ref": "#/$defs/__schema12"},
-              "language": {"$ref": "#/$defs/__schema8"}
-            },
-            "required": ["name", "role", "language"],
-            "additionalProperties": false
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "name": {"$ref": "#/$defs/__schema11"},
+                  "role": {"$ref": "#/$defs/__schema12"},
+                  "language": {"$ref": "#/$defs/__schema8"}
+                },
+                "required": ["name", "role", "language"],
+                "additionalProperties": false
+              },
+              {"$ref": "#/$defs/__schema6"}
+            ]
           },
           "approver": {
-            "type": "object",
-            "properties": {
-              "name": {"$ref": "#/$defs/__schema11"},
-              "role": {"$ref": "#/$defs/__schema12"},
-              "turnaroundWorkingDays": {
-                "anyOf": [
-                  {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991
-                  },
-                  {"$ref": "#/$defs/__schema6"}
-                ]
-              }
-            },
-            "required": ["name", "role", "turnaroundWorkingDays"],
-            "additionalProperties": false
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "name": {"$ref": "#/$defs/__schema11"},
+                  "role": {"$ref": "#/$defs/__schema12"},
+                  "turnaroundWorkingDays": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {"$ref": "#/$defs/__schema6"}
+                    ]
+                  }
+                },
+                "required": ["name", "role", "turnaroundWorkingDays"],
+                "additionalProperties": false
+              },
+              {"$ref": "#/$defs/__schema6"}
+            ]
           },
           "dayToDayContact": {
-            "type": "object",
-            "properties": {
-              "name": {"$ref": "#/$defs/__schema11"},
-              "role": {"$ref": "#/$defs/__schema12"},
-              "languages": {
-                "minItems": 1,
-                "type": "array",
-                "items": {"$ref": "#/$defs/__schema8"}
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "name": {"$ref": "#/$defs/__schema11"},
+                  "role": {"$ref": "#/$defs/__schema12"},
+                  "languages": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {"$ref": "#/$defs/__schema8"}
+                  },
+                  "hoursReachable": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                },
+                "required": ["name", "role", "languages", "hoursReachable"],
+                "additionalProperties": false
               },
-              "hoursReachable": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 80
-              }
-            },
-            "required": ["name", "role", "languages", "hoursReachable"],
-            "additionalProperties": false
+              {"$ref": "#/$defs/__schema6"}
+            ]
           },
-          "brandVoiceOwner": {"$ref": "#/$defs/__schema13"},
+          "brandVoiceOwner": {
+            "anyOf": [
+              {"$ref": "#/$defs/__schema13"},
+              {"$ref": "#/$defs/__schema6"}
+            ]
+          },
           "veto": {
-            "type": "object",
-            "properties": {
-              "name": {"$ref": "#/$defs/__schema11"},
-              "role": {"$ref": "#/$defs/__schema12"},
-              "on": {"type": "string", "minLength": 1, "maxLength": 200}
-            },
-            "required": ["name", "role", "on"],
-            "additionalProperties": false
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "name": {"$ref": "#/$defs/__schema11"},
+                  "role": {"$ref": "#/$defs/__schema12"},
+                  "on": {"type": "string", "minLength": 1, "maxLength": 200}
+                },
+                "required": ["name", "role", "on"],
+                "additionalProperties": false
+              },
+              {"$ref": "#/$defs/__schema6"}
+            ]
           }
         },
         "required": [
@@ -286,8 +333,13 @@
             ]
           },
           "platformPayer": {
-            "type": "string",
-            "enum": ["client-card", "agency-card", "invoiced"]
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["client-card", "agency-card", "invoiced"]
+              },
+              {"$ref": "#/$defs/__schema6"}
+            ]
           },
           "resultsBoughtAtCeiling": {"$ref": "#/$defs/__schema19"},
           "extraResultsNeeded": {"$ref": "#/$defs/__schema19"},
@@ -358,8 +410,10 @@
           },
           "secondSegment": {"type": "string", "minLength": 1, "maxLength": 300},
           "buyerVersusUser": {
-            "type": "string",
-            "enum": ["same-person", "different-people"]
+            "anyOf": [
+              {"type": "string", "enum": ["same-person", "different-people"]},
+              {"$ref": "#/$defs/__schema6"}
+            ]
           },
           "sourceOfClaims": {"$ref": "#/$defs/__schema20"},
           "statedBy": {
@@ -439,8 +493,18 @@
             "type": "array",
             "items": {"$ref": "#/$defs/__schema22"}
           },
-          "whoAnswers": {"type": "string", "minLength": 1, "maxLength": 200},
-          "openingHours": {"type": "string", "minLength": 1, "maxLength": 200},
+          "whoAnswers": {
+            "anyOf": [
+              {"type": "string", "minLength": 1, "maxLength": 200},
+              {"$ref": "#/$defs/__schema6"}
+            ]
+          },
+          "openingHours": {
+            "anyOf": [
+              {"type": "string", "minLength": 1, "maxLength": 200},
+              {"$ref": "#/$defs/__schema6"}
+            ]
+          },
           "responseTime": {
             "type": "object",
             "properties": {
@@ -455,7 +519,12 @@
             "required": ["typical", "range"],
             "additionalProperties": false
           },
-          "enquiryToSale": {"type": "string", "minLength": 1, "maxLength": 600},
+          "enquiryToSale": {
+            "anyOf": [
+              {"type": "string", "minLength": 1, "maxLength": 600},
+              {"$ref": "#/$defs/__schema6"}
+            ]
+          },
           "offerTerms": {
             "type": "object",
             "properties": {
@@ -509,7 +578,12 @@
             "minLength": 1,
             "maxLength": 300
           },
-          "approvalRoute": {"type": "string", "minLength": 1, "maxLength": 300},
+          "approvalRoute": {
+            "anyOf": [
+              {"type": "string", "minLength": 1, "maxLength": 300},
+              {"$ref": "#/$defs/__schema6"}
+            ]
+          },
           "reputation": {"type": "string", "minLength": 1, "maxLength": 300},
           "strategicPriorities": {
             "minItems": 1,
@@ -543,7 +617,12 @@
               "additionalProperties": false
             }
           },
-          "ranBefore": {"type": "string", "minLength": 1, "maxLength": 300},
+          "ranBefore": {
+            "anyOf": [
+              {"type": "string", "minLength": 1, "maxLength": 300},
+              {"$ref": "#/$defs/__schema6"}
+            ]
+          },
           "claimedResults": {
             "anyOf": [
               {"type": "string", "minLength": 1, "maxLength": 300},
@@ -596,7 +675,12 @@
               "type": "object",
               "properties": {
                 "permit": {"type": "string", "minLength": 1, "maxLength": 160},
-                "status": {"type": "string", "enum": ["held", "outstanding"]},
+                "status": {
+                  "anyOf": [
+                    {"type": "string", "enum": ["held", "outstanding"]},
+                    {"$ref": "#/$defs/__schema6"}
+                  ]
+                },
                 "number": {
                   "anyOf": [
                     {"type": "string", "minLength": 1, "maxLength": 60},
@@ -645,6 +729,34 @@
           "blackoutDates"
         ],
         "additionalProperties": false
+      },
+      "questionsForClient": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "questions": {
+                "minItems": 1,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema27"}
+              }
+            },
+            "required": ["questions"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "notApplicable": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": ["notApplicable"],
+            "additionalProperties": false
+          }
+        ]
       }
     },
     "required": [
@@ -659,7 +771,8 @@
       "brandAndAssets",
       "channelsAndHistory",
       "baseline",
-      "constraintsAndPermits"
+      "constraintsAndPermits",
+      "questionsForClient"
     ],
     "additionalProperties": false,
     "$defs": {
@@ -1081,6 +1194,20 @@
           }
         },
         "required": ["number", "value", "sourceAndWindow", "trackingClass"],
+        "additionalProperties": false
+      },
+      "__schema27": {
+        "type": "object",
+        "properties": {
+          "field": {"type": "string", "minLength": 1, "maxLength": 120},
+          "group": {
+            "type": "string",
+            "enum": ["business", "people", "money", "customers", "access"]
+          },
+          "ask": {"type": "string", "minLength": 1, "maxLength": 300},
+          "why": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["field", "group", "ask", "why"],
         "additionalProperties": false
       }
     }

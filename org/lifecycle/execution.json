@@ -103,6 +103,10 @@
           "holdsWhen": ["paid-search"]
         }
       ],
+      "needsFields": [
+        "budget.mediaMonthly",
+        "budget.platformPayer"
+      ],
       "cadence": "quarterly",
       "clientApproval": "always",
       "release": true,
@@ -128,6 +132,9 @@
           "whenId": "campaign-is-search",
           "holdsWhen": ["paid-search"]
         }
+      ],
+      "needsFields": [
+        "budget.platformPayer"
       ],
       "cadence": "per-campaign",
       "perCampaignStart": true,

@@ -569,6 +569,88 @@
         "notKnown": "Faisal lists clinic closures by 2026-12-11",
         "askedOf": "Faisal, the decision-maker"
       }
+    },
+    "questionsForClient": {
+      "questions": [
+        {
+          "field": "snapshot.licenceNumber",
+          "group": "access",
+          "ask": "What is your trade licence number?",
+          "why": "It goes on every document that names you."
+        },
+        {
+          "field": "snapshot.phone",
+          "group": "business",
+          "ask": "Which phone number do customers call?",
+          "why": "We copy it from your site; you confirm."
+        },
+        {
+          "field": "snapshot.customerLanguageShare",
+          "group": "customers",
+          "ask": "What share of customers speak Arabic, and English?",
+          "why": "It sets the language of each piece."
+        },
+        {
+          "field": "goalTargetCeilingLeadDefinition.capacityCeiling",
+          "group": "business",
+          "ask": "How many patients can you serve a month?",
+          "why": "A target above capacity makes a queue."
+        },
+        {
+          "field": "budget.vatBasis",
+          "group": "money",
+          "ask": "Are your budget figures with VAT or without?",
+          "why": "Otherwise a fifth could be counted wrongly."
+        },
+        {
+          "field": "competitors.3.siteAddress",
+          "group": "customers",
+          "ask": "Which clinic did Dr Reem mean, and its website?",
+          "why": "We study it only from what it publishes."
+        },
+        {
+          "field": "offerAndSalesProcess.pricePoints.1.amount",
+          "group": "money",
+          "ask": "Please send the programme price list.",
+          "why": "We cannot judge a booking's cost without it."
+        },
+        {
+          "field": "channelsAndHistory.claimedResults",
+          "group": "business",
+          "ask": "What did earlier marketing bring, as you recall?",
+          "why": "It shows what to test first."
+        },
+        {
+          "field": "baseline.numbers.4.value",
+          "group": "access",
+          "ask": "Please export the last 90 days of bookings.",
+          "why": "Every target is measured from this line."
+        },
+        {
+          "field": "baseline.numbers.5.value",
+          "group": "access",
+          "ask": "When did booking tracking start?",
+          "why": "Until it runs, no result can be read."
+        },
+        {
+          "field": "constraintsAndPermits.permits.0.number",
+          "group": "access",
+          "ask": "What is the advertisement licence number?",
+          "why": "No paid advertising runs before it."
+        },
+        {
+          "field": "constraintsAndPermits.capacityLimits",
+          "group": "business",
+          "ask": "How many doctor hours a month take new patients?",
+          "why": "It sets the ceiling of every plan."
+        },
+        {
+          "field": "constraintsAndPermits.blackoutDates",
+          "group": "business",
+          "ask": "On which dates is the clinic closed?",
+          "why": "We keep posts off those dates."
+        }
+      ]
     }
   }
 }

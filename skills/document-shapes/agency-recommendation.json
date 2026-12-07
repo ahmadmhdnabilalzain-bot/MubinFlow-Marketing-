@@ -9,6 +9,7 @@
     {"heading": "Tiers", "key": "tiers"},
     {"heading": "What is measured", "key": "measures"},
     {"heading": "What we advise against", "key": "notDoing"},
+    {"heading": "What we assumed", "key": "assumed"},
     {"heading": "Questions for you", "key": "openQuestions"},
     {"heading": "The choice", "key": "ask"}
   ],
@@ -24,8 +25,9 @@
       "tiers": {"$ref": "#/$defs/__schema19"},
       "measures": {"$ref": "#/$defs/__schema34"},
       "notDoing": {"$ref": "#/$defs/__schema36"},
-      "openQuestions": {"$ref": "#/$defs/__schema38"},
-      "ask": {"$ref": "#/$defs/__schema39"}
+      "assumed": {"$ref": "#/$defs/__schema38"},
+      "openQuestions": {"$ref": "#/$defs/__schema39"},
+      "ask": {"$ref": "#/$defs/__schema40"}
     },
     "required": [
       "summary",
@@ -36,6 +38,7 @@
       "tiers",
       "measures",
       "notDoing",
+      "assumed",
       "openQuestions",
       "ask"
     ],
@@ -672,9 +675,22 @@
       "__schema37": {"type": "string", "minLength": 1, "maxLength": 300},
       "__schema38": {
         "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "field": {"type": "string", "minLength": 1, "maxLength": 120},
+            "assumed": {"type": "string", "minLength": 1, "maxLength": 300},
+            "because": {"type": "string", "minLength": 1, "maxLength": 300}
+          },
+          "required": ["field", "assumed", "because"],
+          "additionalProperties": false
+        }
+      },
+      "__schema39": {
+        "type": "array",
         "items": {"type": "string", "minLength": 1, "maxLength": 300}
       },
-      "__schema39": {"type": "string", "minLength": 1, "maxLength": 600}
+      "__schema40": {"type": "string", "minLength": 1, "maxLength": 600}
     }
   }
 }

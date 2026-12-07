@@ -46,6 +46,8 @@ export type MarketingBlocked = {
   version?: number;
   period?: string;
   key?: string;
+  /** The brief fields still "not known" that this document waits for. */
+  fields?: string[];
   why: string;
 };
 

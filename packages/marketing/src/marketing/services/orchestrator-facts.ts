@@ -7,8 +7,8 @@ import {
   type MarketingStoredDocument,
 } from "@payroll/contract";
 import {
-  marketingCarriesArabic, marketingClientFacts, marketingConditions,
-  marketingLevel, marketingScope,
+  marketingBriefAsks, marketingCarriesArabic, marketingClientFacts,
+  marketingConditions, marketingLevel, marketingScope,
   type MarketingHaveDoc,
 } from "@payroll/engine/marketing";
 import {
@@ -27,6 +27,8 @@ export type MarketingView = {
   docs: MarketingStoredDocument[]; have: MarketingHaveDoc[];
   arabicCheck: boolean; replies: "client" | "agents" | null;
   regulated: boolean; paidAdvertising: "allowed" | "prohibited" | "unknown";
+  /** The fields of the signed client brief still "not known". */
+  briefUnknown: string[];
 };
 
 /** Why the facts could not be read. */
@@ -42,6 +44,17 @@ function majorOf(docs: readonly Doc[]): boolean {
     === "marketing-strategy").sort((a, b) => b.envelope.version
     - a.envelope.version)[0];
   return top?.major === true;
+}
+
+const SIGNED = ["signed-off", "released"];
+
+/** The brief fields still "not known" in the latest signed brief. */
+export function marketingBriefUnknownOf(docs: readonly Doc[]): string[] {
+  const top = docs.filter((d) => d.envelope.artifact === "client-brief"
+    && SIGNED.includes(d.envelope.status)).sort((a, b) =>
+    b.envelope.version - a.envelope.version)[0];
+  return top === undefined ? []
+    : marketingBriefAsks(top.body).map((a) => a.field);
 }
 
 function haveOf(d: Doc): MarketingHaveDoc {
@@ -120,5 +133,6 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     have: stored.map(haveOf),
     arabicCheck: st.record.arabicCheck, replies: st.record.replies,
     regulated: marketingMustReleasePublic(pr.record),
-    paidAdvertising: marketingPaidOf(pr.record) } });
+    paidAdvertising: marketingPaidOf(pr.record),
+    briefUnknown: marketingBriefUnknownOf(stored) } });
 }

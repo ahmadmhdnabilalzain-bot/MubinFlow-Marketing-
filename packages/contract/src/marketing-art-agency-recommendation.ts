@@ -100,6 +100,13 @@ const NotDoing = marketingSection({
   claimsWeWillNotMake: z.array(text(1, 300)).min(1),
 });
 
+// Where the brief says "not known", what the recommendation assumed.
+const Assumed = z.strictObject({
+  field: text(1, 120),
+  assumed: marketingProse(300),
+  because: marketingProse(300),
+});
+
 const fils = (m: string) => Number(m.replace(".", ""));
 
 /** The body of the agency's recommendation. */
@@ -112,6 +119,7 @@ export const MarketingAgencyRecommendationBody = marketingSection({
   tiers: marketingTable(Tier, { min: 3, max: 3 }),
   measures: Measures,
   notDoing: NotDoing,
+  assumed: marketingTable(Assumed),
   openQuestions: z.array(text(1, 300)),
   ask: marketingNoPromise(600),
 }).superRefine((b, ctx) => {
@@ -193,6 +201,7 @@ export const MARKETING_AGENCY_RECOMMENDATION_SECTIONS = {
   "Tiers": "tiers",
   "What is measured": "measures",
   "What we advise against": "notDoing",
+  "What we assumed": "assumed",
   "Questions for you": "openQuestions",
   "The choice": "ask",
 } as const;

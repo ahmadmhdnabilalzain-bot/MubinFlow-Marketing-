@@ -42,6 +42,11 @@
         "v1 before the strategy",
         "v2 after it"
       ],
+      "needsFields": [
+        "goalTargetCeilingLeadDefinition.metric",
+        "goalTargetCeilingLeadDefinition.baselineValue",
+        "goalTargetCeilingLeadDefinition.targetValue"
+      ],
       "cadence": "once",
       "clientApproval": "none",
       "release": false
@@ -92,6 +97,11 @@
           "clientApproved": true
         }
       ],
+      "needsFields": [
+        "goalTargetCeilingLeadDefinition.baselineValue",
+        "goalTargetCeilingLeadDefinition.targetValue",
+        "goalTargetCeilingLeadDefinition.targetDate"
+      ],
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
@@ -104,6 +114,10 @@
           "status": "signed-off",
           "clientApproved": true
         }
+      ],
+      "needsFields": [
+        "budget.mediaMonthly",
+        "budget.vatBasis"
       ],
       "cadence": "monthly",
       "clientApproval": "always",

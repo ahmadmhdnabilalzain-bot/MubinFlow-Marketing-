@@ -5,6 +5,7 @@ import {
   MarketingEvidence,
   MarketingMeasure,
   marketingKnownAsked,
+  marketingOptionalSection,
   marketingOrNotApplicable,
   marketingProse,
   marketingSection,
@@ -13,6 +14,8 @@ import {
 import { marketingArtifact } from "./marketing-envelope";
 
 const Who = z.strictObject({ name: text(1, 80), role: text(1, 120) });
+// What only the client knows may be "not known", with who is asked.
+const KA = marketingKnownAsked;
 const Reckoning = z.strictObject({
   results: marketingKnownAsked(MarketingCount),
   arithmetic: text(1, 160),
@@ -20,12 +23,12 @@ const Reckoning = z.strictObject({
 const Dated = z.strictObject({ from: IsoDate, to: IsoDate });
 
 const Snapshot = marketingSection({
-  legalName: text(1, 160),
+  legalName: KA(text(1, 160)),
   tradeName: text(1, 120),
-  licenceAuthority: text(1, 160),
-  licenceNumber: marketingKnownAsked(text(1, 60)),
-  zone: z.enum(["mainland", "free-zone"]),
-  address: text(1, 200),
+  licenceAuthority: KA(text(1, 160)),
+  licenceNumber: KA(text(1, 60)),
+  zone: KA(z.enum(["mainland", "free-zone"])),
+  address: KA(text(1, 200)),
   phone: marketingKnownAsked(text(1, 40)),
   website: text(1, 200),
   business: text(1, 400),
@@ -33,21 +36,21 @@ const Snapshot = marketingSection({
   customerLanguages: z.array(Lang).min(1),
   customerLanguageShare: marketingKnownAsked(text(1, 120)),
   serviceLines: z.array(text(1, 120)).min(1),
-  contractStart: IsoDate,
+  contractStart: KA(IsoDate),
   businessModel: text(1, 300).optional(),
   revenueDrivers: z.array(text(1, 200)).min(1).optional(),
 });
 
 const People = marketingSection({
-  decisionMaker: Who.extend({ language: Lang }),
-  approver: Who.extend({ turnaroundWorkingDays:
-    marketingKnownAsked(z.number().int().min(0)) }),
-  dayToDayContact: Who.extend({
+  decisionMaker: KA(Who.extend({ language: Lang })),
+  approver: KA(Who.extend({ turnaroundWorkingDays:
+    KA(z.number().int().min(0)) })),
+  dayToDayContact: KA(Who.extend({
     languages: z.array(Lang).min(1),
     hoursReachable: text(1, 80),
-  }),
-  brandVoiceOwner: Who,
-  veto: Who.extend({ on: text(1, 200) }),
+  })),
+  brandVoiceOwner: KA(Who),
+  veto: KA(Who.extend({ on: text(1, 200) })),
 });
 
 const BusinessGoal = marketingSection({
@@ -80,7 +83,7 @@ const Budget = marketingSection({
   mediaMonthly: marketingKnownAsked(Money),
   vatBasis: marketingKnownAsked(z.enum(["included", "excluded"])),
   agencyFee: marketingKnownAsked(Money),
-  platformPayer: z.enum(["client-card", "agency-card", "invoiced"]),
+  platformPayer: KA(z.enum(["client-card", "agency-card", "invoiced"])),
   resultsBoughtAtCeiling: Reckoning,
   extraResultsNeeded: Reckoning,
   coverage: z.strictObject({
@@ -98,7 +101,7 @@ const Customers = marketingSection({
   idealCustomerTrigger: text(1, 300),
   idealCustomerObjection: text(1, 300),
   secondSegment: text(1, 300),
-  buyerVersusUser: z.enum(["same-person", "different-people"]),
+  buyerVersusUser: KA(z.enum(["same-person", "different-people"])),
   sourceOfClaims: MarketingEvidence,
   statedBy: marketingTable(Who, { min: 1 }),
 });
@@ -119,13 +122,13 @@ const OfferAndSalesProcess = marketingSection({
   marginPercent: marketingKnownAsked(MarketingMeasure),
   enquiryChannels: z.array(
     z.enum(["phone", "whatsapp", "form", "email", "walk-in"])).min(1),
-  whoAnswers: text(1, 200),
-  openingHours: text(1, 200),
+  whoAnswers: KA(text(1, 200)),
+  openingHours: KA(text(1, 200)),
   responseTime: z.strictObject({
     typical: marketingKnownAsked(MarketingMeasure),
     range: text(1, 200),
   }),
-  enquiryToSale: marketingProse(600),
+  enquiryToSale: KA(marketingProse(600)),
   offerTerms: z.strictObject({
     eligibility: text(1, 300),
     limits: text(1, 300),
@@ -142,7 +145,7 @@ const BrandAndAssets = marketingSection({
     finding: text(1, 300),
   }), { min: 1 }),
   toneOfVoiceObserved: text(1, 300),
-  approvalRoute: text(1, 300),
+  approvalRoute: KA(text(1, 300)),
   reputation: text(1, 300).optional(),
   strategicPriorities: z.array(text(1, 200)).min(1).optional(),
   forbiddenClaims: z.array(text(1, 300)).optional(),
@@ -153,7 +156,7 @@ const ChannelsAndHistory = marketingSection({
     account: text(1, 160),
     owner: text(1, 120),
   })),
-  ranBefore: text(1, 300),
+  ranBefore: KA(text(1, 300)),
   claimedResults: marketingKnownAsked(text(1, 300)),
   neverTried: z.array(text(1, 160)),
   conversionEvents: z.union([z.literal("none"), marketingTable(
@@ -178,13 +181,25 @@ const Baseline = marketingSection({
 const ConstraintsAndPermits = marketingSection({
   permits: marketingTable(z.strictObject({
     permit: text(1, 160),
-    status: z.enum(["held", "outstanding"]),
+    status: KA(z.enum(["held", "outstanding"])),
     number: marketingKnownAsked(text(1, 60)),
   })),
   claimsRestrictions: z.array(text(1, 300)),
   seasonality: text(1, 200),
   capacityLimits: marketingKnownAsked(text(1, 200)),
   blackoutDates: marketingKnownAsked(z.array(Dated)),
+});
+
+// The questions for the client: the brief's not-knowns, grouped and
+// worded for the client. Present while any is open; else not applicable.
+const Question = z.strictObject({
+  field: text(1, 120),
+  group: z.enum(["business", "people", "money", "customers", "access"]),
+  ask: text(1, 300),
+  why: text(1, 300),
+});
+const Questions = marketingOptionalSection({
+  questions: marketingTable(Question, { min: 1 }),
 });
 
 /** The body of the client brief: one key per section of the template. */
@@ -201,6 +216,7 @@ export const MarketingClientBriefBody = z.strictObject({
   channelsAndHistory: ChannelsAndHistory,
   baseline: Baseline,
   constraintsAndPermits: ConstraintsAndPermits,
+  questionsForClient: Questions,
 });
 export type MarketingClientBriefBody =
   z.infer<typeof MarketingClientBriefBody>;
@@ -225,4 +241,5 @@ export const MARKETING_CLIENT_BRIEF_SECTIONS = {
   "10. Channels and history": "channelsAndHistory",
   "11. Baseline": "baseline",
   "12. Constraints and permits": "constraintsAndPermits",
+  "13. Questions for the client": "questionsForClient",
 } as const;
