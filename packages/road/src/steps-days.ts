@@ -5,7 +5,7 @@ import { expect } from "vitest";
 import {
   asAgent, drain, enterTargets, oneDay, openService,
 } from "./figures";
-import { bindRelease, enterPiece } from "./pieces";
+import { enterPiece } from "./pieces";
 import { WORDS, type Road } from "./road";
 import { walk } from "./steps-study";
 
@@ -23,7 +23,6 @@ async function dailyPost(r: Road, k: number) {
   const rel: any = await w.services.queue.release({ session, client,
     shown: [{ action: p.action.id, hash: e.prepared.payload.hash }] });
   expect(rel.ok, JSON.stringify(rel)).toBe(true);
-  await bindRelease(w, client, p.action.id);
   return p;
 }
 
@@ -51,6 +50,10 @@ export async function thirtyDays(r: Road) {
   const { w, client } = r;
   const svc = openService(w);
   await enterTargets(w, client, "2026-12", "2026-12-07");
+  // the service ticked twice for silence: those days were read then
+  const early: any = await w.ports.store.list(client, "daily-reading");
+  const pre = early.records.filter((x: any) => x.record.platform
+    === "instagram").length;
   const first = w.time.iso();
   for (let d = 0; d < 30; d += 1) {
     if (d < WORDS.length) await dailyPost(r, d);
@@ -66,7 +69,7 @@ export async function thirtyDays(r: Road) {
     const k = x.record.platform;
     (by[k] ??= {})[x.record.state] = (by[k]?.[x.record.state] ?? 0) + 1;
   }
-  expect(by["instagram"]).toEqual({ read: 30 });
+  expect(by["instagram"]).toEqual({ read: pre + 30 });
   const posts: any = await w.ports.store.list(client, "post",
     (p: any) => p.platform === "instagram");
   const pub = posts.records.filter((p: any) => p.record.state

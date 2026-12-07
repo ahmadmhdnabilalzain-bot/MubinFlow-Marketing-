@@ -49,6 +49,10 @@ export const MarketingAllowedBy = z.discriminatedUnion("by", [
   z.strictObject({ by: z.literal("person"), release: MarketingId }),
   z.strictObject({ by: z.literal("awaiting"),
     person: MarketingReleasePerson }),
+  /** The client's own silence rule: the setting and the hours it named. */
+  z.strictObject({ by: z.literal("silence-rule"),
+    setting: z.literal("silenceApprovesAfterHours"),
+    hours: z.number().int().min(1).max(720) }),
 ]);
 
 /** Where a stored action stands. */
@@ -92,6 +96,10 @@ function checkAllowed(classId: string, by: Allowed, ctx: Ctx) {
   if (by.by === "awaiting" && c.person !== by.person) {
     fail(ctx, ["allowedBy", "person"],
       `${classId} waits for the ${c.person}`);
+  }
+  if (by.by === "silence-rule" && (c.kind !== "public"
+    || c.person !== "client")) {
+    fail(ctx, ["allowedBy", "by"], `${classId} is never allowed by silence`);
   }
   if (by.by === "protective" && c.kind !== "protective") {
     fail(ctx, ["allowedBy", "by"], `${classId} is not protective`);
@@ -140,6 +148,8 @@ export const MarketingAction = z.strictObject({
   attempts: z.number().int().min(0),
   leaseUntil: Timestamp.optional(),
   awaitingSince: Timestamp.optional(),
+  /** When the client was first shown it in their queue. */
+  shownAt: Timestamp.optional(),
   /** The latest time it may still be carried out; after it a held
    * action expires. Not before the due time. */
   notAfter: Timestamp.optional(),

@@ -119,6 +119,8 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
   return marketingRecordAct(env.ports.store, { client, piece: id, pass,
     n, act: j.act, engine: j.engine, device: j.out?.device ?? "none",
     machineMs: j.out?.machineMs ?? 0, ...(file && !bad ? { file } : {}),
+    ...(j.act === "export" && j.out?.delivered
+      ? { profile: j.out.delivered } : {}),
     outcome: j.state === "done" && !bad ? "done"
       : j.state === "failed" || j.state === "not-connected" ? "failed"
         : "refused",

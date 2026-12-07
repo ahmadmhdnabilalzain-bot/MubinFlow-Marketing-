@@ -8,7 +8,12 @@ import { randomUUID } from "node:crypto";
 import { joinedJobs } from "./joined";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
-import { approveBySilence, type SilenceDone } from "./silence";
+import {
+  marketingMakePosts, marketingSilenceSweep,
+} from "@payroll/marketing/marketing";
+import {
+  approveBySilence, rulesOf, type SilenceDone,
+} from "./silence";
 import { serviceSettings, type ServiceSettings } from "./settings";
 import { statusKeeper } from "./status";
 import type { JobPorts, ServiceHost } from "./types";
@@ -26,6 +31,12 @@ export type ServiceOptions = {
 export type TickReport = {
   tick: number; clients: number; ran: number; walks: number;
   silence: (SilenceDone & { client: string })[];
+  /** The posts the signed pieces of the client have: made or kept. */
+  posts: { client: string; slot: string; platform: string;
+    post: string }[];
+  /** Held posts released by the rule. */
+  pieces: { client: string; action: string; hours: number;
+    window: number }[];
   jobs: (JobRan & { client: string })[];
   waiting: { client: string; why: string }[];
 };
@@ -128,6 +139,15 @@ export function createService(o: ServiceOptions) {
     }
     const done = await approveBySilence(host.ports, records, r.work, now.at);
     for (const d of done) report.silence.push({ ...d, client });
+    const win = (await rulesOf(records, client, host.ports)).silenceHours;
+    for (const d of await marketingSilenceSweep(host.ports, client,
+      now.at, win)) report.pieces.push({ ...d, client });
+    for (const m of await marketingMakePosts(host.ports.store, client)) {
+      if (m.post) report.posts.push({ client, slot: m.slot,
+        platform: m.platform, post: m.post });
+      else if (m.why?.startsWith("no file")) report.waiting.push({ client,
+        why: `${m.slot}: ${m.why}` });
+    }
     if (done.length > 0) {
       const again = await readWork(host.ports, client, period);
       if (again.ok) r = again;
@@ -148,7 +168,7 @@ export function createService(o: ServiceOptions) {
   async function tick(): Promise<TickReport> {
     n += 1;
     const report: TickReport = { tick: n, clients: 0, ran: 0, walks: 0,
-      silence: [], jobs: [], waiting: [] };
+      silence: [], pieces: [], posts: [], jobs: [], waiting: [] };
     const now = await nowOf();
     if (now === null) {
       await keep.beat(new Date().toISOString(), { lastError: "no clock" });

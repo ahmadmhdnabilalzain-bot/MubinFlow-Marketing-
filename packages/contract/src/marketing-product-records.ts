@@ -112,6 +112,9 @@ export const MarketingFinishingAct = z.strictObject({
   device: text(1, 60),
   machineMs: z.number().int().min(0),
   file: MarketingFileRef.optional(),
+  /** The delivery profile an export passed, e.g. `instagram.feed-image`:
+   * what tells which platform a file was made for. */
+  profile: text(1, 60).optional(),
   outcome: z.enum(["done", "refused", "failed"]),
   reason: text(1, 300).optional(),
   at: Timestamp,

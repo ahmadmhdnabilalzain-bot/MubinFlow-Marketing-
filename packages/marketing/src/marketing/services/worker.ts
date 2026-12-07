@@ -132,18 +132,20 @@ export function marketingWorker(
   options: MarketingWorkerOptions = {},
 ): MarketingWorker {
   const retryOf = () => retryFor(deps, options);
-  const lock = { owner: `worker-${randomUUID()}`,
-    ttlSeconds: options.leaseSeconds ?? 120 };
+  // one owner for each run: two runs of one process are two workers, and
+  // the run lease keeps the second from the first's client
+  const lock = () => ({ owner: `worker-${randomUUID()}`,
+    ttlSeconds: options.leaseSeconds ?? 120 });
   const may = <T extends object>(f: () => Promise<
     MarketingAnswer<T, MarketingWorkerCode>>) =>
     marketingHolds(cap, "worker") ? f()
       : Promise.resolve(no("not-permitted", "no worker capability"));
   return {
     runDue: (input) => door(Run, input, () => may(async () =>
-      runAll(deps, cap, await retryOf(), lock))),
+      runAll(deps, cap, await retryOf(), lock()))),
     runClient: (input) => door(Client, input, (v) => may(async () =>
-      runOneClient(deps, cap, await retryOf(), lock, v.client))),
+      runOneClient(deps, cap, await retryOf(), lock(), v.client))),
     confirmHolder: (input) => door(Confirm, input, (v) => may(async () =>
-      confirm(deps, await retryOf(), lock, v))),
+      confirm(deps, await retryOf(), lock(), v))),
   };
 }
