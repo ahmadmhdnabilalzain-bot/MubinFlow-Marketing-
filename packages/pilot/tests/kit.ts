@@ -71,6 +71,19 @@ export function scripted(seen: MarketingTask[] = [],
       if (t.artifact === "community-rules" && doc?.body?.machineBoundaries) {
         doc.body.machineBoundaries.sendAlone = [];
       }
+      // the media budget of the brief is the boosting sum the client
+      // entered at set-up, where it entered one
+      const bb = doc?.body as { budget?: Record<string, unknown>;
+        questionsForClient?: { questions?: { field: string }[] } } | undefined;
+      if (t.artifact === "client-brief" && bb?.budget) {
+        const cap = await ceilings(r);
+        if (cap) {
+          bb.budget["mediaMonthly"] = cap.boostingAndOthers;
+          bb.questionsForClient = { questions: (bb.questionsForClient
+            ?.questions ?? []).filter((q) =>
+            q.field !== "budget.mediaMonthly") };
+        }
+      }
       // a tier with a publishing action states a plan, asked of the
       // product's own sizing as its upper bound: a tier with none names
       // no pieces. `excess` pieces more than the sizing holds is refused

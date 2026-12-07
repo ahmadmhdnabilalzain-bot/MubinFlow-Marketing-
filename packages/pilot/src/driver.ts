@@ -178,10 +178,6 @@ async function stop(p: Pilot, d: Decisions, state: Stop["state"],
   waiting: MarketingStep[], sessionOf: SessionOf, notes: string[]):
   Promise<Stop> {
   const lines: string[] = [];
-  const sent = await sendQuestions(p, d.client);
-  if (sent !== null) {
-    lines.push(`The questions for the client are written to ${sent}.`);
-  }
   for (const s of waiting) lines.push(await describeStep(p, d, s));
   const owner = Object.keys(d.people).find((k) =>
     d.people[k]?.role === "client-owner");
@@ -191,8 +187,11 @@ async function stop(p: Pilot, d: Decisions, state: Stop["state"],
   if (lines.length === 0 && state === "waiting") {
     lines.push("Nothing is open: every step has been taken.");
   }
+  const sent = await sendQuestions(p, d.client);
+  const said = sent === null ? [] : [
+    `The questions for the client are written to ${sent}.`];
   return { state, waiting,
-    lines: [...lines, ...await choiceLines(p, d), ...notes] };
+    lines: [...lines, ...await choiceLines(p, d), ...said, ...notes] };
 }
 
 /** Tasks an agent could not finish: blocked, failed or waiting. */
