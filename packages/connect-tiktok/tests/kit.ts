@@ -6,7 +6,7 @@ import { marketingMemoryHost } from "../../marketing/src/marketing";
 import { marketingMintCapabilities } from
   "../../marketing/src/marketing/ports/capability";
 import { createTikTokConnector } from "../src";
-import type { Http, HttpRequest, HttpResponse, TikTokOptions } from
+import type { FileCheck, Http, HttpRequest, HttpResponse, TikTokOptions } from
   "../src";
 
 export const CLIENT = "demo-bakery";
@@ -86,7 +86,7 @@ export const files = (m: Map<string, Uint8Array>) => ({
     ok: true as const, url: `https://files.example.com/${ref}?ttl=${ttl}`,
     expiresAt: "2026-12-07T10:00:00.000Z" }),
 });
-export const passing: TikTokOptions["check"] = async () => ({ ok: true });
+export const passing: FileCheck = async () => ({ ok: true });
 
 type Host = ReturnType<typeof marketingMemoryHost>;
 export async function rig(handlers: Handler[], o: {

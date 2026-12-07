@@ -9,7 +9,7 @@ import {
   marketingHolds, marketingIsPlainText, marketingOk, marketingRefuse,
   type MarketingConnector,
 } from "@payroll/marketing/marketing";
-import { send, type Ans } from "./api";
+import { isOpenId, send, type Ans } from "./api";
 import type { TtCtx } from "./ctx";
 import { tiktokRest } from "./link-rest";
 import {
@@ -35,20 +35,24 @@ const label = (given: string, name: string | undefined,
 /** Reads the account behind a session: its name, and its handle where
  * the profile scope was granted. */
 export async function whoIs(ctx: TtCtx, client: string, s: Session):
-  Ans<{ name?: string; handle?: string }> {
+  Ans<{ name?: string; handle?: string; openId: string }> {
   const prof = s.scopes?.includes("user.info.profile");
   const r = await send(ctx, { client }, s.access, { method: "GET",
     path: "/v2/user/info/", query: { fields: ["open_id", "display_name",
       ...(prof ? ["username"] : [])].join(",") } });
   if (!r.ok) return r;
   const u = r.json.data?.user ?? {};
-  if (u.open_id !== undefined && u.open_id !== s.openId) {
+  // A bare token does not know its open id: TikTok's answer names it.
+  if (u.open_id !== undefined && s.openId !== "unknown"
+    && u.open_id !== s.openId) {
     return bad("the token belongs to another TikTok account");
   }
+  const openId = isOpenId(u.open_id) ? u.open_id : s.openId;
   const t = (v: unknown) => typeof v === "string" && v.length <= 100
     && marketingIsPlainText(v) ? v : undefined;
-  return marketingOk({ ...(t(u.display_name) ? { name: t(u.display_name)! }
-    : {}), ...(t(u.username) ? { handle: t(u.username)! } : {}) });
+  const name = t(u.display_name), handle = t(u.username);
+  return marketingOk({ openId, ...(name ? { name } : {}),
+    ...(handle ? { handle } : {}) });
 }
 
 /** Writes a connection record: new if no version, else replaced. */
@@ -74,7 +78,7 @@ export async function linkSession(ctx: TtCtx, client: string,
   }
   const miss = missingOf(s);
   const sealed = await sealSession(ctx, client, { ...s,
-    ...(who.name ? { name: who.name } : {}) });
+    openId: who.openId, ...(who.name ? { name: who.name } : {}) });
   if (!sealed.ok) return sealed;
   const old = await ctx.o.store.get(client, "connection", "tiktok");
   const at = await iso(ctx);
@@ -98,7 +102,7 @@ export async function linkSession(ctx: TtCtx, client: string,
     ? (old.ok ? old.record.secretRef : undefined) : sealed.ref);
   if (!gone.ok) return gone;
   return out.ok ? { ...out, missing: miss, linkedTo: {
-    openId: s.openId, name: who.name ?? null, handle: who.handle ?? null,
+    openId: who.openId, name: who.name ?? null, handle: who.handle ?? null,
     scopes: s.scopes ?? null } } : out;
 }
 
