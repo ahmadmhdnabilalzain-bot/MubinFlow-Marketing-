@@ -212,8 +212,23 @@ proof on the owner's own company.
   `claude/pack-<agent id>` (`p-roster-eight-agents.md`,
   `LEDGER.md` 4bf).
 - The first run with real models of the assessment stage, for
-  the owner's company, started 23:25 UTC (outside the
-  repository).
+  the owner's company (outside the repository; its page was
+  published to the owner privately): all eighteen agents took
+  part, the brief, the access checklist, the nine assessments
+  and the research dossier were signed, and the recommendation
+  was returned three times by the managing director and was not
+  signed; the lead stopped the run there. What it showed, each
+  now a unit: a tier stated the price list's ceiling as its
+  pieces, and the price list prices a piece at the cost of one
+  generation (`docs/briefs/p2-tiers-and-prices.md`); six
+  reviewers found new points every round
+  (`p2-reviews-that-converge.md`); nothing could read the
+  client's social accounts or a rival's figures
+  (`p1-join-and-use.md`). Still to brief from it: a word such as
+  "promises" in a description of the client's own site is
+  refused as a promise of a result; the client brief's shape
+  forces a number where nothing is known; the agents hold growth
+  work back until every foundation is laid.
 - RUNNING since 23:32 to 23:45 UTC: `claude/p4-app-operator` and
   `claude/p4-app-client` (`p4-client-app.md`), `claude/p5-worker`
   (`p5-worker-service.md`), `claude/p5-meta-write`
