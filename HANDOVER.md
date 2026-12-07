@@ -225,6 +225,16 @@ in headers and footers kept and shown "found on the site", public
 profiles kept as observed, coverage counts checked against the
 host's, five leaders (or a trail of twelve), proofs.
 
+FIRST FIX: `packages/edit` `tests/loudnorm.test.ts` fails about
+one run in three. Its pink noise is random and, after the two
+loudness passes and the AAC encoder, the true peak sometimes ends
+0.1 to 1.5 dB over the limit (a fixed seed made the loud case fail
+every time; a sample limiter after loudnorm made it worse). The
+platform's checker refuses such a file, so nothing wrong is
+published, but finishing must meet the limit: measure the true
+peak after encoding and lower the gain until it does. The final
+join merged on a full check that passed.
+
 `claude/p6-road` (merged) fixed the picture join (the queued act
 now carries the picture profiles). Still open there: posts are
 made only from finishing acts and the rules never lead a
