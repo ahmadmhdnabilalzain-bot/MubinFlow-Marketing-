@@ -799,5 +799,15 @@
     "noMonths": "No month yet.",
     "spread": "The latest month, by each standard line's own cost",
     "unlinked": "{n} runs name no document."
+  },
+  "unsubscribe": {
+    "title": "Stop these e-mails",
+    "lead": "One touch and you get no more marketing e-mail from this sender.",
+    "button": "Stop e-mails to me",
+    "done": "Done. You will get no more marketing e-mail.",
+    "already": "You had already stopped these e-mails.",
+    "unknown": "We could not find this address. It may be a very old link.",
+    "ambiguous": "We could not tell whose link this is. Reply to any message.",
+    "off": "This cannot be done right now. Please try again later."
   }
 }

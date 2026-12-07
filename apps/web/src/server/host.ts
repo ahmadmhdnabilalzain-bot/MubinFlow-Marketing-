@@ -35,11 +35,13 @@ async function open(): Promise<HostKit> {
   const k = c.host.kind === "prod"
     ? await (await loadServer<{ openProdKit(f: string, o: object):
     Promise<HostKit | { error: string }> }>("host-prod.ts"))
-      .openProdKit(c.host.file, { callback })
+      .openProdKit(c.host.file, {})
     : await (await loadServer<{ openFileKit(f: string):
     Promise<HostKit | { error: string }> }>("host-file.ts"))
       .openFileKit(c.host.folder);
   if ("error" in k) throw new ConfigError(k.error);
+  // the payment call-back is applied by the sign-up service
+  k.prod?.useCallback(callback);
   return k;
 }
 
