@@ -115,6 +115,14 @@ figures route and its `can`.
    client handles it" no reply or moderation step is given).
    Wire the readers you can reach in your files and list the
    rest for the lead.
+   The five are tick boxes on the client's set-up screen
+   (`LEDGER.md` 4br), in one group with "Consider Arabic for
+   content creation" (part S builds that box's rule; you build
+   the group and the six settings' screen, English and Arabic,
+   phone first, with a browser test). No agent writes questions:
+   the questions section of the brief, the questions view and
+   the pilot's questions file are removed; the pilot's decisions
+   file carries the six answers.
 6. **Proof, no model**: a made-up site of thirty pages in two
    languages with footer links to four profiles: every page read,
    the named pages looked at, four accounts recorded and their

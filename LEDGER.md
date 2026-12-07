@@ -2219,3 +2219,13 @@ Each answer is a setting the product acts on (what a piece may
 state, where its call to act leads, where it is aimed, who
 answers). An unanswered question takes a stated default and
 holds nothing.
+
+### 4br. The five are tick boxes (owner, 2026-12-07)
+
+The owner's words: "And those all could be check boxes options
+instead of chat questions".
+
+- The five of 4bq are tick boxes on the client's set-up screen,
+  beside "Consider Arabic for content creation" (4bm). No agent
+  writes them as questions, and no questions document is made
+  for a client.
