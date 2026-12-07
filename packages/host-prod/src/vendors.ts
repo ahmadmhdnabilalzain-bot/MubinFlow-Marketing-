@@ -27,6 +27,7 @@ import { priceTable, type MeteredConfig } from "@payroll/marketing-queue";
 import { scriptedPay, type PayPort } from "@payroll/marketing-signup";
 import type { HostConfig } from "./config";
 import { ledgerService } from "./ledger";
+import type { HostClock } from "./clock";
 import type { PriceRow } from "./operator";
 import type { PartBook } from "./parts";
 import type { Vault } from "./vault";
@@ -49,7 +50,7 @@ export type Vendors = {
 export type VendorDeps = {
   config: HostConfig; parts: PartBook; vault: Vault; ports: MarketingPorts;
   cap: { adapter: MarketingAdapterCapability }; clock: MarketingClock;
-  db: SqlRunner; http?: Record<string, any>;
+  db: SqlRunner; http?: Record<string, any>; time: HostClock;
   meta?: MarketingPublicFigures | undefined;
   /** Rows of the cost table the operator has set. */
   prices?: Record<string, PriceRow>;
@@ -91,9 +92,9 @@ MarketingPublicFigures {
     const g = { keys: { ...keys(v.google.keySecret),
       slots: { places: s, youtube: s, pagespeed: s } },
     ...(d.http?.google ? { http: d.http.google } : {}) };
-    a.google = youtubeFigures({ ...g, now: () => new Date().toISOString() });
+    a.google = youtubeFigures({ ...g, now: d.time.iso });
     out.maps = placesSource(g);
-    out.speed = pageSpeed({ ...g, now: () => new Date().toISOString() })
+    out.speed = pageSpeed({ ...g, now: d.time.iso })
       .run;
   }
   return a.meta || a.provider || a.google ? marketingPublicRoute(a)
@@ -126,7 +127,7 @@ const withRows = (t: ReturnType<typeof priceTable>,
   { ...t.models, ...rows } });
 
 export function buildVendors(d: VendorDeps): Vendors {
-  const c = d.config, ledgers = ledgerService(d.ports.store);
+  const c = d.config, ledgers = ledgerService(d.ports.store, d.time.iso);
   const model = c.vendors.model;
   const found: { maps?: Source; speed?: unknown } = {};
   const out: Vendors = { publicFigures: figures(d, found),
@@ -137,8 +138,7 @@ export function buildVendors(d: VendorDeps): Vendors {
         ...(model.on && d.vault.ref(model.keySecret)
           ? { ref: d.vault.ref(model.keySecret)! } : {}) },
       prices: withRows(priceTable(), d.prices),
-      today: () => new Date().toISOString()
-        .slice(0, 10), ...(d.http?.model ? { http: d.http.model } : {}) },
+      today: () => d.time.iso().slice(0, 10), ...(d.http?.model ? { http: d.http.model } : {}) },
     pay: async (given) => {
       const s = c.vendors.stripe;
       const r = await choosePay({ secrets: d.ports.secrets,

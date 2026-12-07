@@ -61,7 +61,7 @@ export async function openClient(h: ProdHost, client: string,
     + "not set up yet: set-up comes before opening");
   const bad = await copyTables(h, client);
   if (bad) return marketingRefuse("unavailable", bad);
-  const at = new Date().toISOString();
+  const at = h.time.iso();
   const w = await h.ports.store.create(client, "switch", { client,
     review: "on", planApproved: false, pauses: [], level: 0,
     changedBy: who.data, changedAt: at });

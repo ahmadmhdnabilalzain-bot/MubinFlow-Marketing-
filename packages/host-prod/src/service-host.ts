@@ -21,7 +21,7 @@ export function serviceHost(h: ProdHost): ServiceHost {
     walk: async (r) => {
       const open = await opened(h, r.client);
       if (!open.ok) return open;
-      const wait = await budgetWait(h, r.client);
+      const wait = await budgetWait(h, r.client, h.time.ms());
       if (wait) return { ok: false, message: wait };
       const o = marketingOrchestrator(h.ports, { run: h.capabilities.run,
         tools: h.queue.tools, meter }, { owner: r.owner, maxRuns:
@@ -34,7 +34,7 @@ export function serviceHost(h: ProdHost): ServiceHost {
     runDue: async () => {
       const all = await h.ports.store.operatorViewClientIds();
       if (!all.ok) return { ok: false, message: all.message };
-      const slot = new Date().toISOString().slice(0, 16);
+      const slot = h.time.iso().slice(0, 16);
       for (const client of all.clients) {
         await h.queue.enqueue({ client, kind: "due-action",
           key: `due:${slot}` });
@@ -49,7 +49,7 @@ export function serviceHost(h: ProdHost): ServiceHost {
  * own units are joined. */
 export function serviceJobs(h: ProdHost): JobPorts {
   const f = figuresJobs({ store: h.ports.store, read: (c, i) =>
-    h.ports.connector.read(c, i), now: async () => new Date().toISOString() });
+    h.ports.connector.read(c, i), now: async () => h.time.iso() });
   return { ...unjoinedJobs(), ...studyJobs(h), platforms: f.platforms,
     posts: f.posts,
     readDay: async (client, platform, day) => {

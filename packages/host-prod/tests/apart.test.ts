@@ -31,7 +31,7 @@ describe("a client cannot reach another's rows or files", () => {
   });
   it("not through the connector's ledger", async () => {
     const h = await host(await freshDb());
-    const led = (await import("../src")).ledgerService(h.ports.store)
+    const led = (await import("../src")).ledgerService(h.ports.store, h.time.iso)
       .connector();
     const e = { shape: "s", op: "publish", steps: {}, owner: "a",
       until: 10 };

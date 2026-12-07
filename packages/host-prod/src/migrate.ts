@@ -49,7 +49,8 @@ async function grantOperator(db: SqlRunner): Promise<void> {
 /** Applies everything not yet applied; says what it applied. */
 export async function migrateAll(db: SqlRunner,
   o: { isolation?: boolean; at?: () => string } = {}): Promise<Migrated> {
-  const at = o.at ?? (() => new Date().toISOString());
+  const at = o.at ?? (() => new Date().toISOString()); // the command
+  // line has no clock of its own to inject
   const host = await migrateHost(db, at);
   const queue = await migrateQueue(db, at);
   const own = await migrateOwn(db, at);
