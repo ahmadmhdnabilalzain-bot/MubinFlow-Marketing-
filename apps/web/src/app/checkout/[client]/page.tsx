@@ -4,6 +4,9 @@ import { Button } from "../../../components/ui/button";
 import {
   Card, Frame, Problem,
 } from "../../../components/signup/frame";
+import { Progress, Questions, StudyFee } from
+  "../../../components/signup/study";
+import { waitingFor } from "../../../server/data/waiting";
 import { signupWorld } from "../../../server/signup";
 import { seatForClient } from "../../../server/signup-seat";
 import { chooseTier, startPayment } from "./actions";
@@ -14,12 +17,18 @@ export default async function Checkout({ params, searchParams }: {
   params: Promise<{ client: string }>;
   searchParams: Promise<Record<string, string | undefined>> }) {
   const { client } = await params;
-  await seatForClient(client);
+  const seat = await seatForClient(client);
   const q = await searchParams;
   const w = await signupWorld();
   const t = await getTranslations("signup.checkout");
   const a = await w.book.account(client);
-  const order = (await w.book.orders(client)).at(-1);
+  const all = await w.book.orders(client);
+  const order = all.filter((o) => o.tier !== "study").at(-1);
+  const study = all.find((o) => o.tier === "study");
+  const fee = await w.studyFee();
+  const started = await w.study(client);
+  const progress = started.ok ? await w.progress(client) : null;
+  const asks = started.ok ? await waitingFor(seat, client) : null;
   const names = await w.flow.tierNames(client);
   const gate = await w.spend(client);
   const aed = (f: number) => w.fromFils(f);
@@ -30,6 +39,11 @@ export default async function Checkout({ params, searchParams }: {
       {t(`provider.${w.provider}`)}</p>
     {order?.notices.map((n, i) => <p key={i} role="status"
       className="rounded-xl bg-wash px-4 py-3 text-sm">{n.text}</p>)}
+    {study && fee !== null ? <StudyFee client={client} order={study}
+      fee={w.showAed(fee)} /> : null}
+    {progress ? <Progress p={progress} /> : null}
+    {asks?.ok ? <Questions rows={asks.value.filter(
+      (x) => x.for === "client")} /> : null}
     <Card>{names.length === 0 ? <p>{t("noTiers")}</p>
       : <form action={chooseTier} className="flex flex-col gap-2">
       <input type="hidden" name="client" value={client} />

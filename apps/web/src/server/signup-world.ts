@@ -7,9 +7,9 @@
 import path from "node:path";
 import {
   buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
-  invoiceRows, loadTexts, maySpend, scriptedPay, scriptedProof,
-  showAed, storeBook, storeTiers, tierLinesFrom, type Supplier,
-  type Tiers,
+  invoiceRows, loadTexts, maySpend, mayStudy, scriptedPay, scriptedProof,
+  showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
+  tierLinesFrom, type Supplier, type Tiers,
 } from "@payroll/marketing-signup";
 import { choosePay } from "@payroll/marketing-pay-stripe";
 import type { HostKit } from "./kit";
@@ -66,18 +66,25 @@ async function open(k: HostKit) {
     keyRef: env.MARKETING_STRIPE_KEY_REF,
     webhookRef: env.MARKETING_STRIPE_WEBHOOK_REF }, scripted.port);
   const book = storeBook(k.ports.store, k.capabilities.billing);
+  const studyFee = storeStudyFee(k.ports.store, SUPPLIER.issuer);
   const texts = loadTexts(path.join(process.cwd(), "..", "..",
     "packages", "signup", "texts"));
   const now = () => new Date();
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier: SUPPLIER, texts, now, vatBp: 500,
-    tiers: tiersOf(k, now) });
+    tiers: tiersOf(k, now), studyFee });
   const month = () => now().toISOString().slice(0, 7);
   return { flow, book, proof, texts, now, showAed, fromFils,
     /** Which provider takes the payment: said on the page. */
     provider: chosen.name, pending: scripted.pending,
     callPending: scripted.call,
     spend: (client: string) => maySpend(book, client, month()),
+    /** The study fee in fils (null: none) and whether the study of
+     * a client may start. */
+    studyFee,
+    study: async (client: string) =>
+      mayStudy(book, client, await studyFee()),
+    progress: (client: string) => studyProgress(k.ports.store, client),
     /** The provider's call-back, verified and acted on once. */
     callback: (body: string, sig: string) => handleCallback({ book,
       pay: chosen.port, supplier: SUPPLIER, now }, body, sig),

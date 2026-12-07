@@ -11,7 +11,7 @@ const Fils = z.number().int().min(0).max(99_999_999_999);
  * product passes to a platform: its tax treatment is not decided by
  * the product, and the line says so (`taxNote`). */
 export const MarketingSignupLine = z.strictObject({
-  kind: z.enum(["content", "boosting", "service"]),
+  kind: z.enum(["content", "boosting", "service", "study"]),
   description: text(1, 250),
   quantity: z.number().int().min(1).max(100_000),
   unitFils: Fils,
@@ -36,6 +36,12 @@ export const MarketingSignupOrder = z.strictObject({
   netFils: Fils,
   vat: Vat,
   grossFils: Fils,
+  /** The study fee already paid, taken off what this order asks. */
+  creditFils: Fils.default(0),
+  /** The study order whose payment is credited here, or, on a study
+   * order, the order it was credited to. */
+  creditFrom: text(1, 100).optional(),
+  creditedTo: text(1, 100).optional(),
   state: z.enum(["awaiting-payment", "payment-failed", "paid"]),
   session: text(1, 200).optional(),
   markedBy: text(1, 80).optional(),
@@ -54,6 +60,10 @@ export const MarketingSignupOrder = z.strictObject({
   if (o.netFils + o.vat.amountFils !== o.grossFils) {
     ctx.addIssue({ code: "custom", path: ["grossFils"],
       message: "net plus VAT is the gross" });
+  }
+  if (o.creditFils > o.grossFils) {
+    ctx.addIssue({ code: "custom", path: ["creditFils"],
+      message: "the credit is not above the gross" });
   }
 });
 export type MarketingSignupOrder = z.infer<typeof MarketingSignupOrder>;
@@ -92,6 +102,8 @@ export const MarketingSignupInvoice = z.strictObject({
   netFils: Fils,
   vat: Vat,
   grossFils: Fils,
+  creditFils: Fils.default(0),
+  creditFrom: text(1, 60).optional(),
   currency: z.literal("AED"),
   title: z.enum(["Tax invoice", "Invoice"]),
 });

@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { marketingMemoryHost } from "@payroll/marketing/marketing";
+import {
+  marketingFixture, marketingMemoryHost,
+} from "@payroll/marketing/marketing";
 import {
   createFlow, loadTexts, scriptedPay, scriptedProof, storeBook,
-  storeTiers, tierLinesFrom, type Supplier,
+  storeStudyFee, storeTiers, tierLinesFrom, type Supplier,
 } from "../src";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -24,7 +26,7 @@ export const standard = tierLinesFrom({
     name: "Search optimisation", priceMonthly: "137.72" }] })!;
 export const BOOSTING_FILS = 40_000;
 
-export function world() {
+export function world(opts: { fee?: string } = {}) {
   const host = marketingMemoryHost({ start: "2026-12-07T09:00:00.000Z" });
   const t = Date.parse("2026-12-07T09:00:00Z");
   const now = () => new Date(t);
@@ -34,8 +36,18 @@ export function world() {
   const texts = loadTexts(path.join(here, "..", "texts"));
   const flow = createFlow({ book, proof: proof.port, pay: pay.port,
     supplier, texts, now, vatBp: 500,
-    tiers: storeTiers(host.ports.store, now) });
-  return { flow, book, proof, pay, texts, supplier, now, host };
+    tiers: storeTiers(host.ports.store, now),
+    studyFee: storeStudyFee(host.ports.store, supplier.issuer) });
+  /** Sets the study fee the operator's record holds (none: unset). */
+  const setFee = async (fee: string) => {
+    const rec = marketingFixture("operator-settings-record");
+    const r = await host.ports.store.create(supplier.issuer,
+      "operator-settings", { ...rec, settings: {
+        ...(rec.settings as object), studyFee: fee } });
+    if (!r.ok) throw new Error(r.message);
+  };
+  return { flow, book, proof, pay, texts, supplier, now, host, setFee,
+    ready: opts.fee ? setFee(opts.fee) : Promise.resolve() };
 }
 
 /** A new client signed up and holding an order for this month. */

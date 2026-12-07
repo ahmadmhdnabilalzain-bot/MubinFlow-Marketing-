@@ -4,7 +4,8 @@
 import type { Book, Order } from "./book";
 import type { EmailProof } from "./email-proof";
 import { ensureInvoice, type Supplier } from "./invoice";
-import { buildOrder } from "./order";
+import { STUDY } from "./gate";
+import { buildOrder, studyOrder } from "./order";
 import type { PayPort } from "./pay";
 import { refuse, type R } from "./result";
 import type { Text } from "./terms";
@@ -17,6 +18,8 @@ export type FlowDeps = {
   tiers: Tiers;
   /** VAT as a rate in basis points (5% = 500). */
   vatBp: number;
+  /** The study fee in fils, or null for none (the default). */
+  studyFee: () => Promise<number | null>;
 };
 
 const slug = (s: string) => s.toLowerCase().normalize("NFKD")
@@ -28,6 +31,21 @@ export type Owner = { userId: string; name: string };
 export function createFlow(d: FlowDeps) {
   const month = () => d.now().toISOString().slice(0, 7);
   const verified = new Set<string>();
+  /** The operator says an order is paid by other means. */
+  async function markPaid(client: string, id: string, operator: string):
+  Promise<R<{ invoice: string }>> {
+    const o = await d.book.order(client, id);
+    if (!o) return refuse("no-order", "No such order.");
+    const at = d.now().toISOString();
+    const paid: Order = { ...o, state: "paid", markedBy: operator,
+      paidAt: at };
+    await d.book.saveOrder(paid);
+    const inv = await ensureInvoice({ book: d.book,
+      supplier: d.supplier, order: paid, at });
+    if (!inv) return refuse("no-invoice", "No invoice number yet.");
+    await d.book.saveOrder({ ...paid, invoice: inv.number });
+    return { ok: true, invoice: inv.number };
+  }
   return {
     start: (email: string) => d.proof.start(email),
     /** The tiers a client may choose, by name. */
@@ -67,8 +85,22 @@ export function createFlow(d: FlowDeps) {
         owner: { userId: `owner-${i.email}`.slice(0, 80),
           name: business } };
     },
+    /** With a study fee set, the order that asks for it (once). With
+     * none, null: the study starts at sign-up. */
+    async startStudy(client: string): Promise<R<{ order: Order | null }>> {
+      const fee = await d.studyFee();
+      if (fee === null) return { ok: true, order: null };
+      const id = `${client}-${STUDY}`;
+      const had = await d.book.order(client, id);
+      if (had) return { ok: true, order: had };
+      const order: Order = { ...studyOrder(fee, d.vatBp), id, client,
+        month: month(), creditFils: 0, state: "awaiting-payment",
+        notices: [], createdAt: d.now().toISOString() };
+      await d.book.saveOrder(order);
+      return { ok: true, order };
+    },
     /** The order of a chosen tier for this month; not once it is
-     * paid. */
+     * paid. A paid study fee is credited to the first order. */
     async choose(client: string, tier: string):
     Promise<R<{ order: Order }>> {
       if (!(await d.book.account(client))) {
@@ -85,11 +117,24 @@ export function createFlow(d: FlowDeps) {
       if (had?.state === "paid") {
         return refuse("already-paid", "This month is paid.");
       }
+      const study = await d.book.order(client, `${client}-${STUDY}`);
+      const free = study?.state === "paid"
+        && (!study.creditedTo || study.creditedTo === id);
+      const creditFils = free ? Math.min(study.grossFils,
+        draft.grossFils) : 0;
       const order: Order = { ...draft, id, client, month: month(),
+        creditFils, ...(creditFils > 0 && study
+          ? { creditFrom: study.id } : {}),
         state: "awaiting-payment", notices: [],
         createdAt: d.now().toISOString() };
       await d.book.saveOrder(order);
-      return { ok: true, order };
+      if (creditFils > 0 && study && study.creditedTo !== id) {
+        await d.book.saveOrder({ ...study, creditedTo: id });
+      }
+      if (creditFils === order.grossFils) {
+        await markPaid(client, id, "study-credit");
+      }
+      return { ok: true, order: (await d.book.order(client, id))! };
     },
     async pay(client: string, id: string,
       urls: { success: string; cancel: string }):
@@ -97,11 +142,14 @@ export function createFlow(d: FlowDeps) {
       const o = await d.book.order(client, id);
       const a = o && await d.book.account(client);
       if (!o || !a) return refuse("no-order", "No such order.");
+      const due = o.grossFils - o.creditFils;
       const r = await d.pay.create({ client, period: o.id,
-        email: a.email, idempotencyKey: `${o.id}:${o.grossFils}`,
-        amount: o.grossFils, successUrl: urls.success,
-        cancelUrl: urls.cancel, lines: [
-          ...o.lines.map((l) => ({ description: l.description,
+        email: a.email, idempotencyKey: `${o.id}:${due}`,
+        amount: due, successUrl: urls.success,
+        cancelUrl: urls.cancel, lines: o.creditFils > 0
+          ? [{ description: `${o.tier} ${o.month}, after the credit `
+            + "for the study fee", quantity: 1, unit: due }]
+          : [...o.lines.map((l) => ({ description: l.description,
             quantity: l.quantity, unit: l.unitFils })),
           { description: `VAT ${o.vat.rateBp / 100}%`, quantity: 1,
             unit: o.vat.amountFils }] });
@@ -110,20 +158,6 @@ export function createFlow(d: FlowDeps) {
         state: "awaiting-payment" });
       return { ok: true, url: r.url };
     },
-    /** The operator says an order is paid by other means. */
-    async markPaid(client: string, id: string, operator: string):
-    Promise<R<{ invoice: string }>> {
-      const o = await d.book.order(client, id);
-      if (!o) return refuse("no-order", "No such order.");
-      const at = d.now().toISOString();
-      const paid: Order = { ...o, state: "paid", markedBy: operator,
-        paidAt: at };
-      await d.book.saveOrder(paid);
-      const inv = await ensureInvoice({ book: d.book,
-        supplier: d.supplier, order: paid, at });
-      if (!inv) return refuse("no-invoice", "No invoice number yet.");
-      await d.book.saveOrder({ ...paid, invoice: inv.number });
-      return { ok: true, invoice: inv.number };
-    },
+    markPaid,
   };
 }

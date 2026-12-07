@@ -132,3 +132,22 @@ describe("sign-up, tier, payment, invoice", () => {
     expect((await r.json()).code).toBe("bad-signature");
   });
 });
+
+
+describe("study progress and the study fee", () => {
+  it("with no fee, shows the study's progress at once", async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390,
+      height: 844 } });
+    const p = await ctx.newPage();
+    await signUp(p, "np@example.test", "Nofee Cafe");
+    expect(await p.locator("[data-testid=progress-count]").innerText())
+      .toContain("0 of 11");
+    expect(await p.locator("[data-testid=questions]").count()).toBe(1);
+    expect(await p.locator("[data-testid=study-fee-card]").count())
+      .toBe(0);
+    await p.screenshot({ path: path.join(tmpdir(), "progress.png"),
+      fullPage: true });
+    await ctx.close();
+  }, 120_000);
+
+});

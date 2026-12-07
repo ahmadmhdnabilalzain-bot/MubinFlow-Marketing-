@@ -95,3 +95,12 @@ OrderDraft | null {
   return { tier: t.tier, lines: ls, netFils,
     vat: { rateBp, amountFils }, grossFils: netFils + amountFils };
 }
+
+/** The order of the study fee: one line, with VAT added to it. */
+export function studyOrder(feeFils: number, rateBp: number): OrderDraft {
+  const amountFils = taxOn(feeFils, rateBp);
+  return { tier: "study", lines: [{ kind: "study", quantity: 1,
+    description: "Study of your business and its recommendation",
+    unitFils: feeFils, netFils: feeFils }], netFils: feeFils,
+  vat: { rateBp, amountFils }, grossFils: feeFils + amountFils };
+}

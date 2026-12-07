@@ -377,7 +377,40 @@
         "boosting": "Boosting",
         "service": "Service"
       },
-      "noTiers": "Your tiers are being prepared. They appear here when ready."
+      "noTiers": "Your tiers are being prepared. They appear here when ready.",
+      "study": {
+        "title": "Study of your business",
+        "fee": "The study starts when its fee ({fee}) is paid.",
+        "started": "The study has started.",
+        "paid": "Study fee paid.",
+        "credit": "The fee is credited to your first order."
+      },
+      "progress": {
+        "title": "Where the study stands",
+        "of": "{done} of {all} steps done",
+        "brief": "Brief",
+        "recommendation": "Recommendation",
+        "state": {
+          "waiting": "Waiting",
+          "in-progress": "In progress",
+          "done": "Done"
+        },
+        "discipline": {
+          "social": "Social media",
+          "copy": "Copywriting",
+          "design": "Design",
+          "arabic": "Arabic language",
+          "search": "Search",
+          "paid": "Paid media",
+          "conversion": "Conversion",
+          "lifecycle": "Email and messaging",
+          "website": "Website"
+        }
+      },
+      "questions": {
+        "title": "Waiting for you",
+        "none": "Nothing waits for you now."
+      }
     },
     "invoices": {
       "title": "Invoices",
@@ -403,7 +436,9 @@
         "paid": "Paid"
       },
       "taxNote": "Passed on at cost: tax treatment to be confirmed.",
-      "by": "Marked paid by the operator"
+      "by": "Marked paid by the operator",
+      "studyFee": "Study fee: {fee} before the study starts.",
+      "studyFeeNone": "No study fee: the study starts at sign-up."
     },
     "error": {
       "email-not-proved": "Prove the e-mail first.",

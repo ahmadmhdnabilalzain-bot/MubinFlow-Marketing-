@@ -1,9 +1,10 @@
-import { describe } from "vitest";
+import { describe, expect, it } from "vitest";
+import { MarketingOperatorSettings } from "../src/marketing-product-operator";
 import {
   MarketingSignupAccount, MarketingSignupInvoice, MarketingSignupOrder,
   MarketingSignupPayment,
 } from "../src/marketing-product-signup";
-import { checkRecord } from "./marketing-product-fixture";
+import { checkRecord, product } from "./marketing-product-fixture";
 
 describe("sign-up order", () => {
   checkRecord("signup-order", MarketingSignupOrder, [
@@ -33,4 +34,16 @@ describe("sign-up account", () => {
   checkRecord("signup-account", MarketingSignupAccount, [
     ["a business name of one letter", "business", "A"],
   ]);
+});
+
+describe("the study fee setting", () => {
+  const base = product("operator-settings");
+  it("is absent by default and accepts an amount above zero", () => {
+    expect(MarketingOperatorSettings.safeParse(base).success).toBe(true);
+    const fee = (v: string) => MarketingOperatorSettings
+      .safeParse({ ...base, studyFee: v }).success;
+    expect(fee("250.00")).toBe(true);
+    expect(fee("0.00")).toBe(false);
+    expect(fee("250")).toBe(false);
+  });
 });
