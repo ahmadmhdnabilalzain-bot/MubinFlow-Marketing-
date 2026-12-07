@@ -24,8 +24,12 @@ export const MARKETING_TOOL_REASONS = [
   "render-refused", "not-rendered", "not-connected", "over-size",
   "plan-refused", "redo-refused", "make-refused",
   "key-used", "already-decided", "not-usable",
+<<<<<<< HEAD
   "not-offered", "source-refused", "site-refused",
   "kit-refused", "no-consent",
+=======
+  "not-offered", "source-refused", "site-refused", "not-read",
+>>>>>>> origin/claude/zen-fermi-i987q2
 ] as const;
 /** A reason a tool call is refused. */
 export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
@@ -47,6 +51,9 @@ export type MarketingToolOptions = {
   notAfterHours?: number;
   /** The most bytes of a platform's answer returned; 8000 if unset. */
   readBytes?: number;
+  /** The most characters one tool answer holds; the contract's if
+   * unset. Longer answers are paged. */
+  answerChars?: number;
   /** Renders one task may make, by mode; the contract's if unset. */
   renders?: { stills: number; draft: number; final: number };
   /** Failed renders one task may have; the contract's if unset. */
@@ -78,7 +85,19 @@ export type MarketingToolEnv = {
   ports: MarketingToolPorts;
   flagger: Pick<MarketingFlagger, "flagAction">;
   opts: MarketingToolOptions; run: MarketingToolRun;
+  /** What this run has read of documents, and of paged answers. */
+  reads?: MarketingReads;
 };
+
+/** What one run has read: which documents it has the outline of, which
+ * parts it has read to the last page, and the pages seen of each ask. */
+export type MarketingReads = {
+  outline: Set<string>; done: Set<string>; seen: Map<string, Set<number>>;
+  cache: Map<string, string>;
+};
+/** An empty record of reads. */
+export const marketingNewReads = (): MarketingReads => ({
+  outline: new Set(), done: new Set(), seen: new Map(), cache: new Map() });
 
 /** The answer of a tool: its output, or a refusal. */
 export type MarketingToolAnswer =

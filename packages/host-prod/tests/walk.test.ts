@@ -6,6 +6,14 @@ import { freshDb, host } from "./kit";
 
 const C = "walk-bakery";
 const OWNER = { userId: "u-owner", name: "Owner", role: "client-owner" };
+const OP = { userId: "u-op", name: "Op", role: "operator" };
+/** A test sets the table from the demonstration fixture; a real
+ * operator sets their own. */
+const priced = async (h: Awaited<ReturnType<typeof host>>) => {
+  const r: any = await h.operator.costTable(OP,
+    marketingFixture("cost-table"));
+  if (!r.ok) throw new Error(r.message);
+};
 const own = (name: string, extra: object = {}) => ({
   ...marketingFixture(name), client: C, ...extra });
 
@@ -33,12 +41,18 @@ describe("a walk on the built host", () => {
         owner: "t", parallel: 1, maxRuns: 2 });
       expect(w.ok).toBe(false);
       if (!w.ok) expect(w.message).toContain("not opened");
+      await h.openClient(C, OWNER);
+      const w2 = await serviceHost(h).walk({ client: C, period,
+        owner: "t", parallel: 1, maxRuns: 2 });
+      expect(w2.ok).toBe(false);
+      if (!w2.ok) expect(w2.message).toContain("not priced");
       await h.close();
     });
   it("opens a client once, with the operator's tables and no sample",
     async () => {
       const h = await host(await freshDb());
       await setUp(h);
+      await priced(h);
       const a: any = await h.openClient(C, OWNER);
       const b: any = await h.openClient(C, OWNER);
       expect(a).toMatchObject({ ok: true, already: false });
@@ -67,6 +81,7 @@ describe("a walk on the built host", () => {
       const db = await freshDb();
       const h = await host(db, { session: session as never });
       const period = await setUp(h);
+      await priced(h);
       await h.openClient(C, OWNER);
       const stop = new AbortController();
       const loop = (async () => {

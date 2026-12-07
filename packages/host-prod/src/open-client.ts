@@ -21,8 +21,12 @@ const TABLES = ["cost-table", "default-mix", "published-figures"] as const;
 export async function opened(h: Pick<ProdHost, "ports">, client: string):
 Promise<{ ok: true } | { ok: false; message: string }> {
   const s = await h.ports.store.get(client, "switch", client);
-  return s.ok ? { ok: true } : { ok: false, message: "the client is not "
-    + "opened: it has no switch (openClient has not run for it)" };
+  if (!s.ok) return { ok: false, message: "the client is not opened: "
+    + "it has no switch (openClient has not run for it)" };
+  const t = await h.ports.store.list(client, "cost-table");
+  return t.ok && t.records.length > 0 ? { ok: true } : { ok: false,
+    message: "the client is not priced: the operator has set no cost "
+    + "table (the demonstration figures price no real client)" };
 }
 
 async function copyTables(h: ProdHost, client: string) {
@@ -33,7 +37,9 @@ async function copyTables(h: ProdHost, client: string) {
     const top = mine.ok ? mine.records.map((r) => r.record as never as
       { version: number }).sort((a, b) => a.version - b.version).pop()
       : undefined;
-    if (!top) return `the operator's ${c} is not set`;
+    // no cost table yet: the client is opened, and not priced
+    if (!top) { if (c === "cost-table") continue;
+      return `the operator's ${c} is not set`; }
     const w = await h.ports.store.create(client, c, top as never);
     if (!w.ok && w.code !== "exists") return `${c}: ${w.message}`;
   }
@@ -47,7 +53,9 @@ export async function openClient(h: ProdHost, client: string,
   const who = MarketingSigner.safeParse(by);
   if (!who.success) return marketingRefuse("not-permitted",
     "a signer opens a client");
-  if ((await opened(h, client)).ok) return marketingOk({ already: true });
+  const sw = await h.ports.store.get(client, "switch", client);
+  if (sw.ok) { await copyTables(h, client);
+    return marketingOk({ already: true }); }
   const profile = await h.ports.store.get(client, "profile", client);
   if (!profile.ok) return marketingRefuse("no-profile", "the profile is "
     + "not set up yet: set-up comes before opening");

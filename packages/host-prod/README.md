@@ -84,6 +84,27 @@ pilot's and the application's kits take it, and:
   person and Gulf day, items in their send's record): no scan of a
   client's ledger.
 
+## The walk, the budget and the tools' parts
+
+- A walk needs an opened client (`host.openClient`: the switch, a copy
+  of the operator's tables) and a priced one (the operator has set a
+  cost table: the fixture's figures are a demonstration and price no
+  real client). A walk that is refused says which.
+- The day's budget is `queue.dailyBudgetMicros`, handed to the workers;
+  a run reserves `queue.runCeilingMicros` (data). A unit over the
+  budget is held for the operator, never failed, and the walk waits
+  with its task as it was; an alert is raised once (health reads the
+  client as at its whole budget); the operator's release, a raised
+  budget or the next Gulf day lets it run (`src/budget.ts`).
+- Capability rows follow a platform's link and unlink
+  (`src/capabilities.ts`), from each connector's own pages.
+- The tools' parts are real (`src/tool-parts.ts`): the brand kit (kept
+  files; refusal `kit-refused` with the package's reasons), the senders
+  of email and WhatsApp (consent read from the Store's people port; email
+  needs `email.sending` and `app.origin`), finishing through the finish
+  runner with its jobs in the database (`src/finish-jobs.ts`), the page
+  speed test when Google is on.
+
 ## Units
 
 Every agent run, due action, daily read, post read, alarm pass, alert

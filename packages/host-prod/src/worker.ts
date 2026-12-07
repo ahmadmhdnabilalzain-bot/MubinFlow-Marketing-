@@ -6,6 +6,7 @@
 import { intervalBeat, runWorker } from "@payroll/marketing-queue";
 import { createService } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { releaseBudgetHeld } from "./budget";
 import { pgRecords } from "./kv";
 import { serviceHost, serviceJobs } from "./service-host";
 
@@ -14,6 +15,7 @@ const MIN = 60_000;
 /** Puts the passes that come by the clock: an alert pass each minute
  * (for the whole host), an alarm pass each hour for every client. */
 export async function putPasses(h: ProdHost, now = Date.now()) {
+  await releaseBudgetHeld(h, now);
   const slot = new Date(now).toISOString();
   await h.queue.enqueue({ client: "host", kind: "alert-pass",
     key: `alert:${slot.slice(0, 16)}` });
@@ -47,6 +49,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
   await Promise.all([
     runWorker({ db: h.db, now, handlers: h.queue.handlers, id,
       slots: h.config.queue.slots, idleMs: h.config.queue.idleMs,
+      budgetFallback: h.config.queue.dailyBudgetMicros,
       settings: h.queue.settings, beat: intervalBeat(h.db, now,
         h.queue.settings) }, signal),
     service.run(signal), passes]);

@@ -73,15 +73,29 @@ async function vendors(tx: Q, now: number) {
     limitsSource: String(x.source_url), limitsReadAt: String(x.read_on) }));
 }
 
-async function costs(tx: Q, now: number) {
+async function costs(tx: Q, now: number, fallback: number) {
   const r = await tx.query("select s.client, s.spent, s.reserved, "
     + "coalesce(b.daily_micros, null) d from budget_spend s left join "
     + "client_budgets b on b.client = s.client where s.day = $1 order "
     + "by s.client", [gulfDay(now)]);
   const aed = (m: unknown) => n(m) / 1e6 * AED_PER_USD;
-  const byClient = r.rows.map((x) => ({ name: String(x.client),
-    spentAed: aed(x.spent), budgetAed: x.d === null ? null
-      : aed(x.d) }));
+  const held = (await tx.query("select distinct u.client, b.daily_micros "
+    + "d from queue_units u left join client_budgets b on b.client = "
+    + "u.client where u.state = 'held' and u.held_reason like "
+    + "'budget:%'")).rows;
+  const cap = new Map(held.map((x) => [String(x.client),
+    n(x.d ?? fallback)]));
+  const rows = new Map(r.rows.map((x) => [String(x.client), x]));
+  const names = [...new Set([...rows.keys(), ...cap.keys()])].sort();
+  const byClient = names.map((name) => {
+    const x = rows.get(name);
+    const budget = x?.d === null || x?.d === undefined
+      ? cap.get(name) ?? null : n(x.d);
+    const used = n(x?.spent) + n(x?.reserved);
+    // a client with a unit held for the budget reads as its whole day
+    return { name, spentAed: aed(cap.has(name) ? budget : used),
+      budgetAed: budget === null ? null : aed(budget) };
+  });
   const all = r.rows.reduce((a, x) => a + aed(x.spent), 0);
   return { byClient, byVendor: [{ name: "model", spentAed: all,
     budgetAed: null }] };
@@ -108,7 +122,7 @@ async function reads(tx: Q, now: number) {
 
 /** The port. `isolation` reads as the operator role. */
 export function healthPort(db: SqlRunner, bounds: KindBounds,
-  o: { isolation: boolean; now?: () => number }): HealthPort {
+  o: { isolation: boolean; now?: () => number; fallbackMicros?: number }): HealthPort {
   const clock = o.now ?? (() => Date.now());
   const run = <T>(f: (tx: Q) => Promise<T>) => o.isolation
     ? asOperator(db, f) : db.transaction(f);
@@ -116,7 +130,7 @@ export function healthPort(db: SqlRunner, bounds: KindBounds,
     const now = Date.parse(at) || clock();
     try {
       const snapshot = await run(async (tx): Promise<HealthSnapshot> => {
-        const q = await runs(tx, now), c = await costs(tx, now);
+        const q = await runs(tx, now), c = await costs(tx, now, o.fallbackMicros ?? 20_000_000);
         return { at, queue: await queueRows(tx, bounds), ...q,
           failures: await failures(tx, now),
           vendors: await vendors(tx, now), costByClient: c.byClient,

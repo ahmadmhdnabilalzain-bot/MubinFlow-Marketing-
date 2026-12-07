@@ -55,9 +55,10 @@ export type QueueDeps = { config: HostConfig; db: SqlRunner;
   tools?: Pick<Parameters<typeof marketingToolHost>[2], "parts" | "finish"
     | "speed"> };
 
-/** What one agent run may take from the vendor, before it starts. */
+/** What one agent run may take from the vendor, before it starts; the
+ * cost ceiling is the configuration's (`queue.runCeilingMicros`). */
 export const RUN_PLAN = { requests: 1, inputTokens: 40_000,
-  outputTokens: 12_000, costCeilingMicros: 5_000_000 } as const;
+  outputTokens: 12_000 } as const;
 
 /** The unit door: a kind from the table, its priority, one key. */
 function door(d: QueueDeps, prio: Record<string, number>) {
@@ -105,7 +106,7 @@ const noRun = { call: async () => ({ ok: false as const,
 function agentOf(d: QueueDeps, inner: Inner): Handler {
   const real: MarketingRunner = createRunner({ root: d.root ?? ROOT,
     limits: { maxTurns: 60, maxSeconds: 900, maxCostMicros:
-      RUN_PLAN.costCeilingMicros }, clock: d.ports.clock, ids: d.ids,
+      d.config.queue.runCeilingMicros }, clock: d.ports.clock, ids: d.ids,
     session: d.session, sink: { event: () => undefined } });
   const model = d.config.vendors.model;
   const tools = (u: { payload: unknown }) => {
@@ -116,7 +117,7 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
     vendor: `anthropic:${model.name}`, keyId: "default", want: {
       requests: RUN_PLAN.requests, "input-tokens": RUN_PLAN.inputTokens,
       "output-tokens": RUN_PLAN.outputTokens } }],
-  costCeilingMicros: RUN_PLAN.costCeilingMicros }));
+  costCeilingMicros: d.config.queue.runCeilingMicros }));
 }
 
 export function buildQueue(d: QueueDeps) {
@@ -160,7 +161,9 @@ MarketingRunner {
         return run ? marketingOk({ run: run as never })
           : marketingRefuse("unavailable", "the run left no record");
       }
-      if (u?.state === "failed" || u?.state === "held") {
+      const budgetHeld = u?.state === "held"
+        && (u.heldReason ?? "").startsWith("budget:");
+      if (u?.state === "failed" || (u?.state === "held" && !budgetHeld)) {
         return marketingRefuse("unavailable", `the run did not finish: `
           + `${u.state === "held" ? u.heldReason : u.lastCause}`);
       }

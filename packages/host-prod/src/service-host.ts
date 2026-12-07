@@ -9,6 +9,7 @@ import {
   figuresJobs, unjoinedJobs, type JobPorts, type ServiceHost,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { budgetWait } from "./budget";
 import { opened } from "./open-client";
 import { studyJobs } from "./study";
 
@@ -20,6 +21,8 @@ export function serviceHost(h: ProdHost): ServiceHost {
     walk: async (r) => {
       const open = await opened(h, r.client);
       if (!open.ok) return open;
+      const wait = await budgetWait(h, r.client);
+      if (wait) return { ok: false, message: wait };
       const o = marketingOrchestrator(h.ports, { run: h.capabilities.run,
         tools: h.queue.tools, meter }, { owner: r.owner, maxRuns:
           r.maxRuns, leaseSeconds: 60, parallel: r.parallel,

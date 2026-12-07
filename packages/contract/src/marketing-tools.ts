@@ -45,11 +45,44 @@ const client = text(1, 120);
 const note = text(1, 500);
 const OpenItems = MarketingEnvelope.shape.openItems;
 
-/** The host returns the latest version of a client's artifact, or one. */
+/** The most characters one tool answer may hold; the host's own option
+ * may lower or raise it. Longer answers are paged. */
+export const MARKETING_ANSWER_CHARS = 24000;
+
+/** The parts of a document `artifact_read` gives, apart from its body
+ * sections: each is paged when it is longer than the bound. */
+export const MARKETING_READ_PARTS =
+  ["sections", "reviews", "ledger", "answers", "openItems", "handOff"] as
+  const;
+
+const ReadPart = z.strictObject({
+  kind: z.enum(MARKETING_READ_PARTS),
+  /** With `sections`: the body keys wanted. */
+  names: z.array(MarketingSection).min(1).max(20).optional(),
+  /** With `reviews`: one reviewer's review; all if absent. */
+  by: MarketingAgentId.optional(),
+}).superRefine((v, ctx) => {
+  if ((v.kind === "sections") !== (v.names !== undefined)) {
+    fail(ctx, ["names"], "`names` go with the part `sections`, and only it");
+  }
+  if (v.by !== undefined && v.kind !== "reviews") {
+    fail(ctx, ["by"], "`by` goes with the part `reviews`");
+  }
+});
+
+/** The host returns the facts and the outline of the latest version of
+ * a client's artifact, or one; with `part`, that part, paged. */
 export const MarketingArtifactReadInput = z.strictObject({
   client,
   artifact: MarketingArtifactId,
   version: z.number().int().min(1).optional(),
+  part: ReadPart.optional(),
+  /** The page wanted of a part longer than the bound, from 1. */
+  cursor: z.number().int().min(1).max(10000).optional(),
+}).superRefine((v, ctx) => {
+  if (v.cursor !== undefined && v.part === undefined) {
+    fail(ctx, ["cursor"], "a cursor goes with a part");
+  }
 });
 export type MarketingArtifactReadInput =
   z.infer<typeof MarketingArtifactReadInput>;
@@ -253,7 +286,8 @@ export type MarketingPlatformReadInput =
 /** Tool name -> input schema and the line the agent reads about it. */
 export const MARKETING_TOOLS = {
   artifact_read: { input: MarketingArtifactReadInput,
-    description: "Read a client's artifact: the latest version, or one." },
+    description: "Read a client's artifact in parts: with no part, its "
+      + "facts and an outline; with a part, that part, paged by `cursor`." },
   artifact_submit: { input: MarketingArtifactSubmitInput,
     description: "Store your document as a draft, or put it in review." },
   review_record: { input: MarketingReviewRecordInput,

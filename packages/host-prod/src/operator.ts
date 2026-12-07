@@ -62,13 +62,14 @@ export function operatorService(ports: MarketingPorts, db: SqlRunner,
       await ports.store.create(OPERATOR, "operator-settings", { version: 1,
         settings: seed(), changedBy: by, changedAt: now() });
     },
-    /** The operator's tables (cost table, default mix, published
-     * figures), from the fixtures as a first seed; the published
-     * figures start empty, none being made up for a real client. */
+    /** The operator's tables (default mix, published figures), from the
+     * fixtures as a first seed; the published figures start empty. The
+     * cost table is never seeded: the fixture's figures are a
+     * demonstration and price no real client; the operator sets it. */
     async seedTables(): Promise<void> {
       const day = now().slice(0, 10);
-      for (const [c, rec] of [["cost-table", marketingFixture(
-        "cost-table")], ["default-mix", marketingFixture("default-mix")],
+      for (const [c, rec] of [["default-mix", marketingFixture(
+        "default-mix")],
       ["published-figures", { version: 1, updatedOn: day, rows: [] }]] as
         const) {
         const l = await ports.store.list(OPERATOR, c);
@@ -94,6 +95,18 @@ export function operatorService(ports: MarketingPorts, db: SqlRunner,
           .parse(who), changedAt: now() });
       return w.ok ? marketingOk({ version })
         : marketingRefuse("unavailable", w.message);
+    },
+    /** A new version of the operator's cost table. */
+    async costTable(who: unknown, table: unknown): Promise<A> {
+      const ok = await audit(who, "cost-table-version");
+      if (!ok.ok) return ok;
+      const l = await ports.store.list(OPERATOR, "cost-table");
+      const version = 1 + (l.ok ? Math.max(0, ...l.records.map((r) =>
+        r.record.version)) : 0);
+      const w = await ports.store.create(OPERATOR, "cost-table",
+        { ...(table as object), version } as never);
+      return w.ok ? marketingOk({ version }) : marketingRefuse(
+        "invalid-input", w.message.slice(0, 200));
     },
     /** A client's budget for a Gulf day, in millionths of a dollar. */
     async budget(who: unknown, client: string, dailyMicros: number):

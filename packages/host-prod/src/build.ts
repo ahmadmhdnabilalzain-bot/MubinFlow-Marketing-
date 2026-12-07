@@ -235,7 +235,8 @@ async function core(config: HostConfig, d: HostDeps, db: SqlRunner,
   const alerts = { book: kvBook(pgKeyValue(db, "alerts")),
     notifiers: notifierOf(config, vault, parts, d),
     port: healthPort(db, kindTable(config).bounds,
-      { isolation: config.database.isolation }) };
+      { isolation: config.database.isolation,
+      fallbackMicros: config.queue.dailyBudgetMicros }) };
   const operator = operatorService(ports, db, at);
   await operator.seed({ userId: "u-host", name: "Host", role: "operator" });
   await operator.seedTables();

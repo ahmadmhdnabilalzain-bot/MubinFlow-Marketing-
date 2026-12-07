@@ -95,10 +95,13 @@ export const HostConfigSchema = z.strictObject({
   queue: z.strictObject({
     leaseMs: z.number().int().min(1000).default(120_000),
     dailyBudgetMicros: z.number().int().min(0).default(20_000_000),
+    /** What one agent run reserves of the day's budget before it starts
+     * (its ceiling); data, to follow the model's measured cost. */
+    runCeilingMicros: z.number().int().min(1).default(5_000_000),
     slots: z.number().int().min(1).max(64).default(4),
     idleMs: z.number().int().min(50).default(2000),
   }).default({ leaseMs: 120_000, dailyBudgetMicros: 20_000_000,
-    slots: 4, idleMs: 2000 }),
+    runCeilingMicros: 5_000_000, slots: 4, idleMs: 2000 }),
   notifier: z.discriminatedUnion("kind", [
     z.strictObject({ kind: z.literal("off") }),
     z.strictObject({ kind: z.literal("scripted") }),
