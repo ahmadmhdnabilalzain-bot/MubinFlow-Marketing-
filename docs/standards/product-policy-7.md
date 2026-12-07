@@ -2,6 +2,13 @@
 
 Part 7 of 7.
 
+#### `campaign-build`
+Service: paid. Cadence: per-campaign.
+Client approval: none. Release: yes, by person.
+Screen: campaign.
+Needs: paid-media-plan, copy-deliverable, design-deliverable
+(campaign-uses-media), keyword-map (campaign-is-search).
+
 #### `paid-report`
 Service: paid. Cadence: weekly.
 Client approval: none. Release: yes, by show.

@@ -2565,13 +2565,15 @@ supplies with the customer's permission; never generate one.
   - feeds: `copy-deliverable`
   - released: yes, a person releases this kind of document
 - `creative-direction`: Campaign concepts and creative direction
-  - stage production; cadence per-campaign
+  - stage production; cadence monthly
   - reviewed by: none
   - signed off by: `account-manager`
   - client approval: always
-  - needs first: `creative-brief` (draft); `marketing-strategy` (signed-off);
-    `content-pillars` (signed-off); `research-dossier` (signed-off);
-    `brand-guidelines` (signed-off)
+  - needs first: `marketing-strategy` (signed-off); `content-pillars`
+    (signed-off); `research-dossier` (signed-off); `brand-guidelines`
+    (signed-off)
+  - needs first when the work is asked for by a client's request: `work-request`
+    (draft)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - needs first when the client writes Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `social-media-manager` (one
