@@ -90,7 +90,8 @@ export type KeyFrom = z.infer<typeof KeyFrom>;
 
 /** Platforms the client's own account is linked for real, by the
  * variable that holds the client's token. */
-export const Link = z.record(z.enum(["instagram", "facebook"]), KeyFrom);
+export const Link = z.partialRecord(z.enum(["instagram", "facebook"]),
+  KeyFrom);
 export type Link = z.infer<typeof Link>;
 
 /** The public sources taken for real; each is off unless named. */
