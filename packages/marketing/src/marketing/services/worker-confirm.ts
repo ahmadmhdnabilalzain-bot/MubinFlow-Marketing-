@@ -35,7 +35,7 @@ export async function marketingWorkerConfirm(
   }
   const post = await c.deps.store.get(client, "post", a.payload.ref);
   const w = post.ok ? { post: { ...post.record, state: "public" as const,
-    platformPostId: pid } as MarketingPost } : {};
+    platformPostId: pid, publishedAt: c.now } as MarketingPost } : {};
   const ok = await marketingWorkerSettle(c.deps, client,
     { action: a, version: got.version }, { state: "done",
       attempts: a.attempts, answer: { at: c.now, outcome: "done",

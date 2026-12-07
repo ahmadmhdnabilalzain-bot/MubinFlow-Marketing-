@@ -5,6 +5,7 @@
 // person. Nothing it needs lives in memory: kill it at any moment and
 // another process takes the work up when the leases lapse.
 import { randomUUID } from "node:crypto";
+import { joinedJobs } from "./joined";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import { approveBySilence, type SilenceDone } from "./silence";
@@ -16,7 +17,7 @@ import {
 } from "./work";
 
 export type ServiceOptions = {
-  host: ServiceHost; jobs: JobPorts; records: ServiceRecords;
+  host: ServiceHost; jobs?: JobPorts; records: ServiceRecords;
   settings?: Partial<ServiceSettings>; owner?: string;
   log?: (line: string) => void;
 };
@@ -35,6 +36,7 @@ export function createService(o: ServiceOptions) {
   const settings = serviceSettings(o.settings);
   const owner = o.owner ?? `svc-${process.pid}-${randomUUID().slice(0, 8)}`;
   const { host, records } = o;
+  const jobs = o.jobs ?? joinedJobs(host);
   const log = o.log ?? (() => undefined);
   const keep = statusKeeper(records, { owner, settings,
     startedAt: new Date().toISOString() });
@@ -130,7 +132,7 @@ export function createService(o: ServiceOptions) {
       const again = await readWork(host.ports, client, period);
       if (again.ok) r = again;
     }
-    const ran = await runJobs({ host, ports: o.jobs, records, settings,
+    const ran = await runJobs({ host, ports: jobs, records, settings,
       owner }, client, now.at);
     for (const j of ran) report.jobs.push({ ...j, client });
     if (r.work.agent.length === 0) {

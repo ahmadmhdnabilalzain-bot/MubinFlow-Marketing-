@@ -102,7 +102,11 @@ async function setup() {
     await put("post", { id: uid(i + 1), client: C, platform: "instagram",
       kind: "short-video", builtFrom: [{ artifact: "content-calendar",
         version: 1 }],
-      media: ["media/a.mp4"], words: TEXT[i], dueAt: postedAt(i),
+      media: ["media/a.mp4"], words: TEXT[i],
+      // scheduled three days before it went out: figures follow the
+      // time it was published, not the time it was due
+      dueAt: new Date(Date.parse(postedAt(i)) - 3 * 86_400_000)
+        .toISOString(), publishedAt: postedAt(i),
       state: "public", platformPostId: `ig-${i + 1}`, platformFields: {} });
   }
   const read = script(() => t.now, new Set());
