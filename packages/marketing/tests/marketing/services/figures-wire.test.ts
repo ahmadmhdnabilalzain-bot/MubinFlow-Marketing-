@@ -237,7 +237,7 @@ describe("the orchestrator's steps for the figures", () => {
     expect(s.every((x) => /^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/.test(x.key!)))
       .toBe(true);
   });
-  it("gives the analyst a weekly step while the week has judgements and no note",
+  it("gives the analyst a weekly step until the week has its note",
     async () => {
       const { store } = rig();
       // the week before the one that holds NOW (Monday 14 December)
