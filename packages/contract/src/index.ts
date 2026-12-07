@@ -144,6 +144,7 @@ export * from "./marketing-stage-reach";
 export * from "./marketing-stage-results";
 export * from "./marketing-stage-strategy";
 export * from "./marketing-standing-release";
+export * from "./marketing-targets";
 export * from "./marketing-tools";
 export * from "./marketing-tools-media";
 export * from "./marketing-tools-site";
