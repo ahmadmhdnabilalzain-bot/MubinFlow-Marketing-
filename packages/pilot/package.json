@@ -15,6 +15,7 @@
     "@payroll/contract": "workspace:*",
     "@payroll/engine": "workspace:*",
     "@payroll/marketing": "workspace:*",
+    "@payroll/marketing-intake-reader": "workspace:*",
     "@payroll/marketing-host-file": "workspace:*",
     "@payroll/marketing-host-pg": "workspace:*",
     "@payroll/marketing-media-studio": "workspace:*",

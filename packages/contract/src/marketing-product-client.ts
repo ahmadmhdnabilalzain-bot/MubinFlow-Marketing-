@@ -66,6 +66,42 @@ export const MarketingSortedStatement = z.strictObject({
 export type MarketingSortedStatement =
   z.infer<typeof MarketingSortedStatement>;
 
+/** What a paper states, as a field. */
+export const MARKETING_READ_FIELDS = [
+  "name_en", "name_ar", "number", "authority", "legal_form", "activity",
+  "issue_date", "expiry_date", "service", "place", "contact",
+] as const;
+
+/** A field a client's paper states, with the page it was read from.
+ * It is the client's own word, never checked. */
+export const MarketingReadField = z.strictObject({
+  field: z.enum(MARKETING_READ_FIELDS),
+  value: marketingData(300),
+  page: z.number().int().min(1).max(500),
+  basis: z.literal("given by the client, not checked"),
+});
+export type MarketingReadField = z.infer<typeof MarketingReadField>;
+
+/** One part of a long paper's text, screened and sorted before an
+ * agent reads it. A held part counts as unproven claims. */
+export const MarketingReadPart = z.strictObject({
+  held: z.boolean(),
+  claims: z.array(marketingData(400)).max(60),
+});
+
+/** How a paper was read: its whole text kept in Files in parts, the
+ * fields it states. Key: the file. */
+export const MarketingIntakeRead = z.strictObject({
+  ref: MarketingFileRef,
+  textRef: MarketingFileRef,
+  chars: z.number().int().min(0),
+  /** The characters of one part; the last may be shorter. */
+  partChars: z.number().int().min(100),
+  parts: z.array(MarketingReadPart).min(1).max(200),
+  fields: z.array(MarketingReadField).max(80),
+});
+export type MarketingIntakeRead = z.infer<typeof MarketingIntakeRead>;
+
 /** What the client handed over, and the notes box. Key: the client. */
 export const MarketingClientIntake = z.strictObject({
   client: MarketingClientId,
@@ -81,6 +117,8 @@ export const MarketingClientIntake = z.strictObject({
   notesData: marketingData(5000, 0),
   /** The notes, statement by statement; absent until sorted. */
   sorted: z.array(MarketingSortedStatement).max(60).optional(),
+  /** How each long or field-bearing paper was read; absent if none. */
+  reads: z.array(MarketingIntakeRead).max(20).optional(),
   submittedAt: Timestamp,
 });
 export type MarketingClientIntake = z.infer<typeof MarketingClientIntake>;

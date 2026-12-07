@@ -5,6 +5,7 @@ import { COMPONENTS, componentOf } from './registry';
 import { resolveProps, schemaOf, type ComponentDef } from './component';
 import { compositionSchema, type Composition } from './schema';
 import { checkScene } from './validate-scene';
+import { checkSources } from './validate-sources';
 
 export interface Refusal {
   where: string;
@@ -37,10 +38,6 @@ function topLevel(raw: unknown): Refusal[] | Composition {
     message: i.message }));
 }
 
-const KINDS: Record<string, string[]> = {
-  source: ['footage', 'photograph', 'image', 'sequence'],
-};
-
 function checkClip(
   c: Composition, clipIdx: [number, number], def: ComponentDef,
 ): Refusal[] {
@@ -55,15 +52,8 @@ function checkClip(
   }
   const props = parsed.data as Record<string, unknown>;
   const out: Refusal[] = [];
-  for (const s of def.props.filter((x) => x.kind === 'source')) {
-    const id = props[s.name];
-    const src = c.sources.find((x) => x.id === id);
-    if (!src || !(KINDS.source ?? []).includes(src.kind)) {
-      out.push({ where, message: `property "${s.name}": "${String(id)}" is `
-        + 'not a photograph, image, footage or sequence source of this '
-        + 'composition; '
-        + `sources are: ${c.sources.map((x) => x.id).join(', ') || 'none'}` });
-    }
+  for (const r of checkSources(c, def, props)) {
+    out.push({ where, message: `property "${r.prop}": ${r.message}` });
   }
   const env = { fps: c.canvas.fps, canvas: c.canvas, safe: c.safe,
     clipFrames: clip.to - clip.from + 1 + clip.preroll };

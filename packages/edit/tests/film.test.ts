@@ -35,7 +35,7 @@ async function film(n = ORDER.length): Promise<Timeline> {
       gainDb: -9, fadeIn: 1, fadeOut: 2 }] }],
     grade: { contrast: 1.05, saturation: 1.05 },
     layers: [{ id: "title", component: "headline", at: 1, seconds: 3,
-      props: { text: { lang: "en", text: "Made up" }, scrim: "none" } }],
+      props: { text: { lang: "en", text: "Made up" }, panel: "solid" } }],
     finish: [{ id: "vg", kind: "vignette", props: { amount: 0.25 } }] });
   if (!r.ok) throw new Error(JSON.stringify(r.refusals));
   return r.timeline;

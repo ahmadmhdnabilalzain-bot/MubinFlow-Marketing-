@@ -66,7 +66,7 @@ export const COMPOSITION = JSON.stringify({
     from: 0, to: 19, layer: 0, props: { source: "scene", push: 1.06 } }] },
   { id: "words", clips: [{ id: "h", component: "headline", from: 0, to: 19,
     layer: 3, props: { text: { text: "Made slowly.", lang: "en" },
-      size: 60, build: "word", y: 0.4 } }] }],
+      size: 60, build: "word", y: 0.4, panel: "solid" } }] }],
   cues: [],
 });
 

@@ -34,6 +34,8 @@ export function marketingIntake(
     maxText: Math.min(options.maxText ?? 2000, 2000),
     allowedExtensions: options.allowedExtensions
       ?? MARKETING_INTAKE_EXTENSIONS,
+    maxFullText: options.maxFullText ?? 60_000,
+    partChars: Math.max(options.partChars ?? 4000, 100),
     maxJudgeChars: options.maxJudgeChars ?? 100_000,
     readerTimeoutMs: options.readerTimeoutMs ?? 30_000,
     tableTimeoutMs: options.tableTimeoutMs ?? 30_000,
