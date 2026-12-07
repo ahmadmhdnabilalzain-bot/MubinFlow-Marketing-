@@ -12,7 +12,7 @@ ROAD_ACCOUNT=packages/road/ACCOUNT.md pnpm --filter @payroll/marketing-road test
 
 ## What stands where a model, a vendor or a person would
 
-- **Scripted agents** (`src/agents.ts`): a model session that reads the
+- **Scripted agents** (`src/scripts.ts`): a model session that reads the
   task message the runner gives and makes the calls that step asks for
   through the real tool host. The pilot's scripted model (sample
   documents, the sizing of a tier) is reused whole; the road changes the

@@ -1,5 +1,5 @@
 export * from "./time";
-export * from "./agents";
+export * from "./scripts";
 export * from "./world";
 export * from "./account";
 export * from "./vendors";

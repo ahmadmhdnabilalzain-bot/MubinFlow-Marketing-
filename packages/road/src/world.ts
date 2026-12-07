@@ -11,7 +11,7 @@ import {
   type ProdHost,
 } from "@payroll/marketing-host-prod";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
-import { scriptedSession } from "./agents";
+import { scriptedSession } from "./scripts";
 import { makeTime } from "./time";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
