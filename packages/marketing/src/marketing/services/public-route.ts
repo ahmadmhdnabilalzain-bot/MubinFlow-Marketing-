@@ -6,7 +6,8 @@
 // given is a way that is not connected.
 import type { MarketingPlatform } from "@payroll/contract";
 import {
-  marketingPublicFirst, marketingRefuse, type MarketingAnswer,
+  marketingPublicFirst, marketingPublicMarkOff, marketingRefuse,
+  type MarketingAnswer,
   type MarketingPublicCode, type MarketingPublicFigures,
 } from "../ports";
 
@@ -57,8 +58,10 @@ MarketingPublicFigures {
     return lost && (p === "instagram" || chain(p).length === 0)
       ? none(p) : r;
   }
-  return {
+  const port: MarketingPublicFigures = {
     account: (c, w) => through(w.platform, (x) => x.account(c, w)),
     posts: (c, q) => through(q.platform, (x) => x.posts(c, q)),
   };
+  return !a.meta && !a.provider && !a.google
+    ? marketingPublicMarkOff(port) : port;
 }

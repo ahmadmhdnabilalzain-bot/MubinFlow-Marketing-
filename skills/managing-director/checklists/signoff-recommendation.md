@@ -68,3 +68,17 @@ date, and the recommendation is returned to the account manager.
 Sign when all pass; fill the Sign-off line and set the status to
 signed off in one step. Record in the Open items anything you accepted
 with a reason.
+
+## Signing the `win-plan`
+
+It is the agency's own paper and goes to no client. Sign it only when
+the four reviews are in (creative director, social media manager,
+performance lead, trend analyst).
+
+- [!] Every figure in it rests on a reading the host holds; none is the
+  maker's own arithmetic.
+- [!] All nine disciplines say what they will do better, each resting
+  on a figure or a finding, none promising a result.
+- [!] No leader is named in anything the client will see: the
+  recommendation built from it names none.
+- [ ] What none of them does is shown by a count of posts read.

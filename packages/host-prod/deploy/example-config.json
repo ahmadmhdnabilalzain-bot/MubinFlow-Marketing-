@@ -1,0 +1,13 @@
+{
+  "name": "local",
+  "database": { "urlEnv": "DATABASE_URL", "isolation": true },
+  "objects": { "kind": "s3", "endpoint": "http://localhost:9000",
+    "bucket": "marketing", "region": "us-east-1",
+    "keyIdSecret": "object-key-id", "secretKeySecret": "object-secret" },
+  "secrets": { "object-key-id": "OBJECT_KEY_ID",
+    "object-secret": "OBJECT_SECRET",
+    "meta-app-id": "META_APP_ID", "meta-app-secret": "META_APP_SECRET" },
+  "connectors": { "meta": { "on": true, "app": {
+    "idSecret": "meta-app-id", "secretSecret": "meta-app-secret" } } },
+  "notifier": { "kind": "off" }
+}

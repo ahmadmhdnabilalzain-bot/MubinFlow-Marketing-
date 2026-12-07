@@ -148,6 +148,12 @@ export const MARKETING_COLLECTIONS = {
   targets: def(MarketingGrowthTargets, (r) => r.period),
   "published-figures": def(MarketingPublishedFigures,
     (r) => String(r.version)),
+  // A new client's order, what the provider reported for it (once for
+  // each event id) and its invoices (once for each number).
+  "signup-account": def(MarketingSignupAccount, (r) => r.client, true),
+  "signup-order": def(MarketingSignupOrder, (r) => r.id),
+  "signup-payment": def(MarketingSignupPayment, (r) => r.id, true),
+  "signup-invoice": def(MarketingSignupInvoice, (r) => r.number, true),
   // Figures (phase 5): a day of an account, a post at a mark, the
   // 72-hour judgement, the week's note, alarms, standing on targets.
   "daily-reading": def(MarketingDailyReading,
@@ -159,12 +165,6 @@ export const MARKETING_COLLECTIONS = {
   alarm: def(MarketingAlarm, marketingAlarmKey),
   standing: def(MarketingTargetStanding,
     (r) => `${r.platform}/${r.measure}`),
-  // A new client's order, what the provider reported for it (once for
-  // each event id) and its invoices (once for each number).
-  "signup-account": def(MarketingSignupAccount, (r) => r.client, true),
-  "signup-order": def(MarketingSignupOrder, (r) => r.id),
-  "signup-payment": def(MarketingSignupPayment, (r) => r.id, true),
-  "signup-invoice": def(MarketingSignupInvoice, (r) => r.number, true),
 } as const;
 
 /** The name of a collection. */

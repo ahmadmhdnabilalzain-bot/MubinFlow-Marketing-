@@ -8,6 +8,7 @@ import {
   MarketingPerson,
   MarketingQuantity,
   marketingKnown,
+  marketingKnownAsked as KA,
   marketingOptionalSection,
   marketingProse,
   marketingSection,
@@ -15,6 +16,10 @@ import {
 } from "./marketing-fields";
 import { MarketingRange, marketingTextList } from "./marketing-fields-b2";
 import { marketingArtifact } from "./marketing-envelope";
+import { MarketingPlatform } from "./marketing-fields-b4b";
+import {
+  MarketingPublicHandle, MarketingPublicPostKind,
+} from "./marketing-public-figures";
 
 /** How firm a number is: the dossier's four grades. */
 export const MarketingGrade = z.enum([
@@ -30,29 +35,29 @@ const Finding = z.strictObject({
 const Summary = marketingSection({
   goalArithmetic: z.strictObject({
     goal: marketingProse(500),
-    date: IsoDate,
-    monthlyBudget: Money,
+    date: KA(IsoDate),
+    monthlyBudget: KA(Money),
     runRate: marketingKnown(MarketingMeasure),
     gap: marketingKnown(MarketingMeasure),
   }),
-  bindingLimit: z.strictObject({
+  bindingLimit: KA(z.strictObject({
     kind: z.enum(["capacity", "budget", "demand", "conversion"]),
     number: MarketingMeasure,
     reasoning: marketingProse(800),
-  }),
+  })),
   findings: marketingTable(Finding, { min: 3, max: 3 }),
   diagnosis: marketingProse(800),
 });
 
 const Product = z.strictObject({
   product: text(1, 120),
-  priceAed: Money,
-  contributionAed: Money,
+  priceAed: KA(Money),
+  contributionAed: KA(Money),
 });
 
 const Capacity = z.strictObject({
   kind: z.enum(["staff", "sessions", "stock", "delivery"]),
-  limit: MarketingLooseMeasure,
+  limit: KA(MarketingLooseMeasure),
   basis: text(1, 300),
 });
 
@@ -70,8 +75,8 @@ const CompanyOffer = marketingSection({
 
 const Stage = z.strictObject({
   stage: text(1, 120),
-  volume: z.number().min(0),
-  rate: MarketingPercent,
+  volume: KA(z.number().min(0)),
+  rate: KA(MarketingPercent),
   source: text(1, 80),
   grade: MarketingGrade,
   date: IsoDate,
@@ -172,8 +177,42 @@ const Share = z.strictObject({
   direction: z.enum(["up", "flat", "down"]),
 });
 
+/** The stored reading a leader's figures rest on: the host recomputes
+ * them from it, and refuses a figure that rests on none. */
+const LeaderReading = z.strictObject({
+  platform: MarketingPlatform,
+  handle: MarketingPublicHandle,
+  since: IsoDate,
+  until: IsoDate,
+});
+
+const Figure = z.number().min(0);
+
+/** One leader of the field, in figures, over 90 days. */
+const Leader = z.strictObject({
+  name: text(1, 120),
+  reading: LeaderReading,
+  followers: marketingKnown(z.number().int().min(0)),
+  postsPerWeek: marketingKnown(Figure),
+  byKind: z.array(z.strictObject({ kind: MarketingPublicPostKind,
+    perWeek: Figure })).max(7),
+  engagementPercent: marketingKnown(Figure),
+  best: z.array(z.strictObject({ address: z.httpUrl(),
+    what: text(1, 200) })).max(3),
+  siteOffers: marketingKnown(text(1, 300)),
+});
+
+/** The five leaders of the client's field, in figures (LEDGER 4ax). */
+const Leaders = marketingSection({
+  field: text(1, 160),
+  /** "no", or how the choice widened where fewer than five exist. */
+  widened: marketingProse(300),
+  table: marketingTable(Leader, { min: 1, max: 8 }),
+});
+
 const Competitors = marketingSection({
   set: marketingTable(Rival, { min: 1 }),
+  leaders: Leaders.optional(),
   positioningMap: z.strictObject({
     xAxis: text(1, 200),
     yAxis: text(1, 200),
@@ -248,10 +287,10 @@ const ClaimsLimits = marketingSection({
   approval: z.strictObject({
     route: text(1, 300),
     regulator: text(1, 300),
-    leadTime: MarketingMeasure,
+    leadTime: KA(MarketingMeasure),
   }),
-  claimSignOff: MarketingPerson,
-  complianceOwner: MarketingPerson,
+  claimSignOff: KA(MarketingPerson),
+  complianceOwner: KA(MarketingPerson),
 });
 
 const MethodLimits = marketingSection({

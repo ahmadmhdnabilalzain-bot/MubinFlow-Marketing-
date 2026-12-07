@@ -117,6 +117,12 @@ or `[judgment]` are planning values to confirm in week 1.
 - Websites: Local AC firms, https://rayyan.example; App marketplaces,
   https://sanad.example.
 
+- Leaders: field home air-conditioning service, mid grade, Dubai;
+  widened: no. Leader A: reading instagram, leader.a, 2026-09-08 to
+  2026-12-06; followers 18,400; 3.4 posts a week (reels 1.9, images
+  1.5); engagement median 2.1 per cent on 41 posts; best piece
+  https://www.instagram.com/reel/made-up-1/ (a same-day repair); site
+  offers a booking form. All figures are the host's.
 - Positioning map: speed (same hour to next week) against trust
   (reviews and contract). Open space: fast and contract-backed. Why open:
   no rival offers both same-day and a contract.

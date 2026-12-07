@@ -47,6 +47,23 @@ what only an account would show.
    could not judge. Send to the performance-lead through the
    [sign-off checklist](../checklists/sign-off.md).
 
+## Figures: what the host reads for you
+
+A channel's films: read the client's own YouTube channel, and each
+named rival's, with `public_read` (platform `youtube`: `account`,
+`posts`, `measures`): views of a film over followers, films a week.
+Where the client's social platform is linked, `platform_read` gives its
+own results; account spend and results stay out of reach until an ad
+account is shared.
+Every figure you state is one of these, as the host computed it (the
+measures: posts a week, engagement, the median and the best, each with
+its count), written with its reading in a `looked` row whose `how` is
+`measured` (the call and the day). Never do the arithmetic yourself. A
+figure with no reading behind it is not written: say "not read" and
+put what would give it in `needs`. A median of fewer than five posts
+is read with care. The client's own reach and impressions come only
+from `platform_read` on a linked platform, never from `public_read`.
+
 ## What the outside can and cannot show
 
 Can show: who advertises on a query on the day you looked; their

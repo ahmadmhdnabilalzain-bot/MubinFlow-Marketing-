@@ -340,6 +340,49 @@ proof on the owner's own company.
   provider's limit on tokens a minute for the model the agents
   name, at about 250 clients on the middle tier of the
   provider's account.
+- MERGED 2026-12-07 04:05 UTC after the lead's check:
+  round 3 of `claude/p1-site-only` (every study document may say
+  "not known" for what the client alone knows: the dossier and
+  the access checklist were widened, the assessments and the
+  recommendation needed nothing; a missing client answer can no
+  longer be escalated; a website-only dossier is real research
+  from public sources), `claude/p6-signup-2` to its tip (tiers
+  read from the client's own recommendation, service prices
+  written at the choice, the study's progress shown while tiers
+  are prepared, an optional study fee credited to the first
+  order, off by default).
+- MERGED 2026-12-07 04:30 UTC after the lead's check:
+  `claude/p1-use` (Part K: the assessments read figures the host
+  computed; the five leaders in figures in the dossier, checked
+  against stored readings; a new internal document `win-plan`,
+  never shown to a client; targets from figures through
+  `targets_project`; a 17th tool `site_speed`; the pilot's Phase 1
+  page and the client's view of it) and the finishing engine's
+  latest tip (drafts and finals encode from frames on disk).
+  EVERY BUILD UNIT OF PHASE 1 IS NOW MERGED. Its proof on the
+  example client with real models is running; what only a key
+  can prove (the client's own Meta figures, the leaders' public
+  figures through Google and the data provider) waits for keys.
+- MERGED 2026-12-07 05:00 UTC after the lead's check:
+  `claude/p6-host` (`packages/host-prod`: one configuration, as
+  data, builds the whole product on PostgreSQL: every connector
+  behind one registry with one durable ledger, the worker
+  service on the queue, health, alerts, payments, the vault
+  sealed from named variables; commands `migrate`, `app`,
+  `worker`; a compose file for local use; a report of every part
+  as on, off or not connected). Not run against a real
+  PostgreSQL here; nothing deployed.
+- THE EXAMPLE CLIENT, third real-model run (website only): brief
+  signed as awaiting the client, questions written, dossier
+  signed, nine assessments signed, the recommendation written
+  with three tiers as plans and reviewed by six heads in one
+  round. It stopped at the managing director's sign-off: the
+  document with its reviews was longer than one tool answer can
+  carry. `claude/p2-read-in-parts` fixes reading; and
+  `claude/p2-costs-measured` stops a real client's tier being
+  priced from a demonstration cost (the tiers came out at AED 229
+  to 1,036 a month while the study alone used about 53 US dollars
+  of model time).
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on

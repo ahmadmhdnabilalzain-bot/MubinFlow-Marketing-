@@ -30,3 +30,14 @@ describe("access-checklist", () => {
     expect(path(p, value)).toBe(want);
   });
 });
+
+describe("access-checklist: the client's own people may be not known", () => {
+  const nk = { notKnown: "The owner names them", askedOf: "the owner" };
+  it.each([
+    "body.rulesForThisClient.grantsAccess",
+    "body.rulesForThisClient.assetOwner",
+    "body.platformAccess.0.owner",
+  ])("takes not known, with who is asked, at %s", (p) => {
+    expect(path(p, nk)).toBe("");
+  });
+});

@@ -66,22 +66,23 @@ tools:
             resource-confirmation, arabic-brand-sheet, assessment-social,
             assessment-copy, assessment-design, assessment-arabic,
             assessment-search, assessment-paid, assessment-conversion,
-            assessment-lifecycle, assessment-website, agency-recommendation,
-            research-dossier, competitor-watch, marketing-strategy, roadmap-90d,
-            content-pillars, measurement-plan, budget-allocation, project-plan,
-            status-report, task-log, work-request, change-order,
-            brand-guidelines, creative-direction, creative-brief,
-            review-decision, copy-deliverable, design-deliverable,
-            production-plan, generation-plan, rough-cut, grade-pass, sound-pass,
-            composite-pass, video-deliverable, content-calendar, trend-watch,
-            video-brief, community-rules, publishing-log, engagement-log,
-            seo-audit, keyword-map, seo-change-set, paid-media-plan,
-            campaign-build, cro-audit, experiment-plan, landing-page-spec,
-            landing-page-build, qa-report, lifecycle-map, email-campaign,
-            optimisation-plan, learning-log, performance-dashboard,
-            performance-report, social-report, ranking-report, paid-report,
-            lifecycle-report, client-report, client-update, account-plan,
-            escalation, ops-review, sop, agency-scorecard]
+            assessment-lifecycle, assessment-website, win-plan,
+            agency-recommendation, research-dossier, competitor-watch,
+            marketing-strategy, roadmap-90d, content-pillars, measurement-plan,
+            budget-allocation, project-plan, status-report, task-log,
+            work-request, change-order, brand-guidelines, creative-direction,
+            creative-brief, review-decision, copy-deliverable,
+            design-deliverable, production-plan, generation-plan, rough-cut,
+            grade-pass, sound-pass, composite-pass, video-deliverable,
+            content-calendar, trend-watch, video-brief, community-rules,
+            publishing-log, engagement-log, seo-audit, keyword-map,
+            seo-change-set, paid-media-plan, campaign-build, cro-audit,
+            experiment-plan, landing-page-spec, landing-page-build, qa-report,
+            lifecycle-map, email-campaign, optimisation-plan, learning-log,
+            performance-dashboard, performance-report, social-report,
+            ranking-report, paid-report, lifecycle-report, client-report,
+            client-update, account-plan, escalation, ops-review, sop,
+            agency-scorecard]
         version:
           type: integer
           minimum: 1
@@ -107,16 +108,16 @@ tools:
                     assessment-social, assessment-copy, assessment-design,
                     assessment-arabic, assessment-search, assessment-paid,
                     assessment-conversion, assessment-lifecycle,
-                    assessment-website, agency-recommendation, research-dossier,
-                    competitor-watch, marketing-strategy, roadmap-90d,
-                    content-pillars, measurement-plan, budget-allocation,
-                    project-plan, status-report, task-log, work-request,
-                    change-order, brand-guidelines, creative-direction,
-                    creative-brief, review-decision, copy-deliverable,
-                    design-deliverable, production-plan, generation-plan,
-                    rough-cut, grade-pass, sound-pass, composite-pass,
-                    video-deliverable, content-calendar, trend-watch,
-                    video-brief, community-rules, publishing-log,
+                    assessment-website, win-plan, agency-recommendation,
+                    research-dossier, competitor-watch, marketing-strategy,
+                    roadmap-90d, content-pillars, measurement-plan,
+                    budget-allocation, project-plan, status-report, task-log,
+                    work-request, change-order, brand-guidelines,
+                    creative-direction, creative-brief, review-decision,
+                    copy-deliverable, design-deliverable, production-plan,
+                    generation-plan, rough-cut, grade-pass, sound-pass,
+                    composite-pass, video-deliverable, content-calendar,
+                    trend-watch, video-brief, community-rules, publishing-log,
                     engagement-log, seo-audit, keyword-map, seo-change-set,
                     paid-media-plan, campaign-build, cro-audit, experiment-plan,
                     landing-page-spec, landing-page-build, qa-report,
@@ -170,7 +171,7 @@ tools:
                           assessment-copy, assessment-design, assessment-arabic,
                           assessment-search, assessment-paid,
                           assessment-conversion, assessment-lifecycle,
-                          assessment-website, agency-recommendation,
+                          assessment-website, win-plan, agency-recommendation,
                           research-dossier, competitor-watch,
                           marketing-strategy, roadmap-90d, content-pillars,
                           measurement-plan, budget-allocation, project-plan,
@@ -623,15 +624,15 @@ tools:
                 resource-confirmation, arabic-brand-sheet, assessment-social,
                 assessment-copy, assessment-design, assessment-arabic,
                 assessment-search, assessment-paid, assessment-conversion,
-                assessment-lifecycle, assessment-website, agency-recommendation,
-                research-dossier, competitor-watch, marketing-strategy,
-                roadmap-90d, content-pillars, measurement-plan,
-                budget-allocation, project-plan, status-report, task-log,
-                work-request, change-order, brand-guidelines,
-                creative-direction, creative-brief, review-decision,
-                copy-deliverable, design-deliverable, production-plan,
-                generation-plan, rough-cut, grade-pass, sound-pass,
-                composite-pass, video-deliverable, content-calendar,
+                assessment-lifecycle, assessment-website, win-plan,
+                agency-recommendation, research-dossier, competitor-watch,
+                marketing-strategy, roadmap-90d, content-pillars,
+                measurement-plan, budget-allocation, project-plan,
+                status-report, task-log, work-request, change-order,
+                brand-guidelines, creative-direction, creative-brief,
+                review-decision, copy-deliverable, design-deliverable,
+                production-plan, generation-plan, rough-cut, grade-pass,
+                sound-pass, composite-pass, video-deliverable, content-calendar,
                 trend-watch, video-brief, community-rules, publishing-log,
                 engagement-log, seo-audit, keyword-map, seo-change-set,
                 paid-media-plan, campaign-build, cro-audit, experiment-plan,
@@ -731,15 +732,15 @@ tools:
                 resource-confirmation, arabic-brand-sheet, assessment-social,
                 assessment-copy, assessment-design, assessment-arabic,
                 assessment-search, assessment-paid, assessment-conversion,
-                assessment-lifecycle, assessment-website, agency-recommendation,
-                research-dossier, competitor-watch, marketing-strategy,
-                roadmap-90d, content-pillars, measurement-plan,
-                budget-allocation, project-plan, status-report, task-log,
-                work-request, change-order, brand-guidelines,
-                creative-direction, creative-brief, review-decision,
-                copy-deliverable, design-deliverable, production-plan,
-                generation-plan, rough-cut, grade-pass, sound-pass,
-                composite-pass, video-deliverable, content-calendar,
+                assessment-lifecycle, assessment-website, win-plan,
+                agency-recommendation, research-dossier, competitor-watch,
+                marketing-strategy, roadmap-90d, content-pillars,
+                measurement-plan, budget-allocation, project-plan,
+                status-report, task-log, work-request, change-order,
+                brand-guidelines, creative-direction, creative-brief,
+                review-decision, copy-deliverable, design-deliverable,
+                production-plan, generation-plan, rough-cut, grade-pass,
+                sound-pass, composite-pass, video-deliverable, content-calendar,
                 trend-watch, video-brief, community-rules, publishing-log,
                 engagement-log, seo-audit, keyword-map, seo-change-set,
                 paid-media-plan, campaign-build, cro-audit, experiment-plan,
@@ -901,15 +902,15 @@ tools:
                 resource-confirmation, arabic-brand-sheet, assessment-social,
                 assessment-copy, assessment-design, assessment-arabic,
                 assessment-search, assessment-paid, assessment-conversion,
-                assessment-lifecycle, assessment-website, agency-recommendation,
-                research-dossier, competitor-watch, marketing-strategy,
-                roadmap-90d, content-pillars, measurement-plan,
-                budget-allocation, project-plan, status-report, task-log,
-                work-request, change-order, brand-guidelines,
-                creative-direction, creative-brief, review-decision,
-                copy-deliverable, design-deliverable, production-plan,
-                generation-plan, rough-cut, grade-pass, sound-pass,
-                composite-pass, video-deliverable, content-calendar,
+                assessment-lifecycle, assessment-website, win-plan,
+                agency-recommendation, research-dossier, competitor-watch,
+                marketing-strategy, roadmap-90d, content-pillars,
+                measurement-plan, budget-allocation, project-plan,
+                status-report, task-log, work-request, change-order,
+                brand-guidelines, creative-direction, creative-brief,
+                review-decision, copy-deliverable, design-deliverable,
+                production-plan, generation-plan, rough-cut, grade-pass,
+                sound-pass, composite-pass, video-deliverable, content-calendar,
                 trend-watch, video-brief, community-rules, publishing-log,
                 engagement-log, seo-audit, keyword-map, seo-change-set,
                 paid-media-plan, campaign-build, cro-audit, experiment-plan,
@@ -1318,15 +1319,15 @@ tools:
                 resource-confirmation, arabic-brand-sheet, assessment-social,
                 assessment-copy, assessment-design, assessment-arabic,
                 assessment-search, assessment-paid, assessment-conversion,
-                assessment-lifecycle, assessment-website, agency-recommendation,
-                research-dossier, competitor-watch, marketing-strategy,
-                roadmap-90d, content-pillars, measurement-plan,
-                budget-allocation, project-plan, status-report, task-log,
-                work-request, change-order, brand-guidelines,
-                creative-direction, creative-brief, review-decision,
-                copy-deliverable, design-deliverable, production-plan,
-                generation-plan, rough-cut, grade-pass, sound-pass,
-                composite-pass, video-deliverable, content-calendar,
+                assessment-lifecycle, assessment-website, win-plan,
+                agency-recommendation, research-dossier, competitor-watch,
+                marketing-strategy, roadmap-90d, content-pillars,
+                measurement-plan, budget-allocation, project-plan,
+                status-report, task-log, work-request, change-order,
+                brand-guidelines, creative-direction, creative-brief,
+                review-decision, copy-deliverable, design-deliverable,
+                production-plan, generation-plan, rough-cut, grade-pass,
+                sound-pass, composite-pass, video-deliverable, content-calendar,
                 trend-watch, video-brief, community-rules, publishing-log,
                 engagement-log, seo-audit, keyword-map, seo-change-set,
                 paid-media-plan, campaign-build, cro-audit, experiment-plan,
@@ -1388,15 +1389,15 @@ tools:
                 resource-confirmation, arabic-brand-sheet, assessment-social,
                 assessment-copy, assessment-design, assessment-arabic,
                 assessment-search, assessment-paid, assessment-conversion,
-                assessment-lifecycle, assessment-website, agency-recommendation,
-                research-dossier, competitor-watch, marketing-strategy,
-                roadmap-90d, content-pillars, measurement-plan,
-                budget-allocation, project-plan, status-report, task-log,
-                work-request, change-order, brand-guidelines,
-                creative-direction, creative-brief, review-decision,
-                copy-deliverable, design-deliverable, production-plan,
-                generation-plan, rough-cut, grade-pass, sound-pass,
-                composite-pass, video-deliverable, content-calendar,
+                assessment-lifecycle, assessment-website, win-plan,
+                agency-recommendation, research-dossier, competitor-watch,
+                marketing-strategy, roadmap-90d, content-pillars,
+                measurement-plan, budget-allocation, project-plan,
+                status-report, task-log, work-request, change-order,
+                brand-guidelines, creative-direction, creative-brief,
+                review-decision, copy-deliverable, design-deliverable,
+                production-plan, generation-plan, rough-cut, grade-pass,
+                sound-pass, composite-pass, video-deliverable, content-calendar,
                 trend-watch, video-brief, community-rules, publishing-log,
                 engagement-log, seo-audit, keyword-map, seo-change-set,
                 paid-media-plan, campaign-build, cro-audit, experiment-plan,
@@ -1431,7 +1432,7 @@ tools:
             2069]*$"
         platform:
           type: string
-          minLength: 2
+          minLength: 1
           maxLength: 40
           pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
         question:
@@ -1476,15 +1477,15 @@ tools:
                 resource-confirmation, arabic-brand-sheet, assessment-social,
                 assessment-copy, assessment-design, assessment-arabic,
                 assessment-search, assessment-paid, assessment-conversion,
-                assessment-lifecycle, assessment-website, agency-recommendation,
-                research-dossier, competitor-watch, marketing-strategy,
-                roadmap-90d, content-pillars, measurement-plan,
-                budget-allocation, project-plan, status-report, task-log,
-                work-request, change-order, brand-guidelines,
-                creative-direction, creative-brief, review-decision,
-                copy-deliverable, design-deliverable, production-plan,
-                generation-plan, rough-cut, grade-pass, sound-pass,
-                composite-pass, video-deliverable, content-calendar,
+                assessment-lifecycle, assessment-website, win-plan,
+                agency-recommendation, research-dossier, competitor-watch,
+                marketing-strategy, roadmap-90d, content-pillars,
+                measurement-plan, budget-allocation, project-plan,
+                status-report, task-log, work-request, change-order,
+                brand-guidelines, creative-direction, creative-brief,
+                review-decision, copy-deliverable, design-deliverable,
+                production-plan, generation-plan, rough-cut, grade-pass,
+                sound-pass, composite-pass, video-deliverable, content-calendar,
                 trend-watch, video-brief, community-rules, publishing-log,
                 engagement-log, seo-audit, keyword-map, seo-change-set,
                 paid-media-plan, campaign-build, cro-audit, experiment-plan,
@@ -1613,15 +1614,15 @@ tools:
                 resource-confirmation, arabic-brand-sheet, assessment-social,
                 assessment-copy, assessment-design, assessment-arabic,
                 assessment-search, assessment-paid, assessment-conversion,
-                assessment-lifecycle, assessment-website, agency-recommendation,
-                research-dossier, competitor-watch, marketing-strategy,
-                roadmap-90d, content-pillars, measurement-plan,
-                budget-allocation, project-plan, status-report, task-log,
-                work-request, change-order, brand-guidelines,
-                creative-direction, creative-brief, review-decision,
-                copy-deliverable, design-deliverable, production-plan,
-                generation-plan, rough-cut, grade-pass, sound-pass,
-                composite-pass, video-deliverable, content-calendar,
+                assessment-lifecycle, assessment-website, win-plan,
+                agency-recommendation, research-dossier, competitor-watch,
+                marketing-strategy, roadmap-90d, content-pillars,
+                measurement-plan, budget-allocation, project-plan,
+                status-report, task-log, work-request, change-order,
+                brand-guidelines, creative-direction, creative-brief,
+                review-decision, copy-deliverable, design-deliverable,
+                production-plan, generation-plan, rough-cut, grade-pass,
+                sound-pass, composite-pass, video-deliverable, content-calendar,
                 trend-watch, video-brief, community-rules, publishing-log,
                 engagement-log, seo-audit, keyword-map, seo-change-set,
                 paid-media-plan, campaign-build, cro-audit, experiment-plan,
@@ -1785,6 +1786,28 @@ tools:
             -9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[\
             1-9]|1\\d|2[0-8])))$"
       required: [client, platform, tier, postsPerWeek, boostingAed]
+      additionalProperties: false
+  - type: custom
+    name: site_speed
+    description: "Run the speed test on one page of the client's own site, for \
+      the mobile or the desktop view: laboratory figures and, where the \
+      service has them, figures from real visitors, as data with what was not \
+      given. Only the web developer, the SEO specialist and the CRO specialist \
+      may."
+    input_schema:
+      type: object
+      properties:
+        client:
+          type: string
+          pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+        address:
+          type: string
+          maxLength: 2000
+          format: uri
+        view:
+          type: string
+          enum: [mobile, desktop]
+      required: [client, address, view]
       additionalProperties: false
   - type: custom
     name: alarm_answer
@@ -1969,7 +1992,12 @@ and the compositor, each in the act of its own pass (section 14).
 `site_look` shows you a page of the
 client's own site (section 13). `public_read` is for the marketing
 strategist, the marketing analyst, the social media manager and the
-PPC specialist (section 13). `targets_project` is for the performance
+PPC specialist (section 13). `site_speed` runs the speed test on one
+page of the client's own site (the web developer, the SEO and CRO
+specialists): laboratory figures and, where the service has them,
+those from real visitors, with what was not given named; it is off
+unless the host has the test.
+`targets_project` is for the performance
 lead and the marketing analyst: you name a tier's plan (posts a week by
 kind, the monthly boosting sum, and the leaders' handles if the client
 has no reading), and the host reads the rest itself (the client's own
@@ -2034,7 +2062,9 @@ the standing-release record too when one may cover an action.
    status `blocked` and a `note` of what blocks you. Then `escalate`
    with reason `missing-input` to your manager (or to `person` when
    your role section says no agent is above you), naming the artifact
-   and version.
+   and version. A value the signed `client-brief` already asks of the
+   client in its questions is never a ground: write "not known", with
+   who is asked, and go on (the tool refuses the escalation).
 5. When the work is finished, say so: `task_update` with status
    `done` and `ref` (the artifact and version you made).
 
@@ -2466,6 +2496,18 @@ computed it, with the count it rests on; a median of fewer than five
 is read with care. A handle that is not public, or a platform no
 source serves, is a refusal: say so.
 
+The leaders of the client's field (five of the same speciality and
+grade in its city) are studied in figures in the research dossier's
+competitors section: each figure rests on a stored reading and the
+host refuses one that rests on none or is not the one it computed. From
+the dossier and the nine assessments the strategist makes the `win-plan`
+(where each leader is strong, what none does, what we will do better by
+discipline, what we will not copy), reviewed by the creative director,
+the social media manager, the performance lead and the trend analyst
+and signed by the managing director. The `win-plan` is the agency's own
+paper: it is never shown to a client, no leader is named in anything a
+client sees, and the host refuses both. The recommendation needs it.
+
 ## 14. Making media
 
 Make each generated picture, clip, voice line or music track in at
@@ -2641,7 +2683,8 @@ supplies with the customer's permission; never generate one.
   `marketing-strategy`, `content-pillars`, `project-plan`, `work-request`,
   `copy-deliverable`, `production-plan`, `trend-watch`, `learning-log`, `sop`,
   `agency-scorecard`.
-- You review: `agency-recommendation`, `marketing-strategy`, `content-calendar`.
+- You review: `win-plan`, `agency-recommendation`, `marketing-strategy`,
+  `content-calendar`.
 - You sign off: `arabic-brand-sheet`, `assessment-copy`, `assessment-design`,
   `assessment-arabic`, `copy-deliverable`, `design-deliverable`,
   `production-plan`, `generation-plan`, `rough-cut`, `video-deliverable`,

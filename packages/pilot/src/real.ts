@@ -9,7 +9,7 @@ import {
   createMetaConnector, type Http as MetaHttp,
 } from "@payroll/marketing-connect-meta";
 import {
-  placesSource, youtubeFigures, type GoogleOptions,
+  pageSpeed, placesSource, youtubeFigures, type GoogleOptions,
 } from "@payroll/marketing-connect-google";
 import {
   createPublicProvider, type Http as ProviderHttp,
@@ -18,7 +18,7 @@ import type { Source } from "@payroll/marketing-field-library";
 import {
   marketingPublicRoute, type MarketingClock, type MarketingConnector,
   type MarketingMemoryHost,
-  type MarketingPublicFigures,
+  type MarketingPublicFigures, type MarketingToolOptions,
 } from "@payroll/marketing/marketing";
 import type { KeyFrom, Link, Sources } from "./decisions";
 import { routeConnector } from "./route";
@@ -62,6 +62,8 @@ export type OpenedSources = {
   connector?: (demo: MarketingConnector) => MarketingConnector;
   publicFigures?: MarketingPublicFigures;
   mapsSource?: Source;
+  /** The speed test of a page, for `site_speed`. */
+  speed?: MarketingToolOptions["speed"];
   /** The real platforms, for linking each run. */
   real: string[];
   /** The token of a platform linked for real, from its variable. */
@@ -120,6 +122,9 @@ export async function openSources(s: PilotSources | undefined,
         .map((x) => [x, true])),
       ...(s.http?.google ? { http: s.http.google } : {}) };
     out.mapsSource = placesSource(g);
+    const now = s.now ?? (() => new Date().toISOString());
+    const run = pageSpeed({ ...g, now }).run;
+    out.speed = (client, ask) => run(client, ask) as never;
     adapters.google = youtubeFigures({ ...g,
       now: s.now ?? (() => new Date().toISOString()) });
   }

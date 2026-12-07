@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   buildOrder, perMonth, scriptedProof, taxOn, toFils, fromFils,
 } from "../src";
-import { signedUp, standard, world } from "./kit";
+import {
+  BOOSTING_FILS, giveRecommendation, signedUp, standard, world,
+} from "./kit";
 
 describe("the order", () => {
   it("a month is a week times 30/7, floored", () => {
@@ -16,7 +18,7 @@ describe("the order", () => {
       netFils: 9636 });
     expect(o.lines[2]!.taxNote).toBe("to-be-confirmed-by-accountant");
     expect(o.netFils).toBe(9636 + 7547 * 8 + 40_000 + 13_772);
-    expect(o.vat.amountFils).toBe(taxOn(o.netFils, 500));
+    expect(o.vat.amountFils).toBe(taxOn(o.netFils - BOOSTING_FILS, 500));
     expect(o.grossFils).toBe(o.netFils + o.vat.amountFils);
   });
   it("money has no float drift", () => {
@@ -65,4 +67,38 @@ describe("sign-up refusals", () => {
       const b = await w.flow.pay(client, order.id, urls);
       expect(a).toEqual(b);
     });
+});
+
+describe("the tiers of a client", () => {
+  it("come from its recommendation, and prices go to records",
+    async () => {
+      const w = world();
+      const { client, order } = await signedUp(w);
+      expect(await w.flow.tierNames(client))
+        .toEqual(["lean", "standard", "ambitious"]);
+      const prices = await w.host.ports.store.list(client,
+        "service-price");
+      expect(prices.ok && prices.records.map((r) => r.record.service))
+        .toEqual(["search"]);
+      const svc = order.lines.find((l) => l.kind === "service")!;
+      expect(svc.unitFils).toBe(13_772);
+      const boost = order.lines.find((l) => l.kind === "boosting")!;
+      const base = order.netFils - boost.netFils;
+      expect(order.vat.amountFils).toBe(taxOn(base, 500));
+    });
+  it("none for a client with no recommendation", async () => {
+    const w = world();
+    const s = await w.flow.start("z@example.test");
+    if (!s.ok) throw new Error();
+    await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
+    const c = await w.flow.complete({ email: "z@example.test",
+      business: "Zed Shop", terms: w.texts.terms.version,
+      privacy: w.texts.privacy.version });
+    if (!c.ok) throw new Error();
+    expect(await w.flow.tierNames(c.client)).toEqual([]);
+    expect(await w.flow.choose(c.client, "standard"))
+      .toMatchObject({ code: "bad-tier" });
+    await giveRecommendation(w, c.client);
+    expect((await w.flow.choose(c.client, "lean")).ok).toBe(true);
+  });
 });

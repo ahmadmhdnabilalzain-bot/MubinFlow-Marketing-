@@ -14,9 +14,13 @@ export default async function Orders() {
   const ids = await w.book.clientIds();
   const orders = (await Promise.all(ids.map((c) => w.book.orders(c))))
     .flat();
+  const fee = await w.studyFee();
   return <div className="rise">
     <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
     <p className="mt-1 text-ink-2">{t("lead")}</p>
+    <p className="mt-1 text-sm text-ink-3" data-testid="study-fee">
+      {fee === null ? t("studyFeeNone")
+        : t("studyFee", { fee: w.showAed(fee) })}</p>
     <div className="mt-5 flex flex-col gap-3">
       {orders.length === 0 ? <p>{t("none")}</p> : null}
       {orders.map((o) => <Card key={o.id} data-testid="order">

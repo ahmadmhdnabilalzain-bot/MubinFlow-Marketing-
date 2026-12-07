@@ -1,0 +1,53 @@
+// The worker process: the queue's workers and the service's ticks in
+// one process, until told to stop. Any number of these may run at once
+// against one database: units are taken with a lease, and the service
+// holds a client with a lease of its own. The process also raises the
+// alarm and alert passes by the clock, each once for its slot.
+import { intervalBeat, runWorker } from "@payroll/marketing-queue";
+import { createService } from "@payroll/marketing-worker-service";
+import type { ProdHost } from "./build";
+import { pgRecords } from "./kv";
+import { serviceHost, serviceJobs } from "./service-host";
+
+const MIN = 60_000;
+
+/** Puts the passes that come by the clock: an alert pass each minute
+ * (for the whole host), an alarm pass each hour for every client. */
+export async function putPasses(h: ProdHost, now = Date.now()) {
+  const slot = new Date(now).toISOString();
+  await h.queue.enqueue({ client: "host", kind: "alert-pass",
+    key: `alert:${slot.slice(0, 16)}` });
+  const all = await h.ports.store.operatorViewClientIds();
+  if (!all.ok) return 0;
+  for (const client of all.clients) {
+    await h.queue.enqueue({ client, kind: "alarm-pass",
+      key: `alarm:${slot.slice(0, 13)}` });
+  }
+  return all.clients.length;
+}
+
+/** Runs the worker until the signal aborts. */
+export async function serveWorker(h: ProdHost, signal: AbortSignal,
+  o: { id?: string; log?: (l: string) => void } = {}): Promise<void> {
+  const now = () => Date.now();
+  const id = o.id ?? `worker-${process.pid}`;
+  const service = createService({ host: serviceHost(h),
+    jobs: serviceJobs(h), records: pgRecords(h.db), owner: id,
+    ...(o.log ? { log: o.log } : {}) });
+  const passes = (async () => {
+    while (!signal.aborted) {
+      await putPasses(h).catch((e) => o.log?.(String(e)));
+      await new Promise<void>((done) => {
+        const t = setTimeout(done, MIN);
+        signal.addEventListener("abort", () => { clearTimeout(t); done(); },
+          { once: true });
+      });
+    }
+  })();
+  await Promise.all([
+    runWorker({ db: h.db, now, handlers: h.queue.handlers, id,
+      slots: h.config.queue.slots, idleMs: h.config.queue.idleMs,
+      settings: h.queue.settings, beat: intervalBeat(h.db, now,
+        h.queue.settings) }, signal),
+    service.run(signal), passes]);
+}

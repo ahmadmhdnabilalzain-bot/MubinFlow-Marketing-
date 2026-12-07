@@ -24,7 +24,7 @@ export async function handleCallback(d: CallbackDeps, body: string,
   const o = (await d.book.orders(e.client))
     .find((x) => x.session === e.session);
   if (!o) return refuse("unknown-session", "No order for this event.");
-  if (e.amount !== o.grossFils || e.currency !== "AED") {
+  if (e.amount !== o.grossFils - o.creditFils || e.currency !== "AED") {
     return refuse("amount-mismatch", "The sum is not the one asked.");
   }
   const at = d.now().toISOString();

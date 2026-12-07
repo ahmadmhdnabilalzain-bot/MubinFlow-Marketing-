@@ -6,7 +6,8 @@ import type {
   MarketingNotRead, MarketingPublicAccount, MarketingPublicPost,
 } from "@payroll/contract";
 import {
-  marketingOk, marketingRefuse, type MarketingClock,
+  marketingOk, marketingPublicMarkOff, marketingRefuse,
+  type MarketingClock,
   type MarketingPublicFigures,
 } from "../ports";
 
@@ -14,7 +15,8 @@ import {
 export function marketingPublicOff(): MarketingPublicFigures {
   const no = () => marketingRefuse("not-connected",
     "no public-figures source is connected in this version");
-  return { account: async () => no(), posts: async () => no() };
+  return marketingPublicMarkOff({ account: async () => no(),
+    posts: async () => no() });
 }
 
 type Stamped<T> = Omit<T, "readAt" | "source">;

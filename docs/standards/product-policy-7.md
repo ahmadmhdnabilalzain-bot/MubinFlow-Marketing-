@@ -2,6 +2,18 @@
 
 Part 7 of 7.
 
+#### `paid-report`
+Service: paid. Cadence: weekly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: measurement-plan.
+
+#### `seo-audit`
+Service: search-optimisation. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief, access-checklist, measurement-plan.
+
 #### `seo-change-set`
 Service: search-optimisation. Cadence: monthly.
 Client approval: none. Release: yes, by person.

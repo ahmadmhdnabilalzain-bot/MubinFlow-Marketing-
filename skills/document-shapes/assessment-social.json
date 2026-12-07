@@ -237,6 +237,7 @@
           "assessment-conversion",
           "assessment-lifecycle",
           "assessment-website",
+          "win-plan",
           "agency-recommendation",
           "research-dossier",
           "competitor-watch",
@@ -431,7 +432,10 @@
         "properties": {
           "what": {"type": "string", "minLength": 1, "maxLength": 160},
           "where": {"type": "string", "minLength": 1, "maxLength": 300},
-          "how": {"type": "string", "enum": ["seen", "read", "given"]},
+          "how": {
+            "type": "string",
+            "enum": ["seen", "read", "given", "measured"]
+          },
           "when": {"type": "string", "minLength": 1, "maxLength": 60}
         },
         "required": ["what", "where", "how", "when"],

@@ -1,0 +1,104 @@
+// What each kind of unit does. The table of kinds, priorities and caps
+// is data (config.ts); this file is only the handlers, one for each
+// kind. A handler that finds a part not connected ends the unit as
+// done with that note: a part that is off is a state, not a failure.
+import {
+  marketingWorker, type MarketingCapabilities, type MarketingPorts,
+  type MarketingRunner,
+} from "@payroll/marketing/marketing";
+import type { MarketingTask } from "@payroll/contract";
+import type { Handler, Outcome, Unit } from "@payroll/marketing-queue";
+import { watchPass, type AlertBook, type HealthPort, type Notifier }
+  from "@payroll/marketing-watch";
+import {
+  escalateAlarms, figuresJobs, type FigureDeps, type JobResult,
+} from "@payroll/marketing-worker-service";
+
+/** What the handlers are built over. */
+export type Work = {
+  ports: MarketingPorts; cap: MarketingCapabilities;
+  figures: FigureDeps; now: () => string;
+  alerts: { port: HealthPort; book: AlertBook; notifiers: Notifier[] };
+  /** The runner that really runs an agent, and its plan. */
+  agent: Handler;
+  /** The payment call-back, applied once; absent with no payments. */
+  callback?: (body: string, signature: string) =>
+  Promise<{ ok: boolean; message?: string }>;
+};
+
+const nothing = { needs: [], costCeilingMicros: 0 };
+const job = (run: (u: Unit) => Promise<Outcome>): Handler =>
+  ({ plan: () => nothing, run: (u) => run(u) });
+
+/** A job's answer as a unit's: not-connected ends as done. */
+export function outcomeOf(r: JobResult): Outcome {
+  if (r.ok) return { ok: true, result: { note: r.note ?? "done" } };
+  return r.code === "not-connected"
+    ? { ok: true, result: { notConnected: r.message } }
+    : { ok: false, retryable: true, cause: `read: ${r.message}` };
+}
+
+type P = Record<string, string>;
+const pay = (u: Unit) => (u.payload ?? {}) as P;
+
+/** The handlers of every kind. */
+export function kindHandlers(w: Work): Record<string, Handler> {
+  const jobs = figuresJobs(w.figures);
+  const worker = marketingWorker({ ...w.ports }, w.cap.worker);
+  return {
+    "agent-run": w.agent,
+    "due-action": job(async (u) => {
+      const r = await worker.runClient({ client: u.client });
+      return r.ok ? { ok: true, result: { ran: r.results.length } }
+        : { ok: false, retryable: true, cause: `worker: ${r.code}` };
+    }),
+    "daily-read": job(async (u) => outcomeOf(await jobs.readDay(
+      u.client, pay(u).platform!, pay(u).day!))),
+    "post-read": job(async (u) => outcomeOf(await jobs.readPost(
+      u.client, pay(u).post!, (pay(u).mark ?? "72h") as never))),
+    "alarm-pass": job(async (u) => ({ ok: true,
+      result: { sentUp: await escalateAlarms(w.figures, u.client) } })),
+    "alert-pass": job(async () => {
+      const r = await watchPass({ ...w.alerts, now: w.now });
+      return r.ok ? { ok: true, result: { raised: r.raised.length } }
+        : r.code === "not-connected"
+          ? { ok: true, result: { notConnected: r.message } }
+          : { ok: false, retryable: true, cause: `health: ${r.code}` };
+    }),
+    "grant-renewal": job(async (u) => {
+      const r = await w.ports.connector.refresh(w.cap.link, u.client,
+        pay(u).platform as never);
+      return r.ok ? { ok: true, result: { renewed: pay(u).platform } }
+        : r.code === "not-linked"
+          ? { ok: true, result: { notConnected: r.message } }
+          : { ok: false, retryable: r.code !== "token-lapsed",
+            cause: `renew: ${r.code}` };
+    }),
+    "payment-callback": job(async (u) => {
+      if (!w.callback) return { ok: true,
+        result: { notConnected: "payments: no provider" } };
+      const r = await w.callback(pay(u).body!, pay(u).signature!);
+      return r.ok ? { ok: true, result: { applied: true } }
+        : { ok: false, retryable: false, cause: `pay: ${r.message}` };
+    }),
+  };
+}
+
+/** The agent-run handler: the unit's payload is a task; the runner's
+ * answer is kept whole as the unit's result, for the one who waits. */
+export function agentHandler(runner: MarketingRunner, tools: (u: Unit) =>
+Parameters<MarketingRunner["run"]>[1]["tools"], plan: (u: Unit) => {
+  needs: { vendor: string; keyId: string; want: Record<string, number> }[];
+  costCeilingMicros: number }): Handler {
+  return { plan,
+    run: async (u): Promise<Outcome> => {
+      const task = (u.payload as { task: MarketingTask }).task;
+      const r = await runner.run(u.client, { task, tools: tools(u) });
+      if (!r.ok) return { ok: false, cause: `${r.code}: ${r.message}`,
+        retryable: r.code === "unavailable" };
+      const run = r.run;
+      return { ok: true, result: { run }, costMicros: run.actualCost,
+        used: [{ requests: 1, "input-tokens": run.usage.inputTokens,
+          "output-tokens": run.usage.outputTokens }] };
+    } };
+}

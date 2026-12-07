@@ -62,6 +62,15 @@ what only the client's data could confirm.
 - Mobile and Arabic are separate pages to judge: right-to-left layout,
   button words in the visitor's language, numbers and phone formats.
 
+## Figures: what the host reads for you
+
+Page speed: run `site_speed` on the landing page, mobile and desktop.
+Quote the laboratory figures as one run in a laboratory, with the
+address and the day, and the figures from real visitors only where the
+service gave them; otherwise write them as not read. If the tool says
+it is not connected, say so. A speed figure never stands for what a
+visitor did.
+
 ## Never claim without access
 
 Conversion rate, drop-off by step, form abandonment, scroll depth,

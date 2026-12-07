@@ -8,6 +8,16 @@ assumed) and a date; findings come before data. The Creative Director,
 Performance Lead, SEO and PPC specialists and Copywriter read it, so each
 has a named section (see Hand-off).
 
+A client who gave only a website still gets a real dossier: the market,
+the field, the leaders, the customer's questions, the regulatory frame
+and the client's public footprint are researched from public sources.
+What only the client knows (goal date, monthly budget, the binding-limit
+number, price and contribution, monthly capacity, funnel volumes and
+rates, who signs claims, the compliance owner, the approval lead time)
+is "Not known:", what would make it known and who is asked, and points
+at the matching line of the client brief's questions. Never invent a
+client figure, and never refuse to start for want of one.
+
 ```
 # Research dossier (`research-dossier`)
 
@@ -62,6 +72,15 @@ has a named section (see Hand-off).
 - Share of search: client and rivals, %, 12-month direction.
 - Live-ad themes and review themes, one line per rival.
 - Search presence grid; or "Not known:" and how it will be found.
+- Leaders (the five of the client's field in its city, from the field
+  library): the field (speciality, grade, city) and whether the choice
+  widened. One row each: name; reading (platform, handle, from, to:
+  90 days); followers; posts a week, all and by kind; engagement
+  median; the best pieces, each with its address (at most 3); what its
+  site offers. Every figure is the host's, from `public_read`
+  measures, and rests on that stored reading; the host refuses a
+  figure that rests on none or is not the one it computed. The table
+  is the agency's own: never shown to a client.
 
 ## Keywords
 - Table: term, language, intent, volume range, rival presence, page.

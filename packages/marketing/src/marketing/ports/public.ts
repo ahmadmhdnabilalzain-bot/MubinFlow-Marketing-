@@ -62,3 +62,15 @@ export function marketingPublicFirst(
     posts: (c, q) => first((a) => a.posts(c, q)),
   };
 }
+
+const OFF = new WeakSet<object>();
+
+/** Marks a port as off: nothing can be read through it, so nothing is
+ * required of a document. Kept apart, so a port has no extra method. */
+export function marketingPublicMarkOff<T extends object>(p: T): T {
+  OFF.add(p);
+  return p;
+}
+
+/** Whether a port is the "off" form, or a route with no adapter. */
+export const marketingPublicIsOff = (p: object): boolean => OFF.has(p);

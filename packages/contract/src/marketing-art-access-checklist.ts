@@ -4,6 +4,7 @@ import {
   MarketingOwner,
   MarketingPerson,
   marketingKnown,
+  marketingKnownAsked as KA,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -11,12 +12,12 @@ import {
 import { marketingArtifact } from "./marketing-envelope";
 
 const Rules = marketingSection({
-  grantsAccess: z.strictObject({
+  grantsAccess: KA(z.strictObject({
     name: text(1, 80),
     role: text(1, 120),
     backup: MarketingPerson,
-  }),
-  assetOwner: text(1, 200),
+  })),
+  assetOwner: KA(text(1, 200)),
   multiFactor: marketingKnown(z.boolean()),
   accessDueBy: IsoDate,
 });
@@ -38,7 +39,7 @@ const AccessStatus = z.strictObject({
 
 const PlatformBlock = z.strictObject({
   platformAndAsset: text(1, 200),
-  owner: text(1, 120),
+  owner: KA(text(1, 120)),
   method: z.enum([
     "partner-share", "manager-link", "user-invite",
     "delegated-owner", "collaborator-request",

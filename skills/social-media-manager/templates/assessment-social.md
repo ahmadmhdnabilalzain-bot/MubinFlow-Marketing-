@@ -29,7 +29,8 @@ is observed.
 - L<n>: <what was looked at, one line>
   - where: <the address, or intake>
   - how: seen (with `site_look`) | read (a page or a search) | given
-    (at intake)
+    (at intake) | measured (`platform_read` or `public_read`, the call
+    and the day)
   - when: <YYYY-MM-DD>
 
 ## Findings
@@ -79,6 +80,7 @@ Up to three opportunity ids, in order, each with one line of reason.
 ## Hand-off
 | To | What they do next | By |
 | `account-manager` | Read it into the recommendation | YYYY-MM-DD |
+| `marketing-strategist` | Read it into the win plan | YYYY-MM-DD |
 ```
 
 Rows to fill in "Hand-off": the account manager (signs it, then reads it

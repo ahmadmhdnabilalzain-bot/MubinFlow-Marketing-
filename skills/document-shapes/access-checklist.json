@@ -16,24 +16,42 @@
         "type": "object",
         "properties": {
           "grantsAccess": {
-            "type": "object",
-            "properties": {
-              "name": {"type": "string", "minLength": 1, "maxLength": 80},
-              "role": {"type": "string", "minLength": 1, "maxLength": 120},
-              "backup": {
+            "anyOf": [
+              {
                 "type": "object",
                 "properties": {
                   "name": {"type": "string", "minLength": 1, "maxLength": 80},
-                  "role": {"type": "string", "minLength": 1, "maxLength": 120}
+                  "role": {"type": "string", "minLength": 1, "maxLength": 120},
+                  "backup": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "role": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      }
+                    },
+                    "required": ["name", "role"],
+                    "additionalProperties": false
+                  }
                 },
-                "required": ["name", "role"],
+                "required": ["name", "role", "backup"],
                 "additionalProperties": false
-              }
-            },
-            "required": ["name", "role", "backup"],
-            "additionalProperties": false
+              },
+              {"$ref": "#/$defs/__schema19"}
+            ]
           },
-          "assetOwner": {"type": "string", "minLength": 1, "maxLength": 200},
+          "assetOwner": {
+            "anyOf": [
+              {"type": "string", "minLength": 1, "maxLength": 200},
+              {"$ref": "#/$defs/__schema19"}
+            ]
+          },
           "multiFactor": {
             "anyOf": [
               {"type": "boolean"},
@@ -64,7 +82,7 @@
       "platformAccess": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema19"}
+        "items": {"$ref": "#/$defs/__schema20"}
       },
       "assets": {
         "type": "array",
@@ -366,6 +384,7 @@
           "assessment-conversion",
           "assessment-lifecycle",
           "assessment-website",
+          "win-plan",
           "agency-recommendation",
           "research-dossier",
           "competitor-watch",
@@ -567,12 +586,26 @@
       "__schema19": {
         "type": "object",
         "properties": {
+          "notKnown": {"type": "string", "minLength": 1, "maxLength": 300},
+          "askedOf": {"type": "string", "minLength": 1, "maxLength": 160}
+        },
+        "required": ["notKnown", "askedOf"],
+        "additionalProperties": false
+      },
+      "__schema20": {
+        "type": "object",
+        "properties": {
           "platformAndAsset": {
             "type": "string",
             "minLength": 1,
             "maxLength": 200
           },
-          "owner": {"type": "string", "minLength": 1, "maxLength": 120},
+          "owner": {
+            "anyOf": [
+              {"type": "string", "minLength": 1, "maxLength": 120},
+              {"$ref": "#/$defs/__schema19"}
+            ]
+          },
           "method": {
             "type": "string",
             "enum": [
@@ -604,8 +637,8 @@
           "status": {
             "type": "object",
             "properties": {
-              "state": {"$ref": "#/$defs/__schema20"},
-              "date": {"$ref": "#/$defs/__schema21"}
+              "state": {"$ref": "#/$defs/__schema21"},
+              "date": {"$ref": "#/$defs/__schema22"}
             },
             "required": ["state"],
             "additionalProperties": false
@@ -623,11 +656,11 @@
         ],
         "additionalProperties": false
       },
-      "__schema20": {
+      "__schema21": {
         "type": "string",
         "enum": ["not-asked", "asked", "granted", "blocked"]
       },
-      "__schema21": {"$ref": "#/$defs/__schema2"}
+      "__schema22": {"$ref": "#/$defs/__schema2"}
     }
   }
 }
