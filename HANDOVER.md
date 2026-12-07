@@ -383,6 +383,27 @@ proof on the owner's own company.
   priced from a demonstration cost (the tiers came out at AED 229
   to 1,036 a month while the study alone used about 53 US dollars
   of model time).
+- MERGED 2026-12-07 05:30 UTC after the lead's check:
+  `claude/p2-read-in-parts` (no tool answer exceeds a bound; a
+  long document is read by outline, ledger, answers and sections;
+  a reviewer or signer who has not read what its role must is
+  refused).
+- THE EXAMPLE CLIENT, fourth real-model run: brief, questions,
+  dossier and nine assessments again; it stopped at the new
+  internal win plan, whose shape demands the leaders' figures
+  while no figures source is connected. `claude/p1-use-2` lets a
+  leader's strength rest on an observed fact where no source can
+  read figures, and never blocks for want of a source.
+- AN END-TO-END WALK on the production host (`claude/p6-road`,
+  no model) has found nine places where two parts do not fit;
+  each is with the worker who owns that part: the queued runner
+  not in the host's ports; the step lost through the queue; no
+  step that opens a new client's records; two separate
+  compositions of the services; the day's budget not passed and
+  a budget hold failing a run; the leaders rule against a route
+  that cannot read yet; capability rows only for demonstration
+  platforms; and nothing starting the creative direction that
+  every piece needs (`claude/p-roster-chain`).
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on
