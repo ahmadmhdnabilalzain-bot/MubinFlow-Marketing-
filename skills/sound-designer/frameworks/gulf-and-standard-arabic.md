@@ -1,6 +1,6 @@
 # Gulf and standard Arabic in a voice
 
-Verified: 2026-12-06
+Verified: 2026-12-07
 
 Read when a voice will speak Arabic. The register of a client's Arabic
 is decided once, in the `arabic-brand-sheet`; this file says what that
@@ -53,6 +53,13 @@ decision means for the ear. Facts about the language in the UAE are in
 - Numbers, prices and dates are written out in Arabic words in the
   script, in the order the voice will say them. A price such as
   `AED 138` becomes "مئة وثمانية وثلاثون درهماً". [judgment]
+- The number's case follows the sentence: after a preposition such as
+  من or ب it is oblique, so "starts from AED 290" is "من مئتين
+  وتسعين درهماً", not "مئتان وتسعون". The unit agrees with the count:
+  3 to 10 take the plural "دراهم", 11 to 99 a singular with tanween
+  ("درهماً"), 100 and over a singular genitive ("مئة درهم"). In a Gulf
+  script write the number as it is said aloud. The `arabic-editor`
+  confirms each number line before a request. [judgment]
 - Brand names and English words inside Arabic: decide the sound once
   (Arabic spelling, English sound, or an IPA key), put it in a
   pronunciation dictionary, and test the name alone.
