@@ -2101,3 +2101,150 @@ Api is basically for testing only."
   is made and recorded.
 - **A key proves, it does not build.** What only a key can prove
   is listed as waiting on each phase's entry in `HANDOVER.md`.
+
+### 4bl. Phase 1 is not accepted as it stands (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-53.md`. Phase 1's
+confirmation of 2026-12-07 is withdrawn until these hold on the
+example client.
+
+- **The whole site is read**, not a few pages: every page the
+  site's own map lists, in each language, within a stated bound;
+  each assessment says how many pages it read of how many exist.
+- **The accounts a site links are the client's accounts.** The
+  links in a site's header and footer are found, recorded and
+  looked at; an assessment never says no account is known when
+  the site names them.
+- **Five leaders, always.** The search widens until five are
+  confirmed; fewer is refused unless the search itself shows the
+  field has fewer.
+- **What the client reads is a short commercial proposal**, made
+  to sell the service: the opportunity, what we will do, three
+  options, the next step. The full study is an appendix.
+- **The options use the platforms the audience is on**, every
+  platform the product can publish to being weighed, and each
+  option is a varied plan: short films, carousels, pictures and
+  stories.
+
+### 4bm. Arabic content only on one of two grounds (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-54.md`.
+
+- **Arabic content is proposed and made only when** the client's
+  own social accounts already carry posts in Arabic, as observed
+  on those accounts, **or** the client ticked "Consider Arabic
+  for content creation" at set-up. The box is unticked by
+  default.
+- **Neither holding, everything is in English**: the proposal,
+  the options, the calendar, every piece. A site that has Arabic
+  pages is not a ground.
+- The ground is recorded with its evidence and shown to the
+  operator.
+
+### 4bn. The client never sees how the work was made (owner, 2026-12-07)
+
+The owner's words: "The part where it says how many agents worked
+and the cost definitely shouldnt be mentioned to the client".
+
+- **Nothing a client reads or opens states** how many agents or
+  runs made it, what it cost the agency to make, or the time the
+  machines took. These are operator figures.
+- This joins the hidden-names rule (`LEDGER.md` 4bh): the host
+  refuses such a statement in any document or screen a client
+  reads; the operator's console keeps showing them.
+
+### 4bo. Every option carries its total price (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-55.md`. This replaces
+"prices to follow" (the outcome of `claude/p2-costs-measured`).
+
+- **Each of the three options states its total price** for a
+  month, in AED, with the total of each category beside its
+  count (`LEDGER.md` 4bh). A proposal with no total is not shown
+  to a client.
+- **The price is five times the whole cost of every paid
+  interface used to deliver exactly what the option lists**:
+  the agents' own model use for each piece and for the month's
+  account work, generation at the attempts the rules allow,
+  finishing, viewing and reading.
+- **The cost is estimated exactly, from two sources only**: what
+  a real run measured, and a provider's own price table read on
+  a stated day. A cost row built from these is an estimate and
+  may price a client; a demonstration figure still may not. An
+  estimate is replaced by observed cost as pieces are made.
+
+### 4bp. The client is not asked what can be found (owner, 2026-12-07)
+
+The owner's words: "for the questions asked to the client, all of
+them could have been avoided if the agents really checked the
+website and social media links fully. All these would have been
+know already".
+
+- **A question is never asked when its answer is on the client's
+  site, its linked profiles, its maps listing or a public
+  register**: the name, the licence and its authority, the
+  address and numbers, the hours, the services and prices shown,
+  the accounts, the languages used, who the customers are as the
+  site addresses them.
+- **What only the client can know is not asked as a form.** The
+  agency proposes it and the client corrects it: a goal and a
+  target the agency recommends, a budget that is the option
+  chosen. Figures the client holds (enquiries a month, capacity)
+  are asked at most as a short optional list, never as a
+  condition of the proposal.
+- The host refuses a question whose answer is in what was read.
+
+### 4bq. The five questions a client is asked (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-56.md`. This replaces
+the last point of 4bp: figures the client holds (enquiries,
+capacity, reply times) are not asked.
+
+A client is asked these five, as choices, and nothing else:
+
+1. Prices or special offers in the campaign: yes or no.
+2. Where interested people are sent: the client's WhatsApp, or
+   messages kept on the platform.
+3. Where to focus: the emirate of the trade licence, or the
+   whole UAE.
+4. Messages: the agency replies, or the client does.
+5. Comments from the audience: the agency replies, or the client
+   does.
+
+Each answer is a setting the product acts on (what a piece may
+state, where its call to act leads, where it is aimed, who
+answers). An unanswered question takes a stated default and
+holds nothing.
+
+### 4br. The five are tick boxes (owner, 2026-12-07)
+
+The owner's words: "And those all could be check boxes options
+instead of chat questions".
+
+- The five of 4bq are tick boxes on the client's set-up screen,
+  beside "Consider Arabic for content creation" (4bm). No agent
+  writes them as questions, and no questions document is made
+  for a client.
+
+### 4bs. Monthly terms, sign-up, the app's place and look (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-57.md`.
+
+- **Monthly only.** A client buys one month at a time. A week
+  before the month ends the client is sent a reminder by email
+  asking whether to extend; nothing renews by itself.
+- **Sign-up**: a mobile number and an email, proved by a code
+  sent to the email.
+- **An independent application** with its own name (to be
+  chosen by the owner). A client of the owner's MubinFlow
+  platform sees this product's insights there in a tab that
+  carries the same name.
+- **The design follows MubinFlow**: its colours, visuals and
+  interface, taken from that repository.
+- **The owner is shown the interface**: screens are sent to him,
+  not described.
