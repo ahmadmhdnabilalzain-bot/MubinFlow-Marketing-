@@ -115,6 +115,9 @@ export const MarketingClientIntake = z.strictObject({
   socialLinks: z.array(z.strictObject({
     platform: MarketingPlatformId,
     url: z.httpUrl(),
+    /** Set when the host found the link on the client's own site: the
+     * client's set-up screen shows it to be confirmed (LEDGER 4bl). */
+    source: z.literal("site").optional(),
   })),
   notesData: marketingData(5000, 0),
   /** The notes, statement by statement; absent until sorted. */

@@ -34,5 +34,9 @@ and due date, and the assessment is returned.
 12. [ ] No result is guaranteed; no claim of compliance.
 13. [ ] A finding that belongs to another maker is named to that maker
         in a line, not argued.
+14. [ ] **Blocking.** `coverage` reads N of M pages for each kind as
+        `site_survey` gives them, and every service page was read. An
+        assessment that judged the site from fewer than every service
+        page is returned.
 
 Sign when all pass; the Sign-off line is filled in the same step.

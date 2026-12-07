@@ -59,8 +59,16 @@ review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
    `measures`); and set down for each the followers, posts a week by
    kind, engagement, the best pieces with their address and what its
    site offers. Quote only the host's figures, each with its reading.
-   Fewer than five in the field: widen as the library's rule says and
-   write that it widened. Figures are needed for a platform only where
+   Name five, always. Draft the dossier early with the candidates and
+   their websites, so that `site_look` may open each leader's own
+   pages: look at its home page and one service page, and read its
+   linked profiles. Fewer than five confirmed: widen by the library's
+   rule (the speciality, then the city, then the country) and by web
+   search until five are confirmed, and keep the `trail`: every
+   business considered, how far the search had widened, confirmed or
+   set aside, and why. Only where the trail shows at least twelve
+   considered may fewer than five stand; the host refuses the dossier
+   otherwise. Figures are needed for a platform only where
    a source can read public accounts now for this client: Meta only
    with the client's own link, the provider only with its token stored,
    Google for YouTube with its key. Where none can, name the leaders

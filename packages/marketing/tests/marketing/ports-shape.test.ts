@@ -26,7 +26,7 @@ const METHODS: Record<string, string[]> = {
     "boost", "read", "readResults", "readSpend", "readInvoices",
     "listConversations", "reply", "moderate", "handleCallback"],
   media: ["analyse", "render", "renderPiece", "estimate", "generate"],
-  viewer: ["watch", "listen"], site: ["look"],
+  viewer: ["watch", "listen"], site: ["look", "read", "text"],
   publicFigures: ["account", "can", "posts"],
 };
 

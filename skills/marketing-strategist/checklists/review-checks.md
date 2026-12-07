@@ -44,6 +44,9 @@ for the strategist's own pass before requesting them.
       the signed brief's questions already ask it.
 - [!] What the client alone knows is not written as researched fact
       (a rival's price signal is public; the client's capacity is not).
+- [!] Five leaders are named, each confirmed on its own pages and
+      looked at, or the trail shows twelve or more considered and why
+      each other one was set aside.
 - [ ] The public sections are real work: market, field, leaders,
       customer questions, regulatory frame, the client's footprint.
 - [ ] Each "Not known:" names the question of the brief it points at.

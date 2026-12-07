@@ -569,6 +569,39 @@
             "2026-12-16"
           ]
         }
+      },
+      "leaders": {
+        "field": "specialty coffee roastery, premium, Dubai",
+        "widened": "no: five of the same kind and grade",
+        "table": [],
+        "found": [
+          {
+            "name": "Leader 1",
+            "foundBy": "web",
+            "siteShows": "Its own pages show a weekly roast date and a plan"
+          },
+          {
+            "name": "Leader 2",
+            "foundBy": "web",
+            "siteShows": "Its own pages show a weekly roast date and a plan"
+          },
+          {
+            "name": "Leader 3",
+            "foundBy": "web",
+            "siteShows": "Its own pages show a weekly roast date and a plan"
+          },
+          {
+            "name": "Leader 4",
+            "foundBy": "web",
+            "siteShows": "Its own pages show a weekly roast date and a plan"
+          },
+          {
+            "name": "Leader 5",
+            "foundBy": "web",
+            "siteShows": "Its own pages show a weekly roast date and a plan"
+          }
+        ],
+        "notRead": []
       }
     },
     "keywords": {

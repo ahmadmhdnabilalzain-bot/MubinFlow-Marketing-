@@ -10,10 +10,13 @@ import { Timestamp } from "./primitives";
 
 /** What one look may do, and how many one task may make. */
 export const MARKETING_SITE_LIMITS = {
-  /** Looks one task may make, failed ones counted. */
-  perTask: 12,
-  /** Looks one task may make at a rival's own website, counted apart. */
-  rivalsPerTask: 6,
+  /** Looks one task may make, failed ones counted: the home page,
+   * every service page, about, contact and two guides, on a phone and
+   * a desktop, in each language (LEDGER 4bl). */
+  perTask: 120,
+  /** Looks one task may make at a rival's own website, counted apart:
+   * five leaders, two pages each, two views, and their profiles. */
+  rivalsPerTask: 30,
   /** The longest one look may take, in seconds. */
   seconds: 45,
   /** The top of the page, and up to three screens further down. */

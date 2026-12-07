@@ -38,6 +38,14 @@ Fictional client, made-up pages: Tharwa Advisory, `tharwaadvisory.example`.
   - how: given
   - when: 2027-02-10
 
+## Coverage
+
+- home: read 1 of 1
+- service: read 6 of 6
+- about: read 1 of 1
+- contact: read 1 of 1
+- guide: read 2 of 2
+
 ## Findings
 
 - F1: The mark appears in three forms and none is on the favicon.

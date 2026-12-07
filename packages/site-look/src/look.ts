@@ -9,49 +9,17 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingFiles, type MarketingSite,
 } from "@payroll/marketing/marketing";
-import { chromium, type Page } from "playwright-core";
-import { findChromium } from "./chromium";
+import type { Page } from "playwright-core";
 import { readFacts } from "./facts";
-import { makeGuard, type GuardOptions } from "./guard";
-import { watch, type Net } from "./net";
+import { makeGuard } from "./guard";
+import {
+  Failed, Refused, VIEWS, load, open, type SiteLookOptions,
+} from "./session";
+import { createRead } from "./read";
+import { watch } from "./net";
 import { startDoor, type Door } from "./proxy";
 import { signInWall, WALL_WORDS } from "./wall";
 import { takeShots } from "./shots";
-
-/** How the viewer is made. `allowLocal` is for tests only. */
-export type SiteLookOptions = GuardOptions & {
-  files: MarketingFiles;
-  /** Seconds one look may take; the contract's if unset. */
-  seconds?: number;
-  /** The host's own outer proxy, if its network has one: the door
-   * chains to it, and the outer proxy then resolves the names. */
-  upstream?: string;
-  /** A Chromium path, if not found on the machine. */
-  chromium?: string;
-  /** A name resolver and a judge of addresses, for tests. */
-  resolve?: (host: string) => Promise<string[]>;
-  isPrivate?: (ip: string) => boolean;
-};
-
-/** What the browser is started with: it can reach the door and
- * nothing else, resolves no name itself, and sends nothing in the
- * background. */
-const lock = (door: string) => ["--no-sandbox", "--hide-scrollbars",
-  `--proxy-server=${door}`, "--proxy-bypass-list=<-loopback>",
-  "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
-  "--disable-quic", "--disable-background-networking", "--no-pings",
-  "--disable-component-update", "--disable-sync",
-  "--disable-features=PrivateNetworkAccessChecks",
-  "--force-webrtc-ip-handling-policy",
-  "--webrtc-ip-handling-policy=disable_non_proxied_udp"];
-
-const VIEWS = {
-  desktop: { viewport: { width: 1366, height: 850 }, mobile: false },
-  mobile: { viewport: { width: 390, height: 844 }, mobile: true },
-} as const;
-
-class Refused extends Error {}
-class Failed extends Error {}
 
 /** A file of the site (sitemap or robots), read by the page itself,
  * so that it goes through the browser and the door like every other
@@ -72,37 +40,6 @@ async function fileOf(page: Page, allowed: readonly string[],
     ? /<(urlset|sitemapindex)\b/.test(got.text)
     : got.text !== "" && !/^\s*</.test(got.text);
   return { exists: real, status: got.status };
-}
-
-async function open(o: SiteLookOptions, view: MarketingSiteView,
-  door: Door) {
-  const exe = o.chromium ?? findChromium();
-  if (!exe) throw new Failed("no Chromium was found on this machine");
-  const v = VIEWS[view];
-  const browser = await chromium.launch({ executablePath: exe,
-    args: lock(door.address) });
-  const context = await browser.newContext({ viewport: v.viewport,
-    isMobile: v.mobile, hasTouch: v.mobile, deviceScaleFactor: 1,
-    userAgent: MARKETING_SITE_LIMITS.agent, serviceWorkers: "block",
-    acceptDownloads: false, permissions: [], locale: "en-GB" });
-  return { browser, context, page: await context.newPage() };
-}
-
-async function load(page: Page, url: string, net: Net, ms: number) {
-  let status = 0;
-  try {
-    const r = await page.goto(url, { waitUntil: "load", timeout: ms });
-    status = r?.status() ?? 0;
-  } catch (e) {
-    if (net.stop !== null) throw new Refused(net.stop);
-    const door = net.refused.get(new URL(url).hostname.toLowerCase());
-    if (door !== undefined) throw new Refused(door);
-    throw new Failed(`the page did not load: ${String(
-      (e as Error).message).split("\n")[0]}`.slice(0, 300));
-  }
-  await page.waitForLoadState("networkidle", { timeout: 4000 })
-    .catch(() => undefined);
-  return status;
 }
 
 /** What a look can be stopped by, from outside, at any moment. */
@@ -154,7 +91,7 @@ async function run(o: SiteLookOptions, client: string,
 
 /** The Site port over Chromium. */
 export function createSiteLook(o: SiteLookOptions): MarketingSite {
-  return { look: async (client, r) => {
+  return { ...createRead(o), look: async (client, r) => {
     const a = o.allowLocal ? { ok: true as const, url: r.address }
       : marketingSiteAddressCheck(r.address);
     if (!a.ok) return marketingRefuse("site-refused", a.why);

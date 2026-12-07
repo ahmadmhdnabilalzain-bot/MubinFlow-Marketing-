@@ -33,8 +33,13 @@ async function given(env: MarketingToolEnv): Promise<Given | null> {
   const { run, ports } = env;
   const t = await ports.store.get(run.client, "intake", run.client);
   if (!t.ok) return null;
+  // The profiles the client's own site links are the client's too: the
+  // viewer may open them, and no other address of a platform.
+  const l = await env.ports.store.list(run.client, "linked-account",
+    (a) => a.standing !== "set-aside" && a.kind === "social");
   return { website: t.record.website ?? null,
-    links: t.record.socialLinks.map((l) => l.url) };
+    links: [...t.record.socialLinks.map((x) => x.url),
+      ...(l.ok ? l.records.map((x) => x.record.address) : [])] };
 }
 
 /** The hosts a navigation may reach: those of the own site and the
@@ -125,7 +130,8 @@ async function whoseIs(env: MarketingToolEnv, url: string,
     return "site-refused: a social platform's page is looked at only "
       + "where the client gave the link";
   }
-  for (const r of await signedRivals(env)) {
+  for (const r of await signedRivals(env,
+    env.run.agent === "marketing-strategist")) {
     if (marketingSiteOwn(url, r.website, [])) {
       return { whose: r.name, allowed: hostsOf({ website: r.website,
         links: [] }) };

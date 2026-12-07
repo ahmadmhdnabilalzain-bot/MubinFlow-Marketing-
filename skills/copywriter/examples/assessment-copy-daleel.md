@@ -42,6 +42,14 @@ Fictional client, made-up pages: Daleel Home Care, `daleelhome.example`.
   - how: given
   - when: 2027-02-03
 
+## Coverage
+
+- home: read 1 of 1
+- service: read 6 of 6
+- about: read 1 of 1
+- contact: read 1 of 1
+- guide: read 2 of 2
+
 ## Findings
 
 - F1: The first screen of the home page does not say what is sold or

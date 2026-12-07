@@ -86,6 +86,15 @@ client figure, and never refuse to start for want of one.
   source connected"; the open items then carry "read the leaders'
   figures when a source is connected" for the strategist. The table
   is the agency's own: never shown to a client.
+- Five leaders, always (LEDGER 4bl). Each is confirmed on its own
+  pages and looked at with `site_look`: its home page and one service
+  page, listed under `looked`, and its linked profiles as the client's
+  are read. The `trail` lists every business considered: name; how far
+  the search had widened when it was met (speciality, city, country or
+  web); confirmed or set aside; and why. Fewer than five are accepted
+  only where the trail shows at least twelve businesses considered,
+  with why each other one was set aside; the host refuses a dossier
+  that names fewer.
 
 ## Keywords
 - Table: term, language, intent, volume range, rival presence, page.
