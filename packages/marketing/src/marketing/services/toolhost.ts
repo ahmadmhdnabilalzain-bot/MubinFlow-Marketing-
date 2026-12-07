@@ -22,6 +22,7 @@ import { marketingToolAlarm, marketingToolNote } from "./toolhost-figures";
 import { marketingToolIntake } from "./toolhost-intake";
 import { marketingToolMake } from "./toolhost-make";
 import { marketingToolPublic } from "./toolhost-public";
+import { marketingToolSpeed } from "./toolhost-speed";
 import { marketingToolTargets } from "./toolhost-targets-project";
 import { marketingToolRelease } from "./toolhost-release";
 import { marketingToolRender } from "./toolhost-render";
@@ -57,6 +58,7 @@ const TOOLS: Record<MarketingToolName,
   public_read: marketingToolPublic,
   targets_project: marketingToolTargets,
   alarm_answer: marketingToolAlarm, learning_note: marketingToolNote,
+  site_speed: marketingToolSpeed,
   site_look: marketingToolSite,
   brand_kit: marketingToolBrandKit, message_send: marketingToolMessage,
   ad_build: marketingToolAd, reply_send: marketingToolReply,

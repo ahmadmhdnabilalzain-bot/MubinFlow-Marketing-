@@ -196,7 +196,9 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
     ?? marketingScriptedClassifier(() => undefined);
   const flagger = marketingFlagger({ ...ports, classifier });
   const tools = withPictures(marketingToolHost(ports, flagger,
-    { pricing: pricingOf(ports, read, clock) }), ports.files, o.folder);
+    { pricing: pricingOf(ports, read, clock),
+      ...(src.speed ? { speed: src.speed } : {}) }), ports.files,
+    o.folder);
   const cap = host.capabilities;
   const billing = marketingBilling(ports, cap.billing, read);
   const rawPlan = marketingPlan(ports, billing, cap.billing);

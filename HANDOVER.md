@@ -351,6 +351,18 @@ proof on the owner's own company.
   written at the choice, the study's progress shown while tiers
   are prepared, an optional study fee credited to the first
   order, off by default).
+- MERGED 2026-12-07 04:30 UTC after the lead's check:
+  `claude/p1-use` (Part K: the assessments read figures the host
+  computed; the five leaders in figures in the dossier, checked
+  against stored readings; a new internal document `win-plan`,
+  never shown to a client; targets from figures through
+  `targets_project`; a 17th tool `site_speed`; the pilot's Phase 1
+  page and the client's view of it) and the finishing engine's
+  latest tip (drafts and finals encode from frames on disk).
+  EVERY BUILD UNIT OF PHASE 1 IS NOW MERGED. Its proof on the
+  example client with real models is running; what only a key
+  can prove (the client's own Meta figures, the leaders' public
+  figures through Google and the data provider) waits for keys.
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on

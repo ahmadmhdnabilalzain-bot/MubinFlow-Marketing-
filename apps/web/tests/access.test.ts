@@ -13,6 +13,8 @@ describe("who may read which document", () => {
     }
     expect(mayRead("client", "research-dossier")).toBe(false);
     expect(mayRead("client", "competitor-watch")).toBe(false);
+    expect(mayRead("client", "win-plan")).toBe(false);
+    expect(mayRead("operator", "win-plan")).toBe(true);
   });
   it("shows a client what its own screens name", () => {
     expect(mayRead("client", "client-brief")).toBe(true);

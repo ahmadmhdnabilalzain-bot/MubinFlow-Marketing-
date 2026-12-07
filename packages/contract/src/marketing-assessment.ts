@@ -22,7 +22,7 @@ export const marketingNoPromise = (max: number) =>
 const Looked = z.strictObject({
   what: text(1, 160),
   where: text(1, 300),
-  how: z.enum(["seen", "read", "given"]),
+  how: z.enum(["seen", "read", "given", "measured"]),
   when: text(1, 60),
 });
 

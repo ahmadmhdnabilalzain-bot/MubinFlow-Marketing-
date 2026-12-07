@@ -65,3 +65,13 @@ State the position in the review note, in four lines:
    programme gets right or must change.
 3. Money: the break-even used and whether the tiers sit inside it.
 4. Measure: the first measure and the first access that unlocks it.
+
+## When the `win-plan` reaches you as a reviewer
+
+- [!] The paid, search, conversion and lifecycle lines each rest on a
+  figure with its reading or on a finding of an assessment you signed.
+- [!] The leaders' figures are the host's (`public_read` measures) with
+  their counts; a median of fewer than five is marked.
+- [!] A target or a result is stated as a promise.
+- [ ] The figures agree with the rows `targets_project` gave for the
+  tiers.

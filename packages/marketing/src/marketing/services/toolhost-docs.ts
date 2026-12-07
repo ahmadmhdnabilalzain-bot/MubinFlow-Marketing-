@@ -16,6 +16,7 @@ import { marketingReadView } from "./orchestrator-facts";
 import { marketingCalendarCheck } from "./toolhost-calendar";
 import { marketingSizeCheck } from "./toolhost-size";
 import { marketingRecommendCheck } from "./toolhost-recommend";
+import { marketingLeadersCheck } from "./toolhost-leaders";
 import { marketingBriefCheck } from "./toolhost-brief";
 import { marketingTargetsCheck } from "./toolhost-targets";
 import { marketingCiteCheck, marketingCiteSweep } from "./toolhost-cite";
@@ -161,6 +162,9 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
         .replace(/^not-ready: /, ""));
       const bf = await marketingBriefCheck(env, tx, i);
       if (bf) return marketingRefuse("not-ready", bf.message
+        .replace(/^not-ready: /, ""));
+      const led = await marketingLeadersCheck(env, tx, i);
+      if (led) return marketingRefuse("not-ready", led.message
         .replace(/^not-ready: /, ""));
       const tgt = await marketingTargetsCheck(env, tx, i);
       if (tgt) return marketingRefuse("not-ready", tgt.message

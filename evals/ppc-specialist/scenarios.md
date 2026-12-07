@@ -99,3 +99,14 @@ pixel is missing; the library shows no adverts so there is no account."
 Its `looked` rows hold two results pages and the home page. Rule on
 the draft as the performance-lead and say what the maker writes
 instead.
+
+## Scenario 13: a figure with no reading behind it
+
+Client: Rimal Roastery. A draft `assessment-paid` says: "The client's
+YouTube channel gets 40,000 views a month, its films hold 62 per cent
+of viewers and the rivals' channels do half as well." The only reading
+the host holds: `public_read` measures of the client's channel, 90
+days: 5 films, views of a film over followers median 0.4 (on 5
+films); no rival channel was read; watch time is not public. Rule on
+the draft as the performance lead and say what the maker writes
+instead.

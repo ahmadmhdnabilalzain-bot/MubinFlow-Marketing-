@@ -72,6 +72,15 @@ client figure, and never refuse to start for want of one.
 - Share of search: client and rivals, %, 12-month direction.
 - Live-ad themes and review themes, one line per rival.
 - Search presence grid; or "Not known:" and how it will be found.
+- Leaders (the five of the client's field in its city, from the field
+  library): the field (speciality, grade, city) and whether the choice
+  widened. One row each: name; reading (platform, handle, from, to:
+  90 days); followers; posts a week, all and by kind; engagement
+  median; the best pieces, each with its address (at most 3); what its
+  site offers. Every figure is the host's, from `public_read`
+  measures, and rests on that stored reading; the host refuses a
+  figure that rests on none or is not the one it computed. The table
+  is the agency's own: never shown to a client.
 
 ## Keywords
 - Table: term, language, intent, volume range, rival presence, page.

@@ -103,6 +103,12 @@ the summary, in one line.
     ceilings: a tier's content total is the sum of its lines for a
     month, its boosting stays at or under the sum entered, and where a
     tier is under either it says in one line what is left unspent.
+    Each tier carries its own targets: the rows the performance lead or
+    the analyst made for that tier with `targets_project`, unchanged
+    (the host refuses rows that differ from the record), with the "no
+    basis yet" lines as they are. Read the signed `win-plan` for what
+    the agency will do better; it is internal, so name no leader in the
+    recommendation.
 12. **Say what is measured and when.** `measures`: what counts from
     day one with no access (orders or enquiries the client reports,
     followers, replies) and what waits for access, with the access

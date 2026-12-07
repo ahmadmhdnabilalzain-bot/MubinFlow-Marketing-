@@ -38,7 +38,7 @@ describe("MARKETING_TOOLS", () => {
       "intake_read", "learning_note", "media_make", "media_render",
       "message_send", "platform_read", "public_read", "release_request",
       "reply_send", "review_record", "signoff_decide", "site_look",
-      "targets_project", "task_update"]);
+      "site_speed", "targets_project", "task_update"]);
     for (const [name, t] of Object.entries(MARKETING_TOOLS) as
       [string, ToolRow][]) {
       expect(t.description.length).toBeGreaterThan(10);
@@ -393,6 +393,12 @@ describe("platform_read", () => {
       about: "lookalike audiences", params: { country: "AE" } }))
       .toEqual([]);
   });
+  it("accepts a one-letter platform name (x)", () => {
+    expect(issues(MarketingPlatformReadInput, { ...good, platform: "x",
+      question: "results" })).toEqual([]);
+    expect(issues(MarketingPlatformReadInput, { ...good, platform: "",
+      question: "results" })).not.toEqual([]);
+  });
   it("is read-only: its description says the answer is data", () => {
     const d = MARKETING_TOOLS.platform_read.description;
     expect(d).toMatch(/read-only/i);
@@ -402,7 +408,6 @@ describe("platform_read", () => {
     ["an unknown question", { ...good, question: "publish" }, "question"],
     ["no client", { platform: "meta-ads", question: "results" }, "client"],
     ["a platform in capitals", { ...good, platform: "Meta" }, "platform"],
-    ["a one-letter platform", { ...good, platform: "x" }, "platform"],
     ["a 41-character platform",
       { ...good, platform: "a".repeat(41) }, "platform"],
     ["an empty about", { ...good, about: "" }, "about"],

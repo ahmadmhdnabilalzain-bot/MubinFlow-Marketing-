@@ -163,6 +163,10 @@ export async function marketingToolRelease(env: MarketingToolEnv,
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
   }
+  if (i.ref?.artifact === "win-plan") {
+    return marketingToolNo("action-refused", "the win plan is the "
+      + "agency's own paper: it is never shown to a client (LEDGER 4ba)");
+  }
   const r = await store(env, i);
   if (!r.ok && r.code === "gated") {
     return marketingRefuse("refused" as const, r.message);

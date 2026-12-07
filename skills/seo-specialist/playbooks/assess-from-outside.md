@@ -53,6 +53,24 @@ then like a crawler, and say which you were.
 10. Run the [pre-handoff checklist](../checklists/pre-handoff.md) and
     send to the performance-lead for signing.
 
+## Figures: what the host reads for you
+
+Site speed: `site_look` gives the load facts measured in a page;
+`site_speed` runs the speed test (laboratory figures and, where the
+service has them, figures from real visitors) on the client's own
+pages. Quote them as given, with what was not given left as not read;
+if the tool says it is not connected, say so. A
+channel's films: `public_read` (platform `youtube`) for the client's
+own channel, for video search presence.
+Every figure you state is one of these, as the host computed it (the
+measures: posts a week, engagement, the median and the best, each with
+its count), written with its reading in a `looked` row whose `how` is
+`measured` (the call and the day). Never do the arithmetic yourself. A
+figure with no reading behind it is not written: say "not read" and
+put what would give it in `needs`. A median of fewer than five posts
+is read with care. The client's own reach and impressions come only
+from `platform_read` on a linked platform, never from `public_read`.
+
 ## What you look at, in this order [judgment]
 
 1. Can the engine reach and index the site: robots file, `noindex`

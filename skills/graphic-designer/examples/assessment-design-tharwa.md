@@ -156,3 +156,4 @@ Fictional client, made-up pages: Tharwa Advisory, `tharwaadvisory.example`.
 |---|---|---|
 | `creative-director` | Signed it; reads it with the copy one | 2027-02-16 |
 | `account-manager` | Reads it into the agency's recommendation | 2027-02-17 |
+| `marketing-strategist` | Read it into the win plan | 2027-02-17 |

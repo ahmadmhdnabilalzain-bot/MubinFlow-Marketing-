@@ -85,7 +85,9 @@ export async function leadersReach(env: MarketingToolEnv, platform: string,
     : []);
   if (s.median === null || s.best === null) return undefined;
   return { low: s.median, high: s.best, source: { kind: "leaders-median",
-    note: `${s.count} stored ${kind} posts of ${handles.join(", ")}, `
+    // No handle: the rows reach the client, who is never told whom the
+    // agency studied (LEDGER 4ba).
+    note: `${s.count} stored ${kind} posts of the field's leaders, `
       + `views${s.note ? ` (${s.note})` : ""}` } };
 }
 

@@ -106,10 +106,14 @@ export const LEADERS = [1, 2, 3, 4, 5].map((n) => ({ n,
   handle: `leader.${n}`, place: `ChIJmade${n}`, own: `Leader ${n}`,
   followers: 10_000 * n }));
 
-/** The provider's TikTok actors for the five leaders. */
+/** The client's own TikTok account, read like any public one. */
+export const OWN = { n: 9, handle: "demo.bakery", place: "", own: "Demo",
+  followers: 2000 };
+
+/** The provider's TikTok actors for the five leaders and the client. */
 export const provider: Route = (r) => {
   const own = (h: string) => r.body?.includes(`"${h}"`);
-  const l = LEADERS.find((x) => own(x.handle));
+  const l = [...LEADERS, OWN].find((x) => own(x.handle));
   if (!r.url.includes("tiktok-profile-scraper") || !l) return undefined;
   const wants = r.url.includes("maxItems=1&");
   return json(201, Array.from({ length: wants ? 1 : 6 }, (_, i) => ({

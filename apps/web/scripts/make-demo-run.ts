@@ -11,7 +11,8 @@ import { CLIENT, ROOT, scripted } from
 const ONLY = ["client-brief", "research-dossier", "assessment-social",
   "assessment-copy", "assessment-design", "assessment-arabic",
   "assessment-search", "assessment-paid", "assessment-conversion",
-  "assessment-lifecycle", "assessment-website", "agency-recommendation"];
+  "assessment-lifecycle", "assessment-website", "win-plan",
+  "agency-recommendation"];
 const OWNER = { userId: "u-owner-9", name: "Noor Owner",
   role: "client-owner" as const };
 const MEMBER = { userId: "u-member-3", name: "Sami Member",

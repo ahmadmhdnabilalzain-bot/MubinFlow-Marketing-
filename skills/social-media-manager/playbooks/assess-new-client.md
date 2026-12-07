@@ -82,6 +82,21 @@ craft. Caution is about claims, not speed: a claim that needs proof
 waits for its proof; content that makes no such claim does not wait.
 If every opportunity is foundations, say why no growth work can start.
 
+## Figures: what the host reads for you
+
+Where the client's platform is linked, read its results with
+`platform_read` (question `results`, the last 28 days). Where it is
+not, read the client's own public accounts with `public_read`
+(`account`, then `posts`, then `measures`).
+Every figure you state is one of these, as the host computed it (the
+measures: posts a week, engagement, the median and the best, each with
+its count), written with its reading in a `looked` row whose `how` is
+`measured` (the call and the day). Never do the arithmetic yourself. A
+figure with no reading behind it is not written: say "not read" and
+put what would give it in `needs`. A median of fewer than five posts
+is read with care. The client's own reach and impressions come only
+from `platform_read` on a linked platform, never from `public_read`.
+
 ## Grading
 
 - **observed**: in a picture or fact from a look in this task, or a
