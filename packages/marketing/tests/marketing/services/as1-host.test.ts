@@ -52,6 +52,12 @@ const signAll = async (r: Rig, except = "") => {
 };
 const recommendation = (edit?: (b: any) => void) => {
   const s = submission("agency-recommendation", 1, "draft");
+  // the standard tier carries the sums the rig's client entered
+  const sums = [["40000.00", "400.00"], ["50000.00", "800.00"],
+    ["60000.00", "1500.00"]];
+  (s.document.body as any).tiers.forEach((t: any, i: number) => {
+    [t.monthlyContent, t.monthlyBoosting] = sums[i]!;
+  });
   edit?.(s.document.body);
   return s;
 };
@@ -78,12 +84,7 @@ describe("the host and the recommendation", () => {
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      for (const t of b.tiers) {
-        t.monthlyContent = "100000.00";
-        t.buys = [{ kind: "image", perWeek: 1 }];
-      }
-      b.tiers[1].monthlyContent = "200000.00";
-      b.tiers[2].monthlyContent = "300000.00";
+      for (const t of b.tiers) t.buys = [{ kind: "image", perWeek: 1 }];
     })));
     expect(a.ok, a.message).toBe(true);
   });
@@ -125,9 +126,7 @@ describe("the agency's own study and the client's own offers", () => {
     const name = l.records[0].record.body.competitors.set[0].name;
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
       b.summary = `Unlike ${name}, your shop can do this.`;
-      for (const t of b.tiers) { t.buys = [{ kind: "image", perWeek: 1 }];
-        t.monthlyContent = t.tier === "lean" ? "100000.00"
-          : t.tier === "standard" ? "200000.00" : "300000.00"; }
+      for (const t of b.tiers) t.buys = [{ kind: "image", perWeek: 1 }];
     })));
     expect(said(a)).toMatch(/^not-ready: the recommendation names a rival/);
   });
@@ -228,4 +227,25 @@ describe("the offer check lets a measurement stand", () => {
       expect(un("A 25% discount", "a 25% discount")).toBeNull();
       expect(un("Say AED 99 and until 14 December", "")).toBe("AED 99");
     });
+});
+
+describe("the tiers follow a budget the client entered", () => {
+  it("makes the standard tier carry exactly the entered sums", async () => {
+    const r = await rig("50000.00");
+    await signAll(r);
+    const host = await r.run("account-manager", "agency-recommendation");
+    const a = ask(await host.call("artifact_submit", recommendation((b) => {
+      b.tiers[1].monthlyContent = "49000.00";
+    })));
+    expect(said(a)).toMatch(/^not-ready: the standard tier carries the sums/);
+  });
+  it("leaves the tiers free where no budget is entered", async () => {
+    const r = await noBudgetRig();
+    await signAll(r);
+    const host = await r.run("account-manager", "agency-recommendation");
+    const a = ask(await host.call("artifact_submit", recommendation((b) => {
+      for (const t of b.tiers) t.buys = [];
+    })));
+    expect(a.ok, a.message).toBe(true);
+  });
 });
