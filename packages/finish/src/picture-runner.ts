@@ -15,12 +15,18 @@ import type { PictureRender, PictureSource } from "./picture-types";
 /** The host's studio, asked for a composition at a canvas: a lossless
  * PNG back, or why not. Where it is not given, no layout is rendered. */
 export type LayoutRender = (client: string, composition: string,
-  q: { ratio: string; width: number; height: number }) =>
+  q: { piece: string; ratio: string; width: number; height: number;
+    at: number }) =>
   Promise<{ ok: true; bytes: Uint8Array } | { ok: false; message: string }>;
 
 const Sheet = z.strictObject({ pictures: z.array(z.strictObject({
   master: z.string().min(1), ratio: z.string().min(1),
+  /** The composition (a stored request sheet) to render again, and
+   * the second of it the still is taken at. */
   composition: z.string().min(1).optional(),
+  at: z.number().min(0).max(600).optional(),
+  /** A composition the designer made for a ratio, over the one above. */
+  layouts: z.record(z.string(), z.string().min(1)).optional(),
 })).min(1).max(20) });
 
 const no = (code: "refused" | "failed", message: string): FinishAnswer =>
@@ -34,12 +40,16 @@ async function local(files: MarketingFiles, client: string, ref: string,
   return null;
 }
 
-function layoutOf(files: MarketingFiles, client: string, dir: string,
-  composition: string | undefined, render: LayoutRender | undefined):
-  PictureRender | undefined {
-  if (!composition || !render) return undefined;
+type One = z.infer<typeof Sheet>["pictures"][number];
+
+function layoutOf(piece: string, client: string, dir: string, p: One,
+  render: LayoutRender | undefined): PictureRender | undefined {
+  if (!render || (!p.composition && !p.layouts)) return undefined;
   return async (q) => {
-    const r = await render(client, composition, q);
+    const ref = p.layouts?.[q.ratio] ?? p.composition;
+    if (!ref) return { ok: false, message: "no composition for "
+      + q.ratio };
+    const r = await render(client, ref, { piece, ...q, at: p.at ?? 0 });
     if (!r.ok) return r;
     const file = path.join(dir, `layout-${q.ratio.replace(":", "x")}`
       + `-${q.width}.png`);
@@ -65,7 +75,7 @@ async function pictures(files: MarketingFiles, q: FinishRequest,
     const file = path.join(dir, `master-${n + 1}.png`);
     const why = await local(files, q.client, p.master, file);
     if (why) return `master ${n + 1}: ${why}`;
-    const layout = layoutOf(files, q.client, dir, p.composition, render);
+    const layout = layoutOf(q.piece, q.client, dir, p, render);
     out.push({ master: { file, ratio: p.ratio },
       ...(layout ? { render: layout } : {}) });
   }

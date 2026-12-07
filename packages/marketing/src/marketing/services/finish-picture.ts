@@ -53,7 +53,7 @@ export async function marketingKeepPictures(env: MarketingToolEnv,
       piece: id, pass, n: first + k, act: "export-picture",
       engine: j.engine, device: j.out?.device ?? "none",
       machineMs: k === 0 ? j.out?.machineMs ?? 0 : 0,
-      ...(f ? { file: f.ref } : {}),
+      ...(f ? { file: f.ref, profile: f.profile } : {}),
       outcome: f ? "done" : j.state === "failed"
         || j.state === "not-connected" ? "failed" : "refused",
       ...(f ? {} : { reason: (j.message ?? "no file").slice(0, 300) }),
