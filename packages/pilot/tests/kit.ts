@@ -71,31 +71,12 @@ export function scripted(seen: MarketingTask[] = [],
       if (t.artifact === "community-rules" && doc?.body?.machineBoundaries) {
         doc.body.machineBoundaries.sendAlone = [];
       }
-      // a brief states no media budget the client has not entered: it
-      // says not known, and asks
-      const bb = (doc?.body as { budget?: Record<string, unknown>;
-        questionsForClient?: { questions?: unknown[] } } | undefined);
-      if (t.artifact === "client-brief" && bb?.budget) {
-        bb.budget["mediaMonthly"] = { notKnown: "The owner enters the "
-          + "sums at set-up", askedOf: "the owner" };
-        bb.questionsForClient = { questions: [
-          ...(bb.questionsForClient?.questions ?? []), {
-            field: "budget.mediaMonthly", group: "money",
-            ask: "How much a month can go on advertising?",
-            why: "It sets the size of every plan." }] };
-      }
       // a tier with a publishing action states a plan, asked of the
       // product's own sizing as its upper bound: a tier with none names
       // no pieces. `excess` pieces more than the sizing holds is refused
       const tiers = (doc?.body as { tiers?: { monthlyContent: string;
         holds: string[]; plan: unknown[] }[]; programme?: {
         id: string; discipline: string }[] } | undefined);
-      if (t.artifact === "agency-recommendation" && doc?.body) {
-        (doc.body as Record<string, unknown>)["assumed"] = { assumptions: [{
-          field: "budget.mediaMonthly", assumed: "The sums the client "
-            + "enters at set-up stand for the media budget.",
-          because: "The brief says not known: the client enters them." }] };
-      }
       if (t.artifact === "agency-recommendation" && tiers?.tiers) {
         const cap = await ceilings(r);
         for (const [n, x] of tiers.tiers.entries()) {

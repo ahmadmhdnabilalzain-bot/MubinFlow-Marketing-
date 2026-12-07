@@ -56,11 +56,34 @@ answers: { point: string; done: string }[] = []) {
     ?.includes("arabic-editor") ?? false;
   const body = listed || keep ? f.body : JSON.parse(JSON.stringify(f.body)
     .replace(/[\u0600-\u06FF]/g, "a"));
+  settle(artifact, body);
   return { document: { envelope: { ...rest, client, version, date: DATE,
     author: row?.producer, reviews: [], builtFrom: (rest.builtFrom as
       { artifact: string }[]).filter((b) => b.artifact !== artifact),
     status: as === "draft" ? "draft" : "in-review",
     ...(answers.length === 0 ? {} : { answers }) }, body }, as };
+}
+
+/** The scripted client writes no notes and enters no media budget: the
+ * brief calls its claims observed, says not known where it needs the
+ * client, and asks; the recommendation states what it assumed. */
+function settle(artifact: string, body: any) {
+  if (artifact === "client-brief" && body.budget) {
+    const seen = (e: string) => (e === "stated" ? "observed" : e);
+    body.customers.sourceOfClaims = seen(body.customers.sourceOfClaims);
+    for (const c of body.competitors) c.evidence = seen(c.evidence);
+    body.budget.mediaMonthly = { notKnown: "The owner enters the sums "
+      + "at set-up", askedOf: "the owner" };
+    const q = body.questionsForClient?.questions ?? [];
+    body.questionsForClient = { questions: [...q, { field:
+      "budget.mediaMonthly", group: "money", ask: "How much a month can "
+      + "go on advertising?", why: "It sets the size of every plan." }] };
+  }
+  if (artifact === "agency-recommendation" && body.tiers) {
+    body.assumed = { assumptions: [{ field: "budget.mediaMonthly",
+      assumed: "The sums the client enters at set-up stand for it.",
+      because: "The brief says not known: the client enters them." }] };
+  }
 }
 
 type Todo = { step: string; artifact: string; version: number };
