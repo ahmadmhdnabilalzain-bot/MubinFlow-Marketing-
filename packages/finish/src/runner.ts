@@ -93,10 +93,11 @@ type Layers = Parameters<typeof marketingEditBlenderEngine>[0] extends
   infer B ? B extends { layers?: infer L } ? L : never : never;
 
 /** The words of the timeline (laid in for the final acts only: a
- * rough cut, a grade or a mix is looked at without them): held against the frames they sit on
- * (and the profile's safe zone), then rendered by the studio with true
- * alpha for the Blender engine to place. A layer that fails refuses the
- * act with the reason; the studio's own words are the reason. */
+ * rough cut, a grade or a mix is looked at without them): held
+ * against the frames they sit on (and the profile's safe zone), then
+ * rendered by the studio with true alpha for the Blender engine to
+ * place. A layer that fails refuses the act with the reason; the
+ * studio's own words are the reason. */
 async function words(t: Timeline, dir: string, p?: DeliveryProfile):
   Promise<{ layers: Layers } | FinishAnswer> {
   const safe = p?.safeZone ? marketingEditSafeOf(t, p.safeZone)
