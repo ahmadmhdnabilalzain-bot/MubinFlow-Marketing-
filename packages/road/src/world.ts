@@ -15,7 +15,14 @@ import {
 } from "@payroll/marketing-host-prod";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import type { MarketingTask } from "@payroll/contract";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRunner } from "@payroll/marketing-runner";
+import { agentHandler } from "../../host-prod/src/handlers";
 import { scriptedSession } from "./agents";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  "../../..");
 import { makeTime } from "./time";
 
 export const ENV = { MARKETING_SECRETS_KEY: "0123456789abcdef".repeat(4),
@@ -54,14 +61,37 @@ export type RoadOptions = { db: SqlRunner; start: string;
 export async function openWorld(o: RoadOptions) {
   const time = makeTime(o.start);
   const seen: MarketingTask[] = [];
+  const said: { tool: string; text: string }[] = [];
   const c = parseConfig(ROAD_CONFIG);
   if (!c.ok) throw new Error(c.message);
   const r = await buildHost(c.config, { db: o.db, env: ENV,
-    clock: time, now: () => time.ms(), session: scriptedSession(seen),
+    clock: time, now: () => time.ms(), session: scriptedSession(seen, said),
     http: (o.http ?? {}) as never, sleep: async () => undefined });
   if (!r.ok) throw new Error(r.message);
   const h: ProdHost = r.host;
-  const ports = h.ports;
+  // GAP: the host's `ports.runner` is still the memory host's; the
+  // queue's own runner (`h.queue.runner`) is put in here by the road.
+  // GAP: the queue's unit carries the task only, and the agent
+  // handler hands the runner the tool host's factory, which has no
+  // `call`. The road keeps the step of each task the orchestrator
+  // makes a tool host for, and runs the unit with a host made for
+  // that run, as the orchestrator itself would have.
+  const steps = new Map<string, unknown>();
+  const tools = h.queue.tools as unknown as { forRun: (r: any) =>
+    any };
+  const forRun = tools.forRun.bind(tools);
+  tools.forRun = (run) => { steps.set(run.task.id, run.step);
+    return forRun(run); };
+  const real = createRunner({ root: ROOT, limits: { maxTurns: 60,
+    maxSeconds: 900, maxCostMicros: 5_000_000 }, clock: time,
+  ids: h.ids, session: scriptedSession(seen, said),
+  sink: { event: () => undefined } });
+  const base = h.queue.handlers["agent-run"]!;
+  const handlers = { ...h.queue.handlers, "agent-run": agentHandler(real,
+    (u) => { const task = (u.payload as { task: any }).task;
+      return forRun({ client: u.client, agent: task.agent, task,
+        step: steps.get(task.id) }); }, (u) => base.plan(u)) };
+  const ports = { ...h.ports, runner: h.queue.runner };
   const settings = MarketingOperatorSettings.parse(
     marketingFixture("operator-settings"));
   const read = async () => settings;
@@ -71,7 +101,7 @@ export async function openWorld(o: RoadOptions) {
   const loop = (async () => {
     while (!stop.signal.aborted) {
       const n = await workRound({ db: h.db, now: () => time.ms(),
-        handlers: h.queue.handlers, id: "road-worker",
+        handlers, id: "road-worker",
         slots: h.config.queue.slots, settings: h.queue.settings })
         .catch(() => 0);
       if (n === 0) await new Promise((f) => setTimeout(f, 20));
@@ -81,7 +111,7 @@ export async function openWorld(o: RoadOptions) {
     classifier: marketingScriptedClassifier(() => undefined) });
   void flagger;
   return {
-    h, ports, time, seen, meter, billing,
+    h, ports, time, seen, said, meter, billing,
     services: { queue: marketingQueue(ports, read),
       switches: marketingSwitches(ports), setup: marketingSetup(ports),
       intake: marketingIntake(ports, { reader: plainText }),

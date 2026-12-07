@@ -21,7 +21,24 @@ export function taskOfMessage(first: string): MarketingTask {
   key: field(first, "key"), builtFrom: [] } as unknown as MarketingTask;
 }
 
+/** The sample documents name the pilot's client; a script of the road
+ * writes for the client the task names. */
+function forClient(v: unknown, client: string): unknown {
+  if (v === "demo-bakery") return client;
+  if (Array.isArray(v)) return v.map((x) => forClient(x, client));
+  if (v && typeof v === "object") return Object.fromEntries(
+    Object.entries(v).map(([k, x]) => [k, forClient(x, client)]));
+  return v;
+}
+
 /** One session for every task: it finds its task in the message. */
-export function scriptedSession(seen: MarketingTask[] = []): ModelSession {
-  return { run: (r) => scripted(seen)(taskOfMessage(r.first)).run(r) };
+export function scriptedSession(seen: MarketingTask[] = [],
+  said: { tool: string; text: string }[] = []): ModelSession {
+  return { run: (r) => scripted(seen)(taskOfMessage(r.first)).run({ ...r,
+    dispatch: async (tool, input) => {
+      const task = taskOfMessage(r.first);
+      const a = await r.dispatch(tool, forClient(input, task.client));
+      said.push({ tool, text: a.text.slice(0, 400) });
+      return a;
+    } }) };
 }

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { freshDb } from "../../host-prod/tests/kit";
 import {
-  accountBook, openSignup, openWorld, scriptedXVendor, type SignupWorld,
+  accountBook, openClient, openSignup, openWorld, scriptedXVendor, type SignupWorld,
   type World,
 } from "../src";
 
@@ -84,6 +84,60 @@ describe("the platforms", () => {
       seat: "seat-owner-1" });
     expect(a, JSON.stringify(a)).toMatchObject({ ok: true });
   });
+});
+
+const PERIOD = "2026-12";
+async function walk(rounds = 40) {
+  let ran = 0, last: any;
+  for (let i = 0; i < rounds; i += 1) {
+    const r = await w.orchestrator("road-owner").runClient({ client,
+      period: PERIOD });
+    if (!r.ok) throw new Error(r.message);
+    last = r.walk; ran += r.walk.ran.length;
+    if (r.walk.ran.length === 0 && !r.walk.skipped) break;
+  }
+  return { ran, last };
+}
+
+describe("the study", () => {
+  it("4. the intake goes in and the agents study the client", async () => {
+    const o = await openClient(w, client, owner);
+    acct.add("Open the client", "The operator's records the walk needs "
+      + "were written by the road (no part writes them).", o,
+    "sign-up/set-up (write profile, budget, scope only) and the walk "
+      + "(reads switch, capability, cost-table, default-mix, "
+      + "published-figures): nothing opens a client");
+    const d = await w.services.intake.saveDetails({ session, client,
+      website: "https://rimal.example/",
+      socialLinks: [{ platform: "instagram",
+        url: "https://instagram.example/rimal" }] });
+    expect(d, JSON.stringify(d)).toMatchObject({ ok: true });
+    for (const c of ["switch", "settings", "profile", "content-choice",
+      "period-budget", "scope", "capability", "connection", "cost-table",
+      "default-mix", "published-figures"]) {
+      const l = await w.ports.store.list(client, c as never);
+      console.log("HELD", c, l.ok ? l.records.length : l.code);
+    }
+    const r = await walk();
+    console.log("ran", r.ran, JSON.stringify(r.last.waiting?.map((s: any) =>
+      `${s.kind} ${s.artifact} v${s.version}`)),
+    JSON.stringify(r.last.stopped?.slice?.(0, 5)));
+    const tl = await w.ports.store.list(client, "task");
+    console.log("TASKS", JSON.stringify(tl.ok ? tl.records.map((x: any) =>
+      [x.record.agent, x.record.step, x.record.artifact, x.record.version,
+        x.record.state, x.record.blockedReason]) : tl));
+    const rl = await w.ports.store.list(client, "agent-run");
+    console.log("RUNS", JSON.stringify(rl.ok ? rl.records.map((x: any) =>
+      [x.record.state, x.record.reason ?? x.record.endReason]) : rl));
+    
+    console.log("SAID", JSON.stringify(w.said));
+    const q = await w.h.db.query("select kind,state,last_cause,held_reason "
+      + "from queue_units");
+    console.log("UNITS", JSON.stringify(q.rows));
+    console.log("RUN0", JSON.stringify(rl.ok ? rl.records[0].record : 0)
+      .slice(0, 900));
+    expect(r.ran).toBeGreaterThan(3);
+  }, 240_000);
 });
 
 afterAll(() => {
