@@ -22,7 +22,6 @@ export type { Http, HttpRequest, HttpResponse } from "./http";
 export { fetchHttp, withTimeout } from "./http";
 export { storeLedger } from "./ledger";
 export type { MetaLedger } from "./ledger";
-export * from "./shape";
 
 const NOT_OFFERED = "this connector does not offer it in this release";
 
