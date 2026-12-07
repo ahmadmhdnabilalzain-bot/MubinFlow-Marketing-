@@ -3,9 +3,8 @@
 // the provider's pages scripted (the e-mail proof, the payment).
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { choosePay } from "@payroll/marketing-pay-stripe";
 import {
-  createFlow, handleCallback, loadTexts, maySpend, scriptedPay,
+  createFlow, handleCallback, loadTexts, maySpend,
   scriptedProof, storeBook, storeStudyFee, storeTiers, type Supplier,
 } from "@payroll/marketing-signup";
 import type { World } from "./world";
@@ -20,18 +19,21 @@ export const SUPPLIER: Supplier = { issuer: "operator-own",
 export async function openSignup(w: World) {
   const now = () => new Date(w.time.ms());
   const proof = scriptedProof(() => w.time.ms());
-  const scripted = scriptedPay("scripted-secret");
-  const chosen = await choosePay({ secrets: w.ports.secrets,
-    adapter: w.h.capabilities.adapter, holder: "operator" }, scripted.port);
+  const chosen = await w.h.vendors.pay();
   const book = storeBook(w.ports.store, w.h.capabilities.billing);
   const texts = loadTexts(path.join(here, "../../signup/texts"));
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier: SUPPLIER, texts, now, vatBp: 500,
     tiers: storeTiers(w.ports.store, now),
     studyFee: storeStudyFee(w.ports.store, SUPPLIER.issuer) });
-  return { flow, book, proof, texts, provider: chosen.name, scripted,
+  const callback = (body: string, sig: string) => handleCallback({ book,
+    pay: chosen.port, supplier: SUPPLIER, now }, body, sig);
+  w.hooks.callback = async (b, s) => {
+    const r = await callback(b, s);
+    return { ok: r.ok, ...(r.ok ? {} : { message: String((r as any).code) }) };
+  };
+  return { flow, book, proof, texts, provider: chosen.name, pay: chosen.port,
     spend: (client: string, month: string) => maySpend(book, client, month),
-    callback: (body: string, sig: string) => handleCallback({ book,
-      pay: chosen.port, supplier: SUPPLIER, now }, body, sig) };
+    callback };
 }
 export type SignupWorld = Awaited<ReturnType<typeof openSignup>>;

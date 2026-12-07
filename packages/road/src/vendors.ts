@@ -45,3 +45,30 @@ export function scriptedXVendor(followers: () => number) {
 }
 
 export { at, healthy, igMeta, json, on, metaScripted };
+
+/** A scripted Stripe: one hosted page for each order, and the signed
+ * call-back it would send (the signature as Stripe's pages say). */
+import { createHmac } from "node:crypto";
+
+export function scriptedStripe(webhookSecret: string) {
+  const sessions: { id: string; form: string }[] = [];
+  const http = async (r: { body?: string }) => {
+    const id = `cs_road_${sessions.length + 1}`;
+    sessions.push({ id, form: r.body ?? "" });
+    return { status: 200, body: JSON.stringify({ id,
+      url: `https://pay.example.test/${id}` }) };
+  };
+  const event = (o: { session: string; client: string; period: string;
+    amount: number; paid?: boolean; id: string }, nowMs: number) => {
+    const body = JSON.stringify({ id: o.id,
+      type: o.paid === false ? "checkout.session.async_payment_failed"
+        : "checkout.session.completed", data: { object: { id: o.session,
+        payment_status: o.paid === false ? "unpaid" : "paid",
+        amount_total: o.amount, currency: "aed", metadata: {
+          client: o.client, period: o.period } } } });
+    const t = Math.floor(nowMs / 1000);
+    return { body, signature: `t=${t},v1=${createHmac("sha256",
+      webhookSecret).update(`${t}.${body}`).digest("hex")}` };
+  };
+  return { http, sessions, event };
+}

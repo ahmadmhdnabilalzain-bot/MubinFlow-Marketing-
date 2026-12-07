@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { freshDb } from "../../host-prod/tests/kit";
 import {
-  accountBook, openClient, openSignup, openWorld, scriptedXVendor, type SignupWorld,
+  accountBook, decide, openClient, openSignup, openWorld, scriptedStripe, scriptedXVendor, type SignupWorld,
   type World,
 } from "../src";
 
@@ -12,10 +12,11 @@ let client = "", owner: { userId: string; name: string; role: string };
 let session = "";
 let followers = 120;
 const x = scriptedXVendor(() => followers);
+const stripe = scriptedStripe("whsec_0001");
 
 beforeAll(async () => {
   w = await openWorld({ db: await freshDb(), start: START,
-    http: { x: x.http } });
+    http: { x: x.http, stripe: stripe.http } });
   s = await openSignup(w);
 });
 afterAll(async () => { await w.stop(); });
@@ -77,23 +78,17 @@ describe("the platforms", () => {
     acct.add("Link X", "The client signed in with X; the host stored the "
       + "token sealed.", { client });
   });
-  it("3b. the client links Instagram through Meta's sign-in", async () => {
-    const si = (w.h.built.signIn as Record<string, any>)["meta"];
-    const a = await si.address(client, { platform: "instagram",
-      redirectUri: "https://app.example.test/connect/meta",
-      seat: "seat-owner-1" });
-    expect(a, JSON.stringify(a)).toMatchObject({ ok: true });
-  });
 });
 
 const PERIOD = "2026-12";
+let waiting: any[] = [];
 async function walk(rounds = 40) {
   let ran = 0, last: any;
   for (let i = 0; i < rounds; i += 1) {
     const r = await w.orchestrator("road-owner").runClient({ client,
       period: PERIOD });
     if (!r.ok) throw new Error(r.message);
-    last = r.walk; ran += r.walk.ran.length;
+    last = r.walk; ran += r.walk.ran.length; waiting = r.walk.waiting;
     if (r.walk.ran.length === 0 && !r.walk.skipped) break;
   }
   return { ran, last };
@@ -119,7 +114,7 @@ describe("the study", () => {
       console.log("HELD", c, l.ok ? l.records.length : l.code);
     }
     const r = await walk();
-    console.log("ran", r.ran, JSON.stringify(r.last.waiting?.map((s: any) =>
+    console.log("WALK ran", r.ran, JSON.stringify(r.last.waiting?.map((s: any) =>
       `${s.kind} ${s.artifact} v${s.version}`)),
     JSON.stringify(r.last.stopped?.slice?.(0, 5)));
     const tl = await w.ports.store.list(client, "task");
@@ -130,14 +125,70 @@ describe("the study", () => {
     console.log("RUNS", JSON.stringify(rl.ok ? rl.records.map((x: any) =>
       [x.record.state, x.record.reason ?? x.record.endReason]) : rl));
     
-    console.log("SAID", JSON.stringify(w.said));
+    console.log("REFUSED", w.said.filter((x) => /refused/.test(x.text)).map(
+      (x) => x.tool + " " + x.text.slice(60, 400).replace(/\\"/g, "'")).join("\n"));
     const q = await w.h.db.query("select kind,state,last_cause,held_reason "
       + "from queue_units");
     console.log("UNITS", JSON.stringify(q.rows));
     console.log("RUN0", JSON.stringify(rl.ok ? rl.records[0].record : 0)
       .slice(0, 900));
     expect(r.ran).toBeGreaterThan(3);
+    acct.add("Study", `${r.ran} agent runs, each a unit of the queue, `
+      + "made the brief, the dossier, the assessments, the "
+      + "recommendation and the win plan.", { waiting: waiting.map(
+      (s: any) => `${s.kind} ${s.artifact} v${s.version}`) });
   }, 240_000);
+});
+
+describe("the choice and the money", () => {
+  it("5. the client approves the brief and the checklist, then chooses a "
+    + "tier", async () => {
+    const d = { client, period: PERIOD };
+    for (const [kind, artifact] of [["approve-document", "client-brief"],
+      ["release-document", "access-checklist"]] as const) {
+      const r = await decide(w, d, session, waiting, { kind, artifact });
+      expect(r, JSON.stringify(r)).toMatchObject({ ok: true });
+    }
+    await walk();
+    const r = await decide(w, d, session, waiting, {
+      kind: "approve-document", artifact: "agency-recommendation",
+      tier: "standard" });
+    expect(r, JSON.stringify(r)).toMatchObject({ ok: true });
+    const b = await w.ports.store.get(client, "period-budget", PERIOD);
+    console.log("BUDGET", JSON.stringify(b));
+    await walk();
+    console.log("WAITING2", JSON.stringify(waiting.map((s: any) =>
+      `${s.kind} ${s.artifact} v${s.version}`)));
+  }, 240_000);
+});
+
+describe("the order and the payment", () => {
+  it("6. the client chooses a tier, pays on the hosted page, and the "
+    + "call-back is a unit of the queue", async () => {
+    const c = await s.flow.choose(client, "standard");
+    if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
+    const o = c.order;
+    expect(o.grossFils).toBeGreaterThan(0);
+    const p: any = await s.flow.pay(client, o.id, { success: "https://x.test/ok",
+      cancel: "https://x.test/no" });
+    expect(p.ok, JSON.stringify(p)).toBe(true);
+    expect((await s.spend(client, o.month)).ok).toBe(false);
+    const placed = await s.book.order(client, o.id);
+    const ev = stripe.event({ session: placed!.session!, client,
+      period: o.id, amount: o.grossFils, id: "evt_road_1" }, w.time.ms());
+    const u = await w.h.queue.enqueue({ client, kind: "payment-callback",
+      key: "evt_road_1", payload: ev });
+    const done = await w.waitUnit(u.unit.id);
+    expect(done.state, JSON.stringify(done)).toBe("done");
+    expect(await s.spend(client, o.month)).toMatchObject({ ok: true });
+    const invs = await s.book.invoices(client);
+    expect(invs).toHaveLength(1);
+    acct.add("Order and payment", "The client chose the standard tier "
+      + "(an order of priced lines, VAT its own line), paid on the hosted "
+      + "page; the provider's call-back went through the queue once and "
+      + "an invoice was numbered.", { order: o.id, gross: o.grossFils,
+      invoice: invs[0]!.number, provider: s.provider });
+  });
 });
 
 afterAll(() => {

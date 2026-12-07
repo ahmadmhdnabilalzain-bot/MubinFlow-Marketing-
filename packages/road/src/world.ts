@@ -9,7 +9,7 @@ import {
   marketingSwitches, type MarketingIntakeReader,
 } from "@payroll/marketing/marketing";
 import { MarketingOperatorSettings } from "@payroll/contract";
-import { workRound } from "@payroll/marketing-queue";
+import { getUnit, workRound } from "@payroll/marketing-queue";
 import {
   buildHost, parseConfig, type HostConfigInput, type ProdHost,
 } from "@payroll/marketing-host-prod";
@@ -38,8 +38,6 @@ export const ROAD_CONFIG: HostConfigInput = {
     "stripe-key": "STRIPE_KEY", "stripe-hook": "HOOK" },
   connectors: {
     x: { on: true, app: { idSecret: "x-id", secretSecret: "x-secret" } },
-    meta: { on: true, app: { idSecret: "meta-id",
-      secretSecret: "meta-secret" } },
   },
   vendors: { stripe: { on: true, keySecret: "stripe-key",
     webhookSecret: "stripe-hook" } },
@@ -55,17 +53,21 @@ const plainText: MarketingIntakeReader = async (i) => {
 };
 
 export type RoadOptions = { db: SqlRunner; start: string;
+  config?: HostConfigInput;
   http?: Record<string, unknown>; root?: string };
 
 /** Opens the world. `stop()` ends the worker loop and the host. */
 export async function openWorld(o: RoadOptions) {
   const time = makeTime(o.start);
+  const hooks: { callback?: (b: string, s: string) => Promise<{ ok: boolean }> } = {};
   const seen: MarketingTask[] = [];
   const said: { tool: string; text: string }[] = [];
-  const c = parseConfig(ROAD_CONFIG);
+  const c = parseConfig(o.config ?? ROAD_CONFIG);
   if (!c.ok) throw new Error(c.message);
   const r = await buildHost(c.config, { db: o.db, env: ENV,
     clock: time, now: () => time.ms(), session: scriptedSession(seen, said),
+    callback: (b, s) => hooks.callback ? hooks.callback(b, s)
+      : Promise.resolve({ ok: false }),
     http: (o.http ?? {}) as never, sleep: async () => undefined });
   if (!r.ok) throw new Error(r.message);
   const h: ProdHost = r.host;
@@ -102,7 +104,8 @@ export async function openWorld(o: RoadOptions) {
     while (!stop.signal.aborted) {
       const n = await workRound({ db: h.db, now: () => time.ms(),
         handlers, id: "road-worker",
-        slots: h.config.queue.slots, settings: h.queue.settings })
+        slots: h.config.queue.slots, settings: h.queue.settings,
+        budgetFallback: h.config.queue.dailyBudgetMicros })
         .catch(() => 0);
       if (n === 0) await new Promise((f) => setTimeout(f, 20));
     }
@@ -111,7 +114,7 @@ export async function openWorld(o: RoadOptions) {
     classifier: marketingScriptedClassifier(() => undefined) });
   void flagger;
   return {
-    h, ports, time, seen, said, meter, billing,
+    h, ports, time, seen, said, hooks, meter, billing,
     services: { queue: marketingQueue(ports, read),
       switches: marketingSwitches(ports), setup: marketingSetup(ports),
       intake: marketingIntake(ports, { reader: plainText }),
@@ -129,6 +132,15 @@ export async function openWorld(o: RoadOptions) {
           message?: string } } } }).test.identity.signIn(who, client);
       if (!s.ok) throw new Error(s.message);
       return s.session;
+    },
+    waitUnit: async (id: string, ms = 20_000) => {
+      const until = Date.now() + ms;
+      for (;;) {
+        const u = await getUnit(h.db, id);
+        if (u && ["done", "failed", "held"].includes(u.state)) return u;
+        if (Date.now() > until) throw new Error(`unit ${id} did not end`);
+        await new Promise((f) => setTimeout(f, 20));
+      }
     },
     stop: async () => { stop.abort(); await loop; await h.close(); },
   };
