@@ -164,7 +164,15 @@ plan screen in `apps/web`.
    social content. Where it is yes, today's rules stand. The
    existing client-language rule and its tests are brought under
    this one function.
-8. **Proof, no model**: the scripted website-only walk ends with
+8. **The client never sees how the work was made** (`LEDGER.md`
+   4bn). No document or screen a client reads states a count of
+   agents or runs, the agency's own cost, or machine time. The
+   hidden-names check gains this class (figures of runs, agents
+   and internal cost by their words and by the fields that carry
+   them), with tests; the pilot's client page and the client's
+   screens in `apps/web` are checked by a test that renders each
+   and searches it; the operator's pages keep them.
+9. **Proof, no model**: the scripted website-only walk ends with
    a signed recommendation whose proposal is within the counts,
    with the platform table, four kinds in each option, target rows
    and, with neither ground, no Arabic anywhere; an audit-length

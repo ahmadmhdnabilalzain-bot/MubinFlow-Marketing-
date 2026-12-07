@@ -2142,3 +2142,15 @@ The owner's words are in
   pages is not a ground.
 - The ground is recorded with its evidence and shown to the
   operator.
+
+### 4bn. The client never sees how the work was made (owner, 2026-12-07)
+
+The owner's words: "The part where it says how many agents worked
+and the cost definitely shouldnt be mentioned to the client".
+
+- **Nothing a client reads or opens states** how many agents or
+  runs made it, what it cost the agency to make, or the time the
+  machines took. These are operator figures.
+- This joins the hidden-names rule (`LEDGER.md` 4bh): the host
+  refuses such a statement in any document or screen a client
+  reads; the operator's console keeps showing them.
