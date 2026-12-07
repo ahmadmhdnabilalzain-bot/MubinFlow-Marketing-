@@ -26,6 +26,8 @@ export type RunData = {
   expertUses: Rec[];
   entered: Entered[]; walks: WalkNote[]; budgets: Rec[];
   audit: Rec[]; files: Map<string, Uint8Array>;
+  /** What was read of public accounts, and the machine's targets. */
+  figures: { accounts: Rec[]; posts: Rec[]; targets: Rec | undefined };
 };
 
 async function all(store: any, client: string, name: string):
@@ -67,6 +69,9 @@ export async function gather(folder: string): Promise<
         if (g.ok) kept.set(f.ref, g.bytes);
       }
     }
+    const figures = { accounts: await all(store, client, "public-account"),
+      posts: await all(store, client, "public-post"),
+      targets: (await all(store, client, "targets"))[0] };
     const a = await audit.list(client);
     return { ok: true, data: { decisions: read.ok ? read.decisions
       : undefined, client, docs,
@@ -77,6 +82,6 @@ export async function gather(folder: string): Promise<
     media, intake, expertUses, entered: readEntered(folder),
     walks: readWalks(folder),
     budgets: await all(store, client, "period-budget"),
-    audit: (a as any).entries ?? [], files: kept } };
+    audit: (a as any).entries ?? [], files: kept, figures } };
   } finally { await r.host.close(); }
 }

@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import {
+  MarketingResearchDossier,
+} from "../src/marketing-art-research-dossier";
 import { MarketingWinPlan } from "../src/marketing-art-win-plan";
 import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 
@@ -28,5 +31,36 @@ describe("win-plan", () => {
       "envelope.signOff.by", "account-manager", "envelope.signOff.by"],
   ])("refuses %s", (_n, path, value, issue) => {
     expect(at(path, value)).toBe(issue);
+  });
+});
+
+describe("the leaders table of the research dossier", () => {
+  const dossier = loadFixture("research-dossier");
+  const leaders = { field: "cafe, premium, Dubai", widened: "no",
+    table: [{ name: "Leader A", reading: { platform: "instagram",
+      handle: "leader.a", since: "2026-09-08", until: "2026-12-06" },
+    followers: 18400, postsPerWeek: 3.4,
+    byKind: [{ kind: "reel", perWeek: 1.9 }], engagementPercent: 2.1,
+    best: [{ address: "https://www.instagram.com/reel/made-up-1/",
+      what: "A same-day repair" }],
+    siteOffers: { notKnown: "its site was not read" } }] };
+  const at = (p: string, v: unknown) => firstIssuePath(
+    MarketingResearchDossier, withPath(withPath(dossier,
+      "body.competitors.leaders", leaders), p, v));
+  it("accepts a leaders table, and one is optional", () => {
+    expect(at("body.competitors.leaders.widened", "no")).toBe("");
+    expect(MarketingResearchDossier.safeParse(dossier).success).toBe(true);
+  });
+  it.each([
+    ["a handle with capitals",
+      "body.competitors.leaders.table.0.reading.handle", "Leader.A"],
+    ["a figure with no value",
+      "body.competitors.leaders.table.0.followers", undefined],
+    ["a kind outside the list",
+      "body.competitors.leaders.table.0.byKind.0.kind", "reelz"],
+    ["a piece with no address",
+      "body.competitors.leaders.table.0.best.0.address", "not an address"],
+  ])("refuses %s", (_n, path, value) => {
+    expect(at(path, value)).not.toBe("");
   });
 });
