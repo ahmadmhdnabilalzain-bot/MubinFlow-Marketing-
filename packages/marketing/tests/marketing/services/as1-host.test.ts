@@ -196,7 +196,7 @@ describe("the host and the recommendation", () => {
       expect(said(a)).toMatch(/prices a picture-post at AED 1.00; its whole/);
       expect(said(a)).toMatch(/times 5 is AED 9.00/);
       // the refusal says the right figures, so the next try is right
-      expect(said(a)).toMatch(/priceEach 9.00, monthlyCount 12, monthTotal/);
+      expect(said(a)).toMatch(/priceEach 9.00, monthlyCount 8, monthTotal/);
       expect(said(a)).toMatch(/total for the month/);
     });
   it("refuses a service price that is not five times its cost",
@@ -382,16 +382,9 @@ describe("a client with no budget entered", () => {
     const r = await noBudgetRig();
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
-<<<<<<< HEAD
     const a = ask(await host.call("artifact_submit", recommendation(
       undefined, (b) => { b.tiers[1].monthlyContent = "751.00"; })));
     expect(said(a)).toMatch(/content sum is the sum of the months of its/);
-=======
-    const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      b.tiers[1].monthlyContent = "751.00";
-    })));
-    expect(said(a)).toMatch(/pieces come to AED 738.25 a month/);
->>>>>>> origin/claude/p1-proposal
   });
   it("starts nothing that spends", async () => {
     const r = await noBudgetRig();

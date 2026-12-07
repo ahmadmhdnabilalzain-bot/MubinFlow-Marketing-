@@ -16,14 +16,11 @@ import {
 } from "./marketing-product-ids";
 import { MarketingTargetOpen, MarketingTargetRow } from
   "./marketing-targets";
-<<<<<<< HEAD
 import { marketingCheckTotals } from "./marketing-recommendation-totals";
-=======
 import {
   MarketingLeftOut, MarketingPlatformRow, MarketingClientProposal,
   marketingProposalCheck,
 } from "./marketing-proposal";
->>>>>>> origin/claude/p1-proposal
 
 /** The nine disciplines and the agent that assesses each. */
 export const MARKETING_ASSESSMENT_MAKERS = {
