@@ -56,6 +56,21 @@ Row: landing-page-spec needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
 
+#### `page-carries-copy`
+Row: landing-page-build needs copy-deliverable (signed-off).
+When: the page carries a piece's copy.
+Holds when in scope: the producing agent only.
+
+#### `page-carries-designs`
+Row: landing-page-build needs design-deliverable (signed-off).
+When: the page carries a piece's designs.
+Holds when in scope: the producing agent only.
+
+#### `email-carries-copy`
+Row: email-campaign needs copy-deliverable (signed-off).
+When: the email carries a piece's copy.
+Holds when in scope: the producing agent only.
+
 #### `email-carries-designs`
 Row: email-campaign needs design-deliverable (signed-off).
 When: the email carries designed assets.
@@ -264,18 +279,6 @@ Screen: none.
 Needs: client-brief.
 
 #### `assessment-conversion`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-lifecycle`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-website`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.

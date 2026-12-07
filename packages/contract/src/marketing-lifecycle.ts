@@ -201,9 +201,23 @@ export const MARKETING_LIFECYCLE = {
     stage: "execution",
     needs: [
       { artifact: "landing-page-spec", status: "signed-off" },
-      { artifact: "copy-deliverable", status: "signed-off" },
-      { artifact: "design-deliverable", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
+    ],
+    needsWhen: [
+      {
+        artifact: "copy-deliverable",
+        status: "signed-off",
+        when: "the page carries a piece's copy",
+        whenId: "page-carries-copy",
+        holdsWhen: "agent",
+      },
+      {
+        artifact: "design-deliverable",
+        status: "signed-off",
+        when: "the page carries a piece's designs",
+        whenId: "page-carries-designs",
+        holdsWhen: "agent",
+      },
     ],
     cadence: "per-campaign",
     clientApproval: "always",
@@ -214,7 +228,7 @@ export const MARKETING_LIFECYCLE = {
   "qa-report": {
     stage: "execution",
     needs: [
-      { artifact: "landing-page-build", status: "signed-off" },
+      { artifact: "landing-page-build", status: "draft" },
       { artifact: "landing-page-spec", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
     ],
@@ -240,11 +254,17 @@ export const MARKETING_LIFECYCLE = {
     stage: "execution",
     needs: [
       { artifact: "marketing-strategy", status: "signed-off" },
-      { artifact: "copy-deliverable", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
       { artifact: "lifecycle-map", status: "signed-off" },
     ],
     needsWhen: [
+      {
+        artifact: "copy-deliverable",
+        status: "signed-off",
+        when: "the email carries a piece's copy",
+        whenId: "email-carries-copy",
+        holdsWhen: "agent",
+      },
       {
         artifact: "design-deliverable",
         status: "signed-off",
@@ -1320,6 +1340,19 @@ export const MARKETING_PIECE_STARTS_WHEN = {
   "composite-pass": ["piece-needs-compositing"],
   "generation-plan": ["piece-is-generated"],
   "production-plan": ["piece-is-generated", "piece-is-video"],
+} as const;
+
+/** What a document that has reached a status starts, by its key. */
+export const MARKETING_STARTS_ON = {
+  "landing-page-build": [{ when: "submitted", starts: ["qa-report"] }],
+  "landing-page-spec": [{ when: "released", starts: ["landing-page-build"] }],
+  "lifecycle-map": [
+    {
+      when: "signed-off",
+      starts: ["email-campaign"],
+      each: { path: ["flows", "flows"], name: "flow" },
+    },
+  ],
 } as const;
 
 /** The documents each campaign of a released paid plan starts. */

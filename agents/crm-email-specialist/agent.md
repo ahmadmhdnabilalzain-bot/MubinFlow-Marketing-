@@ -2561,8 +2561,10 @@ supplies with the customer's permission; never generate one.
   - reviewed by: `arabic-editor`
   - signed off by: `performance-lead`
   - client approval: unless-standing
-  - needs first: `marketing-strategy` (signed-off); `copy-deliverable`
-    (signed-off); `measurement-plan` (signed-off); `lifecycle-map` (signed-off)
+  - needs first: `marketing-strategy` (signed-off); `measurement-plan`
+    (signed-off); `lifecycle-map` (signed-off)
+  - needs first when the email carries a piece's copy: `copy-deliverable`
+    (signed-off)
   - needs first when the email carries designed assets: `design-deliverable`
     (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
