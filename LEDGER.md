@@ -2196,3 +2196,26 @@ know already".
   are asked at most as a short optional list, never as a
   condition of the proposal.
 - The host refuses a question whose answer is in what was read.
+
+### 4bq. The five questions a client is asked (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-56.md`. This replaces
+the last point of 4bp: figures the client holds (enquiries,
+capacity, reply times) are not asked.
+
+A client is asked these five, as choices, and nothing else:
+
+1. Prices or special offers in the campaign: yes or no.
+2. Where interested people are sent: the client's WhatsApp, or
+   messages kept on the platform.
+3. Where to focus: the emirate of the trade licence, or the
+   whole UAE.
+4. Messages: the agency replies, or the client does.
+5. Comments from the audience: the agency replies, or the client
+   does.
+
+Each answer is a setting the product acts on (what a piece may
+state, where its call to act leads, where it is aimed, who
+answers). An unanswered question takes a stated default and
+holds nothing.
