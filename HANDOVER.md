@@ -173,9 +173,13 @@ their work is on their branches, which they keep pushing until
 they finish. Nothing of a client is in the repository; the
 example client's documents were given to the owner in chat.
 
+*The whole session in one page*:
+`docs/handover/2026-12-07-session-summary-2.md`. Pull request 2
+(the lead branch into `main`) was opened at the handover and its
+quick check was running: merge it when it passes.
+
 *Where the work is.* The lead branch is
-`claude/zen-fermi-i987q2`; it is merged into `main` at this
-handover. Every unit listed below as MERGED passed the lead's
+`claude/zen-fermi-i987q2`. Every unit listed below as MERGED passed the lead's
 own full check (`npm run check`, which fetches the studio's
 assets and must end "rendered tests: N ran, none skipped").
 
