@@ -1920,7 +1920,8 @@ supplies with the customer's permission; never generate one.
   - needs first: `client-brief` (signed-off); `marketing-strategy` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `social-media-manager`,
     `creative-director`, `crm-email-specialist`, `ppc-specialist`,
-    `account-manager` (one Hand-off row for each)
+    `account-manager`, `sound-designer`, `film-editor`, `community-manager` (one
+    Hand-off row for each)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `assessment-arabic`: Arabic assessment of a new client

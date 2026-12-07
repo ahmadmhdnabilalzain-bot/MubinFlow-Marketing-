@@ -1936,8 +1936,8 @@ supplies with the customer's permission; never generate one.
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - needs first when the client writes Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `graphic-designer`, `copywriter`, `social-media-manager`,
-    `web-developer`, `generation-specialist`, `film-editor` (one Hand-off row
-    for each)
+    `web-developer`, `generation-specialist`, `film-editor`, `sound-designer`,
+    `community-manager` (one Hand-off row for each)
   - feeds: `copy-deliverable`
   - released: yes, a person releases this kind of document
 - `creative-direction`: Campaign concepts and creative direction
@@ -1967,7 +1967,7 @@ supplies with the customer's permission; never generate one.
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - needs first when the client writes Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `generation-specialist`,
-    `film-editor` (one Hand-off row for each)
+    `film-editor`, `sound-designer` (one Hand-off row for each)
   - feeds: none
   - released: no, this kind of document is never released
 - `review-decision`: Sign-off or decline note with reasons

@@ -1954,7 +1954,8 @@ supplies with the customer's permission; never generate one.
     (signed-off); `brand-guidelines` (signed-off); `creative-brief` (draft);
     `copy-deliverable` (draft)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
-  - hands off to: `graphic-designer`, `copywriter` (one Hand-off row for each)
+  - hands off to: `graphic-designer`, `copywriter`, `film-editor` (one Hand-off
+    row for each)
   - feeds: none
   - released: no, this kind of document is never released
 - `publishing-log`: Log of published posts

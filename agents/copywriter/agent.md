@@ -1937,7 +1937,7 @@ supplies with the customer's permission; never generate one.
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `graphic-designer`, `social-media-manager`, `ppc-specialist`,
     `crm-email-specialist`, `web-developer`, `seo-specialist`,
-    `creative-director` (one Hand-off row for each)
+    `creative-director`, `film-editor` (one Hand-off row for each)
   - feeds: `content-calendar`, `keyword-map`, `landing-page-spec`,
     `lifecycle-map`, `research-dossier`, `content-pillars`, `brand-guidelines`,
     `video-brief`, `paid-media-plan`

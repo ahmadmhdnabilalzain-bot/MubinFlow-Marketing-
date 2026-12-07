@@ -1920,7 +1920,7 @@ supplies with the customer's permission; never generate one.
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `creative-director`, `performance-lead`, `seo-specialist`,
-    `ppc-specialist`, `copywriter` (one Hand-off row for each)
+    `ppc-specialist`, `copywriter`, `trend-analyst` (one Hand-off row for each)
   - feeds: `measurement-plan`
   - released: no, this kind of document is never released
 - `competitor-watch`: Monthly competitor watch
@@ -1944,8 +1944,8 @@ supplies with the customer's permission; never generate one.
     client approved)
   - hands off to: `project-manager`, `creative-director`, `performance-lead`,
     `social-media-manager`, `seo-specialist`, `ppc-specialist`,
-    `cro-specialist`, `crm-email-specialist`, `marketing-analyst` (one Hand-off
-    row for each)
+    `cro-specialist`, `crm-email-specialist`, `marketing-analyst`,
+    `community-manager` (one Hand-off row for each)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `roadmap-90d`: 90-day roadmap

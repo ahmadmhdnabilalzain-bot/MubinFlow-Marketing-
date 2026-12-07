@@ -1955,8 +1955,8 @@ supplies with the customer's permission; never generate one.
   - needs first: `creative-brief` (draft)
   - needs first when the piece is a video: `video-brief` (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
-  - hands off to: `social-media-manager`, `creative-director`, `account-manager`
-    (one Hand-off row for each)
+  - hands off to: `social-media-manager`, `creative-director`,
+    `account-manager`, `compositor` (one Hand-off row for each)
   - feeds: `generation-plan`, `rough-cut`, `video-deliverable`
   - released: no, this kind of document is never released
 
