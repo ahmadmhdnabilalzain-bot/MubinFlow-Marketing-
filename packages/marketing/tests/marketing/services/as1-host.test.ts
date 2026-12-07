@@ -128,7 +128,7 @@ describe("the agency's own study and the client's own offers", () => {
       b.summary = `Unlike ${name}, your shop can do this.`;
       for (const t of b.tiers) t.buys = [{ kind: "image", perWeek: 1 }];
     })));
-    expect(said(a)).toMatch(/^not-ready: the recommendation names a rival/);
+    expect(said(a)).toMatch(/^not-ready: the document names a rival/);
   });
   it("refuses an offer, price or deadline the client did not enter",
     async () => {

@@ -110,7 +110,8 @@
       "inProduct": true,
       "producer": "social-media-manager",
       "consumers": [
-        "account-manager"
+        "account-manager",
+        "marketing-strategist"
       ],
       "reviewers": [],
       "signOff": "account-manager"
@@ -122,7 +123,8 @@
       "inProduct": true,
       "producer": "copywriter",
       "consumers": [
-        "account-manager"
+        "account-manager",
+        "marketing-strategist"
       ],
       "reviewers": [],
       "signOff": "creative-director"
@@ -134,7 +136,8 @@
       "inProduct": true,
       "producer": "graphic-designer",
       "consumers": [
-        "account-manager"
+        "account-manager",
+        "marketing-strategist"
       ],
       "reviewers": [],
       "signOff": "creative-director"
@@ -146,7 +149,8 @@
       "inProduct": true,
       "producer": "arabic-editor",
       "consumers": [
-        "account-manager"
+        "account-manager",
+        "marketing-strategist"
       ],
       "reviewers": [],
       "signOff": "creative-director"
@@ -158,7 +162,8 @@
       "inProduct": true,
       "producer": "seo-specialist",
       "consumers": [
-        "account-manager"
+        "account-manager",
+        "marketing-strategist"
       ],
       "reviewers": [],
       "signOff": "performance-lead"
@@ -170,7 +175,8 @@
       "inProduct": true,
       "producer": "ppc-specialist",
       "consumers": [
-        "account-manager"
+        "account-manager",
+        "marketing-strategist"
       ],
       "reviewers": [],
       "signOff": "performance-lead"
@@ -182,7 +188,8 @@
       "inProduct": true,
       "producer": "cro-specialist",
       "consumers": [
-        "account-manager"
+        "account-manager",
+        "marketing-strategist"
       ],
       "reviewers": [],
       "signOff": "performance-lead"
@@ -194,7 +201,8 @@
       "inProduct": true,
       "producer": "crm-email-specialist",
       "consumers": [
-        "account-manager"
+        "account-manager",
+        "marketing-strategist"
       ],
       "reviewers": [],
       "signOff": "performance-lead"
@@ -206,10 +214,30 @@
       "inProduct": true,
       "producer": "web-developer",
       "consumers": [
-        "account-manager"
+        "account-manager",
+        "marketing-strategist"
       ],
       "reviewers": [],
       "signOff": "operations-manager"
+    },
+    {
+      "id": "win-plan",
+      "name": "How we win: the leaders in figures, and what we do better",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "marketing-strategist",
+      "consumers": [
+        "account-manager",
+        "trend-analyst"
+      ],
+      "reviewers": [
+        "creative-director",
+        "social-media-manager",
+        "performance-lead",
+        "trend-analyst"
+      ],
+      "signOff": "managing-director",
+      "approval": null
     },
     {
       "id": "agency-recommendation",

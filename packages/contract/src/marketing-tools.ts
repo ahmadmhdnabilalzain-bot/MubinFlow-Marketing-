@@ -221,7 +221,7 @@ const MAX_READ_METRICS = 20;
 /** The host asks one linked platform a read-only question; no release. */
 export const MarketingPlatformReadInput = z.strictObject({
   client,
-  platform: z.string().min(2).max(40).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  platform: z.string().min(1).max(40).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   question: MarketingPlatformQuestion,
   about: text(1, 200).optional(),
   from: IsoDate.optional(),

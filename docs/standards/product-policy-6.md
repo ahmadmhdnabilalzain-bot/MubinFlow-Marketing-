@@ -2,6 +2,14 @@
 
 Part 6 of 7.
 
+#### `win-plan`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief, research-dossier, assessment-social, assessment-copy,
+assessment-design, assessment-arabic, assessment-search, assessment-paid,
+assessment-conversion, assessment-lifecycle, assessment-website.
+
 #### `research-dossier`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
@@ -275,15 +283,3 @@ Client approval: none. Release: yes, by person.
 Screen: campaign.
 Needs: paid-media-plan, copy-deliverable, design-deliverable
 (campaign-uses-media), keyword-map (campaign-is-search).
-
-#### `paid-report`
-Service: paid. Cadence: weekly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: measurement-plan.
-
-#### `seo-audit`
-Service: search-optimisation. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief, access-checklist, measurement-plan.

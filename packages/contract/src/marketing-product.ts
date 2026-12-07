@@ -40,6 +40,7 @@ export const MARKETING_SERVICES = [
       "assessment-lifecycle",
       "assessment-website",
       "agency-recommendation",
+      "win-plan",
       "research-dossier",
       "competitor-watch",
       "marketing-strategy",

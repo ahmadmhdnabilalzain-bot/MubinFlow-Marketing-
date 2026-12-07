@@ -83,7 +83,8 @@ const strings = (v: unknown, out: string[] = []): string[] => {
  * and every `rival` of the competitor watch. */
 async function rivalsOf(tx: MarketingStoreOps, client: string) {
   const l = await tx.list(client, "document", (d) =>
-    ["research-dossier", "competitor-watch"].includes(d.envelope.artifact));
+    ["research-dossier", "competitor-watch", "win-plan"]
+      .includes(d.envelope.artifact));
   const names = new Set<string>();
   const walk = (v: unknown, key = "") => {
     if (Array.isArray(v)) v.forEach((x) => walk(x, key));
@@ -95,6 +96,11 @@ async function rivalsOf(tx: MarketingStoreOps, client: string) {
     const b: any = r.record.body;
     if (r.record.envelope.artifact === "research-dossier") {
       for (const x of b?.competitors?.set ?? []) names.add(String(x.name));
+      for (const x of b?.competitors?.leaders?.table ?? []) {
+        names.add(String(x.name));
+      }
+    } else if (r.record.envelope.artifact === "win-plan") {
+      for (const x of b?.strengths ?? []) names.add(String(x.leader));
     } else walk(b);
   }
   return [...names].map((n) => n.trim()).filter((n) => n.length >= 3);
@@ -173,6 +179,12 @@ function proposalsOf(artifact: string, body: any): string[] {
   return strings(body.opportunities);
 }
 
+/** The documents a client reads: no leader or rival is ever named in
+ * them. */
+const CLIENT_SEES = ["agency-recommendation", "client-update",
+  "status-report", "performance-report", "client-report", "social-report",
+  "paid-report", "ranking-report", "lifecycle-report", "roadmap-90d"];
+
 /** The refusal for an assessment or a recommendation that shows the
  * client a rival, or an offer the client did not enter. */
 async function leaks(env: MarketingToolEnv, tx: MarketingStoreOps,
@@ -184,10 +196,10 @@ async function leaks(env: MarketingToolEnv, tx: MarketingStoreOps,
     return `"${offer}" is an offer, price or deadline the client has not `
       + "entered: name none; ask the client instead";
   }
-  if (artifact !== "agency-recommendation") return null;
+  if (!CLIENT_SEES.includes(artifact)) return null;
   const hit = marketingRivalNamed(strings(body).join("\n"),
     await rivalsOf(tx, env.run.client));
-  return hit === null ? null : `the recommendation names a rival ("${hit}")`
+  return hit === null ? null : `the document names a rival ("${hit}")`
     + ": the study of rivals is the agency's own and is never shown";
 }
 
@@ -195,7 +207,7 @@ async function leaks(env: MarketingToolEnv, tx: MarketingStoreOps,
 export async function marketingRecommendCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
   const artifact = i.document.envelope.artifact;
-  if (artifact !== "agency-recommendation"
+  if (!CLIENT_SEES.includes(artifact)
     && !artifact.startsWith("assessment-")) return null;
   const body = i.document.body as Body;
   const why = artifact === "agency-recommendation"

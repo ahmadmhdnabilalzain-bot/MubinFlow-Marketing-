@@ -79,6 +79,11 @@ import {
   MARKETING_AGENCY_RECOMMENDATION_SECTIONS,
   MarketingAgencyRecommendation,
 } from "./marketing-art-agency-recommendation";
+import {
+  MARKETING_WIN_PLAN_HEADER,
+  MARKETING_WIN_PLAN_SECTIONS,
+  MarketingWinPlan,
+} from "./marketing-art-win-plan";
 
 // Artifact ids that belong in this map:
 // proposal, client-brief, access-checklist, onboarding-pack,
@@ -155,6 +160,11 @@ export const MARKETING_STAGE_ONBOARDING = {
     schema: MarketingAssessmentWebsite,
     sections: MARKETING_ASSESSMENT_WEBSITE_SECTIONS,
     header: MARKETING_ASSESSMENT_WEBSITE_HEADER,
+  },
+  "win-plan": {
+    schema: MarketingWinPlan,
+    sections: MARKETING_WIN_PLAN_SECTIONS,
+    header: MARKETING_WIN_PLAN_HEADER,
   },
   "agency-recommendation": {
     schema: MarketingAgencyRecommendation,

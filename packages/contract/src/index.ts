@@ -82,6 +82,7 @@ export * from "./marketing-art-trend-watch";
 export * from "./marketing-art-video-brief";
 export * from "./marketing-art-video-deliverable";
 export * from "./marketing-art-video-deliverable-rows";
+export * from "./marketing-art-win-plan";
 export * from "./marketing-art-work-request";
 export * from "./marketing-assessment";
 export * from "./marketing-attention-case";
