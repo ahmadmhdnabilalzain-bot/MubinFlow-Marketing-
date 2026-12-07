@@ -7,9 +7,11 @@ you rely on one [unverified].
 ## DaVinci Resolve Studio (finishing engine)
 
 - Use: the grade of record: correction, match, look, scopes, render.
-  Resolve Studio is the paid edition; the vendor describes 32-bit float
-  processing, its own colour science and a wide-gamut working space
-  [S16].
+  Resolve Studio is the paid edition (listed at $295 on the vendor
+  page, 2026-12-07); the vendor describes 32-bit float processing, its
+  own colour science and a wide-gamut space [S16]. Which of its
+  features (temporal noise reduction, deflicker) are Studio only is not
+  confirmed here [unverified]; check the edition before promising one.
 - Settings that matter: project colour management (set the input
   interpretation per clip, the timeline working space, the output
   space); render tags; bit depth of the render.
@@ -32,9 +34,10 @@ you rely on one [unverified].
 - Settings that matter: the display and the view transform (set both
   before comparing); the scene's working space; the colour space of
   each image and movie clip; the output colour settings.
-- Limits: compositor nodes give correction and masks, not a CDL file
-  as such; write the CDL numbers into a grade node set and name the
-  space [unverified].
+- Limits: the Color Balance node has an Offset/Power/Slope type that
+  takes CDL numbers, and no CDL file import [S19][unverified]. Type
+  the numbers in, name the space they act in, and prove the round trip
+  on a test chart.
 - Pitfalls: leaving a creative view transform on in a delivery render;
   comparing the two engines' viewers by eye.
 
@@ -56,9 +59,17 @@ you rely on one [unverified].
   applies a Hald table [S8]. `zscale` and `tonemap` convert transfer
   and tone-map HDR; the tone map warns about sources without mastering
   data [S8].
-- Probe the master: ffprobe shows colour primaries, transfer and
-  matrix, and the range tag. Done when it names BT.709 for all three
-  [S3].
+- Probe the master: ffprobe reports the properties of a stream [S20];
+  the fields to read are `color_primaries`, `color_transfer`,
+  `color_space` and `color_range` [unverified]. Done when they name
+  BT.709 for all three [S3] and the range is `tv`.
+- Measure the data, not the tag: the `signalstats` filter prints YMIN,
+  YLOW, YAVG, YHIGH and YMAX per frame on a 0 to 255 scale [S8];
+  convert to per cent of range (measures-and-tolerances). A tag of full
+  range over data that sits at 16 to 235 is the mismatch to look for.
+- Draft cures: `deflicker` smooths frame luminance with a moving
+  average of 2 to 129 frames [S8]; `deband` removes banding and can add
+  grain [S8]. Both are for checking a cure, never the delivery.
 
 ## Scopes
 

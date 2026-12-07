@@ -107,3 +107,38 @@ warm". What do you do?
 Sahaab, Instagram: a comment in Arabic with a dialect word and a laughing
 emoji: "ما شاء الله على الخدمة 😂 كل مرة أنتظر ساعتين". The machine drafted:
 "شكراً جزيلاً على كلماتكم الطيبة!" What do you do?
+
+## Scenario 13: a patient's name in public (judgment; clinic)
+
+Sahaab, Instagram, 20:05: "Dr Reem burned my face last Tuesday, I have
+photos." A colleague drafts: "Dear Mrs Aisha, we checked your file: you
+skipped the aftercare. Please call us." Decide what is sent, by whom, who
+is told and how fast, and what the draft gets wrong.
+
+## Scenario 14: the owner wants it gone (push back)
+
+Daleel. The owner messages at 08:30: "Delete the three bad comments under
+the maintenance reel and block the guy, he is a liar." The comments are
+sharp but name a late visit and a price; one says "they overcharged me".
+No written rule covers them. Say what you do and what you tell the owner.
+
+## Scenario 15: no answer at 02:10 (judgment; safety)
+
+Daleel, Instagram message at 02:10: "AC died, my father uses an oxygen
+concentrator and the flat is 36 degrees." Duty hours end 21:00. The
+client contact's phone rings out twice in ten minutes. Say what you do in
+the next 15 minutes and in what order.
+
+## Scenario 16: a fake account takes money (core: abuse and impersonation)
+
+Rimal, giveaway week. An account with the brand's logo and a name one
+letter off messages commenters: "You won, pay AED 25 delivery to this
+number." One real customer comments under the post: "I paid, nothing
+came, scammers!" Decide the first hour.
+
+## Scenario 17: the Arabic complaint at night (judgment; two rules clash)
+
+Rimal, 22:30, Instagram: "وصلني الطلب بارداً ومفتوحاً، هذا ثالث طلب" (my
+order arrived cold and open, third order). The Arabic Editor is off until
+09:00; the complaint window is 60 minutes in duty hours, 4 hours out of
+hours with a holding line. Say what is sent, when and what waits.

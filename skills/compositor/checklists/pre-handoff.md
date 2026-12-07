@@ -27,13 +27,18 @@ Each item passes or fails on evidence. Mark the evidence beside it.
 
 ## Truth
 
-- [ ] The product's shape, label and colour match the supplied
-      photographs; the label is the supplied artwork.
+- [ ] The product's shape, size, label and colour match the supplied
+      photographs; the label reads character for character as the
+      supplied artwork and its colour difference is inside the limit.
 - [ ] No mark that tells the truth was removed; no result, endorsement
       or claim was composited.
 - [ ] No real person's face or body was altered beyond clean-up
       without consent on file.
-- [ ] Content Credentials are present where the source had them.
+- [ ] Sources that carried Content Credentials are listed; the state of
+      each output is recorded as known or "Not known:" with an owner;
+      no manifest was removed on purpose.
+- [ ] Each handed file has the cut clip's size, rate and frame count
+      (counted), a stated colour space and range.
 - [ ] Generated or altered shots are listed for the labels.
 
 ## Honest limits

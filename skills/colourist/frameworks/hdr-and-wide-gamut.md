@@ -6,8 +6,9 @@ BT.709; this file says when that is not enough.
 
 ## Terms
 
-- SDR HD video is defined in BT.709 [S1]. HDR uses BT.2100 with PQ or
-  HLG [unverified]; wide colour uses BT.2020 [unverified].
+- SDR HD video is defined in BT.709 [S1]. HDR television is defined in
+  BT.2100 [S17], with PQ or HLG as its transfer curves [unverified];
+  wide colour for UHD is defined in BT.2020 [S18].
 - A phone can record HLG or wide-gamut clips by default. In an SDR
   timeline they look flat or neon unless converted.
 
@@ -27,6 +28,20 @@ BT.709; this file says when that is not enough.
 5. Never upload a file tagged HDR that was graded SDR; the platform's
    own tool warns it can badly distort a video not graded with an HDR
    transfer [S4].
+
+## A phone clip in a generated film
+
+A client's phone clip (HLG or wide gamut) beside generated SDR shots:
+1. Probe it (tools.md): note primaries, transfer and bit depth. Done
+   when the input space is written.
+2. Convert once to BT.709 SDR with a tone map; take the result as the
+   truth for the scene [S8]. Done when no flat ceiling shows and
+   saturation is not neon.
+3. Check reds, deep blues and skin after the map: a desaturated
+   result means missing mastering data [S8]; fix by balance, not by a
+   second map.
+4. Match the generated shots to it (match-shots), not the reverse.
+5. Say in the pass which clip was converted and with what.
 
 ## Generated footage
 

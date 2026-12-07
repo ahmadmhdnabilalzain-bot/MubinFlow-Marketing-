@@ -20,15 +20,20 @@ move (from the shot's description or by looking).
    - one point: position only, a label following a product;
    - two points: position, scale and rotation;
    - four points or a planar track: a flat surface seen in perspective,
-     a screen, a poster, a table top, a door; planar trackers follow a
-   surface rather than one spot [S5];
-   - a camera solve (3D) when a solid thing must sit in the space; a
-     person's task here.
+     a screen, a poster, a table top, a door; a planar tracker follows
+     the surface as a whole, not one spot [judgment][S34];
+   - a camera solve (3D, match moving) when a solid thing must sit in
+     the space [S5]; a person's task here.
 2. Pick the feature: strong contrast, a stable shape, in view for the
    whole span; avoid reflections, steam and soft edges. Search area at
    least 1.5 times the largest per-frame move. [judgment]
 3. Track forward and, for a long shot, from the middle outward. Review
-   every frame under the tool's confidence threshold.
+   every frame under the tool's confidence threshold. On a generated
+   plate, track two separate features of the same surface: if their
+   paths part by more than 2 px at 1080 width, the surface is not
+   rigid (it morphs between frames) and a track cannot hold an insert
+   on it. Do not average them; report it and use the options in
+   [repair](repair-generated-faults.md) or change the shot.
 4. Apply the track to the element. Add the lens: if the plate has
    distortion or a colour fringe at the edges [S23], the element near
    the edge has the same.
@@ -41,8 +46,10 @@ move (from the shot's description or by looking).
    flat track will not lean with it [S24]. Give the insert the same
    skew, or correct the plate first.
 8. Motion blur: the element needs the plate's blur: a shutter angle of
-   180 degrees is the common starting point, so the blur length is
-   half the frame's travel. [judgment][S10]
+   180 degrees is the normal starting point [S29], so the blur length
+   is half the distance the thing moves in one frame; measure a moving
+   plate object's own blur first, since a phone or a model may not
+   use 180. [judgment][S10]
 9. Check at normal speed on a phone-size view: slip shows as
    swimming.
 

@@ -47,8 +47,10 @@ meanings: [generation-plan](../templates/generation-plan.md).
    (the operator decides it; the host refuses it).
 7. Write `risks`: for each asset with `attempts` 2, or a risk point, what
    may fail the first time and the fall-back (a cheaper test, another
-   model, a composite, a changed shot). Done when each fall-back is a
-   concrete action with the asset it affects.
+   model, a composite, a changed shot), with the fall-back's own
+   estimate: the signed risk is what lets you use it without a new plan
+   version. Done when each fall-back is a concrete action with the asset
+   it affects and its cost.
 8. Compute `estimate` per asset and `total`. Done when total is at or
    under the money reserved. Never ask a model for words on screen: no
    `promptData` carries lettering, a logo or Arabic text; where words

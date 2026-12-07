@@ -41,7 +41,10 @@ exists; the platform's safe zone from
 7. Arabic: caption the speech as spoken, code-switching included.
    Line breaks at phrases; right to left [S17]; a Latin word or a number
    inside an Arabic line keeps its direction [S18]. Done when every line
-   is drawn and looked at in the render, not only checked as text.
+   is drawn and looked at in the render, not only checked as text. Where
+   a number, a percent sign or a Latin name sits in an Arabic line and
+   flips, set that run as one isolate (left-to-right isolate and its
+   terminator, or a left-to-right mark) [S18], and look again.
 8. The Arabic is confirmed by a person who reads it before release: write
    `person to confirm` and list each Arabic line in the
    `video-deliverable`'s "Still to confirm".

@@ -1,6 +1,7 @@
 // Identity for tests: sessions are made by `test.signIn`, which
 // refuses anything that is not a signer with a role. The port has
 // `current` and `require` only.
+import { randomBytes } from "node:crypto";
 import { MarketingSigner } from "@payroll/contract";
 import {
   marketingGuard, marketingOk, marketingRefuse, type MarketingAnswer,
@@ -17,13 +18,32 @@ export interface MarketingSignHands {
   signOut(session: string): MarketingAnswer<object, MarketingIdentityCode>;
 }
 
-/** Makes an identity with no one signed in. */
+/** Twelve hours, unless the caller says otherwise. */
+export const MARKETING_SESSION_SECONDS = 12 * 3600;
+
+/** What a caller may choose: how long a session lasts, and the time
+ * it is measured by (milliseconds; the machine's if unset). */
+export type MarketingIdentityOptions = {
+  ttlSeconds?: number; now?: () => number;
+};
+
+/** Makes an identity with no one signed in. A session id is 32 random
+ * bytes; a session lapses after `ttlSeconds` and is then refused. */
 export function marketingMemoryIdentity(
-  ids: () => string,
+  _ids: () => string, options: MarketingIdentityOptions = {},
 ): { port: MarketingIdentity; test: MarketingSignHands } {
-  const sessions = new Map<string, MarketingSession>();
-  const get = (s: unknown) =>
-    typeof s === "string" ? sessions.get(s) : undefined;
+  const sessions = new Map<string, MarketingSession & { until: number }>();
+  const ttl = (options.ttlSeconds ?? MARKETING_SESSION_SECONDS) * 1000;
+  const nowMs = options.now ?? Date.now;
+  const get = (s: unknown) => {
+    const x = typeof s === "string" ? sessions.get(s) : undefined;
+    if (!x) return undefined;
+    if (x.until <= nowMs()) {
+      sessions.delete(s as string);
+      return undefined;
+    }
+    return x;
+  };
   const test: MarketingSignHands = {
     signIn(who, client) {
       const p = MarketingSigner.safeParse(who);
@@ -31,8 +51,9 @@ export function marketingMemoryIdentity(
         return marketingRefuse("agent-not-signer",
           "only a client owner, a client member or the operator signs in");
       }
-      const session = `session-${ids()}`;
-      sessions.set(session, { signer: p.data, client });
+      const session = randomBytes(32).toString("hex");
+      sessions.set(session, { signer: p.data, client,
+        until: nowMs() + ttl });
       return marketingOk({ session });
     },
     signOut(s) {
@@ -43,7 +64,8 @@ export function marketingMemoryIdentity(
   const port: MarketingIdentity = {
     current: async (s) => {
       const x = get(s);
-      return x ? marketingOk(structuredClone(x))
+      return x ? marketingOk(structuredClone(
+        { signer: x.signer, client: x.client }))
         : marketingRefuse("not-signed-in", "no such session");
     },
     require: async (s, client, roles) => {

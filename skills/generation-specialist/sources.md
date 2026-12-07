@@ -1,6 +1,8 @@
 # Sources
 
-Every source below was opened and read on 2026-12-06.
+Every source below was opened and read on 2026-12-06. S1, S3 to S5, S7 to
+S26 were opened again on 2026-12-07 and the statements the pack takes from
+them were compared with the pages; S2, S6 and S27 were not opened again.
 
 ## S1
 - title: OpenAI image prompting guide, GPT-Image-2.6
@@ -36,7 +38,8 @@ Every source below was opened and read on 2026-12-06.
 - published: 2026-03-05
 - retrieved: 2026-12-06
 - tier: S
-- supports: 512px drafts, thinking toggle, image grounding, no people search
+- supports: 512px drafts (Nano Banana 2, not confirmed for 2.1), thinking
+  toggle, image grounding, no people search
 
 ## S5
 - title: Gemini Nano Banana 2.1 model page
@@ -198,7 +201,7 @@ Every source below was opened and read on 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: exclude inputs and outputs from training
+- supports: exclude inputs and outputs of API requests from training
 
 ## S23
 - title: Choose a generation model
@@ -207,7 +210,9 @@ Every source below was opened and read on 2026-12-06.
 - published: 2026-11-01
 - retrieved: 2026-12-06
 - tier: P
-- supports: routing map, model families, no seed knob, one-change iteration
+- supports: routing map, model families, no seed knob, one-change
+  iteration, person routing (Soul 2.0, Soul ID), Lipsync Studio route for a
+  talking head; names GPT Image 2.5, not 2.6
 
 ## S24
 - title: What's new in Higgsfield
@@ -216,7 +221,8 @@ Every source below was opened and read on 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: launch notes: Nano Banana 2.1, GPT Image 2.6, Seedance 2.5
+- supports: launch notes: Nano Banana 2.1, GPT Image 2.6, Seedance 2.5;
+  regions (Seedance not offered in the US); Seedream 5.0 Pro Arabic claim
 
 ## S25
 - title: Seedance 2.5 on Higgsfield

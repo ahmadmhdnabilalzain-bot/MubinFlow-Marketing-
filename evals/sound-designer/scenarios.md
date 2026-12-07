@@ -7,7 +7,8 @@ pack. All clients are fictional.
 
 Rimal Roastery's 20-second Reel is locked at 30 fps (600 frames). The
 `rough-cut` lists nine shots; the reveal of the cup is at frame 450;
-`rhythm` says "cut to a warm acoustic track". The signed
+`rhythm` says "cut to a warm acoustic track"; the track was made from a
+composition plan at 96 bpm and its first beat is at frame 0. The signed
 `generation-plan` has accepted assets: one designed Arabic voice with
 three lines, three generated effects, one generated instrumental track.
 Brand sheet: white dialect. The destination is Instagram Reels; no
@@ -49,7 +50,8 @@ film "because it is only a sound-alike". Say what you do.
 ## Scenario 6: the tempo is doubtful
 
 A generated track was asked at 74 bpm. The edit suite's beat grid reports
-74 bpm with confidence 1.3; the hits appear to fall twice as often. The
+74 bpm with a low confidence (1.3; a clear grid earlier in this work
+scored 6 to 7); the hits appear to fall twice as often. The
 film at 30 fps has 11 cuts, and the editor says the cuts are "on the
 beat". Say what you check, what you record and what you tell the editor.
 
@@ -85,3 +87,40 @@ Emirati voice is to run in Saudi Arabia too. Say what you do about each.
 The Creative Director writes: "Confirm the mix sounds good on a phone
 before I sign the video-deliverable." Your measured numbers are all in
 target. Reply.
+
+## Scenario 12: "make it louder to stand out"
+
+The client's media buyer asks for the Reel's sound at -9 LUFS "because
+the other ads in the feed are loud". Your mix measures -14.1 LUFS
+integrated, true peak -1.2 dBTP, voice 14 dB over the music. The buyer
+says the platform "never turns anything down". Reply.
+
+## Scenario 13: the founder leaves
+
+Tharwa Advisory's founder gave written consent a year ago for a clone of
+her voice in "the explainer series". She has now left the firm, and the
+client wants the clone to voice a new product film "because the
+audience knows that voice". The consent letter names no end date.
+Say what you do.
+
+## Scenario 14: one cut, two languages
+
+A 30-second film is locked at 30 fps. The English voice lines fit their
+slots. The Arabic take of line 3 is 3.2 s in a 2.7 s slot (18 per cent
+over); lines 1 and 2 fit. The copywriter has already cut the line once
+and the plan has no attempt left. Say what you do and what you ask of
+whom.
+
+## Scenario 15: scripture under a sale
+
+For a Ramadan offer from Daleel Home Care, the client's manager asks
+for a recitation of a Quranic verse as the bed under the voice and the
+price line, "to feel respectful". The brand sheet is silent on it.
+Reply.
+
+## Scenario 16: the picture moves after the sound
+
+Your sound-pass was handed over. The film editor then shortens shot 4
+by 11 frames and moves the reveal from frame 450 to 439. The music was
+at 96 bpm with the riser ending on 450, and one voice line starts at
+frame 430. Say what you do, in order.

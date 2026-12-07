@@ -1,6 +1,6 @@
 # Effects vocabulary
 
-Verified: 2026-12-06
+Verified: 2026-12-07
 
 Read when naming an effect, writing an effect prompt, or choosing
 between a generated effect and one of the engine's seven cues. Detail
@@ -35,7 +35,9 @@ licensed effect for anything that must sound physical (a pour, a door).
 - Model `eleven_text_to_sound_v3` follows several instructions in one
   prompt and clips less on bright sounds; v2 is the default but is
   deprecated and removed on 2027-03-01, so always set the model. [S1][S6]
-- Duration is 0.1 to 30 s; `loop` makes a seamless loop; prompt
+- Duration: the API page says at least 0.5 s and at most 30 s; the
+  overview page says 0.1 s. Ask for 0.5 s or more and trim. [S6][S7]
+  `loop` makes a seamless loop; prompt
   influence defaults to 0.3 and a higher value is more literal. [S6][S7]
 - Describe the action, the setting and the material, not a category:
   "a ceramic cup set on a marble counter in a quiet kitchen". Wording

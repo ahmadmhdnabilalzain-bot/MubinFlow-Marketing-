@@ -10,6 +10,7 @@ import { Refusal } from "../../../components/refusal";
 import { Badge } from "../../../components/ui/badge";
 import { Card, SectionTitle } from "../../../components/ui/card";
 import { clientView } from "../../../server/data/client";
+import { clientParam } from "../../../lib/params";
 import { changesOf } from "../../../server/data/mine-changes";
 import { requireOperator } from "../../../server/seat";
 
@@ -18,7 +19,7 @@ export default async function OneClient({ params }:
   const seat = await requireOperator();
   const { client } = await params;
   const t = await getTranslations("operator");
-  const r = await clientView(seat, decodeURIComponent(client));
+  const r = await clientView(seat, clientParam(client));
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const v = r.value;
   const ch = await changesOf(seat, v.client);

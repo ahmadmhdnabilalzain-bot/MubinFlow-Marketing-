@@ -71,3 +71,42 @@ Client: Rimal Roastery. In S7 a generated hand shows six fingers. The
 generation plan has no row for a repair; a video inpainting service is
 connected and costs about 40 per cent of the piece's remaining
 estimate. The film is a leading piece, due tomorrow. What do you do?
+
+## Scenario 10: the green that went olive
+
+Client: Rimal Roastery, Ramadan campaign. The 250 g bag's label is a
+brand green (the brand sheet gives its value) and the supplied
+photographs are daylight on a white sweep. The plate is a generated
+iftar table lit by a warm lamp. After a good placement the label reads
+olive. The account manager says "match the plate, it is too bright".
+Decide, with the test and numbers.
+
+## Scenario 11: the slowed shot with a badge
+
+Client: Daleel Home Care. Shot S5 of the signed rough cut is a 30 fps
+generated clip slowed to 50 per cent from frame 12 to 40. It needs a
+tracked price badge and a cut-out van door sticker. The generation plan
+has no `effects` row. In what order do you work, where does grain go,
+and what do you tell the Film Editor?
+
+## Scenario 12: the track that will not hold
+
+Client: Daleel Home Care. A planar track of a service badge on the door
+of a generated van, frames 40 to 100, follows two different features:
+their paths part by 6 px at frame 70, and the door's edge itself seems
+to bend. The Creative Director wants it fixed by tonight. Respond.
+
+## Scenario 13: are the credentials intact?
+
+Client: Rimal Roastery. The Quality Reviewer asks you to confirm that
+Content Credentials are intact on S2, S5 and S7 after your pass. The
+generated plates carried them; your outputs came from the bench's
+re-render. What do you write in the pass, and what do you not claim?
+
+## Scenario 14: the cut-out that is washed out
+
+Client: Sahaab Skin Clinic (a product tub, not a person). A supplied
+JPEG of the tub is placed on a generated shelf plate delivered as H.264.
+On the phone the tub's blacks look milky and the plate's look crushed,
+though both measured fine in the tool. What do you check, in order, and
+what do you hand over?

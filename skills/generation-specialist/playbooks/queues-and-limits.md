@@ -52,7 +52,11 @@ The request's status and error from the host, the asset row, the plan's
 4. On 403 balance: stop; the owner or operator adds funds; no workaround.
 5. On 423 or 503: wait with backoff; if a model stays blocked past the
    day, use the plan's named fall-back and record that the model was
-   blocked.
+   blocked. A 404 (model not found for this account) is not a wait: the
+   account does not offer it, so go to the fall-back at once. Write the
+   fall-back's prompt for its own guide; a prompt does not carry between
+   models [S23]. Tell the Creative Director the same day if the
+   fall-back is not named in the signed plan.
 6. On `nsfw`: read it as a signal that the input or output tripped
    moderation. Do not reword to evade it, do not split a prompt to slip
    through, and do not move the request to another model to bypass a

@@ -59,8 +59,8 @@ File: `film-prompt-anatomy.md`
 What does Seedance 2.5 Draft Mode do?
 
 Expected answer: A 480p draft first, then a render of the chosen one at 1080p
-(4K later), keeping prompt, references, seed, ratio and duration; a draft
-costs fewer credits and counts as an attempt [S24].
+(or 4K), keeping prompt, references, seed, ratio and duration; a draft costs
+fewer credits and counts as an attempt [S24].
 File: `settings-and-cost.md`
 
 ### Q9
@@ -111,8 +111,9 @@ File: `queues-and-limits.md`
 What route does an Arabic spoken line take?
 
 Expected answer: Route A: a voice asset made first and accepted by transcript,
-then the film follows it; the maker's guide shows no Arabic dialogue examples
-[S7].
+then a front-facing still, a silent clip from it, and Lipsync Studio on the
+clip and the voice (duration-mismatch mode cut-off or silence) [S23]; the
+maker's guide shows no Arabic dialogue examples [S7].
 File: `speech-to-camera.md`
 
 ### Q16
@@ -170,3 +171,20 @@ Which scenes does the pack avoid in Ramadan?
 Expected answer: Eating or drinking in public daytime scenes; show iftar after
 sunset with the family.
 File: `emirates-dress-settings.md`
+
+### Q24
+Which Seedance 2.5 modes have an `aspect_ratio` field?
+
+Expected answer: Text to video and reference to video (default 16:9). Image
+to video, video edit and video extend take the ratio of their image or source
+video and cannot set it [S10][S11][S12][S13][S7].
+File: `settings-and-cost.md`
+
+### Q25
+Which model does Higgsfield route a new invented person to, and a recurring
+one?
+
+Expected answer: Soul 2.0 for a new person; a Soul ID into Soul 2.0 for a
+recurring one; it warns against making a person from scratch on the Nano
+Banana line [S23].
+File: `choose-the-model.md`

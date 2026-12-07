@@ -58,6 +58,11 @@ models, seeds and `accept` rows); `creative-brief`; `brand-guidelines`;
 - A voice or music item has no right on record: stop; ask the Director.
 - The picture has a gap sound would paper over (a bad join): say so to
   the editor; do not hide it with a riser.
+- The picture changes after hand-over: take the new `rough-cut`, list
+  every shot whose in or out moved, and re-place only the lines,
+  effects and music marks inside them. Re-fit the music tail, re-run
+  the grid, re-measure the export. Stems and document go to a new
+  version; the old one stays on file.
 
 ## Quality gate
 

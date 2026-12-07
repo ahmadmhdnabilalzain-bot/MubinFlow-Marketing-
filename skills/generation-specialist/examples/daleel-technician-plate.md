@@ -49,7 +49,7 @@
   - subject: cream villas, palms, parked cars out of focus, no people
   - action: heat shimmer rises from the road; a palm moves slightly
   - light: low afternoon sun from the right; warm, hazy
-  - audio: distant air-conditioner hum, a bird; no speech, no music
+  - audio: none asked; the field is off and the sound is laid later
   - exclusions: no subtitles, no text, no signs, no number plates
 - references: none
 - settings: ratio 9:16 (field); duration 4; resolution 1080p;

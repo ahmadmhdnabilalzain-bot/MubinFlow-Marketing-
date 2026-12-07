@@ -27,3 +27,10 @@ describe("who may read which document", () => {
     expect(mayLook("operator", "Some Rival")).toBe(true);
   });
 });
+
+describe("the agency's own papers", () => {
+  it("lists the win plan with the others", () => {
+    expect(INTERNAL_ARTIFACTS).toContain("win-plan");
+    expect(mayRead("client", "win-plan")).toBe(false);
+  });
+});

@@ -14,8 +14,9 @@
 - s01: asset dal_c0233_a01, in 0, out 60. Full frame, the unit and the
   technician from behind. The clip begins in motion at frame 0; no head to
   trim.
-- s02: asset dal_c0233_a01, in 64, out 130. Same clip, window slipped, crop 150
-  per cent on the technician's hands and the panel; pixel ratio 1.33. Change of
+- s02: asset dal_c0233_a01, in 64, out 130. Same clip (made at 2160 x
+  3840), window slipped, crop 150 per cent on the technician's hands and
+  the panel; pixel ratio 1.33. Change of
   scale of one step from s01.
 - s03: asset dal_c0233_a02, in 12, out 72. Film-from-still of the vent; air
   moves the curtain. Hard cut on the curtain's motion.

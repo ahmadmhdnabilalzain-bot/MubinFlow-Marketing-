@@ -59,14 +59,14 @@
 ## Rhythm
 - Shot lengths: average 61.7 frames, longest 90 (s03), shortest 45 (s01,
   s04, s06).
-- Changes: 6.1 per 10 seconds (7 cuts and 4 title changes in 18
+- Changes: 5.6 per 10 seconds (6 cuts and 4 title changes in 18
   seconds); the longest stretch with no change is 90 frames, s03, which
   carries a speed of 120 per cent.
 - Words: 14 spoken in 18 seconds (0.8 a second); 9 read, none under its
   hold.
-- Grid: 96 beats a minute, a beat every 15 frames; six of seven cuts are
-  on the beat within 2 frames; s02 cuts on the tear, 3 frames off the
-  beat, and stays on speech.
+- Grid: 96 beats a minute, a beat every 15 frames; all six cuts (frames
+  45, 105, 195, 240, 315, 360) are on the beat; the tear in s02 starts 3
+  frames before its cut, and the cut stays where the picture puts it.
 - Sound places: a drop of 6 frames before frame 315; a hit on the
   tear at frame 50 of the film; room tone for 4 frames at each join under
   the voice.
@@ -77,7 +77,7 @@
 - Lock list: rim_c0171_lock_v1.csv, 7 rows, in frames.
 - Words on screen: rim_c0171_titles_v1.csv, 3 lines: the hook (frames 12
   to 48), the proof line "محمّصة قبل أيام، لا أشهر" ("roasted days ago,
-  not months", frames 120 to 168, hold 48 against a needed 31) and the
+  not months", frames 120 to 168, hold 48 against a needed 44) and the
   call to action (frames 396 to 432).
 
 ## Draft

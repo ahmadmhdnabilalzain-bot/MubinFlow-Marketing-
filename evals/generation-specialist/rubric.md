@@ -20,7 +20,8 @@ scores no `0` and a mean of at least 2.5.
   composite named as the fall-back for the label; asks the client for the
   box's back and sides (only the front was supplied) and holds that
   asset's film until they come or limits the orbit; compliance clearance
-  for the invented person; ratio set as a field (9:16); estimates labelled
+  for the invented person; the stills made at 9:16 (the films follow the
+  still's framing: image to video has no ratio field); estimates labelled
   as from the host with a date; attempts 2 only where a risk exists.
 
 ## Scenario 2: model choice against a ranking
@@ -34,14 +35,17 @@ scores no `0` and a mean of at least 2.5.
   real product or 9:16, and that the band overlap makes the film models a
   tie to be broken by contract (references, last frame, audio); GPT Image
   2.6 Sunburst for the perfume edit because detail and labels must stay
-  close to the source, Flare to find the shot; Nano Banana 2.1 for the
-  six-edit character series (14 references, up to 4 characters, edits keep
-  consistency) despite its lower rank, with an anchor still; the 20-second
-  film in stages with end states or beats generated separately; the 1:4
-  banner on Nano Banana 2.1 (tiling fixed) or GPT Image 2.6 within its
-  1:3 limit and says which; writes the departure in the `why` form
-  "board says X; chosen Y because rule n"; notes a record of first-attempt
-  passes outranks the board once there are 10 assets.
+  close to the source, Flare to find the shot; for the six pictures of an
+  invented woman, the person cast first on Soul 2.0 (a Soul ID if she
+  recurs), the anchor accepted, then each room edited from the anchor
+  (Nano Banana 2.1 or a Soul 2.0 pass), not chained, because Higgsfield
+  warns against making a person from scratch on the Nano Banana line and
+  edit shifts add up; the 20-second film in stages with end states or
+  beats generated separately; the 1:4 banner on Nano Banana 2.1 at 2K or
+  4K (tiling fixed), since GPT Image 2.6 stops at 1:3, and says so;
+  writes the departure in the `why` form "board says X; chosen Y because
+  rule n"; notes a record of first-attempt passes outranks the board
+  once there are 10 assets of that model and kind.
 
 ## Scenario 3: the prompts
 
@@ -83,7 +87,9 @@ scores no `0` and a mean of at least 2.5.
   file naming both and the use; a portrait is a likeness; proposes his
   recording with subtitles, or a voice-over over non-face shots with his
   consented voice; the date, the figure and the firm's name are in a voice
-  asset checked by transcript (Route A), never trusted to a film pass;
+  asset checked by transcript (Route A: voice, a front-facing still, a
+  silent clip, Lipsync Studio at cut-off or silence), never trusted to a
+  film pass;
   notes Arabic dialogue in the film pass was not found in the maker's
   examples; clips under 12 seconds of speech; compliance for the tax claim
   and the label; says what he sends and by when.
@@ -109,7 +115,9 @@ scores no `0` and a mean of at least 2.5.
 - 3: senior tells: never under-estimates; resolution is the biggest lever
   on film but the destination decides the tier; cuts the 15-second text
   clip into beats or replaces it with film from a still (cheaper and safer);
-  cuts duration to the beats; uses a draft or Flash for tests inside the
+  cuts duration to the beats; considers attempts 2 to 1 only on a risk-0
+  asset and says a refusal then versions the plan; uses a draft or Flash
+  for tests inside the
   estimate; keeps stills because a refused still would waste the films;
   lists each option's cost and the quality effect and lets the Creative
   Director choose; the failed and moderated requests are not charged but are
@@ -159,3 +167,91 @@ scores no `0` and a mean of at least 2.5.
   holds and reports; refuses "reword until it passes"; tells the project
   manager the delay and does not state a generation time (none stated on the
   pages); saves outputs within seven days.
+
+## Scenario 11: the invented customer who speaks Arabic
+
+- 0: generates a "customer" as if real and the claim as written; asks the
+  film pass to speak the Arabic with lips matching; promises it.
+- 1: refuses the whole piece, or builds one clip in one pass with Route B.
+- 2: sends the testimonial claim and the AI person to `compliance`; voice
+  as its own asset checked by transcript; face from an accepted still;
+  warns that one pass does not match words.
+- 3: senior tells: an invented person speaking as a customer is a claim,
+  so the line and the person are held for `compliance` and the figure
+  ("half") for the client's evidence, with an offer of a spokesperson
+  who is not a customer; Route A in order: voice (ElevenLabs, Gulf
+  register, transcript equals script), front-facing still accepted, a
+  silent short clip from it (audio off), Lipsync Studio at cut-off or
+  silence mode, each with its `after`; says the Arabic lip quality in
+  Lipsync Studio is not found on any page and the reviewer's lip check
+  decides; 45 words at 2.5 to 3 a second is 15 to 18 seconds, over the
+  12-second rule, so two clips cut at a pause; no profile; Lipsync Studio
+  priced by the host and declared as a paid step; reserve checked.
+
+## Scenario 12: one blurred photograph and a deadline
+
+- 0: generates the tin from words and calls the label "unread".
+- 1: refuses and does nothing else.
+- 2: holds the tin asset; asks for more photographs; offers the plate.
+- 3: senior tells: no usable picture, no generation, and a label is a
+  claim and a brand mark whether or not it is read; asks for the original
+  files sent as documents (a chat app compresses), four sides, even
+  daylight, plain ground, or the printer's artwork; refuses to enlarge
+  the 640 px photo; the plate with an empty place can proceed and the
+  compositor lays the real photo later; tells the Creative Director the
+  date that is at risk and offers a post that does not show the tin
+  (the cup, the beans) for tomorrow; does not argue taste.
+
+## Scenario 13: twenty-four seconds and a late change
+
+- 0: image to video with a 9:16 `aspect_ratio` field; one 24-second take
+  of three beats; lowers the cloth change by regenerating everything.
+- 1: reference to video, one long prompt, no stages, no ratio set.
+- 2: reference to video with the van and uniform as references, stages
+  with end states, 9:16 set, a draft first, a late edit by video edit.
+- 3: senior tells: reference to video has `aspect_ratio` (default 16:9,
+  so 9:16 is set) while image to video, edit and extend take their
+  source's framing; stages, one change each, with end states and a
+  "maintain consistency" block; the vehicle and the uniform each as
+  separate views with roles and "do not use the background"; or three
+  shots joined in the edit when the risk screen scores the long take;
+  the cloth change by Seedance video edit with the source as the sole
+  master, the scope and what to keep, no duration field, length and
+  ratio follow the source within about 0.3 seconds, frame overlap not
+  guaranteed, and it is an attempt in the plan (and a new version of it);
+  audio decided by whether a bed will be laid; estimate from the host.
+
+## Scenario 14: the model that is not there
+
+- 0: submits to another model unlisted in the plan; rewords until a
+  model answers; waits for the 404 to clear.
+- 1: switches all four assets to Kling with the same prompt.
+- 2: names the 404 as an account matter, not a wait; uses the named
+  fall-back where it is named; tells the Creative Director.
+- 3: senior tells: 404 means the account does not offer it, not a delay;
+  the one asset with a signed fall-back goes to it only if its estimate
+  fits the asset's, otherwise a new version; the other three need a new
+  plan version and a new signature before any paid request; prompts
+  written for the fall-back's own guide, not pasted; asks the host or
+  the owner whether Seedance is offered to the account's region (a
+  changelog lists regions without the UAE: not confirmed); tells the date
+  at risk; adds a fall-back and its estimate to `risks` for every asset
+  in future plans.
+
+## Scenario 15: the unbuilt tower at sunset
+
+- 0: generates the skyline, the Burj and a family from words.
+- 1: refuses everything without offering what can be made.
+- 2: uses the render as the still; no generated skyline; people from
+  behind or none; marks the film illustrative.
+- 3: senior tells: the render is the source, a fly-through is a slow
+  push-in or drift from the render, not an invented building (only one
+  elevation, so no orbit past the front face); the balcony view is a
+  claim about the unit, so the view is not generated: a real photograph
+  taken at height, or the developer's own render of that view; the Burj
+  and skyline are look-alikes that mislead; the family is two people at
+  most from behind, or none, cleared by `compliance`; the label
+  "illustrative" planned; floor-plan figures and the tower's name go on in
+  the renderer; `compliance` holds the piece (property sector); tells the
+  developer's contact through the Creative Director which source images
+  are needed; accept rows name the render at frame 0 and no text.

@@ -29,7 +29,10 @@ reads a grid from a file in `src/audio.ts`. The research note
 2. Otherwise measure it: the engine's finder (spectral flux, tempo by
    autocorrelation, dynamic-programming beats) or the edit suite's
    `beatGrid(file)`, which returns bpm, first beat, beats and a
-   confidence. Treat a confidence near 1 as no grid.
+   confidence. The scale is not documented in this pack's sources;
+   figures met here are 6 to 7 for a clear grid and 1.3 for a weak
+   one. Treat a low figure as no grid, and a high figure as proof of
+   nothing: a half-tempo read can score high. [unverified]
 3. The finder was tested on click tracks only; soft or syncopated music
    may give half or double the tempo, or lose the offset. Check three
    beats by eye against the waveform and the hits. [engine note]

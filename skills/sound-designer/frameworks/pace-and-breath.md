@@ -9,8 +9,9 @@ it sits on, never a word count.
 
 - The film's length and the number of beats: a 15 s film carries about
   30 to 38 English words; a 30 s film 65 to 80. [judgment] Arabic
-  carries the same meaning in about 15 to 20 per cent fewer words, but
-  each word takes longer to say; budget by seconds, not words. [judgment]
+  may use fewer words for the same meaning, but each takes longer to
+  say, so no fixed ratio holds: measure the Arabic take against its
+  own slot and never reuse the English timing. [judgment]
 - The platform: a feed film is read quickly, a story film slower. A
   voice faster than about 3 words a second loses a listener over a
   phone speaker in a room. [judgment]
@@ -49,6 +50,9 @@ it sits on, never a word count.
 1. Measure the take. Done when you hold its duration to 0.01 s.
 2. Within 4 per cent of the slot: nudge speed (0.96 to 1.04) or trim
    the edit gaps.
+   Before a rewrite, measure the pauses inside the take: tightening
+   each by up to 0.15 s recovers 0.3 to 0.6 s over a few breaks
+   without touching a word. [judgment]
 3. Over 4 per cent: cut a word from the script (ask the copywriter),
    remake. Do not push speed past 1.1.
 4. Under by more than 8 per cent: lengthen a gap or add a breath at
