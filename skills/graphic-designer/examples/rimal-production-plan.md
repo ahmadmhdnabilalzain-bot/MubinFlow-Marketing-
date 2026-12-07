@@ -15,6 +15,7 @@
 - Brief line: Show one batch going from green bean to the cup in 22
   seconds, so a new visitor sees the roast before the offer.
 - Leading piece: no
+- Declares: `piece-is-generated`, `piece-needs-compositing`
 
 ## Destinations
 

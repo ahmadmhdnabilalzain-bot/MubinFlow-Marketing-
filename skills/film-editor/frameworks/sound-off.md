@@ -1,0 +1,52 @@
+# Sound off
+
+Verified: 2026-12-06
+
+Read to test a film muted and to cut so it holds with no sound. The
+step-by-step of sound-off editing and of hook variants is in the
+[video-editing](../../video-editing/SKILL.md) pack (its sound-off and
+variants file); this file is the editor's test and its limits.
+
+## Why
+
+A large share of short vertical films is seen with the sound off; TikTok
+says its content is best with sound on and asks for text or captions so
+the message lands without it [S2]. Both are true: a film must work
+silent and be better with sound.
+
+## The test (do it for every rough cut)
+
+1. Render the draft with the audio muted (the suite's `render`, mode
+   `draft`).
+2. List what the sound carries: every claim, number, name, price, call to
+   action, and every beat that depends on a sound (a drop, a stinger).
+3. For each, find its visible carrier: a title, a caption, or a shot that
+   shows it. Done when the list is 100 per cent carried.
+4. Watch the first 48 frames muted. Say in a sentence what the film is
+   about. If you cannot, change the opening.
+5. Watch the whole film muted for beats that now do nothing: a joke, a
+   sting. Give each a visual equivalent or cut it.
+6. Write the result in the `rough-cut`'s `openIssues` if anything is open.
+
+## Limits of what you can say
+
+You cannot hear. A beat that depends on a sound is judged from the
+voice asset's timing and the sound pass; the `quality-reviewer`'s
+viewer confirms by hearing. Write `person to confirm` for the final
+listen.
+
+## Captions
+
+- Burn captions into the vertical master where the plan says so; add a
+  sidecar file for platforms that take one. Burned-in text cannot be
+  switched off or resized, so it is not the only provision for access [S5].
+- Caption the speech as spoken: Gulf speakers mix Arabic and English; do
+  not translate it away.
+- Time and break by [reading time](reading-time.md).
+
+## Failure modes
+
+- Captions that carry the voice but no hook in picture.
+- A number spoken but not shown.
+- A sound-led joke with no picture: remove or add a shot.
+- Subtitles under the platform's interface.

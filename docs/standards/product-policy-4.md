@@ -2,6 +2,10 @@
 
 Part 4 of 7.
 
+#### `pause-another-roles-channel`
+Pause another role's channel
+Person: operator.
+
 #### `share-one-clients-data-with-another`
 Share one client's data with another
 Person: no-one (the product never does it, whoever asks).
@@ -248,13 +252,14 @@ marketing-strategy, roadmap-90d, content-pillars, measurement-plan,
 budget-allocation, project-plan, status-report, task-log, work-request,
 change-order, brand-guidelines, creative-direction, creative-brief,
 review-decision, copy-deliverable, design-deliverable, production-plan,
+generation-plan, rough-cut, grade-pass, sound-pass, composite-pass,
 video-deliverable, optimisation-plan, learning-log, performance-dashboard,
 performance-report, client-report, client-update, escalation, sop.
 
 #### `organic-social`
 Organic social: available.
-Documents: content-calendar, video-brief, community-rules, publishing-log,
-engagement-log, social-report.
+Documents: content-calendar, video-brief, trend-watch, community-rules,
+publishing-log, engagement-log, social-report.
 
 #### `paid`
 Paid media: available.
@@ -279,11 +284,3 @@ Documents: seo-audit, seo-change-set, ranking-report.
 Search keywords: available.
 In scope when any of: search-optimisation, paid-search.
 Documents: keyword-map.
-
-#### `email-and-messaging`
-Email and messaging: not available yet.
-Documents: lifecycle-map, email-campaign, lifecycle-report.
-
-#### `conversion`
-Conversion: not available yet.
-Documents: cro-audit, experiment-plan, landing-page-spec.

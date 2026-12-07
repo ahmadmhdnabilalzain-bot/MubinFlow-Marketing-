@@ -18,6 +18,7 @@ import type {
   MarketingLifecycleRow,
   MarketingScreenId,
 } from "./common";
+import { marketingSignerOnly } from "./points";
 import { marketingStandingCovers } from "./standing-cover";
 import type { MarketingMove } from "./status";
 
@@ -63,6 +64,8 @@ export type MarketingMoveDoc = {
   requiredReviewers?: readonly string[] | undefined;
   /** True when this document carries Arabic. */
   carriesArabic?: boolean | undefined;
+  /** How many times the document has been returned. */
+  returns?: number | undefined;
 };
 /** The facts a move is judged by. */
 export type MarketingMoveFactsIn = {
@@ -106,7 +109,11 @@ function inReview(d: D, e: Entry, f: F): Out {
     && !(r === ED && (own || d.carriesArabic !== true)));
   // The editor is asked only where the row lists it: Arabic in a
   // working paper asks nothing of it.
-  const pending = row.filter((r) => !done.includes(r));
+  // After two returns the reviewers are not asked again; only the
+  // editor, whose review the host itself needs, may still be.
+  const left = row.filter((r) => !done.includes(r));
+  const pending = marketingSignerOnly(d) ? left.filter((r) => r === ED)
+    : left;
   if (pending.length > 0) return pending.map((r) => step(d, "review", r));
   return e.signOff === null ? [] : [step(d, "sign-off", e.signOff)];
 }

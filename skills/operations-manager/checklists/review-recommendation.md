@@ -1,33 +1,39 @@
 # Checklist: the operations-manager's review of agency-recommendation
 
+Marks: `[!]` is a line whose failure may block the document, but
+only on a ground the protocol names: a fault of fact, a broken rule, a
+figure with no basis, harm to the client, or your own department
+unable to deliver what the document commits it to. A failure of a
+line marked `[ ]` is a note: advice that never holds the document.
+
 You are one of six reviewers. Your note states your department's
 position in its first line: agree, change or object, then the reasons.
 You judge what the agency can run, hold and keep safe; the managing
 director signs. You do not rewrite another discipline's content.
 
-1. [ ] Each action in `programme` has an owner who exists in the
+1. [!] Each action in `programme` has an owner who exists in the
        roster, and each owner's load for the period is within what the
        [capacity playbook](../playbooks/capacity-planning.md) allows.
-2. [ ] Each `productToday` is true: `yes` only for what the product
+2. [!] Each `productToday` is true: `yes` only for what the product
        does now; `after-connection` names the connection;
        `not-yet` is said plainly. Check each against the product's
        services, not against what the actions' makers expect.
-3. [ ] The three tiers agree with the product's sizing for their sums:
+3. [!] The three tiers agree with the product's sizing for their sums:
        pieces a week by kind are the sizing's, not a guess. A tier
        that names more than the sizing gives is returned.
-4. [ ] Everything that needs the client's access (site, tags, ad
+4. [!] Everything that needs the client's access (site, tags, ad
        accounts, email platform, social logins) is listed once, with
        who asks and by when; nothing is scheduled before its access.
-5. [ ] Every action that makes something public, spends money or
+5. [!] Every action that makes something public, spends money or
        reaches real people says it waits for a person's release.
-6. [ ] The first 30 days could start on Monday with the access the
+6. [!] The first 30 days could start on Monday with the access the
        client can give in a week; if not, the gap is named.
-7. [ ] Cost: nothing in a tier needs a tool or vendor not already
+7. [!] Cost: nothing in a tier needs a tool or vendor not already
        approved; any new one is named with a cost.
-8. [ ] Each of the nine assessments is in `whatWeSaw` with its
+8. [!] Each of the nine assessments is in `whatWeSaw` with its
        version, and each is signed; the recommendation does not
        repeat what an assessment says as if newly found.
-9. [ ] No result is guaranteed; no claim of compliance.
+9. [!] No result is guaranteed; no claim of compliance.
 10. [ ] The note names one thing you would change first, if any.
 
 Position wording, one of: `agree`; `change: <what and why>`;

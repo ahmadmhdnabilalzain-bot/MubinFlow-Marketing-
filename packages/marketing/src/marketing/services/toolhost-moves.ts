@@ -6,7 +6,7 @@ import type {
 } from "@payroll/contract";
 import {
   marketingApplyMove, marketingCarriesArabic, marketingCatalogueEntry,
-  marketingIsMajor,
+  marketingIsMajor, marketingReviewersNotAsked,
   type MarketingMove, type MarketingMoveFacts,
 } from "@payroll/engine/marketing";
 import {
@@ -30,7 +30,8 @@ export function marketingMoveFacts(env: MarketingToolEnv, v: MarketingView,
   const arabic = marketingCarriesArabic(JSON.stringify(d.body));
   return { today: v.today, major, newerSignedOff: false,
     carriesArabic: arabic, requiredReviewers: marketingRequiredReviewers(
-      (e?.reviewers ?? []) as MarketingAgentId[], v.scope, arabic) };
+      (e?.reviewers ?? []) as MarketingAgentId[], v.scope, arabic,
+      marketingReviewersNotAsked(d.envelope.artifact, d.body)) };
 }
 
 /** Writes the audit entry of a move, once for each move. */

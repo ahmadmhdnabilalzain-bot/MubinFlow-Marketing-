@@ -11,8 +11,10 @@ import { scriptOf } from
   "../../marketing/tests/marketing/services/m2a-kit";
 import type { Decisions } from "../src/decisions";
 
-export const ROOT = path.resolve(path.dirname(fileURLToPath(
+const REPO = path.resolve(path.dirname(fileURLToPath(
   import.meta.url)), "../../..");
+
+export const ROOT = REPO;
 export const CLIENT = "demo-bakery";
 
 export const tempRun = () =>

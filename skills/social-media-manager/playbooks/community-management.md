@@ -35,8 +35,8 @@ service hours, the [response matrix](../frameworks/response-matrix.md).
    answered a test message.
 6. Set machine boundaries: what may be automated within the
    [API limits](../frameworks/api-limits.md); the stop switch.
-7. Run the [rules review checklist](../checklists/community-rules-review.md)
-   and send it to the Account Manager for sign-off. The client's
+7. Review the rules against the playbook and send them to the Account
+   Manager for sign-off. The client's
    named approver approves the rules; a person releases them. At level
    2 the released rules are a standing release for the reply classes
    they list, with limits, owner and an end date at the next review.

@@ -2,6 +2,9 @@ import { z } from "zod";
 import {
   IsoDate,
   MarketingAgentId,
+  MarketingPoint,
+  MarketingPointClose,
+  MarketingSection,
   MarketingVerdict,
   text,
 } from "@payroll/contract";
@@ -23,9 +26,15 @@ export type MarketingClientApproval = z.infer<typeof ClientApproval>;
 const MOVES = [
   z.strictObject({ kind: z.literal("submit"), by }),
   z.strictObject({ kind: z.literal("review"), by,
-    verdict: MarketingVerdict, date, note: text(1, 500).optional() }),
-  z.strictObject({ kind: z.literal("sign-off"), by, date }),
-  z.strictObject({ kind: z.literal("return"), by, date }),
+    verdict: MarketingVerdict.optional(), date,
+    note: text(1, 500).optional(),
+    points: z.array(MarketingPoint).max(30).optional(),
+    closes: z.array(MarketingPointClose).max(30).optional(),
+    touches: z.array(MarketingSection).max(30).optional() }),
+  z.strictObject({ kind: z.literal("sign-off"), by, date,
+    recorded: z.array(z.string()).max(300).optional() }),
+  z.strictObject({ kind: z.literal("return"), by, date,
+    items: z.array(text(1, 300)).max(30).optional() }),
   z.strictObject({ kind: z.literal("approve"), by, date }),
   z.strictObject({ kind: z.literal("client-approve"),
     ...ClientApproval.shape }),
