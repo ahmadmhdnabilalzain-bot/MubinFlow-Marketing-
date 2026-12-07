@@ -32,6 +32,8 @@ import {
   MarketingClientRequest, MarketingClientChange,
   marketingDocumentStorageKey,
   MarketingExpertChoice, MarketingExpertUse,
+  MarketingConnectorLedger, MarketingMediaAttempt,
+  MarketingFinishingAct, MarketingServicePrice,
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
   marketingPublicAccountKey, marketingPublicPostKey,
   MarketingGrowthTargets, MarketingPublishedFigures,
@@ -126,6 +128,13 @@ export const MARKETING_COLLECTIONS = {
   document: def(MarketingStoredDocument, marketingDocumentStorageKey),
   "expert-choice": def(MarketingExpertChoice, (r) => r.id),
   "expert-use": def(MarketingExpertUse, (r) => r.id, true),
+  "connector-ledger": def(MarketingConnectorLedger, (r) => r.id),
+  "media-attempt": def(MarketingMediaAttempt,
+    (r) => `${r.piece}/${r.asset}/${r.attempt}`),
+  "finishing-act": def(MarketingFinishingAct,
+    (r) => `${r.piece}/${r.pass}/${r.n}`),
+  "service-price": def(MarketingServicePrice,
+    (r) => `${r.period}/${r.service}`),
   // A reading of a public account for a day, a reading of a public
   // post for a day, and what each task has read (its limits).
   "public-account": def(MarketingPublicAccount,

@@ -16,16 +16,23 @@ the sheet shows a visible jump when flipped.
    look. Done when it is named and corrected.
 2. Read the hero and the shot at the same subject box. Done when the
    box is recorded and the two readings sit in a table.
-3. Match luma: gain the shot until the face (or key surface) average is
-   within 3 per cent of the hero; then set the floor within 2 per cent.
-   Done when both agree.
+3. Match luma like with like: face to face, a wide to a wide by the
+   frame median, a face to a wide by a shared surface (wall, table);
+   the face itself is judged against its band. Raise with slope while
+   the ceiling stays at 94 per cent or less (ceiling 75 per cent
+   takes gain 1.24); beyond that use power (slope 1.24 on a 50 per
+   cent face is power 0.69, which also lifts the floor), then pin the
+   floor with offset. Done when the luma is within 3 per cent and the
+   floor within 2 per cent.
 4. Match balance on a neutral or the face: move kelvin first, then
-   tint. About 150 K per 3 per cent of channel difference
-   [judgment]. Done when R, G, B of the neutral agree within 3 per
-   cent.
-5. Match saturation by the distance on the vectorscope; then rotate
-   hue until the skin cluster is within 10 degrees of the hero's.
-   Done when the distances differ by under 5 per cent.
+   tint. 150 K at daylight is about 5 mired (measures-and-tolerances).
+   Done when R, G, B of the neutral agree within 3 per cent.
+5. Re-read the skin angle: the balance move has already turned it. Then
+   match saturation by distance on the vectorscope and rotate hue by
+   the residual only, until the skin cluster is within 10 degrees of
+   the line and 5 of the hero's. A CDL cannot rotate hue: write the
+   move as an extra in the `perShot` row (cdl-and-lut-discipline). Done
+   when the distances differ by under 5 per cent.
 6. Match contrast last by the S-curve strength.
 7. Re-read; one move shifts the others. Done when all readings hold
    and a flip of the two stills shows no jump.
@@ -35,6 +42,10 @@ the sheet shows a visible jump when flipped.
 - Mean-and-spread matching (the suite's match) is a start, never an
   end. Use it to bring a shot near; finish by hand on a neutral or
   the face, because it also erases genuine colour differences.
+- Ask first whether the change of light is in the story (lamps cut to
+  daylight, a door opening). A motivated change keeps part of its
+  size (measures-and-tolerances); a generated white-point drift does
+  not.
 - Light direction differs (a shadow on the other side): no grade fixes
   it. Ask the Film Editor for a cut-away or a different take.
 - A generated shot with a different white point: correct to the hero
@@ -45,10 +56,11 @@ the sheet shows a visible jump when flipped.
 
 ## Worked mini-example
 
-Hero: face 62 per cent. Shot B: face 50 per cent. Gain B by 1.24
-(62 over 50). Parade shows red 5 per cent above blue: cool by about
-250 K. Skin 14 degrees off the line: rotate 8 degrees. Re-read: all
-inside the table.
+Hero: face 62 per cent. Shot B: face 50 per cent, ceiling 71. Gain B
+by 1.24 (62 over 50; ceiling becomes 88, inside 94). Parade shows red
+5 per cent above blue: cool by about 250 K. Re-read the skin: after
+the cooling it is 8 degrees off the line, so rotate 8, not 14.
+Re-read: all inside the table.
 
 ## Quality gate
 

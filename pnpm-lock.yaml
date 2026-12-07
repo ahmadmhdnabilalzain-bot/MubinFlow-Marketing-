@@ -41,6 +41,12 @@ importers:
       '@payroll/marketing-host-file':
         specifier: workspace:*
         version: link:../../packages/host-file
+      '@payroll/marketing-signup':
+        specifier: workspace:*
+        version: link:../../packages/signup
+      '@payroll/marketing-watch':
+        specifier: workspace:*
+        version: link:../../packages/watch
       '@radix-ui/react-slot':
         specifier: 1.5.2
         version: 1.5.2(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -441,6 +447,16 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/pay-stripe:
+    dependencies:
+      '@payroll/marketing-signup':
+        specifier: workspace:*
+        version: link:../signup
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/pilot:
     dependencies:
       '@payroll/contract':
@@ -540,6 +556,12 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/signup:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/site-look:
     dependencies:
       '@payroll/contract':
@@ -630,6 +652,12 @@ importers:
       tsx:
         specifier: 4.23.15
         version: 4.23.15
+
+  packages/watch:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
 
   packages/worker-service:
     dependencies:

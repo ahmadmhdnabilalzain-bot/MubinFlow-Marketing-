@@ -13,8 +13,10 @@ record for music.
 ## Steps
 1. **Measure first.** Loudness and true peak by the BS.1770 method
    [S3], clipping, length, silence at each end. Done when each number
-   is written. Clipping or a true peak over the limit fails `CLIP`:
-   gain cannot repair it, refuse.
+   is written. Clipped samples fail `CLIP`: gain cannot repair them,
+   refuse. A true peak over the ceiling with no clipped samples is a
+   note for the mix, not a refusal
+   ([faults](../frameworks/fault-catalogue.md)).
 2. **Voice: compare the transcript with the script** as strings. A
    differing word is first a question about the sound: the transcriber
    may be wrong. Ask the viewer or a person which word was said

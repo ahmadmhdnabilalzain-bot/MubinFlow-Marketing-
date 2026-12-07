@@ -51,8 +51,9 @@ earned. A film is as long as its idea.
 - TikTok's help page says to show 5 to 10 words a second of text [S2].
   Treat that as the platform's ceiling for a caption stream, not a
   target: a viewer cannot read it and follow the picture. This pack
-  keeps to the reading-time rule, about 3 words a second for English and
-  2.5 for Arabic. [judgment]
+  keeps to the reading-time rule: 0.25 s a word for English (4 words a
+  second, falling to about 3.5 on a ten-word line) and 0.3 s for Arabic
+  (about 3 on a long line). [judgment]
 
 ## Pace by feeling
 

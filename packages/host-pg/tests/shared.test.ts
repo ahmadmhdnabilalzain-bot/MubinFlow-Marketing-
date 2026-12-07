@@ -3,11 +3,15 @@
 // unchanged.
 import { storeContract } from "../../marketing/tests/marketing/contracts/store";
 import {
+  recordsContract,
+} from "../../marketing/tests/marketing/contracts/records";
+import {
   auditContract, filesContract,
 } from "../../marketing/tests/marketing/contracts/small";
 import { freshHost } from "./kit";
 
 storeContract(async () => (await freshHost()).host.ports.store);
+recordsContract(async () => (await freshHost()).host.ports.store);
 auditContract(async () => (await freshHost()).host.ports.audit);
 filesContract(async () => {
   const { host } = await freshHost();

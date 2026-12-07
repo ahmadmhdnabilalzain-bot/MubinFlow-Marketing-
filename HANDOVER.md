@@ -262,6 +262,24 @@ proof on the owner's own company.
   needs its approval for posting for clients; Snapchat's profile
   interface is by allowlist; Google Business Profile needs an
   application and bars automated review replies without consent.
+- MERGED 2026-12-07 02:00 UTC after the lead's joined check:
+  `claude/p3-records` (connector ledger with an atomic claim,
+  media attempts, finishing acts, service prices, the cost of a
+  finished piece from records), `claude/p4-app-hard` (the app:
+  random sessions that lapse, a content security policy, a
+  production run proved), four more examined packs
+  (`claude/exam-colourist`, `-compositor`,
+  `-generation-specialist`, `-film-editor`). Seven of the eight
+  new packs are now examined; the quality reviewer's is running.
+- MERGED 2026-12-07 02:15 UTC after the lead's check:
+  `claude/exam-quality-reviewer` (all eight new packs are now
+  examined and corrected by a stranger; each exam was marked by
+  its own examiner, so a practitioner's eye is still owed),
+  `claude/p6-signup` (sign-up with terms by version, an order of
+  priced lines with VAT as its own line, payment through a hosted
+  page behind a port with a Stripe adapter, invoices by code;
+  the terms and privacy texts are placeholders the owner
+  supplies).
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on

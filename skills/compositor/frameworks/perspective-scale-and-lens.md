@@ -55,7 +55,8 @@ the screen.
   insert needs the same lean or the plate must be corrected first.
 - **Motion blur**: the integration of the movement over the exposure
   [S10]; a moving insert gets the plate's blur length: with a 180
-  degree shutter, half the frame interval. [judgment]
+  degree shutter, half the frame interval [S29]. Measure it on a
+  moving plate object before assuming 180. [judgment]
 - **Parallax**: when the camera moves, near things move more than far
   ones. An insert at the table must move with the table, not with the
   background. A flat track gives parallax errors on a deep move: use a

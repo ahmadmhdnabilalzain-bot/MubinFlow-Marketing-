@@ -39,14 +39,17 @@ shot generated at its best size?), the rough cut's speed changes.
    changed text, flicker.
 6. Measure with the full-reference measure against the plain resize of
    the same source: structural similarity in the face area should
-   stay high (above 0.9 is a reasonable floor) [S17] [judgment]. A
+   stay high (above 0.9 is a reasonable floor) [S17] [judgment]. Also
+   scale the result back down to the source size: it should return to
+   the source above 0.95 (round-trip check, enlargement framework). A
    score cannot say the result looks right: a person looks.
 7. For added frames: say the speed: a ramp to 25 per cent from 30 fps
    needs 120 fps source; a short ramp may hold frames instead. A
    model's interpolation tears on fast or complex motion and smooths
    texture [S12]. Test a span with hands and fast edges.
-8. Place enlargement before inserts and graphics; added frames last
-   (open the job, order of work).
+8. Place enlargement and added frames before inserts and graphics
+   (open the job, order of work); inserts, graphics and grain go on at
+   the output rate.
 9. Keep the original and the result; name the service, version and
    settings in the pass for the record.
 
@@ -74,6 +77,7 @@ factor, measures, before and after.
 
 - Enlarging a soft shot to 4K and calling it cinema.
 - Interpolating through a cut or a ramp so frames morph.
+- Interpolating after the insert is placed, so its edge morphs.
 - Enlarging after the product was composited: the edge turns to paint.
 - A service bought outside a signed asset.
 

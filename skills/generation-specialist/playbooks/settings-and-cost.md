@@ -26,8 +26,13 @@ ceilings); `production-plan` destinations. Dated field facts:
    piece [judgment]. The fields:
    - Seedance 2.5: `duration` (4 to 30, default 5), `resolution` (480p,
      720p default, 1080p; 4K in the app), `bitrate_mode` (standard or high,
-     default high), `generate_audio` (default true), `aspect_ratio` (text to
-     video; default 16:9), `output_format` (mp4 or mov) [S10][S11][S24].
+     default high), `generate_audio` (default true) [S10][S11][S12].
+     `aspect_ratio` is a field of text to video and reference to video
+     only (default 16:9; 4:3, 1:1, 3:4, 9:16, 21:9) [S10][S12]; image to
+     video, edit and extend take the ratio of their image or source and
+     cannot set it, so the still is made at the right ratio [S11][S13][S7].
+     `output_format` (mp4 or mov) is on text to video [S10]; 4K is an app
+     setting [S24].
    - GPT Image 2.6: variant (Flare or Sunburst), `quality`, `complexity`,
      size or ratio, `background`, `output_format` [S1][S24].
    - Nano Banana 2.1: resolution (1K default, 2K, 4K), ratio, thinking
@@ -72,11 +77,17 @@ ceilings); `production-plan` destinations. Dated field facts:
 
 - The estimate exceeds the reserve by under 10 per cent: trim a duration
   before asking for money [judgment].
-- A 4K master requested by the brief: check the destination; if the
-  platform re-encodes to 1080p, deliver 1080p [judgment]; the platform's
-  own limits are in `platform-specs`.
-- Funds on the account expire one year after they are added: not a plan
-  matter, but never prepay a quarter's generation for one client [S19].
+- Over by more, with every film at the needed tier, the levers in order of
+  least harm [judgment]:
+  1. a film from words replaced by a film from a still;
+  2. duration cut to the beats;
+  3. attempts 2 to 1 on assets whose risk score is 0 (a refusal then
+     versions the plan);
+  4. resolution lowered, but only to the destination's ceiling;
+  5. an asset dropped.
+  Never cut the stills that gate the films, and never lower an estimate
+  to fit. List each lever's saving and its effect for the Creative
+  Director to choose.
 
 ## Quality gate
 
@@ -89,7 +100,8 @@ or under the reserve; no 4K or Sunburst without a stated need.
 
 ## Failure modes
 
-- The ratio left at 16:9 for a vertical piece.
+- The ratio left at 16:9 for a vertical piece (text to video and reference
+  to video), or a still made at the wrong ratio (image to video).
 - Audio left on under a voice: two voices in the file.
 - Estimating from a price list instead of the host's call.
 - A re-generation at higher resolution after acceptance: a new attempt, not

@@ -16,6 +16,14 @@ pack; this file is the timing.
 - At 24 fps: four English words need 1.3 s (32 frames); four Arabic
   words 1.5 s (36 frames).
 - A text with a number, a price or a date adds 12 frames.
+- Floor: no line is on screen for less than 20 frames at 24 fps (5/6 of
+  a second, the shortest subtitle Netflix allows [S4]); a one-word title
+  still holds 20.
+- Check the characters too: hold at least the line's characters (spaces
+  included) divided by 14 a second. Take the longest of the word hold,
+  the character hold and the floor. [judgment] Example: "محمّصة قبل
+  أيام، لا أشهر" has 5 words (1.8 s, 44 frames) and 22 characters
+  (1.6 s, 38 frames); it holds 44.
 - If a mandatory line (price, claim, legal) cannot hold its time,
   shorten the line, move it to the caption, or lengthen the end. Never
   shorten the hold.
@@ -24,7 +32,8 @@ pack; this file is the timing.
 
 Netflix's guides set a floor of 5/6 of a second and a ceiling of 7
 seconds for a subtitle, two lines at most [S4]; its Arabic guide sets 42
-characters to a line and 20 characters a second for adults [S3]. A short
+characters to a line and 20 characters a second for adults [S3]; that is
+a television limit for a viewer with nothing else to watch. A short
 vertical film is read on a phone, so keep to:
 
 - one or two lines; 24 to 28 characters a line for Arabic and 28 to 32

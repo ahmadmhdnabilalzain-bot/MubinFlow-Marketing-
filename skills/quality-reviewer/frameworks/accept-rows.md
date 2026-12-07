@@ -17,7 +17,7 @@ A row is checkable when it has four things:
 3. **An input that shows it**: picture, sampled frames, difference
    scores, timed transcript, measured level, viewer question, or a
    person (named by role).
-4. **A threshold, where a number exists**: length within 5 per cent
+4. **A threshold, where a number exists**: length within 5 per cent [judgment]
    of the slot; true peak under the limit; contrast of text at least
    4.5 to 1 [S1].
 

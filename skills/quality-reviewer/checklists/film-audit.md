@@ -11,8 +11,9 @@ input. An item with no input is never `pass`.
   length, frame rate and resolution.
 
 ## Measured on the export
-- [ ] Loudness is at the destination's target and true peak under its
-  limit, measured on the export, not read from the mix sheet.
+- [ ] Loudness is within the destination's target and tolerance and
+  true peak under its limit, measured on the export, not read from
+  the mix sheet.
 - [ ] No clipping.
 - [ ] Captions exist for every spoken piece; a sidecar file where the
   sheet names one.
@@ -28,7 +29,8 @@ input. An item with no input is never `pass`.
 - [ ] The subject is in frame one; the brand cue shows in the first
   second of a piece of 30 seconds or less, else within five.
 - [ ] The first two seconds say what the piece is about.
-- [ ] The last frame holds the offer or cue; the price has its period.
+- [ ] The last frame holds the offer or cue for at least 2 seconds;
+  the price has its period.
 
 ## Sound and words
 - [ ] Speech is clear over the bed; names and prices are said right.
