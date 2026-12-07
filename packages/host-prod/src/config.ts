@@ -64,7 +64,12 @@ export const HostConfigSchema = z.strictObject({
   connectors: z.strictObject(Object.fromEntries(CONNECTORS.map((c) =>
     [c, Platform.optional()]))).default({}),
   email: Switch.extend({ region: z.enum(["us", "eu"]).default("us"),
-    keySecret: Name.optional() }).default({ on: false, region: "us" }),
+    keySecret: Name.optional(),
+    /** Who the mail is from, until each client has a domain of its own.
+     * The unsubscribe address comes from `app.origin`. */
+    sending: z.strictObject({ domain: z.string(), fromAddress: z.string(),
+      fromName: z.string().optional() }).optional(),
+  }).default({ on: false, region: "us" }),
   whatsapp: Switch.extend({ tokenSecret: Name.optional(),
     appSecret: Name.optional(), verifyToken: Name.optional() })
     .default({ on: false }),

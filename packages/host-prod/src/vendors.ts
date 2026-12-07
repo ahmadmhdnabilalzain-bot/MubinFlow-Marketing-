@@ -10,7 +10,7 @@ import {
   type MarketingPublicFigures,
 } from "@payroll/marketing/marketing";
 import {
-  placesSource, youtubeFigures,
+  pageSpeed, placesSource, youtubeFigures,
 } from "@payroll/marketing-connect-google";
 import { createEmailConnector } from "@payroll/marketing-connect-email";
 import { createWhatsAppConnector }
@@ -35,6 +35,9 @@ export type Vendors = {
   publicFigures: MarketingPublicFigures; media: MarketingMedia;
   /** Google's maps source for the field library, when Google is on. */
   readonly mapsSource: Source | undefined;
+  /** The page speed test (`site_speed`), when Google is on. */
+  readonly speed: ((client: string, ask: { address: string;
+    view: "mobile" | "desktop" }) => Promise<any>) | undefined;
   metered: MeteredConfig;
   email?: ReturnType<typeof createEmailConnector>;
   whatsapp?: ReturnType<typeof createWhatsAppConnector>;
@@ -69,7 +72,7 @@ function gate(d: VendorDeps, id: string, on: boolean,
   return true;
 }
 
-function figures(d: VendorDeps, out: { maps?: Source }):
+function figures(d: VendorDeps, out: { maps?: Source; speed?: unknown }):
 MarketingPublicFigures {
   const v = d.config.vendors, a: Parameters<
     typeof marketingPublicRoute>[0] = {};
@@ -90,6 +93,8 @@ MarketingPublicFigures {
     ...(d.http?.google ? { http: d.http.google } : {}) };
     a.google = youtubeFigures({ ...g, now: () => new Date().toISOString() });
     out.maps = placesSource(g);
+    out.speed = pageSpeed({ ...g, now: () => new Date().toISOString() })
+      .run;
   }
   return a.meta || a.provider || a.google ? marketingPublicRoute(a)
     : marketingPublicOff();
@@ -123,9 +128,10 @@ const withRows = (t: ReturnType<typeof priceTable>,
 export function buildVendors(d: VendorDeps): Vendors {
   const c = d.config, ledgers = ledgerService(d.ports.store);
   const model = c.vendors.model;
-  const found: { maps?: Source } = {};
+  const found: { maps?: Source; speed?: unknown } = {};
   const out: Vendors = { publicFigures: figures(d, found),
-    get mapsSource() { return found.maps; }, media: media(d),
+    get mapsSource() { return found.maps; },
+    get speed() { return found.speed as Vendors["speed"]; }, media: media(d),
     metered: { secrets: d.ports.secrets, cap: d.cap.adapter,
       holder: c.holder, key: { name: model.keySecret ?? "(not named)",
         ...(model.on && d.vault.ref(model.keySecret)

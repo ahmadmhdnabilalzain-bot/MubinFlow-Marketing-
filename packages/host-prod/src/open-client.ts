@@ -2,7 +2,8 @@
 // write. The profile, the content choice, the budgets, the scope and
 // the settings are the client's own; the walk also needs the client's
 // switch, its capability records and a copy of the operator's cost
-// table, default mix and published figures. Nothing of a sample client
+// table, default mix and published figures (the capability rows follow
+// each platform's link, see capabilities.ts). Nothing of a sample client
 // is taken. Idempotent, audited, and the walk asks `opened` first.
 import { MarketingSigner } from "@payroll/contract";
 import {
@@ -10,7 +11,6 @@ import {
 } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { OPERATOR } from "./operator";
-import { OWNER } from "./registry";
 
 type Code = "not-permitted" | "no-profile" | "unavailable";
 export type Opened = MarketingAnswer<{ already: boolean }, Code>;
@@ -40,19 +40,6 @@ async function copyTables(h: ProdHost, client: string) {
   return null;
 }
 
-async function capabilities(h: ProdHost, client: string) {
-  for (const platform of Object.keys(OWNER)) {
-    const c = await h.ports.connector.capabilities(client,
-      platform as never);
-    if (!c.ok) continue;
-    for (const rec of c.capabilities) {
-      const w = await h.ports.store.create(client, "capability", rec);
-      if (!w.ok && w.code !== "exists") return `capability: ${w.message}`;
-    }
-  }
-  return null;
-}
-
 /** Opens a client for the walk. `by` is the person the first switch is
  * put down to: the client's owner, from sign-up's completion. */
 export async function openClient(h: ProdHost, client: string,
@@ -64,7 +51,7 @@ export async function openClient(h: ProdHost, client: string,
   const profile = await h.ports.store.get(client, "profile", client);
   if (!profile.ok) return marketingRefuse("no-profile", "the profile is "
     + "not set up yet: set-up comes before opening");
-  const bad = await copyTables(h, client) ?? await capabilities(h, client);
+  const bad = await copyTables(h, client);
   if (bad) return marketingRefuse("unavailable", bad);
   const at = new Date().toISOString();
   const w = await h.ports.store.create(client, "switch", { client,

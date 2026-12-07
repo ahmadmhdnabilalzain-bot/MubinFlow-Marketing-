@@ -45,3 +45,4 @@ export function createLinkedInConnector(o: LiOptions): {
   return { signIn: liSignIn(ctx), connector: marketingGuard(
     port as unknown as MarketingConnector, "invalid-input") };
 }
+export { capabilityRecords } from "./pages";

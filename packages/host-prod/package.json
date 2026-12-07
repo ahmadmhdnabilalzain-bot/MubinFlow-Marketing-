@@ -33,6 +33,7 @@
     "@payroll/marketing-delivery-profiles": "workspace:*",
     "@payroll/marketing-edit": "workspace:*",
     "@payroll/marketing-field-library": "workspace:*",
+    "@payroll/marketing-finish": "workspace:*",
     "@payroll/marketing-host-pg": "workspace:*",
     "@payroll/marketing-intake-reader": "workspace:*",
     "@payroll/marketing-media-gen": "workspace:*",

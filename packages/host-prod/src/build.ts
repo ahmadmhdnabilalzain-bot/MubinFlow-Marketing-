@@ -26,7 +26,10 @@ import { operatorService, type OperatorService } from "./operator";
 import { ledgerService } from "./ledger";
 import { migrateAll } from "./migrate";
 import { partBook, type PartReport } from "./parts";
+import { withCapabilities } from "./capabilities";
 import { openClient } from "./open-client";
+import { toolParts } from "./tool-parts";
+import { storePeople } from "./people";
 import { masterKey, pgSecrets, routedSecrets } from "./secrets";
 import { buildVendors, type Vendors } from "./vendors";
 import { registry } from "./registry";
@@ -205,7 +208,8 @@ Promise<ProdHost> {
     parts);
   const reg = registry(base.connector, built.on,
     (id) => parts.find(`connector:${id}`));
-  const ports: MarketingPorts = { ...base, connector: reg.connector,
+  const ports: MarketingPorts = { ...base, connector: withCapabilities(
+    reg.connector, base.store),
     publicFigures: vendors.publicFigures, media: vendors.media,
     site: createSiteLook({ files: base.files }) };
   const inner = await core(config, d, db, pg, ports, vault, parts,
@@ -235,7 +239,9 @@ async function core(config: HostConfig, d: HostDeps, db: SqlRunner,
   const operator = operatorService(ports, db, at);
   await operator.seed({ userId: "u-host", name: "Host", role: "operator" });
   await operator.seedTables();
+  ports.people = storePeople(ports.store);
   const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
+    tools: toolParts(config, d, db, ports, pg, vendors),
     alerts, settings: operator.read, session: model.session,
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.now ?? (() => Date.now()),

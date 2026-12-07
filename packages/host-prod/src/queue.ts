@@ -49,7 +49,11 @@ export type QueueDeps = { config: HostConfig; db: SqlRunner;
   settings: () => Promise<MarketingOperatorSettings>;
   root?: string; ids: () => string; now: () => number; parts: PartBook;
   alerts: { port: HealthPort; book: AlertBook; notifiers: Notifier[] };
-  callback?: (body: string, sig: string) => Promise<{ ok: boolean }> };
+  callback?: (body: string, sig: string) => Promise<{ ok: boolean }>;
+  /** The real parts the tools reach: brand kit, senders, finishing,
+   * the speed test. */
+  tools?: Pick<Parameters<typeof marketingToolHost>[2], "parts" | "finish"
+    | "speed"> };
 
 /** What one agent run may take from the vendor, before it starts. */
 export const RUN_PLAN = { requests: 1, inputTokens: 40_000,
@@ -72,12 +76,13 @@ function toolsOf(d: QueueDeps) {
   const clock = d.ports.clock;
   const flagger = marketingFlagger({ ...d.ports,
     classifier: marketingScriptedClassifier(() => undefined) });
-  return marketingToolHost(d.ports, flagger, { pricing: async () => {
+  const pricing = async () => {
     const day = await clock.localDate();
     const r = day.ok ? await d.ports.rates.rateOn(day.date) : null;
     return r?.ok ? { multiplier: (await d.settings()).multiplier,
       rate: r.rate } : null;
-  } });
+  };
+  return marketingToolHost(d.ports, flagger, { ...d.tools, pricing });
 }
 
 /** The run a tool host was made for; it travels in the unit's payload
