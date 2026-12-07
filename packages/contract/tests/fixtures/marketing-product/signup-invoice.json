@@ -1,0 +1,19 @@
+{
+  "number": "INV-operator-own-2026-00001",
+  "client": "sample-cafe",
+  "order": "sample-cafe-2026-12",
+  "issuedOn": "2026-12-07",
+  "supplier": { "issuer": "operator-own", "name": "Example Agency LLC",
+    "address": "Placeholder address", "contact": "placeholder@example.test",
+    "taxNumber": "100000000000003", "placeholder": true },
+  "customer": { "name": "Sample Cafe" },
+  "lines": [
+    { "kind": "content", "description": "picture post on instagram",
+      "quantity": 12, "unitFils": 803, "netFils": 9636 }
+  ],
+  "netFils": 9636,
+  "vat": { "rateBp": 500, "amountFils": 482 },
+  "grossFils": 10118,
+  "currency": "AED",
+  "title": "Tax invoice"
+}

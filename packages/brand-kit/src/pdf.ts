@@ -5,7 +5,8 @@ import type { Layer } from "./raster";
 
 const f = (v: number) => (Math.round(v * 1000) / 1000).toString();
 
-function ops(cmds: Cmd[]): string {
+/** PDF path operators of outlines (used by other packages' PDFs). */
+export function pathOps(cmds: Cmd[]): string {
   let x = 0, y = 0;
   const out: string[] = [];
   for (const c of cmds) {
@@ -35,7 +36,7 @@ export function lockupPdf(layers: Layer[], w: number, h: number,
   }
   for (const l of layers) {
     const [r, g, b] = hexToRgb(l.hex).map((v) => v / 255);
-    body.push(`${f(r!)} ${f(g!)} ${f(b!)} rg\n${ops(l.cmds)}\nf`);
+    body.push(`${f(r!)} ${f(g!)} ${f(b!)} rg\n${pathOps(l.cmds)}\nf`);
   }
   const stream = body.join("\n");
   const objs = [

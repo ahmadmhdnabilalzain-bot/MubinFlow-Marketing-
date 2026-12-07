@@ -37,6 +37,8 @@ import {
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
   marketingPublicAccountKey, marketingPublicPostKey,
   MarketingGrowthTargets, MarketingPublishedFigures,
+  MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
+  MarketingSignupAccount,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -143,6 +145,12 @@ export const MARKETING_COLLECTIONS = {
   targets: def(MarketingGrowthTargets, (r) => r.period),
   "published-figures": def(MarketingPublishedFigures,
     (r) => String(r.version)),
+  // A new client's order, what the provider reported for it (once for
+  // each event id) and its invoices (once for each number).
+  "signup-account": def(MarketingSignupAccount, (r) => r.client, true),
+  "signup-order": def(MarketingSignupOrder, (r) => r.id),
+  "signup-payment": def(MarketingSignupPayment, (r) => r.id, true),
+  "signup-invoice": def(MarketingSignupInvoice, (r) => r.number, true),
 } as const;
 
 /** The name of a collection. */

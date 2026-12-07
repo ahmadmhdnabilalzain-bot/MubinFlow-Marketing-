@@ -10,6 +10,11 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run --passWithNoTests"
   },
+  "dependencies": {
+    "@payroll/contract": "workspace:*",
+    "@payroll/marketing": "workspace:*",
+    "@payroll/marketing-brand-kit": "workspace:*"
+  },
   "devDependencies": {
     "@types/node": "22.20.7"
   }

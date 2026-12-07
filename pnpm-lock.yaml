@@ -551,6 +551,16 @@ importers:
         version: 4.23.15
 
   packages/signup:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-brand-kit':
+        specifier: workspace:*
+        version: link:../brand-kit
     devDependencies:
       '@types/node':
         specifier: 22.20.7

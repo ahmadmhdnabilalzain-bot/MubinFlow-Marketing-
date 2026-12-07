@@ -1,33 +1,63 @@
-// A PDF built by code: one font, plain lines, as many pages as the
-// lines need. Only Latin text is set; a character outside it is
-// shown as "?". The file claims nothing about any rule.
-const PER_PAGE = 46;
+// An invoice as a PDF built by code, in English and Arabic. Text is
+// shaped by the brand kit's route (fontkit: joins, marks, direction)
+// and drawn as filled outlines of two OFL fonts, so no font file
+// travels in the PDF and nothing depends on the reader's fonts. Each
+// row has an English label, a value and an Arabic label set right to
+// left at the right edge. A value that is itself Arabic is shaped by
+// the Arabic font; mixed text in one value is not reordered.
+import { pathOps, place, shape, type Cmd } from "@payroll/marketing-brand-kit";
+import type { Row } from "./invoice";
 
-const clean = (s: string) => s.replace(/[^\x20-\x7e]/g, "?")
-  .replace(/[\\()]/g, (c) => `\\${c}`);
+const W = 595, H = 842;
+const LEFT = 40, RIGHT = 555, TOP = 60, STEP = 22, SIZE = 9;
+const COLS = { en: [LEFT, 195], value: [205, 395],
+  ar: [405, RIGHT] } as const;
+const PER_PAGE = Math.floor((H - TOP - 60) / STEP);
+const LATIN = "inter-bold", ARABIC = "noto-sans-arabic-bold";
+const ARABIC_CHARS = /[؀-ۿ]/;
 
-function pageStream(lines: string[]): string {
-  const rows = lines.map((l, i) => `${i ? "T* " : ""}(${clean(l)}) Tj`);
-  return `BT /F1 10 Tf 14 TL 50 790 Td ${rows.join(" ")} ET`;
+type Col = readonly [number, number];
+
+/** The outlines of one text in its column, shrunk to fit; `right`
+ * sets it against the column's right edge. */
+function setText(text: string, col: Col, y: number, right: boolean):
+Cmd[] {
+  const s = shape(ARABIC_CHARS.test(text) ? ARABIC : LATIN, text);
+  const k = Math.min(SIZE / s.upm, (col[1] - col[0]) / s.advance);
+  const x = right ? col[1] - s.advance * k : col[0];
+  return place(s.cmds, k, x, y);
 }
 
-/** The bytes of a PDF of these lines. */
-export function buildPdf(lines: string[]): Uint8Array {
-  const chunks: string[][] = [];
-  for (let i = 0; i < lines.length; i += PER_PAGE) {
-    chunks.push(lines.slice(i, i + PER_PAGE));
+function rowCmds(r: Row, y: number): Cmd[] {
+  const en: Col = r.wide ? [COLS.en[0], COLS.value[1]] : COLS.en;
+  return [...setText(r.en, en, y, false),
+    ...(r.value ? setText(r.value, COLS.value, y, false) : []),
+    ...setText(r.ar, COLS.ar, y, true)];
+}
+
+const f = (n: number) => String(Math.round(n * 100) / 100);
+
+function pageBody(rows: Row[]): string {
+  const paths = rows.map((r, i) => pathOps(rowCmds(r, TOP + i * STEP)));
+  return `1 0 0 -1 0 ${H} cm 0 g\n${paths.map((p) => `${p}\nf`)
+    .join("\n")}`;
+}
+
+/** The bytes of a PDF of these rows. */
+export function buildPdf(rows: Row[]): Uint8Array {
+  const pages: Row[][] = [];
+  for (let i = 0; i < rows.length; i += PER_PAGE) {
+    pages.push(rows.slice(i, i + PER_PAGE));
   }
-  if (chunks.length === 0) chunks.push([""]);
-  const n = chunks.length;
+  if (pages.length === 0) pages.push([]);
   const objs: string[] = ["<< /Type /Catalog /Pages 2 0 R >>",
-    `<< /Type /Pages /Kids [${chunks.map((_, i) => `${4 + i * 2} 0 R`)
-      .join(" ")}] /Count ${n} >>`,
-    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"];
-  chunks.forEach((c, i) => {
-    const s = pageStream(c);
-    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] `
-      + `/Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + i * 2} 0 R >>`,
-    `<< /Length ${s.length} >>\nstream\n${s}\nendstream`);
+    `<< /Type /Pages /Kids [${pages.map((_, i) => `${3 + i * 2} 0 R`)
+      .join(" ")}] /Count ${pages.length} >>`];
+  pages.forEach((p, i) => {
+    const body = pageBody(p);
+    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(W)} `
+      + `${f(H)}] /Contents ${4 + i * 2} 0 R /Resources << >> >>`,
+    `<< /Length ${body.length} >>\nstream\n${body}\nendstream`);
   });
   let out = "%PDF-1.4\n";
   const at: number[] = [];
@@ -40,5 +70,5 @@ export function buildPdf(lines: string[]): Uint8Array {
     + at.map((a) => `${String(a).padStart(10, "0")} 00000 n \n`).join("")
     + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\n`
     + `startxref\n${x}\n%%EOF\n`;
-  return new TextEncoder().encode(out);
+  return Buffer.from(out, "latin1");
 }
