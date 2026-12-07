@@ -73,7 +73,8 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
       const { connector } = state.pilot!.ports;
       const w = state.pilot!.host.capabilities.worker;
       const real: any = await connector.setAccountLimit(w, CLIENT, {
-        idempotencyKey: "k-real", platform: "instagram", amount: "100.00" });
+        idempotencyKey: "k-real-0001", platform: "instagram",
+        amount: "100.00" });
       expect(real).toMatchObject({ ok: false,
         code: "operation-not-offered" });
       const demo: any = await connector.accountState(CLIENT, "tiktok");
