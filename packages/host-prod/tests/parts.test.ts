@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import { sidra, faded } from "../../brand-kit/tests/brands";
 import { brandKitPart } from "../src/kit-part";
 import { messagesPart } from "../src/messages-part";
-import { pgFinishJobs } from "../src/finish-jobs";
+import { enqueue, workRound } from "@payroll/marketing-queue";
+import { FINISH_KIND, queuedFinishJobs } from "../src/finish-jobs";
+import { finishHandler } from "../src/handlers";
 import { storePeople } from "../src/people";
 import { CLIENT, OTHER, freshDb, host } from "./kit";
 
-const at = () => "2026-12-07T09:00:00.000Z";
+const at = () => new Date().toISOString();
 
 describe("the brand kit part", () => {
   it("builds a kit once for a key and keeps its files", async () => {
@@ -81,14 +83,23 @@ describe("the jobs of finishing", () => {
   it("are found by key from another process, and settle", async () => {
     const db = await freshDb();
     await (await host(db)).close();
-    const now = () => Date.UTC(2026, 11, 7, 9);
-    const a = pgFinishJobs(db, now), b = pgFinishJobs(db, now);
+    const now = () => Date.now();
+    const push = async (w: any) => enqueue(db, now, { id: `u-${w.key}`,
+      client: w.client, kind: w.kind, uniqueKey: w.key,
+      payload: w.payload });
+    const a = queuedFinishJobs(db, push, now, { pollMs: 20 });
+    const b = queuedFinishJobs(db, push, now, { pollMs: 20 });
     const job: any = { id: "j1", client: CLIENT, piece: "p1", key: "k1",
       act: "export", engine: "blender", state: "running", at: at() };
-    await a.start(job, async (j) => ({ ...j, state: "done" }));
-    const seen = await b.byKey(CLIENT, "p1", "k1");
-    expect(seen!.id).toBe("j1");
+    await a.start(job, async (j) => j, { job, run: {} as never,
+      input: { piece: "p1", timeline: "t" } });
+    expect((await b.byKey(CLIENT, "p1", "k1"))!.state).toBe("running");
+    expect((await b.byId(CLIENT, "j1"))!.id).toBe("j1");
+    const done = workRound({ db, now, id: "w", slots: 1,
+      handlers: { [FINISH_KIND]: finishHandler(async (p) => ({ ...p.job,
+        state: "done" })) } });
     expect((await a.wait(CLIENT, "j1"))!.state).toBe("done");
+    await done;
     expect((await b.byId(CLIENT, "j1"))!.state).toBe("done");
     expect(await b.byKey(OTHER, "p1", "k1")).toBeNull();
   });

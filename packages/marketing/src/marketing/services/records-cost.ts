@@ -5,6 +5,7 @@ import type {
   MarketingContentKind, MarketingCostTable,
 } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
+import { marketingMachineRates } from "./machine-rates";
 
 /** Machine rates by device: millionths of a dollar for one hour. */
 export type MarketingMachineRates = Record<string, number>;
@@ -41,8 +42,10 @@ async function rows(ops: MarketingStoreOps, client: string, piece: string) {
 /** One piece's cost by craft. A cost entry of a job counts as
  * generation only where the piece has no attempt records. */
 export async function marketingPieceCost(ops: MarketingStoreOps,
-  client: string, piece: string, rates: MarketingMachineRates = {}):
+  client: string, piece: string, rates?: MarketingMachineRates):
   Promise<MarketingPieceCost> {
+  rates ??= marketingMachineRates(new Date().toISOString().slice(0, 10))
+    .rates;
   const { attempts, acts, entries } = await rows(ops, client, piece);
   const sum = (xs: { cost: number }[]) =>
     xs.reduce((n, x) => n + x.cost, 0);
@@ -54,7 +57,8 @@ export async function marketingPieceCost(ops: MarketingStoreOps,
   const unrated = new Set<string>();
   let finishing = 0;
   for (const a of acts) {
-    const rate = rates[a.device];
+    const rate = rates[a.device] ?? rates[Object.keys(rates).find((k) =>
+      k.toLowerCase() === String(a.device).toLowerCase()) ?? ""];
     if (rate === undefined) { if (a.machineMs > 0) unrated.add(a.device); }
     else finishing += Math.round((a.machineMs / 3_600_000) * rate);
   }
@@ -74,7 +78,7 @@ export type MarketingObservedCost = {
 export async function marketingObservedCost(store: {
   operatorViewClientIds(): Promise<{ ok: boolean; clients?: string[] }>;
 } & MarketingStoreOps, kind: MarketingContentKind,
-  rates: MarketingMachineRates = {}, clients?: string[]):
+  rates?: MarketingMachineRates, clients?: string[]):
   Promise<MarketingObservedCost> {
   const names = clients ?? ((await store.operatorViewClientIds())
     .clients ?? []);

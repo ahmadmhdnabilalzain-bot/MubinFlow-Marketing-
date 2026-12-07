@@ -10,6 +10,7 @@ import {
   marketingEditFindBlender, marketingEditResolveEngine,
   type MarketingEditEngine,
 } from "@payroll/marketing-edit";
+import type { FinishRunner } from "@payroll/marketing/marketing";
 import type { HostConfig } from "./config";
 import type { PartBook } from "./parts";
 
@@ -33,7 +34,9 @@ export type Finishing = {
 };
 
 export type FinishingDeps = { resolve?: Parameters<
-  typeof marketingEditResolveEngine>[0]; python?: string | undefined };
+  typeof marketingEditResolveEngine>[0]; python?: string | undefined;
+  /** A runner of `film_finish` in place of the edit suite's (tests). */
+  runner?: FinishRunner };
 
 /** Builds the engines named; reports each. */
 export function buildEngines(c: HostConfig, parts: PartBook,

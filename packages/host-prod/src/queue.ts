@@ -5,8 +5,10 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { queuedFinishJobs } from "./finish-jobs";
 import {
-  marketingFlagger, marketingScriptedClassifier,
+  marketingFinishAct, marketingFlagger, marketingScriptedClassifier,
+  type FinishPayload,
   marketingToolHost, marketingRefuse, marketingOk,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
@@ -121,16 +123,33 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
   costCeilingMicros: d.config.queue.runCeilingMicros }));
 }
 
+/** Finishing on the queue: the host's runner joined to jobs the queue
+ * holds (each act a unit of the kind `finish-act`, with a lease), and
+ * the work a worker does for an act. None where the host has no
+ * runner. */
+function finishOf(d: QueueDeps, push: ReturnType<typeof door>) {
+  const f = d.tools?.finish;
+  const runner = f?.runner;
+  if (!f || !runner) return null;
+  const jobs = queuedFinishJobs(d.db, push, d.now);
+  return { host: { ...f, jobs },
+    act: (p: FinishPayload) => marketingFinishAct({ ports: d.ports,
+      runner }, p) };
+}
+
 export function buildQueue(d: QueueDeps) {
   const { kinds, bounds, settings } = kindTable(d.config);
   const push = door(d, Object.fromEntries(kinds.map((k) =>
     [k.kind, k.priority])));
-  const inner = toolsOf(d), tools = tracked(inner);
+  const finish = finishOf(d, push);
+  const inner = toolsOf(finish ? { ...d, tools: { ...d.tools,
+    finish: finish.host } } : d), tools = tracked(inner);
   const iso = () => new Date(d.now()).toISOString();
   const handlers: Record<string, Handler> = kindHandlers({ ports: d.ports,
     cap: d.cap, now: iso, agent: agentOf(d, inner), alerts: d.alerts,
     figures: { store: d.ports.store, read: (c, i) =>
       d.ports.connector.read(c, i), now: async () => iso() },
+    ...(finish ? { finish: finish.act } : {}),
     ...(d.callback ? { callback: d.callback } : {}) });
   const model = d.config.vendors.model;
   return { settings, kinds, bounds, handlers, enqueue: push, tools,

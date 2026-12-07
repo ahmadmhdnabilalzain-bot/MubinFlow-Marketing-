@@ -53,12 +53,13 @@ export async function oneDay(w: World, svc: Service, hours = 24) {
 /** A tool host for one agent's task of a client (a task record, as
  * the orchestrator would have made it). */
 export async function asAgent(w: World, client: string, agent: string,
-  artifact: string, period: string) {
+  artifact: string, period: string, piece?: string) {
+  const key = piece ?? `k-${agent}`;
   const step = { kind: "start", artifact, version: 1, period, by: agent,
-    key: `k-${agent}` } as MarketingStep;
+    key } as MarketingStep;
   const task = { id: marketingTaskId(client, step), client,
     agent: agent as never, artifact: artifact as never, step: "start",
-    version: 1, key: `k-${agent}`, todo: marketingTodoOf(step),
+    version: 1, key, todo: marketingTodoOf(step),
     builtFrom: [], period, state: "running" as const,
     createdAt: w.time.iso() } as MarketingTask;
   const made = await w.ports.store.create(client, "task", task);

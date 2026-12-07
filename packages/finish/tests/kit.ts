@@ -5,7 +5,7 @@
 import {
   marketingFlagger, marketingKeyedId, marketingScriptedClassifier,
   marketingStoreMakeAttempts, marketingTaskId, marketingTodoOf,
-  marketingToolHost,
+  marketingToolHost, type FinishJobs,
 } from "@payroll/marketing/marketing";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { fakeViewer } from "../../marketing/tests/marketing/media-fake";
@@ -54,7 +54,7 @@ export const planBody = (b: any) => ({ ...b, assets: [
 
 const signed = { signOff: { by: "creative-director", date: "2026-12-06" } };
 
-export async function finishRig(work: string) {
+export async function finishRig(work: string, jobs?: FinishJobs) {
   const r = await m2aRig();
   await storeDoc(r, "production-plan", 1, "signed-off", signed);
   await storeDoc(r, "generation-plan", 1, "signed-off", signed, CLIENT,
@@ -64,8 +64,9 @@ export async function finishRig(work: string) {
   const flagger = marketingFlagger({ ...ports,
     classifier: marketingScriptedClassifier(() => undefined) });
   const attempts = marketingStoreMakeAttempts(ports.store);
+  const runner = finishRunner({ files: ports.files, work });
   const tools = marketingToolHost(ports, flagger, { make: { attempts },
-    finish: { runner: finishRunner({ files: ports.files, work }) } });
+    finish: { runner, ...(jobs ? { jobs } : {}) } });
   async function run(agent: string, artifact: string) {
     const step = { kind: "start", artifact, version: 1, period: PERIOD,
       by: agent, key: PIECE } as MarketingStep;
@@ -80,6 +81,6 @@ export async function finishRig(work: string) {
       step });
   }
   const pieceId = marketingKeyedId("piece", CLIENT, PIECE);
-  return { ...r, ports, tools, media: m, run, attempts, pieceId };
+  return { ...r, ports, tools, media: m, run, attempts, pieceId, runner };
 }
 export type FinishRig = Awaited<ReturnType<typeof finishRig>>;

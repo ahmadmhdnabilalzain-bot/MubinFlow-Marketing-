@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import { marketingStudioRender } from "@payroll/marketing-studio";
-import { layerComposition, lay } from "./compose";
+import { layerComposition, lay, type Safe } from "./compose";
 import { ffmpeg } from "./ff";
 import type { LayerFile } from "./blender-job";
 import { findBlenderPython } from "./blender";
@@ -29,7 +29,8 @@ async function plate(work: string, name: string, colour: string, t:
 
 /** Every layer of the timeline as a PNG sequence with alpha. */
 export async function studioLayers(t: Timeline, work: string,
-  workers = 2): Promise<Record<string, LayerFile>> {
+  workers = 2, o: { safe?: Safe; skipMeasure?: boolean } = {}):
+  Promise<Record<string, LayerFile>> {
   const py = findBlenderPython();
   if (!py) throw new Error("Blender's Python (numpy) is needed for alpha");
   const out: Record<string, LayerFile> = {};
@@ -41,9 +42,11 @@ export async function studioLayers(t: Timeline, work: string,
       const pl = await plate(dir, name as string, colour as string, t,
         l.seconds);
       const file = lay(path.join(dir, `c-${name}`));
-      fs.writeFileSync(file, JSON.stringify(layerComposition(t, l, pl)));
+      fs.writeFileSync(file, JSON.stringify(layerComposition(t, l, pl,
+        o.safe)));
       const mp4 = path.join(dir, `${name}.mp4`);
-      await marketingStudioRender(file, mp4, workers);
+      await marketingStudioRender(file, mp4, { workers,
+        ...(o.skipMeasure ? { skipMeasure: true } : {}) });
       movies.push(mp4);
     }
     const png = path.join(dir, "png");

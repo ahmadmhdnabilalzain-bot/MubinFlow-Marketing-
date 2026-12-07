@@ -5,7 +5,7 @@
 The client proved an e-mail, accepted the terms by version and holds an
 account.
 
-- client: rimal-cafe-e62e9d
+- client: rimal-cafe-da86f2
 - terms: placeholder-0
 
 ## Set-up
@@ -13,14 +13,14 @@ account.
 Business, content choice, the two sums, the platforms and the silence rule
 were saved through the set-up service.
 
-- client: rimal-cafe-e62e9d
+- client: rimal-cafe-da86f2
 
 ## Link x
 
 The client signed in with x; the token is sealed in the database, and the host
 wrote the platform's capability rows.
 
-- client: rimal-cafe-e62e9d
+- client: rimal-cafe-da86f2
 - rows: 21
 
 ## Link tiktok
@@ -28,7 +28,7 @@ wrote the platform's capability rows.
 The client signed in with tiktok; the token is sealed in the database, and the
 host wrote the platform's capability rows.
 
-- client: rimal-cafe-e62e9d
+- client: rimal-cafe-da86f2
 - rows: 21
 
 ## Open the client
@@ -36,7 +36,7 @@ host wrote the platform's capability rows.
 The operator set the cost table, and the host opened the client: its switch
 and a copy of the operator's tables.
 
-- client: rimal-cafe-e62e9d
+- client: rimal-cafe-da86f2
 - already: false
 
 ## Study
@@ -61,7 +61,7 @@ The client chose the standard tier (an order of priced lines, VAT its own
 line) and paid on the hosted page; the provider's call-back went through the
 queue once and an invoice was numbered.
 
-- order: rimal-cafe-e62e9d-2026-12
+- order: rimal-cafe-da86f2-2026-12
 - grossFils: 58443
 - invoice: INV-operator-own-2026-00001
 
@@ -135,8 +135,8 @@ made on the studio; nothing was bought. The still came out a PNG and was
 written as the JPEG of Instagram's feed profile by the finishing package's
 picture export, and passed that profile's checker.
 
-- picture: rimal-cafe-e62e9d/media/842bdc40708e4dd218901df1.jpg
-- film: rimal-cafe-e62e9d/media/55a3698c30150dd9864652b1.mp4
+- picture: rimal-cafe-da86f2/media/842bdc40708e4dd218901df1.jpg
+- film: rimal-cafe-da86f2/media/55a3698c30150dd9864652b1.mp4
 
 ## Meta on
 
@@ -144,7 +144,37 @@ The operator turned Meta on (a second host over the same database); the
 client's Instagram was linked with the operator's app, the way in that needs
 no return address.
 
-- client: rimal-cafe-e62e9d
+- client: rimal-cafe-da86f2
+
+## A picture is not finished
+
+Two designs were exported through film_finish. One has no production plan
+(only a generated or video piece gets one) and the export needs one signed:
+refused. The other has a plan, a queued unit ran, and the engine refused it:
+the plan names no ratio.
+
+**Does not fit:** the rules (production-plan is started only for a generated
+or video piece; export-picture needs a signed production plan, so a picture
+that is not generated cannot be exported or made a post) and the scripted plan
+(a video plan, with no ratios); no tool stores the request sheet, so the road
+stored it
+
+- plain: rim-202612-001
+- generated: rim-202612-005
+- why: not-ready: the signed production plan names no ratio the picture is
+  designed for
+
+## A film is not finished
+
+The film editor asked for the rough cut to be conformed and was refused: the
+film is made of generated assets the quality reviewer has not accepted.
+
+**Does not fit:** the generation (media_make needs a provider key, none is
+stored, so no asset is made or accepted) and the finishing tool (conform waits
+for them); no tool stores the timeline it works from, either
+
+- answer: not-ready: assets not yet accepted: steam-plate, pour-plate,
+  cup-plate, steam-motion, pour-motion, cup-motion, music-bed, voice-line
 
 ## Pieces wait for the client
 
