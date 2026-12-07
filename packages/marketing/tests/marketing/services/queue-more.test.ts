@@ -87,8 +87,8 @@ describe("a payload kept in the payload collection", () => {
     const l: any = await r.host.ports.store.list(r.client, "release");
     expect(l.records[0].record.actions[0].payloadHash).toBe(h);
     const kept: any = await r.host.ports.store.get(r.client, "action", a.id);
-    expect(kept.record.allowedBy).toEqual({ by: "awaiting",
-      person: "client" });
+    expect(kept.record.allowedBy).toEqual({ by: "person",
+      release: l.records[0].record.id });
   });
   it("is not judged when the body is not stored", async () => {
     const r = await peopleRig();
