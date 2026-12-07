@@ -250,7 +250,7 @@ test('the files in the repository are up to date with the data', () => {
   assert.match(run.stdout, /up to date/);
 });
 
-test('the real files carry the fourteen tools and no shell', () => {
+test('the real files carry the fifteen tools and no shell', () => {
   const dir = path.join(ROOT, 'agents');
   const ids = fs.readdirSync(dir);
   assert.equal(ids.length, 26);
@@ -258,7 +258,8 @@ test('the real files carry the fourteen tools and no shell', () => {
     const text = fs.readFileSync(path.join(dir, id, 'agent.md'), 'utf8');
     const names = [...text.matchAll(/^ {4}name: (\w+)$/gm)].map((m) => m[1]);
     assert.deepEqual(names.sort(), ['artifact_read', 'artifact_submit',
-      'escalate', 'intake_read', 'media_render', 'platform_read',
+      'escalate', 'intake_read', 'media_make',
+      'media_render', 'platform_read',
       'public_read', 'release_request', 'review_record', 'signoff_decide',
       'site_look', 'site_speed', 'targets_project', 'task_update']);
     assert.ok(!/name: bash|name: write|name: edit/.test(text));

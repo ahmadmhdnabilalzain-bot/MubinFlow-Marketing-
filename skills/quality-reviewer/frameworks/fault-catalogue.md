@@ -28,8 +28,22 @@ is the model, the cure is the plan's fall-back, not a prompt.
 - `PROD-WRONG` product shape, label, colour or print differs from the
   reference. Shows in picture beside reference. Critical. Cure: a
   tighter reference, or composite the real product.
-- `FACE-GENERIC` the face reads as a stock face, the same face as
-  another asset. Shows in the series. Major. Cure: character reference.
+- `FACE-GENERIC` the face reads as a stock face. Shows in the
+  picture beside the brief's character. Major. Cure: character
+  reference.
+- `FACE-SERIES` the same character has a different face in another
+  asset of the piece. Shows in the series beside the continuity
+  sheet. Major. Cure: the same character reference in both.
+- `LOOK-SHEEN` skin smoothed to plastic, one sharpness all over, a
+  second light direction in shadows or catchlights, a reflection
+  that does not match the room, fabric folds that repeat. Shows in
+  the picture at full size. Major; below the bar even when nothing
+  else is wrong. Cure: name the light and the surface once; or take
+  a photographed or composited route [judgment].
+- `PROD-COUNT` the number or arrangement of parts differs from the
+  reference (six capsules in a pack of eight, a lens too many).
+  Shows in the picture beside the reference. Critical. Cure: as
+  `PROD-WRONG`.
 - `LIGHT-OFF` light contradicts the plan (direction, hour, quality).
   Shows in the picture. Major. Cure: name direction and hour once.
 - `CLEAN-SPACE` the reserved area for type is occupied. Shows in the
@@ -66,8 +80,14 @@ is the model, the cure is the plan's fall-back, not a prompt.
 
 ## Sound and voice
 
-- `CLIP` clipping or true peak over the limit. Measured. Critical in
-  a raw file: gain cannot repair it.
+- `CLIP` samples at full scale (flat-topped waves) in a raw file.
+  Measured. Critical: gain cannot repair a clipped wave. A true peak
+  over the limit with no clipped samples is not `CLIP`: lowering gain
+  cures it, so note it for the mix; refuse only if the plan's row
+  sets a ceiling for the raw file. Keep headroom in a raw voice
+  file: -1 dBTP is the broadcast ceiling in production [S4], and it
+  may need to be lower for lossy delivery [S4] [judgment: aim a raw
+  file at -3 dBTP or lower].
 - `SAY-WRONG` a name, figure or price said wrongly. Timed transcript,
   then the viewer or a person; a transcript can be wrong, so first
   ask the viewer before spending an attempt (media-generation

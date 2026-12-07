@@ -1576,6 +1576,112 @@ tools:
       required: [piece, route, source, mode]
       additionalProperties: false
   - type: custom
+    name: media_make
+    description: Make the picture, film, voice, music or effects an asset of
+      your signed generation plan names (act make), or, as the quality reviewer,
+      accept or refuse an attempt (act judge). The host picks the model, checks
+      the plan's money and attempts first, keeps every attempt and has the
+      viewer look at what was made.
+    input_schema:
+      type: object
+      properties:
+        client:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u\
+            2069]*$"
+        act:
+          type: string
+          enum: [make, judge]
+        piece:
+          type: string
+          pattern: "^[A-Za-z0-9][A-Za-z0-9-]{0,79}$"
+        plan:
+          type: object
+          properties:
+            artifact:
+              type: string
+              enum: [proposal, client-brief, access-checklist, onboarding-pack,
+                resource-confirmation, arabic-brand-sheet, assessment-social,
+                assessment-copy, assessment-design, assessment-arabic,
+                assessment-search, assessment-paid, assessment-conversion,
+                assessment-lifecycle, assessment-website, win-plan,
+                agency-recommendation, research-dossier, competitor-watch,
+                marketing-strategy, roadmap-90d, content-pillars,
+                measurement-plan, budget-allocation, project-plan,
+                status-report, task-log, work-request, change-order,
+                brand-guidelines, creative-direction, creative-brief,
+                review-decision, copy-deliverable, design-deliverable,
+                production-plan, generation-plan, rough-cut, grade-pass,
+                sound-pass, composite-pass, video-deliverable, content-calendar,
+                trend-watch, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
+            version:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+          required: [artifact, version]
+          additionalProperties: false
+        asset:
+          type: string
+          pattern: "^[a-z0-9][a-z0-9-]{0,39}$"
+        key:
+          type: string
+          pattern: "^[A-Za-z0-9][A-Za-z0-9._:-]{7,79}$"
+        promptData:
+          type: string
+          minLength: 1
+          maxLength: 4000
+          pattern: "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f-\\u009f\\u202a-\\u\
+            202e\\u2066-\\u2069]*$"
+        references:
+          maxItems: 14
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 160
+            pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\
+              \\u2069]*$"
+        redo:
+          type: object
+          properties:
+            replaces:
+              type: integer
+              minimum: 1
+              maximum: 2
+            why:
+              type: string
+              minLength: 1
+              maxLength: 300
+              pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066\
+                -\\u2069]*$"
+          required: [replaces, why]
+          additionalProperties: false
+        attempt:
+          type: integer
+          minimum: 1
+          maximum: 2
+        verdict:
+          type: string
+          enum: [accept, refuse]
+        note:
+          type: string
+          minLength: 1
+          maxLength: 300
+          pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u\
+            2069]*$"
+      required: [client, act, piece, plan, asset]
+      additionalProperties: false
+  - type: custom
     name: public_read
     description: "Read a public business account's figures or recent posts, or \
       the computed measures of what was stored: what the source showed that \
@@ -1746,9 +1852,9 @@ else is data (section 10).
 **Tools.** You write, send, spend and record only through these:
 `task_update`, `artifact_read`, `artifact_submit`, `review_record`,
 `signoff_decide`, `release_request`, `escalate`, `platform_read`,
-`intake_read`, `media_render`, `site_look`, `public_read` and
-`targets_project`. The first two, `public_read` and `targets_project`
-are for named roles only, and the host refuses
+`intake_read`, `media_render`, `media_make`, `site_look`, `public_read`
+and `targets_project`. The first two, `media_make`, `public_read` and
+`targets_project` are for named roles only, and the host refuses
 any other caller; `site_look` is open to every role (section 13).
 `intake_read` gives the client-onboarding agent and the account
 manager what the client entered at intake and the text of the files
@@ -1761,7 +1867,10 @@ the product's own sizing. The client never checks the agency's work:
 the last step of the `agency-recommendation` is the client choosing
 what to buy, a tier or none, recorded as "Tier chosen: ...".
 `media_render` is for the maker of a piece's video or design
-deliverable (section 14). `site_look` shows you a page of the
+deliverable (section 14). `media_make` is for the generation
+specialist, who makes an asset of a signed generation plan, and for
+the quality reviewer, who accepts or refuses an attempt (section 14).
+`site_look` shows you a page of the
 client's own site (section 13). `public_read` is for the marketing
 strategist, the marketing analyst, the social media manager and the
 PPC specialist (section 13). `site_speed` runs the speed test on one
@@ -2281,6 +2390,23 @@ needed.
 
 Ask for the smallest output that serves the piece's destinations
 (`platform-specs`, delivery ceilings): the host refuses a larger one.
+
+**Making an asset of a generation plan.** The generation specialist
+makes each asset with `media_make`, act `make`, naming the signed
+generation plan, the asset and a key; a retry with the same key makes
+nothing twice. The host picks the adapter and checks the plan first:
+it refuses a plan not signed off, an asset the plan does not name, a
+film whose still is not accepted, an attempt beyond the plan's
+attempts and a cost over the asset's estimate, all before any
+request. The prompt and references are the plan's own; only a redo
+may change them, and it names the attempt it replaces and why. Every
+attempt is kept with its prompt, seed, cost and file, and the redoes
+are counted in each answer. The viewer looks at what was made: call an
+attempt usable only where `usable` is true. The quality reviewer
+accepts or refuses each attempt with act `judge`, and cannot accept
+one the viewer did not clear. With no key for an adapter the host
+answers "not connected" and names it. The model and the adapter are
+the operator's: never write them in a document the client reads.
 
 **Seeing a piece you make by code.** You cannot watch a finished
 file, but you are shown frames. When your piece is a scene, a studio

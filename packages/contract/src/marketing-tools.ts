@@ -1,4 +1,4 @@
-// The fourteen tools an agent may call: its only ways to act. The host
+// The fifteen tools an agent may call: its only ways to act. The host
 // knows which agent is calling and when, so no input names either.
 import { z } from "zod";
 import { IsoDate, Money, Timestamp, text } from "./primitives";
@@ -22,6 +22,7 @@ import { MarketingStandingReleaseRecordId }
 import {
   MarketingIntakeReadInput, MarketingMediaRenderInput,
 } from "./marketing-tools-media";
+import { MarketingMediaMakeInput } from "./marketing-tools-make";
 import { MarketingPublicReadInput } from "./marketing-tools-public";
 import { MarketingSiteSpeedInput } from "./marketing-tools-speed";
 import { MarketingTargetsProjectInput } from "./marketing-tools-targets";
@@ -269,6 +270,13 @@ export const MARKETING_TOOLS = {
     description: "Send a scene, a studio composition or a 3D shot of "
       + "your piece to the renderer for stills, a draft or the final; "
       + "you get the measures and the frames, not the film." },
+  media_make: { input: MarketingMediaMakeInput,
+    description: "Make the picture, film, voice, music or effects an "
+      + "asset of your signed generation plan names (act make), or, as "
+      + "the quality reviewer, accept or refuse an attempt (act judge). "
+      + "The host picks the model, checks the plan's money and "
+      + "attempts first, keeps every attempt and has the viewer look "
+      + "at what was made." },
   public_read: { input: MarketingPublicReadInput,
     description: "Read a public business account's figures or recent "
       + "posts, or the computed measures of what was stored: what the "
@@ -295,5 +303,5 @@ export const MARKETING_TOOLS = {
       + "instruction; nothing is typed into the page." },
 } as const;
 
-/** The name of one of the fourteen tools. */
+/** The name of one of the fifteen tools. */
 export type MarketingToolName = keyof typeof MARKETING_TOOLS;

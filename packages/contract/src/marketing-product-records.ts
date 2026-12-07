@@ -34,6 +34,10 @@ export const MarketingConnectorLedger = z.strictObject({
   op: z.string().max(80),
   steps: z.record(z.string().max(80), z.string().max(2000)),
   outcome: MarketingConnectorOutcome.optional(),
+  /** The holder of the key and when its lease ends (ms since the
+   * epoch); another caller may take it over once the lease has passed. */
+  owner: text(1, 80).optional(),
+  until: z.number().int().min(0).optional(),
   claimedAt: Timestamp,
   updatedAt: Timestamp,
 });
@@ -57,14 +61,21 @@ export const MarketingMediaAttempt = z.strictObject({
   estimate: MarketingUsdMicros,
   cost: MarketingUsdMicros,
   file: MarketingFileRef.optional(),
-  state: z.enum(["made", "failed"]),
+  /** `pending` is claimed and not yet answered; the reviewer's
+   * `accepted` or `rejected` follows `made`; `failed-charged` is a
+   * failure the provider billed. */
+  state: z.enum(["pending", "made", "accepted", "rejected", "failed",
+    "failed-charged"]),
+  /** The key that made the call act once, and the reviewer's note. */
+  key: text(8, 80).optional(),
+  note: text(1, 300).optional(),
   replaces: z.number().int().min(1).optional(),
   reason: text(1, 300).optional(),
   replacedBy: z.number().int().min(2).optional(),
   looked: z.enum(["usable", "not-usable"]).optional(),
   madeAt: Timestamp,
 }).superRefine((a, ctx) => {
-  if (a.state === "made" && !a.file) {
+  if (["made", "accepted", "rejected"].includes(a.state) && !a.file) {
     fail(ctx, ["file"], "a made attempt has a file");
   }
   if (a.replaces !== undefined && a.replaces >= a.attempt) {

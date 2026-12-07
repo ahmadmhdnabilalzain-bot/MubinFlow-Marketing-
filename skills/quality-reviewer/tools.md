@@ -14,8 +14,12 @@ the viewer; you call no paid generation service yourself.
 - **Watch-and-hear viewer**: where the host has it, takes the film
   whole with its sound and answers every question. The model is a
   setting; the provider samples video at one frame a second by
-  default and says it can miss rapid motion [S11]. A paid call: one
-  viewing is paid once; ask it once on the final file.
+  default and says it can miss rapid motion [S11]. Its page also
+  lets a caller set a higher sampling rate (up to 24 frames a second)
+  and offers an opt-in mode that adjusts rate as it goes [S11]; whether
+  the host exposes either is not confirmed. For a shot with fast
+  action ask the host for a higher rate on that shot only. A paid call:
+  one viewing is paid once; ask it once on the final file.
 - **Both**: the host can ask both and keep the stricter answer to
   each question. Use for a film that goes to a paid broadcast spot.
 - Pitfalls: a model judge has position, verbosity and self-enhancement
@@ -31,8 +35,9 @@ the viewer; you call no paid generation service yourself.
   frame rate: jumps, unasked cuts, held frames. They show where, not
   whether motion looks natural.
 - **Loudness, true peak and clipping** by the ITU-R BS.1770 method
-  [S3]. Broadcast practice is -23 LUFS integrated with a tolerance
-  and -1 dBTP maximum [S4]; each destination's figure is in the
+  [S3]. Broadcast practice is -23 LUFS integrated within 0.5 LU
+  and -1 dBTP maximum in production, which may be lower for a
+  distribution system or lossy coding [S4]; each destination's figure is in the
   delivery sheet and in platform-specs, not here.
 - **Timed transcript** of speech: the transcriber's reading, which can
   be wrong; a wrong word is first a question about the sound.
@@ -63,9 +68,9 @@ the viewer; you call no paid generation service yourself.
 - Files are kept for a limited time (seven days at the provider's
   stated policy [S15]); the host stores them; ask it for the file by
   request id, never rely on the provider's link.
-- A prompt with quotation marks can make a model draw the quoted
-  words [S17]: when a refusal is `TEXT-DRAWN`, read the request for
-  quotes first.
+- A prompt with quotation marks can make a video model draw the
+  quoted words, on the provider's page [S17]: when a refusal is
+  `TEXT-DRAWN`, read the request for quotes first.
 
 ## Provenance
 

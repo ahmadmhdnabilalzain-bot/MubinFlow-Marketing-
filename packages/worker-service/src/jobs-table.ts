@@ -11,13 +11,16 @@ export type JobRow = {
   hour: number;
   /** After a post: hours after it went out. */
   afterHours?: number;
+  /** After a post: each mark, in hours, read in turn. */
+  marks?: readonly number[];
 };
 
 export const JOBS: readonly JobRow[] = [
   { id: "read-day", every: "day", hour: 6,
     what: "Read each linked platform's figures of the day before" },
   { id: "read-post", every: "after-post", hour: 0, afterHours: 72,
-    what: "Read a post's figures 72 hours after it went out" },
+    marks: [1, 24, 72, 168],
+    what: "Read a post's figures at 1, 24 and 72 hours and 7 days" },
   { id: "trend-watch", every: "week", hour: 7,
     what: "Start the weekly trend watch (Mondays)" },
   { id: "rival-study", every: "quarter", hour: 5,

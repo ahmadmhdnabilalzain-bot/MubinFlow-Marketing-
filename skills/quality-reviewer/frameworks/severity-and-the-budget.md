@@ -12,7 +12,10 @@ money for each asset.
 - **Critical (always refuse):** the product's shape, label, colour or
   print is wrong; anatomy is wrong in a place the viewer will see
   (hands, fingers, teeth, eyes, limbs); a word on screen is wrong or
-  not asked for; a real person's likeness without consent on file;
+  not asked for (unreadable marks far in a shot's background are
+  major: [words](words-on-screen-and-captions.md)); a real person's
+  likeness without consent on file, or a generated face or voice that
+  can be taken for one;
   dress, gesture or setting that fails the UAE check
   ([uae](../uae.md)); a flag, emblem or religious text; a refused or
   risky element; clipping in raw audio; a delivery shape that is not
@@ -25,9 +28,13 @@ money for each asset.
   colour cast; soft focus at the edge of frame; a drift in the last
   half second; background detail that is not wrong, only dull.
 
-Critical is decided by the fault, not by where it sits. A major fault
-becomes critical when it sits in the product moment, the first two
-seconds or the last frame.
+Critical is decided by the fault, not by how pretty the rest is. A
+major fault becomes critical when it sits in the product moment, the
+first two seconds or the last frame. A critical fault counts when it
+shows in the part of the asset the cut will use: a critical fault
+only in seconds the cut cannot reach is outside the picture, so the
+clip is accepted with a range (see below). A picture has no range:
+every pixel is used, so a critical fault anywhere in it is refused.
 
 ## The usable range
 
@@ -37,9 +44,20 @@ range the film editor can take), accept and write the range:
 "usable 00:00.0 to 00:03.2; fault from 00:03.4". The film editor owns
 the cut; you only report where the clip is clean. You never trim.
 
+Where the range ends: take the earlier of two times. The first jump
+in the difference scores, which are at full frame rate, is exact. The
+viewer samples about one frame a second [S11], so its time is good to
+about a second: count back half a second from it [judgment]. Write
+the evidence and the margin ("scores jump at 03.4, viewer from 03.6:
+range ends 03.1"). A fault with no jump (a pour that floats) is dated
+by the viewer alone. Then check the last clean frame joins the next
+shot, because the beat's end frame is usually the one the cut needs.
+
 Check the plan before using this rule: a shot cannot be accepted for
 a range shorter than the beat it serves in the production plan. A 5 s
-clip clean for 1.2 s is a refusal where the beat needs 2 s.
+clip clean for 1.2 s is a refusal where the beat needs 2 s. Count a
+shot accepted with a range as accepted first time
+([share](../playbooks/first-attempt-share.md)).
 
 ## The money rule
 
@@ -73,6 +91,8 @@ attempt, not carried.
 A five-second shot of a technician at a villa door. Attempt 1: the
 technician's left hand has six fingers from 3.1 s on; the door
 opens correctly. The beat needs 2.5 s. Usable range 0 to 3.0 s: the
-fault is outside the beat, so accept with the range and note it. If
+fault is outside the beat and outside the seconds the cut will use,
+so accept with the range, note that the clip is not to be taken past
+3.0 s, and check the last clean frame joins the next shot. If
 the beat needed 4 s, refuse with one change ("hand held below frame
 or behind the tool bag; no open palm in the last two seconds").

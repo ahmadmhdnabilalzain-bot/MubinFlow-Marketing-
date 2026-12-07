@@ -271,6 +271,42 @@ proof on the owner's own company.
   (`claude/exam-colourist`, `-compositor`,
   `-generation-specialist`, `-film-editor`). Seven of the eight
   new packs are now examined; the quality reviewer's is running.
+- MERGED 2026-12-07 02:15 UTC after the lead's check:
+  `claude/exam-quality-reviewer` (all eight new packs are now
+  examined and corrected by a stranger; each exam was marked by
+  its own examiner, so a practitioner's eye is still owed),
+  `claude/p6-signup` (sign-up with terms by version, an order of
+  priced lines with VAT as its own line, payment through a hosted
+  page behind a port with a Stripe adapter, invoices by code;
+  the terms and privacy texts are placeholders the owner
+  supplies).
+- MERGED 2026-12-07 02:40 UTC after the lead's joined check:
+  `claude/p1-site-only` carrying four units (`claude/p2-words`:
+  a promise is judged by sentence, any number of the brief may be
+  "not known" with who is asked; `claude/p2-growth`: growth from
+  week one; `claude/p2-tiers`: a tier is a plan of pieces by kind
+  with counts and lengths, each priced at five times its whole
+  cost in AED, the client's sums are ceilings, no model or
+  provider is named to a client, other services are their own
+  lines; and the website-only client: a brief signed as awaiting
+  the client, its questions, later documents held by the fields
+  they need), `claude/p5-figures` (daily readings, each post read
+  at 1, 24 and 72 hours and 7 days, the engine's judgement,
+  learning notes, alarms, the hour to post, targets against
+  actuals), `claude/p5-meta-hard` (the Meta package's writes
+  claimed atomically through the store, an unknown outcome never
+  resent), `claude/p3-make` (a 14th tool, `media_make`: the
+  generation specialist makes what a signed plan names, the
+  quality reviewer judges it, every attempt and redo kept).
+- KNOWN FAULT, being fixed on `claude/p-roster-fix`: tests that
+  render skip when the studio's assets are absent, and the
+  lead's check ran without them; with them, one test of
+  `packages/media-studio` fails (it walks a video deliverable by
+  its old maker). The fix also makes the check fetch the assets.
+- NOT MERGED: the edit suite's join (`claude/int-c`) and the
+  finishing engine (`claude/p4-finish`): the draft engine does
+  not render the same film to the same file twice; its worker
+  is changing the studio to encode from frames on disk.
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on

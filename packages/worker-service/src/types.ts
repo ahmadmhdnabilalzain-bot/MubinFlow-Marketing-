@@ -50,8 +50,10 @@ export interface JobPorts {
    * platform and the instant each went out. */
   posts(client: string, before: string): Promise<
     { post: string; platform: string; publishedAt: string }[]>;
-  /** Reads a post's figures, ready 72 hours after it went out. */
-  readPost(client: string, post: string): Promise<JobResult>;
+  /** Reads a post's figures at a mark (1h, 24h, 72h, 7d; 72h when
+   * none is named), each ready that many hours after it went out. */
+  readPost(client: string, post: string, mark?: "1h" | "24h" | "72h"
+    | "7d"): Promise<JobResult>;
   /** Starts the weekly trend watch of a client. */
   startTrendWatch(client: string, week: string): Promise<JobResult>;
   /** Refreshes the study of the rivals for a quarter. */

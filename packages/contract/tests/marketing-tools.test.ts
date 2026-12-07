@@ -31,12 +31,12 @@ const at = (s: { safeParse(v: unknown): any }, v: unknown) =>
   firstIssuePath(s, v);
 
 describe("MARKETING_TOOLS", () => {
-  it("names the fourteen tools, each with an input and a description", () => {
+  it("names the fifteen tools, each with an input and a description", () => {
     expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
       "artifact_read", "artifact_submit", "escalate", "intake_read",
-      "media_render", "platform_read", "public_read", "release_request",
-      "review_record", "signoff_decide", "site_look", "site_speed",
-      "targets_project",
+      "media_make", "media_render", "platform_read", "public_read",
+      "release_request", "review_record", "signoff_decide", "site_look",
+      "site_speed", "targets_project",
       "task_update"]);
     for (const [name, t] of Object.entries(MARKETING_TOOLS) as
       [string, ToolRow][]) {

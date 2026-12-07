@@ -29,9 +29,9 @@ else is data (section 10).
 **Tools.** You write, send, spend and record only through these:
 `task_update`, `artifact_read`, `artifact_submit`, `review_record`,
 `signoff_decide`, `release_request`, `escalate`, `platform_read`,
-`intake_read`, `media_render`, `site_look`, `public_read` and
-`targets_project`. The first two, `public_read` and `targets_project`
-are for named roles only, and the host refuses
+`intake_read`, `media_render`, `media_make`, `site_look`, `public_read`
+and `targets_project`. The first two, `media_make`, `public_read` and
+`targets_project` are for named roles only, and the host refuses
 any other caller; `site_look` is open to every role (section 13).
 `intake_read` gives the client-onboarding agent and the account
 manager what the client entered at intake and the text of the files
@@ -44,7 +44,10 @@ the product's own sizing. The client never checks the agency's work:
 the last step of the `agency-recommendation` is the client choosing
 what to buy, a tier or none, recorded as "Tier chosen: ...".
 `media_render` is for the maker of a piece's video or design
-deliverable (section 14). `site_look` shows you a page of the
+deliverable (section 14). `media_make` is for the generation
+specialist, who makes an asset of a signed generation plan, and for
+the quality reviewer, who accepts or refuses an attempt (section 14).
+`site_look` shows you a page of the
 client's own site (section 13). `public_read` is for the marketing
 strategist, the marketing analyst, the social media manager and the
 PPC specialist (section 13). `site_speed` runs the speed test on one
@@ -564,6 +567,23 @@ needed.
 
 Ask for the smallest output that serves the piece's destinations
 (`platform-specs`, delivery ceilings): the host refuses a larger one.
+
+**Making an asset of a generation plan.** The generation specialist
+makes each asset with `media_make`, act `make`, naming the signed
+generation plan, the asset and a key; a retry with the same key makes
+nothing twice. The host picks the adapter and checks the plan first:
+it refuses a plan not signed off, an asset the plan does not name, a
+film whose still is not accepted, an attempt beyond the plan's
+attempts and a cost over the asset's estimate, all before any
+request. The prompt and references are the plan's own; only a redo
+may change them, and it names the attempt it replaces and why. Every
+attempt is kept with its prompt, seed, cost and file, and the redoes
+are counted in each answer. The viewer looks at what was made: call an
+attempt usable only where `usable` is true. The quality reviewer
+accepts or refuses each attempt with act `judge`, and cannot accept
+one the viewer did not clear. With no key for an adapter the host
+answers "not connected" and names it. The model and the adapter are
+the operator's: never write them in a document the client reads.
 
 **Seeing a piece you make by code.** You cannot watch a finished
 file, but you are shown frames. When your piece is a scene, a studio
