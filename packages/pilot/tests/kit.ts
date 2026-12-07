@@ -100,7 +100,7 @@ export function operatorCosts() {
 
 /** The model of a test: it makes the calls the step asks for. */
 export function scripted(seen: MarketingTask[] = [],
-  opts: { excess?: number } = {}):
+  opts: { excess?: number; mutate?: (body: any) => void } = {}):
   (t: MarketingTask) => ModelSession {
   return (t) => ({ run: async (r) => {
     seen.push(t);
@@ -158,6 +158,9 @@ export function scripted(seen: MarketingTask[] = [],
               + "set-up and the fixes first; no piece is published.";
           }
         }
+      }
+      if (t.artifact === "agency-recommendation" && doc?.body) {
+        opts.mutate?.(doc.body);
       }
       await r.dispatch(c.tool, c.input);
     }
