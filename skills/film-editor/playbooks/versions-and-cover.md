@@ -24,9 +24,11 @@ ceilings; the titles; the cover candidates.
    Cut shorter versions from the locked master, never the reverse.
    YouTube Shorts allow up to three minutes [S1]; that is a ceiling, not
    a target.
-3. Short versions (a 6 or 15 second cut of a 22 second master): keep
-   the hook, drop development, keep one proof, keep the turn and the end.
-   Write the frame list. Each short version is its own `rough-cut`
+3. Short versions of a 22 second master: a 15 second cut keeps the hook,
+   one proof, the turn and the end; a 6 second cut keeps the hook, one
+   proof and the end, and has no turn
+   ([structure](../frameworks/short-film-structure.md)). Write the frame
+   list. Each short version is its own `rough-cut`
    version row, signed with the master or by the Director on request.
    Done when its story reads alone.
 4. Re-frame for another ratio shot by shot
@@ -36,9 +38,11 @@ ceilings; the titles; the cover candidates.
 5. Language versions: re-time the titles in the other language; the
    voice, if re-recorded, comes from the sound pass; do not stretch the
    picture to a longer voice. Done when each language has its own timing.
-6. Platform audio: a platform's own music rules (for example YouTube
-   Shorts' limits on song length [S1]) apply to the sound designer's
-   track; tell the `sound-designer` the destination so it chooses.
+6. Platform audio: a platform's own music rules apply to the sound
+   designer's track. YouTube says most songs in its Shorts library can
+   run 90 seconds in a three-minute Short, some 30 or 60, and that
+   Shorts under one minute are unchanged [S1]. Tell the `sound-designer`
+   the destination so it chooses.
 7. Cover: choose by [cover frame](../frameworks/cover-frame.md) for each
    version. Done when each destination has a cover or a stated reason.
 8. Name every file by the creative pattern of the plan; the version

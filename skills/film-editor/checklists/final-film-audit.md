@@ -28,8 +28,9 @@ person, person to confirm, not applicable. A pass needs evidence.
     it that the film lacks. Evidence: the shrunk stills.
 11. A11 Versions. Each version holds the master's claims and no new one.
     Evidence: strings compared.
-12. A12 Provenance. Content Credentials are kept; the label each
-    destination needs is stated. Evidence: file data [S10] and the table.
+12. A12 Provenance. The exported file is read for its Content Credentials
+    manifest [S10] and the result is written; the label each destination
+    needs is stated. Evidence: file data and the table.
 13. A13 Culture. Dress, gesture, setting, food and words are right for the
     audience; nothing offends the guide's rules [S16]. Evidence: frames
     and a person's confirmation where the check is judgment.
