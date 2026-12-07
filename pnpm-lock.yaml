@@ -531,6 +531,31 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/queue:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-host-pg':
+        specifier: workspace:*
+        version: link:../host-pg
+      '@payroll/marketing-runner':
+        specifier: workspace:*
+        version: link:../runner
+    devDependencies:
+      '@electric-sql/pglite':
+        specifier: 0.6.1
+        version: 0.6.1
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/runner:
     dependencies:
       '@anthropic-ai/claude-agent-sdk':

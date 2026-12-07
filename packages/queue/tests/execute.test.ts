@@ -1,0 +1,103 @@
+import { describe, expect, it } from "vitest";
+import {
+  enqueue, getUnit, QUEUE_DEFAULTS, reserve, setBudget, setLimits,
+  spendOf, workRound, type Handler, type Outcome,
+} from "../src";
+import { freshQueue, hand } from "./kit";
+
+const lim = (perMin: number) => [{ vendor: "model", keyId: "k",
+  dim: "input-tokens", perMin, perDay: null, sourceUrl: "https://x.test",
+  readOn: "2026-12-07" }];
+
+function handler(out: () => Outcome, tokens = 400, cost = 100): Handler {
+  return { plan: () => ({ costCeilingMicros: cost, needs: [{ vendor:
+    "model", keyId: "k", want: { "input-tokens": tokens } }] }),
+  run: async () => out() };
+}
+
+async function rig(out: () => Outcome, tokens?: number, cost?: number) {
+  const db = await freshQueue(), now = hand();
+  const o = { db, now, id: "w1", slots: 3, settings: QUEUE_DEFAULTS,
+    handlers: { work: handler(out, tokens, cost) } };
+  return { db, now, o };
+}
+const add = (db: any, now: any, id: string, client = "acme-co") =>
+  enqueue(db, now, { id, client, kind: "work" });
+
+describe("running units", () => {
+  it("runs, settles the cost and gives back what was not used",
+    async () => {
+      const { db, now, o } = await rig(() => ({ ok: true, costMicros: 30,
+        used: [{ "input-tokens": 100 }] }));
+      await setLimits(db, lim(1000));
+      await add(db, now, "u1");
+      expect(await workRound(o)).toBe(1);
+      expect((await getUnit(db, "u1"))!.state).toBe("done");
+      const day = new Date(now() + 4 * 3600e3).toISOString().slice(0, 10);
+      expect(await spendOf(db, "acme-co", day)).toMatchObject(
+        { spent: 30, reserved: 0 });
+      // 900 now fits: 400 reserved, 300 given back
+      expect((await reserve(db, now, "model", "k",
+        { "input-tokens": 900 })).ok).toBe(true);
+    });
+
+  it("puts a unit back with its time when a limit is full, and runs "
+    + "it then", async () => {
+    const { db, now, o } = await rig(() => ({ ok: true }), 600);
+    await setLimits(db, lim(1000));
+    await add(db, now, "u1");
+    await add(db, now, "u2", "rival-co");
+    expect(await workRound(o)).toBe(2);
+    const states = [(await getUnit(db, "u1"))!, (await getUnit(db, "u2"))!];
+    const back = states.find((u) => u.state === "queued")!;
+    expect(back.lastCause).toMatch(/limit: model input-tokens/);
+    expect(back.attempts).toBe(0);
+    expect(back.notBeforeMs).toBe(now() + 60_000);
+    expect(await workRound(o)).toBe(0);
+    now.add(60_000);
+    expect(await workRound(o)).toBe(1);
+    expect((await getUnit(db, back.id))!.state).toBe("done");
+  });
+
+  it("holds a unit that would pass the client's budget, and says so",
+    async () => {
+      const { db, now, o } = await rig(() => ({ ok: true, costMicros: 600 }),
+        1, 600);
+      await setBudget(db, "acme-co", 1000);
+      await add(db, now, "u1");
+      await add(db, now, "u2");
+      await workRound({ ...o, settings: { ...QUEUE_DEFAULTS,
+        perKind: 1 } });
+      await workRound({ ...o, settings: { ...QUEUE_DEFAULTS,
+        perKind: 1 } });
+      const held = [(await getUnit(db, "u1"))!, (await getUnit(db, "u2"))!]
+        .filter((u) => u.state === "held");
+      expect(held).toHaveLength(1);
+      expect(held[0]!.heldReason).toMatch(/budget.*operator/);
+    });
+
+  it("holds a request over a limit on its own, and lowers the rate on "
+    + "a vendor's slow down", async () => {
+    const { db, now, o } = await rig(() => ({ ok: false, cause: "429",
+      retryable: true, slowDown: { vendor: "model", keyId: "k",
+        retryAfterSec: 20 } }), 100);
+    await setLimits(db, lim(1000));
+    await add(db, now, "u1");
+    await workRound(o);
+    const u = (await getUnit(db, "u1"))!;
+    expect(u.state).toBe("queued");
+    expect(u.lastCause).toBe("429");
+    const r = await reserve(db, now, "model", "k", { "input-tokens": 1 });
+    expect(r).toMatchObject({ ok: false, atMs: now() + 20_000 });
+  });
+
+  it("fails a unit of a kind nobody handles, and a thrown run is a "
+    + "retry", async () => {
+    const { db, now, o } = await rig(() => { throw new Error("boom"); });
+    await enqueue(db, now, { id: "x", client: "acme-co", kind: "odd" });
+    await add(db, now, "u1");
+    await workRound(o);
+    expect((await getUnit(db, "x"))!.state).toBe("failed");
+    expect((await getUnit(db, "u1"))!.lastCause).toBe("boom");
+  });
+});

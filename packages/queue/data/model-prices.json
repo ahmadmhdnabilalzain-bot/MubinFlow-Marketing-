@@ -1,0 +1,32 @@
+{
+  "note": [
+    "US dollars for a million tokens, from the provider's pricing page.",
+    "Cache write is the five-minute form (1.25 times the input price);",
+    "cache read is the per-model multiplier the page gives.",
+    "A table older than maxAgeDays makes a cost estimate refuse."
+  ],
+  "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "readOn": "2026-12-07",
+  "maxAgeDays": 60,
+  "models": {
+    "claude-fable-5-2": {
+      "input": 8,
+      "output": 40,
+      "cacheWrite5m": 10,
+      "cacheRead": 0.2
+    },
+    "claude-opus-5-5": {
+      "input": 4,
+      "output": 20,
+      "cacheWrite5m": 5,
+      "cacheRead": 0.2
+    },
+    "claude-sonnet-5-5": {
+      "input": 2,
+      "output": 10,
+      "cacheWrite5m": 2.5,
+      "cacheRead": 0.1
+    }
+  },
+  "webSearchUsdPer1000": 10
+}
