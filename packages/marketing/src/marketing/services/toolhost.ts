@@ -1,4 +1,4 @@
-// The host side of the sixteen tools. It knows the calling agent, the
+// The host side of the tools. It knows the calling agent, the
 // client and the task from the run, never from the input; it parses
 // the input at the door, asks the engine and writes through the Store.
 import {
@@ -26,6 +26,13 @@ import { marketingToolTargets } from "./toolhost-targets-project";
 import { marketingToolRelease } from "./toolhost-release";
 import { marketingToolRender } from "./toolhost-render";
 import { marketingToolSite } from "./toolhost-site";
+import { marketingToolAd } from "./toolhost-ad";
+import { marketingToolBrandKit } from "./toolhost-brand-kit";
+import { marketingToolHour } from "./toolhost-hour";
+import { marketingToolMessage } from "./toolhost-message";
+import {
+  marketingToolModerate, marketingToolReply,
+} from "./toolhost-community";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
   type MarketingToolOptions, type MarketingToolPorts,
@@ -51,6 +58,9 @@ const TOOLS: Record<MarketingToolName,
   targets_project: marketingToolTargets,
   alarm_answer: marketingToolAlarm, learning_note: marketingToolNote,
   site_look: marketingToolSite,
+  brand_kit: marketingToolBrandKit, message_send: marketingToolMessage,
+  ad_build: marketingToolAd, reply_send: marketingToolReply,
+  comment_moderate: marketingToolModerate, hour_to_post: marketingToolHour,
 };
 
 /** True when any string anywhere in the value could be a card number. */

@@ -11,6 +11,7 @@ import {
 import type { MarketingFlagger } from "./flagger";
 import type { MakeAttempts } from "./make-attempts";
 import type { MakeRoute } from "./make-routes";
+import type { MarketingToolParts } from "./toolhost-parts-types";
 
 /** Why a tool call is refused; the message begins with the reason. */
 export const MARKETING_TOOL_REASONS = [
@@ -23,6 +24,7 @@ export const MARKETING_TOOL_REASONS = [
   "plan-refused", "redo-refused", "make-refused",
   "key-used", "already-decided", "not-usable",
   "not-offered", "source-refused", "site-refused",
+  "kit-refused", "no-consent",
 ] as const;
 /** A reason a tool call is refused. */
 export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
@@ -30,7 +32,7 @@ export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
 /** The ports the tool host works through. */
 export type MarketingToolPorts = Pick<MarketingPorts,
   "store" | "clock" | "audit" | "notify" | "connector" | "files"
-  | "media" | "viewer" | "site" | "publicFigures">;
+  | "media" | "viewer" | "site" | "publicFigures" | "people">;
 
 /** What the host knows of a run, and the input never says. */
 export type MarketingToolRun = {
@@ -59,6 +61,9 @@ export type MarketingToolOptions = {
   /** `media_make`: where attempts are kept (in memory if unset) and
    * the route table (the marketing package's own if unset). */
   make?: { attempts?: MakeAttempts; routes?: readonly MakeRoute[] };
+  /** The brand kit's package and the senders of messages; not
+   * connected if unset. */
+  parts?: MarketingToolParts;
 };
 
 /** Everything a tool needs. */

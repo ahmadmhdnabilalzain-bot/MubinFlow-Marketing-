@@ -7,6 +7,7 @@ export * from "./settings";
 export * from "./sync";
 export * from "./arabic";
 export * from "./toolhost";
+export * from "./toolhost-parts-types";
 export * from "./make-attempts";
 export * from "./make-attempts-store";
 export * from "./make-routes";

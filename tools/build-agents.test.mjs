@@ -250,19 +250,19 @@ test('the files in the repository are up to date with the data', () => {
   assert.match(run.stdout, /up to date/);
 });
 
-test('the real files carry the sixteen tools and no shell', () => {
+test('the real files carry the tools and no shell', () => {
   const dir = path.join(ROOT, 'agents');
   const ids = fs.readdirSync(dir);
   assert.equal(ids.length, 26);
   for (const id of ids) {
     const text = fs.readFileSync(path.join(dir, id, 'agent.md'), 'utf8');
     const names = [...text.matchAll(/^ {4}name: (\w+)$/gm)].map((m) => m[1]);
-    assert.deepEqual(names.sort(), ['alarm_answer', 'artifact_read',
-      'artifact_submit', 'escalate', 'intake_read', 'learning_note',
-      'media_make',
-      'media_render', 'platform_read',
-      'public_read', 'release_request', 'review_record', 'signoff_decide',
-      'site_look', 'targets_project', 'task_update']);
+    assert.deepEqual(names.sort(), ['ad_build', 'alarm_answer',
+      'artifact_read', 'artifact_submit', 'brand_kit', 'comment_moderate',
+      'escalate', 'hour_to_post', 'intake_read', 'learning_note',
+      'media_make', 'media_render', 'message_send', 'platform_read',
+      'public_read', 'release_request', 'reply_send', 'review_record',
+      'signoff_decide', 'site_look', 'targets_project', 'task_update']);
     assert.ok(!/name: bash|name: write|name: edit/.test(text));
   }
 });

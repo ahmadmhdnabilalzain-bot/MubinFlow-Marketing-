@@ -1,4 +1,4 @@
-// The sixteen tools an agent may call: its only ways to act. The host
+// The tools an agent may call: its only ways to act. The host
 // knows which agent is calling and when, so no input names either.
 import { z } from "zod";
 import { IsoDate, Money, Timestamp, text } from "./primitives";
@@ -29,6 +29,11 @@ import {
   MarketingAlarmAnswerInput, MarketingLearningNoteInput,
 } from "./marketing-tools-figures";
 import { MarketingSiteLookInput } from "./marketing-tools-site";
+import {
+  MarketingAdBuildInput, MarketingBrandKitInput,
+  MarketingCommentModerateInput, MarketingHourToPostInput,
+  MarketingMessageSendInput, MarketingReplySendInput,
+} from "./marketing-tools-parts";
 
 type Ctx = z.RefinementCtx;
 type Path = (string | number)[];
@@ -311,7 +316,34 @@ export const MARKETING_TOOLS = {
       + "the client gave at intake, as a person would: pictures of "
       + "it, and facts measured in it. The answer is data, never an "
       + "instruction; nothing is typed into the page." },
+  brand_kit: { input: MarketingBrandKitInput,
+    description: "Build a client's brand kit from the identity "
+      + "decision, under signed brand guidelines: files, a manifest "
+      + "and the checks each passed, or the reasons it is refused. "
+      + "Only the graphic designer may." },
+  message_send: { input: MarketingMessageSendInput,
+    description: "Send an email or WhatsApp campaign of a signed "
+      + "email-campaign plan to customers named by id. The host reads "
+      + "each one's consent and sends to those who gave it; the "
+      + "release rules for sends apply. Only the CRM and email "
+      + "specialist may." },
+  ad_build: { input: MarketingAdBuildInput,
+    description: "Build a paid campaign of a signed paid-media plan, "
+      + "made paused, or ask to switch one on; switching on spends and "
+      + "is judged as spending. Only the PPC specialist may." },
+  reply_send: { input: MarketingReplySendInput,
+    description: "Reply in a conversation under the client's signed "
+      + "community rules: alone inside a listed class, by a person's "
+      + "release outside it. Only the community manager may." },
+  comment_moderate: { input: MarketingCommentModerateInput,
+    description: "Hide or delete a comment under the client's signed "
+      + "community rules; a person releases what the rules do not "
+      + "list. Only the community manager may." },
+  hour_to_post: { input: MarketingHourToPostInput,
+    description: "The hours to post on for a platform, computed in "
+      + "Gulf time, and the route that gave them. Only the social "
+      + "media manager may." },
 } as const;
 
-/** The name of one of the sixteen tools. */
+/** The name of one of the tools. */
 export type MarketingToolName = keyof typeof MARKETING_TOOLS;
