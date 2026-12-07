@@ -9,6 +9,7 @@ import { MARKETING_TOOLS } from "./marketing-tools";
 export const MARKETING_HIDDEN_MODELS: readonly string[] = [
   "openai", "gpt image", "gpt-image", "elevenlabs", "eleven labs",
   "eleven v4", "eleven_v4", "eleven v4 turbo", "eleven_v4_turbo",
+  "eleven_text_to_sound_v3", "eleven text to sound",
   "eleven music", "fal", "fal.ai", "gemini", "nano banana",
   "nano-banana", "omni", "omni flash", "seedance", "bytedance",
   "kling", "veo", "sora", "runway", "midjourney", "imagen", "flux",
