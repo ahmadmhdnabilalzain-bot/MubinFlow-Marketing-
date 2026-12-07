@@ -205,10 +205,12 @@ proof on the owner's own company.
   (`int-b-join-finished-units.md`: the five finished units joined
   on the lead branch). The lead reads each, re-runs its checks and
   merges; live proofs wait for the owner's keys.
-- RUNNING since 23:29 UTC: `claude/p1-setup`
+- MERGED after the lead's check: `claude/p1-setup`
   (`p1-setup-and-order.md`: a self-serve client needs no
-  proposal, the choice writes the budget, the strategy waits for
-  the choice); `claude/p-roster` and eight pack writers
+  proposal, the choice writes the budget, the measurement plan
+  and the strategy wait for the choice; a profile says how the
+  client came).
+- RUNNING since 23:29 UTC: `claude/p-roster` and eight pack writers
   `claude/pack-<agent id>` (`p-roster-eight-agents.md`,
   `LEDGER.md` 4bf).
 - The first run with real models of the assessment stage, for
