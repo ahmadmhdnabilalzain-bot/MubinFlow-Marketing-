@@ -14,7 +14,7 @@ const who: string = e.reviewers[0]!;
 const D = "2026-12-04";
 const blocking = (id: string, ground = "fact", section = "summary") =>
   ({ id, text: "t", rule: "r", kind: "blocking" as const, ground, section });
-const move = (m: Partial<MarketingMove> & { kind: string }) =>
+const move = (m: Record<string, unknown>) =>
   m as unknown as MarketingMove;
 const review = (env: ReturnType<typeof envelope>, extra: object,
   by: string = who) => marketingApplyMove(env, move({ kind: "review", by,
