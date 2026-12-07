@@ -95,6 +95,20 @@ describe("youtube figures", () => {
     expect(p.posts.map((x: any) => x.id)).toEqual(["v1"]);
     expect(p.complete).toBe(false);
   });
+  it("can read YouTube only with the header known and a key", async () => {
+    const s = route();
+    const { f } = await ready(s);
+    expect(await f.can("c", "youtube")).toBe(true);
+    expect(await f.can("c", "instagram")).toBe(false);
+    const { options } = await rig();
+    const g = youtubeFigures({ ...options, http: s.http, now: () => NOW });
+    expect(await g.can("c", "youtube")).toBe(false);
+    const { options: bare } = await rig([]);
+    const h = youtubeFigures({ ...bare, http: s.http, now: () => NOW,
+      headerRead: { youtube: true } });
+    expect(await h.can("c", "youtube")).toBe(false);
+    expect(s.seen).toHaveLength(0);
+  });
   it("refuses other platforms, bad handles and no key", async () => {
     const s = route();
     const { f } = await ready(s);

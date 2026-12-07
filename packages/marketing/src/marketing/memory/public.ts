@@ -15,7 +15,8 @@ import {
 export function marketingPublicOff(): MarketingPublicFigures {
   const no = () => marketingRefuse("not-connected",
     "no public-figures source is connected in this version");
-  return marketingPublicMarkOff({ account: async () => no(),
+  return marketingPublicMarkOff({ can: async () => false,
+    account: async () => no(),
     posts: async () => no() });
 }
 
@@ -50,6 +51,7 @@ export function marketingScriptedPublic(clock: MarketingClock,
     return n.ok ? n.instant : "2026-12-06T09:00:00.000Z";
   }
   const port: MarketingPublicFigures = {
+    can: async (_c, p) => served.has(p),
     account: async (_c, w) => {
       calls.account += 1;
       if (!served.has(w.platform)) return marketingRefuse("not-offered",

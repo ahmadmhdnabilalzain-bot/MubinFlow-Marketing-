@@ -30,9 +30,10 @@ The whole structure sits in the block below.
 
 ## Where each leader is strong
 - One entry per leader: Leader (the agency's own label); Where it is
-  strong (a thing it does well, in words); Figure it rests on (as the
-  host computed it, with its count); Reading (the stored reading the
-  figure comes from: platform, handle, span or day).
+  strong (a thing it does well, in words); then either Figure it rests
+  on (as the host computed it, with its count) and Reading (the stored
+  reading: platform, handle, span or day), or Observed (what its own
+  pages show, with the date) where no source read it.
 
 ## What none of them does
 - One entry per thing no leader does: What; Basis (the figure or the

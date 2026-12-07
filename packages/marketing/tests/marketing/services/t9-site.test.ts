@@ -103,6 +103,16 @@ describe("site_look: what it refuses", () => {
       expect(said(a)).toMatch(/^internal/);
     }
   });
+  it("keeps what fits of a large page, with a note of what was cut",
+    async () => {
+      const { host } = await rig({ site: { tooMany: true } });
+      const a = ask(await host.call("site_look", LOOK));
+      expect(a.ok, a.message).toBe(true);
+      expect(a.output.facts.headings).toEqual({ measured: false,
+        why: "too large to keep whole: cut" });
+      expect(a.output.facts.page.value.title).toBe("Sunrise Bakery");
+      expect(a.output.pictures).toHaveLength(1);
+    });
   it("withholds page text that could be a card number", async () => {
     const { host } = await rig({ site: { title: "Pay 4111 1111 1111 1111" } });
     const a = ask(await host.call("site_look", LOOK));

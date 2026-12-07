@@ -20,6 +20,19 @@ describe("off unless a token is stored", () => {
   });
 });
 
+describe("can", () => {
+  it("is true for its platforms once the token is stored", async () => {
+    const on = await rig({ routes: [] });
+    for (const p of ["tiktok", "facebook", "instagram"] as const) {
+      expect(await on.provider.can("c", p)).toBe(true);
+    }
+    expect(await on.provider.can("c", "youtube")).toBe(false);
+    const off = await rig({ token: false, routes: [] });
+    expect(await off.provider.can("c", "tiktok")).toBe(false);
+    expect(off.seen).toHaveLength(0);
+  });
+});
+
 describe("the token", () => {
   it("goes in the Authorization header, never in the address", async () => {
     const r = await rig({ routes: [actor(TT, bakeryTikTok(1))] });
