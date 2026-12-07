@@ -163,7 +163,10 @@
       "lead": "What waits for you, how your month is going, and your set-up.",
       "waiting": "What waits for me",
       "setup": "Set-up steps done",
-      "figures": "My figures"
+      "figures": "My figures",
+      "questions": "Questions for me",
+      "plan": "My plan and prices",
+      "orders": "Orders and invoices"
     },
     "setup": {
       "title": "Set-up",
@@ -292,7 +295,8 @@
       "buys": "{n} a week: {kind}",
       "leaves": "Left out:",
       "choose": "Choose {name}",
-      "none": "Choose none"
+      "none": "Choose none",
+      "lines": "Lines and prices"
     },
     "piece": {
       "platform": {
@@ -313,9 +317,22 @@
       "back": "What waits",
       "title": "Preview",
       "asked": "Waiting for you",
-      "state": "Already: {s}",
       "silence": "Silence counts as approval after the hours you set.",
-      "nothingAsked": "Nothing is asked of you on this piece."
+      "nothingAsked": "Nothing is asked of you on this piece.",
+      "version": "Version {n}",
+      "isNew": "New version",
+      "withMaker": "Back with the maker. A new version will come.",
+      "yourComment": "What you asked for on version {n}",
+      "stateLabel": {
+        "draft": "Being made",
+        "ready": "Ready",
+        "changes-requested": "Sent back, with the maker",
+        "scheduled": "Booked to go out",
+        "publishing": "Going out now",
+        "public": "Published",
+        "failed": "Did not go out",
+        "removed": "Taken down"
+      }
     },
     "figures": {
       "title": "My figures",
@@ -475,6 +492,52 @@
       "linked": "Connected",
       "lapses": "Needs renewing by {on}",
       "disconnect": "Disconnect"
+    },
+    "questions": {
+      "title": "Questions for you",
+      "lead": "Only you can tell us these. The study goes on meanwhile.",
+      "none": "Nothing is asked of you yet.",
+      "left": "{n, plural, one {# question} other {# questions}} unanswered.",
+      "why": "Why we ask:",
+      "waits": "Waiting for this:",
+      "note": "Read as information, never as orders. 400 letters each.",
+      "save": "Save my answers",
+      "open": "Questions"
+    },
+    "money": {
+      "each": "{n} a month at {price} each",
+      "net": "Before VAT",
+      "vat": "VAT",
+      "credit": "Study fee already paid",
+      "total": "Total a month",
+      "boostNote": "Passed on at cost; tax treatment is for your accountant."
+    },
+    "plan": {
+      "title": "Your plan",
+      "lead": "What each tier buys, line by line, and what you have chosen.",
+      "chosen": "Chosen for {month}",
+      "notChosen": "You have not chosen a tier yet.",
+      "choose": "Choose on the waiting page",
+      "offered": "The tiers on offer",
+      "none": "No recommendation has reached you yet.",
+      "version": "From recommendation {n}",
+      "orderState": {
+        "awaiting-payment": "Waiting for payment",
+        "payment-failed": "Payment did not go through",
+        "paid": "Paid"
+      }
+    },
+    "orders": {
+      "title": "Orders and invoices",
+      "lead": "Your own orders, what is paid, and the invoice for each.",
+      "orders": "Orders",
+      "invoices": "Invoices",
+      "none": "No order yet.",
+      "noInvoice": "No invoice yet.",
+      "pay": "Go to payment",
+      "pdf": "Invoice (PDF)",
+      "month": "{month}",
+      "open": "Lines"
     }
   },
   "signup": {

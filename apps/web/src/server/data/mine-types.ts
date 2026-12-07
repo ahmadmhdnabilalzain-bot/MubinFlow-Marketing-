@@ -3,6 +3,11 @@
 export type PostView = {
   id: string; platform: string; kind: string; words: string;
   media: string[]; dueAt: string; state: string;
+  /** Which version this is: one more than the times the client has
+   * sent it back. */
+  version: number;
+  /** What the client said each time, oldest first. */
+  returned: { words: string; at: string }[];
 };
 
 export type AskDoc = {

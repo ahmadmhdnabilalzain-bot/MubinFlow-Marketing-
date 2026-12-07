@@ -3,9 +3,8 @@
 import type { Seat } from "../seat";
 import { POSTING } from "../../lib/platforms";
 import { seatFor, yes, type Result } from "./common";
+import { parseNotes } from "./mine-notes";
 import type { SetupView } from "./mine-types";
-
-const WHERE = /^Where: (.*)$/m;
 
 /** A link another unit found on the client's own site. The mark is
  * read loosely until that unit's field is final. */
@@ -36,9 +35,9 @@ export async function setupOf(seat: Seat, client: string):
       budgets: bu.ok, people: set?.replies != null },
     business: { en: p?.names.en ?? "", ar: p?.names.ar ?? "",
       sector: p?.sector ?? "", languages: p?.languages ?? ["en"],
-      where: WHERE.exec(i?.notesData ?? "")?.[1] ?? "" },
+      where: parseNotes(i?.notesData ?? "").where },
     files: i?.files ?? [], website: i?.website ?? "",
-    notes: (i?.notesData ?? "").replace(WHERE, "").trim(),
+    notes: parseNotes(i?.notesData ?? "").notes,
     links: (i?.socialLinks ?? []).map((l) => ({ platform: l.platform,
       url: l.url, found: found(l) })),
     connections: cons.flatMap((c) => c.ok && c.record.state !== "not-linked"
