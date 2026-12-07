@@ -3,7 +3,7 @@
 Artifact id `assessment-website`. Produced by the web developer, signed
 by the operations-manager; no reviewers. Needs only the signed
 `client-brief`. Written from outside: no access, no login. Body shape
-`MarketingAssessmentBody`. No number is promised as a result.
+`MarketingAssessmentBody`. No result is guaranteed.
 
 ```
 # The client's website, assessed from outside (`assessment-website`)
@@ -34,7 +34,7 @@ medium, low.
 
 ## Opportunities
 - O1 (small, now): <what would be done>. Because: F1, F3. Effect: <in
-  words, no figure>. Needs: <the access or answer>.
+  words, no guarantee>. Needs: <the access or answer>.
 
 Effort: small, medium, large. Can start: now, after-connection,
 needs-client.

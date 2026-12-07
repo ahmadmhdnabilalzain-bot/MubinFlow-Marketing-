@@ -4,15 +4,16 @@
 // offered; a client without a grant is "not offered" so a host may go
 // on to another adapter.
 import {
-  marketingOk, marketingRefuse,
+  marketingNameAbsent, marketingPublicHandleOf,
+  type MarketingPublicAccount, type MarketingPublicPost,
+} from "@payroll/contract";
+import {
+  marketingOk, marketingRefuse, type MarketingPublicFigures,
 } from "@payroll/marketing/marketing";
 import type { MetaCtx } from "./ctx";
 import { graph, isCursor, type Json } from "./graph";
 import { kindOf } from "./ig-posts";
 import { openSession } from "./session";
-import type {
-  MarketingPublicAccount, MarketingPublicFigures, MarketingPublicPost,
-} from "./shape";
 
 type Port = MarketingPublicFigures;
 const HANDLE = /^[A-Za-z0-9._]{1,30}$/;
@@ -20,14 +21,15 @@ const ACCOUNT = "id,username,name,followers_count,follows_count,"
   + "media_count";
 const MEDIA = "id,media_type,media_product_type,timestamp,permalink,"
   + "caption,like_count,comments_count,view_count,media_url";
+const SOURCE = { kind: "instagram-business-discovery" } as const;
 const GIVEN_NEVER = [
   { what: "verified", why: "business discovery names no such field" },
 ];
+const NOT_GIVEN = "Meta did not give it for this account";
 const POST_NEVER = "shares, saves and length are not given through "
   + "business discovery (IG Media page)";
 
-const clean = (h: unknown) => typeof h === "string"
-  ? h.replace(/^@/, "") : "";
+const clean = marketingPublicHandleOf;
 const num = (v: unknown) => typeof v === "number" && v >= 0 ? v : undefined;
 const at = (ctx: MetaCtx) => ctx.o.clock.now().then((t) =>
   t.ok ? t.instant : "1970-01-01T00:00:00.000Z");
@@ -45,9 +47,12 @@ async function grant(ctx: MetaCtx, client: string, platform: string) {
 }
 
 function wrongCode(r: { code: string; message: string }) {
-  const code = ["rate-limited", "token-lapsed"].includes(r.code)
-    ? r.code : "platform-error";
-  return marketingRefuse(code as "platform-error", r.message);
+  if (r.code === "rate-limited") {
+    return marketingRefuse("rate-limited", r.message);
+  }
+  const lapsed = r.code === "token-lapsed"
+    ? "the client's Meta grant has lapsed: link again. " : "";
+  return marketingRefuse("provider-error", lapsed + r.message);
 }
 
 function toPost(handle: string, m: Json, readAt: string):
@@ -64,7 +69,7 @@ MarketingPublicPost {
     ...(typeof m.caption === "string" ? { captionData: m.caption } : {}),
     ...(typeof m.media_url === "string" ? { mediaAddress: m.media_url }
       : {}),
-    readAt, source: "instagram-business-discovery" };
+    readAt, source: SOURCE };
 }
 
 /** The Instagram adapter of the public figures port. */
@@ -82,8 +87,8 @@ export function metaPublicFigures(ctx: MetaCtx): Port {
       if (!r.ok) return wrongCode(r);
       const b = r.json.business_discovery as Json | undefined;
       if (!b) return marketingRefuse("not-found", "Meta returned no account");
-      const account: MarketingPublicAccount = { platform: "instagram",
-        handle: String(b.username ?? handle),
+      const body: Omit<MarketingPublicAccount, "notRead"> = {
+        platform: "instagram", handle: clean(b.username ?? handle),
         address: `https://www.instagram.com/${b.username ?? handle}/`,
         ...(typeof b.name === "string" ? { nameData: b.name } : {}),
         ...(num(b.followers_count) !== undefined
@@ -92,8 +97,9 @@ export function metaPublicFigures(ctx: MetaCtx): Port {
           ? { following: num(b.follows_count)! } : {}),
         ...(num(b.media_count) !== undefined
           ? { postCount: num(b.media_count)! } : {}),
-        readAt: await at(ctx), source: "instagram-business-discovery",
-        notRead: GIVEN_NEVER };
+        readAt: await at(ctx), source: SOURCE };
+      const account = { ...body, notRead: marketingNameAbsent(body,
+        GIVEN_NEVER, NOT_GIVEN) };
       return marketingOk({ account });
     },
     posts: async (client, i) => posts(ctx, client, i),
@@ -129,11 +135,11 @@ async function posts(ctx: MetaCtx, client: string,
       .map((x) => toPost(handle, x, readAt)));
     after = m?.paging?.cursors?.after;
     if (old >= 0 || !after || rows.length === 0) { complete = true; break; }
-    if (!isCursor(after)) return marketingRefuse("platform-error",
+    if (!isCursor(after)) return marketingRefuse("provider-error",
       "Meta gave a paging cursor that cannot be used");
     if (seen.has(after)) break;
     seen.add(after);
   }
   return marketingOk({ posts: out.slice(0, max), complete,
-    notRead: [{ what: "shares, saves, length", why: POST_NEVER }] } as never);
+    notRead: [{ what: "shares, saves, length", why: POST_NEVER }] });
 }

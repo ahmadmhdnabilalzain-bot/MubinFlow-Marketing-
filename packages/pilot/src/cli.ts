@@ -19,6 +19,8 @@ async function run(folder: string) {
   const parallel = d.decisions.parallel
     ?? (Number.isInteger(fromEnv) && fromEnv >= 1 ? fromEnv : undefined);
   const o = await openPilot({ folder, root: ROOT, maxRuns,
+    sources: { ...(d.decisions.link ? { link: d.decisions.link } : {}),
+      ...d.decisions.sources },
     ...(parallel === undefined ? {} : { parallel }),
     ...(process.env["MARKETING_PILOT_CLAUDE"] ? { claude:
       process.env["MARKETING_PILOT_CLAUDE"] } : {}) });

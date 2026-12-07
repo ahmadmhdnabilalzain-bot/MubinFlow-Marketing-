@@ -18,6 +18,7 @@ import {
   marketingFinanceOff, marketingMediaOff, marketingPeopleOff,
   marketingSiteOff, marketingViewerOff,
 } from "./off";
+import { marketingPublicOff } from "./public";
 import {
   marketingDemoPayments, type MarketingPaymentHands,
 } from "./payments";
@@ -91,6 +92,7 @@ export function marketingMemoryHost(
     runner: marketingScriptedRunner({ clock: clock.port, ids, scriptFor }),
     connector: connector.port,
     media: marketingMediaOff(), viewer: marketingViewerOff(),
+    publicFigures: marketingPublicOff(),
     site: marketingSiteOff(),
   };
   return { ports, capabilities, ids, test: { clock: clock.test,

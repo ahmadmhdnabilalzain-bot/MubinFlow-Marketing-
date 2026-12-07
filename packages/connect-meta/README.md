@@ -10,8 +10,10 @@ comments and (on a Page) removes a post; campaigns, audiences, boosts
 and limits, `readSpend`, `readInvoices` and `handleCallback` refuse
 `operation-not-offered`. `signIn` is the server's half of the
 client's sign-in (pages read 2026-12-06; see "Writing" below).
-`publicFigures` is the port of `src/shape.ts` (a stand-in for the
-product's own until the join).
+`publicFigures` is the product's own port
+(`MarketingPublicFigures`) and answers its two records. A lapsed
+grant answers `provider-error` and says to link again; a client with
+no Instagram grant answers `not-offered`, so a host goes on.
 
 ## What it does
 

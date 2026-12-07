@@ -32,6 +32,9 @@ import {
   MarketingClientRequest, MarketingClientChange,
   marketingDocumentStorageKey,
   MarketingExpertChoice, MarketingExpertUse,
+  MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
+  marketingPublicAccountKey, marketingPublicPostKey,
+  MarketingGrowthTargets, MarketingPublishedFigures,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -120,6 +123,17 @@ export const MARKETING_COLLECTIONS = {
   document: def(MarketingStoredDocument, marketingDocumentStorageKey),
   "expert-choice": def(MarketingExpertChoice, (r) => r.id),
   "expert-use": def(MarketingExpertUse, (r) => r.id, true),
+  // A reading of a public account for a day, a reading of a public
+  // post for a day, and what each task has read (its limits).
+  "public-account": def(MarketingPublicAccount,
+    marketingPublicAccountKey),
+  "public-post": def(MarketingPublicPost, marketingPublicPostKey),
+  "public-use": def(MarketingPublicUse, (r) => r.task),
+  // The machine's targets for a period: the plan and the tiers show
+  // these rows. Published figures: operator data, like the cost table.
+  targets: def(MarketingGrowthTargets, (r) => r.period),
+  "published-figures": def(MarketingPublishedFigures,
+    (r) => String(r.version)),
 } as const;
 
 /** The name of a collection. */

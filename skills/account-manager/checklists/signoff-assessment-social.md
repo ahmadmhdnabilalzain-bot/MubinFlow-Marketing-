@@ -27,7 +27,7 @@ and due date, and the assessment is returned.
 9. [ ] The top three are what the client would feel first, in order.
 10. [ ] `doNot` names at least one habit the client may want to keep
         that the maker advises against, with why.
-11. [ ] No number is promised as a result; no follower target.
+11. [ ] No result is guaranteed; a target belongs to the targets record.
 12. [ ] A claim or offer in an account's posts is flagged under the
         compliance pack, not judged here.
 

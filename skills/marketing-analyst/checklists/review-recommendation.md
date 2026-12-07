@@ -20,10 +20,12 @@ word in the document claims more than the data can bear.
 3. [!] Baselines are stated with their grade and date, or are
        "Not known:" with how they will be found; no before-and-after is
        implied without one.
-4. [!] No target is written as a result; no return on ad spend, cost
-       per result, ranking or follower number is promised. Break-even
-       talk, if any, is on contribution, not revenue.
-5. [!] Any finding about tracking (what fires, what counts) is
+4. [!] Each tier's targets are the record's rows, each a number with
+       its basis, stated as a target; no result is guaranteed, no return
+       on ad spend, cost per result, ranking or follower number is
+       promised. Break-even talk, if any, is on contribution, not
+       revenue.
+5. [ ] Any finding about tracking (what fires, what counts) is
        `inferred` unless seen in a tool; a tracking check is an early
        action when the dossier's funnel baseline rests on assumed
        figures.
