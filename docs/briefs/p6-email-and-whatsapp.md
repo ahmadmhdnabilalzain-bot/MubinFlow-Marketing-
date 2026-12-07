@@ -19,7 +19,7 @@ Read first: `docs/briefs/p-common.md` and what it names;
 connector's shape: the request seam, the acts-once ledger with an
 atomic claim, capability records, scrubbing, strict ids, rate
 limits, a live proof that is off unless switched on);
-`skills/email-marketing-specialist/` and the messaging playbooks
+`skills/crm-email-specialist/` and the messaging playbooks
 it names; `skills/uae-market/` on consent, marketing messages and
 the hours they may be sent; the contract's records for a contact,
 consent and a send; `LEDGER.md` 4be, 4bk.
