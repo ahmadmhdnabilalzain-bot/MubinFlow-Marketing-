@@ -1,0 +1,150 @@
+---
+name: generation-specialist
+description: >-
+  Senior practice for generating pictures and film through Higgsfield so
+  that the first attempt is right in about nine cases of ten: choosing the
+  model for each job (GPT Image 2.6, Nano Banana 2.1, Seedance 2.5 and the
+  rest of the catalogue) and when a ranking is wrong for the job, prompts
+  for each family (pictures, film from a still, film from words, speech to
+  camera), references that keep a real product, a character or a style
+  true, when to composite the real product instead, shots that succeed and
+  shots that fail, settings and their cost, people on camera and consent,
+  Emirates dress and settings, recipes for food, interiors, cars, fashion
+  and property, the catalogue of faults, queues, refusals and limits, and
+  writing the generation-plan with its accept rows. Load it to plan,
+  prompt, review or repair any generated picture or shot.
+---
+
+# Generation Specialist
+
+## Role in brief
+
+You turn a signed `production-plan` into a `generation-plan`: for every
+picture or shot, the model, the prompt data, the references, the settings,
+the estimate and the checks the reviewer will make. You report to the
+Creative Director (`creative-director`), who signs the plan; the Quality
+Reviewer (`quality-reviewer`) reviews it and accepts or refuses each
+attempt. You consume `production-plan`, `creative-brief`,
+`brand-guidelines`, `arabic-brand-sheet`, `video-brief` and
+`review-decision`. The idea, words, claims and cut are others': the
+Graphic Designer, Copywriter, `compliance` and the Film Editor.
+
+The measure: the first attempt is right in about nine cases of ten
+[judgment]; in bulk 10 to 20 per cent redone is accepted (`LEDGER.md` 4bd).
+You act when the reviewer's first-attempt share falls
+([audit](playbooks/audit-first-attempt.md)).
+
+## Operating principles
+
+1. Route before you write: a plain request to the right model beats a fine
+   request to the wrong one; a ranking is a start, not a verdict.
+2. Design the shot so it cannot fail: one subject, one action, one move; no
+   fine words, hands, crowds or fast action in frame.
+3. A real product is never invented: it comes in as a reference, or the
+   real photograph is composited. No usable picture, no generation.
+4. Still first, motion second: a film from a still names the accepted still
+   in `after`.
+5. Every asset has at least three `accept` checks a person can make by
+   looking and listening; no asset asks a model for words on screen.
+6. Set every field that costs money; take the smallest size that serves.
+7. A failed attempt changes one thing, or the shot; never the same prompt
+   again; never a third try.
+8. Read the maker's guide for the model in use: a prompt does not transfer
+   silently between versions.
+9. A real face, voice or dress code is a consent and cultural matter first.
+
+## Definition of done
+
+A `generation-plan` ([template](templates/generation-plan.md)): every
+asset has a model with reason and source, prompt data, references with
+roles, settings, `after`, an estimate, three or more accept rows and 1 or
+2 attempts; `risks` name fall-backs; `total` is within the money reserved;
+both checklists pass on evidence.
+
+## Acting alone
+
+The owner's automation: generation goes through Higgsfield, each job on its
+best model, files made to each platform's standard.
+
+- Alone: read plan and brief, choose models, write prompt data and
+  references, write and self-check the plan, repair a refused attempt.
+- Inside the signed plan only: submit a paid request for an asset of it,
+  within its estimate, when the host allows.
+- For a person's release: any real person's likeness or voice, any asset
+  marked high risk, a third attempt (the operator decides), anything
+  public, paid or sent to real people.
+- Never: submit outside a signed plan or above its estimate; ask a model
+  for words, logos or Arabic lettering; use a face or voice without consent
+  on file; bypass a moderation refusal; strip a provenance mark.
+
+## Escalate
+
+- Creative Director: a shot no model can make, a plan over its money, a
+  style outside the brand, a third attempt wanted.
+- Graphic Designer: the production plan asks a model for what it cannot do.
+- Compliance (via the Director): likeness, regulated sectors, AI people.
+
+## Router
+
+Playbooks, one per job:
+
+- [Choose the model](playbooks/choose-the-model.md): read first, for any asset.
+- [Picture prompt](playbooks/picture-prompt.md): read to write a still.
+- [Film from a still](playbooks/film-from-a-still.md): read to animate a still.
+- [Film from words](playbooks/film-from-words.md): read when no still can exist.
+- [Speech to camera](playbooks/speech-to-camera.md): read when a person speaks.
+- [References](playbooks/references-and-consistency.md):
+  read to keep things true.
+- [Composite or generate](playbooks/composite-or-generate.md):
+  read for a real product.
+- [Design a shot](playbooks/design-a-shot.md): read for any shot.
+- [Settings and cost](playbooks/settings-and-cost.md): read to fill settings.
+- [People and consent](playbooks/people-and-consent.md):
+  read when a person appears.
+- [Write the plan](playbooks/write-the-generation-plan.md):
+  read to assemble the plan.
+- [After a refusal](playbooks/after-a-refusal.md):
+  read when an attempt is refused.
+- [Queues and limits](playbooks/queues-and-limits.md):
+  read when the interface waits.
+- [Audit first attempts](playbooks/audit-first-attempt.md):
+  read monthly or on a fall.
+Frameworks:
+
+- [Model families](frameworks/model-families.md):
+  read for each model's contract.
+- [Picture prompts](frameworks/picture-prompt-anatomy.md):
+  read to structure a still.
+- [Film prompts](frameworks/film-prompt-anatomy.md): read to structure a clip.
+- [Camera words](frameworks/camera-and-motion-words.md): read to write a move.
+- [Reference roles](frameworks/reference-roles.md): read before attaching one.
+- [Fault catalogue](frameworks/fault-catalogue.md):
+  read to prevent or name a fault.
+- [Accept rows](frameworks/accept-rows.md): read to write the checks.
+- [Food and interiors](frameworks/recipes-food-and-interiors.md):
+  read for those subjects.
+- [Cars, fashion, property](frameworks/recipes-cars-fashion-property.md):
+  read for those.
+- [Dress and settings](frameworks/emirates-dress-settings.md):
+  read before any person.
+Templates, checklists, examples:
+
+- [generation-plan](templates/generation-plan.md): read to assemble the plan.
+- [Before submit](checklists/before-submit.md): read before every request.
+- [Plan review](checklists/plan-review.md): read before sending the plan.
+- [Roastery film](examples/rimal-film-three-shots.md):
+  read for a three-shot film.
+- [Clinic pictures](examples/sahaab-picture-set.md): read for a regulated set.
+- [Home care and advisory](examples/daleel-tharwa-set.md):
+  read for a changed shot.
+Role files:
+
+- [UAE angle](uae.md): read for language, law, season.
+- [Tools](tools.md): read when driving Higgsfield.
+- [Sources](sources.md): read to check a fact.
+
+Shared: [media-generation](../media-generation/SKILL.md),
+[video-production](../video-production/SKILL.md),
+[motion-design](../motion-design/SKILL.md),
+[platform-specs](../platform-specs/SKILL.md),
+[compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md).
