@@ -45,10 +45,11 @@ Do the steps in this order on any shot; the order changes the result:
 1. Stabilise and repair the plate (repair, steady).
 2. Remove and clean up (clean plate before anything is added).
 3. Enlarge the plate, if it must be (before inserts, never after).
-4. Track the plate; cut out and place the insert.
-5. Match light, shadow, reflection, colour, grain.
-6. Graphics over the result.
-7. Add frames last, only if the speed needs them, then recheck.
+4. Retime the plate, only if the speed needs it (before inserts: a
+   retimed composite smears the insert's edge and freezes its grain).
+5. Track the plate; cut out and place the insert.
+6. Match light, shadow, reflection, colour, grain at the output rate.
+7. Graphics over the result, then recheck the whole shot.
 
 ## Decision points
 
@@ -71,7 +72,8 @@ A work list that becomes the rows of the `composite-pass`
 ## Failure modes
 
 - Starting work before the lock, then a cut moves and a track is lost.
-- Enlarging after the insert is placed: the insert goes soft.
+- Enlarging or retiming after the insert is placed: the insert goes
+  soft or morphs.
 - Treating "the product looks off" as a composite job when the shot
   was generated with the wrong product: replace the shot.
 

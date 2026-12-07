@@ -18,9 +18,14 @@ Colourist's.
   deviation of luma over a 32 px patch on a plain wall), then add noise
   to the insert to match within 20 per cent. Starting range 1 to 3 per
   cent of full scale. [judgment]
-- Add grain to the insert after all other steps, as one pass over
-  the composite when the whole shot is rebuilt; per-layer grain
-  double-counts.
+- Grain is a layer over the frame, not a texture on the object. Make
+  it fresh on every frame, at the insert's pixels, and never move,
+  track or scale it with the insert. Add it after all other steps on
+  the insert only; a whole-frame pass is for a shot rebuilt from clean
+  layers, since it would double-count the plate's own grain.
+- A retimed plate holds or blends its grain with its frames: put the
+  insert's grain at the output frame rate, or a slowed plate shows
+  frozen grain beside live grain. [judgment]
 - Denoising a plate before an insert is placed is allowed only to repair
   a fault (repair playbook); strong denoise makes the insert stand out
   as the one thing with texture.
@@ -48,7 +53,14 @@ Colourist's.
 - **Product colour truth**: where a product's own colour is the claim
   (a coffee label green, a uniform), the colour is held to the brand
   reference within the tolerance the brand sheet sets; the match to the
-  plate moves light, not hue.
+  plate moves light, not hue. To test it, estimate the plate's light
+  colour from a neutral (the pack's white, a grey wall), divide it
+  out of the product's colour patch, and measure the CIELAB colour
+  difference (delta E 2000) against the supplied photograph or brand
+  value. Starting limit 3, where delta E 1 is the design unit of a
+  just noticeable difference [S32]. [judgment] A warm lamp makes a
+  green label read olive: that is the light and passes; a green that
+  has gone olive after the light is divided out fails.
 - A compositor corrects with a simple, recorded transform; a grade
   can be written as ASC CDL: slope, offset and power per channel, and
   saturation, with `out = (in x slope + offset) ^ power` [S8]. Give the
@@ -87,3 +99,4 @@ noise applied on purpose to randomise the step error and hide bands
 - Added noise that moves with the object, not the frame (the grain is
   glued to the insert): grain is a layer over the frame.
 - Dither added and then removed by a denoise.
+- Frozen grain on a slowed shot.

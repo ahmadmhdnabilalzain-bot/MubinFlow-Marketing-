@@ -43,9 +43,15 @@ the `generation-plan` (for a generated shot, a re-take may be cheaper).
    difference matches its neighbour within 1 percentage point; more is
    "boiling". [judgment] Check a still of the patch at 100 per cent for
    a repeated texture tile.
-6. For a logo on a generated product: the correct artwork is placed
-   over the area (supplied, tracked) rather than "painted out"; a
-   blank pack shows as an error.
+6. For a logo on a generated product, ask what the shot must show. A
+   real product of the client's (or one it services): the supplied
+   artwork is placed over the area and tracked; a blank panel there
+   reads as an error. A generic unit that only has to be believable:
+   rebuild the panel from the supplied photograph of the same unit
+   type, with no readable text, and check that nothing a real unit
+   carries (a rating plate, a maker's badge) is missing in a way a
+   viewer would notice. Either way the patch carries the plate's light,
+   grain and track; "painted out" with a fill is never the answer.
 
 ## Decision points
 
