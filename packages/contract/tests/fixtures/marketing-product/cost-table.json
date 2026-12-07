@@ -142,6 +142,190 @@
           "source": "Demo setting for tests"
         }
       ]
+    },
+    {
+      "kind": "story",
+      "craft": "single-picture",
+      "per": "piece",
+      "defaultLength": 1,
+      "typicalCost": 297200,
+      "asOf": "2026-12-06",
+      "source": "Parts below, 2026-12-06",
+      "parts": [
+        {
+          "part": "generation",
+          "micros": 67200,
+          "basis": "price-table",
+          "asOf": "2026-12-06",
+          "source": "Google price table, tokens x rate, 2 attempts",
+          "attempts": 2
+        },
+        {
+          "part": "finishing",
+          "micros": 20000,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "sound",
+          "micros": 0,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "agents",
+          "micros": 150000,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "review",
+          "micros": 60000,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        }
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "search-month",
+      "service": "search",
+      "name": "Search optimisation",
+      "typicalCost": 7500000,
+      "asOf": "2026-12-01",
+      "source": "Demo setting for tests",
+      "parts": [
+        {
+          "part": "generation",
+          "micros": 0,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "finishing",
+          "micros": 0,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "sound",
+          "micros": 0,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "agents",
+          "micros": 6000000,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "review",
+          "micros": 1500000,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        }
+      ]
+    },
+    {
+      "id": "website-month",
+      "service": "website",
+      "name": "Website upkeep",
+      "typicalCost": 5000000,
+      "asOf": "2026-12-01",
+      "source": "Demo setting for tests",
+      "parts": [
+        {
+          "part": "generation",
+          "micros": 0,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "finishing",
+          "micros": 0,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "sound",
+          "micros": 0,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "agents",
+          "micros": 4000000,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "review",
+          "micros": 1000000,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        }
+      ]
+    },
+    {
+      "id": "email-month",
+      "service": "email",
+      "name": "Email programme",
+      "typicalCost": 3800000,
+      "asOf": "2026-12-01",
+      "source": "Demo setting for tests",
+      "parts": [
+        {
+          "part": "generation",
+          "micros": 0,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "finishing",
+          "micros": 0,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "sound",
+          "micros": 0,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "agents",
+          "micros": 3000000,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        },
+        {
+          "part": "review",
+          "micros": 800000,
+          "basis": "setting",
+          "asOf": "2026-12-01",
+          "source": "Demo setting for tests"
+        }
+      ]
     }
   ]
 }

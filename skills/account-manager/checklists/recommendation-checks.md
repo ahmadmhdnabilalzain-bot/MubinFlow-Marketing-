@@ -20,6 +20,9 @@ Run it yourself first. Each item passes or fails on evidence.
       `sizing` answer for its sum, dated, and inside what an account
       keeps. A tier with no publishing action names no piece and says
       what its sum buys.
+- [ ] Pieces are named as a client reads them, each with its price from
+      the product; services apart from content are lines of their own;
+      no model, provider or tool is named.
 - [ ] Each tier says that work making no piece is priced by the
       operator's price screen.
 - [ ] Each tier holds different actions and leaves out something.

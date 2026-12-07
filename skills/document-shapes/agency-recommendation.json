@@ -448,14 +448,61 @@
                     "shoppable"
                   ]
                 },
+                "presents": {
+                  "type": "string",
+                  "enum": [
+                    "picture-post",
+                    "carousel",
+                    "reel",
+                    "short-film",
+                    "story",
+                    "creator-film"
+                  ]
+                },
+                "lengthSeconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 600
+                },
                 "perWeek": {
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 9007199254740991
                 },
+                "priceEach": {"$ref": "#/$defs/__schema21"},
                 "reason": {"type": "string", "minLength": 1, "maxLength": 200}
               },
-              "required": ["platform", "kind", "perWeek", "reason"],
+              "required": [
+                "platform",
+                "kind",
+                "presents",
+                "perWeek",
+                "priceEach",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string",
+                  "enum": [
+                    "search",
+                    "website",
+                    "conversion",
+                    "email",
+                    "messaging"
+                  ]
+                },
+                "workId": {"type": "string", "minLength": 1, "maxLength": 40},
+                "name": {"type": "string", "minLength": 1, "maxLength": 80},
+                "priceMonthly": {"$ref": "#/$defs/__schema21"}
+              },
+              "required": ["service", "workId", "name", "priceMonthly"],
               "additionalProperties": false
             }
           },
@@ -519,6 +566,7 @@
           "monthlyContent",
           "monthlyBoosting",
           "plan",
+          "services",
           "otherWork",
           "holds",
           "leavesOut",

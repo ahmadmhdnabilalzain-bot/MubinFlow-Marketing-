@@ -48,10 +48,16 @@ async function planOf(r: { dispatch: (n: string, i: unknown) =>
     budget: sum, days: 30 });
   const j = JSON.parse(q.text.split("\n")[1] ?? "{}");
   const held = (j.output?.sizing?.perWeek?.perKind ?? []) as {
-    kind: string; count: number }[];
-  return held.filter((k) => k.count > 0).slice(0, 2).map((k, i) => ({
-    platform: "instagram", kind: k.kind, reason: `A steady ${k.kind}.`,
-    perWeek: i === 0 && excess > 0 ? k.count + excess : 2 }));
+    kind: string; count: number; price: string;
+    lengthEachSeconds?: number }[];
+  const presents: Record<string, string> = { image: "picture-post",
+    "short-video": "reel", carousel: "carousel", story: "story" };
+  return held.filter((k) => k.count > 0 && presents[k.kind]).slice(0, 2)
+    .map((k, i) => ({ platform: "instagram", kind: k.kind,
+      presents: presents[k.kind], priceEach: k.price,
+      ...(k.lengthEachSeconds ? { lengthSeconds: k.lengthEachSeconds }
+        : {}), reason: `A steady ${k.kind}.`,
+      perWeek: i === 0 && excess > 0 ? k.count + excess : 2 }));
 }
 
 /** The model of a test: it makes the calls the step asks for. */
@@ -78,6 +84,7 @@ export function scripted(seen: MarketingTask[] = [],
         for (const x of tiers.tiers) {
           const social = (id: string) => tiers.programme?.find((a) =>
             a.id === id)?.discipline === "social";
+          (x as unknown as { services: unknown[] }).services = [];
           x.plan = x.holds.some(social) ? await planOf(r,
             x.monthlyContent, opts.excess ?? 0) : [];
           // a sum too small to hold a piece holds no publishing action

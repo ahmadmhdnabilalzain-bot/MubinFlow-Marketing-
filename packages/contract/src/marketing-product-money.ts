@@ -64,17 +64,9 @@ const CostPart = z.strictObject({
 });
 export type MarketingCostPart = z.infer<typeof CostPart>;
 
-const CostRow = z.strictObject({
-  kind: MarketingContentKind,
-  craft: MarketingCraft,
-  per: MarketingCostUnit,
-  defaultLength: z.number().int().min(1),
-  /** The sum of the parts; 0 while a part is missing. */
-  typicalCost: MarketingUsdMicros,
-  asOf: IsoDate,
-  source: text(1, 300),
-  parts: z.array(CostPart).min(1),
-}).superRefine((r, ctx) => {
+/** The rules a list of parts keeps, for a row and for a kind of work. */
+function partsRule(r: { typicalCost: number;
+  parts: z.infer<typeof CostPart>[] }, ctx: z.RefinementCtx) {
   const bad = (path: (string | number)[], message: string) =>
     ctx.addIssue({ code: "custom", path, message });
   const ids = r.parts.map((p) => p.part);
@@ -94,7 +86,40 @@ const CostRow = z.strictObject({
   if (!all && r.typicalCost !== 0) {
     bad(["typicalCost"], "a cost with a missing part is 0");
   }
-});
+}
+
+const CostRow = z.strictObject({
+  kind: MarketingContentKind,
+  craft: MarketingCraft,
+  per: MarketingCostUnit,
+  defaultLength: z.number().int().min(1),
+  /** The sum of the parts; 0 while a part is missing. */
+  typicalCost: MarketingUsdMicros,
+  asOf: IsoDate,
+  source: text(1, 300),
+  parts: z.array(CostPart).min(1),
+}).superRefine(partsRule);
+
+/** The services a client may buy apart from content. */
+export const MARKETING_WORK_SERVICES = [
+  "search", "website", "conversion", "email", "messaging",
+] as const;
+export const MarketingWorkService = z.enum(MARKETING_WORK_SERVICES);
+export type MarketingWorkService = z.infer<typeof MarketingWorkService>;
+
+/** The cost of a month of a service that makes no piece: its own
+ * interfaces' cost, in the same parts. The price is the multiplier
+ * times this cost. */
+const WorkRow = z.strictObject({
+  id: text(1, 40),
+  service: MarketingWorkService,
+  /** What a client reads: plain, with no model, provider or tool. */
+  name: text(1, 80),
+  typicalCost: MarketingUsdMicros,
+  asOf: IsoDate,
+  source: text(1, 300),
+  parts: z.array(CostPart).min(1),
+}).superRefine(partsRule);
 
 /** What one piece of each kind typically costs to make. Key: the
  * version. */
@@ -102,7 +127,14 @@ export const MarketingCostTable = z.strictObject({
   version: z.number().int().min(1),
   updatedOn: IsoDate,
   rows: z.array(CostRow).min(1),
+  /** Services that make no piece, each priced from its own cost. */
+  works: z.array(WorkRow).optional(),
 }).superRefine((t, ctx) => {
+  const ws = (t.works ?? []).map((w) => w.id);
+  if (new Set(ws).size !== ws.length) {
+    ctx.addIssue({ code: "custom", path: ["works"],
+      message: "one row for each kind of work" });
+  }
   const seen = new Set<string>();
   t.rows.forEach((r, i) => {
     if (seen.has(r.kind)) {

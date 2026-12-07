@@ -82,9 +82,16 @@ the summary, in one line.
     the sizing and inside what an account keeps (the product refuses
     a rhythm above its table and names the row). A tier that holds no
     publishing action names no piece and says in one line what its
-    sum buys. In each tier say in one line that work making no piece
-    (set up, search work, a claims sheet) is priced by the operator's
-    price screen. A tier
+    sum buys. Name each piece as a client reads it: picture post,
+    carousel, reel, short film or creator-style film (with its length
+    in seconds), story. Put the price of one from the product, never
+    your own sum: it is the cost times the operator's multiplier, and
+    the product refuses another. Services apart from content (search
+    optimisation, website, conversion, email, messaging) are lines of
+    their own with their own monthly price, never inside the content
+    sum. Say in one line that work making no piece (set up, a claims
+    sheet) is priced by the operator's price screen. A client document
+    never names a model, a provider or a tool; the product refuses it. A tier
     leaves out something real. Nothing in a tier is priced from your
     memory of the agency's fees. The ambitious sum stays inside the
     client's stated media budget, or says it does not.

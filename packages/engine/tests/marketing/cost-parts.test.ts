@@ -46,3 +46,18 @@ describe("the parts of a cost", () => {
     expect(r.ok).toBe(true);
   });
 });
+
+describe("the price of a piece", () => {
+  it("is its whole cost times the multiplier, at the rate", async () => {
+    const { marketingPiecePriceFils } = await import(
+      "../../src/marketing/cost-parts");
+    const { marketingRateScaled } = await import(
+      "../../src/marketing/plan-size");
+    const rate = marketingRateScaled(RATE)!;
+    // 40,000 micros x 5 x 3.6725 = AED 0.73
+    expect(marketingPiecePriceFils(image, undefined, 5, rate)).toBe(73);
+    // a film is its cost for each second
+    expect(marketingPiecePriceFils(TABLE.rows[0]!, 10, 5, rate))
+      .toBe(Math.round(120000 * 10 * 5 * 3.6725 / 10000));
+  });
+});

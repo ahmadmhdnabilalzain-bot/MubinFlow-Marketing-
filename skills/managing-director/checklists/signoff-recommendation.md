@@ -35,6 +35,8 @@ date, and the recommendation is returned to the account manager.
       reason. The sizing for its sum, dated, is only the ceiling; a
       tier that states the ceiling as its plan fails. A rhythm no
       account keeps fails.
+- [ ] No model, provider or tool is named; services apart from content
+      stand as lines of their own, not inside the content sum.
 - [ ] A tier with no publishing action names no piece and says what
       its sum buys.
 - [ ] The three tiers differ in what they hold and what they leave

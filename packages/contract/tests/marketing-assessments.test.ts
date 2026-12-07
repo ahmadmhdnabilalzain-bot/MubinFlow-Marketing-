@@ -69,7 +69,8 @@ describe("agency-recommendation", () => {
   });
   it("refuses pieces in a tier that holds no publishing action", () => {
     expect(at("body.tiers.0.plan", [{ platform: "instagram",
-      kind: "image", perWeek: 1, reason: "A picture a week." }]))
+      kind: "image", presents: "picture-post", priceEach: "8.03",
+      perWeek: 1, reason: "A picture a week." }]))
       .toBe("body.tiers.0.plan");
   });
   it("refuses an empty plan where a publishing action is held", () => {
@@ -85,6 +86,19 @@ describe("agency-recommendation", () => {
     const p = structuredClone(rec.body.tiers[1].plan);
     p[1] = { ...p[0] };
     expect(at("body.tiers.1.plan", p)).toBe("body.tiers.1.plan.1");
+  });
+  it("ties what a client reads to how the piece is made", () => {
+    expect(at("body.tiers.1.plan.0.kind", "carousel"))
+      .toBe("body.tiers.1.plan.0.kind");
+    expect(at("body.tiers.1.plan.1.lengthSeconds", undefined))
+      .toBe("body.tiers.1.plan.1.lengthSeconds");
+    expect(at("body.tiers.1.plan.0.lengthSeconds", 15))
+      .toBe("body.tiers.1.plan.0.lengthSeconds");
+  });
+  it("names each service once, as a line of its own", () => {
+    const v = structuredClone(rec.body.tiers[2].services);
+    v[1] = { ...v[0] };
+    expect(at("body.tiers.2.services", v)).toBe("body.tiers.2.services.1");
   });
   it("wants the price screen named for work that makes no piece", () => {
     expect(at("body.tiers.2.otherWork", "Priced later."))

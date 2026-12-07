@@ -121,7 +121,10 @@
   with its reason; TikTok: 3 reels a week. Holds: the whole
   programme. Leaves out: nothing in the programme; it leaves out
   influencers and a challenge, which we advise against for now.
-- Work that makes no piece (set up, search work, a claims sheet) is
+- Search optimisation is its own line in the standard and ambitious
+  tiers, with its own monthly price from the product's cost times five;
+  it is not inside the content sum.
+- Work that makes no piece (set up, a claims sheet) is
   priced by the operator's price screen, in each tier. The sums are
   not forced to equal pieces.
 - Targets, in each tier, are aimed at and not guaranteed: unpaid reach

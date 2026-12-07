@@ -571,7 +571,8 @@
             "Its sum buys the website, copy and Arabic fixes first;",
             "no post is published yet."
           ]
-        }
+        },
+        "services": []
       },
       {
         "tier": "standard",
@@ -732,13 +733,26 @@
                 "Steady proof of the product for people who",
                 "already follow."
               ]
-            }
+            },
+            "presents": "picture-post",
+            "priceEach": "8.03"
           },
           {
             "platform": "instagram",
             "kind": "short-video",
             "perWeek": 2,
-            "reason": "Reach to new people, which pictures alone do not give."
+            "reason": "Reach to new people, which pictures alone do not give.",
+            "presents": "reel",
+            "lengthSeconds": 15,
+            "priceEach": "75.47"
+          }
+        ],
+        "services": [
+          {
+            "service": "search",
+            "workId": "search-month",
+            "name": "Search optimisation",
+            "priceMonthly": "137.72"
           }
         ]
       },
@@ -898,19 +912,41 @@
             "platform": "instagram",
             "kind": "image",
             "perWeek": 4,
-            "reason": "Daily proof of the product on the main platform."
+            "reason": "Daily proof of the product on the main platform.",
+            "presents": "picture-post",
+            "priceEach": "8.03"
           },
           {
             "platform": "instagram",
             "kind": "short-video",
             "perWeek": 3,
-            "reason": "Reach to new people, tested against the pictures."
+            "reason": "Reach to new people, tested against the pictures.",
+            "presents": "reel",
+            "lengthSeconds": 15,
+            "priceEach": "75.47"
           },
           {
             "platform": "tiktok",
             "kind": "short-video",
             "perWeek": 3,
-            "reason": "A second place for the same films, cut for it."
+            "reason": "A second place for the same films, cut for it.",
+            "presents": "reel",
+            "lengthSeconds": 15,
+            "priceEach": "75.47"
+          }
+        ],
+        "services": [
+          {
+            "service": "search",
+            "workId": "search-month",
+            "name": "Search optimisation",
+            "priceMonthly": "137.72"
+          },
+          {
+            "service": "email",
+            "workId": "email-month",
+            "name": "Email programme",
+            "priceMonthly": "69.78"
           }
         ]
       }

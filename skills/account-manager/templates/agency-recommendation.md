@@ -60,12 +60,20 @@ words. No result is guaranteed.
 ## Tiers
 - Lean: content AED <sum> a month; boosting AED <sum> a month. Holds
   actions: <which>. Leaves out: <what>.
-  - Plan, for each platform the tier uses: <kind> <n> a week, because
-    <what it is for, one line>. A tier that holds no publishing action
-    names no piece; it says in one line what its sum buys.
-  - Other work: work that makes no piece (set up, search work, a
-    claims sheet) is priced by the operator's price screen; the sum is
-    not forced to equal pieces.
+  - Plan, for each platform the tier uses: <n> <picture posts |
+    carousels | reels | short films | stories | creator-style films>
+    a week, with the length of a film in seconds and the price of one
+    in AED (the product's, five times its cost), because <what it is
+    for, one line>. A tier that holds no publishing action names no
+    piece; it says in one line what its sum buys.
+  - Services apart from content (search optimisation, website,
+    conversion, email, messaging): one line each with its plain name
+    and its own monthly price in AED, never inside the content sum.
+  - Other work: work that makes no piece (set up, a claims sheet) is
+    priced by the operator's price screen; the sum is not forced to
+    equal pieces.
+  - Never name a model, a provider or a tool: say what is made and how
+    many.
 - Standard: ... Ambitious: ...
 - A tier's plan is yours: chosen from the assessments, the leaders'
   rhythm and the targets. The sizing answer (dated <date>) is only the

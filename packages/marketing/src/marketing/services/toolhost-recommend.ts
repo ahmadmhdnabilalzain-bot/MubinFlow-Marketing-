@@ -9,6 +9,9 @@ import {
 } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 import { marketingSizingFor } from "./plan-sizing";
+import {
+  marketingNamesCheck, marketingPriceCheck, type PricedTier,
+} from "./toolhost-prices";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
 type Saw = { discipline: string; version: number };
@@ -216,6 +219,8 @@ async function leaks(env: MarketingToolEnv, tx: MarketingStoreOps,
 export async function marketingRecommendCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
   const artifact = i.document.envelope.artifact;
+  const named = marketingNamesCheck(artifact, i.document.body);
+  if (named) return marketingToolNo("not-ready", named);
   if (artifact !== "agency-recommendation"
     && !artifact.startsWith("assessment-")) return null;
   const body = i.document.body as Body;
@@ -223,6 +228,8 @@ export async function marketingRecommendCheck(env: MarketingToolEnv,
     ? await unsigned(tx, env.run.client, body.whatWeSaw ?? [])
       ?? await shaped(env, tx, body.tiers ?? [])
       ?? await overSized(env, tx, body.tiers ?? [])
+      ?? await marketingPriceCheck(env, tx,
+        (body.tiers ?? []) as unknown as PricedTier[])
     : null;
   const leak = why ?? await leaks(env, tx, artifact, i.document.body);
   return leak === null ? null : marketingToolNo("not-ready", leak);

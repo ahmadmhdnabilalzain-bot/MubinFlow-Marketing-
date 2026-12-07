@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { Money, text } from "./primitives";
+import { MarketingWorkService } from "./marketing-product-money";
 import {
   marketingProse,
   marketingSection,
@@ -67,11 +68,35 @@ const Action = z.strictObject({
 
 // One line of a publishing plan: what the tier publishes on a platform
 // each week, and what that is for.
+/** How a piece is named to a client, and the cost-table kind it is
+ * made and priced as. */
+export const MARKETING_PIECE_PRESENTS = {
+  "picture-post": "image", "carousel": "carousel",
+  "reel": "short-video", "short-film": "short-video",
+  "story": "story", "creator-film": "short-video",
+} as const;
+const FILMS = ["reel", "short-film", "creator-film"];
+
 const Piece = z.strictObject({
   platform: MarketingPlatformId,
   kind: MarketingContentKind,
+  presents: z.enum(Object.keys(MARKETING_PIECE_PRESENTS) as
+    [keyof typeof MARKETING_PIECE_PRESENTS,
+      ...(keyof typeof MARKETING_PIECE_PRESENTS)[]]),
+  /** Seconds, for a film. */
+  lengthSeconds: z.number().int().min(1).max(600).optional(),
   perWeek: z.number().int().min(1),
+  /** The price of one piece in AED: its cost times the multiplier. */
+  priceEach: Money,
   reason: marketingProse(200),
+});
+
+// A service sold apart from content, with its own monthly price.
+const Service = z.strictObject({
+  service: MarketingWorkService,
+  workId: text(1, 40),
+  name: text(1, 80),
+  priceMonthly: Money,
 });
 
 const Tier = z.strictObject({
@@ -80,6 +105,9 @@ const Tier = z.strictObject({
   monthlyBoosting: Money,
   // The publishing plan; empty when the tier holds no publishing action.
   plan: marketingTable(Piece),
+  // Each service apart from content, as a line of its own: never
+  // folded into the content sum.
+  services: marketingTable(Service),
   // Said in one line when the plan is empty: what the sum buys instead.
   sumBuys: marketingNoPromise(300).optional(),
   // How work that makes no piece is priced: by the operator's price
@@ -136,9 +164,24 @@ function checkPlan(b: Body, t: Body["tiers"][number], i: number,
   }
   const seen = new Set<string>();
   t.plan.forEach((p, j) => {
-    const key = `${p.platform}/${p.kind}`;
+    const key = `${p.platform}/${p.presents}/${p.lengthSeconds ?? 0}`;
     if (seen.has(key)) bad(["tiers", i, "plan", j], `${key} is named once`);
     seen.add(key);
+    if (MARKETING_PIECE_PRESENTS[p.presents] !== p.kind) {
+      bad(["tiers", i, "plan", j, "kind"],
+        `a ${p.presents} is made as ${MARKETING_PIECE_PRESENTS[p.presents]}`);
+    }
+    if (FILMS.includes(p.presents) !== (p.lengthSeconds !== undefined)) {
+      bad(["tiers", i, "plan", j, "lengthSeconds"],
+        "a film states its length in seconds; other pieces none");
+    }
+  });
+  const svc = new Set<string>();
+  t.services.forEach((x, j) => {
+    if (svc.has(x.workId)) {
+      bad(["tiers", i, "services", j], `${x.workId} is named once`);
+    }
+    svc.add(x.workId);
   });
   if (!/price screen/i.test(t.otherWork)) {
     bad(["tiers", i, "otherWork"], "say that work making no piece is "

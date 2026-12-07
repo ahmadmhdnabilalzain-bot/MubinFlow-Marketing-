@@ -13,7 +13,7 @@ import {
 
 const ask = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
-const PRICING = async () => ({ multiplier: 3,
+const PRICING = async () => ({ multiplier: 5,
   rate: { aedPerUsd: "3.6725", date: "2026-12-06", source: "fixture" } });
 
 async function rig(budget = "5000.00") {
@@ -114,7 +114,8 @@ describe("the host and the recommendation", () => {
       const host = await r.run("account-manager", "agency-recommendation");
       const a = ask(await host.call("artifact_submit", recommendation((b) => {
         b.tiers[0].plan = [{ platform: "instagram", kind: "image",
-          perWeek: 1, reason: "A picture a week." }];
+          presents: "picture-post", priceEach: "8.03", perWeek: 1,
+          reason: "A picture a week." }];
       })));
       expect(said(a)).toMatch(/holds no publishing action names no pieces/);
     });
@@ -128,6 +129,46 @@ describe("the host and the recommendation", () => {
     const a = ask(await host.call("artifact_submit", recommendation()));
     expect(a.ok, a.message).toBe(true);
   });
+  it("refuses a price that is not the cost times the multiplier",
+    async () => {
+      const r = await rig("50000.00");
+      await signAll(r);
+      const host = await r.run("account-manager", "agency-recommendation");
+      const a = ask(await host.call("artifact_submit", recommendation((b) => {
+        b.tiers[1].plan[0].priceEach = "1.00";
+      })));
+      expect(said(a)).toMatch(/prices a picture-post at AED 1.00; its cost/);
+      expect(said(a)).toMatch(/times 5 is AED 8.03/);
+    });
+  it("refuses a service price that is not five times its cost",
+    async () => {
+      const r = await rig("50000.00");
+      await signAll(r);
+      const host = await r.run("account-manager", "agency-recommendation");
+      const a = ask(await host.call("artifact_submit", recommendation((b) => {
+        b.tiers[1].services[0].priceMonthly = "100.00";
+      })));
+      expect(said(a)).toMatch(/prices search at AED 100.00 a month.*137.72/);
+    });
+  it("refuses a service whose cost is not in the table", async () => {
+    const r = await rig("50000.00");
+    await signAll(r);
+    const host = await r.run("account-manager", "agency-recommendation");
+    const a = ask(await host.call("artifact_submit", recommendation((b) => {
+      b.tiers[1].services[0].workId = "unknown-work";
+    })));
+    expect(said(a)).toMatch(/unknown-work that the cost table does not/);
+  });
+  it("refuses a client document that names a model or a tool",
+    async () => {
+      const r = await rig("50000.00");
+      await signAll(r);
+      const host = await r.run("account-manager", "agency-recommendation");
+      const a = ask(await host.call("artifact_submit", recommendation((b) => {
+        b.tiers[1].plan[1].reason = "Films made with Seedance 2.0.";
+      })));
+      expect(said(a)).toMatch(/names "seedance"/);
+    });
   it("is not available, naming the part, when a cost part is missing",
     async () => {
       const r = await rig("50000.00");
