@@ -703,6 +703,55 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/road:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-host-pg':
+        specifier: workspace:*
+        version: link:../host-pg
+      '@payroll/marketing-host-prod':
+        specifier: workspace:*
+        version: link:../host-prod
+      '@payroll/marketing-pay-stripe':
+        specifier: workspace:*
+        version: link:../pay-stripe
+      '@payroll/marketing-queue':
+        specifier: workspace:*
+        version: link:../queue
+      '@payroll/marketing-runner':
+        specifier: workspace:*
+        version: link:../runner
+      '@payroll/marketing-signup':
+        specifier: workspace:*
+        version: link:../signup
+      '@payroll/marketing-watch':
+        specifier: workspace:*
+        version: link:../watch
+      '@payroll/marketing-worker-service':
+        specifier: workspace:*
+        version: link:../worker-service
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@electric-sql/pglite':
+        specifier: 0.6.1
+        version: 0.6.1
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/runner:
     dependencies:
       '@anthropic-ai/claude-agent-sdk':
