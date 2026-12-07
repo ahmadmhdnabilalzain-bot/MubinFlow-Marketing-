@@ -42,7 +42,8 @@ date, and the recommendation is returned to the account manager.
 - [ ] The three tiers differ in what they hold and what they leave
       out, not only in size.
 - [ ] Each tier's total is the sum of its lines and sits at or under
-      the sums the client entered, with a line on what is unspent. Nothing sits in the agency's account; media is paid by the
+      the sums the client entered, with a line on what is unspent.
+- [ ] Nothing sits in the agency's account; media is paid by the
       client direct to the platform.
 - [ ] The agency's own fee is not stated in the document; fees live in
       the proposal and the client's own screen.
