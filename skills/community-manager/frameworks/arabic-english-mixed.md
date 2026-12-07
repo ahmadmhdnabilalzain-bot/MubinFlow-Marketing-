@@ -49,6 +49,15 @@ cannot, hold the Arabic and send an English holding line with a phone
 route. The Arabic Editor's `arabic-brand-sheet` sets the register and
 the words to avoid.
 
+## When the Arabic Editor is not there
+
+A complaint window does not wait for the editor's hours. Keep, in
+`community-rules`, holding lines in Arabic and English that the Arabic
+Editor has already approved (the harm named in a slot, a person, a
+time). At night send only those, inside the window, and queue the full
+reply for the editor's next duty start; log both times. Never send an
+unreviewed Arabic complaint reply to save the clock.
+
 ## When the standard move is wrong
 
 - "Reply in English, everyone reads it": a large share of Gulf nationals

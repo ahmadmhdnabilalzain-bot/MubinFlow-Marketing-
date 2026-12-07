@@ -29,7 +29,11 @@ filters, the log's hide history for the account.
    account is real; do not engage the fake. Done when the report
    reference is logged.
 6. For a scam link, hide, report, and warn nobody by name; if it asks for
-   money or a card, tell the Account Manager the same hour.
+   money or a card, tell the Account Manager the same hour. A customer
+   who already paid a fake account: level 4; a private line that the
+   client never asks for payment by message and that they should tell
+   their bank and the police route the client names; no refund or blame
+   in public. A person releases any public notice.
 7. For a pattern (three hides from one account in 30 days), block per
    the rules and log the three rows. Done when the block is logged
    with the earlier hides.
