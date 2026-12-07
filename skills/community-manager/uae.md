@@ -73,11 +73,12 @@ This file keeps the consequences for answering an audience there.
 
 ## 5. Law, referred and never judged
 
-- Personal data: a data protection law has applied since 2022; a person
-  may ask to correct data or to stop processing, and processing needs
-  consent in many cases. Honour "stop messaging" at once and hand the
-  rest up. [S12]
-- Online content: a law on rumours and cybercrimes exists; do not repeat
+- Personal data: Decree-Law 45 of 2021 came into force on 2 January
+  2022. [S12] What rights a person has to correct data or to stop
+  processing, and when consent is needed, was not read on a page for this
+  pack [unverified]. Honour "stop messaging" at once and hand the rest up.
+- Online content: Decree-Law 34 of 2021 on combatting rumours and
+  cybercrimes exists [S12]; do not repeat
   an accusation about a person or company as fact, and do not reply to a
   threat; keep the evidence and hand up. [S12]
 - Health, finance and other regulated sectors: replies in a regulated

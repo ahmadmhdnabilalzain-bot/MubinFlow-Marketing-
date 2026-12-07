@@ -1,6 +1,6 @@
 # Speech models and settings
 
-Verified: 2026-12-06
+Verified: 2026-12-07
 
 Read when choosing the ElevenLabs model and settings for a spoken line.
 Use it to write the `voice` rows of the `sound-pass` and the sound brief
@@ -16,6 +16,8 @@ differ, the adapter's refusal wins and the difference goes in your note.
   request. [S1] The adapter keeps the lower 10,000 from the pricing
   page, so write scripts of 10,000 characters or fewer; a film script
   is a few hundred.
+- `eleven_v4_turbo`: the real-time sibling of v4, 90+ languages; made
+  for latency, so not for a finished film. [S1]
 - `eleven_v3`: the earlier expressive model; 70+ languages, 5,000
   characters. [S1]
 - `eleven_multilingual_v2`: 29 languages, the page names "Arabic (Saudi
@@ -71,9 +73,10 @@ differ, the adapter's refusal wins and the difference goes in your note.
   `[sighs]`; a tag can be read as a sound effect, so describe a voice
   quality, not a sound. [S3]
 - Capitals add emphasis; use for one word a line at most. [S3][judgment]
-- Names: v4 reads IPA between forward slashes inside double quotes; a
+- Names: v4 reads IPA wrapped in forward slashes in the text; a
   pronunciation dictionary can alias a brand name (up to 3 dictionaries
-  to a request). [S3][S4] Test a brand name alone before the full line.
+  to a request). [S3][S4] The page says IPA results still vary by voice
+  and phrase: test a brand name alone, with the chosen voice. [S3]
 - Words spoken that were meant as direction: a tag or a stage note can
   be spoken aloud; listen for it in the transcript check (see the
   generated-audio-faults framework).
