@@ -93,8 +93,10 @@ the summary, in one line.
     sheet) is priced by the operator's price screen. A client document
     never names a model, a provider or a tool; the product refuses it. A tier
     leaves out something real. Nothing in a tier is priced from your
-    memory of the agency's fees. The ambitious sum stays inside the
-    client's stated media budget, or says it does not.
+    memory of the agency's fees. The client's stated sums are
+    ceilings: a tier's content total is the sum of its lines for a
+    month, its boosting stays at or under the sum entered, and where a
+    tier is under either it says in one line what is left unspent.
 12. **Say what is measured and when.** `measures`: what counts from
     day one with no access (orders or enquiries the client reports,
     followers, replies) and what waits for access, with the access
@@ -115,8 +117,8 @@ the summary, in one line.
 
 - Fewer than nine signed assessments: stop; do not send reviewers a
   partial draft.
-- The client's media budget is not stated: tiers start from the
-  sizing's smallest useful sum; the ask includes the budget.
+- The client's media budget is not stated: each tier's total is the
+  sum of its lines; the ask includes the budget as a ceiling.
 - Two assessments name the same fix: one programme action, both
   makers named as sources.
 - An assessment contradicts the dossier: both go to the reviewers

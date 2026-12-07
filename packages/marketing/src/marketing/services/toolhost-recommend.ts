@@ -17,7 +17,7 @@ import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 type Saw = { discipline: string; version: number };
 type Piece = { platform: string; kind: string; perWeek: number };
 type Tier = { tier: string; monthlyContent: string;
-  monthlyBoosting?: string; plan: Piece[] };
+  monthlyBoosting?: string; unspent?: string; plan: Piece[] };
 type Body = { whatWeSaw?: Saw[]; tiers?: Tier[] };
 
 const SIGNED = ["signed-off", "released"];
@@ -55,8 +55,13 @@ async function overSized(env: MarketingToolEnv, tx: MarketingStoreOps,
       if (no) return `the ${t.tier} tier: ${no}: plan what an account keeps`;
     }
     if (t.plan.length === 0) continue;
+    // the bound is the sum the client entered; none entered, none held
+    const ceiling = await tx.get(run.client, "period-budget",
+      run.task.period);
+    if (!ceiling.ok) continue;
     const s = await marketingSizingFor(tx, opts.pricing, run.client,
-      run.task.period, { budget: t.monthlyContent, days: 30 });
+      run.task.period, { budget: ceiling.record.budgets.contentCreating,
+        days: 30 });
     if (!s) continue;
     if ("unavailable" in s) {
       return `the ${t.tier} tier names pieces and the sizing is not `
@@ -67,8 +72,8 @@ async function overSized(env: MarketingToolEnv, tx: MarketingStoreOps,
         ?.count ?? 0;
       if (n > held) {
         return `the ${t.tier} tier plans ${n} ${kind} a week and `
-          + `AED ${t.monthlyContent} a month holds ${held}: the sizing is `
-          + "the upper bound of a plan";
+          + `AED ${ceiling.record.budgets.contentCreating} a month holds `
+          + `${held}: the sizing is the upper bound of a plan`;
       }
     }
   }
@@ -77,19 +82,26 @@ async function overSized(env: MarketingToolEnv, tx: MarketingStoreOps,
 
 const fils = (m: string) => Number(m.replace(".", ""));
 
-/** Where the client entered budgets, `standard` carries exactly those
- * two sums, `lean` is below them and `ambitious` above. */
+/** The sums the client entered are ceilings, not prices: a tier's own
+ * total is the sum of its lines and stays at or under them, and where
+ * it is under, the tier says in one line what is left unspent. */
 async function shaped(env: MarketingToolEnv, tx: MarketingStoreOps,
   tiers: readonly Tier[]): Promise<string | null> {
   const { run } = env;
   const b = await tx.get(run.client, "period-budget", run.task.period);
   if (!b.ok) return null;
   const { contentCreating: c, boostingAndOthers: o } = b.record.budgets;
-  const std = tiers.find((t) => t.tier === "standard");
-  if (std && (std.monthlyContent !== c
-    || (std.monthlyBoosting ?? "") !== o)) {
-    return `the standard tier carries the sums the client entered: AED ${c}`
-      + ` for content and AED ${o} for boosting`;
+  for (const t of tiers) {
+    const boost = t.monthlyBoosting ?? "0.00";
+    if (fils(t.monthlyContent) > fils(c) || fils(boost) > fils(o)) {
+      return `the ${t.tier} tier is over the sums the client entered: AED`
+        + ` ${c} for content and AED ${o} for boosting are ceilings`;
+    }
+    if ((fils(t.monthlyContent) < fils(c) || fils(boost) < fils(o))
+      && !t.unspent) {
+      return `the ${t.tier} tier is under the sums the client entered: `
+        + "say in one line what is left unspent";
+    }
   }
   return null;
 }
@@ -226,8 +238,8 @@ export async function marketingRecommendCheck(env: MarketingToolEnv,
   const body = i.document.body as Body;
   const why = artifact === "agency-recommendation"
     ? await unsigned(tx, env.run.client, body.whatWeSaw ?? [])
-      ?? await shaped(env, tx, body.tiers ?? [])
       ?? await overSized(env, tx, body.tiers ?? [])
+      ?? await shaped(env, tx, body.tiers ?? [])
       ?? await marketingPriceCheck(env, tx,
         (body.tiers ?? []) as unknown as PricedTier[])
     : null;

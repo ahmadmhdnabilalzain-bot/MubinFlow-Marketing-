@@ -23,6 +23,9 @@ Run it yourself first. Each item passes or fails on evidence.
 - [ ] Pieces are named as a client reads them, each with its price from
       the product; services apart from content are lines of their own;
       no model, provider or tool is named.
+- [ ] Each tier's content total is the sum of its priced lines, at or
+      under the sum the client entered, with a line on what is left
+      unspent where it is under.
 - [ ] Each tier says that work making no piece is priced by the
       operator's price screen.
 - [ ] Each tier holds different actions and leaves out something.

@@ -52,11 +52,10 @@ const signAll = async (r: Rig, except = "") => {
 };
 const recommendation = (edit?: (b: any) => void) => {
   const s = submission("agency-recommendation", 1, "draft");
-  // the standard tier carries the sums the rig's client entered
-  const sums = [["40000.00", "400.00"], ["50000.00", "800.00"],
-    ["60000.00", "1500.00"]];
+  // the client's sums are ceilings; a tier's total is the sum of its lines
+  const boost = ["200.00", "400.00", "800.00"];
   (s.document.body as any).tiers.forEach((t: any, i: number) => {
-    [t.monthlyContent, t.monthlyBoosting] = sums[i]!;
+    t.monthlyBoosting = boost[i]!;
   });
   edit?.(s.document.body);
   return s;
@@ -75,9 +74,6 @@ describe("the host and the recommendation", () => {
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      ["10.00", "20.00", "30.00"].forEach((m, i) => {
-        b.tiers[i].monthlyContent = m;
-      });
     })));
     expect(said(a)).toMatch(/^not-ready: the standard tier plans 3 image/);
   });
@@ -273,15 +269,14 @@ describe("a client with no budget entered", () => {
     expect(z.output.intake.sizing.available).toBe(false);
     expect(z.output.intake.sizing.why).toMatch(/No budget is entered yet/);
   });
-  it("holds a tier to its own sum", async () => {
+  it("holds a tier's total to the sum of its lines", async () => {
     const r = await noBudgetRig();
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      b.tiers[0].monthlyContent = "1.00";
-      b.tiers[1].monthlyContent = "10.00";
+      b.tiers[1].monthlyContent = "751.00";
     })));
-    expect(said(a)).toMatch(/^not-ready: the standard tier plans/);
+    expect(said(a)).toMatch(/pieces come to AED 750.12 a month/);
   });
   it("starts nothing that spends", async () => {
     const r = await noBudgetRig();
@@ -330,15 +325,25 @@ describe("the offer check lets a measurement stand", () => {
 });
 
 describe("the tiers follow a budget the client entered", () => {
-  it("makes the standard tier carry exactly the entered sums", async () => {
+  it("holds each tier at or under the sums entered", async () => {
     const r = await rig("50000.00");
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      b.tiers[1].monthlyContent = "49000.00";
+      b.tiers[2].monthlyBoosting = "900.00";
     })));
-    expect(said(a)).toMatch(/^not-ready: the standard tier carries the sums/);
+    expect(said(a)).toMatch(/^not-ready: the ambitious tier is over the sums/);
   });
+  it("asks a tier under the sums for a line on what is unspent",
+    async () => {
+      const r = await rig("50000.00");
+      await signAll(r);
+      const host = await r.run("account-manager", "agency-recommendation");
+      const a = ask(await host.call("artifact_submit", recommendation((b) => {
+        delete b.tiers[1].unspent;
+      })));
+      expect(said(a)).toMatch(/standard tier is under the sums.*unspent/);
+    });
   it("leaves the tiers free where no budget is entered", async () => {
     const r = await noBudgetRig();
     await signAll(r);

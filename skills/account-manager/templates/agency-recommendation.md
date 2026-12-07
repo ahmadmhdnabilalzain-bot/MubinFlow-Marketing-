@@ -85,9 +85,12 @@ words. No result is guaranteed.
   it is read; a measure without a source says "no basis yet" and what
   is missing. A target is aimed at and stated as a target; no result is
   guaranteed.
-- Each sum is a monthly sum; pieces come from `intake_read` part
-  `sizing`, never from memory. The sums stay inside the client's media
-  budget, or say that they do not.
+- The client's sums are ceilings, not prices. A tier's content total is
+  the sum of its priced lines for a month (the product refuses another
+  figure); its boosting stays at or under the sum entered. Where a tier
+  is under a sum entered, one line says what is left unspent. The
+  client's choice writes the tier's own totals as the period's
+  budgets.
 
 ## What is measured
 - From the first day: <what, from what the client already reports or

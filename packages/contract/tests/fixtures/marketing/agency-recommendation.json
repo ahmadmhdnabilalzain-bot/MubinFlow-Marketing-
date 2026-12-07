@@ -420,8 +420,8 @@
     "tiers": [
       {
         "tier": "lean",
-        "monthlyContent": "900.00",
-        "monthlyBoosting": "400.00",
+        "monthlyContent": "0.00",
+        "monthlyBoosting": "200.00",
         "holds": [
           "a1",
           "a2",
@@ -572,12 +572,18 @@
             "no post is published yet."
           ]
         },
-        "services": []
+        "services": [],
+        "unspent": {
+          "$lines": [
+            "The rest of the sums you entered stays",
+            "unspent."
+          ]
+        }
       },
       {
         "tier": "standard",
-        "monthlyContent": "1500.00",
-        "monthlyBoosting": "800.00",
+        "monthlyContent": "750.12",
+        "monthlyBoosting": "400.00",
         "holds": [
           "a1",
           "a2",
@@ -754,12 +760,18 @@
             "name": "Search optimisation",
             "priceMonthly": "137.72"
           }
-        ]
+        ],
+        "unspent": {
+          "$lines": [
+            "The rest of the sums you entered stays",
+            "unspent."
+          ]
+        }
       },
       {
         "tier": "ambitious",
-        "monthlyContent": "3000.00",
-        "monthlyBoosting": "1500.00",
+        "monthlyContent": "784.54",
+        "monthlyBoosting": "800.00",
         "holds": [
           "a1",
           "a2",
@@ -919,17 +931,8 @@
           {
             "platform": "instagram",
             "kind": "short-video",
-            "perWeek": 3,
+            "perWeek": 2,
             "reason": "Reach to new people, tested against the pictures.",
-            "presents": "reel",
-            "lengthSeconds": 15,
-            "priceEach": "75.47"
-          },
-          {
-            "platform": "tiktok",
-            "kind": "short-video",
-            "perWeek": 3,
-            "reason": "A second place for the same films, cut for it.",
             "presents": "reel",
             "lengthSeconds": 15,
             "priceEach": "75.47"
@@ -948,7 +951,13 @@
             "name": "Email programme",
             "priceMonthly": "69.78"
           }
-        ]
+        ],
+        "unspent": {
+          "$lines": [
+            "The rest of the sums you entered stays",
+            "unspent."
+          ]
+        }
       }
     ],
     "measures": {

@@ -483,6 +483,7 @@
               "additionalProperties": false
             }
           },
+          "unspent": {"type": "string", "minLength": 1, "maxLength": 200},
           "services": {
             "type": "array",
             "items": {

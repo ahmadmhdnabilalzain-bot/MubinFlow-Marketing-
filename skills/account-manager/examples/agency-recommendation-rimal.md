@@ -133,8 +133,10 @@
   working shown. The lean tier aims at 7,286 to 18,000 unpaid reach a
   month and the standard tier at more, because it posts more; a
   measure with no reading yet says so and is read first.
-- Sums sit inside the AED 35,000 media budget you gave. The pieces are
-  the upper bound of each plan, which stays inside it.
+- The AED 35,000 you gave is a ceiling, not a price. Each tier's
+  content total is the sum of its lines for a month, and the boosting
+  sum stays at or under what you gave; each tier says in one line
+  what is left unspent.
 
 ## What is measured
 - From the first day: orders and the share paid in advance, which you

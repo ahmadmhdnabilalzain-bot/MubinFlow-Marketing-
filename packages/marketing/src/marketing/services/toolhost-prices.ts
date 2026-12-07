@@ -2,7 +2,7 @@
 // operator's multiplier, in AED, and a client reads no model, provider
 // or tool. Each piece line carries its price; each service apart from
 // content carries its own monthly price; the pieces of a tier, a month
-// of them, never exceed its content sum. Where there is no price list
+// of them, are its content sum. Where there is no price list
 // or no cost table nothing is enforced, as for the sizing.
 import {
   marketingCostFault, marketingFilsToMoney, marketingMoneyToFils,
@@ -26,7 +26,7 @@ const money = (n: number | null) =>
   n === null ? "?" : marketingFilsToMoney(n) ?? "?";
 
 /** The refusal for a tier whose prices are not its cost times the
- * multiplier, or whose pieces exceed its content sum, or null. */
+ * multiplier, or whose content sum is not the sum of its pieces, or null. */
 export async function marketingPriceCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, tiers: readonly PricedTier[]):
   Promise<string | null> {
@@ -56,9 +56,10 @@ export async function marketingPriceCheck(env: MarketingToolEnv,
       week += each * x.perWeek;
     }
     const month = Math.floor(week * 30 / 7);
-    if (month > fils(t.monthlyContent)) {
+    if (month !== fils(t.monthlyContent)) {
       return `the ${t.tier} tier's pieces come to AED ${money(month)} a `
-        + `month and its content sum is AED ${t.monthlyContent}`;
+        + `month and its content sum is AED ${t.monthlyContent}: the sum `
+        + "is the sum of its lines";
     }
     for (const s of t.services ?? []) {
       const w = table.works?.find((x) => x.id === s.workId);

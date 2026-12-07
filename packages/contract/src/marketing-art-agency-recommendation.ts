@@ -105,6 +105,8 @@ const Tier = z.strictObject({
   monthlyBoosting: Money,
   // The publishing plan; empty when the tier holds no publishing action.
   plan: marketingTable(Piece),
+  // One line: what is left of the client's sums where the tier is under.
+  unspent: marketingProse(200).optional(),
   // Each service apart from content, as a line of its own: never
   // folded into the content sum.
   services: marketingTable(Service),
@@ -239,8 +241,8 @@ export const MarketingAgencyRecommendationBody =
     fils(t.monthlyContent) + fils(t.monthlyBoosting);
   b.tiers.forEach((t, i) => {
     const prev = b.tiers[i - 1];
-    if (prev && sum(t) <= sum(prev)) {
-      bad(["tiers", i], "each tier costs more than the one before");
+    if (prev && sum(t) < sum(prev)) {
+      bad(["tiers", i], "no tier costs less than the one before");
     }
     t.holds.forEach((id, j) => {
       if (!b.programme.some((a) => a.id === id)) {
