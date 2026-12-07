@@ -25,7 +25,7 @@ word in the document claims more than the data can bear.
        on ad spend, cost per result, ranking or follower number is
        promised. Break-even talk, if any, is on contribution, not
        revenue.
-5. [ ] Any finding about tracking (what fires, what counts) is
+5. [!] Any finding about tracking (what fires, what counts) is
        `inferred` unless seen in a tool; a tracking check is an early
        action when the dossier's funnel baseline rests on assumed
        figures.

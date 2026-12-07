@@ -546,10 +546,10 @@
             "items": {
               "type": "object",
               "properties": {
-                "account": {"$ref": "#/$defs/__schema24"},
-                "owner": {"$ref": "#/$defs/__schema25"},
-                "origin": {"$ref": "#/$defs/__schema26"},
-                "confirmation": {"$ref": "#/$defs/__schema27"}
+                "account": {"$ref": "#/$defs/__schema36"},
+                "owner": {"$ref": "#/$defs/__schema37"},
+                "origin": {"$ref": "#/$defs/__schema38"},
+                "confirmation": {"$ref": "#/$defs/__schema39"}
               },
               "required": ["account", "owner"],
               "additionalProperties": false
@@ -583,7 +583,7 @@
               {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema28"}
+                "items": {"$ref": "#/$defs/__schema40"}
               }
             ]
           }
@@ -604,7 +604,7 @@
           "numbers": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema29"}
+            "items": {"$ref": "#/$defs/__schema41"}
           }
         },
         "required": ["takenOn", "numbers"],
@@ -1229,18 +1229,18 @@
         "required": ["asset", "result", "finding"],
         "additionalProperties": false
       },
-      "__schema23": {"type": "string", "minLength": 1, "maxLength": 200},
-      "__schema24": {"type": "string", "minLength": 1, "maxLength": 160},
-      "__schema25": {"type": "string", "minLength": 1, "maxLength": 120},
-      "__schema26": {
+      "__schema35": {"type": "string", "minLength": 1, "maxLength": 200},
+      "__schema36": {"type": "string", "minLength": 1, "maxLength": 160},
+      "__schema37": {"type": "string", "minLength": 1, "maxLength": 120},
+      "__schema38": {
         "type": "string",
         "enum": ["given-by-client", "linked-from-site"]
       },
-      "__schema27": {
+      "__schema39": {
         "type": "string",
         "enum": ["asked", "confirmed", "not-the-clients"]
       },
-      "__schema28": {
+      "__schema40": {
         "type": "object",
         "properties": {
           "name": {"type": "string", "minLength": 1, "maxLength": 120},
@@ -1251,7 +1251,7 @@
         "required": ["name", "tool", "firesOn", "lastVerified"],
         "additionalProperties": false
       },
-      "__schema29": {
+      "__schema41": {
         "type": "object",
         "properties": {
           "number": {"type": "string", "minLength": 1, "maxLength": 160},
