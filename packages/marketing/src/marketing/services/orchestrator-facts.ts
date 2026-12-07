@@ -2,7 +2,7 @@
 // the level and why, the scope, the conditions, the documents that
 // exist. The engine judges these; nothing here is a rule.
 import {
-  marketingMayAdvertise, marketingMustReleasePublic,
+  MarketingPlatform, marketingMayAdvertise, marketingMustReleasePublic,
   type MarketingServiceId,
   type MarketingStoredDocument,
 } from "@payroll/contract";
@@ -17,7 +17,8 @@ import {
 } from "../ports";
 
 /** The ports the facts are read through. */
-export type MarketingFactsPorts = Pick<MarketingPorts, "clock" | "audit">;
+export type MarketingFactsPorts = Pick<MarketingPorts, "clock" | "audit">
+  & Partial<Pick<MarketingPorts, "publicFigures">>;
 
 /** Everything the engine is asked about a client for one period. */
 export type MarketingView = {
@@ -29,6 +30,9 @@ export type MarketingView = {
   regulated: boolean; paidAdvertising: "allowed" | "prohibited" | "unknown";
   /** The fields of the signed client brief still "not known". */
   briefUnknown: string[];
+  /** Whether a source can now read public accounts for the client;
+   * set only when a stored dossier waits for one. */
+  sourceReady?: boolean;
 };
 
 /** Why the facts could not be read. */
@@ -57,6 +61,29 @@ export function marketingBriefUnknownOf(docs: readonly Doc[]): string[] {
     : marketingBriefAsks(top.body).map((a) => a.field);
 }
 
+/** A research dossier that said "figures not read" waits for a source. */
+function waitsOf(d: Doc): boolean {
+  const L = (d.body as { competitors?: { leaders?: { notRead?: unknown } } })
+    .competitors?.leaders?.notRead;
+  return d.envelope.artifact === "research-dossier"
+    && Array.isArray(L) && L.length > 0;
+}
+
+/** Whether any source can read a public account of the client now. */
+async function sourceReadyOf(ports: MarketingFactsPorts,
+  ops: MarketingStoreOps, client: string): Promise<boolean> {
+  if (ports.publicFigures === undefined) return false;
+  const [t, c] = await Promise.all([ops.get(client, "intake", client),
+    ops.list(client, "connection")]);
+  const seen = [...(t.ok ? t.record.socialLinks.map((l) => l.platform)
+    : []), ...(c.ok ? c.records.map((r) => r.record.platform) : [])];
+  const asks = [...new Set(seen)].filter((p) =>
+    MarketingPlatform.safeParse(p).success) as MarketingPlatform[];
+  const ok = await Promise.all(asks.map((p) =>
+    ports.publicFigures!.can(client, p)));
+  return ok.some(Boolean);
+}
+
 function haveOf(d: Doc): MarketingHaveDoc {
   const e = d.envelope;
   return { artifact: e.artifact, version: e.version, status: e.status,
@@ -66,7 +93,8 @@ function haveOf(d: Doc): MarketingHaveDoc {
     reviewedBy: e.reviews.map((r) => r.by),
     ...(e.returns === undefined ? {} : { returns: e.returns }),
     carriesArabic: marketingCarriesArabic(JSON.stringify(d.body)),
-    approved: e.approval !== undefined };
+    approved: e.approval !== undefined,
+    ...(waitsOf(d) ? { waitsForSource: true } : {}) };
 }
 
 export function marketingPaidOf(p: Parameters<typeof marketingMayAdvertise>[0]):
@@ -135,5 +163,7 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     arabicCheck: st.record.arabicCheck, replies: st.record.replies,
     regulated: marketingMustReleasePublic(pr.record),
     paidAdvertising: marketingPaidOf(pr.record),
-    briefUnknown: marketingBriefUnknownOf(stored) } });
+    briefUnknown: marketingBriefUnknownOf(stored),
+    ...(stored.some(waitsOf) ? { sourceReady: await sourceReadyOf(
+      ports, ops, client) } : {}) } });
 }

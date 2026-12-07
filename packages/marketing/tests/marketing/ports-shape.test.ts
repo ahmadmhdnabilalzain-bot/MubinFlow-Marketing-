@@ -27,8 +27,14 @@ const METHODS: Record<string, string[]> = {
     "listConversations", "reply", "moderate", "handleCallback"],
   media: ["analyse", "render", "renderPiece", "estimate", "generate"],
   viewer: ["watch", "listen"], site: ["look"],
-  publicFigures: ["account", "posts"],
+  publicFigures: ["account", "can", "posts"],
 };
+
+/** Every method answers with an `ok`, but `can`, which is a yes or no. */
+function answered(label: string, r: any) {
+  if (label === "publicFigures.can") expect(typeof r, label).toBe("boolean");
+  else expect(typeof r?.ok, label).toBe("boolean");
+}
 
 describe("what a service is given", () => {
   it("is exactly the interface of each port, and no test hook", () => {
@@ -103,7 +109,7 @@ describe("nothing throws", () => {
             } catch (e) {
               throw new Error(`${label} threw: ${String(e)}`);
             }
-            expect(typeof r?.ok, label).toBe("boolean");
+            answered(label, r);
           }
         }), { numRuns: 150 });
     });
@@ -118,7 +124,7 @@ describe("nothing throws", () => {
           const r = await f(a, b, c).catch((e: unknown) => {
             throw new Error(`${label} threw: ${String(e)}`);
           });
-          expect(typeof r?.ok, label).toBe("boolean");
+          answered(label, r);
         }
       }), { numRuns: 100 });
   });

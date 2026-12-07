@@ -98,6 +98,16 @@ planning values to confirm once the client answers.
 - Live-ad themes and review themes: read from public pages, one line
   per rival, in the notes of the first review.
 - Search presence grid: Not known: made once access is given.
+- Leaders: field dental care, mid grade, Dubai; widened: no. The
+  client gave a website only, so no source can read a public account
+  for it now. Found on the web and in the maps source, with what
+  their own pages show: Nearby chain clinic (web): online booking and
+  prices on its pages; Cosmetic dental studio (web): whitening
+  packages and offers on its pages; a third clinic (maps): opening
+  hours and a phone number only. Instagram: figures not read: no
+  source connected. TikTok: figures not read: no source connected.
+  The strategist reads the leaders' figures when a source is
+  connected (open items); no figure is guessed meanwhile.
 
 ## Keywords
 - Table: "dentist near me" (English, local, wide range); "طبيب أسنان
@@ -144,6 +154,9 @@ planning values to confirm once the client answers.
 | --- | --- | --- |
 |Goal, budget, capacity, prices: the brief's questions|the owner|2026-12-14|
 | Planner export once access is given | `seo-specialist` | 2026-12-16 |
+
+Also open, for `marketing-strategist`, due 2026-12-21: read the
+leaders' figures when a source is connected.
 
 ## Hand-off
 | To | What they do next | By |

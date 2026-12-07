@@ -31,6 +31,9 @@ shown to a client.
 2. Leader: Leader 2. Where it is strong: a steady weekly rhythm and
    Arabic captions. Figure: 4.0 posts a week; followers 41,200.
    Reading: `public_read` account 2027-02-09; measures, 90 days.
+3. Leader: Leader 3. Where it is strong: a roast date on each bag.
+   Observed: its own pages, 2027-02-09; no source read its account, so
+   no figure is given.
 
 ## What none of them does
 - What: shows the roasting day from the roaster's side, with the batch

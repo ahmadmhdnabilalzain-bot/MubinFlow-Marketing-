@@ -442,15 +442,31 @@
         "additionalProperties": false
       },
       "__schema18": {
-        "type": "object",
-        "properties": {
-          "leader": {"type": "string", "minLength": 1, "maxLength": 120},
-          "where": {"type": "string", "minLength": 1, "maxLength": 300},
-          "figure": {"type": "string", "minLength": 1, "maxLength": 200},
-          "reading": {"type": "string", "minLength": 1, "maxLength": 200}
-        },
-        "required": ["leader", "where", "figure", "reading"],
-        "additionalProperties": false
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "basis": {"type": "string", "const": "figure"},
+              "leader": {"type": "string", "minLength": 1, "maxLength": 120},
+              "where": {"type": "string", "minLength": 1, "maxLength": 300},
+              "figure": {"type": "string", "minLength": 1, "maxLength": 200},
+              "reading": {"type": "string", "minLength": 1, "maxLength": 200}
+            },
+            "required": ["basis", "leader", "where", "figure", "reading"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "basis": {"type": "string", "const": "observed"},
+              "leader": {"type": "string", "minLength": 1, "maxLength": 120},
+              "where": {"type": "string", "minLength": 1, "maxLength": 300},
+              "observed": {"type": "string", "minLength": 1, "maxLength": 300}
+            },
+            "required": ["basis", "leader", "where", "observed"],
+            "additionalProperties": false
+          }
+        ]
       },
       "__schema19": {
         "type": "object",
