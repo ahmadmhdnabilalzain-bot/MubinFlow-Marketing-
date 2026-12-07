@@ -75,10 +75,32 @@ key, the shape of the call, the steps taken (a container, an upload,
 a photo) and the first outcome. A repeat returns the first outcome
 (`replayed: true`) and touches nothing; the key for another call is
 `idempotency-conflict`; a call that stopped part-way resumes from its
-steps; two calls with one key at once share one run. Meta's own
-refusals are final; no answer, a rate limit or a lapsed token may be
-repeated with the key. The default ledger is in memory and a restart
-forgets it: a host must give a durable one.
+steps; two calls with one key at once share one run, in one process
+or in several that share the ledger. Meta's own refusals are final;
+a rate limit or a lapsed token may be repeated with the key.
+
+`MetaLedger.claim(client, key, entry, now)` is the one atomic
+operation: it stores `entry` and says it is yours, unless an entry
+with an outcome is there, or one whose lease (`until`) has not passed
+is held by another owner; a lapsed lease is taken over with its steps
+kept. A durable ledger must make `claim` one conditional write. The
+default is in memory.
+
+Before a request that cannot safely be sent twice (a Page post or
+film, a single picture, a reel's finish, a comment reply, Instagram's
+`media_publish`) a `sending` step is noted; Meta's answer clears it.
+A repeat that finds it with no answer refuses with the final outcome
+"outcome unknown: look at the account" and sends nothing. Uploads
+have their own time limit (`uploadTimeoutMs`, 10 minutes).
+
+A post is removed only by an id this connector recorded as published
+for that client. A write that needs a file is refused without a
+`check`; each file is bounded by platform and kind (`fileLimits`:
+Instagram picture 8 MB and film 300 MB, Page picture 10 MB, Page film
+1 GB) after it is read and before the checker is called.
+
+The values kept so that no message can carry them are held for each
+client and platform, a bounded number, and dropped on unlink.
 
 Instagram (token: the user's): picture, carousel (2 to 20), reel,
 story. A picture or a cover is an address Meta fetches (`files.
@@ -111,14 +133,19 @@ messages` (and `instagram_business_basic`), webhook subscriptions, a
 ## Sign-in
 
 `signIn.address` (the Login dialog address with the permissions and a
-`state`), `signIn.complete` (checks the single-use `state`, exchanges
-the code, then the long-lived token, then `link`, and notes
-`lapsesOn`), `signIn.due` and `signIn.renew` (exchanges the token
+`state`, for a `seat` id and a return address from
+`MetaOptions.redirectUris`), `signIn.complete` (the same seat and
+`expectedHandle` or `expectedPage` are required; the `state` is
+claimed once, then the code is exchanged, then the long-lived token,
+then `link`, and `lapsesOn` is noted), `signIn.due` and `signIn.renew` (exchanges the token
 again; whether Meta extends it is read from its answer: `extended`).
 The id and secret are sealed under purpose `platform-app` and given
-by `app: { holder, idRef, secretRef, adapter }`. The pages show the
-secret only in the address of the exchange, so it travels there; it
-is never logged or kept, and is scrubbed from every message.
+by `app: { holder, idRef, secretRef, adapter }`. The Login pages
+(read again 2026-12-07) show both exchanges as GET with the
+parameters in the address and show no POST, form or header form, so
+that documented form is kept. The secret, the authorisation code and
+every token are scrubbed from every message and never logged or
+kept.
 
 ## Live write proof
 

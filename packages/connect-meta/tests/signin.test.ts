@@ -120,10 +120,11 @@ describe("sign-in return", () => {
         code: "invalid-input" });
     });
   it("two completes at once: one passes", async () => {
-    const { go } = await build();
+    const { go, calls } = await build();
     const { finish } = await go();
     const [x, y]: any[] = await Promise.all([finish(), finish()]);
     expect([x.ok, y.ok].filter(Boolean)).toHaveLength(1);
+    expect(calls).toHaveLength(2);
   });
   it("the seat that began it must be the seat that completes it",
     async () => {

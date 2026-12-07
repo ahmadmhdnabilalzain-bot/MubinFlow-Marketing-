@@ -62,7 +62,8 @@ export type MetaCtx = {
   /** Every token seen, so none can appear in a message. */
   known: Seen;
   /** What each idempotency key has done; the in-flight calls by key. */
-  ledger: MetaLedger; flying: Map<string, { shape: string; job: Promise<unknown> }>;
+  ledger: MetaLedger;
+  flying: Map<string, { shape: string; job: Promise<unknown> }>;
   /** Whether Meta's usage was above the slow-down line last time. */
   slow: boolean;
 };
