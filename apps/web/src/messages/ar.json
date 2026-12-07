@@ -1,0 +1,113 @@
+{
+  "shell": {
+    "brand": "مبين فلو للتسويق",
+    "language": "تغيير اللغة",
+    "signOut": "تسجيل الخروج"
+  },
+  "signIn": {
+    "title": "تسجيل الدخول",
+    "lead": "هذا التطبيق خاص. سجّل الدخول لترى عملك.",
+    "devTitle": "الدخول للتطوير",
+    "devNote": "على جهاز التطوير فقط، ولا يُعرض في الإنتاج.",
+    "person": "الشخص",
+    "continue": "متابعة",
+    "error": {
+      "dev-off": "الدخول للتطوير متوقف.",
+      "unknown": "هذا الشخص غير مدرج.",
+      "refused": "رُفض تسجيل الدخول."
+    }
+  },
+  "client": {
+    "soon": "جانبك من العمل",
+    "soonLead": "يُبنى هنا الإعداد وما ينتظر قرارك وأرقامك."
+  },
+  "refusal": {
+    "not-signed-in": "يرجى تسجيل الدخول من جديد.",
+    "not-this-client": "هذا العميل ليس لك لتفتحه.",
+    "wrong-role": "دورك لا يسمح بذلك.",
+    "not-permitted": "هذا غير متاح لك.",
+    "not-found": "لم نجد ما طلبته.",
+    "other": "رُفض هذا الطلب."
+  },
+  "operator": {
+    "clients": "العملاء",
+    "clientsLead": "كل عميل، وما ينتظر ولمن.",
+    "noClients": "لا توجد سجلات لأي عميل بعد.",
+    "noStage": "لم يبدأ",
+    "stage": {
+      "onboarding": "الاستقبال",
+      "strategy": "الاستراتيجية",
+      "planning": "التخطيط",
+      "production": "الإنتاج",
+      "execution": "التنفيذ",
+      "reporting": "التقارير",
+      "optimisation": "التحسين",
+      "operations": "العمليات"
+    },
+    "waitingClient": "للعميل: {n}",
+    "waitingOperator": "لك: {n}",
+    "lastAct": "{who}: {kind}، {at}",
+    "noAct": "لا إجراء بعد",
+    "kind": {
+      "move": "نقل وثيقة",
+      "release": "أصدر",
+      "action": "نفّذ",
+      "charge": "حاسب",
+      "link": "ربط حساباً",
+      "switch": "غيّر مفتاحاً",
+      "setting": "غيّر إعداداً",
+      "secret": "حفظ سراً",
+      "arabic-confirmation": "أكّد العربية",
+      "arabic-check": "راجع العربية"
+    },
+    "waitingNow": "ما ينتظر الآن",
+    "waitingHint": "كل بند يذكر لمن ينتظر ولماذا.",
+    "nothingWaits": "لا شيء ينتظر أحداً.",
+    "forClient": "للعميل",
+    "forOperator": "لك",
+    "documents": "الوثائق",
+    "docsHint": "بترتيب العمل، ولكل وثيقة حالتها ومن قال ماذا.",
+    "noDocs": "لا توجد وثيقة في السجل.",
+    "madeBy": "أعدّها {who} في {at}",
+    "noReview": "لا مراجعة مسجّلة.",
+    "agreed": "وافق",
+    "asked": "طلب تعديلاً",
+    "signedBy": "اعتمدها {who} في {at}",
+    "notSigned": "غير معتمدة",
+    "clientApproved": "وافق عليها {who} في {at}",
+    "released": "صدرت",
+    "status": {
+      "draft": "مسودة",
+      "in-review": "قيد المراجعة",
+      "signed-off": "معتمدة",
+      "released": "صدرت"
+    },
+    "runs": "ما فعله كل وكيل",
+    "runsHint": "بالترتيب؛ والخطوات التي جرت معاً تذكر بعضها.",
+    "noRuns": "لم يعمل أي وكيل بعد.",
+    "refusedCalls": "رُفض {n}",
+    "calls": "{n} استدعاء أداة",
+    "beside": "مع {list}",
+    "attempt": "المحاولة {n}",
+    "turns": "دورات",
+    "looks": "نظرات في المواقع",
+    "looksHint": "ما رآه المعاين بصور. صفحة المنافس لك وحدك.",
+    "noLooks": "لم يُنظر في أي صفحة.",
+    "ownSite": "صفحة العميل نفسه",
+    "noPictures": "لم تُحفظ صورة.",
+    "lookAlt": "نظرة في {address}",
+    "cost": "التكلفة حتى الآن",
+    "runsCost": "تشغيل الوكلاء",
+    "entriesCost": "التكاليف المسجّلة",
+    "entries": "{n} قيد",
+    "byAgent": "حسب الوكيل",
+    "versions": "النسخ"
+  },
+  "docKeys": {
+    "summary": "الملخص",
+    "tiers": "الباقات",
+    "name": "الاسم",
+    "notes": "ملاحظات",
+    "sources": "المصادر"
+  }
+}

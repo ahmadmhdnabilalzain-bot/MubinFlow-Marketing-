@@ -141,6 +141,29 @@ describe("marketingArtifact: the catalogue rules", () => {
       verdict: "change", date: "2026-12-07", note: "Budget" }] }));
     expect(ok).toEqual([]);
   });
+  it("keeps points, a ledger, answers, returns and changed sections",
+    () => {
+      const point = { id: "pl-1", text: "Budget", rule: "a figure has a "
+        + "basis", kind: "blocking", ground: "figure", section: "budget" };
+      const ok = issues(Strategy, doc({ returns: 1, changed: ["budget"],
+        answers: [{ point: "pl-1", done: "Basis added." }],
+        reviews: [{ by: "performance-lead", verdict: "change",
+          date: "2026-12-07", points: [point], touches: ["budget"],
+          closes: [{ point: "pl-0", how: "fixed" }] }],
+        ledger: [{ ...point, by: "performance-lead", version: 1,
+          state: "open" }],
+        openItems: [{ item: "Budget", owner: "marketing-strategist",
+          due: "2026-12-20", point: "pl-1" }] }));
+      expect(ok).toEqual([]);
+    });
+  it("refuses a point of a bad kind, and an unknown key on a review",
+    () => {
+      const bad = issues(Strategy, doc({ reviews: [{ by:
+        "performance-lead", verdict: "change", date: "2026-12-07",
+      points: [{ id: "x", text: "t", rule: "r", kind: "maybe" }],
+      extra: 1 }] }));
+      expect(bad.length).toBeGreaterThan(0);
+    });
   it("rejects any review when the catalogue lists no reviewer", () => {
     const i = issues(Proposal, doc({ artifact: "proposal",
       author: "managing-director", reviews: [{ by: "account-manager",

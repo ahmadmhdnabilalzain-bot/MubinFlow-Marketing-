@@ -64,6 +64,7 @@ function haveOf(d: Doc): MarketingHaveDoc {
     ...(d.period === undefined ? {} : { period: d.period }),
     ...(d.key === undefined ? {} : { key: d.key }),
     reviewedBy: e.reviews.map((r) => r.by),
+    ...(e.returns === undefined ? {} : { returns: e.returns }),
     carriesArabic: marketingCarriesArabic(JSON.stringify(d.body)),
     approved: e.approval !== undefined };
 }

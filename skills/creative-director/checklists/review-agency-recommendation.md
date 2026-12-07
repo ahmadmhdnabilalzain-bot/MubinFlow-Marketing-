@@ -1,5 +1,11 @@
 # Checklist: the creative position on the agency's recommendation
 
+Marks: `[!]` is a line whose failure may block the document, but
+only on a ground the protocol names: a fault of fact, a broken rule, a
+figure with no basis, harm to the client, or your own department
+unable to deliver what the document commits it to. A failure of a
+line marked `[ ]` is a note: advice that never holds the document.
+
 Use when the `agency-recommendation` reaches you as a reviewer. The
 account manager made it from the nine signed assessments and the
 research dossier; the managing director signs it; the client chooses.
@@ -13,22 +19,18 @@ other six disciplines.
 
 - [ ] `whatWeSaw` lacks a row for copy, design or Arabic, or a row names
   a version other than the one you signed.
-- [ ] A digest softens or hardens a finding: an inferred finding is
+- [!] A digest softens or hardens a finding: an inferred finding is
   stated as seen; a high-weight finding is left out; a "Not assessed"
   is stated as assessed.
-- [ ] An action contradicts a "Do not" of an assessment you signed (for
+- [!] An action contradicts a "Do not" of an assessment you signed (for
   example a new logo where the assessment advised against one).
-- [ ] The text promises a result, a number of bookings, a ranking or a
+- [!] The text promises a result, a number of bookings, a ranking or a
   return, or claims compliance, approval or certification.
-- [ ] A creative action touches a regulated claim, a likeness, a flag or
+- [!] A creative action touches a regulated claim, a likeness, a flag or
   a religious reference with no approver or review named.
 - [ ] Arabic is absent from a programme where the client's audience
   reads it, or is planned as a translation after the English.
-- [ ] Both tracks are absent from days 1 to 30: all creative work is
-  held to month two or three with no claim and no proof named as the
-  reason. Content that makes no claim needing proof (the business, its
-  people, how it works, what it knows, its craft) starts in week one.
-- [ ] A tier counts more creative pieces a week than the product's
+- [!] A tier counts more creative pieces a week than the product's
   sizing gives for its sum, or counts none for Arabic review.
 
 ## Change when any of these is true
@@ -38,9 +40,9 @@ other six disciplines.
   the mark.
 - [ ] A creative action names no owner, no need from the client, or no
   measure.
-- [ ] `productToday` is "yes" for a creative act that waits on a
+- [!] `productToday` is "yes" for a creative act that waits on a
   connection, or "not-yet" for one the product does today.
-- [ ] A tier leaves no room for your review of every piece.
+- [!] A tier leaves no room for your review of every piece.
 
 ## Agree when
 

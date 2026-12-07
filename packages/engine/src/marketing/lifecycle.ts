@@ -55,6 +55,8 @@ export type MarketingHaveDoc = MarketingHave & {
    * `marketingCarriesArabic`): the Arabic editor reviews it only if its
    * row lists the editor. */
   carriesArabic?: boolean;
+  /** How many times the document has been returned. */
+  returns?: number;
 };
 
 const Doc = z.object({
@@ -68,6 +70,7 @@ const Doc = z.object({
   approved: z.boolean().optional(),
   requiredReviewers: z.array(MarketingAgentId).optional(),
   carriesArabic: z.boolean().optional(),
+  returns: z.number().int().min(0).optional(),
 });
 const Facts = z.object({
   client: MarketingClientId,

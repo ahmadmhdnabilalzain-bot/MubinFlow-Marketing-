@@ -22,7 +22,7 @@ localDate: async () => ({ ok: true as const,
 const files = marketingMemoryFiles(clock);
 const proxy = process.env["HTTPS_PROXY"];
 const port = createSiteLook({ files, seconds: 45,
-  ...(proxy ? { proxy, trustProxy: true } : {}) });
+  ...(proxy ? { upstream: proxy } : {}) });
 const host = new URL(address).hostname;
 const r = await port.look("proof", { address, view: "desktop",
   allowed: [host, `www.${host.replace(/^www\./, "")}`,

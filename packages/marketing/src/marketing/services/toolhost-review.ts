@@ -7,7 +7,10 @@
 import {
   MARKETING_ATTENTION_QUESTIONS, type MarketingArtifactSubmitInput,
 } from "@payroll/contract";
-import { marketingAttentionHolds } from "@payroll/engine/marketing";
+import {
+  marketingAttentionHolds, marketingViewerFinds,
+} from "@payroll/engine/marketing";
+import { marketingViewerFloorOf } from "./viewer-floor";
 import { marketingPieceIdFor } from "./piece-id";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
 import { marketingFinalsOf } from "./toolhost-render-ledger";
@@ -99,7 +102,7 @@ export async function marketingReviewCheck(env: MarketingToolEnv,
 type Item = { type: string; id: string } | undefined;
 type Reads = Pick<MarketingStoreOps, "get" | "list">;
 type Said = { question: string; result: string; problemFound?: boolean;
-  answerData?: string; reasonData?: string };
+  confidence?: number; answerData?: string; reasonData?: string };
 type Seen = { file: string; answers: readonly Said[] | undefined };
 
 /** The latest final of the piece an item names, and what the viewer
@@ -128,18 +131,22 @@ async function seenOf(r: Reads, client: string, item: Item):
 }
 
 /** Whether the viewer's report on the latest final of the piece an
- * item names holds it for a person: a problem found with one of the
- * three attention questions, one called not applicable or not answered,
- * or a final whose report is missing. A piece with no final rendered
- * has nothing to hold. Read from the stored jobs and analysis alone:
- * what a signer wrote of the viewer never lifts it, and a later final
- * with a clear report replaces it. */
+ * item names holds it for a person: a problem found or a confidence
+ * below the floor on any question, one of the three attention
+ * questions called not applicable or not answered, or a final whose
+ * report is missing. A piece with no final rendered has nothing to
+ * hold. Read from the stored jobs and analysis alone: what a signer
+ * wrote of the viewer never lifts it, and a later final with a clear
+ * report replaces it. */
 export async function marketingAttentionHoldOf(r: Reads, client: string,
   item: Item): Promise<boolean> {
   const seen = await seenOf(r, client, item);
   if (seen === null) return false;
-  return seen === "unreadable" || marketingAttentionHolds(seen.answers,
-    MARKETING_ATTENTION_QUESTIONS).length > 0;
+  if (seen === "unreadable") return true;
+  const floor = await marketingViewerFloorOf(r, client);
+  return marketingAttentionHolds(seen.answers,
+    MARKETING_ATTENTION_QUESTIONS, floor).length > 0
+    || marketingViewerFinds(seen.answers, floor).length > 0;
 }
 
 /** What the person who decides is shown: what the viewer said of each

@@ -14,6 +14,7 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingFindDocument } from "./queue-docs";
+import { marketingAttentionHoldOf } from "./toolhost-review";
 import { marketingKeyedId, marketingNow } from "./common";
 import type { MarketingView } from "./orchestrator-facts";
 import { marketingRequiredReviewers } from "./orchestrator-reviewers";
@@ -90,6 +91,9 @@ async function asked(s: MarketingStoreOps, v: MarketingView,
   if (arabic && v.arabicCheck) return marketingActRefuse("rule-refused",
     "the client sees a piece with Arabic first");
   const read = marketingExpertReads(d);
+  const seen = step.key !== undefined && await marketingAttentionHoldOf(s,
+    v.client, { type: "piece", id: step.key } as never);
+  if (seen) read.viewerHolds.push("the viewer's latest report holds it");
   const used = await marketingExpertUseStep(ops, { client: v.client,
     covers: "piece", ref: { artifact: step.artifact,
       version: step.version }, envelope: d.envelope, major: v.major,
