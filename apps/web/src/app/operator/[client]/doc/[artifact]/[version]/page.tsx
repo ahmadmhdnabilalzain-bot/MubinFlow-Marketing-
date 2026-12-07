@@ -6,6 +6,9 @@ import { Refusal } from "../../../../../../components/refusal";
 import { Badge } from "../../../../../../components/ui/badge";
 import { Card } from "../../../../../../components/ui/card";
 import { documentPage } from "../../../../../../server/data/client";
+import {
+  artifactParam, clientParam, versionParam,
+} from "../../../../../../lib/params";
 import { requireOperator } from "../../../../../../server/seat";
 import { day } from "../../../../../../lib/format";
 import { isLocale } from "../../../../../../i18n/config";
@@ -17,9 +20,9 @@ export default async function Doc({ params }: { params: Promise<
   const t = await getTranslations("operator");
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
-  const client = decodeURIComponent(p.client);
-  const r = await documentPage(seat, client, p.artifact,
-    Number(p.version));
+  const client = clientParam(p.client);
+  const r = await documentPage(seat, client, artifactParam(p.artifact),
+    versionParam(p.version));
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const d = r.value;
   const base = `/operator/${encodeURIComponent(client)}/doc/`
