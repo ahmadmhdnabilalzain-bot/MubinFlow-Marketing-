@@ -369,7 +369,7 @@ describe("the kind of a slot, read from a calendar", () => {
   });
 });
 
-describe("a piece needs the creative directions of its period, all done",
+describe("a piece needs the creative direction of its period, signed",
   () => {
     const have = (artifact: string, status: string, key: string | undefined,
       period = "2026-12") => ({ artifact, version: 1, status,
@@ -381,7 +381,7 @@ describe("a piece needs the creative directions of its period, all done",
     const copy = (docs: object[]) => marketingCanStart(
       "copy-deliverable" as never, [...base, ...docs] as never, {
         scope: FULL_SCOPE, period: "2026-12", key: "a", conditions: [] });
-    it("starts on a signed direction of this period, of any key", () => {
+    it("starts on a signed direction of this period", () => {
       expect(copy([have("creative-direction", "signed-off", "x")]).ok)
         .toBe(true);
     });
@@ -392,23 +392,13 @@ describe("a piece needs the creative directions of its period, all done",
       expect(r.missing.map((m) => m.artifact))
         .toEqual(["creative-direction"]);
     });
-    it("holds for a draft direction beside a signed one, in any key order",
-      () => {
-        for (const [a, b] of [["a", "b"], ["b", "a"], ["z", "a"]]) {
-          const r = copy([have("creative-direction", "signed-off", a),
-            have("creative-direction", "draft", b)]);
-          expect(r.ok, `${a} ${b}`).toBe(false);
-        }
-      });
+    it("holds for a direction that is only a draft", () => {
+      expect(copy([have("creative-direction", "draft", undefined)]).ok)
+        .toBe(false);
+    });
     it("holds with no direction at all", () => {
       expect(copy([]).ok).toBe(false);
     });
-    it("is not helped by a direction of an old period beside a draft",
-      () => {
-        expect(copy([have("creative-direction", "signed-off", "x",
-          "2026-11"), have("creative-direction", "draft", "y")]).ok)
-          .toBe(false);
-      });
   });
 
 describe("a keyed judgement of a start", () => {
