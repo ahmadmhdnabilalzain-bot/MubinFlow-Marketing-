@@ -65,16 +65,16 @@ export const clientMeta: Route = (r) => {
     "instagram_basic", "instagram_manage_insights",
     "pages_read_engagement", "pages_show_list", "read_insights"].map(
     (n) => ({ permission: n, status: "granted" })) });
-  if (p === "me/accounts") return json(200, { data: [{ id: "p1",
+  if (p === "me/accounts") return json(200, { data: [{ id: "1001",
     name: "Demo Bakery", access_token: `PAGE-${randomUUID()}`,
-    instagram_business_account: { id: "ig1", username: "demobakery" } }] });
-  if (p === "ig1/insights") return insights(u);
-  if (p === "ig1/media") return json(200, { data: [{ id: "m1",
+    instagram_business_account: { id: "2001", username: "demobakery" } }] });
+  if (p === "2001/insights") return insights(u);
+  if (p === "2001/media") return json(200, { data: [{ id: "3001",
     media_type: "VIDEO", media_product_type: "REELS",
     timestamp: "2026-12-02T10:00:00+0000",
     permalink: "https://www.instagram.com/reel/m1/",
     like_count: 5, comments_count: 1 }] });
-  if (/^m\d\/insights$/.test(p)) return json(200, { data: q(u, "metric")
+  if (/^3\d+\/insights$/.test(p)) return json(200, { data: q(u, "metric")
     .split(",").filter((n) => n !== "saved").map((name) => ({ name,
       period: "lifetime", values: [{ value: 3 }] })) });
   return undefined;
@@ -83,7 +83,7 @@ export const clientMeta: Route = (r) => {
 /** A scripted Meta business discovery of one made-up rival. */
 export const discovery = (handle: string): Route => (r) => {
   const f = q(new URL(r.url), "fields");
-  if (path(r) !== "ig1" || !f.includes(`username(${handle})`)) {
+  if (path(r) !== "2001" || !f.includes(`username(${handle})`)) {
     return undefined;
   }
   return f.includes("media.limit") ? json(200, { business_discovery: {
@@ -92,10 +92,10 @@ export const discovery = (handle: string): Route => (r) => {
       timestamp: `2026-11-${10 + n}T10:00:00+0000`,
       permalink: `https://www.instagram.com/reel/ig${n}/`,
       like_count: 100 * n, comments_count: 10, view_count: 5000 * n })) },
-    id: "9" }, id: "ig1" })
+    id: "9" }, id: "2001" })
     : json(200, { business_discovery: { username: handle, name: "Rival",
       followers_count: 9000, follows_count: 50, media_count: 200,
-      id: "9" }, id: "ig1" });
+      id: "9" }, id: "2001" });
 };
 
 /** Five made-up leaders: handles on TikTok, one place each. */

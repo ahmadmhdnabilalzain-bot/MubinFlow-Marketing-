@@ -57,8 +57,10 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
     async () => {
       const p = await open(sources);
       const d = decisions({ link: sources.link });
-      expect((await seedClient(p, d)).ok).toBe(true);
-      expect((await linkReal(p, d)).ok).toBe(true);
+      const seeded: any = await seedClient(p, d);
+      expect(seeded.ok, seeded.message).toBe(true);
+      const linked: any = await linkReal(p, d);
+      expect(linked.ok, linked.message).toBe(true);
       const c = await p.ports.store.get(CLIENT, "connection", "instagram");
       expect(c.ok && c.record.state).toBe("linked");
       // the token went out in a header, never in an address
