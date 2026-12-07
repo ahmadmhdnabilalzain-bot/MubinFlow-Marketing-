@@ -7,6 +7,7 @@ import {
   marketingNextSteps,
   marketingPlanSlots,
   marketingPlanTriggers,
+  marketingReviewersNotAsked,
   type MarketingBlocked,
   type MarketingNextFacts, type MarketingStep,
 } from "@payroll/engine/marketing";
@@ -113,7 +114,15 @@ type Steps = MarketingAnswer<{ steps: MarketingStep[];
  * editor to the reviewers of any version that carries Arabic. */
 export function marketingStepsOf(v: MarketingView,
   triggers: readonly MarketingTrigger[]): Steps {
-  const r = marketingNextSteps(v.have, { client: v.client,
+  const asked = marketingAskedReviewers(v.scope);
+  const have = v.have.map((h) => {
+    const d = v.docs.find((x) => x.envelope.artifact === h.artifact
+      && x.envelope.version === h.version && x.key === h.key);
+    const no = marketingReviewersNotAsked(h.artifact, d?.body);
+    return no.length === 0 ? h : { ...h, requiredReviewers:
+      asked.filter((r) => !no.includes(r)) };
+  });
+  const r = marketingNextSteps(have, { client: v.client,
     period: v.period, today: v.today, level: v.level,
     ...(v.hold === undefined ? {} : { hold: v.hold }), scope: v.scope,
     major: v.major, conditions: v.conditions, standing: v.standing,

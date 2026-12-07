@@ -156,5 +156,5 @@ Questions, dependencies and risks; owner an agent id; due YYYY-MM-DD.
 | To | What they do next | By |
 |---|---|---|
 `copywriter`, `graphic-designer`, `generation-specialist`,
-`film-editor`: what each does next; YYYY-MM-DD.
+`film-editor`, `sound-designer`: what each does next; YYYY-MM-DD.
 ```

@@ -333,7 +333,8 @@ describe("walk: a generated picture and a generated film of three shots",
       const by = (a: string) => doc(a)?.envelope.reviews.map((r) => r.by);
       expect(by("production-plan")).toEqual(expect.arrayContaining([
         "social-media-manager", "generation-specialist", "film-editor"]));
-      expect(by("generation-plan")).toEqual(["quality-reviewer"]);
+      expect(by("generation-plan")).toEqual(expect.arrayContaining([
+        "quality-reviewer", "sound-designer"]));
       for (const a of ["grade-pass", "sound-pass", "composite-pass"]) {
         expect(doc(a)?.envelope.signOff, a).toBeUndefined();
         expect(doc(a)?.envelope.status, a).toBe("draft");

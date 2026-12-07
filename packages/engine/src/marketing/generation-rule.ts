@@ -112,9 +112,11 @@ export function marketingGenerationAllows(f: MarketingGenerationFacts):
   }
   const { used, accepted } = attemptsOf(a, f);
   if (accepted) return no("already-accepted", "The asset is accepted.");
-  if (f.estimate > a.estimate) {
+  // The asset's estimate is the worst case: one attempt's cost times
+  // the attempts allowed, so one attempt may cost its share of it.
+  if (f.estimate * a.attempts > a.estimate) {
     return no("over-estimate", "The call costs more than the asset's "
-      + "estimate.");
+      + "estimate allows for one attempt.");
   }
   if (used >= a.attempts) {
     return no("attempts-used", "The asset's attempts are used.");

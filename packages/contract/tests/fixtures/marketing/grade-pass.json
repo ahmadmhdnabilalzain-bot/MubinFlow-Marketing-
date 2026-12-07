@@ -23,6 +23,7 @@
     ]
   },
   "body": {
+    "engine": "DaVinci Resolve Studio, scripted",
     "look": {
       "$lines": [
         "Warm and soft: lifted shadows, gentle",
@@ -77,6 +78,9 @@
           "all three."
         ]
       }
+    },
+    "openIssues": {
+      "notApplicable": "Nothing is open: the grade is final."
     }
   }
 }

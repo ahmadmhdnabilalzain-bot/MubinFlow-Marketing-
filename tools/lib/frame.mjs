@@ -122,7 +122,9 @@ export function checkFrame(ctx) {
   const { list, error } = loadArtifacts(ctx.root);
   if (error) return [problem('frame', 'org/artifacts.json', null, error)];
   return ctx.md
-    .filter((f) => /^templates\/[^/]+\.md$/.test(f.rel))
+    // A review is a way of judging a document, not a document: a file
+    // named `review-...` is not one of the catalogue's.
+    .filter((f) => /^templates\/(?!review-)[^/]+\.md$/.test(f.rel))
     .flatMap((f) => {
       const id = path.basename(f.rel, '.md');
       return fileProblems(ctx, f, list.find((a) => a.id === id), id);

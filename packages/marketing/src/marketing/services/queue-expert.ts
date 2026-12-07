@@ -9,7 +9,7 @@ import {
 } from "@payroll/contract";
 import {
   marketingApplyMove, marketingCarriesArabic, marketingCatalogueEntry,
-  marketingIsPieceDocument,
+  marketingIsPieceDocument, marketingReviewersNotAsked,
   type MarketingMove, type MarketingStep,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
@@ -93,7 +93,8 @@ async function asked(s: MarketingStoreOps, v: MarketingView,
   const used = await marketingExpertUseStep(ops, { client: v.client,
     covers: "piece", ref: { artifact: step.artifact,
       version: step.version }, envelope: d.envelope, major: v.major,
-    required: marketingRequiredReviewers(entry.reviewers, v.scope, arabic),
+    required: marketingRequiredReviewers(entry.reviewers, v.scope, arabic,
+      marketingReviewersNotAsked(d.envelope.artifact, d.body)),
     money, regulatedSector: v.regulated, flags, ...read }, today);
   if (!used.ok) return used;
   const given = used.use.givenAs;

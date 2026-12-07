@@ -41,7 +41,8 @@ export const marketingAsksForWords = (prompt: string): boolean =>
 const Setting = z.strictObject({ key: text(1, 40), value: text(1, 80) });
 
 /** One asset of a generation plan: what it is for, the model and the
- * checks the reviewer will make, the most attempts, the estimate. */
+ * checks the reviewer will make, the most attempts, the estimate. The
+ * estimate is the worst case: one attempt's cost times `attempts`. */
 export const MarketingGenerationAsset = z.strictObject({
   id: MarketingStepId,
   purpose: text(1, 200),

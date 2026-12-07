@@ -20,7 +20,8 @@ const facts = (step: string, over: Partial<MarketingGenerationFacts> = {}):
 MarketingGenerationFacts => {
   const a = plan.assets.find((x) => x.id === step);
   return { request: { piece: PIECE, stepId: step,
-    model: a?.model ?? "unknown" }, plan, estimate: a?.estimate ?? 1,
+    model: a?.model ?? "unknown" }, plan,
+  estimate: (a?.estimate ?? 2) / (a?.attempts ?? 1),
   history: [], ...over };
 };
 const code = (f: MarketingGenerationFacts) => {
@@ -53,10 +54,10 @@ describe("a paid request belongs to a signed generation plan", () => {
       stepId: "steam-plate", model: "another-model" } })))
       .toBe("model-differs");
   });
-  it("refuses a call dearer than the asset's estimate", () => {
-    expect(code(facts("steam-plate", { estimate: 100001 })))
+  it("refuses a call dearer than one attempt's share of the estimate", () => {
+    expect(code(facts("steam-plate", { estimate: 50001 })))
       .toBe("over-estimate");
-    expect(code(facts("steam-plate", { estimate: 100000 }))).toBe("ok");
+    expect(code(facts("steam-plate", { estimate: 50000 }))).toBe("ok");
   });
   it("makes a film wait for the still it follows to be accepted", () => {
     expect(code(facts("steam-motion"))).toBe("after-not-accepted");

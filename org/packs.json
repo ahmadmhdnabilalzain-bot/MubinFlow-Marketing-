@@ -110,12 +110,6 @@
         "design-deliverable",
         "production-plan",
         "assessment-design"
-      ],
-      "handedOver": [
-        {
-          "artifact": "video-deliverable",
-          "to": "film-editor"
-        }
       ]
     },
     "arabic-editor": {
@@ -141,16 +135,6 @@
         "publishing-log",
         "social-report",
         "assessment-social"
-      ],
-      "handedOver": [
-        {
-          "artifact": "community-rules",
-          "to": "community-manager"
-        },
-        {
-          "artifact": "engagement-log",
-          "to": "community-manager"
-        }
       ]
     },
     "performance-lead": {

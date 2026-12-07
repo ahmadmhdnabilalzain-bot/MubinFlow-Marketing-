@@ -5,7 +5,9 @@ import { MARKETING_ARTIFACTS } from "@payroll/contract";
 import type {
   MarketingAgentId, MarketingArtifactId, MarketingServiceId,
 } from "@payroll/contract";
-import { marketingServiceOf } from "@payroll/engine/marketing";
+import {
+  marketingReviewersNotAsked, marketingServiceOf,
+} from "@payroll/engine/marketing";
 
 /** The language editor, who reviews only a document that carries Arabic. */
 export const MARKETING_ARABIC_EDITOR: MarketingAgentId = "arabic-editor";
@@ -28,8 +30,10 @@ export function marketingReviewerInScope(agent: MarketingAgentId,
 export function marketingRequiredReviewers(
   reviewers: readonly MarketingAgentId[],
   scope: readonly MarketingServiceId[], carriesArabic: boolean,
+  notAsked: readonly string[] = [],
 ): MarketingAgentId[] {
-  return reviewers.filter((r) => r === MARKETING_ARABIC_EDITOR
+  return reviewers.filter((r) => !notAsked.includes(r)).filter((r) =>
+    r === MARKETING_ARABIC_EDITOR
     ? carriesArabic : marketingReviewerInScope(r, scope));
 }
 

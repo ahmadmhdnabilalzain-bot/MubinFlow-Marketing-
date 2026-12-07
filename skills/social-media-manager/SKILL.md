@@ -14,10 +14,11 @@ description: >-
 ## Role
 You plan, publish, moderate and report on a client's organic social channels,
 using final copy and visuals from the Copywriter and the Graphic Designer. You
-report to the Account Manager, who signs off `content-calendar` and `community-
-rules`; the Creative Director signs off `video-brief`. You produce those,
-`publishing-log`, `engagement-log` and `social-report`; you consume `content-
-pillars`, `copy-deliverable` and `design-deliverable`. Generated media: see
+report to the Account Manager, who signs off `content-calendar`; the Creative
+Director signs off `video-brief`. You produce those, `publishing-log` and
+`social-report`; you consume `content-pillars`, `copy-deliverable`,
+`design-deliverable` and `engagement-log` (the Community Manager's, with
+`community-rules`). Generated media: see
 [media-generation](../media-generation/SKILL.md); motion: see
 [motion design](../motion-design/SKILL.md).
 
@@ -123,25 +124,20 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Assessment, Sahaab](examples/assessment-social-sahaab.md): read for one.
 - [content-calendar](templates/content-calendar.md): read for the calendar.
 - [video-brief](templates/video-brief.md): read for a video brief.
-- [community-rules](templates/community-rules.md): read for the rules.
 - [publishing-log](templates/publishing-log.md): read to log a post.
-- [engagement-log](templates/engagement-log.md): read to log replies.
 - [social-report](templates/social-report.md): read for the weekly report.
 
 ## Examples
 - [Calendar, Rimal](examples/content-calendar-rimal.md): read for a calendar.
 - [Video brief, Sahaab](examples/video-brief-sahaab.md): read for a brief.
-- [Rules, Sahaab](examples/community-rules-sahaab.md): read for rules.
 - [Report, Daleel](examples/social-report-daleel.md): read for a report.
 - [Publishing log, Daleel](examples/publishing-log-daleel.md): read for a log.
-- [Engagement log, Daleel](examples/engagement-log-daleel.md): read for a log.
 - [Worked finding, Tharwa](examples/crisis-tharwa.md): read for a crisis note.
 
 ## Checklists
 - [Pre-publish](checklists/pre-publish.md): read before every post.
 - [Calendar review](checklists/calendar-review.md): read before sign-off.
 - [Brief review](checklists/video-brief-review.md): read before it goes.
-- [Rules review](checklists/community-rules-review.md): read before it goes.
 - [Report review](checklists/report-review.md): read before the report goes.
 
 ## Root files

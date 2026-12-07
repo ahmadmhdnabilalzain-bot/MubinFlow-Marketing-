@@ -100,7 +100,8 @@ describe("a generated picture and a generated film of three shots", () => {
       .map((x) => x.by);
     expect(by("production-plan")).toEqual(expect.arrayContaining([
       "social-media-manager", "generation-specialist", "film-editor"]));
-    expect(by("generation-plan")).toEqual(["quality-reviewer"]);
+    expect(by("generation-plan")).toEqual(expect.arrayContaining([
+      "quality-reviewer", "sound-designer"]));
     expect(by("video-deliverable")).toEqual(expect.arrayContaining([
       "quality-reviewer", "social-media-manager"]));
     expect(one(ds, VIDEO_KEY, "video-deliverable")?.envelope.author)
@@ -157,7 +158,8 @@ describe("the rule reads the Media port's own request", () => {
     const req = { piece: "p1", stepId: first?.id ?? "", model:
       first?.model ?? "" } as MarketingMediaRequest;
     const facts = { request: asRule(req), plan: view,
-      estimate: first?.estimate ?? 0, history: [] };
+      estimate: (first?.estimate ?? 0) / (first?.attempts ?? 1),
+      history: [] };
     expect(marketingGenerationAllows(facts).ok).toBe(true);
     expect(marketingGenerationAllows({ ...facts, plan: { ...view,
       status: "draft" } })).toMatchObject({ ok: false,

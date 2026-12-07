@@ -95,7 +95,10 @@
         "creative-director",
         "crm-email-specialist",
         "ppc-specialist",
-        "account-manager"
+        "account-manager",
+        "sound-designer",
+        "film-editor",
+        "community-manager"
       ],
       "signOff": "creative-director"
     },
@@ -238,7 +241,8 @@
         "performance-lead",
         "seo-specialist",
         "ppc-specialist",
-        "copywriter"
+        "copywriter",
+        "trend-analyst"
       ],
       "signOff": "account-manager"
     },
@@ -275,7 +279,8 @@
         "ppc-specialist",
         "cro-specialist",
         "crm-email-specialist",
-        "marketing-analyst"
+        "marketing-analyst",
+        "community-manager"
       ],
       "reviewers": [
         "creative-director",
@@ -419,7 +424,9 @@
         "social-media-manager",
         "web-developer",
         "generation-specialist",
-        "film-editor"
+        "film-editor",
+        "sound-designer",
+        "community-manager"
       ],
       "signOff": "account-manager",
       "reviewers": [
@@ -449,7 +456,8 @@
         "copywriter",
         "graphic-designer",
         "generation-specialist",
-        "film-editor"
+        "film-editor",
+        "sound-designer"
       ],
       "signOff": null
     },
@@ -479,7 +487,8 @@
         "crm-email-specialist",
         "web-developer",
         "seo-specialist",
-        "creative-director"
+        "creative-director",
+        "film-editor"
       ],
       "reviewers": [
         "seo-specialist",
@@ -518,7 +527,8 @@
       "consumers": [
         "social-media-manager",
         "creative-director",
-        "account-manager"
+        "account-manager",
+        "compositor"
       ],
       "signOff": "creative-director",
       "reviewers": [
@@ -535,10 +545,13 @@
       "producer": "generation-specialist",
       "consumers": [
         "film-editor",
-        "graphic-designer"
+        "graphic-designer",
+        "compositor",
+        "sound-designer"
       ],
       "reviewers": [
-        "quality-reviewer"
+        "quality-reviewer",
+        "sound-designer"
       ],
       "signOff": "creative-director"
     },
@@ -551,7 +564,8 @@
       "consumers": [
         "colourist",
         "sound-designer",
-        "compositor"
+        "compositor",
+        "quality-reviewer"
       ],
       "signOff": "creative-director"
     },
@@ -573,7 +587,8 @@
       "inProduct": true,
       "producer": "sound-designer",
       "consumers": [
-        "film-editor"
+        "film-editor",
+        "quality-reviewer"
       ],
       "signOff": null
     },
@@ -649,7 +664,8 @@
       "producer": "social-media-manager",
       "consumers": [
         "graphic-designer",
-        "copywriter"
+        "copywriter",
+        "film-editor"
       ],
       "signOff": "creative-director",
       "reviewers": [
