@@ -82,3 +82,18 @@ Content Credentials follow the C2PA standard [S15]. Whether a render
 through an engine keeps or drops a manifest is not known here
 [unverified]; record whether the master carries one, and tell the Film
 Editor.
+
+## `film_finish` (the host's finishing tool)
+
+- Use: act `grade` renders frames (`times`) or a draft of the graded film for
+  your grade pass. One act a call, named with a key (a retry with the same key
+  acts once) and the timeline's stored file. The call answers at once with a
+  job; call act `wait` with the job for its result.
+- Gate: a pass needs its earlier pass signed. The host refuses a `grade`
+  before the rough cut is signed off.
+- Gives: a file or frames by reference, the measures, and for an export
+  whether the file passed its delivery profile and the viewer (`deliverable`).
+  Engine, device and machine time are the operator's: never write them in a
+  document the client reads.
+- Pitfall: a draft is for looking and is never a deliverable; an export is
+  refused with the checker's own reasons when the file is off its profile.

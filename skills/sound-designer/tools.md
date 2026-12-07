@@ -82,3 +82,19 @@ brief; read the result.
 - Speech to text on the mix against the script (the ElevenLabs Scribe
   models list 90+ languages). [S1]
 - The mono fold: `M = (L + R) / 2`.
+
+## `film_finish` (the host's finishing tool)
+
+- Use: act `mix` renders a draft with the sound for your sound pass; read the
+  measured loudness against the platform's target. One act a call, named with
+  a key (a retry with the same key acts once) and the timeline's stored file.
+  The call answers at once with a job; call act `wait` with the job for its
+  result.
+- Gate: a pass needs its earlier pass signed. The host refuses a `mix` before
+  the rough cut is signed off.
+- Gives: a file or frames by reference, the measures, and for an export
+  whether the file passed its delivery profile and the viewer (`deliverable`).
+  Engine, device and machine time are the operator's: never write them in a
+  document the client reads.
+- Pitfall: a draft is for looking and is never a deliverable; an export is
+  refused with the checker's own reasons when the file is off its profile.

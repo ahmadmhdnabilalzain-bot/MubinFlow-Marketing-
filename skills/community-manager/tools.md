@@ -78,3 +78,19 @@ not quoted. Windows and limits are in
   writing a reply.
 - A dated FAQ file, a rules file and the engagement log are your own
   working tools; keep them current.
+
+## reply_send and comment_moderate (the agency's own tools)
+
+- Use: `reply_send` sends one reply in a conversation;
+  `comment_moderate` hides or deletes one comment. Both name the
+  signed `community-rules` and the reply class of the conversation.
+- Settings: `rules`, `conversation`, `replyClass`, and `words` (a
+  reply) or `message` and `how` (a moderation).
+- Limits: a reply of a class the rules list may stand alone, or by a
+  standing release; any other reply, and a moderation the rules do
+  not list, waits for a person. While the client handles replies,
+  both are refused.
+- Does not: argue, answer a complaint or a regulated question, or
+  reply to a stranger outside the rules.
+- Pitfall: a reply that is held is not sent; tell the person who
+  releases it what it says and why it was held.
