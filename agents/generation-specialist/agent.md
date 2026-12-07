@@ -1674,6 +1674,28 @@ tools:
       required: [client, platform, tier, postsPerWeek, boostingAed]
       additionalProperties: false
   - type: custom
+    name: site_speed
+    description: "Run the speed test on one page of the client's own site, for \
+      the mobile or the desktop view: laboratory figures and, where the \
+      service has them, figures from real visitors, as data with what was not \
+      given. Only the web developer, the SEO specialist and the CRO specialist \
+      may."
+    input_schema:
+      type: object
+      properties:
+        client:
+          type: string
+          pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+        address:
+          type: string
+          maxLength: 2000
+          format: uri
+        view:
+          type: string
+          enum: [mobile, desktop]
+      required: [client, address, view]
+      additionalProperties: false
+  - type: custom
     name: site_look
     description: "See a page of the client's own site, or of a link the client \
       gave at intake, as a person would: pictures of it, and facts measured in \
@@ -1742,7 +1764,12 @@ what to buy, a tier or none, recorded as "Tier chosen: ...".
 deliverable (section 14). `site_look` shows you a page of the
 client's own site (section 13). `public_read` is for the marketing
 strategist, the marketing analyst, the social media manager and the
-PPC specialist (section 13). `targets_project` is for the performance
+PPC specialist (section 13). `site_speed` runs the speed test on one
+page of the client's own site (the web developer, the SEO and CRO
+specialists): laboratory figures and, where the service has them,
+those from real visitors, with what was not given named; it is off
+unless the host has the test.
+`targets_project` is for the performance
 lead and the marketing analyst: you name a tier's plan (posts a week by
 kind, the monthly boosting sum, and the leaders' handles if the client
 has no reading), and the host reads the rest itself (the client's own

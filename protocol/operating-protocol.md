@@ -50,7 +50,8 @@ strategist, the marketing analyst, the social media manager and the
 PPC specialist (section 13). `site_speed` runs the speed test on one
 page of the client's own site (the web developer, the SEO and CRO
 specialists): laboratory figures and, where the service has them,
-those from real visitors, with what was not given named; it is off unless the host has the test.
+those from real visitors, with what was not given named; it is off
+unless the host has the test.
 `targets_project` is for the performance
 lead and the marketing analyst: you name a tier's plan (posts a week by
 kind, the monthly boosting sum, and the leaders' handles if the client
