@@ -96,8 +96,17 @@ pilot's and the application's kits take it, and:
   with its task as it was; an alert is raised once (health reads the
   client as at its whole budget); the operator's release, a raised
   budget or the next Gulf day lets it run (`src/budget.ts`).
-- Capability rows follow a platform's link and unlink
-  (`src/capabilities.ts`), from each connector's own pages.
+- Capability rows follow every link and unlink (`src/capabilities.ts`):
+  the port's `link`, a sign-in's completion and renewal inside the
+  connector, and every `unlink`. They are each connector's own, with the
+  quota its pages state (X 100 posts an hour for an account, restated
+  from 100 in 15 minutes; TikTok about 15 a day; LinkedIn 100 calls a day
+  for a member; Google Business Profile 10 edits a minute for a profile;
+  YouTube's 100 uploads a day is the project's). Where the pages state no
+  account quota (YouTube, Snapchat, Instagram, Facebook) the operator's
+  limit (`operator.platformLimit`) is written as a row that says it is
+  the operator's; with neither, the worker holds the action
+  (`no-limit-known`).
 - The tools' parts are real (`src/tool-parts.ts`): the brand kit (kept
   files; refusal `kit-refused` with the package's reasons), the senders
   of email and WhatsApp (consent read from the Store's people port; email

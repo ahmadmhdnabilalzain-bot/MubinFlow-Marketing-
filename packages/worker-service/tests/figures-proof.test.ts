@@ -283,13 +283,11 @@ describe("figures every day, each post at 72 hours, and alarms", () => {
       notes[0]!.week);
     expect(again.ok).toBe(false);
     // the next calendar cites it or says why not
-    const cal = { reservePosts: { changesSinceLastVersion: [
-      `learning-note/${notes[0]!.week}: evening reels first, hooks as asked`
-    ] } };
+    const cal = { calendarHeader: { learningNote: { week: notes[0]!.week,
+      applied: true, line: "evening reels first, hooks as asked" } } };
     expect(marketingCalendarCitesNote(cal, notes[0]!.week)).toBe(true);
-    expect(marketingCalendarCitesNote({ reservePosts: {
-      changesSinceLastVersion: ["no change"] } }, notes[0]!.week))
-      .toBe(false);
+    expect(marketingCalendarCitesNote({ calendarHeader: {} },
+      notes[0]!.week)).toBe(false);
   }, 120_000);
 
   it("answers the hour by each of its four routes", async () => {

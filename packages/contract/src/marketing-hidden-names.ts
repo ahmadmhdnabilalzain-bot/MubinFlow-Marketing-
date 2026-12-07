@@ -16,23 +16,26 @@ export const MARKETING_HIDDEN_MODELS: readonly string[] = [
   "stable diffusion", "anthropic", "claude", "higgsfield", "openart",
 ];
 
-/** The tools' own names, as written and with spaces for underscores.
- * A tool whose name is one plain word ("escalate") is left out: it is
- * ordinary English and would refuse honest prose. */
+/** The tools' own names, as written with their underscore and nothing
+ * else: `learning_note` is a tool, "learning note" and `learning-note`
+ * are words and a document's name. A tool whose name is one plain word
+ * ("escalate") is left out: it is ordinary English. */
 const TOOLS = Object.keys(MARKETING_TOOLS).filter((t) => t.includes("_"));
 
 /** Every name a client must not read. */
 export const MARKETING_HIDDEN_NAMES: readonly string[] = [
   ...MARKETING_HIDDEN_MODELS, ...TOOLS,
-  ...TOOLS.map((t) => t.replace(/_/g, " ")),
 ];
 
 const escapeRe = (n: string) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
   .replace(/[ _-]+/g, "[\\s_-]+");
 
-const WHOLE = MARKETING_HIDDEN_NAMES.map((n) => ({ n,
-  re: new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(n)}(?![\\p{L}\\p{N}])`,
-    "iu") }));
+const exact = (n: string) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const WHOLE = MARKETING_HIDDEN_NAMES.map((n) => TOOLS.includes(n)
+  ? { n, re: new RegExp(`(?<![\\p{L}\\p{N}_])${exact(n)}(?![\\p{L}\\p{N}_])`,
+    "iu") }
+  : { n, re: new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(n)}(?![\\p{L}\\p{N}])`,
+    "iu") });
 
 /** The first hidden name the text holds as a whole name, or null. */
 export function marketingHiddenNameIn(text: string): string | null {

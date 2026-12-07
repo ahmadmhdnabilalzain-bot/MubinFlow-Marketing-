@@ -1,0 +1,33 @@
+{
+  "name": "@payroll/marketing-road",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@payroll/contract": "workspace:*",
+    "@payroll/marketing": "workspace:*",
+    "@payroll/marketing-finish": "workspace:*",
+    "@payroll/marketing-host-pg": "workspace:*",
+    "@payroll/marketing-host-prod": "workspace:*",
+    "@payroll/marketing-queue": "workspace:*",
+    "@payroll/marketing-runner": "workspace:*",
+    "@payroll/marketing-signup": "workspace:*",
+    "@payroll/marketing-watch": "workspace:*",
+    "@payroll/marketing-worker-service": "workspace:*",
+    "zod": "4.6.7",
+    "@payroll/marketing-pay-stripe": "workspace:*",
+    "@payroll/engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15"
+  }
+}

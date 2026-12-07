@@ -83,6 +83,7 @@ export type MarketingCarryInput = {
 export type MarketingCarryAnswer =
   | { ok: true; via: "decision"; basis: "alone" | "standing" | "protective" }
   | { ok: true; via: "release"; releases: readonly string[] }
+  | { ok: true; via: "silence"; hours: number }
   | (MarketingRefusal<MarketingCarryCode>
     & { persons?: readonly MarketingReleasePerson[] });
 
@@ -208,7 +209,20 @@ export function marketingMayCarryOut(
   const out = byRelease({ action: x, facts: input.facts,
     flags: d.data.flags, releases: d.data.releases as never },
   dec.persons ?? ["client"]);
+  if (!out.ok && viaSilence(x, out)) {
+    return { ok: true, via: "silence", hours: (x.allowedBy as
+      { hours: number }).hours };
+  }
   return out.ok ? spendRefusal(x, sp.data) ?? out : out;
+}
+
+/** The client's silence rule allowed this action, and the engine's one
+ * objection is that the client has not released it. */
+function viaSilence(x: MarketingAction, o: MarketingCarryAnswer): boolean {
+  const persons = !o.ok && "persons" in o ? o.persons : undefined;
+  return x.allowedBy.by === "silence-rule" && !o.ok
+    && o.code === "no-release" && persons?.length === 1
+    && persons[0] === "client";
 }
 
 /** What a batch judges: the actions, the usage once and the spend. */

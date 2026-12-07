@@ -41,12 +41,13 @@ export function marketingAnswerBy(raisedAt: string): string {
 export function marketingAlarmsToEscalate(alarms: readonly MarketingAlarm[],
   now: string): MarketingAlarm[] {
   return alarms.filter((a) => a.answer === undefined
-    && a.escalatedAt === undefined && a.answerBy <= now);
+    && a.closedAt === undefined && a.escalatedAt === undefined
+    && a.answerBy <= now);
 }
 
 /** Alarms still open (no answer), oldest first. */
 export const marketingOpenAlarms = (alarms: readonly MarketingAlarm[]) =>
-  alarms.filter((a) => a.answer === undefined)
+  alarms.filter((a) => a.answer === undefined && a.closedAt === undefined)
     .sort((a, b) => a.raisedAt < b.raisedAt ? -1 : 1);
 
 /** A grant lapses soon when it ends within this many days. */

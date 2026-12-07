@@ -18,7 +18,9 @@ import { createYoutubeConnector } from "@payroll/marketing-connect-youtube";
 import {
   returnAddress, type ConnectorId, type HostConfig,
 } from "./config";
+import { signInWithRows, type LimitOf } from "./capabilities";
 import type { PlatformLedger } from "./ledger";
+import { OWNER } from "./registry";
 import type { PartBook } from "./parts";
 import type { Vault } from "./vault";
 
@@ -27,6 +29,8 @@ export type ConnectorDeps = {
   config: HostConfig; parts: PartBook; vault: Vault; holder: string;
   store: MarketingStore; secrets: MarketingSecrets; clock: MarketingClock;
   files: MarketingFiles; ledger: () => PlatformLedger;
+  /** The operator's account limit where a platform states none. */
+  limitOf: LimitOf;
   /** Covers `platform-token`; `app` covers `platform-app` alone. */
   adapter: MarketingAdapterCapability; app: MarketingAdapterCapability;
   check: (i: any) => Promise<any>;
@@ -90,7 +94,8 @@ export function buildConnectors(d: ConnectorDeps): Built {
       ...(id === "meta" && back ? { redirectUris: [back] } : {}),
       ...(cfg.checkFiles ? {} : { check: undefined }) });
     out.on[id] = m.connector;
-    out.signIn[id] = m.signIn;
+    out.signIn[id] = signInWithRows(m.signIn, m.connector, d.store,
+      Object.keys(OWNER).filter((p) => OWNER[p] === id), d.limitOf);
     if (m.publicFigures) out.publicFigures = m.publicFigures;
     d.parts.on(part);
   }

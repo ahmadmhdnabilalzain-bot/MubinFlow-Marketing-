@@ -11,14 +11,16 @@ import { MarketingPieceKey } from "./marketing-tools-media";
 export const MARKETING_FINISH_CALLERS = {
   conform: ["film-editor"], grade: ["colourist"],
   mix: ["sound-designer"], composite: ["compositor"],
-  export: ["film-editor"],
-  wait: ["film-editor", "colourist", "sound-designer", "compositor"],
+  export: ["film-editor"], "export-picture": ["graphic-designer"],
+  wait: ["film-editor", "colourist", "sound-designer", "compositor",
+    "graphic-designer"],
 } as const;
 
 /** The pass (a document of the roster) each act belongs to. */
 export const MARKETING_FINISH_PASS = {
   conform: "rough-cut", grade: "grade-pass", mix: "sound-pass",
   composite: "composite-pass", export: "video-deliverable",
+  "export-picture": "picture-export",
 } as const;
 
 /** What the tool may carry. */
@@ -33,11 +35,13 @@ const Ref = text(1, 160);
 export const MarketingFilmFinishInput = z.strictObject({
   client: text(1, 120),
   act: z.enum(["conform", "grade", "mix", "composite", "export",
-    "wait"]),
+    "export-picture", "wait"]),
   piece: MarketingPieceKey,
   key: MarketingMakeKey.optional(),
   timeline: Ref.optional(),
   profile: text(1, 80).optional(),
+  /** `export-picture`: the placements (delivery profiles) to write. */
+  profiles: z.array(text(1, 80)).min(1).max(8).optional(),
   draft: z.boolean().optional(),
   times: z.array(z.number().min(0).max(MARKETING_FINISH_LIMITS.timeMax))
     .max(MARKETING_FINISH_LIMITS.timesMax).optional(),
@@ -47,8 +51,8 @@ export const MarketingFilmFinishInput = z.strictObject({
     ctx.addIssue({ code: "custom", path: [path], message });
   if (v.act === "wait") {
     if (!v.job) bad("job", "name the job to wait for");
-    for (const k of ["key", "timeline", "profile", "draft", "times"] as
-      const) if (v[k] !== undefined) bad(k, "only an act has this");
+    for (const k of ["key", "timeline", "profile", "profiles", "draft",
+      "times"] as const) if (v[k] !== undefined) bad(k, "only an act has this");
     return;
   }
   if (!v.key) bad("key", "an act has a key");
@@ -60,7 +64,10 @@ export const MarketingFilmFinishInput = z.strictObject({
   if (v.act !== "export" && v.profile) {
     bad("profile", "only an export has a profile");
   }
-  if (v.act === "export" && (v.draft || v.times)) {
+  const pic = v.act === "export-picture";
+  if (pic && !v.profiles) bad("profiles", "name the placements to write");
+  if (!pic && v.profiles) bad("profiles", "only a picture export has these");
+  if ((v.act === "export" || pic) && (v.draft || v.times)) {
     bad("draft", "an export is final: no draft, no stills");
   }
 });

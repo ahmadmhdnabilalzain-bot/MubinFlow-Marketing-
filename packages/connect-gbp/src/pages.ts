@@ -80,8 +80,17 @@ export function capabilityRecords(): MarketingCapability[] {
     quota, source: { page: p.page, date: READ_ON },
     consentsToAsk: ["Allow us to publish to your Business Profile at "
       + "the times you approve."] }));
+  // the limits page: 10 edits a minute for each profile, which cannot
+  // be raised: the account's own quota, beside the application's
+  const profile: MarketingCapability = { ...base, operation: "publish",
+    placement: "each-profile", offered: true, source: { page:
+      PAGE.limits, date: READ_ON }, quota: { amount:
+      LIMITS.editsPerMinutePerProfile, per: "minute", heldBy: "account" },
+  limits: [{ name: "edits a minute for each profile", value:
+    LIMITS.editsPerMinutePerProfile, unit: "edits" }],
+  consentsToAsk: [] };
   return [on("read", PAGE.perf, ask), on("readResults", PAGE.perf, ask),
-    ...post, on("removePost", PAGE.postsRef),
+    ...post, profile, on("removePost", PAGE.postsRef),
     on("listConversations", PAGE.reviews), on("reply", PAGE.reviewReply,
       "Allow us to reply to your reviews, each reply with your say-so."),
     ...NOT_OFFERED.map(no)];

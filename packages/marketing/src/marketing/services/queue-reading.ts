@@ -1,6 +1,7 @@
 // The door of the queue's list: whose queue, and which clients.
 import { marketingDoor } from "./common";
 import { marketingOk } from "../ports";
+import { marketingStampShown } from "./queue-silence";
 import { MarketingQueueIn } from "./queue-input";
 import { marketingClientQueue } from "./queue-list";
 import type { MarketingQueueEntry } from "./queue-view";
@@ -39,6 +40,13 @@ export async function marketingQueueList(
       day.date);
     if (!q.ok) return q;
     entries.push(...q.entries);
+    // a client's seat is the screen: what it shows has been shown
+    if (ok.signer.role !== "operator") {
+      const now = await p.clock.now();
+      if (now.ok) await marketingStampShown(p.store, c, q.entries.filter(
+        (e) => e.kind === "action" && e.for === "client").map((e) => e.id),
+      now.instant);
+    }
   }
   return marketingOk({ entries });
 }

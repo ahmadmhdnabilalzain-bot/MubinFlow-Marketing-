@@ -78,6 +78,8 @@ export function capabilityRecords(): MarketingCapability[] {
   MarketingCapability => ({ ...base, operation: "publish", contentKind,
     offered: true, source: src(contentKind === "short-video"
       ? PAGE.direct : PAGE.photo),
+    // the pages: about 15 direct posts a day for each creator
+    quota: { amount: 15, per: "day", heldBy: "account" },
     limits: [limit("starts of a post a minute for each user token", 6,
       "requests"), limit("posts a day for each creator, shared by every "
       + "app (typical)", 15, "posts"),

@@ -189,17 +189,19 @@ describe("the week's note", () => {
     expect(marketingNoteProblems(note, ["a", "b"]).length).toBeGreaterThan(0);
   });
   it("must be cited by the calendar, or answered with a reason", () => {
-    const cal = (l: unknown) => ({ reservePosts: {
-      changesSinceLastVersion: l } });
-    expect(marketingCalendarCitesNote(cal(["learning-note/2026-W49: "
-      + "moved two reels to the evening window"]), "2026-W49")).toBe(true);
-    expect(marketingCalendarCitesNote(cal({ notApplicable:
-      "learning-note/2026-W49 not used: the client asked for a fixed "
-      + "slot" }), "2026-W49")).toBe(true);
-    expect(marketingCalendarCitesNote(cal(["no change"]), "2026-W49"))
+    const cal = (n: unknown) => ({ calendarHeader: { learningNote: n } });
+    const line = "moved two reels to the evening window";
+    expect(marketingCalendarCitesNote(cal({ week: "2026-W49",
+      applied: true, line }), "2026-W49")).toBe(true);
+    expect(marketingCalendarCitesNote(cal({ week: "2026-W49",
+      applied: false, line: "not used: the client fixed the slots" }),
+    "2026-W49")).toBe(true);
+    expect(marketingCalendarCitesNote(cal({ week: "2026-W48",
+      applied: true, line }), "2026-W49")).toBe(false);
+    expect(marketingCalendarCitesNote(cal({ week: "2026-W49",
+      applied: true, line: "ok" }), "2026-W49")).toBe(false);
+    expect(marketingCalendarCitesNote({ calendarHeader: {} }, "2026-W49"))
       .toBe(false);
-    expect(marketingCalendarCitesNote(cal(["learning-note/2026-W49"]),
-      "2026-W49")).toBe(false);
   });
 });
 

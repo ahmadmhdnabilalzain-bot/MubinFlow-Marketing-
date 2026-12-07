@@ -3,7 +3,9 @@
 // answer an alarm and write a note, each refusing other callers; the
 // orchestrator has a step for each open alarm and for the week's note.
 import { describe, expect, it } from "vitest";
-import { MARKETING_TOOLS, type MarketingAlarm } from "@payroll/contract";
+import {
+  MARKETING_TOOLS, marketingHiddenNameIn, type MarketingAlarm,
+} from "@payroll/contract";
 import { marketingIsoWeekOf } from "@payroll/engine/marketing";
 import {
   marketingExpectedForPost, marketingFigureSteps, marketingMemoryHost,
@@ -49,6 +51,9 @@ async function note(store: any, week: string) {
   expect(r.ok).toBe(true);
 }
 
+const withNote = (b: any, n: unknown) => ({ ...b, calendarHeader: {
+  ...b.calendarHeader, learningNote: n } });
+
 describe("the calendar and the learning note", () => {
   it("is not held when no note exists", async () => {
     const { store, env } = rig();
@@ -62,33 +67,38 @@ describe("the calendar and the learning note", () => {
       await note(store, weekBefore(b));
       const held = await marketingCalendarCheck(env, store, submit(b));
       expect(held?.message).toContain("held");
-      expect(held?.message).toContain(`learning-note/${weekBefore(b)}`);
+      expect(held?.message).toContain(weekBefore(b));
+      expect(held?.message).toContain("calendarHeader.learningNote");
     });
   it("passes when it cites the note, or says why not", async () => {
     const { store, env } = rig();
     const b = calendarBody();
     const w = weekBefore(b);
     await note(store, w);
-    const cite = (line: string) => ({ ...b, reservePosts: {
-      ...b.reservePosts, changesSinceLastVersion: [line] } });
-    expect(await marketingCalendarCheck(env, store, submit(cite(
-      `learning-note/${w}: two reels moved to the evening window`))))
-      .toBeNull();
-    expect(await marketingCalendarCheck(env, store, submit(cite(
-      `learning-note/${w} not used: the client fixed the slots`))))
-      .toBeNull();
-    const bare = await marketingCalendarCheck(env, store,
-      submit(cite(`learning-note/${w}`)));
-    expect(bare).not.toBeNull();
+    const line = "two reels moved to the evening window";
+    expect(await marketingCalendarCheck(env, store, submit(withNote(b,
+      { week: w, applied: true, line })))).toBeNull();
+    expect(await marketingCalendarCheck(env, store, submit(withNote(b,
+      { week: w, applied: false,
+        line: "not used: the client fixed the slots" })))).toBeNull();
+    expect(await marketingCalendarCheck(env, store, submit(withNote(b,
+      { week: "2026-W01", applied: true, line })))).not.toBeNull();
   });
-  it("holds a note of an earlier week only through the latest one",
-    async () => {
-      const { store, env } = rig();
-      const b = calendarBody();
-      await note(store, "2026-W01");
-      const held = await marketingCalendarCheck(env, store, submit(b));
-      expect(held?.message).toContain("learning-note/2026-W01");
-    });
+  it("holds against the latest note before the calendar", async () => {
+    const { store, env } = rig();
+    const b = calendarBody();
+    await note(store, "2026-W01");
+    const held = await marketingCalendarCheck(env, store, submit(b));
+    expect(held?.message).toContain("2026-W01");
+  });
+  it("is never refused for naming the note, because the week is a "
+    + "field and not prose", () => {
+    const text = JSON.stringify(withNote(calendarBody(), { week: "2026-W48",
+      applied: true, line: "the learning note led two reels to evenings" }));
+    expect(marketingHiddenNameIn(text)).toBeNull();
+    expect(marketingHiddenNameIn("learning_note")).toBe("learning_note");
+    expect(marketingHiddenNameIn("a learning-note/2026-W48 id")).toBeNull();
+  });
 });
 
 describe("a stated expected range", () => {

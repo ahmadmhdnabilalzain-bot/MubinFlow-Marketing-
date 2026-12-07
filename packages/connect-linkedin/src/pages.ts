@@ -53,6 +53,11 @@ const src = (page: string) => ({ page, date: READ_ON });
 const lim = { name: "calls in 24 hours, development tier, for each app "
   + "(100 for each member)", value: 500, unit: "calls" };
 
+/** The development tier: 100 calls in 24 hours for a member (the rate
+ * limits page, read on READ_ON). A post may take more than one call. */
+const MEMBER_QUOTA = { amount: 100, per: "day" as const,
+  heldBy: "account" as const };
+
 /** The capability records. */
 export function capabilityRecords(): MarketingCapability[] {
   const on = (operation: string, page: string, more: object = {}) =>
@@ -67,8 +72,8 @@ export function capabilityRecords(): MarketingCapability[] {
     ...PUBLISHES.map((contentKind) => on("publish", contentKind
       === "short-video" || contentKind === "long-video" ? PAGE.videos
       : contentKind === "carousel" ? PAGE.multi : PAGE.posts,
-    { contentKind, consentsToAsk: ["Allow us to publish to your "
-      + "LinkedIn Page at the times you approve."] })),
+    { contentKind, quota: MEMBER_QUOTA, consentsToAsk: ["Allow us to "
+      + "publish to your LinkedIn Page at the times you approve."] })),
     on("removePost", PAGE.posts), on("listConversations", PAGE.comments),
     on("reply", PAGE.comments), on("moderate", PAGE.comments),
     ...["createCampaign", "updateCampaign", "createAudience",
