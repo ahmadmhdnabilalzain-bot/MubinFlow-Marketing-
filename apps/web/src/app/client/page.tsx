@@ -4,7 +4,7 @@ import { ArrowRight, BarChart3, Bell, ListChecks } from "lucide-react";
 import { Refusal } from "../../components/refusal";
 import { Badge } from "../../components/ui/badge";
 import { Card } from "../../components/ui/card";
-import { FIGURE_KINDS } from "../../client/figures";
+import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
 import { asksOf } from "../../server/data/mine-ask";
 import { figuresOf } from "../../server/data/mine-figures";
 import { setupOf } from "../../server/data/mine-setup";
@@ -16,7 +16,7 @@ export default async function ClientHome() {
   const f = await getTranslations("me.figures");
   const [setup, asks, fig] = await Promise.all([
     setupOf(seat, seat.client), asksOf(seat, seat.client),
-    figuresOf(seat, seat.client)]);
+    figuresOf(seat, seat.client, 30)]);
   if (!setup.ok) return <Refusal code={setup.code} message={setup.message} />;
   const done = Object.values(setup.value.steps).filter(Boolean).length;
   const waiting = asks.ok ? asks.value.length : 0;
@@ -47,10 +47,13 @@ export default async function ClientHome() {
           <ArrowRight aria-hidden size={18} className="rtl:rotate-180" />
         </div>
         {fig.ok ? <ul className="mt-3 grid gap-1 text-sm text-ink-2">
-          {FIGURE_KINDS.map((k) => <li key={k} className={
-            "flex justify-between"
-          }><span>{f(`kind.${k}`)}</span>
-          <span>{f(`verdict.${fig.value.verdict[k].verdict}`)}</span></li>)}
+          {fig.value.targets.map((c) => {
+            const m = marketingFigureOfMeasure(c.measure);
+            return <li key={c.key} className="flex justify-between">
+              <span>{m && f.has(`measure.${m}`) ? f(`measure.${m}`)
+                : c.measure}</span>
+              <span>{f(`standing.${c.standing}`)}</span></li>;
+          })}
         </ul> : null}
       </Card></Link>
     </div>

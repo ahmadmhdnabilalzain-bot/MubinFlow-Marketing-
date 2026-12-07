@@ -1,22 +1,38 @@
 import { describe, expect, it } from "vitest";
 import { frameFor } from "../src/client/frames";
-import { madeUpMonth, monthVerdict } from "../src/client/figures";
+import { ageInDays, overall, scrubForClient, spanOf } from
+  "../src/client/figures";
 
-const month = (lift: number, elapsed = 10) => madeUpMonth({
-  kind: "reach", start: "2026-12-01", days: 30, elapsed, baseline: 100,
-  target30: 200, lift });
+describe("what a client may read", () => {
+  it("drops a sentence that names a model", () => {
+    const t = "Reach rose. Claude wrote the hook. Visits held.";
+    expect(scrubForClient(t, [])).toBe("Reach rose. Visits held.");
+  });
+  it("replaces a rival's name or handle, whatever its case", () => {
+    const t = "Do what @rivalbakes does, as Rival Bakes did.";
+    const out = scrubForClient(t, ["@rivalbakes", "Rival Bakes"]);
+    expect(out).not.toMatch(/rival/i);
+    expect(out).toContain("a similar business");
+  });
+  it("says nothing where nothing is left", () => {
+    expect(scrubForClient("GPT did this.", [])).toBeNull();
+  });
+});
 
-describe("the month in plain words", () => {
-  it("says too early before three days", () => {
-    expect(monthVerdict(month(1, 2)).verdict).toBe("too-early");
+describe("the standing of several targets", () => {
+  it("is the worst of them, and not read without any", () => {
+    expect(overall(["ahead", "behind", "on-the-path"])).toBe("behind");
+    expect(overall(["ahead", "not-read"])).toBe("not-read");
+    expect(overall([])).toBe("not-read");
   });
-  it("says ahead, on course or behind against the target", () => {
-    expect(monthVerdict(month(2)).verdict).toBe("ahead");
-    expect(monthVerdict(month(1)).verdict).toBe("on-course");
-    expect(monthVerdict(month(0.3)).verdict).toBe("behind");
+  it("counts an alarm's age in whole days", () => {
+    expect(ageInDays("2026-12-01T08:00:00Z", "2026-12-04T07:59:00Z"))
+      .toBe(2);
   });
-  it("draws the same made-up month every time", () => {
-    expect(month(1)).toEqual(month(1));
+  it("reads a span as 30 unless it says 90", () => {
+    expect(spanOf("90")).toBe(90);
+    expect(spanOf("7")).toBe(30);
+    expect(spanOf(undefined)).toBe(30);
   });
 });
 

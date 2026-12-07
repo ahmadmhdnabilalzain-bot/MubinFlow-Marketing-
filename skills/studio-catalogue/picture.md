@@ -155,3 +155,75 @@ Worked example (frames 0 to 89):
   }
 }
 ```
+
+## mask-reveal
+
+Use for: A shape opens to show the picture: a rounded box, a circle or a slit
+grows from a point, a line or the reading-start edge, and the picture inside
+settles from a slightly larger scale. An optional line traces the edge as it
+opens.
+Never for: A reveal on every shot (use it to open a piece or a section); an
+edge that cuts through a face (move the origin); text (it is not clipped by
+the shape).
+Languages: en and ar.
+
+Properties:
+
+- `source` (source id, required): Id of a photograph, image or footage source.
+- `shape` (one of rounded | circle | slit, default "rounded"): rounded: a box
+  with round corners; circle: an iris; slit: a full-width opening.
+- `grow` (one of point | line | edge, default "point"): point: both ways at
+  once; line: wide first, then tall; edge: a wipe from the reading-start edge.
+- `reading` (one of ltr | rtl, default "ltr"): Reading direction; sets which
+  edge "edge" opens from.
+- `originX` (number, 0 to 1, default 0.5): Where it opens from, 0 left to 1
+  right.
+- `originY` (number, 0 to 1, default 0.5): Where it opens from, 0 top to 1
+  bottom.
+- `frames` (whole number, 6 to 60, default 18): Frames the opening takes (12
+  to 18 reads quick, 30 is calm).
+- `radius` (number, 0 to 480, default 48): Corner radius in pixels while open;
+  it closes to a square at full bleed.
+- `inset` (number, 0 to 200, default 0): Pixels left between the shape and the
+  canvas edge at rest; 0 is full bleed.
+- `feather` (number, 0 to 4, default 0): Soft edge of a circle, as per cent of
+  the height.
+- `openEase` (an easing name, see the list above, default "emphasised"): Curve
+  of the opening: emphasised is quick then long; standard and expoOut suit a
+  circle that must be seen.
+- `innerScale` (number, 1 to 1.3, default 1.1): Scale of the picture when the
+  shape starts, settling to 1 (the lens feel).
+- `settle` (whole number, 1 to 90, default 24): Frames the picture takes to
+  settle.
+- `line` (number, 0 to 8, default 0): Pixels of the line tracing the edge; 0
+  for none.
+- `lineColour` (colour #rrggbb, default "#ffffff"): Colour of that line.
+- `backdrop` (colour #rrggbb, optional): Solid colour behind the shape; leave
+  out to show what is below.
+- `focusX` (number, 0 to 1, default 0.5): Where a crop keeps the picture, 0
+  left to 1 right.
+- `focusY` (number, 0 to 1, default 0.5): Where a crop keeps the picture, 0
+  top to 1 bottom.
+- `moveEase` (an easing name, see the list above, default "sineInOut"): Curve
+  of the slow push after the opening.
+- `push` (number, 1 to 1.25, default 1.04): Scale at the last frame of the
+  clip; 1 is none.
+
+Worked example (frames 0 to 89):
+
+```json
+{
+  "id": "example",
+  "component": "mask-reveal",
+  "from": 0,
+  "to": 89,
+  "props": {
+    "source": "scene",
+    "shape": "rounded",
+    "grow": "line",
+    "originY": 0.5,
+    "radius": 56,
+    "line": 3
+  }
+}
+```

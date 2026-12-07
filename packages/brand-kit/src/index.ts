@@ -6,3 +6,6 @@ export { lockupSvg } from "./svg";
 export { contrast } from "./colour";
 export { loadRegistry } from "./fonts";
 export type { Check } from "./checks";
+export { shape, fontRecord, type Shaped } from "./fonts";
+export { place, type Cmd } from "./geometry";
+export { pathOps } from "./pdf";

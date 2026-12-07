@@ -2,7 +2,7 @@ import { defineComponent } from '../component';
 import { ease, type EaseName, progress } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p, type TextValue } from '../props';
-import { SCRIM_PROPS, bandOf, plateFor } from '../scrim';
+import { PANEL_PROPS, bandOf, panelFor } from '../scrim';
 import {
   clampY, clampYEnv, exitFade, fitPx, lettersOf, linesOf, safeBox,
   safeWidth, textAlign,
@@ -21,8 +21,8 @@ interface Props {
   align: 'start' | 'centre';
   color: string;
   exitFrames: number;
-  scrim: 'auto' | 'none';
-  contrast: number;
+  panel: 'none' | 'solid';
+  panelColor: string;
 }
 
 // Where a unit is at local frame f: opacity and offset. Arabic enters
@@ -102,7 +102,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
   } as StudioNode;
   const y = clampY(ctx, pr.y, h);
   const wide = widest(ctx, pr.text, size);
-  return [...plateFor(ctx, pr, { y, w: wide, h, size, lang: pr.text.lang,
+  return [...panelFor(ctx, pr, { y, w: wide, h, size, lang: pr.text.lang,
     align: pr.align }, fade), box];
 }
 
@@ -142,7 +142,7 @@ export const headline = defineComponent<Props>({
     p.color('color', 'Text colour.', { def: '#ffffff' }),
     p.int('exitFrames', 'Frames of fade at the clip end; 0 for a cut.',
       { def: 0, min: 0, max: 60 }),
-    ...SCRIM_PROPS,
+    ...PANEL_PROPS,
   ],
   render,
   band: (pr, env) => {

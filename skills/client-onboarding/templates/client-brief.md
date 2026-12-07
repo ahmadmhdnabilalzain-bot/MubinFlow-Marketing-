@@ -155,6 +155,7 @@ engine names it. Nobody is asked what the intake already answers.
 ## Open items
 | Item | Owner | Due |
 | Risk, dependency or condition on the verdict | agent id or role | YYYY-MM-DD |
+| Paper vs website: sides, sources, question | account-manager | YYYY-MM-DD |
 
 ## Hand-off
 | To | What they do next | By |

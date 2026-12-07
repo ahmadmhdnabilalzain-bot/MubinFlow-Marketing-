@@ -5,6 +5,7 @@ import {
   MARKETING_GRANT_WARNING_DAYS, marketingJudgePost, marketingNotReadRunning,
   marketingStanding, marketingWeekBehind,
 } from "@payroll/engine/marketing";
+import { marketingExpectedForPost } from "@payroll/marketing/marketing";
 import { escalateAlarms, raiseAlarm } from "./figures-alarm";
 import type { FigureDeps } from "./figures-deps";
 import { createOnce, dailyReadings, upsert } from "./figures-store";
@@ -94,12 +95,15 @@ export async function afterPost72(d: FigureDeps, client: string,
   const peers = (all.ok ? all.records.map((x) => x.record) : [])
     .sort((a, b) => a.postedAt < b.postedAt ? 1 : -1).slice(0, 10)
     .map((r) => ({ id: r.post, figures: r.figures ?? {} }));
+  const expected = await marketingExpectedForPost(d.store, client,
+    { platform: m.platform, kind: m.kind });
   const j = marketingJudgePost({ id: post, figures: m.figures ?? {} },
-    peers);
+    peers, expected);
   await createOnce(d.store, client, "post-judgement", { client, post,
     platform: m.platform, kind: m.kind, judgedAt: await d.now(),
     verdict: j.verdict, measure: j.measure, actual: j.actual,
-    median: j.median, peers: j.peers, reason: j.reason });
+    median: j.median, peers: j.peers,
+    ...(j.expected ? { expected: j.expected } : {}), reason: j.reason });
   if (j.verdict === "behind") {
     await raiseAlarm(d, client, "post-behind", post, j.reason,
       `a ${m.kind} on ${m.platform}`);

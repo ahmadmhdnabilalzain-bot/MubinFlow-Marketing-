@@ -178,3 +178,5 @@ PayCode> {
   return refuse("provider-refused", typeof msg === "string"
     ? msg.slice(0, 300) : `Stripe answered ${res.status}.`);
 }
+
+export { choosePay, PURPOSE, type StripeSecrets } from "./secrets";

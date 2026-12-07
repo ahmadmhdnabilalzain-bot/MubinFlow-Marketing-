@@ -6,7 +6,7 @@ import type {
 
 /** The ports the service reads and writes through. */
 export type ServicePorts = Pick<MarketingPorts,
-  "store" | "clock" | "audit" | "notify">;
+  "store" | "clock" | "audit" | "notify" | "connector">;
 
 /** What one walk of a client is told. */
 export type WalkRequest = {

@@ -1,17 +1,18 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildPdf, handleCallback, invoiceText, maySpend, type PayEvent,
+  buildPdf, handleCallback, invoiceRows, maySpend, type PayEvent,
 } from "../src";
 import { signedUp, world } from "./kit";
 
 async function toPayPage(w: ReturnType<typeof world>) {
-  const { client, period } = await signedUp(w);
-  const r = await w.flow.pay(period.id, { success: "/ok", cancel: "/no" });
+  const { client, order } = await signedUp(w);
+  const r = await w.flow.pay(client, order.id,
+    { success: "/ok", cancel: "/no" });
   if (!r.ok) throw new Error(r.message);
-  const p = w.book.periods.get(period.id)!;
+  const p = (await w.book.order(client, order.id))!;
   const ev = (id: string, kind: PayEvent["kind"]): PayEvent => ({ id,
-    kind, session: p.session!, client: client.id, period: p.id,
-    amount: p.order.gross, currency: "AED" });
+    kind, session: p.session!, client, period: p.id,
+    amount: p.grossFils, currency: "AED" });
   return { client, p, ev };
 }
 const handle = async (w: ReturnType<typeof world>, e: PayEvent) => {
@@ -24,19 +25,21 @@ describe("sign-up to open work, on the scripted provider", () => {
   it("signs up, chooses, pays, and work opens", async () => {
     const w = world();
     const { client, p, ev } = await toPayPage(w);
-    expect(client.acceptance.terms).toBe("placeholder-0");
-    expect(client.acceptance.at).toBe("2026-12-07T09:00:00.000Z");
-    expect(maySpend(w.book, client.id, p.month).ok).toBe(false);
-    const r = await handle(w, ev("evt-1", "paid"));
-    expect(r).toEqual({ ok: true, applied: true });
-    expect(maySpend(w.book, client.id, p.month))
+    expect((await w.book.account(client))?.business).toBe("Rimal Cafe");
+    expect((await maySpend(w.book, client, p.month)).ok).toBe(false);
+    expect(await handle(w, ev("evt-1", "paid")))
+      .toEqual({ ok: true, applied: true });
+    expect(await maySpend(w.book, client, p.month))
       .toEqual({ ok: true, by: "payment" });
-    const inv = [...w.book.invoices.values()][0]!;
-    expect(inv.number).toBe("INV-operator-own-2026-00001");
-    expect(inv.net + inv.vat.amount).toBe(inv.gross);
-    expect(inv.title).toBe("Tax invoice");
-    const pdf = buildPdf(invoiceText(inv));
+    const [inv] = await w.book.invoices(client);
+    expect(inv!.number).toBe("INV-operator-own-2026-00001");
+    expect(inv!.netFils + inv!.vat.amountFils).toBe(inv!.grossFils);
+    expect(inv!.title).toBe("Tax invoice");
+    expect(inv!.lines.some((l) => l.taxNote)).toBe(true);
+    const pdf = buildPdf(invoiceRows(inv!));
     expect(new TextDecoder().decode(pdf.slice(0, 8))).toBe("%PDF-1.4");
+    const paid = await w.book.order(client, p.id);
+    expect(paid?.invoice).toBe(inv!.number);
   });
 
   it("a failed payment holds spending work and tells the client",
@@ -44,24 +47,24 @@ describe("sign-up to open work, on the scripted provider", () => {
       const w = world();
       const { client, p, ev } = await toPayPage(w);
       await handle(w, ev("evt-f", "failed"));
-      const g = maySpend(w.book, client.id, p.month);
-      expect(g).toMatchObject({ ok: false, code: "payment-failed" });
-      expect(w.book.notices.map((n) => n.kind)).toEqual(["payment-failed"]);
-      expect(w.book.invoices.size).toBe(0);
-      // a later payment of the same period still opens it
+      expect(await maySpend(w.book, client, p.month))
+        .toMatchObject({ ok: false, code: "payment-failed" });
+      const o = await w.book.order(client, p.id);
+      expect(o!.notices.map((n) => n.kind)).toEqual(["payment-failed"]);
+      expect(await w.book.invoices(client)).toHaveLength(0);
       await handle(w, ev("evt-ok", "paid"));
-      expect(maySpend(w.book, client.id, p.month).ok).toBe(true);
+      expect((await maySpend(w.book, client, p.month)).ok).toBe(true);
     });
 
   it("a repeated call-back does nothing", async () => {
     const w = world();
-    const { ev } = await toPayPage(w);
+    const { client, p, ev } = await toPayPage(w);
     expect(await handle(w, ev("evt-1", "paid")))
       .toEqual({ ok: true, applied: true });
     expect(await handle(w, ev("evt-1", "paid")))
       .toEqual({ ok: true, applied: false });
-    expect(w.book.invoices.size).toBe(1);
-    expect(w.book.notices).toHaveLength(1);
+    expect(await w.book.invoices(client)).toHaveLength(1);
+    expect((await w.book.order(client, p.id))!.notices).toHaveLength(1);
   });
 
   it("a forged call-back is refused and changes nothing", async () => {
@@ -71,8 +74,8 @@ describe("sign-up to open work, on the scripted provider", () => {
     const r = await handleCallback({ book: w.book, pay: w.pay.port,
       supplier: w.supplier, now: w.now }, body, "0".repeat(64));
     expect(r).toMatchObject({ ok: false, code: "bad-signature" });
-    expect(maySpend(w.book, client.id, p.month).ok).toBe(false);
-    expect(w.book.invoices.size).toBe(0);
+    expect((await maySpend(w.book, client, p.month)).ok).toBe(false);
+    expect(await w.book.invoices(client)).toHaveLength(0);
   });
 
   it("a call-back for another sum is refused", async () => {
@@ -82,12 +85,29 @@ describe("sign-up to open work, on the scripted provider", () => {
     expect(r).toMatchObject({ ok: false, code: "amount-mismatch" });
   });
 
-  it("the operator may mark a period paid", async () => {
+  it("the operator may mark an order paid", async () => {
     const w = world();
     const { client, p } = await toPayPage(w);
-    const r = w.flow.markPaid(p.id, "operator-1");
+    const r = await w.flow.markPaid(client, p.id, "operator-1");
     expect(r.ok).toBe(true);
-    expect(maySpend(w.book, client.id, p.month))
+    expect(await maySpend(w.book, client, p.month))
       .toEqual({ ok: true, by: "operator" });
+  });
+
+  it("two clients' invoices take numbers in one sequence", async () => {
+    const w = world();
+    const a = await toPayPage(w);
+    await handle(w, a.ev("evt-a", "paid"));
+    const s = await w.flow.start("two@example.test");
+    if (!s.ok) throw new Error();
+    await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
+    const c = await w.flow.complete({ email: "two@example.test",
+      business: "Dune Studio", terms: w.texts.terms.version,
+      privacy: w.texts.privacy.version });
+    if (!c.ok) throw new Error();
+    const o = await w.flow.choose(c.client, "standard");
+    if (!o.ok) throw new Error();
+    const r = await w.flow.markPaid(c.client, o.order.id, "op");
+    expect(r).toEqual({ ok: true, invoice: "INV-operator-own-2026-00002" });
   });
 });

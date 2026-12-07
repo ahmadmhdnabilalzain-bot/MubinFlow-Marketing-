@@ -13,6 +13,7 @@ import {
 } from "./orchestrator-facts";
 import { marketingTakeBatch } from "./orchestrator-batch";
 import { marketingExpertApprovals } from "./queue-expert";
+import { marketingFigureSteps } from "./orchestrator-figures";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
 
 /** What a walk is made of. */
@@ -74,6 +75,11 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       const trig = await marketingTriggers(ports.store, v.view);
       const s = marketingStepsOf(v.view, trig);
       if (!s.ok) return failClosed(e, client, period, s.message);
+      const at = await ports.clock.now();
+      if (at.ok) {
+        s.steps.push(...await marketingFigureSteps(ports.store, client,
+          period, at.instant));
+      }
       const only = options.only;
       const inside = (x: { artifact: string }) =>
         only === undefined || only.includes(x.artifact);

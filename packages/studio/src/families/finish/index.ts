@@ -1,5 +1,12 @@
 import type { Family } from '../../family';
 import { vignette } from './vignette';
+import { grade } from './grade';
+import { grain } from './grain';
+import { bloom } from './bloom';
+import { halation } from './halation';
+import { optics } from './optics';
+import { lightSweep } from './light-sweep';
+import { glitch } from './glitch';
 
 export const family: Family = {
   id: 'finish',
@@ -8,5 +15,6 @@ export const family: Family = {
   cases: [],
   joins: [],
   moves: [],
-  finishes: [vignette],
+  finishes: [vignette, grade, grain, bloom, halation, optics, lightSweep,
+    glitch],
 };

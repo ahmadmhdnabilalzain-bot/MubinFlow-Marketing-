@@ -8,10 +8,17 @@ import {
 import {
   auditContract, filesContract,
 } from "../../marketing/tests/marketing/contracts/small";
+import {
+  signupContract,
+} from "../../marketing/tests/marketing/contracts/signup";
 import { freshHost } from "./kit";
 
 storeContract(async () => (await freshHost()).host.ports.store);
 recordsContract(async () => (await freshHost()).host.ports.store);
+signupContract(async () => {
+  const { host } = await freshHost();
+  return { store: host.ports.store, billing: host.capabilities.billing };
+});
 auditContract(async () => (await freshHost()).host.ports.audit);
 filesContract(async () => {
   const { host } = await freshHost();

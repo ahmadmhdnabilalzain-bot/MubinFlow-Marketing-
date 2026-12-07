@@ -8,7 +8,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
-    "test": "vitest run --passWithNoTests",
+    "test": "node ../../tools/test-report.mjs studio",
     "render": "tsx src/cli.ts render",
     "scene": "tsx src/scenes/cli.ts",
     "assets": "node scripts/fetch-assets.mjs"

@@ -6,7 +6,6 @@ import { openPilot } from "@payroll/marketing-pilot";
 import { fileRecords } from "./records";
 import { createService } from "./service";
 import { pilotHost } from "./pilot-host";
-import { unjoinedJobs } from "./unjoined";
 
 const folder = process.argv[2] ?? process.env["MARKETING_SERVICE_FOLDER"];
 if (!folder) {
@@ -22,7 +21,7 @@ if (!o.ok) {
   console.error(o.message);
   process.exit(2);
 }
-const s = createService({ host: pilotHost(o.pilot), jobs: unjoinedJobs(),
+const s = createService({ host: pilotHost(o.pilot),
   records: fileRecords(path.join(folder, "service")),
   log: (l) => console.log(l) });
 const stop = new AbortController();

@@ -32,7 +32,8 @@ export function listFiles(dir, skip = () => false) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const abs = path.join(dir, e.name);
     if (e.isDirectory()) {
-      if (!SKIP_DIRS.has(e.name) && !skip(abs)) {
+      if (!SKIP_DIRS.has(e.name) && !e.name.startsWith(".next-")
+          && !skip(abs)) {
         out.push(...listFiles(abs, skip));
       }
     } else if (isChecked(e.name)) out.push(abs);

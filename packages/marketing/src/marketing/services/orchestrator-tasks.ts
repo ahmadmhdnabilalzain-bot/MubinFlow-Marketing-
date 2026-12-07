@@ -7,6 +7,7 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingStore,
 } from "../ports";
+import { marketingFigureTodo } from "./orchestrator-figures";
 import type { MarketingView } from "./orchestrator-facts";
 import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
@@ -88,10 +89,11 @@ export async function marketingEnsureTask(store: MarketingStore,
       return decide(tx, client, got.record, got.version,
         runs.records.length, retries, now);
     }
+    const figures = await marketingFigureTodo(tx, client, s);
     const task: MarketingTask = { id, client, agent, artifact: s.artifact,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
-      todo: marketingTodoOf(s, openItems(s, v),
+      todo: figures ?? marketingTodoOf(s, openItems(s, v),
         returned(s, v)),
       builtFrom: builtFrom(s, v), period: s.period ?? v.period,
       state: "queued", createdAt: now };
