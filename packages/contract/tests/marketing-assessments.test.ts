@@ -117,9 +117,10 @@ describe("agency-recommendation", () => {
     expect(at("body.whatWeSaw.0.by", "copywriter"))
       .toBe("body.whatWeSaw.0.by");
   });
-  it("needs three tiers in order, each dearer", () => {
+  it("needs three tiers in order, none cheaper", () => {
     const t = structuredClone(rec.body.tiers);
-    t[1].monthlyContent = "100.00";
+    t[1].monthlyContent = "0.00";
+    t[1].monthlyBoosting = "100.00";
     expect(at("body.tiers", t)).toBe("body.tiers.1");
   });
   it("names a connection exactly when the product waits", () => {
