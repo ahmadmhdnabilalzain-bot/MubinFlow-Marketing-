@@ -2,7 +2,7 @@
 // call acts once however often it is called. A key's entry holds the
 // shape of the call (a repeat with another shape is refused), the
 // steps already taken (a container's id), and the first outcome.
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer,
 } from "@payroll/marketing/marketing";
@@ -21,12 +21,21 @@ export type Entry = {
   /** Steps taken so far, by name (a container, an upload). */
   steps: Record<string, string>;
   outcome?: Outcome;
+  /** Who holds the key, and until when (ms): a holder's lease. */
+  owner?: string; until?: number;
 };
 
 /** A keyed memory for each client. The default forgets on restart. */
 export interface XLedger {
   get(client: string, key: string): Promise<Entry | undefined>;
   put(client: string, key: string, e: Entry): Promise<void>;
+  /** Takes the key with a lease, in one conditional write: stored if
+   * absent; refused if an entry has an outcome, or a lease held by
+   * another owner that has not passed at `now`; a lapsed lease is
+   * taken over with its steps kept. A durable ledger must make it
+   * atomic; without it the connector acts once per process only. */
+  claim?(client: string, key: string, entry: Entry, now: number):
+  Promise<{ mine: boolean; entry: Entry }>;
 }
 
 /** The default ledger: in memory. */
@@ -38,6 +47,19 @@ export function memoryLedger(): XLedger {
       return v ? JSON.parse(v) as Entry : undefined;
     },
     put: async (c, k, e) => { m.set(`${c}\n${k}`, JSON.stringify(e)); },
+    claim: async (c, k, entry, now) => {
+      const v = m.get(`${c}\n${k}`);
+      const have = v ? JSON.parse(v) as Entry : undefined;
+      const put = (e: Entry) => m.set(`${c}\n${k}`, JSON.stringify(e));
+      if (!have) { put(entry); return { mine: true, entry }; }
+      const held = have.until !== undefined && have.until > now
+        && have.owner !== undefined && have.owner !== entry.owner;
+      if (have.outcome || held) return { mine: false, entry: have };
+      const took: Entry = { ...have, owner: entry.owner!,
+        until: entry.until! };
+      put(took);
+      return { mine: true, entry: took };
+    },
   };
 }
 
@@ -85,7 +107,7 @@ export async function once(ctx: XCtx, client: string, key: string,
   try { return await job; } finally { ctx.flying.delete(id); }
 }
 
-async function run(ctx: XCtx, client: string, key: string, op: string,
+async function runPlain(ctx: XCtx, client: string, key: string, op: string,
   input: unknown, act: (s: Steps) => Promise<Result>):
   Promise<Result & { replayed?: boolean }> {
   const shape = shapeOf(op, input);
@@ -112,6 +134,53 @@ async function run(ctx: XCtx, client: string, key: string, op: string,
   } else if (!repeatable(r)) {
     e.outcome = { ok: false, code: r.code, message: r.message };
   }
+  await ctx.ledger.put(client, key, e);
+  return r.ok ? { ...r, replayed: false } : r;
+}
+
+/** How long a holder keeps a key before another may take it over. */
+const LEASE_MS = 10 * 60_000;
+
+async function nowMs(ctx: XCtx): Promise<number | undefined> {
+  const t = await ctx.o.clock.now();
+  const ms = t.ok ? Date.parse(t.instant) : Number.NaN;
+  return Number.isNaN(ms) ? undefined : ms;
+}
+
+/** A ledger with `claim` decides the holder in one conditional write,
+ * so two processes sharing it act once; without it, the plain way. */
+async function run(ctx: XCtx, client: string, key: string, op: string,
+  input: unknown, act: (s: Steps) => Promise<Result>):
+  Promise<Result & { replayed?: boolean }> {
+  if (!ctx.ledger.claim) return runPlain(ctx, client, key, op, input, act);
+  const shape = shapeOf(op, input);
+  const at = await nowMs(ctx);
+  if (at === undefined) return marketingRefuse("platform-error",
+    "the clock gave no time, so nothing was sent");
+  const owner = randomUUID();
+  const c = await ctx.ledger.claim(client, key, { shape, op, steps: {},
+    owner, until: at + LEASE_MS }, at);
+  if (c.entry.shape !== shape) return marketingRefuse(
+    "idempotency-conflict", "that key was used for something else");
+  const o = c.entry.outcome;
+  if (o) return o.ok ? { ...marketingOk(o.value), replayed: true } as never
+    : marketingRefuse(o.code, o.message);
+  if (!c.mine) return marketingRefuse("platform-error", "that key is in "
+    + "use by another call; repeat it shortly");
+  const e = c.entry;
+  const steps: Steps = { get: (n) => e.steps[n],
+    set: async (n, v) => {
+      e.steps[n] = v; e.until = (await nowMs(ctx) ?? at) + LEASE_MS;
+      await ctx.ledger.put(client, key, e);
+    } };
+  const r = await act(steps);
+  if (r.ok) {
+    const { ok: _o, ...value } = r;
+    e.outcome = { ok: true, value };
+  } else if (!repeatable(r)) {
+    e.outcome = { ok: false, code: r.code, message: r.message };
+  }
+  delete e.until;
   await ctx.ledger.put(client, key, e);
   return r.ok ? { ...r, replayed: false } : r;
 }
