@@ -32,7 +32,7 @@ export async function Tiers({ tiers, d }: { tiers: Tier[];
         content: aed(locale, Number(x.monthlyContent)),
         boost: aed(locale, Number(x.monthlyBoosting)) })}</p>
       <ul className="mt-3 list-disc ps-5 text-sm">
-        {x.buys.map((b) => <li key={b.kind}>{t("buys", { n: b.perWeek,
+        {buysOf(x).map((b) => <li key={b.kind}>{t("buys", { n: b.perWeek,
           kind: k(b.kind as never) })}</li>)}
       </ul>
       {x.leavesOut.length > 0 ? <p className="mt-2 text-xs text-ink-2">
@@ -43,4 +43,14 @@ export async function Tiers({ tiers, d }: { tiers: Tier[];
     </section>)}
     {form("none", false, t("none"))}
   </div>;
+}
+
+/** The pieces a week by kind: a tier's plan summed over its platforms. */
+function buysOf(x: Tier): { kind: string; perWeek: number }[] {
+  if (x.buys) return x.buys;
+  const by = new Map<string, number>();
+  for (const p of x.plan ?? []) {
+    by.set(p.kind, (by.get(p.kind) ?? 0) + p.perWeek);
+  }
+  return [...by].map(([kind, perWeek]) => ({ kind, perWeek }));
 }
