@@ -244,6 +244,24 @@ proof on the owner's own company.
   `claude/p5-x`, `claude/p5-gbp` (connectors for X and Google
   Business Profile), `claude/p6-brand-kit` (a logo system as true
   vectors with checks, built by code).
+- MERGED 2026-12-07 01:45 UTC after the lead's joined check:
+  connectors `claude/p5-tiktok`, `claude/p5-youtube`,
+  `claude/p5-linkedin`, `claude/p5-snapchat`,
+  `claude/p6-whatsapp`, `claude/p6-email` (each a package of its
+  own, built from the platform's pages read that day, nothing run
+  live; each package's README lists the owner's steps, the
+  platform's reviews and the terms that bear on an agency);
+  three of the eight new packs examined and corrected by a
+  stranger (`claude/exam-trend-analyst`,
+  `claude/exam-community-manager`, `claude/exam-sound-designer`).
+- Terms the owner must weigh before a platform is switched on
+  (from the platforms' own pages, in each README): TikTok's
+  sharing guidelines list a tool that uploads to accounts a team
+  manages as not acceptable (drafts to the client's inbox are the
+  safer way); X's agreement bars a managed-service use; LinkedIn
+  needs its approval for posting for clients; Snapchat's profile
+  interface is by allowlist; Google Business Profile needs an
+  application and bars automated review replies without consent.
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on
