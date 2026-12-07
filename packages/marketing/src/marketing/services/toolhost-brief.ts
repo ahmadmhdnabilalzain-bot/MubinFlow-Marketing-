@@ -23,18 +23,13 @@ export async function marketingBriefCheck(env: MarketingToolEnv,
   const client = env.run.client;
   const [t, p, b] = await Promise.all([tx.get(client, "intake", client),
     tx.get(client, "profile", client), tx.list(client, "period-budget")]);
-  // What the client wrote: the notes and the sums entered at set-up.
-  const sums = b.ok ? b.records.flatMap((r) => {
-    const x = r.record.budgets;
-    const c = Number(x.contentCreating);
-    const o = Number(x.boostingAndOthers);
-    return [c, o, c + o].map((n) => `AED ${n.toFixed(2)}`);
-  }) : [];
-  const stated = `${t.ok ? t.record.notesData : ""}\n${sums.join("\n")}`;
+  const entered = b.ok ? b.records.flatMap((r) => [
+    `AED ${r.record.budgets.contentCreating}`,
+    `AED ${r.record.budgets.boostingAndOthers}`]).join("\n") : "";
   const cameBy = p.ok && (p.record as { cameBy?: string }).cameBy
     === "proposal" ? "proposal" as const : "self-serve" as const;
   const r = marketingBriefReview({ cameBy, body: i.document.body,
-    stated, observed: "" });
+    stated: t.ok ? t.record.notesData : "", observed: "", entered });
   if (r.ok) return null;
   const own = r.faults.filter((f) => OWN.includes(f.code));
   return own.length === 0 ? null : marketingToolNo("not-ready",

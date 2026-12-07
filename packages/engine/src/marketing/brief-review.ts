@@ -19,7 +19,9 @@ export type BriefFault = { code: BriefFaultCode; field: string;
  * client wrote (stated). `observed` is the study's public text, kept
  * for readers that have it; no rule needs it yet. */
 export type BriefReadInput = { cameBy: "self-serve" | "proposal";
-  body: unknown; stated: string; observed: string };
+  body: unknown; stated: string; observed: string;
+  /** What the client entered at set-up (sums): it also sources a figure. */
+  entered?: string };
 
 /** The fields a proposal fixes: a proposal client's brief is returned
  * while any of them is "not known". */
@@ -87,7 +89,7 @@ function valueFaults(i: BriefReadInput): BriefFault[] {
           "the client's own notes already answer this");
     }
     if (!STATED_ONLY.includes(field)) return [];
-    return sourced(field, v, i.stated) ? [] : fault("unsourced-value", field,
+    return sourced(field, v, `${i.stated}\n${i.entered ?? ""}`) ? [] : fault("unsourced-value", field,
       "a value is stated, and the client's notes do not hold it");
   });
 }
