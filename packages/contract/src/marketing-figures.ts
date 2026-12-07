@@ -47,6 +47,27 @@ const Source = z.strictObject({
   platform: MarketingPlatformId, via: text(1, 120),
 });
 
+/** What a platform that gives only totals showed, as of the reading:
+ * the account's followers and each listed video's counts. The next
+ * day's figures are the difference of two such readings. */
+export const MarketingReadTotals = z.strictObject({
+  followers: z.number().min(0).optional(),
+  videos: z.array(z.strictObject({ id: text(1, 100),
+    views: z.number().min(0).optional(), likes: z.number().min(0).optional(),
+    comments: z.number().min(0).optional(),
+    shares: z.number().min(0).optional() })).max(100),
+});
+export type MarketingReadTotals = z.infer<typeof MarketingReadTotals>;
+
+/** A figure worked out as the difference of two readings of totals,
+ * with both readings named by their keys. */
+export const MarketingDerived = z.strictObject({
+  figures: z.array(z.enum(MARKETING_DAY_FIGURES)).min(1).max(10),
+  between: z.tuple([text(1, 80), text(1, 80)]),
+  how: text(1, 300),
+});
+export type MarketingDerived = z.infer<typeof MarketingDerived>;
+
 /** The key of a daily reading: platform and Gulf day, so one platform's
  * days are one range of keys. */
 export const marketingDailyKey = (platform: string, day: string) =>
@@ -61,6 +82,8 @@ export const MarketingDailyReading = z.strictObject({
   day: IsoDate,
   state: z.enum(["read", "failed"]),
   figures: figuresOf(MARKETING_DAY_FIGURES).optional(),
+  derived: MarketingDerived.optional(),
+  totals: MarketingReadTotals.optional(),
   failure: Failure.optional(),
   readAt: Timestamp,
   source: Source,
@@ -70,7 +93,7 @@ export const MarketingDailyReading = z.strictObject({
   if (r.state === "read" && (!r.figures || r.failure)) {
     bad("figures", "a read day holds its figures and no failure");
   }
-  if (r.state === "failed" && (r.figures || !r.failure)) {
+  if (r.state === "failed" && (r.figures || r.derived || !r.failure)) {
     bad("failure", "a failed day holds why, and no figure");
   }
 });
@@ -184,6 +207,8 @@ export const MarketingAlarm = z.strictObject({
     .optional(),
   escalatedAt: Timestamp.optional(),
   escalatedTo: MarketingAgentId.optional(),
+  /** Closed by itself: the cause went away (a day was read). */
+  closedAt: Timestamp.optional(),
 });
 export type MarketingAlarm = z.infer<typeof MarketingAlarm>;
 export const marketingAlarmKey = (a: { kind: string; subject: string }) =>

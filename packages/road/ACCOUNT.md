@@ -5,7 +5,7 @@
 The client proved an e-mail, accepted the terms by version and holds an
 account.
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-7fccff
 - terms: placeholder-0
 
 ## Set-up
@@ -13,7 +13,7 @@ account.
 Business, content choice, the two sums, the platforms and the silence rule
 were saved through the set-up service.
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-7fccff
 
 ## Link x
 
@@ -24,7 +24,7 @@ linked through the connector port) and the connectors' sign-in (links inside
 the connector, past the port): a client who signs in has no capability rows,
 so nothing is in scope
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-7fccff
 - rows: 21
 
 ## Link tiktok
@@ -36,7 +36,7 @@ linked through the connector port) and the connectors' sign-in (links inside
 the connector, past the port): a client who signs in has no capability rows,
 so nothing is in scope
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-7fccff
 - rows: 21
 
 ## Open the client
@@ -44,7 +44,7 @@ so nothing is in scope
 The operator set the cost table, and the host opened the client: its switch
 and a copy of the operator's tables.
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-7fccff
 - already: false
 
 ## Study
@@ -69,7 +69,7 @@ The client chose the standard tier (an order of priced lines, VAT its own
 line) and paid on the hosted page; the provider's call-back went through the
 queue once and an invoice was numbered.
 
-- order: rimal-cafe-e84d05-2026-12
+- order: rimal-cafe-7fccff-2026-12
 - grossFils: 58443
 - invoice: INV-operator-own-2026-00001
 
@@ -111,8 +111,8 @@ turned into a JPEG by the road.
 export is for films, and the host does not hold the finishing engines
 (host-prod builds them and drops them)
 
-- picture: rimal-cafe-e84d05/media/cc66646a46b74ab465c192ba.jpg
-- film: rimal-cafe-e84d05/media/55a3698c30150dd9864652b1.mp4
+- picture: rimal-cafe-7fccff/media/cc66646a46b74ab465c192ba.jpg
+- film: rimal-cafe-7fccff/media/55a3698c30150dd9864652b1.mp4
 
 ## Meta on
 
@@ -120,7 +120,7 @@ The operator turned Meta on (a second host over the same database); the
 client's Instagram was linked with the operator's app, the way in that needs
 no return address.
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-7fccff
 
 ## Pieces wait for the client
 
@@ -171,14 +171,10 @@ nothing here, the piece only lapses
 
 The service ticked a day at a time from 2026-12-11; each day's reading was a
 unit of the queue; a picture a day was released by the client and published by
-the worker through Meta.
+the worker through Meta. TikTok and X give totals, so a day of theirs is the
+difference of two readings, marked as derived.
 
-**Does not fit:** connect-tiktok and connect-x (their results answer holds
-account totals and a list of videos or nothing, never `days[]` and
-`posts[].figures`) and the figures jobs (read `days[]` and `posts[]`, which
-only Meta's connector gives): every TikTok and X day and post fails to read
-
-- readings: {"instagram":{"read":30},"tiktok":{"failed":30},"x":{"failed":30}}
+- readings: {"instagram":{"read":30},"tiktok":{"read":30},"x":{"read":30}}
 - published: 13
 
 ## Judged and alarmed
@@ -187,24 +183,19 @@ Each Instagram post was read at 1, 24, 72 hours and 7 days; the ninth, whose
 reach was 30 against a median of 100, was judged behind and raised an alarm
 once; the week of low reach raised one more.
 
-**Does not fit:** figures jobs (raise `days-not-read` under a subject that
-moves each day: the run's start, found by looking back up to 60 days) and a
-platform never read (TikTok, X): 60 alarms in 30 days instead of one each
-
 - verdicts: {"too-few-to-judge":5,"as-expected":3,"ahead":4,"behind":1}
-- alarms: {"days-not-read":60,"post-behind":1,"week-behind":1}
+- alarms: {"post-behind":1,"week-behind":1}
 
 ## Alarms answered
 
-The account manager answered the two alarms about the client's own figures the
-day they were raised; the alarms nobody answered went up to the operations
-manager, who answered one.
+The account manager answered the alarm about a post the day it was raised; the
+week's alarm nobody answered went up to the operations manager, once, who
+answered it.
 
 - answeredByAccountManager:
-  ["week-behind/instagram/Reach/2026-W51","post-behind/00000000-0000-4000-8000-0
-  00000c0001d"]
-- sentUp: 54
-- stillOpen: 60
+  ["post-behind/00000000-0000-4000-8000-000000c0001d"]
+- sentUp: 1
+- stillOpen: 1
 
 ## Learning note
 
@@ -217,18 +208,12 @@ posts; every finding names its posts.
 ## The next calendar
 
 In January the calendar for the new month was held because it ignored the
-signed note of week 51; the agent cited the note as the refusal asked, and the
-document was refused again: a client reads it, and the note's marker names the
-tool. No calendar was made, so the month's plan could not be put to the
-client.
+signed note of week 51; the agent cited the note in the header's own field,
+with the week and what changed because of it, and the calendar was kept.
 
-**Does not fit:** engine (a calendar must carry the line
-`learning-note/<week>`) and contract (a document a client reads may not name a
-tool; `learning-note` and even `learning note` are read as the tool
-`learning_note`): no calendar can both cite and be released
-
-- calendarTask: blocked
-- escalationTasksBlocked: 99
+- held: 1
+- cited: {"week":"2026-W51","applied":true,"line":"more questions to the
+  audience, as the note found they did better"}
 
 ## The month is invoiced
 

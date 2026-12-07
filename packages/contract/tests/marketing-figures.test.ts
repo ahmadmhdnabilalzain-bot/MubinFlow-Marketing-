@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MarketingAlarm, MarketingDailyReading, MarketingLearningNote,
   MarketingPostReading, marketingAlarmKey, marketingDailyKey,
+  marketingHiddenNameIn,
 } from "../src";
 
 const FIG = { reach: 1, views: 2, profileVisits: { notGiven: "ended" },
@@ -77,5 +78,43 @@ describe("post readings, notes and alarms", () => {
     expect(marketingAlarmKey(a)).toBe("post-behind/p1");
     expect(MarketingAlarm.safeParse({ ...a, kind: "other" }).success)
       .toBe(false);
+  });
+});
+
+describe("totals, derived days, closed alarms and the names rule", () => {
+  const FIG2 = { reach: { notGiven: "totals only" }, views: 60, likes: 0,
+    comments: 0, shares: 0, saves: { notGiven: "x" }, interactions: 0,
+    profileVisits: { notGiven: "x" }, followers: 1200,
+    linkTaps: { notGiven: "x" } };
+  it("a day may be derived from two named readings, with the totals", () => {
+    const r = MarketingDailyReading.safeParse({ ...day, state: "read",
+      figures: FIG2, derived: { figures: ["views", "likes"], between: [
+        "tiktok/2026-11-01", "tiktok/2026-11-02"], how: "the gain of each "
+        + "listed video, summed" }, totals: { followers: 1200, videos: [{
+        id: "111", views: 160 }] } });
+    expect(r.success).toBe(true);
+    expect(MarketingDailyReading.safeParse({ ...day, state: "failed",
+      failure: { code: "x", reason: "r", attempts: 1 }, derived: {
+        figures: ["views"], between: ["a", "b"], how: "x" } }).success)
+      .toBe(false);
+  });
+  it("an alarm may say it closed itself", () => {
+    expect(MarketingAlarm.safeParse({ client: "demo-bakery",
+      kind: "days-not-read", subject: "instagram/2026-11-01",
+      raisedAt: "2026-11-04T02:00:00.000Z",
+      answerBy: "2026-11-05T02:00:00.000Z", figures: "3 days of instagram",
+      clientWords: "We could not read your figures.",
+      owner: "account-manager", closedAt: "2026-11-06T02:00:00.000Z" })
+      .success).toBe(true);
+  });
+  it("a tool is hidden only by its own underscore name", () => {
+    expect(marketingHiddenNameIn("call learning_note now"))
+      .toBe("learning_note");
+    expect(marketingHiddenNameIn("the learning note of the week"))
+      .toBeNull();
+    expect(marketingHiddenNameIn("document learning-note/2026-W48"))
+      .toBeNull();
+    expect(marketingHiddenNameIn("learning_notes")).toBeNull();
+    expect(marketingHiddenNameIn("Seedance")).toBe("seedance");
   });
 });

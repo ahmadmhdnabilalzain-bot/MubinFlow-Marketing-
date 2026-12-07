@@ -2412,10 +2412,11 @@ words the client may read; the operations manager answers one that was
 sent up. `learning_note` is for the marketing analyst: you name a week
 and the host writes the note from the 72-hour judgements, each finding
 resting on named posts (an early sign where fewer than five). The next
-content calendar cites a signed note in
-`reservePosts.changesSinceLastVersion` as `learning-note/<week>` with
-what was done or why not, or the host holds it. A post row may state
-`expected`, only the range the targets give for its kind. You also
+content calendar cites a signed note in `calendarHeader.learningNote`,
+a field of its own: the `week`, whether it was `applied`, and one `line`
+of what changed because of it or why nothing did (twenty characters at
+least), or the host holds it. A post row may state `expected`, only the
+range the targets give for its kind. You also
 read (`read`, `glob`, `grep`) and
 research (`web_search`, `web_fetch`). You cannot run commands or
 write files. You have no connection of your own to any client account,

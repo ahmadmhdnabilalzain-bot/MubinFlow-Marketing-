@@ -38,24 +38,9 @@ export async function afterDay(d: FigureDeps, client: string,
         reason: s.reason });
     await weekAlarm(d, client, row, t!.startsOn, day, days);
   }
-  if (marketingNotReadRunning(days, day)) {
-    await raiseAlarm(d, client, "days-not-read",
-      `${platform}/${runStart(days, day)}`,
-      `no reading of ${platform} for three days running up to ${day}`,
-      platform);
-  }
+  await notReadAlarm(d, client, platform, day);
   await lapseAlarm(d, client, platform, day);
   await escalateAlarms(d, client);
-}
-
-function runStart(days: { day: string; state: string }[], asOf: string) {
-  const ok = new Set(days.filter((x) => x.state === "read")
-    .map((x) => x.day));
-  let at = asOf;
-  for (let i = 0; i < 60 && !ok.has(dayPlus(at, -1)); i++) {
-    at = dayPlus(at, -1);
-  }
-  return at;
 }
 
 async function weekAlarm(d: FigureDeps, client: string,
@@ -107,5 +92,47 @@ export async function afterPost72(d: FigureDeps, client: string,
   if (j.verdict === "behind") {
     await raiseAlarm(d, client, "post-behind", post, j.reason,
       `a ${m.kind} on ${m.platform}`);
+  }
+}
+
+/** The days-not-read alarm of a platform: one for the run of days missed,
+ * keyed by its first missed day, made when three days running were not
+ * read, kept up to date as the run grows, and closed when a day is
+ * read. A platform never read has its first day tried as the start. */
+async function notReadAlarm(d: FigureDeps, client: string, platform: string,
+  day: string) {
+  const all = await dailyReadings(d.store, client, platform,
+    dayPlus(day, -400), day);
+  const ok = new Set(all.filter((x) => x.state === "read")
+    .map((x) => x.day));
+  const first = all.map((x) => x.day).sort()[0] ?? day;
+  let start = day;
+  while (start > first && !ok.has(dayPlus(start, -1))) {
+    start = dayPlus(start, -1);
+  }
+  const running = !ok.has(day) && marketingNotReadRunning(all, day);
+  const mine = await d.store.list(client, "alarm", (a) =>
+    a.kind === "days-not-read" && a.subject.startsWith(`${platform}/`)
+    && a.closedAt === undefined);
+  const subject = `${platform}/${start}`;
+  const now = await d.now();
+  for (const { record: a, version } of mine.ok ? mine.records : []) {
+    if (running && a.subject === subject) continue;
+    await d.store.replace(client, "alarm", { ...a, closedAt: now },
+      version);
+  }
+  if (!running) return;
+  const missed = (Date.parse(`${day}T00:00:00Z`)
+    - Date.parse(`${start}T00:00:00Z`)) / 86_400_000 + 1;
+  const figures = `${missed} days of ${platform} not read, from `
+    + `${start} to ${day}`;
+  const created = await raiseAlarm(d, client, "days-not-read", subject,
+    figures, platform);
+  if (created) return;
+  const held = mine.ok ? mine.records.find((x) => x.record.subject
+    === subject) : undefined;
+  if (held && held.record.figures !== figures) {
+    await d.store.replace(client, "alarm", { ...held.record, figures },
+      held.version);
   }
 }

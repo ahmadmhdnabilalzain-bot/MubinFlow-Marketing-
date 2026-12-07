@@ -44,3 +44,5 @@ export * from "./figures-path";
 export * from "./figures-alarms";
 export * from "./figures-note";
 export * from "./figures-read";
+export * from "./figures-shapes";
+export * from "./figures-totals";

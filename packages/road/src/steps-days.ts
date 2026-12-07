@@ -30,12 +30,13 @@ async function dailyPost(r: Road, k: number) {
 const WHY = "Reach fell for a week while the shop was shut for the "
   + "holiday: posting goes back to normal hours.";
 
-/** The account manager answers each alarm about the client's own
- * figures the day it is raised, through the tool host. */
+/** The account manager answers each alarm about a post the day it is
+ * raised, through the tool host; the week's alarm is left, to show it
+ * going up. */
 async function answerFresh(r: Road) {
   const { w, client } = r;
   const al: any = await w.ports.store.list(client, "alarm", (a: any) =>
-    !a.answer && !a.escalatedAt && a.kind !== "days-not-read");
+    !a.answer && !a.escalatedAt && a.kind === "post-behind");
   for (const x of al.records) {
     const am = await asAgent(w, client, "account-manager", "client-report",
       "2026-12");
@@ -67,6 +68,8 @@ export async function thirtyDays(r: Road) {
     (by[k] ??= {})[x.record.state] = (by[k]?.[x.record.state] ?? 0) + 1;
   }
   expect(by["instagram"]).toEqual({ read: 30 });
+  expect(by["tiktok"]).toEqual({ read: 30 });
+  expect(by["x"]).toEqual({ read: 30 });
   const posts: any = await w.ports.store.list(client, "post",
     (p: any) => p.platform === "instagram");
   const pub = posts.records.filter((p: any) => p.record.state
@@ -75,12 +78,9 @@ export async function thirtyDays(r: Road) {
   r.acct.add("Thirty days", "The service ticked a day at a time from "
     + `${first.slice(0, 10)}; each day's reading was a unit of the queue; `
     + "a picture a day was released by the client and published by the "
-    + "worker through Meta.", { readings: by, published: pub.length },
-  "connect-tiktok and connect-x (their results answer holds account "
-    + "totals and a list of videos or nothing, never `days[]` and "
-    + "`posts[].figures`) and the figures jobs (read `days[]` and "
-    + "`posts[]`, which only Meta's connector gives): every TikTok and X "
-    + "day and post fails to read");
+    + "worker through Meta. TikTok and X give totals, so a day of theirs "
+    + "is the difference of two readings, marked as derived.",
+  { readings: by, published: pub.length });
 }
 
 export async function judgementsAndAlarms(r: Road) {
@@ -107,16 +107,14 @@ export async function judgementsAndAlarms(r: Road) {
     + "24, 72 hours and 7 days; the ninth, whose reach was 30 against a "
     + "median of 100, was judged behind and raised an alarm once; the "
     + "week of low reach raised one more.", { verdicts, alarms: kinds },
-  kinds["days-not-read"] ? "figures jobs (raise `days-not-read` under a "
-    + "subject that moves each day: the run's start, found by looking "
-    + "back up to 60 days) and a platform never read (TikTok, X): "
-    + `${kinds["days-not-read"]} alarms in 30 days instead of one each`
-    : undefined);
+  undefined);
+  // every platform was read: no run of days missed, so no such alarm
+  expect(kinds["days-not-read"]).toBeUndefined();
 }
 
 export async function answerAlarm(r: Road) {
   const { w, client } = r;
-  expect(r.answered).toHaveLength(2);
+  expect(r.answered).toHaveLength(1);
   const al: any = await w.ports.store.list(client, "alarm");
   const rec = (k: string) => al.records.find((a: any) =>
     `${a.record.kind}/${a.record.subject}` === k).record;
@@ -128,19 +126,20 @@ export async function answerAlarm(r: Road) {
   const open = al.records.filter((a: any) => !a.record.answer);
   const up = open.filter((a: any) => a.record.escalatedTo
     === "operations-manager");
-  expect(up.length).toBeGreaterThan(0);
+  expect(up).toHaveLength(1);
+  expect(up[0].record.kind).toBe("week-behind");
   const om = await asAgent(w, client, "operations-manager",
     "client-report", "2026-12");
   const x = up[0].record;
   const a: any = await om.call("alarm_answer", { client, kind: x.kind,
-    subject: x.subject, answer: { kind: "reason", words: "TikTok and X "
-      + "give no figures by day; the connectors are being read again." } });
+    subject: x.subject, answer: { kind: "reason", words: "The week ran low "
+      + "while the shop was shut for the holiday; no change to the plan." } });
   expect(a.ok, JSON.stringify(a)).toBe(true);
-  r.acct.add("Alarms answered", "The account manager answered the two "
-    + "alarms about the client's own figures the day they were raised; "
-    + "the alarms nobody answered went up to the operations manager, "
-    + "who answered one.", { answeredByAccountManager: r.answered,
-    sentUp: up.length, stillOpen: open.length });
+  r.acct.add("Alarms answered", "The account manager answered the alarm "
+    + "about a post the day it was raised; the week's alarm nobody "
+    + "answered went up to the operations manager, once, who answered it.",
+  { answeredByAccountManager: r.answered, sentUp: up.length,
+    stillOpen: open.length });
 }
 
 export async function learningNote(r: Road) {
@@ -174,34 +173,27 @@ export async function nextCalendar(r: Road) {
   await walk(r);
   const mine = w.said.slice(before).map((x) => x.text);
   // the calendar is held for ignoring the signed note; the agent cites
-  // it as the refusal asks; the document a client reads may not name
-  // the tool, and the marker is the tool's name
+  // it in the header's own field, as the refusal asks, and it is kept
   const held = mine.filter((x) => /learning note of 2026-W51 is not cited/
     .test(x));
   const names = mine.filter((x) => /a client reads this document and it/
-    .test(x) && /learning_note/.test(x));
+    .test(x));
   expect(held.length).toBeGreaterThan(0);
-  expect(names.length).toBeGreaterThan(0);
+  expect(names).toHaveLength(0);
   const cal: any = await w.ports.store.list(client, "document", (d: any) =>
     d.envelope.artifact === "content-calendar" && d.period === r.period);
-  expect(cal.records).toHaveLength(0);
+  expect(cal.records.length).toBeGreaterThan(0);
+  const cited = cal.records[0].record.body.calendarHeader.learningNote;
+  expect(cited).toMatchObject({ week: "2026-W51", applied: true });
   const tasks: any = await w.ports.store.list(client, "task", (x: any) =>
     x.artifact === "content-calendar" && x.period === r.period);
-  expect(tasks.records.map((x: any) => x.record.state)).toEqual(
-    ["blocked"]);
-  const esc: any = await w.ports.store.list(client, "task", (x: any) =>
-    x.artifact === "escalation");
+  expect(tasks.records.map((x: any) => x.record.state)).not.toContain(
+    "blocked");
   r.acct.add("The next calendar", "In January the calendar for the new "
     + "month was held because it ignored the signed note of week 51; the "
-    + "agent cited the note as the refusal asked, and the document was "
-    + "refused again: a client reads it, and the note's marker names "
-    + "the tool. No calendar was made, so the month's plan could not be "
-    + "put to the client.", { calendarTask: "blocked",
-    escalationTasksBlocked: esc.records.length },
-  "engine (a calendar must carry the line `learning-note/<week>`) and "
-    + "contract (a document a client reads may not name a tool; "
-    + "`learning-note` and even `learning note` are read as the tool "
-    + "`learning_note`): no calendar can both cite and be released");
+    + "agent cited the note in the header's own field, with the week and "
+    + "what changed because of it, and the calendar was kept.",
+  { held: held.length, cited });
 }
 
 export async function nextInvoice(r: Road) {
