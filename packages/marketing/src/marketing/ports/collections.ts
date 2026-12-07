@@ -35,6 +35,8 @@ import {
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
   marketingPublicAccountKey, marketingPublicPostKey,
   MarketingGrowthTargets, MarketingPublishedFigures,
+  MarketingConnectorLedger, MarketingMediaAttempt,
+  MarketingFinishingAct, MarketingServicePrice,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -134,6 +136,13 @@ export const MARKETING_COLLECTIONS = {
   targets: def(MarketingGrowthTargets, (r) => r.period),
   "published-figures": def(MarketingPublishedFigures,
     (r) => String(r.version)),
+  "connector-ledger": def(MarketingConnectorLedger, (r) => r.id),
+  "media-attempt": def(MarketingMediaAttempt,
+    (r) => `${r.piece}/${r.asset}/${r.attempt}`),
+  "finishing-act": def(MarketingFinishingAct,
+    (r) => `${r.piece}/${r.pass}/${r.n}`),
+  "service-price": def(MarketingServicePrice,
+    (r) => `${r.period}/${r.service}`),
 } as const;
 
 /** The name of a collection. */
