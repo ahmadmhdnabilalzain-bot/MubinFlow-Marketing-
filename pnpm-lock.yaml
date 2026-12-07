@@ -376,6 +376,12 @@ importers:
 
   packages/finish:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/engine':
+        specifier: workspace:*
+        version: link:../engine
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
