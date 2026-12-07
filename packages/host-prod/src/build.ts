@@ -26,7 +26,9 @@ import { operatorService, type OperatorService } from "./operator";
 import { ledgerService } from "./ledger";
 import { migrateAll } from "./migrate";
 import { partBook, type PartReport } from "./parts";
-import { withCapabilities, type LimitOf } from "./capabilities";
+import {
+  resyncPlatform, withCapabilities, type LimitOf,
+} from "./capabilities";
 import { hostClock, type HostClock } from "./clock";
 import { openClient } from "./open-client";
 import { toolParts } from "./tool-parts";
@@ -253,6 +255,13 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
       fallbackMicros: config.queue.dailyBudgetMicros }) };
   const operator = operatorService(ports, db, d.time.iso);
   d.limit.fn = async (p) => operator.platformLimitOf(p);
+  const setLimit = operator.platformLimit;
+  operator.platformLimit = async (who, platform, q) => {
+    const r = await setLimit(who, platform, q);
+    if (r.ok) await resyncPlatform(ports.connector, ports.store, platform,
+      d.limit.fn);
+    return r;
+  };
   await operator.seed({ userId: "u-host", name: "Host", role: "operator" });
   await operator.seedTables();
   ports.people = storePeople(ports.store);

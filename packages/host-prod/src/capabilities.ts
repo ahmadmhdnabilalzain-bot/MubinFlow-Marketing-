@@ -96,6 +96,23 @@ export function withCapabilities(inner: MarketingConnector,
   return { ...inner, link, unlink };
 }
 
+/** After the operator sets or changes a platform's limit: the rows of
+ * every client linked to the platform are written again. */
+export async function resyncPlatform(c: MarketingConnector,
+  store: MarketingStore, platform: string, limitOf: LimitOf) {
+  const all = await store.operatorViewClientIds();
+  if (!all.ok) return 0;
+  let n = 0;
+  for (const client of all.clients) {
+    const conn = await store.get(client, "connection", platform);
+    if (conn.ok && conn.record.state === "linked") {
+      await syncRows(c, store, client, platform, limitOf);
+      n += 1;
+    }
+  }
+  return n;
+}
+
 /** A connector's sign-in, with the rows written when it links (the
  * completion, the renewal) and removed if the grant is gone. */
 export function signInWithRows<T>(signIn: T,
