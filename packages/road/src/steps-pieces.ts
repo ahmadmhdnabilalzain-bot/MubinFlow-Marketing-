@@ -20,12 +20,10 @@ export async function makeMedia(r: Road) {
   expect(a.ok).toBe(true);
   r.acct.add("Media", "A picture (a 4:5 still of a composition) and a "
     + "film (its final render) were made on the studio; nothing was "
-    + "bought. The still came out a PNG and was turned into a JPEG by "
-    + "the road.", { picture: r.refs.picture, film: r.refs.film },
-  "media-studio (a still is a PNG) and the platforms' pictures "
-    + "(Instagram takes JPEG only): nothing turns one into the other; "
-    + "film_finish's export is for films, and the host does not hold "
-    + "the finishing engines (host-prod builds them and drops them)");
+    + "bought. The still came out a PNG and was written as the JPEG of "
+    + "Instagram's feed profile by the finishing package's picture "
+    + "export, and passed that profile's checker.",
+  { picture: r.refs.picture, film: r.refs.film });
 }
 
 export async function turnMetaOn(r: Road) {

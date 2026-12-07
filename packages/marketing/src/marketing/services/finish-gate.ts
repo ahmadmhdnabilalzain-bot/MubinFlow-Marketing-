@@ -20,6 +20,8 @@ export const MARKETING_FINISH_NEEDS: Record<FinishAct, readonly Need[]> = {
   export: [{ artifact: "rough-cut", signed: true },
     { artifact: "grade-pass", signed: false },
     { artifact: "sound-pass", signed: false }],
+  "export-picture": [{ artifact: "production-plan", signed: true },
+    { artifact: "design-deliverable", signed: true }],
 };
 
 async function latest(env: MarketingToolEnv, artifact: string,

@@ -12,7 +12,16 @@ export type FinishRequest = {
   client: string; piece: string; act: FinishAct;
   pass: MarketingFinishingAct["pass"]; engine: FinishEngineId;
   timeline: string; profile?: string; times?: number[];
+  /** `export-picture`: the placements, and what the host read of the
+   * signed plan and design: the ratios designed, the brand colours. */
+  profiles?: string[]; designedRatios?: string[];
+  brandColours?: { name: string; hex: string }[];
 };
+
+/** One file of a picture export, stored. */
+export type FinishPicture = { profile: string; slide: number;
+  ref: string; ratio: string; width: number; height: number;
+  from: "master" | "re-rendered"; encoding: string };
 
 /** What the runner gives back; the host stores nothing else of it. */
 export type FinishOutput = {
@@ -20,6 +29,8 @@ export type FinishOutput = {
   measures: Record<string, unknown>; device: string; machineMs: number;
   /** The delivery profile the file passed, for an export. */
   delivered?: string;
+  /** The files of a picture export, each through its own profile. */
+  pictures?: FinishPicture[];
 };
 
 export type FinishAnswer =
@@ -87,6 +98,9 @@ export const MARKETING_FINISH_ENGINES = [
   { engine: "resolve" as const, use: "the finish, where the host says "
     + "it is installed and licensed", needs: "host: resolve installed "
     + "and licensed", draftOnly: false },
+  { engine: "ffmpeg" as const, use: "a picture export: the act "
+    + "export-picture, never a film", needs: "an act that exports a "
+    + "picture", draftOnly: false },
   { engine: "draft" as const, use: "a draft to look at, never a "
     + "deliverable", needs: "an act that asks for a draft",
   draftOnly: true },
@@ -100,6 +114,7 @@ export type FinishHost = { runner?: FinishRunner; jobs?: FinishJobs;
 /** The engine of an act: by the data above, never by the agent. */
 export function marketingFinishEngine(act: FinishAct, draft: boolean,
   host: FinishHost | undefined): FinishEngineId {
+  if (act === "export-picture") return "ffmpeg";
   if (draft && act !== "export") return "draft";
   return host?.resolveLicensed ? "resolve" : "blender";
 }

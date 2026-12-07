@@ -20,6 +20,7 @@ import { marketingLeadersCheck } from "./toolhost-leaders";
 import { marketingBriefCheck } from "./toolhost-brief";
 import { marketingTargetsCheck } from "./toolhost-targets";
 import { marketingCiteCheck, marketingCiteSweep } from "./toolhost-cite";
+import { marketingPlanRatioCheck } from "./plan-ratios";
 import { marketingReviewCheck } from "./toolhost-review";
 import {
   marketingNotRead, marketingReadAnswer, marketingUnread,
@@ -151,6 +152,9 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
         .replace(/^not-rendered: /, ""));
       const rev = await marketingReviewCheck(env, tx, i);
       if (rev) return rev;
+      const pr = await marketingPlanRatioCheck(env, tx, i);
+      if (pr) return marketingRefuse("not-ready", pr.message
+        .replace(/^not-ready: /, ""));
       const size = await marketingSizeCheck(env, tx, i);
       if (size) return marketingRefuse("over-size", size.message
         .replace(/^over-size: /, ""));

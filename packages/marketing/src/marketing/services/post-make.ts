@@ -55,7 +55,8 @@ function wordsOf(copy: Doc, language: string): string | undefined {
 async function filesFor(s: MarketingStoreOps, client: string,
   piece: string, platform: string, many: boolean): Promise<string[]> {
   const acts = (await marketingActsOf(s, client, piece)).filter((a) =>
-    a.act === "export" && a.outcome === "done" && a.file !== undefined
+    (a.act === "export" || a.act === "export-picture")
+    && a.outcome === "done" && a.file !== undefined
     && a.profile?.startsWith(`${platform}.`)).sort((a, b) => a.n - b.n);
   const files = [...new Set(acts.map((a) => a.file!))];
   return many ? files : files.slice(-1);

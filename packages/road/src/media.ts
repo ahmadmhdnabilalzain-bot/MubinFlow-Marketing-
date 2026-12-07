@@ -1,11 +1,10 @@
 // The picture and the film of the road, made on the studio through
 // the host's media port (nothing is bought), as the render tool would
 // ask for them: a source stored under the client, then a render.
-import { execFile } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { promisify } from "node:util";
+import { exportPicture } from "@payroll/marketing-finish";
 import { COMPOSITION } from "../../media-studio/tests/kit";
 import type { World } from "./world";
 
@@ -42,20 +41,22 @@ export async function makeFilm(w: World, client: string, piece: string) {
     rendered: r.rendered };
 }
 
-/** WHERE THE ROAD DOES A PART'S WORK (gap 14). The studio's still is a
- * PNG; Instagram takes JPEG only, and nothing in the product turns a
- * still into the platform's picture. FFmpeg does it here, and the
- * JPEG is stored as the studio would have stored it. */
+/** The studio's still (a PNG) made the picture of the platform: the
+ * finishing package's picture export, through Instagram's feed profile
+ * (the plan designed 4:5, the shape the still was made at). */
 export async function toJpeg(w: World, client: string, ref: string) {
   const got = await w.ports.files.read(client, ref);
   if (!got.ok) throw new Error(got.message);
   const dir = mkdtempSync(path.join(tmpdir(), "road-jpeg-"));
   writeFileSync(path.join(dir, "in.png"), got.bytes);
-  await promisify(execFile)("ffmpeg", ["-v", "error", "-y", "-i",
-    path.join(dir, "in.png"), "-q:v", "2", path.join(dir, "out.jpg")]);
+  const r = await exportPicture({ designedRatios: ["4:5"],
+    pictures: [{ master: { file: path.join(dir, "in.png"),
+      ratio: "4:5" } }], profiles: ["instagram.feed-image"],
+    brandColours: [], out: path.join(dir, "out") });
+  if (!r.ok) throw new Error(r.refusals.map((x) => x.why).join("; "));
   const put = await w.ports.files.put(client, { purpose: "media",
-    extension: "jpg", bytes: new Uint8Array(readFileSync(
-      path.join(dir, "out.jpg"))) });
+    extension: "jpg", bytes: new Uint8Array(
+      readFileSync(r.files[0]!.file)) });
   if (!put.ok) throw new Error(put.message);
   return put.ref;
 }

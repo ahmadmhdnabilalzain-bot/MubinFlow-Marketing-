@@ -9,6 +9,7 @@ import type { PgHost, SqlRunner } from "@payroll/marketing-host-pg";
 import type { HostConfig } from "./config";
 import type { HostClock } from "./clock";
 import { pgFinishJobs } from "./finish-jobs";
+import { layoutOver } from "./picture-layout";
 import { brandKitPart } from "./kit-part";
 import { messagesPart } from "./messages-part";
 import type { QueueDeps } from "./queue";
@@ -26,6 +27,7 @@ NonNullable<QueueDeps["tools"]> {
       messages: messagesPart({ ports, vendors, config,
         worker: pg.capabilities.worker }) },
     finish: { runner: finishRunner({ files: ports.files,
+      layout: layoutOver(ports),
       ...(d.finishing?.python ? { python: d.finishing.python } : {}) }),
     jobs: pgFinishJobs(db, d.time.ms) },
     ...(vendors.speed ? { speed: vendors.speed as never } : {}),

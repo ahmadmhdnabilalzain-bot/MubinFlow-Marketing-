@@ -11,6 +11,7 @@ import {
   marketingEditDraftEngine, marketingEditRead,
   type MarketingEditEngine,
 } from "@payroll/marketing-edit";
+import { pictureAct, type LayoutRender } from "./picture-runner";
 import type {
   FinishAnswer, FinishOutput, FinishRequest, FinishRunner,
 } from "@payroll/marketing/marketing";
@@ -24,6 +25,8 @@ export type FinishRunnerOptions = {
   python?: string;
   /** The Resolve engine, where the host has it installed and licensed. */
   resolve?: () => MarketingEditEngine;
+  /** The studio, for a picture's layout of another ratio. */
+  layout?: LayoutRender;
   now?: () => number;
 };
 
@@ -100,6 +103,7 @@ function engineOf(o: FinishRunnerOptions, q: FinishRequest,
 /** The runner, for a host with a Files port. */
 export function finishRunner(o: FinishRunnerOptions): FinishRunner {
   return async (q) => {
+    if (q.act === "export-picture") return pictureAct(o, q);
     const dir = fs.mkdtempSync(path.join(o.work ?? os.tmpdir(), "finish-"));
     try {
       const t = await readIn(o, q, dir);

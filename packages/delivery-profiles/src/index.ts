@@ -19,6 +19,10 @@ export {
   type CheckOptions, type CheckResult, type Staleness,
 } from "./check";
 export { measureFile, type Measured } from "./measure";
+export {
+  ratioValue, shapeFor, shapesOf, UNSTATED_WIDTH,
+  type RatioText, type Shape,
+} from "./ratio";
 
 /** Every profile, one for each platform and placement. */
 export const PROFILES: readonly DeliveryProfile[] = [

@@ -9,6 +9,7 @@ import {
 import { marketingOk } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingFinishGate } from "./finish-gate";
+import { marketingKeepPictures, marketingPictureAsk } from "./finish-picture";
 import {
   marketingFinishEngine, type FinishJob,
   type FinishJobs, type FinishOutput,
@@ -90,10 +91,19 @@ async function start(env: MarketingToolEnv, i: Input):
 async function work(env: MarketingToolEnv, i: Input, j: FinishJob):
   Promise<FinishJob> {
   const act = j.act;
-  const r = await env.opts.finish!.runner!({ client: j.client,
+  const ask = act === "export-picture"
+    ? await marketingPictureAsk(env, i.piece) : null;
+  if (ask && "message" in ask) {
+    const no: FinishJob = { ...j, state: "refused",
+      message: ask.message.slice(0, 500) };
+    await keep(env, i, no);
+    return no;
+  }
+  const r = await env.opts.finish!.runner!({ ...(ask ?? {}), client: j.client,
     piece: i.piece, act, pass: MARKETING_FINISH_PASS[act],
     engine: j.engine, timeline: i.timeline!,
     ...(i.profile ? { profile: i.profile } : {}),
+    ...(i.profiles ? { profiles: i.profiles } : {}),
     ...(i.times ? { times: i.times } : {}) });
   const done: FinishJob = r.ok ? { ...j, state: "done", out: r.out }
     : { ...j, state: r.code, message: r.message.slice(0, 500) };
@@ -114,6 +124,9 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
   const pass = MARKETING_FINISH_PASS[j.act];
   const n = (await marketingActsOf(env.ports.store, client, id))
     .filter((a) => a.pass === pass).length + 1;
+  if (j.act === "export-picture") {
+    return marketingKeepPictures(env, j, id, n, marketingRecordAct);
+  }
   const bad = j.state !== "done" || j.looked === "problem";
   const file = j.out?.file ?? j.out?.frames[0]?.ref;
   return marketingRecordAct(env.ports.store, { client, piece: id, pass,
@@ -144,7 +157,8 @@ async function waitFor(env: MarketingToolEnv, i: Input):
 function shown(o: FinishOutput) {
   return { ...(o.file ? { file: o.file } : {}), frames: o.frames,
     measures: o.measures, machineMs: o.machineMs, device: o.device,
-    ...(o.delivered ? { profile: o.delivered } : {}) };
+    ...(o.delivered ? { profile: o.delivered } : {}),
+    ...(o.pictures ? { pictures: o.pictures } : {}) };
 }
 
 function answer(j: FinishJob, replayed: boolean): MarketingToolAnswer {
@@ -157,5 +171,7 @@ function answer(j: FinishJob, replayed: boolean): MarketingToolAnswer {
     ...(j.looked ? { looked: j.looked } : {}),
     ...(j.found?.length ? { viewerFound: j.found } : {}),
     ...(j.act === "export" && j.state === "done"
-      ? { deliverable: ok } : {}) } });
+      ? { deliverable: ok } : {}),
+    ...(j.act === "export-picture" ? { deliverable: j.state === "done"
+      && j.engine === "ffmpeg" } : {}) } });
 }
