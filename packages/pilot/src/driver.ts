@@ -8,6 +8,7 @@ import {
 } from "./enter";
 import type { Pilot } from "./host";
 import { noteWalk } from "./ledger";
+import { sendQuestions } from "./questions";
 import { linkReal } from "./link-real";
 import { seedClient } from "./seed";
 import { describeActions, describeStep, heldLines, type Held }
@@ -177,6 +178,10 @@ async function stop(p: Pilot, d: Decisions, state: Stop["state"],
   waiting: MarketingStep[], sessionOf: SessionOf, notes: string[]):
   Promise<Stop> {
   const lines: string[] = [];
+  const sent = await sendQuestions(p, d.client);
+  if (sent !== null) {
+    lines.push(`The questions for the client are written to ${sent}.`);
+  }
   for (const s of waiting) lines.push(await describeStep(p, d, s));
   const owner = Object.keys(d.people).find((k) =>
     d.people[k]?.role === "client-owner");

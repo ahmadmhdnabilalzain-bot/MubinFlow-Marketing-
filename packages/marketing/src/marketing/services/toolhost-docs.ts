@@ -15,6 +15,7 @@ import {
 import { marketingReadView } from "./orchestrator-facts";
 import { marketingSizeCheck } from "./toolhost-size";
 import { marketingRecommendCheck } from "./toolhost-recommend";
+import { marketingBriefCheck } from "./toolhost-brief";
 import { marketingTargetsCheck } from "./toolhost-targets";
 import { marketingCiteCheck, marketingCiteSweep } from "./toolhost-cite";
 import { marketingReviewCheck } from "./toolhost-review";
@@ -153,6 +154,9 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
         .replace(/^over-size: /, ""));
       const rec = await marketingRecommendCheck(env, tx, i);
       if (rec) return marketingRefuse("not-ready", rec.message
+        .replace(/^not-ready: /, ""));
+      const bf = await marketingBriefCheck(env, tx, i);
+      if (bf) return marketingRefuse("not-ready", bf.message
         .replace(/^not-ready: /, ""));
       const tgt = await marketingTargetsCheck(env, tx, i);
       if (tgt) return marketingRefuse("not-ready", tgt.message
