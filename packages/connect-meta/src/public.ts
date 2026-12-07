@@ -8,7 +8,8 @@ import {
   type MarketingPublicAccount, type MarketingPublicPost,
 } from "@payroll/contract";
 import {
-  marketingOk, marketingRefuse, type MarketingPublicFigures,
+  MARKETING_PUBLIC_LAPSED, marketingOk, marketingRefuse,
+  type MarketingPublicFigures,
 } from "@payroll/marketing/marketing";
 import type { MetaCtx } from "./ctx";
 import { graph, isCursor, type Json } from "./graph";
@@ -50,9 +51,11 @@ function wrongCode(r: { code: string; message: string }) {
   if (r.code === "rate-limited") {
     return marketingRefuse("rate-limited", r.message);
   }
-  const lapsed = r.code === "token-lapsed"
-    ? "the client's Meta grant has lapsed: link again. " : "";
-  return marketingRefuse("provider-error", lapsed + r.message);
+  if (r.code === "token-lapsed") {
+    return marketingRefuse("not-offered",
+      `${MARKETING_PUBLIC_LAPSED}. ${r.message}`);
+  }
+  return marketingRefuse("provider-error", r.message);
 }
 
 function toPost(handle: string, m: Json, readAt: string):
