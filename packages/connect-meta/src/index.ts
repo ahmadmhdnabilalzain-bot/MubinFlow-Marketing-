@@ -24,6 +24,8 @@ export { fetchHttp, withTimeout } from "./http";
 export { memoryLedger, storeLedger } from "./ledger";
 export type { Entry, MetaLedger } from "./ledger";
 export { Seen } from "./seen";
+export { storeLedger } from "./ledger";
+export type { MetaLedger } from "./ledger";
 
 const NOT_OFFERED = "this connector does not offer it in this release";
 

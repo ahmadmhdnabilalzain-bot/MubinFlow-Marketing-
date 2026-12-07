@@ -159,6 +159,7 @@ export * from "./marketing-stage-strategy";
 export * from "./marketing-standing-release";
 export * from "./marketing-targets";
 export * from "./marketing-tools";
+export * from "./marketing-tools-make";
 export * from "./marketing-tools-media";
 export * from "./marketing-tools-public";
 export * from "./marketing-tools-site";
