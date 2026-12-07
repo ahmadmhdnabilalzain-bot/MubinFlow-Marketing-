@@ -31,24 +31,15 @@ const at = (s: { safeParse(v: unknown): any }, v: unknown) =>
   firstIssuePath(s, v);
 
 describe("MARKETING_TOOLS", () => {
-<<<<<<< HEAD
   it("names the tools, each with an input and a description", () => {
     expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
       "ad_build", "alarm_answer", "artifact_read", "artifact_submit",
-      "brand_kit", "comment_moderate", "escalate", "hour_to_post",
+      "brand_kit", "comment_moderate", "escalate", "film_finish",
+      "hour_to_post",
       "intake_read", "learning_note", "media_make", "media_render",
       "message_send", "platform_read", "public_read", "release_request",
       "reply_send", "review_record", "signoff_decide", "site_look",
       "site_speed", "targets_project", "task_update"]);
-=======
-  it("names the tools, each with an input and a description", () => {
-    expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
-      "alarm_answer", "artifact_read", "artifact_submit", "escalate",
-      "film_finish", "intake_read", "learning_note", "media_make",
-      "media_render",
-      "platform_read", "public_read", "release_request", "review_record",
-      "signoff_decide", "site_look", "targets_project", "task_update"]);
->>>>>>> origin/claude/p4-finish-tool
     for (const [name, t] of Object.entries(MARKETING_TOOLS) as
       [string, ToolRow][]) {
       expect(t.description.length).toBeGreaterThan(10);
