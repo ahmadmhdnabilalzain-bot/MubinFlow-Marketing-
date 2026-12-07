@@ -147,6 +147,25 @@ function leftLines(d: Decisions, left: readonly MarketingStep[]) {
     names.join(", ")}.`];
 }
 
+/** What the client's choice of a tier came to, in plain words. */
+async function choiceLines(p: Pilot, d: Decisions): Promise<string[]> {
+  const l = await p.ports.store.list(d.client, "document", (x) =>
+    x.envelope.artifact === "agency-recommendation"
+    && x.envelope.clientApproval !== undefined);
+  const proof = l.ok ? l.records.at(-1)?.record.envelope.clientApproval
+    ?.proof : undefined;
+  if (!proof) return [];
+  const tier = /^Tier chosen: (\w+)\./.exec(proof)?.[1];
+  if (tier === "none") {
+    return ["The client chose to buy nothing: no budget was written, and "
+      + "the strategy does not start."];
+  }
+  const b = await p.ports.store.get(d.client, "period-budget", d.period);
+  return b.ok ? [`The client chose the ${tier} tier: the budget is AED ${
+    b.record.budgets.contentCreating} for content and AED ${
+    b.record.budgets.boostingAndOthers} for boosting.`] : [];
+}
+
 const refused = (m: string): Stop => ({ state: "refused", waiting: [],
   lines: [m] });
 
@@ -163,7 +182,8 @@ async function stop(p: Pilot, d: Decisions, state: Stop["state"],
   if (lines.length === 0 && state === "waiting") {
     lines.push("Nothing is open: every step has been taken.");
   }
-  return { state, waiting, lines: [...lines, ...notes] };
+  return { state, waiting,
+    lines: [...lines, ...await choiceLines(p, d), ...notes] };
 }
 
 /** Tasks an agent could not finish: blocked, failed or waiting. */
