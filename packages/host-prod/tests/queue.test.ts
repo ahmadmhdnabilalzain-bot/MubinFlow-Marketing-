@@ -5,7 +5,9 @@ import {
 import { CLIENT, freshDb, host } from "./kit";
 
 const MIN = 60_000;
-const hand = (start = Date.UTC(2026, 11, 7, 6)) => {
+// The queue stamps units with the real clock; the test's own clock starts
+// a minute after it, so that what it enqueues is never in its future.
+const hand = (start = Date.now() + MIN) => {
   let t = start;
   return Object.assign(() => t, { add: (x: number) => { t += x; } });
 };
@@ -43,9 +45,10 @@ describe("the vendor limits bind the queue", () => {
   it("puts back a unit that would pass a limit, and runs it later",
     async () => {
       const { h, ran, now, work } = await rig();
+      const today = new Date().toISOString().slice(0, 10);
       await setLimits(h.db, [{ vendor: "v:model", keyId: "default",
         dim: "requests", perMin: 1, perDay: null, sourceUrl:
-        "https://example.test/limits (made up)", readOn: "2026-12-07" }]);
+        "https://example.test/limits (made up)", readOn: today }]);
       const a = await h.queue.enqueue({ client: "demo-bakery",
         kind: "agent-run", key: "run:a", payload: { task: {} } });
       const b = await h.queue.enqueue({ client: "demo-bakery",

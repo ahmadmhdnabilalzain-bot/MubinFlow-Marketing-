@@ -216,7 +216,10 @@ type Seen = {
 
 function seenOf(have: readonly D[]): Seen {
   return { made: new Set(have.map((h) => marketingIdentity(h))),
-    released: new Set(have.filter((h) => h.status === "released").map((h) =>
+    // A document stands for what it starts once it is submitted, signed
+    // or released (its row says which: `startsOn`).
+    released: new Set(have.filter((h) => ["in-review", "signed-off",
+      "released"].includes(h.status)).map((h) =>
       `${h.artifact}/${h.version}/${marketingLifecycleRow(h.artifact)
         ?.cadence === "once" ? "" : h.period ?? ""}`)), dups: new Map() };
 }

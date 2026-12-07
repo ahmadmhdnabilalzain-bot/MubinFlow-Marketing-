@@ -196,6 +196,7 @@
           "holdsWhen": "plan"
         }
       ],
+      "startsOn": [{ "when": "released", "starts": ["landing-page-build"] }],
       "cadence": "per-campaign",
       "perCampaignStart": true,
       "clientApproval": "always",
@@ -205,10 +206,25 @@
     "landing-page-build": {
       "needs": [
         { "artifact": "landing-page-spec", "status": "signed-off" },
-        { "artifact": "copy-deliverable", "status": "signed-off" },
-        { "artifact": "design-deliverable", "status": "signed-off" },
         { "artifact": "measurement-plan", "status": "signed-off" }
       ],
+      "needsWhen": [
+        {
+          "artifact": "copy-deliverable",
+          "status": "signed-off",
+          "when": "the page carries a piece's copy",
+          "whenId": "page-carries-copy",
+          "holdsWhen": "agent"
+        },
+        {
+          "artifact": "design-deliverable",
+          "status": "signed-off",
+          "when": "the page carries a piece's designs",
+          "whenId": "page-carries-designs",
+          "holdsWhen": "agent"
+        }
+      ],
+      "startsOn": [{ "when": "submitted", "starts": ["qa-report"] }],
       "cadence": "per-campaign",
       "clientApproval": "always",
       "release": true,
@@ -216,7 +232,7 @@
     },
     "qa-report": {
       "needs": [
-        { "artifact": "landing-page-build", "status": "signed-off" },
+        { "artifact": "landing-page-build", "status": "draft" },
         { "artifact": "landing-page-spec", "status": "signed-off" },
         { "artifact": "measurement-plan", "status": "signed-off" }
       ],
@@ -230,6 +246,8 @@
         { "artifact": "measurement-plan", "status": "signed-off" },
         { "artifact": "access-checklist", "status": "signed-off" }
       ],
+      "startsOn": [{ "when": "signed-off", "starts": ["email-campaign"],
+        "each": { "path": ["flows", "flows"], "name": "flow" } }],
       "cadence": "quarterly",
       "clientApproval": "always",
       "release": true,
@@ -238,11 +256,17 @@
     "email-campaign": {
       "needs": [
         { "artifact": "marketing-strategy", "status": "signed-off" },
-        { "artifact": "copy-deliverable", "status": "signed-off" },
         { "artifact": "measurement-plan", "status": "signed-off" },
         { "artifact": "lifecycle-map", "status": "signed-off" }
       ],
       "needsWhen": [
+        {
+          "artifact": "copy-deliverable",
+          "status": "signed-off",
+          "when": "the email carries a piece's copy",
+          "whenId": "email-carries-copy",
+          "holdsWhen": "agent"
+        },
         {
           "artifact": "design-deliverable",
           "status": "signed-off",

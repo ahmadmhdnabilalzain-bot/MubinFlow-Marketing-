@@ -7,7 +7,7 @@
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_ARTIFACTS, MARKETING_LIFECYCLE, MARKETING_PIECE_DOCUMENTS,
-  MARKETING_CAMPAIGN_DOCUMENTS,
+  MARKETING_CAMPAIGN_DOCUMENTS, MARKETING_STARTS_ON,
 } from "@payroll/contract";
 import { marketingCarriesArabic } from "../../src/marketing/arabic";
 import { marketingCatalogueEntry as catalogue,
@@ -229,9 +229,9 @@ const BY_PERSON: Record<string, string> = {
   "publishing-log": "the social media manager, when a post is published",
   sop: "the operations manager, when a way of working is settled",
 };
-// Found by this test: nothing starts them. Reported to the lead; each
-// leaves this list when it is started.
-const NOTHING_STARTS = ["landing-page-build", "qa-report", "email-campaign"];
+// Found by this test: nothing starts them. Each leaves this list when it
+// is started; it is empty now.
+const NOTHING_STARTS: string[] = [];
 
 describe("something starts every catalogued document", () => {
   const piece = new Set(Object.values(MARKETING_PIECE_DOCUMENTS)
@@ -244,6 +244,10 @@ describe("something starts every catalogued document", () => {
     if (SELF.includes(word)) return `itself (${word})`;
     if (piece.has(id)) return "a slot of a released calendar";
     if (campaign.has(id)) return "a campaign of a released paid plan";
+    const by = Object.entries(MARKETING_STARTS_ON).find(([, rules]) =>
+      (rules as readonly { starts: readonly string[] }[]).some((r) =>
+        r.starts.includes(id)));
+    if (by) return `a document of ${by[0]} that has reached its status`;
     return BY_EVENT[id] ?? BY_PERSON[id] ?? null;
   };
   it.each(inProduct.map((a) => [a.id]))("%s", (id) => {
@@ -259,4 +263,64 @@ describe("something starts every catalogued document", () => {
     for (const k of [...Object.keys(BY_EVENT), ...Object.keys(BY_PERSON),
       ...NOTHING_STARTS]) expect(ids).toContain(k);
   });
+});
+
+describe("what a document starts when it reaches a status", () => {
+  const sign = (artifact: string, status: string, key?: string) => ({
+    artifact, version: 1, status, clientApproved: true, period: PERIOD,
+    ...(key ? { key } : {}) });
+  const base = ["marketing-strategy", "measurement-plan"]
+    .map((a) => sign(a, "signed-off"));
+  const startsOf = (docs: object[], bodies: object[] = []) => {
+    const triggers = marketingPlanTriggers(bodies as never);
+    const held = marketingConditions({ inScope: [...FULL_SCOPE],
+      planIds: [], declared: [] });
+    const r = marketingNextSteps([...base, ...docs] as never, {
+      client: "walk-client", period: PERIOD, today: dayOf(3), level: 1,
+      scope: [...FULL_SCOPE], major: false,
+      conditions: held.ok ? held.held : [], triggers });
+    if (!r.ok) throw new WalkRefusal("starts", "next-steps", r.code);
+    return r.steps.filter((x) => x.kind === "start")
+      .map((x) => `${x.artifact}/${x.key}`);
+  };
+  const doc = (artifact: string, status: string, key?: string,
+    body?: unknown) => ({ ...sign(artifact, status, key), body });
+
+  it("starts the page build when its spec is released, same key", () => {
+    const spec = doc("landing-page-spec", "released", "camp-a");
+    expect(startsOf([sign("landing-page-spec", "released", "camp-a")],
+      [spec])).toContain("landing-page-build/camp-a");
+    const signedOnly = doc("landing-page-spec", "signed-off", "camp-a");
+    expect(startsOf([sign("landing-page-spec", "signed-off", "camp-a")],
+      [signedOnly])).not.toContain("landing-page-build/camp-a");
+  });
+  it("starts the QA report when the build is submitted for review", () => {
+    const spec = sign("landing-page-spec", "released", "camp-a");
+    const build = (status: string) => [spec, sign("landing-page-build",
+      status, "camp-a")];
+    const body = (status: string) => [doc("landing-page-spec", "released",
+      "camp-a"), doc("landing-page-build", status, "camp-a")];
+    expect(startsOf(build("draft"), body("draft")))
+      .not.toContain("qa-report/camp-a");
+    for (const s of ["in-review", "signed-off", "released"]) {
+      expect(startsOf(build(s), body(s)), s)
+        .toContain("qa-report/camp-a");
+    }
+  });
+  it("starts an email campaign for each flow of a signed lifecycle map",
+    () => {
+      const map = loadFixture("lifecycle-map").body;
+      const keys = (map.flows.flows as { flow: string }[]).map((f) =>
+        `email-campaign/${f.flow.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")}`);
+      const have = [sign("lifecycle-map", "signed-off"),
+        sign("access-checklist", "signed-off")];
+      const started = startsOf(have, [doc("lifecycle-map", "signed-off",
+        undefined, map)]);
+      expect(keys.length).toBeGreaterThan(1);
+      for (const k of keys) expect(started).toContain(k);
+      expect(startsOf([sign("lifecycle-map", "in-review")],
+        [doc("lifecycle-map", "in-review", undefined, map)]).filter((x) =>
+        x.startsWith("email-campaign"))).toEqual([]);
+    });
 });
