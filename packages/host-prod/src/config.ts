@@ -109,6 +109,12 @@ export const HostConfigSchema = z.strictObject({
     /** The engine that makes a final; the first professional one on. */
     final: z.enum(["blender", "resolve"]).default("blender"),
   }).default({ engines: ["blender", "draft"], final: "blender" }),
+  /** The application's public origin, from which each connector's
+   * return address `<origin>/client/connect/<connector>/return` is
+   * derived and handed to its sign-in as the one allowed address. */
+  app: z.strictObject({ origin: z.url().refine((u) =>
+    new URL(u).protocol === "https:" || new URL(u).hostname === "localhost",
+  { message: "https, or localhost for local use" }) }).optional(),
   /** One health address for each process. */
   health: z.strictObject({ appPort: z.number().int().default(3001),
     workerPort: z.number().int().default(3002) })
@@ -165,4 +171,11 @@ export function usedSecrets(c: HostConfig): string[] {
   if (c.notifier.kind === "webhook") out.push(c.notifier.urlSecret,
     c.notifier.keySecret);
   return out.filter((x): x is string => x !== undefined);
+}
+
+/** A connector's return address, or undefined with no origin. */
+export function returnAddress(c: HostConfig, id: ConnectorId):
+string | undefined {
+  return c.app ? `${new URL(c.app.origin).origin}/client/connect/${id}`
+    + "/return" : undefined;
 }

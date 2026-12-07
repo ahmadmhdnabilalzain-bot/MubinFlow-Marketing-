@@ -1,6 +1,7 @@
 export { buildHost, type HostDeps, type ProdHost } from "./build";
 export {
-  CONNECTORS, DEFAULT_KINDS, HostConfigSchema, parseConfig, usedSecrets,
+  CONNECTORS, DEFAULT_KINDS, returnAddress, HostConfigSchema,
+  parseConfig, usedSecrets,
   type ConnectorId, type HostConfig, type HostConfigInput,
 } from "./config";
 export { ledgerService, type PlatformLedger } from "./ledger";

@@ -63,3 +63,31 @@ describe("the host's report names every part", () => {
       await h.close();
     });
 });
+
+describe("the return address of a sign-in", () => {
+  it("is derived from the application's origin, and no other is taken",
+    async () => {
+      const h = await host(await freshDb(), {}, { app: {
+        origin: "https://app.example.com/some/path" } });
+      const meta = (h.built.signIn as any).meta;
+      const ok = `${"https://app.example.com"}/client/connect/meta/return`;
+      const a: any = await meta.address("demo-bakery", { platform:
+        "instagram", redirectUri: ok, seat: "seat-0000000001" });
+      expect(a.ok).toBe(true);
+      expect(a.url).toContain(encodeURIComponent(ok));
+      for (const other of ["https://evil.example.com/client/connect/meta/"
+        + "return", "https://app.example.com/client/connect/x/return",
+      "https://app.example.com/client/connect/meta/return?x=1"]) {
+        const r: any = await meta.address("demo-bakery", { platform:
+          "instagram", redirectUri: other, seat: "seat-0000000001" });
+        expect(r.ok).toBe(false);
+      }
+      await h.close();
+    });
+  it("is refused unless https (localhost allowed for local use)", () => {
+    expect(parseConfig({ ...FULL, app: { origin: "http://app.example.com" }
+    }).ok).toBe(false);
+    expect(parseConfig({ ...FULL, app: { origin: "http://localhost:3000" }
+    }).ok).toBe(true);
+  });
+});
