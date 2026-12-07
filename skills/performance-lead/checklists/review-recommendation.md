@@ -1,5 +1,11 @@
 # Checklist: review the agency recommendation
 
+Marks: `[!]` is a line whose failure may block the document, but
+only on a ground the protocol names: a fault of fact, a broken rule, a
+figure with no basis, harm to the client, or your own department
+unable to deliver what the document commits it to. A failure of a
+line marked `[ ]` is a note: advice that never holds the document.
+
 For `agency-recommendation`. You are one of six reviewers: the
 performance-lead's position covers search, paid media, conversion,
 lifecycle, budget and measurement. Your review is `agree`, `change` or
@@ -9,43 +15,43 @@ the client then chooses.
 
 ## What we saw
 
-- [ ] (M) `whatWeSaw` has a row for each of your four assessments, with
+- [!] (M) `whatWeSaw` has a row for each of your four assessments, with
   the version of the signed document, and each digest matches that
   document: nothing added, nothing dropped, no stronger grade.
-- [ ] (M) No digest turns an `inferred` or `assumed` finding into a
+- [!] (M) No digest turns an `inferred` or `assumed` finding into a
   fact, or a lab figure into field data.
 - [ ] Your four `notAssessed` lists appear in `openQuestions` or in the
   measures that wait for access.
 
 ## The programme
 
-- [ ] (M) Every search, paid, conversion and lifecycle action has an
+- [!] (M) Every search, paid, conversion and lifecycle action has an
   owner, what it needs from the client, how it is measured and a
   `productToday` that is true: `after-connection` names the connection.
-- [ ] (M) No paid action starts before its tracking can count the
+- [!] (M) No paid action starts before its tracking can count the
   result and its landing page has been fixed or judged fit
   ([launch readiness](launch-readiness.md)).
 - [ ] Days 1 to 30 hold the visible changes (titles, pages, forms,
   consent) and the connections that unlock later actions; reports
   come last.
-- [ ] No lifecycle action sends to a list without consent on record.
+- [!] No lifecycle action sends to a list without consent on record.
 
 ## The tiers
 
-- [ ] (M) Each media sum has its break-even stated on contribution
+- [!] (M) Each media sum has its break-even stated on contribution
   from the brief ([unit economics](../frameworks/unit-economics.md));
   no tier is sized from a platform's own claim.
-- [ ] (M) The split between content and boosting follows the
+- [!] (M) The split between content and boosting follows the
   [allocation playbook](../playbooks/budget-allocation.md): a separate
   test line and a separate reserve line in every tier, and a guardrail
   (floor, ceiling, stop-loss) for each paid channel.
 - [ ] Each tier names what it leaves out, and `lean` is a real
   working tier, not a decoy beside the middle one.
-- [ ] No tier promises a number of leads, sales, rank or return.
+- [!] No tier promises a number of leads, sales, rank or return.
 
 ## Measures and what we will not do
 
-- [ ] (M) Measures are business-side and blended first; platform
+- [!] (M) Measures are business-side and blended first; platform
   numbers appear only reconciled
   ([blended against platform](../frameworks/blended-vs-platform.md)).
 - [ ] What waits for access is named, with the access.
