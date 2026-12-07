@@ -409,6 +409,100 @@ importers:
         specifier: 8.20.1
         version: 8.20.1
 
+  packages/host-prod:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-brand-kit':
+        specifier: workspace:*
+        version: link:../brand-kit
+      '@payroll/marketing-connect-email':
+        specifier: workspace:*
+        version: link:../connect-email
+      '@payroll/marketing-connect-gbp':
+        specifier: workspace:*
+        version: link:../connect-gbp
+      '@payroll/marketing-connect-google':
+        specifier: workspace:*
+        version: link:../connect-google
+      '@payroll/marketing-connect-linkedin':
+        specifier: workspace:*
+        version: link:../connect-linkedin
+      '@payroll/marketing-connect-meta':
+        specifier: workspace:*
+        version: link:../connect-meta
+      '@payroll/marketing-connect-snapchat':
+        specifier: workspace:*
+        version: link:../connect-snapchat
+      '@payroll/marketing-connect-tiktok':
+        specifier: workspace:*
+        version: link:../connect-tiktok
+      '@payroll/marketing-connect-whatsapp':
+        specifier: workspace:*
+        version: link:../connect-whatsapp
+      '@payroll/marketing-connect-x':
+        specifier: workspace:*
+        version: link:../connect-x
+      '@payroll/marketing-connect-youtube':
+        specifier: workspace:*
+        version: link:../connect-youtube
+      '@payroll/marketing-delivery-profiles':
+        specifier: workspace:*
+        version: link:../delivery-profiles
+      '@payroll/marketing-edit':
+        specifier: workspace:*
+        version: link:../edit
+      '@payroll/marketing-host-pg':
+        specifier: workspace:*
+        version: link:../host-pg
+      '@payroll/marketing-media-gen':
+        specifier: workspace:*
+        version: link:../media-gen
+      '@payroll/marketing-media-studio':
+        specifier: workspace:*
+        version: link:../media-studio
+      '@payroll/marketing-pay-stripe':
+        specifier: workspace:*
+        version: link:../pay-stripe
+      '@payroll/marketing-public-provider':
+        specifier: workspace:*
+        version: link:../public-provider
+      '@payroll/marketing-queue':
+        specifier: workspace:*
+        version: link:../queue
+      '@payroll/marketing-runner':
+        specifier: workspace:*
+        version: link:../runner
+      '@payroll/marketing-signup':
+        specifier: workspace:*
+        version: link:../signup
+      '@payroll/marketing-site-look':
+        specifier: workspace:*
+        version: link:../site-look
+      '@payroll/marketing-watch':
+        specifier: workspace:*
+        version: link:../watch
+      '@payroll/marketing-worker-service':
+        specifier: workspace:*
+        version: link:../worker-service
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@electric-sql/pglite':
+        specifier: 0.6.1
+        version: 0.6.1
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/intake-reader:
     dependencies:
       '@anthropic-ai/claude-agent-sdk':
