@@ -33,15 +33,40 @@ export function readComposition(file: string): Composition {
 
 /** The final's arguments are fixed: the file hash must not move. A
  * draft trades quality for speed. */
-function encoder(fps: number, out: string, draft: number | null) {
+function encoder(fps: number, out: string, draft: number | null,
+  input = '-') {
   const shrink = draft === null ? [] : ['-vf', `scale=trunc(iw*${draft}/2)*2:`
     + `trunc(ih*${draft}/2)*2:flags=area`];
   const q = draft !== null ? ['-preset', 'veryfast', '-crf', '30']
     : ['-preset', 'medium', '-crf', '16'];
-  return spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe',
-    '-framerate', String(fps), '-i', '-', ...shrink, '-c:v', 'libx264', ...q,
+  return spawn('ffmpeg', ['-v', 'error', '-y', '-f',
+    input === '-' ? 'image2pipe' : 'image2',
+    '-framerate', String(fps), '-i', input, ...shrink, '-c:v', 'libx264', ...q,
     '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out],
   { stdio: ['pipe', 'inherit', 'inherit'] });
+}
+
+/** The final is encoded from frames on disk, not from a live pipe: the
+ * encoder then sees every frame at once, whatever the load, so the
+ * same frames make the same file. */
+async function encodeFromDisk(
+  c: Composition, r: MarketingStudioRenderer, out: string,
+): Promise<void> {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-frames-'));
+  try {
+    let n = 0;
+    const frames = Array.from({ length: c.canvas.frames }, (_, i) => i);
+    await r.stream(frames, async (png) => {
+      fs.writeFileSync(path.join(dir, `${String(n++).padStart(6, '0')}.png`),
+        png);
+    });
+    const enc = encoder(c.canvas.fps, out, null,
+      path.join(dir, '%06d.png'));
+    await new Promise<void>((res, rej) => enc.on('close', (code) => (
+      code === 0 ? res() : rej(new Error('ffmpeg encode failed')))));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 export interface RenderOptions {
@@ -61,6 +86,7 @@ async function encodeVideo(
   c: Composition, r: MarketingStudioRenderer, out: string,
   draft: number | null,
 ): Promise<void> {
+  if (draft === null) return encodeFromDisk(c, r, out);
   const enc = encoder(c.canvas.fps, out, draft);
   const done = new Promise<void>((res, rej) => enc.on('close', (code) => (
     code === 0 ? res() : rej(new Error('ffmpeg encode failed')))));

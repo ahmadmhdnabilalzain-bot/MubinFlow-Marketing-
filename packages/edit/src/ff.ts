@@ -8,7 +8,10 @@ const BIG = { maxBuffer: 1 << 28 };
 
 /** Runs a program; stdout and stderr come back as text. */
 export async function ff(cmd: string, args: string[]) {
-  const r = await exec(cmd, args, BIG);
+  // vidstab's OpenMP threads make its analysis differ from run to run:
+  // one thread, so the same footage gives the same numbers
+  const r = await exec(cmd, args, { ...BIG,
+    env: { ...process.env, OMP_NUM_THREADS: "1" } });
   return { out: String(r.stdout), err: String(r.stderr) };
 }
 
