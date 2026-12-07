@@ -82,8 +82,10 @@ product placement with reflection and track 3 to 5 hours. [judgment]
 
 FFmpeg is licensed under the LGPL; some optional parts and
 optimisations are GPL and, if used, the GPL applies to the whole [S19].
-The host decides the build; the agent notes the stabiliser filter's
-licence in the pass and does not assume it.
+The host decides the build. The FFmpeg legal page does not name the
+stabiliser library, so its licence is not confirmed here; the agent
+notes in the pass which stabiliser the render used and does not assume
+its licence.
 
 ## Failure modes
 

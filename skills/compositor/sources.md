@@ -43,7 +43,8 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: camera tracking; planar-tracker tools
+- supports: camera tracking; names planar-tracker based tools only (it
+  does not define a planar track)
 
 ## S6
 - title: Digital compositing
@@ -88,7 +89,7 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: blur as integration over the exposure
+- supports: blur as integration over the exposure (no shutter angle)
 
 ## S11
 - title: Super-resolution imaging
@@ -169,7 +170,8 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: LGPL core; optional GPL parts
+- supports: LGPL core; optional GPL parts (names no stabiliser
+  library)
 
 ## S20
 - title: Depth of field
@@ -196,7 +198,8 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: darkening where surfaces meet and block ambient light
+- supports: darkening of sheltered and enclosed areas by blocked
+  ambient light (a 3D rendering page; contact shadow is its use here)
 
 ## S23
 - title: Chromatic aberration
@@ -223,7 +226,8 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: BT.709 primaries for HDTV
+- supports: BT.709 primaries for HDTV; 8 bit limited range 16 to 235,
+  10 bit 64 to 940
 
 ## S26
 - title: DaVinci Resolve: Fusion
@@ -251,3 +255,72 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: respect for religion; conditions on flag, emblem and anthem use
+
+## S29
+- title: Rotary disc shutter (shutter angle)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Shutter_angle
+- published: n.d.
+- retrieved: 2026-12-07
+- tier: S
+- supports: a 180 degree shutter angle is considered normal; angle
+  against exposure time
+
+## S30
+- title: Understanding Success Criterion 1.4.3: Contrast (Minimum)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-07
+- tier: P
+- supports: contrast ratio of at least 4.5:1 for text, 3:1 for large
+  text
+
+## S31
+- title: sRGB
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/SRGB
+- published: n.d.
+- retrieved: 2026-12-07
+- tier: S
+- supports: same primaries and white point as BT.709, a different
+  transfer function
+
+## S32
+- title: Color difference
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Color_difference
+- published: n.d.
+- retrieved: 2026-12-07
+- tier: S
+- supports: delta E formulae designed so that 1.0 is a just
+  noticeable difference; CIEDE2000
+
+## S33
+- title: Generation loss
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Generation_loss
+- published: n.d.
+- retrieved: 2026-12-07
+- tier: S
+- supports: loss of quality on each lossy re-encode (transcoding)
+
+## S34
+- title: Mocha Pro
+- publisher: Boris FX
+- url: https://borisfx.com/products/mocha-pro/
+- published: n.d.
+- retrieved: 2026-12-07
+- tier: P
+- supports: planar motion tracking, rotoscoping and object removal as
+  features of one tool
+
+## S35
+- title: Solar zenith angle
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Solar_zenith_angle
+- published: n.d.
+- retrieved: 2026-12-07
+- tier: S
+- supports: near solar noon the zenith angle is the absolute value of
+  latitude minus solar declination

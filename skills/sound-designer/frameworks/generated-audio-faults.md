@@ -1,6 +1,6 @@
 # Generated audio faults
 
-Verified: 2026-12-06
+Verified: 2026-12-07
 
 Read to name a fault heard or measured in generated speech, effects or
 music, and to pick the cure. The cure is a remake with a changed input

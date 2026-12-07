@@ -49,13 +49,14 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - kind: film-from-still
 - model: Seedance 2.5, image to video
 - why: the still is the first frame so the box cannot be re-drawn
-  [S11]; Seedance for audio in the same pass [S9]; host row, 2027-02-20
+  [S11]; Seedance for the first-frame and end-frame contract [S9];
+  host row, 2027-02-20
 - promptData:
   - shot: slow steady push-in from a medium shot to a close-up on the lid
   - keep: framing, box and wall unchanged
   - motion: thin steam rises from one cup; nothing else moves
   - light: dusk window light from the left, constant
-  - audio: low room tone, a soft clink of a cup; no music, no speech
+  - audio: none asked; the field is off and the bed is laid later
   - exclusions: no subtitles, no on-screen text
 - references: rr-still-1 as the first frame
 - settings: duration 5; resolution 1080p; bitrate_mode high;
@@ -106,7 +107,7 @@ the example, in USD micros, and stand for the host's own estimate calls.
   - shot: locked camera, no movement
   - motion: she slowly lifts the cup a few centimetres and lowers it; the
     city lights flicker softly; one action only
-  - audio: faint room tone; no speech, no music
+  - audio: none asked; the field is off and the bed is laid later
   - exclusions: no subtitles, no text, no second person
 - references: rr-still-2 as the first frame
 - settings: duration 5; resolution 1080p; bitrate_mode high;
@@ -177,7 +178,7 @@ the example, in USD micros, and stand for the host's own estimate calls.
   - the video begins from the first frame and reaches the last frame after
     one continuous action: the lid lifts and leans back; the camera is
     locked; nothing else moves
-  - audio: soft wood and cardboard sound, lamp hum; no speech, no music
+  - audio: none asked; the field is off and the bed is laid later
   - exclusions: no subtitles, no text, no hands
 - references: rr-still-3a as the first frame; rr-still-3b as the last frame
   (same ratio)

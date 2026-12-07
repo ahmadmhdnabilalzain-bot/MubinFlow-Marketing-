@@ -46,9 +46,17 @@ the share accepted at the first attempt, with dates). Template:
 - A designed image, a layout in zones, a series of variants, an edit that
   must change one thing: GPT Image 2.6, Flare to find the shot, Sunburst
   when detail, faces, products or edit accuracy must hold [S1][S24].
-- A product from several angles, a character across edits, up to 14
-  references with roles, a landmark's real look, a very tall or wide
-  format: Nano Banana 2.1 [S5][S4].
+- A product from several angles, up to 14 references with roles, a
+  landmark's real look, a very tall or wide format, a conversational edit
+  of an accepted picture: Nano Banana 2.1 [S5][S4].
+- An invented person who must be the same in several pictures: Higgsfield
+  routes a new person to Soul 2.0 and a recurring one to a Soul ID into
+  Soul 2.0, and warns against making a person from scratch on the Nano
+  Banana line [S23]. Cast first on Soul 2.0 (6 to 8 variants, pick one),
+  accept the anchor, then vary the rooms from it; Nano Banana 2.1 edits
+  the anchor's surroundings, not the face [S23][judgment]. Seedream 5.0
+  Pro is the lane for editing a real photograph so the person stays the
+  same [S23] (consent first). A Soul ID is a likeness and a paid step.
 - A transparent mark or sticker, an SVG: GPT Image 2.6 with transparent
   background and the format set [S1].
 - A vector brand mark, or packshots of an invented product: Recraft
@@ -80,11 +88,17 @@ when:
    (`docs/research/s4-sb.md`).
 4. Your own record disagrees: the host's share accepted at the first
    attempt, by model and kind of job, over the last 30 days with at least
-   10 assets, outranks the board [judgment].
+   10 assets of that model and kind, outranks the board [judgment]. (A
+   monthly audit needs 20 per kind before it concludes: a routing row is
+   a bet that is re-tested, a finding is a claim.)
 5. A term rules it out (training on a client's material, no advert use).
    The terms are the product's to settle; if unknown, ask, do not assume.
 6. The board is older than the model's last version: a new version
    re-orders it, and a prompt written for the old one does not carry [S23].
+   Likewise a guide older than the version: the Higgsfield routing page
+   read names GPT Image 2.5, and 2.6 shipped four days after its date
+   [S23][S24]; its advice on GPT Image is applied to 2.6 as "not
+   confirmed" until the host's routing row says so.
 
 Write the departure as: "board says X; chosen Y because rule n; evidence".
 

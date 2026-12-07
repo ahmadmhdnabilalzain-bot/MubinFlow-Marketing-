@@ -47,7 +47,8 @@
   cent, same crop, skin and neutral patches shown; page two in cut
   order. The two treatment-room frames in the sheet are graded
   identically to the reception frames: no second grade exists.
-- Table, scene one (s1, s2): luma before 52, 49; after 51, 50. Balance
+- Table, s1 and s2 are two scenes (reception, treatment room), so the
+  looser table applies: luma before 52, 49; after 51, 50. Balance
   after 5,300 K and 5,350 K. Saturation within 2 per cent. Clipped 0.2
   and 0.1 per cent; crushed 1 and 3 per cent; flicker 0.3 and 0.5 per
   cent.
@@ -66,9 +67,9 @@
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| s3 remade at native resolution | `generation-specialist` | - |
+| s3 remade at native resolution | `generation-specialist` | 2027-04-05 |
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `film-editor` | takes the graded shots into the final | - |
+| `film-editor` | takes the graded shots into the final | 2027-04-05 |

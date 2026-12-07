@@ -40,6 +40,27 @@ that are merged again later (the matte as a grey clip).
   direction [S27]. A key or a matte pulled from such footage has a
   soft colour edge; pull edges from luma, or work from a better source.
 
+## Order of operations, range and transfer function
+
+- Colour-correct an element on straight (unassociated) colour; blur,
+  scale and transform it premultiplied. A grade applied to
+  premultiplied colour tints the edge; a blur on straight colour
+  spreads the old background into it. [judgment]
+- Video is usually limited range: in 8 bits black is 16 and white 235,
+  in 10 bits 64 and 940 [S25]. A photograph or a cut-out is usually
+  full range, 0 to 255. Laid together without a conversion the insert
+  looks crushed or washed beside the plate. Name the range of every
+  input and convert once, on purpose. [judgment]
+- sRGB (stills, the web) shares BT.709's primaries but not its
+  transfer function [S31]; a supplied photograph is sRGB and a Rec.
+  709 plate is not, so a mismatch shifts the insert's midtones.
+  Tag each file's colour space; where a file has no tag, say which was
+  assumed in the pass.
+- Every lossy re-encode loses detail [S33]. Keep intermediates between
+  steps in a high-quality or lossless form, encode once at the end,
+  and never re-encode a generated plate more times than the pass
+  needs.
+
 ## Bit depth and banding
 
 - 8 bits give 256 steps a channel; a slow gradient across a 1080
@@ -53,9 +74,11 @@ that are merged again later (the matte as a grey clip).
 ## Tests
 
 1. White and black background test for every alpha file.
-2. A gradient test strip: a flat ramp through the shot's shadow
+2. A range check: read the insert's black and white patches in the
+   same code space as the plate's; they must sit inside 16 to 235.
+3. A gradient test strip: a flat ramp through the shot's shadow
    region at 400 per cent contrast; steps show as bands.
-3. A composite in linear and in encoded form on one shadow; the one that
+4. A composite in linear and in encoded form on one shadow; the one that
    matches the plate's own shadow falloff wins.
 
 ## When the standard move is wrong
@@ -65,6 +88,8 @@ that are merged again later (the matte as a grey clip).
   the steps that need it and say so.
 - Dither on a clip that goes through a heavy platform encode may be
   smoothed away; check the final render, not the master.
+- A flat 0 to 255 test strip proves nothing about a limited-range
+  chain: test with a ramp that carries black at 16 and white at 235.
 
 ## Failure modes
 

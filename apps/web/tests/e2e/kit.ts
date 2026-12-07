@@ -28,17 +28,19 @@ export type Server = { url: string; stop(): void };
 export async function startApp(folder: string, port: number,
   env: Record<string, string> = {}): Promise<Server> {
   const child: ChildProcess = spawn("npx", ["next", "dev", "-p",
-    String(port)], { cwd: WEB, stdio: "ignore", env: { ...process.env,
-      NODE_OPTIONS: "--import tsx", MARKETING_RUN_FOLDER: folder,
-      MARKETING_DEV_SIGNIN: "1", ...env } });
+    String(port)], { cwd: WEB, stdio: "ignore", detached: true,
+    env: { ...process.env, NODE_OPTIONS: "--import tsx",
+      MARKETING_RUN_FOLDER: folder, MARKETING_DEV_SIGNIN: "1", ...env } });
   const url = `http://localhost:${port}`;
   for (let i = 0; i < 120; i++) {
     try { if ((await fetch(`${url}/sign-in`)).ok) break; }
     catch { /* not up yet */ }
     await new Promise((r) => setTimeout(r, 500));
   }
-  return { url, stop: () => { child.kill("SIGTERM");
-    spawnSync("pkill", ["-f", `next dev -p ${port}`]); } };
+  return { url, stop: () => {
+    try { process.kill(-(child.pid as number), "SIGTERM"); }
+    catch { /* gone */ }
+  } };
 }
 
 /** Signs a person from the development list in. */

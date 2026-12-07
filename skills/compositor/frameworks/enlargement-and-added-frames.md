@@ -36,12 +36,10 @@ connected these are a person's or a service's task, paid only as an
 
 ## Reading what a service costs
 
-The repository's pipeline research read vendor price lists on 24 August
-2026 for video enlargement: from a few cents to several dollars per
-minute of film, with no independent test of quality. [unverified] Treat
-every price as the estimate's input, never as a promise; confirm on
-the day in the generation plan, and count each test span as a
-paid request.
+No price is held here: a vendor's price changes and none was read for
+this pack. The price comes from the connected adapter and the signed
+generation plan, dated; treat it as the estimate's input, never as a
+promise, and count each test span as a paid request.
 
 ## Decision rules
 
@@ -54,7 +52,11 @@ paid request.
 5. Text and labels: any change is a rejection.
 6. Frames: ask what speed is needed; a ramp to 25 per cent needs a
    source at four times the final rate; otherwise hold frames.
-7. Enlarge before inserts; add frames last.
+7. Enlarge before inserts. Retime the plate before inserts too, and
+   put inserts, graphics and grain on at the output rate; a retimed
+   composite smears the insert's edge and holds its grain. [judgment]
+   Exception: an insert that must slow with the plate takes the
+   plate's time map as data, not a retime of its pixels.
 8. Record service, version, settings, factor and cost in the pass.
 
 ## Numbers for a check
@@ -63,6 +65,10 @@ paid request.
   face and label areas: above 0.9 is a reasonable floor [S17]
   [judgment]. The score cannot tell whether detail is true: a person
   looks at the face and the label.
+- Round trip: scale the result back down to the source size with the
+  same plain resize and compare it with the source: the similarity
+  should be above 0.95 [S17] [judgment]. A result that does not come
+  back to its source has changed content, not only added detail.
 - Flicker: luminance series of the enlarged shot against the source's:
   no new frame-to-frame jump above 2 per cent. [judgment]
 - Time: seconds of service work per second of film, recorded.
@@ -78,4 +84,5 @@ paid request.
 
 - A face that subtly changes between frames after enlargement.
 - Added frames across a cut.
+- Interpolating after the insert is placed: the edge morphs.
 - Paying for enlargement on a shot that is then covered by a graphic.

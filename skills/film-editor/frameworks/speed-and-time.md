@@ -20,6 +20,21 @@ overuse.
   model that adds frames is a service not yet connected; ask for it in the
   open issues, never fake it.
 
+## The arithmetic
+
+- Frames on the timeline = source frames x 100 / speed. A window of 108
+  source frames at 120 per cent fills 90 frames; a window of 90 at 115
+  per cent fills 78. A speed-up shortens the film: count it before
+  promising a length.
+- Speed for a fit = window frames x 100 / frames needed. A 62-frame
+  window that must fill 66 runs at 94 per cent.
+- Conform a clip of another rate in real time: a 29.97 fps window of 150
+  frames lasts 5.0 s and fills 120 frames at 24 fps (about one frame in
+  five is dropped). Never change the speed to make the frames fit.
+- Deliver at the film's rate. Making 30 fps from 24 repeats one frame in
+  four, which shows as judder on pans; do it only where a destination
+  demands it, and write the rate of each file in the `video-deliverable`.
+
 ## Rules
 
 1. A change of 90 to 125 per cent is invisible to most viewers. Use that
@@ -35,9 +50,9 @@ overuse.
    known trick; a person reversed is a fault.
 5. Hold (freeze) 6 to 12 frames on a payoff; a longer hold needs a
    reason, such as a text to read.
-6. Speed up under a voice never; a voice follows the picture's length
-   from the sound pass, so a speed change after the voice is cut breaks
-   the voice. Decide speed before the voice is placed.
+6. Never change the speed of picture that sits under a placed voice: the
+   voice is cut to the picture's length, so a later speed change breaks
+   it. Decide speed before the voice is placed.
 7. A clip with a ramp, hold or reverse has no sound in the suite [S19];
    the sound pass supplies it.
 

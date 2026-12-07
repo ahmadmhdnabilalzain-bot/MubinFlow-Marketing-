@@ -14,8 +14,12 @@ The refusal (shot, row, measure), the pass, the sheet.
 1. Read the refusal; sort each point: a measure that fails, a taste
    point, a fault that is not the grade's. Done when each point has a
    category.
-2. Measure failures: reproduce the reading, then fix and re-read.
-   Done when the number meets the table.
+2. Measure failures: reproduce the reading, then fix and re-read. If
+   your reading and the reviewer's differ, settle the method first:
+   the same frame, from the lossless source, never a screen capture.
+   The grade is judged on the master; a reading from the stored copy
+   shows the encode's drift (measures-and-tolerances) and goes to the
+   Film Editor. Done when the number meets the table.
 3. Taste points: change if the brief supports it; otherwise write why
    not, with the brief's line, and let the Director decide.
 4. Not the grade's: pass to the right maker with the shot id and

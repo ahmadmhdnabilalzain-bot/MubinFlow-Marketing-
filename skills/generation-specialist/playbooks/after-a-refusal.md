@@ -33,7 +33,12 @@ rules for the second attempt:
      is the right move whenever the same fault would recur: hands, text,
      fast action, crowds, a long take, an exact count.
    - Model: change the model, not the wording; the second model is the
-     fall-back already named in `risks`.
+     fall-back already named in `risks`. A fall-back signed in `risks`
+     with its own estimate may be used inside the asset's estimate; a
+     model the signed plan does not name is a new plan version, signed
+     first, because the host pays only for what a signed plan lists
+     [judgment]. Write the fall-back's estimate into `risks` for that
+     reason.
 4. Say what you changed and why in the asset's note. Done when the reviewer
    can see the hypothesis: "the product slid because the camera moved
    and the product was not named as fixed; now: locked frame, product

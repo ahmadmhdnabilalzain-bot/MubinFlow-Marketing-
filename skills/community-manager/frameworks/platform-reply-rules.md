@@ -22,8 +22,9 @@ covers it. Check the page again on the day; platforms change these rules.
 - Private reply to a commenter: within 7 days of the comment; one
   message; further messages only if the person replies and within 24
   hours of that reply. For a Live, only during the broadcast. [S3]
-- Automation: tell people when they talk to an automated service and
-  give a way to a person. [S2]
+- Automation: give a way to a person. Telling people they talk to an
+  automated service is required where law requires it and is Meta's
+  stated best practice; do it either way. [S2]
 
 ## WhatsApp
 

@@ -38,11 +38,14 @@ colour. Figures are starting points [judgment].
 ## Colour and symbols
 
 - The national flag, and other emblems, carry exact colours; keep them
-  true and do not grade them toward a brand's palette. Rules on use of
-  emblems are in `compliance`.
+  true and do not grade them toward a brand's palette. This pack holds
+  no official colour values and invents none [unverified]: get a
+  reference from the client or the authority, measure it as a product
+  (keep-the-product-true), and keep the flag inside the 8 degrees and 8
+  per cent shift. Rules on use of emblems are in `compliance`.
 - Season changes the accent only: Ramadan (warm lantern amber and
   green), the National Day period (red, green, black and white) and
-  the summer sale (bright, high key). The base look stays and the
+  the summer sale (bright, high key) [judgment]. The base look stays and the
   accent version is named.
 - Gold is a daily material (jewellery, coffee pots, architecture).
   Keep its hue; a cold grade turns it grey and a hot one turns it
@@ -53,8 +56,8 @@ colour. Figures are starting points [judgment].
 - Most viewing is on phones, outdoors in glare and indoors at night;
   both extremes happen in one day. Check each film at half and full
   brightness [judgment].
-- Wide-gamut phones oversaturate untagged files; deliver tagged
-  BT.709 [S3].
+- Wide-gamut phone screens may oversaturate untagged files
+  [unverified]; deliver tagged BT.709 [S3].
 - Landing page heroes on desktop in offices vary widely; two-browser
   check.
 
