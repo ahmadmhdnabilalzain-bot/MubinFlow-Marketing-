@@ -436,8 +436,14 @@
           "copy-deliverable",
           "design-deliverable",
           "production-plan",
+          "generation-plan",
+          "rough-cut",
+          "grade-pass",
+          "sound-pass",
+          "composite-pass",
           "video-deliverable",
           "content-calendar",
+          "trend-watch",
           "video-brief",
           "community-rules",
           "publishing-log",
@@ -492,7 +498,15 @@
           "cro-specialist",
           "crm-email-specialist",
           "web-developer",
-          "marketing-analyst"
+          "marketing-analyst",
+          "generation-specialist",
+          "film-editor",
+          "colourist",
+          "sound-designer",
+          "compositor",
+          "quality-reviewer",
+          "trend-analyst",
+          "community-manager"
         ]
       },
       "__schema4": {

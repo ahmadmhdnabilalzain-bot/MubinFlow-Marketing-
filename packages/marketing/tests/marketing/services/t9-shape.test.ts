@@ -5,7 +5,7 @@ import { ask, maker, scene, t9Rig } from "./t9-kit";
 describe("bad-input names what is wrong", () => {
   it("names the path of the one wrong field of a document", async () => {
     const r = await t9Rig();
-    const { host } = await r.run("graphic-designer", "video-deliverable");
+    const { host } = await r.run("film-editor", "video-deliverable");
     const s = submission("video-deliverable", 1, "draft", "demo-bakery",
       true);
     (s.document.body as any).files[0].fileSizeKb = "big";
@@ -16,7 +16,7 @@ describe("bad-input names what is wrong", () => {
   });
   it("names the allowed values of a wrong enum", async () => {
     const r = await t9Rig();
-    const { host } = await r.run("graphic-designer", "video-deliverable");
+    const { host } = await r.run("film-editor", "video-deliverable");
     const m = said(ask(await host.call("task_update", { client:
       "demo-bakery", task: "t", status: "finished" })));
     expect(m).toMatch(/status: /);

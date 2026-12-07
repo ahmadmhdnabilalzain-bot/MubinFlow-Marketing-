@@ -65,4 +65,4 @@ export const scene = (extra: Record<string, unknown> = {}) => ({
 
 /** The maker of the video deliverable, on its start step. */
 export const maker = (r: T9Rig, key: string | null = PIECE) =>
-  r.run("graphic-designer", "video-deliverable", key);
+  r.run("film-editor", "video-deliverable", key);

@@ -2,6 +2,14 @@
 
 Part 5 of 7.
 
+#### `email-and-messaging`
+Email and messaging: not available yet.
+Documents: lifecycle-map, email-campaign, lifecycle-report.
+
+#### `conversion`
+Conversion: not available yet.
+Documents: cro-audit, experiment-plan, landing-page-spec.
+
 #### `website`
 Website: not available yet.
 Documents: landing-page-build, qa-report.
@@ -123,6 +131,11 @@ Row: design-deliverable needs copy-deliverable (draft).
 When: the asset carries copy.
 Holds when in scope: the producing agent only.
 
+#### `piece-is-generated`
+Row: design-deliverable needs generation-plan (signed-off).
+When: the piece is generated.
+Holds when in scope: the producing agent only.
+
 #### `piece-carries-arabic`
 Row: design-deliverable needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
@@ -137,6 +150,21 @@ Holds when in scope: the producing agent only.
 Row: production-plan needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
+
+#### `piece-carries-arabic`
+Row: generation-plan needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `piece-is-generated`
+Row: rough-cut needs generation-plan (signed-off).
+When: the piece is generated.
+Holds when in scope: the producing agent only.
+
+#### `piece-needs-compositing`
+Row: video-deliverable needs composite-pass (draft).
+When: the production plan declares compositing.
+Holds when in scope: the producing agent only.
 
 #### `asset-carries-copy`
 Row: video-deliverable needs copy-deliverable (draft).
@@ -255,33 +283,3 @@ Screen: recommendation.
 Needs: client-brief, research-dossier, assessment-social, assessment-copy,
 assessment-design, assessment-arabic, assessment-search, assessment-paid,
 assessment-conversion, assessment-lifecycle, assessment-website.
-
-#### `research-dossier`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `competitor-watch`
-Service: always. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: research-dossier.
-
-#### `marketing-strategy`
-Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: strategy.
-Needs: client-brief, measurement-plan, research-dossier, agency-recommendation.
-
-#### `roadmap-90d`
-Service: always. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: marketing-strategy, measurement-plan.
-
-#### `content-pillars`
-Service: always. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: marketing-strategy, research-dossier.
