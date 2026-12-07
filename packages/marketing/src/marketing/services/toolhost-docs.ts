@@ -17,6 +17,8 @@ import { marketingSizeCheck } from "./toolhost-size";
 import { marketingRecommendCheck } from "./toolhost-recommend";
 import { marketingCiteCheck, marketingCiteSweep } from "./toolhost-cite";
 import { marketingReviewCheck } from "./toolhost-review";
+import { marketingRevision, marketingThirdReturn }
+  from "./toolhost-revision";
 import {
   marketingAuditMove, marketingMoveFacts, marketingMoveStored,
   marketingMajorOf,
@@ -109,8 +111,11 @@ function submitDoor(env: MarketingToolEnv, i: Submit):
     return marketingToolNo("wrong-version",
       `submit it as version ${want}: version ${want} is next`);
   }
-  if (e.signOff || e.approval || e.clientApproval || e.release) {
-    return marketingToolNo("set-by-agent", "an agent sets no decision");
+  if (e.signOff || e.approval || e.clientApproval || e.release
+    || e.ledger !== undefined || e.returns !== undefined
+    || e.changed !== undefined) {
+    return marketingToolNo("set-by-agent", "an agent sets no decision, "
+      + "ledger, count of returns or list of changed sections");
   }
   return null;
 }
@@ -156,13 +161,16 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
       const doc = { client: run.client, body: i.document.body,
         ...identityOf(env), ...(major === undefined ? {} : { major }),
         envelope: { ...i.document.envelope, status: "draft" as const } };
+      const next = await marketingRevision(env, tx, i);
+      if ("ok" in next) return next;
+      doc.envelope = { ...doc.envelope, ...next };
       let envelope: MarketingEnvelope = doc.envelope;
       if (i.as === "for-review") {
         const m = marketingApplyMove(envelope, { kind: "submit",
           by: run.agent }, marketingMoveFacts(env, view.view, doc,
             major ?? view.view.major));
         if (!m.ok) return marketingRefuse("move-refused", m.message);
-        envelope = m.envelope;
+        envelope = { ...m.envelope, reviews: doc.envelope.reviews };
       }
       const w = await tx.create(run.client, "document", { ...doc,
         envelope });
@@ -205,8 +213,12 @@ export async function marketingToolReview(env: MarketingToolEnv,
   const now = await env.ports.clock.localDate();
   if (!now.ok) return marketingToolNo("facts-unreadable", "no date");
   const r = await marketingMoveStored(env, i.ref, { kind: "review",
-    by: env.run.agent, verdict: i.verdict, date: now.date,
-    ...(i.note === undefined ? {} : { note: i.note }) });
+    by: env.run.agent, date: now.date,
+    ...(i.verdict === undefined ? {} : { verdict: i.verdict }),
+    ...(i.note === undefined ? {} : { note: i.note }),
+    ...(i.points === undefined ? {} : { points: i.points }),
+    ...(i.closes === undefined ? {} : { closes: i.closes }),
+    ...(i.touches === undefined ? {} : { touches: i.touches }) });
   return r.ok ? marketingOk({ output: { status: r.status } })
     : refusal(r.code, r.message);
 }
@@ -220,13 +232,22 @@ export async function marketingToolDecide(env: MarketingToolEnv,
   const now = await env.ports.clock.localDate();
   if (!now.ok) return marketingToolNo("facts-unreadable", "no date");
   const by = env.run.agent;
+  const undated = i.decision === "pass"
+    && i.openItems.find((o) => o.point !== undefined && o.due === undefined);
+  if (undated) {
+    return marketingToolNo("bad-input", `the open item for ${undated.point}`
+      + " needs an owner and a date");
+  }
   const move = i.decision === "return"
-    ? { kind: "return" as const, by, date: now.date }
+    ? { kind: "return" as const, by, date: now.date,
+      items: i.openItems.map((o) => o.item) }
     : i.kind === "sign-off"
-      ? { kind: "sign-off" as const, by, date: now.date }
+      ? { kind: "sign-off" as const, by, date: now.date,
+        recorded: i.openItems.flatMap((o) => o.point ?? []) }
       : { kind: "approve" as const, by, date: now.date };
   const r = await marketingMoveStored(env, i.ref, move,
     { openItems: i.openItems });
-  return r.ok ? marketingOk({ output: { status: r.status } })
-    : refusal(r.code, r.message);
+  if (!r.ok) return refusal(r.code, r.message);
+  const up = await marketingThirdReturn(env, i);
+  return up ?? marketingOk({ output: { status: r.status } });
 }
