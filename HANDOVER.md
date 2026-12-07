@@ -173,9 +173,13 @@ their work is on their branches, which they keep pushing until
 they finish. Nothing of a client is in the repository; the
 example client's documents were given to the owner in chat.
 
+*The whole session in one page*:
+`docs/handover/2026-12-07-session-summary-2.md`. Pull request 2
+(the lead branch into `main`) was opened at the handover and its
+quick check was running: merge it when it passes.
+
 *Where the work is.* The lead branch is
-`claude/zen-fermi-i987q2`; it is merged into `main` at this
-handover. Every unit listed below as MERGED passed the lead's
+`claude/zen-fermi-i987q2`. Every unit listed below as MERGED passed the lead's
 own full check (`npm run check`, which fetches the studio's
 assets and must end "rendered tests: N ran, none skipped").
 
@@ -242,6 +246,33 @@ it carries `claude/p4-finish-tool-2` 7bf63183, finishing as
 queued units, words on screen, loudness set at export, which
 conflicts with the lead in `packages/host-prod` and is resolved
 there); `claude/p6-host-2` (8371369a, its last items).
+
+*The road's last report (09:28 UTC).* `claude/p6-road` tip
+01cac5b9 carries `claude/p4-finish-tool-2` and the gap fixes; its
+full check is NOT green: `packages/host-prod`
+`tests/picture.test.ts` ends "done" with no picture, so the
+queued finishing act does not reach the picture export path
+after the join. Open on that tip, each pinned by a road
+assertion: a picture that is not generated has no production
+plan, so it can never be exported to its profile or become a
+post (the post maker exists; the rules never lead to it); the
+next month's calendar is still refused for naming the learning
+note; Meta's return address; a dossier with Meta on from the
+start; the viewer not connected on the host.
+
+*The price measurement is blocked (09:28 UTC).* The agents run
+on the top model; this account's allowance for it ran out after
+about 31 US dollars of measuring runs (it resets on 13 December),
+before any piece was measured. Measured so far, sample client,
+per run in US dollars: client brief 0.90 and 2.05; access
+checklist 0.96 and 0.44; an assessment about 1.2 to 1.8 to make
+and 0.4 to 0.6 to review; research dossier 3.71 and 0.92; brand
+guidelines 0.66. The rest of `claude/p2-prices-shown` (bases,
+price-table rows, totals, categories, the operator's table) is
+built without runs. The whole measurement, about fourteen pieces
+and a month of account work, is expected to cost 300 to 600 US
+dollars of model use: run it on the new account or through the
+model provider's API key once the owner says so.
 
 *Small things owed.* Target rows in an option when no baseline
 exists; `tools/run-costs.mjs` reads the role wrongly; identity
