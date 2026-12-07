@@ -1,0 +1,77 @@
+// The week's learning note and the answer to an alarm, as the store
+// keeps them. The tools and the worker service both come here.
+import {
+  marketingAlarmKey, type MarketingAlarmKind,
+} from "@payroll/contract";
+import {
+  marketingIsoWeekOf, marketingNoteFindings, marketingNoteProblems,
+  type NotePost,
+} from "@payroll/engine/marketing";
+import type { MarketingStoreOps } from "../ports";
+
+const GULF_MS = 4 * 3_600_000;
+const gulf = (iso: string) => new Date(Date.parse(iso) + GULF_MS);
+const words = (s: string | undefined) => (s ?? "").trim().split(/\s+/)
+  .filter(Boolean);
+const lengthOf = (n: number) => n === 0 ? "no words"
+  : n <= 12 ? "short" : n <= 40 ? "medium" : "long";
+const windowOf = (h: number) => `${String(h - (h % 3)).padStart(2, "0")}:00`
+  + ` to ${String(h - (h % 3) + 2).padStart(2, "0")}:59`;
+
+/** Writes the note of a week from the judgements of the posts that went
+ * out in it, signed by the analyst; once for a week. */
+export async function marketingWriteLearningNote(
+  store: MarketingStoreOps, client: string, week: string, at: string):
+  Promise<{ ok: true; findings: number } | { ok: false; why: string }> {
+  const [j, posts] = await Promise.all([store.list(client,
+    "post-judgement"), store.list(client, "post")]);
+  if (!j.ok || !posts.ok) return { ok: false, why: "records unreadable" };
+  const by = new Map(posts.records.map((p) => [p.record.id, p.record]));
+  const rows: NotePost[] = [];
+  for (const { record: x } of j.records) {
+    const p = by.get(x.post);
+    const out = p ? p.publishedAt ?? p.dueAt : undefined;
+    if (!p || !out || marketingIsoWeekOf(gulf(out).toISOString()
+      .slice(0, 10)) !== week) continue;
+    const w = words(p.words);
+    rows.push({ id: x.post, hook: w.slice(0, 3).join(" ").toLowerCase()
+      || "no words", kind: p.kind, length: lengthOf(w.length),
+    hour: windowOf(gulf(out).getUTCHours()),
+    ratio: x.verdict === "too-few-to-judge" || !x.median || x.actual === null
+      ? null : x.actual / x.median });
+  }
+  const findings = marketingNoteFindings(rows);
+  if (findings.length === 0) return { ok: false,
+    why: "no group of posts did better or worse than usual" };
+  const note = { client, week, findings, signedBy: "marketing-analyst" as
+    const, signedAt: at };
+  const bad = marketingNoteProblems(note, j.records.map((x) => x.record.post));
+  if (bad.length > 0) return { ok: false, why: bad.join("; ") };
+  const w = await store.create(client, "learning-note", note);
+  return w.ok ? { ok: true, findings: findings.length }
+    : { ok: false, why: "the note of this week exists" };
+}
+
+/** Who may answer an alarm: the account manager, or the operations
+ * manager once it was sent up. */
+export const marketingMayAnswer = (agent: string,
+  escalated: boolean) => agent === "operations-manager"
+  ? escalated : agent === "account-manager" && !escalated;
+
+/** Records an answer on an alarm, once. */
+export async function marketingAnswerAlarm(store: MarketingStoreOps,
+  client: string, kind: MarketingAlarmKind, subject: string, at: string,
+  by: "account-manager" | "operations-manager",
+  a: { kind: "action" | "reason"; words: string }):
+  Promise<{ ok: true } | { ok: false; why: string }> {
+  const key = marketingAlarmKey({ kind, subject });
+  const got = await store.get(client, "alarm", key);
+  if (!got.ok) return { ok: false, why: "no such alarm" };
+  if (got.record.answer !== undefined) {
+    return { ok: false, why: "the alarm is already answered" };
+  }
+  const w = await store.replace(client, "alarm", { ...got.record,
+    answer: { by, at, kind: a.kind, words: a.words.slice(0, 600) } },
+  got.version);
+  return w.ok ? { ok: true } : { ok: false, why: "the alarm changed" };
+}

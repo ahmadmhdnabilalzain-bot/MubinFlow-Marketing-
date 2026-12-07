@@ -92,3 +92,47 @@ export function marketingCalendarCitesNote(
     return at >= 0 && l.slice(at + MARK(week).length).trim().length >= 20;
   });
 }
+
+/** The ISO week of a date, as `2026-W49`. */
+export function marketingIsoWeekOf(day: string): string {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) + 3);
+  const jan4 = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  const week = 1 + Math.round(((d.getTime() - jan4.getTime()) / 86_400_000
+    - 3 + ((jan4.getUTCDay() + 6) % 7)) / 7);
+  return `${d.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+}
+
+/** What a calendar row's `contentType` is called in the targets'
+ * workings (the kinds of a public post). */
+const WORKING_KIND: Record<string, string> = { reel: "reel", short: "short",
+  video: "video", carousel: "carousel", static: "image",
+  "story-set": "story", text: "other", live: "other" };
+
+/** The post kinds (the product's content kinds) each `contentType`
+ * stands for. */
+const POST_KINDS: Record<string, readonly string[]> = {
+  reel: ["short-video"], short: ["short-video"], video: ["long-video"],
+  carousel: ["carousel"], static: ["image"], "story-set": ["story"],
+  text: ["text", "article"], live: [] };
+
+/** Whether a calendar `contentType` is a post of this content kind. */
+export const marketingContentTypeIsKind = (type: string, kind: string) =>
+  (POST_KINDS[type] ?? []).includes(kind);
+
+/** The range one post of a calendar row's kind is expected to reach,
+ * as the targets' workings state it, or undefined where they do not. */
+export function marketingPerPostRange(
+  workings: readonly { platform: string; inputs: readonly {
+    name: string; low: number; high: number }[] }[] | undefined,
+  platform: string, contentType: string):
+  { low: number; high: number } | undefined {
+  const kind = WORKING_KIND[contentType];
+  if (!kind) return undefined;
+  for (const w of workings ?? []) {
+    if (w.platform !== platform) continue;
+    const i = w.inputs.find((x) => x.name === `reach of one ${kind} post`);
+    if (i) return { low: i.low, high: i.high };
+  }
+  return undefined;
+}

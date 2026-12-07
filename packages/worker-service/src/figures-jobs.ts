@@ -70,7 +70,7 @@ async function readPost(d: FigureDeps, client: string, post: string,
   }
   const p = rec.record;
   const platformPostId = p.platformPostId!;
-  const postedAt = p.dueAt;
+  const postedAt = p.publishedAt ?? p.dueAt;
   const dueAt = new Date(Date.parse(postedAt)
     + MARKETING_MARK_HOURS[mark] * 3_600_000).toISOString();
   const readAt = await d.now();
@@ -109,7 +109,8 @@ export function figuresJobs(d: FigureDeps): Pick<JobPorts,
       const l = await d.store.list(client, "post",
         (p) => p.state === "public");
       return l.ok ? l.records.map((x) => ({ post: x.record.id,
-        platform: x.record.platform, publishedAt: x.record.dueAt })) : [];
+        platform: x.record.platform,
+        publishedAt: x.record.publishedAt ?? x.record.dueAt })) : [];
     },
     readPost: (client, post, mark = "72h") =>
       readPost(d, client, post, mark),

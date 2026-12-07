@@ -45,6 +45,8 @@ export const MarketingPost = z.strictObject({
   dueAt: Timestamp,
   state: MarketingPostState,
   platformPostId: marketingData(200).optional(),
+  /** When it went public, set at publish: figures are read from it. */
+  publishedAt: Timestamp.optional(),
   platformFields: PlatformFields,
 }).superRefine((p, ctx) => {
   if (p.state === "public" && !p.platformPostId) {
@@ -54,6 +56,11 @@ export const MarketingPost = z.strictObject({
   if (p.state !== "public" && p.state !== "removed" && p.platformPostId) {
     ctx.addIssue({ code: "custom", path: ["platformPostId"],
       message: "only a public or removed post holds the platform's id" });
+  }
+  if (p.publishedAt !== undefined && p.state !== "public"
+    && p.state !== "removed") {
+    ctx.addIssue({ code: "custom", path: ["publishedAt"],
+      message: "only a public or removed post has a published time" });
   }
   if (p.words === undefined && p.media.length === 0) {
     ctx.addIssue({ code: "custom", path: ["words"],
