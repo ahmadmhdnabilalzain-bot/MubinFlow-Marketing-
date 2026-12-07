@@ -14,7 +14,8 @@
   "dependencies": {
     "@payroll/contract": "workspace:*",
     "@payroll/marketing": "workspace:*",
-    "@payroll/marketing-host-pg": "workspace:*"
+    "@payroll/marketing-host-pg": "workspace:*",
+    "@payroll/marketing-runner": "workspace:*"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.1",

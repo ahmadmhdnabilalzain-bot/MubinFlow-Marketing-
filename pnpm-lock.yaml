@@ -421,6 +421,9 @@ importers:
       '@payroll/marketing-host-pg':
         specifier: workspace:*
         version: link:../host-pg
+      '@payroll/marketing-runner':
+        specifier: workspace:*
+        version: link:../runner
     devDependencies:
       '@electric-sql/pglite':
         specifier: 0.6.1

@@ -20,9 +20,8 @@ export type Plan = { needs: Need[]; costCeilingMicros: number };
 
 export type Outcome =
   | { ok: true; result?: unknown; costMicros?: number; used?: Want[] }
-  | { ok: false; cause: string; retryable?: boolean; costMicros?: number }
-  | { ok: false; cause: string; slowDown: { vendor: string; keyId: string;
-    retryAfterSec?: number }; costMicros?: number };
+  | { ok: false; cause: string; retryable?: boolean; costMicros?: number;
+    slowDown?: { vendor: string; keyId: string; retryAfterSec?: number } };
 
 /** What a handler is given besides the unit. */
 export type RunContext = {
@@ -122,7 +121,7 @@ Promise<Executed> {
       plan.costCeilingMicros, Math.min(out.costMicros ?? 0,
         plan.costCeilingMicros));
   }
-  if ("slowDown" in out) {
+  if (!out.ok && out.slowDown) {
     const w = out.slowDown;
     await slowDown(d.db, d.now, w.vendor, w.keyId, w.retryAfterSec);
   }
