@@ -342,6 +342,16 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/pay-stripe:
+    dependencies:
+      '@payroll/marketing-signup':
+        specifier: workspace:*
+        version: link:../signup
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/pilot:
     dependencies:
       '@payroll/contract':

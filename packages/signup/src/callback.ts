@@ -9,16 +9,16 @@ import { refuse, type R } from "./result";
 
 export type CallbackCode = "bad-signature" | "bad-event" | "not-connected"
   | "timeout" | "declined" | "bad-input" | "provider-refused"
-  | "unknown-session" | "amount-mismatch";
+  | "unknown-session" | "amount-mismatch" | "not-for-us";
 
 export type CallbackDeps = {
   book: Book; pay: PayPort; supplier: Supplier; now: () => Date;
 };
 
 /** `applied` is false when the event had been handled before. */
-export function handleCallback(d: CallbackDeps, body: string,
-  signature: string): R<{ applied: boolean }, CallbackCode> {
-  const v = d.pay.verify(body, signature, d.now().getTime());
+export async function handleCallback(d: CallbackDeps, body: string,
+  signature: string): Promise<R<{ applied: boolean }, CallbackCode>> {
+  const v = await d.pay.verify(body, signature, d.now().getTime());
   if (!v.ok) return v;
   const e = v.event;
   const p = [...d.book.periods.values()]

@@ -14,7 +14,7 @@ async function toPayPage(w: ReturnType<typeof world>) {
     amount: p.order.gross, currency: "AED" });
   return { client, p, ev };
 }
-const handle = (w: ReturnType<typeof world>, e: PayEvent) => {
+const handle = async (w: ReturnType<typeof world>, e: PayEvent) => {
   const c = w.pay.call(e);
   return handleCallback({ book: w.book, pay: w.pay.port,
     supplier: w.supplier, now: w.now }, c.body, c.signature);
@@ -27,7 +27,7 @@ describe("sign-up to open work, on the scripted provider", () => {
     expect(client.acceptance.terms).toBe("placeholder-0");
     expect(client.acceptance.at).toBe("2026-12-07T09:00:00.000Z");
     expect(maySpend(w.book, client.id, p.month).ok).toBe(false);
-    const r = handle(w, ev("evt-1", "paid"));
+    const r = await handle(w, ev("evt-1", "paid"));
     expect(r).toEqual({ ok: true, applied: true });
     expect(maySpend(w.book, client.id, p.month))
       .toEqual({ ok: true, by: "payment" });
@@ -43,22 +43,22 @@ describe("sign-up to open work, on the scripted provider", () => {
     async () => {
       const w = world();
       const { client, p, ev } = await toPayPage(w);
-      handle(w, ev("evt-f", "failed"));
+      await handle(w, ev("evt-f", "failed"));
       const g = maySpend(w.book, client.id, p.month);
       expect(g).toMatchObject({ ok: false, code: "payment-failed" });
       expect(w.book.notices.map((n) => n.kind)).toEqual(["payment-failed"]);
       expect(w.book.invoices.size).toBe(0);
       // a later payment of the same period still opens it
-      handle(w, ev("evt-ok", "paid"));
+      await handle(w, ev("evt-ok", "paid"));
       expect(maySpend(w.book, client.id, p.month).ok).toBe(true);
     });
 
   it("a repeated call-back does nothing", async () => {
     const w = world();
     const { ev } = await toPayPage(w);
-    expect(handle(w, ev("evt-1", "paid")))
+    expect(await handle(w, ev("evt-1", "paid")))
       .toEqual({ ok: true, applied: true });
-    expect(handle(w, ev("evt-1", "paid")))
+    expect(await handle(w, ev("evt-1", "paid")))
       .toEqual({ ok: true, applied: false });
     expect(w.book.invoices.size).toBe(1);
     expect(w.book.notices).toHaveLength(1);
@@ -68,7 +68,7 @@ describe("sign-up to open work, on the scripted provider", () => {
     const w = world();
     const { client, p, ev } = await toPayPage(w);
     const body = JSON.stringify(ev("evt-x", "paid"));
-    const r = handleCallback({ book: w.book, pay: w.pay.port,
+    const r = await handleCallback({ book: w.book, pay: w.pay.port,
       supplier: w.supplier, now: w.now }, body, "0".repeat(64));
     expect(r).toMatchObject({ ok: false, code: "bad-signature" });
     expect(maySpend(w.book, client.id, p.month).ok).toBe(false);
@@ -78,7 +78,7 @@ describe("sign-up to open work, on the scripted provider", () => {
   it("a call-back for another sum is refused", async () => {
     const w = world();
     const { ev } = await toPayPage(w);
-    const r = handle(w, { ...ev("evt-m", "paid"), amount: 100 });
+    const r = await handle(w, { ...ev("evt-m", "paid"), amount: 100 });
     expect(r).toMatchObject({ ok: false, code: "amount-mismatch" });
   });
 

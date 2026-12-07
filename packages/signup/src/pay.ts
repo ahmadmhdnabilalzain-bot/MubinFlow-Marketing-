@@ -6,7 +6,8 @@ import type { Fils } from "./money";
 import { refuse, type R } from "./result";
 
 export type PayCode = "not-connected" | "declined" | "timeout"
-  | "bad-input" | "bad-signature" | "bad-event" | "provider-refused";
+  | "bad-input" | "bad-signature" | "bad-event" | "provider-refused"
+  | "not-for-us";
 
 /** One line shown on the hosted page. */
 export type PayLine = { description: string; quantity: number;
@@ -33,7 +34,7 @@ export interface PayPort {
   /** Checks a call-back's signature, then reads it. `nowMs` lets the
    * adapter refuse a call-back that is too old. */
   verify(body: string, signature: string, nowMs: number):
-  R<{ event: PayEvent }, PayCode>;
+  Promise<R<{ event: PayEvent }, PayCode>>;
 }
 
 const sign = (secret: string, body: string) =>
@@ -63,7 +64,7 @@ export function scriptedPay(secret = "scripted-secret") {
       pending.set(session, i);
       return { ok: true, session, url };
     },
-    verify(body, signature) {
+    async verify(body, signature) {
       if (!sameSignature(sign(secret, body), signature)) {
         return refuse("bad-signature", "The call-back is not signed.");
       }
