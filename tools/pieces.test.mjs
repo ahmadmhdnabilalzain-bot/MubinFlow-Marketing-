@@ -75,7 +75,7 @@ test('refuses kinds that declare no list, or a language not a list', () => {
 test('gives empty lists when the data names no kinds', () => {
   const p = generatePieces([{ stage: 's', order: [], artifacts: {} }]);
   assert.deepEqual(p, { kinds: {}, declares: {}, languages: {},
-    documents: {}, campaign: [], startsWhen: {} });
+    documents: {}, campaign: [], startsWhen: {}, startsOn: {} });
 });
 
 test('names the conditions that a document starts only under', () => {
@@ -104,4 +104,24 @@ test('does not ask a kind for a need only another kind declares', () => {
     needsWhen: [{ artifact: 'b', whenId: 'is-video', holdsWhen: 'agent' }] }) };
   const p = generatePieces([withRows(rows, ['a', 'b', 'c'])]);
   assert.deepEqual(p.documents.picture, ['a', 'c']);
+});
+
+test('names what a document starts when it reaches a status', () => {
+  const rows = { a: art({ perPiece: ['picture', 'video'],
+    startsOn: [{ when: 'released', starts: ['c'] }] }),
+  c: art({ needs: [{ artifact: 'a' }], perPiece: ['video'] }) };
+  const p = generatePieces([withRows(rows, ['a', 'b', 'c'])]);
+  assert.deepEqual(p.startsOn, { a: [{ when: 'released',
+    starts: ['c'] }] });
+});
+
+test('refuses a start on a status that does not exist or a target that '
+  + 'is not keyed', () => {
+  bad(withRows({ a: art({ perPiece: ['picture', 'video'], startsOn: [{
+    when: 'seen', starts: ['b'] }] }) }), /startsOn when/);
+  bad(withRows({ a: art({ perPiece: ['picture', 'video'], startsOn: [{
+    when: 'released', starts: ['m'] }] }),
+  m: art({ cadence: 'monthly' }) }), /not a keyed document/);
+  bad(withRows({ a: art({ perPiece: ['picture', 'video'], startsOn: [{
+    when: 'released', starts: ['nope'] }] }) }), /not a keyed document/);
 });

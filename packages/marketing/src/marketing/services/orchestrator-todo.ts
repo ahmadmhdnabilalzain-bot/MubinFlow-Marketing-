@@ -82,7 +82,10 @@ export function marketingTodoOf(s: MarketingStep,
     : s.kind === "sign-off" || s.kind === "approve" ? READ_SIGNER : "";
   // The task's words are at most 2000 characters: what is cut is the
   // tail (the other agents' words), never how to read.
-  const first = head + how;
+  const skipped = s.kind !== "sign-off" || (s.excused ?? []).length === 0
+    ? "" : ` Not asked to review, as outside this client's scope: ${
+      s.excused!.join(", ")}.`;
+  const first = head + skipped + how;
   return (first + (own + items + asked + notes)
     .slice(0, Math.max(0, 2000 - first.length))).slice(0, 2000);
 }

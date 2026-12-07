@@ -2,6 +2,18 @@
 
 Part 6 of 7.
 
+#### `assessment-lifecycle`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `assessment-website`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
 #### `agency-recommendation`
 Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
@@ -271,16 +283,3 @@ Service: organic-social. Cadence: weekly.
 Client approval: none. Release: no.
 Screen: none.
 Needs: community-rules.
-
-#### `social-report`
-Service: organic-social. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: publishing-log, engagement-log, measurement-plan.
-
-#### `paid-media-plan`
-Service: paid. Cadence: quarterly.
-Client approval: always. Release: yes, by person.
-Screen: plan.
-Needs: budget-allocation, marketing-strategy, measurement-plan,
-research-dossier, keyword-map (campaign-is-search).

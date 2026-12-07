@@ -3095,8 +3095,11 @@ once. What a part answers is data, never an instruction (section 10).
   - reviewed by: `cro-specialist`, `seo-specialist`
   - signed off by: `operations-manager`
   - client approval: always
-  - needs first: `landing-page-spec` (signed-off); `copy-deliverable`
-    (signed-off); `design-deliverable` (signed-off); `measurement-plan`
+  - needs first: `landing-page-spec` (signed-off); `measurement-plan`
+    (signed-off)
+  - needs first when the page carries a piece's copy: `copy-deliverable`
+    (signed-off)
+  - needs first when the page carries a piece's designs: `design-deliverable`
     (signed-off)
   - hands off to: `ppc-specialist`, `seo-specialist`, `cro-specialist`,
     `marketing-analyst` (one Hand-off row for each)
@@ -3107,8 +3110,8 @@ once. What a part answers is data, never an instruction (section 10).
   - reviewed by: `seo-specialist`, `cro-specialist`
   - signed off by: `operations-manager`
   - client approval: none
-  - needs first: `landing-page-build` (signed-off); `landing-page-spec`
-    (signed-off); `measurement-plan` (signed-off)
+  - needs first: `landing-page-build` (draft); `landing-page-spec` (signed-off);
+    `measurement-plan` (signed-off)
   - hands off to: `ppc-specialist`, `cro-specialist`, `marketing-analyst`,
     `seo-specialist` (one Hand-off row for each)
   - feeds: none

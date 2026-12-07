@@ -15,7 +15,9 @@ import {
   marketingRefuse, type MarketingAnswer, type MarketingStoreOps,
 } from "../ports";
 import type { MarketingView } from "./orchestrator-facts";
-import { marketingAskedReviewers } from "./orchestrator-reviewers";
+import {
+  marketingAskedReviewers, marketingOnboardingReviewers,
+} from "./orchestrator-reviewers";
 
 
 type Doc = MarketingStoredDocument;
@@ -23,16 +25,19 @@ type Doc = MarketingStoredDocument;
 export type MarketingTrigger = NonNullable<
   MarketingNextFacts["triggers"]>[number];
 
-/** The released documents that are also the current of their kind: a
- * newer version that is not released, or a superseded one, calls for
- * no work. */
+/** The documents that are submitted, signed or released and are also the
+ * current of their kind: a newer version, or a superseded one, calls for
+ * no work. What each starts is its row's (`startsOn`, the calendar and
+ * the paid plan only once released). */
 function released(v: MarketingView) {
   const current = marketingCurrent(v.have);
   const live = (d: Doc) => current.some((h) => h.artifact
     === d.envelope.artifact && h.version === d.envelope.version);
-  return v.docs.filter((d) => d.envelope.status === "released" && live(d))
+  return v.docs.filter((d) => ["in-review", "signed-off", "released"]
+    .includes(d.envelope.status) && live(d))
     .map((d) => ({ artifact: d.envelope.artifact,
       version: d.envelope.version, status: d.envelope.status,
+      ...(d.key === undefined ? {} : { key: d.key }),
       period: v.have.find((h) => h.artifact === d.envelope.artifact
         && h.version === d.envelope.version)?.period ?? v.period,
       body: d.body }));
@@ -119,6 +124,9 @@ export function marketingStepsOf(v: MarketingView,
     const d = v.docs.find((x) => x.envelope.artifact === h.artifact
       && x.envelope.version === h.version && x.key === h.key);
     const no = marketingReviewersNotAsked(h.artifact, d?.body);
+    const every = marketingOnboardingReviewers(h.artifact);
+    if (every !== null) return { ...h, requiredReviewers: every.filter(
+      (r) => !no.includes(r)) };
     return no.length === 0 ? h : { ...h, requiredReviewers:
       asked.filter((r) => !no.includes(r)) };
   });

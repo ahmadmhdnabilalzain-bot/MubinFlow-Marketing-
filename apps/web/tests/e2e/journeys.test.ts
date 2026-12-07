@@ -327,3 +327,24 @@ describe("orders and invoices are the client's own", () => {
       await d.ctx.close();
     }, 300_000);
 });
+
+describe("the unsubscribe link", () => {
+  it("needs no sign-in; a look changes nothing; one touch answers",
+    async () => {
+      const { p, ctx } = await phone();
+      await p.goto(`${app.url}/unsubscribe/cust-0001`);
+      expect(await p.locator("main button").count()).toBe(1);
+      await shot(p, "unsubscribe-en");
+      await p.click("main button");
+      await p.waitForSelector("[data-testid=said]");
+      // the run-folder host keeps no people: it says so, plainly
+      expect(await p.locator("[data-testid=said]").innerText())
+        .toContain("cannot be done");
+      await p.goto(`${app.url}/unsubscribe/cust-0001`);
+      await p.click("form button[lang=ar]").catch(() => undefined);
+      expect(await fits(p)).toBe(true);
+      expect((await ctx.request.get(`${app.url}/unsubscribe/BAD ID`))
+        .status()).toBe(404);
+      await ctx.close();
+    }, 180_000);
+});

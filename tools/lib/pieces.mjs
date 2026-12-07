@@ -119,6 +119,40 @@ function startsOf(rows, kinds) {
   return out;
 }
 
+const WHEN = ['submitted', 'signed-off', 'released'];
+
+// `startsOn` on a row: what its document starts, and when. A document of
+// the row that has reached `when` (submitted for review, signed off or
+// released) starts each of `starts`, with its own key, or, with `each`,
+// one for each row of a table of its body, keyed by the row's name.
+function startsOnOf(rows) {
+  const out = {};
+  for (const [id, a] of Object.entries(rows)) {
+    if (a.startsOn === undefined) continue;
+    need(Array.isArray(a.startsOn) && a.startsOn.length > 0,
+      `${id}: startsOn is not a list`);
+    out[id] = a.startsOn.map((r) => {
+      need(WHEN.includes(r.when), `${id}: startsOn when "${r.when}"`);
+      need(Array.isArray(r.starts) && r.starts.length > 0,
+        `${id}: startsOn starts is not a list`);
+      for (const t of r.starts) {
+        need(rows[t] !== undefined && ['per-campaign', 'on-event']
+          .includes(rows[t].cadence), `${id}: starts ${t}, which is `
+          + 'not a keyed document');
+      }
+      if (r.each !== undefined) {
+        need(Array.isArray(r.each.path) && r.each.path.length > 0
+          && typeof r.each.name === 'string',
+        `${id}: startsOn each has a path and a name`);
+      }
+      return { when: r.when, starts: [...r.starts],
+        ...(r.each ? { each: { path: [...r.each.path],
+          name: r.each.name } } : {}) };
+    });
+  }
+  return out;
+}
+
 /** The piece kinds, the languages, the documents of each kind in order
  * of work, and the documents a campaign starts. Throws on data that
  * disagrees. */
@@ -151,5 +185,6 @@ export function generatePieces(stages) {
   declares: sorted(Object.fromEntries(Object.entries(kinds)
     .map(([k, v]) => [k, v.declares]))),
   languages: sorted(languagesOf(stages)), documents, campaign,
-  startsWhen: sorted(startsOf(rows, kinds)) };
+  startsWhen: sorted(startsOf(rows, kinds)),
+  startsOn: sorted(startsOnOf(rows)) };
 }
