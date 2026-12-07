@@ -100,6 +100,8 @@ PublicProvider {
 
   return {
     spentMicros: () => spent,
+    // Where the data provider's token is stored; nothing is called.
+    can: async (_c, p) => SERVED.has(p) && (await openToken(o.keys)).ok,
     async account(_client, q) {
       const c = check(q);
       if ("ok" in c) return c;

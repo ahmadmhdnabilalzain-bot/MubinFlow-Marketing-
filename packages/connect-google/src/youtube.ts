@@ -16,6 +16,8 @@ import {
 import { refuse } from "./answer";
 import { createDoor, type GoogleOptions } from "./call";
 import { clean } from "./clean";
+import { openKey } from "./keys";
+import { HEADER_READ } from "./limits";
 import { seconds, count } from "./yt-read";
 
 const API = "https://youtube.googleapis.com/youtube/v3";
@@ -42,6 +44,10 @@ export function youtubeFigures(o: GoogleOptions & {
     + `snippet,statistics,contentDetails&forHandle=${q("@"
       + h.replace(/^@/, ""))}`);
   return {
+    // YouTube is read where the key is stored and its header proved.
+    can: async (_c, p) => p === "youtube"
+      && (o.headerRead?.youtube ?? HEADER_READ.youtube.read) === true
+      && (await openKey(o.keys, "youtube")).ok,
     account: async (_c, a) => {
       const bad = only(a.platform, a.handle); if (bad) return bad;
       const r = await channel(reader(door), a.handle);
