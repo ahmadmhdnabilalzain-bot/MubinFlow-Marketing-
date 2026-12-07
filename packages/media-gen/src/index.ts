@@ -24,6 +24,14 @@ export type { PriceTable, PriceRow } from "./prices";
 export { GOOGLE_PRICES } from "./prices-google";
 export { OPENAI_PRICES } from "./prices-openai";
 export { FAL_PRICES } from "./prices-fal";
+export { HIGGSFIELD_PRICES } from "./prices-higgsfield";
+export {
+  HF_LISTED, HF_MODELS, HF_NOT_SERVED, hfModel,
+} from "./hf-catalogue";
+export { HF_ROUTES, chooseHiggsfield } from "./hf-routing";
+export type {
+  HfJob, HfKind, HfListed, HfModel, HfRouteRow,
+} from "./hf-types";
 export { ELEVEN_PRICES } from "./prices-eleven";
 export { fetchHttp } from "./http";
 export { Sheet } from "./sheet";
@@ -94,7 +102,7 @@ async function store(o: GeneratingMediaOptions, client: string,
   if (!put.ok || !at.ok) return lost;
   const rec = madeRecord({ request: r, provider: p.adapter.provider, made,
     sheetHash: p.hash, readAt: p.adapter.table.readAt, at: at.instant,
-    purpose: p.purpose, bySetting: p.bySetting });
+    purpose: p.purpose, chosenBy: p.chosenBy });
   const ev = await o.files.put(client, { purpose: "evidence",
     extension: "json",
     bytes: new TextEncoder().encode(JSON.stringify(rec.record)) });

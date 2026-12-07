@@ -14,9 +14,17 @@ it wraps. A request for a provider with no adapter is refused
 - video, google: `gemini-omni-1.2-flash` (`google-film.ts`)
 - video, fal: `bytedance/seedance-2.0/text-to-video` and the fast one
   (`fal-film.ts` over `queue-film.ts`)
+- image and video, higgsfield: every workflow its pages for developers
+  document (`higgsfield.ts`, the rows in `hf-rows-*.ts`); see
+  "Higgsfield" below
 - voice, elevenlabs: `eleven_v4` (`eleven-voice.ts`); `eleven_v4_turbo`
   is refused until its request limit is found
-- music, elevenlabs: `music_v2_5`, `music_v2` (`eleven-music.ts`)
+- music, elevenlabs: `music_v2_5`, `music_v2` (`eleven-music.ts`); the
+  model is always named, `music_v1` (default, removed 2027-01-31) is
+  refused
+- sound, elevenlabs: `eleven_text_to_sound_v3` (`eleven-sound.ts`), 0.5
+  to 30 seconds, optional loop; the v2 default (removed 2027-03-01) is
+  refused. Model names and their pages are data in `eleven-models.ts`
 
 ## Wiring (nothing is bought until a host does this)
 
@@ -81,3 +89,52 @@ repeats a paid call.
 `MARKETING_MEDIA_GEN_LIVE=1` runs one real call per adapter from
 `tests/live.test.ts`, with `GEMINI_API_KEY`, `ELEVENLABS_API_KEY` and
 `ELEVENLABS_VOICE_ID` in the environment. It spends money.
+
+## Higgsfield
+
+Read on 2026-12-06 from docs.higgsfield.ai (quickstart, authentication,
+requests, polling, errors, rate limits, billing and retention, file
+uploads, idempotency, headers, the model pages), the console's model
+list (open.higgsfield.ai/explore) and the terms
+(higgsfield.ai/terms-of-use-agreement, updated 2026-10-23).
+
+- **Key**: the secret holds `<key id>:<key secret>`; it goes out as
+  `Authorization: Key <id>:<secret>` to `api.higgsfield.ai` only, never
+  to the upload address or the file's address. Seal it for the purpose
+  `media-higgsfield` and give `keys.slots.higgsfield`.
+- **Catalogue as data**: `hf-rows-*.ts` has one row for each of the 84
+  documented workflows (kind, fields, sizes, ratios, lengths, references,
+  sound, page). `hf-listed.ts` has the console's models without a page
+  (Kling 4.0, Seedream 5.0 Pro and others: refused, no schema was read)
+  and `HF_NOT_SERVED`: GPT Image 2.6, Nano Banana 2.1, speech to camera
+  and enlargement are not served by the interface. Seedance 2.5 is
+  served as `bytedance/seedance-2.5/*`.
+- **Prices**: the console shows one rate for a family, "exact" or
+  "from". A "from" row is a floor: its estimate needs the host's
+  `ceilings.higgsfieldFromMultiple` (measure it with the bench), and
+  before every paid call the adapter reads `POST /estimate/<id>` and
+  refuses when the quote passes the estimate. The cost recorded is the
+  quote (`costBasis: "quote"`).
+- **Routing** (`hf-routing.ts`): a request with `model: "auto"` and a
+  sheet `job` takes the first row that is served and priced with a fresh
+  table; a request may name a model instead. Every row is "ranking, not
+  yet our own test". Words on a picture are never asked of a model.
+- **Stills before motion**: a sheet reference with role `first-frame`
+  (and `last-frame` where the model has a field for it) is uploaded and
+  sent as the film's first frame. A film's own sound is off unless the
+  sheet says `sound: true`.
+- **Never retried**: one submit, with an `Idempotency-Key`; files are
+  kept an hour (`Hf-Expires-After: 3600`). A failed or `nsfw` request is
+  the provider's words and, by its pages, not charged.
+- **Account**: turn on "Exclude data from training" in the console
+  (off by default) before any client's material is sent.
+- **Bench**: `node --import tsx scripts/bench.ts --jobs jobs.json
+  --models a,b --out <folder outside the repo> --ceiling <USD>`. It
+  prints the plan and cost, and makes files only with
+  `MARKETING_HIGGSFIELD_LIVE=1` and `HIGGSFIELD_KEY`. Files get random
+  names; `index.html` shows them shuffled under letters; `key.json` says
+  which is which.
+- **Live proof**: `MARKETING_HIGGSFIELD_LIVE=1 HIGGSFIELD_KEY=...
+  HIGGSFIELD_LIVE_OUT=<folder outside the repo> pnpm exec vitest run
+  tests/higgsfield-live.test.ts`: two pictures, then five seconds of
+  film from the first.

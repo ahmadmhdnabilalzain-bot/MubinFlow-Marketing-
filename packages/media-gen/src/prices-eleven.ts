@@ -17,5 +17,8 @@ export const ELEVEN_PRICES: PriceTable = {
     "music": { micros: 150_000, unit: "minute", source: P,
       note: "USD 0.15 per minute; page states a 5 minute limit; "
         + "whether a part minute is rounded up: not stated" },
+    "eleven_text_to_sound_v3": { micros: 120_000, unit: "minute",
+      source: P, note: "USD 0.12 per minute; whether a part minute is "
+        + "rounded up: not stated (a whole minute is assumed)" },
   },
 };

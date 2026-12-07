@@ -116,7 +116,7 @@ export type MarketingReady = { step: MarketingStep; task: MarketingTask;
  * will run; "bound" that the bound is reached. */
 export async function marketingPrepareStep(p: Ports, d: Deps,
   v: MarketingView, s: MarketingStep, w: MarketingWalk, limit: number,
-  retries = 1, reserved = 0):
+  retries = 1, reserved = 0, quiet = false):
   Promise<MarketingReady | "stopped" | "bound"> {
   const now = await p.clock.now();
   if (!now.ok) return "stopped";
@@ -130,7 +130,7 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
     return "stopped";
   }
   if (await countRuns(p, v.client, v.period) + reserved >= limit) {
-    await p.notify.put(v.client, { to: { kind: "operator" },
+    if (!quiet) await p.notify.put(v.client, { to: { kind: "operator" },
       kind: "operator-advice", refersTo: [marketingKeyedId("bound",
         v.client, v.period)],
       idempotencyKey: `bound-${v.client}-${v.period}` });

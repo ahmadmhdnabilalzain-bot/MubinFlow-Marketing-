@@ -2038,3 +2038,66 @@ on each. None is proved by a live call yet.
   day read; a leader's name and figures in a kept record come from
   the business's own pages and public accounts
   (`docs/briefs/p1-join-and-use.md`).
+
+### 4bh. The price, what a client sees, direct interfaces (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-50.md`.
+
+- **The price** is five times the whole cost of the interfaces
+  used to deliver the service: generation, study, analysis,
+  editing and every other interface the work calls, the agents'
+  own model use included. It is stated in AED. The multiplier of
+  three is replaced by five, and the cost it multiplies is the
+  whole cost, not the cost of one generation.
+- **What a client is shown** is a breakdown by kind of piece
+  with a count for each (posts, reels, stories and the like, with
+  a length where it matters: "3 creator-style films of 30 seconds
+  each"), never packages named as tiers of technique, and never a
+  model, a provider or a tool.
+- **Direct interfaces** to a model's maker are accepted where
+  they give better control of the settings (4bg stands as the
+  lead proposed it).
+- **A client's run files** are given to the owner in the
+  conversation when a run is done and are not kept in the
+  repository. They never were in it; the lead sends each run's
+  folder and keeps none elsewhere.
+
+### 4bi. Search work is priced apart, by the same rule (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-51.md`.
+
+- **Search optimisation is sold apart** from content, as its own
+  line, and is priced by the same rule as 4bh: five times the
+  cost of the interfaces needed to deliver the job, in AED.
+- The lead reads "the same concept" as holding for every service
+  that is not content (website, conversion, email and messaging):
+  each is its own line at five times its own cost, until the
+  owner says otherwise.
+
+### 4bj. The example client, and no waiting for keys (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-52.md`.
+
+- **One client is the example for every phase.** The owner named
+  it; its name and address stay outside the repository. Each
+  phase's proof is run on it.
+- **The builds do not wait for keys.** Each phase is built, joined
+  and merged on stand-ins; what a key would prove is listed as
+  waiting, and the phase is still confirmed as built.
+- **After every phase**: the lead confirms the phase's completion
+  and merge to the owner and updates `HANDOVER.md`.
+
+### 4bk. Build to the end without stopping (owner, 2026-12-07)
+
+The owner's words: "You keep going and dont stop for any reason
+such as requesting the api. You need to finish the build fully.
+Api is basically for testing only."
+
+- **The build runs to the end of the plan** with no stop for a
+  key, an account or an answer. Every decision the lead can make
+  is made and recorded.
+- **A key proves, it does not build.** What only a key can prove
+  is listed as waiting on each phase's entry in `HANDOVER.md`.

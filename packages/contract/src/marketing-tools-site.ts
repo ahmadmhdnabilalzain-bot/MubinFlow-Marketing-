@@ -105,6 +105,9 @@ export const MarketingSiteOutput = z.strictObject({
     .max(MARKETING_SITE_LIMITS.maxPictures),
   pageHeightPx: count,
   facts: MarketingSiteFacts,
+  /** Set when the host's outer proxy resolved the names, so the door
+   * could judge the name but not the address it resolved to. */
+  resolvedBy: z.literal("outer-proxy").optional(),
 });
 export type MarketingSiteOutput = z.infer<typeof MarketingSiteOutput>;
 

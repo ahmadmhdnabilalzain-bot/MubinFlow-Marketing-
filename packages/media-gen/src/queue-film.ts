@@ -5,7 +5,7 @@
 // submit; the status reads are not paid. A call that is not ready
 // when the time is up is cancelled, never submitted again.
 import {
-  errorWords, keyRefused, providerWords, unknownCharge,
+  errorWords, keyRefused, providerWords, scrub, unknownCharge,
 } from "./answer";
 import type { CallContext, Failure, HttpResponse } from "./types";
 
@@ -17,10 +17,15 @@ export type QueueSpec = {
   /** The address of each step, from the submit answer. */
   addresses(j: Record<string, any>):
   { id: string; status: string; result: string; cancel: string } | null;
-  /** `waiting`, `done`, or a reason from a status answer. */
-  state(j: Record<string, any>): "waiting" | "done";
-  /** The film's address in a result answer. */
+  /** `waiting`, `done`, or `{ failed }` with the provider's words for
+   * a request that ended without a file. */
+  state(j: Record<string, any>): "waiting" | "done" | { failed: string };
+  /** The file's address in a result answer. */
   fileUrl(j: Record<string, any>): string | undefined;
+  /** What the file is called in a refusal; "film" if unset. */
+  noun?: string;
+  /** How a cancel is sent; "PUT" if unset. */
+  cancelMethod?: "PUT" | "POST";
   /** The response header that reports billable units, if any. */
   unitsHeader?: string;
   pollMs: number;
@@ -41,10 +46,11 @@ const onHost = (u: string, hosts: string[]) => {
 /** Runs one queued call to its file. */
 export async function runQueued(c: CallContext, s: QueueSpec, name: string):
 Promise<{ ok: true; got: Queued } | Failure> {
-  const auth = { ...s.headers, authorization: `Key ${c.key}` };
+  const auth = { authorization: `Key ${c.key}` };
   let sub: HttpResponse;
   try {
-    sub = await c.http({ method: "POST", url: s.submitUrl, headers: auth,
+    sub = await c.http({ method: "POST", url: s.submitUrl,
+      headers: { ...s.headers, ...auth },
       body: JSON.stringify(s.body) });
   } catch {
     return unknownCharge(`${name}: the submit went out and no answer `
@@ -74,10 +80,15 @@ async function waitFor(c: CallContext, s: QueueSpec, name: string,
     if (st.status >= 400) return unknownCharge(
       `${pending} (${errorWords(st, c.key)})`);
     const j = json(st);
-    if (j && s.state(j) === "done") return fetchResult(c, s, name, h, a);
+    const state = j ? s.state(j) : "waiting";
+    if (state === "done") return fetchResult(c, s, name, h, a);
+    if (typeof state === "object") return providerWords(
+      `${name}: ${a.id} ended without a ${s.noun ?? "film"}: ${
+        scrub(state.failed, c.key)}; its pages say it is not charged`);
     await c.sleep(s.pollMs);
   }
-  try { await c.http({ method: "PUT", url: a.cancel, headers: h }); }
+  try { await c.http({ method: s.cancelMethod ?? "PUT", url: a.cancel,
+    headers: h }); }
   catch { /* the cancel is best effort */ }
   return unknownCharge(`${name}: ${a.id} was not ready in time and a `
     + "cancel was sent; whether money was taken is not known");
@@ -89,16 +100,17 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
   try { r = await c.http({ method: "GET", url: a.result, headers: h });
   } catch { return unknownCharge(`${name}: ${a.id} done, result unread`); }
   const j = json(r);
+  const noun = s.noun ?? "film";
   const url = r.status === 200 && j ? s.fileUrl(j) : undefined;
   if (!url || !isHttps(url)) return unknownCharge(`${name} ${
-    errorWords(r, c.key)}: the request completed without a film`);
+    errorWords(r, c.key)}: the request completed without a ${noun}`);
   let f: HttpResponse;
   try { f = await c.http({ method: "GET", url, headers: {} }); } catch {
-    return unknownCharge(`${name}: ${a.id} made a film that could not `
-      + "be fetched");
+    return unknownCharge(`${name}: ${a.id} made a ${noun} that `
+      + "could not be fetched");
   }
   if (f.status !== 200 || f.body.length === 0) return unknownCharge(
-    `${name}: ${a.id} made a film that could not be fetched`);
+    `${name}: ${a.id} made a ${noun} that could not be fetched`);
   const units = s.unitsHeader ? r.headers[s.unitsHeader.toLowerCase()]
     : undefined;
   return { ok: true as const, got: { bytes: f.body, id: a.id,
