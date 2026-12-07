@@ -8,11 +8,7 @@ import {
   LEAVES, buildRecord, checkRecord, cityById, scriptedReader,
   type Study,
 } from "@payroll/marketing-field-library";
-import {
-  projectTargets, targetPublished, type Ranged,
-} from "@payroll/engine/marketing";
 import type { MarketingClock } from "@payroll/marketing/marketing";
-import type { MarketingPublishedFigures } from "@payroll/contract";
 import { drive } from "../src/driver";
 import { linkReal } from "../src/link-real";
 import { openPilot, type PilotOptions } from "../src/host";
@@ -158,44 +154,78 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
       expect(goog.seen[0]!.headers["x-goog-api-key"]).toBe(t.GOOGLE);
     });
 
-  it("the targets give rows for two tiers from those inputs", async () => {
-    const posts = await state.pilot!.ports.store.list(CLIENT,
-      "public-post");
-    const views = (posts.ok ? posts.records : []).map((x) =>
-      x.record.views!).sort((a, b) => a - b);
-    const mid = views[Math.floor(views.length / 2)]!;
-    const reach: Ranged = { low: mid, high: views.at(-1)!, source: {
-      kind: "leaders-median", note: `${views.length} leader posts, views` } };
-    const day = ask(await state.host!.call("platform_read", { client:
-      CLIENT, platform: "instagram", question: "results",
-      from: "2026-11-08", to: "2026-12-05" }));
-    const sum = JSON.parse(day.output.dataText).days.reduce(
-      (n: number, d: any) => n + d.figures.reach, 0);
-    const table: MarketingPublishedFigures = { version: 1,
-      updatedOn: "2026-12-01", rows: [{ measure:
-        "cost for a thousand reached", platform: "instagram", low: 12,
-      high: 20, unit: "aed", address: "https://example.com/rates",
-      readOn: "2026-12-01", validDays: 90, note: "a made-up rate page" }] };
-    const cost = targetPublished(table, "cost for a thousand reached",
-      "instagram", "2026-12-06");
-    const tier = (perWeek: number, aed: number) => projectTargets({
-      platform: "instagram",
-      postsPerWeek: [{ kind: "short-video", perWeek }],
-      reachPerPost: { "short-video": reach }, boostingAed: aed,
-      costPerThousand: cost, visitRatio: undefined,
-      baselines: { unpaidReach: { value: sum, spanDays: 28, reading:
-        "platform_read results, 2026-11-08 to 2026-12-05" } },
-      readBy: "the analyst, weekly" });
-    const lean = tier(2, 500);
-    const big = tier(3, 1500);
-    const row = (p: typeof lean, m: string) =>
-      p.rows.find((r) => r.measure === m)!;
-    expect(row(lean, "unpaid reach").baseline).toMatchObject({ value: sum });
-    expect(row(big, "paid reach").low.d30).toBeGreaterThan(
-      row(lean, "paid reach").low.d30);
-    expect(lean.noBasisYet.map((x) => x.measure)).toContain(
-      "profile visits");
+  it("targets_project gives two tiers, from the host's own inputs",
+    async () => {
+      const lead = await toolsFor(state.pilot!.ports, "performance-lead");
+      const plan = (perWeek: number, aed: number, tier: string) => ({
+        client: CLIENT, platform: "instagram", tier, boostingAed: aed,
+        postsPerWeek: [{ kind: "reel", perWeek },
+          { kind: "image", perWeek: 1 }] });
+      const lean = ask(await lead.call("targets_project",
+        plan(2, 500, "lean")));
+      const big = ask(await lead.call("targets_project",
+        plan(3, 1500, "standard")));
+      expect(lean.ok, lean.message).toBe(true);
+      const row = (a: typeof lean, m: string) => a.output.rows.find(
+        (r: any) => r.measure === m);
+      // 28 days of reach: sum of d*10 for days 8..30 and 1..5, x30/28
+      expect(row(lean, "unpaid reach").baseline).toMatchObject({
+        spanDays: 28 });
+      expect(row(lean, "unpaid reach").basis).toMatch(/own reel posts/);
+      expect(row(big, "paid reach").low.d30).toBeGreaterThan(
+        row(lean, "paid reach").low.d30);
+      expect(lean.output.noBasisYet.map((x: any) => x.measure))
+        .toContain("profile visits");
+      expect(lean.output.workings.length).toBeGreaterThan(0);
+      const rec: any = await state.pilot!.ports.store.get(CLIENT,
+        "targets", "2026-12");
+      expect(rec.record.tiers.map((t: any) => t.tier).sort())
+        .toEqual(["lean", "standard"]);
+    });
+
+  it("the analyst may; no other role may", async () => {
+    const q = { client: CLIENT, platform: "instagram", tier: "lean",
+      boostingAed: 0, postsPerWeek: [{ kind: "reel", perWeek: 1 }] };
+    const analyst = await toolsFor(state.pilot!.ports, "marketing-analyst");
+    expect(ask(await analyst.call("targets_project", q)).ok).toBe(true);
+    const other = await toolsFor(state.pilot!.ports, "copywriter");
+    const no = ask(await other.call("targets_project", q));
+    expect(no.ok).toBe(false);
+    expect(no.message).toMatch(/^not-your-document/);
   });
+
+  it("where the client has no reading the leaders' median stands, "
+    + "marked as theirs", async () => {
+    const lead = await toolsFor(state.pilot!.ports, "performance-lead");
+    const a = ask(await lead.call("targets_project", { client: CLIENT,
+      platform: "tiktok", tier: "lean", boostingAed: 0,
+      postsPerWeek: [{ kind: "video", perWeek: 2 }],
+      leaders: LEADERS.map((l) => l.handle) }));
+    expect(a.ok, a.message).toBe(true);
+    const r = a.output.rows.find((x: any) => x.measure === "unpaid reach");
+    expect(r.baseline).toEqual({ noReading: expect.stringMatching(
+      /no reading yet/) });
+    expect(r.basis).toMatch(/the leaders' median/);
+  });
+
+  it("a stale published figure leaves the paid part without a basis",
+    async () => {
+      const { store } = state.pilot!.ports;
+      const g: any = await store.get(CLIENT, "published-figures", "1");
+      await store.replace(CLIENT, "published-figures", { ...g.record,
+        rows: g.record.rows.map((x: any) => ({ ...x,
+          readOn: "2026-01-01", validDays: 30 })) }, g.version);
+      const lead = await toolsFor(state.pilot!.ports, "performance-lead");
+      const a = ask(await lead.call("targets_project", { client: CLIENT,
+        platform: "instagram", tier: "ambitious", boostingAed: 800,
+        postsPerWeek: [{ kind: "reel", perWeek: 2 }] }));
+      expect(a.ok, a.message).toBe(true);
+      const names = (l: any[]) => l.map((x) => x.measure);
+      expect(names(a.output.rows)).toContain("unpaid reach");
+      expect(names(a.output.rows)).not.toContain("paid reach");
+      expect(a.output.noBasisYet.find((x: any) =>
+        x.measure === "paid reach").missing).toMatch(/cost for a thousand/);
+    });
 });
 
 describe("every refusal route, once", () => {

@@ -150,3 +150,4 @@ export * from "./marketing-tools";
 export * from "./marketing-tools-media";
 export * from "./marketing-tools-public";
 export * from "./marketing-tools-site";
+export * from "./marketing-tools-targets";

@@ -29,8 +29,9 @@ else is data (section 10).
 **Tools.** You write, send, spend and record only through these:
 `task_update`, `artifact_read`, `artifact_submit`, `review_record`,
 `signoff_decide`, `release_request`, `escalate`, `platform_read`,
-`intake_read`, `media_render`, `site_look` and `public_read`. The
-first two and the last are for named roles only, and the host refuses
+`intake_read`, `media_render`, `site_look`, `public_read` and
+`targets_project`. The first two, `public_read` and `targets_project`
+are for named roles only, and the host refuses
 any other caller; `site_look` is open to every role (section 13).
 `intake_read` gives the client-onboarding agent and the account
 manager what the client entered at intake and the text of the files
@@ -46,7 +47,14 @@ what to buy, a tier or none, recorded as "Tier chosen: ...".
 deliverable (section 14). `site_look` shows you a page of the
 client's own site (section 13). `public_read` is for the marketing
 strategist, the marketing analyst, the social media manager and the
-PPC specialist (section 13). You also read (`read`, `glob`, `grep`) and
+PPC specialist (section 13). `targets_project` is for the performance
+lead and the marketing analyst: you name a tier's plan (posts a week by
+kind, the monthly boosting sum, and the leaders' handles if the client
+has no reading), and the host reads the rest itself (the client's own
+results, the leaders' stored readings, the operator's published
+figures) and returns the engine's rows with their arithmetic. A row it
+could not project says "no basis yet" and holds no number: show it so,
+and show each tier's rows unchanged. You also read (`read`, `glob`, `grep`) and
 research (`web_search`, `web_fetch`). You cannot run commands or
 write files. You have no connection of your own to any client account,
 site, list or platform: everything outward happens through

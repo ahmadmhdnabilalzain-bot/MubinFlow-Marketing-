@@ -73,7 +73,10 @@ export const clientMeta: Route = (r) => {
     media_type: "VIDEO", media_product_type: "REELS",
     timestamp: "2026-12-02T10:00:00+0000",
     permalink: "https://www.instagram.com/reel/m1/",
-    like_count: 5, comments_count: 1 }] });
+    like_count: 5, comments_count: 1 }, { id: "3002", media_type: "IMAGE",
+    media_product_type: "FEED", timestamp: "2026-12-01T10:00:00+0000",
+    permalink: "https://www.instagram.com/p/m2/", like_count: 4,
+    comments_count: 0 }] });
   if (/^3\d+\/insights$/.test(p)) return json(200, { data: q(u, "metric")
     .split(",").filter((n) => n !== "saved").map((name) => ({ name,
       period: "lifetime", values: [{ value: 3 }] })) });

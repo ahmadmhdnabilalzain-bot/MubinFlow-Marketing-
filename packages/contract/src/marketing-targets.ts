@@ -87,11 +87,24 @@ export const MarketingTargetOpen = z.strictObject({
 });
 export type MarketingTargetOpen = z.infer<typeof MarketingTargetOpen>;
 
+/** The arithmetic of a row: its formula and every input with its
+ * source. Kept with the record; the documents do not show it. */
+export const MarketingTargetWorking = z.strictObject({
+  measure: text(1, 80),
+  platform: MarketingPlatformId,
+  formula: text(1, 600),
+  inputs: z.array(z.strictObject({ name: text(1, 120), low: z.number(),
+    high: z.number(), source: text(1, 400) })).max(40),
+});
+export type MarketingTargetWorking =
+  z.infer<typeof MarketingTargetWorking>;
+
 /** What one tier of the recommendation aims at. */
 export const MarketingTierTargets = z.strictObject({
   tier: z.enum(["lean", "standard", "ambitious"]),
   rows: z.array(MarketingTargetRow),
   noBasisYet: z.array(MarketingTargetOpen),
+  workings: z.array(MarketingTargetWorking).max(20).optional(),
 }).superRefine((t, ctx) => {
   const seen = new Set<string>();
   t.rows.forEach((r, i) => {

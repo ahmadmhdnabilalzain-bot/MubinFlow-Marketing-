@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import { MarketingPublishedFigures } from "@payroll/contract";
 
 const Role = z.enum(["client-owner", "client-member", "operator"]);
 
@@ -113,6 +114,11 @@ export const Decisions = z.strictObject({
    * of the variable that holds it; every other platform stays the
    * demonstration. Unset: the demonstration alone. */
   link: Link.optional(),
+  /** Operator data, entered by the operator and no one else: the
+   * published figures a projection leans on, each with its address and
+   * the day it was read. Unset: none (a sample client gets one made-up
+   * row). */
+  publishedFigures: MarketingPublishedFigures.shape.rows.optional(),
   /** The public sources and the maps source taken for real. */
   sources: Sources.optional(),
   /** True only for tests and demonstrations: what the file leaves out

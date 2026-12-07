@@ -88,12 +88,28 @@ function ownRecords(d: Decisions):
     ["profile", { ...own, ...c.profile }]] };
 }
 
+/** Operator data: the published figures a projection may lean on. The
+ * rows are the operator's, entered in the file's `publishedFigures`
+ * (each with its address and the day it was read, and going stale);
+ * none is written for a real client until the operator enters them. A
+ * sample client holds one made-up row, marked as such. */
+function publishedOf(d: Decisions): Rec {
+  const made = { measure: "cost for a thousand reached",
+    platform: "instagram", low: 12, high: 20, unit: "aed",
+    address: "https://example.com/made-up-rates",
+    readOn: new Date().toISOString().slice(0, 10), validDays: 90,
+    note: "made up for tests and demonstrations: not a real figure" };
+  return { version: 1, updatedOn: new Date().toISOString().slice(0, 10),
+    rows: d.publishedFigures ?? (d.sample === true ? [made] : []) };
+}
+
 function records(d: Decisions) {
   const head = (): [MarketingCollection, Rec][] => [
     ["switch", { ...marketingFixture("switch"), client: d.client,
       review: "on", planApproved: false, pauses: [], level: 0,
       changedAt: new Date().toISOString(), changedBy: setter(d) }],
     ["cost-table", marketingFixture("cost-table")],
+    ["published-figures", publishedOf(d)],
     ["default-mix", marketingFixture("default-mix")]];
   const rest = d.sample === true ? { ok: true as const,
     list: sampleRecords(d) } : ownRecords(d);
