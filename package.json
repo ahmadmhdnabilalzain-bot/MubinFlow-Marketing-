@@ -26,7 +26,10 @@
     "check:a": "npm run lines && npm run org && npm run ext",
     "check:b": "npm test && npm run validate",
     "check:ts": "npm run gen:check && npm run typecheck && npm run test:ts",
-    "check": "npm run check:a && npm run check:b && npm run check:ts"
+    "assets": "node tools/ensure-assets.mjs",
+    "skips": "node tools/skip-line.mjs",
+    "check:all": "npm run check:a && npm run check:b && npm run check:ts",
+    "check": "npm run assets && npm run check:all && npm run skips"
   },
   "packageManager": "pnpm@10.28.0",
   "devDependencies": {
