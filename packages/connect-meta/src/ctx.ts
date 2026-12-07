@@ -5,6 +5,7 @@ import type {
   MarketingSecrets, MarketingStore,
 } from "@payroll/marketing/marketing";
 import type { MetaLedger } from "./ledger";
+import type { Seen } from "./seen";
 import type { Http } from "./http";
 
 /** What the host gives `createMetaConnector`. */
@@ -14,6 +15,8 @@ export type MetaOptions = {
   adapter: MarketingAdapterCapability; clock: MarketingClock;
   /** The seam; `fetch` with a time bound if unset. */
   http?: Http; timeoutMs?: number;
+  /** The time limit of an upload, in ms; 10 minutes if unset. */
+  uploadTimeoutMs?: number;
   /** The most bytes of one answer; 2 MB if unset. */
   maxBytes?: number;
   /** Waits `ms`; used to slow down when Meta's usage is high. */
@@ -21,18 +24,24 @@ export type MetaOptions = {
   /** The Graph API version; the one the pages call latest. */
   version?: string;
   /** What each idempotency key has done; see `ledger.ts`. Memory if
-   * unset, which a restart forgets: a host must give a durable one. */
+   * unset; a host gives a durable one whose `claim` is atomic. */
   ledger?: MetaLedger;
   /** Bytes of a file, and a short-lived public address for it. */
   files?: Pick<MarketingFiles, "read" | "publicAddress">;
   /** Seconds a file's public address lasts; 1 hour if unset. */
   addressTtlSeconds?: number;
-  /** Called before any upload; a file that fails is refused. The
+  /** Most bytes of a file by platform and kind, over the defaults. */
+  fileLimits?: Partial<Record<"instagram" | "facebook",
+    { image?: number; video?: number }>>;
+  /** Called before any upload; a write that needs a file is refused
+   * without one; a file that fails is refused. The
    * delivery profiles' unit builds one. */
   check?: FileCheck;
   /** How a container is waited for: at most `max` looks, `everyMs`
    * apart; 6 looks a minute apart if unset (the guide's advice). */
   polls?: { max: number; everyMs: number };
+  /** The return addresses a sign-in may use, each exact. */
+  redirectUris?: string[];
   /** The application's id and secret, sealed by the operator under
    * the purpose `platform-app`: `holder` is who they are sealed for,
    * and `adapter` is a capability that covers that purpose alone. */
@@ -51,9 +60,10 @@ export type MetaCtx = {
   /** `client|platform` to the instant (ms) calls may resume. */
   blocked: Map<string, number>;
   /** Every token seen, so none can appear in a message. */
-  known: Set<string>;
+  known: Seen;
   /** What each idempotency key has done; the in-flight calls by key. */
-  ledger: MetaLedger; flying: Map<string, Promise<unknown>>;
+  ledger: MetaLedger;
+  flying: Map<string, { shape: string; job: Promise<unknown> }>;
   /** Whether Meta's usage was above the slow-down line last time. */
   slow: boolean;
 };

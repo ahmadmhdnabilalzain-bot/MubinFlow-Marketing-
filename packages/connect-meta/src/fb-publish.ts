@@ -7,8 +7,9 @@ import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import type { MarketingPost } from "@payroll/contract";
 import type { MetaCtx } from "./ctx";
 import { send, type Ans, type Json, type Who } from "./graph";
-import type { Steps } from "./ledger";
+import { outcomeUnknown, sendOnce, type Steps } from "./ledger";
 import { addressOf, bytesOf, kindOfFile, multipart } from "./media";
+import { upTime } from "./media";
 import type { Extra } from "./plan";
 import type { Session } from "./session";
 
@@ -49,8 +50,9 @@ async function photo(c: Cx, file: string, i: number, hidden: boolean):
     .map(([k, v]) => [k, String(v)]));
   const body = multipart(fields, { name: "source", filename: "file",
     data: b.bytes, type: type(file) });
-  const r = await send(c.ctx, c.w, c.token, { method: "POST",
-    path: `${c.page}/photos`, bytes: body });
+  const go = () => send(c.ctx, c.w, c.token, { method: "POST",
+    path: `${c.page}/photos`, bytes: body, timeoutMs: upTime(c.ctx) });
+  const r = await (hidden ? go() : sendOnce(c.steps, "photo", go));
   if (!r.ok) return r;
   const id = String(r.json.id ?? "");
   if (!ID.test(id)) return unsafe();
@@ -74,9 +76,10 @@ async function pictures(c: Cx): Ans<Done> {
     if (!r.ok) return r;
     ids.push(r.id);
   }
-  const r = await post(c, `${c.page}/feed`, opt({ message: c.p.words,
-    place: c.x.location, ...Object.fromEntries(ids.map((id, i) =>
-      [`attached_media[${i}]`, JSON.stringify({ media_fbid: id })])) }));
+  const r = await sendOnce(c.steps, "feed", () => post(c,
+    `${c.page}/feed`, opt({ message: c.p.words, place: c.x.location,
+      ...Object.fromEntries(ids.map((id, i) =>
+        [`attached_media[${i}]`, JSON.stringify({ media_fbid: id })])) })));
   return fed(r);
 }
 
@@ -92,8 +95,9 @@ async function film(c: Cx): Ans<Done> {
   const a = await addressOf(c.ctx, c.client, "facebook", "video",
     c.p.media[0]!);
   if (!a.ok) return a;
-  return fed(await post(c, `${c.page}/videos`, opt({ file_url: a.url,
-    description: c.p.words, title: c.x.title, published: true })));
+  return fed(await sendOnce(c.steps, "film", () => post(c,
+    `${c.page}/videos`, opt({ file_url: a.url, description: c.p.words,
+      title: c.x.title, published: true }))));
 }
 
 async function reel(c: Cx): Ans<Done> {
@@ -110,16 +114,17 @@ async function reel(c: Cx): Ans<Done> {
     await c.steps.set("reel", id);
     const u = await send(c.ctx, c.w, c.token, { method: "POST", path: id,
       url: `https://rupload.facebook.com/video-upload/${c.ctx.version}/${id}`,
-      scheme: "OAuth", headers: { offset: "0",
+      scheme: "OAuth", timeoutMs: upTime(c.ctx), headers: { offset: "0",
         file_size: String(b.bytes.length) },
       bytes: { data: b.bytes, type: "application/octet-stream" } });
     if (!u.ok) return u;
     if (u.json.success !== true) return marketingRefuse("platform-error",
       "Meta did not confirm the upload");
   }
-  const f = await post(c, `${c.page}/video_reels`, opt({ video_id: id,
-    upload_phase: "finish", video_state: "PUBLISHED",
-    description: c.p.words, title: c.x.title, place: c.x.location }));
+  const f = await sendOnce(c.steps, "finish", () => post(c,
+    `${c.page}/video_reels`, opt({ video_id: id, upload_phase: "finish",
+      video_state: "PUBLISHED", description: c.p.words,
+      title: c.x.title, place: c.x.location })));
   if (!f.ok) return f;
   return f.json.success === true ? done(id)
     : Promise.resolve(marketingRefuse("platform-error", "Meta did not "
@@ -132,9 +137,11 @@ export async function fbPublish(ctx: MetaCtx, client: string, s: Session,
   const c: Cx = { ctx, client, token: s.pageToken, page: s.page, steps, x,
     p, w: { client, platform: "facebook" } };
   const k = p.kind, first = p.media[0];
+  if (steps.pending()) return outcomeUnknown();
   if (p.media.length === 0 && k === "text") {
-    return fed(await post(c, `${s.page}/feed`, opt({ message: p.words,
-      link: x.link, place: x.location })));
+    return fed(await sendOnce(steps, "feed", () => post(c,
+      `${s.page}/feed`, opt({ message: p.words, link: x.link,
+        place: x.location }))));
   }
   if (k === "story") return no("Facebook: no way to publish a story was "
     + "read on Meta's pages");

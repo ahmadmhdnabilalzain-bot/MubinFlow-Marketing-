@@ -36,6 +36,35 @@ export function recordsContract(make: () => Promise<MarketingStore>) {
       expect(await b.get(C, "Key:A")).toMatchObject({
         steps: { box: "1" }, outcome: { ok: true } });
     });
+    it("leases a key to one holder; a lapsed lease is taken over",
+      async () => {
+        const s = await make();
+        const a = marketingStoreLedger(s);
+        const b = marketingStoreLedger(s);
+        const e = (owner: string, until: number) => ({ shape: "s",
+          op: "post", steps: {}, owner, until });
+        const got = await Promise.all([
+          a.lease(C, "Key:L", e("one", 1000), 0),
+          b.lease(C, "Key:L", e("two", 1000), 0)]);
+        expect(got.filter((x) => x.mine)).toHaveLength(1);
+        const winner = got.find((x) => x.mine)!.entry.owner!;
+        const loser = winner === "one" ? "two" : "one";
+        await a.put(C, "Key:L", { shape: "s", op: "post",
+          steps: { box: "7" }, owner: winner, until: 1000 });
+        expect((await b.lease(C, "Key:L", e(loser, 5000), 500)).mine)
+          .toBe(false);
+        const took = await b.lease(C, "Key:L", e(loser, 5000), 1000);
+        expect(took.mine).toBe(true);
+        expect(took.entry).toMatchObject({ owner: loser, until: 5000,
+          steps: { box: "7" } });
+        expect(await a.get(C, "Key:L")).toMatchObject({ owner: loser,
+          until: 5000, steps: { box: "7" } });
+        await b.put(C, "Key:L", { shape: "s", op: "post", steps:
+          { box: "7" }, outcome: { ok: true, value: {} } });
+        const after = await a.lease(C, "Key:L", e(winner, 9000), 99_999);
+        expect(after.mine).toBe(false);
+        expect(after.entry.outcome).toMatchObject({ ok: true });
+      });
     it("keeps attempts, acts and prices", async () => {
       const s = await make();
       await s.create(C, "piece", fx("piece", C, { id: uid(1) }));

@@ -34,6 +34,10 @@ export const MarketingConnectorLedger = z.strictObject({
   op: z.string().max(80),
   steps: z.record(z.string().max(80), z.string().max(2000)),
   outcome: MarketingConnectorOutcome.optional(),
+  /** The holder of the key and when its lease ends (ms since the
+   * epoch); another caller may take it over once the lease has passed. */
+  owner: text(1, 80).optional(),
+  until: z.number().int().min(0).optional(),
   claimedAt: Timestamp,
   updatedAt: Timestamp,
 });
