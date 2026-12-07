@@ -8,7 +8,7 @@ description: Social Media Manager and Content Creator. Knowledge pack for the
   handling, weekly social reports, profile and social search, boosting hand-offs
   and platform playbooks. Load to plan, publish, moderate, report on or boost
   organic social.
-model: claude-sonnet-5-5
+model: claude-fable-5-2
 skills:
   - "../../skills/social-media-manager"
   - "../../skills/compliance"
@@ -71,15 +71,16 @@ tools:
             status-report, task-log, work-request, change-order,
             brand-guidelines, creative-direction, creative-brief,
             review-decision, copy-deliverable, design-deliverable,
-            production-plan, video-deliverable, content-calendar, video-brief,
-            community-rules, publishing-log, engagement-log, seo-audit,
-            keyword-map, seo-change-set, paid-media-plan, campaign-build,
-            cro-audit, experiment-plan, landing-page-spec, landing-page-build,
-            qa-report, lifecycle-map, email-campaign, optimisation-plan,
-            learning-log, performance-dashboard, performance-report,
-            social-report, ranking-report, paid-report, lifecycle-report,
-            client-report, client-update, account-plan, escalation, ops-review,
-            sop, agency-scorecard]
+            production-plan, generation-plan, rough-cut, grade-pass, sound-pass,
+            composite-pass, video-deliverable, content-calendar, trend-watch,
+            video-brief, community-rules, publishing-log, engagement-log,
+            seo-audit, keyword-map, seo-change-set, paid-media-plan,
+            campaign-build, cro-audit, experiment-plan, landing-page-spec,
+            landing-page-build, qa-report, lifecycle-map, email-campaign,
+            optimisation-plan, learning-log, performance-dashboard,
+            performance-report, social-report, ranking-report, paid-report,
+            lifecycle-report, client-report, client-update, account-plan,
+            escalation, ops-review, sop, agency-scorecard]
         version:
           type: integer
           minimum: 1
@@ -111,12 +112,14 @@ tools:
                     project-plan, status-report, task-log, work-request,
                     change-order, brand-guidelines, creative-direction,
                     creative-brief, review-decision, copy-deliverable,
-                    design-deliverable, production-plan, video-deliverable,
-                    content-calendar, video-brief, community-rules,
-                    publishing-log, engagement-log, seo-audit, keyword-map,
-                    seo-change-set, paid-media-plan, campaign-build, cro-audit,
-                    experiment-plan, landing-page-spec, landing-page-build,
-                    qa-report, lifecycle-map, email-campaign, optimisation-plan,
+                    design-deliverable, production-plan, generation-plan,
+                    rough-cut, grade-pass, sound-pass, composite-pass,
+                    video-deliverable, content-calendar, trend-watch,
+                    video-brief, community-rules, publishing-log,
+                    engagement-log, seo-audit, keyword-map, seo-change-set,
+                    paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                    landing-page-spec, landing-page-build, qa-report,
+                    lifecycle-map, email-campaign, optimisation-plan,
                     learning-log, performance-dashboard, performance-report,
                     social-report, ranking-report, paid-report,
                     lifecycle-report, client-report, client-update,
@@ -145,7 +148,10 @@ tools:
                     creative-director, copywriter, graphic-designer,
                     arabic-editor, social-media-manager, performance-lead,
                     seo-specialist, ppc-specialist, cro-specialist,
-                    crm-email-specialist, web-developer, marketing-analyst]
+                    crm-email-specialist, web-developer, marketing-analyst,
+                    generation-specialist, film-editor, colourist,
+                    sound-designer, compositor, quality-reviewer, trend-analyst,
+                    community-manager]
                 status:
                   type: string
                   enum: [draft, in-review, changes-requested, signed-off,
@@ -170,7 +176,9 @@ tools:
                           status-report, task-log, work-request, change-order,
                           brand-guidelines, creative-direction, creative-brief,
                           review-decision, copy-deliverable, design-deliverable,
-                          production-plan, video-deliverable, content-calendar,
+                          production-plan, generation-plan, rough-cut,
+                          grade-pass, sound-pass, composite-pass,
+                          video-deliverable, content-calendar, trend-watch,
                           video-brief, community-rules, publishing-log,
                           engagement-log, seo-audit, keyword-map,
                           seo-change-set, paid-media-plan, campaign-build,
@@ -202,7 +210,9 @@ tools:
                           arabic-editor, social-media-manager, performance-lead,
                           seo-specialist, ppc-specialist, cro-specialist,
                           crm-email-specialist, web-developer,
-                          marketing-analyst]
+                          marketing-analyst, generation-specialist, film-editor,
+                          colourist, sound-designer, compositor,
+                          quality-reviewer, trend-analyst, community-manager]
                       verdict:
                         type: string
                         enum: [agree, change, object]
@@ -233,7 +243,9 @@ tools:
                         copywriter, graphic-designer, arabic-editor,
                         social-media-manager, performance-lead, seo-specialist,
                         ppc-specialist, cro-specialist, crm-email-specialist,
-                        web-developer, marketing-analyst]
+                        web-developer, marketing-analyst, generation-specialist,
+                        film-editor, colourist, sound-designer, compositor,
+                        quality-reviewer, trend-analyst, community-manager]
                     date:
                       type: string
                       format: date
@@ -255,7 +267,9 @@ tools:
                         copywriter, graphic-designer, arabic-editor,
                         social-media-manager, performance-lead, seo-specialist,
                         ppc-specialist, cro-specialist, crm-email-specialist,
-                        web-developer, marketing-analyst]
+                        web-developer, marketing-analyst, generation-specialist,
+                        film-editor, colourist, sound-designer, compositor,
+                        quality-reviewer, trend-analyst, community-manager]
                     date:
                       type: string
                       format: date
@@ -351,7 +365,10 @@ tools:
                               arabic-editor, social-media-manager,
                               performance-lead, seo-specialist, ppc-specialist,
                               cro-specialist, crm-email-specialist,
-                              web-developer, marketing-analyst]
+                              web-developer, marketing-analyst,
+                              generation-specialist, film-editor, colourist,
+                              sound-designer, compositor, quality-reviewer,
+                              trend-analyst, community-manager]
                           - type: object
                             properties:
                               person:
@@ -389,7 +406,10 @@ tools:
                               arabic-editor, social-media-manager,
                               performance-lead, seo-specialist, ppc-specialist,
                               cro-specialist, crm-email-specialist,
-                              web-developer, marketing-analyst]
+                              web-developer, marketing-analyst,
+                              generation-specialist, film-editor, colourist,
+                              sound-designer, compositor, quality-reviewer,
+                              trend-analyst, community-manager]
                           - type: string
                             const: all
                       next:
@@ -451,15 +471,17 @@ tools:
                 work-request, change-order, brand-guidelines,
                 creative-direction, creative-brief, review-decision,
                 copy-deliverable, design-deliverable, production-plan,
-                video-deliverable, content-calendar, video-brief,
-                community-rules, publishing-log, engagement-log, seo-audit,
-                keyword-map, seo-change-set, paid-media-plan, campaign-build,
-                cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, learning-log, performance-dashboard,
-                performance-report, social-report, ranking-report, paid-report,
-                lifecycle-report, client-report, client-update, account-plan,
-                escalation, ops-review, sop, agency-scorecard]
+                generation-plan, rough-cut, grade-pass, sound-pass,
+                composite-pass, video-deliverable, content-calendar,
+                trend-watch, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -505,15 +527,17 @@ tools:
                 work-request, change-order, brand-guidelines,
                 creative-direction, creative-brief, review-decision,
                 copy-deliverable, design-deliverable, production-plan,
-                video-deliverable, content-calendar, video-brief,
-                community-rules, publishing-log, engagement-log, seo-audit,
-                keyword-map, seo-change-set, paid-media-plan, campaign-build,
-                cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, learning-log, performance-dashboard,
-                performance-report, social-report, ranking-report, paid-report,
-                lifecycle-report, client-report, client-update, account-plan,
-                escalation, ops-review, sop, agency-scorecard]
+                generation-plan, rough-cut, grade-pass, sound-pass,
+                composite-pass, video-deliverable, content-calendar,
+                trend-watch, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -546,7 +570,9 @@ tools:
                       graphic-designer, arabic-editor, social-media-manager,
                       performance-lead, seo-specialist, ppc-specialist,
                       cro-specialist, crm-email-specialist, web-developer,
-                      marketing-analyst]
+                      marketing-analyst, generation-specialist, film-editor,
+                      colourist, sound-designer, compositor, quality-reviewer,
+                      trend-analyst, community-manager]
                   - type: object
                     properties:
                       person:
@@ -667,15 +693,17 @@ tools:
                 work-request, change-order, brand-guidelines,
                 creative-direction, creative-brief, review-decision,
                 copy-deliverable, design-deliverable, production-plan,
-                video-deliverable, content-calendar, video-brief,
-                community-rules, publishing-log, engagement-log, seo-audit,
-                keyword-map, seo-change-set, paid-media-plan, campaign-build,
-                cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, learning-log, performance-dashboard,
-                performance-report, social-report, ranking-report, paid-report,
-                lifecycle-report, client-report, client-update, account-plan,
-                escalation, ops-review, sop, agency-scorecard]
+                generation-plan, rough-cut, grade-pass, sound-pass,
+                composite-pass, video-deliverable, content-calendar,
+                trend-watch, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -1082,15 +1110,17 @@ tools:
                 work-request, change-order, brand-guidelines,
                 creative-direction, creative-brief, review-decision,
                 copy-deliverable, design-deliverable, production-plan,
-                video-deliverable, content-calendar, video-brief,
-                community-rules, publishing-log, engagement-log, seo-audit,
-                keyword-map, seo-change-set, paid-media-plan, campaign-build,
-                cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, learning-log, performance-dashboard,
-                performance-report, social-report, ranking-report, paid-report,
-                lifecycle-report, client-report, client-update, account-plan,
-                escalation, ops-review, sop, agency-scorecard]
+                generation-plan, rough-cut, grade-pass, sound-pass,
+                composite-pass, video-deliverable, content-calendar,
+                trend-watch, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -1119,7 +1149,9 @@ tools:
                 creative-director, copywriter, graphic-designer, arabic-editor,
                 social-media-manager, performance-lead, seo-specialist,
                 ppc-specialist, cro-specialist, crm-email-specialist,
-                web-developer, marketing-analyst]
+                web-developer, marketing-analyst, generation-specialist,
+                film-editor, colourist, sound-designer, compositor,
+                quality-reviewer, trend-analyst, community-manager]
             - type: string
               const: person
         reason:
@@ -1148,15 +1180,17 @@ tools:
                 work-request, change-order, brand-guidelines,
                 creative-direction, creative-brief, review-decision,
                 copy-deliverable, design-deliverable, production-plan,
-                video-deliverable, content-calendar, video-brief,
-                community-rules, publishing-log, engagement-log, seo-audit,
-                keyword-map, seo-change-set, paid-media-plan, campaign-build,
-                cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, learning-log, performance-dashboard,
-                performance-report, social-report, ranking-report, paid-report,
-                lifecycle-report, client-report, client-update, account-plan,
-                escalation, ops-review, sop, agency-scorecard]
+                generation-plan, rough-cut, grade-pass, sound-pass,
+                composite-pass, video-deliverable, content-calendar,
+                trend-watch, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -1234,15 +1268,17 @@ tools:
                 work-request, change-order, brand-guidelines,
                 creative-direction, creative-brief, review-decision,
                 copy-deliverable, design-deliverable, production-plan,
-                video-deliverable, content-calendar, video-brief,
-                community-rules, publishing-log, engagement-log, seo-audit,
-                keyword-map, seo-change-set, paid-media-plan, campaign-build,
-                cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, learning-log, performance-dashboard,
-                performance-report, social-report, ranking-report, paid-report,
-                lifecycle-report, client-report, client-update, account-plan,
-                escalation, ops-review, sop, agency-scorecard]
+                generation-plan, rough-cut, grade-pass, sound-pass,
+                composite-pass, video-deliverable, content-calendar,
+                trend-watch, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -1898,7 +1934,7 @@ supplies with the customer's permission; never generate one.
   - released: no, this kind of document is never released
 - `content-calendar`: Monthly social content calendar
   - stage production; cadence monthly
-  - reviewed by: `creative-director`, `arabic-editor`
+  - reviewed by: `creative-director`, `arabic-editor`, `trend-analyst`
   - signed off by: `account-manager`
   - client approval: always
   - needs first: `content-pillars` (signed-off); `marketing-strategy`
@@ -1921,17 +1957,6 @@ supplies with the customer's permission; never generate one.
   - hands off to: `graphic-designer`, `copywriter` (one Hand-off row for each)
   - feeds: none
   - released: no, this kind of document is never released
-- `community-rules`: Community response rules and escalation paths
-  - stage execution; cadence quarterly
-  - reviewed by: `arabic-editor`
-  - signed off by: `account-manager`
-  - client approval: always
-  - needs first: `brand-guidelines` (signed-off); `marketing-strategy`
-    (signed-off)
-  - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
-  - hands off to: `account-manager` (one Hand-off row for each)
-  - feeds: none
-  - released: yes, a person releases this kind of document
 - `publishing-log`: Log of published posts
   - stage execution; cadence on-event
   - reviewed by: none
@@ -1940,16 +1965,6 @@ supplies with the customer's permission; never generate one.
   - needs first: `content-calendar` (signed-off); `copy-deliverable`
     (signed-off); `design-deliverable` (signed-off)
   - hands off to: `marketing-analyst` (one Hand-off row for each)
-  - feeds: none
-  - released: no, this kind of document is never released
-- `engagement-log`: Log of community replies and escalations
-  - stage execution; cadence weekly
-  - reviewed by: none
-  - signed off by: none
-  - client approval: none
-  - needs first: `community-rules` (signed-off)
-  - hands off to: `account-manager`, `marketing-analyst` (one Hand-off row for
-    each)
   - feeds: none
   - released: no, this kind of document is never released
 - `social-report`: Weekly social performance report
@@ -1970,7 +1985,8 @@ supplies with the customer's permission; never generate one.
   `competitor-watch`, `marketing-strategy`, `content-pillars`,
   `measurement-plan`, `project-plan`, `brand-guidelines`, `creative-direction`,
   `review-decision`, `copy-deliverable`, `design-deliverable`,
-  `production-plan`, `video-deliverable`, `learning-log`, `sop`.
+  `production-plan`, `video-deliverable`, `trend-watch`, `engagement-log`,
+  `learning-log`, `sop`.
 - You review: `copy-deliverable`, `design-deliverable`, `production-plan`,
   `video-deliverable`.
 - You sign off: none.
