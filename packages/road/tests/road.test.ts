@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, it } from "vitest";
 import { openRoad, type Road } from "../src";
-import { pieceChainStops } from "../src/steps-piece-gap";
+import { pieceChain } from "../src/steps-piece-gap";
 import {
   answerUntilCalendar, chooseTier, openAndStudy, payOrder,
 } from "../src/steps-study";
@@ -47,7 +47,7 @@ describe("the road", () => {
   it("5 chooses a tier", () => chooseTier(r), T);
   it("6 pays", () => payOrder(r));
   it("7 plan and calendar", () => answerUntilCalendar(r), T);
-  it("7b the piece chain stops", () => pieceChainStops(r), T);
+  it("7b the piece chain walks", () => pieceChain(r), T);
   it("8 makes a picture and a film", () => makeMedia(r), T);
   it("9 turns Meta on", () => turnMetaOn(r));
   it("10 four pieces wait", () => piecesWait(r));

@@ -37,9 +37,10 @@ function refOf(what: string, detail: string, at: string): string {
 }
 
 export function operatorService(ports: MarketingPorts, db: SqlRunner,
-  now: () => string = () => new Date().toISOString()) {
+  now: () => string) {
   const read = marketingStoredSettings(ports.store, OPERATOR, seed());
   const costs = pgKeyValue(db, "cost-table", now);
+  const limits = pgKeyValue(db, "platform-limits", now);
   const audit = async (who: unknown, what: string, detail = ""):
   Promise<A> => {
     const s = MarketingSigner.safeParse(who);
@@ -107,6 +108,28 @@ export function operatorService(ports: MarketingPorts, db: SqlRunner,
         { ...(table as object), version } as never);
       return w.ok ? marketingOk({ version }) : marketingRefuse(
         "invalid-input", w.message.slice(0, 200));
+    },
+    /** The limit on an account's publishing a platform, where its own
+     * pages state none (an account's actions per day, say). */
+    async platformLimit(who: unknown, platform: string, q: {
+      amount: number; per: "minute" | "hour" | "day" | "month" }):
+    Promise<A> {
+      if (!Number.isInteger(q.amount) || q.amount < 1) {
+        return marketingRefuse("invalid-input", "a whole number above 0");
+      }
+      const ok = await audit(who, "platform-limit",
+        `${platform}=${q.amount}/${q.per}`);
+      if (!ok.ok) return ok;
+      await limits.put(platform, JSON.stringify({ ...q,
+        heldBy: "account" }));
+      return marketingOk({});
+    },
+    /** The operator's limit for a platform, if set. */
+    async platformLimitOf(platform: string) {
+      const v = await limits.get(platform);
+      return v === undefined ? undefined : JSON.parse(v) as {
+        amount: number; per: "minute" | "hour" | "day" | "month";
+        heldBy: "account" };
     },
     /** A client's budget for a Gulf day, in millionths of a dollar. */
     async budget(who: unknown, client: string, dailyMicros: number):

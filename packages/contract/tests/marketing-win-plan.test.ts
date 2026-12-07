@@ -25,6 +25,10 @@ describe("win-plan", () => {
       "body.strengths.0.figure"],
     ["no reading under a figure", "body.strengths.0.reading", undefined,
       "body.strengths.0.reading"],
+    ["an observed point with nothing observed",
+      "body.strengths.2.observed", undefined, "body.strengths.2.observed"],
+    ["a basis that is neither", "body.strengths.0.basis", "hunch",
+      "body.strengths.0.basis"],
     ["not built from the dossier", "envelope.builtFrom", [],
       "envelope.builtFrom"],
     ["a signature but not the managing director's",
@@ -37,8 +41,9 @@ describe("win-plan", () => {
 describe("the leaders table of the research dossier", () => {
   const dossier = loadFixture("research-dossier");
   const leaders = { field: "cafe, premium, Dubai", widened: "no",
-    table: [{ name: "Leader A", reading: { platform: "instagram",
-      handle: "leader.a", since: "2026-09-08", until: "2026-12-06" },
+    found: [], notRead: [], table: [{ name: "Leader A",
+      reading: { platform: "instagram", handle: "leader.a",
+        since: "2026-09-08", until: "2026-12-06" },
     followers: 18400, postsPerWeek: 3.4,
     byKind: [{ kind: "reel", perWeek: 1.9 }], engagementPercent: 2.1,
     best: [{ address: "https://www.instagram.com/reel/made-up-1/",
@@ -51,6 +56,20 @@ describe("the leaders table of the research dossier", () => {
     expect(at("body.competitors.leaders.widened", "no")).toBe("");
     expect(MarketingResearchDossier.safeParse(dossier).success).toBe(true);
   });
+  it("takes leaders found on the web where no source can read them",
+    () => {
+      const found = { field: "cafe, premium, Dubai", widened: "no",
+        table: [], notRead: [{ platform: "instagram",
+          line: "figures not read: no source connected" }],
+        found: [{ name: "Leader B", foundBy: "web",
+          siteShows: "A menu of single-origin coffees and a shop page" }] };
+      const ok = (l: unknown) => firstIssuePath(MarketingResearchDossier,
+        withPath(dossier, "body.competitors.leaders", l));
+      expect(ok(found)).toBe("");
+      expect(ok({ ...found, found: [] })).not.toBe("");
+      expect(ok({ ...found, notRead: [{ platform: "instagram",
+        line: "no figures" }] })).not.toBe("");
+    });
   it.each([
     ["a handle with capitals",
       "body.competitors.leaders.table.0.reading.handle", "Leader.A"],

@@ -22,13 +22,24 @@ const Field = marketingSection({
   widened: marketingProse(300),
 });
 
-const Strong = z.strictObject({
-  leader: text(1, 120),
-  where: text(1, 300),
-  /** The figure it rests on, as the host computed it. */
-  figure: text(1, 200),
-  reading: text(1, 200),
-});
+/** A strong point rests on a figure the host computed, with its
+ * reading, or on what was observed on the leader's own pages, with
+ * where and when: never on a figure that was not read. */
+const Strong = z.discriminatedUnion("basis", [
+  z.strictObject({
+    basis: z.literal("figure"),
+    leader: text(1, 120),
+    where: text(1, 300),
+    figure: text(1, 200),
+    reading: text(1, 200),
+  }),
+  z.strictObject({
+    basis: z.literal("observed"),
+    leader: text(1, 120),
+    where: text(1, 300),
+    observed: text(1, 300),
+  }),
+]);
 
 const Better = z.strictObject({
   discipline: z.enum(MARKETING_WIN_DISCIPLINES),

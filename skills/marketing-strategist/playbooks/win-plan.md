@@ -6,21 +6,24 @@ an internal paper that the Account Manager turns into the agency's
 recommendation. It is never shown to a client, and no leader is named
 in anything a client sees (LEDGER 4ba).
 
-Inputs: the dossier's competitors table (the five leaders, each
-figure with its stored reading); the nine assessments; `public_read`
-for any figure you still need; the field library's note on whether
-the choice widened.
+Inputs: the dossier's competitors section (the leaders, each figure
+with its stored reading, or found with what its pages show); the nine
+assessments; `public_read` for any figure you still need; the field
+library's note on whether the choice widened.
 
 ## Steps
 
 1. Read the field: speciality, grade, city, and whether the leaders
    were widened. Done when the first section says so, in the library's
    own words.
-2. For each leader, say where it is strong, in one figure computed by
+2. For each leader, say where it is strong: in one figure computed by
    the host (`public_read` measures: posts a week, engagement median,
-   the best pieces) with the reading it rests on. Done when no figure
-   is yours: each is the host's, with its count, and a median of fewer
-   than five is marked so.
+   the best pieces) with the reading it rests on, where the dossier
+   holds its figures; in a fact observed on its own pages, with the
+   date, where it does not. Never invent a figure. Done when no figure
+   is yours: each is the host's, with its count, a median of fewer
+   than five is marked so, and each observed fact says where it was
+   seen.
 3. Find what none of them does, from the kinds of content read across
    all leaders. Done when each item names the count of posts read that
    shows none does it.

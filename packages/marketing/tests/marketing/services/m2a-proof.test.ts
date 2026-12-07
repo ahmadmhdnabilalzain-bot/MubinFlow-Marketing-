@@ -22,10 +22,11 @@ describe("m2a proof: a brief and no plan is walked to the people", () => {
     const w = await walkAll(r);
     expect(w?.ok).toBe(true);
     if (!w?.ok) return;
-    // A creative brief and its direction start from a slot or a campaign
-    // of a released plan, or from an event; a client's request calls for
-    // a work request only, so before the plan is released they wait.
-    const waits = ["creative-brief", "creative-direction"];
+    // A creative brief starts from a slot or a campaign of a released
+    // plan, or from an event, so before the plan is released it waits;
+    // the creative direction starts by itself, once the strategy and
+    // the brand rules are signed.
+    const waits = ["creative-brief"];
     expect(artifacts(await stateOf(r))).toEqual((await closureOf(r))
       .filter((a) => !waits.includes(a)));
     expect(w.walk.stopped).toEqual([]);

@@ -9,8 +9,10 @@ import { pgKeyValue } from "./kv";
 
 const POLL_MS = 200, WAIT_MS = 10 * 60_000;
 
-export function pgFinishJobs(db: SqlRunner): FinishJobs {
-  const kv = pgKeyValue(db, "finish-jobs");
+export function pgFinishJobs(db: SqlRunner, now: () => number):
+FinishJobs {
+  const iso = () => new Date(now()).toISOString();
+  const kv = pgKeyValue(db, "finish-jobs", iso);
   const id = (c: string, i: string) => `id/${c}/${i}`;
   const by = (c: string, p: string, k: string) => `key/${c}/${p}/${k}`;
   const put = (j: FinishJob) => kv.put(id(j.client, j.id),
@@ -36,9 +38,9 @@ export function pgFinishJobs(db: SqlRunner): FinishJobs {
     },
     async wait(c, i) {
       await running.get(id(c, i));
-      const until = Date.now() + WAIT_MS;
+      const until = now() + WAIT_MS;
       for (let j = await get(c, i); j?.state === "running"
-        && Date.now() < until; j = await get(c, i)) {
+        && now() < until; j = await get(c, i)) {
         await new Promise((r) => setTimeout(r, POLL_MS));
       }
       return get(c, i);

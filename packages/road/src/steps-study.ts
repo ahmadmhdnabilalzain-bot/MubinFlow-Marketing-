@@ -9,7 +9,8 @@ import type { Road } from "./road";
 export async function walk(r: Road, rounds = 40) {
   let ran = 0;
   for (let i = 0; i < rounds; i += 1) {
-    const x = await r.w.orchestrator("road-owner").runClient({
+    const x = await r.w.orchestrator("road-owner", { maxRuns: 2000 })
+      .runClient({
       client: r.client, period: r.period });
     if (!x.ok) throw new Error(x.message);
     ran += x.walk.ran.length;

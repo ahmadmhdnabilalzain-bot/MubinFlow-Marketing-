@@ -73,9 +73,22 @@ export function config(extra: Partial<HostConfigInput> = {}) {
   return r.config;
 }
 
+/** A clock a test moves by hand; `tick` moves it on each read, for a
+ * test that waits on a deadline the clock alone can pass. */
+export function hand(start = Date.UTC(2026, 11, 7, 9), tick = 0) {
+  let t = start;
+  const now = () => { const v = t; t += tick; return v; };
+  return Object.assign(now, { set: (x: number) => { t = x; },
+    add: (x: number) => { t += x; } });
+}
+export type Hand = ReturnType<typeof hand>;
+
+/** The host over `db`, on the one injected clock (a hand clock at a
+ * fixed instant unless given); it is `h.time.ms`. */
 export async function host(db: SqlRunner, deps: HostDeps = {},
   extra: Partial<HostConfigInput> = {}) {
-  const r = await buildHost(config(extra), { db, env: ENV, ...deps });
+  const r = await buildHost(config(extra), { db, env: ENV,
+    now: hand(), ...deps });
   if (!r.ok) throw new Error(r.message);
   return r.host;
 }
@@ -92,6 +105,10 @@ export function scriptedX() {
       return j(200, { data: { id: "4242", username: "demobakery",
         name: "Demo", public_metrics: { followers_count: 120,
           following_count: 30, post_count: 77, listed_count: 2 } } }); }
+    if (u.pathname === "/2/oauth2/token") return j(200, {
+      token_type: "bearer", expires_in: 7200, scope: "tweet.read",
+      access_token: "ACC-" + "x".repeat(16),
+      refresh_token: "REF-" + "y".repeat(16) });
     if (u.pathname === "/2/tweets" && r.method === "POST") {
       n.posts += 1;
       return j(201, { data: { id: String(5000 + n.posts),

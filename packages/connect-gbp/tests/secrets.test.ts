@@ -64,8 +64,13 @@ describe("capabilities", () => {
       }
       const on = (op: string) => c.capabilities.filter((r: any) =>
         r.operation === op);
-      expect(on("publish").map((r: any) => r.contentKind).sort()).toEqual([
+      expect(on("publish").filter((r: any) => r.contentKind)
+        .map((r: any) => r.contentKind).sort()).toEqual([
         "image", "short-video", "text"]);
+      // the account's own quota (10 edits a minute for each profile)
+      expect(on("publish").find((r: any) => r.placement
+        === "each-profile").quota).toEqual({ amount: 10, per: "minute",
+        heldBy: "account" });
       for (const op of ["removePost", "read", "readResults", "reply",
         "listConversations"]) expect(on(op)[0].offered).toBe(true);
       for (const op of ["moderate", "boost", "createCampaign",
