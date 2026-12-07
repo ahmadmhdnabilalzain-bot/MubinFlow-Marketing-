@@ -6,7 +6,7 @@ agency and feeds the `agency-recommendation`, which the account manager
 builds from it. Fill every field; write "Not known:" and how it will be found
 rather than leave one empty. The body is the shared assessment body:
 `looked`, `findings`, `opportunities`, `notAssessed`, `doNot` and
-`topThree`. No number is promised as a result anywhere in it. Build it
+`topThree`. No result is guaranteed anywhere in it. Build it
 with [the playbook](../playbooks/assess-new-client.md).
 
 ```
@@ -49,7 +49,7 @@ Each rests on findings; the three the client would feel first lead.
 
 - O<n>: <the action, one sentence>
   - because: <F ids>
-  - effect: <in words; promise no number>
+  - effect: <in words; guarantee no result>
   - effort: small | medium | large
   - needs: <the access, connection or answer it waits on, or nothing>
   - can start: now | after-connection | needs-client

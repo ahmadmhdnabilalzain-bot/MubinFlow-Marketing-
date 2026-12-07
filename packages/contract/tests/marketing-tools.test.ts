@@ -31,12 +31,21 @@ const at = (s: { safeParse(v: unknown): any }, v: unknown) =>
   firstIssuePath(s, v);
 
 describe("MARKETING_TOOLS", () => {
+<<<<<<< HEAD
   it("names the twelve tools, each with an input and a description", () => {
     expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
       "artifact_read", "artifact_submit", "escalate", "intake_read",
       "media_make", "media_render", "platform_read", "release_request",
       "review_record",
       "signoff_decide", "site_look", "task_update"]);
+=======
+  it("names the thirteen tools, each with an input and a description", () => {
+    expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
+      "artifact_read", "artifact_submit", "escalate", "intake_read",
+      "media_render", "platform_read", "public_read", "release_request",
+      "review_record", "signoff_decide", "site_look", "targets_project",
+      "task_update"]);
+>>>>>>> f375d2f8ee62d739b8f82dc864e5a975fcf73f17
     for (const [name, t] of Object.entries(MARKETING_TOOLS) as
       [string, ToolRow][]) {
       expect(t.description.length).toBeGreaterThan(10);

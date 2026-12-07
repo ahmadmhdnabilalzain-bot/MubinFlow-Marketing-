@@ -26,6 +26,7 @@ const METHODS: Record<string, string[]> = {
     "listConversations", "reply", "moderate", "handleCallback"],
   media: ["analyse", "render", "renderPiece", "estimate", "generate"],
   viewer: ["watch", "listen"], site: ["look"],
+  publicFigures: ["account", "posts"],
 };
 
 describe("what a service is given", () => {

@@ -1,4 +1,4 @@
-// The host side of the eleven tools. It knows the calling agent, the
+// The host side of the thirteen tools. It knows the calling agent, the
 // client and the task from the run, never from the input; it parses
 // the input at the door, asks the engine and writes through the Store.
 import {
@@ -19,7 +19,12 @@ import {
 import { marketingMemoryMakeAttempts } from "./make-attempts";
 import { MARKETING_MAKE_ROUTES } from "./make-routes";
 import { marketingToolIntake } from "./toolhost-intake";
+<<<<<<< HEAD
 import { marketingToolMake } from "./toolhost-make";
+=======
+import { marketingToolPublic } from "./toolhost-public";
+import { marketingToolTargets } from "./toolhost-targets-project";
+>>>>>>> f375d2f8ee62d739b8f82dc864e5a975fcf73f17
 import { marketingToolRelease } from "./toolhost-release";
 import { marketingToolRender } from "./toolhost-render";
 import { marketingToolSite } from "./toolhost-site";
@@ -43,7 +48,12 @@ const TOOLS: Record<MarketingToolName,
   release_request: marketingToolRelease, task_update: marketingToolTask,
   escalate: marketingToolEscalate, platform_read: marketingToolPlatform,
   intake_read: marketingToolIntake, media_render: marketingToolRender,
+<<<<<<< HEAD
   media_make: marketingToolMake,
+=======
+  public_read: marketingToolPublic,
+  targets_project: marketingToolTargets,
+>>>>>>> f375d2f8ee62d739b8f82dc864e5a975fcf73f17
   site_look: marketingToolSite,
 };
 
