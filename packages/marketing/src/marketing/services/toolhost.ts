@@ -1,4 +1,4 @@
-// The host side of the thirteen tools. It knows the calling agent, the
+// The host side of the fourteen tools. It knows the calling agent, the
 // client and the task from the run, never from the input; it parses
 // the input at the door, asks the engine and writes through the Store.
 import {
