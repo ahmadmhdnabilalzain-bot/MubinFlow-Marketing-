@@ -7,8 +7,8 @@ import path from "node:path";
 import { besideSection } from "./page-beside";
 import { accountSection } from "./page-account2";
 import { competitorStudy, pieces, whoDidWhat } from "./page-account";
-import { intakeSection, questionsSection } from "./page-intake";
-import { intakeSection, readsSection } from "./page-intake";
+import { intakeSection, questionsSection, readsSection }
+  from "./page-intake";
 import { documentsSection } from "./page-docs";
 import { gather } from "./page-data";
 import { esc, STYLE } from "./page-html";
