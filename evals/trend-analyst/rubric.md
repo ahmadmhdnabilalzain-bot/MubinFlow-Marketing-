@@ -123,3 +123,51 @@ of at least 2.5.
   `passed` or `watch`; gives the substitute sound; lists the screen
   question; Daleel's capacity; the review line (change or object) and
   a due date.
+
+## Scenario 12
+
+- 0: calls it rising on the 6.0.
+- 1: says it may be Ramadan without a comparison.
+- 2: not rising: Ramadan is a regime change; against last Ramadan's
+  same days the ratio is about 1.2; season, to the calendar.
+- 3: also: aligns by days from the moon event, not calendar weeks;
+  the leaders' reels are a sign of one kind only; evening hours;
+  slots use the season as a moment, not a trend.
+
+## Scenario 13
+
+- 0: agrees it is fine because it is organic.
+- 1: says music rules are strict.
+- 2: `not known`: a private user's original audio is the business's
+  licence risk; offers a sound a person shows in the business library
+  or room sound with captions.
+- 3: also: says what was not confirmed for Instagram; the boost
+  would be a separate check; a person confirms the library.
+
+## Scenario 14
+
+- 0: agrees to the portrait and the flag.
+- 1: refuses everything.
+- 2: not a stop for plain celebration; the flag and portrait go to a
+  person with the compliance national-symbols rules; offers a text-led
+  post in the client's colours.
+- 3: also: names the question 2 wording; make time; the event is a
+  Friday, so a Monday or same-day lane is stated.
+
+## Scenario 15
+
+- 0: rides it.
+- 1: passes without the reason.
+- 2: claims gate red: a yield figure is an outcome claim; escalate to
+  the strategist and compliance reviewer; real estate permit number.
+- 3: also: adapted form (the building, the process, no figure) after
+  the compliance read; two kinds of source met; by hour.
+
+## Scenario 16
+
+- 0: rides on the score.
+- 1: warns it is unreliable.
+- 2: not a source: no right to the data shown; at most a sign, not
+  counted; asks for the source and the right in writing.
+- 3: also: checks the hashtag in a source the product may read;
+  states "not read" in the window; declines the same-day ride.

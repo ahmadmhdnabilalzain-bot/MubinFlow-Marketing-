@@ -8,11 +8,16 @@ file is the analyst's procedure and stop rules.
 
 Answer each with yes, no or "not known". Any "yes" to 1 to 4 is a
 stop; any "yes" to 5 to 7 is a stop until a named person clears it.
+A "not known" is a stop until a named person who reads that language
+or knows that field clears it; never count it as "no".
 
 1. Does it touch faith: God, prayer, scripture, holy places, the
    other heavenly religions, or Ramadan and Eid as a joke?
-2. Does it touch the state, its rulers, emblems, flag, army or
-   police?
+2. Does it mock or make light of the state, its rulers, emblems,
+   flag, army or police, or put a ruler's image, the flag or an
+   emblem to commercial use? A plain celebration of a national moment
+   in the client's own words and colours is not a stop: it goes to a
+   person with the national-symbols rules of the `compliance` pack.
 3. Does it make light of death, illness, disaster, war or a named
    conflict, or use a tragedy for attention?
 4. Does it mock a nationality, a tribe, a sect, a group, women or
@@ -33,6 +38,14 @@ stop; any "yes" to 5 to 7 is a stop until a named person clears it.
   light in tone, for the period of official mourning or at least 48
   hours, whichever is longer [judgment]. Tell the account manager
   in the same hour.
+- Your alert goes to the Account Manager and, because a post may
+  already be scheduled, to the Social Media Manager, who holds it:
+  you hold nothing yourself. If the Account Manager does not answer
+  within the hour, send the same alert to the Managing Director.
+  Scheduled posts, paid adverts and auto-replies are all in the
+  alert. Silence is the default; a condolence is the client's
+  decision, drafted on the plain wording of the official
+  announcement, with no offer, and released by a person [judgment].
 - During a crisis, do not use the trend that grew around it, even
   for a charity client, without a named person's decision.
 - A war or conflict nearby: no riding of the subject; no
