@@ -109,8 +109,13 @@
       "templates": [
         "design-deliverable",
         "production-plan",
-        "video-deliverable",
         "assessment-design"
+      ],
+      "handedOver": [
+        {
+          "artifact": "video-deliverable",
+          "to": "film-editor"
+        }
       ]
     },
     "arabic-editor": {
@@ -133,11 +138,19 @@
       "templates": [
         "content-calendar",
         "video-brief",
-        "community-rules",
         "publishing-log",
-        "engagement-log",
         "social-report",
         "assessment-social"
+      ],
+      "handedOver": [
+        {
+          "artifact": "community-rules",
+          "to": "community-manager"
+        },
+        {
+          "artifact": "engagement-log",
+          "to": "community-manager"
+        }
       ]
     },
     "performance-lead": {
@@ -228,6 +241,94 @@
         "performance-report",
         "client-report",
         "learning-log"
+      ]
+    },
+    "generation-specialist": {
+      "kind": "role",
+      "awaitingPack": true,
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": [
+        "generation-plan"
+      ]
+    },
+    "film-editor": {
+      "kind": "role",
+      "awaitingPack": true,
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": [
+        "rough-cut",
+        "video-deliverable"
+      ]
+    },
+    "colourist": {
+      "kind": "role",
+      "awaitingPack": true,
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": [
+        "grade-pass"
+      ]
+    },
+    "sound-designer": {
+      "kind": "role",
+      "awaitingPack": true,
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": [
+        "sound-pass"
+      ]
+    },
+    "compositor": {
+      "kind": "role",
+      "awaitingPack": true,
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": [
+        "composite-pass"
+      ]
+    },
+    "quality-reviewer": {
+      "kind": "role",
+      "awaitingPack": true,
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": []
+    },
+    "trend-analyst": {
+      "kind": "role",
+      "awaitingPack": true,
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": [
+        "trend-watch"
+      ]
+    },
+    "community-manager": {
+      "kind": "role",
+      "awaitingPack": true,
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": [
+        "community-rules",
+        "engagement-log"
       ]
     },
     "uae-market": {

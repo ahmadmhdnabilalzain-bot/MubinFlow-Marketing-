@@ -31,6 +31,10 @@ heading for heading.
 - Brief line: the line of the brief this piece answers.
 - Leading piece: yes or no. Yes when the creative brief names it the
   campaign's leading piece (pass mark 90); otherwise no (85).
+- Declares: `piece-is-generated` when any route below is generated (it
+  starts the generation plan); `piece-needs-compositing` when a real
+  product or plate is laid into a generated scene (it starts the
+  composite pass); none otherwise.
 
 ## Destinations
 Markdown table, one row per file wanted: Destination id | Placement |

@@ -353,7 +353,10 @@ test('every never row naming a role pack is in that agent file', () => {
 test('every consumer of every produced artifact is in the file', () => {
   const arts = JSON.parse(fs.readFileSync(
     path.join(ROOT, 'org/artifacts.json'), 'utf8')).artifacts;
+  const packs = JSON.parse(fs.readFileSync(
+    path.join(ROOT, 'org/packs.json'), 'utf8')).packs;
   for (const a of arts) {
+    if (packs[a.producer]?.awaitingPack) continue;
     const text = fs.readFileSync(
       path.join(ROOT, `agents/${a.producer}/agent.md`), 'utf8');
     const at = text.indexOf(`- \`${a.id}\`: `);

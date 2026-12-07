@@ -12,6 +12,11 @@ export const OLD_HEADINGS = ['hand-off notes', 'handover', 'hand-over',
   'risks and dependencies'];
 const HEADER_KEYS = ['Client', 'Version', 'Author', 'Status'];
 
+// A document whose maker changed, whose template waits in this pack
+// for the new maker's pack (org/packs.json `handedOver`).
+export const handedOver = (ctx, art) => (ctx.cfg.handedOver ?? [])
+  .some((h) => h.artifact === art.id && h.to === art.producer);
+
 export function loadArtifacts(root) {
   const file = path.join(root, 'org', 'artifacts.json');
   try {
@@ -98,6 +103,7 @@ function fileProblems(ctx, f, art, id) {
   const bad = (line, msg) => problem('frame', ctx.show(f.rel), line, msg);
   if (!art) return [bad(null, `no artifact "${id}" in org/artifacts.json`)];
   if (art.producer !== ctx.id) {
+    if (handedOver(ctx, art)) return [];
     return [bad(null, `artifact ${id} is produced by ${art.producer}`)];
   }
   return [
