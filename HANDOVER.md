@@ -416,6 +416,25 @@ proof on the owner's own company.
   entry linked to its client and document; the study's and the
   month's costs are summed for the operator; `/operator/costs`;
   `tools/run-costs.mjs` reads a run folder).
+- MERGED 2026-12-07 08:00 UTC after the lead's joined check:
+  `claude/p6-host-2` (the production host, round two: the queued
+  runner in its ports and the step carried through the queue;
+  `openClient`; one composition of the services used by the
+  pilot, the application and the host; a budget hold waits and
+  never fails a run; capability rows by connector; each tool
+  given its real part; Blender the final engine; one injected
+  clock everywhere, proved at other hours and dates),
+  `claude/p6-app` (the application on that host: sign-in by an
+  e-mail link, accounts linked through each connector's sign-in,
+  the client's questions as a screen, plan and tiers as priced
+  lines, orders and invoices, a returned piece's new version, an
+  unsubscribe page; English and Arabic), `claude/p-roster-chain`
+  (creative direction starts by itself each period; from a
+  released calendar the product's own rules lead to every
+  document of a picture, a carousel and a film), and
+  `claude/p1-use-2` (leaders' figures required only where a
+  source can read them now; the win plan may rest on observed
+  facts and is never blocked for want of a source).
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on
