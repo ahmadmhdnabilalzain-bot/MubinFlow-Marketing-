@@ -1,11 +1,9 @@
 // The picture export's own types. A picture is exported from a signed
 // design deliverable's master through each platform's delivery
 // profile; the plan says which ratios the piece was designed for.
-import type { CheckResult, DeliveryProfile } from
-  "@payroll/marketing-delivery-profiles";
-
-/** A ratio as the plan writes it: `4:5`, `1:1`, `9:16`, `1.91:1`. */
-export type RatioText = string;
+import type {
+  CheckResult, DeliveryProfile, RatioText,
+} from "@payroll/marketing-delivery-profiles";
 
 /** The master: lossless (a PNG), and the ratio it was made at. */
 export type PictureMaster = { file: string; ratio: RatioText };

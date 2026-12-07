@@ -33,6 +33,11 @@
               "type": "string",
               "enum": ["piece-is-generated", "piece-needs-compositing"]
             }
+          },
+          "ratios": {
+            "maxItems": 8,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema19"}
           }
         },
         "required": [
@@ -47,19 +52,19 @@
       "destinations": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema19"}
+        "items": {"$ref": "#/$defs/__schema20"}
       },
       "routes": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema21"}
+        "items": {"$ref": "#/$defs/__schema22"}
       },
       "editAndMotion": {
         "anyOf": [
           {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema22"}
+            "items": {"$ref": "#/$defs/__schema23"}
           },
           {
             "type": "object",
@@ -85,7 +90,7 @@
               "languages": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema20"}
+                "items": {"$ref": "#/$defs/__schema21"}
               }
             },
             "required": ["where", "rows", "languages"],
@@ -133,7 +138,7 @@
       "steps": {
         "type": "object",
         "properties": {
-          "pieceEstimate": {"$ref": "#/$defs/__schema23"},
+          "pieceEstimate": {"$ref": "#/$defs/__schema24"},
           "steps": {
             "type": "array",
             "items": {
@@ -157,7 +162,7 @@
                   ]
                 },
                 "provider": {"type": "string", "minLength": 1, "maxLength": 60},
-                "estimate": {"$ref": "#/$defs/__schema23"},
+                "estimate": {"$ref": "#/$defs/__schema24"},
                 "requestSheet": {
                   "type": "string",
                   "minLength": 1,
@@ -181,17 +186,17 @@
       "rightSize": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema24"}
+        "items": {"$ref": "#/$defs/__schema25"}
       },
       "rights": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema25"}
+        "items": {"$ref": "#/$defs/__schema26"}
       },
       "whoDoesWhat": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema26"}
+        "items": {"$ref": "#/$defs/__schema27"}
       },
       "planScore": {
         "type": "object",
@@ -647,17 +652,21 @@
         "additionalProperties": false
       },
       "__schema19": {
+        "type": "string",
+        "pattern": "^\\d+(\\.\\d+)?:\\d+(\\.\\d+)?$"
+      },
+      "__schema20": {
         "type": "object",
         "properties": {
           "destinationId": {"type": "string", "minLength": 1, "maxLength": 20},
           "placement": {"type": "string", "minLength": 1, "maxLength": 160},
-          "language": {"$ref": "#/$defs/__schema20"}
+          "language": {"$ref": "#/$defs/__schema21"}
         },
         "required": ["destinationId", "placement", "language"],
         "additionalProperties": false
       },
-      "__schema20": {"type": "string", "enum": ["en", "ar"]},
-      "__schema21": {
+      "__schema21": {"type": "string", "enum": ["en", "ar"]},
+      "__schema22": {
         "type": "object",
         "properties": {
           "part": {"type": "string", "minLength": 1, "maxLength": 160},
@@ -675,7 +684,7 @@
         "required": ["part", "route", "reason"],
         "additionalProperties": false
       },
-      "__schema22": {
+      "__schema23": {
         "type": "object",
         "properties": {
           "kind": {
@@ -688,12 +697,12 @@
         "required": ["kind", "where", "rows"],
         "additionalProperties": false
       },
-      "__schema23": {
+      "__schema24": {
         "type": "integer",
         "minimum": 0,
         "maximum": 9007199254740991
       },
-      "__schema24": {
+      "__schema25": {
         "type": "object",
         "properties": {
           "destinationId": {"type": "string", "minLength": 1, "maxLength": 20},
@@ -703,7 +712,7 @@
         "required": ["destinationId", "ceiling", "sizeAsked"],
         "additionalProperties": false
       },
-      "__schema25": {
+      "__schema26": {
         "type": "object",
         "properties": {
           "right": {"type": "string", "minLength": 1, "maxLength": 200},
@@ -739,7 +748,7 @@
         "required": ["right", "kind", "howMet", "reference"],
         "additionalProperties": false
       },
-      "__schema26": {
+      "__schema27": {
         "type": "object",
         "properties": {
           "task": {"type": "string", "minLength": 1, "maxLength": 200},

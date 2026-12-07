@@ -8,16 +8,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  checkFile, getProfile, measureFile, type DeliveryProfile,
+  checkFile, getProfile, measureFile, ratioValue, shapeFor,
+  type DeliveryProfile, type RatioText, type Shape,
 } from "@payroll/marketing-delivery-profiles";
 import { colourCheck } from "./picture-check";
 import { encodePicture } from "./picture-encode";
-import {
-  ratioNamed, ratioValue, shapeFor, type Shape,
-} from "./picture-ratio";
 import type {
   PictureAnswer, PictureFile, PictureRefusal, PictureRequest,
-  PictureSource, RatioText,
+  PictureSource,
 } from "./picture-types";
 
 type Placement = { p: DeliveryProfile; shape: Shape };

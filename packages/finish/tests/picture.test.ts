@@ -11,10 +11,13 @@ import {
   checkFile, getProfile, measureFile,
 } from "@payroll/marketing-delivery-profiles";
 import { execFileSync } from "node:child_process";
-import { colourCheck, exportPicture, type PictureRender } from "../src";
+import {
+  colourCheck, exportPicture, type PictureRender,
+} from "../src";
 import { BRAND, poster } from "./picture-kit";
 
-const dir = process.env.PIC_DIR ?? fs.mkdtempSync(path.join(os.tmpdir(), "picture-"));
+const dir = process.env.PIC_DIR
+  ?? fs.mkdtempSync(path.join(os.tmpdir(), "picture-"));
 afterAll(() => {
   if (!process.env.KEEP_PICTURES) fs.rmSync(dir, { recursive: true });
 });
@@ -83,7 +86,7 @@ describe("a picture, exported through its platform's profile", () => {
     if (!r.ok) expect(r.refusals[0]!.why).toMatch(/not enlarged/);
   });
 
-  it("writes a carousel's slides in order, and only to a carousel", async () => {
+  it("writes a carousel in order, and only to one", async () => {
     const two = path.join(dir, "second.png");
     poster(two, 2160, 2160);
     const slides = [master, two].map((file) => ({

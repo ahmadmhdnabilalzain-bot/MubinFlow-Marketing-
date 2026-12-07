@@ -1,7 +1,9 @@
 // Which designed ratio serves a placement, and at what size: never a
 // stretch, never a crop the plan did not design. Pure: no files.
-import type { DeliveryProfile } from "@payroll/marketing-delivery-profiles";
-import type { RatioText } from "./picture-types";
+import type { DeliveryProfile } from "./types";
+
+/** A ratio as a plan writes it: `4:5`, `1:1`, `9:16`, `1.91:1`. */
+export type RatioText = string;
 
 /** The width a placement without a stated size is written at: the
  * product's own choice, the platforms' pages state none. */
@@ -15,15 +17,6 @@ export function ratioValue(t: RatioText): number | null {
   if (!m) return null;
   const v = Number(m[1]) / Number(m[2]);
   return Number.isFinite(v) && v > 0 ? v : null;
-}
-
-/** The ratio of a size, as the text of the nearest designed one. */
-export function ratioNamed(w: number, h: number,
-  designed: RatioText[]): RatioText | undefined {
-  return designed.find((d) => {
-    const v = ratioValue(d);
-    return v !== null && Math.abs(v - w / h) / v <= SAME;
-  });
 }
 
 type Range = { min: number; max: number; label: string };
