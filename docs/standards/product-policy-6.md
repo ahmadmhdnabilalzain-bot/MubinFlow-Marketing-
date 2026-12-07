@@ -2,6 +2,12 @@
 
 Part 6 of 7.
 
+#### `measurement-plan`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief, access-checklist, agency-recommendation.
+
 #### `budget-allocation`
 Service: always. Cadence: monthly.
 Client approval: always. Release: yes, by person.
@@ -279,9 +285,3 @@ Client approval: always. Release: yes, by person.
 Screen: queue, with the action it feeds.
 Needs: landing-page-spec, copy-deliverable, design-deliverable,
 measurement-plan.
-
-#### `qa-report`
-Service: website. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: landing-page-build, landing-page-spec, measurement-plan.

@@ -18,6 +18,28 @@ export const CLIENT = "demo-bakery";
 export const tempRun = () =>
   mkdtempSync(path.join(tmpdir(), "pilot-test-"));
 
+const money = (fils: number) => `${Math.floor(fils / 100)}.${
+  String(fils % 100).padStart(2, "0")}`;
+
+/** Where the client entered budgets, the standard tier carries them,
+ * the lean tier half and the ambitious tier double. */
+async function shaped(r: { dispatch: (n: string, i: unknown) =>
+  Promise<{ text: string }> }, tiers: { monthlyContent: string;
+  monthlyBoosting: string }[]) {
+  const q = await r.dispatch("intake_read", { part: "budgets" });
+  const j = JSON.parse(q.text.split("\n")[1] ?? "{}");
+  const list = j.output?.intake?.budgets ?? [];
+  const b = list.at(-1)?.budgets;
+  if (!b) return;
+  const f = (m: string) => Number(m.replace(".", ""));
+  [[0.5, 0], [1, 1], [2, 2]].forEach(([k, i]) => {
+    tiers[i!]!.monthlyContent = money(Math.round(f(b.contentCreating)
+      * k!));
+    tiers[i!]!.monthlyBoosting = money(Math.round(f(b.boostingAndOthers)
+      * k!));
+  });
+}
+
 /** The model of a test: it makes the calls the step asks for. */
 export function scripted(seen: MarketingTask[] = [],
   opts: { excess?: number } = {}):
@@ -36,6 +58,7 @@ export function scripted(seen: MarketingTask[] = [],
       const tiers = (doc?.body as { tiers?: { monthlyContent: string;
         buys: { kind: string; perWeek: number }[] }[] } | undefined)?.tiers;
       if (t.artifact === "agency-recommendation" && tiers) {
+        await shaped(r, tiers as never);
         for (const x of tiers) {
           const q = await r.dispatch("intake_read", { part: "sizing",
             budget: x.monthlyContent, days: 30 });
