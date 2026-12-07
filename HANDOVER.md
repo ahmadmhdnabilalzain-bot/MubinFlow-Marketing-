@@ -226,6 +226,24 @@ proof on the owner's own company.
   reviewer closes its own points; the maker answers each; after
   two returns the signer decides; agreed reviewers are not asked
   again for untouched parts).
+- MERGED 2026-12-07 01:15 UTC after the lead's check:
+  `claude/p-roster` with the eight `claude/pack-*` branches: 26
+  agents (generation specialist, film editor, colourist, sound
+  designer, compositor, quality reviewer, trend analyst,
+  community manager), the film path as documents, the
+  paid-request rule, reviewers that follow the piece. The eight
+  new packs have not yet been examined independently.
+- MERGED 2026-12-07 01:30 UTC after the lead's joined check:
+  `claude/p1-join` (Phase 1's five units as one: one public
+  figures port routed to Meta, Google or the data provider; the
+  pilot linked for real by a named variable; maps data kept as
+  identifiers only; a 13th tool `targets_project`),
+  `claude/p4-app-client` (the client's side of `apps/web`:
+  set-up, what waits, preview of a piece, approve or say no with
+  a comment through a real service, figures on made-up series),
+  `claude/p5-x`, `claude/p5-gbp` (connectors for X and Google
+  Business Profile), `claude/p6-brand-kit` (a logo system as true
+  vectors with checks, built by code).
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on

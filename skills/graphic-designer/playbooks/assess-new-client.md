@@ -110,7 +110,7 @@ Each of these passes on evidence:
 - every opportunity names its findings, effort, what it waits on and
   when it can start;
 - "Not assessed" lists every page, fact and file you could not reach;
-- no number is promised as a result.
+- no result is guaranteed.
 
 ## Output
 

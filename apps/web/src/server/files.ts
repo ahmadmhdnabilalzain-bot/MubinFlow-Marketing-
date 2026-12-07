@@ -1,7 +1,6 @@
 // Kept files, served only to a seat that may open them. The operator
 // opens any file of any client. A client's person opens a file of
-// their own client only when a page of theirs names it: part W2 adds
-// the previews it shows to `clientMayOpen`.
+// their own client only when a post of theirs names it.
 import { kit } from "./host";
 import type { Seat } from "./seat";
 
@@ -9,9 +8,16 @@ const TYPES: Record<string, string> = { png: "image/png",
   jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp",
   gif: "image/gif", mp4: "video/mp4", webm: "video/webm" };
 
-async function clientMayOpen(_seat: Seat, _client: string,
-  _ref: string): Promise<boolean> {
-  return false;
+/** A client's person opens a file of their own client only when a
+ * post of theirs names it, or it is one of their uploads. */
+async function clientMayOpen(_seat: Seat, client: string,
+  ref: string): Promise<boolean> {
+  const k = await kit();
+  const posts = await k.ports.store.list(client, "post");
+  if (posts.ok && posts.records.some((r) =>
+    r.record.media.includes(ref))) return true;
+  const intake = await k.ports.store.get(client, "intake", client);
+  return intake.ok && intake.record.files.some((f) => f.ref === ref);
 }
 
 export async function fileAllowed(seat: Seat, client: string,

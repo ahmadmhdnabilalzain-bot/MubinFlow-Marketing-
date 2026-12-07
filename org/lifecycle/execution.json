@@ -2,6 +2,7 @@
   "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
   "stage": "execution",
   "order": [
+    "trend-watch",
     "community-rules",
     "engagement-log",
     "publishing-log",
@@ -19,6 +20,13 @@
     "email-campaign"
   ],
   "artifacts": {
+    "trend-watch": {
+      "needs": [{ "artifact": "research-dossier", "status": "signed-off" }],
+      "cadence": "weekly",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["content-calendar"]
+    },
     "community-rules": {
       "needs": [
         { "artifact": "brand-guidelines", "status": "signed-off" },

@@ -67,6 +67,8 @@ click and booking rate in weeks 1 and 2).
 - Forecast in AED and counts, with the range, and revise it each week
   in the `optimisation-plan`.
 - Never forecast beyond the allowable CPA to flatter a target.
+- A client's growth targets (reach, visits) are the engine's projection,
+  a range with its basis; never write one by hand, never guarantee it.
 - If the base case misses the client goal, say so first and list the
   levers: budget, offer, conversion rate, sales follow-up speed.
 - Do not extrapolate a spend step linearly; use the marginal view

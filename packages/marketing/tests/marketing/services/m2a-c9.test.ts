@@ -68,7 +68,7 @@ describe("C9: a release request carries its payload", () => {
     if (!st.ok) throw new Error(st.message);
     await r.ports.store.replace(CLIENT, "settings", { ...st.record,
       replies: "agents" }, st.version);
-    const run = await runFor(r, "social-media-manager", "start",
+    const run = await runFor(r, "community-manager", "start",
       "community-rules");
     return { r, host: run.host };
   }

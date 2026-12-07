@@ -28,7 +28,7 @@ function rowProblems(at, row, found) {
   return out;
 }
 
-export function checkReleaseFlag(root, arts, lifecycle) {
+export function checkReleaseFlag(root, arts, lifecycle, packs = {}) {
   const out = [];
   for (const a of arts) {
     const row = lifecycle.artifacts?.[a.id];
@@ -37,8 +37,10 @@ export function checkReleaseFlag(root, arts, lifecycle) {
     const at = `artifact ${a.id}`;
     const file = path.join(root, rel);
     const exists = fs.existsSync(file);
-    if (!exists) out.push(`${at}: template ${rel} is missing`);
-    out.push(...rowProblems(at, row, exists ? hasReleaseLine(file) : null));
+    const wait = packs[a.producer]?.awaitingPack === true;
+    if (!exists && !wait) out.push(`${at}: template ${rel} is missing`);
+    const found = exists && !wait ? hasReleaseLine(file) : null;
+    out.push(...rowProblems(at, row, found));
   }
   return out;
 }

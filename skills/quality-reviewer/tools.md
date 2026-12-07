@@ -1,0 +1,83 @@
+# Tools the Quality Reviewer uses
+
+Verified: 2026-12-06. Features, limits and prices change; confirm in
+the host before relying on a detail. You use the host's records and
+the viewer; you call no paid generation service yourself.
+
+## The viewer
+
+- **Frames viewer**: takes sampled frames or a still picture and
+  answers the fixed questions that do not need sound; for sound it
+  answers that it cannot hear. Use it for `artefacts`, `product-true`,
+  `words-on-screen-readable`, `motion` on a clip, and for a picture's
+  three attention questions.
+- **Watch-and-hear viewer**: where the host has it, takes the film
+  whole with its sound and answers every question. The model is a
+  setting; the provider samples video at one frame a second by
+  default and says it can miss rapid motion [S11]. A paid call: one
+  viewing is paid once; ask it once on the final file.
+- **Both**: the host can ask both and keep the stricter answer to
+  each question. Use for a film that goes to a paid broadcast spot.
+- Pitfalls: a model judge has position, verbosity and self-enhancement
+  biases [S10]; ask each attempt alone, never two together; do not
+  tell it what the piece is for. See
+  [viewer](frameworks/reading-the-viewer.md).
+
+## Measures the host gives
+
+- **Technical data**: size, ratio, format, length, frame rate,
+  resolution, audio streams.
+- **Shot boundaries and difference scores** between frames at full
+  frame rate: jumps, unasked cuts, held frames. They show where, not
+  whether motion looks natural.
+- **Loudness, true peak and clipping** by the ITU-R BS.1770 method
+  [S3]. Broadcast practice is -23 LUFS integrated with a tolerance
+  and -1 dBTP maximum [S4]; each destination's figure is in the
+  delivery sheet and in platform-specs, not here.
+- **Timed transcript** of speech: the transcriber's reading, which can
+  be wrong; a wrong word is first a question about the sound.
+- **Flash check**: three flashes in one second is the general limit
+  [S1]; guidance on seizures from flashing and patterns is in
+  ITU-R BT.1702 [S5].
+
+## The host's records
+
+- **The signed `generation-plan`**: your source for each asset's rows,
+  references, settings, `after`, `attempts` and fall-backs. The host
+  allows a paid request only for an asset of a signed plan and within
+  its estimate.
+- **The attempt record**: each attempt's number, file, cost and your
+  verdict; the first-attempt share is read from it.
+- **The claims log and source log**: strings and licences you compare
+  against.
+- **The reference sheet**: the leaders' pieces and what was seen in
+  them, for the side-by-side.
+
+## What a provider's lifecycle tells you
+
+- A request ends `completed`, `failed`, `nsfw` (rejected by content
+  moderation) or `canceled` [S16]. `failed` and `nsfw` are not
+  charged and any reserve is refunded; a queued request cancelled is
+  refunded [S15]. A completed call that is poor is spent: review it
+  before anything else is submitted.
+- Files are kept for a limited time (seven days at the provider's
+  stated policy [S15]); the host stores them; ask it for the file by
+  request id, never rely on the provider's link.
+- A prompt with quotation marks can make a model draw the quoted
+  words [S17]: when a refusal is `TEXT-DRAWN`, read the request for
+  quotes first.
+
+## Provenance
+
+A file made by a model can carry a standard marker in its content
+credentials, the value `trainedAlgorithmicMedia` [S14]. Check the
+marker is present where the host adds it, and that a composited or
+edited file keeps its history; a missing marker is a note to the
+operations manager, not a reason to refuse a picture.
+
+## Pitfalls
+
+- A viewer that is "always clean": check it was asked.
+- A transcript treated as the voice.
+- A mix sheet's loudness cited as a measure of the export.
+- Reviewing the review copy (timecode burned in) as the final file.

@@ -440,7 +440,9 @@
       "accounts": [
         {
           "account": "Instagram, 8,100 followers, two posts a week",
-          "owner": "The clinic"
+          "owner": "The clinic",
+          "origin": "linked-from-site",
+          "confirmation": "asked"
         },
         {
           "account": "Google Business Profile, 4.3 from 212 reviews",

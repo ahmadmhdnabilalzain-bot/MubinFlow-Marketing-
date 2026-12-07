@@ -1,0 +1,49 @@
+# Mix the piece
+
+Read when balancing speech, music and effects and setting loudness.
+
+**Trigger:** voice, effects and music are placed on the locked cut.
+**Inputs:** the `sound-pass` so far; the platform's loudness and peak
+from [platform-specs](../../platform-specs/SKILL.md); the loudness
+detail in [video-editing](../../video-editing/SKILL.md).
+**Output:** the `mix` section: platform, target and measured
+loudness, true peak, voice gap, duck, method; and the `stems`.
+
+## Steps
+
+1. Take the target per destination from its written specification;
+   without one, record the default used as an assumption (social:
+   about -14 LUFS, -1 dBTP). Done when each destination has a line.
+2. Level the voice lines to one loudness; set the voice stem. Done when
+   short-term loudness of speech varies by at most 3 LU.
+3. Add the bed, then effects, at the gaps of the levels framework.
+   ([levels](../frameworks/levels-ducking-and-bands.md))
+4. Duck the music from the speech windows: depth 6 to 12 dB, default 8;
+   join windows under 0.6 s; low cut 150 Hz in speech.
+5. Carve 3 dB at 2 to 4 kHz on music; check masking by stem gaps.
+6. Limit, then set loudness with two passes; export. Done when the
+   exported file is measured, not the timeline.
+7. Check: voice gap in speech is 12 dB or more; true peak at or under
+   the ceiling; the limiter works no more than 3 dB at the peaks; the
+   mono fold drops loudness by 3 LU or less.
+8. Export stems at -6 dBFS peak or lower; one stem per role (voice,
+   music, effects, bed).
+
+## Decision points
+
+- Off the target by under 1 LU: change the final gain. More: revisit
+  the mix.
+- A limiter above 3 dB: lower the voice start level.
+- Two destinations with targets more than a few LU apart (broadcast and
+  social): separate mixes from the stems.
+- The voice gap under 12 dB: lower music first, then carve, then
+  duck deeper.
+
+## Failure modes
+
+- Judging by the timeline meter.
+- Music swell at the end that sets the short-term maximum.
+- A fade that buries the last word: hold the voice, then fade.
+- A claim that the mix "meets the standard": give the measured values.
+
+**Effort:** 30 to 60 minutes.
