@@ -26,7 +26,11 @@ this file gives the rule for choosing the level.
   child safety, a data leak, impersonation with money lost, an insult
   to religion or the state. Route: phone to the Account Manager and
   the client's named person; public replies stop; clock: 15 minutes,
-  any hour.
+  any hour. One exception: a single insult to religion, the state or
+  the rulers is hidden on sight, and the Account Manager is told
+  inside 60 minutes in duty hours and at the next duty start at night;
+  it moves to the 15-minute clock when others repost it, press asks
+  or a regulator is named.
 
 ## Rule for choosing the level
 

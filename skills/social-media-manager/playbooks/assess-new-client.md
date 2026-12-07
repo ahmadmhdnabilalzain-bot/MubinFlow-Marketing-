@@ -71,6 +71,17 @@ shows little) and the web tools (read, never seen).
     feel first, write "Not assessed" and "Do not", run the quality
     gate and send it to the Account Manager.
 
+## Two tracks
+
+The three opportunities cover two tracks: foundations (a fixed link,
+an overdue reply, a profile that disagrees with the site) and growth
+(audience and content). At least one opportunity is growth work that
+can start in week one on what needs no access and no unproved claim:
+who the business is, how it works, what it knows, its people and its
+craft. Caution is about claims, not speed: a claim that needs proof
+waits for its proof; content that makes no such claim does not wait.
+If every opportunity is foundations, say why no growth work can start.
+
 ## Grading
 
 - **observed**: in a picture or fact from a look in this task, or a
@@ -116,9 +127,11 @@ Each of these passes on evidence:
 - each count names its sample (which posts, which reviews);
 - each opportunity names its findings, effort, what it waits on and
   when it can start;
+- at least one growth opportunity can start in week one, or the
+  assessment says which claim or access holds each one;
 - "Not assessed" lists every profile or fact not reached and what
   would let it be judged;
-- no number is promised.
+- no result is guaranteed.
 
 ## Output
 
@@ -133,6 +146,8 @@ Each of these passes on evidence:
 - **Writing as though the insights were open**: "reach is falling".
 - **Advising a new platform** the client cannot feed.
 - **Ruling on a regulated post** instead of listing it.
+- **Holding all audience work behind fixes**: the first run waited
+  until month three. Name the claim that holds a post, or let it go.
 - **Counting a handful of posts as a pattern**: state the sample.
 
 ## Effort expected

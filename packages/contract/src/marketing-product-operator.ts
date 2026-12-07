@@ -19,13 +19,13 @@ const Tax = z.discriminatedUnion("status", [
 const unit = z.number().min(0).max(1);
 
 /** The operator's settings. One record for the service. The ledger
- * gives a default only for the first five (3, 2, 2, 30 days, 7 days);
+ * gives a default only for the first five (5, 2, 2, 30 days, 7 days);
  * every other field is required. `transcriptThresholds.fail` is the
  * share of words, 0 to 1, that may differ from the script before an
  * unsure transcript counts as a failed one; a transcript passes only
  * when it is the script word for word. */
 export const MarketingOperatorSettings = z.strictObject({
-  multiplier: z.number().int().min(1).default(3),
+  multiplier: z.number().int().min(1).default(5),
   attemptsPerStep: z.number().int().min(1).default(2),
   pieceCeilingFactor: z.number().int().min(1).default(2),
   masterKeptDays: z.number().int().min(1).default(30),

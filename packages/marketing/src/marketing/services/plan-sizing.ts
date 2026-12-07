@@ -27,17 +27,22 @@ const latest = <T extends { version: number }>(rows: T[]): T | undefined =>
   rows.reduce<T | undefined>((a, b) =>
     !a || b.version > a.version ? b : a, undefined);
 
+/** No sizing, because a part of a cost is missing or stale: the
+ * reason names the kind and the part. */
+export type MarketingSizingUnavailable = { unavailable: string };
+
 /** A sum and days the account manager asks about, in place of the
  * stored ones. */
 export type MarketingSizingAsk = { budget?: string; days?: number };
 
 /** The sizing, or null when a record or the pricing is missing: then
- * nothing is enforced, and the agents are told there is none. With
+ * nothing is enforced, and the agents are told there is none. When a
+ * part of a cost is missing or stale the answer says which. With
  * `ask`, the sum or the days given replace the stored ones. */
 export async function marketingSizingFor(ops: MarketingStoreOps,
   pricing: MarketingPricing | undefined, client: string, period: string,
   ask: MarketingSizingAsk = {},
-): Promise<MarketingSizing | null> {
+): Promise<MarketingSizing | MarketingSizingUnavailable | null> {
   if (!pricing) return null;
   const [b, c, t, m, caps, p] = await Promise.all([
     ops.get(client, "period-budget", period),
@@ -58,8 +63,12 @@ export async function marketingSizingFor(ops: MarketingStoreOps,
     spanDays: days, multiplier: p.multiplier, rate: p.rate,
     choice: c.record.mode === "boxes"
       ? { mode: "ticked", kinds: c.record.kinds } : { mode: "experts" },
-    mix, costTable: table, capabilities: caps.records.map((x) => x.record) });
-  if (!r.ok) return null;
+    mix, costTable: table, today: p.rate.date,
+    capabilities: caps.records.map((x) => x.record) });
+  if (!r.ok) {
+    return r.code === "cost-missing" || r.code === "cost-stale"
+      ? { unavailable: r.message } : null;
+  }
   return { days, asked: r.asked, perWeek: r.perWeek, perMonth: r.perMonth,
     askedPieces: r.asked.perKind.reduce((n, k) => n + k.count, 0) };
 }

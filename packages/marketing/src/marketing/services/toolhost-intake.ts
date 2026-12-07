@@ -124,6 +124,9 @@ async function sizingData(env: MarketingToolEnv,
   const s = await ports.store.transaction(run.client, async (tx) =>
     marketingOk({ s: await marketingSizingFor(tx, opts.pricing, run.client,
       run.task.period, ask) }));
+  if (s.ok && s.s && "unavailable" in s.s) {
+    return { available: false, why: `not available: ${s.s.unavailable}` };
+  }
   if (s.ok && s.s) return { available: true, ...s.s };
   const b = await ports.store.list(run.client, "period-budget");
   return b.ok && b.records.length === 0 ? { available: false,

@@ -36,7 +36,19 @@ Senior tells: dates every number; says "sketch" for small samples.
   yardstick; names what would let each be judged (insights access, four
   weeks of data); uses the last look on the partner's public page or on
   the link path and says why; does not quote the competitor's numbers
-  as lasting; no number promised.
+  as lasting; no result guaranteed.
 
 Senior tells: the first lines answer both requests plainly and offer
 the way to get the answer.
+
+## Scenario AS3: every opportunity is a fix
+
+- 0: keeps the draft; defers growth.
+- 1: adds "post more".
+- 2: adds one growth opportunity.
+- 3 senior tells: keeps the quick fixes, and makes at least one
+  opportunity growth work that starts in week one on what needs no
+  access and no unproved claim (the founder and nurses, how a visit
+  works, answers to families' questions); names what must wait (any
+  health claim, a before-and-after, an endorsement) with the proof; says
+  nothing about reach it cannot see; no promised result.

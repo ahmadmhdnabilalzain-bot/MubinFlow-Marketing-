@@ -1,5 +1,6 @@
 // The body shared by the nine assessments of a new client, made from
-// outside before any access is given, and the no-promise rule.
+// outside before any access is given, and the no-promise rule (the
+// agency promises no result of its own; see marketing-promises).
 import { z } from "zod";
 import { text } from "./primitives";
 import {
@@ -7,19 +8,11 @@ import {
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
+import { marketingPromises } from "./marketing-promises";
 import { marketingArtifact } from "./marketing-envelope";
 import type { MarketingArtifactId } from "./marketing-org";
 
-const PROMISE = [
-  /\bguarantee[sd]?\b/i, /\bpromis(e|es|ed|ing)\b/i,
-  /\bwill (double|triple|increase|grow|rank|reach|boost|multiply)\b/i,
-  /\b\d+(\.\d+)?\s?%\s+(more|increase|growth|uplift|lift|higher)\b/i,
-  /\bensure[sd]? (results|growth|sales|rankings?)\b/i,
-];
-
-/** Whether a sentence promises a result. */
-export const marketingPromises = (s: string): boolean =>
-  PROMISE.some((r) => r.test(s));
+export { marketingPromises };
 
 /** A text that promises no result. */
 export const marketingNoPromise = (max: number) =>

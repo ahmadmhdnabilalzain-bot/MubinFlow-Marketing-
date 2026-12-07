@@ -11,7 +11,10 @@ when a trend arrives in one language and must work in another.
   those characters, so set the place to the UAE every time [S2].
 - Spelling variants and synonyms are not caught: list the variants
   (with and without the definite article, with different hamza
-  forms, the Latin spelling) and compare them in one query [S2].
+  forms, the Latin spelling) and join them with the + key into one
+  term, so the series is their sum [S2]. A Topic, which groups terms
+  of one concept in any language, is a second route; read what it
+  includes before trusting it [S2].
 - Transliteration ("Arabizi") is common in chats and captions; read
   it as Arabic and add the usual spellings to the term list
   [judgment].

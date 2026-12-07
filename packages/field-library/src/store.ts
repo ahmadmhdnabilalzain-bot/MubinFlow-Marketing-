@@ -42,15 +42,48 @@ const JUDGING =
   /\b(weak|poor|bad at|worst|terrible|awful|incompetent|scam|fraud|fake)\b/i;
 const PHONE = /(\+?\d[\d\s().-]{8,}\d)/;
 
+/** A leader whose maps source keeps its identifier alone holds no
+ * rating, no score, and no name or address that its own pages did not
+ * give (named there, with where and when). */
+function keepOnlyWhatIsKeepable(r: FieldRecord): void {
+  for (const l of r.grades.flatMap((b) => [...b.leaders,
+    ...b.independentsBeside])) {
+    if (l.keptFrom !== "id-only") continue;
+    const at = `leader ${l.placeId}`;
+    if (l.score !== null) throw new Error(`${at}: a score is made from `
+      + "a rating the maps source's terms do not let be kept");
+    if (l.name !== null && l.name !== l.study?.name?.text) {
+      throw new Error(`${at}: its name did not come from its own pages`);
+    }
+    if (l.evidence.some((e) => e.kind === "signals")) {
+      throw new Error(`${at}: signals are made from a rating`);
+    }
+    const rating = l.evidence.find((e) => e.kind === "rating");
+    if (rating && !rating.value.startsWith("not kept")) {
+      throw new Error(`${at}: a rating is not kept`);
+    }
+    const place = l.evidence.find((e) => e.kind === "place");
+    const own = l.study?.address;
+    if (place && !place.value.startsWith("address not kept")
+      && !(own && place.value.startsWith(own.text))) {
+      throw new Error(`${at}: its address did not come from its own pages`);
+    }
+  }
+}
+
 /** What a record may hold: observations, not judgements; no private data. */
 export function checkRecord(r: FieldRecord): void {
+  keepOnlyWhatIsKeepable(r);
   const text = JSON.stringify(r.grades.flatMap((b) => [
     ...b.leaders, ...b.independentsBeside].map((l) => ({
     study: l.study, name: l.name, evidence: l.evidence.map((e) => e.value
       .replace(/"[a-z]+":[0-9.]+/g, "")) }))));
   const bad = JUDGING.exec(text);
   if (bad) throw new Error(`a record may not judge a business: "${bad[0]}"`);
-  if (PHONE.test(text)) throw new Error("a record holds no phone number");
+  // A day (2026-01-15) is not a phone number: dates sit in every study.
+  if (PHONE.test(text.replace(/\d{4}-\d{2}-\d{2}/g, " "))) {
+    throw new Error("a record holds no phone number");
+  }
   if (!r.label.includes(r.readOn) || !r.label.includes(r.readAgainBy)) {
     throw new Error("a record carries its read date and its next date");
   }

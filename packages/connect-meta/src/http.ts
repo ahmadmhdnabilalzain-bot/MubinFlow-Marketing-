@@ -11,6 +11,8 @@ export type HttpRequest = {
   signal?: AbortSignal;
   /** The most bytes of answer to read; 2 MB if unset. */
   maxBytes?: number;
+  /** A time limit for this request alone, in place of the default. */
+  timeoutMs?: number;
 };
 /** Status, lower-case headers and the raw bytes. */
 export type HttpResponse = {
@@ -57,7 +59,7 @@ export function withTimeout(http: Http, ms: number): Http {
     const ctl = new AbortController();
     const t = setTimeout(() => {
       ctl.abort(); reject(new Error("timed out"));
-    }, ms);
+    }, r.timeoutMs ?? ms);
     http({ ...r, signal: ctl.signal }).then(
       (v) => { clearTimeout(t); resolve(v); },
       (e) => { clearTimeout(t); reject(e); });

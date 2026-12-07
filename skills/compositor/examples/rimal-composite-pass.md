@@ -19,12 +19,15 @@
     blur 5 per cent of pack width at 45 per cent opacity, cast shadow
     offset 0.4 times pack height at 22 per cent, soft because the
     window light is soft, counter reflection 18 per cent fading over
-    one pack height, grain match 1.8 per cent. Locked camera: no
-    track. Route: person for the placement, bench for the measures.
+    one pack height, grain match 1.8 per cent, fresh each frame. The
+    shadow falls to the right, away from the window at the left. Locked
+    camera: no track. Route: person for the placement, bench for the measures.
     No paid asset. Measures against targets: edge halo 4 levels
     (limit 6); contact dip present; blacks within 2 per cent of the
-    plate (limit 3); neutral cast within 3 levels (limit 4); label
-    compared with the supplied artwork at 100 per cent: identical.
+    plate (limit 3); neutral cast within 3 levels (limit 4); green
+    label patch colour difference 2.1 after the lamp's cast was
+    divided out (limit 3); label text read character for character
+    against the supplied artwork at 100 per cent: the same.
   - Held for a person: top fold of the bag, frames 61 to 150: the
     paper fibres at the crimp are confirmed at 200 per cent.
   - Before: `ref/S2-before-sheet.png` (frames 61, 105, 150).
@@ -61,7 +64,9 @@ Labels and records:
 - Generated or altered content to label: S1 to S9 hold generated
   picture; the Social Media Manager applies the current label of each
   platform before release.
-- Content Credentials: kept on all generated assets.
+- Content Credentials: Not known: the generated plates carried a
+  manifest; the bench re-render of S2, S5 and S7 carries none that is
+  confirmed. `film-editor` finds out at the host's signing step.
 - Source of truth for the product: supplied photographs `P-0041` to
   `P-0045` (250 g Ethiopia bag, five angles).
 
@@ -70,6 +75,7 @@ Labels and records:
 |------|-------|-----|
 | Person checks bag crimp in S2 | `creative-director` | 2027-03-11 |
 | Check S7 banding on phone preview | `film-editor` | 2027-03-11 |
+| Credentials state of S2, S5, S7 | `film-editor` | 2027-03-11 |
 
 ## Hand-off
 | To | What they do next | By |

@@ -13,7 +13,13 @@ brand's material as part of a ride.
   purpose, in a business post is the business's own licence risk: the
   platform tells businesses to consult their legal team [S8].
 - Content ID on YouTube can monetise, track or block a claimed video,
-  and the action can differ by country or region [S17]. A music claim
+  and the action can differ by country or region [S17]. A claimed
+  Short of 1 to 3 minutes is blocked whatever the policy [S17].
+- Instagram and Facebook have their own business-account music rules
+  and a Sound Collection for business use; what each account type may
+  use was not confirmed on a page read [unverified]. For an Instagram
+  Reel, a sound is `not known` until a person shows the business
+  library lists it. A music claim
   in the UAE may differ from one in Europe.
 - Rule: for every sound row, write `cleared` (named in the platform's
   business library), `not cleared` or `not known`. Only `cleared` goes
@@ -51,6 +57,17 @@ brand's material as part of a ride.
   was named first; one law firm names the National Media Authority
   as the regulator that took over [S13]. Check the official portal
   and say which in the note.
+- Exemptions reported: people promoting their own business, and
+  under-18s in approved educational, cultural, sports or awareness
+  activities [S14]. The client's own staff on the client's account is
+  the client promoting itself; a creator is not.
+- A permit holder may not let others advertise through the holder's
+  registered accounts [S12]: a client cannot buy a post "as" a
+  creator's account outside the permit.
+- A visitor needs a permit through a licensed advertising or talent
+  agency authorised in the UAE, valid three months [S14]. How long an
+  application takes was not found: a window of days is treated as
+  not met unless the agency already holds the permit.
 - If a trend needs a creator, ask for the permit number first.
 
 ## Data about people

@@ -1,0 +1,63 @@
+{
+  "readOn": "2026-12-07",
+  "fonts": [
+    {
+      "id": "inter-bold",
+      "family": "Inter",
+      "style": "Bold",
+      "weight": 700,
+      "script": "latin",
+      "file": "Inter-Bold.otf",
+      "version": "4.0",
+      "source": "https://github.com/rsms/inter/releases/tag/v4.0",
+      "licence": {
+        "name": "SIL Open Font License 1.1",
+        "text": "Inter-OFL.txt",
+        "page": "https://github.com/rsms/inter/blob/master/LICENSE.txt",
+        "faq": "https://openfontlicense.org/ofl-faq/",
+        "statement": [
+          "Licensed under the SIL Open Font License, Version 1.1.",
+          "The OFL FAQ answers yes to making logos and other graphics."
+        ],
+        "commercialUse": true,
+        "outlining": true,
+        "logoUse": true,
+        "redistribution": true,
+        "condition": [
+          "The licence text travels with every copy.",
+          "The font is not sold by itself.",
+          "A modified font may not use a Reserved Font Name."
+        ]
+      }
+    },
+    {
+      "id": "noto-sans-arabic-bold",
+      "family": "Noto Sans Arabic",
+      "style": "Bold",
+      "weight": 700,
+      "script": "arabic",
+      "file": "NotoSansArabic-Bold.ttf",
+      "version": "2.013",
+      "source": "https://github.com/notofonts/arabic",
+      "licence": {
+        "name": "SIL Open Font License 1.1",
+        "text": "NotoSansArabic-OFL.txt",
+        "page": "https://github.com/notofonts/arabic/blob/main/OFL.txt",
+        "faq": "https://openfontlicense.org/ofl-faq/",
+        "statement": [
+          "Licensed under the SIL Open Font License, Version 1.1.",
+          "The OFL FAQ answers yes to making logos and other graphics."
+        ],
+        "commercialUse": true,
+        "outlining": true,
+        "logoUse": true,
+        "redistribution": true,
+        "condition": [
+          "The licence text travels with every copy.",
+          "The font is not sold by itself.",
+          "A modified font may not use a Reserved Font Name."
+        ]
+      }
+    }
+  ]
+}

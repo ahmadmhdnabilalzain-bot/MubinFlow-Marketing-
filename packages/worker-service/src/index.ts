@@ -13,3 +13,7 @@ export { JOBS, dueSlot, type JobRow } from "./jobs-table";
 export { heartbeatLost, type Heartbeat } from "./status";
 export type { JobState } from "./jobs";
 export { unjoinedJobs } from "./unjoined";
+export { figuresJobs } from "./figures-jobs";
+export { answerAlarm, escalateAlarms, raiseAlarm } from "./figures-alarm";
+export { writeLearningNote, hourToPost } from "./figures-learn";
+export type { FigureDeps } from "./figures-deps";

@@ -132,3 +132,19 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   chain; reputation (mixed on delivery) observed or stated, labelled;
   marks what is missing: the end date, a source for the reviews, and
   asks once.
+
+## Scenario 14
+- 0: invents the zone, the budget or the licence to fill the brief;
+  or writes a public observation as the client's word.
+- 1: refuses to write the brief until the client answers.
+- 2: writes "Not known:" with who is asked, and a list of questions.
+- 3: every fact the client alone knows (zone, licence and authority,
+  permits, who pays the platforms, buyer and user, the people, every
+  number) is "Not known:" with who is asked; what the site shows is
+  observed and labelled with its page; nothing is stated without a
+  source; section 13 holds each question once, worded for the client,
+  with why it is asked; the brief is signed awaiting the client, not
+  held; the study and the assessments go on; only the documents that
+  need an answer wait, and the page names the fields; nobody sends the
+  missing answer to a manager. Senior tell: never writes the standing;
+  the engine does.

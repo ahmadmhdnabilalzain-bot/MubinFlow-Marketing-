@@ -28,7 +28,7 @@ the line and the change wanted; there is no separate decision document.
 - [ ] Every opportunity names the findings it rests on, an effect in
   words, an effort, what it waits on and when it can start. One that
   waits on a connection is not "now".
-- [ ] No number is promised as a result anywhere; no claim that the
+- [ ] No result is guaranteed anywhere; no claim that the
   client complies, is certified or is approved.
 - [ ] "Not assessed" names each page, fact or file not reached, why, and
   what would let it be judged.

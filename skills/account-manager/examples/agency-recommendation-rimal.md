@@ -106,21 +106,37 @@
     which a person does; yes for editing what is supplied.
 
 ## Tiers
-- Lean: content AED 4,000 a month; boosting AED 3,000 a month. Buys: 3
-  posts and 1 reel a week (sizing answer, 2026-12-06). Holds: the
+- Lean: content AED 4,000 a month; boosting AED 3,000 a month. Plan,
+  Instagram: 3 posts a week, to show the roast and the gift boxes; 1
+  reel a week, to reach people who do not yet follow. Holds: the
   first-30-day actions and the gift email. Leaves out: boosting
   beyond the posts that already work, and the lighter home page.
 - Standard: content AED 8,000 a month; boosting AED 8,000 a month.
-  Buys: 4 posts, 2 reels and 1 story set a week (sizing answer,
-  2026-12-06). Holds: every action in the first 60 days. Leaves out:
-  the filming and the lighter home page.
+  Plan, Instagram: 4 posts, 2 reels and 1 story set a week, each
+  with its reason as above; TikTok: 1 reel a week, the same film cut
+  for it. Holds: every action in the first 60 days. Leaves out: the
+  filming and the lighter home page.
 - Ambitious: content AED 14,000 a month; boosting AED 18,000 a month.
-  Buys: 5 posts, 3 reels and 2 story sets a week (sizing answer,
-  2026-12-06). Holds: the whole programme. Leaves out: nothing in the
-  programme; it leaves out influencers and a challenge, which we
-  advise against for now.
-- Sums sit inside the AED 35,000 media budget you gave. The pieces are
-  the product's own sizing for each sum.
+  Plan, Instagram: 5 posts, 3 reels and 2 story sets a week, each
+  with its reason; TikTok: 3 reels a week. Holds: the whole
+  programme. Leaves out: nothing in the programme; it leaves out
+  influencers and a challenge, which we advise against for now.
+- Search optimisation is its own line in the standard and ambitious
+  tiers, with its own monthly price from the product's cost times five;
+  it is not inside the content sum.
+- Work that makes no piece (set up, a claims sheet) is
+  priced by the operator's price screen, in each tier. The sums are
+  not forced to equal pieces.
+- Targets, in each tier, are aimed at and not guaranteed: unpaid reach
+  and paid reach a month, and profile visits, each from the shop's own
+  readings and a published cost for a thousand reached, with the
+  working shown. The lean tier aims at 7,286 to 18,000 unpaid reach a
+  month and the standard tier at more, because it posts more; a
+  measure with no reading yet says so and is read first.
+- The AED 35,000 you gave is a ceiling, not a price. Each tier's
+  content total is the sum of its lines for a month, and the boosting
+  sum stays at or under what you gave; each tier says in one line
+  what is left unspent.
 
 ## What is measured
 - From the first day: orders and the share paid in advance, which you
@@ -135,7 +151,11 @@
   would bring.
 - Any promise of freshness beyond the roast date you can keep.
 - Discounts to push cash on delivery: it adds refused parcels.
-- We will not state an expected return, sales or ranking.
+- We will not guarantee a return, sales or ranking; we state targets
+  with their basis and report against them.
+
+## What we assumed
+- Not applicable: the brief is complete, so nothing was assumed.
 
 ## Questions for you
 - What does a refused parcel cost you in goods you can resell? It

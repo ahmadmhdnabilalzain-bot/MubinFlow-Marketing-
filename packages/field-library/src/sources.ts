@@ -61,6 +61,8 @@ function join(a: Place, b: Place): Place {
     licenceChecked: a.licenceChecked || b.licenceChecked,
     operating: a.operating && b.operating,
     followers: a.followers ?? b.followers,
+    ...(a.keep === "id-only" || b.keep === "id-only"
+      ? { keep: "id-only" as const } : {}),
     reviews: most(a.reviews, b.reviews),
     rating: (a.reviews ?? -1) >= (b.reviews ?? -1) ? a.rating : b.rating,
   };

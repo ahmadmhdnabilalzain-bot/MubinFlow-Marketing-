@@ -12,9 +12,12 @@ words that were set.
 Any letter, numeral, sign, badge, label or watermark in a generated
 asset that the plan did not set is `TEXT-DRAWN`: refuse. A prompt
 that puts words in quotation marks can make a model draw them [S17];
-the cure is to remove them from the request. A shot with an
-unreadable sign far in the background is major; the same sign on the
-product or in the first two seconds is critical.
+the provider's own page says so for video prompts [S17]; for
+pictures treat it as likely [judgment]. The cure is to remove them
+from the request. Drawn marks that are unreadable and far in the
+background of a shot are major; the same marks on the product, on a
+person's clothing or badge, or in the first two seconds are critical.
+[Severity](severity-and-the-budget.md) holds the tiers.
 
 ## Words that were set
 
@@ -22,13 +25,21 @@ product or in the first two seconds is critical.
   copy (the copy deliverable or the claims log). One changed digit
   in a price or a date is critical.
 - **Legibility**: text contrast at least 4.5 to 1, at least 3 to 1
-  for large text [S1]; time on screen long enough to read (see
+  for large text, which is at least 18 point, or 14 point bold [S1]
+  (24 px, or about 19 px bold, on screen). A 14 px line is not
+  large; time on screen long enough to read (see
   below); not cut off, not under an interface area.
-- **Reading time**: at phone size, allow about 17 characters a
-  second for adults as a ceiling for English subtitles and a slower
-  rate for Arabic [judgment]; short titles need at least 1.5
-  seconds [judgment]. The film editor owns the timing; you report a
-  title that cannot be read, with its timecode.
+- **Reading time**: a leading streamer's style guide for Arabic
+  subtitles sets up to 20 characters a second for adult programmes
+  and 17 for children's, 42 characters a line, two lines at most,
+  and a subtitle on screen at least 5/6 of a second [S18][S19]. Short
+  social captions are read on a small screen with the sound often
+  off, so hold them to 17 a second and a two-second minimum for a
+  full line [judgment]. A title of a few words needs at least 1.5
+  seconds [judgment]. An end card with a price needs time to read
+  the price and its period: at least 2 seconds, more if it carries
+  a second language [judgment]. The film editor owns the timing; you
+  report text that cannot be read, with its timecode and the rate.
 
 ## Arabic lettering
 
@@ -42,6 +53,26 @@ product or in the first two seconds is critical.
   person (`docs/standards/quality-bar.md`, section 3). Write
   `person to confirm: Arabic lettering at 00:12` and hold the area
   until answered. The Arabic editor reviews every piece with Arabic.
+
+## Arabic text mixed with other text
+
+Where Arabic and Latin text or digits share a line, the layout tool
+decides the order, and many tools get it wrong without a warning.
+Look for these, each on the export and by a person's eye:
+
+- A Latin brand name or "AED 290" inside an Arabic sentence that
+  reads in the wrong order, or a price whose number and currency
+  swap sides.
+- Full stops, question marks, brackets and quotation marks that sit
+  at the wrong end of the line, or an opening bracket that faces the
+  wrong way.
+- Digits reversed ("092" for 290) or mixed Western and Eastern
+  Arabic forms in one line, against the brand's rule.
+- A line broken in a place that splits a joined word or leaves one
+  letter alone.
+Refuse the export with the line, the string as it should read, and
+the string as it shows; the designer fixes the direction setting.
+The person who confirms Arabic lettering confirms these too.
 
 ## Captions
 

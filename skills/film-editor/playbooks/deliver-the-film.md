@@ -37,8 +37,9 @@ the plan's destinations; the rights and AI-use records; the cost.
    the Director's.
 6. Rights and AI use: one row per music track, font, clip, person and
    place; each generated part with provider, model and step; the
-   disclosure each destination needs. Keep Content Credentials intact
-   [S10].
+   disclosure each destination needs. Content Credentials are a C2PA
+   manifest [S10]; a re-encode can drop it, so read the exported file
+   for the manifest and write the result, or `not checked`.
 7. Cost: the piece's record; estimate and actual; a cost over twice
    the estimate needs the operator's release.
 8. List what a person must confirm: Arabic lettering on screen, the final
@@ -49,6 +50,10 @@ the plan's destinations; the rights and AI-use records; the cost.
 
 - A fail you cannot fix inside the plan: stop and tell the Director; do
   not add a paid step.
+- Someone asks to send a draft to the client: a draft (`draft: true`) is
+  never the file delivered. It may be shown for review, labelled draft,
+  through the Director; whatever goes to real people waits for a
+  person's release.
 - A measurement and the viewer disagree: the measurement wins; write both.
 - A reviewer says change: it is a new version of the film's pass or cut
   by class ([change after lock](change-after-lock.md)).

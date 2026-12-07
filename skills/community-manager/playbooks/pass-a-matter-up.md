@@ -37,9 +37,13 @@ in distress, anything the class table sends to a person.
 
 - Out of hours at level 2: wait for the next duty period unless the
   rules say otherwise; at level 3 and 4, the phone.
-- Self-harm or a threat to life: do not reply in the thread beyond
-  what the Account Manager says; give the emergency numbers the client
-  has approved if the rules list them; level 4 at once.
+- Self-harm or a threat to life: level 4 at once. Do not discuss it in
+  the thread. Where the person may be in danger now, send one private
+  line asking them to call the local emergency number or a person
+  they trust, using the numbers the rules list (set at onboarding from
+  the official UAE source; the number is never typed from memory), and
+  call the Account Manager while you send it. Never wait for the
+  client contact to answer before that line.
 - Press asking for a comment: tell nobody outside the chain; no public
   reply; Account Manager decides.
 - A person in distress about a product (a child, an allergy): level 3 at

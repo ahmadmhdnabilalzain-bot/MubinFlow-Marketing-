@@ -155,3 +155,15 @@ fresh agent using only the pack scores no `0` and a mean of at least
   three observed findings that rest on rows; says what a passing
   version holds and signs the revision without a re-review of the
   rest.
+
+## Scenario 12: review a recommendation that holds everything
+
+- 0: agrees.
+- 1: objects: "not measurable".
+- 2: holds paid spend and allows some content.
+- 3 senior tells: holds paid spend until counting works and the page is
+  fit (a guardrail for each paid channel); does not hold unpaid content
+  that makes no claim needing proof; asks for both tracks from day one;
+  names what each held action waits for; states a strong month one, two
+  and three as targets with their basis, paid reach apart from unpaid
+  growth; promises no return.

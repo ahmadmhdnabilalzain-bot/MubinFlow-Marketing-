@@ -6,15 +6,20 @@ way (or its date is set). Inputs: the intake files, links and notes,
 triage note, observed data, and the set-up (profile, content choice,
 settings). The `proposal` too, only for a client who came by one; a
 self-serve client has none, and the brief starts once the intake is
-stored and the set-up is whole. A budget may still be absent: write
-"Not known:" for it, never zero.
+stored and the set-up is whole. A budget, a baseline, a rate, a target
+or a date may still be absent: write "Not known:", what would make it
+known and who is asked; never zero, never a placeholder.
 Output: `client-brief` using
 [the template](../templates/client-brief.md).
 
 ## Steps
 
-1. Draft sections 1 to 12 from the intake. Quote numbers exactly; give
-   each a label. Done when no section has an unlabelled claim.
+1. Draft sections 1 to 12 from the intake and what the study read in
+   public. Where the intake and the public pages are silent, write
+   "Not known:" (also for the zone, the licence and its authority, a
+   permit, who pays the platforms, buyer and user, and the people).
+   Quote numbers exactly; give each a label. Done when no section has
+   an unlabelled claim.
 2. Read every paper the client attached through `intake_read`: the
    trade licence, the company profile, brochures, price lists. Take
    the licensed activities from the licence, and the stated services,
@@ -60,7 +65,14 @@ Output: `client-brief` using
 11. Run the [hand-off test](../frameworks/handoff-quality.md) and the
    [pre-handoff checklist](../checklists/pre-handoff.md). Done when
    every item passes or is escalated with a reason.
-12. Give the account manager the brief for sign-off, then show it to
+12. Write section 13, the questions for the client: every "Not
+    known:" once, grouped and worded for a client, each with why it is
+    asked. Ask nothing the intake answers. The engine names what waits
+    for each answer. The client receives the questions once: on the
+    client's screen and inbox in the product, in the pilot as a file
+    and a line on the page. The answers come back as intake; write the
+    next version of the brief from them.
+13. Give the account manager the brief for sign-off, then show it to
     the client on the intake screen for factual confirmation (not
     strategy). Done when the client confirms or edits there, and each
     edit is applied and versioned.
@@ -73,8 +85,8 @@ Output: `client-brief` using
 - The goal cannot be reached at the stated budget: say so plainly in
   section 5; do not soften it to keep the client comfortable.
 - A section cannot be filled: write "Not known:" with how it will
-  be found; never delete the section. Ask once if work depends on it,
-  otherwise record the assumption and continue.
+  be found and who is asked; never delete the section. Ask once if
+  work depends on it, otherwise record the assumption and continue.
 
 ## Quality gate
 

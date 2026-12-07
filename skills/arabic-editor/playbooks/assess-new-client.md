@@ -106,7 +106,7 @@ Each of these passes on evidence:
   corrected line with a gloss;
 - the coverage list names every page seen and every page not seen;
 - "Not assessed" names what only a person can confirm;
-- no number is promised.
+- no result is guaranteed.
 
 ## Output
 

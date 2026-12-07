@@ -7,8 +7,11 @@ import {
 } from "../src/marketing-product-money";
 import { checkRecord } from "./marketing-product-fixture";
 
-const ROW = { kind: "image", per: "piece", defaultLength: 1,
-  typicalCost: 1, asOf: "2026-12-01", source: "x" };
+const PART = { part: "generation", micros: 1, basis: "price-table",
+  asOf: "2026-12-01", source: "x", attempts: 2 };
+const ROW = { kind: "image", craft: "single-picture", per: "piece",
+  defaultLength: 1, typicalCost: 1, asOf: "2026-12-01", source: "x",
+  parts: [PART] };
 
 describe("period budget (rule 1)", () => {
   checkRecord("period-budget", MarketingPeriodBudget, [
@@ -30,7 +33,16 @@ describe("cost table", () => {
     ["a negative default length", "rows.0.defaultLength", -15],
     ["a default length in words", "rows.0.defaultLength", "fifteen"],
     ["a row with no source", "rows.0.source", undefined],
-    ["two rows for one kind and unit", "rows", [ROW, ROW], "rows.1.kind"],
+    ["two rows for one kind", "rows", [ROW, ROW], "rows.1.kind"],
+    ["a row with no grade of craft", "rows.0.craft", undefined],
+    ["a row with no parts", "rows.0.parts", []],
+    ["a part with no source", "rows.0.parts.0.source", undefined],
+    ["a part with no date", "rows.0.parts.0.asOf", undefined],
+    ["a cost that is not its parts' sum", "rows.0.typicalCost", 5],
+    ["a setting passed off as a price", "rows.0.parts.1.basis",
+      "price-table", "rows.0.parts.1.basis"],
+    ["a part named twice", "rows.0.parts.1.part", "generation",
+      "rows.0.parts"],
   ]);
 });
 describe("default mix", () => {

@@ -67,7 +67,17 @@ lists when they can be read, then keep the check `tests` green.
 2. Store the place id only; fetch rating and count when read. The
    terms ban exporting Maps content and creating content based on it;
    whether a ranked five is such content is a lawyer's question
-   (research note `s4-sg-five-leaders.md`).
+   (research note `s4-sg-five-leaders.md`). The library holds this:
+   a place from a source that sets `keep: "id-only"` (Google's does)
+   is ranked in the run and then kept as its identifier and the day
+   it was read, and nothing else of the source's. Its leader has
+   `keptFrom: "id-only"`, no score, no signals, a rating row that says
+   "not kept", and a name and address only where the business's own
+   pages gave them (`study.name`, `study.address`, each with where and
+   when). `checkRecord` refuses a record that breaks this. What a
+   record loses: the leader's name until its own pages are read, the
+   rating, the review count, the score and the address from the map;
+   the order of the five stays, as a position.
 3. A register adapter needs the Dubai Pulse permission request.
 4. An adapter returns `Place[]` with `seenIn`, `chain`, `operating`;
    nothing else in the package changes.

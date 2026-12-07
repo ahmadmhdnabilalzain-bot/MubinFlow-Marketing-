@@ -49,7 +49,11 @@ Designer's renderer; you plan it and generate the plate.
 
 ## Decision points
 
-- Label legible in a close-up: composite, always [judgment].
+- Label that must be legible at the last frame, in a hero or close-up
+  frame: composite, always [judgment]. A label small in frame during a
+  slow push-in, with the move ending before it fills the frame: image to
+  video from the photograph is allowed, with the label row on the last
+  frame and the composite named as the fall-back [judgment].
 - Product is a simple shape with no print (a plain cup, a bare bottle):
   reference generation is acceptable; check the proportions.
 - Product held in a hand: hands are a catalogue fault; make the hand and the

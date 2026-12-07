@@ -25,6 +25,11 @@ playbook outputs. `measurement-plan` v2 follows the strategy.
    follow from the diagnosis? Does the policy exclude something? Done
    when all three answers are right; otherwise revise the thinking, not
    the wording.
+   The actions and the first 30 days carry both tracks: foundations
+   (counting, claims, the path to a result) and growth (audience and
+   content that need no access and no unproved claim, started in week
+   one). A claim that needs proof waits for its proof; content that
+   makes no such claim does not wait.
 3. **Add the detail behind the page.** Follow the template order; each
    section starts with its decision, then the evidence. Link numbers to
    the dossier by section. Done when each claim on the page has a
@@ -57,12 +62,17 @@ playbook outputs. `measurement-plan` v2 follows the strategy.
 
 ## Quality gate
 
-The page agrees with the detail; every number has a source or grade;
+The 30-day plan holds a growth track from week one, or names the claim
+and proof behind each audience action held; the targets show a strong
+month one, two and three with their basis; the page agrees with the
+detail; every number has a source or grade;
 there is a clear "will not do" list; the 30-day plan starts Monday.
 
 ## Failure modes
 
 - Executive summary written after the fact, drifting from the detail.
+- Foundations only, audience work in month three. Detect: no content
+  action before day 31 and no claim named as the reason.
 - Strategy as a channel list with budgets. Detect: no diagnosis.
 - Hedged language everywhere. Fix: state the recommendation, then the
   confidence.

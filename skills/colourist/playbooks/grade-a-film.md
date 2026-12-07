@@ -47,6 +47,9 @@ are already accepted.
   problem; raise it with the Film Editor or the generation
   specialist, do not push the grade.
 - Look conflicts with the product's true colour: the product wins.
+- The best-lit shot of a scene is a wide with no face: it is the hero
+  for level and balance; each face is judged against its own band
+  (match-shots step 3).
 - A scene has only one shot: it is its own hero; compare it with the
   neighbouring scenes only through the looser table.
 

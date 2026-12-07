@@ -5,7 +5,8 @@ import { leafById } from "./map";
 import { gate, rank } from "./score";
 import { mergeCandidates } from "./sources";
 import type { City, Evidence, FieldRecord, Grade, GradeBlock, Leader,
-  Leaf, Place, Scored, Source, StudyReader, Widening } from "./types";
+  Leaf, Place, Scored, Source, Study, StudyReader, Widening }
+  from "./types";
 
 export const FIVE = 5;
 const SAME = "same kind and grade";
@@ -22,6 +23,30 @@ export interface Method {
 export function labelOf(readOn: string): string {
   return `leaders on these signals, as read on ${readOn}; to be read ` +
     `again by ${readAgainBy(readOn)}`;
+}
+
+const NOT_KEPT = "not kept: the maps source's terms let only its "
+  + "identifier be kept; read again when it is shown";
+
+/** What a record keeps of a place whose maps source keeps its
+ * identifier alone: the day, the query asked, where it was seen, and
+ * what its own pages and a register gave. No rating, no score. */
+function evidenceIdOnly(p: Place, study: Study | null,
+  today: string): Evidence[] {
+  const e = (kind: string, value: string): Evidence =>
+    ({ kind, value, readOn: p.readOn || today });
+  const own = study?.address;
+  return [
+    e("rating", NOT_KEPT),
+    e("query", p.query),
+    e("seen-in", p.seenIn.join(", ")),
+    e("place", own ? `${own.text} (from ${own.where})`
+      : "address not kept: read it from the business's own pages"),
+    e("licence", p.licenceChecked ? "checked in a register" :
+      "not checked"),
+    e("following", p.followers === null ? "no official way gave it" :
+      String(p.followers)),
+  ];
 }
 
 function evidence(s: Scored, today: string): Evidence[] {
@@ -92,9 +117,13 @@ async function toLeader(
   city: City, m: Method,
 ): Promise<Leader> {
   const study = await m.reader.read(t.place, leaf, city, m.today);
-  return { rank: rankNo, placeId: t.place.id, name: t.place.name,
-    chain: t.place.chain, score: scored.score,
-    evidence: evidence(scored, m.today), tier,
+  const idOnly = t.place.keep === "id-only";
+  return { rank: rankNo, placeId: t.place.id,
+    name: idOnly ? study?.name?.text ?? null : t.place.name,
+    chain: t.place.chain, score: idOnly ? null : scored.score,
+    keptFrom: idOnly ? "id-only" : "all",
+    evidence: idOnly ? evidenceIdOnly(t.place, study, m.today)
+      : evidence(scored, m.today), tier,
     grade: t.grade.grade, gradeBasis: t.grade.basis, study };
 }
 
@@ -141,7 +170,7 @@ async function besides(
 
 function ties(blocks: GradeBlock[]): string[] {
   const tied = blocks.some((b) => {
-    const s = b.leaders.map((l) => l.score);
+    const s = b.leaders.flatMap((l) => l.score === null ? [] : [l.score]);
     return new Set(s).size < s.length;
   });
   return tied ? ["some of the five tie on score: their order is not " +

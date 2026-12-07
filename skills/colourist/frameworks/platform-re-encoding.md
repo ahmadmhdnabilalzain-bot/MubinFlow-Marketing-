@@ -17,6 +17,27 @@ on what is left.
 - HDR uploads need HDR metadata; a viewer on a non-HDR device sees
   SDR [S4].
 
+YouTube says it converts full colour range to limited [S3]. How
+Instagram, TikTok and LinkedIn treat tags and range is not confirmed
+here [unverified]: with them, test on the real path before claiming.
+
+## A shift after upload: read the symptom
+
+Probe the tags, then measure the data (tools.md), then compare:
+
+- Blacks crushed, highlights hard, contrast up: full-range data read
+  as limited (range flag missing or ignored). Convert to limited and
+  tag it.
+- Blacks grey, picture flat: limited-range data read as full, or the
+  range squeezed twice by two tools. The floor then sits near 11 per
+  cent instead of 2 to 5. Export once, from the right range.
+- Reds and greens off, skin shifted: a matrix or primaries mismatch
+  (BT.601 against BT.709) [S3]. Tag all three as BT.709.
+- Lighter on one player only: a transfer or gamma reading that player
+  makes of an unspecified tag [unverified]. Tag it, retest.
+- Only fine grain or gradients changed: the encode, not the tags.
+Fix the file, never the grade, until all four checks agree.
+
 ## What re-encoding does to a grade [judgment]
 
 - Fine grain and noise are smoothed; keep grain strong enough to

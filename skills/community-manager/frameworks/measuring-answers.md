@@ -14,8 +14,14 @@ number with its basis; none here is a promise of a result.
   window, divided by items due. Floor 90% [judgment]; below 80%
   two weeks running means cut scope or add cover.
 - **First-response time**: median and 90th percentile, in minutes,
-  per class. The median hides the night; always show the 90th. The
-  public expectation is a first reply inside the hour. [S16]
+  per class. Sort the times; the median is the middle one (the mean of
+  the two middle ones for an even count); the 90th percentile is the
+  value at position ceil(0.9 x n) of the sorted list (nearest rank).
+  Count only items with a window you can compare; take praise out when
+  its 24-hour window would flatter the figure, and say so. Under 20
+  items, report the counts and label the percentile indicative. The
+  median hides the night; always show the 90th. The public expectation
+  is a first reply inside the hour. [S16]
 - **Resolution**: complaints with a date or fix given inside 24 hours,
   and closed inside 5 working days [judgment]. Count a complaint
   closed only when the person or the client contact says so.

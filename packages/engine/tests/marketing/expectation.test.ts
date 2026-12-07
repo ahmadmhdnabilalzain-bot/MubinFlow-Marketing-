@@ -5,13 +5,13 @@ import type {
   MarketingExpectationInput,
 } from "../../src/marketing/expectation";
 import { marketingMoneyToFils } from "../../src/marketing/plan-size";
-import { CAPS, MIX, RATE, TABLE } from "./e6-kit";
+import { CAPS, MIX, RATE, TABLE, TODAY, withCost } from "./e6-kit";
 
 const base = (over: Partial<MarketingExpectationInput> = {}):
   MarketingExpectationInput => ({
   budget: "1000.00", multiplier: 3, rate: RATE,
   choice: { mode: "ticked", kinds: ["short-video", "image"] },
-  mix: MIX, costTable: TABLE, capabilities: CAPS,
+  mix: MIX, costTable: TABLE, today: TODAY, capabilities: CAPS,
   unitsEach: { "short-video": 15 }, ...over,
 });
 const run = (over?: Partial<MarketingExpectationInput>) => {
@@ -115,13 +115,13 @@ describe("marketingExpectation", () => {
       choice: { mode: "ticked", kinds: ["image"] } });
     expect(r.perKind).toEqual([]);
     expect(r.leftOut[0]!.reason).toMatch(/rounds to nothing/);
-    const none = run({ costTable: { ...TABLE, rows: [{ ...TABLE.rows[1]!,
-      typicalCost: 0 }] }, choice: { mode: "ticked", kinds: ["image"] } });
+    const none = run({ costTable: { ...TABLE,
+      rows: [withCost(TABLE.rows[1]!, 0)] },
+    choice: { mode: "ticked", kinds: ["image"] } });
     expect(none.leftOut[0]!.reason).toMatch(/no cost/);
   });
   it("refuses a bad number instead of throwing", () => {
-    const rows = (typicalCost: number) => [{ ...TABLE.rows[1]!,
-      typicalCost }];
+    const rows = (n: number) => [withCost(TABLE.rows[1]!, n)];
     const c = (o: Partial<MarketingExpectationInput>) => {
       const r = marketingExpectation(base(o));
       return r.ok ? "ok" : r.code;
@@ -136,7 +136,7 @@ describe("marketingExpectation", () => {
     expect(c({ multiplier: 1.5 })).toBe("bad-multiplier");
   });
   it("refuses sums too large for money", () => {
-    const rows = [{ ...TABLE.rows[1]!, typicalCost: Number.MAX_SAFE_INTEGER }];
+    const rows = [withCost(TABLE.rows[1]!, Number.MAX_SAFE_INTEGER)];
     const r = marketingExpectation(base({ costTable: { ...TABLE, rows },
       multiplier: 1_000_000, unitsEach: { image: 1_000 },
       choice: { mode: "ticked", kinds: ["image"] } }));

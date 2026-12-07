@@ -233,6 +233,80 @@ proof on the owner's own company.
   community manager), the film path as documents, the
   paid-request rule, reviewers that follow the piece. The eight
   new packs have not yet been examined independently.
+- MERGED 2026-12-07 01:30 UTC after the lead's joined check:
+  `claude/p1-join` (Phase 1's five units as one: one public
+  figures port routed to Meta, Google or the data provider; the
+  pilot linked for real by a named variable; maps data kept as
+  identifiers only; a 13th tool `targets_project`),
+  `claude/p4-app-client` (the client's side of `apps/web`:
+  set-up, what waits, preview of a piece, approve or say no with
+  a comment through a real service, figures on made-up series),
+  `claude/p5-x`, `claude/p5-gbp` (connectors for X and Google
+  Business Profile), `claude/p6-brand-kit` (a logo system as true
+  vectors with checks, built by code).
+- MERGED 2026-12-07 01:45 UTC after the lead's joined check:
+  connectors `claude/p5-tiktok`, `claude/p5-youtube`,
+  `claude/p5-linkedin`, `claude/p5-snapchat`,
+  `claude/p6-whatsapp`, `claude/p6-email` (each a package of its
+  own, built from the platform's pages read that day, nothing run
+  live; each package's README lists the owner's steps, the
+  platform's reviews and the terms that bear on an agency);
+  three of the eight new packs examined and corrected by a
+  stranger (`claude/exam-trend-analyst`,
+  `claude/exam-community-manager`, `claude/exam-sound-designer`).
+- Terms the owner must weigh before a platform is switched on
+  (from the platforms' own pages, in each README): TikTok's
+  sharing guidelines list a tool that uploads to accounts a team
+  manages as not acceptable (drafts to the client's inbox are the
+  safer way); X's agreement bars a managed-service use; LinkedIn
+  needs its approval for posting for clients; Snapchat's profile
+  interface is by allowlist; Google Business Profile needs an
+  application and bars automated review replies without consent.
+- MERGED 2026-12-07 02:00 UTC after the lead's joined check:
+  `claude/p3-records` (connector ledger with an atomic claim,
+  media attempts, finishing acts, service prices, the cost of a
+  finished piece from records), `claude/p4-app-hard` (the app:
+  random sessions that lapse, a content security policy, a
+  production run proved), four more examined packs
+  (`claude/exam-colourist`, `-compositor`,
+  `-generation-specialist`, `-film-editor`). Seven of the eight
+  new packs are now examined; the quality reviewer's is running.
+- MERGED 2026-12-07 02:15 UTC after the lead's check:
+  `claude/exam-quality-reviewer` (all eight new packs are now
+  examined and corrected by a stranger; each exam was marked by
+  its own examiner, so a practitioner's eye is still owed),
+  `claude/p6-signup` (sign-up with terms by version, an order of
+  priced lines with VAT as its own line, payment through a hosted
+  page behind a port with a Stripe adapter, invoices by code;
+  the terms and privacy texts are placeholders the owner
+  supplies).
+- MERGED 2026-12-07 02:40 UTC after the lead's joined check:
+  `claude/p1-site-only` carrying four units (`claude/p2-words`:
+  a promise is judged by sentence, any number of the brief may be
+  "not known" with who is asked; `claude/p2-growth`: growth from
+  week one; `claude/p2-tiers`: a tier is a plan of pieces by kind
+  with counts and lengths, each priced at five times its whole
+  cost in AED, the client's sums are ceilings, no model or
+  provider is named to a client, other services are their own
+  lines; and the website-only client: a brief signed as awaiting
+  the client, its questions, later documents held by the fields
+  they need), `claude/p5-figures` (daily readings, each post read
+  at 1, 24 and 72 hours and 7 days, the engine's judgement,
+  learning notes, alarms, the hour to post, targets against
+  actuals), `claude/p5-meta-hard` (the Meta package's writes
+  claimed atomically through the store, an unknown outcome never
+  resent), `claude/p3-make` (a 14th tool, `media_make`: the
+  generation specialist makes what a signed plan names, the
+  quality reviewer judges it, every attempt and redo kept).
+- KNOWN FAULT, being fixed on `claude/p-roster-fix`: tests that
+  render skip when the studio's assets are absent, and the
+  lead's check ran without them; with them, one test of
+  `packages/media-studio` fails (it walks a video deliverable by
+  its old maker). The fix also makes the check fetch the assets.
+- NOT MERGED: the edit suite's join (`claude/int-c`) and the
+  finishing engine (`claude/p4-finish`): the draft engine does
+  not render the same film to the same file twice; its worker
+  is changing the studio to encode from frames on disk.
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on

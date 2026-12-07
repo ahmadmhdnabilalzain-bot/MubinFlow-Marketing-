@@ -24,7 +24,8 @@ accept rows, the batch's money, and the reference sheet.
 4. **Read the result sequentially**
    ([evidence](../frameworks/evidence-and-sampling.md)): a fault in the
    sample widens it by half again; two faults of one
-   code in the sample mean every asset of that code type is checked.
+   code in the sample mean every asset of that code type is checked
+   [judgment; the sequential idea is NIST's, the steps are ours, S6].
    Done when the sample's last assets are clean or the lot is fully
    reviewed.
 5. **Decide per asset**, not per batch: accept, refuse, hold. A batch

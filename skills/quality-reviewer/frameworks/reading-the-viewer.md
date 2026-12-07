@@ -19,7 +19,8 @@ sureness, or you write `held for a person`.
   less sure answer cannot be used to dismiss a problem.
 - Neither viewer sees what you did not give it. A default sampling of
   one frame a second can miss a fault shorter than a second, and the
-  provider says so for fast motion [S11].
+  provider says so for fast motion [S11]. Its time is good to about a
+  second: a range ends before it ([range](severity-and-the-budget.md)).
 
 ## The eleven questions
 

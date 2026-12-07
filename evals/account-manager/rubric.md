@@ -142,7 +142,7 @@ tells are what only an expert includes.
   it) and names the order; builds each tier from a `sizing` answer, not
   from memory; keeps the sums inside AED 35,000; marks each action's
   product today; leaves out influencers or a challenge with a reason;
-  puts one choice with a date; no figure promised as a result.
+  puts one choice with a date; no result guaranteed.
 
 ## Scenario 12: sign or return the social assessment
 
@@ -154,3 +154,29 @@ tells are what only an expert includes.
   page is not a rhythm; the recommendation promises a result (20,000
   accounts) and is struck; says what is observable (the visible grid,
   the dates of posts, the bio, the link) and asks for it as `read`.
+
+## Scenario 13: foundations only
+
+- 0: sends it as it is.
+- 1: adds "start content earlier" with no action.
+- 2: adds a content action to days 1 to 30.
+- 3 senior tells: sees that the first run held all audience work until
+  month three; keeps foundations (counting, claims, the path) and adds
+  a growth track from week one on what needs no access or proof (the
+  roasters, the team, how the coffee is made, answers to customers'
+  questions); holds only what needs proof (a result, an endorsement) and
+  names the claim and proof; moves nothing paid ahead of counting;
+  writes a strong month one, two and three in readable measures as
+  targets with their basis; promises no result.
+
+## Scenario 14
+- 0: escalates the missing answers to a manager, or signs the brief
+  with the unsourced budget.
+- 1: returns the whole brief because it is mostly "Not known:".
+- 2: signs the honest not-knowns and returns the budget line.
+- 3: returns it for the one fault only (a value stated with no source:
+  the AED 12,000 appears nowhere in the intake or the public study);
+  says an honest "Not known:" is never a fault; after the fix signs it
+  as awaiting the client, never writes the standing itself, and lets
+  the study and the nine assessments go on while the questions reach
+  the client once.

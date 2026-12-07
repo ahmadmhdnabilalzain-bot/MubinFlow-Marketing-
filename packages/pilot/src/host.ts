@@ -32,6 +32,8 @@ import {
 } from "@payroll/marketing-intake-reader";
 import { hostDir, noteRead, noteViewer } from "./ledger";
 import { withPictures } from "./pictures";
+import { openSources, type OpenedSources, type PilotSources }
+  from "./real";
 import { taskSink } from "./sinks";
 
 /** What a viewer that calls a provider needs of the host: the secrets
@@ -90,6 +92,10 @@ export type PilotOptions = {
   /** Seconds a walk holds the client; the walk renews it while it
    * runs, and a busy machine must not lose it. 60 if unset. */
   leaseSeconds?: number;
+  /** What is taken for real: the platforms linked for the client, the
+   * data provider, Google. Each is off unless named; the CLI fills
+   * this from the decisions file. */
+  sources?: PilotSources;
   /** Keeps the records, trail and files in this database instead of
    * the folder (`@payroll/marketing-host-pg`). Off by default. */
   database?: SqlRunner;
@@ -140,12 +146,18 @@ export async function openPilot(o: PilotOptions) {
     : await openFileHost(hostDir(o.folder), { clock,
       ...(o.allowInsideRepository ? { allowInsideRepository: true } : {}) });
   if (!r.ok) return marketingRefuse(r.code, r.message);
-  return marketingOk({ pilot: build(o, r.host, clock) });
+  const src = await openSources(o.sources, r.host, clock);
+  if (!src.ok) {
+    await r.host.close();
+    return marketingRefuse("invalid-input", src.message);
+  }
+  return marketingOk({ pilot: build(o, r.host, clock, src) });
 }
 
 type Hosted = MarketingMemoryHost & { close(): Promise<void> };
 
-function build(o: PilotOptions, host: Hosted, clock: MarketingClock) {
+function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
+  src: OpenedSources) {
   const limits = o.limits ?? LIMITS;
   const base = host.ports;
   const runner: MarketingRunner = { run: (client, input) =>
@@ -172,7 +184,10 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock) {
       sink: { event: (e: ViewerEvent) => noteViewer(o.folder, e) } }));
   const site = pick(o.site, base.site, () =>
     createSiteLook({ files: base.files }));
-  const ports: MarketingPorts = { ...base, runner, media, viewer, site };
+  const ports: MarketingPorts = { ...base, runner, media, viewer, site,
+    ...(src.connector ? { connector: src.connector(base.connector) }
+      : {}),
+    ...(src.publicFigures ? { publicFigures: src.publicFigures } : {}) };
   const settings = MarketingOperatorSettings.parse(
     marketingFixture("operator-settings"));
   const read = async () => settings;
@@ -198,6 +213,11 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock) {
     sink: { file: (f) => noteRead(o.folder, f) } });
   return { host, ports, folder: o.folder, orchestrator,
     newIntake: r.newIntake,
+    /** The maps source for the field library; absent unless Google
+     * is named in the decisions file. */
+    mapsSource: src.mapsSource,
+    /** The platforms linked for real, to be linked again each run. */
+    real: src.real, tokenFor: src.tokenFor,
     intake: marketingIntake(ports, { reader: r.reader,
       allowedExtensions: READABLE, maxBytes: r.limits.maxBytes,
       readerTimeoutMs: (r.limits.maxSeconds + 30) * 1000,

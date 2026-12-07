@@ -1,0 +1,52 @@
+// The set-up as it stands: what each step has kept, read through the
+// ports with the seat's own check of the client.
+import type { Seat } from "../seat";
+import { seatFor, yes, type Result } from "./common";
+import type { SetupView } from "./mine-types";
+
+const WHERE = /^Where: (.*)$/m;
+
+/** A link another unit found on the client's own site. The mark is
+ * read loosely until that unit's field is final. */
+const found = (l: object) => (l as { found?: unknown; source?: unknown })
+  .found === true || (l as { source?: unknown }).source === "site";
+
+/** What the client has set up so far. */
+export async function setupOf(seat: Seat, client: string):
+  Promise<Result<SetupView>> {
+  const s = await seatFor(seat, client, ["client-owner", "client-member"]);
+  if (!s.ok) return s;
+  const { store, clock } = s.value.ports;
+  const day = await clock.localDate();
+  const period = day.ok ? day.date.slice(0, 7) : "";
+  const [pr, it, ch, bu, se] = await Promise.all([
+    store.get(client, "profile", client),
+    store.get(client, "intake", client),
+    store.get(client, "content-choice", client),
+    store.get(client, "period-budget", period),
+    store.get(client, "settings", client)]);
+  const p = pr.ok ? pr.record : null;
+  const i = it.ok ? it.record : null;
+  const set = se.ok ? se.record : null;
+  const view: SetupView = { period,
+    steps: { business: p !== null, files: (i?.files.length ?? 0) > 0,
+      platforms: (i?.socialLinks.length ?? 0) > 0, content: ch.ok,
+      budgets: bu.ok, people: set?.replies != null },
+    business: { en: p?.names.en ?? "", ar: p?.names.ar ?? "",
+      sector: p?.sector ?? "", languages: p?.languages ?? ["en"],
+      where: WHERE.exec(i?.notesData ?? "")?.[1] ?? "" },
+    files: i?.files ?? [], website: i?.website ?? "",
+    notes: (i?.notesData ?? "").replace(WHERE, "").trim(),
+    links: (i?.socialLinks ?? []).map((l) => ({ platform: l.platform,
+      url: l.url, found: found(l) })),
+    content: ch.ok ? { mode: ch.record.mode, kinds:
+      ch.record.mode === "boxes" ? ch.record.kinds : [] }
+      : { mode: null, kinds: [] },
+    budgets: { contentCreating: bu.ok
+      ? bu.record.budgets.contentCreating : "",
+    boostingAndOthers: bu.ok ? bu.record.budgets.boostingAndOthers : "" },
+    replies: set?.replies ?? null,
+    silence: set?.silenceApprovesAfterHours === undefined ? 24
+      : set.silenceApprovesAfterHours };
+  return yes(view);
+}

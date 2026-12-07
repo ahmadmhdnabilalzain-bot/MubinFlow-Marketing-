@@ -4,7 +4,8 @@ import { marketingMemoryHost } from "../../src/marketing";
 
 const METHODS: Record<string, string[]> = {
   store: ["create", "replace", "get", "list", "remove", "leaseDue",
-    "returnLease", "expireLeases", "transaction", "operatorViewClientIds",
+    "returnLease", "expireLeases", "range", "transaction",
+    "operatorViewClientIds",
     "acquireRunLease", "renewRunLease", "releaseRunLease",
     "issueInvoiceNumber"],
   identity: ["current", "require"],
@@ -26,6 +27,7 @@ const METHODS: Record<string, string[]> = {
     "listConversations", "reply", "moderate", "handleCallback"],
   media: ["analyse", "render", "renderPiece", "estimate", "generate"],
   viewer: ["watch", "listen"], site: ["look"],
+  publicFigures: ["account", "posts"],
 };
 
 describe("what a service is given", () => {

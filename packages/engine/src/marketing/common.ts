@@ -29,6 +29,8 @@ export type MarketingLifecycleRow = {
   needs: readonly MarketingNeed[];
   needsV2?: readonly MarketingNeed[];
   needsWhen?: readonly MarketingNeed[];
+  /** Brief fields the document needs known before it may start. */
+  needsFields?: readonly string[];
   clientApproval: "always" | "none" | "unless-standing";
   release: boolean;
   cadence?: string;

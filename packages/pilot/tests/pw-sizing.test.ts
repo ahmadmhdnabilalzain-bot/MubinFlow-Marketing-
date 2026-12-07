@@ -56,7 +56,7 @@ describe("the days the client asked for", () => {
   it("a calendar of more slots than the budget holds is refused",
     async () => {
       const r = await calendarSaid({ days: 7, periodBudget: { budgets: {
-        contentCreating: "1.00", boostingAndOthers: "0.00" } } });
+        contentCreating: "100.00", boostingAndOthers: "0.00" } } });
       expect(r.said.join("\n")).toMatch(
         /over-size: the calendar holds \d+ pieces/);
     }, 120_000);

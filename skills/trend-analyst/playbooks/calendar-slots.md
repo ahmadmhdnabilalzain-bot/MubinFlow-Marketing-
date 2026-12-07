@@ -33,6 +33,9 @@ reports a slot with no idea. Output: the `slots` section of
 
 ## Decision points
 
+- A sign (one kind of source) may take a slot as a labelled test when
+  fit passes, risk is small and the thing lives 4 weeks or more. Write
+  "test, not rising"; never a sound; never a regulated claim.
 - Two things for one slot: pick the one with the shorter window; the
   other moves to next week or `passed`.
 - A slot for a format needing a person on camera: check the client has

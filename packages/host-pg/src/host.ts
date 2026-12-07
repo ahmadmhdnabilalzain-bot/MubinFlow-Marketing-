@@ -6,7 +6,8 @@ import {
   marketingDemoConnector, marketingDemoPayments, marketingDemoRates,
   marketingFinanceOff, marketingMediaOff, marketingMemoryHost,
   marketingMemoryIdentity, marketingMemoryNotify, marketingMemorySecrets,
-  marketingOk, marketingPeopleOff, marketingRefuse, marketingScriptedRunner,
+  marketingOk, marketingPeopleOff, marketingPublicOff, marketingRefuse,
+  marketingScriptedRunner,
   marketingSiteOff, marketingTestClock, marketingViewerOff,
   type MarketingAnswer, type MarketingClock, type MarketingHostHands,
   type MarketingHostOptions, type MarketingMemoryHost, type MarketingPorts,
@@ -90,6 +91,7 @@ function build(options: PgHostOptions, clock: MarketingClock,
     runner: marketingScriptedRunner({ clock, ids, scriptFor }),
     connector: connector.port, media: marketingMediaOff(),
     viewer: marketingViewerOff(), site: marketingSiteOff(),
+    publicFigures: marketingPublicOff(),
   };
   const clockHands: MarketingHostHands["clock"] = options.clock
     ? { set: handsOff, advance: handsOff, peek: handsOff } : hand.test;

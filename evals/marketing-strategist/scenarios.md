@@ -157,3 +157,13 @@ for discovery calls, and its finding 2 says most business comes from
 referrals. The diagnosis in the recommendation names "weak brand". Task:
 write your department's position and what the strategy must decide
 afterwards.
+
+## Scenario 17: the 90-day plan that starts late
+
+Input. Rimal Roastery's draft roadmap puts tracking, claims register
+and profile fixes in days 1 to 30, content launch in days 31 to 60,
+audience work in days 61 to 90. Phase gates say "no content until
+tracking is verified". The first content is the founder's story, how
+the beans are roasted and answers to customers' questions; none makes a
+claim that needs proof. Task: say what is wrong, rewrite the phases and
+gates, and say what a strong month one, two and three look like.
