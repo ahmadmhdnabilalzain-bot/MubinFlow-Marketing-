@@ -7,7 +7,7 @@ import {
 import type { MetaCtx } from "./ctx";
 import { granted, missingFor } from "./discover";
 import { capabilityRecords } from "./pages";
-import { openSession } from "./session";
+import { forgetSecret, openSession } from "./session";
 
 type Rest = Pick<MarketingConnector, "unlink" | "accountState"
   | "capabilities">;
@@ -31,13 +31,12 @@ export function metaRest(ctx: MetaCtx, keep: Keep): Rest {
       const c = await ctx.o.store.get(client, "connection", platform);
       if (!c.ok) return marketingRefuse("not-linked", "no connection");
       const { secretRef, lapsesOn: _l, ...rest } = c.record;
+      // Forget first: a failure leaves the link as it was, to retry.
+      const gone = await forgetSecret(ctx, client, secretRef);
+      if (!gone.ok) return gone;
       const rec = { ...rest, state: "revoked" as const,
         updatedAt: await now(ctx) } as MarketingConnection;
-      const out = await keep(client, rec, c.version);
-      if (out.ok && secretRef) {
-        await ctx.o.secrets.forget(client, secretRef, ctx.o.adapter);
-      }
-      return out;
+      return keep(client, rec, c.version);
     },
     accountState: async (client, platform) => {
       const o = await openSession(ctx, client, platform);

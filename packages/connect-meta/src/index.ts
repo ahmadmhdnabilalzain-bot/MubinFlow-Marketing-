@@ -16,7 +16,7 @@ import { metaReads } from "./read";
 
 export type { MetaOptions } from "./ctx";
 export type { Http, HttpRequest, HttpResponse } from "./http";
-export { fetchHttp } from "./http";
+export { fetchHttp, withTimeout } from "./http";
 
 const NOT_OFFERED = "this connector reads only, in this release";
 
@@ -26,7 +26,7 @@ export function createMetaConnector(o: MetaOptions): {
 } {
   const ctx: MetaCtx = { o, version: o.version ?? GRAPH_VERSION,
     http: withTimeout(o.http ?? fetchHttp, o.timeoutMs ?? 30_000),
-    blocked: new Map() };
+    blocked: new Map(), known: new Set(), slow: false };
   const refused = (name: string) => async (...a: unknown[]) => {
     const writes = (MARKETING_WRITING_METHODS as readonly string[])
       .includes(name);

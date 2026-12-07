@@ -5,13 +5,14 @@ import { CLIENT, healthy, json, link, on, rig } from "./kit";
 
 const fields = (u: URL) => u.searchParams.get("fields") ?? "";
 const rows = (n: number, from = 0) => Array.from({ length: n }, (_, i) => ({
-  id: `r${from + i}`, media_type: "VIDEO", media_product_type: "REELS",
+  id: `${9000 + from + i}`, media_type: "VIDEO", media_product_type: "REELS",
   timestamp: new Date(Date.parse("2026-12-05T00:00:00Z")
     - (from + i) * 86_400_000).toISOString(),
-  permalink: `https://www.instagram.com/reel/r${from + i}/`,
+  permalink: `https://www.instagram.com/reel/${9000 + from + i}/`,
   like_count: 10 + i, comments_count: 1, view_count: 100 + i,
-  caption: "fresh bread", media_url: `https://cdn.example/r${from + i}` }));
-const routes = () => [...healthy(), on("ig1", (u) => {
+  caption: "fresh bread",
+  media_url: `https://cdn.example/${9000 + from + i}` }));
+const routes = () => [...healthy(), on("2001", (u) => {
   const f = fields(u);
   if (f.includes("media.limit")) {
     const after = /after\((\w+)\)/.exec(f)?.[1];
@@ -19,11 +20,11 @@ const routes = () => [...healthy(), on("ig1", (u) => {
     return json(200, { business_discovery: { media: {
       data: rows(n, after ? 3 : 0),
       paging: { cursors: { after: after ? "z" : "c1" } } },
-    id: "9" }, id: "ig1" });
+    id: "9" }, id: "2001" });
   }
   return json(200, { business_discovery: { username: "rivalbakery",
     name: "Rival Bakery", followers_count: 1200, follows_count: 80,
-    media_count: 300, id: "9" }, id: "ig1" });
+    media_count: 300, id: "9" }, id: "2001" });
 })];
 
 describe("public figures through business discovery", () => {
@@ -61,7 +62,7 @@ describe("public figures through business discovery", () => {
     }
     expect(p.posts[0]).toMatchObject({ kind: "reel", likes: 10,
       comments: 1, views: 100, captionData: "fresh bread",
-      mediaAddress: "https://cdn.example/r0" });
+      mediaAddress: "https://cdn.example/9000" });
     expect(p.posts[0].shares).toBeUndefined();
     expect(p.notRead[0].what).toBe("shares, saves, length");
   });
@@ -71,7 +72,7 @@ describe("public figures through business discovery", () => {
     const p: any = await r.publicFigures.posts(CLIENT, { platform:
       "instagram", handle: "rivalbakery", since: "2026-12-03T12:00:00Z",
     max: 20 });
-    expect(p.posts.map((x: any) => x.id)).toEqual(["r0", "r1"]);
+    expect(p.posts.map((x: any) => x.id)).toEqual(["9000", "9001"]);
     expect(p.complete).toBe(true);
   });
   it("offers Instagram only, and only with the client's grant",
@@ -98,7 +99,7 @@ describe("public figures through business discovery", () => {
   });
   it("passes Meta's refusal on in its words, under the port's code",
     async () => {
-      const r = rig([...healthy(), on("ig1", () => json(400, { error: {
+      const r = rig([...healthy(), on("2001", () => json(400, { error: {
         code: 110, message: "Invalid user id" } }))]);
       await link(r);
       const a: any = await r.publicFigures.account(CLIENT,

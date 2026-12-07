@@ -2,7 +2,7 @@
 // Page and Instagram professional account behind it.
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import type { MetaCtx } from "./ctx";
-import { graph, type Ans, type Json } from "./graph";
+import { graph, isId, type Ans, type Json } from "./graph";
 import { NEEDS } from "./pages";
 import type { Session } from "./session";
 
@@ -37,16 +37,20 @@ export async function pagesOf(ctx: MetaCtx, client: string,
 /** Picks the Page behind the link: the one named, or the only one. */
 export function choosePage(platform: "instagram" | "facebook",
   pages: Json[], pageId?: string) {
-  const fit = pages.filter((p) => (pageId ? p.id === pageId : true)
+  const fit = pages.filter((p) => isId(p.id)
+    && (!p.instagram_business_account?.id
+      || isId(p.instagram_business_account.id))
+    && (pageId ? p.id === pageId : true)
     && (platform === "facebook" || p.instagram_business_account?.id));
   if (fit.length === 1) return marketingOk({ page: fit[0] as Json });
-  const names = pages.map((p) => `${p.name} (${p.id})`).join(", ");
+  // Names help the client choose; ids stay out of messages.
+  const names = pages.map((p) => String(p.name)).join(", ");
   return marketingRefuse(fit.length === 0 ? "not-found" : "invalid-input",
     fit.length === 0
       ? `no Page${platform === "instagram" ? " with an Instagram "
         + "professional account" : ""} behind this token; Pages seen: `
         + (names || "none")
-      : `more than one Page fits; say which with pageId: ${names}`);
+      : `more than one Page fits; say which with pageId; Pages: ${names}`);
 }
 
 /** The session a chosen Page gives. */

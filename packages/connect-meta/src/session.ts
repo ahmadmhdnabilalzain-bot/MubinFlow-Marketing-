@@ -5,7 +5,7 @@ import {
   marketingOk, marketingRefuse,
 } from "@payroll/marketing/marketing";
 import { TOKEN_PURPOSE, type MetaCtx } from "./ctx";
-import type { Ans } from "./graph";
+import { isId, type Ans } from "./graph";
 
 /** What a link seals. `v` lets a later form be told from this one. */
 export type Session = {
@@ -38,10 +38,22 @@ export async function openSession(ctx: MetaCtx, client: string,
   if (!o.ok) return marketingRefuse("not-linked", "no token");
   try {
     const s = JSON.parse(o.value) as Session;
-    if (s.v !== 1 || !s.user || !s.page) throw new Error("form");
+    if (s.v !== 1 || !s.user || !isId(s.page)
+      || (s.ig !== undefined && !isId(s.ig))) throw new Error("form");
+    ctx.known.add(s.user);
+    if (s.pageToken) ctx.known.add(s.pageToken);
     return marketingOk({ session: s, version: c.version });
   } catch {
     return marketingRefuse("not-linked", "the sealed credential is not "
       + "one this connector made; link again");
   }
+}
+
+/** Forgets a sealed credential; a failure is said, never ignored. */
+export async function forgetSecret(ctx: MetaCtx, client: string,
+  ref: string | undefined) {
+  if (!ref) return marketingOk();
+  const f = await ctx.o.secrets.forget(client, ref, ctx.o.adapter);
+  return f.ok ? marketingOk() : marketingRefuse("platform-error",
+    "the sealed credential could not be forgotten: " + f.message);
 }

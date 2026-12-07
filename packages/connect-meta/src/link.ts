@@ -15,7 +15,7 @@ import {
 } from "./discover";
 import type { Ans } from "./graph";
 import { metaRest } from "./link-rest";
-import { openSession, sealSession } from "./session";
+import { forgetSecret, openSession, sealSession } from "./session";
 
 type Links = Pick<MarketingConnector, "link" | "refresh" | "unlink"
   | "accountState" | "capabilities">;
@@ -39,16 +39,38 @@ function label(given: string, s: { pageName?: string; igName?: string },
   return head.slice(0, Math.max(0, 200 - gap.length)) + gap;
 }
 
+/** Which Page and account were linked, for a person to confirm. */
+const linked = (s: ReturnType<typeof sessionOf>) => ({
+  page: { id: s.page, name: s.pageName },
+  instagram: s.ig ? { id: s.ig, username: s.igName } : null });
+
 type Found = { s: ReturnType<typeof sessionOf>; missing: string[] };
+type Expect = { handle?: string; page?: string };
+
+/** Compares the account found with what the client entered. */
+function expected(s: ReturnType<typeof sessionOf>, e: Expect) {
+  const h = e.handle?.replace(/^@/, "").toLowerCase();
+  const wrongH = h !== undefined && (s.igName ?? "").toLowerCase() !== h;
+  const wrongP = e.page !== undefined
+    && ![s.page, s.pageName].includes(e.page);
+  return wrongH || wrongP ? marketingRefuse("invalid-input",
+    `this token belongs to Page "${s.pageName}" and Instagram account `
+    + `"@${s.igName ?? "none"}", not to what was entered (`
+    + `${e.page ?? "any Page"}, @${h ?? "any account"})`) : undefined;
+}
+
 async function inspect(ctx: MetaCtx, client: string, platform: P,
-  token: string, pageId?: string): Ans<Found> {
+  token: string, pageId?: string, want: Expect = {}): Ans<Found> {
   const g = await granted(ctx, client, platform, token);
   if (!g.ok) return g;
   const pg = await pagesOf(ctx, client, platform, token);
   if (!pg.ok) return pg;
   const pick = choosePage(platform, pg.pages, pageId);
   if (!pick.ok) return pick;
-  return marketingOk({ s: sessionOf(token, pick.page),
+  const s = sessionOf(token, pick.page);
+  ctx.known.add(token);
+  ctx.known.add(s.pageToken);
+  return expected(s, want) ?? marketingOk({ s,
     missing: missingFor(platform, g.granted) });
 }
 
@@ -69,8 +91,11 @@ export function metaLinks(ctx: MetaCtx): Links {
       || !MarketingPlatformId.safeParse(i.platform).success) {
       return bad("platform, label or credential");
     }
+    const x = i as { pageId?: string; expectedHandle?: string;
+      expectedPage?: string };
     const f = await inspect(ctx, client, i.platform, i.credential,
-      (i as { pageId?: string }).pageId);
+      x.pageId, { ...(x.expectedHandle ? { handle: x.expectedHandle }
+        : {}), ...(x.expectedPage ? { page: x.expectedPage } : {}) });
     if (!f.ok) return f;
     const sealed = await sealSession(ctx, client, f.s);
     if (!sealed.ok) return sealed;
@@ -83,13 +108,17 @@ export function metaLinks(ctx: MetaCtx): Links {
       ...(i.wayIn === "client-key" ? { ownKey: { savedAt: await now(ctx),
         lastFour: i.credential.replace(/[^A-Za-z0-9]/g, "").slice(-4),
         lastTest: "passed" } } : {}) });
-    if (!rec.success) return bad("the connection fails its schema");
+    if (!rec.success) {
+      const gone = await forgetSecret(ctx, client, sealed.ref);
+      return gone.ok ? bad("the connection fails its schema") : gone;
+    }
     const out = await keep(client, rec.data, old.ok ? old.version
       : undefined);
-    const spare = out.ok ? (old.ok ? old.record.secretRef : undefined)
-      : sealed.ref;
-    if (spare) await ctx.o.secrets.forget(client, spare, ctx.o.adapter);
-    return out.ok ? { ...out, missing: f.missing } : out;
+    const gone = await forgetSecret(ctx, client, out.ok
+      ? (old.ok ? old.record.secretRef : undefined) : sealed.ref);
+    if (!gone.ok) return gone;
+    return out.ok ? { ...out, missing: f.missing, linkedTo: linked(f.s) }
+      : out;
   };
   const refresh: Links["refresh"] = async (_cap, client, platform) => {
     const o = await openSession(ctx, client, platform);
@@ -105,9 +134,11 @@ export function metaLinks(ctx: MetaCtx): Links {
       accountLabelData: label("", f.s, f.missing),
       updatedAt: await now(ctx) };
     const out = await keep(client, rec, c.version);
-    const spare = out.ok ? c.record.secretRef : sealed.ref;
-    if (spare) await ctx.o.secrets.forget(client, spare, ctx.o.adapter);
-    return out.ok ? { ...out, missing: f.missing } : out;
+    const gone = await forgetSecret(ctx, client, out.ok
+      ? c.record.secretRef : sealed.ref);
+    if (!gone.ok) return gone;
+    return out.ok ? { ...out, missing: f.missing, linkedTo: linked(f.s) }
+      : out;
   };
   const rest = metaRest(ctx, keep);
   const ops = { link, refresh, unlink: rest.unlink } as Record<string,

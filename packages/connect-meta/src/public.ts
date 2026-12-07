@@ -11,7 +11,7 @@ import {
   marketingOk, marketingRefuse, type MarketingPublicFigures,
 } from "@payroll/marketing/marketing";
 import type { MetaCtx } from "./ctx";
-import { graph, type Json } from "./graph";
+import { graph, isCursor, type Json } from "./graph";
 import { kindOf } from "./ig-posts";
 import { openSession } from "./session";
 
@@ -117,9 +117,11 @@ async function posts(ctx: MetaCtx, client: string,
   }
   const readAt = await at(ctx);
   const out: MarketingPublicPost[] = [];
+  const seen = new Set<string>();
+  const max = Math.min(i.max, 100);
   let after: string | undefined, complete = false;
-  while (out.length < i.max) {
-    const media = `media.limit(${Math.min(50, i.max - out.length)})`
+  for (let page = 0; page < 10 && out.length < max; page++) {
+    const media = `media.limit(${Math.min(50, max - out.length)})`
       + `${after ? `.after(${after})` : ""}{${MEDIA}}`;
     const r = await graph(ctx, { client, platform: "instagram" },
       g.s.user, g.s.ig!, { fields:
@@ -133,7 +135,11 @@ async function posts(ctx: MetaCtx, client: string,
       .map((x) => toPost(handle, x, readAt)));
     after = m?.paging?.cursors?.after;
     if (old >= 0 || !after || rows.length === 0) { complete = true; break; }
+    if (!isCursor(after)) return marketingRefuse("provider-error",
+      "Meta gave a paging cursor that cannot be used");
+    if (seen.has(after)) break;
+    seen.add(after);
   }
-  return marketingOk({ posts: out.slice(0, i.max), complete,
+  return marketingOk({ posts: out.slice(0, max), complete,
     notRead: [{ what: "shares, saves, length", why: POST_NEVER }] });
 }

@@ -35,9 +35,9 @@ export const on = (path: string | RegExp,
       ? f(u, r) : undefined;
   };
 
-export const PAGES = { data: [{ id: "p1", name: "Demo Bakery",
+export const PAGES = { data: [{ id: "1001", name: "Demo Bakery",
   access_token: "PAGE-" + randomUUID(),
-  instagram_business_account: { id: "ig1", username: "demobakery" } }] };
+  instagram_business_account: { id: "2001", username: "demobakery" } }] };
 export const perms = (...names: string[]) => ({ data: names.map((n) =>
   ({ permission: n, status: "granted" })) });
 export const ALL = ["instagram_basic", "instagram_manage_insights",

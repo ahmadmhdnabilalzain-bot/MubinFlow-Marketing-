@@ -1,10 +1,12 @@
 // Each post's figures: the media list of the account, then the
 // insights of each post (by the metrics the Media Insights page lists
 // for its surface). A figure the platform does not give is absent.
-import { marketingOk } from "@payroll/marketing/marketing";
+import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import type { MetaCtx } from "./ctx";
 import { startOf } from "./days";
-import { graph, type Ans, type Json, type Who } from "./graph";
+import {
+  graph, isCursor, isId, type Ans, type Json, type Who,
+} from "./graph";
 import type { NotRead } from "./ig-account";
 
 export type PostFigures = {
@@ -34,18 +36,29 @@ function read(json: Json): Record<string, number> {
   return out;
 }
 
+const MAX_PAGES = 10;
+export const MAX_POSTS = 100;
+
 async function listMedia(ctx: MetaCtx, w: Who, token: string, ig: string,
-  from: string, to: string, max: number): Ans<{ media: Json[] }> {
+  from: string, to: string, want: number): Ans<{ media: Json[] }> {
+  const max = Math.min(want, MAX_POSTS);
   const media: Json[] = [];
+  const seen = new Set<string>();
   let after: string | undefined;
-  while (media.length < max) {
+  for (let page = 0; page < MAX_PAGES && media.length < max; page++) {
     const r = await graph(ctx, w, token, `${ig}/media`, { fields: LIST,
       limit: Math.min(50, max - media.length), since: startOf(from),
       until: startOf(to) + 86_399, ...(after ? { after } : {}) });
     if (!r.ok) return r;
-    media.push(...(Array.isArray(r.json.data) ? r.json.data : []));
-    after = r.json.paging?.next ? r.json.paging?.cursors?.after : undefined;
-    if (!after) break;
+    const rows: Json[] = Array.isArray(r.json.data) ? r.json.data : [];
+    media.push(...rows);
+    const next = r.json.paging?.next ? r.json.paging?.cursors?.after
+      : undefined;
+    if (rows.length === 0 || next === undefined || seen.has(next)) break;
+    if (!isCursor(next)) return marketingRefuse("platform-error",
+      "Meta gave a paging cursor that cannot be used");
+    seen.add(next);
+    after = next;
   }
   return marketingOk({ media: media.slice(0, max) });
 }
@@ -58,11 +71,16 @@ export async function posts(ctx: MetaCtx, w: Who, token: string,
   if (!l.ok) return l;
   const out: PostFigures[] = [], notRead: NotRead[] = [];
   for (const m of l.media) {
+    if (!isId(m.id)) {
+      notRead.push({ what: "a post", why: "Meta gave an id that cannot "
+        + "be used" });
+      continue;
+    }
     const kind = kindOf(m);
     const r = await graph(ctx, w, token, `${m.id}/insights`, { metric:
       (kind === "reel" ? REELS : FEED).join(",") });
     if (!r.ok && r.code !== "platform-error") return r;
-    if (!r.ok) notRead.push({ what: `figures of post ${m.id}`,
+    if (!r.ok) notRead.push({ what: "figures of one post",
       why: r.message });
     const figures = r.ok ? read(r.json) : {};
     for (const [k, f] of [["likes", m.like_count], ["comments",
