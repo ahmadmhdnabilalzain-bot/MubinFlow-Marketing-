@@ -26,7 +26,9 @@ library's note on whether the choice widened.
    seen.
 3. Find what none of them does, from the kinds of content read across
    all leaders. Done when each item names the count of posts read that
-   shows none does it.
+   shows none does it; where no source read their accounts, it rests
+   on what you looked at (`site_look` on their own pages), stated as
+   "among what we could see", with the pages and the date.
 4. For each of the nine disciplines write what the agency will do
    better, as an aim, never a promised result, resting on a figure
    (with its reading) or a finding (with the assessment that holds it).
@@ -40,6 +42,10 @@ library's note on whether the choice widened.
 
 ## Never
 
+- Stop, or escalate, for want of a source. A source that is not
+  connected is a state: write from what you observed, say "figures not
+  read: no source connected" for the platform, add the open item "read
+  the leaders' figures when a source is connected", and sign on.
 - Name a leader to the client, or in anything the client sees.
 - Quote a figure you computed yourself, or one with no reading.
 - Copy a leader: the plan finds what the leaders do not do.

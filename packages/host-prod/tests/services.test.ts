@@ -27,7 +27,7 @@ describe("the product's services over the built host", () => {
         const u = await h.queue.enqueue({ client: CLIENT,
           kind: "payment-callback", key: `cb:${Math.random()}`,
           payload: { body: "{}", signature: "bad" } });
-        await workRound({ db, now: () => Date.now(), handlers:
+        await workRound({ db, now: h.time.ms, handlers:
           h.queue.handlers, id: "w", slots: 1, settings:
           h.queue.settings });
         return (await getUnit(db, u.unit.id))!;

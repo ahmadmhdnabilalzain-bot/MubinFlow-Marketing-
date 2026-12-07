@@ -1,6 +1,7 @@
 // Adds to a demo run folder what the client's side shows: two posts
 // with pictures, each asked of the client, and a day's records of a
 // made-up kind. Usage: tsx scripts/add-pieces.ts <folder>
+import { pathToFileURL } from "node:url";
 import { deflateSync } from "node:zlib";
 import { marketingPayloadHash } from "@payroll/contract";
 import { openPilot } from "@payroll/marketing-pilot";
@@ -78,5 +79,7 @@ async function main(folder: string) {
   await o.pilot.close();
 }
 
-if (process.argv[2]) main(process.argv[2]).catch((e) => {
-  console.error(e); process.exit(1); });
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  main(process.argv[2] ?? "").catch((e) => {
+    console.error(e); process.exit(1); });
+}

@@ -6,7 +6,7 @@ import { pgFinishJobs } from "../src/finish-jobs";
 import { storePeople } from "../src/people";
 import { CLIENT, OTHER, freshDb, host } from "./kit";
 
-const at = () => new Date().toISOString();
+const at = () => "2026-12-07T09:00:00.000Z";
 
 describe("the brand kit part", () => {
   it("builds a kit once for a key and keeps its files", async () => {
@@ -81,7 +81,8 @@ describe("the jobs of finishing", () => {
   it("are found by key from another process, and settle", async () => {
     const db = await freshDb();
     await (await host(db)).close();
-    const a = pgFinishJobs(db), b = pgFinishJobs(db);
+    const now = () => Date.UTC(2026, 11, 7, 9);
+    const a = pgFinishJobs(db, now), b = pgFinishJobs(db, now);
     const job: any = { id: "j1", client: CLIENT, piece: "p1", key: "k1",
       act: "export", engine: "blender", state: "running", at: at() };
     await a.start(job, async (j) => ({ ...j, state: "done" }));

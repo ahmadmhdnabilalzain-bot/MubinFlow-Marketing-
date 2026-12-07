@@ -5,9 +5,12 @@ import { decideDocument } from "../../app/client/actions";
 import { aed } from "../../lib/format";
 import { isLocale } from "../../i18n/config";
 import type { Tier } from "../../server/data/mine-types";
+import type { PricedTier } from "../../server/data/mine-money";
+import { PricedLines } from "./priced";
 import { Button } from "../ui/button";
 
-export async function Tiers({ tiers, d }: { tiers: Tier[];
+export async function Tiers({ tiers, priced, d }: { tiers: Tier[];
+  priced: PricedTier[];
   d: { artifact: string; version: number; period?: string | undefined } }) {
   const t = await getTranslations("me.tier");
   const k = await getTranslations("me.setup.kind");
@@ -35,6 +38,12 @@ export async function Tiers({ tiers, d }: { tiers: Tier[];
         {buysOf(x).map((b) => <li key={b.kind}>{t("buys", { n: b.perWeek,
           kind: k(b.kind as never) })}</li>)}
       </ul>
+      {priced.find((p) => p.tier === x.tier) ? <details className="mt-3"
+        open data-testid={`lines-${x.tier}`}>
+        <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium">
+          {t("lines")}</summary>
+        <PricedLines s={priced.find((p) => p.tier === x.tier)!} />
+      </details> : null}
       {x.leavesOut.length > 0 ? <p className="mt-2 text-xs text-ink-2">
         {t("leaves")} <span dir="auto">{x.leavesOut.join(" · ")}</span>
       </p> : null}

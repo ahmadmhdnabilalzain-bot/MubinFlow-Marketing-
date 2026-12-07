@@ -55,16 +55,28 @@ const SUPPLIER: Supplier = { issuer: "operator-own",
   contact: "contact@operator.example (placeholder)",
   taxNumber: "000000000000000", placeholder: true };
 
+/** Where the payment secrets are: the production host's vault by the
+ * names its configuration gives (and only when Stripe is switched
+ * on), otherwise the variables a development run names. */
+function payRefs(k: HostKit, env: NodeJS.ProcessEnv) {
+  const p = k.prod;
+  if (!p) return { holder: env.MARKETING_PAY_HOLDER ?? "",
+    keyRef: env.MARKETING_STRIPE_KEY_REF,
+    webhookRef: env.MARKETING_STRIPE_WEBHOOK_REF };
+  const s = p.config.vendors.stripe;
+  return { holder: p.config.holder,
+    keyRef: s.on ? p.vault.ref(s.keySecret) : undefined,
+    webhookRef: s.on ? p.vault.ref(s.webhookSecret) : undefined };
+}
+
 async function open(k: HostKit) {
   const env = process.env;
   const proof = scriptedProof(() => Date.now());
   const scripted = scriptedPay(env.MARKETING_PAY_SECRET
     ?? "scripted-secret");
   const chosen = await choosePay({ secrets: k.ports.secrets,
-    adapter: k.capabilities.adapter,
-    holder: env.MARKETING_PAY_HOLDER ?? "",
-    keyRef: env.MARKETING_STRIPE_KEY_REF,
-    webhookRef: env.MARKETING_STRIPE_WEBHOOK_REF }, scripted.port);
+    adapter: k.capabilities.adapter, ...payRefs(k, env) },
+  scripted.port);
   const book = storeBook(k.ports.store, k.capabilities.billing);
   const studyFee = storeStudyFee(k.ports.store, SUPPLIER.issuer);
   const texts = loadTexts(path.join(process.cwd(), "..", "..",

@@ -35,6 +35,7 @@ const CHUNK = 1800;
 /** Counts of moments, one record for each person, kind and Gulf day. */
 function moments(store: MarketingStoreOps, now: () => string,
   prefix: string) {
+  const clock = () => Date.parse(now());
   const key = (who: string, kind: string, ms: number) =>
     `${prefix}:${who}:${kind}:${day(ms)}`;
   return {
@@ -47,7 +48,7 @@ function moments(store: MarketingStoreOps, now: () => string,
     },
     count: async (c: string, who: string, kind: string, since: number) => {
       let n = 0;
-      const last = Date.now() + DAY;
+      const last = clock() + DAY;
       for (let t = Math.max(since, last - LOOKBACK_DAYS * DAY); t <= last;
         t += DAY) {
         n += Object.keys(await read(store, c, key(who, kind, t)))
@@ -64,7 +65,7 @@ function moments(store: MarketingStoreOps, now: () => string,
 
 /** The ledgers of a host, over its Store. */
 export function ledgerService(store: MarketingStoreOps,
-  now: () => string = () => new Date().toISOString()) {
+  now: () => string) {
   const l = marketingStoreLedger(store, now);
   const email = moments(store, now, "em"), wa = moments(store, now, "wa");
   return {

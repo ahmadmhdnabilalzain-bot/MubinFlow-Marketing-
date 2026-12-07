@@ -12,16 +12,16 @@ import { unitOf } from "@payroll/marketing-queue";
 import type { ProdHost } from "./build";
 
 /** What of today's budget a client may still reserve. */
-export async function budgetLeft(h: Pick<ProdHost, "db" | "config">,
-  client: string, now = Date.now()): Promise<number> {
+export async function budgetLeft(h: Pick<ProdHost, "db" | "config" | "time">,
+  client: string, now = h.time.ms()): Promise<number> {
   const s = await spendOf(h.db, client, gulfDay(now),
     h.config.queue.dailyBudgetMicros);
   return s.budget - s.reserved - s.spent;
 }
 
 /** The reason a walk waits, or null when a run fits. */
-export async function budgetWait(h: Pick<ProdHost, "db" | "config">,
-  client: string, now = Date.now()): Promise<string | null> {
+export async function budgetWait(h: Pick<ProdHost, "db" | "config" | "time">,
+  client: string, now = h.time.ms()): Promise<string | null> {
   const left = await budgetLeft(h, client, now);
   return left >= h.config.queue.runCeilingMicros ? null
     : "waiting-for-operator: the client's budget for the day is spent; "
@@ -31,8 +31,9 @@ export async function budgetWait(h: Pick<ProdHost, "db" | "config">,
 
 /** Lets go the units held for a budget that now has room: as many as
  * fit, for each client. Says how many. */
-export async function releaseBudgetHeld(h: Pick<ProdHost, "db" | "config">,
-  now = Date.now()): Promise<number> {
+export async function releaseBudgetHeld(
+  h: Pick<ProdHost, "db" | "config" | "time">,
+  now = h.time.ms()): Promise<number> {
   const held = await h.db.query("select * from queue_units where state "
     + "= 'held' and held_reason like 'budget:%' order by seq");
   const room = new Map<string, number>();

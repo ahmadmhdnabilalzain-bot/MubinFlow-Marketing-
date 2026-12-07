@@ -124,7 +124,7 @@ async function reads(tx: Q, now: number) {
 export function healthPort(db: SqlRunner, bounds: KindBounds,
   o: { isolation: boolean; now?: () => number;
     fallbackMicros?: number }): HealthPort {
-  const clock = o.now ?? (() => Date.now());
+  const clock = o.now ?? (() => Date.now()); // set by the host
   const run = <T>(f: (tx: Q) => Promise<T>) => o.isolation
     ? asOperator(db, f) : db.transaction(f);
   return { async read(at): Promise<HealthAnswer> {

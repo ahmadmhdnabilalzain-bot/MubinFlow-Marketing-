@@ -3,6 +3,11 @@
 export type PostView = {
   id: string; platform: string; kind: string; words: string;
   media: string[]; dueAt: string; state: string;
+  /** Which version this is: one more than the times the client has
+   * sent it back. */
+  version: number;
+  /** What the client said each time, oldest first. */
+  returned: { words: string; at: string }[];
 };
 
 export type AskDoc = {
@@ -45,6 +50,9 @@ export type SetupView = {
   files: { purpose: string; ref: string }[];
   website: string; notes: string;
   links: { platform: string; url: string; found: boolean }[];
+  /** What each platform's link stands at, where one was started. */
+  connections: { platform: string; state: string; label: string;
+    lapsesOn?: string }[];
   content: { mode: "boxes" | "experts" | null; kinds: string[] };
   budgets: { contentCreating: string; boostingAndOthers: string };
   replies: "client" | "agents" | null; silence: number | null;

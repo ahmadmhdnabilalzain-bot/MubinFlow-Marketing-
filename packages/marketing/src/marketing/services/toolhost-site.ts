@@ -5,7 +5,8 @@
 // reference with the facts that were measured. Nothing is typed into
 // the page; nothing is bought, published or sent to anyone.
 import {
-  MARKETING_SITE_LIMITS, MarketingSiteOutput, marketingLooksLikeCardNumber,
+  MARKETING_SITE_LIMITS, MarketingSiteFacts, MarketingSiteOutput,
+  marketingLooksLikeCardNumber,
   marketingSiteAddressCheck, marketingSiteIsSocial, marketingSiteOwn,
   type MarketingSiteLookInput,
 } from "@payroll/contract";
@@ -155,6 +156,21 @@ export async function marketingToolSite(env: MarketingToolEnv,
   return look(env, i, a.url, who, got);
 }
 
+/** A fact of the page that does not fit its shape (a long page, odd
+ * text) is kept as "not measured", with the note that it was cut: the
+ * facts that fit stand, and the pictures stand. */
+type Parse = { safeParse(x: unknown): { success: boolean } };
+function mend(looked: unknown): unknown {
+  const v = looked as { facts?: Record<string, unknown> } | null;
+  if (typeof v !== "object" || v === null || v.facts === undefined
+    || typeof v.facts !== "object") return looked;
+  const shape = MarketingSiteFacts.shape as Record<string, Parse>;
+  const facts = Object.fromEntries(Object.entries(v.facts).map(([k, f]) =>
+    [k, shape[k] !== undefined && !shape[k]!.safeParse(f).success
+      ? { measured: false, why: "too large to keep whole: cut" } : f]));
+  return { ...v, facts };
+}
+
 async function look(env: MarketingToolEnv, i: MarketingSiteLookInput,
   url: string, who: Who, got: { n: number; left: number }):
   Promise<MarketingToolAnswer> {
@@ -172,7 +188,7 @@ async function look(env: MarketingToolEnv, i: MarketingSiteLookInput,
       : marketingToolNo("not-connected", `nothing was seen (${r.code})`,
         "unavailable");
   }
-  const o = MarketingSiteOutput.safeParse(r.looked);
+  const o = MarketingSiteOutput.safeParse(mend(r.looked));
   if (!o.success || !(await held(env, o.data.pictures.map((p) => p.ref)))) {
     return marketingToolNo("internal", "the viewer's answer was not "
       + "whole; nothing was kept", "unavailable");
