@@ -3,13 +3,15 @@
 Meta's connector for `instagram` and `facebook`, reading side, and
 the public figures adapter for Instagram (business discovery).
 
-`createMetaConnector(options)` gives `{ connector, publicFigures }`.
+`createMetaConnector(options)` gives `{ connector, publicFigures,
+signIn }`.
 `connector` is a `MarketingConnector`. It reads, publishes, answers
 comments and (on a Page) removes a post; campaigns, audiences, boosts
 and limits, `readSpend`, `readInvoices` and `handleCallback` refuse
 `operation-not-offered`. `signIn` is the server's half of the
-client's sign-in. Pages read 2026-12-06 (see "Writing" below). `publicFigures` is the port of
-`src/shape.ts` (a stand-in for the product's own until the join).
+client's sign-in (pages read 2026-12-06; see "Writing" below).
+`publicFigures` is the port of `src/shape.ts` (a stand-in for the
+product's own until the join).
 
 ## What it does
 
