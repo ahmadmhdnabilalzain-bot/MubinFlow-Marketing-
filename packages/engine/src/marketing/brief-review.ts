@@ -89,7 +89,8 @@ function valueFaults(i: BriefReadInput): BriefFault[] {
           "the client's own notes already answer this");
     }
     if (!STATED_ONLY.includes(field)) return [];
-    return sourced(field, v, `${i.stated}\n${i.entered ?? ""}`) ? [] : fault("unsourced-value", field,
+    const own = `${i.stated}\n${i.entered ?? ""}`;
+    return sourced(field, v, own) ? [] : fault("unsourced-value", field,
       "a value is stated, and the client's notes do not hold it");
   });
 }
