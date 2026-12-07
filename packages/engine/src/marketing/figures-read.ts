@@ -42,8 +42,8 @@ function pick<K extends string>(names: Record<K, string[]>, raw: Raw,
 const reasonFor = (notRead: unknown, label: string) => (k: string) => {
   const list = Array.isArray(notRead) ? notRead as Json[] : [];
   const m = list.find((n) => typeof n.what === "string"
-    && n.what.toLowerCase().includes(k.toLowerCase().replace(
-      /([A-Z])/g, " $1").trim()));
+    && n.what.toLowerCase().includes(
+      k.replace(/([A-Z])/g, " $1").trim().toLowerCase()));
   return typeof m?.why === "string" ? m.why.slice(0, 280)
     : `${label} did not give ${k}`;
 };

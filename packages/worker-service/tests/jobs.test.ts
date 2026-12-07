@@ -69,7 +69,7 @@ describe("the jobs, run by the service", () => {
       await p.close();
     }, 60_000);
 
-  it("a post is read 72 hours after it went out, once", async () => {
+  it("a post is read at 1, 24 and 72 hours, each once", async () => {
     const c = movingClock(gulf("2026-12-07", 10));
     const p = await open({ clock: c.clock });
     await addClient(p, "demo-bakery");
@@ -80,11 +80,13 @@ describe("the jobs, run by the service", () => {
       records: memoryRecords() });
     c.hours(70);
     await s.tick();
-    expect(j.calls.post).toEqual([]);
+    // the 1-hour and 24-hour marks are due; the 72-hour one is not
+    expect(j.calls.post).toHaveLength(2);
     c.hours(3);
     await s.tick();
     await s.tick();
-    expect(j.calls.post).toEqual(["demo-bakery post-1"]);
+    expect(j.calls.post).toHaveLength(3);
+    expect(new Set(j.calls.post)).toEqual(new Set(["demo-bakery post-1"]));
     await p.close();
   }, 60_000);
 

@@ -7,7 +7,7 @@ import {
 import {
   MARKETING_COLLECTIONS, marketingCopy, marketingOk, marketingRefuse,
   type MarketingCollection, type MarketingStoreCode,
-  type MarketingStoreOps, validRange,
+  type MarketingStoreOps, marketingValidRange,
 } from "../ports";
 
 /** One stored record and the version a caller must match. */
@@ -128,7 +128,7 @@ export function marketingStoreOps(
     },
     range: async (client, c, q) => {
       const bad = guard(client); if (bad) return bad;
-      if (!defOf(c) || !validRange(q)) {
+      if (!defOf(c) || !marketingValidRange(q)) {
         return no("invalid-record", "no such collection or range");
       }
       const rows = [...(data(client).get(c) ?? [])]
