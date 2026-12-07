@@ -12,6 +12,7 @@ import {
 import { measureFile } from "@payroll/marketing-delivery-profiles";
 import { COMPOSITION } from "../../media-studio/tests/kit";
 import { document } from "../../marketing/tests/marketing/services/people-kit";
+import { workRound } from "@payroll/marketing-queue";
 import { freshDb, host } from "./kit";
 
 const C = "pic-bakery";
@@ -91,6 +92,17 @@ describe("film_finish export-picture on the built host", () => {
   it("makes a file for each slot's platform and the posts wait",
     async () => {
       const h = await host(await freshDb());
+      // finishing acts are units of the queue: a worker serves them
+      const stop = { v: false };
+      const loop = (async () => {
+        while (!stop.v) {
+          const n = await workRound({ db: h.db, now: () => Date.now(),
+            handlers: h.queue.handlers, id: "pic-worker", slots: 2,
+            settings: h.queue.settings, budgetFallback:
+              h.config.queue.dailyBudgetMicros }).catch(() => 0);
+          if (n === 0) await new Promise((f) => setTimeout(f, 20));
+        }
+      })();
       await signedSlots(h);
       const posts: string[] = [];
       for (const s of SLOTS) {
@@ -125,6 +137,7 @@ describe("film_finish export-picture on the built host", () => {
           a.state === "held" && a.allowedBy.by === "awaiting");
       expect(held.map((a: any) => a.platform).sort()).toEqual(
         ["instagram", "linkedin"]);
+      stop.v = true; await loop;
     }, 240_000);
 });
 
