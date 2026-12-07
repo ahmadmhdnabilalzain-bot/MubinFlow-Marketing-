@@ -92,7 +92,8 @@ type Timeline = Parameters<MarketingEditEngine["render"]>[0];
 type Layers = Parameters<typeof marketingEditBlenderEngine>[0] extends
   infer B ? B extends { layers?: infer L } ? L : never : never;
 
-/** The words of the timeline: held against the frames they sit on
+/** The words of the timeline (laid in for the final acts only: a
+ * rough cut, a grade or a mix is looked at without them): held against the frames they sit on
  * (and the profile's safe zone), then rendered by the studio with true
  * alpha for the Blender engine to place. A layer that fails refuses the
  * act with the reason; the studio's own words are the reason. */
@@ -142,7 +143,8 @@ async function run(o: FinishRunnerOptions, q: FinishRequest,
     return no("refused", `no delivery profile "${q.profile}"`);
   }
   const began = (o.now ?? Date.now)();
-  const w = q.engine === "blender" && t.layers.length > 0
+  const finalAct = q.act === "export" || q.act === "composite";
+  const w = q.engine === "blender" && finalAct && t.layers.length > 0
     ? await words(t, dir, p) : { layers: undefined };
   if ("ok" in w) return w;
   const e = engineOf(o, q, undefined, w.layers);
