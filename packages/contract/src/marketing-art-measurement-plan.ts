@@ -17,6 +17,8 @@ import {
 } from "./marketing-fields";
 import { marketingTextList } from "./marketing-fields-b2";
 import { marketingArtifact } from "./marketing-envelope";
+import { MarketingTargetOpen, MarketingTargetRow } from
+  "./marketing-targets";
 
 const EventName = z.string().regex(/^[a-z][a-z0-9_]*$/);
 
@@ -59,6 +61,14 @@ const Kpi = z.strictObject({
     kind: z.enum(["client-goal", "history", "benchmark"]),
     note: text(1, 200).optional(),
   }),
+});
+
+/** The growth targets of the tier the client chose: the machine's
+ * rows, shown as they are (the host refuses rows that differ). */
+const GrowthTargets = marketingSection({
+  tier: z.enum(["lean", "standard", "ambitious"]),
+  rows: marketingTable(MarketingTargetRow),
+  noBasisYet: marketingTable(MarketingTargetOpen),
 });
 
 const TrackedEvent = z.strictObject({
@@ -142,6 +152,7 @@ export const MarketingMeasurementPlanBody = z.strictObject({
   baselineAudit: BaselineAudit,
   decisions: marketingTable(Decision, { min: 3, max: 5 }),
   kpiMap: marketingTable(Kpi, { min: 1 }),
+  growthTargets: GrowthTargets,
   events: Events,
   utmRules: UtmRules,
   dataSources: DataSources,
@@ -164,6 +175,7 @@ export const MARKETING_MEASUREMENT_PLAN_SECTIONS = {
   "Baseline and tracking audit": "baselineAudit",
   "Decisions": "decisions",
   "KPI map": "kpiMap",
+  "Growth targets": "growthTargets",
   "Events": "events",
   "UTM rules": "utmRules",
   "Data sources and joins": "dataSources",

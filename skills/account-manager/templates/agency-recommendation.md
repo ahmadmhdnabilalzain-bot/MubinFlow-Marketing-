@@ -6,7 +6,7 @@ creative-director, performance-lead, operations-manager. Signed by the
 managing-director; then the client reads it and chooses. Built from the
 signed `client-brief`, the signed `research-dossier` and the nine signed
 assessments, all listed in `Built from`. Read by the client: plain
-words. No number is promised as a result.
+words. No result is guaranteed.
 
 ```
 # What the agency recommends (`agency-recommendation`)
@@ -62,6 +62,13 @@ words. No number is promised as a result.
   <pieces a week by kind, from the sizing answer dated <date>>. Holds
   actions: <which>. Leaves out: <what>.
 - Standard: ... Ambitious: ...
+- Targets, in each tier: the engine's rows for that tier, shown
+  unchanged (a larger sum reaches further), each with its baseline or
+  "no reading yet: the first reading is the baseline", low and high at
+  30, 60 and 90 days, paid reach apart from unpaid, the basis and how
+  it is read; a measure without a source says "no basis yet" and what
+  is missing. A target is aimed at and stated as a target; no result is
+  guaranteed.
 - Each sum is a monthly sum; pieces come from `intake_read` part
   `sizing`, never from memory. The sums stay inside the client's media
   budget, or say that they do not.

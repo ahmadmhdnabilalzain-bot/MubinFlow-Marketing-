@@ -108,7 +108,7 @@ the maker.
 - Every `looked` row has a `how`; no `seen` row for a page the tool
   did not return.
 - No sentence says what visitors "experience" in the field.
-- No number is promised as a result.
+- No result is guaranteed.
 - Three to eight findings; no filler to reach three.
 
 ## Failure modes
