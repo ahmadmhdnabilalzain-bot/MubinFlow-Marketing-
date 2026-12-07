@@ -76,10 +76,16 @@ export function scripted(seen: MarketingTask[] = [],
       if (t.artifact === "agency-recommendation" && tiers?.tiers) {
         await shaped(r, tiers.tiers as never);
         for (const x of tiers.tiers) {
-          const live = x.holds.some((id) => tiers.programme?.find((a) =>
-            a.id === id)?.discipline === "social");
-          x.plan = live ? await planOf(r, x.monthlyContent,
-            opts.excess ?? 0) : [];
+          const social = (id: string) => tiers.programme?.find((a) =>
+            a.id === id)?.discipline === "social";
+          x.plan = x.holds.some(social) ? await planOf(r,
+            x.monthlyContent, opts.excess ?? 0) : [];
+          // a sum too small to hold a piece holds no publishing action
+          if (x.plan.length === 0) {
+            x.holds = x.holds.filter((i) => !social(i));
+            (x as { sumBuys?: string }).sumBuys = "Its sum buys the "
+              + "set-up and the fixes first; no piece is published.";
+          }
         }
       }
       await r.dispatch(c.tool, c.input);
