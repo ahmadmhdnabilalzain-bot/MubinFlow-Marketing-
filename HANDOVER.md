@@ -247,6 +247,19 @@ queued units, words on screen, loudness set at export, which
 conflicts with the lead in `packages/host-prod` and is resolved
 there); `claude/p6-host-2` (8371369a, its last items).
 
+*The road's last report (09:28 UTC).* `claude/p6-road` tip
+01cac5b9 carries `claude/p4-finish-tool-2` and the gap fixes; its
+full check is NOT green: `packages/host-prod`
+`tests/picture.test.ts` ends "done" with no picture, so the
+queued finishing act does not reach the picture export path
+after the join. Open on that tip, each pinned by a road
+assertion: a picture that is not generated has no production
+plan, so it can never be exported to its profile or become a
+post (the post maker exists; the rules never lead to it); the
+next month's calendar is still refused for naming the learning
+note; Meta's return address; a dossier with Meta on from the
+start; the viewer not connected on the host.
+
 *Small things owed.* Target rows in an option when no baseline
 exists; `tools/run-costs.mjs` reads the role wrongly; identity
 sessions on the production host are in memory; the sign-up's
