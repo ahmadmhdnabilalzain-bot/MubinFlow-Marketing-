@@ -18,18 +18,35 @@ export function config(): AppConfig {
   return (state.config = c.config);
 }
 
+/** Loads one host adapter by its file address. */
+async function adapter<T>(name: string): Promise<T> {
+  const file = path.join(process.cwd(), "src", "server", name);
+  return await import(/* webpackIgnore: true */
+    /* turbopackIgnore: true */ pathToFileURL(file).href) as T;
+}
+
+/** The payment call-back, applied by the sign-up service once the kit
+ * exists (the queue's unit of that kind calls it). */
+async function callback(body: string, signature: string) {
+  const { signupWorld } = await import("./signup");
+  const r = await (await signupWorld()).callback(body, signature);
+  return { ok: r.ok };
+}
+
 async function open(): Promise<HostKit> {
   const c = config();
   // One adapter for each kind of host; the rest of the application
-  // sees only the kit. The adapter and the product's packages are
+  // sees only the kit. The adapters and the product's packages are
   // TypeScript source that reads its own fixtures by file address, so
   // they are loaded by Node as they are (the scripts set `--import
-  // tsx`) and never bundled: the address below is opaque to the bundler.
-  const file = path.join(process.cwd(), "src", "server", "host-file.ts");
-  const mod = await import(/* webpackIgnore: true */
-    /* turbopackIgnore: true */ pathToFileURL(file).href) as {
-    openFileKit(folder: string): Promise<HostKit | { error: string }> };
-  const k = await mod.openFileKit(c.host.folder);
+  // tsx`) and never bundled: the address is opaque to the bundler.
+  const k = c.host.kind === "prod"
+    ? await (await adapter<{ openProdKit(f: string, o: object):
+    Promise<HostKit | { error: string }> }>("host-prod.ts"))
+      .openProdKit(c.host.file, { callback })
+    : await (await adapter<{ openFileKit(f: string):
+    Promise<HostKit | { error: string }> }>("host-file.ts"))
+      .openFileKit(c.host.folder);
   if ("error" in k) throw new ConfigError(k.error);
   return k;
 }

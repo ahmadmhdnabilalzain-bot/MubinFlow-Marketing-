@@ -655,6 +655,11 @@
     "spend": "Spend today",
     "noSpend": "No spend yet.",
     "clientLead": "One client's failures, spend, grants and daily read.",
-    "failuresOf": "Failures of this client"
+    "failuresOf": "Failures of this client",
+    "parts": "Parts of the product",
+    "partsHint": "Each part is on, off, or not connected, and why. No secret is shown.",
+    "partOn": "on",
+    "partOff": "off",
+    "partNc": "not connected"
   }
 }
