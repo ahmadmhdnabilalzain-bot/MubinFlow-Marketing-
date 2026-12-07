@@ -6,10 +6,18 @@ and before any contract or scope pack is prepared for release.
 
 ## Client brief
 
-- [ ] Goal, target, timeframe and budget match the signed `proposal`
+Marks: `[!]` is a line whose failure may block the document, but
+only on a ground the protocol names: a fault of fact, a broken rule, a
+figure with no basis, harm to the client, or your own department
+unable to deliver what the document commits it to. A failure of a
+line marked `[ ]` is a note: advice that never holds the document. An
+honest "Not known:" is never a ground to block.
+
+
+- [!] Goal, target, timeframe and budget match the signed `proposal`
   (a client who came by a proposal; a "Not known:" there returns the
   brief). A self-serve client has no proposal: nothing to match.
-- [ ] Baseline figures have a source and a date; gaps are listed. A gap
+- [!] Baseline figures have a source and a date; gaps are listed. A gap
   is an honest "Not known:" with who is asked, never a fault.
 - [ ] Audience, offer, margins and capacity limits are stated.
 - [ ] Stakeholders are mapped: economic buyer, day-to-day contact, approver,

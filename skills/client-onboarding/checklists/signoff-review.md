@@ -35,14 +35,14 @@ or awaiting the client, is worked out by the engine, never written by
 an agent. The brief is returned for a fault, never for an honest "Not
 known":
 
-- [ ] No value is stated without a source: each value is the client's
+- [!] No value is stated without a source: each value is the client's
       word in the intake, or something the study read in public.
-- [ ] No observation is written as the client's word (`stated` only
+- [!] No observation is written as the client's word (`stated` only
       for what the client wrote).
-- [ ] Nobody is asked what the intake already answers.
-- [ ] Every "Not known:" has a question in section 13, once, worded for
+- [!] Nobody is asked what the intake already answers.
+- [!] Every "Not known:" has a question in section 13, once, worded for
       the client; no question is there for what the brief holds.
-- [ ] A client who came by a proposal has its goal, targets and budget
+- [!] A client who came by a proposal has its goal, targets and budget
       known: "Not known:" there returns the brief.
 
 A missing answer is a state, not a fault: nobody escalates it to a
