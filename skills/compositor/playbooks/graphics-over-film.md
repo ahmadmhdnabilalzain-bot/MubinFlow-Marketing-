@@ -28,7 +28,7 @@ The shot, brand assets with licence lines, the design tokens from
    price badge is screen space.
 2. Screen space: place by the safe zones of the platform; contrast of
    text against the picture at least 4.5 to 1 measured on the busiest
-   frame under it (use a scrim if needed); keep out of the top and
+   frame under it [S30] (use a scrim if needed); keep out of the top and
    bottom bands the platform covers. Sizes come from `platform-specs`.
 3. Scene space: track (track and attach), then match perspective,
    light, softness and grain. A logo on a surface takes the surface's
@@ -55,7 +55,8 @@ The shot, brand assets with licence lines, the design tokens from
 ## Quality gate
 
 Safe zones respected; contrast measured; the graphic does not slide;
-brand colours match the tokens within 2 levels of each channel;
+brand colours match the tokens within 2 levels of each channel
+[judgment];
 the licence line exists for every brand asset.
 
 ## Output

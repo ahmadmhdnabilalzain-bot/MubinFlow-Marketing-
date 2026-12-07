@@ -26,12 +26,28 @@ Write these five facts before touching the insert:
 
 - **Contact shadow** (occlusion): the narrow, dark line where the
   object meets the surface; light is blocked where surfaces meet
-  [S22]. Without it the object floats. Starting values: blur 4 to 8
-  per cent of the object's width, opacity 35 to 55 per cent. [judgment]
-- **Cast shadow**: falls away from the key. Offset 0.3 to 0.6 times the
-  object's height for a mid-height light, opacity 15 to 30 per cent,
-  blur by hardness above. Direction must agree with every other shadow
-  in the plate. [judgment]
+  [S22] (ambient occlusion is the rendering name for it). Without it
+  the object floats. Starting values: blur 4 to 8 per cent of the
+  object's width, opacity 35 to 55 per cent. [judgment]
+- **Cast shadow**: falls on the side opposite the key (a window at the
+  left throws it to the right and a little toward the camera if the
+  window is behind the object). Length and direction come from the
+  plate, never from a default: measure a plate object of known height,
+  take shadow length divided by height, and use that ratio. Opacity 15
+  to 30 per cent, blur by hardness above. With no object to measure, a
+  mid-height indoor light gives 0.3 to 0.6 times the object's height.
+  [judgment]
+- **Sun**: length is height divided by the tangent of the sun's
+  elevation. Near solar noon the zenith angle is the latitude minus
+  the sun's declination [S35]. At 25 degrees north the elevation is
+  about 88 at the June solstice (shadow 0.03 of the height, nearly a
+  dot), 65 at the equinoxes (0.47) and 41 at the December solstice
+  (1.1) [judgment, computed from S35]. A generated "hard noon sun"
+  plate often has shadows its own clock cannot give: trust the plate.
+- **Penumbra grows with distance**: a shadow is sharp where the object
+  touches and softens away from it. One uniform blur over the whole
+  shadow is the commonest tell; blur the far end 2 to 3 times the near
+  end. [judgment]
 - **Fill and bounce**: the shaded side picks up the colour of nearby
   surfaces; a pack beside a wooden counter takes a little warm in its
   shadow side. Add 3 to 8 per cent of the surface colour. [judgment]
@@ -43,7 +59,10 @@ and set its darkest point near the plate's own darkest shadows.
 
 - On a glossy surface a reflection of the object appears under it,
   fading with distance: start at 15 to 25 per cent, fade to zero over
-  about the object's height. [judgment]
+  about the object's height. [judgment] It is the object mirrored about
+  the line where it touches the surface (a vertical flip for a table
+  seen from the front), blurred by the surface's roughness, with the
+  contact point touching the object's base exactly.
 - How mirror-like a surface looks depends on the angle: near grazing
   angles even a dull surface turns mirror-like [S21]. A shot from a low
   camera over a counter needs a stronger reflection than one from above.
@@ -63,8 +82,10 @@ edge of the insert. [judgment] Too strong looks like a glow.
 
 ## Tests
 
-- Direction: lines through shadow and object tip all meet at the
-  light's ground point; draw them for three objects in the plate.
+- Direction: for a lamp, lines along each shadow (base to shadow tip)
+  meet at the lamp's ground point; for the sun they meet at one point
+  on the horizon line. Draw them for three objects in the plate; the
+  insert's shadow line must pass through the same point.
 - Value: the insert's darkest part within 3 per cent of the plate's
   blacks; its whites no brighter than the plate's.
 - Neutral: grey parts of the insert within 4 levels of the plate's
