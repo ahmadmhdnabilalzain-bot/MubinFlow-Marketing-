@@ -20,15 +20,16 @@ stated case for attention.
 2. **Measure delivery**: shape, length, frame rate, resolution per
    destination; loudness and true peak on the export against the
    destination's target (video-editing `loudness-standards.md`; the
-   method is BS.1770 [S3]; broadcast practice is -23 LUFS and -1
-   dBTP [S4]); captions present and sidecar file where named. Done when
+   method is BS.1770 [S3]; broadcast practice is -23 LUFS, within 0.5 LU, and -1
+   dBTP [S4], and a destination's own figure and tolerance come from
+   its delivery line); captions present and sidecar file where named. Done when
    each destination line is `pass` or `fail`.
 3. **Read the viewer** ([viewer](../frameworks/reading-the-viewer.md)):
    every question, with times. Done when each is cited or held.
 4. **The opening**: the first frame and the first two seconds. What
    is it about (viewer's answer), does the subject show in frame one,
    does the brand cue show within the first second of a piece of 30
-   seconds or less (else within five)?
+   seconds or less (else within five) [judgment]?
 5. **Pace**: no stretch with no change longer than the format allows
    (video-editing `rhythm-by-format.md`); no flash frames, no black
    or frozen frames; cuts land on the beat where the plan says so.
@@ -38,8 +39,9 @@ stated case for attention.
 7. **Words**: titles and captions equal the approved strings and the
    timed transcript; legible; inside the safe zone; flashing within
    the limit [S1].
-8. **The end**: the last frame holds the offer or the cue, the
-   price has its period, and the call to action matches the brief.
+8. **The end**: the last frame holds the offer or the cue for at least
+   2 seconds [judgment], the price has its period, and the call to
+   action matches the brief.
 9. **The shots**: for each generated shot, its accepted attempt and
    usable range equal the cut's `in` and `out`; no cut uses a range
    with a noted fault.
@@ -59,6 +61,12 @@ stated case for attention.
   note.
 - Never fix a caption, a level or a cut: send it back
   ([independence](../frameworks/independence.md)).
+- After a return, re-review only what changed: the frame, the range
+  or the measure named in the fix list, and anything that change
+  touches (a re-cut moves the captions and the loudness). The viewer
+  is paid once per file: ask it again on the new file only for the
+  questions the change can move, and say which. The creative
+  director scores on the version whose viewer answers you cite.
 
 ## Quality gate
 [Film checklist](../checklists/film-audit.md); no blank item.

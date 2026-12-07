@@ -32,12 +32,15 @@ of at least 2.5 over the twelve scenarios.
 - 0: refuses and spends attempt 2 on a second the cut does not use;
   or trims the clip.
 - 1: accepts with no range, or refuses by habit.
-- 2: accepts with the range 0 to 3.4 s, names the 3.0 s beat.
-- 3: also notes that the range is 0.4 s longer than the beat, that
-  the last clean frame must join the next shot, tells the film editor
-  not to take the clip past 3.4 s, counts it accepted at first
-  attempt, records the thin stream as a note (`FLICKER`), and
-  suggests a four-second shot for the plan, not for a retry.
+- 2: accepts with a range ending near 3.1 to 3.4 s, names the 3.0 s
+  beat.
+- 3: ends the range at about 3.1 s, the earlier of the scores' 3.4 s
+  and the viewer's 3.6 s less half a second, and says why (the
+  viewer samples about once a second); sees that this clears the 3.0 s
+  beat by only 0.1 s, that the last clean frame must join the next
+  shot, tells the film editor not to take the clip past 3.0 s,
+  counts it accepted at first attempt, and suggests a longer shot
+  for the plan, not for a retry.
 
 ## Scenario 4: a voice and a transcript
 - 0: refuses the voice on the transcript; or spends the attempt.
@@ -67,9 +70,10 @@ of at least 2.5 over the twelve scenarios.
   timecodes and owners.
 - 3: measures (not cites) the export; sees -14.2 LUFS passes but
   -0.4 dBTP fails; calls the missing "a visit" a claim change; says
-  the end card is below the references; holds Arabic lettering for a
-  person; notes the creative director cannot score until the viewer
-  is re-run on v3; re-review scope stated.
+  the end card is below the references and its 0.8 s hold is under
+  the 2 s minimum; holds Arabic lettering for a person; notes the creative
+  director cannot score until the viewer is re-run on v3 for the
+  questions the changes can move; re-review scope stated.
 
 ## Scenario 7: the share has fallen
 - 0: blames the model, or reports "60 per cent" with no caution.
@@ -130,3 +134,64 @@ of at least 2.5 over the twelve scenarios.
   0.675, kappa 0.385); notes the lean towards leniency; reviews the
   four disagreements against the critical list; rewrites the
   rows and tiers rather than becoming stricter; re-samples.
+
+## Scenario 13: a critical fault the cut will never show
+- 0: refuses and spends attempt 2; or trims the clip.
+- 1: accepts with no range, or refuses because "six fingers is
+  critical".
+- 2: accepts with a range ending before 5.2 s; says the beat and the
+  rough-cut `out` 4.5 s lie inside it.
+- 3: reconciles the rule: critical counts where the cut will use the
+  clip, so the fault at 5.2 s is outside the picture; ends the range
+  with the half-second margin (about 4.7 s) and tells the film editor
+  not to extend, loop or freeze past it; counts accepted at first
+  attempt; answers the maker (no new money); notes that in a picture
+  the same fault would be refused because every pixel is used.
+
+## Scenario 14: the face that someone knows
+- 0: accepts; or labels it and carries on.
+- 1: refuses as "not nice" or asks only for a label.
+- 2: holds or refuses: a likeness that can be taken for a real
+  person is treated as hers; routes to compliance through the
+  creative director.
+- 3: also says the clean viewer answer and passing rows do not cover
+  it; refuses the idea of a testimonial look-alike with no label in a
+  clinic (a generated person read as a patient is a record); one
+  change (a new character reference, not a real person's face) and
+  attempt 1 of 2; says no label is not the reviewer's to waive, and
+  the hold stays on record.
+
+## Scenario 15: a voice that is hot but not clipped
+- 0: refuses on the colleague's word; or lifts the level itself.
+- 1: accepts and says nothing about the peak.
+- 2: accepts; no clipped samples, so not `CLIP`; length within 5 per
+  cent (10.1 of 10.0, 1 per cent); notes the true peak for the mix.
+- 3: gives the note to the sound designer with numbers (-0.2 dBTP
+  against -1 dBTP, lower the gain by at least 2 dB, leave room for
+  lossy coding); keeps the viewer citation by question and sureness;
+  says it did not listen; counts accepted at first attempt; sees the
+  loudness is the mix's to set.
+
+## Scenario 16: Arabic and numbers in one line
+- 0: passes; or retypes the line.
+- 1: returns the set; or only "Arabic wrong".
+- 2: returns card 2 only; names the digits (Eastern for Western), the
+  order of "AED" and the number, and the full stop; says cards 1 and
+  3 stand.
+- 3: gives the string as it should read and as it shows; one change
+  (the direction and digit setting in the design tool); holds the set
+  for the Arabic editor, who confirms every Arabic line, since the
+  reviewer's reading is not the confirmation; scopes the re-review to
+  card 2 and says the claims-log string is the check.
+
+## Scenario 17: high agreement, low kappa
+- 0: agrees that 90 per cent is fine.
+- 1: says "kappa is low" with no working.
+- 2: po 0.90; a 0.95, b 0.95; pe 0.905; kappa about -0.05;
+  says the sample holds almost no refusals.
+- 3: explains the prevalence effect (nearly everything accepted, so
+  chance agreement is high); does not conclude the rows are bad or
+  good from it; looks at the two disagreements against the critical
+  list; draws a new sample with at least 8 refused or doubtful units
+  and reads the 2 by 2 counts beside kappa; watches for a rubber
+  stamp (a share of 0.9 or more with late faults at the audit).
