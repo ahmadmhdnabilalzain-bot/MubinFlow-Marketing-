@@ -461,6 +461,26 @@ proof on the owner's own company.
   payment call-back through the host), `claude/p-roster-chain`
   round two (landing page builds, QA reports and email campaigns
   each have a starter; no catalogued document is without one).
+- MERGED 2026-12-07 09:20 UTC after the lead's check:
+  `claude/p6-road` carrying five units. `packages/road`: one
+  test with no model walks a made-up client on the production
+  host from sign-up, payment, set-up and two platforms linked,
+  through the study, a tier, the calendar, every document of the
+  pieces, publishing, thirty days of figures, a post judged
+  behind, alarms, the learning note and the next month's
+  invoice; its ACCOUNT.md is the account of the last run and
+  lists what still does not fit. `claude/p6-gap-release` (a
+  person's release reaches the worker; a piece the client does
+  not answer within the client's hours is released by the
+  silence rule, never for a regulated client, spending or
+  messages; a signed piece becomes a post awaiting the client).
+  `claude/p6-gap-picture` (a picture is exported through each
+  platform's profile from a lossless master, by re-drawing the
+  layout at the ratio, never stretched). `claude/p5-figures-2`
+  (every platform's answer read as it truly comes; one alarm for
+  a platform not read; a calendar cites the learning note in a
+  field). The host's later tip (capability rows at sign-in, each
+  platform's stated quota).
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on
