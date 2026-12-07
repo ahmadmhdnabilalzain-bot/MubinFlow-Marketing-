@@ -58,10 +58,26 @@ words. No result is guaranteed.
 - Each action traces to an assessment opportunity id.
 
 ## Tiers
-- Lean: content AED <sum> a month; boosting AED <sum> a month. Buys:
-  <pieces a week by kind, from the sizing answer dated <date>>. Holds
+- Lean: content AED <sum> a month; boosting AED <sum> a month. Holds
   actions: <which>. Leaves out: <what>.
+  - Plan, for each platform the tier uses: <n> <picture posts |
+    carousels | reels | short films | stories | creator-style films>
+    a week, with the length of a film in seconds and the price of one
+    in AED (the product's, five times its cost), because <what it is
+    for, one line>. A tier that holds no publishing action names no
+    piece; it says in one line what its sum buys.
+  - Services apart from content (search optimisation, website,
+    conversion, email, messaging): one line each with its plain name
+    and its own monthly price in AED, never inside the content sum.
+  - Other work: work that makes no piece (set up, a claims sheet) is
+    priced by the operator's price screen; the sum is not forced to
+    equal pieces.
+  - Never name a model, a provider or a tool: say what is made and how
+    many.
 - Standard: ... Ambitious: ...
+- A tier's plan is yours: chosen from the assessments, the leaders'
+  rhythm and the targets. The sizing answer (dated <date>) is only the
+  upper bound it stays within, and no account's rhythm is exceeded.
 - Targets, in each tier: the engine's rows for that tier, shown
   unchanged (a larger sum reaches further), each with its baseline or
   "no reading yet: the first reading is the baseline", low and high at
@@ -69,9 +85,12 @@ words. No result is guaranteed.
   it is read; a measure without a source says "no basis yet" and what
   is missing. A target is aimed at and stated as a target; no result is
   guaranteed.
-- Each sum is a monthly sum; pieces come from `intake_read` part
-  `sizing`, never from memory. The sums stay inside the client's media
-  budget, or say that they do not.
+- The client's sums are ceilings, not prices. A tier's content total is
+  the sum of its priced lines for a month (the product refuses another
+  figure); its boosting stays at or under the sum entered. Where a tier
+  is under a sum entered, one line says what is left unspent. The
+  client's choice writes the tier's own totals as the period's
+  budgets.
 
 ## What is measured
 - From the first day: <what, from what the client already reports or
@@ -80,6 +99,14 @@ words. No result is guaranteed.
 
 ## What we advise against
 - <Thing>, because <reason>. Include claims the agency will not make.
+
+## What we assumed
+- <Brief field> was not known. We assumed <what>, because <why>. A
+  line for each field the brief leaves "not known" that this paper
+  leans on (the media budget, the baseline, the target, the cost
+  ceiling, the agency fee). With no budget the three tiers stand for
+  the missing budget and say so. When the brief is complete the section
+  says "Not applicable:" and why.
 
 ## Questions for you
 - <Question>. Why it matters: <one line>.

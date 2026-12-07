@@ -1,19 +1,26 @@
 // A recommendation is refused at submit when a discipline it says it
-// saw has no signed assessment, or when a tier names more pieces a week
-// than the sizing gives for its monthly sum. Where there is no sizing
-// nothing is enforced on the tiers, as for a calendar.
+// saw has no signed assessment, when a tier plans a rhythm no account
+// keeps, or when a plan holds more pieces a week than the sizing gives
+// for its monthly sum (the sizing is the upper bound of a plan). Where
+// there is no sizing the bound is not enforced, as for a calendar.
 import {
-  MarketingPlatformId, type MarketingArtifactSubmitInput,
+  MarketingPlatformId, marketingRhythmRefusal,
+  type MarketingArtifactSubmitInput,
 } from "@payroll/contract";
+import { marketingUnassumed } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingSizingFor } from "./plan-sizing";
+import {
+  marketingNamesCheck, marketingPriceCheck, type PricedTier,
+} from "./toolhost-prices";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
 type Saw = { discipline: string; version: number };
+type Piece = { platform: string; kind: string; perWeek: number };
 type Tier = { tier: string; monthlyContent: string;
-  monthlyBoosting?: string;
-  buys: { kind: string; perWeek: number }[] };
-type Body = { whatWeSaw?: Saw[]; tiers?: Tier[] };
+  monthlyBoosting?: string; unspent?: string; plan: Piece[] };
+type Body = { whatWeSaw?: Saw[]; tiers?: Tier[];
+  assumed?: { assumptions?: { field: string }[] } };
 
 const SIGNED = ["signed-off", "released"];
 
@@ -32,19 +39,57 @@ async function unsigned(tx: MarketingStoreOps, client: string,
   return null;
 }
 
+/** The refusal for a recommendation that leans on a field the signed
+ * brief leaves "not known" and states no assumption for it. */
+async function unassumed(tx: MarketingStoreOps, client: string,
+  rows: readonly { field: string }[]): Promise<string | null> {
+  const l = await tx.list(client, "document", (d) =>
+    d.envelope.artifact === "client-brief"
+    && SIGNED.includes(d.envelope.status));
+  const top = l.ok ? l.records.map((r) => r.record).sort((a, b) =>
+    b.envelope.version - a.envelope.version)[0] : undefined;
+  const gaps = top === undefined ? [] : marketingUnassumed(top.body, rows);
+  return gaps.length === 0 ? null : "the brief says not known at "
+    + gaps.join(", ") + ": state what the recommendation assumed there";
+}
+
+/** Pieces a week by kind, summed over the platforms of a plan. */
+function weekly(plan: readonly Piece[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const p of plan) out.set(p.kind, (out.get(p.kind) ?? 0) + p.perWeek);
+  return out;
+}
+
+/** The refusal for a tier whose plan is a rhythm no account keeps, or
+ * more than its sum holds: the sizing is the upper bound of a plan. */
 async function overSized(env: MarketingToolEnv, tx: MarketingStoreOps,
   tiers: readonly Tier[]): Promise<string | null> {
   const { run, opts } = env;
   for (const t of tiers) {
+    for (const p of t.plan) {
+      const no = marketingRhythmRefusal(p);
+      if (no) return `the ${t.tier} tier: ${no}: plan what an account keeps`;
+    }
+    if (t.plan.length === 0) continue;
+    // the bound is the sum the client entered; none entered, none held
+    const ceiling = await tx.get(run.client, "period-budget",
+      run.task.period);
+    if (!ceiling.ok) continue;
     const s = await marketingSizingFor(tx, opts.pricing, run.client,
-      run.task.period, { budget: t.monthlyContent, days: 30 });
+      run.task.period, { budget: ceiling.record.budgets.contentCreating,
+        days: 30 });
     if (!s) continue;
-    for (const b of t.buys) {
-      const held = s.perWeek.perKind.find((k) => k.kind === b.kind)
+    if ("unavailable" in s) {
+      return `the ${t.tier} tier names pieces and the sizing is not `
+        + `available: ${s.unavailable}`;
+    }
+    for (const [kind, n] of weekly(t.plan)) {
+      const held = s.perWeek.perKind.find((k) => k.kind === kind)
         ?.count ?? 0;
-      if (b.perWeek > held) {
-        return `the ${t.tier} tier names ${b.perWeek} ${b.kind} a week and `
-          + `AED ${t.monthlyContent} a month holds ${held}: use the sizing`;
+      if (n > held) {
+        return `the ${t.tier} tier plans ${n} ${kind} a week and `
+          + `AED ${ceiling.record.budgets.contentCreating} a month holds `
+          + `${held}: the sizing is the upper bound of a plan`;
       }
     }
   }
@@ -53,19 +98,26 @@ async function overSized(env: MarketingToolEnv, tx: MarketingStoreOps,
 
 const fils = (m: string) => Number(m.replace(".", ""));
 
-/** Where the client entered budgets, `standard` carries exactly those
- * two sums, `lean` is below them and `ambitious` above. */
+/** The sums the client entered are ceilings, not prices: a tier's own
+ * total is the sum of its lines and stays at or under them, and where
+ * it is under, the tier says in one line what is left unspent. */
 async function shaped(env: MarketingToolEnv, tx: MarketingStoreOps,
   tiers: readonly Tier[]): Promise<string | null> {
   const { run } = env;
   const b = await tx.get(run.client, "period-budget", run.task.period);
   if (!b.ok) return null;
   const { contentCreating: c, boostingAndOthers: o } = b.record.budgets;
-  const std = tiers.find((t) => t.tier === "standard");
-  if (std && (std.monthlyContent !== c
-    || (std.monthlyBoosting ?? "") !== o)) {
-    return `the standard tier carries the sums the client entered: AED ${c}`
-      + ` for content and AED ${o} for boosting`;
+  for (const t of tiers) {
+    const boost = t.monthlyBoosting ?? "0.00";
+    if (fils(t.monthlyContent) > fils(c) || fils(boost) > fils(o)) {
+      return `the ${t.tier} tier is over the sums the client entered: AED`
+        + ` ${c} for content and AED ${o} for boosting are ceilings`;
+    }
+    if ((fils(t.monthlyContent) < fils(c) || fils(boost) < fils(o))
+      && !t.unspent) {
+      return `the ${t.tier} tier is under the sums the client entered: `
+        + "say in one line what is left unspent";
+    }
   }
   return null;
 }
@@ -195,13 +247,18 @@ async function leaks(env: MarketingToolEnv, tx: MarketingStoreOps,
 export async function marketingRecommendCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
   const artifact = i.document.envelope.artifact;
+  const named = marketingNamesCheck(artifact, i.document.body);
+  if (named) return marketingToolNo("not-ready", named);
   if (artifact !== "agency-recommendation"
     && !artifact.startsWith("assessment-")) return null;
   const body = i.document.body as Body;
   const why = artifact === "agency-recommendation"
     ? await unsigned(tx, env.run.client, body.whatWeSaw ?? [])
-      ?? await shaped(env, tx, body.tiers ?? [])
+      ?? await unassumed(tx, env.run.client, body.assumed?.assumptions ?? [])
       ?? await overSized(env, tx, body.tiers ?? [])
+      ?? await shaped(env, tx, body.tiers ?? [])
+      ?? await marketingPriceCheck(env, tx,
+        (body.tiers ?? []) as unknown as PricedTier[])
     : null;
   const leak = why ?? await leaks(env, tx, artifact, i.document.body);
   return leak === null ? null : marketingToolNo("not-ready", leak);

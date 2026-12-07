@@ -25,3 +25,25 @@ file.
       one page or less.
 - [ ] Open items have owners and due dates.
 - [ ] Anything the agent could not verify is labelled, not hidden.
+
+## A brief that waits for the client
+
+A self-serve client who gave little (often a website only) gets a brief
+that says plainly what is known, what is observed and what is asked.
+The brief is signed with its "Not known:" lines; its standing, complete
+or awaiting the client, is worked out by the engine, never written by
+an agent. The brief is returned for a fault, never for an honest "Not
+known":
+
+- [!] No value is stated without a source: each value is the client's
+      word in the intake, or something the study read in public.
+- [!] No observation is written as the client's word (`stated` only
+      for what the client wrote).
+- [!] Nobody is asked what the intake already answers.
+- [!] Every "Not known:" has a question in section 13, once, worded for
+      the client; no question is there for what the brief holds.
+- [!] A client who came by a proposal has its goal, targets and budget
+      known: "Not known:" there returns the brief.
+
+A missing answer is a state, not a fault: nobody escalates it to a
+manager, and every document that does not need the answer goes on.

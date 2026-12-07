@@ -67,6 +67,43 @@ describe("agency-recommendation", () => {
     const r = MarketingAgencyRecommendation.safeParse(rec);
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
+  it("refuses pieces in a tier that holds no publishing action", () => {
+    expect(at("body.tiers.0.plan", [{ platform: "instagram",
+      kind: "image", presents: "picture-post", priceEach: "8.03",
+      perWeek: 1, reason: "A picture a week." }]))
+      .toBe("body.tiers.0.plan");
+  });
+  it("refuses an empty plan where a publishing action is held", () => {
+    expect(at("body.tiers.1.plan", [])).toBe("body.tiers.1.plan");
+  });
+  it("wants a line on what the sum buys where no piece is named", () => {
+    expect(at("body.tiers.0.sumBuys", undefined))
+      .toBe("body.tiers.0.sumBuys");
+  });
+  it("refuses a plan line with no reason or a piece named twice", () => {
+    expect(at("body.tiers.1.plan.0.reason", undefined))
+      .toBe("body.tiers.1.plan.0.reason");
+    const p = structuredClone(rec.body.tiers[1].plan);
+    p[1] = { ...p[0] };
+    expect(at("body.tiers.1.plan", p)).toBe("body.tiers.1.plan.1");
+  });
+  it("ties what a client reads to how the piece is made", () => {
+    expect(at("body.tiers.1.plan.0.kind", "carousel"))
+      .toBe("body.tiers.1.plan.0.kind");
+    expect(at("body.tiers.1.plan.1.lengthSeconds", undefined))
+      .toBe("body.tiers.1.plan.1.lengthSeconds");
+    expect(at("body.tiers.1.plan.0.lengthSeconds", 15))
+      .toBe("body.tiers.1.plan.0.lengthSeconds");
+  });
+  it("names each service once, as a line of its own", () => {
+    const v = structuredClone(rec.body.tiers[2].services);
+    v[1] = { ...v[0] };
+    expect(at("body.tiers.2.services", v)).toBe("body.tiers.2.services.1");
+  });
+  it("wants the price screen named for work that makes no piece", () => {
+    expect(at("body.tiers.2.otherWork", "Priced later."))
+      .toBe("body.tiers.2.otherWork");
+  });
   it("refuses a missing discipline", () => {
     expect(at("body.whatWeSaw", rec.body.whatWeSaw.slice(1)))
       .toBe("body.whatWeSaw");
@@ -80,9 +117,10 @@ describe("agency-recommendation", () => {
     expect(at("body.whatWeSaw.0.by", "copywriter"))
       .toBe("body.whatWeSaw.0.by");
   });
-  it("needs three tiers in order, each dearer", () => {
+  it("needs three tiers in order, none cheaper", () => {
     const t = structuredClone(rec.body.tiers);
-    t[1].monthlyContent = "100.00";
+    t[1].monthlyContent = "0.00";
+    t[1].monthlyBoosting = "100.00";
     expect(at("body.tiers", t)).toBe("body.tiers.1");
   });
   it("names a connection exactly when the product waits", () => {
