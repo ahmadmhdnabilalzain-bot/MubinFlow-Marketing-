@@ -23,7 +23,7 @@ const T = { targetLufs: -14, maxTruePeakDb: -1 };
 const A = { codec: "AAC", kbps: 128 };
 
 describe("loudness set at export", () => {
-  for (const [name, vol] of [["quiet", "0.01"], ["loud", "6"]]) {
+  for (const [name, vol] of [["quiet", "0.01"], ["loud", "6"]] as const) {
     it(`brings a ${name} film to the target`, async () => {
       const f = film(`${name}.mp4`, vol);
       const was = await loudnessOf(f);
