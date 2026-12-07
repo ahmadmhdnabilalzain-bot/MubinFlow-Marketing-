@@ -221,6 +221,11 @@ proof on the owner's own company.
   until a store collection is added), `claude/p4-app-operator`
   (`apps/web`: the operator's console, sign-in seam, English and
   Arabic).
+- MERGED 2026-12-07 01:00 UTC after the lead's check:
+  `claude/p2-reviews` (a review is points, blocking or note; a
+  reviewer closes its own points; the maker answers each; after
+  two returns the signer decides; agreed reviewers are not asked
+  again for untouched parts).
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on

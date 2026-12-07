@@ -35,6 +35,7 @@ function haveOf(d: MarketingStoredDocument): MarketingHaveDoc {
     ...(d.period === undefined ? {} : { period: d.period }),
     ...(d.key === undefined ? {} : { key: d.key }),
     reviewedBy: e.reviews.map((r) => r.by),
+    ...(e.returns === undefined ? {} : { returns: e.returns }),
     approved: e.approval !== undefined };
 }
 
