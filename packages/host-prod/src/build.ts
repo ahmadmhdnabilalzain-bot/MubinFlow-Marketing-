@@ -4,7 +4,7 @@
 import {
   marketingMemorySecrets, marketingRefuse, marketingOk,
   type MarketingAnswer, type MarketingClock,
-  type MarketingPorts, type MarketingPublicFigures,
+  type MarketingPorts, type MarketingPublicFigures, type FinishRunner,
 } from "@payroll/marketing/marketing";
 import {
   connectPg, objectBlobs, openPgHost, type PgHost, type SqlRunner,
@@ -45,6 +45,8 @@ export type HostDeps = {
    * `payment-callback` ends as "not connected". */
   callback?: (body: string, signature: string) =>
   Promise<{ ok: boolean }>;
+  /** A finishing runner in place of the edit suite's (tests). */
+  finishRunner?: FinishRunner;
   /** The agents' model session when no metered key is stored. */
   session?: ModelSession;
   /** The repository root that holds `agents/` and `skills/`. */
@@ -183,6 +185,7 @@ setVault: (v: Vault) => void): Promise<ProdHost> {
   const queue = buildQueue({ config, db, ports, cap, alerts,
     session: model.session, ...(d.root ? { root: d.root } : {}),
     ids: pg.ids, now: d.now ?? (() => Date.now()), parts,
+    ...(d.finishRunner ? { finishRunner: d.finishRunner } : {}),
     ...(d.callback ? { callback: d.callback } : {}) });
   await queue.init();
   parts.on("files", config.objects.kind === "s3" ? "object store"

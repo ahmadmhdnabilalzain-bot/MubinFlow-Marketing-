@@ -15,3 +15,4 @@ export { profileCheck } from "./check";
 export { serviceHost, serviceJobs } from "./service-host";
 export { putPasses, serveWorker } from "./worker";
 export { startHealth } from "./serve";
+export { FINISH_KIND, queuedFinishJobs } from "./finish-jobs";

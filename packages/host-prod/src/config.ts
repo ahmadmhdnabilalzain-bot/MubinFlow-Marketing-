@@ -102,7 +102,12 @@ export const HostConfigSchema = z.strictObject({
   ]).default({ kind: "off" }),
   /** Finishing engines by id (`draft` is the FFmpeg one). */
   finishing: z.strictObject({ engines: z.array(z.string())
-    .default(["draft"]) }).default({ engines: ["draft"] }),
+    .default(["draft"]),
+    /** The runner of `film_finish` on the edit suite (Blender): each
+     * act is a unit of the kind `finish-act`. Off unless switched on. */
+    runner: Switch.extend({ python: z.string().optional(),
+      work: z.string().optional() }).default({ on: false }) })
+    .default({ engines: ["draft"], runner: { on: false } }),
   /** One health address for each process. */
   health: z.strictObject({ appPort: z.number().int().default(3001),
     workerPort: z.number().int().default(3002) })
@@ -125,6 +130,7 @@ export const DEFAULT_KINDS: readonly z.infer<typeof KindRow>[] = [
   { kind: "alert-pass", priority: 3, perClient: 1 },
   { kind: "grant-renewal", priority: 3, perClient: 2 },
   { kind: "payment-callback", priority: 6, perClient: 2 },
+  { kind: "finish-act", priority: 3, perClient: 2 },
 ];
 
 /** Checks a configuration; says plainly what is wrong. */

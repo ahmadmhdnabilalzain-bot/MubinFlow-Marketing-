@@ -484,6 +484,9 @@ importers:
       '@payroll/marketing-edit':
         specifier: workspace:*
         version: link:../edit
+      '@payroll/marketing-finish':
+        specifier: workspace:*
+        version: link:../finish
       '@payroll/marketing-host-pg':
         specifier: workspace:*
         version: link:../host-pg

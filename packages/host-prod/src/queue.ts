@@ -5,8 +5,11 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { finishRunner } from "@payroll/marketing-finish";
+import { queuedFinishJobs } from "./finish-jobs";
 import {
-  marketingFixture, marketingFlagger, marketingScriptedClassifier,
+  marketingFinishAct, marketingFixture, marketingFlagger,
+  type FinishPayload, type FinishRunner, marketingScriptedClassifier,
   marketingToolHost, marketingRefuse, marketingOk,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
@@ -44,7 +47,11 @@ export type NewWork = { client: string; kind: string; key?: string;
 
 export type HostQueue = ReturnType<typeof buildQueue>;
 
+type Push = (w: NewWork) => Promise<{ unit: Unit }>;
+
 export type QueueDeps = { config: HostConfig; db: SqlRunner;
+  /** A finishing runner in place of the edit suite's (tests). */
+  finishRunner?: FinishRunner;
   ports: MarketingPorts; cap: MarketingCapabilities; session: ModelSession;
   root?: string; ids: () => string; now: () => number; parts: PartBook;
   alerts: { port: HealthPort; book: AlertBook; notifiers: Notifier[] };
@@ -71,11 +78,13 @@ export function buildQueue(d: QueueDeps) {
   const clock = d.ports.clock;
   const flagger = marketingFlagger({ ...d.ports,
     classifier: marketingScriptedClassifier(() => undefined) });
+  const finish = finishWiring(d, push);
   const tools = marketingToolHost(d.ports, flagger, { pricing: async () => {
     const day = await clock.localDate();
     const r = day.ok ? await d.ports.rates.rateOn(day.date) : null;
     return r?.ok ? { multiplier: operator.multiplier, rate: r.rate } : null;
-  } });
+  }, ...(finish ? { finish: { runner: finish.runner, jobs: finish.jobs } }
+    : {}) });
   const real: MarketingRunner = createRunner({ root: d.root ?? ROOT,
     limits: { maxTurns: 60, maxSeconds: 900, maxCostMicros:
       RUN_PLAN.costCeilingMicros }, clock, ids: d.ids,
@@ -87,6 +96,7 @@ export function buildQueue(d: QueueDeps) {
       d.ports.connector.read(c, i), now: async () =>
       new Date(d.now()).toISOString() }, alerts: d.alerts,
     ...(d.callback ? { callback: d.callback } : {}),
+    ...(finish ? { finish: finish.act } : {}),
     agent: agentHandler(real, () => tools as never, () => ({ needs: [{
       vendor: `anthropic:${model.name}`, keyId: "default", want: {
         requests: RUN_PLAN.requests, "input-tokens": RUN_PLAN.inputTokens,
@@ -101,6 +111,22 @@ export function buildQueue(d: QueueDeps) {
       d.parts.on("queue", `${kinds.length} kinds; ${settings.leaseMs} ms `
         + "leases");
     } };
+}
+
+/** The finishing of the host: the runner of the edit suite, the jobs
+ * held by the queue and the work a worker does for an act. None where
+ * the configuration does not switch it on. */
+function finishWiring(d: QueueDeps, push: Push) {
+  const f = d.config.finishing.runner;
+  if (!f.on) { d.parts.off("finishing:runner"); return null; }
+  const runner = d.finishRunner ?? finishRunner({ files: d.ports.files,
+    ...(f.python ? { python: f.python } : {}),
+    ...(f.work ? { work: f.work } : {}) });
+  d.parts.on("finishing:runner", "film_finish on the edit suite; each "
+    + "act is a queued unit");
+  return { runner, jobs: queuedFinishJobs(d.db, push, d.now),
+    act: (p: FinishPayload) => marketingFinishAct({ ports: d.ports,
+      runner }, p) };
 }
 
 /** The runner port of the host: a run is a unit of the kind
