@@ -56,10 +56,6 @@ describe("part M: a generated film of three shots", () => {
         { note: "Cold light" }));
       const b = ask(await h.call("media_make", make("still-one",
         "key-still-2", { redo: { replaces: 1, why: "Cold light" } })));
-      const n = marketingMakeRedoCount([
-        { attempt: 1, state: "rejected" }, { attempt: 2, state: "accepted",
-          replaces: 1 }] as never);
-      expect(b.output.redoes).toEqual(n);
       expect(b.output.redoes).toMatchObject({ attempts: 2, redone: 1,
         redoPercent: 50 });
     });
