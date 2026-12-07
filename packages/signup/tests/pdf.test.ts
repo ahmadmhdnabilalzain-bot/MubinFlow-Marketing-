@@ -12,7 +12,8 @@ describe("the invoice PDF", () => {
       order: paid, at: "2026-12-07T09:00:00Z" }))!;
     const rows = invoiceRows(inv);
     expect(rows.some((r) => r.ar.includes("ضريبة"))).toBe(true);
-    expect(rows.some((r) => r.en.includes("accountant"))).toBe(true);
+    expect(rows.some((r) => r.en.startsWith("Boosting"))).toBe(true);
+    expect(rows.some((r) => r.en.includes("accountant"))).toBe(false);
     const bytes = buildPdf(rows);
     const text = Buffer.from(bytes).toString("latin1");
     expect(text.startsWith("%PDF-1.4")).toBe(true);

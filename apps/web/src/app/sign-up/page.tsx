@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { Button } from "../../components/ui/button";
 import {
   Card, Field, Frame, Problem,
@@ -12,51 +13,49 @@ export default async function SignUp({ searchParams }:
   { searchParams: Promise<Q> }) {
   const q = await searchParams;
   const w = await signupWorld();
+  const t = await getTranslations("signup");
   const step = q.step === "code" && q.proof ? "code"
     : q.step === "business" && q.email ? "business" : "email";
   const { terms, privacy } = w.texts;
   const scripted = w.proof.sent.find((s) => s.proof === q.proof);
-  return <Frame title="Start with your e-mail"
-    lead="We send a code to prove the address is yours.">
-    {q.error ? <Problem message={q.error} /> : null}
+  return <Frame title={t("email.title")} lead={t("email.lead")}>
+    {q.error ? <Problem code={q.error} /> : null}
     {step === "email" ? <Card>
       <form action={sendCode} className="flex flex-col gap-3">
-        <Field id="email" label="Work e-mail" type="email" required
-          autoComplete="email" />
-        <Button type="submit">Send the code</Button>
+        <Field id="email" label={t("email.field")} type="email" required
+          autoComplete="email" dir="ltr" />
+        <Button type="submit">{t("email.send")}</Button>
       </form></Card> : null}
     {step === "code" ? <Card>
       <form action={checkCode} className="flex flex-col gap-3">
         <input type="hidden" name="proof" value={q.proof} />
-        <Field id="code" label="The 6-digit code" inputMode="numeric"
-          required autoComplete="one-time-code" />
-        {scripted ? <p className="text-xs text-ink-3">Scripted mail: the
-          code is <b data-testid="scripted-code">{scripted.code}</b>.</p>
-          : null}
-        <Button type="submit">Check the code</Button>
+        <Field id="code" label={t("code.field")} inputMode="numeric"
+          required autoComplete="one-time-code" dir="ltr" />
+        {scripted ? <p className="text-xs text-ink-3"
+          data-testid="scripted-note">{t("code.scripted",
+            { code: scripted.code })}</p> : null}
+        <Button type="submit">{t("code.check")}</Button>
       </form></Card> : null}
     {step === "business" ? <Card>
       <form action={finish} className="flex flex-col gap-3">
         <input type="hidden" name="email" value={q.email} />
         <input type="hidden" name="terms" value={terms.version} />
         <input type="hidden" name="privacy" value={privacy.version} />
-        <Field id="business" label="Your business's name" required />
-        <p className="text-sm">Read the{" "}
-          <a className="underline" href="#terms">terms</a> and the{" "}
-          <a className="underline" href="#privacy">privacy notice</a>.</p>
-        {[terms, privacy].map((t) => <details key={t.id} id={t.id}
+        <Field id="business" label={t("business.field")} required />
+        <p className="text-sm">{t("business.read")}</p>
+        {[terms, privacy].map((x) => <details key={x.id} id={x.id}
           className="rounded-xl border border-line p-3 text-sm">
-          <summary>{t.title} (version {t.version})</summary>
-          {t.placeholder ? <p role="note" className="mt-2 font-medium">
-            Placeholder text: the owner has not supplied this yet.</p>
-            : null}
-          <p dir="auto" className="mt-2 whitespace-pre-wrap">{t.body}</p>
+          <summary>{x.title} ({t("business.version", { v: x.version })})
+          </summary>
+          {x.placeholder ? <p role="note" className="mt-2 font-medium">
+            {t("business.placeholder")}</p> : null}
+          <p dir="auto" className="mt-2 whitespace-pre-wrap">{x.body}</p>
         </details>)}
         <label className="flex items-start gap-2 text-sm">
           <input type="checkbox" name="accept" required className="mt-1" />
-          I accept the terms and the privacy notice shown above.
+          {t("business.accept")}
         </label>
-        <Button type="submit">Continue</Button>
+        <Button type="submit">{t("business.continue")}</Button>
       </form></Card> : null}
   </Frame>;
 }

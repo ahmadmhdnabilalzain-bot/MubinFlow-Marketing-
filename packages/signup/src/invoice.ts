@@ -51,10 +51,6 @@ export type Row = { en: string; ar: string; value?: string;
   /** The English text takes the room of the value column too. */
   wide?: boolean };
 
-const BOOST = { en: "Amount for the platform: tax treatment to be "
-  + "confirmed by the accountant",
-ar: "مبلغ للمنصة، والمعالجة الضريبية يؤكدها المحاسب", wide: true };
-
 /** The rows of an invoice for the PDF: a label in each language and a
  * value that is the same in both (digits, names, codes). */
 export function invoiceRows(v: Invoice): Row[] {
@@ -78,7 +74,6 @@ export function invoiceRows(v: Invoice): Row[] {
     rows.push({ en: l.description, ar: lineAr(l.kind),
       value: `${l.quantity} x ${fromFils(l.unitFils)} = `
         + fromFils(l.netFils) });
-    if (l.taxNote) rows.push({ ...BOOST });
   }
   rows.push({ en: "Net (AED)", ar: "الصافي بالدرهم",
     value: fromFils(v.netFils) },

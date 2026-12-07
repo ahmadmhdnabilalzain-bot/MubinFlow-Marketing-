@@ -19,6 +19,8 @@ export interface Book {
   newClient(slug: string, account: Omit<MarketingSignupAccount,
     "client">, terms: TermsInput): Promise<string>;
   account(client: string): Promise<MarketingSignupAccount | null>;
+  /** The clients that hold records (the operator's view). */
+  clientIds(): Promise<string[]>;
   order(client: string, id: string): Promise<Order | null>;
   orders(client: string): Promise<Order[]>;
   saveOrder(o: Order): Promise<void>;
@@ -72,6 +74,10 @@ export function storeBook(store: MarketingStore,
         return client;
       }
       throw new Error("no free client id");
+    },
+    async clientIds() {
+      const r = await store.operatorViewClientIds();
+      return r.ok ? r.clients : [];
     },
     account: async (c) => (await get(c, "signup-account", c))?.record
       ?? null,

@@ -2,59 +2,70 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { chromium, startApp, type Server } from "./kit";
+import { chromium, signInAs, startApp, type Server } from "./kit";
 
 let app: Server;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
 beforeAll(async () => {
   const folder = mkdtempSync(path.join(tmpdir(), "web-signup-"));
-  app = await startApp(folder, 3130, { MARKETING_DEV_SIGNIN: "0",
-    MARKETING_SIGNUP: "scripted" });
+  app = await startApp(folder, 3130, { MARKETING_SIGNUP: "scripted" });
   browser = await chromium.launch();
 }, 240_000);
 afterAll(async () => { await browser?.close(); app?.stop(); });
 
 type Page = import("playwright").Page;
 
-/** Signs a made-up business up and lands on its checkout page. */
+/** Signs a made-up business up; lands on its own checkout page. */
 async function signUp(p: Page, email: string, business: string) {
   await p.goto(`${app.url}/sign-up`);
   await p.fill("#email", email);
   await p.click("button[type=submit]");
-  const code = await p.locator("[data-testid=scripted-code]").innerText();
+  const note = await p.locator("[data-testid=scripted-note]").innerText();
+  const code = /\d{6}/.exec(note)![0];
   await p.fill("#code", code);
   await p.click("button[type=submit]");
   await p.fill("#business", business);
   await p.check("input[name=accept]");
   await p.click("button[type=submit]");
-  await p.waitForURL(/\/checkout\/[^/]+$/);
+  await p.waitForURL(/\/checkout\/[^/?]+$/);
+  return p.url().split("/checkout/")[1]!;
+}
+
+async function pay(p: Page, tier: string, result: "paid" | "failed") {
+  await p.click(`button[name=tier][value=${tier}]`);
+  await p.waitForSelector("[data-testid=order]");
+  await p.click("form:has(input[name=order]) button");
+  await p.waitForURL(/\/checkout\/hosted\//);
+  await p.click(`button[value=${result}]`);
 }
 
 describe("sign-up, tier, payment, invoice", () => {
-  it("opens work after a paid order, and shows the invoice",
+  it("opens work after a paid order; VAT is a line; invoice PDF",
     async () => {
       const ctx = await browser.newContext({ viewport: { width: 390,
         height: 844 } });
       const p = await ctx.newPage();
-      await signUp(p, "owner@example.test", "Rimal Cafe");
+      const client = await signUp(p, "owner@example.test", "Rimal Cafe");
       await p.click("button[name=tier][value=standard]");
       await p.waitForSelector("[data-testid=order]");
+      expect(await p.locator("[data-testid=vat]").innerText())
+        .toMatch(/\d/);
+      expect(await p.locator("[data-testid=provider]").innerText())
+        .toContain("Scripted");
       expect(await p.locator("[data-testid=gate]").innerText())
-        .toContain("not paid");
-      await p.click("text=Pay on the payment page");
+        .toContain("on hold");
+      await p.click("form:has(input[name=order]) button");
       await p.waitForURL(/\/checkout\/hosted\//);
       await p.click("button[value=paid]");
       await p.waitForURL(/\/invoices\//);
-      const body = await p.locator("main").innerText();
-      expect(body).toContain("INV-operator-own-");
-      expect(body).toContain("your work is open");
+      expect(await p.locator("main").innerText())
+        .toContain("INV-operator-own-");
       await p.screenshot({ path: path.join(tmpdir(), "invoices.png") });
-      const href = await p.locator("a:has-text('PDF')")
-        .getAttribute("href");
-      const pdf = await fetch(`${app.url}${href}`);
-      expect(pdf.headers.get("content-type")).toBe("application/pdf");
-      expect(new TextDecoder().decode((await pdf.arrayBuffer())
-        .slice(0, 5))).toBe("%PDF-");
+      const pdf = await ctx.request.get(`${app.url}/invoices/${client}/`
+        + (await p.locator("li span").first().innerText())
+          .split(" ")[0]);
+      expect(pdf.status()).toBe(200);
+      expect(pdf.headers()["content-type"]).toBe("application/pdf");
       await ctx.close();
     }, 180_000);
 
@@ -62,15 +73,55 @@ describe("sign-up, tier, payment, invoice", () => {
     const ctx = await browser.newContext();
     const p = await ctx.newPage();
     await signUp(p, "other@example.test", "Dune Studio");
-    await p.click("button[name=tier][value=lean]");
-    await p.click("text=Pay on the payment page");
-    await p.click("button[value=failed]");
-    await p.waitForURL(/\/checkout\/[^/]+$/);
+    await pay(p, "lean", "failed");
+    await p.waitForURL(/\/checkout\/[^/?]+$/);
     const body = await p.locator("main").innerText();
     expect(body).toContain("did not go through");
     expect(body).toContain("on hold");
     await ctx.close();
   }, 180_000);
+
+  it("a client sees only its own pages, and no session sees none",
+    async () => {
+      const a = await browser.newContext();
+      const pa = await a.newPage();
+      const ca = await signUp(pa, "a@example.test", "Alpha Foods");
+      const b = await browser.newContext();
+      const pb = await b.newPage();
+      const cb = await signUp(pb, "b@example.test", "Beta Foods");
+      await pay(pb, "lean", "paid");
+      await pb.waitForURL(/\/invoices\//);
+      const inv = (await pb.locator("li span").first().innerText())
+        .split(" ")[0]!;
+      for (const url of [`/checkout/${cb}`, `/invoices/${cb}`]) {
+        const r = await a.request.get(`${app.url}${url}`);
+        expect(r.status()).toBe(404);
+      }
+      expect((await a.request.get(`${app.url}/invoices/${cb}/${inv}`))
+        .status()).toBe(404);
+      expect((await pb.request.get(`${app.url}/invoices/${cb}/${inv}`))
+        .status()).toBe(200);
+      const none = await browser.newContext();
+      const pn = await none.newPage();
+      await pn.goto(`${app.url}/checkout/${ca}`);
+      expect(pn.url()).toContain("/sign-in");
+      expect((await none.request.get(
+        `${app.url}/invoices/${cb}/${inv}`)).status()).toBe(401);
+      await a.close(); await b.close(); await none.close();
+    }, 240_000);
+
+  it("the operator sees orders and the accountant note", async () => {
+    const ctx = await browser.newContext({ viewport: { width: 1000,
+      height: 900 } });
+    const p = await ctx.newPage();
+    await signInAs(p, app.url, "operator");
+    await p.goto(`${app.url}/operator/orders`);
+    const body = await p.locator("main").innerText();
+    expect(body).toContain("accountant");
+    expect(body).toContain("rimal-cafe-");
+    await p.screenshot({ path: path.join(tmpdir(), "orders.png") });
+    await ctx.close();
+  }, 120_000);
 
   it("refuses a forged call-back", async () => {
     const r = await fetch(`${app.url}/api/pay/callback`, { method: "POST",
