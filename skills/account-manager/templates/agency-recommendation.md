@@ -31,6 +31,34 @@ words. No result is guaranteed.
   standard | ambitious | none." and where the proof is
 - Release: <person>, <YYYY-MM-DD>, level <n> (made by the choice itself)
 
+## The proposal
+- What the client reads first: short, and written to win. At most 450
+  words before the options; each option at most 90 words.
+- The opportunity for this business, one paragraph: their customer and
+  their gain first, our method second.
+- What costs them customers today: three, each one sentence with what
+  it is worth fixing.
+- The first 90 days: days 1 to 30, 31 to 60 and 61 to 90, one line
+  each.
+- The three options: lean, standard, ambitious, each in at most 90
+  words, beside its plan table and its target rows.
+- What we need from you: one line, pointing at the questions below.
+- Next step: one step and its date.
+- Plain confident sentences; no list of caveats; no guarantee, no
+  promised result, a target only with its basis; no model or tool and
+  no rival named. The full study is an appendix the host builds from
+  the signed assessments; nothing in it is rewritten here.
+
+## Platforms
+- One row for each platform the product publishes to: Instagram,
+  Facebook, TikTok, YouTube, LinkedIn, Snapchat, X, Google Business
+  Profile. In or out for this client, with one line of reason: the
+  audience there for this field in the Emirates, the client's present
+  accounts, the leaders' presence.
+- The smallest option uses at least two platforms that are in, the
+  middle at least three, the largest at least four; where the table
+  holds fewer in, say why in one line under the table.
+
 ## Summary
 - Three or four sentences: what we looked at, what we think, what we
   ask. One line saying the strategy follows the client's choice.
@@ -66,6 +94,12 @@ words. No result is guaranteed.
     in AED (the product's, five times its cost), because <what it is
     for, one line>. A tier that holds no publishing action names no
     piece; it says in one line what its sum buys.
+  - Variety: every option is a mix a person would enjoy following. On
+    each platform that has them: short films, carousels, single
+    pictures and stories; the smallest option has every kind at a
+    lower count; a larger option never holds fewer of a kind. A kind
+    that the option's platforms offer and the plan leaves out is
+    named with its reason in one line (left out).
   - Where the product says a cost is not yet set by the operator or
     measured: the plan with its reasons and counts, no price, and one
     line that prices follow.
@@ -83,7 +117,7 @@ words. No result is guaranteed.
   upper bound it stays within, and no account's rhythm is exceeded.
 - Targets, in each tier: the engine's rows for that tier, shown
   unchanged (a larger sum reaches further), each with its baseline or
-  "no reading yet: the first reading is the baseline", low and high at
+  "set after your first two weeks of counted figures", low and high at
   30, 60 and 90 days, paid reach apart from unpaid, the basis and how
   it is read; a measure without a source says "no basis yet" and what
   is missing. A target is aimed at and stated as a target; no result is

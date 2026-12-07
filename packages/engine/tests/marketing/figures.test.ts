@@ -95,7 +95,7 @@ describe("targets against actuals", () => {
       noReading: "set after your first two weeks of counted figures" } }),
     START);
     expect(none.lines).toEqual([]);
-    expect(none.why).toContain("no reading yet");
+    expect(none.why).toContain("set after your first");
   });
   it("is ahead, on the path or behind, with a reason", () => {
     const today = "2026-11-30";

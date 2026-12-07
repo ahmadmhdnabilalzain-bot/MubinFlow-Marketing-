@@ -297,7 +297,16 @@
       "leaves": "Left out:",
       "choose": "Choose {name}",
       "none": "Choose none",
-      "lines": "Lines and prices"
+      "lines": "Lines and prices",
+      "plan": "The plan",
+      "platform": "Platform",
+      "kind": "Kind",
+      "perWeek": "A week",
+      "targets": "What we aim at",
+      "baseline": "Now",
+      "days": "{d} days",
+      "noBasis": "No basis yet",
+      "left": "Not in this option: {kind}. {why}"
     },
     "piece": {
       "platform": {
@@ -539,6 +548,29 @@
       "pdf": "Invoice (PDF)",
       "month": "{month}",
       "open": "Lines"
+    },
+    "proposal": {
+      "costing": "What costs you customers today",
+      "firstDays": "Your first 90 days",
+      "by": "Reply by {at}"
+    },
+    "appendix": {
+      "open": "The full study",
+      "lead": "What each part of the agency saw, with its evidence, as signed.",
+      "signed": "Version {n}, signed by {by}, {at}",
+      "notAssessed": "Not assessed:",
+      "missing": "{n} parts of the study are not signed yet.",
+      "discipline": {
+        "social": "Social media",
+        "copy": "Copy",
+        "design": "Design",
+        "arabic": "Arabic",
+        "search": "Search",
+        "paid": "Paid advertising",
+        "conversion": "Conversion",
+        "lifecycle": "Email and messages",
+        "website": "Website"
+      }
     }
   },
   "signup": {

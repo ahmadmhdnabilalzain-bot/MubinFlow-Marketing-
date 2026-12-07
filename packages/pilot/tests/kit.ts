@@ -43,8 +43,8 @@ const filsOf = (m: string) => Number(m.replace(".", ""));
 const SPEC: [string, string, number][] = [
   ["instagram", "short-video", 0], ["instagram", "carousel", 0],
   ["instagram", "image", 0], ["instagram", "story", 0],
-  ["facebook", "image", 0], ["google-business-profile", "image", 1],
-  ["snapchat", "story", 2]];
+  ["facebook", "image", 0], ["snapchat", "story", 1],
+  ["google-business-profile", "image", 2]];
 const PRESENTS: Record<string, string> = { image: "picture-post",
   "short-video": "reel", carousel: "carousel", story: "story" };
 const OFFERED = ["short-video", "carousel", "image", "story"];
@@ -64,12 +64,17 @@ async function planOf(r: Dispatch, sum: string, excess: number, n: number) {
   for (const [platform, kind, from] of SPEC) {
     const k = held.find((h) => h.kind === kind);
     const add = plan.length === 0 ? 1 + excess : 1;
-    if (n < from || !k || (used.get(kind) ?? 0) + add > k.count) continue;
+    const over = (used.get(kind) ?? 0) + add > (k?.count ?? 0);
+    if (n < from || !k || (over && excess === 0)) continue;
     used.set(kind, (used.get(kind) ?? 0) + add);
     plan.push({ platform, kind, presents: PRESENTS[kind], perWeek: add,
       priceEach: k.price, reason: `A steady ${kind}.`,
       ...(k.lengthEachSeconds ? { lengthSeconds: k.lengthEachSeconds }
         : {}) });
+  }
+  // a sum too small for the platforms an option needs holds no plan
+  if (excess === 0 && new Set(plan.map((p) => p["platform"])).size < n + 2) {
+    return { plan: [], leftOut: [] };
   }
   const kinds = new Set(plan.map((p) => p["kind"]));
   const leftOut = OFFERED.filter((k) => !kinds.has(k) && plan.length > 0)

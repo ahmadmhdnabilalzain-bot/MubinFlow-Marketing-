@@ -17,7 +17,7 @@ import {
 import { MarketingTargetOpen, MarketingTargetRow } from
   "./marketing-targets";
 import {
-  MarketingLeftOut, MarketingPlatformRow, MarketingProposal,
+  MarketingLeftOut, MarketingPlatformRow, MarketingClientProposal,
   marketingProposalCheck,
 } from "./marketing-proposal";
 
@@ -227,7 +227,7 @@ const fils = (m: string) => Number(m.replace(".", ""));
 /** The body of the agency's recommendation. */
 const MarketingAgencyRecommendationBodyShape = marketingSection({
   // What the client reads first: short, and written to win.
-  proposal: MarketingProposal,
+  proposal: MarketingClientProposal,
   // Every platform the product can publish to, in or out, with a line.
   platforms: marketingTable(MarketingPlatformRow, { min: 8, max: 8 }),
   // One line, where fewer than four platforms are in.
@@ -321,7 +321,6 @@ export type MarketingAgencyRecommendation =
 export const MARKETING_AGENCY_RECOMMENDATION_SECTIONS = {
   "The proposal": "proposal",
   "Platforms": "platforms",
-  "Why fewer platforms": "fewerPlatforms",
   "Summary": "summary",
   "The three things that matter most": "threeThings",
   "What we saw": "whatWeSaw",
@@ -335,4 +334,6 @@ export const MARKETING_AGENCY_RECOMMENDATION_SECTIONS = {
   "The choice": "ask",
 } as const;
 
-export const MARKETING_AGENCY_RECOMMENDATION_HEADER = [] as const;
+// `fewerPlatforms` is one line under the platform table, where used.
+export const MARKETING_AGENCY_RECOMMENDATION_HEADER =
+  ["fewerPlatforms"] as const;

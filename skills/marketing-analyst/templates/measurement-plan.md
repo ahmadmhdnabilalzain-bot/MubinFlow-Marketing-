@@ -46,7 +46,7 @@ event names, UTM values and tolerances live in the shared
 | Measure | Platform | Baseline | Low 30/60/90 | High 30/60/90 | Paid
   apart | Basis | Read by |
 - A baseline is a value with its span (28 or 90 days) and the reading it
-  rests on, or "no reading yet: the first reading is the baseline".
+  rests on, or "set after your first two weeks of counted figures".
 - A measure the engine could not project is listed with "no basis yet"
   and what is missing; no number is written for it.
 - A target is a range with its basis, stated as a target. Standing is

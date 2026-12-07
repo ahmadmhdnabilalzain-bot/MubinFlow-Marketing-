@@ -16,6 +16,64 @@
   2026-12-06
 - Sign-off: `managing-director`, 2026-12-06
 
+## The proposal
+- Rimal Roastery already has what coffee lovers in Dubai look for:
+  roasts people talk about and a store they enjoy. Each week thousands
+  of them watch short films, save carousels and follow stories about
+  coffee. Right now they meet your beans only when they find the shop
+  on their own. A steady, varied presence where they already spend
+  their evening scrolling puts the roast in front of them, in Arabic
+  and in English, and gives the ones who like it a clear way to order.
+- What costs you customers today:
+  1. Your 6,100 subscribers get one welcome email and then nothing. A
+     reminder after each order brings back people who already like the
+     coffee, which is the cheapest sale there is.
+  2. The Arabic half of the store stops at the menu, so Arabic readers
+     cannot finish an order. Finishing it opens the shop to the
+     customers who already look for you in their own language.
+  3. The buy button sits low on a phone and cash on delivery is
+     offered first. Moving it makes the first order easier and keeps
+     refused parcels from eating the margin.
+- Your first 90 days: days 1 to 30, fix the buy button, the Arabic
+  names and the home headline, and start the first week of films,
+  carousels, pictures and stories. Days 31 to 60, publish the full
+  weekly mix on every platform you choose, and write the pages that
+  answer brew questions. Days 61 to 90, add the re-order reminder and
+  a small paid test on the posts that people save most.
+- Lean: a first rhythm on Instagram and TikTok. Each week you get one
+  film, one carousel, one picture and three stories on Instagram, and
+  a film on TikTok. It is enough to be seen as a brand that turns up,
+  while the shop fixes come first.
+- Standard: the mix most coffee brands need: Instagram, TikTok and
+  Facebook, with films, carousels, pictures and daily stories, plus
+  search work so people who ask how to brew find you. Targets are
+  shown beside the plan.
+- Ambitious: everything in the middle option on four platforms, with
+  Snapchat stories added, more films each week, the re-order emails
+  and a larger paid push behind what works. For the owner who wants
+  the coffee everywhere people look.
+- What we need from you: the roast dates and who reads Arabic for the
+  brand, in the questions below.
+- Next step: choose the option that fits and we begin the first week.
+  Reply by 2026-12-18.
+
+## Platforms
+- Instagram, in: coffee buyers in the Emirates follow roasters here,
+  and it is your active account.
+- Facebook, in: reaches the older and family buyers who order gifts,
+  and the leaders post there.
+- TikTok, in: short films about coffee draw a young audience in the
+  Emirates, and your leaders are present.
+- YouTube, out: Shorts need more films than the first months allow;
+  look again at day 90.
+- LinkedIn, out: a business audience, not the people who buy beans
+  for the home.
+- Snapchat, in: daily story glimpses reach the young coffee drinkers
+  of the Emirates; one leader is active.
+- X, out: little coffee buying happens here in the Emirates.
+- Google Business Profile, in: people search for the store by name; it
+  needs a profile and a post a week.
+
 ## Summary
 - We looked at the store, the posts, the emails and the ads from
   outside, with every part of the agency, and read what you told us at
@@ -106,21 +164,25 @@
     which a person does; yes for editing what is supplied.
 
 ## Tiers
-- Lean: content AED 4,000 a month; boosting AED 3,000 a month. Plan,
-  Instagram: 3 posts a week, to show the roast and the gift boxes; 1
-  reel a week, to reach people who do not yet follow. Holds: the
+- Lean: content AED 4,000 a month; boosting AED 3,000 a month. Plan:
+  Instagram, 1 picture, 1 carousel, 1 reel and 3 stories a week;
+  TikTok, 1 reel a week; each with its reason in one line. Holds: the
   first-30-day actions and the gift email. Leaves out: boosting
   beyond the posts that already work, and the lighter home page.
 - Standard: content AED 8,000 a month; boosting AED 8,000 a month.
-  Plan, Instagram: 4 posts, 2 reels and 1 story set a week, each
-  with its reason as above; TikTok: 1 reel a week, the same film cut
-  for it. Holds: every action in the first 60 days. Leaves out: the
+  Plan: Instagram, 2 pictures, 1 carousel, 2 reels and 5 stories;
+  TikTok, 2 reels; Facebook, 1 picture, 1 carousel and 1 reel, a
+  week. Holds: every action in the first 60 days. Leaves out: the
   filming and the lighter home page.
 - Ambitious: content AED 14,000 a month; boosting AED 18,000 a month.
-  Plan, Instagram: 5 posts, 3 reels and 2 story sets a week, each
-  with its reason; TikTok: 3 reels a week. Holds: the whole
-  programme. Leaves out: nothing in the programme; it leaves out
-  influencers and a challenge, which we advise against for now.
+  Plan: Instagram, 3 pictures, 2 carousels, 3 reels and 7 stories;
+  TikTok, 3 reels; Facebook, 2 pictures, 1 carousel and 1 reel;
+  Snapchat, 3 stories, a week. Holds: the whole programme. Leaves
+  out: nothing in the programme; it leaves out influencers and a
+  challenge, which we advise against for now.
+- Every option is a mix of films, carousels, pictures and stories; the
+  smallest holds each kind at a lower count, and a kind a platform
+  offers that an option leaves out is said with its reason.
 - Search optimisation is its own line in the standard and ambitious
   tiers, with its own monthly price from the product's cost times five;
   it is not inside the content sum.
@@ -132,7 +194,8 @@
   readings and a published cost for a thousand reached, with the
   working shown. The lean tier aims at 7,286 to 18,000 unpaid reach a
   month and the standard tier at more, because it posts more; a
-  measure with no reading yet says so and is read first.
+  measure with no baseline reads "set after your first two weeks of
+  counted figures" and is read first.
 - The AED 35,000 you gave is a ceiling, not a price. Each tier's
   content total is the sum of its lines for a month, and the boosting
   sum stays at or under what you gave; each tier says in one line

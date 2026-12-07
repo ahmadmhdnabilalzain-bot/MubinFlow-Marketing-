@@ -36,6 +36,34 @@ function assessment(d: RunData, kind: string): string {
     + `${topThree(x.record.body)}</div>`;
 }
 
+/** The proposal, as the client reads it first. */
+function proposal(body: Rec): string {
+  const p = body["proposal"] as Rec | undefined;
+  if (!p) return "";
+  const cost = ((p["costingYou"] ?? []) as Rec[]).map((c) =>
+    `<li>${esc(c["problem"])} <span class=n>${esc(c["worth"])}</span></li>`);
+  const days = p["firstDays"] as Rec;
+  const opts = ((p["options"] ?? []) as Rec[]).map((o) =>
+    `<li><b>${esc(o["tier"])}</b>: ${esc(o["pitch"])}</li>`);
+  const next = p["nextStep"] as Rec;
+  return `<h3>The proposal</h3><p>${esc(p["opportunity"])}</p>`
+    + `<h4>What costs you customers today</h4><ol>${cost.join("")}</ol>`
+    + `<h4>Your first 90 days</h4><ul><li>${esc(days["days30"])}</li>`
+    + `<li>${esc(days["days60"])}</li><li>${esc(days["days90"])}</li></ul>`
+    + `<h4>The options</h4><ul>${opts.join("")}</ul>`
+    + `<p>${esc(p["needFromYou"])}</p><p><b>${esc(next["step"])}</b> `
+    + `<span class=n>${esc(next["date"])}</span></p>${platforms(body)}`;
+}
+
+/** The platform table: in or out, with a line of reason. */
+function platforms(body: Rec): string {
+  const rows = ((body["platforms"] ?? []) as Rec[]).map((r) =>
+    `<tr><td>${esc(r["platform"])}</td><td>${esc(r["verdict"])}</td>`
+    + `<td>${esc(r["reason"])}</td></tr>`);
+  return rows.length === 0 ? "" : `<h4>Platforms</h4><table>${rows.join("")}`
+    + "</table>";
+}
+
 function positions(e: Rec): string {
   const rev = (e.reviews ?? []) as Rec[];
   if (rev.length === 0) return "<p class=n>No reviewer has spoken yet.</p>";
@@ -69,8 +97,10 @@ export function recommendationSection(d: RunData): string {
   const made = DISCIPLINES.filter((k) => latest(d, `assessment-${k}`));
   if (!rec && made.length === 0) return "";
   const e = rec?.record.envelope as Rec | undefined;
-  const inner = `<h3>The nine assessments</h3>${DISCIPLINES.map((k) =>
-    assessment(d, k)).join("")}<h3>The recommendation</h3>`
+  const inner = (rec ? proposal(rec.record.body as Rec) : "")
+    + `<h3>The nine assessments (the study, an appendix)</h3>${
+      DISCIPLINES.map((k) => assessment(d, k)).join("")}`
+    + `<h3>The recommendation</h3>`
     + (rec && e ? `<p><a href="#${docId(rec.key)}">The document</a>, made by `
       + `<b>${esc(e.author)}</b>, status ${esc(e.status)}.</p>`
       + `<h4>The reviewers' positions</h4>${positions(e)}`

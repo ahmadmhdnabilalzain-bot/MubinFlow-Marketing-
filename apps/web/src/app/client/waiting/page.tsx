@@ -9,12 +9,15 @@ import { Notice } from "../../../components/client/notice";
 import { Versions } from "../../../components/client/versions";
 import { PieceFrame } from "../../../components/client/piece-frame";
 import { Tiers } from "../../../components/client/tiers";
+import { Proposal } from "../../../components/client/proposal";
+import { Appendix } from "../../../components/client/appendix";
+import { studyOf } from "../../../server/data/mine-study";
 import { Refusal } from "../../../components/refusal";
 import { Badge } from "../../../components/ui/badge";
 import { Card } from "../../../components/ui/card";
 import { priced } from "../../../server/data/mine-money";
 import { asksOf } from "../../../server/data/mine-ask";
-import type { Ask, Tier } from "../../../server/data/mine-types";
+import type { Ask, ProposalView, Tier } from "../../../server/data/mine-types";
 import { requireClientPerson } from "../../../server/seat";
 import { day } from "../../../lib/format";
 import { isLocale } from "../../../i18n/config";
@@ -55,22 +58,31 @@ export default async function Waiting({ searchParams }: {
         to="/client/waiting" /></div></Card>;
     const tiers = a.tier ? (a.body.tiers as Tier[] | undefined) : undefined;
     const lines = tiers ? await priced(a.body.tiers) : [];
+    const proposal = a.tier ? a.body.proposal as ProposalView | undefined
+      : undefined;
+    const study = proposal ? await studyOf(seat, seat.client) : null;
+    const pitches = Object.fromEntries((proposal?.options ?? []).map(
+      (o) => [o.tier, o.pitch]));
     return <Card key={a.id}>
       <Badge tone="accent">{t("document")}</Badge>
       <h2 className="mt-2 text-lg font-semibold">{a.name}</h2>
       <p className="text-xs text-ink-2">{t("version", { n: a.version,
         at: day(locale, a.date) })}</p>
+      {proposal ? <div className="mt-4"><Proposal p={proposal} /></div>
+        : null}
       <div className="mt-4">
-        {tiers ? <Tiers tiers={tiers} priced={lines} d={a} />
+        {tiers ? <Tiers tiers={tiers} priced={lines} d={a}
+          pitches={pitches} />
           : <ApproveDoc d={a} />}
         <NoBox about={{ type: "document", artifact: a.artifact,
           version: a.version, period: a.period }} to="/client/waiting" />
       </div>
-      <details className="mt-4">
+      {study && study.ok ? <Appendix a={study.value} /> : <details
+        className="mt-4">
         <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium">
           {t("read")}</summary>
         <div className="doc-body"><DocView body={a.body} /></div>
-      </details>
+      </details>}
     </Card>;
   };
   return <div className="rise">

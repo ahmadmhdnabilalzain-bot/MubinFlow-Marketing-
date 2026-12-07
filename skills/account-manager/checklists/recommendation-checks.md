@@ -43,3 +43,26 @@ Run it yourself first. Each item passes or fails on evidence.
       claim of compliance or approval by a regulator.
 - [ ] Every word the client reads is plain; no agent id appears without
       its role in words.
+
+## The proposal (blocking: a fail returns the document)
+
+- [!] The proposal is at most 450 words before the options and each
+      option at most 90 words; the host counts, and so do you.
+- [!] It reads as a proposal that sells, not as an audit: the
+      opportunity and the client's gain come first, the method second;
+      the three things that cost customers each carry what fixing them
+      is worth.
+- [!] No list of caveats: what is not known sits in one line, "what we
+      need from you", pointing at the questions.
+- [!] No guarantee, no promised result, no target without its basis, no
+      model or tool named, no rival named.
+- [!] The platform table weighs all eight platforms, in or out, each
+      with one line of reason.
+- [!] The smallest option uses at least two platforms, the middle at
+      least three, the largest at least four, or one line says the
+      table holds fewer.
+- [!] Every option holds short films, carousels, pictures and stories
+      on the platforms that offer them, the smallest at a lower count;
+      a kind left out has its line. No option is one kind repeated.
+- [!] Every option shows its target rows; a measure with no baseline
+      reads "set after your first two weeks of counted figures".

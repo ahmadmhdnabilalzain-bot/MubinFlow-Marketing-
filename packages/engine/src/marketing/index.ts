@@ -11,6 +11,7 @@ export * from "./carry-out";
 export * from "./due";
 export * from "./plan-size";
 export * from "./expectation";
+export * from "./appendix";
 export * from "./cost-parts";
 export * from "./cost-spread";
 export * from "./attempts";

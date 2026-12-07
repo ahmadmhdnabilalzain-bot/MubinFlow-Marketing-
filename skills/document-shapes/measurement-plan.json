@@ -879,7 +879,7 @@
             "properties": {
               "noReading": {
                 "type": "string",
-                "const": "no reading yet: the first reading is the baseline"
+                "const": "set after your first two weeks of counted figures"
               }
             },
             "required": ["noReading"],

@@ -228,7 +228,7 @@ async function heldByClient(tx: MarketingStoreOps, client: string) {
 /** What the agency proposes, in words: where an offer may not slip in. */
 function proposalsOf(artifact: string, body: any): string[] {
   if (artifact === "agency-recommendation") {
-    return strings([body.summary, body.threeThings, body.diagnosis,
+    return strings([body.proposal, body.summary, body.threeThings, body.diagnosis,
       body.programme, body.ask, body.whatWeSaw?.map((w: any) => w.digest)]);
   }
   return strings(body.opportunities);

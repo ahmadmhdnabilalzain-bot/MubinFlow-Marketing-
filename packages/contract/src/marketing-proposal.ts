@@ -39,7 +39,7 @@ const Option = z.strictObject({
 });
 
 /** The proposal: what the client reads first. */
-export const MarketingProposal = z.strictObject({
+export const MarketingClientProposal = z.strictObject({
   opportunity: marketingNoPromise(1200),
   costingYou: marketingTable(Cost, { min: 3, max: 3 }),
   firstDays: z.strictObject({
@@ -54,7 +54,7 @@ export const MarketingProposal = z.strictObject({
     date: IsoDate,
   }),
 });
-export type MarketingProposal = z.infer<typeof MarketingProposal>;
+export type MarketingClientProposal = z.infer<typeof MarketingClientProposal>;
 
 /** One platform, in or out for this client, with one line of reason. */
 export const MarketingPlatformRow = z.strictObject({
@@ -74,7 +74,7 @@ type Tier = { tier: string; plan: Piece[]; holds?: string[];
   targets: unknown[]; noBasisYet: unknown[];
   leftOut: { kind: string }[] };
 export type ProposalBody = {
-  proposal: MarketingProposal;
+  proposal: MarketingClientProposal;
   platforms: { platform: string; verdict: string }[];
   fewerPlatforms?: string | undefined;
   tiers: Tier[];
@@ -85,7 +85,7 @@ type Bad = (path: (string | number)[], message: string) => void;
 export const marketingWords = (s: string): number =>
   s.split(/\s+/).filter((w) => w.length > 0).length;
 
-function checkWords(p: MarketingProposal, bad: Bad) {
+function checkWords(p: MarketingClientProposal, bad: Bad) {
   const before = marketingWords([p.opportunity,
     ...p.costingYou.flatMap((c) => [c.problem, c.worth]),
     p.firstDays.days30, p.firstDays.days60, p.firstDays.days90,
