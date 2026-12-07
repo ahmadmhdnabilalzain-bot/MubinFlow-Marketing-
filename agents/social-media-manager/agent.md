@@ -523,7 +523,9 @@ tools:
                           arabic-editor, social-media-manager, performance-lead,
                           seo-specialist, ppc-specialist, cro-specialist,
                           crm-email-specialist, web-developer,
-                          marketing-analyst]
+                          marketing-analyst, generation-specialist, film-editor,
+                          colourist, sound-designer, compositor,
+                          quality-reviewer, trend-analyst, community-manager]
                       version:
                         type: integer
                         minimum: 1
@@ -561,7 +563,9 @@ tools:
                           arabic-editor, social-media-manager, performance-lead,
                           seo-specialist, ppc-specialist, cro-specialist,
                           crm-email-specialist, web-developer,
-                          marketing-analyst]
+                          marketing-analyst, generation-specialist, film-editor,
+                          colourist, sound-designer, compositor,
+                          quality-reviewer, trend-analyst, community-manager]
                       closedIn:
                         type: integer
                         minimum: 1
