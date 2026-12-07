@@ -13,8 +13,19 @@
   "artifacts": {
     "measurement-plan": {
       "needs": [
-        { "artifact": "client-brief", "status": "signed-off" },
-        { "artifact": "access-checklist", "status": "signed-off" }
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "access-checklist",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "agency-recommendation",
+          "status": "signed-off",
+          "clientApproved": true
+        }
       ],
       "needsV2": [
         {
@@ -22,35 +33,64 @@
           "status": "signed-off",
           "clientApproved": true
         },
-        { "artifact": "budget-allocation", "status": "signed-off" }
+        {
+          "artifact": "budget-allocation",
+          "status": "signed-off"
+        }
       ],
-      "versions": ["v1 before the strategy", "v2 after it"],
+      "versions": [
+        "v1 before the strategy",
+        "v2 after it"
+      ],
       "cadence": "once",
       "clientApproval": "none",
       "release": false
     },
     "research-dossier": {
-      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        }
+      ],
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
-      "feeds": ["measurement-plan"]
+      "feeds": [
+        "measurement-plan"
+      ]
     },
     "competitor-watch": {
-      "needs": [{ "artifact": "research-dossier", "status": "signed-off" }],
+      "needs": [
+        {
+          "artifact": "research-dossier",
+          "status": "signed-off"
+        }
+      ],
       "cadence": "monthly",
       "clientApproval": "none",
       "release": false
     },
     "marketing-strategy": {
       "needs": [
-        { "artifact": "client-brief", "status": "signed-off" },
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
         {
           "artifact": "measurement-plan",
           "status": "signed-off",
           "version": "v1"
         },
-        { "artifact": "research-dossier", "status": "signed-off" }
+        {
+          "artifact": "research-dossier",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "agency-recommendation",
+          "status": "signed-off",
+          "clientApproved": true
+        }
       ],
       "cadence": "once",
       "clientApproval": "always",
@@ -69,7 +109,9 @@
       "clientApproval": "always",
       "release": true,
       "releasedBy": "person",
-      "feeds": ["performance-report"]
+      "feeds": [
+        "performance-report"
+      ]
     },
     "roadmap-90d": {
       "needs": [
@@ -95,7 +137,10 @@
           "status": "signed-off",
           "clientApproved": true
         },
-        { "artifact": "research-dossier", "status": "signed-off" }
+        {
+          "artifact": "research-dossier",
+          "status": "signed-off"
+        }
       ],
       "cadence": "quarterly",
       "clientApproval": "none",
