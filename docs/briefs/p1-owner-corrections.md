@@ -84,10 +84,50 @@ figures route and its `can`.
    posts it could see (script and, where the text is long
    enough, language), with the count seen; this feeds the rule of
    `LEDGER.md` 4bm, which part S builds.
-5. **Proof, no model**: a made-up site of thirty pages in two
+5. **The client is asked five things and nothing else**
+   (`LEDGER.md` 4bp, 4bq, the owner's rule). The brief is filled
+   from the whole site, the linked profiles, the maps listing
+   where a source is connected, and what a public register
+   shows: the legal and trade names, the licence, its authority
+   and emirate where the site, its footer or its legal pages
+   state them, the address, numbers and hours, the services and
+   any prices shown, the accounts, the languages, who the pages
+   address; each marked observed with its page. What cannot be
+   found is "not known" and is NOT asked: no question on
+   enquiries, capacity, reply times, close rates, goals or
+   budgets exists any more (the goal and target are the agency's
+   recommendation; the budget is the option chosen). The
+   questions document and the set-up screen carry exactly the
+   five of 4bq, each a choice of two with a stated default
+   (prices and offers: no; interested people: the client's
+   WhatsApp where the site shows one, else the platform; focus:
+   the licence's emirate where known, else the whole UAE;
+   messages and comments: the client handles them), kept as
+   client settings; "yes" to prices or offers opens one field
+   for the offer and its end date. The contract's question
+   fields, the engine's standing and review rules, the host's
+   brief check, the set-up service and the packs are changed to
+   this; a brief or a questions document with any other question
+   is refused. Each setting is read where it acts: what a piece
+   may state (the copy and the claims rules), where its call to
+   act leads, the place a plan and a paid plan aim at, and who
+   answers (the reply rules of the community manager: with "the
+   client handles it" no reply or moderation step is given).
+   Wire the readers you can reach in your files and list the
+   rest for the lead.
+   The five are tick boxes on the client's set-up screen
+   (`LEDGER.md` 4br), in one group with "Consider Arabic for
+   content creation" (part S builds that box's rule; you build
+   the group and the six settings' screen, English and Arabic,
+   phone first, with a browser test). No agent writes questions:
+   the questions section of the brief, the questions view and
+   the pilot's questions file are removed; the pilot's decisions
+   file carries the six answers.
+6. **Proof, no model**: a made-up site of thirty pages in two
    languages with footer links to four profiles: every page read,
    the named pages looked at, four accounts recorded and their
-   public pages kept, assessments carrying their counts; a
+   public pages kept, assessments carrying their counts; a brief
+   whose only questions are the five, with defaults; a
    dossier with three leaders refused, with five passing.
 
 ## Part S: the proposal

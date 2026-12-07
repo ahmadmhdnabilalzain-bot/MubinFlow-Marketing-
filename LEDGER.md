@@ -2175,3 +2175,57 @@ The owner's words are in
   a stated day. A cost row built from these is an estimate and
   may price a client; a demonstration figure still may not. An
   estimate is replaced by observed cost as pieces are made.
+
+### 4bp. The client is not asked what can be found (owner, 2026-12-07)
+
+The owner's words: "for the questions asked to the client, all of
+them could have been avoided if the agents really checked the
+website and social media links fully. All these would have been
+know already".
+
+- **A question is never asked when its answer is on the client's
+  site, its linked profiles, its maps listing or a public
+  register**: the name, the licence and its authority, the
+  address and numbers, the hours, the services and prices shown,
+  the accounts, the languages used, who the customers are as the
+  site addresses them.
+- **What only the client can know is not asked as a form.** The
+  agency proposes it and the client corrects it: a goal and a
+  target the agency recommends, a budget that is the option
+  chosen. Figures the client holds (enquiries a month, capacity)
+  are asked at most as a short optional list, never as a
+  condition of the proposal.
+- The host refuses a question whose answer is in what was read.
+
+### 4bq. The five questions a client is asked (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-56.md`. This replaces
+the last point of 4bp: figures the client holds (enquiries,
+capacity, reply times) are not asked.
+
+A client is asked these five, as choices, and nothing else:
+
+1. Prices or special offers in the campaign: yes or no.
+2. Where interested people are sent: the client's WhatsApp, or
+   messages kept on the platform.
+3. Where to focus: the emirate of the trade licence, or the
+   whole UAE.
+4. Messages: the agency replies, or the client does.
+5. Comments from the audience: the agency replies, or the client
+   does.
+
+Each answer is a setting the product acts on (what a piece may
+state, where its call to act leads, where it is aimed, who
+answers). An unanswered question takes a stated default and
+holds nothing.
+
+### 4br. The five are tick boxes (owner, 2026-12-07)
+
+The owner's words: "And those all could be check boxes options
+instead of chat questions".
+
+- The five of 4bq are tick boxes on the client's set-up screen,
+  beside "Consider Arabic for content creation" (4bm). No agent
+  writes them as questions, and no questions document is made
+  for a client.
