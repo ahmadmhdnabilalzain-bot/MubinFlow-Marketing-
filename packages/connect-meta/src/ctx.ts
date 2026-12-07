@@ -1,0 +1,74 @@
+// What the connector holds: the ports it works through, the seam, and
+// the memory of when a platform said to come back.
+import type {
+  MarketingAdapterCapability, MarketingClock, MarketingFiles,
+  MarketingSecrets, MarketingStore,
+} from "@payroll/marketing/marketing";
+import type { MetaLedger } from "./ledger";
+import type { Http } from "./http";
+
+/** What the host gives `createMetaConnector`. */
+export type MetaOptions = {
+  store: MarketingStore; secrets: MarketingSecrets;
+  /** Covers the purpose `platform-token`. */
+  adapter: MarketingAdapterCapability; clock: MarketingClock;
+  /** The seam; `fetch` with a time bound if unset. */
+  http?: Http; timeoutMs?: number;
+  /** The most bytes of one answer; 2 MB if unset. */
+  maxBytes?: number;
+  /** Waits `ms`; used to slow down when Meta's usage is high. */
+  sleep?: (ms: number) => Promise<void>;
+  /** The Graph API version; the one the pages call latest. */
+  version?: string;
+  /** What each idempotency key has done; see `ledger.ts`. Memory if
+   * unset, which a restart forgets: a host must give a durable one. */
+  ledger?: MetaLedger;
+  /** Bytes of a file, and a short-lived public address for it. */
+  files?: Pick<MarketingFiles, "read" | "publicAddress">;
+  /** Seconds a file's public address lasts; 1 hour if unset. */
+  addressTtlSeconds?: number;
+  /** Called before any upload; a file that fails is refused. The
+   * delivery profiles' unit builds one. */
+  check?: FileCheck;
+  /** How a container is waited for: at most `max` looks, `everyMs`
+   * apart; 6 looks a minute apart if unset (the guide's advice). */
+  polls?: { max: number; everyMs: number };
+  /** The application's id and secret, sealed by the operator under
+   * the purpose `platform-app`: `holder` is who they are sealed for,
+   * and `adapter` is a capability that covers that purpose alone. */
+  app?: { holder: string; idRef: string; secretRef: string;
+    adapter: MarketingAdapterCapability };
+};
+
+/** What a checker is asked, and answers. */
+export type FileCheck = (i: {
+  client: string; platform: "instagram" | "facebook"; kind: string;
+  file: string; bytes: Uint8Array;
+}) => Promise<{ ok: true } | { ok: false; differences: string[] }>;
+
+export type MetaCtx = {
+  o: MetaOptions; http: Http; version: string;
+  /** `client|platform` to the instant (ms) calls may resume. */
+  blocked: Map<string, number>;
+  /** Every token seen, so none can appear in a message. */
+  known: Set<string>;
+  /** What each idempotency key has done; the in-flight calls by key. */
+  ledger: MetaLedger; flying: Map<string, Promise<unknown>>;
+  /** Whether Meta's usage was above the slow-down line last time. */
+  slow: boolean;
+};
+
+/** Usage (percent) above which calls are spaced out. */
+export const SLOW_ABOVE = 80;
+/** The gap kept between calls while usage is above the line. */
+export const SLOW_GAP_MS = 2000;
+/** Key that holds every call of the application. */
+export const APP_KEY = "*";
+
+/** The version the pages read on 2026-12-06 call the latest. */
+export const GRAPH_VERSION = "v27.0";
+export const GRAPH_HOST = "https://graph.facebook.com";
+/** The purpose the application's id and secret are sealed under. */
+export const APP_PURPOSE = "platform-app";
+/** The purpose a token is sealed under. */
+export const TOKEN_PURPOSE = "platform-token";
