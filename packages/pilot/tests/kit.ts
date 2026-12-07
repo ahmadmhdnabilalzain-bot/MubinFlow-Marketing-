@@ -133,6 +133,9 @@ export function scripted(seen: MarketingTask[] = [],
       if (t.artifact === "agency-recommendation" && tiers?.tiers) {
         const cap = await ceilings(r);
         for (const [n, x] of tiers.tiers.entries()) {
+          // the shared rig keeps the smallest option off publishing; the
+          // walk's own smallest option publishes
+          if (n === 0 && !x.holds.includes("a4")) x.holds.push("a4");
           const social = (id: string) => tiers.programme?.find((a) =>
             a.id === id)?.discipline === "social";
           (x as unknown as { services: unknown[] }).services = [];
