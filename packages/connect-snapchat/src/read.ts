@@ -122,6 +122,30 @@ async function audience(ctx: SnapCtx, client: string):
 const wrap = (data: Record<string, unknown>): { answer: MarketingReadAnswer } =>
   ({ answer: { asData: true, platform: "snapchat", data } });
 
+type Parts = { from: string; to: string; parts: string[]; max: number };
+
+/** Fills `data` and `notRead` from each part asked for. */
+async function gather(ctx: SnapCtx, client: string, s: Parts,
+  data: Record<string, unknown>, notRead: NotRead[]) {
+  if (s.parts.includes("days")) {
+    const d = await profileDays(ctx, client, s.from, s.to);
+    if (!d.ok) return d;
+    data.days = d.days; notRead.push(...d.notRead);
+  }
+  if (s.parts.includes("posts")) {
+    const p = await spotlights(ctx, client, s.max);
+    if (!p.ok) return p;
+    Object.assign(data, { spotlights: p.posts,
+      spotlightsComplete: p.complete }); notRead.push(...p.notRead);
+  }
+  if (s.parts.includes("audience")) {
+    const a = await audience(ctx, client);
+    if (!a.ok) return a;
+    data.audience = a.audience;
+  }
+  return undefined;
+}
+
 /** The reading operations. */
 export function snapReads(ctx: SnapCtx): Reads {
   const run = async (client: string, from: string, to: string,
@@ -133,25 +157,10 @@ export function snapReads(ctx: SnapCtx): Reads {
     const data: Record<string, unknown> = { platform: "snapchat",
       readAt: new Date(await nowMs(ctx)).toISOString(), span: { from, to },
       source: { page: PAGE.metrics, readOn: READ_ON } };
-    const notRead: NotRead[] = [];
-    if (parts.includes("days")) {
-      const d = await profileDays(ctx, client, from, to);
-      if (!d.ok) return d;
-      data.days = d.days; notRead.push(...d.notRead);
-    }
-    if (parts.includes("posts")) {
-      const p = await spotlights(ctx, client, max);
-      if (!p.ok) return p;
-      Object.assign(data, { spotlights: p.posts,
-        spotlightsComplete: p.complete }); notRead.push(...p.notRead);
-    }
-    if (parts.includes("audience")) {
-      const a = await audience(ctx, client);
-      if (!a.ok) return a;
-      data.audience = a.audience;
-    }
-    notRead.push(...STORY_NOT);
-    return marketingOk(wrap({ ...data, notRead }));
+    const notRead: NotRead[] = [...STORY_NOT];
+    const err = await gather(ctx, client, { from, to, parts, max },
+      data, notRead);
+    return err ?? marketingOk(wrap({ ...data, notRead }));
   };
   return {
     readResults: async (client, i) => i?.platform !== "snapchat"

@@ -106,10 +106,11 @@ function options(p: Plan, o: Other, words?: string): string | undefined {
   return linkOf(p, o) ?? placeOf(p, o) ?? textFields(p, o, words);
 }
 
-/** The plan of a post, or the reason it is refused. */
-export function planOf(post: MarketingPost, now: number):
-  Plan | { refuse: string; code?: "operation-not-offered" } {
-  const o = (post.platformFields.other ?? {}) as Other;
+type Refuse = { refuse: string; code?: "operation-not-offered" };
+
+/** The kind, file and destination of a post. */
+function head(post: MarketingPost, o: Other):
+  Pick<Plan, "dest" | "file" | "fileKind" | "locale"> | Refuse {
   const base = (KINDS as Record<string, Dest>)[post.kind];
   if (!base) return { refuse: `a ${post.kind} is not one Snapchat's `
     + "pages show a way to post", code: "operation-not-offered" };
@@ -127,26 +128,37 @@ export function planOf(post: MarketingPost, now: number):
     return { refuse: "destination: saved-story, for a Story only" };
   }
   const locale = o.locale === undefined ? "en_US" : String(o.locale);
-  if (!LOCALE.test(locale)) return { refuse: "locale: like en_US" };
-  const p: Plan = { dest, file, fileKind, locale };
-  const words = post.words;
-  if (dest === "spotlight" && words !== undefined) {
-    if (words.length > 160) return { refuse: "words: a Spotlight "
-      + "description is at most 160 characters" };
+  return LOCALE.test(locale) ? { dest, file, fileKind, locale }
+    : { refuse: "locale: like en_US" };
+}
+
+/** The words of a post as a description or a title. */
+function wordsOf(p: Plan, o: Other, words?: string): string | undefined {
+  if (p.dest === "spotlight" && words !== undefined) {
+    if (words.length > 160) return "words: a Spotlight description is "
+      + "at most 160 characters";
     p.description = words;
   }
-  if (dest === "saved-story") {
-    const t = String(o.title ?? words ?? "");
-    if (t.length < 1 || t.length > 45) return { refuse: "title: a Saved "
-      + "Story has a title of 1 to 45 characters" };
-    p.title = t;
-  }
-  const bad = options(p, o, words);
+  if (p.dest !== "saved-story") return undefined;
+  const t = String(o.title ?? words ?? "");
+  if (t.length < 1 || t.length > 45) return "title: a Saved Story has a "
+    + "title of 1 to 45 characters";
+  p.title = t;
+  return undefined;
+}
+
+/** The plan of a post, or the reason it is refused. */
+export function planOf(post: MarketingPost, now: number): Plan | Refuse {
+  const o = (post.platformFields.other ?? {}) as Other;
+  const h = head(post, o);
+  if ("refuse" in h) return h;
+  const p: Plan = { ...h };
+  const bad = wordsOf(p, o, post.words) ?? options(p, o, post.words);
   if (bad) return { refuse: bad };
-  if (dest === "saved-story" && (p.link || p.caption || p.ttl)) {
+  if (p.dest === "saved-story" && (p.link || p.caption || p.ttl)) {
     return { refuse: "a Saved Story takes a title and its files only" };
   }
-  const w = whenOf(dest, post.dueAt, now);
+  const w = whenOf(p.dest, post.dueAt, now);
   if (typeof w === "object") return { refuse: w.r,
     code: "operation-not-offered" };
   if (w) p.goLive = w;
