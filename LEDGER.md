@@ -2039,7 +2039,7 @@ on each. None is proved by a live call yet.
   the business's own pages and public accounts
   (`docs/briefs/p1-join-and-use.md`).
 
-### 4bh. The price, what a client is shown, direct interfaces (owner, 2026-12-07)
+### 4bh. The price, what a client sees, direct interfaces (owner, 2026-12-07)
 
 The owner's words are in
 `docs/direction/2026-12-07-owner-direction-50.md`.
