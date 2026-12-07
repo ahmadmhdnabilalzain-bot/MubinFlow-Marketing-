@@ -134,7 +134,8 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
       : j.state === "failed" || j.state === "not-connected" ? "failed"
         : "refused",
     ...(bad ? { reason: (j.message ?? (j.found ?? ["the viewer found a "
-      + "problem"]).join("; ")).slice(0, 300) } : {}), at: j.at });
+      + "problem"]).join("; ")).replace(/\s+/g, " ").slice(0, 300) }
+      : {}), at: j.at });
 }
 
 /** A worker's run of a queued act: the same work, from the payload
