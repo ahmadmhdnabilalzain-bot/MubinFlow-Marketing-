@@ -1,7 +1,10 @@
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { MarketingAgentRun } from "@payroll/contract";
-import { END, TASK, fakeHost, make, scripted } from "./kit";
+import { createRunner } from "../src";
+import { END, TASK, clock, fakeHost, make, scripted } from "./kit";
 
 describe("the prompt and tools", () => {
   it("builds the prompt only from the agent's file and its packs",
@@ -220,7 +223,11 @@ describe("the port", () => {
 
   it("refuses an agent whose pack is not written, saying so", async () => {
     const s = scripted(async () => { throw new Error("must not run"); });
-    const { runner, events } = make(s);
+    const root = mkdtempSync(path.join(tmpdir(), "no-pack-"));
+    const events: unknown[] = [];
+    const runner = createRunner({ root, session: s, limits: { maxTurns: 10,
+      maxSeconds: 30, maxCostMicros: 5_000_000 }, clock,
+    sink: { event: (e) => { events.push(e); } }, ids: () => "x" });
     const { host } = fakeHost();
     const r = await runner.run(TASK.client, { task: {
       ...TASK, agent: "film-editor" }, tools: host });
