@@ -11,6 +11,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@payroll/marketing": "workspace:*",
     "@payroll/marketing-signup": "workspace:*"
   },
   "devDependencies": {

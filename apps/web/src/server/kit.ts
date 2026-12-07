@@ -3,8 +3,9 @@
 // that live beside the records. A host on disk and (later) a host on a
 // database each make one.
 import type {
-  MarketingChanges, MarketingIntake, MarketingPorts, MarketingQueue,
-  MarketingSetup, MarketingSwitches,
+  MarketingCapabilities, MarketingChanges, MarketingIntake,
+  MarketingPorts,
+  MarketingQueue, MarketingSetup, MarketingSwitches,
 } from "@payroll/marketing/marketing";
 import type { MarketingSigner } from "@payroll/contract";
 
@@ -39,6 +40,9 @@ export type Services = {
 
 export type HostKit = {
   ports: MarketingPorts;
+  /** The two capabilities the sign-up service holds: it issues
+   * invoice numbers (billing) and opens the payment secrets. */
+  capabilities: Pick<MarketingCapabilities, "billing" | "adapter">;
   services: Services;
   /** Development only: opens a session for a person. */
   signIn(p: DevPerson): { ok: true; session: string }

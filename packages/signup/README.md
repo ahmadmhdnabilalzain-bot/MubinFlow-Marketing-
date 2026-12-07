@@ -13,9 +13,15 @@ client. Pure logic over ports; no network.
 - `callback.ts` verify, act once per event id, hold on failure.
 - `gate.ts` `maySpend`: paid, or marked paid by the operator.
 - `invoice.ts`, `pdf.ts` numbered records and a PDF built by code.
-  Latin text only; no Arabic copy yet. Nothing claims compliance.
+  English and Arabic, drawn as outlines. Nothing claims compliance.
 - `texts/` placeholders for the terms and privacy notice: replace
   them with the owner's files (`Status: supplied`).
 
-`book.ts` is the memory store; a PostgreSQL one needs unique keys on
-(issuer, year, number) and on the event id.
+`book.ts` keeps the records in the Store (collections `signup-account`,
+`signup-order`, `signup-payment` create-only by event id,
+`signup-invoice` create-only by number; the number comes from
+`issueInvoiceNumber`), so memory, disk and PostgreSQL hosts hold them
+alike; `contracts/signup.ts` in the marketing tests proves it on each.
+VAT is a line of its own; a boosting line carries a note that its tax
+treatment is for the owner's accountant. The PDF shapes English and
+Arabic with the brand kit's fonts and fontkit (right to left, joined).

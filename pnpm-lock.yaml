@@ -38,6 +38,9 @@ importers:
       '@payroll/marketing-host-file':
         specifier: workspace:*
         version: link:../../packages/host-file
+      '@payroll/marketing-pay-stripe':
+        specifier: workspace:*
+        version: link:../../packages/pay-stripe
       '@payroll/marketing-signup':
         specifier: workspace:*
         version: link:../../packages/signup
@@ -443,6 +446,9 @@ importers:
 
   packages/pay-stripe:
     dependencies:
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
       '@payroll/marketing-signup':
         specifier: workspace:*
         version: link:../signup
@@ -551,6 +557,16 @@ importers:
         version: 4.23.15
 
   packages/signup:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-brand-kit':
+        specifier: workspace:*
+        version: link:../brand-kit
     devDependencies:
       '@types/node':
         specifier: 22.20.7
