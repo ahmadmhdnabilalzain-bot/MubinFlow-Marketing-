@@ -307,6 +307,23 @@ proof on the owner's own company.
   finishing engine (`claude/p4-finish`): the draft engine does
   not render the same film to the same file twice; its worker
   is changing the studio to encode from frames on disk.
+- MERGED 2026-12-07 03:20 UTC after the lead's joined check:
+  `claude/p5-meta-hard` with `claude/p5-meta-ads` (paid work on
+  Meta: campaigns made paused from a plan, boosts, limits first,
+  spend and results by day, stop at once; an unknown outcome is
+  never resent), `claude/p6-signup-2` (sign-up routes behind the
+  session, orders, payments and invoices in the stores, the
+  invoice in English and Arabic), `claude/p5-dashboard` with
+  `claude/p6-watch` (the client's figures on real records, the
+  operator's standing and health screens, alerts as records),
+  and the brief's own faults checked at submit with the client's
+  questions written to a file by the pilot.
+- THE EXAMPLE CLIENT, second real-model run (website only, the
+  merged build): the brief was signed as awaiting the client and
+  the nine assessments were made and signed, each from what the
+  site shows. It stopped at the research dossier, whose shape
+  demands the client's figures. Round 3 of
+  `claude/p1-site-only` audits every study document for this.
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on
