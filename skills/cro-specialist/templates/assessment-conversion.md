@@ -42,7 +42,7 @@ In the form `- O1: action. Because: F1. Effect: in words. Effort: small.
 Needs: what it waits on. Can start: now.`
 Action: a change to a page, form or button words that a visitor would notice,
 with the test or measure that would show it worked.
-Because lists finding ids. Effect is in words, never a number promised.
+Because lists finding ids. Effect is in words, no result guaranteed.
 Effort is small, medium or large. Needs is the access, connection or
 answer it waits on. Can start is now, after-connection or needs-client.
 
@@ -73,7 +73,7 @@ the `agency-recommendation`; by a date.
 
 ## Notes for the author
 
-- No number is promised as a result anywhere in the document.
+- No result is guaranteed anywhere in the document.
 - A lab figure is written as "measured once, in a lab".
 - Pass this to the `performance-lead` once the [pre-handoff
   checklist](../checklists/pre-handoff.md) has been run.

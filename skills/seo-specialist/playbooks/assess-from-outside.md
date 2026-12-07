@@ -108,7 +108,7 @@ intake, and its row says so.
 ## Quality gate
 
 Three or more findings; each `observed` finding names its row; no
-number promised as a result; every `needs` names a thing the client
+result guaranteed; every `needs` names a thing the client
 or a connection can give; at most three ids in `topThree`.
 
 ## Failure modes
