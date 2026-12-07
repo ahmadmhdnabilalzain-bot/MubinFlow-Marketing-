@@ -30,3 +30,4 @@ export * from "./targets-project";
 export * from "./targets-standing";
 export * from "./brief-standing";
 export * from "./brief-review";
+export * from "./silence";

@@ -7,10 +7,13 @@ import {
 import { priceAgeDays } from "./prices";
 import { readSheet } from "./sheet";
 import { elevenMusic } from "./eleven-music";
+import { elevenSound } from "./eleven-sound";
 import { elevenVoice } from "./eleven-voice";
 import { googleFilm } from "./google-film";
 import { googleImage } from "./google-image";
 import { falFilm } from "./fal-film";
+import { higgsfield } from "./higgsfield";
+import { chooseHiggsfield } from "./hf-routing";
 import { openaiImage } from "./openai-image";
 import type {
   GeneratingMediaOptions, Kind, MediaAdapter, Purpose,
@@ -18,8 +21,8 @@ import type {
 
 /** The adapters, in the order they are asked. */
 export const ADAPTERS: readonly MediaAdapter[] =
-  [googleImage, openaiImage, googleFilm, falFilm, elevenVoice,
-    elevenMusic];
+  [googleImage, openaiImage, googleFilm, falFilm, higgsfield,
+    elevenVoice, elevenMusic, elevenSound];
 
 const refuse = (m: string) => marketingRefuse("invalid-input" as const, m);
 
@@ -31,6 +34,23 @@ MediaAdapter | "render" | "none" {
     ?? "none";
 }
 
+export type ChosenBy = "setting" | "request" | "route";
+
+/** A Higgsfield request whose model is "auto" takes the routing
+ * table's first usable model for the sheet's job. */
+async function route(o: GeneratingMediaOptions,
+  r: MarketingMediaRequest, job: Parameters<typeof chooseHiggsfield>[0]) {
+  if (r.provider !== "higgsfield" || r.model !== "auto") {
+    return marketingOk({ request: r, routed: false });
+  }
+  const now = await o.clock.now();
+  if (!now.ok) return refuse("the clock did not answer");
+  const c = chooseHiggsfield(job, r, { now: now.instant,
+    maxAgeDays: o.maxPriceAgeDays ?? 45 });
+  return c.ok ? marketingOk({ request: { ...r, model: c.model },
+    routed: true }) : refuse(c.message);
+}
+
 /** Checks a paid request in full before anything is spent. The model
  * the host set for this kind and purpose replaces the request's. */
 export async function prepare(o: GeneratingMediaOptions, client: string,
@@ -40,7 +60,11 @@ export async function prepare(o: GeneratingMediaOptions, client: string,
   if (!s.ok) return s;
   const purpose: Purpose = s.sheet.purpose ?? "finished";
   const set = o.models?.[r0.kind as Kind]?.[purpose];
-  const r = set ? { ...r0, provider: set.provider, model: set.model } : r0;
+  const r1 = set ? { ...r0, provider: set.provider, model: set.model }
+    : r0;
+  const routed = await route(o, r1, s.sheet.job);
+  if (!routed.ok) return routed;
+  const r = routed.request;
   const adapter = adapterFor(r);
   if (adapter === "render" || adapter === "none") {
     const known = ADAPTERS.some((a) => a.provider === r.provider);
@@ -58,22 +82,24 @@ export async function prepare(o: GeneratingMediaOptions, client: string,
   if (age > limit) return refuse(`the ${adapter.provider} price table was `
     + `read on ${adapter.table.readAt}, ${age} days ago: older than the `
     + `limit of ${limit}; read the pages again before a paid call`);
-  return sheetChecks(o, client, r, adapter, s, purpose, set !== undefined);
+  return sheetChecks(o, client, r, adapter, s, purpose,
+    routed.routed ? "route" : set ? "setting" : "request");
 }
 
 async function sheetChecks(o: GeneratingMediaOptions, client: string,
   r: MarketingMediaRequest, adapter: MediaAdapter,
   s: { sheet: import("./sheet").Sheet; hash: string },
-  purpose: Purpose, bySetting: boolean) {
+  purpose: Purpose, chosenBy: ChosenBy) {
   if (s.sheet.kind !== r.kind) return refuse(
     `the request sheet is for a ${s.sheet.kind}, the request for a ${r.kind}`);
   const n = s.sheet.references?.length ?? 0;
-  if (n > 0 && (r.kind === "voice" || r.kind === "music")) return refuse(
+  if (n > 0 && (r.kind === "voice" || r.kind === "music"
+    || r.kind === "sound")) return refuse(
     "reference pictures are not used for a voice or music");
   if (n > 0 && !(await (o.mayLeave?.(client, adapter.provider)
     ?? false))) return refuse("the sheet lists reference pictures and "
     + `this client's setting does not let material leave for `
     + `${adapter.provider}`);
   return marketingOk({ adapter, sheet: s.sheet, hash: s.hash,
-    request: r, purpose, bySetting });
+    request: r, purpose, chosenBy });
 }

@@ -13,6 +13,8 @@ export type PriceRow = {
   source: string;
   /** What the page says about it, or that it states nothing. */
   note?: string;
+  /** The figure is a starting rate, a lower bound and not a price. */
+  floor?: boolean;
 };
 
 /** A provider's prices, as read on one day. */
