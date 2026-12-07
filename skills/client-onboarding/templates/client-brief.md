@@ -7,10 +7,13 @@ senior fills in. The source of a claim is recorded in the field that
 has one: Evidence in the competitors table and the source line in
 Customers use `stated` (the client said it), `observed` (you saw or
 ran it) or `assumed` (say how to confirm); elsewhere keep the label in
-your notes. A field with no value says "Not known:" and how it will be
-found. A competitor that is a category, not a firm, has "Not
-applicable:" and why in its site address. The KPI tree is not here: the
-marketing strategy owns it.
+your notes. A field with no value, including any number asked of a new
+client (a budget, a baseline, a rate, a target, a date), says "Not
+known:", what would make it known and who is asked. It is never 0 and
+never a placeholder, and every reader treats it as no value, not as
+zero. A competitor that is a category, not a firm, has "Not
+applicable:" and why in its site address. The KPI tree is not
+here: the marketing strategy owns it.
 
 ```
 # Client brief (`client-brief`)

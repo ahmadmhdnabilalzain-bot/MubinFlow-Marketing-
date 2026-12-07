@@ -31,6 +31,7 @@ import {
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
   MarketingClientRequest, marketingDocumentStorageKey,
   MarketingExpertChoice, MarketingExpertUse,
+  MarketingGrowthTargets, MarketingPublishedFigures,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -118,6 +119,11 @@ export const MARKETING_COLLECTIONS = {
   document: def(MarketingStoredDocument, marketingDocumentStorageKey),
   "expert-choice": def(MarketingExpertChoice, (r) => r.id),
   "expert-use": def(MarketingExpertUse, (r) => r.id, true),
+  // The machine's targets for a period: the plan and the tiers show
+  // these rows. Published figures: operator data, like the cost table.
+  targets: def(MarketingGrowthTargets, (r) => r.period),
+  "published-figures": def(MarketingPublishedFigures,
+    (r) => String(r.version)),
 } as const;
 
 /** The name of a collection. */

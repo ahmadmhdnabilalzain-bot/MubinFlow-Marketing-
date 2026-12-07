@@ -145,8 +145,8 @@ trusts.
 | Instagram followers | 8,100 followers | Profile, 2026-12-06 | trusted |
 | Google rating | 4.3 stars | Business Profile, 2026-12-06 | trusted |
 | Google reviews | 212 reviews | Business Profile, 2026-12-06 | trusted |
-| Search clicks | Not known: from export | Search Console, 16 mo | partial |
-| Site visits | Not known: GA4 starts 2026-12-06 | GA4, from install | broken |
+| Search clicks | Not known: export; analyst asked | Search Console | partial |
+| Site visits | Not known: GA4 starts 2026-12-06; analyst | GA4 | broken |
 | Booking events | 0 events | GA4, page views only | broken |
 
 ## 12. Constraints and permits

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MarketingClientBrief } from "../src/marketing-art-client-brief";
+import { marketingKnownValue } from "../src/marketing-fields";
 import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 
 const good = loadFixture("client-brief");
@@ -47,12 +48,53 @@ describe("client-brief", () => {
     expect(path(p, value)).toBe(p);
   });
 
+  describe("not known, where a number is asked of a new client", () => {
+    const nk = { notKnown: "The client's last twelve months of invoices",
+      askedOf: "Faisal, the decision-maker" };
+    const numbers = [
+      "body.goalTargetCeilingLeadDefinition.baselineValue",
+      "body.goalTargetCeilingLeadDefinition.targetValue",
+      "body.goalTargetCeilingLeadDefinition.targetDate",
+      "body.goalTargetCeilingLeadDefinition.costCeiling",
+      "body.goalTargetCeilingLeadDefinition.valueFirstVisit",
+      "body.goalTargetCeilingLeadDefinition.valueTwelveMonth",
+      "body.goalTargetCeilingLeadDefinition.closeRates.0.rate",
+      "body.budget.mediaMonthly",
+      "body.budget.agencyFee",
+      "body.budget.resultsBoughtAtCeiling.results",
+      "body.budget.extraResultsNeeded.results",
+      "body.budget.coverage.value",
+      "body.budget.verdict",
+      "body.offerAndSalesProcess.marginPercent",
+      "body.offerAndSalesProcess.responseTime.typical",
+      "body.people.approver.turnaroundWorkingDays",
+    ];
+    it.each(numbers)("takes not known at %s", (p) => {
+      expect(path(p, nk)).toBe("");
+    });
+    it.each(numbers)("refuses a not known with no one asked at %s", (p) => {
+      const bad = { notKnown: nk.notKnown };
+      expect(path(p, bad).startsWith(p)).toBe(true);
+    });
+    it("refuses a placeholder zero's stand-in text", () => {
+      expect(path("body.budget.mediaMonthly", "placeholder"))
+        .toBe("body.budget.mediaMonthly");
+    });
+    it("never reads a not known as zero", () => {
+      expect(marketingKnownValue(nk)).toBeUndefined();
+      expect(marketingKnownValue("0.00")).toBe("0.00");
+      expect(marketingKnownValue(0)).toBe(0);
+    });
+  });
+
   it("rejects a not-known without its how, at the how", () => {
-    expect(path("body.snapshot.phone", { notKnown: "" }))
+    expect(path("body.snapshot.phone",
+      { notKnown: "", askedOf: "Faisal" }))
       .toBe("body.snapshot.phone.notKnown");
   });
   it("accepts a not-known with its how, where the template allows", () => {
-    const v = { notKnown: "The analyst copies it from the footer" };
+    const v = { notKnown: "The analyst copies it from the footer",
+      askedOf: "the marketing analyst" };
     expect(path("body.snapshot.phone", v)).toBe("");
     expect(path("body.snapshot.licenceNumber", v)).toBe("");
   });
