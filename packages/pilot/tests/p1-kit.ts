@@ -3,7 +3,7 @@
 // tokens made at run time. Nothing here makes a live call.
 import { randomUUID } from "node:crypto";
 import type { Http, HttpRequest, HttpResponse } from
-  "@payroll/marketing-connect-meta";
+  "@payroll/marketing-public-provider";
 import type { Place } from "@payroll/marketing-field-library";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingTaskId,

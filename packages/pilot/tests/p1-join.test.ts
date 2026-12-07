@@ -32,7 +32,7 @@ const ask = (a: unknown) => a as { ok: boolean; message: string;
 
 async function open(sources: PilotOptions["sources"], at = NOW) {
   const o = await openPilot({ folder: tempRun(), root: ROOT,
-    clock: clockAt(at), sources });
+    clock: clockAt(at), ...(sources ? { sources } : {}) });
   if (!o.ok) throw new Error(o.message);
   return o.pilot;
 }
