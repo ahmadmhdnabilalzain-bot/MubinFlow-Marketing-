@@ -70,7 +70,7 @@ const Tier = z.strictObject({
   tier: z.enum(["lean", "standard", "ambitious"]),
   monthlyContent: Money,
   monthlyBoosting: Money,
-  buys: marketingTable(Buys, { min: 1 }),
+  buys: marketingTable(Buys),
   holds: z.array(text(1, 40)).min(1),
   leavesOut: z.array(text(1, 300)),
 });

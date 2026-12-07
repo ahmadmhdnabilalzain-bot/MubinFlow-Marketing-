@@ -25,6 +25,8 @@ export const MarketingPeriodBudget = z.strictObject({
    * who asks for one week states 7. */
   days: z.number().int().min(1).max(366).optional(),
   enteredAt: Timestamp,
+  /** Set when the client's choice of a tier wrote the budget. */
+  via: z.literal("tier-choice").optional(),
 });
 export type MarketingPeriodBudget = z.infer<typeof MarketingPeriodBudget>;
 

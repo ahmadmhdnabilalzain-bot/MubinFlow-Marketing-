@@ -2,11 +2,17 @@
 
 Part 6 of 7.
 
+#### `competitor-watch`
+Service: always. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: research-dossier.
+
 #### `marketing-strategy`
 Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: strategy.
-Needs: client-brief, measurement-plan, research-dossier.
+Needs: client-brief, measurement-plan, research-dossier, agency-recommendation.
 
 #### `roadmap-90d`
 Service: always. Cadence: quarterly.
@@ -24,7 +30,7 @@ Needs: marketing-strategy, research-dossier.
 Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: client-brief, access-checklist.
+Needs: client-brief, access-checklist, agency-recommendation.
 
 #### `budget-allocation`
 Service: always. Cadence: monthly.
@@ -281,9 +287,3 @@ Service: search-optimisation. Cadence: monthly.
 Client approval: none. Release: yes, by person.
 Screen: queue, with the action it feeds.
 Needs: seo-audit, keyword-map.
-
-#### `ranking-report`
-Service: search-optimisation. Cadence: monthly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: measurement-plan.

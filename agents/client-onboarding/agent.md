@@ -1915,7 +1915,7 @@ supplies with the customer's permission; never generate one.
   - reviewed by: none
   - signed off by: `account-manager`
   - client approval: always
-  - needs first: `proposal` (draft)
+  - needs first when the client came by a proposal: `proposal` (draft)
   - hands off to: `marketing-strategist`, `marketing-analyst`,
     `project-manager`, `account-manager`, `seo-specialist`,
     `operations-manager`, `managing-director`, `arabic-editor`, `copywriter`,
