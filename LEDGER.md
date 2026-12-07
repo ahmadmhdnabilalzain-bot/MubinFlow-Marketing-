@@ -2038,3 +2038,27 @@ on each. None is proved by a live call yet.
   day read; a leader's name and figures in a kept record come from
   the business's own pages and public accounts
   (`docs/briefs/p1-join-and-use.md`).
+
+### 4bh. The price, what a client is shown, direct interfaces (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-50.md`.
+
+- **The price** is five times the whole cost of the interfaces
+  used to deliver the service: generation, study, analysis,
+  editing and every other interface the work calls, the agents'
+  own model use included. It is stated in AED. The multiplier of
+  three is replaced by five, and the cost it multiplies is the
+  whole cost, not the cost of one generation.
+- **What a client is shown** is a breakdown by kind of piece
+  with a count for each (posts, reels, stories and the like, with
+  a length where it matters: "3 creator-style films of 30 seconds
+  each"), never packages named as tiers of technique, and never a
+  model, a provider or a tool.
+- **Direct interfaces** to a model's maker are accepted where
+  they give better control of the settings (4bg stands as the
+  lead proposed it).
+- **A client's run files** are given to the owner in the
+  conversation when a run is done and are not kept in the
+  repository. They never were in it; the lead sends each run's
+  folder and keeps none elsewhere.
