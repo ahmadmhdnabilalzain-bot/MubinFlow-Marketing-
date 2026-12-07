@@ -10,7 +10,8 @@ const Q = (field: string) => ({ field, group: "money", ask: "Please say.",
 
 async function intake(r: Rig, notes: string) {
   const w = await r.ports.store.create(CLIENT, "intake", {
-    ...marketingFixture("client-intake"), client: CLIENT, notesData: notes } as never);
+    ...marketingFixture("client-intake"), client: CLIENT,
+    notesData: notes } as never);
   if (!w.ok) throw new Error(w.message);
 }
 
