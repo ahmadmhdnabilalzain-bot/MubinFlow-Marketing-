@@ -47,7 +47,8 @@ describe("film_finish on the queue", () => {
       const a: FinishRunner = async () => { calls.a++; return lost; };
       const b: FinishRunner = async (q) => { calls.b++; return answer(q); };
       const ha = await host(db, { finishing: { runner: a } }, ON);
-      const hb = await host(db, { finishing: { runner: b }, migrate: false }, ON);
+      const hb = await host(db, { finishing: { runner: b },
+        migrate: false }, ON);
       const tl = await ha.ports.files.put(CLIENT, { purpose: "other",
         extension: "json", bytes: new TextEncoder().encode("{}") });
       if (!tl.ok) throw new Error(tl.message);
