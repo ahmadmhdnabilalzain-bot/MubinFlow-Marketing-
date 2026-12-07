@@ -171,14 +171,17 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     expect(weakw.output.state).toBe("refused");
     expect(weakw.output.why).toMatch(/words on screen: caption-faint:/);
     console.log(weakw.output.why);
-    // A film far too quiet for its target: refused by the checker.
+    // A film far too quiet for its target: the export sets the mix to
+    // the profile's loudness, and keeps what it measured.
     const hush = ask(await maker.call("film_finish", fin("export",
       "key-export-quiet", tlQuiet, { profile: "instagram.reel" })));
     const hushw = ask(await maker.call("film_finish", wait(
       hush.output.job)));
-    expect(hushw.output.state).toBe("refused");
-    expect(hushw.output.why).toMatch(/quieter than the target of -14/);
-    console.log(hushw.output.why);
+    console.log(JSON.stringify(hushw.output.measures.loudness));
+    expect(hushw.output.state).toBe("done");
+    expect(hushw.output.measures.loudness.beforeLufs).toBeLessThan(-30);
+    expect(Math.abs(hushw.output.measures.loudness.afterLufs + 14))
+      .toBeLessThan(1);
     const e = ask(await maker.call("film_finish", fin("export", "key-export-2",
       tl, { profile: "instagram.reel" })));
     const ew = ask(await maker.call("film_finish", wait(e.output.job)));
@@ -213,7 +216,7 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
       `${x.record.pass}#${x.record.n}:${x.record.outcome}`).sort())
       .toEqual(["grade-pass#1:done", "rough-cut#1:done",
         "sound-pass#1:done", "video-deliverable#1:refused",
-        "video-deliverable#2:refused", "video-deliverable#3:refused",
+        "video-deliverable#2:refused", "video-deliverable#3:done",
         "video-deliverable#4:done"]);
   });
 });

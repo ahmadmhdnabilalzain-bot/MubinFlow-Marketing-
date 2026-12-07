@@ -111,10 +111,9 @@ async function work(env: MarketingToolEnv, i: Input, j: FinishJob):
     `the act was not recorded: ${kept.message}`.slice(0, 500) };
 }
 
-/** The act as a record: engine, device, machine time and file. The
- * queue settles a unit once, and the record is made when the act
- * ends, so an act lost in a render leaves no record until it runs
- * again. */
+/** The act as a record: engine, device, machine time and file, and
+ * the job's key: an act that ran again after a crash (even one that
+ * was recorded before the crash) is recorded once. */
 async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
   const { client } = env.run;
   const id = await marketingPieceIdFor(env.ports.store, client, i.piece,
@@ -122,12 +121,14 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
   const pass = MARKETING_FINISH_PASS[j.act];
   const had = (await marketingActsOf(env.ports.store, client, id))
     .filter((a) => a.pass === pass);
+  if (had.some((a) => a.key === j.key)) return { ok: true as const };
   const n = had.length + 1;
   const bad = j.state !== "done" || j.looked === "problem";
   const file = j.out?.file ?? j.out?.frames[0]?.ref;
   return marketingRecordAct(env.ports.store, { client, piece: id, pass,
     n, act: j.act, engine: j.engine, device: j.out?.device ?? "none",
-    machineMs: j.out?.machineMs ?? 0, ...(file && !bad ? { file } : {}),
+    machineMs: j.out?.machineMs ?? 0, key: j.key,
+    ...(file && !bad ? { file } : {}),
     outcome: j.state === "done" && !bad ? "done"
       : j.state === "failed" || j.state === "not-connected" ? "failed"
         : "refused",

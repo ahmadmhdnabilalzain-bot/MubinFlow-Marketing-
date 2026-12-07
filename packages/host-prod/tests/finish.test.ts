@@ -2,7 +2,7 @@
 // more, under the same key, and leaves one record of the act.
 import { describe, expect, it } from "vitest";
 import {
-  marketingTaskId, marketingTodoOf, type FinishRunner,
+  marketingFinishAct, marketingTaskId, marketingTodoOf, type FinishRunner,
 } from "@payroll/marketing/marketing";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { workRound } from "@payroll/marketing-queue";
@@ -80,8 +80,14 @@ describe("film_finish on the queue", () => {
           job: first.output.job } as never);
       expect(w.output).toMatchObject({ state: "done", device: "cpu",
         machineMs: 4000 });
+      // Recorded before a crash, run again: the key keeps it to one.
+      const unit = await db.query("select payload from queue_units "
+        + "where kind = 'finish-act'");
+      const again = await marketingFinishAct({ ports: hb.ports,
+        runner: b }, unit.rows[0]!.payload as never);
+      expect(again.state).toBe("done");
       die(); await doomed;
-      expect(calls).toEqual({ a: 1, b: 1 });
+      expect(calls).toEqual({ a: 1, b: 2 });
       const acts = await ha.ports.store.list(CLIENT, "finishing-act",
         () => true);
       expect(acts.ok && acts.records.map((x) => x.record.outcome))

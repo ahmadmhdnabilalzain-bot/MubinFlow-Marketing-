@@ -62,8 +62,10 @@ async function storeAll(o: FinishRunnerOptions, client: string,
   }
   const file = r.file ? await keep(r.file, "mp4") : undefined;
   if (r.file && !file) return "the film could not be stored";
+  const loud = (r.report as { loudness?: unknown }).loudness;
   return { ...(file ? { file } : {}), frames, measures: { ...r.measures,
-    engine: r.engine?.id ?? "unknown", draft: r.draft === true },
+    engine: r.engine?.id ?? "unknown", draft: r.draft === true,
+    ...(loud ? { loudness: loud } : {}) },
   device: deviceOf(r), machineMs: 0 };
 }
 

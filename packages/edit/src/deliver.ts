@@ -2,11 +2,14 @@
 // profile, and the finished file is run through the profile's checker.
 // A file that fails it is not a deliverable and is refused with the
 // checker's words.
+import { createHash } from "node:crypto";
+import fs from "node:fs";
 import { checkFile, type CheckResult, type DeliveryProfile }
   from "@payroll/marketing-delivery-profiles";
 import { DEFAULT_EXPORT, type ExportSettings } from "./blender-job";
 import type { FinishingEngine } from "./finishing";
 import type { Refused, Rendered, RenderOptions } from "./render";
+import { normaliseLoudness } from "./loudnorm";
 import type { Timeline } from "./timeline";
 
 const first = (a?: readonly string[]) => a?.[0]?.toLowerCase();
@@ -46,9 +49,18 @@ now?: string): Promise<Delivered | Refused> {
   const r = await make(exp).render(t, { ...ro, mode: "final" });
   if (!r.ok || !r.file) return r.ok ? { ok: false, refusals: [{ where:
     "render", message: "no file" }] } : r;
+  const norm = p.loudness ? await normaliseLoudness(r.file, p.loudness,
+    { codec: exp.audioCodec, kbps: exp.audioBitrate }).catch(() => null)
+    : null;
+  if (norm) {
+    r.measures = { ...r.measures, loudnessLufs: norm.afterLufs,
+      bytes: fs.statSync(r.file).size, sha256: createHash("sha256")
+        .update(fs.readFileSync(r.file)).digest("hex") };
+  }
   const delivery = await checkFile(r.file, p, now ? { now } : {});
   if (!delivery.ok) return { ok: false, refusals: delivery.differences
     .map((d) => ({ where: `delivery:${p.id}`, message: `${d} (not a `
       + "deliverable)" })) };
-  return { ...r, report: { ...r.report, delivery }, delivery };
+  return { ...r, report: { ...r.report, delivery,
+    ...(norm ? { loudness: norm } : {}) }, delivery };
 }
