@@ -1,0 +1,536 @@
+{
+  "_from": "skills/account-manager/examples/agency-recommendation-rimal.md",
+  "envelope": {
+    "artifact": "agency-recommendation",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-12-11",
+    "author": "account-manager",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      },
+      {
+        "artifact": "research-dossier",
+        "version": 1
+      },
+      {
+        "artifact": "assessment-social",
+        "version": 1
+      },
+      {
+        "artifact": "assessment-copy",
+        "version": 1
+      },
+      {
+        "artifact": "assessment-design",
+        "version": 1
+      },
+      {
+        "artifact": "assessment-arabic",
+        "version": 1
+      },
+      {
+        "artifact": "assessment-search",
+        "version": 1
+      },
+      {
+        "artifact": "assessment-paid",
+        "version": 1
+      },
+      {
+        "artifact": "assessment-conversion",
+        "version": 1
+      },
+      {
+        "artifact": "assessment-lifecycle",
+        "version": 1
+      },
+      {
+        "artifact": "assessment-website",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "marketing-strategist",
+        "verdict": "agree",
+        "date": "2026-12-11",
+        "note": {
+          "$lines": [
+            "Strategy: the diagnosis follows the dossier and the",
+            "three things are in its order."
+          ]
+        }
+      },
+      {
+        "by": "marketing-analyst",
+        "verdict": "agree",
+        "date": "2026-12-11",
+        "note": {
+          "$lines": [
+            "Measurement: what is counted from day one is only",
+            "what needs no access."
+          ]
+        }
+      },
+      {
+        "by": "project-manager",
+        "verdict": "agree",
+        "date": "2026-12-11",
+        "note": {
+          "$lines": [
+            "Delivery: the three windows hold the days and owners",
+            "we have."
+          ]
+        }
+      },
+      {
+        "by": "creative-director",
+        "verdict": "agree",
+        "date": "2026-12-11",
+        "note": {
+          "$lines": [
+            "Creative: copy, design and Arabic findings are",
+            "carried without changing the voice."
+          ]
+        }
+      },
+      {
+        "by": "performance-lead",
+        "verdict": "agree",
+        "date": "2026-12-11",
+        "note": {
+          "$lines": [
+            "Performance: the four specialist findings agree with",
+            "the programme."
+          ]
+        }
+      },
+      {
+        "by": "operations-manager",
+        "verdict": "agree",
+        "date": "2026-12-11",
+        "note": {
+          "$lines": [
+            "Operations: the website work is staged and the",
+            "owners are free."
+          ]
+        }
+      }
+    ],
+    "signOff": {
+      "by": "managing-director",
+      "date": "2026-12-12"
+    },
+    "openItems": [
+      {
+        "item": "The client chooses a tier",
+        "owner": "client",
+        "due": "2026-12-18"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "managing-director",
+        "next": "Sign it off or return it",
+        "by": "2026-12-12"
+      },
+      {
+        "to": "marketing-strategist",
+        "next": "Review; give your position",
+        "by": "2026-12-12"
+      },
+      {
+        "to": "marketing-analyst",
+        "next": "Review; give your position",
+        "by": "2026-12-12"
+      },
+      {
+        "to": "project-manager",
+        "next": "Review; give your position",
+        "by": "2026-12-12"
+      },
+      {
+        "to": "creative-director",
+        "next": "Review; give your position",
+        "by": "2026-12-12"
+      },
+      {
+        "to": "performance-lead",
+        "next": "Review; give your position",
+        "by": "2026-12-12"
+      },
+      {
+        "to": "operations-manager",
+        "next": "Review; give your position",
+        "by": "2026-12-12"
+      }
+    ]
+  },
+  "body": {
+    "summary": {
+      "$lines": [
+        "Rimal Roastery sells good coffee through a site that",
+        "hides the reasons to buy it. Eight weeks of small",
+        "fixes to the product page, the checkout and the",
+        "Arabic pages come before any paid push; content can",
+        "start at once."
+      ]
+    },
+    "threeThings": [
+      {
+        "thing": {
+          "$lines": [
+            "The buy button and checkout hide the order on a",
+            "phone."
+          ]
+        },
+        "because": [
+          "conversion:f1",
+          "conversion:f2"
+        ],
+        "discipline": "conversion"
+      },
+      {
+        "thing": {
+          "$lines": [
+            "The Arabic pages are half set out for a",
+            "right-to-left reader."
+          ]
+        },
+        "because": [
+          "arabic:f1",
+          "arabic:f2"
+        ],
+        "discipline": "arabic"
+      },
+      {
+        "thing": {
+          "$lines": [
+            "The home page does not say why this coffee, so",
+            "search and ads have little to work with."
+          ]
+        },
+        "because": [
+          "copy:f1",
+          "search:f1"
+        ],
+        "discipline": "copy"
+      }
+    ],
+    "whatWeSaw": [
+      {
+        "discipline": "social",
+        "by": "social-media-manager",
+        "digest": {
+          "$lines": [
+            "See the signed assessment: three findings, three",
+            "opportunities, one thing it could not judge."
+          ]
+        },
+        "version": 1
+      },
+      {
+        "discipline": "copy",
+        "by": "copywriter",
+        "digest": {
+          "$lines": [
+            "See the signed assessment: three findings, three",
+            "opportunities, one thing it could not judge."
+          ]
+        },
+        "version": 1
+      },
+      {
+        "discipline": "design",
+        "by": "graphic-designer",
+        "digest": {
+          "$lines": [
+            "See the signed assessment: three findings, three",
+            "opportunities, one thing it could not judge."
+          ]
+        },
+        "version": 1
+      },
+      {
+        "discipline": "arabic",
+        "by": "arabic-editor",
+        "digest": {
+          "$lines": [
+            "See the signed assessment: three findings, three",
+            "opportunities, one thing it could not judge."
+          ]
+        },
+        "version": 1
+      },
+      {
+        "discipline": "search",
+        "by": "seo-specialist",
+        "digest": {
+          "$lines": [
+            "See the signed assessment: three findings, three",
+            "opportunities, one thing it could not judge."
+          ]
+        },
+        "version": 1
+      },
+      {
+        "discipline": "paid",
+        "by": "ppc-specialist",
+        "digest": {
+          "$lines": [
+            "See the signed assessment: three findings, three",
+            "opportunities, one thing it could not judge."
+          ]
+        },
+        "version": 1
+      },
+      {
+        "discipline": "conversion",
+        "by": "cro-specialist",
+        "digest": {
+          "$lines": [
+            "See the signed assessment: three findings, three",
+            "opportunities, one thing it could not judge."
+          ]
+        },
+        "version": 1
+      },
+      {
+        "discipline": "lifecycle",
+        "by": "crm-email-specialist",
+        "digest": {
+          "$lines": [
+            "See the signed assessment: three findings, three",
+            "opportunities, one thing it could not judge."
+          ]
+        },
+        "version": 1
+      },
+      {
+        "discipline": "website",
+        "by": "web-developer",
+        "digest": {
+          "$lines": [
+            "See the signed assessment: three findings, three",
+            "opportunities, one thing it could not judge."
+          ]
+        },
+        "version": 1
+      }
+    ],
+    "diagnosis": [
+      {
+        "point": {
+          "$lines": [
+            "The shop sells to buyers who already know the brand;",
+            "strangers get no reason to stay."
+          ]
+        },
+        "dossierFindings": [
+          "d1",
+          "d2"
+        ]
+      }
+    ],
+    "programme": [
+      {
+        "id": "a1",
+        "window": "days-1-30",
+        "action": "Move the buy button up and offer guest checkout",
+        "discipline": "conversion",
+        "owner": "cro-specialist",
+        "needsFromClient": "Access to the shop settings",
+        "measuredBy": "Orders started against orders finished",
+        "productToday": "after-connection",
+        "connection": "the shop and its analytics"
+      },
+      {
+        "id": "a2",
+        "window": "days-1-30",
+        "action": {
+          "$lines": [
+            "Write the home headline and product lines around",
+            "fresh roasting"
+          ]
+        },
+        "discipline": "copy",
+        "owner": "copywriter",
+        "needsFromClient": "The roast dates",
+        "measuredBy": "Reading of the page by the client",
+        "productToday": "yes"
+      },
+      {
+        "id": "a3",
+        "window": "days-1-30",
+        "action": "Confirm Arabic names and set the digit family",
+        "discipline": "arabic",
+        "owner": "arabic-editor",
+        "needsFromClient": "The client's Arabic reader",
+        "measuredBy": "Arabic sheet signed",
+        "productToday": "yes"
+      },
+      {
+        "id": "a4",
+        "window": "days-31-60",
+        "action": "Start short films of the roast for Instagram",
+        "discipline": "social",
+        "owner": "social-media-manager",
+        "needsFromClient": "Approval of the first batch",
+        "measuredBy": "Saves and shares on each film",
+        "productToday": "after-connection",
+        "connection": "a linked Instagram account"
+      },
+      {
+        "id": "a5",
+        "window": "days-31-60",
+        "action": "Write titles and two guides for brew questions",
+        "discipline": "search",
+        "owner": "seo-specialist",
+        "needsFromClient": "Access to the site settings",
+        "measuredBy": "Search console impressions",
+        "productToday": "after-connection",
+        "connection": "the search console"
+      },
+      {
+        "id": "a6",
+        "window": "days-61-90",
+        "action": "Run a brand-name campaign and a small test",
+        "discipline": "paid",
+        "owner": "ppc-specialist",
+        "needsFromClient": "An advertising account and a test budget",
+        "measuredBy": "Cost per order against the break-even",
+        "productToday": "after-connection",
+        "connection": "an advertising account"
+      },
+      {
+        "id": "a7",
+        "window": "days-61-90",
+        "action": "Send a re-order reminder after each order",
+        "discipline": "lifecycle",
+        "owner": "crm-email-specialist",
+        "needsFromClient": "Consent record for the list",
+        "measuredBy": "Re-orders within 60 days",
+        "productToday": "not-yet"
+      }
+    ],
+    "tiers": [
+      {
+        "tier": "lean",
+        "monthlyContent": "900.00",
+        "monthlyBoosting": "400.00",
+        "buys": [
+          {
+            "kind": "image",
+            "perWeek": 2
+          },
+          {
+            "kind": "short-video",
+            "perWeek": 1
+          }
+        ],
+        "holds": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "leavesOut": [
+          "Paid test and email reminders"
+        ]
+      },
+      {
+        "tier": "standard",
+        "monthlyContent": "1500.00",
+        "monthlyBoosting": "800.00",
+        "buys": [
+          {
+            "kind": "image",
+            "perWeek": 3
+          },
+          {
+            "kind": "short-video",
+            "perWeek": 2
+          }
+        ],
+        "holds": [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5"
+        ],
+        "leavesOut": [
+          "Email reminders"
+        ]
+      },
+      {
+        "tier": "ambitious",
+        "monthlyContent": "3000.00",
+        "monthlyBoosting": "1500.00",
+        "buys": [
+          {
+            "kind": "image",
+            "perWeek": 4
+          },
+          {
+            "kind": "short-video",
+            "perWeek": 3
+          }
+        ],
+        "holds": [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "a7"
+        ],
+        "leavesOut": [
+          "Nothing in this plan"
+        ]
+      }
+    ],
+    "measures": {
+      "fromFirstDay": [
+        "Orders and order value from the shop",
+        "Posts made and approved"
+      ],
+      "waitsForAccess": [
+        {
+          "measure": "Search impressions and clicks",
+          "access": "search console"
+        },
+        {
+          "measure": "Cost per order from paid",
+          "access": "advertising account"
+        }
+      ]
+    },
+    "notDoing": {
+      "advisedAgainst": [
+        {
+          "what": "Buying followers or links",
+          "why": "They harm reach and prove nothing."
+        }
+      ],
+      "claimsWeWillNotMake": [
+        "Any promised rank, reach or sales figure",
+        "Claims that the coffee is the best"
+      ]
+    },
+    "openQuestions": [
+      "Can you share the roast dates for each bag?",
+      "Who reads Arabic for the brand?"
+    ],
+    "ask": {
+      "$lines": [
+        "Choose a tier, or ask us to change one, and tell us",
+        "which accounts you can link first."
+      ]
+    }
+  }
+}

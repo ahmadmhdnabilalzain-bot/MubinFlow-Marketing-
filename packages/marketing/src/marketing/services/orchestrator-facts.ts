@@ -7,7 +7,8 @@ import {
   type MarketingStoredDocument,
 } from "@payroll/contract";
 import {
-  marketingCarriesArabic, marketingConditions, marketingLevel, marketingScope,
+  marketingCarriesArabic, marketingClientFacts, marketingConditions,
+  marketingLevel, marketingScope,
   type MarketingHaveDoc,
 } from "@payroll/engine/marketing";
 import {
@@ -54,29 +55,34 @@ function haveOf(d: Doc): MarketingHaveDoc {
     approved: e.approval !== undefined };
 }
 
-function paidOf(p: Parameters<typeof marketingMayAdvertise>[0]):
+export function marketingPaidOf(p: Parameters<typeof marketingMayAdvertise>[0]):
   "allowed" | "prohibited" | "unknown" {
   if (p?.regulated?.verdict === undefined) return "unknown";
   return marketingMayAdvertise(p) ? "allowed" : "prohibited";
 }
 
-async function scopeOf(ops: MarketingStoreOps, client: string,
-  period: string, paidAdvertising: "allowed" | "prohibited" | "unknown") {
+/** The scope the engine works out from the client's stored records:
+ * the services in scope and each service out with its reason. */
+export async function marketingScopeOf(ops: MarketingStoreOps,
+  client: string, period: string,
+  paidAdvertising: "allowed" | "prohibited" | "unknown") {
   const [b, c, conn, caps] = await Promise.all([
     ops.get(client, "period-budget", period),
     ops.get(client, "content-choice", client),
     ops.list(client, "connection"), ops.list(client, "capability")]);
-  if (!b.ok || !c.ok || !conn.ok || !caps.ok) return null;
+  // No budget stored is a state of its own, never a budget of zero.
+  const none = !b.ok && b.code === "not-found";
+  if ((!b.ok && !none) || !c.ok || !conn.ok || !caps.ok) return null;
   const connections = conn.records.map((r) => ({
     platform: r.record.platform, state: r.record.state }));
   const s = marketingScope({ client, period, paidAdvertising,
-    budgets: b.record.budgets,
+    ...(b.ok ? { budgets: b.record.budgets } : {}),
     ticked: connections.map((x) => x.platform), connections,
     capabilities: caps.records.map((r) => ({ platform: r.record.platform,
       ...(r.record.contentKind === undefined ? {}
         : { contentKind: r.record.contentKind }),
       offered: r.record.offered })), choice: c.record });
-  return s.ok ? s.scope.inScope : null;
+  return s.ok ? s.scope : null;
 }
 
 /** Reads what the engine is asked about a client, for one period. The
@@ -94,12 +100,16 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     return no("a record of the client");
   }
   const lv = marketingLevel(sw.record);
-  const scope = await scopeOf(ops, client, period, paidOf(pr.record));
+  const full = await marketingScopeOf(ops, client, period,
+    marketingPaidOf(pr.record));
+  const scope = full === null ? null : full.inScope;
   const stored = docs.records.map((r) => r.record);
   const major = majorOf(stored);
   if (!lv.ok || scope === null) return no("the level or scope");
   const held = marketingConditions({ inScope: scope, planIds: [],
-    declared: [] });
+    declared: [], clientFacts: marketingClientFacts(
+      (pr.record as { languages?: string[] }).languages ?? [],
+      (pr.record as { cameBy?: string }).cameBy) });
   if (!held.ok) return no("the conditions");
   return marketingOk({ view: { client, period, today: day.date,
     level: lv.level, ...(lv.why === undefined ? {}
@@ -110,5 +120,5 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     have: stored.map(haveOf),
     arabicCheck: st.record.arabicCheck, replies: st.record.replies,
     regulated: marketingMustReleasePublic(pr.record),
-    paidAdvertising: paidOf(pr.record) } });
+    paidAdvertising: marketingPaidOf(pr.record) } });
 }

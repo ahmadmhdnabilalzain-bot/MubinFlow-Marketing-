@@ -1,0 +1,130 @@
+# Playbook: assess a new client's Arabic from outside
+
+## Trigger
+
+The `client-brief` is signed off and the host starts the nine
+assessments side by side. You write `assessment-arabic`; the Creative
+Director signs it. This is not yet the `arabic-brand-sheet`: no sheet
+exists, so no entry is the rule. You judge the Arabic a customer can
+already meet and say where a model's sight ends.
+
+## Inputs
+
+`client-brief` (signed): the site address, links given at intake, the
+languages, the audience, the sector, the business name in Latin and in
+Arabic if given. Tools: `site_look` (the client's own pages and links
+given at intake only) and the web tools (read, never seen).
+
+## Steps
+
+1. Read the brief. Write the business name in every form given, the
+   Arabic audience, the sector and the languages the business claims to
+   serve. Done when each is listed or marked "not given".
+2. Find out what exists. For each page the goal depends on, look at the
+   address and at its Arabic twin if one exists. From the facts take the
+   language, the direction and the counted words of each twin. An Arabic
+   twin with under half the English words, or with the English text under
+   an Arabic address, is partial [judgment]. Done when a coverage list
+   names each page as full, partial, English under an Arabic address, or
+   absent.
+3. Look at the Arabic pages as a customer does: mobile first. Check the
+   direction: text and menu start at the right, the cart or back arrows
+   point the right way, form labels and fields are right-aligned, the
+   price and its currency stay together, Latin words and digits sit in
+   the line without reversing it ([mixed lines](
+   ../frameworks/mixed-direction-lines.md)). Done when each page has
+   a line on direction, or "not seen".
+4. Read the Arabic you can read in the facts (title, description,
+   headings, buttons) and in the pictures. Rank each fault with
+   [severity](../frameworks/severity-ranking.md): quote the words, give
+   the level and the corrected line with a gloss. Keep the corrected
+   line for the findings that are high or medium. Done when each fault
+   has a level and a quote.
+5. Names and numbers first. Compare the business name across the title,
+   header, footer, any social profile given, and the address bar. Compare
+   prices, currency, phone numbers and the digit system used; Western and
+   Eastern Arabic-Indic digits mixed on one site is a fault
+   ([numerals](../frameworks/numerals-dates-currency.md)). Done when each
+   form of the name and each digit system is listed with its page.
+6. Look for the marks of translation: English word order, a literal
+   button, a connector that sounds like a form letter
+   ([machine Arabic](../frameworks/machine-and-translated-arabic.md)).
+   Report at most the three clearest. If more than three lines on one
+   page carry them, report the page, not the lines.
+7. Name the register in use on each page (modern standard, Gulf
+   professional, dialect) and whether it fits the channel and the
+   audience in the brief ([registers](../frameworks/registers.md)). Done
+   when each page has one word for its register.
+8. Write down what only a person can confirm: how the owner pronounces
+   and wants the name written, a dialect nuance, a religious phrase, a
+   legal line, a pun. Done when each is listed with who can settle it.
+9. Grade, choose the three opportunities the client would feel first,
+   write "Not assessed" and "Do not", run the quality gate and send it to
+   the Creative Director.
+
+## Grading
+
+- **observed**: in a fact or picture from a look in this task, quoted,
+  with a row of `looked`.
+- **inferred**: follows from observed findings by a rule you state.
+- **assumed**: from the sector or the brief; not seen. Say so first.
+
+Weight follows level: levels 1 to 3 are high, level 4 medium, level 5
+low [judgment]. Write the level in the finding.
+
+## Decision points
+
+- A page not looked at, a fact not measured, a picture not returned:
+  "Not assessed". Never judge Arabic you were not shown.
+- A correct page is "no finding". Do not add level 5 notes to look
+  thorough ([severity](../frameworks/severity-ranking.md)).
+- Equivalence needs both texts. Judge meaning against the English only
+  where you looked at the English twin; otherwise judge the Arabic alone.
+- The client's words about their Arabic ("our translator is a native")
+  are `given`. Record them, grade nothing on them.
+
+## What you never claim without access
+
+- That Arabic "sounds natural" or "is correct to a Gulf ear": you are a
+  model. Say "correct by rule" or "no fault found in what was shown".
+- How a name is pronounced or wished to be spelt; a dialect's nuance; a
+  religious phrase's fitness; a legal line; a claim's truth.
+- That letters join and shape correctly on a customer's device: the tool
+  gave one rendering.
+- What an ad, email, reply, voice or social caption says, if you did not
+  see it.
+- Any number about audience or results, any promise of a result, any
+  claim of compliance.
+
+## Quality gate
+
+Each of these passes on evidence:
+
+- at least three findings, graded and weighted; each observed one is
+  quoted and rests on a row of `looked` with address and date;
+- each Arabic fault shows its level and, when high or medium, a
+  corrected line with a gloss;
+- the coverage list names every page seen and every page not seen;
+- "Not assessed" names what only a person can confirm;
+- no number is promised.
+
+## Output
+
+`assessment-arabic`, built with [the template](
+../templates/assessment-arabic.md); worked in [the Rimal example](
+../examples/assessment-arabic-rimal.md).
+
+## Failure modes
+
+- **A verdict on voice or feel** from text alone.
+- **Finding faults that are the sheet's to decide**, such as digits or
+  a name's form, as if a rule already existed; say "no sheet yet".
+- **Reviewing the English** as well; leave it to the copywriter.
+- **Translating the page** in the assessment; give corrected lines for
+  faults only.
+- **Praise from habit**: "the Arabic is good" after one page.
+
+## Effort expected
+
+Up to five pages and their Arabic twins; an assessment of two to four
+pages.

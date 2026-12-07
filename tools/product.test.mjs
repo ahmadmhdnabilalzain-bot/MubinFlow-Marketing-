@@ -31,7 +31,9 @@ const good = () => ({
     creates: 'cal-release', when: 'agents' },
   arabicCheck: { options: ['on', 'off'], default: 'on', note: 'Shown.' } },
   screens: {
-    intake: scr(), setup: scr(), terms: { person: 'client' },
+    intake: scr(), recommendation: scr({ verb: 'approve',
+      documents: [doc('post')] }), setup: scr(),
+    terms: { person: 'client' },
     strategy: scr({ verb: 'approve', documents: [doc('post')] }),
     plan: scr({ verb: 'approve', documents: [doc('calendar', 'in-scope')],
       standing: ['cal-release'], charges: 'content-creating-budget',

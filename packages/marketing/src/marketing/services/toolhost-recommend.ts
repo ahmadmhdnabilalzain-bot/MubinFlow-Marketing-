@@ -1,0 +1,208 @@
+// A recommendation is refused at submit when a discipline it says it
+// saw has no signed assessment, or when a tier names more pieces a week
+// than the sizing gives for its monthly sum. Where there is no sizing
+// nothing is enforced on the tiers, as for a calendar.
+import {
+  MarketingPlatformId, type MarketingArtifactSubmitInput,
+} from "@payroll/contract";
+import type { MarketingStoreOps } from "../ports";
+import { marketingSizingFor } from "./plan-sizing";
+import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
+
+type Saw = { discipline: string; version: number };
+type Tier = { tier: string; monthlyContent: string;
+  monthlyBoosting?: string;
+  buys: { kind: string; perWeek: number }[] };
+type Body = { whatWeSaw?: Saw[]; tiers?: Tier[] };
+
+const SIGNED = ["signed-off", "released"];
+
+async function unsigned(tx: MarketingStoreOps, client: string,
+  rows: readonly Saw[]): Promise<string | null> {
+  for (const w of rows) {
+    const id = `assessment-${w.discipline}`;
+    const l = await tx.list(client, "document", (d) =>
+      d.envelope.artifact === id && d.envelope.version === w.version);
+    const got = l.ok ? l.records[0]?.record.envelope.status : undefined;
+    if (got === undefined || !SIGNED.includes(got)) {
+      return `the ${w.discipline} assessment v${w.version} is not signed`
+        + " off: sign it off first, or say only what was signed";
+    }
+  }
+  return null;
+}
+
+async function overSized(env: MarketingToolEnv, tx: MarketingStoreOps,
+  tiers: readonly Tier[]): Promise<string | null> {
+  const { run, opts } = env;
+  for (const t of tiers) {
+    const s = await marketingSizingFor(tx, opts.pricing, run.client,
+      run.task.period, { budget: t.monthlyContent, days: 30 });
+    if (!s) continue;
+    for (const b of t.buys) {
+      const held = s.perWeek.perKind.find((k) => k.kind === b.kind)
+        ?.count ?? 0;
+      if (b.perWeek > held) {
+        return `the ${t.tier} tier names ${b.perWeek} ${b.kind} a week and `
+          + `AED ${t.monthlyContent} a month holds ${held}: use the sizing`;
+      }
+    }
+  }
+  return null;
+}
+
+const fils = (m: string) => Number(m.replace(".", ""));
+
+/** Where the client entered budgets, `standard` carries exactly those
+ * two sums, `lean` is below them and `ambitious` above. */
+async function shaped(env: MarketingToolEnv, tx: MarketingStoreOps,
+  tiers: readonly Tier[]): Promise<string | null> {
+  const { run } = env;
+  const b = await tx.get(run.client, "period-budget", run.task.period);
+  if (!b.ok) return null;
+  const { contentCreating: c, boostingAndOthers: o } = b.record.budgets;
+  const std = tiers.find((t) => t.tier === "standard");
+  if (std && (std.monthlyContent !== c
+    || (std.monthlyBoosting ?? "") !== o)) {
+    return `the standard tier carries the sums the client entered: AED ${c}`
+      + ` for content and AED ${o} for boosting`;
+  }
+  return null;
+}
+
+const strings = (v: unknown, out: string[] = []): string[] => {
+  if (typeof v === "string") out.push(v);
+  else if (Array.isArray(v)) v.forEach((x) => strings(x, out));
+  else if (v && typeof v === "object") {
+    Object.values(v).forEach((x) => strings(x, out));
+  }
+  return out;
+};
+
+/** Names of the rivals the agency studied: the research dossier's set
+ * and every `rival` of the competitor watch. */
+async function rivalsOf(tx: MarketingStoreOps, client: string) {
+  const l = await tx.list(client, "document", (d) =>
+    ["research-dossier", "competitor-watch"].includes(d.envelope.artifact));
+  const names = new Set<string>();
+  const walk = (v: unknown, key = "") => {
+    if (Array.isArray(v)) v.forEach((x) => walk(x, key));
+    else if (v && typeof v === "object") {
+      for (const [k, x] of Object.entries(v)) walk(x, k);
+    } else if (typeof v === "string" && key === "rival") names.add(v);
+  };
+  for (const r of l.ok ? l.records : []) {
+    const b: any = r.record.body;
+    if (r.record.envelope.artifact === "research-dossier") {
+      for (const x of b?.competitors?.set ?? []) names.add(String(x.name));
+    } else walk(b);
+  }
+  return [...names].map((n) => n.trim()).filter((n) => n.length >= 3);
+}
+
+// Platforms and tools the product works with are never a rival here.
+const TOOLS = ["google", "meta", "instagram", "facebook", "tiktok",
+  "youtube", "linkedin", "snapchat", "whatsapp", "x", "pinterest",
+  "threads"];
+const spoken = (id: string) => [id, id.replace(/-/g, " ")];
+const NOT_RIVALS = new Set([...TOOLS, ...MarketingPlatformId.options
+  .flatMap(spoken)].map((n) => n.toLowerCase()));
+
+const escapeRe = (n: string) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** The first rival named in the text, or null. A name matches only as a
+ * whole name (no letter or digit on either side, any script), without
+ * regard to case; a platform or tool of the product is never a rival. */
+export const marketingRivalNamed = (text: string,
+  rivals: readonly string[]): string | null => {
+  for (const n of rivals) {
+    if (NOT_RIVALS.has(n.trim().toLowerCase())) continue;
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(n.trim())}`
+      + "(?![\\p{L}\\p{N}])", "iu");
+    if (re.test(text)) return n;
+  }
+  return null;
+};
+
+// An offer, a price or a deadline: what only the client may say it runs.
+const MONTH = "(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*";
+const OFFER = [/AED\s?\d[\d,.]*/gi,
+  new RegExp(`\\b(until|before|by|ends?)\\s+(\\d{1,2}(st|nd|rd|th)?\\s+)?${
+    MONTH}\\b`, "gi"),
+  /\bcode\s+[A-Z0-9]{4,}\b/g];
+const PERCENT = /\b\d+(\.\d+)?\s?%/g;
+// A percent is an offer only beside an offer word in the same sentence.
+const WORDS = new RegExp("\\b(off|discounts?|sales?|save[sd]?|saving|"
+  + "savings|cashback|free|deals?|promo|promotions?|vouchers?|coupons?)\\b"
+  + "|خصم|تخفيض|عرض|مجانا|مجاناً", "i");
+
+const unheld = (m: string, low: string) =>
+  !low.includes(m.toLowerCase().replace(/,/g, ""));
+
+/** The first offer, price or deadline in the text that the client's own
+ * entries (the signed brief and the intake notes) do not hold. */
+export const marketingOfferUnheld = (text: string, held: string):
+  string | null => {
+  const low = held.toLowerCase().replace(/,/g, "");
+  for (const r of OFFER) {
+    for (const m of text.match(r) ?? []) if (unheld(m, low)) return m;
+  }
+  for (const sentence of text.split(/[.!?؟\n]+/)) {
+    if (!WORDS.test(sentence)) continue;
+    for (const m of sentence.match(PERCENT) ?? []) {
+      if (unheld(m, low)) return m;
+    }
+  }
+  return null;
+};
+
+async function heldByClient(tx: MarketingStoreOps, client: string) {
+  const b = await tx.list(client, "document", (d) =>
+    d.envelope.artifact === "client-brief");
+  const t = await tx.get(client, "intake", client);
+  return JSON.stringify([...(b.ok ? b.records.map((r) => r.record.body)
+    : []), t.ok ? t.record.notesData : ""]);
+}
+
+/** What the agency proposes, in words: where an offer may not slip in. */
+function proposalsOf(artifact: string, body: any): string[] {
+  if (artifact === "agency-recommendation") {
+    return strings([body.summary, body.threeThings, body.diagnosis,
+      body.programme, body.ask, body.whatWeSaw?.map((w: any) => w.digest)]);
+  }
+  return strings(body.opportunities);
+}
+
+/** The refusal for an assessment or a recommendation that shows the
+ * client a rival, or an offer the client did not enter. */
+async function leaks(env: MarketingToolEnv, tx: MarketingStoreOps,
+  artifact: string, body: unknown): Promise<string | null> {
+  const text = proposalsOf(artifact, body as any).join("\n");
+  const held = await heldByClient(tx, env.run.client);
+  const offer = marketingOfferUnheld(text, held);
+  if (offer) {
+    return `"${offer}" is an offer, price or deadline the client has not `
+      + "entered: name none; ask the client instead";
+  }
+  if (artifact !== "agency-recommendation") return null;
+  const hit = marketingRivalNamed(strings(body).join("\n"),
+    await rivalsOf(tx, env.run.client));
+  return hit === null ? null : `the recommendation names a rival ("${hit}")`
+    + ": the study of rivals is the agency's own and is never shown";
+}
+
+/** The refusal for a recommendation that is not ready, or null. */
+export async function marketingRecommendCheck(env: MarketingToolEnv,
+  tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
+  const artifact = i.document.envelope.artifact;
+  if (artifact !== "agency-recommendation"
+    && !artifact.startsWith("assessment-")) return null;
+  const body = i.document.body as Body;
+  const why = artifact === "agency-recommendation"
+    ? await unsigned(tx, env.run.client, body.whatWeSaw ?? [])
+      ?? await shaped(env, tx, body.tiers ?? [])
+      ?? await overSized(env, tx, body.tiers ?? [])
+    : null;
+  const leak = why ?? await leaks(env, tx, artifact, i.document.body);
+  return leak === null ? null : marketingToolNo("not-ready", leak);
+}

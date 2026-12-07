@@ -1,6 +1,6 @@
 import {
   marketingIds, marketingMediaOff, marketingScriptedRunner,
-  marketingTestClock, marketingViewerOff,
+  marketingSiteOff, marketingTestClock, marketingViewerOff,
 } from "../../src/marketing";
 import { fx } from "./kit";
 import { mediaViewerOffContract, runnerContract } from "./contracts/runner";
@@ -24,4 +24,4 @@ runnerContract(async () => ({
   task, calls: 2, unscripted: other,
 }));
 mediaViewerOffContract(async () => ({ media: marketingMediaOff(),
-  viewer: marketingViewerOff() }));
+  viewer: marketingViewerOff(), site: marketingSiteOff() }));

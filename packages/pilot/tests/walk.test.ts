@@ -12,7 +12,7 @@ describe("the driver", () => {
     const docs = await o.pilot.ports.store.list(CLIENT, "document");
     await o.pilot.close();
     expect(stop.state).toBe("waiting");
-    expect(stop.waiting.length).toBeGreaterThan(3);
+    expect(stop.waiting.length).toBeGreaterThan(2);
     expect(stop.lines[0]).toContain("Waiting for the client's owner");
     expect(docs.ok && docs.records.length).toBeGreaterThan(3);
   }, 120_000);

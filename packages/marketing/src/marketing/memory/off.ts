@@ -2,7 +2,8 @@
 // refuse with `not-connected`. No real form is behind them yet.
 import {
   marketingOk, marketingRefuse, type MarketingFinance,
-  type MarketingMedia, type MarketingPeople, type MarketingViewer,
+  type MarketingMedia, type MarketingPeople, type MarketingSite,
+  type MarketingViewer,
 } from "../ports";
 
 const no = () => marketingRefuse("not-connected",
@@ -37,4 +38,9 @@ export function marketingMediaOff(): MarketingMedia {
 /** A viewer that refuses every call. */
 export function marketingViewerOff(): MarketingViewer {
   return { watch: async () => no(), listen: async () => no() };
+}
+
+/** A site viewer that refuses every call. */
+export function marketingSiteOff(): MarketingSite {
+  return { look: async () => no() };
 }
