@@ -89,8 +89,11 @@ async function business(p: Ports, input: unknown): Promise<Said> {
     const regulated = held.ok ? held.record.regulated
       : { verdict: "unsure" as const, source: "client-stated" as const,
         sectors: [], decidedAt: now };
+    // a profile made here is a self-serve one; a held profile keeps
+    // the way it came (the join of the set-up path writes that)
     const rec = MarketingClientProfile.safeParse({
       links: held.ok ? held.record.links : [], ...(held.ok ? held.record : {}),
+      cameBy: held.ok ? held.record.cameBy : "self-serve",
       client: i.client, names: i.names, sector: i.sector,
       languages: i.languages, regulated });
     if (!rec.success) return { ok: false, message: "profile not valid" };

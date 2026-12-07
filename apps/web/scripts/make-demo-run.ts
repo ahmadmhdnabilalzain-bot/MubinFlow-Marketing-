@@ -29,7 +29,7 @@ export function decisions(): Decisions {
       notes: "A made-up bakery. Nothing else is entered." },
     choices: { contentChoice: { mode: "experts" },
       profile: { names: { en: "Kestrel Bakery", ar: "مخبز الباشق" },
-        sector: "Bakery",
+        sector: "Bakery", cameBy: "proposal",
         regulated: { verdict: "not-regulated", value: false,
           source: "licence-activity", tableVersion: 1, sectors: [],
           decidedAt: "2026-12-06T09:00:00Z" },
