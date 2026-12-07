@@ -4,7 +4,7 @@
 // already held). Each decision is the in-memory Store's.
 import {
   marketingCopy, marketingOk, type MarketingCollection,
-  type MarketingStoreOps,
+  type MarketingStoreOps, validRange,
 } from "@payroll/marketing/marketing";
 import type { ClientDb } from "./scope";
 import {
@@ -50,6 +50,7 @@ export function pgStoreOps(reach: Reach, only?: string,
         : no("not-found", "no such record");
     },
     list: async (client, c, filter) => list(reach, guard, client, c, filter),
+    range: async (client, c, q) => range(reach, guard, client, c, q),
     remove: async (client, c, key, v) =>
       remove(reach, guard, client, c, key, v),
     ...leaseOps(reach, guard),
@@ -107,6 +108,20 @@ async function list(reach: Reach, guard: (c: unknown) => Refusal | null,
       version: Number(r.version) }))
     .filter((x) => !filter || filter(x.record));
   return marketingOk({ records: out });
+}
+
+async function range(reach: Reach, guard: (c: unknown) => Refusal | null,
+  client: string, c: MarketingCollection, q: unknown) {
+  const bad = guard(client);
+  if (bad) return bad;
+  if (!defOf(c) || !validRange(q)) {
+    return no("invalid-record", "no such collection or range");
+  }
+  const rows = (await reach.read(client, (db) =>
+    db.run(S.recRange, c, q.from, q.to, q.limit))).rows;
+  return marketingOk({ records: rows.map((r) => ({
+    record: marketingCopy(asRecord(r.record)) as never,
+    version: Number(r.version) })) });
 }
 
 async function remove(reach: Reach, guard: (c: unknown) => Refusal | null,

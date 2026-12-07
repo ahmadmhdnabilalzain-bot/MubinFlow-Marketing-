@@ -7,7 +7,7 @@ import {
 import {
   MARKETING_COLLECTIONS, marketingCopy, marketingOk, marketingRefuse,
   type MarketingCollection, type MarketingStoreCode,
-  type MarketingStoreOps,
+  type MarketingStoreOps, validRange,
 } from "../ports";
 
 /** One stored record and the version a caller must match. */
@@ -124,6 +124,19 @@ export function marketingStoreOps(
         .map(([, e]) => ({ record: marketingCopy(e.record) as never,
           version: e.version }))
         .filter((x) => !filter || filter(x.record));
+      return marketingOk({ records: rows });
+    },
+    range: async (client, c, q) => {
+      const bad = guard(client); if (bad) return bad;
+      if (!defOf(c) || !validRange(q)) {
+        return no("invalid-record", "no such collection or range");
+      }
+      const rows = [...(data(client).get(c) ?? [])]
+        .filter(([k]) => k >= q.from && k <= q.to)
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        .slice(0, q.limit)
+        .map(([, e]) => ({ record: marketingCopy(e.record) as never,
+          version: e.version }));
       return marketingOk({ records: rows });
     },
     remove: async (client, c, key, v) => {

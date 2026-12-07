@@ -4,7 +4,8 @@ import { marketingMemoryHost } from "../../src/marketing";
 
 const METHODS: Record<string, string[]> = {
   store: ["create", "replace", "get", "list", "remove", "leaseDue",
-    "returnLease", "expireLeases", "transaction", "operatorViewClientIds",
+    "returnLease", "expireLeases", "range", "transaction",
+    "operatorViewClientIds",
     "acquireRunLease", "renewRunLease", "releaseRunLease",
     "issueInvoiceNumber"],
   identity: ["current", "require"],

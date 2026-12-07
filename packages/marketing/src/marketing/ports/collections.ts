@@ -35,6 +35,9 @@ import {
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
   marketingPublicAccountKey, marketingPublicPostKey,
   MarketingGrowthTargets, MarketingPublishedFigures,
+  MarketingDailyReading, marketingDailyKey, MarketingPostReading,
+  MarketingPostJudgement, MarketingLearningNote, MarketingAlarm,
+  marketingAlarmKey, MarketingTargetStanding,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -134,6 +137,17 @@ export const MARKETING_COLLECTIONS = {
   targets: def(MarketingGrowthTargets, (r) => r.period),
   "published-figures": def(MarketingPublishedFigures,
     (r) => String(r.version)),
+  // Figures (phase 5): a day of an account, a post at a mark, the
+  // 72-hour judgement, the week's note, alarms, standing on targets.
+  "daily-reading": def(MarketingDailyReading,
+    (r) => marketingDailyKey(r.platform, r.day)),
+  "post-reading": def(MarketingPostReading,
+    (r) => `${r.post}/${r.mark}`),
+  "post-judgement": def(MarketingPostJudgement, (r) => r.post, true),
+  "learning-note": def(MarketingLearningNote, (r) => r.week, true),
+  alarm: def(MarketingAlarm, marketingAlarmKey),
+  standing: def(MarketingTargetStanding,
+    (r) => `${r.platform}/${r.measure}`),
 } as const;
 
 /** The name of a collection. */
