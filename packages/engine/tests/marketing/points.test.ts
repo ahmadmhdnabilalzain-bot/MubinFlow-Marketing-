@@ -10,14 +10,14 @@ import { envelope, facts, signer } from "./helpers";
 import { MARKETING_ARTIFACTS, MarketingServiceId } from "@payroll/contract";
 
 const e = MARKETING_ARTIFACTS.find((a) => a.id === "agency-recommendation")!;
-const who = e.reviewers[0]!;
+const who: string = e.reviewers[0]!;
 const D = "2026-12-04";
 const blocking = (id: string, ground = "fact", section = "summary") =>
   ({ id, text: "t", rule: "r", kind: "blocking" as const, ground, section });
 const move = (m: Partial<MarketingMove> & { kind: string }) =>
   m as unknown as MarketingMove;
 const review = (env: ReturnType<typeof envelope>, extra: object,
-  by = who) => marketingApplyMove(env, move({ kind: "review", by,
+  by: string = who) => marketingApplyMove(env, move({ kind: "review", by,
   date: D, ...extra }), facts(e));
 const base = (over: object = {}) => envelope(e, { status: "in-review",
   reviews: [], ...over });
