@@ -136,14 +136,15 @@ export function finishRunner(o: FinishRunnerOptions): FinishRunner {
 }
 
 async function run(o: FinishRunnerOptions, q: FinishRequest,
-  t: Parameters<MarketingEditEngine["render"]>[0], dir: string):
+  whole: Parameters<MarketingEditEngine["render"]>[0], dir: string):
   Promise<FinishAnswer> {
+  const finalAct = q.act === "export" || q.act === "composite";
+  const t = finalAct ? whole : { ...whole, layers: [] };
   const p = q.act === "export" ? getProfile(q.profile ?? "") : undefined;
   if (q.act === "export" && !p) {
     return no("refused", `no delivery profile "${q.profile}"`);
   }
   const began = (o.now ?? Date.now)();
-  const finalAct = q.act === "export" || q.act === "composite";
   const w = q.engine === "blender" && finalAct && t.layers.length > 0
     ? await words(t, dir, p) : { layers: undefined };
   if ("ok" in w) return w;
