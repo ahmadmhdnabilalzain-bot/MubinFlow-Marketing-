@@ -117,7 +117,8 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     };
     const tl = await keep(film(GAIN, words()));
     const tlFaint = await keep(film(GAIN, faint()));
-    const tlQuiet = await keep(film(-40, words()));
+    const tlQuiet = await keep(film(-40, []));
+    const tlPlain = await keep(film(GAIN, []));
     const editor = await r.run("film-editor", "rough-cut");
     const colour = await r.run("colourist", "grade-pass");
     const sound = await r.run("sound-designer", "sound-pass");
@@ -156,7 +157,7 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     expect(said(await maker.call("film_finish", fin("export", "key-export-0",
       tl, { draft: true, profile: "instagram.reel" })))).toMatch(/draft/);
     const bad = ask(await maker.call("film_finish", fin("export",
-      "key-export-1", tl, { profile: "youtube.long-film" })));
+      "key-export-1", tlPlain, { profile: "youtube.long-film" })));
     const badw = ask(await maker.call("film_finish", wait(
       bad.output.job)));
     expect(badw.output.state).toBe("refused");
