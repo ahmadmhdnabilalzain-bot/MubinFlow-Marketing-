@@ -103,3 +103,20 @@ file is made from the locked cut and rebuilt after every change.
 
 You cannot hear and you cannot watch motion; you judge from measures and
 stills. State the input behind every check, or write `not checked`.
+
+## `film_finish` (the host's finishing tool)
+
+- Use: act `conform` makes the rough cut's draft; act `export` makes the
+  finished file through a delivery profile. One act a call, named with a key
+  (a retry with the same key acts once) and the timeline's stored file. The
+  call answers at once with a job; call act `wait` with the job for its
+  result.
+- Gate: a pass needs its earlier pass signed. The host refuses an `export`
+  before the grade and sound passes exist, and a `conform` before the
+  production plan (and any generation plan) is signed and its assets accepted.
+- Gives: a file or frames by reference, the measures, and for an export
+  whether the file passed its delivery profile and the viewer (`deliverable`).
+  Engine, device and machine time are the operator's: never write them in a
+  document the client reads.
+- Pitfall: a draft is for looking and is never a deliverable; an export is
+  refused with the checker's own reasons when the file is off its profile.

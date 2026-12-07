@@ -97,3 +97,18 @@ write results beside them with the shot id and frame range in the name.
 - A tool's default key or fill is not a finished matte or patch.
 - A transform that is not recorded cannot be repeated.
 - A format change drops alpha or bit depth silently.
+
+## `film_finish` (the host's finishing tool)
+
+- Use: act `composite` renders frames or a draft of the composited film for
+  your composite pass. One act a call, named with a key (a retry with the same
+  key acts once) and the timeline's stored file. The call answers at once with
+  a job; call act `wait` with the job for its result.
+- Gate: a pass needs its earlier pass signed. The host refuses a `composite`
+  before the rough cut is signed off.
+- Gives: a file or frames by reference, the measures, and for an export
+  whether the file passed its delivery profile and the viewer (`deliverable`).
+  Engine, device and machine time are the operator's: never write them in a
+  document the client reads.
+- Pitfall: a draft is for looking and is never a deliverable; an export is
+  refused with the checker's own reasons when the file is off its profile.

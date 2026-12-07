@@ -23,6 +23,7 @@ import {
   MarketingIntakeReadInput, MarketingMediaRenderInput,
 } from "./marketing-tools-media";
 import { MarketingMediaMakeInput } from "./marketing-tools-make";
+import { MarketingFilmFinishInput } from "./marketing-tools-finish";
 import { MarketingPublicReadInput } from "./marketing-tools-public";
 import { MarketingSiteSpeedInput } from "./marketing-tools-speed";
 import { MarketingTargetsProjectInput } from "./marketing-tools-targets";
@@ -318,6 +319,13 @@ export const MARKETING_TOOLS = {
       + "posts and figures, an early sign where fewer than five posts. "
       + "The host writes it; you name the week. Only the marketing "
       + "analyst may." },
+  film_finish: { input: MarketingFilmFinishInput,
+    description: "Finish your piece's film: conform the rough cut, "
+      + "grade, mix, composite or export (the act of your own pass), "
+      + "from the timeline's stored file. A pass needs its earlier "
+      + "pass signed; an export goes through the platform's delivery "
+      + "profile and is refused with the checker's reasons. An act "
+      + "answers at once with a job; wait for it." },
   site_look: { input: MarketingSiteLookInput,
     description: "See a page of the client's own site, or of a link "
       + "the client gave at intake, as a person would: pictures of "

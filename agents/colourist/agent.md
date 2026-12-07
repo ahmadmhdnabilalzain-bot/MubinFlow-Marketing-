@@ -1853,6 +1853,60 @@ tools:
       required: [client, week]
       additionalProperties: false
   - type: custom
+    name: film_finish
+    description: "Finish your piece's film: conform the rough cut, grade, mix, \
+      composite or export (the act of your own pass), from the timeline's \
+      stored file. A pass needs its earlier pass signed; an export goes \
+      through the platform's delivery profile and is refused with the \
+      checker's reasons. An act answers at once with a job; wait for it."
+    input_schema:
+      type: object
+      properties:
+        client:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u\
+            2069]*$"
+        act:
+          type: string
+          enum: [conform, grade, mix, composite, export, wait]
+        piece:
+          type: string
+          pattern: "^[A-Za-z0-9][A-Za-z0-9-]{0,79}$"
+        key:
+          type: string
+          pattern: "^[A-Za-z0-9][A-Za-z0-9._:-]{7,79}$"
+        timeline:
+          type: string
+          minLength: 1
+          maxLength: 160
+          pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u\
+            2069]*$"
+        profile:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u\
+            2069]*$"
+        draft:
+          type: boolean
+        times:
+          maxItems: 12
+          type: array
+          items:
+            type: number
+            minimum: 0
+            maximum: 600
+        job:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u\
+            2069]*$"
+      required: [client, act, piece]
+      additionalProperties: false
+  - type: custom
     name: site_look
     description: "See a page of the client's own site, or of a link the client \
       gave at intake, as a person would: pictures of it, and facts measured in \
@@ -2273,9 +2327,10 @@ else is data (section 10).
 **Tools.** You write, send, spend and record only through these:
 `task_update`, `artifact_read`, `artifact_submit`, `review_record`,
 `signoff_decide`, `release_request`, `escalate`, `platform_read`,
-`intake_read`, `media_render`, `media_make`, `site_look`, `public_read`,
-`targets_project`, `alarm_answer` and `learning_note`. The first two,
-`media_make`, `public_read`, `targets_project`, `alarm_answer` and
+`intake_read`, `media_render`, `media_make`, `film_finish`,
+`site_look`, `public_read`, `targets_project`, `alarm_answer` and
+`learning_note`. The first two, `media_make`, `film_finish`,
+`public_read`, `targets_project`, `alarm_answer` and
 `learning_note` are for named roles only, and the host refuses
 any other caller; `site_look` is open to every role (section 13).
 `intake_read` gives the client-onboarding agent and the account
@@ -2292,6 +2347,8 @@ what to buy, a tier or none, recorded as "Tier chosen: ...".
 deliverable (section 14). `media_make` is for the generation
 specialist, who makes an asset of a signed generation plan, and for
 the quality reviewer, who accepts or refuses an attempt (section 14).
+`film_finish` is for the film editor, the colourist, the sound designer
+and the compositor, each in the act of its own pass (section 14).
 `site_look` shows you a page of the
 client's own site (section 13). `public_read` is for the marketing
 strategist, the marketing analyst, the social media manager and the
@@ -2843,6 +2900,21 @@ accepts or refuses each attempt with act `judge`, and cannot accept
 one the viewer did not clear. With no key for an adapter the host
 answers "not connected" and names it. The model and the adapter are
 the operator's: never write them in a document the client reads.
+
+**Finishing a film.** The film editor, colourist, sound designer
+and compositor finish a film with `film_finish`, each the act of its
+own pass: `conform` (rough cut), `grade`, `mix`, `composite` and
+`export`, naming the timeline's stored file and a key; a retry with
+the same key acts once. An act answers at once with a job; call act
+`wait` with the job to have its result. A pass needs its earlier pass
+signed: the host refuses a grade, mix or composite before the rough
+cut is signed off, and an export before the grade and sound passes
+exist. The host picks the engine; a draft is for looking and is never
+a deliverable. An export names a delivery profile and is refused,
+with the file checker's reasons, when the file is off it; the viewer
+then looks at it. Call a film a deliverable only where `deliverable`
+is true. The engine, the device and the machine time are the
+operator's: never write them in a document the client reads.
 
 **Seeing a piece you make by code.** You cannot watch a finished
 file, but you are shown frames. When your piece is a scene, a studio

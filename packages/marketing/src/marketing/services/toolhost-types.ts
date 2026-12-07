@@ -11,7 +11,11 @@ import {
 import type { MarketingFlagger } from "./flagger";
 import type { MakeAttempts } from "./make-attempts";
 import type { MakeRoute } from "./make-routes";
+<<<<<<< HEAD
 import type { MarketingToolParts } from "./toolhost-parts-types";
+=======
+import type { FinishHost } from "./finish-types";
+>>>>>>> origin/claude/p4-finish-tool
 
 /** Why a tool call is refused; the message begins with the reason. */
 export const MARKETING_TOOL_REASONS = [
@@ -65,9 +69,14 @@ export type MarketingToolOptions = {
   /** `media_make`: where attempts are kept (in memory if unset) and
    * the route table (the marketing package's own if unset). */
   make?: { attempts?: MakeAttempts; routes?: readonly MakeRoute[] };
+<<<<<<< HEAD
   /** The brand kit's package and the senders of messages; not
    * connected if unset. */
   parts?: MarketingToolParts;
+=======
+  /** `film_finish`: the runner of an engine and the job table. */
+  finish?: FinishHost;
+>>>>>>> origin/claude/p4-finish-tool
 };
 
 /** Everything a tool needs. */
