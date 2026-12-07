@@ -23,7 +23,7 @@ describe("link", () => {
 
   it("refuses without the link capability", async () => {
     const r = rig();
-    const out = await r.connector.link(r.host.capabilities.worker,
+    const out = await r.connector.link(r.host.capabilities.worker as never,
       CLIENT, { platform: "linkedin", wayIn: "operator-app",
         credential: r.token, accountLabelData: "x", consents });
     expect(out).toMatchObject({ ok: false, code: "not-permitted" });
