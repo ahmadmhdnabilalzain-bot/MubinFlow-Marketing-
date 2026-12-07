@@ -27,8 +27,11 @@ Windows are set in [response windows](response-windows.md).
 - **complaint**: a failure of service or product, with a person who is
   worse off. Never machine. draft, then client if money, safety or a
   repeat customer. Acknowledge in 60 minutes.
-- **emergency**: water leak, no cooling for an elderly person, an
-  allergic reaction. client by phone at once. 15 minutes, any hour.
+- **emergency**: harm to a person or property happening now: a water
+  leak, no cooling for an elderly person, a person unwell now. client
+  by phone at once. 15 minutes, any hour. A reaction already over
+  ("I had a rash last week") is a safety report: level 2, or level 3
+  on a second report; see [escalation](escalation-speed.md).
 - **suggestion**: "why not offer X". draft. 48 hours; goes to the
   weekly ideas list.
 - **mention or tag**: the brand named in a story or post. machine for a

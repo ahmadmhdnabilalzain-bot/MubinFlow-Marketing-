@@ -21,7 +21,8 @@ author. A tag in the pack points to a block here.
 - retrieved: 2026-12-06
 - tier: P
 - supports: up to 8 groups and 50 terms a group, no synonyms or
-  spelling variants, non-Latin terms return data from regions using them
+  spelling variants, non-Latin terms return data from regions using
+  them, the + key joins terms, Topics group a concept across languages
 
 ## S3
 - title: Introducing the Google Trends API (alpha)
@@ -30,7 +31,8 @@ author. A tag in the pack points to a block here.
 - published: 2025-07
 - retrieved: 2026-12-06
 - tier: P
-- supports: the official Trends interface is an alpha
+- supports: the official Trends interface is an alpha, open to very
+  few testers
 
 ## S4
 - title: YouTube API Services developer policies
@@ -119,7 +121,8 @@ author. A tag in the pack points to a block here.
 - retrieved: 2026-12-06
 - tier: S
 - supports: permit number shown on accounts before advertising;
-  promotional content must follow the media content standards
+  promotional content must follow the media content standards; the
+  holder may not let others advertise through the registered accounts
 
 ## S13
 - title: UAE influencer licence deadline looms
@@ -139,7 +142,8 @@ author. A tag in the pack points to a block here.
 - retrieved: 2026-12-06
 - tier: S
 - supports: permit covers paid and unpaid promotional content; visitors
-  need a licensed agency
+  need a licensed agency and get three months; exemptions for own
+  business and approved under-18 activities
 
 ## S15
 - title: Digital 2026: The United Arab Emirates
@@ -169,4 +173,4 @@ author. A tag in the pack points to a block here.
 - retrieved: 2026-12-06
 - tier: P
 - supports: a claim can monetise, track or block, and can differ by
-  country or region
+  country or region; a claimed Short of 1 to 3 minutes is blocked

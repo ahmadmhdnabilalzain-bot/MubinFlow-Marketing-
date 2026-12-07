@@ -25,6 +25,17 @@ that is honest, about the client and free of abuse stays.
 5. **Report** to the platform: impersonation, threats, illegal content,
    intellectual property. Keep the evidence first.
 
+## When the client asks you to remove criticism
+
+The page is the client's. Do not refuse in the thread and do not comply
+silently. Hide nothing yet; tell the Account Manager the same day with
+the comment, the rule it would need and the risk (a screenshot of a
+removed complaint). Offer the alternatives: a factual reply, a private
+fix, and, for a false claim, the rumour route with evidence. If the
+Account Manager still decides to remove it, the decision is theirs in
+writing, the rule is added to `community-rules` first, and the log
+names who decided. [judgment]
+
 ## What to keep before you remove
 
 Screenshot with time and URL, the account's handle and the rule number.
@@ -35,11 +46,13 @@ retention the client sets. No evidence, no deletion of a serious item.
 
 - Switch on the platform's own filter and add a keyword list in
   Arabic, English and transliterated forms, reviewed every month.
-  Instagram's hidden-words tool also hides common misspellings of a
-  listed word. [S15]
-- YouTube holds comments with blocked words or links for review, up
-  to 60 days; its automatic holds are AI-based and may be wrong, so
-  review the Held tab daily. [S6]
+  Instagram said in 2021 that its filter list would also hide common
+  misspellings of a listed word; test it on the day, as the page is
+  old. [S15]
+- YouTube holds comments with blocked words (or close matches) or
+  links for review, up to 60 days; its Basic and Strict settings hold
+  comments it judges "potentially inappropriate", which can catch a
+  real question, so review the Held tab daily. [S6]
 - Filters hide; they do not judge. Read what they caught each week and
   retire a rule that fires on honest criticism.
 - An abusive word beside a real complaint: the complaint wins; answer

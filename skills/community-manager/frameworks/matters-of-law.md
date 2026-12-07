@@ -38,8 +38,9 @@ issue a verdict.
 3. Preserve the thread: screenshot with time, handle and link.
 4. Hand up inside the time the class sets (see
    [escalation](escalation-speed.md)): level 2 for a named authority or
-   a data request, level 4 for a lawyer, a regulator, a threat or
-   content about the state or religion.
+   a data request, level 4 for a lawyer, a regulator or a threat;
+   content about the state or religion is hidden on sight and told up
+   inside the hour (see [escalation](escalation-speed.md)).
 5. Move the person private and let the client contact or counsel
    answer. A person releases the answer.
 6. Do not hide or delete the comment unless a written rule lists it or
@@ -57,6 +58,13 @@ issue a verdict.
   or treatment works, is safe or is suitable.
 - **Another person's data in a thread**: hide the comment, tell the
   poster privately why, log it.
+- **Never confirm who a person is to the client**: do not say in public
+  that a commenter is a patient, client or customer, that "we have your
+  file", or what was done for them, even when they said so themselves.
+  Reply to what they wrote, move to a private route and let the client
+  contact open the record. In a clinic or advisory firm this is the
+  default for every reply; a person's own words do not release it.
+  [judgment]
 
 ## When the standard move is wrong
 

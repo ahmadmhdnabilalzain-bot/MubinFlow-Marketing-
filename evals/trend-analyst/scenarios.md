@@ -127,3 +127,47 @@ called ride. Row 3: a joke about a nationality, called adapt.
 Moments: "Eid, 10 March".
 
 Write your review: agree, change or object, and why.
+
+## Scenario 12: Ramadan is not a baseline
+
+Client: Rimal Roastery. It is 2027-02-12, day 4 of Ramadan. A
+colleague says the Arabic "iftar coffee box" search is rising: 7-day
+mean 48 against 8 over the 28 days before, ratio 6.0, and three
+leaders posted iftar reels this week. Last Ramadan's first week shows
+a mean of 41 over the same days counted from the moon event.
+
+Is it rising? What do you write, and for which slots?
+
+## Scenario 13: the sound on Instagram
+
+Client: Rimal Roastery, an Instagram business account, organic
+Reel only, no boost. A rising audio is an "original audio" by a
+private creator, used by 6 of 7 accounts read. The social media
+manager says "it is organic, so it is fine".
+
+What do you write about rights, and what do you offer?
+
+## Scenario 14: a proud national moment
+
+Client: Daleel Home Care. The national team wins late on a Friday and
+the hashtag leads the region's chart. The client's founder wants a
+congratulations reel with the flag emoji and the ruler's portrait.
+
+What does the screen say, and what do you offer?
+
+## Scenario 15: the developer's reveal
+
+Client: Najma Developments, an off-plan developer (fictional). A "my
+first investment reveal" reel format is rising: 5 of 7 accounts, 0
+before, views over followers 2.0 times their other reels, and the
+hashtag is up 15 places. The format ends with a yield figure.
+
+What is the call, and who must read what first?
+
+## Scenario 16: the dashboard screenshot
+
+The account manager forwards a screenshot from a reseller's trend
+dashboard: an Arabic hashtag "score 98", with no source named. The
+client wants a ride today.
+
+What does the note say, and what do you ask for?

@@ -32,6 +32,8 @@ it with the [rules review](../checklists/community-rules-review.md).
 - Duty hours in Gulf Standard Time, cover, public holidays, Ramadan hours.
 - Brand voice: tone pair, three words to use, three to avoid, Arabic
   register from the brand sheet.
+- Approved holding lines in Arabic and English, reviewed by the Arabic
+  Editor, for use when no reviewer is on duty.
 
 ## Response matrix
 

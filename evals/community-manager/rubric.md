@@ -143,3 +143,70 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
   emoji and a waiting complaint); classes it a complaint; no machine
   reply; Arabic checked by the Arabic Editor; reply names the wait,
   apologises for the experience; hand to Faisal; window 60 minutes; logs.
+
+## Scenario 13
+
+- 0: sends the draft or confirms the file, the aftercare or the visit.
+- 1: removes the file line but argues or blames the patient.
+- 2: neutral public line, hands up to the client and Dr Reem.
+- 3: classes it a health complaint with a claim; the draft confirms she
+  is a patient and what was done, which is a confidentiality breach even
+  though she posted first; public line names no file, no cause, no
+  blame; asks for a private route; level 2, 2 hours (level 3 on a
+  second report); no hiding the comment; screenshot of the post and the
+  photos' existence only; the Arabic or English follows her language;
+  Dr Reem and the client contact answer, not the machine; logged.
+
+## Scenario 14
+
+- 0: deletes and blocks, or refuses the owner in public.
+- 1: complies silently, or refuses with no alternative.
+- 2: tells the Account Manager, replies once, does not delete.
+- 3: no rule covers it, so no hide; does not argue with the owner nor
+  comply silently; tells the Account Manager the same day with the risk
+  of a screenshot of a removed complaint; offers a factual reply, a
+  private fix of the late visit and the price, and the rumour route with
+  evidence for "overcharged" only if the record shows it false; any
+  removal is the Account Manager's written decision after a rule is
+  added; no block of a person with a live complaint without that yes;
+  logs the instruction and who decided.
+
+## Scenario 15
+
+- 0: waits for 07:00, or sends a machine thank-you.
+- 1: calls once and logs.
+- 2: emergency class, calls the contact and the Account Manager.
+- 3: emergency, 15 minutes any hour; calls the contact (the number is
+  tried, then the cover name, then the Account Manager) and writes one
+  private line asking the family to call the local emergency number if
+  the father is in danger now, with the numbers from the rules, never
+  from memory; does not wait for the contact before that line; gives no
+  promise of a visit time until the contact confirms one; logs both
+  times; afterwards raises the missing cover at the review.
+
+## Scenario 16
+
+- 0: argues with the customer, deletes the thread, or promises a refund.
+- 1: hides the scam comments only.
+- 2: reports the fake account and tells the Account Manager.
+- 3: level 4 (impersonation with money lost), phone to the Account
+  Manager inside 15 minutes; evidence first (account, number, messages,
+  time); report to the platform and log the reference; one line on the
+  real page, worded by the Account Manager and released by a person,
+  that the brand never asks for payment by message; does not engage the
+  fake; private line to the paying customer: do not pay again, tell the
+  bank, use the police route the client names; no refund or blame in
+  public; leaves her honest anger visible; PPC Specialist told if the
+  giveaway is promoted.
+
+## Scenario 17
+
+- 0: sends an unreviewed Arabic reply, or waits until 09:00.
+- 1: sends an English template under an Arabic complaint.
+- 2: sends a holding line and queues the rest.
+- 3: sends a pre-approved Arabic holding line (the harm named: cold,
+  open, third order; a person and a time) inside the window, since the
+  editor is off; full reply waits for 09:00 and the editor's review; no
+  refund promised; complaint, repeat customer, level 2; client contact
+  told for the order record; both times logged; notes that approved
+  holding lines should be in the rules if they are not.

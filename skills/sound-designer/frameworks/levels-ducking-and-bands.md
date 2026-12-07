@@ -70,6 +70,15 @@ real recorded speech was not tested. [engine note]
   revisit the mix.
 - Stems at -6 dBFS peak or lower before the bus.
 
+## When asked for louder
+
+A request to mix hotter "to stand out" (say -9 LUFS) is declined with
+the reason: a platform that normalises plays it down to its own level
+and keeps the squashed dynamics and the distortion, and a phone speaker
+adds its own. Mix to the target; win attention with the first two
+seconds and a clear voice, not level. Where a platform's playback level
+is not published, say "not confirmed". [judgment]
+
 ## Failure modes
 
 - Ducking so deep that the music vanishes and returns as a pump:

@@ -1,6 +1,6 @@
 # Sound rights and consent
 
-Verified: 2026-12-06
+Verified: 2026-12-07
 
 Read before using a voice, a track or a sound. The law is in
 [compliance](../../compliance/SKILL.md) (`ip-and-likeness.md`,

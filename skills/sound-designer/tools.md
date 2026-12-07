@@ -1,6 +1,6 @@
 # Tools
 
-Verified: 2026-12-06
+Verified: 2026-12-07
 
 Read when driving ElevenLabs or the agency's edit suite and sound
 engine. This role never makes a paid request itself: paid generation is
@@ -33,7 +33,8 @@ brief; read the result.
 
 - Use: spot effects, ambience and loops. Model `eleven_text_to_sound_v3`;
   the default v2 ends 2027-03-01, so always set the model. [S1][S6]
-- Settings: duration 0.1 to 30 s, `loop`, prompt influence (default
+- Settings: duration 0.5 to 30 s (the overview page
+  says 0.1), `loop`, prompt influence (default
   0.3). [S6][S7]
 - Pitfalls: counts are not obeyed; prompts with music or voice bring
   them in; high-frequency clipping was a v2 weakness. [S6][S1]
