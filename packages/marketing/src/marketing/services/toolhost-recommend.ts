@@ -11,6 +11,7 @@ import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
 type Saw = { discipline: string; version: number };
 type Tier = { tier: string; monthlyContent: string;
+  monthlyBoosting?: string;
   buys: { kind: string; perWeek: number }[] };
 type Body = { whatWeSaw?: Saw[]; tiers?: Tier[] };
 
@@ -46,6 +47,25 @@ async function overSized(env: MarketingToolEnv, tx: MarketingStoreOps,
           + `AED ${t.monthlyContent} a month holds ${held}: use the sizing`;
       }
     }
+  }
+  return null;
+}
+
+const fils = (m: string) => Number(m.replace(".", ""));
+
+/** Where the client entered budgets, `standard` carries exactly those
+ * two sums, `lean` is below them and `ambitious` above. */
+async function shaped(env: MarketingToolEnv, tx: MarketingStoreOps,
+  tiers: readonly Tier[]): Promise<string | null> {
+  const { run } = env;
+  const b = await tx.get(run.client, "period-budget", run.task.period);
+  if (!b.ok) return null;
+  const { contentCreating: c, boostingAndOthers: o } = b.record.budgets;
+  const std = tiers.find((t) => t.tier === "standard");
+  if (std && (std.monthlyContent !== c
+    || (std.monthlyBoosting ?? "") !== o)) {
+    return `the standard tier carries the sums the client entered: AED ${c}`
+      + ` for content and AED ${o} for boosting`;
   }
   return null;
 }
@@ -180,6 +200,7 @@ export async function marketingRecommendCheck(env: MarketingToolEnv,
   const body = i.document.body as Body;
   const why = artifact === "agency-recommendation"
     ? await unsigned(tx, env.run.client, body.whatWeSaw ?? [])
+      ?? await shaped(env, tx, body.tiers ?? [])
       ?? await overSized(env, tx, body.tiers ?? [])
     : null;
   const leak = why ?? await leaks(env, tx, artifact, i.document.body);

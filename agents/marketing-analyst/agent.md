@@ -1934,7 +1934,8 @@ supplies with the customer's permission; never generate one.
   - reviewed by: none
   - signed off by: `account-manager`
   - client approval: none
-  - needs first: `client-brief` (signed-off); `access-checklist` (signed-off)
+  - needs first: `client-brief` (signed-off); `access-checklist` (signed-off);
+    `agency-recommendation` (signed-off, client approved)
   - needs first for v2: `marketing-strategy` (signed-off, client approved);
     `budget-allocation` (signed-off)
   - hands off to: `web-developer`, `ppc-specialist`, `seo-specialist`,

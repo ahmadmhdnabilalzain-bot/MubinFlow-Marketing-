@@ -58,6 +58,11 @@ Row: email-campaign needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
 
+#### `came-by-proposal`
+Row: client-brief needs proposal (draft).
+When: the client came by a proposal.
+Holds when in scope: the client's profile says so.
+
 #### `channel-runs-lifecycle`
 Row: optimisation-plan needs lifecycle-report (signed-off).
 When: the client runs that channel.
@@ -169,7 +174,7 @@ Holds when in scope: the released plan says so.
 Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: intake.
-Needs: proposal.
+Needs: proposal (came-by-proposal).
 
 #### `access-checklist`
 Service: always. Cadence: once.
@@ -267,7 +272,7 @@ Needs: research-dossier.
 Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: strategy.
-Needs: client-brief, measurement-plan, research-dossier.
+Needs: client-brief, measurement-plan, research-dossier, agency-recommendation.
 
 #### `roadmap-90d`
 Service: always. Cadence: quarterly.
@@ -280,9 +285,3 @@ Service: always. Cadence: quarterly.
 Client approval: none. Release: no.
 Screen: none.
 Needs: marketing-strategy, research-dossier.
-
-#### `measurement-plan`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief, access-checklist.

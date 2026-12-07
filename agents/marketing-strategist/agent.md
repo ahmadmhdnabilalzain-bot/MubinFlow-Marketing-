@@ -1958,7 +1958,8 @@ supplies with the customer's permission; never generate one.
   - approved by: `managing-director` when major
   - client approval: always
   - needs first: `client-brief` (signed-off); `measurement-plan` (signed-off,
-    v1); `research-dossier` (signed-off)
+    v1); `research-dossier` (signed-off); `agency-recommendation` (signed-off,
+    client approved)
   - hands off to: `project-manager`, `creative-director`, `performance-lead`,
     `social-media-manager`, `seo-specialist`, `ppc-specialist`,
     `cro-specialist`, `crm-email-specialist`, `marketing-analyst` (one Hand-off

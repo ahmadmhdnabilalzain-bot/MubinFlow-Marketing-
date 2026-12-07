@@ -2008,3 +2008,33 @@ and 4bd. The brief is `docs/briefs/p-roster-eight-agents.md`.
   the Arabic editor and signed by the creative director.
 - **The graphic designer** keeps design and the production plan
   and no longer makes film.
+
+### 4bg. What the connections found, and what follows (lead, 2026-12-06)
+
+Three findings of the workers who built the connections, each read
+from the provider's own pages on 2026-12-06, and the lead's call
+on each. None is proved by a live call yet.
+
+- **Higgsfield.** Its interface for developers serves Seedance 2.5
+  for film and does not serve GPT Image 2.6 or Nano Banana 2.1;
+  its application does (the lead read the application's own list
+  through the owner's connector the same day). The lead's call,
+  put to the owner: pictures go to the makers' own interfaces
+  (OpenAI and Google), whose adapters exist already; film goes
+  through Higgsfield's interface; the owner asks Higgsfield for the
+  whole catalogue on its interface and for an agreement that keeps
+  his data out of training and covers work for clients. The
+  interface is paid for by a balance apart from a subscription.
+- **Meta.** Its interface stopped giving an account's profile
+  visits and website taps on 8 January 2025; the Instagram
+  application still shows them. The product's headline figures
+  are those the interface gives (reach, views, accounts engaged,
+  interactions, follows, taps on profile links) and visits that
+  the interface ties to a post where it does. The owner's example
+  of a target is kept in spirit: a large, visible rise in figures
+  that can be read every day.
+- **Google Places.** Its terms let a place's identifier be kept
+  and little else. The field library keeps identifiers and the
+  day read; a leader's name and figures in a kept record come from
+  the business's own pages and public accounts
+  (`docs/briefs/p1-join-and-use.md`).

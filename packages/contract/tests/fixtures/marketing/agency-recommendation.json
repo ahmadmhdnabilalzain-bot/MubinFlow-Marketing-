@@ -58,55 +58,67 @@
         "by": "marketing-strategist",
         "verdict": "agree",
         "date": "2026-12-11",
-        "note": { "$lines": [
+        "note": {
+          "$lines": [
             "Strategy: the diagnosis follows the dossier and the",
             "three things are in its order."
-          ] }
+          ]
+        }
       },
       {
         "by": "marketing-analyst",
         "verdict": "agree",
         "date": "2026-12-11",
-        "note": { "$lines": [
+        "note": {
+          "$lines": [
             "Measurement: what is counted from day one is only",
             "what needs no access."
-          ] }
+          ]
+        }
       },
       {
         "by": "project-manager",
         "verdict": "agree",
         "date": "2026-12-11",
-        "note": { "$lines": [
+        "note": {
+          "$lines": [
             "Delivery: the three windows hold the days and owners",
             "we have."
-          ] }
+          ]
+        }
       },
       {
         "by": "creative-director",
         "verdict": "agree",
         "date": "2026-12-11",
-        "note": { "$lines": [
+        "note": {
+          "$lines": [
             "Creative: copy, design and Arabic findings are",
             "carried without changing the voice."
-          ] }
+          ]
+        }
       },
       {
         "by": "performance-lead",
         "verdict": "agree",
         "date": "2026-12-11",
-        "note": { "$lines": [
+        "note": {
+          "$lines": [
             "Performance: the four specialist findings agree with",
             "the programme."
-          ] }
+          ]
+        }
       },
       {
         "by": "operations-manager",
         "verdict": "agree",
         "date": "2026-12-11",
-        "note": { "$lines": [
+        "note": {
+          "$lines": [
             "Operations: the website work is staged and the",
             "owners are free."
-          ] }
+          ]
+        }
       }
     ],
     "signOff": {
@@ -159,19 +171,23 @@
     ]
   },
   "body": {
-    "summary": { "$lines": [
+    "summary": {
+      "$lines": [
         "Rimal Roastery sells good coffee through a site that",
         "hides the reasons to buy it. Eight weeks of small",
         "fixes to the product page, the checkout and the",
         "Arabic pages come before any paid push; content can",
         "start at once."
-      ] },
+      ]
+    },
     "threeThings": [
       {
-        "thing": { "$lines": [
+        "thing": {
+          "$lines": [
             "The buy button and checkout hide the order on a",
             "phone."
-          ] },
+          ]
+        },
         "because": [
           "conversion:f1",
           "conversion:f2"
@@ -179,10 +195,12 @@
         "discipline": "conversion"
       },
       {
-        "thing": { "$lines": [
+        "thing": {
+          "$lines": [
             "The Arabic pages are half set out for a",
             "right-to-left reader."
-          ] },
+          ]
+        },
         "because": [
           "arabic:f1",
           "arabic:f2"
@@ -190,10 +208,12 @@
         "discipline": "arabic"
       },
       {
-        "thing": { "$lines": [
+        "thing": {
+          "$lines": [
             "The home page does not say why this coffee, so",
             "search and ads have little to work with."
-          ] },
+          ]
+        },
         "because": [
           "copy:f1",
           "search:f1"
@@ -205,91 +225,111 @@
       {
         "discipline": "social",
         "by": "social-media-manager",
-        "digest": { "$lines": [
+        "digest": {
+          "$lines": [
             "See the signed assessment: three findings, three",
             "opportunities, one thing it could not judge."
-          ] },
+          ]
+        },
         "version": 1
       },
       {
         "discipline": "copy",
         "by": "copywriter",
-        "digest": { "$lines": [
+        "digest": {
+          "$lines": [
             "See the signed assessment: three findings, three",
             "opportunities, one thing it could not judge."
-          ] },
+          ]
+        },
         "version": 1
       },
       {
         "discipline": "design",
         "by": "graphic-designer",
-        "digest": { "$lines": [
+        "digest": {
+          "$lines": [
             "See the signed assessment: three findings, three",
             "opportunities, one thing it could not judge."
-          ] },
+          ]
+        },
         "version": 1
       },
       {
         "discipline": "arabic",
         "by": "arabic-editor",
-        "digest": { "$lines": [
+        "digest": {
+          "$lines": [
             "See the signed assessment: three findings, three",
             "opportunities, one thing it could not judge."
-          ] },
+          ]
+        },
         "version": 1
       },
       {
         "discipline": "search",
         "by": "seo-specialist",
-        "digest": { "$lines": [
+        "digest": {
+          "$lines": [
             "See the signed assessment: three findings, three",
             "opportunities, one thing it could not judge."
-          ] },
+          ]
+        },
         "version": 1
       },
       {
         "discipline": "paid",
         "by": "ppc-specialist",
-        "digest": { "$lines": [
+        "digest": {
+          "$lines": [
             "See the signed assessment: three findings, three",
             "opportunities, one thing it could not judge."
-          ] },
+          ]
+        },
         "version": 1
       },
       {
         "discipline": "conversion",
         "by": "cro-specialist",
-        "digest": { "$lines": [
+        "digest": {
+          "$lines": [
             "See the signed assessment: three findings, three",
             "opportunities, one thing it could not judge."
-          ] },
+          ]
+        },
         "version": 1
       },
       {
         "discipline": "lifecycle",
         "by": "crm-email-specialist",
-        "digest": { "$lines": [
+        "digest": {
+          "$lines": [
             "See the signed assessment: three findings, three",
             "opportunities, one thing it could not judge."
-          ] },
+          ]
+        },
         "version": 1
       },
       {
         "discipline": "website",
         "by": "web-developer",
-        "digest": { "$lines": [
+        "digest": {
+          "$lines": [
             "See the signed assessment: three findings, three",
             "opportunities, one thing it could not judge."
-          ] },
+          ]
+        },
         "version": 1
       }
     ],
     "diagnosis": [
       {
-        "point": { "$lines": [
+        "point": {
+          "$lines": [
             "The shop sells to buyers who already know the brand;",
             "strangers get no reason to stay."
-          ] },
+          ]
+        },
         "dossierFindings": [
           "d1",
           "d2"
@@ -311,10 +351,12 @@
       {
         "id": "a2",
         "window": "days-1-30",
-        "action": { "$lines": [
+        "action": {
+          "$lines": [
             "Write the home headline and product lines around",
             "fresh roasting"
-          ] },
+          ]
+        },
         "discipline": "copy",
         "owner": "copywriter",
         "needsFromClient": "The roast dates",
@@ -378,8 +420,8 @@
     "tiers": [
       {
         "tier": "lean",
-        "monthlyContent": "3000.00",
-        "monthlyBoosting": "500.00",
+        "monthlyContent": "900.00",
+        "monthlyBoosting": "400.00",
         "buys": [
           {
             "kind": "image",
@@ -524,8 +566,8 @@
       },
       {
         "tier": "standard",
-        "monthlyContent": "6000.00",
-        "monthlyBoosting": "1500.00",
+        "monthlyContent": "1500.00",
+        "monthlyBoosting": "800.00",
         "buys": [
           {
             "kind": "image",
@@ -672,8 +714,8 @@
       },
       {
         "tier": "ambitious",
-        "monthlyContent": "10000.00",
-        "monthlyBoosting": "3000.00",
+        "monthlyContent": "3000.00",
+        "monthlyBoosting": "1500.00",
         "buys": [
           {
             "kind": "image",
@@ -853,9 +895,11 @@
       "Can you share the roast dates for each bag?",
       "Who reads Arabic for the brand?"
     ],
-    "ask": { "$lines": [
+    "ask": {
+      "$lines": [
         "Choose a tier, or ask us to change one, and tell us",
         "which accounts you can link first."
-      ] }
+      ]
+    }
   }
 }
