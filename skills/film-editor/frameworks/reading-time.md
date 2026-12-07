@@ -1,0 +1,83 @@
+# Reading time and timing words with the voice
+
+Verified: 2026-12-06
+
+Read to time any words that appear on screen: a headline, a caption, a
+price, a legal line, a name. How a title is styled and set in Arabic
+belongs to the [video-editing](../../video-editing/SKILL.md) pack (its
+Arabic titles file) and the [motion-design](../../motion-design/SKILL.md)
+pack; this file is the timing.
+
+## The hold
+
+- English: 0.3 s plus 0.25 s a word. Arabic: 0.3 s plus 0.3 s a word.
+  Hold the longer of the two for a bilingual line, plus 0.5 s.
+  [judgment]
+- At 24 fps: four English words need 1.3 s (32 frames); four Arabic
+  words 1.5 s (36 frames).
+- A text with a number, a price or a date adds 12 frames.
+- If a mandatory line (price, claim, legal) cannot hold its time,
+  shorten the line, move it to the caption, or lengthen the end. Never
+  shorten the hold.
+
+## Subtitle limits for longer lines
+
+Netflix's guides set a floor of 5/6 of a second and a ceiling of 7
+seconds for a subtitle, two lines at most [S4]; its Arabic guide sets 42
+characters to a line and 20 characters a second for adults [S3]. A short
+vertical film is read on a phone, so keep to:
+
+- one or two lines; 24 to 28 characters a line for Arabic and 28 to 32
+  for English;
+- a reading speed of 14 characters a second or less; [judgment]
+- line breaks at phrases, never between a word and its particle or a
+  name and its title. Arabic breaks stay with the right-to-left order [S17].
+
+## Timing against the voice
+
+Speech comes as a generated voice asset before the picture is cut. The
+suite cannot time words (a recogniser is not connected [S19]); you have
+loudness and silence. So:
+
+1. Find each phrase's start and end from silence gaps of 0.2 s or more
+   in the voice file; the gap is the phrase boundary.
+2. Put the on-screen text on the phrase it carries: in 0 to 3 frames
+   before the first word, out 6 to 12 frames after the last word, but
+   not before its reading time is done.
+3. Where the voice is faster than reading, the text holds longer than the
+   voice; the picture holds with it, not the other way round.
+4. A claim, price or number spoken is also on screen, so a muted viewer
+   gets it ([sound off](sound-off.md)).
+5. Mark the word-level timing `person to confirm` when a line is dense,
+   since you timed it from phrases.
+
+## Words and picture
+
+- A word appears on a cut, not between cuts, when it can: a change of
+  picture and a change of word together read as one beat.
+- Never let a title cross a cut mid-hold; move the cut by up to 6
+  frames inside the plan or move the title.
+- Words stay inside the platform's safe zone, from
+  [platform-specs](../../platform-specs/SKILL.md).
+- Bilingual: one language burned in, the other in the caption or a
+  second file, unless the plan says two on screen.
+- Do not animate Arabic letter by letter: joining breaks. Animate a word
+  or a line as a unit [S17].
+- A Latin word or number inside an Arabic line keeps its own direction
+  [S18]; look at every such line after render.
+
+## WCAG and captions
+
+Captions are needed for prerecorded video with sound [S5]. A burned-in
+caption does not let the viewer resize or switch it off; deliver a
+caption file too where the platform takes one. The Arabic must be read
+by a person who reads Arabic before release.
+
+## Failure modes
+
+- Words that vanish before they are read: lengthen to the table.
+- A line that sits under the interface's buttons: move it.
+- Caption timing that drifts after a re-cut: rebuild it from the
+  locked cut every time.
+- A label that reads "hook" the way the editor named it, in the file name
+  or the frame: strip working labels before export.

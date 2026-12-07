@@ -75,5 +75,33 @@ test('refuses kinds that declare no list, or a language not a list', () => {
 test('gives empty lists when the data names no kinds', () => {
   const p = generatePieces([{ stage: 's', order: [], artifacts: {} }]);
   assert.deepEqual(p, { kinds: {}, declares: {}, languages: {},
-    documents: {}, campaign: [] });
+    documents: {}, campaign: [], startsWhen: {} });
+});
+
+test('names the conditions that a document starts only under', () => {
+  const rows = { b: art({ needs: [{ artifact: 'a' }], perPiece: ['video'],
+    startsWhenAny: ['is-video', 'asked'] }),
+  c: art({ perPiece: ['video'], needsWhen: [{ artifact: 'a',
+    whenId: 'asked', holdsWhen: 'agent' }] }) };
+  const p = generatePieces([withRows(rows, ['a', 'b', 'c'])]);
+  assert.deepEqual(p.startsWhen, { b: ['asked', 'is-video'] });
+});
+
+test('refuses a start condition that no row or kind names', () => {
+  bad(withRows({ b: art({ perPiece: ['video'],
+    startsWhenAny: ['nothing'] }) }), /no condition/);
+});
+
+test('refuses a start condition on a document not made for a piece', () => {
+  bad(withRows({ b: art({ startsWhenAny: ['is-video'] }) }), /for each piece/);
+});
+
+test('does not ask a kind for a need only another kind declares', () => {
+  const rows = { a: art({ perPiece: ['picture', 'video'] }),
+    b: art({ needs: [{ artifact: 'a' }], perPiece: ['video'],
+      needsWhen: [] }),
+  c: art({ needs: [{ artifact: 'a' }], perPiece: ['picture', 'video'],
+    needsWhen: [{ artifact: 'b', whenId: 'is-video', holdsWhen: 'agent' }] }) };
+  const p = generatePieces([withRows(rows, ['a', 'b', 'c'])]);
+  assert.deepEqual(p.documents.picture, ['a', 'c']);
 });

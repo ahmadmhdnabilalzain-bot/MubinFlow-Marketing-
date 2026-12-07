@@ -101,4 +101,5 @@ the findings; decisions the client must take. One row each.
 `performance-lead`: Funnel baseline, Market and demand.
 `seo-specialist` and `ppc-specialist`: Keywords and Market and demand.
 `copywriter`: Voice of customer and Claims limits.
+`trend-analyst`: Audience and Competitors, to judge what fits.
 ```

@@ -109,7 +109,8 @@ function checkFilesAndCost(b: Body, ctx: Ctx) {
   }
 }
 
-const REQUIRED_REFS = ["production-plan"];
+const REQUIRED_REFS = ["production-plan", "rough-cut", "grade-pass",
+  "sound-pass"];
 const IDENTITY = ["brand-guidelines", "creative-brief"];
 
 /** The whole video deliverable: frame and body. */

@@ -115,6 +115,7 @@ function slotsOf(d: z.output<typeof Released>, body: z.output<typeof Slots>):
   { rows: Row[]; blocked: MarketingSlotBlock[] } {
   const types = said(body.postContent, "contentType");
   const langs = said(body.postMessage, "language");
+  const made = said(body.postContent, "made");
   const count = new Map<string, number>();
   for (const x of body.postSlots) {
     count.set(keyOf(x.id), (count.get(keyOf(x.id)) ?? 0) + 1);
@@ -135,8 +136,12 @@ function slotsOf(d: z.output<typeof Released>, body: z.output<typeof Slots>):
       blocked.push({ artifact: "content-calendar", version: d.version,
         period: d.period, key, why: `The slot starts nothing: ${why}.` });
     } else {
+      // The creative brief's choice, written in the calendar: a piece
+      // made by a model declares it, and starts its generation plan.
+      const generated = (made.get(x.id) ?? []).includes("generated");
       rows.push({ key, artifacts: MARKETING_PIECE_DOCUMENTS[said_.kind],
-        conditions: said_.conditions });
+        conditions: generated ? [...said_.conditions,
+          "piece-is-generated"].sort() : said_.conditions });
     }
   }
   return { rows, blocked };

@@ -50,11 +50,37 @@ import {
   MARKETING_VIDEO_DELIVERABLE_SECTIONS,
   MarketingVideoDeliverable,
 } from "./marketing-art-video-deliverable";
+import {
+  MARKETING_GENERATION_PLAN_HEADER,
+  MARKETING_GENERATION_PLAN_SECTIONS,
+  MarketingGenerationPlan,
+} from "./marketing-art-generation-plan";
+import {
+  MARKETING_ROUGH_CUT_HEADER,
+  MARKETING_ROUGH_CUT_SECTIONS,
+  MarketingRoughCut,
+} from "./marketing-art-rough-cut";
+import {
+  MARKETING_GRADE_PASS_HEADER,
+  MARKETING_GRADE_PASS_SECTIONS,
+  MarketingGradePass,
+} from "./marketing-art-grade-pass";
+import {
+  MARKETING_SOUND_PASS_HEADER,
+  MARKETING_SOUND_PASS_SECTIONS,
+  MarketingSoundPass,
+} from "./marketing-art-sound-pass";
+import {
+  MARKETING_COMPOSITE_PASS_HEADER,
+  MARKETING_COMPOSITE_PASS_SECTIONS,
+  MarketingCompositePass,
+} from "./marketing-art-composite-pass";
 
 // Artifact ids that belong in this map:
 // brand-guidelines, creative-direction, creative-brief, review-decision,
 // copy-deliverable, design-deliverable, content-calendar, video-brief,
-// production-plan, video-deliverable.
+// production-plan, generation-plan, rough-cut, grade-pass, sound-pass,
+// composite-pass, video-deliverable.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_PRODUCTION = {
   "brand-guidelines": {
@@ -101,6 +127,31 @@ export const MARKETING_STAGE_PRODUCTION = {
     schema: MarketingProductionPlan,
     sections: MARKETING_PRODUCTION_PLAN_SECTIONS,
     header: MARKETING_PRODUCTION_PLAN_HEADER,
+  },
+  "generation-plan": {
+    schema: MarketingGenerationPlan,
+    sections: MARKETING_GENERATION_PLAN_SECTIONS,
+    header: MARKETING_GENERATION_PLAN_HEADER,
+  },
+  "rough-cut": {
+    schema: MarketingRoughCut,
+    sections: MARKETING_ROUGH_CUT_SECTIONS,
+    header: MARKETING_ROUGH_CUT_HEADER,
+  },
+  "grade-pass": {
+    schema: MarketingGradePass,
+    sections: MARKETING_GRADE_PASS_SECTIONS,
+    header: MARKETING_GRADE_PASS_HEADER,
+  },
+  "sound-pass": {
+    schema: MarketingSoundPass,
+    sections: MARKETING_SOUND_PASS_SECTIONS,
+    header: MARKETING_SOUND_PASS_HEADER,
+  },
+  "composite-pass": {
+    schema: MarketingCompositePass,
+    sections: MARKETING_COMPOSITE_PASS_SECTIONS,
+    header: MARKETING_COMPOSITE_PASS_HEADER,
   },
   "video-deliverable": {
     schema: MarketingVideoDeliverable,
