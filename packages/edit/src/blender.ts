@@ -71,11 +71,14 @@ async function sha(file: string) {
 
 /** Blender writes the time it ran into the file. A stream copy
  * without that tag makes the same film the same bytes: the only thing
- * FFmpeg does here, and it does not touch the picture or the sound. */
+ * FFmpeg does here, and it does not touch the picture or the sound.
+ * No edit list and negative composition offsets keep the picture's
+ * start at zero, as the delivery profiles' checker needs. */
 async function stamp(raw: string, out: string) {
   await ffmpeg(["-i", raw, "-map", "0", "-c", "copy", "-map_metadata",
     "-1", "-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a",
-    "+bitexact", "-movflags", "+faststart", out]);
+    "+bitexact", "-use_editlist", "0", "-movflags",
+    "+faststart+negative_cts_offsets", out]);
   fs.rmSync(raw);
 }
 

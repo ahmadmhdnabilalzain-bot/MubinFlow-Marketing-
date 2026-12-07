@@ -129,3 +129,21 @@ sizes [S62]; IAB lightweight guidance [S63]. See banners playbook.
   sign-in is refused: write "not seen: behind a sign-in".
 - Pitfall: a load time is one lab reading from one machine; a fact
   that could not be measured says so, and is never filled in.
+
+## brand_kit (the agency's own tool)
+
+- Use: have the brand kit built from your identity decision, under the
+  signed brand guidelines: logo files as true vectors, colours, type,
+  tokens, a guide and a manifest of every file with its hash.
+- Settings: `decision` (the signed brand guidelines), `key` (a new
+  one for each build) and `identity` (the decision as data: palette,
+  mark shapes on a grid, wordmark text and font, clear space, smallest
+  sizes, contrast pairs, type).
+- Limits: the package's own checks (contrast against WCAG AA, the mark
+  legible at its smallest size, clear space, no colour outside the
+  palette, Arabic joined and right to left). A refusal lists every
+  reason in the package's words; nothing is written on a refusal.
+- Does not: trace a picture, take a font whose licence is not on
+  record, or build without signed guidelines.
+- Pitfall: CMYK values are a starting point for a printer's proof,
+  never exact. Say so when you hand the kit on.

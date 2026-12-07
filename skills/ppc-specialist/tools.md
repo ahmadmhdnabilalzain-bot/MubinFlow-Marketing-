@@ -98,3 +98,18 @@ limits, API, pitfalls.
   sign-in is refused: write "not seen: behind a sign-in".
 - Pitfall: a load time is one lab reading from one machine; a fact
   that could not be measured says so, and is never filled in.
+
+## ad_build (the agency's own tool)
+
+- Use: build a paid campaign of a signed `paid-media-plan`, made
+  paused; or ask to switch one on.
+- Settings: `plan`, `act` (`build` or `switch-on`), `spec` (the stored
+  campaign specification, for a build) or `campaign` (for a switch-on)
+  and `total`; `standingRelease` where one covers it.
+- Limits: building paused is judged as the release rules say; a
+  switch-on spends and is judged as spending, against the period's
+  boosting budget and what is committed.
+- Does not: start a campaign by itself, raise a total, or spend above
+  the plan.
+- Pitfall: a campaign built paused earns nothing until it is switched
+  on; ask for the switch-on in its own call.
