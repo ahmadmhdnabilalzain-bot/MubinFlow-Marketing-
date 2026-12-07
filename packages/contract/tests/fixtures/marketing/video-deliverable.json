@@ -5,7 +5,7 @@
     "client": "Rimal Roastery (fictional)",
     "version": 2,
     "date": "2027-02-12",
-    "author": "graphic-designer",
+    "author": "film-editor",
     "status": "in-review",
     "builtFrom": [
       {
@@ -18,6 +18,18 @@
       },
       {
         "artifact": "production-plan",
+        "version": 1
+      },
+      {
+        "artifact": "rough-cut",
+        "version": 1
+      },
+      {
+        "artifact": "grade-pass",
+        "version": 1
+      },
+      {
+        "artifact": "sound-pass",
         "version": 1
       },
       {

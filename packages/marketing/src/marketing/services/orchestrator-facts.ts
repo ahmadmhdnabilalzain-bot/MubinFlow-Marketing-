@@ -85,7 +85,8 @@ async function scopeOf(ops: MarketingStoreOps, client: string,
 /** Reads what the engine is asked about a client, for one period. The
  * reads are of `ops`: inside a transaction when the caller is in one. */
 export async function marketingReadView(ports: MarketingFactsPorts,
-  ops: MarketingStoreOps, client: string, period: string):
+  ops: MarketingStoreOps, client: string, period: string,
+  declared: readonly string[] = []):
   Promise<MarketingAnswer<{ view: MarketingView }, MarketingViewCode>> {
   const day = await ports.clock.localDate();
   const [sw, st, pr, standing, docs] = await Promise.all([
@@ -102,7 +103,7 @@ export async function marketingReadView(ports: MarketingFactsPorts,
   const major = majorOf(stored);
   if (!lv.ok || scope === null) return no("the level or scope");
   const held = marketingConditions({ inScope: scope, planIds: [],
-    declared: [], clientFacts: marketingClientFacts(
+    declared: [...declared], clientFacts: marketingClientFacts(
       (pr.record as { languages?: string[] }).languages ?? []) });
   if (!held.ok) return no("the conditions");
   return marketingOk({ view: { client, period, today: day.date,

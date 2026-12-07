@@ -1,0 +1,552 @@
+{
+  "_from": "docs/briefs/p-roster-eight-agents.md",
+  "envelope": {
+    "artifact": "generation-plan",
+    "client": "Rimal Roastery (fictional)",
+    "version": 1,
+    "date": "2027-02-05",
+    "author": "generation-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "production-plan",
+        "version": 1
+      },
+      {
+        "artifact": "creative-brief",
+        "version": 1
+      },
+      {
+        "artifact": "brand-guidelines",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "quality-reviewer",
+        "verdict": "agree",
+        "date": "2027-02-05"
+      }
+    ],
+    "signOff": {
+      "by": "creative-director",
+      "date": "2027-02-06"
+    },
+    "openItems": [
+      {
+        "item": "Layla confirms the voice line",
+        "owner": {
+          "person": "Layla, founder"
+        },
+        "due": "2027-02-07"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "film-editor",
+        "next": {
+          "$lines": [
+            "Cut the three shots when the assets are",
+            "accepted"
+          ]
+        },
+        "by": "2027-02-09"
+      },
+      {
+        "to": "graphic-designer",
+        "next": {
+          "$lines": [
+            "Use the accepted stills for the still",
+            "version"
+          ]
+        },
+        "by": "2027-02-09"
+      }
+    ]
+  },
+  "body": {
+    "assets": [
+      {
+        "id": "steam-plate",
+        "purpose": "Opening still: steam over the cup",
+        "kind": "picture",
+        "model": "image-model-1",
+        "why": {
+          "$lines": [
+            "Routing data row for food stills; the cup",
+            "and beans are described, not shown by a",
+            "model that must keep a real product."
+          ]
+        },
+        "promptData": {
+          "$lines": [
+            "Close macro of dark roast coffee in a white",
+            "ceramic cup on a marble counter, soft warm",
+            "morning light, steam rising, shallow depth",
+            "of field, calm mood."
+          ]
+        },
+        "references": [
+          "ref-cup-photo"
+        ],
+        "settings": [
+          {
+            "key": "shape",
+            "value": "9:16"
+          },
+          {
+            "key": "size",
+            "value": "1080x1920"
+          },
+          {
+            "key": "seed",
+            "value": "1042"
+          }
+        ],
+        "after": [],
+        "estimate": 100000,
+        "accept": [
+          "The cup, steam and counter match the brief",
+          {
+            "$lines": [
+              "No hands with extra fingers, no text, no",
+              "logo drift"
+            ]
+          },
+          {
+            "$lines": [
+              "Light is warm and the same as the other two",
+              "stills"
+            ]
+          }
+        ],
+        "attempts": 2
+      },
+      {
+        "id": "pour-plate",
+        "purpose": "Still for the pour shot",
+        "kind": "picture",
+        "model": "image-model-1",
+        "why": {
+          "$lines": [
+            "Routing data row for food stills; the cup",
+            "and beans are described, not shown by a",
+            "model that must keep a real product."
+          ]
+        },
+        "promptData": {
+          "$lines": [
+            "Medium close shot of dark roast coffee",
+            "pouring from a copper pot into a white",
+            "ceramic cup, marble counter, warm side",
+            "light, shallow depth of field."
+          ]
+        },
+        "references": [
+          "ref-cup-photo"
+        ],
+        "settings": [
+          {
+            "key": "shape",
+            "value": "9:16"
+          },
+          {
+            "key": "size",
+            "value": "1080x1920"
+          },
+          {
+            "key": "seed",
+            "value": "1042"
+          }
+        ],
+        "after": [],
+        "estimate": 100000,
+        "accept": [
+          "The cup, steam and counter match the brief",
+          {
+            "$lines": [
+              "No hands with extra fingers, no text, no",
+              "logo drift"
+            ]
+          },
+          {
+            "$lines": [
+              "Light is warm and the same as the other two",
+              "stills"
+            ]
+          }
+        ],
+        "attempts": 2
+      },
+      {
+        "id": "cup-plate",
+        "purpose": "Closing still: the cup in the room",
+        "kind": "picture",
+        "model": "image-model-1",
+        "why": {
+          "$lines": [
+            "Routing data row for food stills; the cup",
+            "and beans are described, not shown by a",
+            "model that must keep a real product."
+          ]
+        },
+        "promptData": {
+          "$lines": [
+            "Wide soft shot of a white ceramic cup of",
+            "coffee on a marble counter beside a window,",
+            "morning light, quiet cafe behind, shallow",
+            "depth of field."
+          ]
+        },
+        "references": [
+          "ref-cup-photo"
+        ],
+        "settings": [
+          {
+            "key": "shape",
+            "value": "9:16"
+          },
+          {
+            "key": "size",
+            "value": "1080x1920"
+          },
+          {
+            "key": "seed",
+            "value": "1042"
+          }
+        ],
+        "after": [],
+        "estimate": 100000,
+        "accept": [
+          "The cup, steam and counter match the brief",
+          {
+            "$lines": [
+              "No hands with extra fingers, no text, no",
+              "logo drift"
+            ]
+          },
+          {
+            "$lines": [
+              "Light is warm and the same as the other two",
+              "stills"
+            ]
+          }
+        ],
+        "attempts": 2
+      },
+      {
+        "id": "steam-motion",
+        "purpose": "Shot one: slow push in on the steam",
+        "kind": "film-from-still",
+        "model": "film-model-1",
+        "why": {
+          "$lines": [
+            "Routing data row for a slow move over a",
+            "still; a still first keeps the cup the same",
+            "in every shot."
+          ]
+        },
+        "promptData": {
+          "$lines": [
+            "Slow push in toward the cup, steam curling",
+            "upward, the light shifts a little, no other",
+            "movement in the frame."
+          ]
+        },
+        "references": [
+          "steam-plate"
+        ],
+        "settings": [
+          {
+            "key": "shape",
+            "value": "9:16"
+          },
+          {
+            "key": "seconds",
+            "value": "8"
+          },
+          {
+            "key": "frame rate",
+            "value": "24"
+          },
+          {
+            "key": "seed",
+            "value": "2042"
+          }
+        ],
+        "after": [
+          "steam-plate"
+        ],
+        "estimate": 250000,
+        "accept": [
+          {
+            "$lines": [
+              "The first frame is the still, the move is",
+              "slow and smooth"
+            ]
+          },
+          {
+            "$lines": [
+              "Steam and liquid move the way they would, no",
+              "flicker"
+            ]
+          },
+          {
+            "$lines": [
+              "No new objects, no text, no warping at the",
+              "cup edge"
+            ]
+          }
+        ],
+        "attempts": 2
+      },
+      {
+        "id": "pour-motion",
+        "purpose": "Shot two: the pour",
+        "kind": "film-from-still",
+        "model": "film-model-1",
+        "why": {
+          "$lines": [
+            "Routing data row for a slow move over a",
+            "still; a still first keeps the cup the same",
+            "in every shot."
+          ]
+        },
+        "promptData": {
+          "$lines": [
+            "Steady shot, the coffee pours in a thin even",
+            "stream into the cup, the surface settles, no",
+            "camera shake."
+          ]
+        },
+        "references": [
+          "pour-plate"
+        ],
+        "settings": [
+          {
+            "key": "shape",
+            "value": "9:16"
+          },
+          {
+            "key": "seconds",
+            "value": "8"
+          },
+          {
+            "key": "frame rate",
+            "value": "24"
+          },
+          {
+            "key": "seed",
+            "value": "2042"
+          }
+        ],
+        "after": [
+          "pour-plate"
+        ],
+        "estimate": 250000,
+        "accept": [
+          {
+            "$lines": [
+              "The first frame is the still, the move is",
+              "slow and smooth"
+            ]
+          },
+          {
+            "$lines": [
+              "Steam and liquid move the way they would, no",
+              "flicker"
+            ]
+          },
+          {
+            "$lines": [
+              "No new objects, no text, no warping at the",
+              "cup edge"
+            ]
+          }
+        ],
+        "attempts": 2
+      },
+      {
+        "id": "cup-motion",
+        "purpose": "Shot three: the cup, then still",
+        "kind": "film-from-still",
+        "model": "film-model-1",
+        "why": {
+          "$lines": [
+            "Routing data row for a slow move over a",
+            "still; a still first keeps the cup the same",
+            "in every shot."
+          ]
+        },
+        "promptData": {
+          "$lines": [
+            "Slow drift to the right across the counter,",
+            "the cup stays sharp, steam rises, morning",
+            "light moves gently."
+          ]
+        },
+        "references": [
+          "cup-plate"
+        ],
+        "settings": [
+          {
+            "key": "shape",
+            "value": "9:16"
+          },
+          {
+            "key": "seconds",
+            "value": "8"
+          },
+          {
+            "key": "frame rate",
+            "value": "24"
+          },
+          {
+            "key": "seed",
+            "value": "2042"
+          }
+        ],
+        "after": [
+          "cup-plate"
+        ],
+        "estimate": 250000,
+        "accept": [
+          {
+            "$lines": [
+              "The first frame is the still, the move is",
+              "slow and smooth"
+            ]
+          },
+          {
+            "$lines": [
+              "Steam and liquid move the way they would, no",
+              "flicker"
+            ]
+          },
+          {
+            "$lines": [
+              "No new objects, no text, no warping at the",
+              "cup edge"
+            ]
+          }
+        ],
+        "attempts": 2
+      },
+      {
+        "id": "music-bed",
+        "purpose": "Music bed under the whole film",
+        "kind": "music",
+        "model": "music-model-1",
+        "why": {
+          "$lines": [
+            "Routing data row for a short instrumental",
+            "licensed for commercial use."
+          ]
+        },
+        "promptData": {
+          "$lines": [
+            "Warm acoustic instrumental, light oud and",
+            "soft percussion, unhurried, 22 seconds,",
+            "clean ending."
+          ]
+        },
+        "references": [],
+        "settings": [
+          {
+            "key": "seconds",
+            "value": "22"
+          },
+          {
+            "key": "seed",
+            "value": "3042"
+          }
+        ],
+        "after": [],
+        "estimate": 200000,
+        "accept": [
+          "Length is 22 seconds with a clean end",
+          "No vocals and no sample of a known tune",
+          "Quiet enough under a voice at the same level"
+        ],
+        "attempts": 2
+      },
+      {
+        "id": "voice-line",
+        "purpose": "Spoken line over the last shot",
+        "kind": "voice",
+        "model": "voice-model-1",
+        "why": {
+          "$lines": [
+            "Routing data row for Gulf Arabic speech to",
+            "camera off screen; a person confirms the",
+            "final listen."
+          ]
+        },
+        "promptData": {
+          "$lines": [
+            "Calm warm voice, Gulf Arabic, unhurried, one",
+            "short sentence about the roast being made",
+            "today."
+          ]
+        },
+        "references": [],
+        "settings": [
+          {
+            "key": "seconds",
+            "value": "6"
+          },
+          {
+            "key": "seed",
+            "value": "4042"
+          }
+        ],
+        "after": [],
+        "estimate": 40000,
+        "accept": [
+          "The line is said in full, the pace is calm",
+          {
+            "$lines": [
+              "Gulf Arabic, no standard-Arabic stiffness,",
+              "no robot edge"
+            ]
+          },
+          "No breath or click at the start and the end"
+        ],
+        "attempts": 2
+      }
+    ],
+    "risks": [
+      {
+        "risk": {
+          "$lines": [
+            "Steam can flicker or turn to smoke in the",
+            "film from the still."
+          ]
+        },
+        "fallback": {
+          "$lines": [
+            "Make the still again with less steam and",
+            "keep the move shorter."
+          ]
+        }
+      },
+      {
+        "risk": {
+          "$lines": [
+            "The pour can break the cup edge between",
+            "frames."
+          ]
+        },
+        "fallback": {
+          "$lines": [
+            "Cut the shot shorter and use the real filmed",
+            "pour if the second attempt fails."
+          ]
+        }
+      }
+    ],
+    "total": {
+      "total": 1290000
+    }
+  }
+}

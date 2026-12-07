@@ -18,7 +18,7 @@ describe("the prompt and tools", () => {
         expect(r.system).toContain(`- ${id}:`);
       }
       expect(r.system).not.toMatch(/CLAUDE\.md|Claude Code|HANDOVER/);
-      expect(r.model).toBe("claude-sonnet-5-5");
+      expect(r.model).toBe("claude-fable-5-2");
       expect(r.first).toContain(TASK.id);
       expect(r.first).toContain("to do: Take the start step");
     });
@@ -216,5 +216,17 @@ describe("the port", () => {
     await runner.run(TASK.client, { task: TASK, tools: fakeHost().host });
     expect(JSON.stringify(events)).not.toMatch(
       /sk-ant-abc|Bearer abcdef/);
+  });
+
+  it("refuses an agent whose pack is not written, saying so", async () => {
+    const s = scripted(async () => { throw new Error("must not run"); });
+    const { runner, events } = make(s);
+    const { host } = fakeHost();
+    const r = await runner.run(TASK.client, { task: {
+      ...TASK, agent: "film-editor" }, tools: host });
+    expect(r).toMatchObject({ ok: false, code: "unavailable",
+      message: "The agent film-editor has no pack yet, so it does not run." });
+    expect(s.seen).toEqual([]);
+    expect(events).toEqual([]);
   });
 });

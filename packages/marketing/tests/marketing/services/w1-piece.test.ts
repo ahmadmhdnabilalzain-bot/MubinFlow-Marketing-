@@ -16,19 +16,26 @@ import {
   w1Rig, type W1Rig,
 } from "./w1-kit";
 
+// The scripted production plan declares that its piece is generated and
+// needs compositing, so a video runs the whole path: the plan of each
+// generated asset, the cut, the three passes, the final.
 const VIDEO_CHAIN = ["creative-brief", "copy-deliverable", "video-brief",
-  "production-plan", "video-deliverable"];
+  "production-plan", "generation-plan", "rough-cut", "grade-pass",
+  "sound-pass", "composite-pass", "video-deliverable"];
 const PICTURE_CHAIN = ["creative-brief", "copy-deliverable",
   "design-deliverable"];
+const STILL_CHAIN = ["creative-brief", "copy-deliverable",
+  "production-plan", "generation-plan", "design-deliverable"];
+const GENERATED = ["piece-is-generated"];
 
 async function walkPieces(r: W1Rig, skip: (s: MarketingStep) => boolean =
-  () => false) {
+  () => false, declared: readonly string[] = []) {
   const order = (s: readonly MarketingStep[]) =>
     onlyPieces(s).filter((x) => !skip(x));
   const out = [];
   for (let i = 0; i < 4; i += 1) {
-    const w = await r.make({ order }).runClient({ client: CLIENT,
-      period: PERIOD });
+    const w = await r.make({ order, declared }).runClient({
+      client: CLIENT, period: PERIOD });
     if (!w.ok) throw new Error(w.message);
     out.push(w.walk);
     if (w.walk.ran.length === 0) break;
@@ -49,7 +56,7 @@ async function made(r: W1Rig) {
 const names = (xs: string[]) => xs.map((x) => x.split("@")[0]).sort();
 
 describe("a released calendar starts the documents of each slot", () => {
-  it("calls for five documents of the video, three of the picture",
+  it("calls for ten documents of the video, five of the picture",
     async () => {
       const r = await w1Rig();
       await planned(r);
@@ -61,7 +68,7 @@ describe("a released calendar starts the documents of each slot", () => {
       const of = (k: string) => t.filter((x) => x.key === k)
         .map((x) => x.artifact).sort();
       expect(of(VIDEO_KEY)).toEqual([...VIDEO_CHAIN].sort());
-      expect(of(PICTURE_KEY)).toEqual([...PICTURE_CHAIN].sort());
+      expect(of(PICTURE_KEY)).toEqual([...STILL_CHAIN].sort());
       expect(t.find((x) => x.key === VIDEO_KEY)?.conditions).toEqual([
         "asset-carries-copy", "piece-carries-arabic", "piece-is-video"]);
       expect(t.find((x) => x.key === PICTURE_KEY)?.conditions)
@@ -106,7 +113,8 @@ describe("a released calendar starts the documents of each slot", () => {
     await planned(r);
     await walkPieces(r);
     const m = await made(r);
-    for (const a of ["video-brief", "production-plan", "video-deliverable"]) {
+    for (const a of ["video-brief", "production-plan", "generation-plan",
+      "rough-cut", "video-deliverable"]) {
       expect(names(m.of(PICTURE_KEY))).not.toContain(a);
     }
     expect(names(m.of(VIDEO_KEY))).not.toContain("design-deliverable");
