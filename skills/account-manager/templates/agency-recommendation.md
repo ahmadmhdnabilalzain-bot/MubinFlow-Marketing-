@@ -58,10 +58,18 @@ words. No result is guaranteed.
 - Each action traces to an assessment opportunity id.
 
 ## Tiers
-- Lean: content AED <sum> a month; boosting AED <sum> a month. Buys:
-  <pieces a week by kind, from the sizing answer dated <date>>. Holds
+- Lean: content AED <sum> a month; boosting AED <sum> a month. Holds
   actions: <which>. Leaves out: <what>.
+  - Plan, for each platform the tier uses: <kind> <n> a week, because
+    <what it is for, one line>. A tier that holds no publishing action
+    names no piece; it says in one line what its sum buys.
+  - Other work: work that makes no piece (set up, search work, a
+    claims sheet) is priced by the operator's price screen; the sum is
+    not forced to equal pieces.
 - Standard: ... Ambitious: ...
+- A tier's plan is yours: chosen from the assessments, the leaders'
+  rhythm and the targets. The sizing answer (dated <date>) is only the
+  upper bound it stays within, and no account's rhythm is exceeded.
 - Targets, in each tier: the engine's rows for that tier, shown
   unchanged (a larger sum reaches further), each with its baseline or
   "no reading yet: the first reading is the baseline", low and high at

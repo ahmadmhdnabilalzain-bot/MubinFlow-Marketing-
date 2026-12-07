@@ -30,8 +30,13 @@ date, and the recommendation is returned to the account manager.
 - [ ] The diagnosis names one cause and points to the dossier.
 
 ## It is sound as a business
-- [ ] Each tier's pieces a week equal the product's sizing for its
-      sum, with the date of the answer. A tier naming more fails.
+- [ ] Each tier is a plan a client can read and an agency can
+      deliver: by platform, the kinds and pieces a week, each with a
+      reason. The sizing for its sum, dated, is only the ceiling; a
+      tier that states the ceiling as its plan fails. A rhythm no
+      account keeps fails.
+- [ ] A tier with no publishing action names no piece and says what
+      its sum buys.
 - [ ] The three tiers differ in what they hold and what they leave
       out, not only in size.
 - [ ] Sums sit inside the client's stated media budget or say they do

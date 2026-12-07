@@ -65,8 +65,12 @@ describe("a client with no budget yet", () => {
       const body: any = docs.records.find((r) => r.record.envelope
         .artifact === "agency-recommendation")!.record.body;
       for (const t of body.tiers) {
-        expect(t.buys.length).toBeGreaterThan(0);
-        expect(t.buys.every((b: any) => b.perWeek > 0)).toBe(true);
+        const live = t.holds.some((id: string) => body.programme.find(
+          (a: any) => a.id === id)?.discipline === "social");
+        expect(t.plan.length > 0).toBe(live);
+        expect(t.plan.every((b: any) => b.perWeek > 0 && b.reason))
+          .toBe(true);
+        if (!live) expect(t.sumBuys).toBeTruthy();
       }
       expect(rec.signOff?.by).toBe("managing-director");
       expect(rec.clientApproval).toBeUndefined();

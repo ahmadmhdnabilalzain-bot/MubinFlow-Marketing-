@@ -35,13 +35,65 @@ export const MarketingCostUnit = z.enum([
   "piece", "second", "slide", "minute",
 ]);
 
+/** The grade of craft a finished piece is made at. */
+export const MarketingCraft = z.enum([
+  "single-picture", "carousel", "film-one-shot", "film-multi-shot",
+  "text-only",
+]);
+export type MarketingCraft = z.infer<typeof MarketingCraft>;
+
+/** The parts the cost of a finished piece is built from. */
+export const MARKETING_COST_PARTS = [
+  "generation", "finishing", "sound", "agents", "review",
+] as const;
+export const MarketingCostPartId = z.enum(MARKETING_COST_PARTS);
+export type MarketingCostPartId = z.infer<typeof MarketingCostPartId>;
+
+/** One part of a cost, for one unit of its row. `micros` is null while
+ * nobody has entered it: a missing part, which refuses a sizing. A
+ * `price-table` part names the price page it was worked from; a
+ * `setting` is a figure the operator entered, until it is measured. */
+const CostPart = z.strictObject({
+  part: MarketingCostPartId,
+  micros: MarketingUsdMicros.nullable(),
+  basis: z.enum(["price-table", "setting"]),
+  asOf: IsoDate,
+  source: text(1, 300),
+  /** Generation only: the attempts the figure is priced at. */
+  attempts: z.number().int().min(1).optional(),
+});
+export type MarketingCostPart = z.infer<typeof CostPart>;
+
 const CostRow = z.strictObject({
   kind: MarketingContentKind,
+  craft: MarketingCraft,
   per: MarketingCostUnit,
   defaultLength: z.number().int().min(1),
+  /** The sum of the parts; 0 while a part is missing. */
   typicalCost: MarketingUsdMicros,
   asOf: IsoDate,
   source: text(1, 300),
+  parts: z.array(CostPart).min(1),
+}).superRefine((r, ctx) => {
+  const bad = (path: (string | number)[], message: string) =>
+    ctx.addIssue({ code: "custom", path, message });
+  const ids = r.parts.map((p) => p.part);
+  if (new Set(ids).size !== ids.length) {
+    bad(["parts"], "one figure for each part");
+  }
+  r.parts.forEach((p, i) => {
+    if (p.basis === "price-table" && p.part !== "generation") {
+      bad(["parts", i, "basis"], "only generation comes from a price table");
+    }
+  });
+  const all = r.parts.every((p) => p.micros !== null);
+  const sum = r.parts.reduce((n, p) => n + (p.micros ?? 0), 0);
+  if (all && r.typicalCost !== sum) {
+    bad(["typicalCost"], "the cost is the sum of its parts");
+  }
+  if (!all && r.typicalCost !== 0) {
+    bad(["typicalCost"], "a cost with a missing part is 0");
+  }
 });
 
 /** What one piece of each kind typically costs to make. Key: the
@@ -53,12 +105,11 @@ export const MarketingCostTable = z.strictObject({
 }).superRefine((t, ctx) => {
   const seen = new Set<string>();
   t.rows.forEach((r, i) => {
-    const key = `${r.kind}/${r.per}`;
-    if (seen.has(key)) {
+    if (seen.has(r.kind)) {
       ctx.addIssue({ code: "custom", path: ["rows", i, "kind"],
-        message: "one row for each kind and unit" });
+        message: "one row for each kind" });
     }
-    seen.add(key);
+    seen.add(r.kind);
   });
 });
 export type MarketingCostTable = z.infer<typeof MarketingCostTable>;

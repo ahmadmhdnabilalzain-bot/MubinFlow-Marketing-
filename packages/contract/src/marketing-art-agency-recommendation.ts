@@ -9,7 +9,9 @@ import {
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingNoPromise } from "./marketing-assessment";
-import { MarketingContentKind } from "./marketing-product-ids";
+import {
+  MarketingContentKind, MarketingPlatformId,
+} from "./marketing-product-ids";
 import { MarketingTargetOpen, MarketingTargetRow } from
   "./marketing-targets";
 
@@ -63,16 +65,26 @@ const Action = z.strictObject({
   connection: text(1, 120).optional(),
 });
 
-const Buys = z.strictObject({
+// One line of a publishing plan: what the tier publishes on a platform
+// each week, and what that is for.
+const Piece = z.strictObject({
+  platform: MarketingPlatformId,
   kind: MarketingContentKind,
-  perWeek: z.number().int().min(0),
+  perWeek: z.number().int().min(1),
+  reason: marketingProse(200),
 });
 
 const Tier = z.strictObject({
   tier: z.enum(["lean", "standard", "ambitious"]),
   monthlyContent: Money,
   monthlyBoosting: Money,
-  buys: marketingTable(Buys),
+  // The publishing plan; empty when the tier holds no publishing action.
+  plan: marketingTable(Piece),
+  // Said in one line when the plan is empty: what the sum buys instead.
+  sumBuys: marketingNoPromise(300).optional(),
+  // How work that makes no piece is priced: by the operator's price
+  // screen. The tier's sum is not forced to equal pieces.
+  otherWork: marketingProse(300),
   holds: z.array(text(1, 40)).min(1),
   leavesOut: z.array(text(1, 300)),
   // What this tier aims at: a larger sum reaches further.
@@ -100,10 +112,44 @@ const NotDoing = marketingSection({
   claimsWeWillNotMake: z.array(text(1, 300)).min(1),
 });
 
+type Body = z.infer<typeof MarketingAgencyRecommendationBodyShape>;
+type Bad = (path: (string | number)[], message: string) => void;
+
+/** A tier holds a publishing action when a social action is held. */
+const publishes = (b: Body, t: Body["tiers"][number]) =>
+  t.holds.some((id) => b.programme.find((a) => a.id === id)
+    ?.discipline === "social");
+
+function checkPlan(b: Body, t: Body["tiers"][number], i: number,
+  bad: Bad) {
+  const live = publishes(b, t);
+  if (live && t.plan.length === 0) {
+    bad(["tiers", i, "plan"], "a tier with a publishing action states "
+      + "its plan: the pieces a week for each platform");
+  }
+  if (!live && t.plan.length > 0) {
+    bad(["tiers", i, "plan"], "a tier that holds no publishing action "
+      + "names no pieces");
+  }
+  if (!live && !t.sumBuys) {
+    bad(["tiers", i, "sumBuys"], "say in one line what the sum buys");
+  }
+  const seen = new Set<string>();
+  t.plan.forEach((p, j) => {
+    const key = `${p.platform}/${p.kind}`;
+    if (seen.has(key)) bad(["tiers", i, "plan", j], `${key} is named once`);
+    seen.add(key);
+  });
+  if (!/price screen/i.test(t.otherWork)) {
+    bad(["tiers", i, "otherWork"], "say that work making no piece is "
+      + "priced by the operator's price screen");
+  }
+}
+
 const fils = (m: string) => Number(m.replace(".", ""));
 
 /** The body of the agency's recommendation. */
-export const MarketingAgencyRecommendationBody = marketingSection({
+const MarketingAgencyRecommendationBodyShape = marketingSection({
   summary: marketingNoPromise(1200),
   threeThings: marketingTable(Three, { min: 3, max: 3 }),
   whatWeSaw: marketingTable(Saw, { min: 9, max: 9 }),
@@ -114,7 +160,9 @@ export const MarketingAgencyRecommendationBody = marketingSection({
   notDoing: NotDoing,
   openQuestions: z.array(text(1, 300)),
   ask: marketingNoPromise(600),
-}).superRefine((b, ctx) => {
+});
+export const MarketingAgencyRecommendationBody =
+  MarketingAgencyRecommendationBodyShape.superRefine((b, ctx) => {
   const bad = (path: (string | number)[], message: string) =>
     ctx.addIssue({ code: "custom", path, message });
   const seen = new Set<string>();
@@ -156,6 +204,7 @@ export const MarketingAgencyRecommendationBody = marketingSection({
         bad(["tiers", i, "holds", j], `${id} is not an action`);
       }
     });
+    checkPlan(b, t, i, bad);
   });
 });
 export type MarketingAgencyRecommendationBody =

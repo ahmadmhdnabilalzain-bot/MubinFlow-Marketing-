@@ -67,6 +67,29 @@ describe("agency-recommendation", () => {
     const r = MarketingAgencyRecommendation.safeParse(rec);
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
+  it("refuses pieces in a tier that holds no publishing action", () => {
+    expect(at("body.tiers.0.plan", [{ platform: "instagram",
+      kind: "image", perWeek: 1, reason: "A picture a week." }]))
+      .toBe("body.tiers.0.plan");
+  });
+  it("refuses an empty plan where a publishing action is held", () => {
+    expect(at("body.tiers.1.plan", [])).toBe("body.tiers.1.plan");
+  });
+  it("wants a line on what the sum buys where no piece is named", () => {
+    expect(at("body.tiers.0.sumBuys", undefined))
+      .toBe("body.tiers.0.sumBuys");
+  });
+  it("refuses a plan line with no reason or a piece named twice", () => {
+    expect(at("body.tiers.1.plan.0.reason", undefined))
+      .toBe("body.tiers.1.plan.0.reason");
+    const p = structuredClone(rec.body.tiers[1].plan);
+    p[1] = { ...p[0] };
+    expect(at("body.tiers.1.plan", p)).toBe("body.tiers.1.plan.1");
+  });
+  it("wants the price screen named for work that makes no piece", () => {
+    expect(at("body.tiers.2.otherWork", "Priced later."))
+      .toBe("body.tiers.2.otherWork");
+  });
   it("refuses a missing discipline", () => {
     expect(at("body.whatWeSaw", rec.body.whatWeSaw.slice(1)))
       .toBe("body.whatWeSaw");

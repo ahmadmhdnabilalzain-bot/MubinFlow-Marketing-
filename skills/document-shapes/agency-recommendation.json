@@ -425,11 +425,12 @@
           "tier": {"type": "string", "enum": ["lean", "standard", "ambitious"]},
           "monthlyContent": {"$ref": "#/$defs/__schema21"},
           "monthlyBoosting": {"$ref": "#/$defs/__schema21"},
-          "buys": {
+          "plan": {
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
+                "platform": {"$ref": "#/$defs/__schema22"},
                 "kind": {
                   "type": "string",
                   "enum": [
@@ -449,18 +450,21 @@
                 },
                 "perWeek": {
                   "type": "integer",
-                  "minimum": 0,
+                  "minimum": 1,
                   "maximum": 9007199254740991
-                }
+                },
+                "reason": {"type": "string", "minLength": 1, "maxLength": 200}
               },
-              "required": ["kind", "perWeek"],
+              "required": ["platform", "kind", "perWeek", "reason"],
               "additionalProperties": false
             }
           },
+          "sumBuys": {"type": "string", "minLength": 1, "maxLength": 300},
+          "otherWork": {"type": "string", "minLength": 1, "maxLength": 300},
           "holds": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema22"}
+            "items": {"$ref": "#/$defs/__schema23"}
           },
           "leavesOut": {
             "type": "array",
@@ -471,8 +475,8 @@
             "items": {
               "type": "object",
               "properties": {
-                "measure": {"$ref": "#/$defs/__schema23"},
-                "platform": {"$ref": "#/$defs/__schema24"},
+                "measure": {"$ref": "#/$defs/__schema24"},
+                "platform": {"$ref": "#/$defs/__schema22"},
                 "unit": {"$ref": "#/$defs/__schema25"},
                 "baseline": {"$ref": "#/$defs/__schema26"},
                 "low": {"$ref": "#/$defs/__schema28"},
@@ -501,7 +505,7 @@
               "type": "object",
               "properties": {
                 "measure": {"type": "string", "minLength": 1, "maxLength": 80},
-                "platform": {"$ref": "#/$defs/__schema24"},
+                "platform": {"$ref": "#/$defs/__schema22"},
                 "says": {"type": "string", "const": "no basis yet"},
                 "missing": {"type": "string", "minLength": 1, "maxLength": 300}
               },
@@ -514,7 +518,8 @@
           "tier",
           "monthlyContent",
           "monthlyBoosting",
-          "buys",
+          "plan",
+          "otherWork",
           "holds",
           "leavesOut",
           "targets",
@@ -523,9 +528,7 @@
         "additionalProperties": false
       },
       "__schema21": {"type": "string", "pattern": "^\\d{1,9}\\.\\d{2}$"},
-      "__schema22": {"type": "string", "minLength": 1, "maxLength": 40},
-      "__schema23": {"type": "string", "minLength": 1, "maxLength": 80},
-      "__schema24": {
+      "__schema22": {
         "type": "string",
         "enum": [
           "instagram",
@@ -547,6 +550,8 @@
           "tag-manager"
         ]
       },
+      "__schema23": {"type": "string", "minLength": 1, "maxLength": 40},
+      "__schema24": {"type": "string", "minLength": 1, "maxLength": 80},
       "__schema25": {
         "type": "string",
         "enum": [

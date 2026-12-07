@@ -40,6 +40,20 @@ async function shaped(r: { dispatch: (n: string, i: unknown) =>
   });
 }
 
+/** A plan on Instagram: the first two kinds the sizing holds, a few a
+ * week each, and `excess` more on the first, which the sizing refuses. */
+async function planOf(r: { dispatch: (n: string, i: unknown) =>
+  Promise<{ text: string }> }, sum: string, excess: number) {
+  const q = await r.dispatch("intake_read", { part: "sizing",
+    budget: sum, days: 30 });
+  const j = JSON.parse(q.text.split("\n")[1] ?? "{}");
+  const held = (j.output?.sizing?.perWeek?.perKind ?? []) as {
+    kind: string; count: number }[];
+  return held.filter((k) => k.count > 0).slice(0, 2).map((k, i) => ({
+    platform: "instagram", kind: k.kind, reason: `A steady ${k.kind}.`,
+    perWeek: i === 0 && excess > 0 ? k.count + excess : 2 }));
+}
+
 /** The model of a test: it makes the calls the step asks for. */
 export function scripted(seen: MarketingTask[] = [],
   opts: { excess?: number } = {}):
@@ -53,20 +67,19 @@ export function scripted(seen: MarketingTask[] = [],
       if (t.artifact === "community-rules" && doc?.body?.machineBoundaries) {
         doc.body.machineBoundaries.sendAlone = [];
       }
-      // the tiers name what the sizing holds for each sum, asked of the
-      // product itself: `excess` pieces more than it holds is refused
+      // a tier with a publishing action states a plan, asked of the
+      // product's own sizing as its upper bound: a tier with none names
+      // no pieces. `excess` pieces more than the sizing holds is refused
       const tiers = (doc?.body as { tiers?: { monthlyContent: string;
-        buys: { kind: string; perWeek: number }[] }[] } | undefined)?.tiers;
-      if (t.artifact === "agency-recommendation" && tiers) {
-        await shaped(r, tiers as never);
-        for (const x of tiers) {
-          const q = await r.dispatch("intake_read", { part: "sizing",
-            budget: x.monthlyContent, days: 30 });
-          const j = JSON.parse(q.text.split("\n")[1] ?? "{}");
-          const held = (j.output?.sizing?.perWeek?.perKind ?? []) as {
-            kind: string; count: number }[];
-          x.buys = held.filter((k) => k.count > 0).slice(0, 2).map((k) =>
-            ({ kind: k.kind, perWeek: k.count + (opts.excess ?? 0) }));
+        holds: string[]; plan: unknown[] }[]; programme?: {
+        id: string; discipline: string }[] } | undefined);
+      if (t.artifact === "agency-recommendation" && tiers?.tiers) {
+        await shaped(r, tiers.tiers as never);
+        for (const x of tiers.tiers) {
+          const live = x.holds.some((id) => tiers.programme?.find((a) =>
+            a.id === id)?.discipline === "social");
+          x.plan = live ? await planOf(r, x.monthlyContent,
+            opts.excess ?? 0) : [];
         }
       }
       await r.dispatch(c.tool, c.input);

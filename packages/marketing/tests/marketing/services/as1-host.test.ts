@@ -71,23 +71,82 @@ describe("the host and the recommendation", () => {
       .toMatch(/^not-ready: the social assessment v1 is not signed/);
   });
   it("refuses tiers that name more pieces than the sum holds", async () => {
-    const r = await rig("50000.00");
+    const r = await rig("20.00");
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      b.tiers[0].monthlyContent = "10.00";
+      ["10.00", "20.00", "30.00"].forEach((m, i) => {
+        b.tiers[i].monthlyContent = m;
+      });
     })));
-    expect(said(a)).toMatch(/^not-ready: the lean tier names/);
+    expect(said(a)).toMatch(/^not-ready: the standard tier plans 3 image/);
   });
   it("accepts tiers inside the sizing", async () => {
     const r = await rig("50000.00");
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
-    const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      for (const t of b.tiers) t.buys = [{ kind: "image", perWeek: 1 }];
-    })));
+    const a = ask(await host.call("artifact_submit", recommendation()));
     expect(a.ok, a.message).toBe(true);
   });
+  it("refuses a rhythm no account keeps, naming the row", async () => {
+    const r = await rig("50000.00");
+    await signAll(r);
+    const host = await r.run("account-manager", "agency-recommendation");
+    const a = ask(await host.call("artifact_submit", recommendation((b) => {
+      b.tiers[2].plan[0].perWeek = 40;
+    })));
+    expect(said(a)).toMatch(/^not-ready: the ambitious tier: 40 image a /);
+    expect(said(a)).toMatch(/row instagram\/image, at most 5 a week/);
+  });
+  it("refuses a platform and kind with no known rhythm", async () => {
+    const r = await rig("50000.00");
+    await signAll(r);
+    const host = await r.run("account-manager", "agency-recommendation");
+    const a = ask(await host.call("artifact_submit", recommendation((b) => {
+      b.tiers[1].plan[0] = { ...b.tiers[1].plan[0], platform: "tiktok" };
+    })));
+    expect(said(a)).toMatch(/row tiktok\/image does not exist/);
+  });
+  it("refuses pieces in a tier that holds no publishing action",
+    async () => {
+      const r = await rig("50000.00");
+      await signAll(r);
+      const host = await r.run("account-manager", "agency-recommendation");
+      const a = ask(await host.call("artifact_submit", recommendation((b) => {
+        b.tiers[0].plan = [{ platform: "instagram", kind: "image",
+          perWeek: 1, reason: "A picture a week." }];
+      })));
+      expect(said(a)).toMatch(/holds no publishing action names no pieces/);
+    });
+  it("passes a tier with no publishing action and no pieces", async () => {
+    const r = await rig("50000.00");
+    await signAll(r);
+    const host = await r.run("account-manager", "agency-recommendation");
+    const b: any = recommendation().document.body;
+    expect(b.tiers[0].plan).toEqual([]);
+    expect(b.tiers[0].sumBuys).toBeTruthy();
+    const a = ask(await host.call("artifact_submit", recommendation()));
+    expect(a.ok, a.message).toBe(true);
+  });
+  it("is not available, naming the part, when a cost part is missing",
+    async () => {
+      const r = await rig("50000.00");
+      await signAll(r);
+      const t: any = await r.ports.store.list(CLIENT, "cost-table");
+      const rec = t.records[0];
+      const row = rec.record.rows.find((x: any) => x.kind === "image");
+      row.parts.find((x: any) => x.part === "agents").micros = null;
+      row.typicalCost = 0;
+      await r.ports.store.replace(CLIENT, "cost-table", rec.record,
+        rec.version);
+      const host = await r.run("account-manager", "agency-recommendation");
+      const size: any = ask(await host.call("intake_read",
+        { part: "sizing", budget: "5000.00" }));
+      expect(size.output.sizing.available).toBe(false);
+      expect(size.output.sizing.why).toMatch(/not available.*image.*agents/);
+      const a = ask(await host.call("artifact_submit", recommendation()));
+      expect(said(a)).toMatch(/sizing is not available.*agents/);
+    });
 });
 
 describe("intake_read sizing with a sum and days", () => {
@@ -126,7 +185,6 @@ describe("the agency's own study and the client's own offers", () => {
     const name = l.records[0].record.body.competitors.set[0].name;
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
       b.summary = `Unlike ${name}, your shop can do this.`;
-      for (const t of b.tiers) t.buys = [{ kind: "image", perWeek: 1 }];
     })));
     expect(said(a)).toMatch(/^not-ready: the recommendation names a rival/);
   });
@@ -179,9 +237,10 @@ describe("a client with no budget entered", () => {
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      b.tiers[0].monthlyContent = "10.00";
+      b.tiers[0].monthlyContent = "1.00";
+      b.tiers[1].monthlyContent = "10.00";
     })));
-    expect(said(a)).toMatch(/^not-ready: the lean tier names/);
+    expect(said(a)).toMatch(/^not-ready: the standard tier plans/);
   });
   it("starts nothing that spends", async () => {
     const r = await noBudgetRig();
@@ -243,9 +302,7 @@ describe("the tiers follow a budget the client entered", () => {
     const r = await noBudgetRig();
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
-    const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      for (const t of b.tiers) t.buys = [];
-    })));
+    const a = ask(await host.call("artifact_submit", recommendation()));
     expect(a.ok, a.message).toBe(true);
   });
 });

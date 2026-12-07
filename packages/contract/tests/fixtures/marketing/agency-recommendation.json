@@ -422,16 +422,6 @@
         "tier": "lean",
         "monthlyContent": "900.00",
         "monthlyBoosting": "400.00",
-        "buys": [
-          {
-            "kind": "image",
-            "perWeek": 2
-          },
-          {
-            "kind": "short-video",
-            "perWeek": 1
-          }
-        ],
         "holds": [
           "a1",
           "a2",
@@ -460,7 +450,8 @@
               "d60": 18000,
               "d90": 18000
             },
-            "basis": { "$lines": [
+            "basis": {
+              "$lines": [
                 "Aimed at as a target: posts a week by kind, each a month of",
                 "30 days, times the reach of one own post of the kind (the",
                 "median to the best), held flat. Inputs: image posts a week 2",
@@ -470,7 +461,8 @@
                 "(the tier's own figure); reach of one short-video post 900",
                 "to 2400 (the client's own reading: median and best reach of",
                 "28 days of own films)."
-              ] },
+              ]
+            },
             "readBy": "the analyst reads the account weekly, on Mondays"
           },
           {
@@ -490,14 +482,16 @@
               "d60": 41667,
               "d90": 41667
             },
-            "basis": { "$lines": [
+            "basis": {
+              "$lines": [
                 "Aimed at as a target: the boosting sum over the cost of a",
                 "thousand reached, times a thousand (the dearer cost gives",
                 "the low end), held flat. Inputs: boosting AED a month 500 to",
                 "500 (the tier's own figure); AED for a thousand people",
                 "reached 12 to 20 (published figure,",
                 "https://example.com/benchmarks, read 2026-12-01)."
-              ] },
+              ]
+            },
             "readBy": "the analyst reads the account weekly, on Mondays"
           },
           {
@@ -543,7 +537,8 @@
                 "d90": 630
               }
             },
-            "basis": { "$lines": [
+            "basis": {
+              "$lines": [
                 "Aimed at as a target: unpaid plus paid reach, times the",
                 "client's ratio of visits to people reached, held flat.",
                 "Inputs: image posts a week 2 to 2 (the tier's own figure);",
@@ -558,26 +553,30 @@
                 "2026-12-01); visits for each person reached 0.02 to 0.035",
                 "(the client's own reading: profile visits over reach, 28",
                 "days)."
-              ] },
+              ]
+            },
             "readBy": "the analyst reads the account weekly, on Mondays"
           }
         ],
-        "noBasisYet": []
+        "noBasisYet": [],
+        "otherWork": {
+          "$lines": [
+            "Work that makes no piece is priced by the",
+            "operator's price screen."
+          ]
+        },
+        "plan": [],
+        "sumBuys": {
+          "$lines": [
+            "Its sum buys the website, copy and Arabic fixes first;",
+            "no post is published yet."
+          ]
+        }
       },
       {
         "tier": "standard",
         "monthlyContent": "1500.00",
         "monthlyBoosting": "800.00",
-        "buys": [
-          {
-            "kind": "image",
-            "perWeek": 3
-          },
-          {
-            "kind": "short-video",
-            "perWeek": 2
-          }
-        ],
         "holds": [
           "a1",
           "a2",
@@ -608,7 +607,8 @@
               "d60": 32143,
               "d90": 32143
             },
-            "basis": { "$lines": [
+            "basis": {
+              "$lines": [
                 "Aimed at as a target: posts a week by kind, each a month of",
                 "30 days, times the reach of one own post of the kind (the",
                 "median to the best), held flat. Inputs: image posts a week 3",
@@ -618,7 +618,8 @@
                 "(the tier's own figure); reach of one short-video post 900",
                 "to 2400 (the client's own reading: median and best reach of",
                 "28 days of own films)."
-              ] },
+              ]
+            },
             "readBy": "the analyst reads the account weekly, on Mondays"
           },
           {
@@ -638,14 +639,16 @@
               "d60": 125000,
               "d90": 125000
             },
-            "basis": { "$lines": [
+            "basis": {
+              "$lines": [
                 "Aimed at as a target: the boosting sum over the cost of a",
                 "thousand reached, times a thousand (the dearer cost gives",
                 "the low end), held flat. Inputs: boosting AED a month 1500",
                 "to 1500 (the tier's own figure); AED for a thousand people",
                 "reached 12 to 20 (published figure,",
                 "https://example.com/benchmarks, read 2026-12-01)."
-              ] },
+              ]
+            },
             "readBy": "the analyst reads the account weekly, on Mondays"
           },
           {
@@ -691,7 +694,8 @@
                 "d90": 1125
               }
             },
-            "basis": { "$lines": [
+            "basis": {
+              "$lines": [
                 "Aimed at as a target: unpaid plus paid reach, times the",
                 "client's ratio of visits to people reached, held flat.",
                 "Inputs: image posts a week 3 to 3 (the tier's own figure);",
@@ -706,26 +710,42 @@
                 "2026-12-01); visits for each person reached 0.02 to 0.035",
                 "(the client's own reading: profile visits over reach, 28",
                 "days)."
-              ] },
+              ]
+            },
             "readBy": "the analyst reads the account weekly, on Mondays"
           }
         ],
-        "noBasisYet": []
+        "noBasisYet": [],
+        "otherWork": {
+          "$lines": [
+            "Work that makes no piece is priced by the",
+            "operator's price screen."
+          ]
+        },
+        "plan": [
+          {
+            "platform": "instagram",
+            "kind": "image",
+            "perWeek": 3,
+            "reason": {
+              "$lines": [
+                "Steady proof of the product for people who",
+                "already follow."
+              ]
+            }
+          },
+          {
+            "platform": "instagram",
+            "kind": "short-video",
+            "perWeek": 2,
+            "reason": "Reach to new people, which pictures alone do not give."
+          }
+        ]
       },
       {
         "tier": "ambitious",
         "monthlyContent": "3000.00",
         "monthlyBoosting": "1500.00",
-        "buys": [
-          {
-            "kind": "image",
-            "perWeek": 4
-          },
-          {
-            "kind": "short-video",
-            "perWeek": 3
-          }
-        ],
         "holds": [
           "a1",
           "a2",
@@ -758,7 +778,8 @@
               "d60": 46286,
               "d90": 46286
             },
-            "basis": { "$lines": [
+            "basis": {
+              "$lines": [
                 "Aimed at as a target: posts a week by kind, each a month of",
                 "30 days, times the reach of one own post of the kind (the",
                 "median to the best), held flat. Inputs: image posts a week 4",
@@ -768,7 +789,8 @@
                 "(the tier's own figure); reach of one short-video post 900",
                 "to 2400 (the client's own reading: median and best reach of",
                 "28 days of own films)."
-              ] },
+              ]
+            },
             "readBy": "the analyst reads the account weekly, on Mondays"
           },
           {
@@ -788,14 +810,16 @@
               "d60": 250000,
               "d90": 250000
             },
-            "basis": { "$lines": [
+            "basis": {
+              "$lines": [
                 "Aimed at as a target: the boosting sum over the cost of a",
                 "thousand reached, times a thousand (the dearer cost gives",
                 "the low end), held flat. Inputs: boosting AED a month 3000",
                 "to 3000 (the tier's own figure); AED for a thousand people",
                 "reached 12 to 20 (published figure,",
                 "https://example.com/benchmarks, read 2026-12-01)."
-              ] },
+              ]
+            },
             "readBy": "the analyst reads the account weekly, on Mondays"
           },
           {
@@ -841,7 +865,8 @@
                 "d90": 1620
               }
             },
-            "basis": { "$lines": [
+            "basis": {
+              "$lines": [
                 "Aimed at as a target: unpaid plus paid reach, times the",
                 "client's ratio of visits to people reached, held flat.",
                 "Inputs: image posts a week 4 to 4 (the tier's own figure);",
@@ -856,11 +881,38 @@
                 "2026-12-01); visits for each person reached 0.02 to 0.035",
                 "(the client's own reading: profile visits over reach, 28",
                 "days)."
-              ] },
+              ]
+            },
             "readBy": "the analyst reads the account weekly, on Mondays"
           }
         ],
-        "noBasisYet": []
+        "noBasisYet": [],
+        "otherWork": {
+          "$lines": [
+            "Work that makes no piece is priced by the",
+            "operator's price screen."
+          ]
+        },
+        "plan": [
+          {
+            "platform": "instagram",
+            "kind": "image",
+            "perWeek": 4,
+            "reason": "Daily proof of the product on the main platform."
+          },
+          {
+            "platform": "instagram",
+            "kind": "short-video",
+            "perWeek": 3,
+            "reason": "Reach to new people, tested against the pictures."
+          },
+          {
+            "platform": "tiktok",
+            "kind": "short-video",
+            "perWeek": 3,
+            "reason": "A second place for the same films, cut for it."
+          }
+        ]
       }
     ],
     "measures": {
