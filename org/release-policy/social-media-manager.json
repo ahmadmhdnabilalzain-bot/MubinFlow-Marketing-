@@ -55,32 +55,6 @@
       "from": ["skills/social-media-manager/SKILL.md"]
     },
     {
-      "id": "send-reply-in-listed-classes",
-      "what": "Send a reply of a listed class",
-      "owner": "social-media-manager",
-      "kind": "public",
-      "level0": "person",
-      "level1": "standing",
-      "level2": "standing",
-      "standing": "reply-rules",
-      "person": "client",
-      "inProduct": true,
-      "from": ["skills/social-media-manager/SKILL.md"]
-    },
-    {
-      "id": "send-reply-outside-listed-classes",
-      "what": "Send a reply outside the classes",
-      "owner": "social-media-manager",
-      "kind": "public",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
-      "standing": null,
-      "person": "client",
-      "inProduct": true,
-      "from": ["skills/social-media-manager/SKILL.md"]
-    },
-    {
       "id": "send-boost-brief",
       "what": "Hand off a boost for paid release",
       "owner": "social-media-manager",
@@ -128,19 +102,6 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
-      "person": "client",
-      "inProduct": true,
-      "from": ["skills/social-media-manager/SKILL.md"]
-    },
-    {
-      "id": "moderate-comment-in-listed-classes",
-      "what": "Hide or delete a comment of a class the rules list",
-      "owner": "social-media-manager",
-      "kind": "live-change",
-      "level0": "person",
-      "level1": "standing",
-      "level2": "standing",
-      "standing": "reply-rules",
       "person": "client",
       "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]

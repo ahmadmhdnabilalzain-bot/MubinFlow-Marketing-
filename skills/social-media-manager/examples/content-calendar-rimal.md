@@ -55,15 +55,15 @@
 
 ## Post content
 
-| id | content type | pillar | job | series |
-|---|---|---|---|---|
-| rim_202702_001 | carousel | roastery | trust | Roast day |
-| rim_202702_002 | reel | craft | reach | 60-second brew |
-| rim_202702_003 | story-set | subscription | action | one-off |
-| rim_202702_004 | video | craft | reach | one-off |
-| rim_202702_005 | static | roastery | trust | one-off |
-| rim_202702_006 | reel | craft | reach | Slow evenings |
-| rim_202702_007 | carousel | subscription | action | one-off |
+| id | content type | pillar | job | series | made |
+|---|---|---|---|---|---|
+| rim_202702_001 | carousel | roastery | trust | Roast day | studio |
+| rim_202702_002 | reel | craft | reach | 60-second brew | generated |
+| rim_202702_003 | story-set | subscription | action | one-off | studio |
+| rim_202702_004 | video | craft | reach | one-off | studio |
+| rim_202702_005 | static | roastery | trust | one-off | generated |
+| rim_202702_006 | reel | craft | reach | Slow evenings | studio |
+| rim_202702_007 | carousel | subscription | action | one-off | studio |
 
 ## Post message
 

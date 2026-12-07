@@ -347,3 +347,55 @@ test('the product file naming an unknown artifact fails', () => {
   fails((s) => { s.product.screens.batch.documents[0].artifact = 'ghost'; },
     'batch: "ghost" is not an artifact');
 });
+
+const waiting = (s) => {
+  s.org.agents.push(agent('newbie', 'boss', []));
+  s.org.agents[0].manages.push('newbie');
+  s.packs.newbie = { awaitingPack: true, templates: [] };
+  s.policy.newbie = { agent: 'newbie', classes: [] };
+  s.models.newbie = 'm';
+};
+
+test('an agent whose pack is awaited needs no pack and no file', () => {
+  const out = run(waiting);
+  assert.equal(out.status, 0, out.stdout);
+});
+
+test('an agent that awaits its pack has no definition file', () => {
+  fails((s) => { waiting(s); s.files.push('agents/newbie/agent.md'); },
+    'agent newbie: awaits its pack, so it has no definition');
+});
+
+test('an agent whose pack exists stops saying it awaits it', () => {
+  fails((s) => { waiting(s); s.files.push('skills/newbie/SKILL.md'); },
+    'agent newbie: its pack exists; remove awaitingPack');
+});
+
+test('an agent with no pack that is not awaited is refused', () => {
+  fails((s) => { waiting(s); delete s.packs.newbie.awaitingPack; },
+    'agent newbie: no pack skills/newbie/SKILL.md');
+});
+
+test('a document of an awaited maker needs no template or example', () => {
+  const out = run((s) => {
+    waiting(s);
+    s.arts.push(art({ id: 'cut', producer: 'newbie', reviewers: [],
+      signOff: null, approval: undefined }));
+    s.packs.newbie.templates = ['cut'];
+    s.packs.worker.templates = ['plan'];
+    s.life.onboarding.order.push('cut');
+    s.life.onboarding.artifacts.cut = { needs: [], cadence: 'once',
+      clientApproval: 'none', release: false };
+    s.services.services[0].artifacts.push('cut');
+    s.files.push('packages/contract/src/marketing-art-cut.ts',
+      'packages/contract/tests/fixtures/marketing/cut.json');
+  });
+  assert.equal(out.status, 0, out.stdout);
+});
+
+test('a handed-over template names the new maker and stays put', () => {
+  fails((s) => {
+    waiting(s);
+    s.packs.worker.handedOver = [{ artifact: 'plan', to: 'newbie' }];
+  }, 'packs worker: handedOver plan names newbie, but worker makes it');
+});

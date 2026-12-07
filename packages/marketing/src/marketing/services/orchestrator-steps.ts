@@ -7,6 +7,7 @@ import {
   marketingNextSteps,
   marketingPlanSlots,
   marketingPlanTriggers,
+  marketingReviewersNotAsked,
   type MarketingBlocked,
   type MarketingNextFacts, type MarketingStep,
 } from "@payroll/engine/marketing";
@@ -37,6 +38,31 @@ function released(v: MarketingView) {
       body: d.body }));
 }
 
+const DECLARES = ["piece-is-generated", "piece-needs-compositing"];
+
+/** What a slot's own production plan declares of the piece: the latest
+ * plan of its key that is signed off, read from its body. */
+function declaredOf(v: MarketingView, key: string): string[] {
+  const plan = v.docs.filter((d) => d.envelope.artifact === "production-plan"
+    && d.key === key && ["signed-off", "released"].includes(d.envelope.status))
+    .sort((a, b) => b.envelope.version - a.envelope.version)[0];
+  const said = (plan?.body as { piece?: { declares?: unknown } } | undefined)
+    ?.piece?.declares;
+  return Array.isArray(said) ? said.filter((x): x is string =>
+    typeof x === "string" && DECLARES.includes(x)) : [];
+}
+
+/** Adds to each slot's trigger what its production plan declares. */
+function withDeclared(v: MarketingView, ts: MarketingTrigger[]):
+  MarketingTrigger[] {
+  return ts.map((raw) => {
+    const t = raw as { key: string; conditions?: string[] };
+    const more = declaredOf(v, t.key);
+    return more.length === 0 ? raw : { ...t, conditions: [...new Set([
+      ...(t.conditions ?? []), ...more])] };
+  });
+}
+
 /** The triggers: a released calendar's slots, a released plan's
  * campaigns, the events that call for a document, and the requests. A
  * slot's trigger carries what the calendar declares of its piece (a
@@ -45,7 +71,8 @@ function released(v: MarketingView) {
 export async function marketingTriggers(ops: MarketingStoreOps,
   v: MarketingView):
   Promise<MarketingTrigger[]> {
-  const out: MarketingTrigger[] = marketingPlanTriggers(released(v));
+  const out: MarketingTrigger[] = withDeclared(v,
+    marketingPlanTriggers(released(v)));
   const ev = await ops.list(v.client, "callback-event");
   const through = await letThrough(ops, v.client);
   for (const e of ev.ok ? ev.records.map((r) => r.record) : []) {
@@ -87,7 +114,15 @@ type Steps = MarketingAnswer<{ steps: MarketingStep[];
  * editor to the reviewers of any version that carries Arabic. */
 export function marketingStepsOf(v: MarketingView,
   triggers: readonly MarketingTrigger[]): Steps {
-  const r = marketingNextSteps(v.have, { client: v.client,
+  const asked = marketingAskedReviewers(v.scope);
+  const have = v.have.map((h) => {
+    const d = v.docs.find((x) => x.envelope.artifact === h.artifact
+      && x.envelope.version === h.version && x.key === h.key);
+    const no = marketingReviewersNotAsked(h.artifact, d?.body);
+    return no.length === 0 ? h : { ...h, requiredReviewers:
+      asked.filter((r) => !no.includes(r)) };
+  });
+  const r = marketingNextSteps(have, { client: v.client,
     period: v.period, today: v.today, level: v.level,
     ...(v.hold === undefined ? {} : { hold: v.hold }), scope: v.scope,
     major: v.major, conditions: v.conditions, standing: v.standing,
