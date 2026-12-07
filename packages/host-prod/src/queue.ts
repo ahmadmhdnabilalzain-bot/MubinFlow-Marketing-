@@ -172,7 +172,8 @@ async function place(push: (w: NewWork) => Promise<{ unit: Unit }>,
   client: string, task: { id: string }, run?: unknown): Promise<Unit> {
   let unit!: Unit;
   for (let i = 0; i < 5; i++) {
-    unit = (await push({ client, kind: "agent-run", payload: { task, ...(run ? { run } : {}) },
+    unit = (await push({ client, kind: "agent-run",
+      payload: { task, ...(run ? { run } : {}) },
       key: i === 0 ? `run:${task.id}` : `run:${task.id}:r${i}` })).unit;
     if (unit.state !== "failed" && unit.state !== "held") break;
   }

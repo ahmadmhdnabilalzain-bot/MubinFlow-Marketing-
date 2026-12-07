@@ -61,8 +61,12 @@ export type ProdHost = Omit<PgHost, "close"> & {
   config: HostConfig; db: SqlRunner; pg: PgHost; ports: MarketingPorts;
   vault: Vault; built: Built; finishing: Finishing;
   operator: OperatorService;
+  /** The sign-up service gives the applier of payment call-backs. */
+  useCallback(fn: (body: string, signature: string) =>
+    Promise<{ ok: boolean }>): void;
   /** Opens a client for the walk; sign-up's completion calls it. */
-  openClient(client: string, by: unknown): ReturnType<typeof openClient>; brandKit: { build: typeof buildKit;
+  openClient(client: string, by: unknown): ReturnType<typeof openClient>;
+  brandKit: { build: typeof buildKit;
     write: typeof writeKit };
   vault2?: never; vendors: Vendors; queue: HostQueue;
   alerts: { book: AlertBook; notifiers: Notifier[]; port:
@@ -219,6 +223,8 @@ Promise<ProdHost> {
 async function core(config: HostConfig, d: HostDeps, db: SqlRunner,
   pg: PgHost, ports: MarketingPorts, vault: Vault, parts: Parts,
   vendors: Vendors) {
+  const cb: { fn?: (b: string, s: string) => Promise<{ ok: boolean }> } =
+    { ...(d.callback ? { fn: d.callback } : {}) };
   const model = await modelOf(config, d, vendors, parts);
   const finishing = buildEngines(config, parts, d.finishing);
   parts.on("brand-kit", "built by code from a signed identity");
@@ -233,13 +239,15 @@ async function core(config: HostConfig, d: HostDeps, db: SqlRunner,
     alerts, settings: operator.read, session: model.session,
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.now ?? (() => Date.now()),
-    ...(d.callback ? { callback: d.callback } : {}) });
+    callback: (b, s) => cb.fn ? cb.fn(b, s) : Promise.resolve({
+      ok: false, message: "no sign-up service applies call-backs" }) });
   await queue.init();
   ports.runner = queue.runner;
   parts.on("files", config.objects.kind === "s3" ? "object store"
     : "database");
   parts.on("health", "the queue's tables and the cost records");
   return { finishing, operator, alerts, queue,
+    useCallback: (fn: NonNullable<typeof cb.fn>) => { cb.fn = fn; },
     brandKit: { build: buildKit, write: writeKit } };
 }
 

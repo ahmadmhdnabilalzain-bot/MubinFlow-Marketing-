@@ -39,7 +39,8 @@ export type Vendors = {
   email?: ReturnType<typeof createEmailConnector>;
   whatsapp?: ReturnType<typeof createWhatsAppConnector>;
   /** The payment provider: Stripe when its secrets open. */
-  pay(): Promise<{ port: PayPort; name: "stripe" | "scripted" }>;
+  pay(scripted?: PayPort): Promise<{ port: PayPort;
+    name: "stripe" | "scripted" }>;
 };
 
 export type VendorDeps = {
@@ -132,13 +133,13 @@ export function buildVendors(d: VendorDeps): Vendors {
       prices: withRows(priceTable(), d.prices),
       today: () => new Date().toISOString()
         .slice(0, 10), ...(d.http?.model ? { http: d.http.model } : {}) },
-    pay: async () => {
+    pay: async (given) => {
       const s = c.vendors.stripe;
       const r = await choosePay({ secrets: d.ports.secrets,
         adapter: d.cap.adapter, holder: c.holder,
         keyRef: s.on ? d.vault.ref(s.keySecret) : undefined,
         webhookRef: s.on ? d.vault.ref(s.webhookSecret) : undefined },
-      scriptedPay().port, d.http?.stripe);
+      given ?? scriptedPay().port, d.http?.stripe);
       return r;
     } };
   if (!c.vendors.stripe.on) d.parts.off("payments",

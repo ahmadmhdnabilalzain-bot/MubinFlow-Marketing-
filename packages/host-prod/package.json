@@ -34,6 +34,7 @@
     "@payroll/marketing-edit": "workspace:*",
     "@payroll/marketing-field-library": "workspace:*",
     "@payroll/marketing-host-pg": "workspace:*",
+    "@payroll/marketing-intake-reader": "workspace:*",
     "@payroll/marketing-media-gen": "workspace:*",
     "@payroll/marketing-media-studio": "workspace:*",
     "@payroll/marketing-pay-stripe": "workspace:*",

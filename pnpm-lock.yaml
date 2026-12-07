@@ -462,6 +462,9 @@ importers:
       '@payroll/marketing-host-pg':
         specifier: workspace:*
         version: link:../host-pg
+      '@payroll/marketing-intake-reader':
+        specifier: workspace:*
+        version: link:../intake-reader
       '@payroll/marketing-media-gen':
         specifier: workspace:*
         version: link:../media-gen

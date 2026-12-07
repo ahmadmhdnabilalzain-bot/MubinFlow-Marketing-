@@ -20,3 +20,7 @@ export { startHealth } from "./serve";
 export { operatorService, OPERATOR, type OperatorService, type PriceRow }
   from "./operator";
 export { buildEngines, INSTALL, type Finishing } from "./finishing";
+export { hostServices, type HostServices, type ServicesOptions }
+  from "./services";
+export { signupOf, PLACEHOLDER_SUPPLIER, type SignupWorld }
+  from "./signup";
