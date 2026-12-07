@@ -6,8 +6,10 @@ the public figures adapter for Instagram (business discovery).
 `createMetaConnector(options)` gives `{ connector, publicFigures,
 signIn }`.
 `connector` is a `MarketingConnector`. It reads, publishes, answers
-comments and (on a Page) removes a post; campaigns, audiences, boosts
-and limits, `readSpend`, `readInvoices` and `handleCallback` refuse
+comments and (on a Page) removes a post; and, on the ad account the
+client chooses, boosts, makes and lowers campaigns, switches them on
+and off, sets limits and reads spend and results (see "Paid side").
+Audiences, raising a total, `readInvoices` and `handleCallback` refuse
 `operation-not-offered`. `signIn` is the server's half of the
 client's sign-in (pages read 2026-12-06; see "Writing" below).
 `publicFigures` is the product's own port
@@ -159,3 +161,93 @@ kept.
 `MARKETING_META_WRITE_PAGE`, `MARKETING_META_WRITE_PICTURE` (a JPEG)
 and `MARKETING_META_OUT`: publishes one picture to the named Page and
 removes it. It shows on a real page: run it only on the owner's word.
+
+## Paid side (read 2026-12-07)
+
+Pages: Marketing API references for the Ad Campaign Group, Ad Set
+(`ad-campaign`), Ad (`adgroup`), Ad Creative, Ad Account (fields and
+Updating), Ad Account `campaigns`, `adsets`, `ads`, `adcreatives`,
+`insights` (dated 2026-08-06, v25.0 examples), `saved_audiences`;
+Special Ad Categories; Basic Targeting; Targeting Search (v27.0);
+Currencies; Authorization. The other pages show no date. The user's
+ad-account list page was not found, so the caller names the account.
+
+**Choosing the account.** `ads.useAccount(worker, client, { adAccount })`
+takes `act_` and digits, reads it with the client's linked user token and
+keeps the choice in the ledger (a host must give a durable one). Every
+paid call is `not-linked` until then. The token travels as
+`Authorization: Bearer`, as everywhere in this package.
+
+**A plan.** `createCampaign` takes the contract's spec for `meta-ads`.
+Its audiences (from the store, `audience-spec`) are the ad sets; its
+creatives are the ads, each an existing Facebook post named in
+`platform.settings.posts` (`creativeId: "pageId_postId"`). Settings:
+`limit` (the most the caller allows, account currency), a required
+`specialAdCategories` (`["NONE"]` or the categories Meta lists),
+optional `specialAdCategoryCountries`, `optimizationGoal`,
+`billingEvent`. Objectives `awareness`, `traffic`, `engagement` map to
+`OUTCOME_*`; the rest are refused (they need a destination or promoted
+object the plan does not carry). Bidding `lowest-cost`, `cost-cap`,
+`bid-cap`; `manual` is refused. Targeting: country codes, age, and
+interests found by exact name through Targeting Search; other places and
+languages are refused (the pages read do not show their field).
+
+**Paused always.** Campaign, ad sets, creatives and ads are made
+`PAUSED`. `activate` is its own call and key: it switches on the
+campaign's ad sets and ads, then the campaign. `pause` pauses the
+campaign. `ads.stopAll(worker, client, { idempotencyKey })` pauses every
+`ACTIVE` campaign of the account and says what it paused and what failed.
+Nothing here raises a budget or a limit: `updateCampaign` only lowers,
+`raiseTotal` is refused.
+
+**Limits first.** The caller's `limit` is checked before any request. The
+account is then read (currency, `spend_cap`, `amount_spent`, status,
+`min_daily_budget`) and a total above what its own limit leaves, an
+inactive account or a daily budget below the minimum is refused before a
+write. Amounts are the account's own currency; minor units come from the
+Currencies page offset (100 for AED; 1 for JPY and ten others; a currency
+not in the table is refused). `setAccountLimit` sends the standard unit
+(the Updating section) although the read is in minor units (the Fields
+section); it reads the account back and puts the old cap back if it
+did not land. `ads.readLimit` shows currency, limit, spent, left.
+
+**Special categories.** The caller must state one. For housing,
+employment, credit and financial products and services the connector
+refuses audiences the Special Ad Categories page bars (interests, ages
+other than 18 to 65+, lookalikes and retargeting); it applies this
+whatever the countries. It passes the declared category to Meta.
+Politics and gambling are passed; their authorisation steps were not
+read.
+
+**Boost.** There is no boost call: a boost is a paused campaign, ad set,
+creative (`object_story_id`) and ad. The port gives a boost only a post
+and two amounts, so the caller adds `meta` (limit, category, countries,
+days, objective, goal, billing event). Only Facebook posts; Instagram
+posts are refused.
+
+**Spend and results.** `readSpend` and `readResults` for `meta-ads` read
+account insights by day at campaign, ad set and ad level. A figure Meta
+left out is `"not given"`, never 0; a day without a row is in `notGiven`;
+a campaign the store does not know is in `unmapped`. Each row carries its
+own `attribution_setting`; no `action_attribution_windows` is asked, so
+Meta's default holds, as the page says. The shape of `results` and
+`cost_per_result` is not on the pages read, so they pass on as data.
+
+**Refused.** `createAudience`: the `saved_audiences` page says creating
+is not possible there and its node page was not found; a customer list
+needs the client's consent record, which this unit does not hold, so
+what it would take is that record checked, then the hashed upload and
+Meta's terms (not read). `raiseTotal`, `readInvoices`: not offered.
+
+**Permissions for the owner's steps.** `ads_management` (and `ads_read`)
+on the user token; standard access for the owner's own ad account,
+advanced access (app review) to manage other people's; the Marketing API
+Access Tier feature for production rate limits; a payment method on the
+account; for special categories a business admin accepting the
+non-discrimination policy.
+
+**Live paid proof.** `MARKETING_META_ADS_LIVE=1` with
+`MARKETING_META_TOKEN`, `MARKETING_META_AD_ACCOUNT` and
+`MARKETING_META_OUT`: reads the limit,
+reads seven days of spend and pauses what runs. Run it only on the
+owner's word.
