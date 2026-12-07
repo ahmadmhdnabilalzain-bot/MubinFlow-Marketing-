@@ -49,22 +49,43 @@ export const MARKETING_COST_PARTS = [
 export const MarketingCostPartId = z.enum(MARKETING_COST_PARTS);
 export type MarketingCostPartId = z.infer<typeof MarketingCostPartId>;
 
+/** What a measured part rests on: the runs it was taken from, by their
+ * count, with the lowest and the highest, and where they are kept. */
+const Measured = z.strictObject({
+  count: z.number().int().min(1),
+  lowest: MarketingUsdMicros,
+  highest: MarketingUsdMicros,
+  runs: text(1, 300),
+}).refine((m) => m.lowest <= m.highest,
+  { message: "the lowest is above the highest" });
+
 /** One part of a cost, for one unit of its row. `micros` is null while
  * nobody has entered it: a missing part, which refuses a sizing. A
- * `price-table` part names the price page it was worked from; a
- * `setting` is a figure the operator entered, until it is measured. */
+ * `price-table` part names the price page it was worked from and the
+ * day it was read; a `measured` part names the runs it was taken from
+ * and their count; both make an estimate. A `setting` is a figure the
+ * operator entered. `fixedMicros` is the cost of a piece whatever its
+ * length (a row counted per second); `redoShare` is the share of
+ * attempts redone that a generation figure is priced at (0.2: one
+ * attempt and a fifth of another). */
 const CostPart = z.strictObject({
   part: MarketingCostPartId,
   micros: MarketingUsdMicros.nullable(),
   // `demonstration`: a figure made up to show the product. It prices
   // a sample client and never a real one.
-  basis: z.enum(["price-table", "setting", "demonstration"]),
+  basis: z.enum(["price-table", "measured", "setting", "demonstration"]),
   asOf: IsoDate,
   source: text(1, 300),
   /** Generation only: the attempts the figure is priced at. */
   attempts: z.number().int().min(1).optional(),
+  fixedMicros: MarketingUsdMicros.optional(),
+  redoShare: z.number().min(0).max(1).optional(),
+  measured: Measured.optional(),
 });
 export type MarketingCostPart = z.infer<typeof CostPart>;
+
+/** The parts a price table may give: what a provider charges for. */
+const FROM_TABLE = ["generation", "sound", "finishing", "review"];
 
 /** The rules a list of parts keeps, for a row and for a kind of work. */
 function partsRule(r: { typicalCost: number;
@@ -76,8 +97,13 @@ function partsRule(r: { typicalCost: number;
     bad(["parts"], "one figure for each part");
   }
   r.parts.forEach((p, i) => {
-    if (p.basis === "price-table" && p.part !== "generation") {
-      bad(["parts", i, "basis"], "only generation comes from a price table");
+    if (p.basis === "price-table" && !FROM_TABLE.includes(p.part)) {
+      bad(["parts", i, "basis"], "the agents' work is measured, not read "
+        + "from a price table");
+    }
+    if (p.basis === "measured" && (p.part !== "agents" || !p.measured)) {
+      bad(["parts", i, "basis"], "only the agents' work is measured, "
+        + "and it names its runs and their count");
     }
   });
   const all = r.parts.every((p) => p.micros !== null);

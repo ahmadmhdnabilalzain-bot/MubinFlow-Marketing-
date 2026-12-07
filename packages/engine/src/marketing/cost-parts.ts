@@ -57,13 +57,32 @@ export function marketingCostFault(row: Parted, today: string,
 export const marketingPartsTotal = (row: Parted): number =>
   row.parts.reduce((n, p) => n + (p.micros ?? 0), 0);
 
-/** The price in fils of one finished piece of a row: its cost for the
- * units asked (seconds of film; otherwise the row's own length) times
- * the multiplier, at the rate. Null when it cannot be money. */
+/** A row's whole cost for `units` of it: each part for each unit, and
+ * the part that does not grow with the length (`fixedMicros`) once. */
+export const marketingRowCost = (row: Parted, units: number): number =>
+  marketingPartsTotal(row) * units
+  + row.parts.reduce((n, p) => n + (p.fixedMicros ?? 0), 0);
+
+/** Whether a row is an estimate: every part is read from a provider's
+ * price table, measured from runs or entered by the operator, and none
+ * is a demonstration. Only an estimate may price a real client. */
+export const marketingIsEstimate = (row: Parted): boolean =>
+  row.parts.every((p) => p.micros !== null
+    && p.basis !== "demonstration");
+
+/** Fils rounded up to the next whole dirham. */
+export const marketingCeilDirham = (fils: number): number =>
+  Math.ceil(fils / 100) * 100;
+
+/** The price in fils of one finished piece of a row: its whole cost for
+ * the units asked (seconds of film; otherwise the row's own length)
+ * times the multiplier, at the rate, rounded up to the next whole
+ * dirham. Null when it cannot be money. */
 export function marketingPiecePriceFils(row: Row, lengthSeconds:
   number | undefined, multiplier: number, rate: bigint): number | null {
   const units = row.per === "second" ? (lengthSeconds ?? row.defaultLength)
     : row.defaultLength;
-  return marketingUsdToFils(marketingPartsTotal(row) * units, rate,
+  const fils = marketingUsdToFils(marketingRowCost(row, units), rate,
     multiplier);
+  return fils === null ? null : marketingCeilDirham(fils);
 }

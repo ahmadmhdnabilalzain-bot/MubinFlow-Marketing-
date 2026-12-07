@@ -118,13 +118,33 @@ export function scripted(seen: MarketingTask[] = [],
           x.plan = x.holds.some(social) ? await planOf(r, bound,
             opts.excess ?? 0, n + 1) : [];
           const y = x as unknown as { monthlyContent: string;
-            monthlyBoosting: string; unspent?: string };
+            monthlyBoosting: string; unspent?: string;
+            totalMonthly?: string; categories?: unknown[] };
           // a tier's total is the sum of its lines, a month of them
-          const week = (x.plan as { priceEach: string; perWeek: number }[])
-            .reduce((a, q) => a + filsOf(q.priceEach) * q.perWeek, 0);
-          y.monthlyContent = money(Math.floor(week * 30 / 7));
+          const lines = x.plan as { priceEach: string; perWeek: number;
+            presents: string; lengthSeconds?: number;
+            monthlyCount?: number; monthTotal?: string }[];
+          let month = 0;
+          const cats = new Map<string, { presents: string;
+            lengthSeconds?: number; monthlyCount: number; n: number }>();
+          for (const l of lines) {
+            const n = Math.floor(l.perWeek * 30 / 7);
+            l.monthlyCount = n;
+            l.monthTotal = money(filsOf(l.priceEach) * n);
+            month += filsOf(l.priceEach) * n;
+            const k = `${l.presents}/${l.lengthSeconds ?? 0}`;
+            const c = cats.get(k) ?? { presents: l.presents,
+              ...(l.lengthSeconds ? { lengthSeconds: l.lengthSeconds }
+                : {}), monthlyCount: 0, n: 0 };
+            c.monthlyCount += n; c.n += filsOf(l.priceEach) * n;
+            cats.set(k, c);
+          }
+          y.monthlyContent = money(month);
+          y.categories = [...cats.values()].map(({ n, ...c }) =>
+            ({ ...c, total: money(n) }));
           if (cap) y.monthlyBoosting = money(Math.round(filsOf(
             cap.boostingAndOthers) * [0.25, 0.5, 1][n]!));
+          y.totalMonthly = money(month + filsOf(y.monthlyBoosting));
           y.unspent = "The rest of the sums you entered stays unspent.";
           // a sum too small to hold a piece holds no publishing action
           if (x.plan.length === 0) {

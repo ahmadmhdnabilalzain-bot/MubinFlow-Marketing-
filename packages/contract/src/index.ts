@@ -148,6 +148,7 @@ export * from "./marketing-product-stored";
 export * from "./marketing-product-switch";
 export * from "./marketing-promises";
 export * from "./marketing-public-figures";
+export * from "./marketing-recommendation-totals";
 export * from "./marketing-registry";
 export * from "./marketing-rhythm";
 export * from "./marketing-site-address";

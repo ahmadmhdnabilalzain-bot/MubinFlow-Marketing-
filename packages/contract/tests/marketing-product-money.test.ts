@@ -39,8 +39,10 @@ describe("cost table", () => {
     ["a part with no source", "rows.0.parts.0.source", undefined],
     ["a part with no date", "rows.0.parts.0.asOf", undefined],
     ["a cost that is not its parts' sum", "rows.0.typicalCost", 5],
-    ["a setting passed off as a price", "rows.0.parts.1.basis",
-      "price-table", "rows.0.parts.1.basis"],
+    ["the agents' work read from a price table", "rows.0.parts.3.basis",
+      "price-table", "rows.0.parts.3.basis"],
+    ["a measure with no runs named", "rows.0.parts.3.basis",
+      "measured", "rows.0.parts.3.basis"],
     ["a part named twice", "rows.0.parts.1.part", "generation",
       "rows.0.parts"],
   ]);

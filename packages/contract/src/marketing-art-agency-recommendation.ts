@@ -16,6 +16,7 @@ import {
 } from "./marketing-product-ids";
 import { MarketingTargetOpen, MarketingTargetRow } from
   "./marketing-targets";
+import { marketingCheckTotals } from "./marketing-recommendation-totals";
 
 /** The nine disciplines and the agent that assesses each. */
 export const MARKETING_ASSESSMENT_MAKERS = {
@@ -90,7 +91,20 @@ const Piece = z.strictObject({
   /** The price of one piece in AED: its cost times the multiplier.
    * None while the tier says its prices are to follow. */
   priceEach: Money.optional(),
+  /** Pieces of this line in a month, and the line's month in AED:
+   * that count times `priceEach`. Stated with the price. */
+  monthlyCount: z.number().int().min(1).optional(),
+  monthTotal: Money.optional(),
   reason: marketingProse(200),
+});
+
+/** A category of the month, as the client reads it: "12 carousels",
+ * "4 short films of 30 seconds", and what the category comes to. */
+const Category = z.strictObject({
+  presents: Piece.shape.presents,
+  lengthSeconds: z.number().int().min(1).max(600).optional(),
+  monthlyCount: z.number().int().min(1),
+  total: Money,
 });
 
 // A service sold apart from content, with its own monthly price.
@@ -110,6 +124,10 @@ const Tier = z.strictObject({
   // Set where a cost is not yet set by the operator or measured: the
   // plan stands with its reasons and counts, and no price is stated.
   pricesToFollow: z.literal(true).optional(),
+  // The option's total for a month in AED: its pieces, each service
+  // and the boosting sum; and the month of each category of piece.
+  totalMonthly: Money.optional(),
+  categories: z.array(Category).optional(),
   // One line: what is left of the client's sums where the tier is under.
   unspent: marketingProse(200).optional(),
   // Each service apart from content, as a line of its own: never
@@ -203,6 +221,7 @@ function checkPlan(b: Body, t: Body["tiers"][number], i: number,
     bad(["tiers", i, "monthlyContent"],
       "a tier whose prices are to follow has no content sum yet: 0.00");
   }
+  marketingCheckTotals(t, i, bad);
   const svc = new Set<string>();
   t.services.forEach((x, j) => {
     if (svc.has(x.workId)) {

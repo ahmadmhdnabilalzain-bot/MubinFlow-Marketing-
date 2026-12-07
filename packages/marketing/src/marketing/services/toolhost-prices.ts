@@ -5,12 +5,13 @@
 // of them, are its content sum. Where there is no price list
 // or no cost table nothing is enforced, as for the sizing.
 import {
-  marketingCostFault, marketingFilsToMoney, marketingMoneyToFils,
-  marketingPartsTotal, marketingPiecePriceFils, marketingRateScaled,
-  marketingUsdToFils,
+  marketingCeilDirham, marketingCostFault, marketingFilsToMoney,
+  marketingMoneyToFils, marketingPartsTotal, marketingPiecePriceFils,
+  marketingRateScaled, marketingUsdToFils,
 } from "@payroll/engine/marketing";
 import {
-  MARKETING_LIFECYCLE, marketingHiddenNameIn,
+  MARKETING_LIFECYCLE, marketingCheckTotals, marketingHiddenNameIn,
+  marketingMonthlyCount,
 } from "@payroll/contract";
 import type { MarketingCostTable } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
@@ -52,7 +53,7 @@ function faultOf(t: PricedTier, c: Ctx): string | null {
 }
 
 function linesOf(t: PricedTier, c: Ctx): string | null {
-  let week = 0;
+  let month = 0;
   for (const x of t.plan) {
     const row = c.table.rows.find((r) => r.kind === x.kind)!;
     const each = marketingPiecePriceFils(row, x.lengthSeconds,
@@ -62,9 +63,8 @@ function linesOf(t: PricedTier, c: Ctx): string | null {
         + `${x.priceEach}; its cost times ${c.multiplier} is AED `
         + money(each);
     }
-    week += each * x.perWeek;
+    month += each * marketingMonthlyCount(x.perWeek);
   }
-  const month = Math.floor(week * 30 / 7);
   if (month !== fils(t.monthlyContent)) {
     return `the ${t.tier} tier's pieces come to AED ${money(month)} a `
       + `month and its content sum is AED ${t.monthlyContent}: the sum `
@@ -72,15 +72,24 @@ function linesOf(t: PricedTier, c: Ctx): string | null {
   }
   for (const s of t.services ?? []) {
     const w = c.table.works!.find((x) => x.id === s.workId)!;
-    const price = marketingUsdToFils(marketingPartsTotal(w), c.rate,
+    const raw = marketingUsdToFils(marketingPartsTotal(w), c.rate,
       c.multiplier);
+    const price = raw === null ? null : marketingCeilDirham(raw);
     if (price === null || price !== fils(s.priceMonthly ?? "")) {
       return `the ${t.tier} tier prices ${s.service} at AED `
         + `${s.priceMonthly} a month; its cost times ${c.multiplier} `
         + `is AED ${money(price)}`;
     }
   }
-  return null;
+  return totalsOf(t);
+}
+
+/** The first figure of a priced tier that is not what its lines make
+ * it: each line's month, each category and the option's total. */
+function totalsOf(t: PricedTier): string | null {
+  const said: string[] = [];
+  marketingCheckTotals(t as never, 0, (_at, m) => said.push(m), true);
+  return said[0] === undefined ? null : `the ${t.tier} tier: ${said[0]}`;
 }
 
 /** The refusal for a tier whose prices are not its cost times the

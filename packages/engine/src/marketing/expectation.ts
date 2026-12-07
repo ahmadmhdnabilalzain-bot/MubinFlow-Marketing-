@@ -8,7 +8,9 @@ import type {
 } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
-import { marketingCostFault, marketingPartsTotal } from "./cost-parts";
+import {
+  marketingCeilDirham, marketingCostFault, marketingRowCost,
+} from "./cost-parts";
 import {
   marketingFilsToMoney,
   marketingIsMultiplier,
@@ -103,10 +105,12 @@ function candidates(i: MarketingExpectationInput, rate: bigint) {
     const weight = i.mix.weights.find((w) => w.kind === kind)?.weight;
     const row = i.costTable.rows.find((r) => r.kind === kind);
     const units = i.unitsEach?.[kind] ?? row?.defaultLength ?? 1;
-    const cost = (row ? marketingPartsTotal(row) : 0) * units;
+    const cost = row ? marketingRowCost(row, units) : 0;
     if (!Number.isSafeInteger(cost)) return null;
-    const pieceFils = marketingUsdToFils(cost, rate, i.multiplier);
-    if (pieceFils === null) return null;
+    const raw = marketingUsdToFils(cost, rate, i.multiplier);
+    if (raw === null) return null;
+    // a price is rounded up to the next whole dirham
+    const pieceFils = marketingCeilDirham(raw);
     const why = whyOut(kind, can, weight, row, cost, pieceFils);
     if (why || !row || weight === undefined) {
       left.push({ kind, reason: why ?? "It cannot be priced." });

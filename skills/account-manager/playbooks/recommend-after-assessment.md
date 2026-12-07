@@ -108,6 +108,13 @@ the summary, in one line.
     ceilings: a tier's content total is the sum of its lines for a
     month, its boosting stays at or under the sum entered, and where a
     tier is under either it says in one line what is left unspent.
+    Every priced line states `monthlyCount` (its weekly count over a
+    month: weekly times 30 over 7, whole pieces) and `monthTotal`
+    (that count times its price). The tier states `categories` (one
+    for each kind and length, with its count in the month and its
+    total) and `totalMonthly`: its content sum, each service and its
+    boosting sum. The product refuses another figure and names the
+    right one.
     Each tier carries its own targets: the rows the performance lead or
     the analyst made for that tier with `targets_project`, unchanged
     (the host refuses rows that differ from the record), with the "no

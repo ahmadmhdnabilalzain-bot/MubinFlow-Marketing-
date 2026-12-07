@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
-  marketingFlagger, marketingScriptedClassifier, marketingTaskId,
+  marketingCeilDirham, marketingPartsTotal, marketingPiecePriceFils,
+  marketingRateScaled, marketingUsdToFils,
+} from "@payroll/engine/marketing";
+import {
+  marketingFixture, marketingFlagger, marketingScriptedClassifier, marketingTaskId,
   marketingTodoOf, marketingToolHost,
 } from "../../../src/marketing";
 import type { MarketingStep } from "@payroll/engine/marketing";
@@ -13,8 +17,9 @@ import {
 
 const ask = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
-const PRICING = async () => ({ multiplier: 5,
-  rate: { aedPerUsd: "3.6725", date: "2026-12-06", source: "fixture" } });
+const PRICING_RATE = { aedPerUsd: "3.6725", date: "2026-12-06",
+  source: "fixture" };
+const PRICING = async () => ({ multiplier: 5, rate: PRICING_RATE });
 
 async function rig(budget = "5000.00") {
   const r = await m2aRig();
@@ -50,14 +55,69 @@ const signAll = async (r: Rig, except = "") => {
       { signOff: { by, date: "2026-12-06" } });
   }
 };
-const recommendation = (edit?: (b: any) => void) => {
+const money = (n: number) =>
+  `${Math.floor(n / 100)}.${String(n % 100).padStart(2, "0")}`;
+const fils = (m: string) => Number(m.replace(".", ""));
+
+/** The price of each line and service, as the product makes them: the
+ * cost times five at the day's rate, up to the next dirham. */
+function priceLines(b: any) {
+  const table: any = marketingFixture("cost-table");
+  const rate = marketingRateScaled(PRICING_RATE)!;
+  for (const t of b.tiers) {
+    for (const x of t.plan) {
+      const row = table.rows.find((r: any) => r.kind === x.kind);
+      x.priceEach = money(marketingPiecePriceFils(row, x.lengthSeconds, 5,
+        rate)!);
+    }
+    for (const x of t.services) {
+      const w = table.works.find((y: any) => y.id === x.workId);
+      x.priceMonthly = money(marketingCeilDirham(marketingUsdToFils(
+        marketingPartsTotal(w), rate, 5)!));
+    }
+  }
+}
+
+/** What follows from the prices: a month of each line, each category,
+ * the content sum and the option's total. */
+function totals(b: any) {
+  for (const t of b.tiers) {
+    if (t.pricesToFollow) continue;
+    const cats = new Map<string, any>();
+    let month = 0;
+    for (const x of t.plan) {
+      const n = Math.floor(x.perWeek * 30 / 7);
+      x.monthlyCount = n; x.monthTotal = money(fils(x.priceEach) * n);
+      month += fils(x.priceEach) * n;
+      const k = `${x.presents}/${x.lengthSeconds ?? 0}`;
+      const c = cats.get(k) ?? { presents: x.presents, monthlyCount: 0,
+        sum: 0, ...(x.lengthSeconds ? { lengthSeconds: x.lengthSeconds }
+          : {}) };
+      c.monthlyCount += n; c.sum += fils(x.priceEach) * n; cats.set(k, c);
+    }
+    const services = t.services.reduce((n: number, x: any) =>
+      n + fils(x.priceMonthly), 0);
+    t.monthlyContent = money(month);
+    t.categories = [...cats.values()].map(({ sum, ...c }) =>
+      ({ ...c, total: money(sum) }));
+    t.totalMonthly = money(month + services + fils(t.monthlyBoosting));
+  }
+}
+
+/** The recommendation: `edit` changes it before its totals follow from
+ * its prices; `after` changes it once they have. */
+const recommendation = (edit?: (b: any) => void,
+  after?: (b: any) => void) => {
   const s = submission("agency-recommendation", 1, "draft");
   // the client's sums are ceilings; a tier's total is the sum of its lines
   const boost = ["200.00", "400.00", "800.00"];
   (s.document.body as any).tiers.forEach((t: any, i: number) => {
     t.monthlyBoosting = boost[i]!;
   });
+  priceLines(s.document.body);
   edit?.(s.document.body);
+  totals(s.document.body);
+  after?.(s.document.body);
   return s;
 };
 
@@ -134,7 +194,7 @@ describe("the host and the recommendation", () => {
         b.tiers[1].plan[0].priceEach = "1.00";
       })));
       expect(said(a)).toMatch(/prices a picture-post at AED 1.00; its cost/);
-      expect(said(a)).toMatch(/times 5 is AED 8.03/);
+      expect(said(a)).toMatch(/times 5 is AED 9.00/);
     });
   it("refuses a service price that is not five times its cost",
     async () => {
@@ -144,7 +204,7 @@ describe("the host and the recommendation", () => {
       const a = ask(await host.call("artifact_submit", recommendation((b) => {
         b.tiers[1].services[0].priceMonthly = "100.00";
       })));
-      expect(said(a)).toMatch(/prices search at AED 100.00 a month.*137.72/);
+      expect(said(a)).toMatch(/prices search at AED 100.00 a month.*138.00/);
     });
   it("refuses a service whose cost is not in the table", async () => {
     const r = await rig("50000.00");
@@ -319,10 +379,9 @@ describe("a client with no budget entered", () => {
     const r = await noBudgetRig();
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
-    const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      b.tiers[1].monthlyContent = "751.00";
-    })));
-    expect(said(a)).toMatch(/pieces come to AED 750.12 a month/);
+    const a = ask(await host.call("artifact_submit", recommendation(
+      undefined, (b) => { b.tiers[1].monthlyContent = "751.00"; })));
+    expect(said(a)).toMatch(/content sum is the sum of the months of its/);
   });
   it("starts nothing that spends", async () => {
     const r = await noBudgetRig();
