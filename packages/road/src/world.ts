@@ -56,6 +56,11 @@ const plainText: MarketingIntakeReader = async (i) => {
     reason: "unreadable" }; }
 };
 
+/** The road's configuration once the operator turns Meta on. */
+export const ROAD_WITH_META: HostConfigInput = { ...ROAD_CONFIG,
+  connectors: { ...ROAD_CONFIG.connectors, meta: { on: true,
+    app: { idSecret: "meta-id", secretSecret: "meta-secret" } } } };
+
 export type RoadOptions = { db: SqlRunner; start: string;
   config?: HostConfigInput;
   http?: Record<string, unknown>; root?: string };
@@ -63,7 +68,8 @@ export type RoadOptions = { db: SqlRunner; start: string;
 /** Opens the world. `stop()` ends the worker loop and the host. */
 export async function openWorld(o: RoadOptions) {
   const time = makeTime(o.start);
-  const hooks: { callback?: (b: string, s: string) => Promise<{ ok: boolean }> } = {};
+  const hooks: { callback?: (b: string, s: string) =>
+    Promise<{ ok: boolean }> } = {};
   const seen: MarketingTask[] = [];
   const said: { tool: string; text: string }[] = [];
   const c = parseConfig(o.config ?? ROAD_CONFIG);

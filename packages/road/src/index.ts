@@ -8,3 +8,5 @@ export * from "./open-client";
 export * from "./decide";
 export * from "./media";
 export * from "./pieces";
+export * from "./figures";
+export * from "./road";

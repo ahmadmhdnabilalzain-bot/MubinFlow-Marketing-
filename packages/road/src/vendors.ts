@@ -104,3 +104,62 @@ export function scriptedStripe(webhookSecret: string) {
   };
   return { http, sessions, event };
 }
+
+/** A scripted Meta for the client's Instagram account: the account
+ * and its permissions, the writes of a post, and thirty days of
+ * figures that `reach(day)` and `post(ageHours)` give. */
+import { igMeta as igWrites } from "../../connect-meta/tests/wkit";
+import { healthy as metaHealthy, json as metaJson, on as metaOn,
+  scripted as metaScript } from "../../connect-meta/tests/kit";
+
+export function scriptedMeta(o: { reach: (day: string) => number;
+  postReach: (ageHours: number, nth: number) => number;
+  now: () => number }) {
+  const writes = igWrites();
+  const posted: { id: string; at: number }[] = [];
+  const q = (u: URL, k: string) => u.searchParams.get(k) ?? "";
+  const insights = metaOn("2001/insights", (u) => {
+    const m = q(u, "metric");
+    if (m === "online_followers") return metaJson(200, { data: [{
+      name: m, period: "lifetime", values: [{ value: { "14": 90 } }] }] });
+    if (m === "follower_demographics") return metaJson(200, { data: [{
+      name: m, total_value: { breakdowns: [{ dimension_keys: ["timeframe",
+        q(u, "breakdown")], results: [{ dimension_values: ["THIS_MONTH",
+          "AE"], value: 7 }] }] } }] });
+    const day = new Date(Number(q(u, "since")) * 1000).toISOString()
+      .slice(0, 10);
+    return metaJson(200, { data: m.split(",").map((name) => ({ name,
+      period: "day", total_value: { value: name === "reach"
+        ? o.reach(day) : 40 } })) });
+  });
+  const media = metaOn("2001/media", (_u, r) => r.method !== "GET"
+    ? undefined : metaJson(200, { data: posted.map((p) => ({ id: p.id,
+      media_type: "IMAGE", media_product_type: "FEED",
+      timestamp: new Date(p.at).toISOString().replace("Z", "+0000"),
+      permalink: `https://www.instagram.com/p/${p.id}/`, like_count: 5,
+      comments_count: 1 })) }));
+  const postInsights = metaOn(/^\d+\/insights$/, (u) => {
+    const id = u.pathname.split("/").at(-2)!.replace(/^v[\d.]+/, "");
+    const nth = posted.findIndex((x) => u.pathname.includes(x.id));
+    const p = posted[nth];
+    void id;
+    const age = p ? (o.now() - p.at) / 3_600_000 : 0;
+    return metaJson(200, { data: q(u, "metric").split(",")
+      .filter((n) => n !== "saved").map((name) => ({ name,
+        period: "lifetime", values: [{ value: name === "reach"
+          ? o.postReach(age, nth) : 3 }] })) });
+  });
+  // what the platform now holds: a post is listed once it is published
+  const published = metaOn("2001/media_publish", (_u, r) => {
+    if (r.method !== "POST") return undefined;
+    const form = new URLSearchParams(new TextDecoder().decode(r.body));
+    void form;
+    const id = String(18001 + posted.length);
+    posted.push({ id, at: o.now() });
+    return metaJson(200, { id });
+  });
+  const s = metaScript(published, ...writes.handlers, insights, media,
+    postInsights);
+  void metaHealthy;
+  return { http: s.http, seen: s.seen, writes: writes.seen, posted };
+}
