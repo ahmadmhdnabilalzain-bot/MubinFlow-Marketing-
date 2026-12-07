@@ -166,6 +166,95 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
+**HANDOVER TO A NEW ACCOUNT (2026-12-07, 09:30 UTC). READ THIS
+FIRST.** The owner is moving to another account and carries on
+from there. A new lead cannot reach this account's sub-sessions:
+their work is on their branches, which they keep pushing until
+they finish. Nothing of a client is in the repository; the
+example client's documents were given to the owner in chat.
+
+*Where the work is.* The lead branch is
+`claude/zen-fermi-i987q2`; it is merged into `main` at this
+handover. Every unit listed below as MERGED passed the lead's
+own full check (`npm run check`, which fetches the studio's
+assets and must end "rendered tests: N ran, none skipped").
+
+*What is finished.* No phase is accepted by the owner. Phase 1
+ran end to end on the example client with real models and the
+owner refused it (see the next block). Phases 2 to 6 are built
+and merged in large part and proved only on scripted agents and
+platforms (`packages/road` walks sign-up to a month's invoice).
+
+*The owner's directions of 2026-12-07, all open, in order of
+priority* (`LEDGER.md` 4bl to 4bs; his words in
+`docs/direction/2026-12-07-owner-direction-53.md` to `-57.md`):
+
+1. The whole site is read; the accounts in a site's footer are
+   the client's and are looked at; five leaders always; no
+   question to the client that reading would answer. Brief
+   `docs/briefs/p1-owner-corrections.md` part C, branch
+   `claude/p1-coverage` (nothing pushed at the handover).
+2. The client reads a short commercial proposal, the study is
+   an appendix; every platform weighed, two, three and four
+   platforms by option, each option a mix with stories; Arabic
+   only where the client's posts are Arabic or the box is
+   ticked; nothing about agents, runs or cost to a client. Same
+   brief, part S, branch `claude/p1-proposal` (first step
+   pushed, 020d4065).
+3. Each of the three options shows its total price: five times
+   the whole cost, the cost built only from a real run's
+   measurement or a provider's dated price table. Brief
+   `docs/briefs/p2-prices-shown.md`, branch
+   `claude/p2-prices-shown` (measurement scripts pushed,
+   7db964d5; no figure yet). The owner is waiting for the
+   measured figures, with a column for a cheaper model on the
+   routine roles: that choice is his.
+4. The client is asked six tick boxes at set-up and nothing
+   else (prices or offers; WhatsApp or platform messages; the
+   licence's emirate or the whole UAE; who replies to messages;
+   who replies to comments; consider Arabic). Part C builds the
+   group; no agent writes questions any more.
+5. NOT YET BRIEFED (`LEDGER.md` 4bs): monthly terms only, with
+   an email a week before the month ends asking whether to
+   extend, nothing renewing by itself; sign-up by mobile number
+   and email with a code sent to the email; the application is
+   independent and takes its design (colours, visuals,
+   interface) from the owner's other repository
+   `ahmadmhdnabilalzain-bot/MubinFlow` (public; read it and
+   restyle `apps/web` to it); a MubinFlow client sees this
+   product's insights there in a tab that carries the product's
+   name; the name is the owner's to choose (offer a short list
+   with domains checked); WhatsApp's embedded sign-up as a
+   connect button was offered, not answered.
+6. OWED TO THE OWNER, asked for and not yet done: pictures of
+   the application's screens (run `apps/web` on a demo folder:
+   `apps/web/scripts/make-demo-run.ts`, the e2e kit shows how a
+   server is started; phone and desktop, English and Arabic).
+7. After 1 to 4 are merged: run the example client again with
+   real models (from outside the repository, as before) and give
+   the owner two things: the proposal as the client reads it,
+   and a separate operator note with runs and cost. Only the
+   owner confirms Phase 1.
+
+*Other work in flight, to check and merge when green.*
+`claude/p6-road` (afb801a3: the road with `film_finish` walked;
+it carries `claude/p4-finish-tool-2` 7bf63183, finishing as
+queued units, words on screen, loudness set at export, which
+conflicts with the lead in `packages/host-prod` and is resolved
+there); `claude/p6-host-2` (8371369a, its last items).
+
+*Small things owed.* Target rows in an option when no baseline
+exists; `tools/run-costs.mjs` reads the role wrongly; identity
+sessions on the production host are in memory; the sign-up's
+email proof is scripted; the viewer is not connected on the
+host; `docs/owner/keys-and-accounts.md` lists every key and the
+sixteen decisions that are the owner's.
+
+*Keys.* None has been given. The owner was asked, in this
+order, for: the model provider's API key, Meta, Higgsfield,
+OpenAI, Google. A key is taken only through the secure form,
+never in chat.
+
 **PHASE 1 IS NOT ACCEPTED BY THE OWNER (2026-12-07, `LEDGER.md`
 4bl).** He read the example client's result and found: too little
 of the site read, the social accounts linked in the site's footer
