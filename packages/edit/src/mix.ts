@@ -39,10 +39,9 @@ export async function mixSound(t: Timeline, placed: Placed[],
   const fps = t.canvas.fps;
   const used: string[] = [];
   const legs: Leg[] = [];
-  const input = (src: string) => {
-    if (!used.includes(src)) used.push(src);
-    return used.indexOf(src);
-  };
+  // one input for each leg: one input read by several legs of a graph
+  // stalls FFmpeg (found when a source is cut into three clips)
+  const input = (src: string) => used.push(src) - 1;
   for (const p of placed) {
     const c = p.clip;
     const heard = infos.get(c.source)?.audio && !c.audio.mute

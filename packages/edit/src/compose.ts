@@ -32,6 +32,28 @@ export function lay(work: string): string {
 
 type Conformed = Map<string, string>;
 
+/** One layer alone for `frames` frames over a flat plate (a solid
+ * colour movie), so the layer's own transparency can be recovered by
+ * rendering it over two plates. */
+export function layerComposition(t: Timeline, l: Timeline["layers"][number],
+  plate: string): Record<string, unknown> {
+  const { width: w, height: h, fps } = t.canvas;
+  const frames = Math.max(1, Math.round(l.seconds * fps));
+  return { title: l.id, canvas: { width: w, height: h, fps, frames },
+    safe: { top: Math.round(h * 0.1), bottom: Math.round(h * 0.1),
+      left: Math.round(w * 0.06), right: Math.round(w * 0.06) },
+    fonts: FONTS.map(([id, lang, weight, f]) => ({ id, lang, weight,
+      file: `../assets/fonts/${f}.woff2`, ...(lang === "ar"
+        ? { scale: 1.17 } : {}) })),
+    sources: [{ id: "plate", kind: "footage", path: plate, fps }],
+    tracks: [{ id: "plate", clips: [{ id: "plate-c", component: "picture",
+      from: 0, to: frames - 1, layer: 0, props: { source: "plate",
+        scrim: "none", fadeIn: 0 } }] },
+    { id: "layer", clips: [{ id: l.id, component: l.component, from: 0,
+      to: frames - 1, layer: 500, props: l.props }] }],
+    cues: [], joins: [], finish: [], render: { blurSamples: 1 } };
+}
+
 /** The studio composition (a plain object) for a timeline. */
 export function composition(t: Timeline, conformed: Conformed,
   mix: string | null): Record<string, unknown> {

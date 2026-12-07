@@ -31,7 +31,8 @@ export type Rendered = { ok: true; mode: Mode; engine?: EngineTag;
     seconds: number }[] };
 export type Refused = { ok: false; refusals: Refusal[] };
 
-export type Ctx = { files: Map<string, string>; infos: Map<string, SourceInfo> };
+export type Ctx = { files: Map<string, string>;
+  infos: Map<string, SourceInfo> };
 
 /** Resolves and measures the sources; refuses what is missing. */
 export async function sources(t: Timeline, base: string):

@@ -13,6 +13,7 @@ import { buildJob, DEFAULT_EXPORT, type Device, type ExportSettings,
   type LayerFile } from "./blender-job";
 import { writeOcio } from "./blender-ocio";
 import type { FinishingEngine } from "./finishing";
+import { ffmpeg } from "./ff";
 import { loudnessOf } from "./probe";
 import { checkRanges, sources, type Ctx, type EngineTag, type Refused,
   type Rendered, type RenderOptions } from "./render";
@@ -68,6 +69,16 @@ async function sha(file: string) {
   return createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 }
 
+/** Blender writes the time it ran into the file. A stream copy
+ * without that tag makes the same film the same bytes: the only thing
+ * FFmpeg does here, and it does not touch the picture or the sound. */
+async function stamp(raw: string, out: string) {
+  await ffmpeg(["-i", raw, "-map", "0", "-c", "copy", "-map_metadata",
+    "-1", "-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a",
+    "+bitexact", "-movflags", "+faststart", out]);
+  fs.rmSync(raw);
+}
+
 export function blenderEngine(o: BlenderOptions = {}): FinishingEngine {
   const info = { id: "blender-vse", tier: "professional" as const,
     note: "Blender sequencer and compositor, without a screen: the "
@@ -109,9 +120,11 @@ async function render(t: Timeline, ro: RenderOptions, o: BlenderOptions,
   const out = path.join(ro.work, draft ? "draft.mp4" : "film.mp4");
   const exp = { ...(o.export ?? DEFAULT_EXPORT), ...(draft
     ? { preset: "REALTIME" as const, quality: "MEDIUM" as const } : {}) };
-  const a = await go(py, t, ro, ctx, { layers: o.layers ?? {}, exp, out,
-    stills, gpus, draft });
+  const raw = `${out}.blender.mp4`;
+  const a = await go(py, t, ro, ctx, { layers: o.layers ?? {}, exp,
+    out: raw, stills, gpus, draft });
   if (!a.ok) return a;
+  if (!stills.length) await stamp(raw, out);
   return done(t, ro, a, { out, stills, draft, info, exp });
 }
 

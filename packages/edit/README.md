@@ -77,6 +77,21 @@ that implements the interface and is passed to `createMarketingEdit`
 as `engine`; nothing else changes. It would take the timeline and
 what a conform needs, and give back the same measures and frames.
 
+### The two professional engines (phase 4)
+
+- **Blender** (`src/blender.ts`, `engines/blender/`): working and
+  proved with frames; see `docs/finishing-blender.md`. Needs Blender's
+  Python (`packages/studio/three-d/scripts/install-blender.sh`).
+- **DaVinci Resolve Studio** (`src/resolve.ts`, `engines/resolve/`):
+  written against the scripting document and proved against a recorded
+  stand-in only; see `docs/finishing-resolve.md`.
+
+Both answer `engine`, `draft` and a `report` (device, version). The
+timeline gained `reframe` on a clip (a window into the source) and
+`duck` on a sound item; the draft engine crops a reframe and does not
+duck. `mix.ts` now reads each leg from its own input (one input read
+by three legs stalled FFmpeg).
+
 ## Interchange
 
 The timeline leaves in the forms professional software reads:

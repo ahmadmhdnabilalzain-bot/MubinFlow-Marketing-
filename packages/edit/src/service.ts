@@ -213,7 +213,8 @@ async function render(d: EditDeps, raw: unknown) {
   const frames = await Promise.all(r.frames.map(async (f) => ({
     ref: await d.files.keep(f.path, "media"), atMs: f.atMs })));
   return { ok: true as const, frames, measures: r.measures, plan: r.plan,
-    engine: engine.info, draft: engine.info.tier === "draft" || r.mode === "draft",
+    engine: engine.info,
+    draft: engine.info.tier === "draft" || r.mode === "draft",
     file: r.file ? await d.files.keep(r.file, "media") : null };
 }
 
