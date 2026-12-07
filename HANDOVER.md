@@ -363,6 +363,26 @@ proof on the owner's own company.
   example client with real models is running; what only a key
   can prove (the client's own Meta figures, the leaders' public
   figures through Google and the data provider) waits for keys.
+- MERGED 2026-12-07 05:00 UTC after the lead's check:
+  `claude/p6-host` (`packages/host-prod`: one configuration, as
+  data, builds the whole product on PostgreSQL: every connector
+  behind one registry with one durable ledger, the worker
+  service on the queue, health, alerts, payments, the vault
+  sealed from named variables; commands `migrate`, `app`,
+  `worker`; a compose file for local use; a report of every part
+  as on, off or not connected). Not run against a real
+  PostgreSQL here; nothing deployed.
+- THE EXAMPLE CLIENT, third real-model run (website only): brief
+  signed as awaiting the client, questions written, dossier
+  signed, nine assessments signed, the recommendation written
+  with three tiers as plans and reviewed by six heads in one
+  round. It stopped at the managing director's sign-off: the
+  document with its reviews was longer than one tool answer can
+  carry. `claude/p2-read-in-parts` fixes reading; and
+  `claude/p2-costs-measured` stops a real client's tier being
+  priced from a demonstration cost (the tiers came out at AED 229
+  to 1,036 a month while the study alone used about 53 US dollars
+  of model time).
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on
