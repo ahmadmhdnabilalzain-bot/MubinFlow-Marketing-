@@ -221,3 +221,28 @@ describe("removing", () => {
         ok: false, code: "operation-not-offered" });
     });
 });
+
+describe("secrets in messages", () => {
+  it("Snapchat's words never carry the token, refresh token, key or iv",
+    async () => {
+      const h = takes();
+      const r = rig([(q, u) => {
+        if (q.method !== "POST" || !/spotlights$/.test(u.pathname)) return;
+        const { created } = h.seen;
+        return json(400, { error_code: "VALIDATION", display_message:
+          `${q.headers.authorization} ${created[0].key} ${created[0].iv}` });
+      }, ...h.handlers]);
+      await link(r, { refreshToken: r.refresh });
+      const a: any = await go(r, post("short-video", [FILE], "x"));
+      expect(a).toMatchObject({ ok: false, code: "platform-error" });
+      expect(a.message.startsWith("Snapchat said:")).toBe(true);
+      for (const s of [r.token, r.refresh, h.seen.created[0].key,
+        h.seen.created[0].iv]) expect(a.message).not.toContain(s);
+      expect(a.message).toContain("[secret]");
+      // Snapchat's own refusal is final: a repeat sends nothing more.
+      const n = r.seen.length;
+      expect(await go(r, post("short-video", [FILE], "x")))
+        .toMatchObject({ ok: false, code: "platform-error" });
+      expect(r.seen).toHaveLength(n);
+    });
+});
