@@ -23,11 +23,7 @@ export async function makeMedia(r: Road) {
     + "bought. The still came out a PNG and was written as the JPEG of "
     + "Instagram's feed profile by the finishing package's picture "
     + "export, and passed that profile's checker.",
-  { picture: r.refs.picture, film: r.refs.film },
-  "host-prod (it builds the finishing runners and drops them, so the "
-    + "act export-picture of film_finish is not reachable on the host): "
-    + "the road calls the export function itself; and the host has no "
-    + "studio layout renderer for a ratio the master is not");
+  { picture: r.refs.picture, film: r.refs.film });
 }
 
 export async function turnMetaOn(r: Road) {

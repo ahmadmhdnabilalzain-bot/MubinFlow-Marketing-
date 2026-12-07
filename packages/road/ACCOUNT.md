@@ -107,10 +107,7 @@ made on the studio; nothing was bought. The still came out a PNG and was
 written as the JPEG of Instagram's feed profile by the finishing package's
 picture export, and passed that profile's checker.
 
-**Does not fit:** host-prod (it builds the finishing runners and drops them,
-so the act export-picture of film_finish is not reachable on the host): the
-road calls the export function itself; and the host has no studio layout
-renderer for a ratio the master is not- picture: rimal-cafe-e55572/media/cc66646a46b74ab465c192ba.jpg
+- picture: rimal-cafe-e55572/media/cc66646a46b74ab465c192ba.jpg
 - film: rimal-cafe-e55572/media/55a3698c30150dd9864652b1.mp4
 
 ## Meta on
