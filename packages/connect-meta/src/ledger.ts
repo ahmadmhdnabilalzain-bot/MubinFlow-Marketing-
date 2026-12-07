@@ -191,7 +191,9 @@ async function run(ctx: MetaCtx, client: string, key: string, op: string,
  * final, and sends nothing; any answer of Meta's clears it. */
 export async function sendOnce<T extends Result>(steps: Steps, name: string,
   f: () => Promise<T>): Promise<T | ReturnType<typeof outcomeUnknown>> {
-  const k = `sending:${name}`;
+  // A step name stays within what a durable ledger keeps (80).
+  const k = `sending:${name.length > 40 ? createHash("sha256")
+    .update(name).digest("hex").slice(0, 16) : name}`;
   if (steps.get(k) === "1") return outcomeUnknown();
   await steps.set(k, "1");
   const r = await f();

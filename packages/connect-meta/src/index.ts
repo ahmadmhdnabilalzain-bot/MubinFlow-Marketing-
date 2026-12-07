@@ -1,4 +1,4 @@
-// Meta's connector, reading side: Instagram and Facebook figures for a
+// Meta's connector: Instagram and Facebook figures for a
 // client, and public figures for Instagram through the client's own
 // grant. Every writing operation is refused `operation-not-offered`.
 import {
@@ -9,6 +9,7 @@ import {
 import {
   GRAPH_VERSION, type MetaCtx, type MetaOptions,
 } from "./ctx";
+import { adsExtras, adsResults, metaAds } from "./ads";
 import { fetchHttp, withTimeout } from "./http";
 import { memoryLedger } from "./ledger";
 import { Seen } from "./seen";
@@ -31,6 +32,7 @@ const NOT_OFFERED = "this connector does not offer it in this release";
 export function createMetaConnector(o: MetaOptions): {
   connector: MarketingConnector; publicFigures: MarketingPublicFigures;
   signIn: ReturnType<typeof metaSignIn>;
+  ads: ReturnType<typeof adsExtras>;
 } {
   const ctx: MetaCtx = { o, version: o.version ?? GRAPH_VERSION,
     http: withTimeout(o.http ?? fetchHttp, o.timeoutMs ?? 30_000),
@@ -43,15 +45,18 @@ export function createMetaConnector(o: MetaOptions): {
       ? marketingRefuse("not-permitted", "the action worker alone writes")
       : marketingRefuse("operation-not-offered", `${name}: ${NOT_OFFERED}`);
   };
-  // Campaigns, audiences, boosts and limits wait for a later unit.
   const offered = ["publish", "removePost", "reply", "moderate",
-    "listConversations"];
-  const others = ["readSpend", "readInvoices", "handleCallback",
+    "listConversations", "createCampaign", "updateCampaign", "activate",
+    "pause", "setAccountLimit", "boost", "createAudience", "raiseTotal"];
+  const others = ["handleCallback",
     ...MARKETING_WRITING_METHODS].filter((n) => !offered.includes(n));
+  const reads = metaReads(ctx);
   const port = { ...Object.fromEntries(others.map((n) =>
-    [n, refused(n)])), ...metaLinks(ctx), ...metaReads(ctx),
-  ...metaWrites(ctx) };
-  return { signIn: metaSignIn(ctx),
+    [n, refused(n)])), ...metaLinks(ctx), ...reads, ...metaWrites(ctx),
+  ...metaAds(ctx), readResults: (c: string, i: { platform?: unknown }) =>
+    i?.platform === "meta-ads" ? adsResults(ctx, c, i as never)
+      : reads.readResults(c, i as never) };
+  return { signIn: metaSignIn(ctx), ads: adsExtras(ctx),
     connector: marketingGuard(port as unknown as MarketingConnector,
     "invalid-input"), publicFigures: marketingGuard(
     metaPublicFigures(ctx), "invalid-input") };
