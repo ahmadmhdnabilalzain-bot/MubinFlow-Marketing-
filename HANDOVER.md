@@ -340,6 +340,17 @@ proof on the owner's own company.
   provider's limit on tokens a minute for the model the agents
   name, at about 250 clients on the middle tier of the
   provider's account.
+- MERGED 2026-12-07 04:05 UTC after the lead's check:
+  round 3 of `claude/p1-site-only` (every study document may say
+  "not known" for what the client alone knows: the dossier and
+  the access checklist were widened, the assessments and the
+  recommendation needed nothing; a missing client answer can no
+  longer be escalated; a website-only dossier is real research
+  from public sources), `claude/p6-signup-2` to its tip (tiers
+  read from the client's own recommendation, service prices
+  written at the choice, the study's progress shown while tiers
+  are prepared, an optional study fee credited to the first
+  order, off by default).
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on
