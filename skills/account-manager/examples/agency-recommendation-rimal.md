@@ -40,18 +40,18 @@
   weekly mix on every platform you choose, and write the pages that
   answer brew questions. Days 61 to 90, add the re-order reminder and
   a small paid test on the posts that people save most.
-- Lean: a first rhythm on Instagram and TikTok. Each week you get one
+- Lean: a first rhythm on Instagram and Facebook. Each week you get one
   film, one carousel, one picture and three stories on Instagram, and
-  a film on TikTok. It is enough to be seen as a brand that turns up,
-  while the shop fixes come first.
-- Standard: the mix most coffee brands need: Instagram, TikTok and
-  Facebook, with films, carousels, pictures and daily stories, plus
+  a picture on Facebook. It is enough to be seen as a brand that turns
+  up, while the shop fixes come first.
+- Standard: the mix most coffee brands need: Instagram, Facebook and
+  Snapchat, with films, carousels, pictures and daily stories, plus
   search work so people who ask how to brew find you. Targets are
   shown beside the plan.
 - Ambitious: everything in the middle option on four platforms, with
-  Snapchat stories added, more films each week, the re-order emails
-  and a larger paid push behind what works. For the owner who wants
-  the coffee everywhere people look.
+  the Google profile added, more pictures and stories each week, the
+  re-order emails and a larger paid push behind what works. For the
+  owner who wants the coffee everywhere people look.
 - What we need from you: the roast dates and who reads Arabic for the
   brand, in the questions below.
 - Next step: choose the option that fits and we begin the first week.
@@ -165,21 +165,21 @@
 
 ## Tiers
 - Lean: content AED 4,000 a month; boosting AED 3,000 a month. Plan:
-  Instagram, 1 picture, 1 carousel, 1 reel and 3 stories a week;
-  TikTok, 1 reel a week; each with its reason in one line. Holds: the
+  Instagram, 1 picture, 1 carousel, 1 reel and 3 stories; Facebook,
+  1 picture, a week; each with its reason in one line. Holds: the
   first-30-day actions and the gift email. Leaves out: boosting
   beyond the posts that already work, and the lighter home page.
 - Standard: content AED 8,000 a month; boosting AED 8,000 a month.
-  Plan: Instagram, 2 pictures, 1 carousel, 2 reels and 5 stories;
-  TikTok, 2 reels; Facebook, 1 picture, 1 carousel and 1 reel, a
-  week. Holds: every action in the first 60 days. Leaves out: the
-  filming and the lighter home page.
+  Plan: Instagram, 2 pictures, 1 carousel, 1 reel and 4 stories;
+  Facebook, 1 picture and 1 carousel; Snapchat, 1 story, a week.
+  Holds: every action in the first 60 days. Leaves out: the filming
+  and the lighter home page.
 - Ambitious: content AED 14,000 a month; boosting AED 18,000 a month.
-  Plan: Instagram, 3 pictures, 2 carousels, 3 reels and 7 stories;
-  TikTok, 3 reels; Facebook, 2 pictures, 1 carousel and 1 reel;
-  Snapchat, 3 stories, a week. Holds: the whole programme. Leaves
-  out: nothing in the programme; it leaves out influencers and a
-  challenge, which we advise against for now.
+  Plan: Instagram, 3 pictures, 1 carousel, 1 reel and 5 stories;
+  Facebook, 2 pictures and 1 carousel; Snapchat, 2 stories; Google
+  Business Profile, 1 picture, a week. Holds: the whole programme.
+  Leaves out: nothing in the programme; it leaves out influencers and
+  a challenge, which we advise against for now.
 - Every option is a mix of films, carousels, pictures and stories; the
   smallest holds each kind at a lower count, and a kind a platform
   offers that an option leaves out is said with its reason.

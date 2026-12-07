@@ -25,7 +25,7 @@ describe("the client chooses a tier", () => {
       expect(a.note).toMatch(/budget is written from the chosen tier/);
       const b: any = await budgetOf(r);
       expect(b.record.via).toBe("tier-choice");
-      expect(b.record.budgets).toEqual({ contentCreating: "784.54",
+      expect(b.record.budgets).toEqual({ contentCreating: "888.30",
         boostingAndOthers: "800.00" });
       const sc: any = await r.host.ports.store.get(r.client, "scope",
         "2026-12");
@@ -39,7 +39,7 @@ describe("the client chooses a tier", () => {
       const r = await ready();
       const g: any = await budgetOf(r);
       await r.host.ports.store.replace(r.client, "period-budget",
-        { ...g.record, budgets: { contentCreating: "750.12",
+        { ...g.record, budgets: { contentCreating: "738.25",
           boostingAndOthers: "400.00" } }, g.version);
       const before: any = await budgetOf(r);
       const a: any = await choose(r, "standard");

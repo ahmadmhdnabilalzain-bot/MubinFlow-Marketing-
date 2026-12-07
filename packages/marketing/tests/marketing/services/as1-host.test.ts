@@ -322,7 +322,7 @@ describe("a client with no budget entered", () => {
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
       b.tiers[1].monthlyContent = "751.00";
     })));
-    expect(said(a)).toMatch(/pieces come to AED 750.12 a month/);
+    expect(said(a)).toMatch(/pieces come to AED 738.25 a month/);
   });
   it("starts nothing that spends", async () => {
     const r = await noBudgetRig();
