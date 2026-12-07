@@ -78,7 +78,7 @@ type M = {
 
 function whatsapp(store: MarketingStoreOps, l: L, m: M): WaLedger {
   const sendKey = (k: string) => `wa:${k}`;
-  const itemKey = (k: string, i: string) => `wa:${k}\n${i}`;
+  const itemKey = (k: string, i: string) => `wa:${k}~i~${i}`;
   return {
     open: async (c, k, shape) => {
       const r = await l.claim(c, sendKey(k), shape, "wa-send");
@@ -96,7 +96,7 @@ function whatsapp(store: MarketingStoreOps, l: L, m: M): WaLedger {
       if (r.ok) await store.remove(c, "connector-ledger", id, r.version);
     },
     items: async (c, k) => {
-      const head = `wa:${k}\n`;
+      const head = `wa:${k}~i~`;
       const r = await store.list(c, "connector-ledger",
         (x) => x.key.startsWith(head));
       return Object.fromEntries((r.ok ? r.records : []).map((x) => {

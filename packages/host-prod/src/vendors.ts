@@ -123,7 +123,9 @@ export function buildVendors(d: VendorDeps): Vendors {
       scriptedPay().port, d.http?.stripe);
       return r;
     } };
-  gate(d, "payments", c.vendors.stripe.on, c.vendors.stripe.keySecret);
+  if (!c.vendors.stripe.on) d.parts.off("payments",
+    "the scripted provider stands: no payment is taken");
+  else gate(d, "payments", true, c.vendors.stripe.keySecret);
   if (gate(d, "email", c.email.on, c.email.keySecret)) {
     out.email = createEmailConnector({ secrets: d.ports.secrets,
       adapter: d.cap.adapter, clock: d.clock, region: c.email.region,

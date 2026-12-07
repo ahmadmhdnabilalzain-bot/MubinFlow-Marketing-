@@ -34,6 +34,18 @@ Promise<string[]> {
   });
 }
 
+/** The operator role reads the vendors' counters (they hold no
+ * client's rows) and writes the host's own small tables. */
+async function grantOperator(db: SqlRunner): Promise<void> {
+  await db.transaction(async (tx) => {
+    for (const t of ["vendor_limits", "vendor_usage", "vendor_slow"]) {
+      await tx.exec(`grant select on ${t} to marketing_operator`);
+    }
+    await tx.exec("grant select, insert, update, delete on host_kv to "
+      + "marketing_operator");
+  });
+}
+
 /** Applies everything not yet applied; says what it applied. */
 export async function migrateAll(db: SqlRunner,
   o: { isolation?: boolean; at?: () => string } = {}): Promise<Migrated> {
@@ -42,5 +54,6 @@ export async function migrateAll(db: SqlRunner,
   const queue = await migrateQueue(db, at);
   const own = await migrateOwn(db, at);
   const isolated = o.isolation === false ? [] : await applyIsolation(db);
+  if (isolated.length > 0) await grantOperator(db);
   return { host, queue, own, isolated };
 }

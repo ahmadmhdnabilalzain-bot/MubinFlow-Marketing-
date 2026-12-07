@@ -36,7 +36,7 @@ describe("the host's report names every part", () => {
     expect(by["health"]!.state).toBe("on");
     expect(by["notifier"]!.state).toBe("on");
     expect(by["media:studio"]!.state).toBe("on");
-    expect(by["vendor:model"]!.state).toBe("on");
+    expect(by["vendor:model"]!.state).toBe("off");
     expect(by["finishing:draft"]!.state).toBe("on");
     for (const id of ["vendor:google", "vendor:public-provider",
       "email", "whatsapp"]) expect(by[id]!.state).toBe("off");

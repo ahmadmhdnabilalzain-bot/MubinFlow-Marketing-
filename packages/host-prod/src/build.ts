@@ -10,6 +10,7 @@ import {
   connectPg, objectBlobs, openPgHost, type PgHost, type SqlRunner,
 } from "@payroll/marketing-host-pg";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
+import { buildKit, writeKit } from "@payroll/marketing-brand-kit";
 import { createSiteLook } from "@payroll/marketing-site-look";
 import { chooseSession } from "@payroll/marketing-queue";
 import { sdkSession, type ModelSession } from "@payroll/marketing-runner";
@@ -53,7 +54,9 @@ export type HostDeps = {
 
 export type ProdHost = Omit<PgHost, "close"> & {
   config: HostConfig; db: SqlRunner; pg: PgHost; ports: MarketingPorts;
-  vault: Vault; built: Built; vendors: Vendors; queue: HostQueue;
+  vault: Vault; built: Built; brandKit: { build: typeof buildKit;
+    write: typeof writeKit };
+  vault2?: never; vendors: Vendors; queue: HostQueue;
   alerts: { book: AlertBook; notifiers: Notifier[]; port:
     ReturnType<typeof healthPort> };
   /** Every part, on, off or not connected, and why. */
@@ -166,11 +169,15 @@ setVault: (v: Vault) => void): Promise<ProdHost> {
   const notifiers = notifierOf(config, vault, parts, d);
   const model = await chooseSession(vendors.metered, d.session
     ?? sdkSession());
-  parts.on("vendor:model", model.why);
+  if (model.mode === "metered") parts.on("vendor:model", model.why);
+  else if (config.vendors.model.on) {
+    parts.notConnected("vendor:model", model.why);
+  } else parts.off("vendor:model", model.why);
   const ports: MarketingPorts = { ...base, connector: reg.connector,
     publicFigures: vendors.publicFigures, media: vendors.media,
     site: createSiteLook({ files: base.files }) };
   buildEngines(config, parts);
+  parts.on("brand-kit", "built by code from a signed identity");
   const alerts = { book, notifiers, port: healthPort(db,
     kindTable(config).bounds, { isolation: config.database.isolation }) };
   const queue = buildQueue({ config, db, ports, cap, alerts,
@@ -183,6 +190,7 @@ setVault: (v: Vault) => void): Promise<ProdHost> {
   parts.on("health", "the queue's tables and the cost records");
   const { close: _c, ...rest } = pg;
   return { ...rest, ports, config, db, pg, vault, built, vendors, queue,
+    brandKit: { build: buildKit, write: writeKit },
     alerts, report: () => parts.report(at()), close: async () => {
       await pg.close(); if (!d.db) await db.close();
     } } as ProdHost;
