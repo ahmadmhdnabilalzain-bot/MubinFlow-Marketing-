@@ -3,8 +3,6 @@
 // Usage: tsx scripts/make-demo-run.ts <folder>
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { loadFixture } from
-  "../../../packages/contract/tests/marketing-fixture";
 import { drive, openPilot } from "@payroll/marketing-pilot";
 import type { Decisions } from "../../../packages/pilot/src/decisions";
 import { CLIENT, ROOT, scripted } from
@@ -23,13 +21,13 @@ const at = () => new Date().toISOString();
 export function decisions(): Decisions {
   return { client: CLIENT, period: "2026-12",
     people: { owner: OWNER, member: MEMBER }, platforms: [], only: ONLY,
-    documents: [{ path: "proposal.json" }],
     intake: { by: "owner", at: "2026-12-06T08:00:00+04:00",
       website: "https://demo-bakery.example/",
       notes: "A made-up bakery. Nothing else is entered." },
     choices: { contentChoice: { mode: "experts" },
-      profile: { names: { en: "Kestrel Bakery", ar: "مخبز الباشق" },
-        sector: "Bakery", cameBy: "proposal",
+      profile: { cameBy: "self-serve",
+        names: { en: "Kestrel Bakery", ar: "مخبز الباشق" },
+        sector: "Bakery",
         regulated: { verdict: "not-regulated", value: false,
           source: "licence-activity", tableVersion: 1, sectors: [],
           decidedAt: "2026-12-06T09:00:00Z" },
@@ -44,17 +42,8 @@ export function decisions(): Decisions {
   } as Decisions;
 }
 
-function proposal(folder: string) {
-  const f = loadFixture("proposal") as { envelope: object; body: object };
-  const { clientApproval: _c, release: _r, signOff: _s, approval: _a,
-    ...env } = f.envelope as Record<string, unknown>;
-  writeFileSync(path.join(folder, "proposal.json"), JSON.stringify(
-    { envelope: { ...env, status: "draft" }, body: f.body }));
-}
-
 async function main(folder: string) {
   mkdirSync(folder, { recursive: true });
-  proposal(folder);
   const d = decisions();
   writeFileSync(path.join(folder, "decisions.json"),
     JSON.stringify(d, null, 2));

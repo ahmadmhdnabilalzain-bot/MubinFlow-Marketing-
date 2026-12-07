@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import fc from "fast-check";
 import {
-  marketingAttentionHolds, marketingViewerHolds,
+  marketingAttentionHolds, marketingViewerFinds, marketingViewerHolds,
 } from "../../src/marketing";
 
 const ALL = ["motion", "voice-tone", "artefacts"];
@@ -38,9 +39,9 @@ describe("marketingViewerHolds", () => {
 
 describe("marketingAttentionHolds", () => {
   const IDS = ["about", "stops", "remembered"];
-  const ans = (question: string, result: string, problemFound?: boolean) =>
-    ({ question, result, ...(problemFound === undefined ? {}
-      : { problemFound }) });
+  const ans = (question: string, result: string, problemFound?: boolean,
+    confidence = 0.9) => ({ question, result, confidence,
+    ...(problemFound === undefined ? {} : { problemFound }) });
   const clear = [ans("about", "answered", false),
     ans("stops", "answered", false), ans("remembered", "answered", false)];
   it("holds nothing when all three are answered with no problem", () => {
@@ -60,5 +61,61 @@ describe("marketingAttentionHolds", () => {
   it("ignores the other questions of the report", () => {
     expect(marketingAttentionHolds([...clear,
       ans("motion", "answered", true)], IDS)).toEqual([]);
+  });
+  it("holds a confidence below the floor, and not one at it", () => {
+    const low = [ans("about", "answered", false, 0.59),
+      ans("stops", "answered", false, 0.6), clear[2]!];
+    expect(marketingAttentionHolds(low, IDS)).toEqual(["about"]);
+    expect(marketingAttentionHolds(low, IDS, 0.5)).toEqual([]);
+    expect(marketingAttentionHolds(low, IDS, 0.7))
+      .toEqual(["about", "stops"]);
+  });
+});
+
+describe("a found problem or low confidence holds, on any question", () => {
+  const said = fc.record({
+    question: fc.constantFrom("motion", "artefacts", "voice-tone", "about"),
+    result: fc.constantFrom("answered", "not-answered", "not-applicable"),
+    problemFound: fc.boolean(),
+    confidence: fc.double({ min: 0, max: 1, noNaN: true }) });
+  const floor = fc.double({ min: 0, max: 1, noNaN: true });
+  it("finds every answered question with a problem or below the floor",
+    () => {
+      fc.assert(fc.property(fc.array(said, { maxLength: 8 }), floor,
+        (list, f) => {
+          const out = marketingViewerFinds(list, f);
+          for (const a of list) {
+            const bad = a.result === "answered"
+              && (a.problemFound || a.confidence < f);
+            expect(out.includes(a.question) || !bad).toBe(true);
+          }
+          for (const q of out) {
+            expect(list.some((a) => a.question === q
+              && a.result === "answered"
+              && (a.problemFound || a.confidence < f))).toBe(true);
+          }
+        }));
+    });
+  it("never clears an attention question that has a problem found or "
+    + "low confidence, whatever else is said", () => {
+    fc.assert(fc.property(fc.array(said, { maxLength: 8 }), floor,
+      (list, f) => {
+        const held = marketingAttentionHolds(list, ["about"], f);
+        const mine = list.filter((a) => a.question === "about");
+        const clear = mine.length > 0 && mine.every((a) =>
+          a.result === "answered" && !a.problemFound
+          && a.confidence >= f);
+        // the last answer given for a question decides a repeated one
+        const last = mine[mine.length - 1];
+        const lastClear = last !== undefined && last.result === "answered"
+          && !last.problemFound && last.confidence >= f;
+        expect(held.length === 0).toBe(lastClear);
+        if (clear) expect(held).toEqual([]);
+      }));
+  });
+  it("holds everything asked when the report is missing", () => {
+    expect(marketingAttentionHolds(undefined, ["a", "b"])).toEqual(
+      ["a", "b"]);
+    expect(marketingViewerFinds(undefined)).toEqual([]);
   });
 });

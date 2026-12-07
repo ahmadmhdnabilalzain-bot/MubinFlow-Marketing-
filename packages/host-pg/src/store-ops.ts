@@ -1,0 +1,130 @@
+// The Store's operations over rows. The same code serves a plain call
+// (its own short transaction, holding the client's lock) and the
+// handle of a transaction (the transaction's connection, the lock
+// already held). Each decision is the in-memory Store's.
+import {
+  marketingCopy, marketingOk, type MarketingCollection,
+  type MarketingStoreOps,
+} from "@payroll/marketing/marketing";
+import type { ClientDb } from "./scope";
+import {
+  asRecord, byKey, check, columnsOf, defOf, isClient, lower, no,
+  type Refusal,
+} from "./rules";
+import { leaseOps } from "./store-lease";
+import { S } from "./stmts";
+
+/** Runs `fn` over one client's rows: a write holds the client's lock
+ * until it is done; a read does not need it. */
+export type Exec = <T>(client: string, fn: (db: ClientDb) => Promise<T>) =>
+Promise<T>;
+
+/** How the operations reach the database. */
+export type Reach = { write: Exec; read: Exec };
+
+const json = (v: unknown) => JSON.stringify(v);
+
+/** Builds the operations; `only` limits them to one client (a
+ * transaction's handle), and `open` says whether it may still be used. */
+export function pgStoreOps(reach: Reach, only?: string,
+  open: () => boolean = () => true): MarketingStoreOps {
+  const guard = (client: unknown): Refusal | null => {
+    if (!open()) return no("transaction-closed", "the transaction ended");
+    if (!isClient(client)) return no("client-mismatch", "not a client");
+    return only !== undefined && only !== client
+      ? no("client-mismatch", "a transaction holds one client") : null;
+  };
+  return {
+    create: async (client, c, r) => put(reach, guard, client, c, r, null),
+    replace: async (client, c, r, v) =>
+      put(reach, guard, client, c, r, v),
+    get: async (client, c, key) => {
+      const bad = guard(client) ?? lower(key);
+      if (bad) return bad;
+      if (!defOf(c)) return no("invalid-record", "no such collection");
+      if (typeof key !== "string") return no("not-found", "no such record");
+      const row = (await reach.read(client, (db) =>
+        db.run(S.recGet, c, key))).rows[0];
+      return row ? marketingOk({ record: marketingCopy(
+        asRecord(row.record)) as never, version: Number(row.version) })
+        : no("not-found", "no such record");
+    },
+    list: async (client, c, filter) => list(reach, guard, client, c, filter),
+    remove: async (client, c, key, v) =>
+      remove(reach, guard, client, c, key, v),
+    ...leaseOps(reach, guard),
+  };
+}
+
+async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
+  client: string, c: MarketingCollection, value: unknown,
+  version: number | null) {
+  const bad = guard(client);
+  if (bad) return bad;
+  if (version !== null && defOf(c)?.createOnly) {
+    return no("create-only", "this collection is written once");
+  }
+  if (version !== null && !Number.isInteger(version)) {
+    return no("version-mismatch", "a version is a whole number");
+  }
+  const k = check(client, c, value);
+  if ("ok" in k) return k;
+  const cols = columnsOf(c, k.record);
+  return reach.write(client, async (db) => {
+    const at = (await db.run(S.recGet, c, k.key)).rows[0];
+    if (version === null && at) return no("exists", "the key is taken");
+    if (version !== null && !at) return no("not-found", "no such record");
+    if (at && Number(at.version) !== version) {
+      return no("version-mismatch", "the record has changed");
+    }
+    if (cols.unique !== null && (await db.run(S.recTaken, c, cols.unique,
+      k.key)).rows.length > 0) {
+      return no("duplicate-key", "a unique key is already held");
+    }
+    const args = [c, k.key, json(k.record), cols.unique, cols.state,
+      cols.due, cols.lease];
+    if (!at) {
+      await db.run(S.recInsert, ...args);
+      return marketingOk({ version: 1 });
+    }
+    const r = await db.run(S.recUpdate, ...args);
+    return marketingOk({ version: Number(r.rows[0]!.version) });
+  });
+}
+
+async function list(reach: Reach, guard: (c: unknown) => Refusal | null,
+  client: string, c: MarketingCollection,
+  filter?: (r: never) => boolean) {
+  const bad = guard(client);
+  if (bad) return bad;
+  if (!defOf(c) || (filter !== undefined && typeof filter !== "function")) {
+    return no("invalid-record", "no such collection or filter");
+  }
+  const rows = (await reach.read(client, (db) =>
+    db.run(S.recList, c))).rows;
+  const out = rows.sort((a, b) => byKey(String(a.key), String(b.key)))
+    .map((r) => ({ record: marketingCopy(asRecord(r.record)) as never,
+      version: Number(r.version) }))
+    .filter((x) => !filter || filter(x.record));
+  return marketingOk({ records: out });
+}
+
+async function remove(reach: Reach, guard: (c: unknown) => Refusal | null,
+  client: string, c: MarketingCollection, key: string, v: number) {
+  const bad = guard(client) ?? lower(key);
+  if (bad) return bad;
+  if (!defOf(c)) return no("invalid-record", "no such collection");
+  if (defOf(c)?.createOnly) {
+    return no("create-only", "this collection is written once");
+  }
+  if (typeof key !== "string") return no("not-found", "no such record");
+  return reach.write(client, async (db) => {
+    const e = (await db.run(S.recGet, c, key)).rows[0];
+    if (!e) return no("not-found", "no such record");
+    if (Number(e.version) !== v) {
+      return no("version-mismatch", "has changed");
+    }
+    await db.run(S.recDelete, c, key);
+    return marketingOk();
+  });
+}

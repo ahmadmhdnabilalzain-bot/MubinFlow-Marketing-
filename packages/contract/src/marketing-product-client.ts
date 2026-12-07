@@ -115,6 +115,9 @@ export const MarketingClientSettings = z.strictObject({
    * whole number from 1 to 720, or null for never. Absent: 24. */
   silenceApprovesAfterHours: z.number().int().min(1).max(720)
     .nullable().optional(),
+  /** The confidence below which the viewer's answer does not clear a
+   * question (0 to 1). Unset: the engine's default. */
+  viewerFloor: z.number().min(0).max(1).optional(),
   changedAt: Timestamp,
 });
 export type MarketingClientSettings =
