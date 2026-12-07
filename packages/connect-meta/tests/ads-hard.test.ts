@@ -97,6 +97,19 @@ describe("a spend-capable request with no answer is never resent", () => {
   });
 });
 
+describe("a limit is the ad platform's", () => {
+  it("another platform's limit is not offered, and nothing is sent",
+    async () => {
+      const { r, w, h } = await ready();
+      for (const platform of ["instagram", "facebook"]) {
+        expect(await r.connector.setAccountLimit(w, CLIENT, {
+          idempotencyKey: KEY(20), platform, amount: "100.00" } as never))
+          .toMatchObject({ ok: false, code: "operation-not-offered" });
+      }
+      expect(h.seen.posts).toHaveLength(0);
+    });
+});
+
 describe("the paid side over one Store", () => {
   /** Two connectors, one Store, one ledger in it. */
   async function two() {

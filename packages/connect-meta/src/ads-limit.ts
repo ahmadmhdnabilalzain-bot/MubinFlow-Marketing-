@@ -27,7 +27,9 @@ export async function readLimit(ctx: MetaCtx, client: string): Ans<object> {
 export async function setAccountLimit(ctx: MetaCtx, client: string,
   i: { idempotencyKey: string; platform: unknown; amount: unknown }):
   Ans<object> {
-  if (i.platform !== "meta-ads") return bad("platform is meta-ads");
+  if (i.platform !== "meta-ads") return marketingRefuse(
+    "operation-not-offered", "an account limit is set on the ad "
+    + "platform `meta-ads`");
   if (typeof i.amount !== "string" || !/^\d{1,9}\.\d{2}$/.test(i.amount)
     || Number(i.amount) <= 0) return bad("an amount above zero");
   const o = await openAds(ctx, client);
