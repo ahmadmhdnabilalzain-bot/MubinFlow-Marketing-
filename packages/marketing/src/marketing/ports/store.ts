@@ -58,6 +58,14 @@ export interface MarketingStoreOps {
     client: string, collection: C,
     filter?: (r: MarketingRecordOf<C>) => boolean,
   ): R<{ records: MarketingVersioned<C>[] }>;
+  /** Lists the records of one collection whose key lies from `from`
+   * to `to` (both included), in key order, at most `limit` (1 to
+   * 1000). Reads those keys only: a key range, never the whole
+   * collection. */
+  range<C extends MarketingCollection>(
+    client: string, collection: C,
+    q: { from: string; to: string; limit: number },
+  ): R<{ records: MarketingVersioned<C>[] }>;
   /** Removes a record; the caller states the version it read. */
   remove(
     client: string, collection: MarketingCollection, key: string,
@@ -123,4 +131,13 @@ export interface MarketingStore extends MarketingStoreOps {
   }): R<{ invoiceNumber: MarketingInvoiceNumber; created: boolean }>;
   /** The operator's view across clients: the ids that hold records. */
   operatorViewClientIds(): R<{ clients: string[] }>;
+}
+
+/** Whether a key range is two keys and a limit from 1 to 1000. */
+export function validRange(q: unknown): q is {
+  from: string; to: string; limit: number } {
+  const r = q as { from?: unknown; to?: unknown; limit?: unknown };
+  return !!r && typeof r.from === "string" && typeof r.to === "string"
+    && typeof r.limit === "number" && Number.isInteger(r.limit)
+    && r.limit >= 1 && r.limit <= 1000;
 }
