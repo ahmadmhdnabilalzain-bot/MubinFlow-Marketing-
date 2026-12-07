@@ -37,6 +37,10 @@ export async function finish(form: FormData) {
     ? text(form, "privacy") : "" });
   if (!r.ok) return back({ step: "business", email, error: r.code });
   await w.flow.startStudy(r.client);
+  const owner = { ...r.owner, role: "client-owner" as const };
+  // a client is opened for the walk once it has a profile; this is
+  // tried now, and again when the business step is saved
+  await (await kit()).prod?.openClient(r.client, owner);
   const s = (await kit()).signIn({ key: r.owner.userId, client: r.client,
     signer: { ...r.owner, role: "client-owner" } });
   if (!s.ok) return back({ step: "business", email, error: "other" });

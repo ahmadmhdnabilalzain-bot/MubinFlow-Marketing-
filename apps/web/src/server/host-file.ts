@@ -6,6 +6,7 @@ import { openFileHost } from "@payroll/marketing-host-file";
 import { MarketingSigner } from "@payroll/contract";
 import type { DevPerson, HostKit, RunNote, ToolNote } from "./kit";
 import { realClock } from "./clock";
+import { noConnect, scriptedConnect } from "./connect";
 import { buildServices } from "./services-build";
 
 type Ev = Record<string, any>;
@@ -77,7 +78,8 @@ export async function openFileKit(folder: string):
   return {
     ports: host.ports,
     capabilities: { billing: host.capabilities.billing,
-      adapter: host.capabilities.adapter, run: host.capabilities.run },
+      adapter: host.capabilities.adapter, link: host.capabilities.link,
+      run: host.capabilities.run },
     services: buildServices(host.ports, host.capabilities),
     signIn: (p) => {
       const s = host.test.identity.signIn(p.signer, p.client);
@@ -85,6 +87,15 @@ export async function openFileKit(folder: string):
         : { ok: false, message: s.message };
     },
     signOut: (s) => { host.test.identity.signOut(s); },
+    connect: process.env.MARKETING_CONNECT === "scripted"
+      && process.env.NODE_ENV !== "production"
+      ? scriptedConnect({ cap: host.capabilities.link,
+        now: () => new Date().toISOString(),
+        link: (cap, c, i) => host.ports.connector.link(cap, c,
+          i as never) as never,
+        unlink: (c, p) => host.ports.connector.unlink(
+          host.capabilities.link, c, p as never) as never })
+      : noConnect("not connected: a run folder has no platform sign-in"),
     people: () => peopleIn(folder),
     notes: (_client, task) => notesIn(folder, task),
     close: () => host.close(),

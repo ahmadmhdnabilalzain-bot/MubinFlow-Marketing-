@@ -1,0 +1,63 @@
+// What a client is shown of money: the priced lines of a tier, and its
+// own orders and invoices. Loaded by file address (it reads the
+// sign-up package), and given plain data back. Prices are net; VAT is
+// a line of its own; a boosting line is passed on at cost and carries
+// a note that its tax treatment is for the accountant. Nothing here
+// says that anything is compliant with a tax rule.
+import { buildOrder, storeBook, tierLinesFrom }
+  from "@payroll/marketing-signup";
+import type { HostKit } from "./kit";
+
+export const VAT_BP = 500;
+
+export type PricedLine = { kind: string; description: string;
+  quantity: number; unitFils: number; netFils: number;
+  taxNote: boolean };
+export type PricedTier = { tier: string; lines: PricedLine[];
+  netFils: number; vatFils: number; grossFils: number };
+
+/** The rows of an agency recommendation's tiers, each priced as its
+ * order would be. A row that cannot be priced is left out. */
+export function pricedTiers(rows: unknown): PricedTier[] {
+  if (!Array.isArray(rows)) return [];
+  return rows.flatMap((r) => {
+    const t = tierLinesFrom(r);
+    const o = t ? buildOrder(t, VAT_BP) : null;
+    return o ? [{ tier: o.tier, netFils: o.netFils,
+      vatFils: o.vat.amountFils, grossFils: o.grossFils,
+      lines: o.lines.map((l) => ({ kind: l.kind,
+        description: l.description, quantity: l.quantity,
+        unitFils: l.unitFils, netFils: l.netFils,
+        taxNote: l.taxNote !== undefined })) }] : [];
+  });
+}
+
+export type OrderView = { id: string; month: string; tier: string;
+  state: string; lines: PricedLine[]; netFils: number; vatFils: number;
+  grossFils: number; creditFils: number; invoice?: string;
+  paidAt?: string };
+export type InvoiceView = { number: string; issuedOn: string;
+  grossFils: number; order: string };
+
+/** One client's orders and invoices, newest first. */
+export async function moneyOf(k: HostKit, client: string):
+Promise<{ orders: OrderView[]; invoices: InvoiceView[] }> {
+  const book = storeBook(k.ports.store, k.capabilities.billing);
+  const [orders, invoices] = await Promise.all([book.orders(client),
+    book.invoices(client)]);
+  return {
+    orders: orders.map((o) => ({ id: o.id, month: o.month, tier: o.tier,
+      state: o.state, netFils: o.netFils, vatFils: o.vat.amountFils,
+      grossFils: o.grossFils, creditFils: o.creditFils,
+      ...(o.invoice ? { invoice: o.invoice } : {}),
+      ...(o.paidAt ? { paidAt: o.paidAt } : {}),
+      lines: o.lines.map((l) => ({ kind: l.kind,
+        description: l.description, quantity: l.quantity,
+        unitFils: l.unitFils, netFils: l.netFils,
+        taxNote: l.taxNote !== undefined })) }))
+      .sort((a, b) => b.month.localeCompare(a.month)),
+    invoices: invoices.map((i) => ({ number: i.number,
+      issuedOn: i.issuedOn, grossFils: i.grossFils, order: i.order }))
+      .sort((a, b) => b.issuedOn.localeCompare(a.issuedOn)),
+  };
+}

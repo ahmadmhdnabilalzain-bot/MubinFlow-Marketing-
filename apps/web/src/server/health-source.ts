@@ -6,12 +6,17 @@
 // MARKETING_HEALTH picks it: unset or "quiet" for a quiet day,
 // "scripted-day" for the hard day the browser tests look at, and
 // "unjoined" for the answer that nothing is joined.
+import { kit } from "./host";
 import { memoryBook, quietDay, scriptedDay, scriptedNotifier,
   scriptedPort, unjoinedHealth, type AlertBook, type HealthPort,
   type Notifier } from "@payroll/marketing-watch";
 
 export type HealthSource = { port: HealthPort; book: AlertBook;
-  notifiers: Notifier[]; mode: string };
+  notifiers: Notifier[]; mode: string;
+  /** The host's own report of every part (the production host). */
+  parts?: () => { at: string; parts: { id: string; state: string;
+    note: string }[] };
+};
 
 type Slot = { health?: HealthSource };
 const slot = globalThis as unknown as { __mubinHealth?: Slot };
@@ -26,9 +31,19 @@ function scripted(make: typeof scriptedDay): HealthPort {
   return scriptedPort((t) => ({ ...facts, at: t }));
 }
 
-export function healthSource(env = process.env): HealthSource {
+export async function healthSource(env = process.env):
+Promise<HealthSource> {
   const st = state();
   if (st.health) return st.health;
+  // on the production host, health is the host's own: the queue's
+  // tables, the cost records, its alert book and notifier
+  const prod = env.MARKETING_HOST === "prod" ? (await kit()).prod
+    : undefined;
+  if (prod) {
+    const a = prod.alerts;
+    return (st.health = { port: a.port, book: a.book,
+      notifiers: a.notifiers, mode: "prod", parts: () => prod.report() });
+  }
   const mode = env.MARKETING_HEALTH ?? "quiet";
   const port = mode === "unjoined" ? unjoinedHealth
     : scripted(mode === "scripted-day" ? scriptedDay : quietDay);

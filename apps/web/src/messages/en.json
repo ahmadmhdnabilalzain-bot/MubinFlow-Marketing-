@@ -14,9 +14,22 @@
     "error": {
       "dev-off": "The development sign-in is off.",
       "unknown": "That person is not listed.",
-      "refused": "The sign-in was refused."
+      "refused": "The sign-in was refused.",
+      "no-provider": "Sign-in by e-mail is not connected.",
+      "bad-email": "Please write an e-mail address.",
+      "link-failed": "The link could not be sent or used. Please try again.",
+      "no-code": "Open the link in the browser you asked from.",
+      "unknown-person": "That address is not on an account."
     },
-    "notConnected": "Sign-in is not yet connected. Please come back soon."
+    "notConnected": "Sign-in is not yet connected. Please come back soon.",
+    "emailTitle": "Sign in by e-mail",
+    "emailLead": "We send a link to your address. Open it in this browser.",
+    "email": "E-mail address",
+    "send": "Send me a link",
+    "sentTitle": "Check your e-mail",
+    "sentLead": "If this address has an account, a link is on its way.",
+    "scriptedNote": "Scripted sign-in: nothing is sent. The link is here.",
+    "googleNote": "Google sign-in is not offered yet."
   },
   "client": {
     "soon": "Your side of the work",
@@ -151,7 +164,10 @@
       "lead": "What waits for you, how your month is going, and your set-up.",
       "waiting": "What waits for me",
       "setup": "Set-up steps done",
-      "figures": "My figures"
+      "figures": "My figures",
+      "questions": "Questions for me",
+      "plan": "My plan and prices",
+      "orders": "Orders and invoices"
     },
     "setup": {
       "title": "Set-up",
@@ -216,8 +232,6 @@
       "addressHint": "https://… the account's address",
       "address": "Address of the {p} account",
       "connect": "Connect",
-      "connectSoon": "Connections are built later",
-      "soon": "Soon",
       "platformsNote": "Tick where you post and give its address.",
       "experts": "Let the experts decide",
       "expertsNote": "Recommended",
@@ -249,7 +263,9 @@
       "silenceTitle": "When does silence count as approval?",
       "silenceHours": "After {n, plural, one {# hour} other {# hours}}",
       "silenceNever": "Never: I approve each piece",
-      "silenceNote": "24 hours if you change nothing."
+      "silenceNote": "24 hours if you change nothing.",
+      "connected": "Connected",
+      "linkedBadge": "linked"
     },
     "waiting": {
       "title": "What waits for me",
@@ -280,7 +296,8 @@
       "buys": "{n} a week: {kind}",
       "leaves": "Left out:",
       "choose": "Choose {name}",
-      "none": "Choose none"
+      "none": "Choose none",
+      "lines": "Lines and prices"
     },
     "piece": {
       "platform": {
@@ -301,9 +318,22 @@
       "back": "What waits",
       "title": "Preview",
       "asked": "Waiting for you",
-      "state": "Already: {s}",
       "silence": "Silence counts as approval after the hours you set.",
-      "nothingAsked": "Nothing is asked of you on this piece."
+      "nothingAsked": "Nothing is asked of you on this piece.",
+      "version": "Version {n}",
+      "isNew": "New version",
+      "withMaker": "Back with the maker. A new version will come.",
+      "yourComment": "What you asked for on version {n}",
+      "stateLabel": {
+        "draft": "Being made",
+        "ready": "Ready",
+        "changes-requested": "Sent back, with the maker",
+        "scheduled": "Booked to go out",
+        "publishing": "Going out now",
+        "public": "Published",
+        "failed": "Did not go out",
+        "removed": "Taken down"
+      }
     },
     "figures": {
       "title": "My figures",
@@ -448,6 +478,67 @@
       "neverFill": "A missing day is never filled in or counted as zero.",
       "stepsLead": "A target, not a promise. You started at {start} a month.",
       "stepsPath": "Path: day 30 {a}–{b}, day 60 {c}–{d}, day 90 {e}–{f}."
+    },
+    "connect": {
+      "back": "Platforms",
+      "title": "Connect {p}",
+      "what": "What this does",
+      "reads": "We read the figures of this account.",
+      "posts": "We publish the posts you have approved.",
+      "never": "We never post anything you have not approved.",
+      "consent": "You sign in on {p} and say yes there. End it any time.",
+      "agree": "I agree: go to {p}",
+      "needAddress": "First give this account's address in the step, and save.",
+      "notAvailable": "This connection is not on yet. We will say when it is.",
+      "linked": "Connected",
+      "lapses": "Needs renewing by {on}",
+      "disconnect": "Disconnect"
+    },
+    "questions": {
+      "title": "Questions for you",
+      "lead": "Only you can tell us these. The study goes on meanwhile.",
+      "none": "Nothing is asked of you yet.",
+      "left": "{n, plural, one {# question} other {# questions}} unanswered.",
+      "why": "Why we ask:",
+      "waits": "Waiting for this:",
+      "note": "Read as information, never as orders. 400 letters each.",
+      "save": "Save my answers",
+      "open": "Questions"
+    },
+    "money": {
+      "each": "{n} a month at {price} each",
+      "net": "Before VAT",
+      "vat": "VAT",
+      "credit": "Study fee already paid",
+      "total": "Total a month",
+      "boostNote": "Passed on at cost; tax treatment is for your accountant."
+    },
+    "plan": {
+      "title": "Your plan",
+      "lead": "What each tier buys, line by line, and what you have chosen.",
+      "chosen": "Chosen for {month}",
+      "notChosen": "You have not chosen a tier yet.",
+      "choose": "Choose on the waiting page",
+      "offered": "The tiers on offer",
+      "none": "No recommendation has reached you yet.",
+      "version": "From recommendation {n}",
+      "orderState": {
+        "awaiting-payment": "Waiting for payment",
+        "payment-failed": "Payment did not go through",
+        "paid": "Paid"
+      }
+    },
+    "orders": {
+      "title": "Orders and invoices",
+      "lead": "Your own orders, what is paid, and the invoice for each.",
+      "orders": "Orders",
+      "invoices": "Invoices",
+      "none": "No order yet.",
+      "noInvoice": "No invoice yet.",
+      "pay": "Go to payment",
+      "pdf": "Invoice (PDF)",
+      "month": "{month}",
+      "open": "Lines"
     }
   },
   "signup": {
@@ -656,7 +747,12 @@
     "spend": "Spend today",
     "noSpend": "No spend yet.",
     "clientLead": "One client's failures, spend, grants and daily read.",
-    "failuresOf": "Failures of this client"
+    "failuresOf": "Failures of this client",
+    "parts": "Parts of the product",
+    "partsHint": "Each part is on, off or not connected, and why.",
+    "partOn": "on",
+    "partOff": "off",
+    "partNc": "not connected"
   },
   "costs": {
     "title": "Costs",

@@ -6,11 +6,13 @@ import {
   ApproveDoc, ApprovePiece, NoBox,
 } from "../../../components/client/decide";
 import { Notice } from "../../../components/client/notice";
+import { Versions } from "../../../components/client/versions";
 import { PieceFrame } from "../../../components/client/piece-frame";
 import { Tiers } from "../../../components/client/tiers";
 import { Refusal } from "../../../components/refusal";
 import { Badge } from "../../../components/ui/badge";
 import { Card } from "../../../components/ui/card";
+import { priced } from "../../../server/data/mine-money";
 import { asksOf } from "../../../server/data/mine-ask";
 import type { Ask, Tier } from "../../../server/data/mine-types";
 import { requireClientPerson } from "../../../server/seat";
@@ -31,7 +33,8 @@ export default async function Waiting({ searchParams }: {
   const card = async (a: Ask) => {
     if (a.type === "piece") return <Card key={a.action}>
       <Badge tone="warn">{t("piece")}</Badge>
-      <div className="mt-3"><PieceFrame post={a.post}
+      <div className="mt-3"><Versions post={a.post} />
+        <PieceFrame post={a.post}
         client={seat.client} /></div>
       <div className="mt-4 grid gap-1">
         <ApprovePiece action={a.action} hash={a.hash}
@@ -51,13 +54,15 @@ export default async function Waiting({ searchParams }: {
       <div className="mt-3"><ApprovePiece action={a.action} hash={a.hash}
         to="/client/waiting" /></div></Card>;
     const tiers = a.tier ? (a.body.tiers as Tier[] | undefined) : undefined;
+    const lines = tiers ? await priced(a.body.tiers) : [];
     return <Card key={a.id}>
       <Badge tone="accent">{t("document")}</Badge>
       <h2 className="mt-2 text-lg font-semibold">{a.name}</h2>
       <p className="text-xs text-ink-2">{t("version", { n: a.version,
         at: day(locale, a.date) })}</p>
       <div className="mt-4">
-        {tiers ? <Tiers tiers={tiers} d={a} /> : <ApproveDoc d={a} />}
+        {tiers ? <Tiers tiers={tiers} priced={lines} d={a} />
+          : <ApproveDoc d={a} />}
         <NoBox about={{ type: "document", artifact: a.artifact,
           version: a.version, period: a.period }} to="/client/waiting" />
       </div>

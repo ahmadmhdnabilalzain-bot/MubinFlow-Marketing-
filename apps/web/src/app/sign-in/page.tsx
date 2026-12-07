@@ -1,25 +1,29 @@
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
-import { devSignIn } from "../auth-actions";
+import { devSignIn, sendSignInLink } from "../auth-actions";
 import { Button } from "../../components/ui/button";
 import { Card } from "../../components/ui/card";
 import { LangSwitch } from "../../components/lang-switch";
 import { config, ConfigError, kit } from "../../server/host";
+import { authOf, scriptedLink } from "../../server/auth";
 import { currentSeat } from "../../server/seat";
 
 export const metadata = { title: "Sign in" };
 
 export default async function SignIn({ searchParams }:
-  { searchParams: Promise<{ error?: string }> }) {
+  { searchParams: Promise<{ error?: string; sent?: string;
+    for?: string }> }) {
   if (await currentSeat()) redirect("/");
   const t = await getTranslations("signIn");
-  const { error } = await searchParams;
+  const { error, sent, for: who } = await searchParams;
   let dev: { key: string; label: string }[] = [];
   let connected = false;
   let problem: string | null = null;
+  let auth: ReturnType<typeof authOf> = null;
   try {
     const c = config();
-    connected = c.devSignIn;
+    auth = authOf(c);
+    connected = c.devSignIn || auth !== null;
     if (c.devSignIn) {
       dev = (await kit()).people().map((p) => ({ key: p.key,
         label: `${p.signer.name} · ${p.signer.role}` }));
@@ -53,6 +57,27 @@ export default async function SignIn({ searchParams }:
     }>{problem}</p> : null}
     {!connected && !problem ? <Card role="status">{t("notConnected")}</Card>
       : null}
+    {auth ? <Card>
+      <h2 className="mb-1 text-base font-semibold">{t("emailTitle")}</h2>
+      {sent ? <div role="status" data-testid="link-sent">
+        <p className="font-medium">{t("sentTitle")}</p>
+        <p className="mt-1 text-sm text-ink-2">{t("sentLead")}</p>
+        {auth.scripted ? <p className="mt-3 text-xs text-ink-3"
+          data-testid="scripted-link">{t("scriptedNote")}{" "}
+          {who && scriptedLink(who) ? <a className="underline" dir="ltr"
+            href={scriptedLink(who)}>{scriptedLink(who)}</a> : null}
+        </p> : null}</div>
+        : <form action={sendSignInLink} className="flex flex-col gap-3">
+          <p className="text-sm text-ink-2">{t("emailLead")}</p>
+          <label className="text-sm" htmlFor="email">{t("email")}</label>
+          <input id="email" name="email" type="email" required
+            autoComplete="email" inputMode="email" dir="ltr"
+            className="min-h-11 rounded-xl border border-line bg-card px-3"
+          />
+          <Button type="submit">{t("send")}</Button>
+        </form>}
+      <p className="mt-3 text-xs text-ink-3">{t("googleNote")}</p>
+    </Card> : null}
     {dev.length > 0 ? <Card>
       <p className="mb-1 text-sm font-medium">{t("devTitle")}</p>
       <p className="mb-3 text-xs text-ink-3">{t("devNote")}</p>
