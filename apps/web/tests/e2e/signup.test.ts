@@ -8,7 +8,8 @@ let app: Server;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
 beforeAll(async () => {
   const folder = mkdtempSync(path.join(tmpdir(), "web-signup-"));
-  app = await startApp(folder, 3130, { MARKETING_SIGNUP: "scripted" });
+  app = await startApp(folder, 3130, { MARKETING_SIGNUP: "scripted",
+    MARKETING_SIGNUP_DEMO_TIERS: "1" });
   browser = await chromium.launch();
 }, 240_000);
 afterAll(async () => { await browser?.close(); app?.stop(); });
@@ -117,7 +118,7 @@ describe("sign-up, tier, payment, invoice", () => {
     await signInAs(p, app.url, "operator");
     await p.goto(`${app.url}/operator/orders`);
     const body = await p.locator("main").innerText();
-    expect(body).toContain("accountant");
+    expect(body).toContain("at cost");
     expect(body).toContain("rimal-cafe-");
     await p.screenshot({ path: path.join(tmpdir(), "orders.png") });
     await ctx.close();

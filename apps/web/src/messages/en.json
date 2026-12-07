@@ -376,7 +376,8 @@
         "content": "Content",
         "boosting": "Boosting",
         "service": "Service"
-      }
+      },
+      "noTiers": "Your tiers are being prepared. They appear here when ready."
     },
     "invoices": {
       "title": "Invoices",
@@ -401,7 +402,7 @@
         "payment-failed": "Payment failed",
         "paid": "Paid"
       },
-      "taxNote": "Platform sum: tax to be confirmed by the owner's accountant.",
+      "taxNote": "Passed on at cost: tax treatment to be confirmed.",
       "by": "Marked paid by the operator"
     },
     "error": {

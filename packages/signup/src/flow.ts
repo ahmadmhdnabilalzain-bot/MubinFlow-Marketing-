@@ -4,16 +4,17 @@
 import type { Book, Order } from "./book";
 import type { EmailProof } from "./email-proof";
 import { ensureInvoice, type Supplier } from "./invoice";
-import { buildOrder, type TierLines } from "./order";
+import { buildOrder } from "./order";
 import type { PayPort } from "./pay";
 import { refuse, type R } from "./result";
 import type { Text } from "./terms";
+import type { Tiers } from "./tiers";
 
 export type FlowDeps = {
   book: Book; proof: EmailProof; pay: PayPort; supplier: Supplier;
   texts: Record<Text["id"], Text>; now: () => Date;
-  /** The one place that reads a tier by its name. */
-  tier: (name: string) => TierLines | null;
+  /** The client's tiers, and the service prices a choice writes. */
+  tiers: Tiers;
   /** VAT as a rate in basis points (5% = 500). */
   vatBp: number;
 };
@@ -29,6 +30,9 @@ export function createFlow(d: FlowDeps) {
   const verified = new Set<string>();
   return {
     start: (email: string) => d.proof.start(email),
+    /** The tiers a client may choose, by name. */
+    tierNames: async (client: string) =>
+      (await d.tiers.of(client)).map((t) => t.tier),
     async confirm(proof: string, code: string):
     Promise<R<{ email: string }>> {
       const r = await d.proof.check(proof, code);
@@ -70,8 +74,10 @@ export function createFlow(d: FlowDeps) {
       if (!(await d.book.account(client))) {
         return refuse("no-client", "No such client.");
       }
-      const t = d.tier(tier);
-      const draft = t && buildOrder(t, d.vatBp);
+      const t = (await d.tiers.of(client)).find((x) => x.tier === tier);
+      const services = t && await d.tiers.prices(client, month(), t);
+      const draft = t && services
+        && buildOrder({ ...t, services }, d.vatBp);
       if (!draft) return refuse("bad-tier",
         "That tier cannot be ordered.");
       const id = `${client}-${month()}`;

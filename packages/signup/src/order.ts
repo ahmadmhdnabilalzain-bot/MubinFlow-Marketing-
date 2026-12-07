@@ -2,8 +2,9 @@
 // lines reach this file through `TierLines` and `tierLinesFrom`, the
 // one place that knows the shape of a tier row of the agency
 // recommendation. Prices are net; VAT is a line of its own. Money
-// passed to a platform for boosting is its own line, marked as a tax
-// treatment for the owner's accountant to confirm.
+// passed to a platform for boosting is its own line, passed on at
+// cost: it is left out of the VAT base until the owner's accountant
+// says how it is treated.
 import type { MarketingSignupLine, MarketingSignupOrder }
   from "@payroll/contract";
 import { taxOn, toFils } from "./money";
@@ -18,7 +19,7 @@ export type TierPiece = {
   lengthSeconds?: number; perWeek: number; priceEach: string;
 };
 export type TierService = {
-  workId: string; name: string; priceMonthly: string;
+  service: string; workId: string; name: string; priceMonthly: string;
 };
 export type TierLines = {
   tier: string; pieces: TierPiece[]; boosting: string;
@@ -88,7 +89,9 @@ OrderDraft | null {
   const ls = lines(t);
   if (!ls || ls.length === 0) return null;
   const netFils = ls.reduce((a, l) => a + l.netFils, 0);
-  const amountFils = taxOn(netFils, rateBp);
+  const boosting = ls.filter((l) => l.kind === "boosting")
+    .reduce((a, l) => a + l.netFils, 0);
+  const amountFils = taxOn(netFils - boosting, rateBp);
   return { tier: t.tier, lines: ls, netFils,
     vat: { rateBp, amountFils }, grossFils: netFils + amountFils };
 }
