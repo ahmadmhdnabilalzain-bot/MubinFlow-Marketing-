@@ -2,6 +2,12 @@
 
 Part 7 of 7.
 
+#### `qa-report`
+Service: website. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: landing-page-build, landing-page-spec, measurement-plan.
+
 #### `proposal`
 Service: agency-only. Cadence: once.
 Client approval: always. Release: yes, by person.

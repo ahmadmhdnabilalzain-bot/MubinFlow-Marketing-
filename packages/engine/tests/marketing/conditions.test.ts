@@ -1,3 +1,4 @@
+import { marketingClientFacts } from "../../src/marketing/conditions";
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_LIFECYCLE,
@@ -82,7 +83,8 @@ describe("marketingConditions", () => {
   it("ignores an id that is not in the data, and sorts what holds", () => {
     const all = held({ inScope: [...MarketingServiceId.options],
       planIds: [...planned, "made-up"], declared: [...declared, "x"],
-      clientFacts: ["client-writes-arabic", "made-up"] });
+      clientFacts: ["client-writes-arabic", "came-by-proposal",
+        "made-up"] });
     expect(all).toEqual([...MARKETING_CONDITIONS.keys()].sort());
   });
   it("refuses an input that is not valid", () => {
@@ -91,5 +93,11 @@ describe("marketingConditions", () => {
       expect(marketingConditions(bad as never)).toMatchObject({ ok: false,
         code: "invalid-input" });
     }
+  });
+  it("reads how the client came as a client fact", () => {
+    expect(marketingClientFacts(["en"], "proposal"))
+      .toEqual(["came-by-proposal"]);
+    expect(marketingClientFacts(["en", "ar"], "self-serve"))
+      .toEqual(["client-writes-arabic"]);
   });
 });
