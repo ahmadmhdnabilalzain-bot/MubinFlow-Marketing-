@@ -7,7 +7,8 @@ import path from "node:path";
 import { besideSection } from "./page-beside";
 import { accountSection } from "./page-account2";
 import { competitorStudy, pieces, whoDidWhat } from "./page-account";
-import { intakeSection, questionsSection } from "./page-intake";
+import { intakeSection, questionsSection, readsSection }
+  from "./page-intake";
 import { documentsSection } from "./page-docs";
 import { gather } from "./page-data";
 import { esc, STYLE } from "./page-html";
@@ -54,6 +55,7 @@ export async function buildPage(folder: string):
     + `<a href="#renders">Renders</a>`
     + `<a href="#totals">Totals</a></nav>${account}${intakeSection(d)}`
     + `${questionsSection(d)}`
+    + `${readsSection(d)}`
     + `${recommendationSection(d)}`
     + `${stopsSection(d)}`
     + `${documentsSection(d)}${runs}${besideSection(d)}`

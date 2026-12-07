@@ -16,17 +16,7 @@ export const dayPlus = (day: string, n: number): string =>
   new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS)
     .toISOString().slice(0, 10);
 
-/** The ISO week of a date, as `2026-W49`. */
-export function isoWeekOf(day: string): string {
-  const d = new Date(`${day}T00:00:00Z`);
-  const dow = (d.getUTCDay() + 6) % 7;
-  d.setUTCDate(d.getUTCDate() - dow + 3);
-  const year = d.getUTCFullYear();
-  const jan4 = new Date(Date.UTC(year, 0, 4));
-  const week = 1 + Math.round(((d.getTime() - jan4.getTime()) / DAY_MS
-    - 3 + ((jan4.getUTCDay() + 6) % 7)) / 7);
-  return `${year}-W${String(week).padStart(2, "0")}`;
-}
+export { marketingIsoWeekOf as isoWeekOf } from "@payroll/engine/marketing";
 
 /** The seven dates of the ISO week that holds `day`, Monday first. */
 export function weekDaysOf(day: string): string[] {

@@ -5,6 +5,7 @@ import {
 import {
   marketingAlarmsToEscalate, marketingAlarmWords, marketingAnswerBy,
 } from "@payroll/engine/marketing";
+import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import type { FigureDeps } from "./figures-deps";
 import { createOnce, upsert } from "./figures-store";
 
@@ -25,14 +26,10 @@ export async function raiseAlarm(d: FigureDeps, client: string,
 export async function answerAlarm(d: FigureDeps, client: string,
   kind: MarketingAlarmKind, subject: string,
   a: { kind: "action" | "reason"; words: string }): Promise<boolean> {
-  const key = marketingAlarmKey({ kind, subject });
-  const at = await d.store.get(client, "alarm", key);
-  if (!at.ok || at.record.answer !== undefined) return false;
-  const words = a.words.trim();
-  if (words.length < 10) return false;
-  return (await upsert(d.store, client, "alarm", key, { ...at.record,
-    answer: { by: "account-manager", at: await d.now(), kind: a.kind,
-      words: words.slice(0, 600) } })).ok;
+  if (a.words.trim().length < 10) return false;
+  const r = await marketingAnswerAlarm(d.store, client, kind, subject,
+    await d.now(), "account-manager", { ...a, words: a.words.trim() });
+  return r.ok;
 }
 
 /** Sends each unanswered alarm past its time to the operations manager,

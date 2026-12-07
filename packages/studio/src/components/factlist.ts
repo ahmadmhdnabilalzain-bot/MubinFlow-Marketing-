@@ -2,7 +2,7 @@ import { defineComponent } from '../component';
 import { staggerSpan, staggered, type EaseName } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p, type TextValue } from '../props';
-import { SCRIM_PROPS, bandOf, plateFor } from '../scrim';
+import { PANEL_PROPS, bandOf, panelFor } from '../scrim';
 import {
   exitFade, safeBox, safeWidth, textStyle, widest,
 } from '../textkit';
@@ -21,8 +21,8 @@ interface Props {
   align: 'start' | 'centre';
   color: string;
   exitFrames: number;
-  scrim: 'auto' | 'none';
-  contrast: number;
+  panel: 'none' | 'solid';
+  panelColor: string;
 }
 
 const LH = { en: 1.08, ar: 1.3 };
@@ -69,7 +69,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
     + (pr.marker === 'none' ? 0 : size * 1.6);
   const fade = exitFade(ctx, pr.exitFrames);
   const lang = pr.items[0]?.lang ?? 'en';
-  return [...plateFor(ctx, pr, { y: pr.y, w, h, size, lang,
+  return [...panelFor(ctx, pr, { y: pr.y, w, h, size, lang,
     align: pr.align }, fade),
   { key: 'list', tag: 'div', children: rows, lang,
     style: { ...safeBox(ctx, pr.y, { display: 'flex',
@@ -118,7 +118,7 @@ export const factList = defineComponent<Props>({
     p.color('color', 'Text colour.', { def: '#ffffff' }),
     p.int('exitFrames', 'Frames of fade at the clip end.',
       { def: 0, min: 0, max: 60 }),
-    ...SCRIM_PROPS,
+    ...PANEL_PROPS,
   ],
   render,
   band: (pr, env) => bandOf(env, pr.y, pr.items.length * pr.size

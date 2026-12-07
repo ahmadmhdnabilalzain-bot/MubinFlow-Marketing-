@@ -8,7 +8,8 @@ import { mixAudio } from './audio';
 import { type Loudness, measureLoudness, run } from './media';
 import { prepare } from './prepare';
 import { expandSoundEvents } from './sound/compose';
-import { openRenderer } from './renderer';
+import { openRenderer, type MarketingStudioRenderer } from './renderer';
+import { measureComposition, type MeasureOptions } from './measure';
 import { format, validateComposition } from './validate';
 import type { Composition } from './schema';
 
@@ -30,46 +31,116 @@ export function readComposition(file: string): Composition {
   return v.composition;
 }
 
-function encoder(fps: number, out: string) {
-  return spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe',
-    '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', '-preset',
-    'medium', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags',
-    '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+/** The final's arguments are fixed: the file hash must not move. A
+ * draft trades quality for speed. */
+function encoder(fps: number, out: string, draft: number | null,
+  input = '-') {
+  const shrink = draft === null ? [] : ['-vf', `scale=trunc(iw*${draft}/2)*2:`
+    + `trunc(ih*${draft}/2)*2:flags=area`];
+  // threads and look-ahead are fixed: the same frames, the same file,
+  // on any machine and under any load
+  const fixed = ['-threads', '4', '-x264-params',
+    'rc-lookahead=40:sync-lookahead=0'];
+  const q = [...fixed, ...(draft !== null ? ['-preset', 'veryfast',
+    '-crf', '30'] : ['-preset', 'medium', '-crf', '16'])];
+  return spawn('ffmpeg', ['-v', 'error', '-y', '-f',
+    input === '-' ? 'image2pipe' : 'image2',
+    '-framerate', String(fps), '-i', input, ...shrink, '-c:v', 'libx264', ...q,
+    '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out],
+  { stdio: ['pipe', 'inherit', 'inherit'] });
+}
+
+/** The film is encoded from frames on disk, not from a live pipe: the
+ * encoder then sees every frame at once, whatever the load, so the
+ * same frames make the same file. Disk: the PNGs of every frame until
+ * the encode ends (a 30 s film at 1080x1920 and 30 fps is about 900
+ * frames, a few MB each: several GB at most); they are deleted after. */
+async function encodeFromDisk(
+  c: Composition, r: MarketingStudioRenderer, out: string,
+  draft: number | null,
+): Promise<void> {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-frames-'));
+  try {
+    let n = 0;
+    const frames = Array.from({ length: c.canvas.frames }, (_, i) => i);
+    await r.stream(frames, async (png) => {
+      fs.writeFileSync(path.join(dir, `${String(n++).padStart(6, '0')}.png`),
+        png);
+    });
+    const enc = encoder(c.canvas.fps, out, draft,
+      path.join(dir, '%06d.png'));
+    await new Promise<void>((res, rej) => enc.on('close', (code) => (
+      code === 0 ? res() : rej(new Error('ffmpeg encode failed')))));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+export interface RenderOptions {
+  /** Pages working at once. */
+  workers?: number;
+  /** A draft: this share of the size (0.25 to 1), no blur, no finish
+   * chain. Never for delivery. */
+  draft?: number;
+  /** Skip the measuring pass. Only for measuring the render itself. */
+  skipMeasure?: boolean;
+  measure?: MeasureOptions;
+  /** Writes the time of each step, in ms, when given. */
+  timings?: Record<string, number>;
 }
 
 async function encodeVideo(
-  c: Composition, stage: string, pre: Parameters<typeof openRenderer>[0],
-  out: string, workers: number,
+  c: Composition, r: MarketingStudioRenderer, out: string,
+  draft: number | null,
 ): Promise<void> {
-  const r = await openRenderer(pre, stage, workers);
-  const enc = encoder(c.canvas.fps, out);
-  const done = new Promise<void>((res, rej) => enc.on('close', (code) => (
-    code === 0 ? res() : rej(new Error('ffmpeg encode failed')))));
-  const step = workers * 2;
-  for (let f = 0; f < c.canvas.frames; f += step) {
-    const batch = Array.from({ length: Math.min(step, c.canvas.frames - f) },
-      (_, i) => f + i);
-    for (const png of await r.capture(batch)) {
-      if (!enc.stdin.write(png)) {
-        await new Promise((res) => enc.stdin.once('drain', res));
-      }
-    }
+  return encodeFromDisk(c, r, out, draft);
+}
+
+async function checked(
+  r: MarketingStudioRenderer, c: Composition, o: RenderOptions,
+): Promise<void> {
+  if (o.skipMeasure) return;
+  const found = await measureComposition(r, c, o.measure);
+  if (found.length) {
+    throw new Error(`text refused before render:\n${found.map(format)
+      .map((l) => `  ${l}`).join('\n')}`);
   }
-  enc.stdin.end();
-  await done;
-  await r.close();
 }
 
 export async function renderFile(
-  compositionFile: string, out: string, workers = Math.min(4, os.cpus().length),
+  compositionFile: string, out: string,
+  opts: RenderOptions | number = {},
 ): Promise<RenderReport> {
+  const o: RenderOptions = typeof opts === 'number'
+    ? { workers: opts } : opts;
+  const workers = o.workers ?? Math.min(4, os.cpus().length);
   const t0 = Date.now();
+  const lap = (name: string, from: number) => {
+    if (o.timings) o.timings[name] = Date.now() - from;
+  };
   const c = readComposition(compositionFile);
   const base = path.dirname(path.resolve(compositionFile));
   const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-'));
+  let t = Date.now();
   const pre = await prepare(c, base, stage);
+  lap('prepare', t);
+  t = Date.now();
+  const r = await openRenderer(pre, stage, workers,
+    o.draft === undefined ? {} : { draft: o.draft });
+  lap('pageStart', t);
+  const draft = o.draft ?? null;
   const silent = `${out}.video.mp4`;
-  await encodeVideo(c, stage, pre, silent, workers);
+  try {
+    t = Date.now();
+    await checked(r, c, o);
+    lap('measure', t);
+    t = Date.now();
+    await encodeVideo(c, r, silent, draft);
+    lap('captureAndEncode', t);
+  } finally {
+    await r.close();
+  }
+  t = Date.now();
   const wav = path.join(stage, 'mix.wav');
   const hasAudio = await mixAudio(pre, wav);
   if (hasAudio) {
@@ -79,6 +150,7 @@ export async function renderFile(
     fs.rmSync(silent);
   } else fs.renameSync(silent, out);
   fs.rmSync(stage, { recursive: true, force: true });
+  lap('mux', t);
   return { out, frames: c.canvas.frames,
     seconds: (Date.now() - t0) / 1000, bytes: fs.statSync(out).size,
     loudness: hasAudio ? await measureLoudness(out) : null };

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
-    "test": "vitest run --passWithNoTests"
+    "test": "node ../../tools/test-report.mjs media-studio"
   },
   "dependencies": {
     "@payroll/contract": "workspace:*",

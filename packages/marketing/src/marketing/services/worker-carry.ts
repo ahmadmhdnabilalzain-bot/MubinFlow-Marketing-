@@ -177,12 +177,13 @@ export type MarketingWorkerCarryRun = {
 
 /** The records a carried-out action changes beside itself. */
 function writesOf(p: MarketingWorkerPayload, data: Record<string, unknown>,
-  camp: MarketingPlatformCampaign | undefined) {
+  camp: MarketingPlatformCampaign | undefined, at: string) {
   const pid = data["platformPostId"];
   if (p.op === "publish" && typeof pid === "string") {
     const awaiting = data["status"] === "awaiting-holder-confirmation";
     return { post: awaiting ? { ...p.post, state: "publishing" as const }
-      : { ...p.post, state: "public" as const, platformPostId: pid } };
+      : { ...p.post, state: "public" as const, platformPostId: pid,
+        publishedAt: at } };
   }
   if (p.op === "removePost") {
     return { post: { ...p.post, state: "removed" as const } };
@@ -249,7 +250,7 @@ export async function marketingWorkerCarry(
   return marketingWorkerFinish(c, lease, { attempts: a.attempts + 1,
     outcome: awaiting ? "awaiting-holder" : "done", answer: r.data,
     keep: keptIds(r.data, got ?? undefined),
-    writes: writesOf(p, r.data, got ?? undefined),
+    writes: writesOf(p, r.data, got ?? undefined, c.now),
     // The done action names the campaign it made, so the spend rule
     // counts that money once, as the campaign's enforced total.
     ...(p.op === "createCampaign" && got

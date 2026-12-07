@@ -61,3 +61,23 @@ export const noteViewer = (f: string, e: unknown) => put(viewerFile(f), e);
 /** What the viewer recorded, in order. */
 export const readViewer = (f: string) => lines<Record<string, any>>(
   viewerFile(f));
+
+const readsFile = (f: string) => path.join(pilotDir(f), "reads.jsonl");
+/** What became of each file the reader was given. */
+export type FileNote = { id: string; extension: string; purpose: string;
+  kind: string; bytes: number; outcome: string; ms: number;
+  pages: { page: number; how: string }[]; leftOut: string[];
+  unreadableMarks: number; model: string | null; costMicros: number;
+  fields: { field: string; value: string; page: number }[] };
+/** Notes the reader's record of one file. */
+export const noteRead = (f: string, r: FileNote) => put(readsFile(f), r);
+/** The reader's records, in order. */
+export const readReads = (f: string) => lines<FileNote>(readsFile(f));
+
+const attachedFile = (f: string) =>
+  path.join(pilotDir(f), "attached.jsonl");
+/** Which file path each reader record is of (by the bytes' hash). */
+export type Attached = { id: string; path: string; purpose: string };
+export const noteAttached = (f: string, a: Attached) =>
+  put(attachedFile(f), a);
+export const readAttached = (f: string) => lines<Attached>(attachedFile(f));

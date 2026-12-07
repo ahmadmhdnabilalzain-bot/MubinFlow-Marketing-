@@ -15,6 +15,7 @@
     "@payroll/contract": "workspace:*",
     "@payroll/engine": "workspace:*",
     "@payroll/marketing": "workspace:*",
+    "@payroll/marketing-intake-reader": "workspace:*",
     "@payroll/marketing-connect-google": "workspace:*",
     "@payroll/marketing-connect-meta": "workspace:*",
     "@payroll/marketing-field-library": "workspace:*",
