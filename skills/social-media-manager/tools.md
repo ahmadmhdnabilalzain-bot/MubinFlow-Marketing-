@@ -136,3 +136,16 @@ names in Arabic script) before buying.
   sign-in is refused: write "not seen: behind a sign-in".
 - Pitfall: a load time is one lab reading from one machine; a fact
   that could not be measured says so, and is never filled in.
+
+## hour_to_post (the agency's own tool)
+
+- Use: the hours to post on for one platform, in Gulf time, and the
+  route that gave them.
+- Settings: `platform`.
+- Limits: the route is the audience's own active hours where the
+  platform gives them; else the account's own results by hour (ten
+  posts or more); else the leaders' (twenty or more); else the pack's
+  default, which is a starting hypothesis.
+- Does not: promise a result, or hold for posts that were never read.
+- Pitfall: a default route is a guess to be replaced by the account's
+  own data; write the route beside the hour.

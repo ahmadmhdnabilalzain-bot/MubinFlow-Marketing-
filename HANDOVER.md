@@ -404,6 +404,18 @@ proof on the owner's own company.
   that cannot read yet; capability rows only for demonstration
   platforms; and nothing starting the creative direction that
   every piece needs (`claude/p-roster-chain`).
+- MERGED 2026-12-07 06:05 UTC after the lead's check:
+  `claude/p6-tools` carrying `claude/p4-finish-tool` (24 tools
+  in all: `film_finish` finishes a film through the Blender
+  engine as jobs, gated by the signed passes, exported through a
+  delivery profile; `brand_kit`, `message_send`, `ad_build`,
+  `reply_send`, `comment_moderate`, `hour_to_post`),
+  `claude/p2-costs-measured` (a demonstration cost can never
+  price a real client's tier: the recommendation then gives the
+  plan and says its prices follow; every agent run's cost is an
+  entry linked to its client and document; the study's and the
+  month's costs are summed for the operator; `/operator/costs`;
+  `tools/run-costs.mjs` reads a run folder).
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on

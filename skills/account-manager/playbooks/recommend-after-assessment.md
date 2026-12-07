@@ -76,7 +76,12 @@ the summary, in one line.
     days if the client's term is not thirty). The answer is the
     ceiling of what a sum can hold, never the plan: a ceiling is not
     a rhythm an account keeps. If the answer says it is not
-    available, and names a part of a cost, say so; name no pieces.
+    available because a cost "is not yet set by the operator or
+    measured", do not price: write each tier's plan with its reasons
+    and counts, mark the tier `pricesToFollow`, state no price and a
+    content sum of 0.00, and say in the summary that prices follow
+    once the operator has set the cost. A real client's tier cannot
+    be chosen until its prices are stated.
     Done when you hold an answer for each sum, dated.
 11. **Plan the tiers.** `lean`, `standard`, `ambitious`: a monthly
     sum for content and a monthly sum for boosting; which programme

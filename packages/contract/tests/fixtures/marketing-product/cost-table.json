@@ -22,30 +22,30 @@
         {
           "part": "finishing",
           "micros": 30000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "sound",
           "micros": 15000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "agents",
           "micros": 60000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "review",
           "micros": 30000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         }
       ]
     },
@@ -69,30 +69,30 @@
         {
           "part": "finishing",
           "micros": 20000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "sound",
           "micros": 0,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "agents",
           "micros": 250000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "review",
           "micros": 100000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         }
       ]
     },
@@ -116,30 +116,30 @@
         {
           "part": "finishing",
           "micros": 20000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "sound",
           "micros": 0,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "agents",
           "micros": 120000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "review",
           "micros": 40000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         }
       ]
     },
@@ -163,30 +163,30 @@
         {
           "part": "finishing",
           "micros": 20000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "sound",
           "micros": 0,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "agents",
           "micros": 150000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "review",
           "micros": 60000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         }
       ]
     }
@@ -203,37 +203,37 @@
         {
           "part": "generation",
           "micros": 0,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "finishing",
           "micros": 0,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "sound",
           "micros": 0,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "agents",
           "micros": 6000000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "review",
           "micros": 1500000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         }
       ]
     },
@@ -248,37 +248,37 @@
         {
           "part": "generation",
           "micros": 0,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "finishing",
           "micros": 0,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "sound",
           "micros": 0,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "agents",
           "micros": 4000000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "review",
           "micros": 1000000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         }
       ]
     },
@@ -293,37 +293,37 @@
         {
           "part": "generation",
           "micros": 0,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "finishing",
           "micros": 0,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "sound",
           "micros": 0,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "agents",
           "micros": 3000000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         },
         {
           "part": "review",
           "micros": 800000,
-          "basis": "setting",
+          "basis": "demonstration",
           "asOf": "2026-12-01",
-          "source": "Demo setting for tests"
+          "source": "Demonstration figure for tests"
         }
       ]
     }

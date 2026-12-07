@@ -18,7 +18,8 @@ import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 type Saw = { discipline: string; version: number };
 type Piece = { platform: string; kind: string; perWeek: number };
 type Tier = { tier: string; monthlyContent: string;
-  monthlyBoosting?: string; unspent?: string; plan: Piece[] };
+  monthlyBoosting?: string; unspent?: string; plan: Piece[];
+  pricesToFollow?: true };
 type Body = { whatWeSaw?: Saw[]; tiers?: Tier[];
   assumed?: { assumptions?: { field: string }[] } };
 
@@ -79,9 +80,11 @@ async function overSized(env: MarketingToolEnv, tx: MarketingStoreOps,
       run.task.period, { budget: ceiling.record.budgets.contentCreating,
         days: 30 });
     if (!s) continue;
+    if ("unavailable" in s && t.pricesToFollow === true) continue;
     if ("unavailable" in s) {
       return `the ${t.tier} tier names pieces and the sizing is not `
-        + `available: ${s.unavailable}`;
+        + `available: ${s.unavailable}: write the plan with its reasons `
+        + "and counts, say its prices are to follow and state none";
     }
     for (const [kind, n] of weekly(t.plan)) {
       const held = s.perWeek.perKind.find((k) => k.kind === kind)
