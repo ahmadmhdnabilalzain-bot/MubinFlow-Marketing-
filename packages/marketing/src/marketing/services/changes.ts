@@ -44,8 +44,10 @@ async function piece(g: Go, action: string): Promise<Moved> {
   const a = await g.s.get(g.i.client, "action", action);
   if (!a.ok) return marketingActRefuse("not-found", "no such action");
   const act = a.record;
+  const asked = act.allowedBy.by === "awaiting"
+    && act.allowedBy.person === "client";
   if (!OPEN.includes(act.state) || act.payload.type !== "post"
-    || act.allowedBy.by !== "awaiting" || act.allowedBy.person !== "client") {
+    || !(asked || act.allowedBy.by === "person")) {
     return marketingActRefuse("not-asked", "this piece is not asked of "
       + "the client now");
   }
@@ -57,7 +59,8 @@ async function piece(g: Go, action: string): Promise<Moved> {
   const w = await g.s.replace(g.i.client, "post",
     { ...p.record, state: "changes-requested" }, p.version);
   const x = await g.s.replace(g.i.client, "action",
-    { ...act, state: "cancelled" }, a.version);
+    { ...act, state: "cancelled", answerData: { outcome: "returned",
+      reason: g.i.wordsData, change: g.i.id } }, a.version);
   if (!w.ok || !x.ok) return marketingActRefuse("store-failed",
     "the piece could not be sent back");
   return marketingOk({ post: act.payload.ref });

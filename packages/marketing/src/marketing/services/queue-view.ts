@@ -41,6 +41,8 @@ export async function marketingActionEntry(r: Reads, a: MarketingAction, p: {
   /** What the viewer said and what the signer answered, when the
    * viewer holds the piece. */
   attention?: unknown;
+  /** When silence will release it, or that it will not, and why. */
+  silence?: Record<string, unknown>;
 }): Promise<MarketingQueueEntry> {
   const named = MARKETING_ACTION_CLASSES.find((c) => c.id === a.classId);
   return { client: a.client, kind: "action", id: a.id, for: p.person,
@@ -50,7 +52,8 @@ export async function marketingActionEntry(r: Reads, a: MarketingAction, p: {
       item: a.item ?? null, amount: a.amount ?? null, dueAt: a.dueAt,
       notAfter: a.notAfter ?? null, state: a.state,
       payloadRecord: await body(r, a),
-      ...(p.attention === undefined ? {} : { attention: p.attention }) } };
+      ...(p.attention === undefined ? {} : { attention: p.attention }),
+      ...(p.silence === undefined ? {} : { silence: p.silence }) } };
 }
 
 /** The entry of a document step that waits for the client. */

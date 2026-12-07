@@ -2,9 +2,11 @@
 // wait for the client, who answers, the worker publishes at the hours,
 // and the piece nobody answered lapses.
 import { expect } from "vitest";
+import { marketingSilenceSent } from "@payroll/marketing/marketing";
 import { makeFilm, makePicture, toJpeg } from "./media";
 import { operatorLimits } from "./open-client";
-import { bindRelease, enterPiece } from "./pieces";
+import { drain, openService } from "./figures";
+import { enterPiece, stateVerdict } from "./pieces";
 import type { Road } from "./road";
 
 export async function makeMedia(r: Road) {
@@ -42,6 +44,19 @@ export async function turnMetaOn(r: Road) {
     + "over the same database); the client's Instagram was linked with "
     + "the operator's app, the way in that needs no return address.",
   { client: r.client });
+}
+
+/** Two due-action units put at once, as two workers would take them:
+ * whatever they carry out, they carry out once. */
+export async function twoWorkers(r: Road, key: string) {
+  const { w, client } = r;
+  const us = await Promise.all(["a", "b"].map((x) => w.h.queue.enqueue({
+    client, kind: "due-action", key: `${key}${x}` })));
+  for (const u of us) {
+    const d: any = await w.waitUnit(u.unit.id, 120_000);
+    expect(d.state).toBe("done");
+  }
+  await drain(w);
 }
 
 export async function piecesWait(r: Road) {
@@ -88,8 +103,16 @@ export async function clientAnswers(r: Road) {
   const rel: any = await w.services.queue.release({ session, client,
     shown });
   expect(rel.ok, JSON.stringify(rel)).toBe(true);
-  for (const n of [0, 1]) await bindRelease(w, client,
-    pieces[n]!.action.id);
+  // the release itself moved each action: allowed by that person
+  const rels: any = await w.ports.store.list(client, "release");
+  for (const n of [0, 1]) {
+    const a: any = await w.ports.store.get(client, "action",
+      pieces[n]!.action.id);
+    const named = rels.records.find((x: any) => x.record.actions.some(
+      (y: any) => y.action === a.record.id));
+    expect(a.record.allowedBy).toEqual({ by: "person",
+      release: named.record.id });
+  }
   const back: any = await w.services.changes.ask({ session, client,
     id: "00000000-0000-4000-8000-0000000000f1", about: { type: "piece",
       action: pieces[2]!.action.id },
@@ -98,27 +121,25 @@ export async function clientAnswers(r: Road) {
   const post3: any = await w.ports.store.get(client, "post",
     pieces[2]!.post.id);
   expect(post3.record.state).toBe("changes-requested");
+  const a3: any = await w.ports.store.get(client, "action",
+    pieces[2]!.action.id);
+  expect(a3.record).toMatchObject({ state: "cancelled", answerData: {
+    outcome: "returned", reason: "Please say oat milk, not plant milk." } });
   const a4: any = await w.ports.store.get(client, "action",
     pieces[3]!.action.id);
   expect(a4.record.state).toBe("held");
-  r.acct.add("The client answers", "The owner released two pieces, sent "
-    + "one back with a comment (its post is now changes-requested) and "
-    + "left one unanswered.", { released: 2, returned: post3.record.state,
-    silent: a4.record.state },
-  "queue.release (stores a release record, leaves the action "
-    + "`awaiting`) and the worker (the batch door refuses a leased "
-    + "action that is still `awaiting`): nothing turns `awaiting` into "
-    + "`person`; the road did");
+  r.acct.add("The client answers", "The owner released two pieces (each "
+    + "action is now allowed by that person, naming the release), sent "
+    + "one back with a comment (its post is now changes-requested and "
+    + "its action cancelled with the comment) and left one unanswered.",
+  { released: 2, returned: post3.record.state, silent: a4.record.state });
 }
 
 export async function publishAtTheHours(r: Road) {
   const { w, client } = r;
   w.time.advanceHours(2.5);
   r.clock.metaMs = w.time.ms();
-  const u = await w.h.queue.enqueue({ client, kind: "due-action",
-    key: "due-1" });
-  const done: any = await w.waitUnit(u.unit.id, 120_000);
-  expect(done.state).toBe("done");
+  await twoWorkers(r, "due-1");
   const posts: any = await w.ports.store.list(client, "post");
   const state = (n: number) => posts.records.find((p: any) =>
     p.record.id === r.pieces[n]!.post.id).record;
@@ -130,9 +151,7 @@ export async function publishAtTheHours(r: Road) {
   expect(r.meta.posted).toHaveLength(1);
   expect(r.tiktok.seen.inits).toHaveLength(1);
   // asked again, nothing is sent twice
-  const again = await w.h.queue.enqueue({ client, kind: "due-action",
-    key: "due-2" });
-  await w.waitUnit(again.unit.id, 60_000);
+  await twoWorkers(r, "due-2");
   expect(r.meta.posted).toHaveLength(1);
   expect(r.tiktok.seen.inits).toHaveLength(1);
   r.acct.add("Published at the hours", "The due-action unit published "
@@ -141,22 +160,36 @@ export async function publishAtTheHours(r: Road) {
   { instagram: state(0).platformPostId, tiktok: state(1).platformPostId });
 }
 
-export async function silenceLapses(r: Road) {
+/** The piece nobody answered is released by the client's own rule
+ * once its hours have passed, and the worker sends it once. */
+export async function silenceReleases(r: Road) {
   const { w, client } = r;
-  w.time.advanceHours(96);
-  const u = await w.h.queue.enqueue({ client, kind: "due-action",
-    key: "due-3" });
-  await w.waitUnit(u.unit.id, 60_000);
+  await stateVerdict(w, client, "not-regulated");
+  const svc = openService(w);
+  w.time.advanceHours(46);
+  r.clock.metaMs = w.time.ms();
+  const rep = await svc.tick();
+  await twoWorkers(r, "due-3");
   const a: any = await w.ports.store.get(client, "action",
     r.pieces[3]!.action.id);
-  expect(a.record.state).toBe("cancelled");
-  expect(a.record.answerData).toMatchObject({ outcome: "expired" });
+  expect(rep.pieces).toMatchObject([{ client,
+    action: r.pieces[3]!.action.id, window: 48 }]);
+  expect(a.record.allowedBy).toEqual({ by: "silence-rule", setting:
+    "silenceApprovesAfterHours", hours: 48 });
+  expect(a.record.state).toBe("done");
   const post: any = await w.ports.store.get(client, "post",
     r.pieces[3]!.post.id);
-  r.acct.add("Silence", "The piece nobody answered was never published: "
-    + "its action expired after its latest time.", { action:
-    a.record.state, post: post.record.state },
-  "the silence rule (acts on the documents of a step, not on a held "
-    + "action) and the pieces (their documents cannot be made): "
-    + "silence approves nothing here, the piece only lapses");
+  expect(post.record.state).toBe("public");
+  expect(r.x.log.xPosts).toEqual(["Closing early on Friday."]);
+  expect(await marketingSilenceSent(w.ports.store, client)).toEqual([{
+    action: r.pieces[3]!.action.id, platform: "x", says: "It went out "
+      + "because no answer came within 48 hours (your silence setting)." }]);
+  r.acct.add("Silence", "The piece nobody answered was released by the "
+    + "client's own rule (48 hours, in the setting) and published once; "
+    + "the client's screen says it went out because no answer came.",
+  { action: a.record.state, post: post.record.state,
+    allowedBy: a.record.allowedBy },
+  "the licence read (a client who has sent none is \"unsure\", which a "
+    + "person must release): the road states the operator's verdict "
+    + "\"not-regulated\" on the profile");
 }

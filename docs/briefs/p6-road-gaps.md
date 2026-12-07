@@ -57,7 +57,23 @@ Decisions:
    customers: those always wait for a person.
 3. The client sees, on each waiting piece, when silence will
    release it (or that it will not, and why).
-4. Proof with no model, on the production host's rig: release,
+4. **A signed piece becomes a post.** Found by the same walk:
+   nothing stores a post; `release_request` names a post that
+   must already be stored, so the agents' finished pieces never
+   become posts or actions. When a piece's deliverable (a design
+   deliverable or a video deliverable) is signed off and its slot
+   is in a released calendar, the host stores the post in one
+   transaction: the words from the piece's signed copy
+   deliverable, the files the deliverable cites (for each
+   platform of the slot, the file exported for that platform;
+   where none exists the post is not made and the reason is
+   named), the platform and the hour from the slot (the computed
+   hour where the slot leaves it open), and the held action that
+   awaits the client. It is made once for a piece and platform; a
+   returned piece's new version replaces the post's content and
+   asks the client again. The agents' `release_request` then has
+   a post to name. Tests with the walk's own pieces.
+5. Proof with no model, on the production host's rig: release,
    return, silence within hours, silence refused for a regulated
    client, silence refused for a spending action; each carried
    out or held exactly once across two workers.

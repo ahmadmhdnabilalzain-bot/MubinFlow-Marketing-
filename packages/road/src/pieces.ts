@@ -40,23 +40,22 @@ export async function enterPiece(w: World, client: string, p: PieceInput) {
   return { post, action };
 }
 
-/** WHERE THE ROAD DOES A PART'S WORK (gap 12). A person's release is
- * stored as a `release` record, but the action keeps `awaiting`, which
- * the worker's batch door refuses once it is leased. Nothing in the
- * product turns `awaiting` into `person`; the road does, naming the
- * release, so the worker can go on. */
-export async function bindRelease(w: World, client: string,
-  action: string) {
-  const rel = await w.ports.store.list(client, "release");
-  if (!rel.ok) throw new Error(rel.message);
-  const r = rel.records.find((x) => x.record.withdrawnAt === undefined
-    && x.record.actions.some((a) => a.action === action));
-  if (!r) throw new Error(`no release names ${action}`);
-  const a = await w.ports.store.get(client, "action", action);
-  if (!a.ok) throw new Error(a.message);
-  const put = await w.ports.store.replace(client, "action", { ...a.record,
-    allowedBy: { by: "person", release: r.record.id } } as never,
-  a.version);
+/** WHERE THE ROAD ENTERS A VERDICT. A trade licence read gives the
+ * client's regulated answer; a client who has not sent one is "unsure",
+ * which a person must release. The road states what a licence read and
+ * the operator's confirmation would have kept on the profile. */
+export async function stateVerdict(w: World, client: string,
+  verdict: "not-regulated" | "unsure") {
+  const p = await w.ports.store.get(client, "profile", client);
+  if (!p.ok) throw new Error(p.message);
+  const regulated = verdict === "unsure"
+    ? { verdict, source: "client-stated" as const, sectors: [],
+      decidedAt: w.time.iso() }
+    : { verdict, value: false, source: "operator" as const, sectors: [],
+      decidedAt: w.time.iso(), earlier: "unsure" as const,
+      confirmedBy: { userId: "operator-1", name: "Operator",
+        role: "operator" as const } };
+  const put = await w.ports.store.replace(client, "profile",
+    { ...p.record, regulated } as never, p.version);
   if (!put.ok) throw new Error(put.message);
-  return r.record.id;
 }
