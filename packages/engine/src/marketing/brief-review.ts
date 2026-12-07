@@ -15,10 +15,13 @@ export type BriefFaultCode = (typeof BRIEF_FAULT_CODES)[number];
 export type BriefFault = { code: BriefFaultCode; field: string;
   why: string };
 
-/** What the brief is read against: how the client came, what the
- * client wrote (stated) and what the study read in public (observed). */
+/** What the brief is read against: how the client came and what the
+ * client wrote (stated). `observed` is the study's public text, kept
+ * for readers that have it; no rule needs it yet. */
 export type BriefReadInput = { cameBy: "self-serve" | "proposal";
-  body: unknown; stated: string; observed: string };
+  body: unknown; stated: string; observed: string;
+  /** What the client entered at set-up (sums): it also sources a figure. */
+  entered?: string };
 
 /** The fields a proposal fixes: a proposal client's brief is returned
  * while any of them is "not known". */
@@ -30,6 +33,11 @@ export const BRIEF_PROPOSAL_FIELDS = [
   "goalTargetCeilingLeadDefinition.costCeiling",
   "budget.mediaMonthly", "budget.agencyFee",
 ] as const;
+
+/** Fields only the client states: a known value must be in the client's
+ * notes. The others (a licence, a phone) may come from a file or a
+ * page, so only a question the notes already answer is a fault. */
+const STATED_ONLY = ["budget.mediaMonthly"];
 
 const squash = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 const money = (n: string) => Number(n.replace(/,/g, "")).toFixed(2);
@@ -72,7 +80,6 @@ function sourced(field: string, value: unknown, text: string): boolean {
 function valueFaults(i: BriefReadInput): BriefFault[] {
   const fault = (code: BriefFaultCode, field: string, why: string):
     BriefFault[] => [{ code, field, why }];
-  const both = `${i.stated}\n${i.observed}`;
   return Object.keys(SAYS).flatMap((field) => {
     const v = valueAt(i.body, field);
     if (v === undefined) return [];
@@ -81,9 +88,10 @@ function valueFaults(i: BriefReadInput): BriefFault[] {
         : fault("already-answered", field,
           "the client's own notes already answer this");
     }
-    return sourced(field, v, both) ? [] : fault("unsourced-value", field,
-      "a value is stated, and neither the client's notes nor the public "
-      + "study hold it");
+    if (!STATED_ONLY.includes(field)) return [];
+    const own = `${i.stated}\n${i.entered ?? ""}`;
+    return sourced(field, v, own) ? [] : fault("unsourced-value", field,
+      "a value is stated, and the client's notes do not hold it");
   });
 }
 
