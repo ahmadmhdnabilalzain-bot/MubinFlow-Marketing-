@@ -66,6 +66,13 @@ describe("the leaders in the research dossier", () => {
     expect(said(a)).toMatch(/^not-ready: the figures of the leader/);
     expect(said(a)).toMatch(/rest on no stored reading/);
   });
+  it("requires the table where public figures can be read", async () => {
+    const r = await publicRig();
+    const h = await as(r, "marketing-strategist", "research-dossier");
+    const a = ask(await h.call("artifact_submit",
+      submission("research-dossier", 1, "draft")));
+    expect(said(a)).toMatch(/^not-ready: the dossier's competitors/);
+  });
   it("takes the figures the host computed", async () => {
     const r = await publicRig();
     const { h, m } = await measured(r);

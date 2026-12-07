@@ -8,7 +8,7 @@ import type {
   MarketingPublicPost,
 } from "@payroll/contract";
 import { marketingMeasuresOf } from "@payroll/engine/marketing";
-import type { MarketingStoreOps } from "../ports";
+import { marketingPublicIsOff, type MarketingStoreOps } from "../ports";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
 type Known = number | { notKnown: string };
@@ -59,6 +59,11 @@ export async function marketingLeadersCheck(env: MarketingToolEnv,
   if (i.document.envelope.artifact !== "research-dossier") return null;
   const rows: Row[] = (i.document.body as any)?.competitors?.leaders
     ?.table ?? [];
+  if (rows.length === 0 && !marketingPublicIsOff(env.ports.publicFigures)) {
+    return marketingToolNo("not-ready", "the dossier's competitors "
+      + "section holds the leaders of the client's field in figures: "
+      + "read them with public_read and write the table");
+  }
   for (const r of rows) {
     const { platform, handle, since, until } = r.reading;
     const mine = <T extends { platform: string; handle: string }>(x: T) =>

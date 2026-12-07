@@ -81,10 +81,12 @@ the maker.
 
 ## Figures: what the host reads for you
 
-Site speed: the speed test's laboratory figures for the mobile and the
-desktop view, and the figures from real visitors where the service
-has them, as the host gives them in the task, each with the address
-and the day; `site_look` measures the page you see. A figure the test
+Site speed: run `site_speed` on the home page and the page the goal
+depends on, for the mobile and the desktop view: the laboratory
+figures and the figures from real visitors where the service has them,
+each with the address and the day. It is off unless the host has the
+test (then write the figures as not read); `site_look` measures the
+page you see. A figure the test
 did not give is written "not read", never filled in. A channel's
 films: `public_read` (platform `youtube`) where the site embeds the
 client's channel.

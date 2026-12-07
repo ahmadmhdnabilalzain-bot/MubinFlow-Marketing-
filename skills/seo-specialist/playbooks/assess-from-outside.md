@@ -55,10 +55,11 @@ then like a crawler, and say which you were.
 
 ## Figures: what the host reads for you
 
-Site speed: `site_look` gives the load facts measured in a page; where
-the host has the speed test (laboratory figures and, where the service
-has them, figures from real visitors) it names the figures in the task,
-and you quote them as given with `not given` left as not given. A
+Site speed: `site_look` gives the load facts measured in a page;
+`site_speed` runs the speed test (laboratory figures and, where the
+service has them, figures from real visitors) on the client's own
+pages. Quote them as given, with what was not given left as not read;
+if the tool says it is not connected, say so. A
 channel's films: `public_read` (platform `youtube`) for the client's
 own channel, for video search presence.
 Every figure you state is one of these, as the host computed it (the

@@ -75,11 +75,9 @@ describe("the win plan", () => {
     const host = await r.run("account-manager", "agency-recommendation");
     const a = ask(await host.call("artifact_submit", (() => {
       const s = submission("agency-recommendation", 1, "draft");
-      const sums = [["40000.00", "400.00"], ["50000.00", "800.00"],
-        ["60000.00", "1500.00"]];
+      const boost = ["200.00", "400.00", "800.00"];
       (s.document.body as any).tiers.forEach((t: any, i: number) => {
-        [t.monthlyContent, t.monthlyBoosting] = sums[i]!;
-        t.buys = [{ kind: "image", perWeek: 1 }];
+        t.monthlyBoosting = boost[i]!;
       });
       (s.document.body as any).summary = "Unlike Leader 1, we will do "
         + "the roast day.";

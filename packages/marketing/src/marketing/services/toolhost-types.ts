@@ -52,6 +52,10 @@ export type MarketingToolOptions = {
   /** The multiplier and today's rate, for sizing a plan. None: no
    * sizing, and nothing is enforced by it. */
   pricing?: MarketingPricing;
+  /** The speed test of a page, for `site_speed`; none: not connected. */
+  speed?: (client: string, ask: { address: string; view: "mobile"
+    | "desktop" }) => Promise<{ ok: true; report: unknown }
+  | { ok: false; code: string; message: string }>;
 };
 
 /** Everything a tool needs. */
