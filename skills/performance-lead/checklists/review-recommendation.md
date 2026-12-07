@@ -28,6 +28,9 @@ the client then chooses.
 - [ ] Days 1 to 30 hold the visible changes (titles, pages, forms,
   consent) and the connections that unlock later actions; reports
   come last.
+- [ ] (M) Both tracks run from day one: caution holds paid spend and
+  claims that need proof, not unpaid content that makes no such claim;
+  each audience action held names what it waits for.
 - [ ] No lifecycle action sends to a list without consent on record.
 
 ## The tiers
@@ -49,6 +52,8 @@ the client then chooses.
   numbers appear only reconciled
   ([blended against platform](../frameworks/blended-vs-platform.md)).
 - [ ] What waits for access is named, with the access.
+- [ ] A strong month one, two and three are stated as targets with
+  their basis, paid reach apart from unpaid growth.
 - [ ] `notDoing` holds your four assessments' `doNot` lines.
 
 ## The note

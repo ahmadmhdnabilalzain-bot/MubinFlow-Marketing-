@@ -60,7 +60,13 @@ the summary, in one line.
    `productToday`. Take the actions from the assessments'
    `topThree` and `opportunities`; do not invent an action no
    assessment supports. Done when each action traces to an
-   opportunity id.
+   opportunity id. Every period holds two tracks: **foundations**
+   (counting, claims, the path to a result) and **growth** (audience
+   and content). Growth starts in days 1 to 30 on what needs no
+   access and no unproved claim: who the business is, how it works,
+   what it knows, its people and its craft. Done when days 1 to 30
+   hold at least one growth action that starts in week one, or the
+   reason none can ([two tracks](#two-tracks-from-day-one)).
 9. **Be plain about the product.** `productToday` is `yes` only for
    what the product does now; `after-connection` names the connection;
    `not-yet` says so. Check against the service list, never from
@@ -81,6 +87,11 @@ the summary, in one line.
     day one with no access (orders or enquiries the client reports,
     followers, replies) and what waits for access, with the access
     named. Never write a target as a result.
+    Then say what a strong month one, two and three look like in the
+    measures that can be read: the engine's target rows for the
+    chosen tier at 30, 60 and 90 days, each with its basis and
+    stated as a target. A plan that only lists what will be avoided
+    is not finished.
 13. **Write `notDoing`.** What the agency advises against (from the
     assessments' `doNot`) and the claims it will not make. At least
     one is a thing the client may have asked for.
@@ -92,6 +103,30 @@ the summary, in one line.
     [recommendation checks](../checklists/recommendation-checks.md);
     send to the six reviewers; answer each written note in the
     document; hand to the managing-director.
+
+## Two tracks from day one
+
+Foundations and growth run side by side. Caution is about claims,
+not about speed: a claim that needs proof waits for its proof;
+content that makes no such claim does not wait.
+
+- **Starts in week one, no access, no proof:** the business's story
+  and people; how the work is done; what the business knows (the
+  questions customers ask, answered); the craft behind the product;
+  replies to people who already write in. Each is checked against
+  the social media manager's brand-safety rules and the client's
+  approver before it goes out.
+- **Waits, and says for what:** a result, a before-and-after, an
+  endorsement, a regulated claim (wait for the proof or the
+  approval); paid spend (waits for counting that works); a number
+  from the platform (waits for access).
+- **Decision rule:** if all audience work sits behind foundations,
+  the programme needs a written reason for each action held, naming
+  the claim, the proof it waits for and the date it is asked for. A
+  reason such as "foundations first" alone is not a reason.
+- **Decision rule:** a tier that holds back every piece of content
+  for the first thirty days is not a tier; move the pieces that
+  make no claim into days 1 to 30.
 
 ## Decision points
 
@@ -117,6 +152,11 @@ the summary, in one line.
   arrival of one.
 - Every tier agrees with the sizing answer for its sum.
 - A client who reads only the summary and `ask` can choose.
+- Days 1 to 30 hold a growth track that starts in week one, or a
+  reason for each audience action held, naming the claim and its
+  proof.
+- `measures` states a strong month one, two and three as targets
+  with their basis.
 
 ## Failure modes
 
@@ -124,6 +164,9 @@ the summary, in one line.
   assessments hold the detail. Three things, then the programme.
 - **A programme the product cannot run.** Detect: an action with no
   `productToday` or one marked `yes` that needs a connection.
+- **Foundations first, audience later.** The first run held every
+  piece of audience work until month three. Detect: no content or
+  audience action before day 31 and no claim named as the reason.
 - **Tiers that differ only in size.** Each tier needs a different
   holding and a different leaving-out.
 - **A rival's name, or an offer the client did not enter.** The study of
