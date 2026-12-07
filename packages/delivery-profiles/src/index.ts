@@ -1,0 +1,37 @@
+// Delivery profiles: what each platform placement takes, as data,
+// and a checker that refuses a file off its profile.
+import { FACEBOOK, TIKTOK } from "./data-facebook-tiktok";
+import { INSTAGRAM } from "./data-instagram";
+import { META_ADS, META_CARDS } from "./data-meta-ads";
+import { GOOGLE_ADS, TIKTOK_ADS } from "./data-other-ads";
+import {
+  LINKEDIN_ADS, SNAPCHAT_ADS, X_ADS,
+} from "./data-li-snap-x-ads";
+import { GBP, SNAPCHAT, X } from "./data-x-snap-gbp";
+import { LINKEDIN, YOUTUBE } from "./data-youtube-others";
+import type { DeliveryProfile } from "./types";
+
+export * from "./types";
+export { SOURCES } from "./sources";
+export { NOT_FOUND } from "./not-found";
+export {
+  checkFile, checkMeasured, factFor, readOn, staleness,
+  type CheckOptions, type CheckResult, type Staleness,
+} from "./check";
+export { measureFile, type Measured } from "./measure";
+
+/** Every profile, one for each platform and placement. */
+export const PROFILES: readonly DeliveryProfile[] = [
+  ...INSTAGRAM, ...FACEBOOK, ...TIKTOK, ...YOUTUBE, ...LINKEDIN, ...X,
+  ...SNAPCHAT, ...GBP, ...META_ADS, ...META_CARDS, ...TIKTOK_ADS,
+  ...GOOGLE_ADS, ...LINKEDIN_ADS, ...SNAPCHAT_ADS, ...X_ADS,
+];
+
+/** A profile by its id, if there is one. */
+export const getProfile = (id: string): DeliveryProfile | undefined =>
+  PROFILES.find((p) => p.id === id);
+
+/** The profiles of a platform, and of one placement if named. */
+export const profilesFor = (platform: string, placement?: string) =>
+  PROFILES.filter((p) => p.platform === platform
+    && (placement === undefined || p.placement === placement));

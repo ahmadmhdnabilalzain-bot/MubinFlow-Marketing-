@@ -2089,3 +2089,15 @@ The owner's words are in
   waiting, and the phase is still confirmed as built.
 - **After every phase**: the lead confirms the phase's completion
   and merge to the owner and updates `HANDOVER.md`.
+
+### 4bk. Build to the end without stopping (owner, 2026-12-07)
+
+The owner's words: "You keep going and dont stop for any reason
+such as requesting the api. You need to finish the build fully.
+Api is basically for testing only."
+
+- **The build runs to the end of the plan** with no stop for a
+  key, an account or an answer. Every decision the lead can make
+  is made and recorded.
+- **A key proves, it does not build.** What only a key can prove
+  is listed as waiting on each phase's entry in `HANDOVER.md`.
