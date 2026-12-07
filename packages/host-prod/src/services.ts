@@ -38,7 +38,7 @@ export function hostServices(h: ProdHost, o: ServicesOptions = {}) {
     flagger: marketingFlagger({ ...h.ports, classifier }),
     figures: figuresJobs({ store: h.ports.store, read: (c, i) =>
       h.ports.connector.read(c, i), now: async () =>
-      new Date().toISOString() }),
+      h.time.iso() }),
     jobs: serviceJobs(h), newIntake: reader.newIntake,
     /** The sign-up service, made once. */
     signup: () => (world ??= signupOf(h, o.signup)) };

@@ -13,9 +13,9 @@ describe("health over the queue's tables", () => {
     await setLimits(db, [{ vendor: "v:model", keyId: "default",
       dim: "requests", perMin: 50, perDay: null, sourceUrl:
       "https://example.test/limits (made up)", readOn: "2026-12-07" }]);
-    await enqueue(db, () => Date.now() - 2 * HOUR, { id: "u-wait",
-      client: CLIENT, kind: "daily-read", notBeforeMs: Date.now() + HOUR });
-    const r = await h.alerts.port.read(new Date().toISOString());
+    await enqueue(db, () => h.time.ms() - 2 * HOUR, { id: "u-wait",
+      client: CLIENT, kind: "daily-read", notBeforeMs: h.time.ms() + HOUR });
+    const r = await h.alerts.port.read(h.time.iso());
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     const q = r.snapshot.queue.find((x) => x.kind === "daily-read")!;
@@ -29,11 +29,11 @@ describe("health over the queue's tables", () => {
     const db = await freshDb();
     const a = await host(db);
     const b = await host(db, { migrate: false });
-    await enqueue(db, () => Date.now() - 8 * HOUR, { id: "u-late",
-      client: CLIENT, kind: "daily-read", notBeforeMs: Date.now() + HOUR });
+    await enqueue(db, () => a.time.ms() - 8 * HOUR, { id: "u-late",
+      client: CLIENT, kind: "daily-read", notBeforeMs: a.time.ms() + HOUR });
     const pass = (h: typeof a) => watchPass({ port: h.alerts.port,
       book: h.alerts.book, notifiers: h.alerts.notifiers,
-      now: () => new Date().toISOString() });
+      now: h.time.iso });
     const [x, y] = [await pass(a), await pass(b)];
     expect(x.ok && x.raised.length).toBe(1);
     expect(y.ok && y.raised.length).toBe(0);
@@ -48,7 +48,7 @@ describe("health over the queue's tables", () => {
     const h = await host(db);
     await h.queue.enqueue({ client: "host", kind: "alert-pass",
       key: "alert:now" });
-    const n = await workRound({ db, now: () => Date.now(), handlers:
+    const n = await workRound({ db, now: h.time.ms, handlers:
       h.queue.handlers, id: "w1", slots: 2, settings: h.queue.settings });
     expect(n).toBe(1);
     await h.close();

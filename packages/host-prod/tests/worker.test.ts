@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getUnit, workRound, type Handler } from "@payroll/marketing-queue";
 import { migrateAll, putPasses, queuedRunner } from "../src";
-import { CLIENT, freshDb, host } from "./kit";
+import { CLIENT, freshDb, hand, host } from "./kit";
 
 describe("the migrations", () => {
   it("apply in order, once, and say what they applied", async () => {
@@ -35,12 +35,12 @@ describe("every agent run is a unit", () => {
       const stop = new AbortController();
       const loop = (async () => {
         while (!stop.signal.aborted) {
-          await workRound({ db, now: () => Date.now(), handlers, id: "w",
+          await workRound({ db, now: h.time.ms, handlers, id: "w",
             slots: 2, settings: h.queue.settings });
           await new Promise((r) => setTimeout(r, 20));
         }
       })();
-      const runner = queuedRunner(db, h.queue.enqueue, () => Date.now(),
+      const runner = queuedRunner(db, h.queue.enqueue, h.time.ms,
         { pollMs: 20, waitMs: 20_000 });
       const task = { id: "task-1", client: CLIENT };
       const r: any = await runner.run(CLIENT, { task: task as never,
@@ -52,12 +52,12 @@ describe("every agent run is a unit", () => {
     });
   it("a run that failed is put again under a new key", async () => {
     const db = await freshDb();
-    const h = await host(db);
+    const h = await host(db, { now: hand(undefined, 50) });
     const first = await h.queue.enqueue({ client: CLIENT, kind:
       "agent-run", key: "run:t2", payload: { task: { id: "t2" } } });
     await db.query("update queue_units set state = 'failed', "
       + "last_cause = 'x' where id = $1", [first.unit.id]);
-    const runner = queuedRunner(db, h.queue.enqueue, () => Date.now(),
+    const runner = queuedRunner(db, h.queue.enqueue, h.time.ms,
       { pollMs: 10, waitMs: 100 });
     const r: any = await runner.run(CLIENT, { task: { id: "t2" } as never,
       tools: undefined as never });

@@ -27,7 +27,7 @@ const periodOf = (week: string) => week.slice(0, 7);
  * is read in until the client's profile names one. */
 export function studyJobs(h: ProdHost, city = "Dubai"):
 Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
-  const kv = pgKeyValue(h.db, "field-library");
+  const kv = pgKeyValue(h.db, "field-library", h.time.iso);
   return {
     startTrendWatch: async (client, week) => {
       const r = await h.queue.enqueue({ client, kind: "agent-run",
@@ -36,7 +36,7 @@ Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
           artifact: "trend-watch", step: "start", builtFrom: [],
           todo: `Make the trend watch for the week of ${week}.`,
           period: periodOf(week), key: week, version: 1, state: "queued",
-          createdAt: new Date().toISOString() } } });
+          createdAt: h.time.iso() } } });
       return { ok: true, note: r.created ? `queued ${week}`
         : `${week} was queued` };
     },
@@ -52,7 +52,7 @@ Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
       const where = fixed.cityId ? cityById(fixed.cityId) : undefined;
       if (!leaf || !where) return fail("the client's kind or city is not "
         + "fixed from its profile");
-      const today = new Date().toISOString().slice(0, 10);
+      const today = h.time.iso().slice(0, 10);
       const rec = await buildRecord(leaf, where, { sources: [maps],
         reader: offReader, today });
       await kv.put(`${leaf.id}/${where.id}/${quarter}`,

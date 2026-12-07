@@ -86,7 +86,7 @@ describe("a walk on the built host", () => {
       const stop = new AbortController();
       const loop = (async () => {
         while (!stop.signal.aborted) {
-          await workRound({ db, now: () => Date.now(), handlers:
+          await workRound({ db, now: h.time.ms, handlers:
             h.queue.handlers, id: "w", slots: 2, settings:
             h.queue.settings });
           await new Promise((r) => setTimeout(r, 25));
