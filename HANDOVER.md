@@ -166,8 +166,17 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
-**PHASE 1 IS BUILT, MERGED AND PROVED AS FAR AS A PUBLIC SITE
-ALLOWS (2026-12-07, 08:30 UTC).** Every build unit of Phase 1 is
+**PHASE 1 IS NOT ACCEPTED BY THE OWNER (2026-12-07, `LEDGER.md`
+4bl).** He read the example client's result and found: too little
+of the site read, the social accounts linked in the site's footer
+not looked at, three leaders where five were asked, and a client
+document that is a long audit where a short commercial proposal
+was wanted, with too few platforms and too little variety. The
+corrections are `docs/briefs/p1-owner-corrections.md`
+(`claude/p1-coverage`, `claude/p1-proposal`). What follows is
+the record of the run he read.
+
+**The run of 2026-12-07, 08:30 UTC.** Every build unit of Phase 1 is
 in the lead branch after the lead's own full check. Its proof ran
 on the example client with real models and no key: from a website
 address alone the product's agents made and signed the brief (as

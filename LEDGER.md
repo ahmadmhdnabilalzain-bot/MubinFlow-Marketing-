@@ -2101,3 +2101,28 @@ Api is basically for testing only."
   is made and recorded.
 - **A key proves, it does not build.** What only a key can prove
   is listed as waiting on each phase's entry in `HANDOVER.md`.
+
+### 4bl. Phase 1 is not accepted as it stands (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-53.md`. Phase 1's
+confirmation of 2026-12-07 is withdrawn until these hold on the
+example client.
+
+- **The whole site is read**, not a few pages: every page the
+  site's own map lists, in each language, within a stated bound;
+  each assessment says how many pages it read of how many exist.
+- **The accounts a site links are the client's accounts.** The
+  links in a site's header and footer are found, recorded and
+  looked at; an assessment never says no account is known when
+  the site names them.
+- **Five leaders, always.** The search widens until five are
+  confirmed; fewer is refused unless the search itself shows the
+  field has fewer.
+- **What the client reads is a short commercial proposal**, made
+  to sell the service: the opportunity, what we will do, three
+  options, the next step. The full study is an appendix.
+- **The options use the platforms the audience is on**, every
+  platform the product can publish to being weighed, and each
+  option is a varied plan: short films, carousels, pictures and
+  stories.
