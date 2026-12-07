@@ -87,6 +87,7 @@ async function start(env: MarketingToolEnv, i: Input):
   const again: FinishPayload = { job, run: env.run, input: {
     piece: i.piece, timeline: i.timeline!,
     ...(i.profile ? { profile: i.profile } : {}),
+    ...(i.profiles ? { profiles: i.profiles } : {}),
     ...(i.times ? { times: i.times } : {}) } };
   await jobsOf(env).start(job, (j) => work(env, i, j), again);
   return answer(job, false);
