@@ -24,6 +24,10 @@ other six disciplines.
   a religious reference with no approver or review named.
 - [ ] Arabic is absent from a programme where the client's audience
   reads it, or is planned as a translation after the English.
+- [ ] Both tracks are absent from days 1 to 30: all creative work is
+  held to month two or three with no claim and no proof named as the
+  reason. Content that makes no claim needing proof (the business, its
+  people, how it works, what it knows, its craft) starts in week one.
 - [ ] A tier counts more creative pieces a week than the product's
   sizing gives for its sum, or counts none for Arabic review.
 

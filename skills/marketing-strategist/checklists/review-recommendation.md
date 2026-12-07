@@ -29,5 +29,11 @@ strategy free to be made well. You do not rewrite another discipline.
        freshness, regulated claims, confidential client names).
 8. [ ] The open questions include the ones the strategy will need
        answered (decision owner, seasonality, capacity limits).
-9. [ ] The note lists what the strategy will decide once the client
+9. [ ] Both tracks run from days 1 to 30: foundations, and growth
+       (audience and content) that starts in week one on what needs no
+       access and no unproved claim; every audience action held names
+       the claim and the proof it waits for.
+10. [ ] Each tier states a strong month one, two and three as targets
+       with their basis; the programme is not a list of what to avoid.
+11. [ ] The note lists what the strategy will decide once the client
        has chosen, in at most five lines.

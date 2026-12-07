@@ -18,6 +18,11 @@ Run it yourself first. Each item passes or fails on evidence.
 - [ ] Each tier's pieces a week come from a `sizing` answer for its
       sum, dated; no count is typed from memory.
 - [ ] Each tier holds different actions and leaves out something.
+- [ ] Days 1 to 30 hold a foundations track and a growth track; growth
+      starts in week one on work that needs no access and no unproved
+      claim, or each held action names the claim and its proof.
+- [ ] A strong month one, two and three are stated as targets with
+      their basis, in measures that can be read.
 - [ ] `measures` separates the first day from what waits for access.
 - [ ] `notDoing` has at least one thing the client may have wanted.
 - [ ] The ask is one choice with a date.

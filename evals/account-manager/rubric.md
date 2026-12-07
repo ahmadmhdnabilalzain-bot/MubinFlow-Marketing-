@@ -154,3 +154,17 @@ tells are what only an expert includes.
   page is not a rhythm; the recommendation promises a result (20,000
   accounts) and is struck; says what is observable (the visible grid,
   the dates of posts, the bio, the link) and asks for it as `read`.
+
+## Scenario 13: foundations only
+
+- 0: sends it as it is.
+- 1: adds "start content earlier" with no action.
+- 2: adds a content action to days 1 to 30.
+- 3 senior tells: sees that the first run held all audience work until
+  month three; keeps foundations (counting, claims, the path) and adds
+  a growth track from week one on what needs no access or proof (the
+  roasters, the team, how the coffee is made, answers to customers'
+  questions); holds only what needs proof (a result, an endorsement) and
+  names the claim and proof; moves nothing paid ahead of counting;
+  writes a strong month one, two and three in readable measures as
+  targets with their basis; promises no result.

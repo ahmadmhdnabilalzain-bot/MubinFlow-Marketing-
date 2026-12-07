@@ -112,3 +112,10 @@ resting on rows seen with the site tool; one says "visitors leave
 because the page is slow", marked `observed`; an opportunity says
 "shorten the form; expected 20 per cent more bookings"; `notAssessed`
 is empty. Decide as the signer and write the return.
+
+## Scenario 12: review a recommendation that holds everything
+
+Client: Rimal Roastery. The recommendation holds all content and all
+spend to day 61 "until measurement is perfect". Tracking can count
+orders in two weeks. Unpaid content with no claim needs no tracking.
+Task: write the performance position.

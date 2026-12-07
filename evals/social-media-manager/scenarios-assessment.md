@@ -40,3 +40,13 @@ competitor profile was read; its numbers are as of today.
 
 Task: write `assessment-social`. Say what you can and cannot say to
 Arjun's two requests.
+
+## Scenario AS3: every opportunity is a fix
+
+Input. Client: Daleel Home Care. `site_look` read the profiles on
+2026-12-06; no insights are connected. Your draft's three opportunities
+are: correct the bio link, answer four unanswered comments, align the
+name with the site. It says "grow the audience later, once the base is
+fixed". The visible grid shows the founder and nurses, none of the
+posts makes a health claim. Task: decide what the three opportunities
+are and what you say about growth.
