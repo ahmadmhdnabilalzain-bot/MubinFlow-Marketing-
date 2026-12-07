@@ -102,7 +102,7 @@ describe("sign-in by e-mail link", () => {
       const other = await phone();
       await other.p.goto(`${app.url}${href}`);
       expect(other.p.url()).toContain("/sign-in");
-      expect(await other.p.locator("[role=alert]").innerText())
+      expect(await other.p.locator("p[role=alert]").innerText())
         .toContain("browser you asked from");
       await other.ctx.close();
       await link.click();
