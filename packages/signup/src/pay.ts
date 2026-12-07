@@ -59,7 +59,7 @@ export function scriptedPay(secret = "scripted-secret") {
       if (had) return { ok: true, ...had };
       n += 1;
       const session = `scripted-session-${n}`;
-      const url = `/checkout/scripted/${session}`;
+      const url = `/checkout/hosted/${session}`;
       made.set(i.idempotencyKey, { session, url });
       pending.set(session, i);
       return { ok: true, session, url };
