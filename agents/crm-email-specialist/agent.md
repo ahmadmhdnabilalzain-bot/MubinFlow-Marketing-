@@ -1560,6 +1560,112 @@ tools:
       required: [piece, route, source, mode]
       additionalProperties: false
   - type: custom
+    name: media_make
+    description: Make the picture, film, voice, music or effects an asset of
+      your signed generation plan names (act make), or, as the quality reviewer,
+      accept or refuse an attempt (act judge). The host picks the model, checks
+      the plan's money and attempts first, keeps every attempt and has the
+      viewer look at what was made.
+    input_schema:
+      type: object
+      properties:
+        client:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u\
+            2069]*$"
+        act:
+          type: string
+          enum: [make, judge]
+        piece:
+          type: string
+          pattern: "^[A-Za-z0-9][A-Za-z0-9-]{0,79}$"
+        plan:
+          type: object
+          properties:
+            artifact:
+              type: string
+              enum: [proposal, client-brief, access-checklist, onboarding-pack,
+                resource-confirmation, arabic-brand-sheet, assessment-social,
+                assessment-copy, assessment-design, assessment-arabic,
+                assessment-search, assessment-paid, assessment-conversion,
+                assessment-lifecycle, assessment-website, agency-recommendation,
+                research-dossier, competitor-watch, marketing-strategy,
+                roadmap-90d, content-pillars, measurement-plan,
+                budget-allocation, project-plan, status-report, task-log,
+                work-request, change-order, brand-guidelines,
+                creative-direction, creative-brief, review-decision,
+                copy-deliverable, design-deliverable, production-plan,
+                generation-plan, rough-cut, grade-pass, sound-pass,
+                composite-pass, video-deliverable, content-calendar,
+                trend-watch, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
+            version:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+          required: [artifact, version]
+          additionalProperties: false
+        asset:
+          type: string
+          pattern: "^[a-z0-9][a-z0-9-]{0,39}$"
+        key:
+          type: string
+          pattern: "^[A-Za-z0-9][A-Za-z0-9._:-]{7,79}$"
+        promptData:
+          type: string
+          minLength: 1
+          maxLength: 4000
+          pattern: "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f-\\u009f\\u202a-\\u\
+            202e\\u2066-\\u2069]*$"
+        references:
+          maxItems: 14
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 160
+            pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\
+              \\u2069]*$"
+        redo:
+          type: object
+          properties:
+            replaces:
+              type: integer
+              minimum: 1
+              maximum: 2
+            why:
+              type: string
+              minLength: 1
+              maxLength: 300
+              pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066\
+                -\\u2069]*$"
+          required: [replaces, why]
+          additionalProperties: false
+        attempt:
+          type: integer
+          minimum: 1
+          maximum: 2
+        verdict:
+          type: string
+          enum: [accept, refuse]
+        note:
+          type: string
+          minLength: 1
+          maxLength: 300
+          pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u\
+            2069]*$"
+      required: [client, act, piece, plan, asset]
+      additionalProperties: false
+  - type: custom
     name: site_look
     description: "See a page of the client's own site, or of a link the client \
       gave at intake, as a person would: pictures of it, and facts measured in \

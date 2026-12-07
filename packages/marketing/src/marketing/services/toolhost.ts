@@ -16,7 +16,10 @@ import {
 import {
   marketingToolEscalate, marketingToolPlatform, marketingToolTask,
 } from "./toolhost-misc";
+import { marketingMemoryMakeAttempts } from "./make-attempts";
+import { MARKETING_MAKE_ROUTES } from "./make-routes";
 import { marketingToolIntake } from "./toolhost-intake";
+import { marketingToolMake } from "./toolhost-make";
 import { marketingToolRelease } from "./toolhost-release";
 import { marketingToolRender } from "./toolhost-render";
 import { marketingToolSite } from "./toolhost-site";
@@ -40,6 +43,7 @@ const TOOLS: Record<MarketingToolName,
   release_request: marketingToolRelease, task_update: marketingToolTask,
   escalate: marketingToolEscalate, platform_read: marketingToolPlatform,
   intake_read: marketingToolIntake, media_render: marketingToolRender,
+  media_make: marketingToolMake,
   site_look: marketingToolSite,
 };
 
@@ -106,7 +110,10 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
  * host of one run, fixed to its agent, client and task. */
 export function marketingToolHost(ports: MarketingToolPorts,
   flagger: Pick<MarketingFlagger, "flagAction">,
-  opts: MarketingToolOptions) {
+  options: MarketingToolOptions) {
+  const opts: MarketingToolOptions = { ...options, make: {
+    attempts: options.make?.attempts ?? marketingMemoryMakeAttempts(),
+    routes: options.make?.routes ?? MARKETING_MAKE_ROUTES } };
   return {
     /** The tools of one run. A run that is not whole is refused. */
     forRun(run: MarketingToolRun): MarketingToolHost {

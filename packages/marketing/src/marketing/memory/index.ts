@@ -5,6 +5,7 @@ export * from "./connector";
 export * from "./files";
 export * from "./host";
 export * from "./identity";
+export * from "./media-scripted";
 export * from "./ids";
 export * from "./notify";
 export * from "./off";
