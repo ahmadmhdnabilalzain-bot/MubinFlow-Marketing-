@@ -41,3 +41,4 @@ export function createXConnector(o: XOptions): {
   return { signIn: xSignIn(ctx), connector: marketingGuard(
     port as unknown as MarketingConnector, "invalid-input") };
 }
+export { capabilityRecords } from "./pages";

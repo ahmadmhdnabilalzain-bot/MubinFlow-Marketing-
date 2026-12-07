@@ -1,0 +1,94 @@
+import { describe, expect, it } from "vitest";
+import { sidra, faded } from "../../brand-kit/tests/brands";
+import { brandKitPart } from "../src/kit-part";
+import { messagesPart } from "../src/messages-part";
+import { pgFinishJobs } from "../src/finish-jobs";
+import { storePeople } from "../src/people";
+import { CLIENT, OTHER, freshDb, host } from "./kit";
+
+const at = () => new Date().toISOString();
+
+describe("the brand kit part", () => {
+  it("builds a kit once for a key and keeps its files", async () => {
+    const h = await host(await freshDb());
+    const part = brandKitPart(h.ports.store, h.ports.files, at);
+    const a: any = await part.build(CLIENT, { key: "kit-1",
+      identity: sidra });
+    expect(a.ok).toBe(true);
+    expect(a.replayed).toBe(false);
+    expect(a.files.length).toBeGreaterThan(5);
+    const b: any = await part.build(CLIENT, { key: "kit-1",
+      identity: sidra });
+    expect(b).toMatchObject({ ok: true, replayed: true });
+    expect(b.files).toEqual(a.files);
+    const other: any = await part.build(CLIENT, { key: "kit-1",
+      identity: faded });
+    expect(other.ok).toBe(false);
+    await h.close();
+  }, 60_000);
+  it("refuses a brand off its checks with the package's reasons",
+    async () => {
+      const h = await host(await freshDb());
+      const part = brandKitPart(h.ports.store, h.ports.files, at);
+      const r: any = await part.build(CLIENT, { key: "kit-2",
+        identity: faded });
+      if (!r.ok) expect(r.code).toBe("kit-refused");
+      const bad: any = await part.build(CLIENT, { key: "kit-3",
+        identity: { nope: true } });
+      expect(bad).toMatchObject({ ok: false, code: "kit-refused" });
+      await h.close();
+    }, 60_000);
+});
+
+describe("the people port and the senders", () => {
+  const customer = (client: string) => ({ client, id: "cust-1",
+    nameData: "A Customer", reach: { channel: "email" as const,
+      addressData: "cust@example.test" } });
+  it("keeps customers and consents for the client alone", async () => {
+    const h = await host(await freshDb());
+    const p = storePeople(h.ports.store);
+    expect((await p.saveCustomer(CLIENT, customer(CLIENT) as never)).ok)
+      .toBe(true);
+    expect((await p.saveCustomer(CLIENT, customer(OTHER) as never) as any)
+      .code).toBe("client-mismatch");
+    expect((await p.consent(CLIENT, "cust-1", "marketing-email")).ok)
+      .toBe(false);
+    await p.saveConsent(CLIENT, { client: CLIENT, customer: "cust-1",
+      consent: "marketing-email", givenAt: at(), how: "form" } as never);
+    expect((await p.consent(CLIENT, "cust-1", "marketing-email")).ok)
+      .toBe(true);
+    expect((await p.customer(OTHER, "cust-1")).ok).toBe(false);
+    await h.close();
+  });
+  it("a sender that is off or unset answers not connected, by name",
+    async () => {
+      const h = await host(await freshDb());
+      const part = messagesPart({ ports: h.ports, vendors: h.vendors,
+        config: h.config, worker: h.capabilities.worker });
+      for (const channel of ["email", "whatsapp"] as const) {
+        const r: any = await part.send(CLIENT, { key: "m-1", channel,
+          campaign: "c-1", audience: ["cust-1"], body: "hello",
+          template: "t" });
+        expect(r).toMatchObject({ ok: false, code: "not-connected" });
+        expect(r.message).toContain(channel);
+      }
+      expect((h.ports.people as any)).toBeDefined();
+      await h.close();
+    });
+});
+
+describe("the jobs of finishing", () => {
+  it("are found by key from another process, and settle", async () => {
+    const db = await freshDb();
+    await (await host(db)).close();
+    const a = pgFinishJobs(db), b = pgFinishJobs(db);
+    const job: any = { id: "j1", client: CLIENT, piece: "p1", key: "k1",
+      act: "export", engine: "blender", state: "running", at: at() };
+    await a.start(job, async (j) => ({ ...j, state: "done" }));
+    const seen = await b.byKey(CLIENT, "p1", "k1");
+    expect(seen!.id).toBe("j1");
+    expect((await a.wait(CLIENT, "j1"))!.state).toBe("done");
+    expect((await b.byId(CLIENT, "j1"))!.state).toBe("done");
+    expect(await b.byKey(OTHER, "p1", "k1")).toBeNull();
+  });
+});

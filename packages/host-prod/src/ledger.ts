@@ -3,17 +3,19 @@
 // a key is taken by one conditional write, so a connector acts once
 // however many processes share the Store. The seven platform
 // connectors take the generic form; email and WhatsApp keep more
-// (sends by recipient, items of one send) and take their own forms,
-// built on the same records.
+// (sends by recipient, items of one send) and take their own forms on
+// the same records. Every read there is a `get` by key: counts live in
+// one record for each person and Gulf day, items in the record of
+// their send; nothing scans a client's ledger.
 import { randomUUID } from "node:crypto";
 import {
-  marketingLedgerId, marketingStoreLedger, type MarketingStoreOps,
+  marketingStoreLedger, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
 import type { EmailLedger } from "@payroll/marketing-connect-email";
 import type { WaLedger } from "@payroll/marketing-connect-whatsapp";
+import { read, update } from "./cas";
 
 type Item = Awaited<ReturnType<WaLedger["items"]>>[string];
-type Moment = Parameters<WaLedger["note"]>[2];
 
 /** What a platform connector calls its ledger: `get`, `put`, `claim`.
  * The connectors name their own entry types; they are one shape. */
@@ -24,33 +26,47 @@ export type PlatformLedger = {
   Promise<{ mine: boolean; entry: any }>;
 };
 
+const DAY = 86_400_000;
+const LOOKBACK_DAYS = 40;
+const day = (ms: number) => new Date(ms + 4 * 3_600_000).toISOString()
+  .slice(0, 10);
 const CHUNK = 1800;
-const chunks = (text: string): Record<string, string> => Object.fromEntries(
-  (text.match(new RegExp(`[^]{1,${CHUNK}}`, "g")) ?? [""])
-    .map((c, i) => [`v${i}`, c]));
-const unchunk = (steps: Record<string, string>): string => Object.keys(steps)
-  .filter((k) => /^v\d+$/.test(k))
-  .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))
-  .map((k) => steps[k]).join("");
+
+/** Counts of moments, one record for each person, kind and Gulf day. */
+function moments(store: MarketingStoreOps, now: () => string,
+  prefix: string) {
+  const key = (who: string, kind: string, ms: number) =>
+    `${prefix}:${who}:${kind}:${day(ms)}`;
+  return {
+    note: async (c: string, who: string, kind: string, at: number) => {
+      await update(store, now, c, key(who, kind, at), "moment", (s) => ({
+        ...s, [`t${at}-${randomUUID().slice(0, 6)}`]: "1" }));
+      await update(store, now, c, `${prefix}-last:${who}:${kind}`,
+        "moment", (s) => Number(s.at ?? 0) >= at ? null
+          : { at: String(at) });
+    },
+    count: async (c: string, who: string, kind: string, since: number) => {
+      let n = 0;
+      const last = Date.now() + DAY;
+      for (let t = Math.max(since, last - LOOKBACK_DAYS * DAY); t <= last;
+        t += DAY) {
+        n += Object.keys(await read(store, c, key(who, kind, t)))
+          .filter((k) => Number(k.slice(1).split("-")[0]) >= since).length;
+      }
+      return n;
+    },
+    last: async (c: string, who: string, kind: string) => {
+      const at = (await read(store, c, `${prefix}-last:${who}:${kind}`)).at;
+      return at === undefined ? undefined : Number(at);
+    },
+  };
+}
 
 /** The ledgers of a host, over its Store. */
 export function ledgerService(store: MarketingStoreOps,
   now: () => string = () => new Date().toISOString()) {
   const l = marketingStoreLedger(store, now);
-  const moments = (prefix: string) => ({
-    note: async (client: string, who: string, kind: string, at: number) => {
-      await l.claim(client, `${prefix}:${who}:${kind}:${at}:${
-        randomUUID().slice(0, 8)}`, "moment", "moment");
-    },
-    times: async (client: string, who: string, kind: string) => {
-      const head = `${prefix}:${who}:${kind}:`;
-      const r = await store.list(client, "connector-ledger",
-        (x) => x.key.startsWith(head));
-      return r.ok ? r.records.map((x) =>
-        Number(x.record.key.slice(head.length).split(":")[0])) : [];
-    },
-  });
-  const email = moments("em-m"), wa = moments("wa-m");
+  const email = moments(store, now, "em"), wa = moments(store, now, "wa");
   return {
     /** For Meta, TikTok, YouTube, Google Business Profile, LinkedIn,
      * Snapchat and X: `claim` is one conditional write. */
@@ -62,55 +78,60 @@ export function ledgerService(store: MarketingStoreOps,
         const r = await l.claim(c, k, e.shape, e.op);
         return { entry: r.entry as never, fresh: r.claimed };
       },
-      count: async (c, who, since) =>
-        (await email.times(c, who, "sent")).filter((t) => t >= since).length,
+      count: (c, who, since) => email.count(c, who, "sent", since),
       note: (c, who, at) => email.note(c, who, "sent", at),
     }),
-    whatsapp: (): WaLedger => whatsapp(store, l, wa),
+    whatsapp: (): WaLedger => whatsapp(store, now, l, wa),
   };
 }
 
-type L = ReturnType<typeof marketingStoreLedger>;
-type M = {
-  note(c: string, w: string, k: string, at: number): Promise<void>;
-  times(c: string, w: string, k: string): Promise<number[]>;
-};
+const name = (item: string) => `i:${item}`;
 
-function whatsapp(store: MarketingStoreOps, l: L, m: M): WaLedger {
-  const sendKey = (k: string) => `wa:${k}`;
-  const itemKey = (k: string, i: string) => `wa:${k}~i~${i}`;
+/** Items of one send live in the send's own record. */
+function whatsapp(store: MarketingStoreOps, now: () => string,
+  l: ReturnType<typeof marketingStoreLedger>,
+  m: ReturnType<typeof moments>): WaLedger {
+  const send = (k: string) => `wa:${k}`;
+  const set = (c: string, k: string, f: (s: Record<string, string>) =>
+    Record<string, string> | null) => update(store, now, c, send(k),
+    "wa-send", f);
   return {
     open: async (c, k, shape) => {
-      const r = await l.claim(c, sendKey(k), shape, "wa-send");
+      const r = await l.claim(c, send(k), shape, "wa-send");
       return { fresh: r.claimed, shape: r.entry.shape };
     },
-    claimItem: async (c, k, i) =>
-      (await l.claim(c, itemKey(k, i), "item", "wa-item")).claimed,
+    claimItem: (c, k, i) => set(c, k, (s) => name(i) in s ? null
+      : { ...s, [name(i)]: JSON.stringify({ state: "claimed" }) }),
     setItem: async (c, k, i, v: Item) => {
-      await l.put(c, itemKey(k, i), { shape: "item", op: "wa-item",
-        steps: chunks(JSON.stringify(v)) });
+      const text = JSON.stringify(v);
+      const parts = text.match(new RegExp(`[^]{1,${CHUNK}}`, "g")) ?? [""];
+      await set(c, k, (s) => ({ ...drop(s, i), ...(parts.length === 1
+        ? { [name(i)]: text } : { [name(i)]: JSON.stringify({
+          state: "parts", n: parts.length }), ...Object.fromEntries(
+          parts.map((p, n) => [`${name(i)}#${n}`, p])) }) }));
     },
     releaseItem: async (c, k, i) => {
-      const id = marketingLedgerId(itemKey(k, i));
-      const r = await store.get(c, "connector-ledger", id);
-      if (r.ok) await store.remove(c, "connector-ledger", id, r.version);
+      await set(c, k, (s) => drop(s, i));
     },
-    items: async (c, k) => {
-      const head = `wa:${k}~i~`;
-      const r = await store.list(c, "connector-ledger",
-        (x) => x.key.startsWith(head));
-      return Object.fromEntries((r.ok ? r.records : []).map((x) => {
-        const text = unchunk(x.record.steps);
-        return [x.record.key.slice(head.length), text
-          ? JSON.parse(text) as Item : { state: "claimed" as const }];
-      }));
-    },
-    note: (c, w, kind: Moment, at) => m.note(c, w, kind, at),
-    last: async (c, w, kind) => {
-      const t = await m.times(c, w, kind);
-      return t.length ? Math.max(...t) : undefined;
-    },
-    count: async (c, w, kind, since) =>
-      (await m.times(c, w, kind)).filter((t) => t >= since).length,
+    items: async (c, k) => items(await read(store, c, send(k))),
+    note: (c, w, kind, at) => m.note(c, w, kind, at),
+    last: (c, w, kind) => m.last(c, w, kind),
+    count: (c, w, kind, since) => m.count(c, w, kind, since),
   };
+}
+
+const drop = (s: Record<string, string>, i: string) => Object.fromEntries(
+  Object.entries(s).filter(([k]) => k !== name(i)
+    && !k.startsWith(`${name(i)}#`)));
+
+function items(s: Record<string, string>): Record<string, Item> {
+  const out: Record<string, Item> = {};
+  for (const [k, v] of Object.entries(s)) {
+    if (!k.startsWith("i:") || k.includes("#")) continue;
+    const first = JSON.parse(v) as { state: string; n?: number };
+    out[k.slice(2)] = first.state === "parts" ? JSON.parse(Array.from(
+      { length: first.n! }, (_, n) => s[`${k}#${n}`] ?? "").join(""))
+      : first as Item;
+  }
+  return out;
 }

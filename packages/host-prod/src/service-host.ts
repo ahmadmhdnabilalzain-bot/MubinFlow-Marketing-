@@ -3,22 +3,26 @@
 // walk's agent runs, the due actions and the daily and post reads are
 // all units of the queue; the service only decides what is due.
 import {
-  marketingFixture, marketingMeter, marketingOrchestrator,
+  marketingMeter, marketingOrchestrator,
 } from "@payroll/marketing/marketing";
-import { MarketingOperatorSettings } from "@payroll/contract";
 import {
   figuresJobs, unjoinedJobs, type JobPorts, type ServiceHost,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { budgetWait } from "./budget";
+import { opened } from "./open-client";
+import { studyJobs } from "./study";
 
 /** The service's host: walks use the host's queued runner. */
 export function serviceHost(h: ProdHost): ServiceHost {
-  const settings = MarketingOperatorSettings.parse(
-    marketingFixture("operator-settings"));
-  const meter = marketingMeter(h.ports, async () => settings);
+  const meter = marketingMeter(h.ports, h.operator.read);
   return {
     ports: h.ports, run: h.capabilities.run,
     walk: async (r) => {
+      const open = await opened(h, r.client);
+      if (!open.ok) return open;
+      const wait = await budgetWait(h, r.client);
+      if (wait) return { ok: false, message: wait };
       const o = marketingOrchestrator(h.ports, { run: h.capabilities.run,
         tools: h.queue.tools, meter }, { owner: r.owner, maxRuns:
           r.maxRuns, leaseSeconds: 60, parallel: r.parallel,
@@ -46,7 +50,8 @@ export function serviceHost(h: ProdHost): ServiceHost {
 export function serviceJobs(h: ProdHost): JobPorts {
   const f = figuresJobs({ store: h.ports.store, read: (c, i) =>
     h.ports.connector.read(c, i), now: async () => new Date().toISOString() });
-  return { ...unjoinedJobs(), platforms: f.platforms, posts: f.posts,
+  return { ...unjoinedJobs(), ...studyJobs(h), platforms: f.platforms,
+    posts: f.posts,
     readDay: async (client, platform, day) => {
       await h.queue.enqueue({ client, kind: "daily-read",
         key: `read-day:${platform}:${day}`, payload: { platform, day } });
