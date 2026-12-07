@@ -382,9 +382,16 @@ describe("a client with no budget entered", () => {
     const r = await noBudgetRig();
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
+<<<<<<< HEAD
     const a = ask(await host.call("artifact_submit", recommendation(
       undefined, (b) => { b.tiers[1].monthlyContent = "751.00"; })));
     expect(said(a)).toMatch(/content sum is the sum of the months of its/);
+=======
+    const a = ask(await host.call("artifact_submit", recommendation((b) => {
+      b.tiers[1].monthlyContent = "751.00";
+    })));
+    expect(said(a)).toMatch(/pieces come to AED 738.25 a month/);
+>>>>>>> origin/claude/p1-proposal
   });
   it("starts nothing that spends", async () => {
     const r = await noBudgetRig();

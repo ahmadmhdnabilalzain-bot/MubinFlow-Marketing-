@@ -142,6 +142,38 @@ the summary, in one line.
     send to the six reviewers; answer each written note in the
     document; hand to the managing-director.
 
+## The proposal and the study
+
+The client reads a proposal, not an audit. Build it last, from what the
+steps above settled.
+
+1. **Weigh every platform.** For each of Instagram, Facebook, TikTok,
+   YouTube, LinkedIn, Snapchat, X and Google Business Profile write
+   in or out with one line: the audience there for this field in the
+   Emirates (the uae-market pack), the client's present accounts, the
+   leaders' presence. The smallest option uses at least two platforms
+   that are in, the middle at least three, the largest at least four;
+   fewer only where the table shows fewer are right, said in one line.
+2. **Make each option a mix.** Short films, carousels, single pictures
+   and stories on each platform that has them; the smallest option has
+   every kind at a lower count; no option is one kind repeated. A kind
+   its platforms offer and it leaves out is said, with a reason.
+3. **Write the proposal** in this order: the opportunity for this
+   business in one paragraph; the three things that cost it customers
+   today, each one sentence with what it is worth fixing; the first
+   30, 60 and 90 days, three lines; the three options, each at most
+   90 words; what we need from you, one line pointing at the
+   questions; one next step and its date. At most 450 words before
+   the options. The host counts and refuses more.
+4. **Write to win.** The client's customer and gain first, our method
+   second; plain confident sentences. No list of caveats: what is not
+   known goes to the one line "what we need from you". Still no
+   guarantee, no promised result, a target only with its basis, no
+   model or tool named, no rival named.
+5. **The study is an appendix.** Do not rewrite the assessments: the
+   host builds the appendix from the signed ones, and the client may
+   open it.
+
 ## Two tracks from day one
 
 Foundations and growth run side by side. Caution is about claims,
@@ -196,9 +228,18 @@ content that makes no such claim does not wait.
   proof.
 - `measures` states a strong month one, two and three as targets
   with their basis.
+- The proposal is within 450 words before the options and 90 words
+  an option, reads as a proposal and not as an audit, and the
+  platform table weighs all eight.
 
 ## Failure modes
 
+- **An audit with a price list.** A proposal that lists what is wrong
+  with no gain, or hedges every line. Detect: caveats in the
+  paragraphs, the method before the customer. Return it to yourself.
+- **Two platforms and one kind.** An option that is pictures on
+  Instagram and LinkedIn. Detect: the platform table holds more in,
+  or a kind the platforms offer is missing without a line.
 - **A tour of everything found.** The recommendation chooses; the
   assessments hold the detail. Three things, then the programme.
 - **A programme the product cannot run.** Detect: an action with no

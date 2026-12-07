@@ -4,6 +4,7 @@
   "kinds": [
     "short-video",
     "carousel",
-    "image"
+    "image",
+    "story"
   ]
 }

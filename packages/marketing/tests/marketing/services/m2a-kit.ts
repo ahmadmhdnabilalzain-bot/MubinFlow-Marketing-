@@ -81,6 +81,13 @@ function settle(artifact: string, body: any) {
   }
   if (artifact === "research-dossier" && body.summary) unsaid(body);
   if (artifact === "agency-recommendation" && body.tiers) {
+    // the smallest option of these walks holds no publishing action: it
+    // spends on the fixes first (the fixture's own is a full mix)
+    const lean = body.tiers[0];
+    lean.holds = lean.holds.filter((id: string) => id !== "a4");
+    lean.plan = []; lean.leftOut = []; lean.monthlyContent = "0.00";
+    lean.sumBuys = "Its sum buys the website, copy and Arabic fixes "
+      + "first; no post is published yet.";
     body.assumed = { assumptions: [{ field: "budget.mediaMonthly",
       assumed: "The sums the client enters at set-up stand for it.",
       because: "The brief says not known: the client enters them." }] };

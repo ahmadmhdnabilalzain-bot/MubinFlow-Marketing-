@@ -306,7 +306,11 @@
           "baseline": {
             "value": 6000,
             "spanDays": 28,
-            "reading": "account reading, 28 days to 2026-12-01, scaled to 30"
+            "reading": {
+              "$lines": [
+                "account reading, 28 days to 2026-12-01, scaled to 30"
+              ]
+            }
           },
           "low": {
             "d30": 12857,
@@ -320,25 +324,73 @@
           },
           "basis": {
             "$lines": [
-              "Aimed at as a target: posts a week by kind, each a month of",
-              "30 days, times the reach of one own post of the kind (the",
-              "median to the best), held flat. Inputs: image posts a week 3",
-              "to 3 (the tier's own figure); reach of one image post 400 to",
-              "900 (the client's own reading: median and best reach of 28",
-              "days of own image posts); short-video posts a week 2 to 2",
-              "(the tier's own figure); reach of one short-video post 900",
-              "to 2400 (the client's own reading: median and best reach of",
+              {
+                "$lines": [
+                  "Aimed at as a target: posts a week by kind, each a",
+                  "month of"
+                ]
+              },
+              {
+                "$lines": [
+                  "30 days, times the reach of one own post of the kind",
+                  "(the"
+                ]
+              },
+              {
+                "$lines": [
+                  "median to the best), held flat. Inputs: image posts a",
+                  "week 3"
+                ]
+              },
+              {
+                "$lines": [
+                  "to 3 (the tier's own figure); reach of one image post",
+                  "400 to"
+                ]
+              },
+              {
+                "$lines": [
+                  "900 (the client's own reading: median and best reach",
+                  "of 28"
+                ]
+              },
+              {
+                "$lines": [
+                  "days of own image posts); short-video posts a week 2",
+                  "to 2"
+                ]
+              },
+              {
+                "$lines": [
+                  "(the tier's own figure); reach of one short-video post",
+                  "900"
+                ]
+              },
+              {
+                "$lines": [
+                  "to 2400 (the client's own reading: median and best",
+                  "reach of"
+                ]
+              },
               "28 days of own films)."
             ]
           },
-          "readBy": "the analyst reads the account weekly, on Mondays"
+          "readBy": {
+            "$lines": [
+              "the analyst reads the account weekly, on Mondays"
+            ]
+          }
         },
         {
           "measure": "paid reach",
           "platform": "instagram",
           "unit": "count",
           "baseline": {
-            "noReading": "no reading yet: the first reading is the baseline"
+            "noReading": {
+              "$lines": [
+                "set after your first two weeks of counted figures"
+              ]
+            }
           },
           "low": {
             "d30": 75000,
@@ -352,15 +404,43 @@
           },
           "basis": {
             "$lines": [
-              "Aimed at as a target: the boosting sum over the cost of a",
-              "thousand reached, times a thousand (the dearer cost gives",
-              "the low end), held flat. Inputs: boosting AED a month 1500",
-              "to 1500 (the tier's own figure); AED for a thousand people",
+              {
+                "$lines": [
+                  "Aimed at as a target: the boosting sum over the cost",
+                  "of a"
+                ]
+              },
+              {
+                "$lines": [
+                  "thousand reached, times a thousand (the dearer cost",
+                  "gives"
+                ]
+              },
+              {
+                "$lines": [
+                  "the low end), held flat. Inputs: boosting AED a month",
+                  "1500"
+                ]
+              },
+              {
+                "$lines": [
+                  "to 1500 (the tier's own figure); AED for a thousand",
+                  "people"
+                ]
+              },
               "reached 12 to 20 (published figure,",
-              "https://example.com/benchmarks, read 2026-12-01)."
+              {
+                "$lines": [
+                  "https://example.com/benchmarks, read 2026-12-01)."
+                ]
+              }
             ]
           },
-          "readBy": "the analyst reads the account weekly, on Mondays"
+          "readBy": {
+            "$lines": [
+              "the analyst reads the account weekly, on Mondays"
+            ]
+          }
         },
         {
           "measure": "profile visits",
@@ -369,7 +449,11 @@
           "baseline": {
             "value": 140,
             "spanDays": 28,
-            "reading": "account reading, 28 days to 2026-12-01, scaled to 30"
+            "reading": {
+              "$lines": [
+                "account reading, 28 days to 2026-12-01, scaled to 30"
+              ]
+            }
           },
           "low": {
             "d30": 1757,
@@ -407,23 +491,89 @@
           },
           "basis": {
             "$lines": [
-              "Aimed at as a target: unpaid plus paid reach, times the",
-              "client's ratio of visits to people reached, held flat.",
-              "Inputs: image posts a week 3 to 3 (the tier's own figure);",
-              "reach of one image post 400 to 900 (the client's own",
-              "reading: median and best reach of 28 days of own image",
-              "posts); short-video posts a week 2 to 2 (the tier's own",
-              "figure); reach of one short-video post 900 to 2400 (the",
-              "client's own reading: median and best reach of 28 days of",
-              "own films); boosting AED a month 1500 to 1500 (the tier's",
-              "own figure); AED for a thousand people reached 12 to 20",
-              "(published figure, https://example.com/benchmarks, read",
-              "2026-12-01); visits for each person reached 0.02 to 0.035",
-              "(the client's own reading: profile visits over reach, 28",
+              {
+                "$lines": [
+                  "Aimed at as a target: unpaid plus paid reach, times",
+                  "the"
+                ]
+              },
+              {
+                "$lines": [
+                  "client's ratio of visits to people reached, held flat."
+                ]
+              },
+              {
+                "$lines": [
+                  "Inputs: image posts a week 3 to 3 (the tier's own",
+                  "figure);"
+                ]
+              },
+              {
+                "$lines": [
+                  "reach of one image post 400 to 900 (the client's own"
+                ]
+              },
+              {
+                "$lines": [
+                  "reading: median and best reach of 28 days of own image"
+                ]
+              },
+              {
+                "$lines": [
+                  "posts); short-video posts a week 2 to 2 (the tier's",
+                  "own"
+                ]
+              },
+              {
+                "$lines": [
+                  "figure); reach of one short-video post 900 to 2400",
+                  "(the"
+                ]
+              },
+              {
+                "$lines": [
+                  "client's own reading: median and best reach of 28 days",
+                  "of"
+                ]
+              },
+              {
+                "$lines": [
+                  "own films); boosting AED a month 1500 to 1500 (the",
+                  "tier's"
+                ]
+              },
+              {
+                "$lines": [
+                  "own figure); AED for a thousand people reached 12 to",
+                  "20"
+                ]
+              },
+              {
+                "$lines": [
+                  "(published figure, https://example.com/benchmarks,",
+                  "read"
+                ]
+              },
+              {
+                "$lines": [
+                  "2026-12-01); visits for each person reached 0.02 to",
+                  "0.035"
+                ]
+              },
+              {
+                "$lines": [
+                  "(the client's own reading: profile visits over reach,",
+                  "28"
+                ]
+              },
               "days)."
             ]
           },
-          "readBy": "the analyst reads the account weekly, on Mondays"
+          "readBy": {
+            "$lines": [
+              "the analyst reads the account weekly, on Mondays"
+            ]
+          }
         }
       ],
       "noBasisYet": []

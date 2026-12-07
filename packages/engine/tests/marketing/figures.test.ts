@@ -92,10 +92,10 @@ describe("targets against actuals", () => {
     expect(p.lines[30]).toMatchObject({ low: 3300, high: 3600 });
     expect(p.lines[90]).toMatchObject({ low: 3900, high: 4800 });
     const none = marketingTargetPath(row({ baseline: {
-      noReading: "no reading yet: the first reading is the baseline" } }),
+      noReading: "set after your first two weeks of counted figures" } }),
     START);
     expect(none.lines).toEqual([]);
-    expect(none.why).toContain("no reading yet");
+    expect(none.why).toContain("set after your first");
   });
   it("is ahead, on the path or behind, with a reason", () => {
     const today = "2026-11-30";

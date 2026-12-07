@@ -171,12 +171,363 @@
     ]
   },
   "body": {
+    "proposal": {
+      "opportunity": {
+        "$lines": [
+          {
+            "$lines": [
+              "Rimal Roastery already has what coffee lovers in Dubai"
+            ]
+          },
+          {
+            "$lines": [
+              "look for: roasts people talk about and a store they"
+            ]
+          },
+          {
+            "$lines": [
+              "enjoy. Each week thousands of them watch short films,"
+            ]
+          },
+          {
+            "$lines": [
+              "save carousels and follow stories about coffee. Right"
+            ]
+          },
+          {
+            "$lines": [
+              "now they meet your beans only when they find the shop"
+            ]
+          },
+          {
+            "$lines": [
+              "on their own. A steady, varied presence where they"
+            ]
+          },
+          {
+            "$lines": [
+              "already spend their evening scrolling puts the roast"
+            ]
+          },
+          {
+            "$lines": [
+              "in front of them, in Arabic and in English, and gives"
+            ]
+          },
+          "the ones who like it a clear way to order."
+        ]
+      },
+      "costingYou": [
+        {
+          "problem": {
+            "$lines": [
+              {
+                "$lines": [
+                  "Your 6,100 subscribers get one welcome email and then"
+                ]
+              },
+              "nothing."
+            ]
+          },
+          "worth": {
+            "$lines": [
+              {
+                "$lines": [
+                  "A reminder after each order brings back people who"
+                ]
+              },
+              {
+                "$lines": [
+                  "already like the coffee, which is the cheapest sale"
+                ]
+              },
+              "there is."
+            ]
+          }
+        },
+        {
+          "problem": {
+            "$lines": [
+              {
+                "$lines": [
+                  "The Arabic half of the store stops at the menu, so"
+                ]
+              },
+              "Arabic readers cannot finish an order."
+            ]
+          },
+          "worth": {
+            "$lines": [
+              {
+                "$lines": [
+                  "Finishing it opens the shop to the customers who"
+                ]
+              },
+              "already look for you in their own language."
+            ]
+          }
+        },
+        {
+          "problem": {
+            "$lines": [
+              {
+                "$lines": [
+                  "The buy button sits low on a phone and cash on"
+                ]
+              },
+              "delivery is offered first."
+            ]
+          },
+          "worth": {
+            "$lines": [
+              {
+                "$lines": [
+                  "Moving it makes the first order easier and keeps"
+                ]
+              },
+              "refused parcels from eating the margin."
+            ]
+          }
+        }
+      ],
+      "firstDays": {
+        "days30": {
+          "$lines": [
+            {
+              "$lines": [
+                "Days 1 to 30: fix the buy button, the Arabic names and"
+              ]
+            },
+            {
+              "$lines": [
+                "the home headline, and start the first week of films,"
+              ]
+            },
+            "carousels, pictures and stories."
+          ]
+        },
+        "days60": {
+          "$lines": [
+            {
+              "$lines": [
+                "Days 31 to 60: publish the full weekly mix on every"
+              ]
+            },
+            {
+              "$lines": [
+                "platform you choose, and write the pages that answer"
+              ]
+            },
+            "brew questions."
+          ]
+        },
+        "days90": {
+          "$lines": [
+            {
+              "$lines": [
+                "Days 61 to 90: add the re-order reminder and a small"
+              ]
+            },
+            {
+              "$lines": [
+                "paid test on the posts that people save most."
+              ]
+            }
+          ]
+        }
+      },
+      "options": [
+        {
+          "tier": "lean",
+          "pitch": {
+            "$lines": [
+              "A first rhythm on Instagram and Facebook. Each week",
+              "you get one film, one carousel, one picture and three",
+              "stories on Instagram, and a picture on Facebook. It is",
+              "enough to be seen as a brand that turns up, while the",
+              "shop fixes come first."
+            ]
+          }
+        },
+        {
+          "tier": "standard",
+          "pitch": {
+            "$lines": [
+              "The mix most coffee brands need: Instagram, Facebook",
+              "and Snapchat, with films, carousels, pictures and",
+              "daily stories, plus search work so people who ask how",
+              "to brew find you. Targets are shown beside the plan."
+            ]
+          }
+        },
+        {
+          "tier": "ambitious",
+          "pitch": {
+            "$lines": [
+              "Everything in the middle option on four platforms,",
+              "with the Google profile added, more pictures and",
+              "stories each week, the re-order emails and a larger",
+              "paid push behind what works. For the owner who wants",
+              "the coffee everywhere people look."
+            ]
+          }
+        }
+      ],
+      "needFromYou": {
+        "$lines": [
+          {
+            "$lines": [
+              "What we need from you: the roast dates and who reads"
+            ]
+          },
+          {
+            "$lines": [
+              "Arabic for the brand, in the questions below."
+            ]
+          }
+        ]
+      },
+      "nextStep": {
+        "step": {
+          "$lines": [
+            {
+              "$lines": [
+                "Choose the option that fits and we begin the first"
+              ]
+            },
+            "week."
+          ]
+        },
+        "date": "2026-12-18"
+      }
+    },
+    "platforms": [
+      {
+        "platform": "instagram",
+        "verdict": "in",
+        "reason": {
+          "$lines": [
+            {
+              "$lines": [
+                "Coffee buyers in the Emirates follow roasters here,"
+              ]
+            },
+            "and it is your active account."
+          ]
+        }
+      },
+      {
+        "platform": "facebook",
+        "verdict": "in",
+        "reason": {
+          "$lines": [
+            {
+              "$lines": [
+                "Reaches the older and family buyers who order gifts,"
+              ]
+            },
+            "and the leaders post there."
+          ]
+        }
+      },
+      {
+        "platform": "tiktok",
+        "verdict": "in",
+        "reason": {
+          "$lines": [
+            {
+              "$lines": [
+                "Short films about coffee draw a young audience in the"
+              ]
+            },
+            "Emirates, and your leaders are present."
+          ]
+        }
+      },
+      {
+        "platform": "youtube",
+        "verdict": "out",
+        "reason": {
+          "$lines": [
+            "Shorts need more films than the first months allow;",
+            "look again at day 90."
+          ]
+        }
+      },
+      {
+        "platform": "linkedin",
+        "verdict": "out",
+        "reason": {
+          "$lines": [
+            {
+              "$lines": [
+                "A business audience, not the people who buy beans for"
+              ]
+            },
+            "the home."
+          ]
+        }
+      },
+      {
+        "platform": "snapchat",
+        "verdict": "in",
+        "reason": {
+          "$lines": [
+            "Daily story glimpses reach the young coffee drinkers",
+            "of the Emirates; one leader is active."
+          ]
+        }
+      },
+      {
+        "platform": "x",
+        "verdict": "out",
+        "reason": {
+          "$lines": [
+            {
+              "$lines": [
+                "Little coffee buying happens here in the Emirates."
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "platform": "google-business-profile",
+        "verdict": "in",
+        "reason": {
+          "$lines": [
+            {
+              "$lines": [
+                "People search for the store by name; it needs a"
+              ]
+            },
+            "profile and a post a week."
+          ]
+        }
+      }
+    ],
     "summary": {
       "$lines": [
-        "Rimal Roastery sells good coffee through a site that",
-        "hides the reasons to buy it. Eight weeks of small",
-        "fixes to the product page, the checkout and the",
-        "Arabic pages come before any paid push; content can",
+        {
+          "$lines": [
+            "Rimal Roastery sells good coffee through a site that"
+          ]
+        },
+        {
+          "$lines": [
+            "hides the reasons to buy it. Eight weeks of small"
+          ]
+        },
+        {
+          "$lines": [
+            "fixes to the product page, the checkout and the"
+          ]
+        },
+        {
+          "$lines": [
+            "Arabic pages come before any paid push; content can"
+          ]
+        },
         "start at once."
       ]
     },
@@ -184,7 +535,11 @@
       {
         "thing": {
           "$lines": [
-            "The buy button and checkout hide the order on a",
+            {
+              "$lines": [
+                "The buy button and checkout hide the order on a"
+              ]
+            },
             "phone."
           ]
         },
@@ -210,7 +565,11 @@
       {
         "thing": {
           "$lines": [
-            "The home page does not say why this coffee, so",
+            {
+              "$lines": [
+                "The home page does not say why this coffee, so"
+              ]
+            },
             "search and ads have little to work with."
           ]
         },
@@ -227,7 +586,11 @@
         "by": "social-media-manager",
         "digest": {
           "$lines": [
-            "See the signed assessment: three findings, three",
+            {
+              "$lines": [
+                "See the signed assessment: three findings, three"
+              ]
+            },
             "opportunities, one thing it could not judge."
           ]
         },
@@ -238,7 +601,11 @@
         "by": "copywriter",
         "digest": {
           "$lines": [
-            "See the signed assessment: three findings, three",
+            {
+              "$lines": [
+                "See the signed assessment: three findings, three"
+              ]
+            },
             "opportunities, one thing it could not judge."
           ]
         },
@@ -249,7 +616,11 @@
         "by": "graphic-designer",
         "digest": {
           "$lines": [
-            "See the signed assessment: three findings, three",
+            {
+              "$lines": [
+                "See the signed assessment: three findings, three"
+              ]
+            },
             "opportunities, one thing it could not judge."
           ]
         },
@@ -260,7 +631,11 @@
         "by": "arabic-editor",
         "digest": {
           "$lines": [
-            "See the signed assessment: three findings, three",
+            {
+              "$lines": [
+                "See the signed assessment: three findings, three"
+              ]
+            },
             "opportunities, one thing it could not judge."
           ]
         },
@@ -271,7 +646,11 @@
         "by": "seo-specialist",
         "digest": {
           "$lines": [
-            "See the signed assessment: three findings, three",
+            {
+              "$lines": [
+                "See the signed assessment: three findings, three"
+              ]
+            },
             "opportunities, one thing it could not judge."
           ]
         },
@@ -282,7 +661,11 @@
         "by": "ppc-specialist",
         "digest": {
           "$lines": [
-            "See the signed assessment: three findings, three",
+            {
+              "$lines": [
+                "See the signed assessment: three findings, three"
+              ]
+            },
             "opportunities, one thing it could not judge."
           ]
         },
@@ -293,7 +676,11 @@
         "by": "cro-specialist",
         "digest": {
           "$lines": [
-            "See the signed assessment: three findings, three",
+            {
+              "$lines": [
+                "See the signed assessment: three findings, three"
+              ]
+            },
             "opportunities, one thing it could not judge."
           ]
         },
@@ -304,7 +691,11 @@
         "by": "crm-email-specialist",
         "digest": {
           "$lines": [
-            "See the signed assessment: three findings, three",
+            {
+              "$lines": [
+                "See the signed assessment: three findings, three"
+              ]
+            },
             "opportunities, one thing it could not judge."
           ]
         },
@@ -315,7 +706,11 @@
         "by": "web-developer",
         "digest": {
           "$lines": [
-            "See the signed assessment: three findings, three",
+            {
+              "$lines": [
+                "See the signed assessment: three findings, three"
+              ]
+            },
             "opportunities, one thing it could not judge."
           ]
         },
@@ -326,7 +721,11 @@
       {
         "point": {
           "$lines": [
-            "The shop sells to buyers who already know the brand;",
+            {
+              "$lines": [
+                "The shop sells to buyers who already know the brand;"
+              ]
+            },
             "strangers get no reason to stay."
           ]
         },
@@ -340,7 +739,11 @@
       {
         "id": "a1",
         "window": "days-1-30",
-        "action": "Move the buy button up and offer guest checkout",
+        "action": {
+          "$lines": [
+            "Move the buy button up and offer guest checkout"
+          ]
+        },
         "discipline": "conversion",
         "owner": "cro-specialist",
         "needsFromClient": "Access to the shop settings",
@@ -353,7 +756,11 @@
         "window": "days-1-30",
         "action": {
           "$lines": [
-            "Write the home headline and product lines around",
+            {
+              "$lines": [
+                "Write the home headline and product lines around"
+              ]
+            },
             "fresh roasting"
           ]
         },
@@ -366,7 +773,11 @@
       {
         "id": "a3",
         "window": "days-1-30",
-        "action": "Confirm Arabic names and set the digit family",
+        "action": {
+          "$lines": [
+            "Confirm Arabic names and set the digit family"
+          ]
+        },
         "discipline": "arabic",
         "owner": "arabic-editor",
         "needsFromClient": "The client's Arabic reader",
@@ -376,7 +787,16 @@
       {
         "id": "a4",
         "window": "days-31-60",
-        "action": "Start short films of the roast for Instagram",
+        "action": {
+          "$lines": [
+            {
+              "$lines": [
+                "Start a weekly mix of films, carousels, pictures and"
+              ]
+            },
+            "stories"
+          ]
+        },
         "discipline": "social",
         "owner": "social-media-manager",
         "needsFromClient": "Approval of the first batch",
@@ -387,7 +807,11 @@
       {
         "id": "a5",
         "window": "days-31-60",
-        "action": "Write titles and two guides for brew questions",
+        "action": {
+          "$lines": [
+            "Write titles and two guides for brew questions"
+          ]
+        },
         "discipline": "search",
         "owner": "seo-specialist",
         "needsFromClient": "Access to the site settings",
@@ -420,12 +844,13 @@
     "tiers": [
       {
         "tier": "lean",
-        "monthlyContent": "0.00",
+        "monthlyContent": "559.75",
         "monthlyBoosting": "200.00",
         "holds": [
           "a1",
           "a2",
-          "a3"
+          "a3",
+          "a4"
         ],
         "leavesOut": [
           "Paid test and email reminders"
@@ -438,7 +863,11 @@
             "baseline": {
               "value": 6000,
               "spanDays": 28,
-              "reading": "account reading, 28 days to 2026-12-01, scaled to 30"
+              "reading": {
+                "$lines": [
+                  "account reading, 28 days to 2026-12-01, scaled to 30"
+                ]
+              }
             },
             "low": {
               "d30": 7286,
@@ -452,25 +881,73 @@
             },
             "basis": {
               "$lines": [
-                "Aimed at as a target: posts a week by kind, each a month of",
-                "30 days, times the reach of one own post of the kind (the",
-                "median to the best), held flat. Inputs: image posts a week 2",
-                "to 2 (the tier's own figure); reach of one image post 400 to",
-                "900 (the client's own reading: median and best reach of 28",
-                "days of own image posts); short-video posts a week 1 to 1",
-                "(the tier's own figure); reach of one short-video post 900",
-                "to 2400 (the client's own reading: median and best reach of",
+                {
+                  "$lines": [
+                    "Aimed at as a target: posts a week by kind, each a",
+                    "month of"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "30 days, times the reach of one own post of the kind",
+                    "(the"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "median to the best), held flat. Inputs: image posts a",
+                    "week 2"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "to 2 (the tier's own figure); reach of one image post",
+                    "400 to"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "900 (the client's own reading: median and best reach",
+                    "of 28"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "days of own image posts); short-video posts a week 1",
+                    "to 1"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "(the tier's own figure); reach of one short-video post",
+                    "900"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "to 2400 (the client's own reading: median and best",
+                    "reach of"
+                  ]
+                },
                 "28 days of own films)."
               ]
             },
-            "readBy": "the analyst reads the account weekly, on Mondays"
+            "readBy": {
+              "$lines": [
+                "the analyst reads the account weekly, on Mondays"
+              ]
+            }
           },
           {
             "measure": "paid reach",
             "platform": "instagram",
             "unit": "count",
             "baseline": {
-              "noReading": "no reading yet: the first reading is the baseline"
+              "noReading": {
+                "$lines": [
+                  "set after your first two weeks of counted figures"
+                ]
+              }
             },
             "low": {
               "d30": 25000,
@@ -484,15 +961,42 @@
             },
             "basis": {
               "$lines": [
-                "Aimed at as a target: the boosting sum over the cost of a",
-                "thousand reached, times a thousand (the dearer cost gives",
-                "the low end), held flat. Inputs: boosting AED a month 500 to",
-                "500 (the tier's own figure); AED for a thousand people",
+                {
+                  "$lines": [
+                    "Aimed at as a target: the boosting sum over the cost",
+                    "of a"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "thousand reached, times a thousand (the dearer cost",
+                    "gives"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "the low end), held flat. Inputs: boosting AED a month",
+                    "500 to"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "500 (the tier's own figure); AED for a thousand people"
+                  ]
+                },
                 "reached 12 to 20 (published figure,",
-                "https://example.com/benchmarks, read 2026-12-01)."
+                {
+                  "$lines": [
+                    "https://example.com/benchmarks, read 2026-12-01)."
+                  ]
+                }
               ]
             },
-            "readBy": "the analyst reads the account weekly, on Mondays"
+            "readBy": {
+              "$lines": [
+                "the analyst reads the account weekly, on Mondays"
+              ]
+            }
           },
           {
             "measure": "profile visits",
@@ -501,7 +1005,11 @@
             "baseline": {
               "value": 140,
               "spanDays": 28,
-              "reading": "account reading, 28 days to 2026-12-01, scaled to 30"
+              "reading": {
+                "$lines": [
+                  "account reading, 28 days to 2026-12-01, scaled to 30"
+                ]
+              }
             },
             "low": {
               "d30": 646,
@@ -539,23 +1047,88 @@
             },
             "basis": {
               "$lines": [
-                "Aimed at as a target: unpaid plus paid reach, times the",
-                "client's ratio of visits to people reached, held flat.",
-                "Inputs: image posts a week 2 to 2 (the tier's own figure);",
-                "reach of one image post 400 to 900 (the client's own",
-                "reading: median and best reach of 28 days of own image",
-                "posts); short-video posts a week 1 to 1 (the tier's own",
-                "figure); reach of one short-video post 900 to 2400 (the",
-                "client's own reading: median and best reach of 28 days of",
-                "own films); boosting AED a month 500 to 500 (the tier's own",
-                "figure); AED for a thousand people reached 12 to 20",
-                "(published figure, https://example.com/benchmarks, read",
-                "2026-12-01); visits for each person reached 0.02 to 0.035",
-                "(the client's own reading: profile visits over reach, 28",
+                {
+                  "$lines": [
+                    "Aimed at as a target: unpaid plus paid reach, times",
+                    "the"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "client's ratio of visits to people reached, held flat."
+                  ]
+                },
+                {
+                  "$lines": [
+                    "Inputs: image posts a week 2 to 2 (the tier's own",
+                    "figure);"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "reach of one image post 400 to 900 (the client's own"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "reading: median and best reach of 28 days of own image"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "posts); short-video posts a week 1 to 1 (the tier's",
+                    "own"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "figure); reach of one short-video post 900 to 2400",
+                    "(the"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "client's own reading: median and best reach of 28 days",
+                    "of"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "own films); boosting AED a month 500 to 500 (the",
+                    "tier's own"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "figure); AED for a thousand people reached 12 to 20"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "(published figure, https://example.com/benchmarks,",
+                    "read"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "2026-12-01); visits for each person reached 0.02 to",
+                    "0.035"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "(the client's own reading: profile visits over reach,",
+                    "28"
+                  ]
+                },
                 "days)."
               ]
             },
-            "readBy": "the analyst reads the account weekly, on Mondays"
+            "readBy": {
+              "$lines": [
+                "the analyst reads the account weekly, on Mondays"
+              ]
+            }
           }
         ],
         "noBasisYet": [],
@@ -565,24 +1138,61 @@
             "operator's price screen."
           ]
         },
-        "plan": [],
-        "sumBuys": {
-          "$lines": [
-            "Its sum buys the website, copy and Arabic fixes first;",
-            "no post is published yet."
-          ]
-        },
+        "plan": [
+          {
+            "platform": "instagram",
+            "kind": "image",
+            "presents": "picture-post",
+            "perWeek": 1,
+            "priceEach": "8.03",
+            "reason": "Steady proof of the roast."
+          },
+          {
+            "platform": "instagram",
+            "kind": "carousel",
+            "presents": "carousel",
+            "perWeek": 1,
+            "priceEach": "22.70",
+            "reason": "Saved and shared: how to brew."
+          },
+          {
+            "platform": "instagram",
+            "kind": "short-video",
+            "presents": "reel",
+            "perWeek": 1,
+            "priceEach": "75.47",
+            "reason": "Reach to new people.",
+            "lengthSeconds": 15
+          },
+          {
+            "platform": "instagram",
+            "kind": "story",
+            "presents": "story",
+            "perWeek": 3,
+            "priceEach": "5.46",
+            "reason": "A daily glimpse of the roastery."
+          },
+          {
+            "platform": "facebook",
+            "kind": "image",
+            "presents": "picture-post",
+            "perWeek": 1,
+            "priceEach": "8.03",
+            "reason": "Steady proof of the roast."
+          }
+        ],
         "services": [],
         "unspent": {
           "$lines": [
             "The rest of the sums you entered stays",
             "unspent."
           ]
-        }
+        },
+        "leftOut": []
       },
       {
         "tier": "standard",
-        "monthlyContent": "750.12",
+        "monthlyContent": "738.25",
         "monthlyBoosting": "400.00",
         "holds": [
           "a1",
@@ -602,7 +1212,11 @@
             "baseline": {
               "value": 6000,
               "spanDays": 28,
-              "reading": "account reading, 28 days to 2026-12-01, scaled to 30"
+              "reading": {
+                "$lines": [
+                  "account reading, 28 days to 2026-12-01, scaled to 30"
+                ]
+              }
             },
             "low": {
               "d30": 12857,
@@ -616,25 +1230,73 @@
             },
             "basis": {
               "$lines": [
-                "Aimed at as a target: posts a week by kind, each a month of",
-                "30 days, times the reach of one own post of the kind (the",
-                "median to the best), held flat. Inputs: image posts a week 3",
-                "to 3 (the tier's own figure); reach of one image post 400 to",
-                "900 (the client's own reading: median and best reach of 28",
-                "days of own image posts); short-video posts a week 2 to 2",
-                "(the tier's own figure); reach of one short-video post 900",
-                "to 2400 (the client's own reading: median and best reach of",
+                {
+                  "$lines": [
+                    "Aimed at as a target: posts a week by kind, each a",
+                    "month of"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "30 days, times the reach of one own post of the kind",
+                    "(the"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "median to the best), held flat. Inputs: image posts a",
+                    "week 3"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "to 3 (the tier's own figure); reach of one image post",
+                    "400 to"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "900 (the client's own reading: median and best reach",
+                    "of 28"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "days of own image posts); short-video posts a week 2",
+                    "to 2"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "(the tier's own figure); reach of one short-video post",
+                    "900"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "to 2400 (the client's own reading: median and best",
+                    "reach of"
+                  ]
+                },
                 "28 days of own films)."
               ]
             },
-            "readBy": "the analyst reads the account weekly, on Mondays"
+            "readBy": {
+              "$lines": [
+                "the analyst reads the account weekly, on Mondays"
+              ]
+            }
           },
           {
             "measure": "paid reach",
             "platform": "instagram",
             "unit": "count",
             "baseline": {
-              "noReading": "no reading yet: the first reading is the baseline"
+              "noReading": {
+                "$lines": [
+                  "set after your first two weeks of counted figures"
+                ]
+              }
             },
             "low": {
               "d30": 75000,
@@ -648,15 +1310,43 @@
             },
             "basis": {
               "$lines": [
-                "Aimed at as a target: the boosting sum over the cost of a",
-                "thousand reached, times a thousand (the dearer cost gives",
-                "the low end), held flat. Inputs: boosting AED a month 1500",
-                "to 1500 (the tier's own figure); AED for a thousand people",
+                {
+                  "$lines": [
+                    "Aimed at as a target: the boosting sum over the cost",
+                    "of a"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "thousand reached, times a thousand (the dearer cost",
+                    "gives"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "the low end), held flat. Inputs: boosting AED a month",
+                    "1500"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "to 1500 (the tier's own figure); AED for a thousand",
+                    "people"
+                  ]
+                },
                 "reached 12 to 20 (published figure,",
-                "https://example.com/benchmarks, read 2026-12-01)."
+                {
+                  "$lines": [
+                    "https://example.com/benchmarks, read 2026-12-01)."
+                  ]
+                }
               ]
             },
-            "readBy": "the analyst reads the account weekly, on Mondays"
+            "readBy": {
+              "$lines": [
+                "the analyst reads the account weekly, on Mondays"
+              ]
+            }
           },
           {
             "measure": "profile visits",
@@ -665,7 +1355,11 @@
             "baseline": {
               "value": 140,
               "spanDays": 28,
-              "reading": "account reading, 28 days to 2026-12-01, scaled to 30"
+              "reading": {
+                "$lines": [
+                  "account reading, 28 days to 2026-12-01, scaled to 30"
+                ]
+              }
             },
             "low": {
               "d30": 1757,
@@ -703,23 +1397,89 @@
             },
             "basis": {
               "$lines": [
-                "Aimed at as a target: unpaid plus paid reach, times the",
-                "client's ratio of visits to people reached, held flat.",
-                "Inputs: image posts a week 3 to 3 (the tier's own figure);",
-                "reach of one image post 400 to 900 (the client's own",
-                "reading: median and best reach of 28 days of own image",
-                "posts); short-video posts a week 2 to 2 (the tier's own",
-                "figure); reach of one short-video post 900 to 2400 (the",
-                "client's own reading: median and best reach of 28 days of",
-                "own films); boosting AED a month 1500 to 1500 (the tier's",
-                "own figure); AED for a thousand people reached 12 to 20",
-                "(published figure, https://example.com/benchmarks, read",
-                "2026-12-01); visits for each person reached 0.02 to 0.035",
-                "(the client's own reading: profile visits over reach, 28",
+                {
+                  "$lines": [
+                    "Aimed at as a target: unpaid plus paid reach, times",
+                    "the"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "client's ratio of visits to people reached, held flat."
+                  ]
+                },
+                {
+                  "$lines": [
+                    "Inputs: image posts a week 3 to 3 (the tier's own",
+                    "figure);"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "reach of one image post 400 to 900 (the client's own"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "reading: median and best reach of 28 days of own image"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "posts); short-video posts a week 2 to 2 (the tier's",
+                    "own"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "figure); reach of one short-video post 900 to 2400",
+                    "(the"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "client's own reading: median and best reach of 28 days",
+                    "of"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "own films); boosting AED a month 1500 to 1500 (the",
+                    "tier's"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "own figure); AED for a thousand people reached 12 to",
+                    "20"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "(published figure, https://example.com/benchmarks,",
+                    "read"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "2026-12-01); visits for each person reached 0.02 to",
+                    "0.035"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "(the client's own reading: profile visits over reach,",
+                    "28"
+                  ]
+                },
                 "days)."
               ]
             },
-            "readBy": "the analyst reads the account weekly, on Mondays"
+            "readBy": {
+              "$lines": [
+                "the analyst reads the account weekly, on Mondays"
+              ]
+            }
           }
         ],
         "noBasisYet": [],
@@ -733,24 +1493,59 @@
           {
             "platform": "instagram",
             "kind": "image",
-            "perWeek": 3,
-            "reason": {
-              "$lines": [
-                "Steady proof of the product for people who",
-                "already follow."
-              ]
-            },
             "presents": "picture-post",
-            "priceEach": "8.03"
+            "perWeek": 2,
+            "priceEach": "8.03",
+            "reason": "Steady proof of the roast."
+          },
+          {
+            "platform": "instagram",
+            "kind": "carousel",
+            "presents": "carousel",
+            "perWeek": 1,
+            "priceEach": "22.70",
+            "reason": "Saved and shared: how to brew."
           },
           {
             "platform": "instagram",
             "kind": "short-video",
-            "perWeek": 2,
-            "reason": "Reach to new people, which pictures alone do not give.",
             "presents": "reel",
-            "lengthSeconds": 15,
-            "priceEach": "75.47"
+            "perWeek": 1,
+            "priceEach": "75.47",
+            "reason": "Reach to new people.",
+            "lengthSeconds": 15
+          },
+          {
+            "platform": "instagram",
+            "kind": "story",
+            "presents": "story",
+            "perWeek": 4,
+            "priceEach": "5.46",
+            "reason": "A daily glimpse of the roastery."
+          },
+          {
+            "platform": "facebook",
+            "kind": "image",
+            "presents": "picture-post",
+            "perWeek": 1,
+            "priceEach": "8.03",
+            "reason": "Steady proof of the roast."
+          },
+          {
+            "platform": "facebook",
+            "kind": "carousel",
+            "presents": "carousel",
+            "perWeek": 1,
+            "priceEach": "22.70",
+            "reason": "Saved and shared: how to brew."
+          },
+          {
+            "platform": "snapchat",
+            "kind": "story",
+            "presents": "story",
+            "perWeek": 1,
+            "priceEach": "5.46",
+            "reason": "A daily glimpse of the roastery."
           }
         ],
         "services": [
@@ -766,11 +1561,12 @@
             "The rest of the sums you entered stays",
             "unspent."
           ]
-        }
+        },
+        "leftOut": []
       },
       {
         "tier": "ambitious",
-        "monthlyContent": "784.54",
+        "monthlyContent": "888.30",
         "monthlyBoosting": "800.00",
         "holds": [
           "a1",
@@ -792,7 +1588,11 @@
             "baseline": {
               "value": 6000,
               "spanDays": 28,
-              "reading": "account reading, 28 days to 2026-12-01, scaled to 30"
+              "reading": {
+                "$lines": [
+                  "account reading, 28 days to 2026-12-01, scaled to 30"
+                ]
+              }
             },
             "low": {
               "d30": 18429,
@@ -806,25 +1606,73 @@
             },
             "basis": {
               "$lines": [
-                "Aimed at as a target: posts a week by kind, each a month of",
-                "30 days, times the reach of one own post of the kind (the",
-                "median to the best), held flat. Inputs: image posts a week 4",
-                "to 4 (the tier's own figure); reach of one image post 400 to",
-                "900 (the client's own reading: median and best reach of 28",
-                "days of own image posts); short-video posts a week 3 to 3",
-                "(the tier's own figure); reach of one short-video post 900",
-                "to 2400 (the client's own reading: median and best reach of",
+                {
+                  "$lines": [
+                    "Aimed at as a target: posts a week by kind, each a",
+                    "month of"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "30 days, times the reach of one own post of the kind",
+                    "(the"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "median to the best), held flat. Inputs: image posts a",
+                    "week 4"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "to 4 (the tier's own figure); reach of one image post",
+                    "400 to"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "900 (the client's own reading: median and best reach",
+                    "of 28"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "days of own image posts); short-video posts a week 3",
+                    "to 3"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "(the tier's own figure); reach of one short-video post",
+                    "900"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "to 2400 (the client's own reading: median and best",
+                    "reach of"
+                  ]
+                },
                 "28 days of own films)."
               ]
             },
-            "readBy": "the analyst reads the account weekly, on Mondays"
+            "readBy": {
+              "$lines": [
+                "the analyst reads the account weekly, on Mondays"
+              ]
+            }
           },
           {
             "measure": "paid reach",
             "platform": "instagram",
             "unit": "count",
             "baseline": {
-              "noReading": "no reading yet: the first reading is the baseline"
+              "noReading": {
+                "$lines": [
+                  "set after your first two weeks of counted figures"
+                ]
+              }
             },
             "low": {
               "d30": 150000,
@@ -838,15 +1686,43 @@
             },
             "basis": {
               "$lines": [
-                "Aimed at as a target: the boosting sum over the cost of a",
-                "thousand reached, times a thousand (the dearer cost gives",
-                "the low end), held flat. Inputs: boosting AED a month 3000",
-                "to 3000 (the tier's own figure); AED for a thousand people",
+                {
+                  "$lines": [
+                    "Aimed at as a target: the boosting sum over the cost",
+                    "of a"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "thousand reached, times a thousand (the dearer cost",
+                    "gives"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "the low end), held flat. Inputs: boosting AED a month",
+                    "3000"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "to 3000 (the tier's own figure); AED for a thousand",
+                    "people"
+                  ]
+                },
                 "reached 12 to 20 (published figure,",
-                "https://example.com/benchmarks, read 2026-12-01)."
+                {
+                  "$lines": [
+                    "https://example.com/benchmarks, read 2026-12-01)."
+                  ]
+                }
               ]
             },
-            "readBy": "the analyst reads the account weekly, on Mondays"
+            "readBy": {
+              "$lines": [
+                "the analyst reads the account weekly, on Mondays"
+              ]
+            }
           },
           {
             "measure": "profile visits",
@@ -855,7 +1731,11 @@
             "baseline": {
               "value": 140,
               "spanDays": 28,
-              "reading": "account reading, 28 days to 2026-12-01, scaled to 30"
+              "reading": {
+                "$lines": [
+                  "account reading, 28 days to 2026-12-01, scaled to 30"
+                ]
+              }
             },
             "low": {
               "d30": 3369,
@@ -893,23 +1773,89 @@
             },
             "basis": {
               "$lines": [
-                "Aimed at as a target: unpaid plus paid reach, times the",
-                "client's ratio of visits to people reached, held flat.",
-                "Inputs: image posts a week 4 to 4 (the tier's own figure);",
-                "reach of one image post 400 to 900 (the client's own",
-                "reading: median and best reach of 28 days of own image",
-                "posts); short-video posts a week 3 to 3 (the tier's own",
-                "figure); reach of one short-video post 900 to 2400 (the",
-                "client's own reading: median and best reach of 28 days of",
-                "own films); boosting AED a month 3000 to 3000 (the tier's",
-                "own figure); AED for a thousand people reached 12 to 20",
-                "(published figure, https://example.com/benchmarks, read",
-                "2026-12-01); visits for each person reached 0.02 to 0.035",
-                "(the client's own reading: profile visits over reach, 28",
+                {
+                  "$lines": [
+                    "Aimed at as a target: unpaid plus paid reach, times",
+                    "the"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "client's ratio of visits to people reached, held flat."
+                  ]
+                },
+                {
+                  "$lines": [
+                    "Inputs: image posts a week 4 to 4 (the tier's own",
+                    "figure);"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "reach of one image post 400 to 900 (the client's own"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "reading: median and best reach of 28 days of own image"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "posts); short-video posts a week 3 to 3 (the tier's",
+                    "own"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "figure); reach of one short-video post 900 to 2400",
+                    "(the"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "client's own reading: median and best reach of 28 days",
+                    "of"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "own films); boosting AED a month 3000 to 3000 (the",
+                    "tier's"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "own figure); AED for a thousand people reached 12 to",
+                    "20"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "(published figure, https://example.com/benchmarks,",
+                    "read"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "2026-12-01); visits for each person reached 0.02 to",
+                    "0.035"
+                  ]
+                },
+                {
+                  "$lines": [
+                    "(the client's own reading: profile visits over reach,",
+                    "28"
+                  ]
+                },
                 "days)."
               ]
             },
-            "readBy": "the analyst reads the account weekly, on Mondays"
+            "readBy": {
+              "$lines": [
+                "the analyst reads the account weekly, on Mondays"
+              ]
+            }
           }
         ],
         "noBasisYet": [],
@@ -923,19 +1869,67 @@
           {
             "platform": "instagram",
             "kind": "image",
-            "perWeek": 4,
-            "reason": "Daily proof of the product on the main platform.",
             "presents": "picture-post",
-            "priceEach": "8.03"
+            "perWeek": 3,
+            "priceEach": "8.03",
+            "reason": "Steady proof of the roast."
+          },
+          {
+            "platform": "instagram",
+            "kind": "carousel",
+            "presents": "carousel",
+            "perWeek": 1,
+            "priceEach": "22.70",
+            "reason": "Saved and shared: how to brew."
           },
           {
             "platform": "instagram",
             "kind": "short-video",
-            "perWeek": 2,
-            "reason": "Reach to new people, tested against the pictures.",
             "presents": "reel",
-            "lengthSeconds": 15,
-            "priceEach": "75.47"
+            "perWeek": 1,
+            "priceEach": "75.47",
+            "reason": "Reach to new people.",
+            "lengthSeconds": 15
+          },
+          {
+            "platform": "instagram",
+            "kind": "story",
+            "presents": "story",
+            "perWeek": 5,
+            "priceEach": "5.46",
+            "reason": "A daily glimpse of the roastery."
+          },
+          {
+            "platform": "facebook",
+            "kind": "image",
+            "presents": "picture-post",
+            "perWeek": 2,
+            "priceEach": "8.03",
+            "reason": "Steady proof of the roast."
+          },
+          {
+            "platform": "facebook",
+            "kind": "carousel",
+            "presents": "carousel",
+            "perWeek": 1,
+            "priceEach": "22.70",
+            "reason": "Saved and shared: how to brew."
+          },
+          {
+            "platform": "snapchat",
+            "kind": "story",
+            "presents": "story",
+            "perWeek": 2,
+            "priceEach": "5.46",
+            "reason": "A daily glimpse of the roastery."
+          },
+          {
+            "platform": "google-business-profile",
+            "kind": "image",
+            "presents": "picture-post",
+            "perWeek": 1,
+            "priceEach": "8.03",
+            "reason": "Steady proof of the roast."
           }
         ],
         "services": [
@@ -957,7 +1951,8 @@
             "The rest of the sums you entered stays",
             "unspent."
           ]
-        }
+        },
+        "leftOut": []
       }
     ],
     "measures": {
@@ -997,8 +1992,16 @@
     ],
     "ask": {
       "$lines": [
-        "Choose a tier, or ask us to change one, and tell us",
-        "which accounts you can link first."
+        {
+          "$lines": [
+            "Choose the option that fits, or ask us to change one,"
+          ]
+        },
+        {
+          "$lines": [
+            "and tell us which accounts you can link first."
+          ]
+        }
       ]
     }
   }

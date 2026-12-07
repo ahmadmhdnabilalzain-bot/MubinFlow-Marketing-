@@ -19,6 +19,19 @@ date, and the recommendation is returned to the account manager.
       `change` or `object`. An `object` is answered in the document or
       recorded as declined, with your reason.
 
+## It is a proposal (blocking: a fail returns it)
+- [!] What the client reads first is a proposal that sells: at most
+  450 words before the options, each option at most 90, opportunity and
+  gain first, no list of caveats. One that reads as an audit is
+  returned.
+- [!] All eight platforms are weighed in or out with a reason; the
+  options use at least two, three and four platforms, or one line says
+  the table holds fewer.
+- [!] Every option is a mix of films, carousels, pictures and stories,
+  the smallest at a lower count of each; none leaves out a kind its
+  platforms offer without a line saying why.
+- [!] Every option shows its target rows, never an empty table.
+
 ## It is honest
 - [ ] No sentence promises a result: no rank, return, sales figure,
       follower count or saving, and no date one will arrive.

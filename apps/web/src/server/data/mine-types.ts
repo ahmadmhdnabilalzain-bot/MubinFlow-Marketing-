@@ -29,13 +29,35 @@ export type AskOther = {
 
 export type Ask = AskDoc | AskPiece | AskOther;
 
+/** One target row of an option: the baseline, then 30, 60 and 90 days. */
+export type TargetRow = {
+  measure: string; platform: string;
+  baseline: { value: number } | { noReading: string };
+  low: { d30: number; d60: number; d90: number };
+  high: { d30: number; d60: number; d90: number };
+};
+
+/** The proposal part of a recommendation, as the client reads it. */
+export type ProposalView = {
+  opportunity: string;
+  costingYou: { problem: string; worth: string }[];
+  firstDays: { days30: string; days60: string; days90: string };
+  options: { tier: string; pitch: string }[];
+  needFromYou: string;
+  nextStep: { step: string; date: string };
+};
+
 /** One kind of content and how many of it a tier buys each week. */
 export type Tier = {
   tier: "lean" | "standard" | "ambitious"; monthlyContent: string;
   monthlyBoosting: string; buys?: { kind: string; perWeek: number }[];
   /** A tier is a plan: the pieces a week for each platform. */
-  plan?: { kind: string; perWeek: number }[];
+  plan?: { platform?: string; kind: string; perWeek: number }[];
   leavesOut: string[];
+  /** What the option aims at, and the measures with no basis yet. */
+  targets?: TargetRow[];
+  noBasisYet?: { measure: string; platform: string }[];
+  leftOut?: { kind: string; why: string }[];
 };
 
 export type StepState = {
