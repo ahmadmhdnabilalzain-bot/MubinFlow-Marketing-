@@ -79,7 +79,12 @@ client figure, and never refuse to start for want of one.
   median; the best pieces, each with its address (at most 3); what its
   site offers. Every figure is the host's, from `public_read`
   measures, and rests on that stored reading; the host refuses a
-  figure that rests on none or is not the one it computed. The table
+  figure that rests on none or is not the one it computed. Where no
+  source can read a platform now for the client, the leaders found on
+  the web or in the maps source stand instead, each with what its own
+  pages show, and one line for the platform: "figures not read: no
+  source connected"; the open items then carry "read the leaders'
+  figures when a source is connected" for the strategist. The table
   is the agency's own: never shown to a client.
 
 ## Keywords

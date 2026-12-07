@@ -27,7 +27,7 @@ export function masterKey(v: string | undefined): Buffer | null {
 
 /** Sealed secrets in the database. */
 export function pgSecrets(db: SqlRunner, master: Buffer,
-  now: () => string = () => new Date().toISOString()): MarketingSecrets {
+  now: () => string): MarketingSecrets {
   const key = (client: string) =>
     createHmac("sha256", master).update(client).digest();
   const denied = () => marketingRefuse("not-permitted",

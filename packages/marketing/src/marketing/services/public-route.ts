@@ -59,6 +59,8 @@ MarketingPublicFigures {
       ? none(p) : r;
   }
   const port: MarketingPublicFigures = {
+    can: async (c, p) => (await Promise.all(chain(p)
+      .map((x) => x.can(c, p)))).some(Boolean),
     account: (c, w) => through(w.platform, (x) => x.account(c, w)),
     posts: (c, q) => through(q.platform, (x) => x.posts(c, q)),
   };

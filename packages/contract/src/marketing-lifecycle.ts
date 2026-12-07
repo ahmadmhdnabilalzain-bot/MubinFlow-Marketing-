@@ -690,13 +690,19 @@ export const MARKETING_LIFECYCLE = {
   "creative-direction": {
     stage: "production",
     needs: [
-      { artifact: "creative-brief", status: "draft" },
       { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "content-pillars", status: "signed-off" },
       { artifact: "research-dossier", status: "signed-off" },
       { artifact: "brand-guidelines", status: "signed-off" },
     ],
     needsWhen: [
+      {
+        artifact: "work-request",
+        status: "draft",
+        when: "the work is asked for by a client's request",
+        whenId: "work-from-request",
+        holdsWhen: "agent",
+      },
       {
         artifact: "arabic-brand-sheet",
         status: "signed-off",
@@ -712,7 +718,7 @@ export const MARKETING_LIFECYCLE = {
         holdsWhen: "client",
       },
     ],
-    cadence: "per-campaign",
+    cadence: "monthly",
     clientApproval: "always",
     release: true,
     releasedBy: "person",

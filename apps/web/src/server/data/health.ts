@@ -2,11 +2,14 @@
 // alerts that look raised. Only the operator reads it.
 import { forClient, watchPass, type Alert, type HealthSnapshot }
   from "@payroll/marketing-watch";
-import { healthSource } from "../health-source";
+import { healthSource, type HealthSource } from "../health-source";
 import type { Seat } from "../seat";
 import { no, yes, type Result } from "./common";
 
-export type HealthView = { snapshot: HealthSnapshot; alerts: Alert[] };
+export type HealthView = { snapshot: HealthSnapshot; alerts: Alert[];
+  /** Every part of the host as on, off or not connected, when the host
+   * reports it. */
+  parts?: ReturnType<NonNullable<HealthSource["parts"]>> };
 
 /** Looks, raises what is new, and returns snapshot and alerts. */
 export async function healthView(seat: Seat):
@@ -14,14 +17,15 @@ export async function healthView(seat: Seat):
   if (seat.reader !== "operator") {
     return no("wrong-role", "Only the operator reads the health.");
   }
-  const src = healthSource();
+  const src = await healthSource();
   const now = () => new Date().toISOString();
   const pass = await watchPass({ port: src.port, book: src.book,
     notifiers: src.notifiers, now });
   if (!pass.ok) return no(pass.code, pass.message);
   const h = await src.port.read(now());
   if (!h.ok) return no(h.code, h.message);
-  return yes({ snapshot: h.snapshot, alerts: await src.book.list() });
+  return yes({ snapshot: h.snapshot, alerts: await src.book.list(),
+    ...(src.parts ? { parts: src.parts() } : {}) });
 }
 
 /** One client's slice, and the alerts that name it. */

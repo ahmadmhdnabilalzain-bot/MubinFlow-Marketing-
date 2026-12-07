@@ -87,7 +87,7 @@ export async function planned(r: M2aRig, body: Row = calendarBody(),
   for (const a of all.filter(has)) await put(r, a, "signed-off");
   if (has("work-request")) await put(r, "work-request", "draft", {}, "r1");
   if (has("creative-direction")) {
-    await put(r, "creative-direction", "signed-off", {}, "campaign-1");
+    await put(r, "creative-direction", "signed-off");
   }
   await put(r, "content-calendar", "released", { body, envelope: {
     release: { by: "Faisal", date: DATE, level: 1 },

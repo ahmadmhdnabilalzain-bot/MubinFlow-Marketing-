@@ -4,6 +4,7 @@
 import { documentsOf } from "./docs";
 import { catalogue, no, seatFor, yes, type Result } from "./common";
 import { services } from "../services";
+import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
 import type { Ask, PostView } from "./mine-types";
 
@@ -11,12 +12,30 @@ type Entry = { client: string; kind: string; id: string; for: string;
   canAct: boolean; why: { message: string };
   prepared: Record<string, any> };
 
-function postOf(p: Record<string, any> | null): PostView | null {
+type Returns = Map<string, { words: string; at: string }[]>;
+
+/** What the client has said to each piece it sent back, oldest first. */
+async function returnsOf(k: HostKit, client: string): Promise<Returns> {
+  const l = await k.ports.store.list(client, "client-change");
+  const out: Returns = new Map();
+  for (const c of l.ok ? l.records.map((r) => r.record) : []) {
+    if (c.about.type !== "piece") continue;
+    out.set(c.about.post, [...(out.get(c.about.post) ?? []),
+      { words: c.wordsData, at: c.at }]);
+  }
+  for (const v of out.values()) v.sort((a, b) => a.at.localeCompare(b.at));
+  return out;
+}
+
+function postOf(p: Record<string, any> | null, back: Returns):
+PostView | null {
   if (!p || typeof p.id !== "string") return null;
+  const returned = back.get(p.id) ?? [];
   return { id: p.id, platform: String(p.platform), kind: String(p.kind),
     words: String(p.words ?? ""), media: Array.isArray(p.media)
       ? p.media.map(String) : [], dueAt: String(p.dueAt ?? ""),
-    state: String(p.state ?? "") };
+    state: String(p.state ?? ""), version: returned.length + 1,
+    returned };
 }
 
 /** Every entry of the queue that is the client's to act on. */
@@ -31,6 +50,7 @@ export async function asksOf(seat: Seat, client: string):
   const dates = new Map(docs.ok ? docs.value.map((d) =>
     [`${d.envelope.artifact}/${d.envelope.version}`, d.envelope.date])
     : []);
+  const back = await returnsOf(s.value, client);
   const list = (r as unknown as { entries: Entry[] }).entries
     .filter((e) => e.for === "client" && e.kind !== "blocked-task");
   const out: (Ask & { sort: string })[] = [];
@@ -46,7 +66,7 @@ export async function asksOf(seat: Seat, client: string):
         why: e.why.message, sort: dates.get(e.id) ?? "" });
       continue;
     }
-    const post = p.payload?.type === "post" ? postOf(p.payloadRecord)
+    const post = p.payload?.type === "post" ? postOf(p.payloadRecord, back)
       : null;
     out.push(post ? { type: "piece", action: e.id,
       hash: p.payload.hash, why: e.why.message, post,
@@ -71,7 +91,8 @@ export async function pieceOf(seat: Seat, client: string, id: string):
   const s = await seatFor(seat, client, ["client-owner", "client-member"]);
   if (!s.ok) return s;
   const g = await s.value.ports.store.get(client, "post", id);
-  const post = g.ok ? postOf(g.record) : null;
+  const post = g.ok ? postOf(g.record, await returnsOf(s.value, client))
+    : null;
   return post ? yes({ post, ask: null })
     : no("not-found", "No such piece for this client.");
 }

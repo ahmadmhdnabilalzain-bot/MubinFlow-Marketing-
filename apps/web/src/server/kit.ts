@@ -8,6 +8,8 @@ import type {
   MarketingQueue, MarketingSetup, MarketingSwitches,
 } from "@payroll/marketing/marketing";
 import type { MarketingSigner } from "@payroll/contract";
+import type { ProdHost } from "@payroll/marketing-host-prod";
+import type { ConnectDriver } from "./connect";
 
 /** What one tool call of an agent's run left. */
 export type ToolNote = {
@@ -42,14 +44,20 @@ export type HostKit = {
   ports: MarketingPorts;
   /** The two capabilities the sign-up service holds: it issues
    * invoice numbers (billing) and opens the payment secrets. */
-  capabilities: Pick<MarketingCapabilities, "billing" | "adapter">;
+  capabilities: Pick<MarketingCapabilities, "billing" | "adapter"
+  | "link" | "run">;
   services: Services;
   /** Development only: opens a session for a person. */
   signIn(p: DevPerson): { ok: true; session: string }
   | { ok: false; message: string };
   signOut(session: string): void;
   people(): DevPerson[];
+  /** The client's sign-in with a platform. */
+  connect: ConnectDriver;
   /** The notes of the attempts at one task. */
   notes(client: string, task: string): RunNote[];
+  /** The production host, when that is the host: its report of every
+   * part, its alerts and its vendors (the payment provider). */
+  prod?: ProdHost;
   close(): Promise<void>;
 };

@@ -45,3 +45,4 @@ export function createGbpConnector(o: GbpOptions): {
   return { signIn: gbpSignIn(ctx), connector: marketingGuard(
     port as unknown as MarketingConnector, "invalid-input") };
 }
+export { capabilityRecords } from "./pages";

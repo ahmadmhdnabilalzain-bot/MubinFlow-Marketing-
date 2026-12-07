@@ -5,10 +5,9 @@ import {
   MarketingOperatorSettings, type MarketingTask,
 } from "@payroll/contract";
 import {
-  marketingBilling, marketingFixture, marketingFlagger, marketingIntake,
-  marketingMeter, marketingOk, marketingOrchestrator, marketingPlan,
-  marketingQueue, marketingRefuse, marketingScriptedClassifier,
-  marketingSwitches, marketingToolHost, type MarketingClock,
+  marketingFixture, marketingFlagger, marketingOk, marketingRefuse,
+  marketingScriptedClassifier, marketingServices, marketingToolHost,
+  type MarketingClock,
   type MarketingAdapterCapability, type MarketingFiles,
   type MarketingMedia, type MarketingMemoryHost, type MarketingPorts,
   type MarketingRunner, type MarketingSecrets, type MarketingSite,
@@ -191,7 +190,6 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
   const settings = MarketingOperatorSettings.parse(
     marketingFixture("operator-settings"));
   const read = async () => settings;
-  const meter = marketingMeter(ports, read);
   const classifier = o.classifier
     ?? marketingScriptedClassifier(() => undefined);
   const flagger = marketingFlagger({ ...ports, classifier });
@@ -200,32 +198,27 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
       ...(src.speed ? { speed: src.speed } : {}) }), ports.files,
     o.folder);
   const cap = host.capabilities;
-  const billing = marketingBilling(ports, cap.billing, read);
-  const rawPlan = marketingPlan(ports, billing, cap.billing);
-  const orchestrator = (owner: string,
-    more: { maxRuns?: number; parallel?: number;
-      quietBound?: boolean } = {}) =>
-    marketingOrchestrator(ports, { run: cap.run, tools, meter }, { owner,
-      maxRuns: o.maxRuns ?? 100, leaseSeconds: o.leaseSeconds ?? 60,
-      parallel: o.parallel ?? PILOT_PARALLEL,
-      ...more });
   const r = createIntakeReader({
     see: o.see ?? sdkSee(undefined, o.claude),
     ...(o.readerLimits ? { limits: o.readerLimits } : {}),
     sink: { file: (f) => noteRead(o.folder, f) } });
-  return { host, ports, folder: o.folder, orchestrator,
+  const svc = marketingServices(ports, { settings: read, tools,
+    caps: { billing: cap.billing, run: cap.run },
+    orchestrator: { maxRuns: o.maxRuns ?? 100,
+      leaseSeconds: o.leaseSeconds ?? 60,
+      parallel: o.parallel ?? PILOT_PARALLEL },
+    intake: { reader: r.reader, allowedExtensions: READABLE,
+      maxBytes: r.limits.maxBytes,
+      readerTimeoutMs: (r.limits.maxSeconds + 30) * 1000,
+      sorter: o.sorter ?? modelSorter(sdkAsk(undefined, o.claude)),
+      screen: o.screen ?? marketingScreenFromClassifier(classifier) } });
+  return { host, ports, folder: o.folder, orchestrator: svc.orchestrator,
     newIntake: r.newIntake,
     /** The maps source for the field library; absent unless Google
      * is named in the decisions file. */
     mapsSource: src.mapsSource,
     /** The platforms linked for real, to be linked again each run. */
     real: src.real, tokenFor: src.tokenFor,
-    intake: marketingIntake(ports, { reader: r.reader,
-      allowedExtensions: READABLE, maxBytes: r.limits.maxBytes,
-      readerTimeoutMs: (r.limits.maxSeconds + 30) * 1000,
-      sorter: o.sorter ?? modelSorter(sdkAsk(undefined, o.claude)),
-      screen: o.screen ?? marketingScreenFromClassifier(classifier) }),
-    plan: rawPlan, queue: marketingQueue(ports, read),
-    switches: marketingSwitches(ports),
-    close: () => host.close() };
+    intake: svc.intake, plan: svc.plan, queue: svc.queue,
+    switches: svc.switches, close: () => host.close() };
 }

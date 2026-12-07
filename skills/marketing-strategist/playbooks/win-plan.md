@@ -6,24 +6,29 @@ an internal paper that the Account Manager turns into the agency's
 recommendation. It is never shown to a client, and no leader is named
 in anything a client sees (LEDGER 4ba).
 
-Inputs: the dossier's competitors table (the five leaders, each
-figure with its stored reading); the nine assessments; `public_read`
-for any figure you still need; the field library's note on whether
-the choice widened.
+Inputs: the dossier's competitors section (the leaders, each figure
+with its stored reading, or found with what its pages show); the nine
+assessments; `public_read` for any figure you still need; the field
+library's note on whether the choice widened.
 
 ## Steps
 
 1. Read the field: speciality, grade, city, and whether the leaders
    were widened. Done when the first section says so, in the library's
    own words.
-2. For each leader, say where it is strong, in one figure computed by
+2. For each leader, say where it is strong: in one figure computed by
    the host (`public_read` measures: posts a week, engagement median,
-   the best pieces) with the reading it rests on. Done when no figure
-   is yours: each is the host's, with its count, and a median of fewer
-   than five is marked so.
+   the best pieces) with the reading it rests on, where the dossier
+   holds its figures; in a fact observed on its own pages, with the
+   date, where it does not. Never invent a figure. Done when no figure
+   is yours: each is the host's, with its count, a median of fewer
+   than five is marked so, and each observed fact says where it was
+   seen.
 3. Find what none of them does, from the kinds of content read across
    all leaders. Done when each item names the count of posts read that
-   shows none does it.
+   shows none does it; where no source read their accounts, it rests
+   on what you looked at (`site_look` on their own pages), stated as
+   "among what we could see", with the pages and the date.
 4. For each of the nine disciplines write what the agency will do
    better, as an aim, never a promised result, resting on a figure
    (with its reading) or a finding (with the assessment that holds it).
@@ -37,6 +42,10 @@ the choice widened.
 
 ## Never
 
+- Stop, or escalate, for want of a source. A source that is not
+  connected is a state: write from what you observed, say "figures not
+  read: no source connected" for the platform, add the open item "read
+  the leaders' figures when a source is connected", and sign on.
 - Name a leader to the client, or in anything the client sees.
 - Quote a figure you computed yourself, or one with no reading.
 - Copy a leader: the plan finds what the leaders do not do.

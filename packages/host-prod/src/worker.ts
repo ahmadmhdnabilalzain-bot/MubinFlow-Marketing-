@@ -6,6 +6,7 @@
 import { intervalBeat, runWorker } from "@payroll/marketing-queue";
 import { createService } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { releaseBudgetHeld } from "./budget";
 import { pgRecords } from "./kv";
 import { serviceHost, serviceJobs } from "./service-host";
 
@@ -13,7 +14,8 @@ const MIN = 60_000;
 
 /** Puts the passes that come by the clock: an alert pass each minute
  * (for the whole host), an alarm pass each hour for every client. */
-export async function putPasses(h: ProdHost, now = Date.now()) {
+export async function putPasses(h: ProdHost, now = h.time.ms()) {
+  await releaseBudgetHeld(h, now);
   const slot = new Date(now).toISOString();
   await h.queue.enqueue({ client: "host", kind: "alert-pass",
     key: `alert:${slot.slice(0, 16)}` });
@@ -29,10 +31,10 @@ export async function putPasses(h: ProdHost, now = Date.now()) {
 /** Runs the worker until the signal aborts. */
 export async function serveWorker(h: ProdHost, signal: AbortSignal,
   o: { id?: string; log?: (l: string) => void } = {}): Promise<void> {
-  const now = () => Date.now();
+  const now = h.time.ms;
   const id = o.id ?? `worker-${process.pid}`;
   const service = createService({ host: serviceHost(h),
-    jobs: serviceJobs(h), records: pgRecords(h.db), owner: id,
+    jobs: serviceJobs(h), records: pgRecords(h.db, h.time.iso), owner: id,
     ...(o.log ? { log: o.log } : {}) });
   const passes = (async () => {
     while (!signal.aborted) {
@@ -47,6 +49,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
   await Promise.all([
     runWorker({ db: h.db, now, handlers: h.queue.handlers, id,
       slots: h.config.queue.slots, idleMs: h.config.queue.idleMs,
+      budgetFallback: h.config.queue.dailyBudgetMicros,
       settings: h.queue.settings, beat: intervalBeat(h.db, now,
         h.queue.settings) }, signal),
     service.run(signal), passes]);

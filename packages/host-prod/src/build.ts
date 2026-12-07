@@ -22,13 +22,20 @@ import { profileCheck } from "./check";
 import { DEFAULT_KINDS, type HostConfig } from "./config";
 import { healthPort } from "./health";
 import { pgKeyValue } from "./kv";
+import { operatorService, type OperatorService } from "./operator";
 import { ledgerService } from "./ledger";
 import { migrateAll } from "./migrate";
 import { partBook, type PartReport } from "./parts";
+import { withCapabilities } from "./capabilities";
+import { hostClock, type HostClock } from "./clock";
+import { openClient } from "./open-client";
+import { toolParts } from "./tool-parts";
+import { storePeople } from "./people";
 import { masterKey, pgSecrets, routedSecrets } from "./secrets";
 import { buildVendors, type Vendors } from "./vendors";
 import { registry } from "./registry";
-import { buildEngines } from "./finishing";
+import { buildEngines, type Finishing, type FinishingDeps }
+  from "./finishing";
 import { buildQueue, kindTable, type HostQueue } from "./queue";
 import { PAY, TOKEN, sealVault, type Vault } from "./vault";
 
@@ -36,7 +43,7 @@ import { PAY, TOKEN, sealVault, type Vault } from "./vault";
  * scripted seams, the real host gives none. */
 export type HostDeps = {
   env?: Record<string, string | undefined>;
-  db?: SqlRunner; clock?: MarketingClock;
+  db?: SqlRunner;
   /** `false` leaves the migrations to the migrate command. */
   migrate?: boolean;
   http?: Record<string, any>;
@@ -47,14 +54,27 @@ export type HostDeps = {
   Promise<{ ok: boolean }>;
   /** The agents' model session when no metered key is stored. */
   session?: ModelSession;
+  /** Seams for the finishing engines (a Resolve session, a Python). */
+  finishing?: FinishingDeps;
   /** The repository root that holds `agents/` and `skills/`. */
   root?: string; sleep?: (ms: number) => Promise<void>;
+  /** The one clock of the host, in milliseconds (the machine's if
+   * unset): every part takes its time from it and from nothing else. */
   now?: () => number;
 };
 
 export type ProdHost = Omit<PgHost, "close"> & {
   config: HostConfig; db: SqlRunner; pg: PgHost; ports: MarketingPorts;
-  vault: Vault; built: Built; brandKit: { build: typeof buildKit;
+  vault: Vault; built: Built; finishing: Finishing;
+  operator: OperatorService;
+  /** The host's one clock. */
+  time: HostClock;
+  /** The sign-up service gives the applier of payment call-backs. */
+  useCallback(fn: (body: string, signature: string) =>
+    Promise<{ ok: boolean }>): void;
+  /** Opens a client for the walk; sign-up's completion calls it. */
+  openClient(client: string, by: unknown): ReturnType<typeof openClient>;
+  brandKit: { build: typeof buildKit;
     write: typeof writeKit };
   vault2?: never; vendors: Vendors; queue: HostQueue;
   alerts: { book: AlertBook; notifiers: Notifier[]; port:
@@ -105,11 +125,13 @@ ReturnType<typeof partBook>, d: HostDeps): Notifier[] {
 export async function buildHost(config: HostConfig, d: HostDeps = {}):
 Promise<MarketingAnswer<{ host: ProdHost }, "unusable">> {
   const env = d.env ?? process.env;
+  const time = hostClock(d.now);
   let db: SqlRunner;
   try {
     db = await openDb(config, d, env);
     if (d.migrate !== false) {
-      await migrateAll(db, { isolation: config.database.isolation });
+      await migrateAll(db, { isolation: config.database.isolation,
+        at: time.iso });
     }
   } catch (e) {
     return marketingRefuse("unusable",
@@ -126,74 +148,124 @@ Promise<MarketingAnswer<{ host: ProdHost }, "unusable">> {
         secretAccessKey: secret } } : { missing: id ? s3.secretKeySecret
         : s3.keyIdSecret };
     } }) : undefined;
-  const r = await openPgHost(db, { ...(d.clock ? { clock: d.clock } : {}),
+  const r = await openPgHost(db, { clock: time.port,
     ...(blobs ? { blobs } : {}) });
   if (!r.ok) return r;
-  return marketingOk({ host: await assemble(config, d, env, db, r.host,
+  const ctx = { ...d, time };
+  return marketingOk({ host: await assemble(config, ctx, env, db, r.host,
     (v) => { vault = v; }) });
 }
 
-async function assemble(config: HostConfig, d: HostDeps, env:
-Record<string, string | undefined>, db: SqlRunner, pg: PgHost,
-setVault: (v: Vault) => void): Promise<ProdHost> {
-  const cap = pg.capabilities;
-  const parts = partBook();
-  const master = masterKey(env[config.database.secretsKeyEnv]);
-  const operator = marketingMemorySecrets();
-  const secrets = master ? routedSecrets(config.holder, operator,
-    pgSecrets(db, master)) : operator;
+type Env = Record<string, string | undefined>;
+type Parts = ReturnType<typeof partBook>;
+/** What a caller gave, with the host's one clock. */
+type Ctx = HostDeps & { time: HostClock };
+
+/** The Secrets port: the operator's keys in memory, clients' tokens in
+ * the database when the master key is there. */
+function secretsOf(c: HostConfig, db: SqlRunner, env: Env, parts: Parts,
+  now: () => string) {
+  const master = masterKey(env[c.database.secretsKeyEnv]);
+  const keys = marketingMemorySecrets();
   if (master) parts.on("secrets", "client tokens sealed in the database");
   else parts.notConnected("secrets", `the variable ${
-    config.database.secretsKeyEnv} is not set: client tokens would stay `
+    c.database.secretsKeyEnv} is not set: client tokens would stay `
     + "in one process's memory, so none is kept");
-  const base = { ...pg.ports, secrets };
-  const vault = await sealVault(secrets, { [TOKEN]: cap.adapter,
-    [PAY]: cap.adapter }, config.holder,
-  config.secrets, env, purposeOf(config));
-  setVault(vault);
-  const at = () => new Date().toISOString();
-  const today = () => new Date(Date.now() + 4 * 3_600_000).toISOString()
-    .slice(0, 10);
-  const built = buildConnectors({ config, parts, vault, store: base.store,
-    holder: config.holder, secrets: base.secrets, clock: base.clock,
-    files: base.files, adapter: cap.adapter, app: cap.adapter,
-    ledger: () => ledgerService(base.store, at).connector(),
-    check: profileCheck(today), ...(d.http ? { http: d.http } : {}),
+  return master ? routedSecrets(c.holder, keys, pgSecrets(db, master, now))
+    : keys;
+}
+
+/** The connectors and the vendors that stand behind the ports. */
+async function parties(c: HostConfig, d: Ctx, db: SqlRunner,
+  pg: PgHost, base: MarketingPorts, vault: Vault, parts: Parts) {
+  const built = buildConnectors({ config: c, parts, vault, holder: c.holder,
+    store: base.store, secrets: base.secrets, clock: base.clock,
+    files: base.files, adapter: pg.capabilities.adapter,
+    app: pg.capabilities.adapter, check: profileCheck(d.time.day),
+    ledger: () => ledgerService(base.store, d.time.iso).connector(),
+    ...(d.http ? { http: d.http } : {}),
     ...(d.sleep ? { sleep: d.sleep } : {}) });
+  const vendors = buildVendors({ config: c, parts, vault, ports: base,
+    prices: await operatorService(base, db, d.time.iso).prices(), db,
+    cap: pg.capabilities, clock: base.clock, time: d.time,
+    ...(d.http ? { http: d.http } : {}),
+    ...(built.publicFigures ? { meta: built.publicFigures } : {}) });
+  return { built, vendors };
+}
+
+/** The agents' model: metered when its key is stored. */
+async function modelOf(c: HostConfig, d: HostDeps, vendors: Vendors,
+  parts: Parts) {
+  const m = await chooseSession(vendors.metered, d.session ?? sdkSession());
+  if (m.mode === "metered") parts.on("vendor:model", m.why);
+  else if (c.vendors.model.on) parts.notConnected("vendor:model", m.why);
+  else parts.off("vendor:model", m.why);
+  return m;
+}
+
+async function assemble(config: HostConfig, d: Ctx, env: Env,
+  db: SqlRunner, pg: PgHost, setVault: (v: Vault) => void):
+Promise<ProdHost> {
+  const parts = partBook(), cap = pg.capabilities;
+  const base = { ...pg.ports, secrets: secretsOf(config, db, env, parts,
+    d.time.iso) };
+  const vault = await sealVault(base.secrets, { [TOKEN]: cap.adapter,
+    [PAY]: cap.adapter }, config.holder, config.secrets, env,
+  purposeOf(config));
+  setVault(vault);
+  const { built, vendors } = await parties(config, d, db, pg, base, vault,
+    parts);
   const reg = registry(base.connector, built.on,
     (id) => parts.find(`connector:${id}`));
-  const vendors = buildVendors({ config, parts, vault, ports: base,
-    cap, clock: base.clock, db, ...(d.http ? { http: d.http } : {}),
-    ...(built.publicFigures ? { meta: built.publicFigures } : {}) });
-  const book = kvBook(pgKeyValue(db, "alerts"));
-  const notifiers = notifierOf(config, vault, parts, d);
-  const model = await chooseSession(vendors.metered, d.session
-    ?? sdkSession());
-  if (model.mode === "metered") parts.on("vendor:model", model.why);
-  else if (config.vendors.model.on) {
-    parts.notConnected("vendor:model", model.why);
-  } else parts.off("vendor:model", model.why);
-  const ports: MarketingPorts = { ...base, connector: reg.connector,
+  const ports: MarketingPorts = { ...base, connector: withCapabilities(
+    reg.connector, base.store),
     publicFigures: vendors.publicFigures, media: vendors.media,
     site: createSiteLook({ files: base.files }) };
-  buildEngines(config, parts);
+  const inner = await core(config, d, db, pg, ports, vault, parts,
+    vendors);
+  const { close: _c, ...rest } = pg;
+  const host = { ...rest, ports, config, db, pg, vault, built, vendors,
+    time: d.time,
+    ...inner, report: () => parts.report(d.time.iso()), close: async () => {
+      await pg.close(); if (!d.db) await db.close();
+    } } as ProdHost;
+  host.openClient = (client, by) => openClient(host, client, by);
+  return host;
+}
+
+/** The finishing engines, the operator, the alerts and the queue. */
+async function core(config: HostConfig, d: Ctx, db: SqlRunner,
+  pg: PgHost, ports: MarketingPorts, vault: Vault, parts: Parts,
+  vendors: Vendors) {
+  const cb: { fn?: (b: string, s: string) => Promise<{ ok: boolean }> } =
+    { ...(d.callback ? { fn: d.callback } : {}) };
+  const model = await modelOf(config, d, vendors, parts);
+  const finishing = buildEngines(config, parts, d.finishing);
   parts.on("brand-kit", "built by code from a signed identity");
-  const alerts = { book, notifiers, port: healthPort(db,
-    kindTable(config).bounds, { isolation: config.database.isolation }) };
-  const queue = buildQueue({ config, db, ports, cap, alerts,
-    session: model.session, ...(d.root ? { root: d.root } : {}),
-    ids: pg.ids, now: d.now ?? (() => Date.now()), parts,
-    ...(d.callback ? { callback: d.callback } : {}) });
+  const alerts = { book: kvBook(pgKeyValue(db, "alerts", d.time.iso)),
+    notifiers: notifierOf(config, vault, parts, d),
+    port: healthPort(db, kindTable(config).bounds,
+      { isolation: config.database.isolation, now: d.time.ms,
+      fallbackMicros: config.queue.dailyBudgetMicros }) };
+  const operator = operatorService(ports, db, d.time.iso);
+  await operator.seed({ userId: "u-host", name: "Host", role: "operator" });
+  await operator.seedTables();
+  ports.people = storePeople(ports.store);
+  const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
+    tools: toolParts(config, d, db, ports, pg, vendors),
+    alerts, settings: operator.read, session: model.session,
+    ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
+    now: d.time.ms, time: d.time,
+    callback: (b, s) => cb.fn ? cb.fn(b, s) : Promise.resolve({
+      ok: false, message: "no sign-up service applies call-backs" }) });
   await queue.init();
+  ports.runner = queue.runner;
   parts.on("files", config.objects.kind === "s3" ? "object store"
     : "database");
   parts.on("health", "the queue's tables and the cost records");
-  const { close: _c, ...rest } = pg;
-  return { ...rest, ports, config, db, pg, vault, built, vendors, queue,
-    brandKit: { build: buildKit, write: writeKit },
-    alerts, report: () => parts.report(at()), close: async () => {
-      await pg.close(); if (!d.db) await db.close();
-    } } as ProdHost;
+  return { finishing, operator, alerts, queue,
+    useCallback: (fn: NonNullable<typeof cb.fn>) => { cb.fn = fn; },
+    brandKit: { build: buildKit, write: writeKit } };
 }
 
 export { DEFAULT_KINDS };

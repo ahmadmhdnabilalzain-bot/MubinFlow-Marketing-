@@ -187,7 +187,8 @@ describe("several adapters behind one port", () => {
     const r = await publicRig();
     const none = marketingPublicOff();
     const asked: string[] = [];
-    const spy = { account: async (c: string, w: any) => {
+    const spy = { can: r.source.port.can,
+    account: async (c: string, w: any) => {
       asked.push("spy"); return r.source.port.account(c, w); },
     posts: r.source.port.posts };
     const port = marketingPublicFirst([none, spy, r.source.port]);
@@ -198,7 +199,8 @@ describe("several adapters behind one port", () => {
   });
   it("names the refusal when none offers it", async () => {
     const none = marketingPublicOff();
-    const off = { account: async () => marketingRefuse("not-offered", "no"),
+    const off = { can: async () => false,
+      account: async () => marketingRefuse("not-offered", "no"),
       posts: async () => marketingRefuse("not-offered", "no") };
     const a = await marketingPublicFirst([off, none]).account(CLIENT,
       { platform: "instagram", handle: "x" });

@@ -5,6 +5,7 @@ import {
   ApprovePiece, NoBox,
 } from "../../../../components/client/decide";
 import { Notice } from "../../../../components/client/notice";
+import { Versions } from "../../../../components/client/versions";
 import { PieceFrame } from "../../../../components/client/piece-frame";
 import { Refusal } from "../../../../components/refusal";
 import { Badge } from "../../../../components/ui/badge";
@@ -32,9 +33,11 @@ export default async function Piece({ params, searchParams }: {
       <h1 className="text-xl font-semibold tracking-tight">{t("title")}
       </h1>
       <Badge tone={ask ? "warn" : "neutral"}>
-        {ask ? t("asked") : t("state", { s: post.state })}</Badge>
+        {ask ? t("asked") : t(`stateLabel.${post.state}` as never)}
+      </Badge>
     </div>
     <Notice q={q} />
+    <Versions post={post} />
     <PieceFrame post={post} client={seat.client} />
     {ask && ask.type === "piece" ? <div className="mt-5 grid gap-1">
       <ApprovePiece action={ask.action} hash={ask.hash} to={here} />

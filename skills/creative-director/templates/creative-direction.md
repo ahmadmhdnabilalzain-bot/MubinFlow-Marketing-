@@ -14,8 +14,9 @@ missing, or "Not applicable:" and why.
 - Author: `creative-director`
 - Status: draft | in review | changes requested | signed off | released |
   superseded
-- Built from: `creative-brief` v<n>, `marketing-strategy` v<n>,
-  `content-pillars` v<n>, `research-dossier` v<n>
+- Built from: `marketing-strategy` v<n>, `content-pillars` v<n>,
+  `research-dossier` v<n>, `brand-guidelines` v<n>; `creative-brief` v<n>
+  where one exists
 - Sign-off: `account-manager`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
 - Release: who, YYYY-MM-DD, level <n>, standing release name
