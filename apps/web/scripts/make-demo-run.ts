@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { drive, openPilot } from "@payroll/marketing-pilot";
 import type { Decisions } from "../../../packages/pilot/src/decisions";
-import { CLIENT, ROOT, scripted } from
+import { CLIENT, ROOT, operatorCosts, scripted } from
   "../../../packages/pilot/tests/kit";
 
 const ONLY = ["client-brief", "research-dossier", "assessment-social",
@@ -22,6 +22,7 @@ const at = () => new Date().toISOString();
 export function decisions(): Decisions {
   return { client: CLIENT, period: "2026-12",
     people: { owner: OWNER, member: MEMBER }, platforms: [], only: ONLY,
+    costTable: operatorCosts(),
     intake: { by: "owner", at: "2026-12-06T08:00:00+04:00",
       website: "https://demo-bakery.example/",
       notes: "A made-up bakery. Nothing else is entered." },

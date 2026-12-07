@@ -35,6 +35,8 @@ export const MarketingClientProfile = z.strictObject({
   /** How the client came: by itself (set-up only) or by a signed
    * proposal. A client fact `came-by-proposal` follows from it. */
   cameBy: z.enum(["self-serve", "proposal"]),
+  /** A made-up client: it may be priced with demonstration costs. */
+  sample: z.literal(true).optional(),
   languages: z.array(Lang).min(1).refine(
     (l) => new Set(l).size === l.length, { message: "no repeats" }),
   links: z.array(z.strictObject({

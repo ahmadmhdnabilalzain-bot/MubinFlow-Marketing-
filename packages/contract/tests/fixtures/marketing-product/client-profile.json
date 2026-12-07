@@ -23,5 +23,6 @@
       "url": "https://sample-cafe.example/"
     }
   ],
-  "cameBy": "proposal"
+  "cameBy": "proposal",
+  "sample": true
 }
