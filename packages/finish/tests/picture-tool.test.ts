@@ -28,7 +28,8 @@ async function sheet(r: Awaited<ReturnType<typeof pictureRig>>) {
 }
 
 const act = (timeline: string, profiles: string[]) => ({ client: CLIENT,
-  act: "export-picture", piece: PIECE, key: "key-picture-1", timeline, profiles });
+  act: "export-picture", piece: PIECE, key: "key-picture-1", timeline,
+  profiles });
 const PROFILES = ["instagram.feed-image", "instagram.story-image",
   "linkedin.link-image", "x.image"];
 

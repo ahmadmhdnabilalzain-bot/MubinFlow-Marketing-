@@ -1909,7 +1909,7 @@ tools:
             2069]*$"
         act:
           type: string
-          enum: [conform, grade, mix, composite, export, wait]
+          enum: [conform, grade, mix, composite, export, export-picture, wait]
         piece:
           type: string
           pattern: "^[A-Za-z0-9][A-Za-z0-9-]{0,79}$"
@@ -1928,6 +1928,16 @@ tools:
           maxLength: 80
           pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u\
             2069]*$"
+        profiles:
+          minItems: 1
+          maxItems: 8
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 80
+            pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\
+              \\u2069]*$"
         draft:
           type: boolean
         times:
