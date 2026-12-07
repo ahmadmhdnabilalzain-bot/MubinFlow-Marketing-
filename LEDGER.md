@@ -2062,3 +2062,16 @@ The owner's words are in
   conversation when a run is done and are not kept in the
   repository. They never were in it; the lead sends each run's
   folder and keeps none elsewhere.
+
+### 4bi. Search work is priced apart, by the same rule (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-51.md`.
+
+- **Search optimisation is sold apart** from content, as its own
+  line, and is priced by the same rule as 4bh: five times the
+  cost of the interfaces needed to deliver the job, in AED.
+- The lead reads "the same concept" as holding for every service
+  that is not content (website, conversion, email and messaging):
+  each is its own line at five times its own cost, until the
+  owner says otherwise.
