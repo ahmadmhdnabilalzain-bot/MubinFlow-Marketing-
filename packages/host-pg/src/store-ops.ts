@@ -4,7 +4,7 @@
 // already held). Each decision is the in-memory Store's.
 import {
   marketingCopy, marketingOk, type MarketingCollection,
-  type MarketingStoreOps, validRange,
+  type MarketingStoreOps, marketingValidRange,
 } from "@payroll/marketing/marketing";
 import type { ClientDb } from "./scope";
 import {
@@ -114,7 +114,7 @@ async function range(reach: Reach, guard: (c: unknown) => Refusal | null,
   client: string, c: MarketingCollection, q: unknown) {
   const bad = guard(client);
   if (bad) return bad;
-  if (!defOf(c) || !validRange(q)) {
+  if (!defOf(c) || !marketingValidRange(q)) {
     return no("invalid-record", "no such collection or range");
   }
   const rows = (await reach.read(client, (db) =>

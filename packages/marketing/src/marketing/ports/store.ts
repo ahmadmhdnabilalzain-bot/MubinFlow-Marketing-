@@ -134,7 +134,7 @@ export interface MarketingStore extends MarketingStoreOps {
 }
 
 /** Whether a key range is two keys and a limit from 1 to 1000. */
-export function validRange(q: unknown): q is {
+export function marketingValidRange(q: unknown): q is {
   from: string; to: string; limit: number } {
   const r = q as { from?: unknown; to?: unknown; limit?: unknown };
   return !!r && typeof r.from === "string" && typeof r.to === "string"
