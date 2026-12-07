@@ -610,8 +610,10 @@
             "items": {
               "type": "object",
               "properties": {
-                "account": {"type": "string", "minLength": 1, "maxLength": 160},
-                "owner": {"type": "string", "minLength": 1, "maxLength": 120}
+                "account": {"$ref": "#/$defs/__schema37"},
+                "owner": {"$ref": "#/$defs/__schema38"},
+                "origin": {"$ref": "#/$defs/__schema39"},
+                "confirmation": {"$ref": "#/$defs/__schema40"}
               },
               "required": ["account", "owner"],
               "additionalProperties": false
@@ -639,7 +641,7 @@
               {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema37"}
+                "items": {"$ref": "#/$defs/__schema41"}
               }
             ]
           }
@@ -660,7 +662,7 @@
           "numbers": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema38"}
+            "items": {"$ref": "#/$defs/__schema42"}
           }
         },
         "required": ["takenOn", "numbers"],
@@ -738,7 +740,7 @@
               "questions": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema39"}
+                "items": {"$ref": "#/$defs/__schema43"}
               }
             },
             "required": ["questions"],
@@ -1295,7 +1297,17 @@
         "additionalProperties": false
       },
       "__schema36": {"type": "string", "minLength": 1, "maxLength": 200},
-      "__schema37": {
+      "__schema37": {"type": "string", "minLength": 1, "maxLength": 160},
+      "__schema38": {"type": "string", "minLength": 1, "maxLength": 120},
+      "__schema39": {
+        "type": "string",
+        "enum": ["given-by-client", "linked-from-site"]
+      },
+      "__schema40": {
+        "type": "string",
+        "enum": ["asked", "confirmed", "not-the-clients"]
+      },
+      "__schema41": {
         "type": "object",
         "properties": {
           "name": {"type": "string", "minLength": 1, "maxLength": 120},
@@ -1306,7 +1318,7 @@
         "required": ["name", "tool", "firesOn", "lastVerified"],
         "additionalProperties": false
       },
-      "__schema38": {
+      "__schema42": {
         "type": "object",
         "properties": {
           "number": {"type": "string", "minLength": 1, "maxLength": 160},
@@ -1329,7 +1341,7 @@
         "required": ["number", "value", "sourceAndWindow", "trackingClass"],
         "additionalProperties": false
       },
-      "__schema39": {
+      "__schema43": {
         "type": "object",
         "properties": {
           "field": {"type": "string", "minLength": 1, "maxLength": 120},

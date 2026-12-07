@@ -132,7 +132,10 @@ trusts.
 ## 10. Channels and history
 - Instagram 8,100 followers, two posts a week. Google Business
   Profile 4.3 from 212 reviews. WordPress site, English only, slow
-  on mobile. Accounts are owned by the clinic.
+  on mobile. Accounts are owned by the clinic. The Instagram account
+  is linked from the clinic's own site: origin "linked from the
+  site", confirmation "asked" (the clinic confirms it on the intake
+  screen).
 - No paid history known. Not tried: paid search, WhatsApp
   follow-up flows.
 - Conversion events tracked today: page_view; tool site analytics;

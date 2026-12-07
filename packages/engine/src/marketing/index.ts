@@ -34,4 +34,6 @@ export * from "./brief-standing";
 export * from "./brief-review";
 export * from "./generation-rule";
 export * from "./reviewers-when";
+export * from "./measures";
+export * from "./measures-set";
 export * from "./silence";

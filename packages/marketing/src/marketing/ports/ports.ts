@@ -1,4 +1,4 @@
-// The sixteen ports together: what a service is built over.
+// The seventeen ports together: what a service is built over.
 import type { MarketingAudit } from "./audit";
 import type { MarketingClock } from "./clock";
 import type { MarketingConnector } from "./connector";
@@ -9,6 +9,7 @@ import type { MarketingMedia } from "./media";
 import type { MarketingNotify } from "./notify";
 import type { MarketingPayments } from "./payments";
 import type { MarketingPeople } from "./people";
+import type { MarketingPublicFigures } from "./public";
 import type { MarketingRates } from "./rates";
 import type { MarketingRunner } from "./runner";
 import type { MarketingSecrets } from "./secrets";
@@ -26,4 +27,5 @@ export type MarketingPorts = {
   people: MarketingPeople; runner: MarketingRunner;
   connector: MarketingConnector; media: MarketingMedia;
   viewer: MarketingViewer; site: MarketingSite;
+  publicFigures: MarketingPublicFigures;
 };

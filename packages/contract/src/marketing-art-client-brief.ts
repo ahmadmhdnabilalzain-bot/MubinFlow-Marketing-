@@ -151,11 +151,29 @@ const BrandAndAssets = marketingSection({
   forbiddenClaims: z.array(text(1, 300)).optional(),
 });
 
+/** A social account the client's own site links to is taken as the
+ * client's own, recorded as "linked from the site", and the client is
+ * asked to confirm it; nothing else about the site viewer changes. */
+const Account = z.strictObject({
+  account: text(1, 160),
+  owner: text(1, 120),
+  origin: z.enum(["given-by-client", "linked-from-site"]).optional(),
+  confirmation: z.enum(["asked", "confirmed", "not-the-clients"])
+    .optional(),
+}).superRefine((a, ctx) => {
+  if (a.origin === "linked-from-site" && a.confirmation === undefined) {
+    ctx.addIssue({ code: "custom", path: ["confirmation"],
+      message: "an account linked from the site is put to the client "
+        + "to confirm: state asked, confirmed or not-the-clients" });
+  }
+  if (a.origin !== "linked-from-site" && a.confirmation !== undefined) {
+    ctx.addIssue({ code: "custom", path: ["confirmation"],
+      message: "only an account linked from the site is confirmed" });
+  }
+});
+
 const ChannelsAndHistory = marketingSection({
-  accounts: marketingTable(z.strictObject({
-    account: text(1, 160),
-    owner: text(1, 120),
-  })),
+  accounts: marketingTable(Account),
   ranBefore: KA(text(1, 300)),
   claimedResults: marketingKnownAsked(text(1, 300)),
   neverTried: z.array(text(1, 160)),

@@ -49,6 +49,30 @@ function approve(c: Ctx, m: ClientMove): Out {
   return bad ?? done(c.env, { clientApproval: rest });
 }
 
+type Back = Extract<MarketingMove, { kind: "client-return" }>;
+
+/** The client sends a signed-off document back to its maker: it goes
+ * to changes-requested, its sign-off and approvals are dropped, and
+ * its maker puts it right and submits it again. */
+export function marketingClientReturn(c: Ctx, m: Back): Out {
+  if (!readable(c, m)) return asRefusal();
+  try { return clientBack(c, m); } catch { return asRefusal(); }
+}
+
+function clientBack(c: Ctx, m: Back): Out {
+  if (c.env.status !== "signed-off") return wrongStatus(c, "be returned");
+  if (c.row.clientApproval === "none") {
+    return no("no-client-approval", "The client approves nothing here.");
+  }
+  if (c.env.clientApproval) {
+    return no("already-client-approved", "The client already approved.");
+  }
+  const bad = badDate(c, m.date);
+  if (bad) return bad;
+  const { signOff: _s, clientApproval: _a, ...rest } = c.env;
+  return { ok: true, envelope: { ...rest, status: "changes-requested" } };
+}
+
 function needsClient(c: Ctx, m: Release): boolean {
   const word = c.row.clientApproval;
   return word === "always"

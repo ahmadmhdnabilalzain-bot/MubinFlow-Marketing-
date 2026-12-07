@@ -35,11 +35,13 @@ async function budget(r: Rig) {
 
 const rec = (edit?: (b: any) => void) => {
   const s = submission("agency-recommendation", 1, "draft");
-  for (const t of (s.document.body as any).tiers) {
-    // the client's sums are ceilings; the fixture's totals are its lines
-    t.monthlyBoosting = t.tier === "lean" ? "200.00"
-      : t.tier === "standard" ? "400.00" : "800.00";
-  }
+  // the standard tier carries the sums the rig's client entered
+  const sums = [["40000.00", "400.00"], ["50000.00", "800.00"],
+    ["60000.00", "1500.00"]];
+  (s.document.body as any).tiers.forEach((t: any, i: number) => {
+    [t.monthlyContent, t.monthlyBoosting] = sums[i]!;
+    t.buys = [{ kind: "image", perWeek: 1 }];
+  });
   edit?.(s.document.body);
   return s;
 };
