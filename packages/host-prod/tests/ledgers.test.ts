@@ -27,9 +27,11 @@ describe("one ledger service for every connector", () => {
       const e = { shape: "s", op: "send", steps: {} };
       expect((await l.claim(CLIENT, "mail-1", e)).fresh).toBe(true);
       expect((await l.claim(CLIENT, "mail-1", e)).fresh).toBe(false);
-      await l.note(CLIENT, "who-1", 1000);
-      await l.note(CLIENT, "who-1", 5000);
-      expect(await l.count(CLIENT, "who-1", 2000)).toBe(1);
+      const t = Date.now() - 3 * 86_400_000;
+      await l.note(CLIENT, "who-1", t);
+      await l.note(CLIENT, "who-1", t + 5000);
+      expect(await l.count(CLIENT, "who-1", t + 2000)).toBe(1);
+      expect(await l.count(CLIENT, "who-1", t - 1000)).toBe(2);
       expect(await l.count(OTHER, "who-1", 0)).toBe(0);
       await h.close();
     });
@@ -48,7 +50,13 @@ describe("one ledger service for every connector", () => {
       await l.releaseItem(CLIENT, "wa-1", "p-1");
       expect(await l.claimItem(CLIENT, "wa-1", "p-1")).toBe(true);
       await l.note(CLIENT, "who", "stop", 700);
+      await l.note(CLIENT, "who", "stop", 300);
       expect(await l.last(CLIENT, "who", "stop")).toBe(700);
+      const big = JSON.stringify({ x: "y".repeat(5000) });
+      await l.setItem(CLIENT, "wa-1", "answer", { state: "answer",
+        json: big });
+      expect((await l.items(CLIENT, "wa-1")).answer).toEqual({
+        state: "answer", json: big });
       await h.close();
     });
 });

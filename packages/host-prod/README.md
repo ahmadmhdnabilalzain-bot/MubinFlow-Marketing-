@@ -62,6 +62,28 @@ pilot's and the application's kits take it, and:
 - `report()`: every part as `on`, `off` or `not-connected`, with why.
   The operator's health screen shows it as it is.
 
+## Finishing, the operator and the studies
+
+- `host.finishing`: the final engine is the professional one the
+  configuration names (`finishing.final`: Blender by default, on when
+  its Python is on the machine, else "not connected" naming
+  `packages/studio/three-d/scripts/install-blender.sh`; Resolve only
+  where `HostDeps.finishing.resolve` gives a session). The FFmpeg draft
+  engine answers drafts and stills only; `finishing.render("final", ...)`
+  never uses it and a deliverable asked of it is refused.
+- `host.operator` (`src/operator.ts`): the settings are read from the
+  Store, the fixture being the first seed only; one service changes the
+  settings (multiplier, study fee, ...), a client's daily budget, the
+  vendors' limits and the model cost rows. Only an operator may, and
+  each change is an entry in the operator's audit trail.
+- `src/study.ts`: the weekly trend watch is one `agent-run` unit for the
+  trend analyst, once for the week; the rivals' study builds the field
+  library's record on Google's maps source (when Google is on) and keeps
+  it for the quarter.
+- The email and WhatsApp ledgers read by key only (one record for each
+  person and Gulf day, items in their send's record): no scan of a
+  client's ledger.
+
 ## Units
 
 Every agent run, due action, daily read, post read, alarm pass, alert

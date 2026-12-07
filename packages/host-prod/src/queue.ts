@@ -6,7 +6,7 @@ import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  marketingFixture, marketingFlagger, marketingScriptedClassifier,
+  marketingFlagger, marketingScriptedClassifier,
   marketingToolHost, marketingRefuse, marketingOk,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
@@ -17,7 +17,7 @@ import {
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { createRunner, type ModelSession } from "@payroll/marketing-runner";
 import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
-import { MarketingOperatorSettings } from "@payroll/contract";
+import type { MarketingOperatorSettings } from "@payroll/contract";
 import { DEFAULT_KINDS, type HostConfig } from "./config";
 import { agentHandler, kindHandlers } from "./handlers";
 import type { KindBounds } from "./health";
@@ -46,6 +46,7 @@ export type HostQueue = ReturnType<typeof buildQueue>;
 
 export type QueueDeps = { config: HostConfig; db: SqlRunner;
   ports: MarketingPorts; cap: MarketingCapabilities; session: ModelSession;
+  settings: () => Promise<MarketingOperatorSettings>;
   root?: string; ids: () => string; now: () => number; parts: PartBook;
   alerts: { port: HealthPort; book: AlertBook; notifiers: Notifier[] };
   callback?: (body: string, sig: string) => Promise<{ ok: boolean }> };
@@ -54,44 +55,57 @@ export type QueueDeps = { config: HostConfig; db: SqlRunner;
 export const RUN_PLAN = { requests: 1, inputTokens: 40_000,
   outputTokens: 12_000, costCeilingMicros: 5_000_000 } as const;
 
-export function buildQueue(d: QueueDeps) {
-  const { kinds, bounds, settings } = kindTable(d.config);
-  const known = new Set(kinds.map((k) => k.kind));
-  const prio = Object.fromEntries(kinds.map((k) => [k.kind, k.priority]));
-  const push = async (w: NewWork) => {
-    if (!known.has(w.kind)) throw new Error(`no such kind: ${w.kind}`);
+/** The unit door: a kind from the table, its priority, one key. */
+function door(d: QueueDeps, prio: Record<string, number>) {
+  return async (w: NewWork) => {
+    if (!(w.kind in prio)) throw new Error(`no such kind: ${w.kind}`);
     return enqueue(d.db, d.now, { id: `u-${d.ids()}-${randomUUID()
       .slice(0, 8)}`, client: w.client, kind: w.kind,
     priority: prio[w.kind]!, ...(w.key ? { uniqueKey: w.key } : {}),
     payload: w.payload ?? null,
     ...(w.notBeforeMs ? { notBeforeMs: w.notBeforeMs } : {}) });
   };
-  const operator = MarketingOperatorSettings.parse(
-    marketingFixture("operator-settings"));
+}
+
+/** The tool host an agent run works through. */
+function toolsOf(d: QueueDeps) {
   const clock = d.ports.clock;
   const flagger = marketingFlagger({ ...d.ports,
     classifier: marketingScriptedClassifier(() => undefined) });
-  const tools = marketingToolHost(d.ports, flagger, { pricing: async () => {
+  return marketingToolHost(d.ports, flagger, { pricing: async () => {
     const day = await clock.localDate();
     const r = day.ok ? await d.ports.rates.rateOn(day.date) : null;
-    return r?.ok ? { multiplier: operator.multiplier, rate: r.rate } : null;
+    return r?.ok ? { multiplier: (await d.settings()).multiplier,
+      rate: r.rate } : null;
   } });
+}
+
+/** The handler of `agent-run`, over the real runner. */
+function agentOf(d: QueueDeps, tools: unknown): Handler {
   const real: MarketingRunner = createRunner({ root: d.root ?? ROOT,
     limits: { maxTurns: 60, maxSeconds: 900, maxCostMicros:
-      RUN_PLAN.costCeilingMicros }, clock, ids: d.ids,
+      RUN_PLAN.costCeilingMicros }, clock: d.ports.clock, ids: d.ids,
     session: d.session, sink: { event: () => undefined } });
   const model = d.config.vendors.model;
+  return agentHandler(real, () => tools as never, () => ({ needs: [{
+    vendor: `anthropic:${model.name}`, keyId: "default", want: {
+      requests: RUN_PLAN.requests, "input-tokens": RUN_PLAN.inputTokens,
+      "output-tokens": RUN_PLAN.outputTokens } }],
+  costCeilingMicros: RUN_PLAN.costCeilingMicros }));
+}
+
+export function buildQueue(d: QueueDeps) {
+  const { kinds, bounds, settings } = kindTable(d.config);
+  const push = door(d, Object.fromEntries(kinds.map((k) =>
+    [k.kind, k.priority])));
+  const tools = toolsOf(d);
+  const iso = () => new Date(d.now()).toISOString();
   const handlers: Record<string, Handler> = kindHandlers({ ports: d.ports,
-    cap: d.cap, now: () => new Date(d.now()).toISOString(),
+    cap: d.cap, now: iso, agent: agentOf(d, tools), alerts: d.alerts,
     figures: { store: d.ports.store, read: (c, i) =>
-      d.ports.connector.read(c, i), now: async () =>
-      new Date(d.now()).toISOString() }, alerts: d.alerts,
-    ...(d.callback ? { callback: d.callback } : {}),
-    agent: agentHandler(real, () => tools as never, () => ({ needs: [{
-      vendor: `anthropic:${model.name}`, keyId: "default", want: {
-        requests: RUN_PLAN.requests, "input-tokens": RUN_PLAN.inputTokens,
-        "output-tokens": RUN_PLAN.outputTokens } }],
-    costCeilingMicros: RUN_PLAN.costCeilingMicros })) });
+      d.ports.connector.read(c, i), now: async () => iso() },
+    ...(d.callback ? { callback: d.callback } : {}) });
+  const model = d.config.vendors.model;
   return { settings, kinds, bounds, handlers, enqueue: push, tools,
     runner: queuedRunner(d.db, push, d.now),
     /** The vendor limits and budgets the queue binds the kinds by. */

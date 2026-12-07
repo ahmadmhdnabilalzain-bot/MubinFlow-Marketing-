@@ -9,7 +9,9 @@ import {
   type MarketingClock, type MarketingMedia, type MarketingPorts,
   type MarketingPublicFigures,
 } from "@payroll/marketing/marketing";
-import { youtubeFigures } from "@payroll/marketing-connect-google";
+import {
+  placesSource, youtubeFigures,
+} from "@payroll/marketing-connect-google";
 import { createEmailConnector } from "@payroll/marketing-connect-email";
 import { createWhatsAppConnector }
   from "@payroll/marketing-connect-whatsapp";
@@ -17,6 +19,7 @@ import {
   createGeneratingMedia, type ProviderId,
 } from "@payroll/marketing-media-gen";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
+import type { Source } from "@payroll/marketing-field-library";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { choosePay } from "@payroll/marketing-pay-stripe";
 import { createPublicProvider } from "@payroll/marketing-public-provider";
@@ -24,11 +27,14 @@ import { priceTable, type MeteredConfig } from "@payroll/marketing-queue";
 import { scriptedPay, type PayPort } from "@payroll/marketing-signup";
 import type { HostConfig } from "./config";
 import { ledgerService } from "./ledger";
+import type { PriceRow } from "./operator";
 import type { PartBook } from "./parts";
 import type { Vault } from "./vault";
 
 export type Vendors = {
   publicFigures: MarketingPublicFigures; media: MarketingMedia;
+  /** Google's maps source for the field library, when Google is on. */
+  readonly mapsSource: Source | undefined;
   metered: MeteredConfig;
   email?: ReturnType<typeof createEmailConnector>;
   whatsapp?: ReturnType<typeof createWhatsAppConnector>;
@@ -41,6 +47,8 @@ export type VendorDeps = {
   cap: { adapter: MarketingAdapterCapability }; clock: MarketingClock;
   db: SqlRunner; http?: Record<string, any>;
   meta?: MarketingPublicFigures | undefined;
+  /** Rows of the cost table the operator has set. */
+  prices?: Record<string, PriceRow>;
 };
 
 const slot = (v: Vault, name: string | undefined) =>
@@ -60,7 +68,8 @@ function gate(d: VendorDeps, id: string, on: boolean,
   return true;
 }
 
-function figures(d: VendorDeps): MarketingPublicFigures {
+function figures(d: VendorDeps, out: { maps?: Source }):
+MarketingPublicFigures {
   const v = d.config.vendors, a: Parameters<
     typeof marketingPublicRoute>[0] = {};
   const keys = (name: string | undefined) => ({ secrets: d.ports.secrets,
@@ -75,10 +84,11 @@ function figures(d: VendorDeps): MarketingPublicFigures {
   }
   if (gate(d, "vendor:google", v.google.on, v.google.keySecret)) {
     const s = slot(d.vault, v.google.keySecret);
-    a.google = youtubeFigures({ keys: { ...keys(v.google.keySecret),
+    const g = { keys: { ...keys(v.google.keySecret),
       slots: { places: s, youtube: s, pagespeed: s } },
-    now: () => new Date().toISOString(),
-    ...(d.http?.google ? { http: d.http.google } : {}) });
+    ...(d.http?.google ? { http: d.http.google } : {}) };
+    a.google = youtubeFigures({ ...g, now: () => new Date().toISOString() });
+    out.maps = placesSource(g);
   }
   return a.meta || a.provider || a.google ? marketingPublicRoute(a)
     : marketingPublicOff();
@@ -104,15 +114,23 @@ function media(d: VendorDeps): MarketingMedia {
     ...(d.http?.media ? { http: d.http.media } : {}) });
 }
 
+/** The data file's table with the operator's rows laid over it. */
+const withRows = (t: ReturnType<typeof priceTable>,
+  rows: Record<string, PriceRow> = {}) => ({ ...t, models:
+  { ...t.models, ...rows } });
+
 export function buildVendors(d: VendorDeps): Vendors {
   const c = d.config, ledgers = ledgerService(d.ports.store);
   const model = c.vendors.model;
-  const out: Vendors = { publicFigures: figures(d), media: media(d),
+  const found: { maps?: Source } = {};
+  const out: Vendors = { publicFigures: figures(d, found),
+    get mapsSource() { return found.maps; }, media: media(d),
     metered: { secrets: d.ports.secrets, cap: d.cap.adapter,
       holder: c.holder, key: { name: model.keySecret ?? "(not named)",
         ...(model.on && d.vault.ref(model.keySecret)
           ? { ref: d.vault.ref(model.keySecret)! } : {}) },
-      prices: priceTable(), today: () => new Date().toISOString()
+      prices: withRows(priceTable(), d.prices),
+      today: () => new Date().toISOString()
         .slice(0, 10), ...(d.http?.model ? { http: d.http.model } : {}) },
     pay: async () => {
       const s = c.vendors.stripe;

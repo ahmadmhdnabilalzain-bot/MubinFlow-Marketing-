@@ -3,19 +3,17 @@
 // walk's agent runs, the due actions and the daily and post reads are
 // all units of the queue; the service only decides what is due.
 import {
-  marketingFixture, marketingMeter, marketingOrchestrator,
+  marketingMeter, marketingOrchestrator,
 } from "@payroll/marketing/marketing";
-import { MarketingOperatorSettings } from "@payroll/contract";
 import {
   figuresJobs, unjoinedJobs, type JobPorts, type ServiceHost,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { studyJobs } from "./study";
 
 /** The service's host: walks use the host's queued runner. */
 export function serviceHost(h: ProdHost): ServiceHost {
-  const settings = MarketingOperatorSettings.parse(
-    marketingFixture("operator-settings"));
-  const meter = marketingMeter(h.ports, async () => settings);
+  const meter = marketingMeter(h.ports, h.operator.read);
   return {
     ports: h.ports, run: h.capabilities.run,
     walk: async (r) => {
@@ -46,7 +44,8 @@ export function serviceHost(h: ProdHost): ServiceHost {
 export function serviceJobs(h: ProdHost): JobPorts {
   const f = figuresJobs({ store: h.ports.store, read: (c, i) =>
     h.ports.connector.read(c, i), now: async () => new Date().toISOString() });
-  return { ...unjoinedJobs(), platforms: f.platforms, posts: f.posts,
+  return { ...unjoinedJobs(), ...studyJobs(h), platforms: f.platforms,
+    posts: f.posts,
     readDay: async (client, platform, day) => {
       await h.queue.enqueue({ client, kind: "daily-read",
         key: `read-day:${platform}:${day}`, payload: { platform, day } });

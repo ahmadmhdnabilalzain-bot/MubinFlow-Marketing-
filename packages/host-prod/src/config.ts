@@ -101,8 +101,14 @@ export const HostConfigSchema = z.strictObject({
       urlSecret: Name, keySecret: Name.optional() }),
   ]).default({ kind: "off" }),
   /** Finishing engines by id (`draft` is the FFmpeg one). */
-  finishing: z.strictObject({ engines: z.array(z.string())
-    .default(["draft"]) }).default({ engines: ["draft"] }),
+  finishing: z.strictObject({
+    /** `blender` (the default final), `resolve` (only where a Resolve
+     * session is given), `draft` (FFmpeg: drafts and stills only). */
+    engines: z.array(z.enum(["blender", "resolve", "draft"]))
+      .default(["blender", "draft"]),
+    /** The engine that makes a final; the first professional one on. */
+    final: z.enum(["blender", "resolve"]).default("blender"),
+  }).default({ engines: ["blender", "draft"], final: "blender" }),
   /** One health address for each process. */
   health: z.strictObject({ appPort: z.number().int().default(3001),
     workerPort: z.number().int().default(3002) })

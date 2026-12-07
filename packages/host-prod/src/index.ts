@@ -15,3 +15,6 @@ export { profileCheck } from "./check";
 export { serviceHost, serviceJobs } from "./service-host";
 export { putPasses, serveWorker } from "./worker";
 export { startHealth } from "./serve";
+export { operatorService, OPERATOR, type OperatorService, type PriceRow }
+  from "./operator";
+export { buildEngines, INSTALL, type Finishing } from "./finishing";

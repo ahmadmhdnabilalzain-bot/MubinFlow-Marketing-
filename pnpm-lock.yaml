@@ -456,6 +456,9 @@ importers:
       '@payroll/marketing-edit':
         specifier: workspace:*
         version: link:../edit
+      '@payroll/marketing-field-library':
+        specifier: workspace:*
+        version: link:../field-library
       '@payroll/marketing-host-pg':
         specifier: workspace:*
         version: link:../host-pg
