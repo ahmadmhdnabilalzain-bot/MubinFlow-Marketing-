@@ -258,8 +258,8 @@ test('the real files carry the eleven tools and no shell', () => {
     const text = fs.readFileSync(path.join(dir, id, 'agent.md'), 'utf8');
     const names = [...text.matchAll(/^ {4}name: (\w+)$/gm)].map((m) => m[1]);
     assert.deepEqual(names.sort(), ['artifact_read', 'artifact_submit',
-      'escalate', 'intake_read', 'media_render', 'platform_read',
-      'release_request', 'review_record', 'signoff_decide',
+      'escalate', 'intake_read', 'media_make', 'media_render',
+      'platform_read', 'release_request', 'review_record', 'signoff_decide',
       'site_look', 'task_update']);
     assert.ok(!/name: bash|name: write|name: edit/.test(text));
   }

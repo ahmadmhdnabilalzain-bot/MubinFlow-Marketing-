@@ -32,7 +32,8 @@ type Ctx = z.RefinementCtx;
 const fail = (ctx: Ctx, path: string, message: string) =>
   ctx.addIssue({ code: "custom", path: [path], message });
 
-type Make = { act: string; key?: string | undefined; attempt?: number | undefined;
+type Make = { act: string; key?: string | undefined;
+  attempt?: number | undefined;
   verdict?: string | undefined; note?: string | undefined;
   promptData?: string | undefined; references?: string[] | undefined;
   redo?: unknown };
