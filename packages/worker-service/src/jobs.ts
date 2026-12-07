@@ -129,16 +129,22 @@ async function runSlot(e: JobEnv, row: JobRow, client: string,
   }
 }
 
+const markOf = (hours: number) =>
+  ({ 1: "1h", 24: "24h", 72: "72h", 168: "7d" } as const)[
+    hours as 1 | 24 | 72 | 168];
+
 async function postJobs(e: JobEnv, row: JobRow, client: string, at: string,
   zone: string): Promise<JobRan[]> {
   const out: JobRan[] = [];
   const posts = await e.ports.posts(client, at);
   for (const p of posts) {
-    if (postReadyAt(p.publishedAt, row.afterHours!) > at) continue;
-    const ran = await runSlot(e, row, client, p.post,
-      `read-post:${p.post}`, at, zone, () => e.ports.readPost(client,
-        p.post));
-    if (ran) out.push(ran);
+    for (const h of row.marks ?? [row.afterHours!]) {
+      if (postReadyAt(p.publishedAt, h) > at) continue;
+      const ran = await runSlot(e, row, client, `${p.post}:${h}`,
+        `read-post:${p.post}:${h}`, at, zone, () =>
+          e.ports.readPost(client, p.post, markOf(h)));
+      if (ran) out.push(ran);
+    }
   }
   return out;
 }

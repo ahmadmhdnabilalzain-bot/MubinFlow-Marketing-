@@ -99,6 +99,7 @@ export * from "./marketing-fields-b5";
 export * from "./marketing-fields-b7a";
 export * from "./marketing-fields-b7b";
 export * from "./marketing-hidden-names";
+export * from "./marketing-figures";
 export * from "./marketing-id";
 export * from "./marketing-lifecycle";
 export * from "./marketing-org";
