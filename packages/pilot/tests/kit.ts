@@ -82,8 +82,7 @@ export function scripted(seen: MarketingTask[] = [],
             a.id === id)?.discipline === "social";
           (x as unknown as { services: unknown[] }).services = [];
           // the sizing bound is the sum entered; none: a notional one
-          const bound = cap?.contentCreating
-            ?? ["500.00", "1500.00", "3000.00"][n]!;
+          const bound = cap?.contentCreating ?? "500.00";
           x.plan = x.holds.some(social) ? await planOf(r, bound,
             opts.excess ?? 0, n + 1) : [];
           const y = x as unknown as { monthlyContent: string;
