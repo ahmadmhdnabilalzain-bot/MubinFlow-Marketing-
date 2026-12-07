@@ -13,6 +13,7 @@ import { memoryLedger } from "./ledger";
 import { metaLinks } from "./link";
 import { metaPublicFigures } from "./public";
 import { metaReads } from "./read";
+import { metaSignIn } from "./signin";
 import { metaWrites } from "./write";
 import type { MarketingPublicFigures } from "./shape";
 
@@ -26,6 +27,7 @@ const NOT_OFFERED = "this connector does not offer it in this release";
 /** Makes the connector and the public figures adapter. */
 export function createMetaConnector(o: MetaOptions): {
   connector: MarketingConnector; publicFigures: MarketingPublicFigures;
+  signIn: ReturnType<typeof metaSignIn>;
 } {
   const ctx: MetaCtx = { o, version: o.version ?? GRAPH_VERSION,
     http: withTimeout(o.http ?? fetchHttp, o.timeoutMs ?? 30_000),
@@ -46,7 +48,8 @@ export function createMetaConnector(o: MetaOptions): {
   const port = { ...Object.fromEntries(others.map((n) =>
     [n, refused(n)])), ...metaLinks(ctx), ...metaReads(ctx),
   ...metaWrites(ctx) };
-  return { connector: marketingGuard(port as unknown as MarketingConnector,
+  return { signIn: metaSignIn(ctx),
+    connector: marketingGuard(port as unknown as MarketingConnector,
     "invalid-input"), publicFigures: marketingGuard(
     metaPublicFigures(ctx), "invalid-input") };
 }

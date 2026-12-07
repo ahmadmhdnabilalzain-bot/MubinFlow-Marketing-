@@ -34,8 +34,10 @@ export type MetaOptions = {
    * apart; 6 looks a minute apart if unset (the guide's advice). */
   polls?: { max: number; everyMs: number };
   /** The application's id and secret, sealed by the operator under
-   * the purpose `platform-app`: `holder` is who they are sealed for. */
-  app?: { holder: string; idRef: string; secretRef: string };
+   * the purpose `platform-app`: `holder` is who they are sealed for,
+   * and `adapter` is a capability that covers that purpose alone. */
+  app?: { holder: string; idRef: string; secretRef: string;
+    adapter: MarketingAdapterCapability };
 };
 
 /** What a checker is asked, and answers. */

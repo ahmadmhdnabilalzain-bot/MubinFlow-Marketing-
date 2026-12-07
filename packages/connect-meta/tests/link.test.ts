@@ -110,14 +110,20 @@ describe("link", () => {
     expect(await r.connector.accountState(CLIENT, "instagram"))
       .toMatchObject({ ok: false, code: "not-linked" });
   });
-  it("lists what it offers: reading yes, everything else no", async () => {
+  it("lists what it offers: reading, publishing, comments; not ads",
+    async () => {
     const r = rig();
     const c: any = await r.connector.capabilities(CLIENT, "instagram");
     const by = (o: string) => c.capabilities.find((x: any) =>
       x.operation === o);
     expect(by("readResults")).toMatchObject({ offered: true });
     expect(by("readResults").source.date).toBe("2026-12-06");
-    expect(by("publish")).toMatchObject({ offered: false });
+    const kinds = c.capabilities.filter((x: any) =>
+      x.operation === "publish").map((x: any) => x.contentKind);
+    expect(kinds).toEqual(["image", "carousel", "short-video", "story"]);
+    expect(by("removePost")).toMatchObject({ offered: false });
+    expect(by("reply")).toMatchObject({ offered: true });
+    expect(by("boost")).toMatchObject({ offered: false });
     expect(ALL.length).toBeGreaterThan(0);
   });
 });
