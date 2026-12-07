@@ -4,40 +4,47 @@
 import { ACTORS, ageDays, type Actor, type ActorRole, type Served }
   from "./actors";
 import { withTimeout } from "./http";
-import type { MarketingPublicCode } from "@payroll/marketing/marketing";
 import type { Http, Bounds } from "./types";
-
-export type PublicRefusal = { ok: false; code: MarketingPublicCode;
-  message: string };
+import type { MarketingPublicCode } from "@payroll/marketing/marketing";
 
 const HOST = "https://api.apify.com/v2/actors/";
 export const DEFAULTS = { maxPosts: 30, maxRunMicros: 100_000,
-  timeoutMs: 120_000, maxTotalMicros: 2_000_000 } as const;
+  timeoutMs: 120_000, maxTotalMicros: 2_000_000,
+  maxBytes: 5_000_000, maxPriceAgeDays: 45 } as const;
+
+/** A bound the host gave: a finite whole number above zero, else the
+ * default. */
+export const pos = (v: unknown, d: number): number =>
+  typeof v === "number" && Number.isSafeInteger(v) && v > 0 ? v : d;
 
 export type Plan = { actor: Actor; input: object; items: number;
   micros: number };
+/** The port's refusal: a code from its closed list, and words. */
+export type PublicRefusal = { ok: false; code: MarketingPublicCode;
+  message: string };
 const refuse = (code: PublicRefusal["code"], message: string):
 PublicRefusal => ({ ok: false, code, message });
 
-/** Checks everything before the run starts. A refusal here is the
- * port's `provider-error` and begins with the reason's name. */
+/** Checks everything before the run starts. */
 export function plan(p: Served, role: ActorRole, input: object,
   items: number, b: Bounds, now: string, maxAge: number, spent: number):
 Plan | PublicRefusal {
   const actor = ACTORS[p][role];
-  if (ageDays(actor.readAt, now) > maxAge) return refuse("provider-error",
+  const age = ageDays(actor.readAt, now);
+  if (!(age >= 0 && age <= pos(maxAge, DEFAULTS.maxPriceAgeDays)))
+    return refuse("provider-error",
     `price-stale: the ${p} price table was read on ${actor.readAt}: `
-    + `older than ${maxAge} days`);
-  const cap = b.maxPosts ?? DEFAULTS.maxPosts;
+    + "too old for this day (or the clock is earlier than the table)");
+  const cap = pos(b.maxPosts, DEFAULTS.maxPosts);
   if (!Number.isInteger(items) || items < 1 || items > cap) {
     return refuse("provider-error",
       `over-bound: ${items} results asked; at most ${cap} a run`);
   }
   const micros = Math.ceil(actor.microsPerResult * items);
-  const run = b.maxRunMicros ?? DEFAULTS.maxRunMicros;
+  const run = pos(b.maxRunMicros, DEFAULTS.maxRunMicros);
   if (micros > run) return refuse("provider-error", "over-bound: the run "
     + `could cost up to ${micros} micro-dollars; the bound is ${run}`);
-  const total = b.maxTotalMicros ?? DEFAULTS.maxTotalMicros;
+  const total = pos(b.maxTotalMicros, DEFAULTS.maxTotalMicros);
   if (spent + micros > total) return refuse("provider-error",
     `over-bound: this run would take the spend past ${total} micro-dollars`);
   return { actor, input, items, micros };
@@ -58,7 +65,8 @@ function words(res: { status: number; body: Uint8Array }, t: string) {
 
 /** Runs the plan; the items, or the port's refusal. */
 export async function execute(http: Http, token: string, pl: Plan,
-  name: string, ms: number): Promise<{ ok: true; items: unknown[] }
+  name: string, ms: number, maxBytes: number = DEFAULTS.maxBytes):
+Promise<{ ok: true; items: unknown[]; extra: number }
   | PublicRefusal> {
   const q = `timeout=${Math.ceil(ms / 1000)}&maxItems=${pl.items}`
     + `&maxTotalChargeUsd=${(pl.micros / 1e6).toFixed(6)}`
@@ -69,10 +77,14 @@ export async function execute(http: Http, token: string, pl: Plan,
       url: `${HOST}${pl.actor.id}/run-sync-get-dataset-items?${q}`,
       headers: { authorization: `Bearer ${token}`,
         "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify(pl.input) });
+      body: JSON.stringify(pl.input), maxBytes });
   } catch {
-    return refuse("provider-error", "the call went out and no answer came: "
-      + "the provider may have charged for the run");
+    return refuse("provider-error", "the call went out and no answer "
+      + "came: the provider may have charged for the run");
+  }
+  if (res.truncated || res.body.length > maxBytes) {
+    return refuse("provider-error",
+      `the provider's answer was longer than ${maxBytes} bytes: not read`);
   }
   if (res.status === 401 || res.status === 403) return refuse(
     "not-connected", `the provider did not accept the token in the `
@@ -85,7 +97,8 @@ export async function execute(http: Http, token: string, pl: Plan,
   }
   try {
     const j = JSON.parse(text(res.body));
-    return Array.isArray(j) ? { ok: true, items: j }
+    return Array.isArray(j) ? { ok: true, items: j.slice(0, pl.items),
+      extra: Math.max(0, j.length - pl.items) }
       : refuse("provider-error", "the provider's answer was not a list");
   } catch {
     return refuse("provider-error", "the provider's answer was not JSON");

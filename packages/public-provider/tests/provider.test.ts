@@ -248,3 +248,73 @@ describe("other refusals", () => {
     expect(a.message).toContain("may have charged");
   });
 });
+
+describe("fix round", () => {
+  it("reserves the sum at once, so calls made together see it", async () => {
+    const r = await rig({ bounds: { maxTotalMicros: 12_000 },
+      routes: [actor(FBA, [{ title: "x", followers: 1 }])] });
+    const q = { platform: "facebook", handle: "demosalon" } as const;
+    const all = await Promise.all([1, 2, 3].map(
+      () => r.provider.account("c", q)));
+    expect(all.filter((a) => a.ok)).toHaveLength(1);
+    expect(r.seen).toHaveLength(1);
+  });
+  it("gives the sum back when there is no token", async () => {
+    const r = await rig({ token: false, bounds: { maxTotalMicros: 5_000 },
+      routes: [actor(TT, bakeryTikTok(1))] });
+    const q = { platform: "tiktok", handle: "demo.bakery" } as const;
+    for (let i = 0; i < 3; i++) expect(await r.provider.account("c", q))
+      .toMatchObject({ code: "not-connected" });
+  });
+  it("refuses an answer over the byte cap", async () => {
+    const r = await rig({ bounds: { maxBytes: 100 },
+      routes: [actor(TT, bakeryTikTok(3))] });
+    const a: any = await r.provider.account("c", { platform: "tiktok",
+      handle: "demo.bakery" });
+    expect(a).toMatchObject({ ok: false, code: "provider-error" });
+    expect(a.message).toContain("100 bytes");
+  });
+  it("refuses a flagged cut answer", async () => {
+    const r = await rig({ routes: [() => ({ status: 200, headers: {},
+      body: new Uint8Array(), truncated: true })] });
+    expect(await r.provider.account("c", { platform: "tiktok",
+      handle: "demo.bakery" })).toMatchObject({ code: "provider-error" });
+  });
+  it("keeps no more items than planned and says so", async () => {
+    const r = await rig({ routes: [actor(TT, bakeryTikTok(5))] });
+    const a: any = await r.provider.posts("c", { platform: "tiktok",
+      handle: "demo.bakery", since, max: 3 });
+    expect(a.posts).toHaveLength(3);
+    expect(a.notRead[0].what).toBe("2 posts more than asked");
+    expect(a.complete).toBe(false);
+  });
+  it("takes only whole numbers above zero as bounds", async () => {
+    const r = await rig({ bounds: { maxPosts: NaN, maxRunMicros: NaN,
+      maxTotalMicros: NaN, timeoutMs: NaN }, maxPriceAgeDays: NaN,
+    routes: [actor(TT, [])] });
+    expect(await r.provider.posts("c", { platform: "tiktok",
+      handle: "demo.bakery", since, max: 31 })).toMatchObject({
+      code: "provider-error", message: expect.stringMatching(/^over-bound/) });
+    expect(await r.provider.posts("c", { platform: "tiktok",
+      handle: "demo.bakery", since, max: 40 })).toMatchObject({
+      code: "provider-error", message: expect.stringMatching(/^over-bound/) });
+    expect(r.seen).toHaveLength(0);
+  });
+  it("treats a clock earlier than the table as stale", async () => {
+    const r = await rig({ now: "2026-01-01T00:00:00.000Z",
+      routes: [actor(TT, bakeryTikTok(1))] });
+    expect(await r.provider.account("c", { platform: "tiktok",
+      handle: "demo.bakery" })).toMatchObject({ code: "provider-error",
+      message: expect.stringMatching(/^price-stale/) });
+    expect(r.seen).toHaveLength(0);
+  });
+  it("refuses a since outside 2000 to 2100", async () => {
+    const r = await rig({ routes: [actor(TT, [])] });
+    for (const s of ["1970-01-01", "2150-01-01"]) {
+      expect(await r.provider.posts("c", { platform: "tiktok",
+        handle: "demo.bakery", since: s, max: 3 })).toMatchObject({
+        code: "invalid-input" });
+    }
+    expect(r.seen).toHaveLength(0);
+  });
+});

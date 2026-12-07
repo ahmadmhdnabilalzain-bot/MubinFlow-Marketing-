@@ -7,9 +7,13 @@ import type {
 export type HttpRequest = {
   method: "GET" | "POST"; url: string;
   headers: Record<string, string>; body?: string;
+  /** Most bytes of answer to read; more is cut and flagged. */
+  maxBytes?: number;
 };
 export type HttpResponse = {
   status: number; headers: Record<string, string>; body: Uint8Array;
+  /** The answer was longer than `maxBytes` and was not read. */
+  truncated?: boolean;
 };
 /** The HTTP seam: tests script it, a live run uses `fetch`. */
 export type Http = (r: HttpRequest) => Promise<HttpResponse>;
@@ -33,6 +37,9 @@ export type Bounds = {
   /** Milliseconds one run may take; 120000 (the provider's own
    * limit for this call is 300 seconds). */
   timeoutMs?: number;
+  /** Most bytes of one answer; 5000000. Over it, the run is
+   * refused. */
+  maxBytes?: number;
   /** Most the adapter may spend in its lifetime, by the table, in
    * micro-dollars; 2000000 (USD 2). */
   maxTotalMicros?: number;
