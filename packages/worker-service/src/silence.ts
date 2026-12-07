@@ -1,0 +1,150 @@
+// Silence approves a piece. The engine judges (`marketingSilenceVerdict`);
+// this finds what waits, keeps the time each piece began to wait, makes
+// the move on the document and tells the client. It never approves a
+// plan, a budget, a recommendation, a regulated client's piece, or
+// anything a person must release; the engine says so, not this file.
+import {
+  marketingApplyMove, marketingIsSilenceProof, marketingSilenceProof,
+  marketingSilenceVerdict, type MarketingMove, type MarketingStep,
+} from "@payroll/engine/marketing";
+import {
+  marketingKeyedId, marketingOk, marketingRefuse,
+} from "@payroll/marketing/marketing";
+import type { ServiceRecords } from "./records";
+import { CLIENT_RULES_DEFAULT, type ClientRules } from "./settings";
+import type { ServicePorts } from "./types";
+import type { ClientWork } from "./work";
+
+/** The name and role the move carries: never a person's. */
+export const SILENCE_NAME = "Silence rule";
+export const SILENCE_ROLE = "approved by silence";
+
+/** One piece approved by silence. */
+export type SilenceDone = { artifact: string; version: number;
+  key: string; hours: number; window: number; kind: string };
+
+type Seen = { at: string };
+const PIECE_STEPS = ["client-approve", "release"];
+
+/** The client's rules, as the application keeps them. */
+export async function rulesOf(records: ServiceRecords, client: string,
+  ports?: ServicePorts): Promise<ClientRules> {
+  const rules = await rulesFromRecords(records, client);
+  const st = ports ? await ports.store.get(client, "settings", client)
+    : undefined;
+  const rec = st?.ok ? st.record as unknown as Record<string, unknown>
+    : undefined;
+  // the client's own setting, once the contract holds it: whole hours
+  // from 1 to 720, null for never, absent for the default
+  if (rec && Object.hasOwn(rec, "silenceApprovesAfterHours")) {
+    const v = rec["silenceApprovesAfterHours"];
+    if (v === null) return { ...rules, silenceHours: "never" };
+    if (typeof v === "number") return { ...rules, silenceHours: v };
+  }
+  return rules;
+}
+
+async function rulesFromRecords(records: ServiceRecords, client: string):
+  Promise<ClientRules> {
+  const own = await records.get<Partial<ClientRules>>("client-rules",
+    client);
+  const w = own?.silenceHours;
+  return { silenceHours: w === "never" || typeof w === "number" ? w
+    : CLIENT_RULES_DEFAULT.silenceHours,
+  timeZone: typeof own?.timeZone === "string" ? own.timeZone
+    : CLIENT_RULES_DEFAULT.timeZone };
+}
+
+const idOf = (c: string, s: MarketingStep) =>
+  `${c}/${s.artifact}/${s.version}/${s.key ?? "-"}`;
+
+/** When a piece began to wait for the client: the instant the service
+ * first saw it wait, unless the application has said when it showed it
+ * (`shown` records), whichever is later. */
+async function shownAt(records: ServiceRecords, id: string, now: string):
+  Promise<string> {
+  const told = await records.get<Seen>("shown", id);
+  const first = await records.get<Seen>("waiting-since", id);
+  if (first === undefined && told === undefined) {
+    await records.put("waiting-since", id, { at: now });
+    return now;
+  }
+  const times = [first?.at, told?.at].filter((x): x is string =>
+    x !== undefined).sort();
+  return times[times.length - 1]!;
+}
+
+async function ownerOf(ports: ServicePorts, client: string) {
+  const sw = await ports.store.get(client, "switch", client);
+  return sw.ok ? sw.record.changedBy.userId : undefined;
+}
+
+async function move(ports: ServicePorts, w: ClientWork, s: MarketingStep,
+  proof: string, today: string): Promise<boolean> {
+  const tx = await ports.store.transaction(w.client, async (t) => {
+    const l = await t.list(w.client, "document", (d) =>
+      d.envelope.artifact === s.artifact && d.envelope.version === s.version
+      && d.key === s.key);
+    const d = l.ok ? l.records[0] : undefined;
+    if (!d) return marketingRefuse("not-found", "the piece is gone");
+    const approval = { name: SILENCE_NAME, role: SILENCE_ROLE,
+      date: today, proof };
+    const m: MarketingMove = s.kind === "release"
+      ? { kind: "release", by: SILENCE_NAME, date: today,
+        level: w.view.level }
+      : { kind: "client-approve", ...approval };
+    const r = marketingApplyMove(d.record.envelope, m, { today,
+      major: w.view.major, newerSignedOff: false });
+    if (!r.ok) return marketingRefuse("refused", r.message);
+    const put = await t.replace(w.client, "document",
+      { ...d.record, envelope: r.envelope }, d.version);
+    return put.ok ? marketingOk() : marketingRefuse("store", put.message);
+  });
+  return tx.ok;
+}
+
+async function tell(ports: ServicePorts, w: ClientWork, s: MarketingStep,
+  now: string, kind: string) {
+  const id = marketingKeyedId("silence", w.client, s.artifact,
+    String(s.version), s.key ?? "-", kind);
+  await ports.audit.append(w.client, { who: { kind: "agent",
+    agent: "account-manager" }, at: now, kind: "move", refersTo: [id],
+  idempotencyKey: marketingKeyedId("audit-silence", id) });
+  const owner = await ownerOf(ports, w.client);
+  if (owner === undefined) return;
+  await ports.notify.put(w.client, { to: { kind: "user", userId: owner,
+    role: "client-owner" }, kind: "to-read", refersTo: [id],
+  idempotencyKey: marketingKeyedId("tell-silence", id) });
+}
+
+/** Approves each piece that has waited past its client's window. The
+ * pieces it approved, in order. */
+export async function approveBySilence(ports: ServicePorts,
+  records: ServiceRecords, w: ClientWork, now: string):
+  Promise<SilenceDone[]> {
+  const rules = await rulesOf(records, w.client, ports);
+  const done: SilenceDone[] = [];
+  const docs = await ports.store.list(w.client, "document");
+  for (const s of w.waiting.filter((x) => PIECE_STEPS.includes(x.kind)
+    && x.key !== undefined && x.screen !== "plan")) {
+    const d = docs.ok ? docs.records.find((r) => r.record.key === s.key
+      && r.record.envelope.artifact === s.artifact
+      && r.record.envelope.version === s.version) : undefined;
+    if (!d) continue;
+    const since = await shownAt(records, idOf(w.client, s), now);
+    const v = marketingSilenceVerdict({ artifact: s.artifact,
+      step: s.kind as "client-approve" | "release",
+      approvedBySilence: marketingIsSilenceProof(
+        d.record.envelope.clientApproval?.proof),
+      shownAt: since, now, window: rules.silenceHours,
+      regulated: w.view.regulated,
+      planScreen: s.screen === "plan" });
+    if (!v.approved) continue;
+    const proof = marketingSilenceProof(v.window, v.hoursWaited);
+    if (!await move(ports, w, s, proof, w.view.today)) continue;
+    await tell(ports, w, s, now, s.kind);
+    done.push({ artifact: s.artifact, version: s.version, key: s.key!,
+      hours: v.hoursWaited, window: v.window, kind: s.kind });
+  }
+  return done;
+}

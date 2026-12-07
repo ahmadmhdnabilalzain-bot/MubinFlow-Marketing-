@@ -27,9 +27,25 @@ export const CLIENT = "demo-bakery";
 type Fixture = { envelope: Record<string, unknown>; body: unknown };
 const read = (a: string): Fixture => loadFixture(a) as Fixture;
 
+/** The answers a maker gives to the open blocking points its task
+ * names: each point's id and what was done. */
+export function answersOf(todo: string) {
+  const at = todo.split("Answer each open blocking point")[1] ?? "";
+  return [...at.matchAll(/"([a-z0-9-]+) \(/g)].map((m) => ({
+    point: m[1] as string, done: "Done as asked." }));
+}
+
+/** How a reviewer closes the earlier points its task names. */
+export function closesOf(todo: string) {
+  const at = todo.split("First close each of your own")[1] ?? "";
+  return [...at.matchAll(/"([a-z0-9-]+): /g)].map((m) => ({
+    point: m[1] as string, how: "fixed" as const }));
+}
+
 /** A document of the fixtures as an agent would submit it. */
 export function submission(artifact: string, version: number, as:
-  "draft" | "for-review", client = CLIENT, keep = false) {
+  "draft" | "for-review", client = CLIENT, keep = false,
+answers: { point: string; done: string }[] = []) {
   const f = read(artifact);
   const { signOff: _s, approval: _a, clientApproval: _c, release: _r,
     ...rest } = f.envelope;
@@ -43,7 +59,8 @@ export function submission(artifact: string, version: number, as:
   return { document: { envelope: { ...rest, client, version, date: DATE,
     author: row?.producer, reviews: [], builtFrom: (rest.builtFrom as
       { artifact: string }[]).filter((b) => b.artifact !== artifact),
-    status: as === "draft" ? "draft" : "in-review" }, body }, as };
+    status: as === "draft" ? "draft" : "in-review",
+    ...(answers.length === 0 ? {} : { answers }) }, body }, as };
 }
 
 type Todo = { step: string; artifact: string; version: number };
@@ -57,10 +74,13 @@ function callsFor(t: MarketingTask, todo: Todo) {
       submission(todo.artifact, todo.version, row?.signOff === null
         ? "draft" : "for-review") }];
     case "submit": return [{ tool: "artifact_submit" as const, input:
-      submission(todo.artifact, todo.version + 1, "for-review") }];
+      submission(todo.artifact, todo.version + 1, "for-review", CLIENT,
+        false, answersOf(t.todo)) }];
     case "review": return [{ tool: "review_record" as const,
       input: { client, ref, verdict: "agree",
-        note: "Department position: agreed." } }];
+        note: "Department position: agreed.",
+        ...(closesOf(t.todo).length === 0 ? {}
+          : { closes: closesOf(t.todo) }) } }];
     case "sign-off": case "approve": return [{ tool: "signoff_decide" as
       const, input: { client, ref, decision: "pass", openItems: [],
       kind: todo.step === "approve" ? "approval" : "sign-off" } }];

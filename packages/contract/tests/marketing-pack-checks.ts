@@ -19,6 +19,15 @@ const FRAME = ["Open items", "Hand-off"];
  */
 export const MARKETING_PENDING_PACK_FIX: readonly string[] = [];
 
+const PACKS = JSON.parse(readFileSync(join(ROOT, "org", "packs.json"),
+  "utf8")).packs as Record<string, { awaitingPack?: boolean }>;
+
+/** Artifact ids whose maker's pack is not written yet: the template and
+ * the example come with that pack (org/packs.json `awaitingPack`). */
+export const MARKETING_AWAITING_PACK: readonly string[] =
+  MARKETING_ARTIFACTS.filter((a) => PACKS[a.producer]?.awaitingPack === true)
+    .map((a) => a.id);
+
 export const entryOf = (id: string) =>
   (MARKETING_REGISTRY as Record<string, MarketingEntry>)[id] as
     MarketingEntry;

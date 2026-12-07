@@ -6,8 +6,10 @@ import {
   MarketingAnalysis, MarketingViewerQuestionId,
 } from "@payroll/contract";
 import {
-  marketingAttentionHolds, marketingViewerHolds,
+  MARKETING_VIEWER_FLOOR, marketingAttentionHolds, marketingViewerFinds,
+  marketingViewerHolds,
 } from "@payroll/engine/marketing";
+import { marketingViewerFloorOf } from "./viewer-floor";
 import type { MarketingToolEnv } from "./toolhost-types";
 
 const cut = (s: string, n: number) => s.replace(/[^\x20-\x7e]/g, "?")
@@ -26,7 +28,7 @@ export type MarketingFinalFindings = {
   analysis: "stored" | "not-available"; analysisWhy?: string;
   viewer: "reported" | "not-available"; viewerWhy?: string;
   answers: { question: string; result: string; problemFound?: boolean;
-    confidence?: number; reasonData?: string }[];
+    confidence?: number; answerData?: string; reasonData?: string }[];
   parts: Record<string, "present" | "missing">;
   /** Held for the client's own look and listen; never passed. */
   heldForClient: string[];
@@ -69,7 +71,8 @@ export async function marketingFinalChecks(env: MarketingToolEnv,
   if (!made.success) return none("the analysis is not in its shape");
   const w = await ports.store.create(run.client, "analysis", made.data);
   if (!w.ok && w.code !== "exists") return none("the analysis was not kept");
-  return findings(made.data);
+  return findings(made.data, await marketingViewerFloorOf(ports.store,
+    run.client));
 }
 
 /** Whether the analysis says the file has a sound track. When the
@@ -82,41 +85,58 @@ function hasSound(a: MarketingAnalysis): boolean {
 /** The questions the viewer did not answer: all when it gave no
  * report. They hold the deliverable for the client; none is passed. A
  * sound question marked not applicable holds when the file has sound.
- * An attention question held by a problem found or by `not-applicable`
- * is held too, so the deliverable carries it, and the rule that lets
- * the expert decide, which reads what the deliverable carries, leaves
- * the piece for a person. */
-export function marketingHeldQuestions(a: MarketingAnalysis): string[] {
+ * Any question answered with a problem found or with a confidence
+ * below `floor` is held too, and so are the attention questions that
+ * are not clear, so the deliverable carries each, and the rule that
+ * lets the expert decide, which reads what the deliverable carries,
+ * leaves the piece for a person. */
+export function marketingHeldQuestions(a: MarketingAnalysis,
+  floor: number = MARKETING_VIEWER_FLOOR): string[] {
   const v = a.parts.viewerReport;
   const answers = v.status === "present" ? v.report.answers : undefined;
   const base = marketingViewerHolds(answers,
     MarketingViewerQuestionId.options, { questions:
       MARKETING_VIEWER_SOUND_QUESTIONS, hasSound: hasSound(a) });
   const more = marketingAttentionHolds(answers,
-    MARKETING_ATTENTION_QUESTIONS);
-  return [...new Set([...base, ...more])];
+    MARKETING_ATTENTION_QUESTIONS, floor);
+  return [...new Set([...base, ...more,
+    ...marketingViewerFinds(answers, floor)])];
 }
 
-/** The held questions the viewer answered and found a problem in: the
- * rest are held because it did not answer. */
-export function marketingFoundQuestions(a: MarketingAnalysis): string[] {
+/** The held questions the viewer answered and found a problem in, or
+ * answered below the floor: the rest are held because it did not
+ * answer. */
+export function marketingFoundQuestions(a: MarketingAnalysis,
+  floor: number = MARKETING_VIEWER_FLOOR): string[] {
   const v = a.parts.viewerReport;
   const said = v.status === "present" ? v.report.answers : [];
-  return marketingHeldQuestions(a).filter((q) => said.some((x) =>
-    x.question === q && x.result === "answered" && x.problemFound));
+  const found = marketingViewerFinds(said, floor);
+  return marketingHeldQuestions(a, floor).filter((q) =>
+    found.includes(q));
+}
+
+/** The viewer's words on a question it answered, for the hold. */
+export function marketingViewerWords(a: MarketingAnalysis, q: string):
+  string {
+  const v = a.parts.viewerReport;
+  const x = v.status === "present"
+    ? v.report.answers.find((y) => y.question === q) : undefined;
+  return x?.result === "answered" ? x.answerData : "";
 }
 
 /** What an analysis holds, by part and by viewer question. A question
  * the viewer did not answer, or every question when it gave no report,
  * is "not answered" and held for the client. */
-export function findings(a: MarketingAnalysis): MarketingFinalFindings {
+export function findings(a: MarketingAnalysis,
+  floor: number = MARKETING_VIEWER_FLOOR): MarketingFinalFindings {
   const vp = a.parts.viewerReport;
   const parts = Object.fromEntries(Object.entries(a.parts)
     .map(([k, p]) => [k, p.status])) as MarketingFinalFindings["parts"];
   const why = vp.status === "missing" ? vp.why : "";
   const answers = vp.status === "present" ? vp.report.answers.map((x) =>
     x.result === "answered" ? { question: x.question, result: "answered",
-      problemFound: x.problemFound, confidence: x.confidence }
+      problemFound: x.problemFound, confidence: x.confidence,
+      answerData: x.answerData }
       : x.result === "not-answered" ? { question: x.question,
         result: "not answered", reasonData: x.reasonData }
         : { question: x.question, result: "not applicable",
@@ -126,5 +146,5 @@ export function findings(a: MarketingAnalysis): MarketingFinalFindings {
   return { analysis: "stored", parts, viewer: vp.status === "present"
     ? "reported" : "not-available",
   ...(vp.status === "missing" ? { viewerWhy: why } : {}), answers,
-  heldForClient: marketingHeldQuestions(a) };
+  heldForClient: marketingHeldQuestions(a, floor) };
 }

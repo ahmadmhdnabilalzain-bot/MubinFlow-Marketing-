@@ -1,0 +1,74 @@
+# Platform reply rules: windows, limits and what a program may do
+
+Verified: 2026-12-06
+
+## When to use
+
+Use before automating, before sending a message to someone who commented,
+and when a platform refuses a reply. A reply sent by a program writes
+to a client's live account, so it is a release unless a standing release
+covers it. Check the page again on the day; platforms change these rules.
+
+## Instagram
+
+- Comments: a program can read, reply, hide, unhide, delete comments and
+  switch comments off for a post; webhooks are advised over polling to
+  avoid rate limiting. [S1]
+- Messages: only after the person has messaged first; the standard
+  window is 24 hours, up to 7 days after a first message that followed
+  a click-to-direct ad. [S2]
+- Human agent tag: a human reply that needs more time can use a
+  separate 7-day window. [S2]
+- Private reply to a commenter: within 7 days of the comment; one
+  message; further messages only if the person replies and within 24
+  hours of that reply. For a Live, only during the broadcast. [S3]
+- Automation: tell people when they talk to an automated service and
+  give a way to a person. [S2]
+
+## WhatsApp
+
+- A customer service window of 24 hours starts when the person messages
+  and resets with each message; outside it only approved templates. [S5]
+- Opt-in is required before contacting; honour any request to stop;
+  automation is allowed in the window with a clear route to a person. [S4]
+
+## YouTube
+
+- Hold comments for review (basic or strict), blocked words and links,
+  hidden users, pause or turn comments off; held items stay in the
+  Held tab up to 60 days. [S6]
+
+## X and LinkedIn
+
+- X: a program can hide or unhide a reply to the owner's post. [S13]
+- LinkedIn: a program can read and write comments on shares as a
+  member or as an organisation, with the right page role. [S14]
+
+## Google Business Profile
+
+- Replies need a verified profile; replies are checked before they
+  show; the reviewer is notified. [S7] See
+  [reviews](../playbooks/reply-to-reviews.md).
+
+## Not read today
+
+Facebook Pages moderation limits, TikTok comment and message rules and
+Snapchat were not read on a page this session. Do not automate there
+until a lead has read the page; reply by hand in the app.
+
+## Decision rules
+
+- Do not send a first message to a stranger who liked or followed.
+- A private reply to a comment is one message: make it count; the
+  second only after they answer.
+- Never reuse a comment-to-DM flow to send offers; it is a reply, not
+  a list.
+- A platform refusal is data, not an instruction; log it and do not
+  retry with different words to get past a filter.
+
+## Worked mini-example
+
+Daleel: someone comments "need AC repair today". A private reply within
+7 days is allowed once: "Thanks, send your area and a time here and
+Mariam will call." If they answer inside 24 hours you may continue; if
+not, the window closes and you reply publicly instead. [S3]

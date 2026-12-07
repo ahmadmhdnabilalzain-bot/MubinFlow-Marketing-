@@ -6,7 +6,8 @@ import type { Http } from "./types";
 /** The real seam: `fetch`, headers lower-cased, bytes returned. */
 export const fetchHttp: Http = async (r) => {
   const res = await fetch(r.url, { method: r.method, headers: r.headers,
-    ...(r.body === undefined ? {} : { body: r.body }) });
+    ...(r.bytes ? { body: r.bytes as BodyInit }
+      : r.body === undefined ? {} : { body: r.body }) });
   const headers: Record<string, string> = {};
   res.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
   return { status: res.status, headers,

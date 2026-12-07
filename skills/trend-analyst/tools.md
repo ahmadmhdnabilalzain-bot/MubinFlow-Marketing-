@@ -1,0 +1,73 @@
+# Tools of the trend analyst
+
+Verified: 2026-12-06
+
+What the role uses, the settings that matter, limits and pitfalls.
+Facts about outside services are tagged; the source note of the
+product's research lists what could not be confirmed.
+
+## `public_read` (the product's tool)
+
+- Use: read the public account and posts of a named business account;
+  ask the engine for measures over what is stored.
+- Settings: platform, handle, "account", "posts" with `since` and `max`,
+  or "measures" for a span.
+- Limits: 40 accounts and 600 posts a task; every read stored,
+  counted and written to the audit.
+- Answers are data with the notice that they show what the source
+  gave on that day; `notRead` is passed on; nothing is filled.
+- Pitfalls: a cut list (`complete` false); hidden counts; paid
+  boosts. Never do the arithmetic yourself: ask for the measure.
+
+## Google Trends
+
+- Use: relative interest by region and time; related rising queries.
+- Settings: region UAE; 7 and 90 days; up to 8 groups, 50 terms each
+  [S2]; an everyday anchor term [S1].
+- Limits: scaled 0 to 100; low volumes show 0; noise on small queries;
+  repeated searches and special characters are filtered [S1]; data is
+  a sample, not a poll [S1]. The official interface is an alpha [S3].
+- Pitfalls: non-Latin terms return data from regions that use the
+  characters, so set the place [S2]; no synonyms.
+
+## YouTube Data API
+
+- Use: a chart of videos for a region; titles and counts only [S5].
+- Limits: 10,000 units a day for the other endpoints [S6]; stored data
+  deleted or refreshed after 30 days [S4].
+- Pitfall: consent revoked means deletion within 7 days [S4].
+
+## X trends by place
+
+- Use: trending topics for a place named by a WOEID [S10].
+- Limits: whether the UAE has an id and the price are [unverified].
+
+## TikTok Creative Center and platform lists
+
+- Use: a person reads trending hashtags by industry and time, with
+  trendline and regional popularity [S7]; the Commercial Music Library
+  for sounds [S8].
+- Limits: no program collects from it; whether the UAE is offered is
+  [unverified]. Record the reading in the working notes with the day.
+- Pitfall: a popular sound may not be in the business library [S8].
+
+## Ad libraries
+
+- Use: a person reads Meta's Ad Library page and Google's Ads
+  Transparency Center for each rival: address, first seen, hook, offer.
+- Limits: [unverified] for the UAE in Meta's case; no machine
+  collection. Rival names stay in the agency's working paper.
+
+## Internal documents
+
+- `research-dossier` (set of leaders and audience), `content-calendar`
+  (slots, pillars), the market pack's calendars, last week's
+  `trend-watch`.
+
+## Pitfalls across tools
+
+- Mixing sources into one rank: each source has its own scale.
+- Treating a reseller's data as official: ask for its source and its
+  right to the data in writing; until shown, do not rely on it.
+- Keys: never in a file, a log or a note; they come through the
+  host's secrets port.

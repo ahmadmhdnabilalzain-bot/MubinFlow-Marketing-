@@ -1,0 +1,156 @@
+// Higgsfield's models as data: one row for each workflow its pages for
+// developers list (https://docs.higgsfield.ai/docs/models/), read on
+// 2026-12-06. A row holds what the model's own page says: its kind,
+// the request fields the adapter fills, the sizes, ratios, lengths,
+// the references it takes and whether it makes sound. A field the page
+// does not give is absent: not found. `needs` lists a required field
+// the sheet cannot fill, and so the adapter refuses the row.
+import type { HfModel } from "./hf-types";
+
+const P = "https://docs.higgsfield.ai/docs/models/";
+
+export const HF_FILM_B: readonly HfModel[] = [
+  { id: "alibaba/happy-horse/reference-to-video",
+    name: "Happy Horse 1.0: Reference to video", kind: "film-refs",
+    page: P + "happy-horse-1/reference-to-video.md", f: { prompt: "prompt",
+    secs: "duration", res: "resolution", seed: "seed", pics: "image_urls" },
+    res: ["720p", "1080p"], secs: [2, 15], snd: "none", videos: 0, audios: 0
+    },
+  { id: "alibaba/happy-horse/v1.1/reference-to-video",
+    name: "HappyHorse 1.1: Reference to video", kind: "film-refs",
+    page: P + "happy-horse-1-1/reference-to-video.md", f: { prompt: "prompt",
+    secs: "duration", res: "resolution", seed: "seed", pics: "image_urls" },
+    res: ["720p", "1080p"], secs: [2, 15], snd: "none", videos: 0, audios: 0
+    },
+  { id: "alibaba/wan-3.0-prime/reference-to-video",
+    name: "Wan 3.0 Prime: Reference to video", kind: "film-refs",
+    page: P + "wan-3-prime/reference-to-video.md", f: { prompt: "prompt",
+    secs: "duration", res: "resolution", ratio: "aspect_ratio", seed: "seed",
+    sound: "generate_audio", pics: "image_urls" }, res: ["480p", "720p",
+    "1080p"], ratios: ["16:9", "4:3", "1:1", "3:4", "9:16", "adaptive"],
+    secs: [2, 30], snd: "param", pics: 10, videos: 5, audios: 5 },
+  { id: "alibaba/wan-3.0/reference-to-video",
+    name: "Wan 3.0: Reference to video", kind: "film-refs",
+    page: P + "wan-3/reference-to-video.md", f: { prompt: "prompt",
+    secs: "duration", res: "resolution", ratio: "aspect_ratio", seed: "seed",
+    sound: "generate_audio", pics: "image_urls" }, res: ["480p", "720p",
+    "1080p"], ratios: ["16:9", "4:3", "1:1", "3:4", "9:16", "adaptive"],
+    secs: [2, 30], snd: "param", pics: 10, videos: 5, audios: 5 },
+  { id: "bytedance/seedance-2.0/reference-to-video",
+    name: "Seedance 2.0: Reference to video", kind: "film-refs",
+    page: P + "seedance-2/reference-to-video.md", f: { prompt: "prompt",
+    secs: "duration", res: "resolution", ratio: "aspect_ratio",
+    sound: "generate_audio", pics: "image_urls" }, res: ["480p", "720p",
+    "1080p", "4k"], ratios: ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+    secs: [4, 15], snd: "param", pics: 9, videos: 3, audios: 3 },
+  { id: "bytedance/seedance-2.5/reference-to-video",
+    name: "Seedance 2.5: Reference to video", kind: "film-refs",
+    page: P + "seedance-2-5/reference-to-video.md", f: { prompt: "prompt",
+    secs: "duration", res: "resolution", ratio: "aspect_ratio",
+    sound: "generate_audio", pics: "image_urls" }, res: ["480p", "720p",
+    "1080p"], ratios: ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9"], secs: [
+    4, 30], snd: "param", pics: 30, videos: 10, audios: 10 },
+  { id: "bytedance/seedance-2.5/video-edit", name: "Seedance 2.5: Video edit",
+    kind: "film-edit", page: P + "seedance-2-5/video-edit.md", f: {
+    prompt: "prompt", res: "resolution", sound: "generate_audio",
+    pics: "image_urls" }, res: ["480p", "720p", "1080p"], snd: "param",
+    pics: 30, videos: 10, audios: 10, needs: ["video_url"] },
+  { id: "bytedance/seedance-2.5/video-extend",
+    name: "Seedance 2.5: Video extend", kind: "film-extend",
+    page: P + "seedance-2-5/video-extend.md", f: { prompt: "prompt",
+    secs: "duration", res: "resolution", sound: "generate_audio",
+    pics: "image_urls" }, res: ["480p", "720p", "1080p"], secs: [4, 30],
+    snd: "param", pics: 30, videos: 10, audios: 10, needs: ["video_url"] },
+  { id: "higgsfield/genjutsu/motion-transfer/v1.0",
+    name: "Genjutsu: Motion transfer", kind: "film-motion",
+    page: P + "genjutsu/motion-transfer.md", f: { prompt: "prompt",
+    res: "resolution", pics: "image_urls" }, res: ["720p", "480p", "1080p"],
+    snd: "none", pics: 8, videos: 1, audios: 0, needs: ["video_url"] },
+  { id: "higgsfield/genjutsu/object-swap/v1.0", name: "Genjutsu: Object swap",
+    kind: "film-swap", page: P + "genjutsu/object-swap.md", f: {
+    prompt: "prompt", res: "resolution", pics: "image_urls" }, res: ["720p",
+    "480p", "1080p"], snd: "none", pics: 8, videos: 1, audios: 0, needs: [
+    "video_url"] },
+  { id: "higgsfield/genjutsu/restyle/v1.0", name: "Genjutsu: Restyle",
+    kind: "film-swap", page: P + "genjutsu/restyle.md", f: { prompt: "prompt",
+    res: "resolution", pics: "image_urls" }, res: ["480p", "720p", "1080p"],
+    snd: "none", pics: 5, videos: 1, audios: 0, needs: ["video_url",
+    "preset_id"] },
+  { id: "kling-video/motion-control/pro",
+    name: "Kling 2.6 Motion Control: Pro", kind: "film-motion",
+    page: P + "kling-2-6-motion-control/pro.md", f: { prompt: "prompt",
+    first: "image_url" }, snd: "none", pics: 1, videos: 1, audios: 0, needs: [
+    "video_url"] },
+  { id: "kling-video/motion-control/std",
+    name: "Kling 2.6 Motion Control: Standard", kind: "film-motion",
+    page: P + "kling-2-6-motion-control/std.md", f: { prompt: "prompt",
+    first: "image_url" }, snd: "none", pics: 1, videos: 1, audios: 0, needs: [
+    "video_url"] },
+  { id: "kling-video/o3/image-reference", name: "Kling O3: Image reference",
+    kind: "film-refs", page: P + "kling-o3/image-reference.md", f: {
+    prompt: "prompt", secs: "duration", ratio: "aspect_ratio", sound: "sound",
+    first: "first_frame_url", last: "last_frame_url", pics: "image_urls" },
+    ratios: ["16:9", "9:16", "1:1"], secs: [3, 15], snd: "param", videos: 0,
+    audios: 0 },
+  { id: "kling-video/o3/video-edit", name: "Kling O3: Video edit",
+    kind: "film-edit", page: P + "kling-o3/video-edit.md", f: {
+    prompt: "prompt", pics: "image_urls" }, snd: "none", pics: 4, videos: 1,
+    audios: 0, needs: ["video_urls"] },
+  { id: "kling-video/o3/video-reference", name: "Kling O3: Video reference",
+    kind: "film-edit", page: P + "kling-o3/video-reference.md", f: {
+    prompt: "prompt", secs: "duration", ratio: "aspect_ratio",
+    pics: "image_urls" }, ratios: ["16:9", "9:16", "1:1"], secs: [3, 10],
+    snd: "none", pics: 4, videos: 1, audios: 0, needs: ["video_urls"] },
+  { id: "kling-video/omni/image-reference",
+    name: "Kling Omni: Image reference", kind: "film-refs",
+    page: P + "kling-omni/image-reference.md", f: { prompt: "prompt",
+    secs: "duration", ratio: "aspect_ratio", pics: "image_urls" }, ratios: [
+    "16:9", "9:16", "1:1"], secs: [3, 10], snd: "none", videos: 0, audios: 0
+    },
+  { id: "kling-video/omni/video-edit", name: "Kling Omni: Video edit",
+    kind: "film-edit", page: P + "kling-omni/video-edit.md", f: {
+    prompt: "prompt", pics: "image_urls" }, snd: "none", pics: 4, videos: 1,
+    audios: 0, needs: ["video_urls"] },
+  { id: "kling-video/omni/video-reference",
+    name: "Kling Omni: Video reference", kind: "film-edit",
+    page: P + "kling-omni/video-reference.md", f: { prompt: "prompt",
+    secs: "duration", ratio: "aspect_ratio", pics: "image_urls" }, ratios: [
+    "16:9", "9:16", "1:1"], secs: [3, 10], snd: "none", pics: 4, videos: 1,
+    audios: 0, needs: ["video_urls"] },
+  { id: "kling-video/v3/motion-control/pro",
+    name: "Kling 3.0 Motion Control: Pro", kind: "film-motion",
+    page: P + "kling-3-motion-control/pro.md", f: { prompt: "prompt",
+    first: "image_url" }, snd: "none", pics: 1, videos: 1, audios: 0, needs: [
+    "video_url"] },
+  { id: "kling-video/v3/motion-control/std",
+    name: "Kling 3.0 Motion Control: Standard", kind: "film-motion",
+    page: P + "kling-3-motion-control/std.md", f: { prompt: "prompt",
+    first: "image_url" }, snd: "none", pics: 1, videos: 1, audios: 0, needs: [
+    "video_url"] },
+  { id: "minimax/h3/reference-to-video",
+    name: "MiniMax H3: Reference to video", kind: "film-refs",
+    page: P + "minimax-h3/reference-to-video.md", f: { prompt: "prompt",
+    secs: "duration", res: "resolution", ratio: "aspect_ratio",
+    pics: "image_urls" }, res: ["2K"], ratios: ["auto", "adaptive", "21:9",
+    "16:9", "4:3", "1:1", "3:4", "9:16"], secs: [5, 15], snd: "none",
+    pics: 9, videos: 3, audios: 3 },
+  { id: "wan/v2.6/reference-to-video", name: "Wan 2.6: Reference to video",
+    kind: "film-refs", page: P + "wan-2-6/reference-to-video.md", f: {
+    prompt: "prompt", secs: "duration", res: "resolution",
+    ratio: "aspect_ratio" }, res: ["720p", "1080p"], ratios: ["16:9", "9:16",
+    "1:1", "4:3", "3:4"], secs: [5, 10], slist: [5, 10], snd: "none",
+    pics: 0, videos: 3, audios: 0, needs: ["video_urls"] },
+  { id: "wan/v2.7/reference-to-video", name: "Wan 2.7: Reference to video",
+    kind: "film-refs", page: P + "wan-2-7/reference-to-video.md", f: {
+    prompt: "prompt", secs: "duration", res: "resolution",
+    ratio: "aspect_ratio", seed: "seed", pics: "image_urls" }, res: ["720p",
+    "1080p"], ratios: ["16:9", "9:16"], secs: [2, 10], snd: "none",
+    videos: 0, audios: 0 },
+  { id: "xai/grok-imagine-video/v1.5/reference-to-video",
+    name: "Grok Imagine Video 1.5: Reference to video", kind: "film-refs",
+    page: P + "grok-video-1-5/reference-to-video.md", f: { prompt: "prompt",
+    secs: "duration", res: "resolution", ratio: "aspect_ratio",
+    first: "image_url", pics: "image_urls" }, res: ["480p", "720p", "1080p"],
+    ratios: ["auto", "1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3"],
+    secs: [1, 15], snd: "none", pics: 7, videos: 0, audios: 1 },
+];

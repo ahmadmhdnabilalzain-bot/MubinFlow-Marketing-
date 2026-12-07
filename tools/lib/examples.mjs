@@ -4,7 +4,7 @@ import path from 'node:path';
 import {
   problem, unfenced, fencedBlocks, headings,
 } from './util.mjs';
-import { loadArtifacts } from './frame.mjs';
+import { loadArtifacts, handedOver } from './frame.mjs';
 import {
   STATUS_WORDS, loadCatalogue, reviewsProblems, builtFromProblems,
 } from './frame-lines.mjs';
@@ -105,6 +105,7 @@ function titleProblems(f, art, bad) {
 function oneExample(ctx, { f, art, named }) {
   const bad = (line, msg) => problem('examples', ctx.show(f.rel), line, msg);
   const tplFile = ctx.md.find((t) => t.rel === `templates/${art.id}.md`);
+  if (handedOver(ctx, art)) return [];
   if (art.producer !== ctx.id || !tplFile) {
     return [bad(null, `${art.id} is not an artifact this pack produces `
       + 'with a template')];

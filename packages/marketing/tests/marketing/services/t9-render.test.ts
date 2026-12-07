@@ -48,7 +48,7 @@ describe("media_render: who may call, and when", () => {
   });
   it("refuses a step that is not the maker's own", async () => {
     const r = await t9Rig();
-    const { host } = await r.run("graphic-designer", "video-deliverable",
+    const { host } = await r.run("film-editor", "video-deliverable",
       PIECE, "review");
     expect(said(ask(await host.call("media_render", scene()))))
       .toMatch(/^not-your-task/);

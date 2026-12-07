@@ -52,12 +52,14 @@ threads, pinterest, whatsapp-channel, google-business-profile.
 
 ## Post content
 
-| id | content type | pillar | job | series |
-|---|---|---|---|---|
+| id | content type | pillar | job | series | made |
+|---|---|---|---|---|---|
 
 Content type from: reel, carousel, static, story-set, text, video,
 short, live. Pillar: one pillar from `content-pillars`. Job: reach,
-trust or action. Series: series name or one-off.
+trust or action. Series: series name or one-off. Made: from the
+creative brief, `studio` (drawn in code, filmed or supplied) or
+`generated` (a model makes it).
 
 ## Post message
 

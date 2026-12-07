@@ -142,6 +142,8 @@ function pieceConstants(stages) {
     constant('MARKETING_PIECE_LANGUAGES', p.languages),
     '/** The documents a slot of each kind starts, in order of work. */',
     constant('MARKETING_PIECE_DOCUMENTS', p.documents),
+    '/** Documents that start only where a slot declares one of these. */',
+    constant('MARKETING_PIECE_STARTS_WHEN', p.startsWhen),
     '/** The documents each campaign of a released paid plan starts. */',
     constant('MARKETING_CAMPAIGN_DOCUMENTS', p.campaign),
   ];

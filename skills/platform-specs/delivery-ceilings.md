@@ -95,7 +95,10 @@ tags come from the ceilings files; sources are cited there.
 ### 2. Vertical short: Instagram, TikTok, YouTube, Snapchat
 - Master: 1080 x 1920, 9:16, H.264 MP4, the recorded frame rate
   (30 if the source is 30 or lower), 8 Mbps at 30 fps (12 at 60),
-  AAC-LC stereo 48 kHz, 60 seconds or less [S44][S45][S78].
+  AAC-LC stereo 48 kHz. Keep it to 60 seconds or less so one cut
+  also fits a Snapchat web Story (5 to 60 seconds) [S53]; YouTube
+  Shorts takes up to 3 minutes [S45], Instagram Reels 15 minutes
+  [S38] and Facebook Reels 3 to 90 seconds [S41].
 - Instagram, TikTok, YouTube Shorts: the master, unchanged.
 - Snapchat: the master; its listed 720 x 1280 is the floor, so the
   master is not larger than needed [S37][judgment].

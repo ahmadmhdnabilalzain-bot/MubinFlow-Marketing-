@@ -205,6 +205,39 @@ proof on the owner's own company.
   (`int-b-join-finished-units.md`: the five finished units joined
   on the lead branch). The lead reads each, re-runs its checks and
   merges; live proofs wait for the owner's keys.
+- MERGED 2026-12-07 00:35 UTC after the lead's joined check
+  (every package passes): `claude/p3-higgsfield` (film, music,
+  effects and voice through one adapter), `claude/p3-delivery`
+  (each platform's delivery profile and a file checker),
+  `claude/p6-host-pg` (the host on PostgreSQL and object storage),
+  `claude/p5-worker` (the background worker service). None is
+  proved live: each waits for a key (`LEDGER.md` 4bk).
+- MERGED 2026-12-07 00:50 UTC after the lead's joined check:
+  `claude/p2-guards` (a viewer's found problem or low confidence
+  holds a piece; the site viewer reaches the network only through
+  its own door), `claude/p5-meta-write` with `claude/p1-meta`
+  (Meta: reading, publishing to Instagram and Pages, comments,
+  sign-in; nothing run live; its acts-once ledger is in memory
+  until a store collection is added), `claude/p4-app-operator`
+  (`apps/web`: the operator's console, sign-in seam, English and
+  Arabic).
+- MERGED 2026-12-07 01:00 UTC after the lead's check:
+  `claude/p2-reviews` (a review is points, blocking or note; a
+  reviewer closes its own points; the maker answers each; after
+  two returns the signer decides; agreed reviewers are not asked
+  again for untouched parts).
+- MERGED 2026-12-07 01:15 UTC after the lead's check:
+  `claude/p-roster` with the eight `claude/pack-*` branches: 26
+  agents (generation specialist, film editor, colourist, sound
+  designer, compositor, quality reviewer, trend analyst,
+  community manager), the film path as documents, the
+  paid-request rule, reviewers that follow the piece. The eight
+  new packs have not yet been examined independently.
+- A client who gives only a website was run with real models and
+  stopped at the brief (returned twice, then blocked on the zone
+  field). The fix is `docs/briefs/p2-brief-from-a-website.md` on
+  `claude/p1-site-only`; the example client's study is rerun when
+  it is merged.
 - MERGED after the lead's check: `claude/p1-setup`
   (`p1-setup-and-order.md`: a self-serve client needs no
   proposal, the choice writes the budget, the measurement plan

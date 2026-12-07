@@ -1,0 +1,123 @@
+{
+  "_from": "skills/trend-analyst/examples/trend-watch-rimal.md",
+  "envelope": {
+    "artifact": "trend-watch",
+    "client": "Rimal Roastery (fictional)",
+    "version": 1,
+    "date": "2027-02-14",
+    "author": "trend-analyst",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "research-dossier",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "marketing-strategist",
+        "verdict": "agree",
+        "date": "2027-02-15"
+      }
+    ],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2027-02-15"
+    },
+    "openItems": [],
+    "handOff": [
+      {
+        "to": "social-media-manager",
+        "next": "Use the slot ideas in the March calendar",
+        "by": "2027-02-17"
+      },
+      {
+        "to": "creative-director",
+        "next": "Read the risks before the calendar review",
+        "by": "2027-02-17"
+      },
+      {
+        "to": "copywriter",
+        "next": "Use the passed list when writing hooks",
+        "by": "2027-02-17"
+      }
+    ]
+  },
+  "body": {
+    "window": {
+      "from": "2027-02-08",
+      "to": "2027-02-14"
+    },
+    "rising": [
+      {
+        "what": "Slow close shots of a pour with no voice",
+        "kind": "format",
+        "whereSeen": "https://example.com/seen/coffee-pour-reels",
+        "figures": {
+          "$lines": [
+            "Posts using it grew from 40 to 190 in the",
+            "sample in 6 days; the sample is the 120",
+            "coffee accounts we follow."
+          ]
+        },
+        "firstSeen": "2027-02-09",
+        "fit": {
+          "$lines": [
+            "Fits the roastery: the pour is the product,",
+            "and the film already has one."
+          ]
+        },
+        "risk": {
+          "$lines": [
+            "A sound used with it may not be cleared for",
+            "business accounts; use our own music bed."
+          ]
+        }
+      }
+    ],
+    "passed": [
+      {
+        "what": "Fast cut countdown of ten roast facts",
+        "why": {
+          "$lines": [
+            "Was fashionable in January and falls flat",
+            "for a calm brand."
+          ]
+        }
+      }
+    ],
+    "slots": [
+      {
+        "slot": "rim_202703_004",
+        "idea": {
+          "$lines": [
+            "A pour with the room sound only, for the",
+            "first Friday of the month."
+          ]
+        }
+      }
+    ],
+    "moments": [
+      {
+        "date": "2027-02-08",
+        "name": "Ramadan begins (expected)",
+        "note": {
+          "$lines": [
+            "Depends on the moon sighting; check the day",
+            "before posting."
+          ]
+        }
+      },
+      {
+        "date": "2027-02-28",
+        "name": "Last ten nights begin (expected)",
+        "note": {
+          "$lines": [
+            "Depends on the moon sighting; keep the tone",
+            "calm and the offers few."
+          ]
+        }
+      }
+    ]
+  }
+}

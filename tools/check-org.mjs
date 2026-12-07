@@ -14,7 +14,9 @@ import { checkProduct } from './lib/product.mjs';
 import { checkReleasedBy } from './lib/released-by.mjs';
 import { checkReleaseFlag } from './lib/release-flag.mjs';
 import { loadLifecycle, loadRelease } from './lib/split.mjs';
-import { checkArtifactFiles, checkAgentFiles } from './lib/completeness.mjs';
+import {
+  checkArtifactFiles, checkAgentFiles, checkHandedOver,
+} from './lib/completeness.mjs';
 import { checkReservedNames } from './lib/names.mjs';
 import { checkPatches } from './lib/patches.mjs';
 
@@ -48,7 +50,7 @@ export function problems(root, opts = {}) {
     ...checkSkillNames(root),
     ...life.problems,
     ...checkLifecycle(life.data, arts, org),
-    ...checkReleaseFlag(root, arts, life.data),
+    ...checkReleaseFlag(root, arts, life.data, packs),
     ...rel.problems,
     ...checkRelease(rel.data, agents, artIds, root),
     ...checkServices(services, arts, life.data),
@@ -57,8 +59,9 @@ export function problems(root, opts = {}) {
     ...checkReleasedBy(life.data, arts, rel.data.classes),
     ...checkWaivedBy(life.data, arts, rel.data.standingReleases,
       rel.data.classes),
-    ...checkArtifactFiles(root, arts),
-    ...checkAgentFiles(root, org.agents, runtime),
+    ...checkArtifactFiles(root, arts, packs),
+    ...checkAgentFiles(root, org.agents, runtime, packs),
+    ...checkHandedOver(root, arts, packs),
     ...checkReservedNames(root),
     ...(opts.allowPatches ? [] : checkPatches(root)),
   ];

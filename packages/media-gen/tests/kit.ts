@@ -54,13 +54,14 @@ export const imageAnswer = (usage: object | null = { total_input_tokens: 20,
   ...(usage ? { usage } : {}) });
 
 /** A whole in-memory rig with both provider keys sealed. */
-type P = "google" | "elevenlabs" | "openai" | "fal";
+type P = "google" | "elevenlabs" | "openai" | "fal" | "higgsfield";
 export async function rig(more: Partial<GeneratingMediaOptions> = {},
   keys: Partial<Record<P, boolean>> = { google: true, elevenlabs: true,
-    openai: true, fal: true }) {
+    openai: true, fal: true, higgsfield: true }) {
   const host = marketingMemoryHost();
   const key = { google: randomUUID(), elevenlabs: randomUUID(),
-    openai: randomUUID(), fal: randomUUID() };
+    openai: randomUUID(), fal: randomUUID(),
+    higgsfield: `${randomUUID()}:${randomUUID()}` };
   const seal = async (p: P) => {
     const r: any = await host.ports.secrets.seal("operator",
       { purpose: `media-${p}`, value: key[p] });
@@ -69,7 +70,8 @@ export async function rig(more: Partial<GeneratingMediaOptions> = {},
   const slot = async (p: P) => ({
     name: `media-${p}-key`, ...(keys[p] ? { ref: await seal(p) } : {}) });
   const minted: any = marketingMintCapabilities({},
-    ["media-google", "media-elevenlabs", "media-openai", "media-fal"]);
+    ["media-google", "media-elevenlabs", "media-openai", "media-fal",
+      "media-higgsfield"]);
   const calls: string[] = [];
   const inner: MarketingMedia = {
     analyse: async () => { calls.push("analyse"); return nope(); },
@@ -85,7 +87,8 @@ export async function rig(more: Partial<GeneratingMediaOptions> = {},
     keys: { secrets: host.ports.secrets, cap: minted.capabilities.adapter,
       holder: "operator", slots: { google: await slot("google"),
         elevenlabs: await slot("elevenlabs"), openai: await slot("openai"),
-        fal: await slot("fal") } }, ...more });
+        fal: await slot("fal"),
+        higgsfield: await slot("higgsfield") } }, ...more });
   return { host, key, calls, inner, media, files: host.ports.files };
 }
 const nope = (): any => ({ ok: false, code: "not-connected",
@@ -111,6 +114,8 @@ export function request(kind: Kind, over: Partial<MarketingMediaRequest>
       asked: { width: 720, height: 1280, lengthSeconds: 5, format: "mp4" } },
     voice: { provider: "elevenlabs", model: "eleven_v4",
       asked: { format: "mp3" } },
+    sound: { provider: "elevenlabs", model: "eleven_text_to_sound_v3",
+      asked: { lengthSeconds: 4, format: "mp3" } },
     music: { provider: "elevenlabs", model: "music_v2_5",
       asked: { lengthSeconds: 30, format: "mp3" } },
   } as Record<string, any>;
