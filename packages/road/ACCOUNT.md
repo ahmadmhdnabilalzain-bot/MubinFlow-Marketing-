@@ -5,7 +5,7 @@
 The client proved an e-mail, accepted the terms by version and holds an
 account.
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-fa8cf8
 - terms: placeholder-0
 
 ## Set-up
@@ -13,7 +13,7 @@ account.
 Business, content choice, the two sums, the platforms and the silence rule
 were saved through the set-up service.
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-fa8cf8
 
 ## Link x
 
@@ -24,7 +24,7 @@ linked through the connector port) and the connectors' sign-in (links inside
 the connector, past the port): a client who signs in has no capability rows,
 so nothing is in scope
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-fa8cf8
 - rows: 21
 
 ## Link tiktok
@@ -36,7 +36,7 @@ linked through the connector port) and the connectors' sign-in (links inside
 the connector, past the port): a client who signs in has no capability rows,
 so nothing is in scope
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-fa8cf8
 - rows: 21
 
 ## Open the client
@@ -44,7 +44,7 @@ so nothing is in scope
 The operator set the cost table, and the host opened the client: its switch
 and a copy of the operator's tables.
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-fa8cf8
 - already: false
 
 ## Study
@@ -69,13 +69,13 @@ The client chose the standard tier (an order of priced lines, VAT its own
 line) and paid on the hosted page; the provider's call-back went through the
 queue once and an invoice was numbered.
 
-- order: rimal-cafe-e84d05-2026-12
+- order: rimal-cafe-fa8cf8-2026-12
 - grossFils: 58443
 - invoice: INV-operator-own-2026-00001
 
 ## The plan and the calendar
 
-9 decisions of the owner over 5 rounds; the plan is in force at level 1 and
+37 decisions of the owner over 6 rounds; the plan is in force at level 1 and
 the month's calendar is released.
 
 - decisions: ["release-document client-brief v1","approve-document
@@ -83,22 +83,58 @@ the month's calendar is released.
   v1","approve-document marketing-strategy v1","release-document
   arabic-brand-sheet v1","release-document brand-guidelines
   v1","release-document marketing-strategy v1","plan community-rules
-  v1","release-document onboarding-pack v1"]
+  v1","release-document onboarding-pack v1","approve-document copy-deliverable
+  v1","approve-document copy-deliverable v1","approve-document copy-deliverable
+  v1","approve-document copy-deliverable v1","approve-document copy-deliverable
+  v1","approve-document copy-deliverable v1","approve-document copy-deliverable
+  v1","approve-document design-deliverable v1","approve-document
+  design-deliverable v1","approve-document design-deliverable
+  v1","approve-document design-deliverable v1","approve-document
+  video-deliverable v1","approve-document video-deliverable
+  v1","approve-document video-deliverable v1","release-document copy-deliverable
+  v1","release-document copy-deliverable v1","release-document copy-deliverable
+  v1","release-document copy-deliverable v1","release-document copy-deliverable
+  v1","release-document copy-deliverable v1","release-document copy-deliverable
+  v1","release-document design-deliverable v1","release-document
+  design-deliverable v1","release-document design-deliverable
+  v1","release-document design-deliverable v1","release-document
+  video-deliverable v1","release-document video-deliverable
+  v1","release-document video-deliverable v1"]
 
-## The piece documents
+## The piece chain
 
-The released calendar's seven slots called 50 piece documents; the seven
-creative briefs were made as drafts and then the walk had no step to take.
+Creative direction starts by itself; the seven pieces' briefs, copy, plans,
+cuts, grades and sounds were made by the agents through the queue; 3 films
+were rendered (final, by the film's maker through media_render) and cited by
+hash; 4 designs and 3 films were released. Nothing is left for the walk to do.
 
-**Does not fit:** contract (copy-deliverable and design-deliverable need
-creative-direction signed off) and engine plan-triggers (a slot starts
-creative-brief, copy-deliverable, production-plan, generation-plan and
-design-deliverable; nothing starts creative-direction, which is per-campaign)
+**Does not fit:** the tools and the Store (release_request names a post that
+must already be stored, and no service or tool stores one: only the worker and
+`changes` replace posts), so the agents' pieces never become posts or actions;
+the road enters those
 
-- blocked: ["creative-brief: Already made.","copy-deliverable: Not ready:
-  creative-direction.","video-brief: Not ready:
-  copy-deliverable.","production-plan: Not ready:
-  video-brief.","production-plan: Already made."]
+- documents:
+  {"access-checklist:released":1,"agency-recommendation:released":1,"arabic-bran
+  d-sheet:released":1,"assessment-arabic:signed-off":1,"assessment-conversion:si
+  gned-off":1,"assessment-copy:signed-off":1,"assessment-design:signed-off":1,"a
+  ssessment-lifecycle:signed-off":1,"assessment-paid:signed-off":1,"assessment-s
+  earch:signed-off":1,"assessment-social:signed-off":1,"assessment-website:signe
+  d-off":1,"brand-guidelines:released":1,"budget-allocation:released":1,"client-
+  brief:released":1,"community-rules:released":1,"competitor-watch:signed-off":1
+  ,"composite-pass:draft":3,"content-calendar:released":1,"content-pillars:signe
+  d-off":1,"copy-deliverable:released":7,"creative-brief:draft":7,"creative-dire
+  ction:released":1,"design-deliverable:released":4,"engagement-log:draft":1,"ge
+  neration-plan:signed-off":4,"grade-pass:draft":3,"marketing-strategy:released"
+  :1,"measurement-plan:signed-off":2,"onboarding-pack:released":1,"performance-d
+  ashboard:signed-off":1,"production-plan:signed-off":4,"project-plan:signed-off
+  ":1,"research-dossier:signed-off":1,"roadmap-90d:signed-off":1,"rough-cut:sign
+  ed-off":3,"sound-pass:draft":3,"status-report:draft":1,"task-log:draft":1,"tre
+  nd-watch:signed-off":1,"video-brief:signed-off":3,"video-deliverable:released"
+  :3,"win-plan:signed-off":1}
+- pieces: 3
+- mediaJobs: 3
+- posts: 0
+- actions: 0
 
 ## Media
 
@@ -111,8 +147,8 @@ turned into a JPEG by the road.
 export is for films, and the host does not hold the finishing engines
 (host-prod builds them and drops them)
 
-- picture: rimal-cafe-e84d05/media/cc66646a46b74ab465c192ba.jpg
-- film: rimal-cafe-e84d05/media/55a3698c30150dd9864652b1.mp4
+- picture: rimal-cafe-fa8cf8/media/cc66646a46b74ab465c192ba.jpg
+- film: rimal-cafe-fa8cf8/media/55a3698c30150dd9864652b1.mp4
 
 ## Meta on
 
@@ -120,7 +156,7 @@ The operator turned Meta on (a second host over the same database); the
 client's Instagram was linked with the operator's app, the way in that needs
 no return address.
 
-- client: rimal-cafe-e84d05
+- client: rimal-cafe-fa8cf8
 
 ## Pieces wait for the client
 

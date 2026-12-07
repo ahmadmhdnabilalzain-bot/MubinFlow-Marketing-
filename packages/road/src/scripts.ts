@@ -3,7 +3,9 @@
 // asks for through the real tool host. The pilot's scripted model
 // (its sample documents, the sizing of a tier) is reused whole.
 import type { MarketingTask } from "@payroll/contract";
-import type { ModelSession } from "@payroll/marketing-runner";
+import type { ModelSession, SessionRequest }
+  from "@payroll/marketing-runner";
+import { COMPOSITION } from "../../media-studio/tests/kit";
 import { scripted } from "../../pilot/tests/kit";
 
 const field = (m: string, name: string) =>
@@ -54,6 +56,10 @@ export function scriptedSession(seen: MarketingTask[] = [],
       const shifted = forClient(input, task.client, task.period,
         (input as any)?.document?.envelope?.artifact
         === "content-calendar");
+      if (tool === "artifact_submit" && task.artifact
+        === "video-deliverable") {
+        return deliverFilm(r, task, shifted as any, said);
+      }
       const a = await r.dispatch(tool, shifted);
       said.push({ tool, text: a.text.slice(0, 400) });
       // a calendar held for ignoring a signed note: read the refusal,
@@ -73,4 +79,39 @@ export function scriptedSession(seen: MarketingTask[] = [],
       }
       return a;
     } }) };
+}
+
+const jsonOf = (text: string) => {
+  const line = text.split("\n").find((l) => l.startsWith("{"));
+  return line ? JSON.parse(line) : {};
+};
+
+/** What the film's maker does: renders the final, cites its hash in
+ * each file row, and, as each refusal asks, holds for the client the
+ * questions the viewer did not answer. */
+async function deliverFilm(r: SessionRequest, task: MarketingTask,
+  input: any, said: { tool: string; text: string }[]) {
+  const render = await r.dispatch("media_render", { piece: task.key,
+    route: "composition", source: COMPOSITION, mode: "final" });
+  said.push({ tool: "media_render", text: render.text.slice(0, 300) });
+  const hash = jsonOf(render.text).output?.fileHash as string | undefined;
+  const body = input.document.body;
+  for (const f of body.files ?? []) f.fileHash = hash;
+  let last = await r.dispatch("artifact_submit", input);
+  for (let i = 0; i < 3; i += 1) {
+    said.push({ tool: "artifact_submit", text: last.text.slice(0, 600) });
+    const m = /the viewer did not answer: ([a-z0-9-, ]+)\./i
+      .exec(last.text);
+    const f = /the viewer found a problem: ([a-z0-9-, ]+)/i
+      .exec(last.text);
+    if (!m && !f) break;
+    const add = (qs: string, prefix: string) => qs.split(",").map((q) =>
+      q.trim().split(" ")[0]!).filter(Boolean).map((q) => ({
+      heldFor: "final-listen", who: "client", item: `${prefix}${q}` }));
+    body.stillToConfirm = [...(body.stillToConfirm ?? []),
+      ...(m ? add(m[1]!, "viewer not answered: ") : []),
+      ...(f ? add(f[1]!, "the viewer found a problem: ") : [])];
+    last = await r.dispatch("artifact_submit", input);
+  }
+  return last;
 }
