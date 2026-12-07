@@ -14,8 +14,12 @@ Output: `client-brief` using
 
 ## Steps
 
-1. Draft sections 1 to 12 from the intake. Quote numbers exactly; give
-   each a label. Done when no section has an unlabelled claim.
+1. Draft sections 1 to 12 from the intake and what the study read in
+   public. Where the intake and the public pages are silent, write
+   "Not known:" (also for the zone, the licence and its authority, a
+   permit, who pays the platforms, buyer and user, and the people).
+   Quote numbers exactly; give each a label. Done when no section has
+   an unlabelled claim.
 2. Compute the budget verdict with the
    [ratio method](../frameworks/qualification-and-budget-ratios.md);
    show arithmetic. Done when the verdict line says workable, tight or
@@ -46,7 +50,14 @@ Output: `client-brief` using
 9. Run the [hand-off test](../frameworks/handoff-quality.md) and the
    [pre-handoff checklist](../checklists/pre-handoff.md). Done when
    every item passes or is escalated with a reason.
-10. Give the account manager the brief for sign-off, then show it to
+10. Write section 13, the questions for the client: every "Not
+    known:" once, grouped and worded for a client, each with why it is
+    asked. Ask nothing the intake answers. The engine names what waits
+    for each answer. The client receives the questions once: on the
+    client's screen and inbox in the product, in the pilot as a file
+    and a line on the page. The answers come back as intake; write the
+    next version of the brief from them.
+11. Give the account manager the brief for sign-off, then show it to
     the client on the intake screen for factual confirmation (not
     strategy). Done when the client confirms or edits there, and each
     edit is applied and versioned.

@@ -26,8 +26,8 @@
       "measures": {"$ref": "#/$defs/__schema34"},
       "notDoing": {"$ref": "#/$defs/__schema36"},
       "assumed": {"$ref": "#/$defs/__schema38"},
-      "openQuestions": {"$ref": "#/$defs/__schema39"},
-      "ask": {"$ref": "#/$defs/__schema40"}
+      "openQuestions": {"$ref": "#/$defs/__schema40"},
+      "ask": {"$ref": "#/$defs/__schema41"}
     },
     "required": [
       "summary",
@@ -674,23 +674,48 @@
       },
       "__schema37": {"type": "string", "minLength": 1, "maxLength": 300},
       "__schema38": {
-        "type": "array",
-        "items": {
-          "type": "object",
-          "properties": {
-            "field": {"type": "string", "minLength": 1, "maxLength": 120},
-            "assumed": {"type": "string", "minLength": 1, "maxLength": 300},
-            "because": {"type": "string", "minLength": 1, "maxLength": 300}
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "assumptions": {
+                "minItems": 1,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema39"}
+              }
+            },
+            "required": ["assumptions"],
+            "additionalProperties": false
           },
-          "required": ["field", "assumed", "because"],
-          "additionalProperties": false
-        }
+          {
+            "type": "object",
+            "properties": {
+              "notApplicable": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": ["notApplicable"],
+            "additionalProperties": false
+          }
+        ]
       },
       "__schema39": {
+        "type": "object",
+        "properties": {
+          "field": {"type": "string", "minLength": 1, "maxLength": 120},
+          "assumed": {"type": "string", "minLength": 1, "maxLength": 300},
+          "because": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["field", "assumed", "because"],
+        "additionalProperties": false
+      },
+      "__schema40": {
         "type": "array",
         "items": {"type": "string", "minLength": 1, "maxLength": 300}
       },
-      "__schema40": {"type": "string", "minLength": 1, "maxLength": 600}
+      "__schema41": {"type": "string", "minLength": 1, "maxLength": 600}
     }
   }
 }

@@ -15,7 +15,7 @@ type Tier = { tier: string; monthlyContent: string;
   monthlyBoosting?: string;
   buys: { kind: string; perWeek: number }[] };
 type Body = { whatWeSaw?: Saw[]; tiers?: Tier[];
-  assumed?: { field: string }[] };
+  assumed?: { assumptions?: { field: string }[] } };
 
 const SIGNED = ["signed-off", "released"];
 
@@ -216,7 +216,7 @@ export async function marketingRecommendCheck(env: MarketingToolEnv,
   const body = i.document.body as Body;
   const why = artifact === "agency-recommendation"
     ? await unsigned(tx, env.run.client, body.whatWeSaw ?? [])
-      ?? await unassumed(tx, env.run.client, body.assumed ?? [])
+      ?? await unassumed(tx, env.run.client, body.assumed?.assumptions ?? [])
       ?? await shaped(env, tx, body.tiers ?? [])
       ?? await overSized(env, tx, body.tiers ?? [])
     : null;

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { Money, text } from "./primitives";
 import {
+  marketingOptionalSection,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -119,7 +120,8 @@ export const MarketingAgencyRecommendationBody = marketingSection({
   tiers: marketingTable(Tier, { min: 3, max: 3 }),
   measures: Measures,
   notDoing: NotDoing,
-  assumed: marketingTable(Assumed),
+  assumed: marketingOptionalSection({
+    assumptions: marketingTable(Assumed, { min: 1 }) }),
   openQuestions: z.array(text(1, 300)),
   ask: marketingNoPromise(600),
 }).superRefine((b, ctx) => {

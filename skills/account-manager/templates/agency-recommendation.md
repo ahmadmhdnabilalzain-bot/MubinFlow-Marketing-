@@ -86,8 +86,8 @@ words. No result is guaranteed.
   line for each field the brief leaves "not known" that this paper
   leans on (the media budget, the baseline, the target, the cost
   ceiling, the agency fee). With no budget the three tiers stand for
-  the missing budget and say so. Leave the section out when the brief
-  is complete.
+  the missing budget and say so. When the brief is complete the section
+  says "Not applicable:" and why.
 
 ## Questions for you
 - <Question>. Why it matters: <one line>.

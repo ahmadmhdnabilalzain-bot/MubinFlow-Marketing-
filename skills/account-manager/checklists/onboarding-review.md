@@ -6,8 +6,11 @@ and before any contract or scope pack is prepared for release.
 
 ## Client brief
 
-- [ ] Goal, target, timeframe and budget match the signed `proposal`.
-- [ ] Baseline figures have a source and a date; gaps are listed.
+- [ ] Goal, target, timeframe and budget match the signed `proposal`
+  (a client who came by a proposal; a "Not known:" there returns the
+  brief). A self-serve client has no proposal: nothing to match.
+- [ ] Baseline figures have a source and a date; gaps are listed. A gap
+  is an honest "Not known:" with who is asked, never a fault.
 - [ ] Audience, offer, margins and capacity limits are stated.
 - [ ] Stakeholders are mapped: economic buyer, day-to-day contact, approver,
   blocker, with channels, languages and working week.
@@ -35,4 +38,10 @@ and before any contract or scope pack is prepared for release.
   it; the agent never drafts or changes legal terms.
 
 Fail rule: any unchecked item under Client brief or Access checklist returns the
-document to the Client Onboarding agent.
+document to the Client Onboarding agent. The one thing that never fails
+a brief is an honest "Not known:" of a self-serve client: the brief
+whose standing is awaiting the client is signed and goes on. It is
+returned only for a fault: a value stated with no source, an
+observation written as the client's word, a question the intake already
+answers, or a "Not known:" with no question in section 13. A missing
+answer is never sent up to a manager.

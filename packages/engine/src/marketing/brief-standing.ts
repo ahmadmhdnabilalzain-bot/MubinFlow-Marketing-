@@ -2,6 +2,7 @@
 // never written by an agent: `complete`, or `awaiting-client` with the
 // fields asked. A missing answer is a state, not a fault.
 import { marketingLifecycleRow } from "./common";
+import { MARKETING_LIFECYCLE } from "@payroll/contract";
 import type { MarketingArtifactId } from "@payroll/contract";
 
 /** One field the brief says "not known" at, and who is asked. */
@@ -81,4 +82,25 @@ export function marketingWhatWaits(field: string,
   ids: readonly MarketingArtifactId[]): MarketingArtifactId[] {
   return ids.filter((id) => marketingNeedsFields(id)
     .some((n) => marketingSameField(n, field)));
+}
+
+/** One question as the client sees it, with what waits for the answer. */
+export type ClientQuestion = { field: string; group: string; ask: string;
+  why: string; waits: MarketingArtifactId[] };
+
+/** The questions document for the client: the brief's section 13,
+ * grouped, each with the documents that wait for its answer (worked
+ * out from the lifecycle data, never written by an agent). */
+export function marketingQuestionsView(body: unknown):
+  { group: string; questions: ClientQuestion[] }[] {
+  const q = isObject(body) ? body["questionsForClient"] : undefined;
+  const rows = isObject(q) && Array.isArray(q["questions"])
+    ? (q["questions"] as Omit<ClientQuestion, "waits">[]) : [];
+  const ids = Object.keys(MARKETING_LIFECYCLE) as MarketingArtifactId[];
+  const by = new Map<string, ClientQuestion[]>();
+  for (const r of rows) {
+    const one = { ...r, waits: marketingWhatWaits(r.field, ids) };
+    by.set(r.group, [...(by.get(r.group) ?? []), one]);
+  }
+  return [...by].map(([group, questions]) => ({ group, questions }));
 }

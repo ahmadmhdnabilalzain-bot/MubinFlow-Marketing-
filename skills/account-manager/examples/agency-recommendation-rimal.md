@@ -144,6 +144,9 @@
 - We will not guarantee a return, sales or ranking; we state targets
   with their basis and report against them.
 
+## What we assumed
+- Not applicable: the brief is complete, so nothing was assumed.
+
 ## Questions for you
 - What does a refused parcel cost you in goods you can resell? It
   decides how hard we steer toward paying in advance.

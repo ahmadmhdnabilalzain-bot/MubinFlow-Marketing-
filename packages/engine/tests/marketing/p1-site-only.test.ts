@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingBriefReview, marketingBriefStanding, marketingNextSteps,
-  marketingUnassumed, marketingWaitsFor, marketingWhatWaits,
+  marketingQuestionsView, marketingUnassumed, marketingWaitsFor,
+  marketingWhatWaits,
 } from "../../src/marketing";
 import { docOf, facts } from "./e4-kit";
 
@@ -165,5 +166,21 @@ describe("the recommendation states what it assumed", () => {
     expect(marketingUnassumed(b, [{ field: "budget.mediaMonthly" },
       { field: `${GOAL}.baselineValue` }, { field: `${GOAL}.targetValue` }]))
       .toEqual([]);
+  });
+});
+
+describe("the questions document for the client", () => {
+  it("groups the questions and names what waits for each", () => {
+    const view = marketingQuestionsView(brief());
+    const all = view.flatMap((g) => g.questions);
+    expect(all).toHaveLength(7);
+    const payer = all.find((q) => q.field === "budget.platformPayer");
+    expect(payer?.waits).toEqual(["paid-media-plan", "campaign-build"]);
+    expect(all.find((q) => q.field === "snapshot.zone")?.waits)
+      .toEqual([]);
+  });
+  it("is empty when the section is not applicable", () => {
+    expect(marketingQuestionsView({ questionsForClient:
+      { notApplicable: "complete" } })).toEqual([]);
   });
 });

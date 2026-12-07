@@ -891,7 +891,9 @@
         "Claims that the coffee is the best"
       ]
     },
-    "assumed": [],
+    "assumed": {
+      "notApplicable": "The brief is complete: nothing was assumed"
+    },
     "openQuestions": [
       "Can you share the roast dates for each bag?",
       "Who reads Arabic for the brand?"

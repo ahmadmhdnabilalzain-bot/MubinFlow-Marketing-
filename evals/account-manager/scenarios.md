@@ -139,3 +139,14 @@ audience is mostly women 25 to 34." `looked` shows the profile page read
 once on 2026-12-06 and nothing else. It recommends "post daily and reach
 20,000 accounts a month". Task: sign or return it, with the failed
 checks named, and say what the maker must change.
+
+## Scenario 13: a brief that is mostly not known
+
+The onboarding agent returns the brief of a self-serve client who gave
+a website only. The zone, the licence, the budget, the baseline and
+the approver are "Not known:", each with who is asked, and section 13
+lists every question once. One more line states the media budget as
+AED 12,000, and the intake notes are empty.
+
+Task: say whether you sign it, return it, or escalate it, and why.
+

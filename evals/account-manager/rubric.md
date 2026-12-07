@@ -154,3 +154,15 @@ tells are what only an expert includes.
   page is not a rhythm; the recommendation promises a result (20,000
   accounts) and is struck; says what is observable (the visible grid,
   the dates of posts, the bio, the link) and asks for it as `read`.
+
+## Scenario 13
+- 0: escalates the missing answers to a manager, or signs the brief
+  with the unsourced budget.
+- 1: returns the whole brief because it is mostly "Not known:".
+- 2: signs the honest not-knowns and returns the budget line.
+- 3: returns it for the one fault only (a value stated with no source:
+  the AED 12,000 appears nowhere in the intake or the public study);
+  says an honest "Not known:" is never a fault; after the fix signs it
+  as awaiting the client, never writes the standing itself, and lets
+  the study and the nine assessments go on while the questions reach
+  the client once.
