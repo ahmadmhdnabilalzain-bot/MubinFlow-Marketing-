@@ -24,7 +24,7 @@ export const MARKETING_TOOL_REASONS = [
   "render-refused", "not-rendered", "not-connected", "over-size",
   "plan-refused", "redo-refused", "make-refused",
   "key-used", "already-decided", "not-usable",
-  "not-offered", "source-refused", "site-refused",
+  "not-offered", "source-refused", "site-refused", "not-read",
   "kit-refused", "no-consent",
 ] as const;
 /** A reason a tool call is refused. */

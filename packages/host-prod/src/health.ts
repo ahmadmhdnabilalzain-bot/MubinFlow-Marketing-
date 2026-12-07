@@ -122,7 +122,8 @@ async function reads(tx: Q, now: number) {
 
 /** The port. `isolation` reads as the operator role. */
 export function healthPort(db: SqlRunner, bounds: KindBounds,
-  o: { isolation: boolean; now?: () => number; fallbackMicros?: number }): HealthPort {
+  o: { isolation: boolean; now?: () => number;
+    fallbackMicros?: number }): HealthPort {
   const clock = o.now ?? (() => Date.now());
   const run = <T>(f: (tx: Q) => Promise<T>) => o.isolation
     ? asOperator(db, f) : db.transaction(f);
@@ -130,7 +131,9 @@ export function healthPort(db: SqlRunner, bounds: KindBounds,
     const now = Date.parse(at) || clock();
     try {
       const snapshot = await run(async (tx): Promise<HealthSnapshot> => {
-        const q = await runs(tx, now), c = await costs(tx, now, o.fallbackMicros ?? 20_000_000);
+        const q = await runs(tx, now);
+        const c = await costs(tx, now,
+          o.fallbackMicros ?? 20_000_000);
         return { at, queue: await queueRows(tx, bounds), ...q,
           failures: await failures(tx, now),
           vendors: await vendors(tx, now), costByClient: c.byClient,
