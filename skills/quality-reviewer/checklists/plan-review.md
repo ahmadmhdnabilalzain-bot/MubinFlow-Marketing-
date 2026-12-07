@@ -16,7 +16,8 @@ fails on evidence; write the asset id of any failure. One failed
   no words, and use in the cut.
 - [ ] `attempts` is 1 or 2 for every asset.
 - [ ] `total` equals the sum of estimates and is within the money
-  reserved for the piece.
+  reserved; the worst case (each estimate times its `attempts`) is
+  written and the plan says how it is met.
 - [ ] Every real product, person, place or logo has a reference.
 - [ ] Every real person's likeness has consent on file; a voice that
   clones someone has consent on file.

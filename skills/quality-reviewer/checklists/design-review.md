@@ -11,8 +11,10 @@ item is a `return`; an item only a person can answer is `hold`.
 - [ ] The product matches its reference in every export.
 - [ ] Each figure, price and date equals the claims-log string.
 - [ ] No lettering was drawn by a model; type is set by the tool.
-- [ ] Text contrast is at least 4.5 to 1 (3 to 1 for large text),
-  measured.
+- [ ] Text contrast is at least 4.5 to 1 (3 to 1 for large text: 18
+  point, or 14 point bold, at least), measured.
+- [ ] Arabic and Latin text or digits sharing a line read in the right
+  order, with punctuation on the right side.
 - [ ] Nothing important sits under a platform's interface area.
 - [ ] The source log lists every image, font and generated element
   with a licence line.

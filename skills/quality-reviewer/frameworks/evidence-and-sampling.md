@@ -22,8 +22,7 @@ for a proportion [S7]: with 9 of 10 first-attempt accepts the 95 per
 cent interval is about 0.60 to 0.98; with 18 of 20 it is about 0.70
 to 0.97; with 36 of 40, about 0.77 to 0.96. So the rule used here:
 
-- Plan target 0.9; bulk target 0.8 to 0.9 [judgment, from the owner's
-  rule].
+- Plan target 0.9; bulk target 0.8 to 0.9 (the owner's rule).
 - **Act** when the interval's upper end is below the target: 6 of 10
   (up to 0.83), 15 of 20 (up to 0.89), 30 of 40 (up to 0.86) all
   fall below 0.9 and call for action.
@@ -45,6 +44,21 @@ by chance most of the time. Use Cohen's kappa on a sample of at least
 [judgment; the source warns that the usual bands are generous]. If
 kappa is low, the rows are vague or the tiers are drifting; fix rows
 first.
+
+Working: observed agreement po is the share of units on which both
+agree. Each reviewer's accept rate is a and b; chance agreement pe is
+a times b plus (1 minus a) times (1 minus b). Kappa is (po minus pe)
+over (1 minus pe) [S8]. Example: of 20 units, 14 both accept, 2 both
+refuse, 3 you accept and they refuse, 1 the reverse. po 0.80; a 0.85,
+b 0.75; pe 0.675; kappa 0.385, below 0.6. The four disagreements are
+where to look: take each against the critical list.
+
+Kappa falls when nearly everything is accepted, because chance
+agreement is then high, even if the two agree on most units. Where
+the share is above 0.9, draw the sample to hold at least 8 refused or
+doubtful units and read the 2 by 2 counts beside kappa [judgment].
+A cell with fewer than 5 units is a prompt to look at the units, not
+a result.
 
 ## Sampling a film's frames
 
