@@ -1,0 +1,50 @@
+# Checklist: finished film audit
+
+Use before a verdict on a `video-deliverable`. Each item is `pass`,
+`fail`, `held: <input>` or `not applicable: <reason>` checked from an
+input. An item with no input is never `pass`.
+
+## The file
+- [ ] The checksum equals the delivery sheet's; the file decodes
+  whole; it is the approved version.
+- [ ] Each destination file equals its delivery-sheet line in shape,
+  length, frame rate and resolution.
+
+## Measured on the export
+- [ ] Loudness is at the destination's target and true peak under its
+  limit, measured on the export, not read from the mix sheet.
+- [ ] No clipping.
+- [ ] Captions exist for every spoken piece; a sidecar file where the
+  sheet names one.
+- [ ] No flash frames, no undeclared black or frozen frames.
+- [ ] Nothing flashes more than three times in any second.
+
+## Viewer
+- [ ] Every question is cited with sureness and times, or held.
+- [ ] No problem found is unresolved.
+- [ ] The three attention answers sit beside the brief's stated case.
+
+## Opening and end
+- [ ] The subject is in frame one; the brand cue shows in the first
+  second of a piece of 30 seconds or less, else within five.
+- [ ] The first two seconds say what the piece is about.
+- [ ] The last frame holds the offer or cue; the price has its period.
+
+## Sound and words
+- [ ] Speech is clear over the bed; names and prices are said right.
+- [ ] A sound-off version works: captions or titles carry the point.
+- [ ] Captions equal the timed transcript as strings; titles equal
+  the approved strings.
+- [ ] Words are legible, inside the safe zone and long enough on
+  screen.
+- [ ] Arabic lettering: `person to confirm` recorded.
+
+## Shots and sources
+- [ ] Each generated shot in the cut has an accepted attempt, and its
+  `in` and `out` lie inside the noted clean range.
+- [ ] No consent, claim or source is missing.
+
+## Against the references
+- [ ] First frame, product moment and end card are beside the leaders'
+  at the same moments, and each axis is at the level, below or not
+  judged.

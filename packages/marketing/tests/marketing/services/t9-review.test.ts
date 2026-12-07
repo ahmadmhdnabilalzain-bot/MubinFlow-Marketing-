@@ -20,7 +20,7 @@ describe("bad-input does not echo names", () => {
   });
   it("withholds an issue whose text could be a card number", async () => {
     const r = await t9Rig();
-    const { host } = await r.run("graphic-designer", "video-deliverable");
+    const { host } = await r.run("film-editor", "video-deliverable");
     const s = submission("video-deliverable", 1, "draft", "demo-bakery",
       true);
     (s.document.body as any)["4111 1111 1111 1111"] = 1;
@@ -34,7 +34,7 @@ describe("the cite check and a final in flight", () => {
     const s = submission("video-deliverable", 1, "draft", "demo-bakery",
       true);
     for (const f of (s.document.body as any).files) f.fileHash = hash;
-    const { host } = await r.run("graphic-designer", "video-deliverable");
+    const { host } = await r.run("film-editor", "video-deliverable");
     return ask(await host.call("artifact_submit", s));
   };
   it("refuses while a newer final is queued", async () => {
@@ -122,7 +122,7 @@ describe("media_render: what is stored and counted", () => {
     const r = await t9Rig({ renders: { stills: 100, draft: 100,
       final: 100 } });
     for (let t = 0; t < 7; t += 1) {
-      const { host } = await r.run("graphic-designer",
+      const { host } = await r.run(t % 2 ? "film-editor" : "graphic-designer",
         t % 2 ? "video-deliverable" : "design-deliverable", "k1",
         t % 3 === 0 ? "start" : "submit", t + 1);
       for (let i = 0; i < 4; i += 1) {

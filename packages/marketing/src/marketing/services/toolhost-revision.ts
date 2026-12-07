@@ -1,0 +1,69 @@
+// A new version of a returned document: the maker's answers to the open
+// blocking points are checked, and the version takes up what the host
+// keeps: the ledger, the count of returns, the sections it changed and
+// the reviews of reviewers who agreed and need not be asked again.
+import { MARKETING_AGENTS } from "@payroll/contract";
+import type {
+  MarketingArtifactSubmitInput, MarketingEnvelope,
+  MarketingSignoffDecideInput,
+} from "@payroll/contract";
+import {
+  MARKETING_RETURNS_TO_LEAD, marketingCarryOver, marketingChangedSections,
+  marketingStrayAnswers, marketingUnanswered,
+} from "@payroll/engine/marketing";
+import { marketingRefuse, type MarketingStoreOps } from "../ports";
+import { marketingToolEscalate } from "./toolhost-misc";
+import { marketingFindDoc } from "./toolhost-moves";
+import type { MarketingToolEnv } from "./toolhost-types";
+
+type Revision = Partial<Omit<MarketingEnvelope, "status">>;
+const bad = (m: string) => marketingRefuse("unanswered-points", m);
+
+/** What the host sets on a new version of a document that was sent
+ * back, or a refusal. Nothing for a first version or a version of a
+ * document that was signed off. */
+export async function marketingRevision(env: MarketingToolEnv,
+  tx: MarketingStoreOps, i: MarketingArtifactSubmitInput):
+  Promise<Revision | ReturnType<typeof bad>> {
+  const e = i.document.envelope;
+  const { run } = env;
+  const ref = { artifact: e.artifact, version: e.version - 1 };
+  const got = run.step.kind === "submit" && e.version > 1
+    ? await marketingFindDoc(tx, run.client, ref, run.step) : null;
+  const before = got?.record;
+  if (!before || before.envelope.status !== "changes-requested") return {};
+  const told = (e.answers ?? []).map((a) => a.point);
+  const stray = marketingStrayAnswers(before.envelope, told);
+  if (stray.length > 0) {
+    return bad(`the answers name ${stray.join(", ")}, which is not an `
+      + "open blocking point");
+  }
+  const left = marketingUnanswered(before.envelope, told);
+  if (left.length > 0) {
+    return bad("answer every open blocking point in `answers` (the point "
+      + `and what was done, or why not): ${left.join(", ")}`);
+  }
+  const changed = marketingChangedSections(before.body, i.document.body);
+  const kept = marketingCarryOver(before.envelope, changed, e.date);
+  const { status: _s, ...rest } = kept;
+  return { ...rest, reviews: i.as === "for-review" ? kept.reviews : [] };
+}
+
+/** A signer's third return of a document goes to the signer's own lead
+ * (the operator, for the managing director). Returns a refusal when the
+ * escalation could not be raised; null otherwise. */
+export async function marketingThirdReturn(env: MarketingToolEnv,
+  i: MarketingSignoffDecideInput) {
+  if (i.decision !== "return" || i.kind !== "sign-off") return null;
+  const got = await marketingFindDoc(env.ports.store, env.run.client,
+    i.ref, env.run.step);
+  if (!got || (got.record.envelope.returns ?? 0)
+    < MARKETING_RETURNS_TO_LEAD) return null;
+  const lead = MARKETING_AGENTS.find((a) => a.id === env.run.agent)
+    ?.reportsTo ?? null;
+  const r = await marketingToolEscalate(env, { client: env.run.client,
+    to: lead ?? "person", reason: "conflict", ref: i.ref, urgent: false,
+    summary: "A third return of this document: the signer's own lead "
+      + "decides what happens next." });
+  return r.ok ? null : r;
+}

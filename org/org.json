@@ -25,7 +25,9 @@
         "client-onboarding",
         "marketing-strategist",
         "marketing-analyst",
-        "social-media-manager"
+        "social-media-manager",
+        "trend-analyst",
+        "community-manager"
       ],
       "pipelineAgent": null,
       "placedBy": "owner"
@@ -64,7 +66,8 @@
       "reportsTo": "managing-director",
       "manages": [
         "project-manager",
-        "web-developer"
+        "web-developer",
+        "quality-reviewer"
       ],
       "pipelineAgent": "Operations Agent",
       "placedBy": "owner"
@@ -77,7 +80,12 @@
       "manages": [
         "graphic-designer",
         "copywriter",
-        "arabic-editor"
+        "arabic-editor",
+        "generation-specialist",
+        "film-editor",
+        "colourist",
+        "sound-designer",
+        "compositor"
       ],
       "pipelineAgent": "Creative Director Agent",
       "placedBy": "owner"
@@ -185,6 +193,78 @@
       "manages": [],
       "pipelineAgent": "Analytics Agent",
       "placedBy": "owner"
+    },
+    {
+      "id": "generation-specialist",
+      "title": "Generation Specialist",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "lead"
+    },
+    {
+      "id": "film-editor",
+      "title": "Film Editor",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "lead"
+    },
+    {
+      "id": "colourist",
+      "title": "Colourist",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "lead"
+    },
+    {
+      "id": "sound-designer",
+      "title": "Sound Designer and Mixer",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "lead"
+    },
+    {
+      "id": "compositor",
+      "title": "Compositor",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "lead"
+    },
+    {
+      "id": "quality-reviewer",
+      "title": "Quality Reviewer",
+      "group": "operations",
+      "reportsTo": "operations-manager",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "lead"
+    },
+    {
+      "id": "trend-analyst",
+      "title": "Trend and Culture Analyst",
+      "group": "operations",
+      "reportsTo": "account-manager",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "lead"
+    },
+    {
+      "id": "community-manager",
+      "title": "Community Manager",
+      "group": "creative",
+      "reportsTo": "account-manager",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "lead"
     }
   ],
   "pipeline": [
@@ -234,6 +314,11 @@
         "copywriter writes content",
         "graphic-designer creates visuals",
         "creative-director signs off or declines",
+        "generation-specialist plans each generated asset",
+        "quality-reviewer accepts or refuses each generated asset",
+        "film-editor cuts the rough cut and locks the picture",
+        "colourist, sound-designer and compositor finish the film in passes",
+        "quality-reviewer audits the finished film",
         "social-media-manager schedules posts"
       ]
     },
@@ -244,7 +329,9 @@
         "seo-specialist optimises the website",
         "web-developer builds landing pages",
         "crm-email-specialist builds flows",
-        "performance-lead oversees everything"
+        "performance-lead oversees everything",
+        "trend-analyst writes the weekly trend watch",
+        "community-manager answers the audience under the community rules"
       ]
     },
     {

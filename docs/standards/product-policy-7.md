@@ -2,6 +2,72 @@
 
 Part 7 of 7.
 
+#### `seo-change-set`
+Service: search-optimisation. Cadence: monthly.
+Client approval: none. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: seo-audit, keyword-map.
+
+#### `ranking-report`
+Service: search-optimisation. Cadence: monthly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: measurement-plan.
+
+#### `keyword-map`
+Service: search-keywords. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: research-dossier, marketing-strategy.
+
+#### `lifecycle-map`
+Service: email-and-messaging. Cadence: quarterly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: marketing-strategy, measurement-plan, access-checklist.
+
+#### `email-campaign`
+Service: email-and-messaging. Cadence: per-campaign.
+Client approval: unless-standing, waived by approved-message-flow. Release: yes,
+by person.
+Screen: queue, with the action it feeds.
+Needs: marketing-strategy, copy-deliverable, measurement-plan, lifecycle-map,
+design-deliverable (email-carries-designs), arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `lifecycle-report`
+Service: email-and-messaging. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: lifecycle-map, email-campaign.
+
+#### `cro-audit`
+Service: conversion. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: marketing-strategy, performance-report.
+
+#### `experiment-plan`
+Service: conversion. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: cro-audit, optimisation-plan.
+
+#### `landing-page-spec`
+Service: conversion. Cadence: per-campaign.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: marketing-strategy, measurement-plan, optimisation-plan
+(page-from-optimisation), cro-audit (page-changes-existing), arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `landing-page-build`
+Service: website. Cadence: per-campaign.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: landing-page-spec, copy-deliverable, design-deliverable,
+measurement-plan.
+
 #### `qa-report`
 Service: website. Cadence: per-campaign.
 Client approval: none. Release: no.

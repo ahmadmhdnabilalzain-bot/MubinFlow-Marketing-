@@ -247,6 +247,22 @@ document that step is simply absent. More exactly:
   catalogue lists for the artifact (one row may name several roles
   that do the same next thing).
 
+**Points, rounds and returns (the stored envelope).** A review is a
+list of points, each with an id, its words, the rule it rests on, a
+kind (`blocking` or `note`), and the section it is about. The verdict
+follows from the points: an open blocking point makes it `change`. A
+point blocks only on a ground the protocol names: a fault of fact, a
+broken rule, a figure with no basis, harm to the client, or the
+reviewer's own department unable to deliver; a new blocking point
+after the first return rests on a fault of fact or of rule, or on one
+the revision brought in. The host keeps every point on the document
+(`ledger`, with who closed it and how), the maker's `answers` to each
+open blocking point, the count of `returns` and the sections the
+version `changed`. After two returns the next step is the signer's;
+a third return goes to the signer's own lead. A signer who passes
+records each open point as an open item with its `point`, an owner and
+a date.
+
 A playbook's Inputs line names the artifact id and, where it names
 what it reads, uses the section names of the producer's template.
 

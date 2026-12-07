@@ -47,7 +47,7 @@
     {
       "id": "reply-rules",
       "name": "Reply rules",
-      "owner": "social-media-manager",
+      "owner": "community-manager",
       "basedOn": "community-rules",
       "mustState": [
         "reply classes",

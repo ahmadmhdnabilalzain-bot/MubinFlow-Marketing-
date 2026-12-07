@@ -98,6 +98,19 @@ test('frame: a template for an unknown artifact fails', () => {
   assertFails(out, 'frame', 'no artifact "ghost"');
 });
 
+test('frame: a review template is not a catalogued document', () => {
+  const { out } = withBreak(ROLE, (k) => k.write(
+    'skills/role-pack/templates/review-ghost.md', '# A review\n'));
+  assert.match(out.stdout, /PASS frame/);
+  assert.doesNotMatch(out.stdout, /review-ghost.*no artifact/);
+});
+
+test('frame: only the prefix review- is spared', () => {
+  const { out } = withBreak(ROLE, (k) => k.write(
+    'skills/role-pack/templates/a-review-ghost.md', '# A review\n'));
+  assertFails(out, 'frame', 'no artifact "a-review-ghost"');
+});
+
 test('frame: shared packs are not checked', () => {
   const { out } = withBreak('shared-pack', (k) => k.write(
     'skills/shared-pack/templates/ghost.md', '# Ghost\n\nText.\n'));

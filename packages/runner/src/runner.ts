@@ -1,5 +1,7 @@
 // The runner: runs the task's agent against a model session, with
 // only its own prompt, packs and tools, and records the run.
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { MarketingAgentRun, MarketingTask } from "@payroll/contract";
 import {
   marketingGuard, marketingOk, marketingParse, marketingRefuse,
@@ -55,6 +57,13 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
       const t = p.value;
       if (t.client !== client) {
         return marketingRefuse("client-mismatch", "another client's task");
+      }
+      // An agent whose pack is not written has no definition either:
+      // nothing stands in for it.
+      if (!existsSync(path.join(cfg.root, "agents", t.agent, "agent.md"))
+        && !existsSync(path.join(cfg.root, "skills", t.agent, "SKILL.md"))) {
+        return marketingRefuse("unavailable", `The agent ${t.agent} has no `
+          + "pack yet, so it does not run.");
       }
       let agent: AgentFile;
       try { agent = readAgentFile(cfg.root, t.agent); } catch {

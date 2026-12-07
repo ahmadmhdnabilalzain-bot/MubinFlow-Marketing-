@@ -103,5 +103,5 @@ or permit; each date not yet agreed.
 |---|---|---|
 
 Rows: Graphic Designer (cover frame, graphics), Copywriter (captions
-per language).
+per language), Film Editor (the script and the timing of its words).
 ```

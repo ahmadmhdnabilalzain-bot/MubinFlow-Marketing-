@@ -81,7 +81,8 @@ function checkIds(kind, ids) {
 }
 
 // The stage file of the contract package that holds an artifact.
-const REACH = new Set(['social-media-manager', 'seo-specialist']);
+const REACH = new Set(['social-media-manager', 'seo-specialist',
+  'community-manager', 'trend-analyst']);
 const RESULTS = new Set(['optimisation', 'reporting', 'operations']);
 export function stageFile(a) {
   if (a.stage === 'execution') return REACH.has(a.producer) ? 'reach'
