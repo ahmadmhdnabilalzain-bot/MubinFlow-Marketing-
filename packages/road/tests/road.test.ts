@@ -5,6 +5,7 @@
 // end. A step that cannot be walked is named in the account with the
 // two parts that do not fit.
 import { mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, it } from "vitest";
 import { openRoad, type Road } from "../src";
@@ -16,14 +17,19 @@ import {
   clientAnswers, makeMedia, piecesWait, publishAtTheHours, silenceLapses,
   turnMetaOn,
 } from "../src/steps-pieces";
-import { judgementsAndAlarms, thirtyDays } from "../src/steps-days";
+import {
+  answerAlarm, judgementsAndAlarms, learningNote, nextCalendar,
+  nextInvoice, thirtyDays,
+} from "../src/steps-days";
 import { linkBySignIn, setUp, signUp } from "../src/steps-start";
 
 let r: Road;
 beforeAll(async () => { r = await openRoad(); });
 afterAll(async () => {
+  // `ROAD_ACCOUNT=<file>` keeps the account; by default it is written
+  // beside the temporary files, never into the repository
   const file = process.env["ROAD_ACCOUNT"]
-    ?? path.join(__dirname, "..", "out", "ACCOUNT.md");
+    ?? path.join(tmpdir(), "road-account", "ACCOUNT.md");
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, r.acct.page("The road of one client"));
   await r.stop();
@@ -50,4 +56,8 @@ describe("the road", () => {
   it("13 silence lapses", () => silenceLapses(r), T);
   it("14 thirty days", () => thirtyDays(r), 900_000);
   it("15 judged and alarmed", () => judgementsAndAlarms(r));
+  it("16 alarms are answered", () => answerAlarm(r));
+  it("17 a learning note", () => learningNote(r));
+  it("18 the next calendar", () => nextCalendar(r), T);
+  it("19 the month is invoiced", () => nextInvoice(r), T);
 });

@@ -1,5 +1,6 @@
 // Steps 1 to 3: sign-up, set-up, the platforms linked by sign-in.
 import { expect } from "vitest";
+import { capabilityRows } from "./open-client";
 import type { Road } from "./road";
 
 export async function signUp(r: Road) {
@@ -58,6 +59,16 @@ export async function linkBySignIn(r: Road, platform: "x" | "tiktok") {
   const c = await r.w.ports.store.list(r.client, "connection");
   expect(c.ok && c.records.some((x) => x.record.platform === platform
     && x.record.state === "linked")).toBe(true);
+  const before = await r.w.ports.store.list(r.client, "capability",
+    (c) => c.platform === platform);
+  // gap 8: a sign-in links inside the connector, past the port that
+  // writes the capability rows
+  expect(before.ok && before.records.length).toBe(0);
+  const rows = await capabilityRows(r.w, r.client, platform);
   r.acct.add(`Link ${platform}`, `The client signed in with ${platform}; `
-    + "the token is sealed in the database.", { client: r.client });
+    + "the token is sealed in the database.", { client: r.client, rows },
+  rows > 0 ? "host-prod's capability rows (written when a platform is "
+    + "linked through the connector port) and the connectors' sign-in "
+    + "(links inside the connector, past the port): a client who signs "
+    + "in has no capability rows, so nothing is in scope" : undefined);
 }

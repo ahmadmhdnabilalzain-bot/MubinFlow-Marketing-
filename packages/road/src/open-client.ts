@@ -1,49 +1,40 @@
-// WHERE THE ROAD DOES A PART'S WORK. No part of the product writes the
-// records a walk needs beyond what sign-up and set-up keep: the switch
-// (level, plan, pauses), the capabilities of each platform, the cost
-// table, the default mix and the published figures. Only the pilot's
-// seed does, for a client of its own. The road writes them here, from
-// the contract's own fixtures, as the operator's hand would, and the
-// account says so. This is the first gap of the road.
-import {
-  marketingDemoCapabilities, marketingFixture,
-} from "@payroll/marketing/marketing";
+// What the road does for a part that does not do it. The host opens a
+// client (`openClient`) and writes each platform's capability rows when
+// it is linked through the connector port; a platform the client signs
+// in to is linked inside the connector, past the port, so no row is
+// written. The road writes them, as the port's own `link` would have.
 import type { World } from "./world";
 
-export async function openClient(w: World, client: string, by: {
-  userId: string; name: string; role: string }) {
-  const { store } = w.ports;
-  const at = w.time.iso();
-  const day = at.slice(0, 10);
-  const put = async (c: string, rec: object) => {
-    const r = await store.create(client, c as never, rec as never);
-    if (!r.ok && r.code !== "exists") throw new Error(`${c}: ${r.message}`);
-  };
-  await put("switch", { ...marketingFixture("switch"), client,
-    review: "on", planApproved: false, pauses: [], level: 0,
-    changedAt: at, changedBy: by });
-  await put("cost-table", marketingFixture("cost-table"));
-  await put("default-mix", marketingFixture("default-mix"));
-  await put("published-figures", { version: 1, updatedOn: day, rows: [] });
-  // The platforms' stated limits are the operator's data: no connector
-  // supplies a capability row or a quota (gaps 8 and 11). Each demo
-  // row gets a day quota, and X gets rows of its own.
+/** Writes the capability rows a platform's connector gives for a
+ * client, as `withCapabilities` does at a link (gap 8). */
+export async function capabilityRows(w: World, client: string,
+  platform: string) {
+  const rows = await w.ports.connector.capabilities(client,
+    platform as never);
+  if (!rows.ok) throw new Error(rows.message);
+  for (const rec of rows.capabilities) {
+    const r = await w.ports.store.create(client, "capability", rec);
+    if (!r.ok && r.code !== "exists") throw new Error(r.message);
+  }
+  return rows.capabilities.length;
+}
+
+/** WHERE THE ROAD DOES A PART'S WORK (gap 11). The connectors' own
+ * capability rows state no day quota for publishing, and the worker
+ * holds an action on a platform with no stated limit (`no-limit-known`).
+ * The operator enters each platform's limit; the road does it here. */
+export async function statedLimits(w: World, client: string) {
   const quota = { amount: 100, per: "day", heldBy: "account" };
-  const source = { page: "https://docs.example/x", date: day };
-  for (const c of marketingDemoCapabilities({})) {
-    await put("capability", c.operation === "publish" ? { ...c, quota }
-      : c);
+  const l = await w.ports.store.list(client, "capability",
+    (c) => c.operation === "publish");
+  if (!l.ok) throw new Error(l.message);
+  let n = 0;
+  for (const x of l.records) {
+    if (x.record.quota) continue;
+    const r = await w.ports.store.replace(client, "capability",
+      { ...x.record, quota } as never, x.version);
+    if (!r.ok) throw new Error(r.message);
+    n += 1;
   }
-  for (const kind of ["text", "image", "short-video"]) {
-    await put("capability", { platform: "x", operation: "publish",
-      contentKind: kind, offered: true, source, limits: [], quota,
-      holderConfirmsEachPost: false, consentsToAsk: [] });
-  }
-  for (const operation of ["read", "readResults"]) {
-    await put("capability", { platform: "x", operation, offered: true,
-      source, limits: [], holderConfirmsEachPost: false,
-      consentsToAsk: [] });
-  }
-  return { opened: ["switch", "cost-table", "default-mix",
-    "published-figures", "capability"] };
+  return n;
 }

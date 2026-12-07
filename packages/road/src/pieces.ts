@@ -12,7 +12,8 @@ const uid = (n: number) =>
   `00000000-0000-4000-8000-${(0xc00000 + n).toString(16)
     .padStart(12, "0")}`;
 
-export type PieceInput = { n: number; platform: "x" | "tiktok";
+export type PieceInput = { n: number; platform: "x" | "tiktok"
+  | "instagram";
   kind: string; media: string[]; words: string; dueAt: string;
   fields?: Record<string, unknown>; slot: string };
 

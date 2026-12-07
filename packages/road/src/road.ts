@@ -2,12 +2,11 @@
 // service, the vendors' scripts, the client, and the account.
 import { freshDb } from "../../host-prod/tests/kit";
 import { accountBook } from "./account";
-import { openSignup } from "./signup";
 import {
   scriptedMeta, scriptedStripe, scriptedTikTok, scriptedXVendor,
 } from "./vendors";
-import { openWorld, ROAD_CONFIG, ROAD_WITH_META }
-  from "./world";
+import type { HostConfigInput } from "@payroll/marketing-host-prod";
+import { openWorld, ROAD_CONFIG, ROAD_WITH_META } from "./world";
 
 export const START = "2026-12-07T05:00:00.000Z";
 export const PERIOD = "2026-12";
@@ -28,7 +27,7 @@ export const WORDS = ["New today at the shop", "New today at the shop",
 
 export type Person = { userId: string; name: string; role: string };
 
-export async function openRoad() {
+export async function openRoad(config: HostConfigInput = ROAD_CONFIG) {
   const db = await freshDb();
   const clock = { followers: 120, metaMs: 0 };
   const x = scriptedXVendor(() => clock.followers);
@@ -42,12 +41,13 @@ export async function openRoad() {
     now: () => clock.metaMs });
   const http = () => ({ x: x.http, tiktok: tiktok.http,
     stripe: stripe.http, meta: meta.http });
-  const w = await openWorld({ db, start: START, config: ROAD_CONFIG,
+  const w = await openWorld({ db, start: START, config,
     http: http() });
-  const r = { db, w, s: await openSignup(w), acct: accountBook(), clock,
-    x, stripe, tiktok, meta, client: "", owner: undefined as
+  const r = { db, w, s: await w.services.signup(), acct: accountBook(), clock,
+    x, stripe, tiktok, meta, period: PERIOD, client: "", owner: undefined as
       Person | undefined, session: "", waiting: [] as any[],
-    pieces: [] as any[], refs: { picture: "", film: "" },
+    pieces: [] as any[], answered: [] as string[],
+    refs: { picture: "", film: "" },
     /** The operator turns Meta on: a second host over the same
      * database, the same clock. */
     async reopenWithMeta() {
@@ -55,7 +55,7 @@ export async function openRoad() {
       await r.w.stop();
       r.w = await openWorld({ db, start: at, config: ROAD_WITH_META,
         http: http() });
-      r.s = await openSignup(r.w);
+      r.s = await r.w.services.signup();
       r.session = r.w.signIn(r.owner!, r.client);
     },
     stop: () => r.w.stop() };

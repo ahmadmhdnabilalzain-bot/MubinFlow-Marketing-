@@ -3,20 +3,22 @@
 export type Entry = { step: string; says: string;
   gap?: string; records: Record<string, unknown> };
 
-/** Breaks a line at spaces so that none is longer than `width`. */
+/** Breaks a line at spaces so that none is longer than `width`; a
+ * word longer than a line is cut. */
 export function wrap(text: string, width = 78, indent = ""): string[] {
+  const room = width - indent.length;
   const out: string[] = [];
   let line = "";
-  for (const word of text.split(/\s+/)) {
-    // a word with no space in it that is longer than a line is cut
-    for (let w = word; w.length > 0;) {
-      const room = width - indent.length;
-      const piece = w.length > room && line === "" ? w.slice(0, room) : w;
-      w = w.slice(piece.length);
-      if ((line === "" ? piece : `${line} ${piece}`).length > room) {
-        out.push(indent + line);
-        line = piece;
-      } else line = line === "" ? piece : `${line} ${piece}`;
+  for (const word of text.split(/\s+/).filter((x) => x !== "")) {
+    let w = word;
+    while (w.length > 0) {
+      if (line !== "" && line.length + 1 + w.length <= room) {
+        line = `${line} ${w}`; w = ""; continue;
+      }
+      if (line !== "") { out.push(indent + line); line = ""; }
+      line = w.slice(0, room);
+      w = w.slice(room);
+      if (w.length > 0) { out.push(indent + line); line = ""; }
     }
   }
   if (line !== "") out.push(indent + line);

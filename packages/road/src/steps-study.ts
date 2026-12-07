@@ -1,16 +1,16 @@
 // Steps 4 to 7: the client is opened, studied, chooses a tier, pays,
 // and the owner answers what waits until the calendar is released.
 import { expect } from "vitest";
+import { marketingFixture } from "@payroll/marketing/marketing";
 import { decide } from "./decide";
-import { openClient } from "./open-client";
-import { PERIOD, type Road } from "./road";
+import type { Road } from "./road";
 
 /** The orchestrator again and again until a walk runs nothing. */
 export async function walk(r: Road, rounds = 40) {
   let ran = 0;
   for (let i = 0; i < rounds; i += 1) {
     const x = await r.w.orchestrator("road-owner").runClient({
-      client: r.client, period: PERIOD });
+      client: r.client, period: r.period });
     if (!x.ok) throw new Error(x.message);
     ran += x.walk.ran.length;
     r.waiting = x.walk.waiting;
@@ -25,13 +25,17 @@ const name = (s: any) => `${s.kind} ${s.artifact} v${s.version}`;
  * screen is approved once, when nothing else is still coming. */
 export async function answerOwner(r: Road) {
   const out: string[] = [];
-  const d = { client: r.client, period: PERIOD };
+  const d = { client: r.client, period: r.period };
   const planOnly = r.waiting.every((x) => x.screen === "plan");
   let planDone = false;
   for (const st of r.waiting) {
     if (st.screen === "plan" && (!planOnly || planDone)) continue;
     if (st.screen === "plan") planDone = true;
-    const x = st.screen === "plan" ? { kind: "plan", card: "pm_demo_a1" }
+    // the plan screen's own list of documents, for this period (the
+    // pilot's helper would take the best of every period)
+    const x = st.screen === "plan" ? { kind: "plan", card: "pm_demo_a1",
+      documents: r.waiting.filter((y) => y.screen === "plan").map((y) => ({
+        artifact: y.artifact, version: y.version })) }
       : st.kind === "client-approve" ? { kind: "approve-document",
         artifact: st.artifact, version: st.version,
         ...(st.key ? { key: st.key } : {}) }
@@ -47,13 +51,32 @@ export async function answerOwner(r: Road) {
   return out;
 }
 
+/** The fixture's cost table, with each figure the operator sets as
+ * their own: a demonstration figure prices no real client. */
+function operatorCosts(r: Road) {
+  const table: any = marketingFixture("cost-table");
+  for (const row of table.rows) {
+    for (const p of row.parts) {
+      if (p.basis !== "demonstration") continue;
+      p.basis = "setting";
+      p.asOf = r.w.time.iso().slice(0, 10);
+      p.source = "the operator's own figure (made up for the road)";
+    }
+  }
+  return table;
+}
+
 export async function openAndStudy(r: Road) {
-  const o = await openClient(r.w, r.client, r.owner!);
-  r.acct.add("Open the client", "The operator's records the walk needs "
-    + "were written by the road: no part writes them.", o,
-  "sign-up and set-up (write the profile, the budget and the scope "
-    + "only) and the walk (reads the switch, the capabilities, the cost "
-    + "table, the default mix and the published figures)");
+  // the walk needs a priced client: the operator sets the cost table
+  // (the demonstration figures stand in for a real operator's)
+  const set: any = await r.w.h.operator.costTable({ userId: "u-op",
+    name: "Operator", role: "operator" }, operatorCosts(r));
+  expect(set.ok, JSON.stringify(set)).toBe(true);
+  const o: any = await r.w.services.openClient(r.client, r.owner);
+  expect(o.ok, JSON.stringify(o)).toBe(true);
+  r.acct.add("Open the client", "The operator set the cost table, and the "
+    + "host opened the client: its switch and a copy of the operator's "
+    + "tables.", { client: r.client, already: o.already });
   const d = await r.w.services.intake.saveDetails({ session: r.session,
     client: r.client, website: "https://rimal.example/", socialLinks: [{
       platform: "instagram", url: "https://instagram.example/rimal" }] });
@@ -72,7 +95,7 @@ export async function openAndStudy(r: Road) {
 }
 
 export async function chooseTier(r: Road) {
-  const d = { client: r.client, period: PERIOD };
+  const d = { client: r.client, period: r.period };
   for (const [kind, artifact] of [["approve-document", "client-brief"],
     ["release-document", "access-checklist"]]) {
     const a: any = await decide(r.w, d, r.session, r.waiting,
@@ -85,7 +108,7 @@ export async function chooseTier(r: Road) {
   tier: "standard" });
   expect(a, JSON.stringify(a)).toMatchObject({ ok: true });
   const b: any = await r.w.ports.store.get(r.client, "period-budget",
-    PERIOD);
+    r.period);
   expect(b.record.via).toBe("tier-choice");
   await walk(r);
   r.acct.add("Tier chosen", "The client approved the recommendation "
@@ -101,7 +124,7 @@ export async function payOrder(r: Road) {
   const p: any = await s.flow.pay(r.client, o.id, {
     success: "https://x.test/ok", cancel: "https://x.test/no" });
   expect(p.ok, JSON.stringify(p)).toBe(true);
-  expect((await s.spend(r.client, o.month)).ok).toBe(false);
+  expect((await s.spend(r.client)).ok).toBe(false);
   const placed = await s.book.order(r.client, o.id);
   const ev = r.stripe.event({ session: placed!.session!, client: r.client,
     period: o.id, amount: o.grossFils, id: "evt_road_1" }, w.time.ms());
@@ -113,7 +136,7 @@ export async function payOrder(r: Road) {
   const again = await w.h.queue.enqueue({ client: r.client, kind:
     "payment-callback", key: "evt_road_1", payload: ev });
   expect(again.unit.id).toBe(u.unit.id);
-  expect(await s.spend(r.client, o.month)).toMatchObject({ ok: true });
+  expect(await s.spend(r.client)).toMatchObject({ ok: true });
   const invs = await s.book.invoices(r.client);
   expect(invs).toHaveLength(1);
   r.acct.add("Order and payment", "The client chose the standard tier "
@@ -121,6 +144,19 @@ export async function payOrder(r: Road) {
     + "hosted page; the provider's call-back went through the queue "
     + "once and an invoice was numbered.", { order: o.id,
     grossFils: o.grossFils, invoice: invs[0]!.number });
+}
+
+/** The owner answers, round by round, until nothing waits. */
+export async function answerUntilPlanned(r: Road) {
+  const rounds: string[][] = [];
+  await walk(r);
+  for (let i = 0; i < 12; i += 1) {
+    const said = await answerOwner(r);
+    rounds.push(said);
+    await walk(r);
+    if (said.length === 0) break;
+  }
+  return rounds.flat();
 }
 
 export async function answerUntilCalendar(r: Road) {

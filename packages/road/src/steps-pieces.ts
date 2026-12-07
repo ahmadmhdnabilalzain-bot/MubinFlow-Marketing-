@@ -3,6 +3,7 @@
 // and the piece nobody answered lapses.
 import { expect } from "vitest";
 import { makeFilm, makePicture, toJpeg } from "./media";
+import { statedLimits } from "./open-client";
 import { bindRelease, enterPiece } from "./pieces";
 import type { Road } from "./road";
 
@@ -58,6 +59,8 @@ export async function piecesWait(r: Road) {
       words: "Our oat flat white is back.", dueAt: at(3) },
     { n: 4, platform: "x", kind: "text", slot: "slot-4", media: [],
       words: "Closing early on Friday.", dueAt: at(4) }];
+  const limited = await statedLimits(r.w, r.client);
+  expect(limited).toBeGreaterThan(0);
   for (const d of defs) r.pieces.push(await enterPiece(r.w, r.client,
     d as never));
   const q: any = await r.w.services.queue.list({ session: r.session,
@@ -68,7 +71,7 @@ export async function piecesWait(r: Road) {
   r.acct.add("Pieces wait for the client", "Four pieces (an Instagram "
     + "picture, a TikTok film, two posts on X) wait in the client's "
     + "queue, each shown with the hash of its payload.",
-  { pieces: defs.map((d) => `${d.platform} ${d.kind}`) },
+  { pieces: defs.map((d) => `${d.platform} ${d.kind}`), limited },
   "the piece chain (gap: nothing starts creative-direction), so no "
     + "agent's release_request stored these posts; the road entered the "
     + "post and the held action the call would have stored");
