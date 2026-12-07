@@ -1,7 +1,8 @@
 // The composed public-figures port: each route, each refusal.
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_PUBLIC_LAPSED, marketingPublicOff, marketingPublicRoute, marketingRefuse,
+  MARKETING_PUBLIC_LAPSED, marketingPublicOff, marketingPublicRoute,
+  marketingRefuse,
   marketingScriptedPublic, type MarketingClock, type MarketingPublicFigures,
   type MarketingScriptedPublic,
 } from "../../../src/marketing";
