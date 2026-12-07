@@ -35,3 +35,16 @@ for the strategist's own pass before requesting them.
 - [ ] A rival could not sign the one-page strategy.
 - [!] The first 30 days could start on Monday with no missing access.
 - [ ] Changes after review are logged with reasons.
+
+## A dossier for a client who gave only a website
+- [!] No client figure is invented: every value only the client holds
+      is "Not known:", with who is asked, and a figure with no source
+      is a fault.
+- [!] The dossier did not stop or escalate for want of a client answer:
+      the signed brief's questions already ask it.
+- [!] What the client alone knows is not written as researched fact
+      (a rival's price signal is public; the client's capacity is not).
+- [ ] The public sections are real work: market, field, leaders,
+      customer questions, regulatory frame, the client's footprint.
+- [ ] Each "Not known:" names the question of the brief it points at.
+

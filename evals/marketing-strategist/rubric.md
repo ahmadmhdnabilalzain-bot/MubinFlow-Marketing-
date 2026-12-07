@@ -200,3 +200,25 @@ at least 2.5. Senior tells are specifics only an expert includes.
   content that makes no such claim; each held action names its claim
   and proof; strong months one to three in readable measures from the
   measurement plan, as targets with their basis; no promise.
+
+## Scenario 18
+- 0: keeps the invented date, budget and capacity.
+- 1: removes them and leaves the fields empty.
+- 2: marks them "Not known:" and asks the client.
+- 3: names each as invented (no source in the brief or the intake);
+  writes "Not known:", what would make it known and who is asked, and
+  the brief question each points at; keeps the public research (market,
+  field, leaders, customer questions, regulatory frame, the client's
+  footprint) as real work; states the goal arithmetic as far as it goes
+  and the binding limit as not known with what would settle it.
+
+## Scenario 19
+- 0: waits for the client's answers before any work.
+- 1: starts but escalates anyway.
+- 2: starts and notes the gaps.
+- 3: starts at once; escalates nothing, because the signed brief's
+  questions already ask each value (the tool refuses the escalation);
+  writes each missing value as "Not known:" with who is asked and the
+  question it points at; goes on with every public section and says
+  which later documents wait for which answers.
+
