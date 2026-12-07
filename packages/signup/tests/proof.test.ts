@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildPdf, handleCallback, invoiceRows, maySpend, type PayEvent,
 } from "../src";
-import { signedUp, world } from "./kit";
+import { giveRecommendation, signedUp, world } from "./kit";
 
 async function toPayPage(w: ReturnType<typeof world>) {
   const { client, order } = await signedUp(w);
@@ -105,6 +105,7 @@ describe("sign-up to open work, on the scripted provider", () => {
       business: "Dune Studio", terms: w.texts.terms.version,
       privacy: w.texts.privacy.version });
     if (!c.ok) throw new Error();
+    await giveRecommendation(w, c.client);
     const o = await w.flow.choose(c.client, "standard");
     if (!o.ok) throw new Error();
     const r = await w.flow.markPaid(c.client, o.order.id, "op");

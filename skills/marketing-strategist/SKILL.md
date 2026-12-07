@@ -132,13 +132,13 @@ Templates, one per artifact:
 - [content-pillars](templates/content-pillars.md): read to write it.
 
 Examples, finished work for fixture clients:
-
 - [Daleel dossier](examples/dossier-daleel-home-care.md): a dossier.
-- [Sahaab strategy](examples/strategy-sahaab-clinic.md): regulated.
-- [Rimal strategy](examples/strategy-rimal-roastery.md): e-commerce.
-- [Daleel roadmap](examples/roadmap-daleel-home-care.md): seasonal.
-- [Daleel watch](examples/competitor-watch-daleel.md): a watch.
-- [Tharwa pillars](examples/pillars-tharwa-advisory.md): B2B pillars.
+- [Wadi dossier](examples/dossier-website-only-wadi-dental.md): site only.
+- [Sahaab](examples/strategy-sahaab-clinic.md): regulated.
+- [Roadmap](examples/roadmap-daleel-home-care.md): seasonal.
+- [Watch](examples/competitor-watch-daleel.md): a watch.
+- [Pillars](examples/pillars-tharwa-advisory.md): B2B.
+- [Rimal](examples/strategy-rimal-roastery.md): e-commerce.
 
 Checklists and reference:
 

@@ -62,6 +62,27 @@ CRM or booking records.
     data request that closes it and who owns it. Done when every
     unknown has an owner and a date.
 
+## A client who gave only a website
+
+The brief is signed awaiting the client; the dossier starts all the same.
+Never stop, never escalate a missing answer: the signed brief's questions
+already ask it, and the account manager is never asked to chase it.
+
+1. Research from public sources what is not the client's alone: the
+   market and its size as a range, search demand, seasonality, the
+   leaders and the field, the customer's questions and words, the
+   regulatory frame, and the client's own public footprint (site,
+   profiles, reviews). Done when each section that can be public is full.
+2. Write "Not known:" for each value only the client holds, with what
+   would make it known and who is asked, and name the question of the
+   brief it points at. Done when no client figure is invented, however
+   plausible, and none is left blank.
+3. State the goal arithmetic as far as it goes: the goal in words, the
+   date and budget "Not known:". The binding limit is "Not known:" while
+   capacity and budget are; say what would settle it.
+4. Leave what needs a value to mean anything (the targets, the budget
+   split) to the documents that wait for it; the engine names the fields.
+
 ## Decision points
 
 - Tracking missing or wrong: stop at step 3, raise it with the

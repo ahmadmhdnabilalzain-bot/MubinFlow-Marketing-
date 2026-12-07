@@ -79,11 +79,38 @@ function settle(artifact: string, body: any) {
       "budget.mediaMonthly", group: "money", ask: "How much a month can "
       + "go on advertising?", why: "It sets the size of every plan." }] };
   }
+  if (artifact === "research-dossier" && body.summary) unsaid(body);
   if (artifact === "agency-recommendation" && body.tiers) {
     body.assumed = { assumptions: [{ field: "budget.mediaMonthly",
       assumed: "The sums the client enters at set-up stand for it.",
       because: "The brief says not known: the client enters them." }] };
   }
+}
+
+const NK = (what: string) => ({ notKnown: what, askedOf: "the owner" });
+
+/** A dossier of a client who gave a website only: what only the client
+ * knows is not known, and the public research stands. */
+function unsaid(body: any) {
+  const s = body.summary.goalArithmetic;
+  s.date = NK("The owner states the date");
+  s.monthlyBudget = NK("The owner enters the sums");
+  body.summary.bindingLimit = NK("Capacity and budget are not given");
+  for (const p of body.companyOffer.products) {
+    p.priceAed = NK("The owner sends the price list");
+    p.contributionAed = NK("The owner states the margin");
+  }
+  for (const c of body.companyOffer.capacityLimits) {
+    c.limit = NK("The owner states the capacity");
+  }
+  for (const st of body.funnelBaseline.stages) {
+    st.volume = NK("The booking log");
+    st.rate = NK("The booking log");
+  }
+  const a = body.claimsLimits.approval;
+  a.leadTime = NK("The compliance owner states it");
+  body.claimsLimits.claimSignOff = NK("The owner names the signer");
+  body.claimsLimits.complianceOwner = NK("The owner names the owner");
 }
 
 type Todo = { step: string; artifact: string; version: number };

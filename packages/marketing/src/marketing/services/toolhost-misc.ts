@@ -4,6 +4,7 @@ import type {
   MarketingEscalateInput, MarketingPlatformReadInput,
   MarketingTaskUpdateInput,
 } from "@payroll/contract";
+import { marketingBriefAsks } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingEscalationTodo } from "./orchestrator-todo";
@@ -85,12 +86,44 @@ async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
     replay: !w.ok } }) : marketingToolNo("store-failed", w.message);
 }
 
+const SIGNED = ["signed-off", "released"];
+
+/** The field of the signed brief's questions that the summary names as
+ * missing, or null: a field already asked of the client is no reason
+ * to escalate. The summary names a field by its path or its last word. */
+async function askedField(env: MarketingToolEnv, i: MarketingEscalateInput):
+  Promise<string | null> {
+  if (i.reason !== "missing-input") return null;
+  const { run, ports } = env;
+  const l = await ports.store.list(run.client, "document", (d) =>
+    d.envelope.artifact === "client-brief"
+    && SIGNED.includes(d.envelope.status));
+  const top = l.ok ? l.records.map((r) => r.record).sort((a, b) =>
+    b.envelope.version - a.envelope.version)[0] : undefined;
+  if (top === undefined) return null;
+  const said = i.summary.toLowerCase();
+  const hit = marketingBriefAsks(top.body).find((a) => {
+    const last = a.field.split(".").filter((x) => !/^\d+$/.test(x))
+      .at(-1) ?? a.field;
+    return said.includes(a.field.toLowerCase())
+      || said.includes(last.toLowerCase());
+  });
+  return hit?.field ?? null;
+}
+
 /** `escalate`: a task to an agent, or an inbox item to a person; never
  * both, and never for another client. */
 export async function marketingToolEscalate(env: MarketingToolEnv,
   i: MarketingEscalateInput): Promise<MarketingToolAnswer> {
   if (i.client !== env.run.client) {
     return marketingToolNo("other-client", "not the task's client");
+  }
+  const asked = await askedField(env, i);
+  if (asked !== null) {
+    return marketingToolNo("not-ready", `${asked} is already asked of the `
+      + "client in the signed brief's questions: a missing answer is a "
+      + 'state, not a fault. Write "not known" with who is asked, and go '
+      + "on with the rest of your document");
   }
   const key = marketingKeyedId("escalation", env.run.client,
     env.run.task.id, String(i.to), i.reason,

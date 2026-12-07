@@ -36,6 +36,7 @@ export async function finish(form: FormData) {
     "business"), terms: ok ? text(form, "terms") : "", privacy: ok
     ? text(form, "privacy") : "" });
   if (!r.ok) return back({ step: "business", email, error: r.code });
+  await w.flow.startStudy(r.client);
   const s = (await kit()).signIn({ key: r.owner.userId, client: r.client,
     signer: { ...r.owner, role: "client-owner" } });
   if (!s.ok) return back({ step: "business", email, error: "other" });
