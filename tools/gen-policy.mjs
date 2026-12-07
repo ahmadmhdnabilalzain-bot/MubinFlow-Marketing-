@@ -122,6 +122,12 @@ function lifecycleRow(stage, a, id) {
     + 'true or false');
   const row = { stage };
   for (const k of ROW_KEYS) if (a[k] !== undefined) row[k] = a[k];
+  if (a.needsFields !== undefined) {
+    need(Array.isArray(a.needsFields) && a.needsFields.every((f) =>
+      typeof f === 'string' && f.length > 0), `lifecycle ${id}: `
+      + 'needsFields is not a list of brief field paths');
+    row.needsFields = a.needsFields;
+  }
   row.cadence = a.cadence;
   row.clientApproval = a.clientApproval;
   if (a.waivedBy !== undefined) row.waivedBy = a.waivedBy;

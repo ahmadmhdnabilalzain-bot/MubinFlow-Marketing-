@@ -7,8 +7,10 @@ import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import type { MarketingPost } from "@payroll/contract";
 import type { MetaCtx } from "./ctx";
 import { isId, send, type Ans, type Json, type Who } from "./graph";
-import type { Steps } from "./ledger";
-import { addressOf, bytesOf, isJpeg, kindOfFile } from "./media";
+import { outcomeUnknown, sendOnce, type Steps } from "./ledger";
+import {
+  addressOf, bytesOf, isJpeg, kindOfFile, upTime,
+} from "./media";
 import type { Extra } from "./plan";
 import type { Session } from "./session";
 
@@ -86,7 +88,7 @@ async function container(c: Cx, name: string, file: string,
 async function upload(c: Cx, id: string, bytes: Uint8Array) {
   const r = await send(c.ctx, c.w, c.token, { method: "POST", path: id,
     url: `https://rupload.facebook.com/ig-api-upload/${c.ctx.version}/${id}`,
-    scheme: "OAuth", headers: { offset: "0",
+    scheme: "OAuth", timeoutMs: upTime(c.ctx), headers: { offset: "0",
       file_size: String(bytes.length) },
     bytes: { data: bytes, type: "application/octet-stream" } });
   return r.ok && r.json.success !== true ? marketingRefuse("platform-error",
@@ -181,14 +183,15 @@ export async function igPublish(ctx: MetaCtx, client: string, s: Session,
   const done = steps.get("media");
   if (done) return marketingOk({ platformPostId: done,
     status: "published" as const });
+  if (steps.pending()) return outcomeUnknown();
   const q = await quota(c);
   if (!q.ok) return q;
   const k = await build(c, p);
   if (!k.ok) return k;
   const w = await waitFor(c, k.id);
   if (!w.ok) return w;
-  await steps.set("publishing", "1");
-  const r = await post(c, `${c.ig}/media_publish`, { creation_id: k.id });
+  const r = await sendOnce(steps, "publish", () => post(c,
+    `${c.ig}/media_publish`, { creation_id: k.id }));
   if (!r.ok) return r;
   const id = idOf(r.json);
   if (!id) return unsafe();

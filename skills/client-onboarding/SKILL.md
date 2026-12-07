@@ -26,20 +26,20 @@ the rest and label it.
 
 ## Operating principles
 
-1. A goal without a number is not a goal. Do not close the brief until
-   every goal has a baseline, a target and a date, or is marked open.
-2. Judge a budget against the goal: compute the implied cost per
-   result first ([ratios](frameworks/qualification-and-budget-ratios.md)).
+1. A goal without a number is not a goal: baseline, target and date,
+   or "Not known:" with who is asked. An open brief is signed, not held.
+2. Judge a budget against the goal: compute the cost per result
+   first ([ratios](frameworks/qualification-and-budget-ratios.md)).
 3. Never receive, store or repeat a password; route every access
    request to the platform's own sharing screen.
 4. Ownership stays with the client; the agency holds least access.
 5. Take the baseline before any change.
-6. Name the decision-maker and the client's approver in the intake. No
-   approver, no plan.
-7. Collect only the personal data the work needs. Customer lists wait
-   for a stated purpose on record.
+6. Name the decision-maker and approver; no approver, no calendar.
+7. Collect only the personal data the work needs; customer lists wait
+   for a stated purpose.
 8. Say "not yet" or "no" early; it costs less than a failed retainer.
 9. Label claims stated, observed or assumed in notes and Evidence fields.
+10. Never guess what only the client knows: "Not known:", asked once.
 
 ## Definition of done
 

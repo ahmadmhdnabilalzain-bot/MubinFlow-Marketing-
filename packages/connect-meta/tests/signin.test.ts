@@ -8,6 +8,7 @@ import { at, CLIENT, healthy, json, rig } from "./wkit";
 
 const APP_ID = "424242", APP_SECRET = "s3cret-" + Math.random();
 const REDIRECT = "https://app.example.com/connect/meta";
+const SEAT = "seat-owner-1";
 
 async function build(days = 60, withApp = true, echo = false) {
   const calls: URL[] = [];
@@ -25,7 +26,8 @@ async function build(days = 60, withApp = true, echo = false) {
     const kind = u.searchParams.get("grant_type") ? "LONG" : "SHORT";
     return json(200, { access_token: `${kind}-${n}-${"x".repeat(12)}`,
       expires_in: days * 86_400 });
-  })], undefined, () => withApp ? { app } : {});
+  })], undefined, () => ({ redirectUris: [REDIRECT],
+    ...(withApp ? { app } : {}) }));
   const seal = async (v: string) => ((await r.host.ports.secrets.seal(
     "operator", { purpose: "platform-app", value: v })) as any).ref;
   app.idRef = await seal(APP_ID);
@@ -33,10 +35,11 @@ async function build(days = 60, withApp = true, echo = false) {
   const link = r.host.capabilities.link;
   const go = async () => {
     const a: any = await r.signIn.address(CLIENT,
-      { platform: "instagram", redirectUri: REDIRECT });
+      { platform: "instagram", redirectUri: REDIRECT, seat: SEAT });
     return { a, finish: (extra: object = {}) => r.signIn.complete(link,
-      CLIENT, { state: a.state, code: "CODE-123456",
-        accountLabelData: "Bakery", consents, ...extra }) };
+      CLIENT, { state: a.state, code: "CODE-123456", seat: SEAT,
+        expectedHandle: "demobakery", accountLabelData: "Bakery",
+        consents, ...extra } as never) };
   };
   return { r, calls, go, link };
 }
@@ -60,15 +63,18 @@ describe("sign-in address", () => {
   it("with no application given it names what is missing", async () => {
     const { r } = await build(60, false);
     const a: any = await r.signIn.address(CLIENT, { platform: "instagram",
-      redirectUri: REDIRECT });
+      redirectUri: REDIRECT, seat: SEAT });
     expect(a).toMatchObject({ ok: false, code: "not-linked" });
     expect(a.message).toContain("platform-app");
   });
   it("refuses a return address that is not https", async () => {
     const { r } = await build();
     expect(await r.signIn.address(CLIENT, { platform: "instagram",
-      redirectUri: "http://x.example/cb" })).toMatchObject({ ok: false,
-      code: "invalid-input" });
+      redirectUri: "http://x.example/cb", seat: SEAT }))
+      .toMatchObject({ ok: false, code: "invalid-input" });
+    expect(await r.signIn.address(CLIENT, { platform: "instagram",
+      redirectUri: "https://elsewhere.example/cb", seat: SEAT }))
+      .toMatchObject({ ok: false, code: "invalid-input" });
   });
 });
 
@@ -104,13 +110,41 @@ describe("sign-in return", () => {
       expect((await finish() as any).ok).toBe(true);
       expect(await finish()).toMatchObject({ ok: false,
         code: "invalid-input" });
+      const more = { code: "CODE-123456", seat: SEAT, expectedHandle:
+        "demobakery", accountLabelData: "x", consents };
       expect(await r.signIn.complete(link, "other-client", { state:
-        a.state, code: "CODE-123456", accountLabelData: "x",
-      consents })).toMatchObject({ ok: false, code: "invalid-input" });
+        a.state, ...more } as never)).toMatchObject({ ok: false,
+        code: "invalid-input" });
       expect(await r.signIn.complete(link, CLIENT, { state: "made-up",
-        code: "CODE-123456", accountLabelData: "x", consents }))
-        .toMatchObject({ ok: false, code: "invalid-input" });
+        ...more } as never)).toMatchObject({ ok: false,
+        code: "invalid-input" });
     });
+  it("two completes at once: one passes", async () => {
+    const { go, calls } = await build();
+    const { finish } = await go();
+    const [x, y]: any[] = await Promise.all([finish(), finish()]);
+    expect([x.ok, y.ok].filter(Boolean)).toHaveLength(1);
+    expect(calls).toHaveLength(2);
+  });
+  it("the seat that began it must be the seat that completes it",
+    async () => {
+      const { go, calls } = await build();
+      const { finish } = await go();
+      expect(await finish({ seat: "seat-other" })).toMatchObject({
+        ok: false, code: "invalid-input" });
+      expect(calls).toHaveLength(0);
+      expect((await finish() as any).ok).toBe(true);
+    });
+  it("completing names the account the client entered", async () => {
+    const { go, calls } = await build();
+    const { finish } = await go();
+    const none: any = await finish({ expectedHandle: undefined });
+    expect(none).toMatchObject({ ok: false, code: "invalid-input" });
+    expect(none.message).toContain("expectedHandle");
+    expect(calls).toHaveLength(0);
+    expect((await finish({ expectedPage: "Demo Bakery",
+      expectedHandle: undefined }) as any).ok).toBe(true);
+  });
   it("a state lapses after ten minutes", async () => {
     const { go, r } = await build();
     const { finish } = await go();
@@ -125,6 +159,7 @@ describe("sign-in return", () => {
     expect(a.ok).toBe(false);
     expect(a.message).toContain("[token]");
     expect(a.message).not.toContain(APP_SECRET);
+    expect(a.message).not.toContain("CODE-123456");
   });
   it("a link to another account than entered is refused", async () => {
     const { go } = await build();

@@ -133,6 +133,8 @@ export type Send = {
   /** A whole address, for an upload host (its path is checked by the
    * caller: identifiers are digits). */
   url?: string;
+  /** A time limit of its own, for an upload. */
+  timeoutMs?: number;
   headers?: Record<string, string>;
 };
 
@@ -143,9 +145,9 @@ export async function send(ctx: MetaCtx, w: Who, token: string, c: Send,
   also: string[] = []): Ans<{ json: Json }> {
   const wait = await waiting(ctx, w);
   if (!wait.ok) return wait;
-  ctx.known.add(token);
-  also.forEach((t) => ctx.known.add(t));
-  const secrets = [...ctx.known];
+  ctx.known.add(w.client, w.platform, token);
+  also.forEach((t) => ctx.known.add(w.client, w.platform, t));
+  const secrets = ctx.known.list(w.client, w.platform);
   const qs = new URLSearchParams(Object.entries(c.query ?? {})
     .map(([k, v]) => [k, String(v)]));
   const url = c.url ?? `${c.host ?? "https://graph.facebook.com"}/`
@@ -158,7 +160,8 @@ export async function send(ctx: MetaCtx, w: Who, token: string, c: Send,
   let res: HttpResponse;
   try {
     if (ctx.slow) await (ctx.o.sleep ?? sleep)(SLOW_GAP_MS);
-    res = await ctx.http({ method: c.method, url, maxBytes:
+    res = await ctx.http({ method: c.method, url,
+      ...(c.timeoutMs ? { timeoutMs: c.timeoutMs } : {}), maxBytes:
       ctx.o.maxBytes ?? DEFAULT_MAX_BYTES, ...(body ? { body } : {}),
     headers: { ...(token ? { authorization:
       `${c.scheme ?? "Bearer"} ${token}` } : {}),

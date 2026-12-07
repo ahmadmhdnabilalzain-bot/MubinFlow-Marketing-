@@ -18,9 +18,10 @@ director signs. You do not rewrite another discipline's content.
        does now; `after-connection` names the connection;
        `not-yet` is said plainly. Check each against the product's
        services, not against what the actions' makers expect.
-3. [!] The three tiers agree with the product's sizing for their sums:
-       pieces a week by kind are the sizing's, not a guess. A tier
-       that names more than the sizing gives is returned.
+3. [!] Each tier is a plan: by platform, the pieces a week with a
+       reason, inside the product's sizing as its ceiling and inside
+       what an account keeps. A tier that states the ceiling as its
+       plan is returned.
 4. [!] Everything that needs the client's access (site, tags, ad
        accounts, email platform, social logins) is listed once, with
        who asks and by when; nothing is scheduled before its access.

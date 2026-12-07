@@ -350,6 +350,9 @@
           "holdsWhen": "client"
         }
       ],
+      "needsFields": [
+        "people.approver"
+      ],
       "cadence": "monthly",
       "clientApproval": "always",
       "release": true,

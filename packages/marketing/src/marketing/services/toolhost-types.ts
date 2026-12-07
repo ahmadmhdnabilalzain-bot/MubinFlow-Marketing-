@@ -9,6 +9,8 @@ import {
   type MarketingToolCode,
 } from "../ports";
 import type { MarketingFlagger } from "./flagger";
+import type { MakeAttempts } from "./make-attempts";
+import type { MakeRoute } from "./make-routes";
 
 /** Why a tool call is refused; the message begins with the reason. */
 export const MARKETING_TOOL_REASONS = [
@@ -18,6 +20,8 @@ export const MARKETING_TOOL_REASONS = [
   "no-link", "over-quota", "facts-unreadable", "store-failed",
   "internal", "arabic-unknown", "not-ready", "arabic-review-missing",
   "render-refused", "not-rendered", "not-connected", "over-size",
+  "plan-refused", "redo-refused", "make-refused",
+  "key-used", "already-decided", "not-usable",
   "not-offered", "source-refused", "site-refused",
 ] as const;
 /** A reason a tool call is refused. */
@@ -52,6 +56,9 @@ export type MarketingToolOptions = {
   /** The multiplier and today's rate, for sizing a plan. None: no
    * sizing, and nothing is enforced by it. */
   pricing?: MarketingPricing;
+  /** `media_make`: where attempts are kept (in memory if unset) and
+   * the route table (the marketing package's own if unset). */
+  make?: { attempts?: MakeAttempts; routes?: readonly MakeRoute[] };
 };
 
 /** Everything a tool needs. */

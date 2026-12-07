@@ -17,6 +17,22 @@ export function kindOfFile(ref: string): FileKind | undefined {
 /** Instagram takes JPEG pictures only (the media page). */
 export const isJpeg = (ref: string) => /\.jpe?g$/i.test(ref);
 
+/** The most bytes of a file by platform and kind, from the platforms'
+ * own pages and the delivery profiles (an Instagram picture 8 MB, an
+ * Instagram film 300 MB, a Page picture 10 MB); a Page film has no
+ * stated limit, so a wide one is kept. */
+const LIMITS = {
+  instagram: { image: 8_000_000, video: 300_000_000 },
+  facebook: { image: 10_000_000, video: 1_000_000_000 },
+} as const;
+
+/** The limit of a kind on a platform, an option over the default. */
+export function limitOf(ctx: MetaCtx, platform: "instagram" | "facebook",
+  kind: string): number {
+  const k = kind === "video" ? "video" : "image";
+  return ctx.o.fileLimits?.[platform]?.[k] ?? LIMITS[platform][k];
+}
+
 /** The bytes of a file, after the checker has passed it. */
 export async function bytesOf(ctx: MetaCtx, client: string,
   platform: "instagram" | "facebook", kind: string, ref: string):
@@ -25,15 +41,21 @@ export async function bytesOf(ctx: MetaCtx, client: string,
     return marketingRefuse("operation-not-offered", "no file store was "
       + "given, so no file can be sent");
   }
+  if (!ctx.o.check) {
+    return marketingRefuse("operation-not-offered", "no file checker was "
+      + "given, so no file can be sent");
+  }
   const f = await ctx.o.files.read(client, ref);
   if (!f.ok) return marketingRefuse("invalid-input",
     `the file ${ref} could not be read: ${f.message}`);
-  if (ctx.o.check) {
-    const c = await ctx.o.check({ client, platform, kind, file: ref,
-      bytes: f.bytes });
-    if (!c.ok) return marketingRefuse("invalid-input", `the file ${ref} `
-      + `fails its profile: ${c.differences.join("; ")}`);
-  }
+  const max = limitOf(ctx, platform, kind);
+  if (f.bytes.length > max) return marketingRefuse("invalid-input",
+    `the file ${ref} is ${f.bytes.length} bytes; ${platform} takes at `
+    + `most ${max} for this kind`);
+  const c = await ctx.o.check({ client, platform, kind, file: ref,
+    bytes: f.bytes });
+  if (!c.ok) return marketingRefuse("invalid-input", `the file ${ref} `
+    + `fails its profile: ${c.differences.join("; ")}`);
   return marketingOk({ bytes: f.bytes });
 }
 
@@ -70,3 +92,6 @@ export function multipart(fields: Record<string, string>, file: {
   for (const p of parts) { out.set(p, at); at += p.length; }
   return { data: out, type: `multipart/form-data; boundary=${edge}` };
 }
+
+/** The time limit of an upload. */
+export const upTime = (ctx: MetaCtx) => ctx.o.uploadTimeoutMs ?? 600_000;

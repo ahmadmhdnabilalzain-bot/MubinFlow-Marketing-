@@ -12,7 +12,7 @@ import type { MetaCtx } from "./ctx";
 import { fbPublish } from "./fb-publish";
 import { send, type Ans } from "./graph";
 import { igPublish } from "./ig-publish";
-import { once } from "./ledger";
+import { once, sendOnce } from "./ledger";
 import { extrasOf } from "./plan";
 import { openSession } from "./session";
 
@@ -46,14 +46,26 @@ async function publish(ctx: MetaCtx, client: string,
   if (post.words !== undefined && !marketingIsPlainText(post.words)) {
     return bad("words that could hold a card number");
   }
-  const x = extrasOf(post, post.platform);
+  const plat = post.platform;
+  const x = extrasOf(post, plat);
   if (typeof x === "string") return bad(`platform field ${x}`);
   const o = await openSession(ctx, client, post.platform);
   if (!o.ok) return o;
-  return once(ctx, client, i.idempotencyKey, "publish", i, (steps) =>
-    post.platform === "instagram"
-      ? igPublish(ctx, client, o.session, post, x, steps)
-      : fbPublish(ctx, client, o.session, post, x, steps));
+  return once(ctx, client, i.idempotencyKey, "publish", i, async (steps) => {
+    const r = post.platform === "instagram"
+      ? await igPublish(ctx, client, o.session, post, x, steps)
+      : await fbPublish(ctx, client, o.session, post, x, steps);
+    if (r.ok) await noted(ctx, client, plat, r.platformPostId);
+    return r;
+  });
+}
+
+/** Notes that this connector published a post, so that it alone is
+ * removed by an id it recorded. */
+async function noted(ctx: MetaCtx, client: string, platform: Plat,
+  id: string) {
+  await ctx.ledger.put(client, `published:${id}`, { shape: "",
+    op: "published", steps: { platform } });
 }
 
 async function removePost(ctx: MetaCtx, client: string, i: {
@@ -65,6 +77,10 @@ async function removePost(ctx: MetaCtx, client: string, i: {
   if (i.platform !== "facebook") return bad("platform");
   const id = i.platformPostId;
   if (typeof id !== "string" || !FB_POST.test(id)) return bad("post id");
+  const known = await ctx.ledger.get(client, `published:${id}`);
+  if (known?.steps.platform !== "facebook") return marketingRefuse(
+    "not-found", "this connector did not publish that post for this "
+    + "client");
   const o = await openSession(ctx, client, "facebook");
   if (!o.ok) return o;
   return once(ctx, client, i.idempotencyKey, "removePost", i, async () => {
@@ -96,9 +112,10 @@ async function talk(ctx: MetaCtx, client: string, i: {
   if (!o.ok) return o;
   const p = i.platform;
   return once(ctx, client, i.idempotencyKey, reply ? "reply" : "moderate",
-    i, async () => reply ? replyTo(ctx, client, o.session, p, c.comment,
-      String(i.words)) : moderateOn(ctx, client, o.session, p, c.comment,
-      i.action as "hide"));
+    i, async (steps) => reply ? sendOnce(steps, "reply", () => replyTo(
+      ctx, client, o.session, p, c.comment, String(i.words)))
+      : moderateOn(ctx, client, o.session, p, c.comment,
+        i.action as "hide"));
 }
 
 /** The writing operations offered. */

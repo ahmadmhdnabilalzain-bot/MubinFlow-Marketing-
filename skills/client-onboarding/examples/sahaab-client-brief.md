@@ -148,8 +148,8 @@ trusts.
 | Instagram followers | 8,100 followers | Profile, 2026-12-06 | trusted |
 | Google rating | 4.3 stars | Business Profile, 2026-12-06 | trusted |
 | Google reviews | 212 reviews | Business Profile, 2026-12-06 | trusted |
-| Search clicks | Not known: from export | Search Console, 16 mo | partial |
-| Site visits | Not known: GA4 starts 2026-12-06 | GA4, from install | broken |
+| Search clicks | Not known: export; analyst asked | Search Console | partial |
+| Site visits | Not known: GA4 starts 2026-12-06; analyst | GA4 | broken |
 | Booking events | 0 events | GA4, page views only | broken |
 
 ## 12. Constraints and permits
@@ -163,6 +163,34 @@ trusts.
   2026-12-11.
 - Blackout dates: Not known: Faisal lists clinic closures by
   2026-12-11.
+
+## 13. Questions for the client
+- `snapshot.licenceNumber` (access): What is your trade licence number? Why:
+  It goes on every document that names you.
+- `snapshot.phone` (business): Which phone number do customers call? Why: We
+  copy it from your site; you confirm.
+- `snapshot.customerLanguageShare` (customers): What share of customers speak
+  Arabic, and English? Why: It sets the language of each piece.
+- `goalTargetCeilingLeadDefinition.capacityCeiling` (business): How many
+  patients can you serve a month? Why: A target above capacity makes a queue.
+- `budget.vatBasis` (money): Are your budget figures with VAT or without? Why:
+  Otherwise a fifth could be counted wrongly.
+- `competitors.3.siteAddress` (customers): Which clinic did Dr Reem mean, and
+  its website? Why: We study it only from what it publishes.
+- `offerAndSalesProcess.pricePoints.1.amount` (money): Please send the
+  programme price list. Why: We cannot judge a booking's cost without it.
+- `channelsAndHistory.claimedResults` (business): What did earlier marketing
+  bring, as you recall? Why: It shows what to test first.
+- `baseline.numbers.4.value` (access): Please export the last 90 days of
+  bookings. Why: Every target is measured from this line.
+- `baseline.numbers.5.value` (access): When did booking tracking start? Why:
+  Until it runs, no result can be read.
+- `constraintsAndPermits.permits.0.number` (access): What is the advertisement
+  licence number? Why: No paid advertising runs before it.
+- `constraintsAndPermits.capacityLimits` (business): How many doctor hours a
+  month take new patients? Why: It sets the ceiling of every plan.
+- `constraintsAndPermits.blackoutDates` (business): On which dates is the
+  clinic closed? Why: We keep posts off those dates.
 
 ## Open items
 | Item | Owner | Due |
