@@ -182,5 +182,9 @@ plan screen in `apps/web`.
 
 ## Out of scope
 
-Prices (they follow measured costs); connectors; `HANDOVER.md`,
-`LEDGER.md`.
+How a price is worked out (`docs/briefs/p2-prices-shown.md`,
+branch `claude/p2-prices-shown`, another worker: the proposal
+shows each option's total for the month and each category's
+total from that unit's figures, `LEDGER.md` 4bo; build the
+places for them and refuse a proposal shown to a client without
+totals); connectors; `HANDOVER.md`, `LEDGER.md`.

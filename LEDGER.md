@@ -2154,3 +2154,24 @@ and the cost definitely shouldnt be mentioned to the client".
 - This joins the hidden-names rule (`LEDGER.md` 4bh): the host
   refuses such a statement in any document or screen a client
   reads; the operator's console keeps showing them.
+
+### 4bo. Every option carries its total price (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-55.md`. This replaces
+"prices to follow" (the outcome of `claude/p2-costs-measured`).
+
+- **Each of the three options states its total price** for a
+  month, in AED, with the total of each category beside its
+  count (`LEDGER.md` 4bh). A proposal with no total is not shown
+  to a client.
+- **The price is five times the whole cost of every paid
+  interface used to deliver exactly what the option lists**:
+  the agents' own model use for each piece and for the month's
+  account work, generation at the attempts the rules allow,
+  finishing, viewing and reading.
+- **The cost is estimated exactly, from two sources only**: what
+  a real run measured, and a provider's own price table read on
+  a stated day. A cost row built from these is an estimate and
+  may price a client; a demonstration figure still may not. An
+  estimate is replaced by observed cost as pieces are made.
