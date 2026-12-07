@@ -42,13 +42,15 @@ describe("tool host: review_record", () => {
       .toEqual(["creative-director:agree"]);
     expect(e.status).toBe("in-review");
   });
-  it("needs a note for anything but agree", async () => {
+  it("makes a change of a blocking point", async () => {
     const r = await m2aRig();
     await strategy(r);
     expect(said(await review(r, "creative-director", "change")))
-      .toMatch(/^bad-input/);
-    expect((await review(r, "creative-director", "change",
-      { note: "Tighten it." })).ok).toBe(true);
+      .toMatch(/^move-refused: The points make this review agree/);
+    expect((await review(r, "creative-director", "change", { note:
+      "Tighten it.", points: [{ id: "cd-1", text: "Tighten it.",
+        rule: "the strategy is specific", kind: "blocking",
+        ground: "fact" }] })).ok).toBe(true);
   });
   it("refuses a second review by the same reviewer", async () => {
     const r = await m2aRig();

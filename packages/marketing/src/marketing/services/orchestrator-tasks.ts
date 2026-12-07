@@ -48,8 +48,16 @@ function openItems(s: MarketingStep, v: MarketingView): string[] {
  * have been, and the reviewers who asked for a change or objected. */
 function returned(s: MarketingStep, v: MarketingView):
   MarketingReturned | undefined {
-  const d = s.kind === "submit" ? docOf(s, v) : undefined;
+  const d = s.kind === "submit" || s.kind === "review"
+    ? docOf(s, v) : undefined;
   if (!d) return undefined;
+  if (s.kind === "review") {
+    const own = (d.envelope.ledger ?? []).filter((p) => p.by === s.by
+      && p.state === "open" && p.kind === "blocking")
+      .map((p) => `${p.id}: ${p.text.slice(0, 160)}`);
+    return own.length === 0 ? undefined : { status: d.envelope.status,
+      by: [], notes: [], own };
+  }
   const row = marketingCatalogueEntry(s.artifact);
   const by: string[] = [];
   if (row?.signOff) by.push(row.signOff);
@@ -57,7 +65,10 @@ function returned(s: MarketingStep, v: MarketingView):
   const notes = d.envelope.reviews.filter((r) => r.verdict !== "agree")
     .slice(0, 6).map((r) => `${r.by} said ${r.verdict}`
       + (r.note === undefined ? "" : `: ${r.note.slice(0, 200)}`));
-  return { status: d.envelope.status, by, notes };
+  const blocking = (d.envelope.ledger ?? []).filter((p) =>
+    p.state === "open" && p.kind === "blocking").slice(0, 12)
+    .map((p) => `${p.id} (${p.by}): ${p.text.slice(0, 160)}`);
+  return { status: d.envelope.status, by, notes, blocking };
 }
 
 /** Makes the step's task if it is not there, in one transaction, and

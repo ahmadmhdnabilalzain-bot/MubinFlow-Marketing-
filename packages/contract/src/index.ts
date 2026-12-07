@@ -95,6 +95,7 @@ export * from "./marketing-fields-b7b";
 export * from "./marketing-id";
 export * from "./marketing-lifecycle";
 export * from "./marketing-org";
+export * from "./marketing-points";
 export * from "./marketing-policy";
 export * from "./marketing-product";
 export * from "./marketing-product-action";
