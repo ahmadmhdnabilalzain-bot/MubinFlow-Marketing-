@@ -11,7 +11,7 @@
   before-and-after sheet is a final-engine render, not a draft
 - Piece id: c0155
 
-## look
+## Look
 - Name and version: warm-roast v2, 2027-03-08. v2 lowered the warm push
   from +350 K to +250 K after v1 moved the cup's crema out of its
   reference.
@@ -32,7 +32,7 @@
   0.3 per cent; probe shows BT.709 on all three tags; phone views at
   half and full brightness: face and crema legible in both.
 
-## perShot
+## Per shot
 
 - s1: hero yes; exposure +0.2 stop, balance -80 K; CDL in rec709;
   cures: banding in the sky behind the roaster, grain 1.5 per cent.
@@ -43,7 +43,7 @@
 
 All three shots take the look LUT after their CDL.
 
-## skin
+## Skin
 - Woman on the rooftop (s3), MST 6: skin angle 121 degrees (line near
   123), level 41 per cent (band for darker skin 25 to 50), chroma 27
   per cent. The abaya floor held at 5 per cent so its edge stays
@@ -54,7 +54,7 @@ All three shots take the look LUT after their CDL.
   passed; ashy highlight at full brightness noted and cured by lowering
   the highlight lift by 3 per cent.
 
-## consistency
+## Consistency
 - Sheet: `rimal_c0155_grade-sheet_v2.png`, three frames per shot at 25,
   50 and 75 per cent, original left and graded right, same crop, skin
   and neutral patches shown large; page two is the three shots in cut
@@ -66,8 +66,20 @@ All three shots take the look LUT after their CDL.
   deviation 0.6, 0.4, 0.9 per cent (all under 1.5).
 - Gaps: s1 luma 42 against s2 43 and s3 42: inside 3 per cent. None
   outside the tolerance.
-- Open: s1 sky banding is cured to a level a phone does not show at
-  full brightness, but a re-encode may bring it back; sent to the
-  `generation-specialist` with the frame and a request for a steadier
-  gradient if a retake is already needed for another reason. No retake
-  asked for this alone.
+
+## Open issues
+- s1 sky banding is cured to a level a phone does not show at
+    full brightness, but a re-encode may bring it back; sent to the
+    `generation-specialist` with the frame and a request for a steadier
+    gradient if a retake is already needed for another reason. No retake
+    asked for this alone.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Retake if banding shows after re-encode | `colourist` | - |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `film-editor` | takes the graded shots into the final | - |

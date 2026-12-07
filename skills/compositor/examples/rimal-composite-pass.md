@@ -51,13 +51,13 @@
   - Before: `ref/S7-before-sheet.png` (frames 331, 360, 390).
   - After: `ref/S7-after-sheet.png` (frames 331, 360, 390).
 
-## Outcomes
+Outcomes:
 - Shots in the rough cut: 9.
 - Done: 3; Held: 0; Changed shot: 0; Declined: 0; No work: 6. The five
   add up to the shots in the cut.
 - Paid tasks: None.
 
-## Labels and records
+Labels and records:
 - Generated or altered content to label: S1 to S9 hold generated
   picture; the Social Media Manager applies the current label of each
   platform before release.

@@ -132,11 +132,10 @@ Templates, checklists, examples:
 - [generation-plan](templates/generation-plan.md): read to assemble the plan.
 - [Before submit](checklists/before-submit.md): read before every request.
 - [Plan review](checklists/plan-review.md): read before sending the plan.
-- [Roastery film](examples/rimal-film-three-shots.md):
-  read for a three-shot film.
+- [Roastery film](examples/rimal-film-three-shots.md): a three-shot film.
 - [Clinic pictures](examples/sahaab-picture-set.md): read for a regulated set.
-- [Home care and advisory](examples/daleel-tharwa-set.md):
-  read for a changed shot.
+- [Technician](examples/daleel-technician-plate.md): a changed shot.
+- [Advisory post](examples/tharwa-vat-post.md): no word asked of a model.
 Role files:
 
 - [UAE angle](uae.md): read for language, law, season.

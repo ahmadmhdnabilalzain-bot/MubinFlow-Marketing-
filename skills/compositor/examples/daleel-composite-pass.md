@@ -54,13 +54,13 @@
   - Before: `ref/S6-before-sheet.png` (frames 301, 345, 390).
   - After: `ref/S6-after-sheet.png` (frames 301, 345, 390).
 
-## Outcomes
+Outcomes:
 - Shots in the rough cut: 8.
 - Done: 2; Held: 1; Changed shot: 0; Declined: 0; No work: 5. The five
   add up to the shots in the cut.
 - Paid tasks: A7, 3000000 USD micros, inside the asset's estimate.
 
-## Labels and records
+Labels and records:
 - Generated or altered content to label: S1 to S8 hold generated
   picture; S6 was enlarged by a model: noted for the Social Media
   Manager.

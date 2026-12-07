@@ -9,13 +9,6 @@
   `arabic-brand-sheet` v1
 - Sign-off: `creative-director`, 2027-05-11
 
-## Summary
-- Piece id: c0233
-- Job: the 15-second "service before the summer" film for Instagram
-  Reels and Stories in Arabic, made from one long clip and a voice.
-- Story: a technician makes a flat cooler again before the heat.
-- Frame rate: 24 fps, 1080 x 1920; the clip was made at 2160 x 3840.
-
 ## Shots
 
 - s01: asset dal_c0233_a01, in 0, out 60. Full frame, the unit and the
@@ -75,12 +68,8 @@
   dal_c0233_draft_v2.mp4 from the draft engine, `draft: true`; stills at
   each join.
 
-## Changelog
-
-| Version | Date | Change | Asked by |
-|---|---|---|---|
-| 1 | 2027-05-07 | First cut, four shots | `creative-director` |
-| 2 | 2027-05-10 | s04 shortened; s05 added | `quality-reviewer` |
+## Open issues
+Not applicable: nothing is open that the cut cannot hold.
 
 ## Open items
 

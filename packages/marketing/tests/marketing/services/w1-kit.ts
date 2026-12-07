@@ -28,7 +28,8 @@ type Row = Record<string, any>;
 
 /** The calendar fixture, cut to a video slot (English and Arabic) and a
  * picture slot (English). */
-export function calendarBody(): Row {
+export function calendarBody(made: readonly [string, string] =
+  ["studio", "studio"]): Row {
   const b = (loadFixture("content-calendar") as { body: Row }).body;
   const cut = (k: string, f: (r: Row, i: number) => Row) =>
     [0, 1].map((i) => f({ ...(b[k][i] as Row) }, i));
@@ -39,7 +40,7 @@ export function calendarBody(): Row {
     calendarHeader: { ...b["calendarHeader"], month: PERIOD },
     postSlots: set("postSlots", (r) => r),
     postContent: set("postContent", (r, i) => ({ ...r,
-      contentType: i === 0 ? "reel" : "static" })),
+      contentType: i === 0 ? "reel" : "static", made: made[i] })),
     postMessage: set("postMessage", (r, i) => ({ ...r,
       language: i === 0 ? "both" : "en" })),
     postAttentionCase: set("postAttentionCase", (r) => r),

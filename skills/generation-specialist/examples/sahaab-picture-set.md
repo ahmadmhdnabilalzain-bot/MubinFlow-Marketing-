@@ -13,20 +13,6 @@ regulated sector: nothing here is a claim of approval or compliance.
 - Reviews: `quality-reviewer`: agree, 2027-04-13
 - Sign-off: `creative-director`, 2027-04-13
 
-## Piece
-- Piece id: c0311
-- Production plan lines served: P1 (the clinic's welcome), P2 (the
-  morning routine), P3 (the products on the shelf)
-- Money reserved: 2500000
-
-## What changed from the production plan
-The production plan's P4, a before-and-after split of a laser result, is
-not made: the regulator's rules restrict such imagery and outcome claims
-in clinic advertising, and a generated one would be an invented result
-(see `compliance`). Returned to the Graphic Designer with the points
-scored (a face close enough to read, a claim, a comparison) and replaced
-by P3. Review on the production plan: change, 2027-04-11.
-
 ## Assets
 
 ### Asset sk-pic-1
@@ -131,16 +117,6 @@ by P3. Review on the production plan: change, 2027-04-11.
   - top third empty and text-free
 - attempts: 2
 
-## Order
-- Wave 1: sk-pic-1, sk-pic-2, sk-pic-3
-- Wave 2: sk-pic-2c (after sk-pic-2)
-
-## Words on screen
-The clinic's name, the booking line and any offer are laid by the
-renderer from the client's files, in Arabic and English versions of each
-picture. No claim about a result is in any picture; the doctor's review
-of every claim is a step of the piece (Dr Reem).
-
 ## Risks
 - sk-pic-2, the hand: trigger, the hand row refused twice; fall-back, a
   shot of the sink and the bottle only, no hand, cost the same.
@@ -149,6 +125,13 @@ of every claim is a step of the piece (Dr Reem).
   (the `composite-pass`).
 - sk-pic-2c, the gap is the wrong size: trigger, the compositor says so;
   fall-back, regenerate the plate once.
+
+Changed from the production plan: The production plan's P4, a before-and-after
+split of a laser result, is not made: the regulator's rules restrict such
+imagery and outcome claims in clinic advertising, and a generated one would be
+an invented result (see `compliance`). Returned to the Graphic Designer with
+the points scored (a face close enough to read, a claim, a comparison) and
+replaced by P3. Review on the production plan: change, 2027-04-11.
 
 ## Total
 - Total: 1480000, within the reserve of 2500000

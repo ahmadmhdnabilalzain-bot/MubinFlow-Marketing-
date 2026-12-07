@@ -287,49 +287,56 @@
         "contentType": "carousel",
         "pillar": "roastery",
         "job": "trust",
-        "series": "Roast day"
+        "series": "Roast day",
+        "made": "studio"
       },
       {
         "id": "rim_202702_002",
         "contentType": "reel",
         "pillar": "craft",
         "job": "reach",
-        "series": "60-second brew"
+        "series": "60-second brew",
+        "made": "studio"
       },
       {
         "id": "rim_202702_003",
         "contentType": "story-set",
         "pillar": "subscription",
         "job": "action",
-        "series": "one-off"
+        "series": "one-off",
+        "made": "studio"
       },
       {
         "id": "rim_202702_004",
         "contentType": "video",
         "pillar": "craft",
         "job": "reach",
-        "series": "one-off"
+        "series": "one-off",
+        "made": "studio"
       },
       {
         "id": "rim_202702_005",
         "contentType": "static",
         "pillar": "roastery",
         "job": "trust",
-        "series": "one-off"
+        "series": "one-off",
+        "made": "generated"
       },
       {
         "id": "rim_202702_006",
         "contentType": "reel",
         "pillar": "craft",
         "job": "reach",
-        "series": "Slow evenings"
+        "series": "Slow evenings",
+        "made": "studio"
       },
       {
         "id": "rim_202702_007",
         "contentType": "carousel",
         "pillar": "subscription",
         "job": "action",
-        "series": "one-off"
+        "series": "one-off",
+        "made": "studio"
       }
     ],
     "postMessage": [

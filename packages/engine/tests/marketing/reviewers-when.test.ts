@@ -23,8 +23,28 @@ describe("the sound designer reviews a plan that has sound", () => {
     expect(marketingReviewersNotAsked("generation-plan", b))
       .toEqual(["sound-designer"]);
   });
+  it("asks the film editor only of a film's production plan", () => {
+    const plan = (kind: string, declares: string[]) =>
+      ({ piece: { kind, declares } });
+    const gen = ["piece-is-generated"];
+    expect(marketingReviewersNotAsked("production-plan",
+      plan("video", gen))).toEqual([]);
+    expect(marketingReviewersNotAsked("production-plan",
+      plan("motion", gen))).toEqual([]);
+    expect(marketingReviewersNotAsked("production-plan",
+      plan("picture", gen))).toEqual(["film-editor"]);
+  });
+  it("asks the generation specialist only of a generated piece", () => {
+    const p = { piece: { kind: "video",
+      declares: ["piece-needs-compositing"] } };
+    expect(marketingReviewersNotAsked("production-plan", p))
+      .toEqual(["generation-specialist"]);
+    expect(marketingReviewersNotAsked("production-plan", { piece: {
+      kind: "picture", declares: [] } }))
+      .toEqual(["film-editor", "generation-specialist"]);
+  });
   it("asks nothing different of any other document", () => {
-    expect(marketingReviewersNotAsked("production-plan", only("picture")))
+    expect(marketingReviewersNotAsked("design-deliverable", only("picture")))
       .toEqual([]);
     expect(marketingReviewersNotAsked("generation-plan", null))
       .toEqual(["sound-designer"]);

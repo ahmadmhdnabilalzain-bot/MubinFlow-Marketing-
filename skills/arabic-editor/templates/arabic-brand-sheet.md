@@ -97,6 +97,7 @@ One block per word or phrase:
 | `crm-email-specialist` | Subject lines, address form | YYYY-MM-DD |
 | `ppc-specialist` | Ad text and prices as written | YYYY-MM-DD |
 | `sound-designer` | Voice register and word stress | YYYY-MM-DD |
+| `generation-specialist` | Arabic in prompts as allowed | YYYY-MM-DD |
 | `film-editor` | Captions and on-screen words | YYYY-MM-DD |
 | `community-manager` | Reply register and handle rules | YYYY-MM-DD |
 | `account-manager` | Chase the client's reader | YYYY-MM-DD |

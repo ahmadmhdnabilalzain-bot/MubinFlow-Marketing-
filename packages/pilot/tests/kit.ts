@@ -1,10 +1,7 @@
 // What the proofs share: a run folder outside the repository, a
 // made-up client's decisions file, and a scripted stand-in for the
 // model that goes through the real runner and the real tool host.
-import {
-  copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync,
-  symlinkSync, writeFileSync,
-} from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,36 +14,7 @@ import type { Decisions } from "../src/decisions";
 const REPO = path.resolve(path.dirname(fileURLToPath(
   import.meta.url)), "../../..");
 
-/** The repository as a proof runs it. An agent whose pack is not
- * written has no definition in the product and is refused at run time;
- * a proof that walks the whole roster gives each such agent, in a copy
- * of the root outside the repository, a definition borrowed from the
- * copywriter, so the walk goes on. The product's files are linked, not
- * copied, and nothing in the repository is changed. */
-function rootWithBorrowed(): string {
-  const packs = JSON.parse(readFileSync(path.join(REPO, "org",
-    "packs.json"), "utf8")).packs as Record<string,
-    { awaitingPack?: boolean }>;
-  const dir = mkdtempSync(path.join(tmpdir(), "pilot-root-"));
-  for (const e of readdirSync(REPO)) {
-    if (![".git", "agents"].includes(e)) {
-      symlinkSync(path.join(REPO, e), path.join(dir, e));
-    }
-  }
-  mkdirSync(path.join(dir, "agents"));
-  for (const a of readdirSync(path.join(REPO, "agents"))) {
-    symlinkSync(path.join(REPO, "agents", a), path.join(dir, "agents", a));
-  }
-  for (const [id, row] of Object.entries(packs)) {
-    if (row.awaitingPack !== true) continue;
-    mkdirSync(path.join(dir, "agents", id));
-    copyFileSync(path.join(REPO, "agents", "copywriter", "agent.md"),
-      path.join(dir, "agents", id, "agent.md"));
-  }
-  return dir;
-}
-
-export const ROOT = rootWithBorrowed();
+export const ROOT = REPO;
 export const CLIENT = "demo-bakery";
 
 export const tempRun = () =>

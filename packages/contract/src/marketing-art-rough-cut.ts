@@ -80,10 +80,12 @@ export type MarketingRoughCut = z.infer<typeof MarketingRoughCut>;
 export const MARKETING_ROUGH_CUT_SECTIONS = {
   "Shots": "shots",
   "Structure": "structure",
+  "Length": "lengthSeconds",
   "Rhythm": "rhythm",
+  "Timeline": "timelineRef",
+  "Draft": "draftRef",
   "Open issues": "openIssues",
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_ROUGH_CUT_HEADER = ["lengthSeconds", "timelineRef",
-  "draftRef"] as const;
+export const MARKETING_ROUGH_CUT_HEADER = [] as const;

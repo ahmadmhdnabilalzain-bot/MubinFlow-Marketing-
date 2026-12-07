@@ -98,7 +98,8 @@
         "account-manager",
         "sound-designer",
         "film-editor",
-        "community-manager"
+        "community-manager",
+        "generation-specialist"
       ],
       "signOff": "creative-director"
     },
@@ -426,7 +427,8 @@
         "generation-specialist",
         "film-editor",
         "sound-designer",
-        "community-manager"
+        "community-manager",
+        "colourist"
       ],
       "signOff": "account-manager",
       "reviewers": [
@@ -528,7 +530,8 @@
         "social-media-manager",
         "creative-director",
         "account-manager",
-        "compositor"
+        "compositor",
+        "colourist"
       ],
       "signOff": "creative-director",
       "reviewers": [
@@ -547,7 +550,8 @@
         "film-editor",
         "graphic-designer",
         "compositor",
-        "sound-designer"
+        "sound-designer",
+        "colourist"
       ],
       "reviewers": [
         "quality-reviewer",

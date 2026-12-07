@@ -117,7 +117,7 @@ describe("reply and moderate", () => {
         message: conv.messages[0]!.id, how: "hide", replyClass: "faq" };
       await put(h, 1, "moderate", body, {
         classId: "moderate-comment-in-listed-classes",
-        agent: "social-media-manager", platform: "instagram",
+        agent: "community-manager", platform: "instagram",
         item: { type: "reply-class", id: "faq" },
         allowedBy: { by: "standing", record: "rec-1" } });
       expect(out(await run(h))).toEqual(["done"]);
@@ -130,7 +130,7 @@ describe("reply and moderate", () => {
       message: uid(99), how: "hide", replyClass: "faq" };
     const a = await put(h, 1, "moderate", body, {
       classId: "moderate-comment-in-listed-classes",
-      agent: "social-media-manager", platform: "instagram",
+      agent: "community-manager", platform: "instagram",
       item: { type: "reply-class", id: "faq" } });
     await release(h, 901, [a]);
     expect(out(await run(h))).toEqual(["refused:payload-mismatch"]);

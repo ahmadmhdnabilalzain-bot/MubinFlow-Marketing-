@@ -26,16 +26,15 @@ const PICTURE_CHAIN = ["creative-brief", "copy-deliverable",
   "design-deliverable"];
 const STILL_CHAIN = ["creative-brief", "copy-deliverable",
   "production-plan", "generation-plan", "design-deliverable"];
-const GENERATED = ["piece-is-generated"];
 
 async function walkPieces(r: W1Rig, skip: (s: MarketingStep) => boolean =
-  () => false, declared: readonly string[] = []) {
+  () => false) {
   const order = (s: readonly MarketingStep[]) =>
     onlyPieces(s).filter((x) => !skip(x));
   const out = [];
   for (let i = 0; i < 4; i += 1) {
-    const w = await r.make({ order, declared }).runClient({
-      client: CLIENT, period: PERIOD });
+    const w = await r.make({ order }).runClient({ client: CLIENT,
+      period: PERIOD });
     if (!w.ok) throw new Error(w.message);
     out.push(w.walk);
     if (w.walk.ran.length === 0) break;

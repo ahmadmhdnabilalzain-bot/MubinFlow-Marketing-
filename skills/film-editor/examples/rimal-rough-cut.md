@@ -9,13 +9,6 @@
   `arabic-brand-sheet` v1
 - Sign-off: Not known: `creative-director`, expected 2027-03-05
 
-## Summary
-- Piece id: c0171
-- Job: the 18-second drip-bag morning film, cut for Instagram Reels in
-  Arabic; the English landing-page version follows the lock.
-- Story: a slow morning becomes a good one in one bag and one pour.
-- Frame rate: 24 fps, 1080 x 1920; every clip conformed.
-
 ## Shots
 
 - s01: asset rim_c0171_a01, in 14, out 59. Steam over the cup in window light,
@@ -92,11 +85,8 @@
   rim_c0171_draft_v1.mp4 from the draft engine, `draft: true`; stills at
   each join in rim_c0171_stills_v1/.
 
-## Changelog
-
-| Version | Date | Change | Asked by |
-|---|---|---|---|
-| 1 | 2027-03-04 | First rough cut for sign-off | `creative-director` |
+## Open issues
+Not applicable: nothing is open that the cut cannot hold.
 
 ## Open items
 

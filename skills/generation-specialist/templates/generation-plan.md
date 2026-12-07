@@ -23,12 +23,6 @@ block heading for heading.
 - Reviews: `quality-reviewer`: agree | change | object, YYYY-MM-DD
 - Sign-off: `creative-director`, YYYY-MM-DD
 
-## Piece
-- Piece id: the id of the piece in the product.
-- Production plan lines served: the shots or pictures of the production
-  plan, by id; every one must be served by at least one asset.
-- Money reserved: USD micros, whole number, the reserve for the piece.
-
 ## Assets
 One block per asset, in the order they will be made. Fields, in order:
 
@@ -60,14 +54,6 @@ One block per asset, in the order they will be made. Fields, in order:
   at and what passes (see accept rows).
 - attempts: 1 or 2.
 
-## Order
-The ids in the order of making, with the wave of each (assets in one wave
-may run together). Acyclic.
-
-## Words on screen
-Where the renderer lays words, logo and price, by asset id; or "Not
-applicable:". Never a request to a model.
-
 ## Risks
 One block per asset with a risk: what may fail the first time, the
 trigger, the fall-back (another model, a changed shot, a composite, a cheaper
@@ -88,5 +74,7 @@ Consents, pictures awaited, clearances, decisions; owner is an agent id,
 | To | What they do next | By |
 |----|-------------------|----|
 `quality-reviewer` (accepts each attempt against the accept rows);
-`film-editor` (receives accepted assets); `creative-director`.
+`film-editor` (receives accepted assets); `graphic-designer` (lays the
+words on pictures); `compositor`, `colourist` and `sound-designer` (take their
+assets); `creative-director`.
 ```

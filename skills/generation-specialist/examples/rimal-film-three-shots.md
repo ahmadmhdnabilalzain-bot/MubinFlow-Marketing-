@@ -12,12 +12,6 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - Reviews: `quality-reviewer`: agree, 2027-03-03
 - Sign-off: `creative-director`, 2027-03-03
 
-## Piece
-- Piece id: c0207
-- Production plan lines served: S1 (the box, closed), S2 (the evening
-  window), S3 (the box opened), V1 (voice line), M1 (music bed)
-- Money reserved: 9000000
-
 ## Assets
 
 ### Asset rr-still-1
@@ -235,16 +229,6 @@ the example, in USD micros, and stand for the host's own estimate calls.
   - a clean ending within 0.5 second of 15 seconds
   - mood as brief: warm, not festive
 - attempts: 1
-
-## Order
-- Wave 1: rr-still-1, rr-still-2, rr-still-3a, rr-voice-1, rr-music-1
-- Wave 2: rr-still-3b (after rr-still-3a), rr-s1 (after rr-still-1),
-  rr-s2 (after rr-still-2)
-- Wave 3: rr-s3 (after rr-still-3a and rr-still-3b)
-
-## Words on screen
-The offer line and the logo end card are laid by the renderer in S3 and the
-end card, from the `arabic-brand-sheet`; no asset asks a model for them.
 
 ## Risks
 - rr-s1, rr-s3, box label drift in motion: trigger, the label differs from

@@ -23,13 +23,6 @@ heading for heading.
   where used
 - Sign-off: `creative-director`, YYYY-MM-DD
 
-## Summary
-- Piece id: the id of the piece's record in the product.
-- Job: one line, what is cut and where it will run.
-- Story: one sentence, who wants what, what stands in the way, what
-  changes.
-- Frame rate: the film's rate and size; each clip conformed to it.
-
 ## Shots
 One list item per shot in order, in the form `id: asset, in, out. why`.
 Id is the shot id of the production plan. Asset is the id of the
@@ -72,9 +65,9 @@ each fault the cut hides or shows, with its frames.
   draft and the stills at each join, each with its engine and
   `draft: true` where the draft engine made it.
 
-## Changelog
-Markdown table, one row per version: Version | Date | Change | Asked by.
-Asked by is an agent id or a named person with their role.
+## Open issues
+One list item per fault that stays or need not connected: the shot, what
+is open and who it went to; or "Not applicable:" and why.
 
 ## Open items
 | Item | Owner | Due |

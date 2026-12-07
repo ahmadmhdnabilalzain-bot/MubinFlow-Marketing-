@@ -229,7 +229,6 @@
     },
     "generation-specialist": {
       "kind": "role",
-      "awaitingPack": true,
       "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,
@@ -240,7 +239,6 @@
     },
     "film-editor": {
       "kind": "role",
-      "awaitingPack": true,
       "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,
@@ -252,7 +250,6 @@
     },
     "colourist": {
       "kind": "role",
-      "awaitingPack": true,
       "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,
@@ -263,7 +260,6 @@
     },
     "sound-designer": {
       "kind": "role",
-      "awaitingPack": true,
       "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,
@@ -274,7 +270,6 @@
     },
     "compositor": {
       "kind": "role",
-      "awaitingPack": true,
       "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,
@@ -285,7 +280,6 @@
     },
     "quality-reviewer": {
       "kind": "role",
-      "awaitingPack": true,
       "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,
@@ -294,7 +288,6 @@
     },
     "trend-analyst": {
       "kind": "role",
-      "awaitingPack": true,
       "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,
@@ -305,7 +298,6 @@
     },
     "community-manager": {
       "kind": "role",
-      "awaitingPack": true,
       "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,

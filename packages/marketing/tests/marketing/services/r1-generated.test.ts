@@ -10,22 +10,25 @@ import {
 import type { MarketingMediaRequest } from "../../../src/marketing";
 import { CLIENT, PERIOD } from "./m2a-kit";
 import {
-  PICTURE_KEY, PIECE_IDS, VIDEO_KEY, onlyPieces, planned, w1Rig, type W1Rig,
+  PICTURE_KEY, PIECE_IDS, VIDEO_KEY, calendarBody, onlyPieces, planned,
+  w1Rig, type W1Rig,
 } from "./w1-kit";
 
+// The calendar says the picture is generated (the creative brief's
+// choice); the video's own production plan declares it.
+const PICTURE_MADE = ["studio", "generated"] as const;
 const FILM = ["creative-brief", "copy-deliverable", "video-brief",
   "production-plan", "generation-plan", "rough-cut", "grade-pass",
   "sound-pass", "composite-pass", "video-deliverable"];
 const STILL = ["creative-brief", "copy-deliverable", "production-plan",
   "generation-plan", "design-deliverable"];
-const GENERATED = ["piece-is-generated"];
 
 async function walk(r: W1Rig, skip: (s: MarketingStep) => boolean = () =>
-  false, declared: readonly string[] = GENERATED) {
+  false) {
   const order = (s: readonly MarketingStep[]) =>
     onlyPieces(s).filter((x) => !skip(x));
   for (let i = 0; i < 6; i += 1) {
-    const w = await r.make({ order, declared }).runClient({
+    const w = await r.make({ order }).runClient({
       client: CLIENT, period: PERIOD });
     if (!w.ok) throw new Error(w.message);
     if (w.walk.ran.length === 0) return w.walk;
@@ -50,7 +53,7 @@ describe("a generated picture and a generated film of three shots", () => {
   it("takes the film from the production plan to the signed film",
     async () => {
       const r = await w1Rig();
-      await planned(r);
+      await planned(r, calendarBody(PICTURE_MADE));
       await walk(r);
       const ds = await docs(r);
       expect(names(ds, VIDEO_KEY)).toEqual([...FILM].sort());
@@ -67,7 +70,7 @@ describe("a generated picture and a generated film of three shots", () => {
   it("cuts three shots from three films made from three stills",
     async () => {
       const r = await w1Rig();
-      await planned(r);
+      await planned(r, calendarBody(PICTURE_MADE));
       await walk(r);
       const ds = await docs(r);
       const plan = one(ds, VIDEO_KEY, "generation-plan")?.body as
@@ -83,7 +86,7 @@ describe("a generated picture and a generated film of three shots", () => {
   it("takes the generated picture through its two plans to the design",
     async () => {
       const r = await w1Rig();
-      await planned(r);
+      await planned(r, calendarBody(PICTURE_MADE));
       await walk(r);
       const ds = await docs(r);
       expect(names(ds, PICTURE_KEY)).toEqual([...STILL].sort());
@@ -93,7 +96,7 @@ describe("a generated picture and a generated film of three shots", () => {
 
   it("has each plan reviewed by who the catalogue names", async () => {
     const r = await w1Rig();
-    await planned(r);
+    await planned(r, calendarBody(PICTURE_MADE));
     await walk(r);
     const ds = await docs(r);
     const by = (a: string) => one(ds, VIDEO_KEY, a)?.envelope.reviews
@@ -111,8 +114,8 @@ describe("a generated picture and a generated film of three shots", () => {
   it("starts no generation plan for a picture that is not generated",
     async () => {
       const r = await w1Rig();
-      await planned(r);
-      await walk(r, () => false, []);
+      await planned(r, calendarBody());
+      await walk(r);
       const ds = await docs(r);
       expect(names(ds, PICTURE_KEY)).toEqual(["copy-deliverable",
         "creative-brief", "design-deliverable"]);
@@ -122,7 +125,7 @@ describe("a generated picture and a generated film of three shots", () => {
   it("starts no cut and no design before the generation plan is signed",
     async () => {
       const r = await w1Rig();
-      await planned(r);
+      await planned(r, calendarBody(PICTURE_MADE));
       await walk(r, (s) => s.artifact === "generation-plan"
         && s.kind === "sign-off");
       const ds = await docs(r);
@@ -132,7 +135,7 @@ describe("a generated picture and a generated film of three shots", () => {
 
   it("starts no pass before the cut is signed", async () => {
     const r = await w1Rig();
-    await planned(r);
+    await planned(r, calendarBody(PICTURE_MADE));
     await walk(r, (s) => s.artifact === "rough-cut"
       && s.kind === "sign-off");
     const ds = await docs(r);
@@ -146,7 +149,7 @@ describe("the rule reads the Media port's own request", () => {
   const asRule = (r: MarketingMediaRequest): MarketingGenerationRequest => r;
   it("allows a stored plan's asset and refuses a draft plan", async () => {
     const r = await w1Rig();
-    await planned(r);
+    await planned(r, calendarBody(PICTURE_MADE));
     await walk(r);
     const ds = await docs(r);
     const stored = one(ds, VIDEO_KEY, "generation-plan");

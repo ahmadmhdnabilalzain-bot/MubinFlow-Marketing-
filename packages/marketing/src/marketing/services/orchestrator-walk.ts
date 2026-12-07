@@ -69,8 +69,7 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       if (held.lost() || !await renew(e, client, holder)) {
         return marketingOk({ walk: w });
       }
-      const v = await marketingReadView(ports, ports.store, client, period,
-        options.declared ?? []);
+      const v = await marketingReadView(ports, ports.store, client, period);
       if (!v.ok) return failClosed(e, client, period, v.message);
       const trig = await marketingTriggers(ports.store, v.view);
       const s = marketingStepsOf(v.view, trig);

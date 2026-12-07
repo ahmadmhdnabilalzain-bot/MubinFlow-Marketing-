@@ -46,12 +46,6 @@ it and adds only its own part. No promise of reach.
 - Copy asset whose hook is shown: the asset id.
 - First frame (first two seconds): what is seen and read, in a line.
 
-## Passes taken in
-Markdown table: Pass | Version | Made from rough-cut | Result. Result is
-accepted, accepted with notes or returned, with the frames; one row for
-each pass named in Built from, and a row "composite-pass" with "Not
-applicable:" where the plan declares no compositing.
-
 ## Files
 The delivery sheet: one list item per file, in this order: destination id,
 file name, placement, right size, resolution, duration, frame rate,
@@ -61,7 +55,7 @@ pointer to the delivery ceilings. Duration is seconds, frame rate frames
 a second, file size KB; loudness is integrated LUFS and true peak dBTP
 as measured on the export, or "Not applicable:" (no sound).
 
-## Versions and covers
+Versions and covers:
 Markdown table: Destination id | Cut from | Length | Cover. Cut from
 names the master and the frame list; cover names the still and where it
 came from (a frame of the film or an asset of the generation plan).

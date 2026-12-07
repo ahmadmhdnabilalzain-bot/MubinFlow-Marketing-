@@ -23,7 +23,7 @@ block heading for heading.
   engine, which is for checking only
 - Piece id: the id of the piece's record in the product.
 
-## look
+## Look
 - Name and version: look-name v<n>, with the date and the reason for
   the version.
 - Spaces: input space of the footage; working space; delivery space;
@@ -38,7 +38,7 @@ block heading for heading.
 - Delivery checks: peak, floor, clipped share, probe of tags, phone
   views at two brightnesses.
 
-## perShot
+## Per shot
 One list item per shot of the rough cut, in cut order: Shot (the
 rough-cut shot id); Scene hero (yes, or the hero's shot id);
 Correction (a line of numbers for exposure, balance and saturation,
@@ -47,18 +47,31 @@ the space, "CDL in <space>"); Cures (the generated fault cured, or
 "none"). A product shot says "product" and gives the measured shift. A
 shot refused to its maker says "refused" and to whom.
 
-## skin
+## Skin
 One list item per person on screen: Person (shot ids), shade on the
 Monk scale, readings (hue angle, level, chroma), the moves, and the
 phone check. "Not applicable:" and why when nobody is on screen.
 
-## consistency
+## Consistency
 - Sheet: the before-and-after sheet by reference and version, with
   the page of shots in cut order.
 - Table: per scene, the strict measures (luma, balance, saturation,
   skin angle) before and after, and the clipped, crushed and flicker
   figures.
 - Gaps: each figure outside the tolerance, with the reason.
-- Open: each fault the grade cannot cure, with the shot, the measure
-  and the person it went to.
+
+## Open issues
+One list item per fault the grade cannot cure: the shot, the measure and the
+person it went to; or "Not applicable:" and why.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+Questions, dependencies and risks; owner an agent id or a named person's
+role; due YYYY-MM-DD.
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+`film-editor` (takes the graded shots into the final).
 ```

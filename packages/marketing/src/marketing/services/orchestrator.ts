@@ -47,10 +47,6 @@ export type MarketingOrchestratorOptions = {
   /** Documents (artifact ids) the walk may take steps on; every step
    * on another document is left, and reported as left. Unset: all. */
   only?: readonly string[];
-  /** Conditions the walk takes as declared of every piece of the
-   * client (`holdsWhen: "agent"`), as when its pictures are all
-   * generated. Unset: none; a piece's own production plan declares. */
-  declared?: readonly string[];
 };
 
 /** What one walk did. */

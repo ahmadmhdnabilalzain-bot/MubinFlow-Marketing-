@@ -485,3 +485,18 @@ describe("a client with no identity: the guidelines come first", () => {
     expect(r.ok).toBe(true);
   });
 });
+
+describe("a slot says in the calendar how its piece is made", () => {
+  const cal = (made: string) => ({ artifact: "content-calendar",
+    version: 1, status: "released", period: "2026-12",
+    body: { postSlots: [{ id: "rim_202612_001" }],
+      postContent: [{ id: "rim_202612_001", contentType: "static", made }],
+      postMessage: [{ id: "rim_202612_001", language: "en" }] } });
+  const of = (made: string) => marketingPlanTriggers([cal(made)])
+    .find((x) => x.artifact === "production-plan")?.conditions;
+  it("declares a generated piece, and no other", () => {
+    expect(of("generated")).toEqual(["asset-carries-copy",
+      "piece-is-generated"]);
+    expect(of("studio")).toEqual(["asset-carries-copy"]);
+  });
+});

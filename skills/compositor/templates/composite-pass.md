@@ -35,14 +35,14 @@ list item named with the shot id of the rough cut, then four lines:
 - Before: the reference of the file or frame sheet of the same frames.
 - After: the reference of the file or frame sheet of the same frames.
 
-## Outcomes
+Outcomes:
 - Shots in the rough cut: the count.
 - Done: count; Held: count; Changed shot: count; Declined: count; No
   work: count. The five add up to the shots in the cut.
 - Paid tasks: the asset ids and the sum of their estimates, in USD
   micros, whole number; "None" when there are none.
 
-## Labels and records
+Labels and records:
 - Generated or altered content to label: shot ids and the label the
   Social Media Manager must check.
 - Content Credentials: kept or "Not applicable:" and why.

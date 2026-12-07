@@ -106,5 +106,5 @@ YYYY-MM-DD or a dash.
 | To | What they do next | By |
 |----|-------------------|----|
 One row per consumer: `social-media-manager`, `creative-director`,
-`account-manager`, `compositor`; by is YYYY-MM-DD or a dash.
+`account-manager`, `compositor`, `colourist`; by is YYYY-MM-DD or a dash.
 ```

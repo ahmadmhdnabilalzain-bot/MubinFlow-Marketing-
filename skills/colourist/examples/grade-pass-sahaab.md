@@ -9,7 +9,7 @@
 - Engine: DaVinci Resolve Studio; sheet rendered in the same engine
 - Piece id: c0171
 
-## look
+## Look
 - Name and version: clinic-neutral v1, 2027-04-01.
 - Spaces: input BT.709 SDR, tagged; working and delivery BT.709 SDR;
   master tagged BT.709, limited range.
@@ -24,7 +24,7 @@
   three tags; phone check at half and full brightness passed on all
   faces.
 
-## perShot
+## Per shot
 
 - s1: hero yes; exposure -0.1 stop, balance -60 K; CDL in rec709;
   reception, the white wall held at 90 per cent.
@@ -33,7 +33,7 @@
 - s3: scene hero s2; refused to the `generation-specialist`; no
   carrier; upscaled shot with waxy skin, see consistency.
 
-## skin
+## Skin
 - Dr Reem (s1, s2), MST 5: angle 122 degrees, level 44 per cent,
   chroma 25 per cent; white coat kept at 90 per cent with folds.
   The doctor's face is left on its line; no brightening.
@@ -42,7 +42,7 @@
   its own band.
 - Patient hand in s3: not graded; the shot is refused (see below).
 
-## consistency
+## Consistency
 - Sheet: `sahaab_c0171_grade-sheet_v1.png`, frames at 25, 50 and 75 per
   cent, same crop, skin and neutral patches shown; page two in cut
   order. The two treatment-room frames in the sheet are graded
@@ -52,11 +52,23 @@
   and 0.1 per cent; crushed 1 and 3 per cent; flicker 0.3 and 0.5 per
   cent.
 - Gaps: none.
-- Open: s3 was upscaled and the patient's skin reads waxy; the cure
-  would need smoothing the grade must not add and cannot undo. Refused
-  to the `generation-specialist` with the frame, the measure (spread of
-  the face sample about half that of s2's) and the reference s2 face.
-  No grade was applied to s3. A concern to the `creative-director`:
-  because the film is a clinic, s3 must not be graded to look clearer
-  than s2; `compliance` has the note. This is a hand-off note, not a
-  statement that anything is permitted.
+
+## Open issues
+- s3 was upscaled and the patient's skin reads waxy; the cure
+    would need smoothing the grade must not add and cannot undo. Refused
+    to the `generation-specialist` with the frame, the measure (spread of
+    the face sample about half that of s2's) and the reference s2 face.
+    No grade was applied to s3. A concern to the `creative-director`:
+    because the film is a clinic, s3 must not be graded to look clearer
+    than s2; `compliance` has the note. This is a hand-off note, not a
+    statement that anything is permitted.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| s3 remade at native resolution | `generation-specialist` | - |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `film-editor` | takes the graded shots into the final | - |

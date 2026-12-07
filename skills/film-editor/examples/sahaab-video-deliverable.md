@@ -32,18 +32,6 @@ The case is in the `creative-brief`; this document adds its own part.
   light; the question "what happens in the first visit?" is on screen
   at frame 10.
 
-## Passes taken in
-
-| Pass | Version | Made from rough-cut | Result |
-|---|---|---|---|
-| grade-pass | v1 | v1 | accepted |
-| sound-pass | v2 | v1 | accepted; v1 was from an old cut |
-| composite-pass | none | none | Not applicable: no compositing |
-
-The sound pass v1 was made from a draft cut that was never signed; it
-was returned unread by the film editor and remade as v2 from the signed
-rough cut.
-
 ## Files
 
 - D1: sah_c0310_vid_9x16_ar_v2.mp4; Instagram Reels, vertical short;
@@ -53,8 +41,7 @@ rough cut.
   right size per platform-specs, delivery-ceilings (row: vertical
   short); 1080 x 1920; 22.0 s; 24 fps; -14.1 LUFS, -1.5 dBTP; 20900 KB.
 
-## Versions and covers
-
+Versions and covers:
 | Destination id | Cut from | Length | Cover |
 |---|---|---|---|
 | D1 | master, lock list v1 | 22.0 s | s01 frame 30 |

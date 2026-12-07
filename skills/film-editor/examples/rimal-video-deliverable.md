@@ -31,18 +31,6 @@ The case is in the `creative-brief`; this document adds its own part.
 - First frame (first two seconds): steam over a cup in window light; the
   line "your morning starts with a cup" is on screen at frame 12.
 
-## Passes taken in
-
-| Pass | Version | Made from rough-cut | Result |
-|---|---|---|---|
-| grade-pass | v1 | v1 | accepted with notes: s03 to s04 |
-| sound-pass | v1 | v1 | accepted; 432 frames, no picture moved |
-| composite-pass | v1 | v1 | accepted; s07 frames 6 to 78 |
-
-The s03 to s04 note: the match cut lost its match after the grade (the
-stream moved 7 per cent of the frame width in the new crop); the
-`colourist` re-graded on 2027-03-11 and the pair was looked at again.
-
 ## Files
 
 - D1: rim_c0171_vid_9x16_ar_v1.mp4; Instagram Reels, vertical short;
@@ -58,8 +46,7 @@ stream moved 7 per cent of the frame width in the new crop); the
   size none, internal file; 1080 x 1920; 18.0 s; 24 fps; -14.1 LUFS,
   -1.5 dBTP; 168000 KB.
 
-## Versions and covers
-
+Versions and covers:
 | Destination id | Cut from | Length | Cover |
 |---|---|---|---|
 | D1 | master, lock list v1 | 18.0 s | s01 frame 24 |
