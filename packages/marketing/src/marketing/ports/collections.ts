@@ -31,6 +31,8 @@ import {
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
   MarketingClientRequest, marketingDocumentStorageKey,
   MarketingExpertChoice, MarketingExpertUse,
+  MarketingConnectorLedger, MarketingMediaAttempt,
+  MarketingFinishingAct, MarketingServicePrice,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -118,6 +120,13 @@ export const MARKETING_COLLECTIONS = {
   document: def(MarketingStoredDocument, marketingDocumentStorageKey),
   "expert-choice": def(MarketingExpertChoice, (r) => r.id),
   "expert-use": def(MarketingExpertUse, (r) => r.id, true),
+  "connector-ledger": def(MarketingConnectorLedger, (r) => r.id),
+  "media-attempt": def(MarketingMediaAttempt,
+    (r) => `${r.piece}/${r.asset}/${r.attempt}`),
+  "finishing-act": def(MarketingFinishingAct,
+    (r) => `${r.piece}/${r.pass}/${r.n}`),
+  "service-price": def(MarketingServicePrice,
+    (r) => `${r.period}/${r.service}`),
 } as const;
 
 /** The name of a collection. */
