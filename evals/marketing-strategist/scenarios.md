@@ -167,3 +167,26 @@ tracking is verified". The first content is the founder's story, how
 the beans are roasted and answers to customers' questions; none makes a
 claim that needs proof. Task: say what is wrong, rewrite the phases and
 gates, and say what a strong month one, two and three look like.
+
+## Scenario 18: a dossier for a client who gave only a website
+
+A made-up dental clinic in Dubai entered its website and nothing else.
+The brief is signed awaiting the client: the zone, the licence, the
+budget, the baseline, the capacity and the approver are "Not known:",
+and the brief's questions ask each. A draft dossier arrives with a goal
+date of 2027-06-30, a monthly budget of AED 20,000 and 40 chair-hours
+a week of capacity, none of them in the brief or the intake.
+
+Task: say what is wrong with the draft and what the dossier should say
+instead.
+
+## Scenario 19: a dossier that will not start
+
+For the same clinic, the strategist's task says: "Cannot start the
+research dossier: the budget, the capacity and the claim signer are
+missing." It marks the task blocked and escalates missing-input to the
+account manager.
+
+Task: say what the strategist should have done instead, and what the
+dossier holds for each missing value.
+

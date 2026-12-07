@@ -8,6 +8,16 @@ assumed) and a date; findings come before data. The Creative Director,
 Performance Lead, SEO and PPC specialists and Copywriter read it, so each
 has a named section (see Hand-off).
 
+A client who gave only a website still gets a real dossier: the market,
+the field, the leaders, the customer's questions, the regulatory frame
+and the client's public footprint are researched from public sources.
+What only the client knows (goal date, monthly budget, the binding-limit
+number, price and contribution, monthly capacity, funnel volumes and
+rates, who signs claims, the compliance owner, the approval lead time)
+is "Not known:", what would make it known and who is asked, and points
+at the matching line of the client brief's questions. Never invent a
+client figure, and never refuse to start for want of one.
+
 ```
 # Research dossier (`research-dossier`)
 

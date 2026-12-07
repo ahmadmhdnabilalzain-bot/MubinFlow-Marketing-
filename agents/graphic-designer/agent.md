@@ -2347,7 +2347,9 @@ the standing-release record too when one may cover an action.
    status `blocked` and a `note` of what blocks you. Then `escalate`
    with reason `missing-input` to your manager (or to `person` when
    your role section says no agent is above you), naming the artifact
-   and version.
+   and version. A value the signed `client-brief` already asks of the
+   client in its questions is never a ground: write "not known", with
+   who is asked, and go on (the tool refuses the escalation).
 5. When the work is finished, say so: `task_update` with status
    `done` and `ref` (the artifact and version you made).
 
