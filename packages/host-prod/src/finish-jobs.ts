@@ -1,49 +1,67 @@
-// The jobs of finishing, kept in the database: each act is held by its
-// key, so a repeat finds it from any process, and its state outlives
-// the process that began it. The work runs in the process that starts
-// it (an agent's run is already a unit of the queue, on a worker);
-// another process that waits reads the state until it settles.
-import type { FinishJob, FinishJobs } from "@payroll/marketing/marketing";
+// The jobs of finishing, held by the queue: each act of `film_finish`
+// is a unit of the kind `finish-act`, queued under the act's key. A
+// worker that dies in a render loses its lease and the unit runs once
+// more under the same key; the record of the act is kept once. The
+// agent's `wait` reads the unit's state from the database, so it is
+// the same from any process.
+import type {
+  FinishJob, FinishJobs, FinishPayload,
+} from "@payroll/marketing/marketing";
+import {
+  unitByKey, unitsByPayload, type Unit,
+} from "@payroll/marketing-queue";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
-import { pgKeyValue } from "./kv";
+import type { NewWork } from "./queue";
 
-const POLL_MS = 200, WAIT_MS = 10 * 60_000;
+export const FINISH_KIND = "finish-act";
+const keyOf = (piece: string, key: string) => `finish:${piece}:${key}`;
 
-export function pgFinishJobs(db: SqlRunner, now: () => number):
-FinishJobs {
-  const iso = () => new Date(now()).toISOString();
-  const kv = pgKeyValue(db, "finish-jobs", iso);
-  const id = (c: string, i: string) => `id/${c}/${i}`;
-  const by = (c: string, p: string, k: string) => `key/${c}/${p}/${k}`;
-  const put = (j: FinishJob) => kv.put(id(j.client, j.id),
-    JSON.stringify(j));
-  const get = async (c: string, i: string) => {
-    const v = await kv.get(id(c, i));
-    return v === undefined ? null : JSON.parse(v) as FinishJob;
-  };
-  const running = new Map<string, Promise<void>>();
+/** The job a unit stands for, as the agent may read it. */
+function jobOf(u: Unit): FinishJob {
+  const p = u.payload as FinishPayload;
+  if (u.state === "done") {
+    return (u.result as { job?: FinishJob } | null)?.job
+      ?? { ...p.job, state: "failed", message: "the act left no record" };
+  }
+  if (u.state === "failed" || u.state === "held") {
+    return { ...p.job, state: "failed", message: String(u.state === "held"
+      ? u.heldReason : u.lastCause ?? "the act did not finish")
+      .slice(0, 300) };
+  }
+  return { ...p.job, state: "running" };
+}
+
+export type QueuedFinishOptions = { pollMs?: number; waitMs?: number };
+
+/** `FinishJobs` over the queue. `push` is the host's one door for
+ * work; `now` is its clock. */
+export function queuedFinishJobs(db: SqlRunner,
+  push: (w: NewWork) => Promise<{ unit: Unit }>, now: () => number,
+  o: QueuedFinishOptions = {}): FinishJobs {
   return {
-    byKey: async (c, p, k) => {
-      const i = await kv.get(by(c, p, k));
-      return i === undefined ? null : get(c, i);
+    byKey: async (c, piece, key) => {
+      const u = await unitByKey(db, c, keyOf(piece, key));
+      return u ? jobOf(u) : null;
     },
-    byId: get,
-    async start(job, work) {
-      await kv.put(by(job.client, job.piece, job.key), job.id);
-      await put(job);
-      const settle = work(job).then(put, (e) => put({ ...job,
-        state: "failed", message: String((e as Error)?.message ?? e)
-          .slice(0, 300) }));
-      running.set(id(job.client, job.id), settle);
+    byId: async (c, id) => {
+      const [u] = await unitsByPayload(db, c, FINISH_KIND, ["job", "id"],
+        id);
+      return u ? jobOf(u) : null;
     },
-    async wait(c, i) {
-      await running.get(id(c, i));
-      const until = now() + WAIT_MS;
-      for (let j = await get(c, i); j?.state === "running"
-        && now() < until; j = await get(c, i)) {
-        await new Promise((r) => setTimeout(r, POLL_MS));
+    start: async (job, _work, again) => {
+      await push({ client: job.client, kind: FINISH_KIND,
+        key: keyOf(job.piece, job.key), payload: again });
+    },
+    wait: async (c, id) => {
+      const until = now() + (o.waitMs ?? 30 * 60_000);
+      for (;;) {
+        const [u] = await unitsByPayload(db, c, FINISH_KIND,
+          ["job", "id"], id);
+        if (!u) return null;
+        const j = jobOf(u);
+        if (j.state !== "running" || now() > until) return j;
+        await new Promise((r) => setTimeout(r, o.pollMs ?? 250));
       }
-      return get(c, i);
     },
   };
 }

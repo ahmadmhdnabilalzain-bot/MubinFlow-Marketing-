@@ -5,10 +5,13 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { getProfile } from "@payroll/marketing-delivery-profiles";
 import {
-  marketingEditBlenderEngine, marketingEditDeliver,
-  marketingEditDraftEngine, marketingEditRead,
+  getProfile, type DeliveryProfile,
+} from "@payroll/marketing-delivery-profiles";
+import {
+  marketingEditBlenderEngine, marketingEditCheckLayers,
+  marketingEditDeliver, marketingEditDraftEngine, marketingEditRead,
+  marketingEditSafeOf, marketingEditStudioLayers,
   type MarketingEditEngine,
 } from "@payroll/marketing-edit";
 import { pictureAct, type LayoutRender } from "./picture-runner";
@@ -62,8 +65,10 @@ async function storeAll(o: FinishRunnerOptions, client: string,
   }
   const file = r.file ? await keep(r.file, "mp4") : undefined;
   if (r.file && !file) return "the film could not be stored";
+  const loud = (r.report as { loudness?: unknown }).loudness;
   return { ...(file ? { file } : {}), frames, measures: { ...r.measures,
-    engine: r.engine?.id ?? "unknown", draft: r.draft === true },
+    engine: r.engine?.id ?? "unknown", draft: r.draft === true,
+    ...(loud ? { loudness: loud } : {}) },
   device: deviceOf(r), machineMs: 0 };
 }
 
@@ -88,16 +93,38 @@ async function readIn(o: FinishRunnerOptions, q: FinishRequest,
 }
 
 type Export = Parameters<Parameters<typeof marketingEditDeliver>[0]>[0];
+type Timeline = Parameters<MarketingEditEngine["render"]>[0];
+type Layers = Parameters<typeof marketingEditBlenderEngine>[0] extends
+  infer B ? B extends { layers?: infer L } ? L : never : never;
+
+/** The words of the timeline (laid in for the final acts only: a
+ * rough cut, a grade or a mix is looked at without them): held
+ * against the frames they sit on (and the profile's safe zone), then
+ * rendered by the studio with true alpha for the Blender engine to
+ * place. A layer that fails refuses the act with the reason; the
+ * studio's own words are the reason. */
+async function words(t: Timeline, dir: string, p?: DeliveryProfile):
+  Promise<{ layers: Layers } | FinishAnswer> {
+  const safe = p?.safeZone ? marketingEditSafeOf(t, p.safeZone)
+    : undefined;
+  const bad = await marketingEditCheckLayers(t, "/", dir, safe);
+  if (bad.length) return no("refused", `words on screen: ${why(
+    { refusals: bad })}`);
+  const layers = await marketingEditStudioLayers(t, dir, 2, {
+    ...(safe ? { safe } : {}), skipMeasure: true });
+  return { layers };
+}
 
 function engineOf(o: FinishRunnerOptions, q: FinishRequest,
-  exp?: Export): MarketingEditEngine | FinishAnswer {
+  exp?: Export, layers?: Layers): MarketingEditEngine | FinishAnswer {
   if (q.engine === "draft") return marketingEditDraftEngine;
   if (q.engine === "resolve") {
     return o.resolve ? o.resolve() : no("not-connected",
       "the Resolve engine is not set up on this host");
   }
   return marketingEditBlenderEngine({ ...(o.python ? { python: o.python }
-    : {}), ...(exp ? { export: exp } : {}) });
+    : {}), ...(exp ? { export: exp } : {}), ...(layers ? { layers }
+    : {}) });
 }
 
 /** The runner, for a host with a Files port. */
@@ -116,17 +143,24 @@ export function finishRunner(o: FinishRunnerOptions): FinishRunner {
 }
 
 async function run(o: FinishRunnerOptions, q: FinishRequest,
-  t: Parameters<MarketingEditEngine["render"]>[0], dir: string):
+  whole: Parameters<MarketingEditEngine["render"]>[0], dir: string):
   Promise<FinishAnswer> {
-  const e = engineOf(o, q);
+  const finalAct = q.act === "export" || q.act === "composite";
+  const t = finalAct ? whole : { ...whole, layers: [] };
+  const p = q.act === "export" ? getProfile(q.profile ?? "") : undefined;
+  if (q.act === "export" && !p) {
+    return no("refused", `no delivery profile "${q.profile}"`);
+  }
+  const began = (o.now ?? Date.now)();
+  const w = q.engine === "blender" && finalAct && t.layers.length > 0
+    ? await words(t, dir, p) : { layers: undefined };
+  if ("ok" in w) return w;
+  const e = engineOf(o, q, undefined, w.layers);
   if ("ok" in e) return e;
   const ro = { base: "/", work: path.join(dir, "out") };
-  const began = (o.now ?? Date.now)();
   let r: Rendering | Awaited<ReturnType<typeof marketingEditDeliver>>;
-  if (q.act === "export") {
-    const p = getProfile(q.profile ?? "");
-    if (!p) return no("refused", `no delivery profile "${q.profile}"`);
-    r = await marketingEditDeliver((x) => engineOf(o, q, x) as
+  if (p) {
+    r = await marketingEditDeliver((x) => engineOf(o, q, x, w.layers) as
       MarketingEditEngine, t, { ...ro, mode: "final" }, p);
   } else {
     r = await e.render(t, { ...ro, mode: q.times ? "stills" : "draft",

@@ -10,6 +10,7 @@ export { COMPONENTS as MARKETING_STUDIO_COMPONENTS,
 export { renderFile as marketingStudioRender } from './render';
 export { renderStill as marketingStudioStill } from './still';
 export { measureComposition } from './measure';
+export { measureFile as marketingStudioMeasure } from './measure-file';
 export { buildCatalogue as marketingStudioCatalogue } from './catalogue';
 export { MARKETING_STUDIO_FONT_PAIR } from './fonts';
 export type { MarketingStudioRenderer } from './renderer';

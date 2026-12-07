@@ -12,7 +12,8 @@ import { marketingFinishGate } from "./finish-gate";
 import { marketingKeepPictures, marketingPictureAsk } from "./finish-picture";
 import {
   marketingFinishEngine, type FinishJob,
-  type FinishJobs, type FinishOutput,
+  type FinishJobs, type FinishOutput, type FinishPayload,
+  type FinishRunner,
 } from "./finish-types";
 import { marketingPieceIdFor } from "./piece-id";
 import { marketingActsOf, marketingRecordAct } from "./records-act";
@@ -83,7 +84,11 @@ async function start(env: MarketingToolEnv, i: Input):
   const job: FinishJob = { id: marketingKeyedId("finish", env.run.client,
     i.piece, i.key!), client: env.run.client, piece: i.piece, key: i.key!,
   act, engine, state: "running", at: at.instant };
-  await jobsOf(env).start(job, (j) => work(env, i, j));
+  const again: FinishPayload = { job, run: env.run, input: {
+    piece: i.piece, timeline: i.timeline!,
+    ...(i.profile ? { profile: i.profile } : {}),
+    ...(i.times ? { times: i.times } : {}) } };
+  await jobsOf(env).start(job, (j) => work(env, i, j), again);
   return answer(job, false);
 }
 
@@ -116,14 +121,18 @@ async function work(env: MarketingToolEnv, i: Input, j: FinishJob):
     `the act was not recorded: ${kept.message}`.slice(0, 500) };
 }
 
-/** The act as a record: engine, device, machine time and file. */
+/** The act as a record: engine, device, machine time and file, and
+ * the job's key: an act that ran again after a crash (even one that
+ * was recorded before the crash) is recorded once. */
 async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
   const { client } = env.run;
   const id = await marketingPieceIdFor(env.ports.store, client, i.piece,
     env.run.task.artifact);
   const pass = MARKETING_FINISH_PASS[j.act];
-  const n = (await marketingActsOf(env.ports.store, client, id))
-    .filter((a) => a.pass === pass).length + 1;
+  const had = (await marketingActsOf(env.ports.store, client, id))
+    .filter((a) => a.pass === pass);
+  if (had.some((a) => a.key === j.key)) return { ok: true as const };
+  const n = had.length + 1;
   if (j.act === "export-picture") {
     return marketingKeepPictures(env, j, id, n, marketingRecordAct);
   }
@@ -131,14 +140,28 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
   const file = j.out?.file ?? j.out?.frames[0]?.ref;
   return marketingRecordAct(env.ports.store, { client, piece: id, pass,
     n, act: j.act, engine: j.engine, device: j.out?.device ?? "none",
-    machineMs: j.out?.machineMs ?? 0, ...(file && !bad ? { file } : {}),
+    machineMs: j.out?.machineMs ?? 0, key: j.key,
+    ...(file && !bad ? { file } : {}),
     ...(j.act === "export" && j.out?.delivered
       ? { profile: j.out.delivered } : {}),
     outcome: j.state === "done" && !bad ? "done"
       : j.state === "failed" || j.state === "not-connected" ? "failed"
         : "refused",
     ...(bad ? { reason: (j.message ?? (j.found ?? ["the viewer found a "
-      + "problem"]).join("; ")).slice(0, 300) } : {}), at: j.at });
+      + "problem"]).join("; ")).replace(/\s+/g, " ").slice(0, 300) }
+      : {}), at: j.at });
+}
+
+/** A worker's run of a queued act: the same work, from the payload
+ * alone. It never throws a refusal: a refusal is the job's state. */
+export async function marketingFinishAct(d: {
+  ports: MarketingToolEnv["ports"]; runner: FinishRunner },
+p: FinishPayload): Promise<FinishJob> {
+  const env = { ports: d.ports, run: p.run, flagger: {
+    flagAction: async () => ({ ok: true }) } as never,
+  opts: { finish: { runner: d.runner } } } as MarketingToolEnv;
+  return work(env, { client: p.run.client, act: p.job.act, ...p.input,
+    key: p.job.key } as never, p.job);
 }
 
 async function waitFor(env: MarketingToolEnv, i: Input):
