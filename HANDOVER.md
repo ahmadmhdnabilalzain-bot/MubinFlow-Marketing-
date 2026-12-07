@@ -205,15 +205,103 @@ proof on the owner's own company.
   (`int-b-join-finished-units.md`: the five finished units joined
   on the lead branch). The lead reads each, re-runs its checks and
   merges; live proofs wait for the owner's keys.
-- RUNNING since 23:29 UTC: `claude/p1-setup`
+- MERGED 2026-12-07 00:35 UTC after the lead's joined check
+  (every package passes): `claude/p3-higgsfield` (film, music,
+  effects and voice through one adapter), `claude/p3-delivery`
+  (each platform's delivery profile and a file checker),
+  `claude/p6-host-pg` (the host on PostgreSQL and object storage),
+  `claude/p5-worker` (the background worker service). None is
+  proved live: each waits for a key (`LEDGER.md` 4bk).
+- MERGED 2026-12-07 00:50 UTC after the lead's joined check:
+  `claude/p2-guards` (a viewer's found problem or low confidence
+  holds a piece; the site viewer reaches the network only through
+  its own door), `claude/p5-meta-write` with `claude/p1-meta`
+  (Meta: reading, publishing to Instagram and Pages, comments,
+  sign-in; nothing run live; its acts-once ledger is in memory
+  until a store collection is added), `claude/p4-app-operator`
+  (`apps/web`: the operator's console, sign-in seam, English and
+  Arabic).
+- MERGED 2026-12-07 01:00 UTC after the lead's check:
+  `claude/p2-reviews` (a review is points, blocking or note; a
+  reviewer closes its own points; the maker answers each; after
+  two returns the signer decides; agreed reviewers are not asked
+  again for untouched parts).
+- MERGED 2026-12-07 01:15 UTC after the lead's check:
+  `claude/p-roster` with the eight `claude/pack-*` branches: 26
+  agents (generation specialist, film editor, colourist, sound
+  designer, compositor, quality reviewer, trend analyst,
+  community manager), the film path as documents, the
+  paid-request rule, reviewers that follow the piece. The eight
+  new packs have not yet been examined independently.
+- MERGED 2026-12-07 01:30 UTC after the lead's joined check:
+  `claude/p1-join` (Phase 1's five units as one: one public
+  figures port routed to Meta, Google or the data provider; the
+  pilot linked for real by a named variable; maps data kept as
+  identifiers only; a 13th tool `targets_project`),
+  `claude/p4-app-client` (the client's side of `apps/web`:
+  set-up, what waits, preview of a piece, approve or say no with
+  a comment through a real service, figures on made-up series),
+  `claude/p5-x`, `claude/p5-gbp` (connectors for X and Google
+  Business Profile), `claude/p6-brand-kit` (a logo system as true
+  vectors with checks, built by code).
+- MERGED 2026-12-07 01:45 UTC after the lead's joined check:
+  connectors `claude/p5-tiktok`, `claude/p5-youtube`,
+  `claude/p5-linkedin`, `claude/p5-snapchat`,
+  `claude/p6-whatsapp`, `claude/p6-email` (each a package of its
+  own, built from the platform's pages read that day, nothing run
+  live; each package's README lists the owner's steps, the
+  platform's reviews and the terms that bear on an agency);
+  three of the eight new packs examined and corrected by a
+  stranger (`claude/exam-trend-analyst`,
+  `claude/exam-community-manager`, `claude/exam-sound-designer`).
+- Terms the owner must weigh before a platform is switched on
+  (from the platforms' own pages, in each README): TikTok's
+  sharing guidelines list a tool that uploads to accounts a team
+  manages as not acceptable (drafts to the client's inbox are the
+  safer way); X's agreement bars a managed-service use; LinkedIn
+  needs its approval for posting for clients; Snapchat's profile
+  interface is by allowlist; Google Business Profile needs an
+  application and bars automated review replies without consent.
+- MERGED 2026-12-07 02:00 UTC after the lead's joined check:
+  `claude/p3-records` (connector ledger with an atomic claim,
+  media attempts, finishing acts, service prices, the cost of a
+  finished piece from records), `claude/p4-app-hard` (the app:
+  random sessions that lapse, a content security policy, a
+  production run proved), four more examined packs
+  (`claude/exam-colourist`, `-compositor`,
+  `-generation-specialist`, `-film-editor`). Seven of the eight
+  new packs are now examined; the quality reviewer's is running.
+- A client who gives only a website was run with real models and
+  stopped at the brief (returned twice, then blocked on the zone
+  field). The fix is `docs/briefs/p2-brief-from-a-website.md` on
+  `claude/p1-site-only`; the example client's study is rerun when
+  it is merged.
+- MERGED after the lead's check: `claude/p1-setup`
   (`p1-setup-and-order.md`: a self-serve client needs no
-  proposal, the choice writes the budget, the strategy waits for
-  the choice); `claude/p-roster` and eight pack writers
+  proposal, the choice writes the budget, the measurement plan
+  and the strategy wait for the choice; a profile says how the
+  client came).
+- RUNNING since 23:29 UTC: `claude/p-roster` and eight pack writers
   `claude/pack-<agent id>` (`p-roster-eight-agents.md`,
   `LEDGER.md` 4bf).
 - The first run with real models of the assessment stage, for
-  the owner's company, started 23:25 UTC (outside the
-  repository).
+  the owner's company (outside the repository; its page was
+  published to the owner privately): all eighteen agents took
+  part, the brief, the access checklist, the nine assessments
+  and the research dossier were signed, and the recommendation
+  was returned three times by the managing director and was not
+  signed; the lead stopped the run there. What it showed, each
+  now a unit: a tier stated the price list's ceiling as its
+  pieces, and the price list prices a piece at the cost of one
+  generation (`docs/briefs/p2-tiers-and-prices.md`); six
+  reviewers found new points every round
+  (`p2-reviews-that-converge.md`); nothing could read the
+  client's social accounts or a rival's figures
+  (`p1-join-and-use.md`). Still to brief from it: a word such as
+  "promises" in a description of the client's own site is
+  refused as a promise of a result; the client brief's shape
+  forces a number where nothing is known; the agents hold growth
+  work back until every foundation is laid.
 - RUNNING since 23:32 to 23:45 UTC: `claude/p4-app-operator` and
   `claude/p4-app-client` (`p4-client-app.md`), `claude/p5-worker`
   (`p5-worker-service.md`), `claude/p5-meta-write`

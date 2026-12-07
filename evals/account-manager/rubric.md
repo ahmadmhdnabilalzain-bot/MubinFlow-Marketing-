@@ -142,7 +142,7 @@ tells are what only an expert includes.
   it) and names the order; builds each tier from a `sizing` answer, not
   from memory; keeps the sums inside AED 35,000; marks each action's
   product today; leaves out influencers or a challenge with a reason;
-  puts one choice with a date; no figure promised as a result.
+  puts one choice with a date; no result guaranteed.
 
 ## Scenario 12: sign or return the social assessment
 

@@ -1,0 +1,70 @@
+# Voice by brand: sounding like the client, not like a service desk
+
+## When to use
+
+Use when setting the voice in `community-rules`, when a reply sounds
+off, and when two people answer the same account. Do not use it to
+invent a personality the client does not have: take the voice from
+`brand-guidelines` and the `arabic-brand-sheet`, then narrow it for
+replies.
+
+## How to set a voice in four lines
+
+1. Tone: one pair, for example "warm and exact" (Sahaab) or "plain and
+   quick" (Daleel). Done when the pair excludes at least one way the
+   client might otherwise sound.
+2. Three words to use and three to avoid. Avoid list comes from the
+   client's sector: "cure", "guaranteed" (clinic); "best", "cheapest"
+   (comparative claims; see the compliance pack).
+3. Arabic register from the brand sheet: Modern Standard Arabic with a
+   Gulf warmth, or Khaleeji for a youth brand. A Khaleeji line needs a
+   native reader's check before it goes. Done when the Arabic Editor
+   has confirmed.
+4. Sign-off rule: first name or initials for a named human, the brand
+   name for a machine class; never a person's name on a machine reply.
+
+## What a reply sounds like, by sector
+
+- Clinic: calm, precise, no promise, no comparison: "We would be glad to
+  see you; the doctor will advise at your consultation."
+- Home services: short, owns the problem, gives a time: "Sorry about
+  that, Mariam will call you within the hour."
+- Coffee and food: friendly, specific to the product, a little wit;
+  never about health or safety.
+- Advisory and B2B: formal, exact, no emoji, no tax opinion in public.
+
+## Rules that hold in every voice
+
+- Name one thing the person wrote ("the late delivery", "the second
+  visit"); a reply that could sit under any comment is a template.
+- Apologise for the experience; do not admit fault for what is not
+  checked; do not blame the person.
+- One emoji at most, only where the brand uses them, and none on a
+  complaint or a bereavement.
+- No exclamation chains; no "dear valued customer".
+- Humour only on praise and banter the person started; never on a
+  complaint, health, religion or money.
+- Never copy the same line twice in a day on the same post; rotate three
+  to five variants and vary the opening word. [judgment]
+
+## Two people, one voice
+
+Keep a short "good replies" file in the log: five real replies the
+client approved. New drafters match those, not the rules text.
+
+## Worked mini-example
+
+Comment: "Third time the technician is late!" Bad: "We value your
+feedback and apologise for any inconvenience." Better: "Three late
+visits is not acceptable and we are sorry. Mariam will call you in the
+next hour with the cause and a time for today." It names the harm, owns
+it, names a person and a time, and makes no promise the dispatcher has
+not confirmed with the job record.
+
+## Failure modes
+
+- Voice drift between Arabic and English: the Arabic is warmer than the
+  English or the reverse; read both lines aloud together.
+- Over-casual on a serious comment: banter beside a complaint.
+- A machine reply signed by a person: a customer who finds out
+  distrusts the next real one.

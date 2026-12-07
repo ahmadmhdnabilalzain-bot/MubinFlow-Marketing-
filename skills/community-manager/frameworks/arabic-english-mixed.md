@@ -1,0 +1,82 @@
+# Arabic, English and mixed writing in replies
+
+## When to use
+
+Use when choosing the language of a reply, when a comment mixes scripts,
+and when a draft in Arabic needs a second reader. The Arabic Editor
+owns Arabic quality; this file says what you decide before asking.
+
+## Choosing the language
+
+1. Reply in the language the person led with. A comment that starts in
+   Arabic and quotes an English product name is an Arabic comment.
+2. Arabic in Latin letters ("shukran", "kam el se3r"): reply in
+   Arabic script if the brand sheet allows, otherwise in English; do
+   not copy their spelling back.
+3. Both languages in one sentence: answer in the person's first
+   language and keep brand and product names in their own script.
+4. A language outside the rules (Urdu, Hindi, Tagalog, Russian,
+   Mandarin): reply once in English with a line that offers a phone
+   call, and mark the item for a person who reads that language. Do not
+   machine-translate a complaint, and do not guess the meaning.
+5. Both-language reply for a public question that many will read: put
+   Arabic and English in two paragraphs, never one line, so punctuation
+   and direction do not break.
+
+## Writing rules for the line
+
+- One language per paragraph. A number or a Latin name inside Arabic
+  text keeps its place; check how it renders on a phone before you send.
+- Names: write a person's name the way they wrote it; do not
+  re-transliterate. Address by "أستاذ/ة" or first name as the brand
+  sheet sets; never guess gender from a handle: use a neutral line
+  ("شكراً لتواصلكم") when the person has not shown it.
+- Numbers, dates, money: follow the brand sheet (Western or Eastern
+  digits; "AED 120" or "١٢٠ درهماً"); one style per reply.
+- Religious phrases: reply to "رمضان كريم" with "الله أكرم"; to "جزاك
+  الله خيراً" with "وإياكم". Do not use a religious phrase to soften a
+  refusal or a complaint answer.
+- Dialect: a Gulf phrase from the customer is welcome to read, but
+  reply in the brand register; mirror warmth, not dialect words.
+- Sarcasm, irony and a religious joke: read as the person to confirm;
+  never reply with a joke.
+
+## Machine and translated Arabic
+
+A reply that went through a translator is unsafe for a complaint, a
+medical line or a promise. Draft it in Arabic from the meaning; if you
+cannot, hold the Arabic and send an English holding line with a phone
+route. The Arabic Editor's `arabic-brand-sheet` sets the register and
+the words to avoid.
+
+## When the Arabic Editor is not there
+
+A complaint window does not wait for the editor's hours. Keep, in
+`community-rules`, holding lines in Arabic and English that the Arabic
+Editor has already approved (the harm named in a slot, a person, a
+time). At night send only those, inside the window, and queue the full
+reply for the editor's next duty start; log both times. Never send an
+unreviewed Arabic complaint reply to save the clock.
+
+## When the standard move is wrong
+
+- "Reply in English, everyone reads it": a large share of Gulf nationals
+  and Arab residents read Arabic first; an English-only reply to an
+  Arabic complaint signals that the page does not listen.
+- Mirroring dialect: a corporate page that answers in slang reads as
+  mockery to some and as desperate to others.
+
+## Worked mini-example
+
+Comment (Rimal): "السلام عليكم، وصلني الطلب ناقص كيس." Reply: "وعليكم
+السلام ورحمة الله. نعتذر عن ذلك. سيتواصل معكم عمر من فريق التوصيل اليوم
+لمتابعة موضوع الكيس الناقص." Gloss: peace be upon you; we apologise;
+Omar from the delivery team will contact you today to follow up the
+missing bag. Names the harm, a person and a time; offers no refund or
+replacement the client has not released.
+
+## Failure modes
+
+- Wrong gender or address in an Arabic reply: it is noticed and quoted.
+- An English template under an Arabic complaint.
+- A line of both languages: direction marks break the punctuation.

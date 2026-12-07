@@ -1,0 +1,65 @@
+# Playbook: pass a matter up
+
+## Trigger
+
+An item that is not yours to answer: law, health, money, safety,
+press, a threat, a complaint over the rules' limit, a rumour, a person
+in distress, anything the class table sends to a person.
+
+## Inputs
+
+`community-rules` (names, numbers, out-of-hours rule),
+[escalation speed](../frameworks/escalation-speed.md),
+[matters of law](../frameworks/matters-of-law.md), the thread.
+
+## Steps
+
+1. Stop new automatic replies on that thread. Done when none can fire.
+2. Rate the level with the evidence in the thread. Done when the level
+   is in the log with the reason.
+3. Preserve: screenshot with time, handle and link. Done when stored
+   in the client's system.
+4. Send the hand-up as five lines (who and where; the words; class and
+   level; what is done; what is needed by when). Done when it is sent by
+   the route for that level and the time is logged.
+5. Put the one public line in the thread if the level allows it. Done
+   when the line is posted and says only that a person will be in touch.
+6. Wait for an acknowledgement inside the clock: 2 hours at level 2,
+   30 minutes at level 3, 15 at level 4. If none, go to the next
+   named person and tell the Account Manager. Done when a person has
+   said "mine".
+7. Do what they ask and nothing else; do not answer for them. Done
+   when their wording is the one published.
+8. Close: record the outcome, the time and any rule change. Done when
+   it is on the log's escalation row.
+
+## Decision points
+
+- Out of hours at level 2: wait for the next duty period unless the
+  rules say otherwise; at level 3 and 4, the phone.
+- Self-harm or a threat to life: level 4 at once. Do not discuss it in
+  the thread. Where the person may be in danger now, send one private
+  line asking them to call the local emergency number or a person
+  they trust, using the numbers the rules list (set at onboarding from
+  the official UAE source; the number is never typed from memory), and
+  call the Account Manager while you send it. Never wait for the
+  client contact to answer before that line.
+- Press asking for a comment: tell nobody outside the chain; no public
+  reply; Account Manager decides.
+- A person in distress about a product (a child, an allergy): level 3 at
+  least; the client contact calls.
+
+## Quality gate
+
+Named person, time, route and outcome recorded; no opinion on fault;
+no machine reply after the hand-up.
+
+## Failure modes
+
+- Hand-up by message only at night.
+- Opinion in the hand-up: "I think the clinic is at fault".
+- Sending the whole thread to everyone.
+
+## Effort
+
+Eight minutes to prepare; the person's time is theirs.

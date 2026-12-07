@@ -1,0 +1,81 @@
+# Escalation: who is told, in what time, by what route
+
+## When to use
+
+Use the moment an item is not yours to answer alone, and when rating an
+incident. It sets four levels, the person and the clock for each. The
+client's names, numbers and out-of-hours rule live in `community-rules`;
+this file gives the rule for choosing the level.
+
+## The four levels
+
+- **Level 1, routine**: a complaint or question that needs the client
+  contact's fact (the job record, the order, the slot). Route: the
+  inbox note or a message; clock: inside the item's window.
+- **Level 2, same day**: money, a repeat customer, a public screenshot
+  of a service failure, a rumour about the client, a first report of a
+  safety problem. Route: phone or message to the client contact and
+  the Account Manager; clock: 2 hours in duty hours.
+- **Level 3, urgent**: a second report of the same safety issue within
+  seven days [judgment]; a complaint reposted by accounts the client
+  does not control; negative comments at three times the page's normal
+  hourly rate; a wrong or offensive post under sustained criticism.
+  Route: phone to the client contact and the Account Manager, the
+  Social Media Manager told to hold posts; clock: 30 minutes.
+- **Level 4, severe**: press, regulator, lawyer, a threat, self-harm,
+  child safety, a data leak, impersonation with money lost, an insult
+  to religion or the state. Route: phone to the Account Manager and
+  the client's named person; public replies stop; clock: 15 minutes,
+  any hour. One exception: a single insult to religion, the state or
+  the rulers is hidden on sight, and the Account Manager is told
+  inside 60 minutes in duty hours and at the next duty start at night;
+  it moves to the 15-minute clock when others repost it, press asks
+  or a regulator is named.
+
+## Rule for choosing the level
+
+Take the highest level any one fact supports. Re-rate every 30 minutes
+while the item is open: counts rise, a journalist writes, the same
+account returns. Rate by evidence in the thread, not by how uncomfortable
+it is to read.
+
+## What a hand-up contains
+
+One message, five lines: who and where (platform, thread link, time);
+what was said (exact words, with an English gloss for Arabic); the
+class and level; what has been done (public line, hidden or not); what
+is needed from them and by when. No opinion on fault, no names of
+staff beyond what the thread shows.
+
+## Holding lines in public
+
+- Level 1 and 2: "Thank you for telling us. [Name] will contact you
+  privately today." Keep the promise inside its time or update it.
+- Level 3 and 4: one public line at most, from the Account Manager's
+  wording; then silence on the thread and no new automatic replies.
+- Never offer a refund, a visit or goodwill in public unless the client
+  contact has said so in the thread.
+
+## Closing the loop
+
+The item is closed when the person who took it says what happened, or
+after 24 hours of no news you ask again and tell the Account Manager.
+Log the outcome and the time. Open items older than 48 hours go in the
+log's open list with an owner.
+
+## Speed failures
+
+- Phone ignored at night: ask for a second number and a cover name at
+  set-up; test the call once.
+- Messages instead of a call at level 3: a message sits; call, then
+  write.
+- Everyone told: tell the named person and the Account Manager only.
+
+## Worked mini-example
+
+Rimal Roastery: two customers in five days report an itchy reaction
+after the same blend. First report: level 2, acknowledgement line,
+batch and date asked in private. Second: level 3. Call Layla and the
+Account Manager within 30 minutes; ask the Social Media Manager to
+hold posts that mention the blend; give no cause or reassurance in
+public; log both with the batch.

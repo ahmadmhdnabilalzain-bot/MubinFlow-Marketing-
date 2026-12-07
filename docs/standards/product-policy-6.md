@@ -2,6 +2,42 @@
 
 Part 6 of 7.
 
+#### `research-dossier`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `competitor-watch`
+Service: always. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: research-dossier.
+
+#### `marketing-strategy`
+Service: always. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: strategy.
+Needs: client-brief, measurement-plan, research-dossier, agency-recommendation.
+
+#### `roadmap-90d`
+Service: always. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: marketing-strategy, measurement-plan.
+
+#### `content-pillars`
+Service: always. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: marketing-strategy, research-dossier.
+
+#### `measurement-plan`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief, access-checklist, agency-recommendation.
+
 #### `budget-allocation`
 Service: always. Cadence: monthly.
 Client approval: always. Release: yes, by person.
@@ -82,7 +118,8 @@ Client approval: unless-standing, waived by released-content-calendar,
 released-paid-plan. Release: yes, by person.
 Screen: batch.
 Needs: creative-brief, creative-direction, brand-guidelines, copy-deliverable
-(asset-carries-copy), arabic-brand-sheet (piece-carries-arabic).
+(asset-carries-copy), generation-plan (piece-is-generated), arabic-brand-sheet
+(piece-carries-arabic).
 
 #### `production-plan`
 Service: always. Cadence: per-campaign.
@@ -91,11 +128,42 @@ Screen: none.
 Needs: creative-brief, video-brief (piece-is-video), arabic-brand-sheet
 (piece-carries-arabic).
 
+#### `generation-plan`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: production-plan, arabic-brand-sheet (piece-carries-arabic).
+
+#### `rough-cut`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: production-plan, generation-plan (piece-is-generated).
+
+#### `grade-pass`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: rough-cut.
+
+#### `sound-pass`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: rough-cut.
+
+#### `composite-pass`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: rough-cut.
+
 #### `video-deliverable`
 Service: always. Cadence: per-campaign.
 Client approval: always. Release: yes, by person.
 Screen: batch.
-Needs: production-plan, copy-deliverable (asset-carries-copy),
+Needs: production-plan, rough-cut, grade-pass, sound-pass, composite-pass
+(piece-needs-compositing), copy-deliverable (asset-carries-copy),
 arabic-brand-sheet (piece-carries-arabic).
 
 #### `optimisation-plan`
@@ -163,6 +231,12 @@ Screen: none.
 Needs: content-calendar, content-pillars, brand-guidelines, creative-brief,
 copy-deliverable, arabic-brand-sheet (piece-carries-arabic).
 
+#### `trend-watch`
+Service: organic-social. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: research-dossier.
+
 #### `community-rules`
 Service: organic-social. Cadence: quarterly.
 Client approval: always. Release: yes, by person.
@@ -213,75 +287,3 @@ Service: search-optimisation. Cadence: quarterly.
 Client approval: none. Release: no.
 Screen: none.
 Needs: client-brief, access-checklist, measurement-plan.
-
-#### `seo-change-set`
-Service: search-optimisation. Cadence: monthly.
-Client approval: none. Release: yes, by person.
-Screen: queue, with the action it feeds.
-Needs: seo-audit, keyword-map.
-
-#### `ranking-report`
-Service: search-optimisation. Cadence: monthly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: measurement-plan.
-
-#### `keyword-map`
-Service: search-keywords. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: research-dossier, marketing-strategy.
-
-#### `lifecycle-map`
-Service: email-and-messaging. Cadence: quarterly.
-Client approval: always. Release: yes, by person.
-Screen: plan.
-Needs: marketing-strategy, measurement-plan, access-checklist.
-
-#### `email-campaign`
-Service: email-and-messaging. Cadence: per-campaign.
-Client approval: unless-standing, waived by approved-message-flow. Release: yes,
-by person.
-Screen: queue, with the action it feeds.
-Needs: marketing-strategy, copy-deliverable, measurement-plan, lifecycle-map,
-design-deliverable (email-carries-designs), arabic-brand-sheet
-(piece-carries-arabic).
-
-#### `lifecycle-report`
-Service: email-and-messaging. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: lifecycle-map, email-campaign.
-
-#### `cro-audit`
-Service: conversion. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: marketing-strategy, performance-report.
-
-#### `experiment-plan`
-Service: conversion. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: cro-audit, optimisation-plan.
-
-#### `landing-page-spec`
-Service: conversion. Cadence: per-campaign.
-Client approval: always. Release: yes, by person.
-Screen: queue, with the action it feeds.
-Needs: marketing-strategy, measurement-plan, optimisation-plan
-(page-from-optimisation), cro-audit (page-changes-existing), arabic-brand-sheet
-(piece-carries-arabic).
-
-#### `landing-page-build`
-Service: website. Cadence: per-campaign.
-Client approval: always. Release: yes, by person.
-Screen: queue, with the action it feeds.
-Needs: landing-page-spec, copy-deliverable, design-deliverable,
-measurement-plan.
-
-#### `qa-report`
-Service: website. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: landing-page-build, landing-page-spec, measurement-plan.

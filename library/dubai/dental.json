@@ -14,6 +14,7 @@
           "name": "Dr. Michael's Dental Clinic",
           "chain": false,
           "score": 0.818,
+          "keptFrom": "all",
           "evidence": [
             {
               "kind": "rating",
@@ -62,6 +63,7 @@
           "name": "Dr. Joy Dental Clinic",
           "chain": false,
           "score": 0.727,
+          "keptFrom": "all",
           "evidence": [
             {
               "kind": "rating",
@@ -110,6 +112,7 @@
           "name": "Best Dentist",
           "chain": false,
           "score": 0.727,
+          "keptFrom": "all",
           "evidence": [
             {
               "kind": "rating",
@@ -158,6 +161,7 @@
           "name": "Dental Lounge",
           "chain": false,
           "score": 0.727,
+          "keptFrom": "all",
           "evidence": [
             {
               "kind": "rating",
@@ -206,6 +210,7 @@
           "name": "Aster Dental Clinic",
           "chain": true,
           "score": 0.727,
+          "keptFrom": "all",
           "evidence": [
             {
               "kind": "rating",

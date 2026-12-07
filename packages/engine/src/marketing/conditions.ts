@@ -54,11 +54,13 @@ export function marketingConditions(input: MarketingConditionsInput):
   return { ok: true, held: held.sort() };
 }
 
-/** The facts of a client that conditions read, from its languages. */
-export function marketingClientFacts(languages: readonly string[]):
-  string[] {
+/** The facts of a client that conditions read, from its languages and
+ * how it came (`proposal` or `self-serve`). */
+export function marketingClientFacts(languages: readonly string[],
+  cameBy?: string): string[] {
   const r = marketingParse(z.array(z.string()), languages);
-  return r.ok && r.data.includes("ar") ? ["client-writes-arabic"] : [];
+  return [...(r.ok && r.data.includes("ar") ? ["client-writes-arabic"] : []),
+    ...(cameBy === "proposal" ? ["came-by-proposal"] : [])];
 }
 
 function holdsOn(id: string, rule: string | readonly string[],

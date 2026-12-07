@@ -18,11 +18,17 @@ import {
 
 const Where = z.strictObject({ where: text(1, 300), rows: text(1, 120) });
 
+/** What a plan may declare of its piece: the conditions that start the
+ * generation plan and the composite pass of the piece. */
+export const MARKETING_PLAN_DECLARES = ["piece-is-generated",
+  "piece-needs-compositing"] as const;
+
 const Piece = marketingSection({
   pieceId: text(1, 60),
   kind: z.enum(["video", "motion", "picture", "voice", "sound"]),
   briefLine: marketingProse(300),
   leadingPiece: z.boolean(),
+  declares: z.array(z.enum(MARKETING_PLAN_DECLARES)),
 });
 
 const Destination = z.strictObject({
@@ -173,6 +179,22 @@ function checkScore(b: MarketingProductionPlanBody, ctx: Ctx) {
   }
 }
 
+function checkDeclares(b: MarketingProductionPlanBody, ctx: Ctx) {
+  const d = b.piece.declares;
+  const generated = b.routes.some((r) => r.route === "generated");
+  if (d.includes("piece-is-generated") !== generated) {
+    fail(ctx, ["piece", "declares"], "a plan declares piece-is-generated "
+      + "exactly when a route is generated");
+  }
+  if (d.includes("piece-needs-compositing") && !generated) {
+    fail(ctx, ["piece", "declares"], "compositing is declared of a piece "
+      + "that is generated");
+  }
+  if (new Set(d).size !== d.length) {
+    fail(ctx, ["piece", "declares"], "a declaration is made once");
+  }
+}
+
 const REQUIRED_REFS = ["creative-brief"];
 
 /** The whole production plan: frame and body. */
@@ -182,6 +204,7 @@ export const MarketingProductionPlan = marketingArtifact(
   checkSteps(doc.body, ctx);
   checkDestinations(doc.body, ctx);
   checkScore(doc.body, ctx);
+  checkDeclares(doc.body, ctx);
   requireBuiltFrom(doc, ctx, ["brand-guidelines"], "a production plan");
   const have = doc.envelope.builtFrom.map((r) => r.artifact);
   for (const need of REQUIRED_REFS) {

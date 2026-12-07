@@ -32,6 +32,9 @@ export const MarketingClientProfile = z.strictObject({
   names: MarketingBilingualName,
   sector: text(1, 120),
   regulated: MarketingRegulatedAnswer,
+  /** How the client came: by itself (set-up only) or by a signed
+   * proposal. A client fact `came-by-proposal` follows from it. */
+  cameBy: z.enum(["self-serve", "proposal"]),
   languages: z.array(Lang).min(1).refine(
     (l) => new Set(l).size === l.length, { message: "no repeats" }),
   links: z.array(z.strictObject({
@@ -146,6 +149,13 @@ export const MarketingClientSettings = z.strictObject({
   client: MarketingClientId,
   replies: z.enum(["client", "agents"]).nullable(),
   arabicCheck: z.boolean(),
+  /** After how many hours of silence a piece counts as approved: a
+   * whole number from 1 to 720, or null for never. Absent: 24. */
+  silenceApprovesAfterHours: z.number().int().min(1).max(720)
+    .nullable().optional(),
+  /** The confidence below which the viewer's answer does not clear a
+   * question (0 to 1). Unset: the engine's default. */
+  viewerFloor: z.number().min(0).max(1).optional(),
   changedAt: Timestamp,
 });
 export type MarketingClientSettings =

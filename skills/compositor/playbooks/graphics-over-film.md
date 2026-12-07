@@ -1,0 +1,76 @@
+# Playbook: graphics over film
+
+Verified: 2026-12-06
+
+## Trigger
+
+Type, a logo, a price, a shape, a stamp or an animated element sits
+over moving picture, and the piece declares it as compositing (not as a
+title in the edit).
+
+## Who owns what
+
+Titles and captions as text, their timing with the voice and Arabic
+lettering belong to the Film Editor and the video-editing pack. You
+own graphics that must be married to the shot: a mark on a surface, a
+logo reflected on glass, an outline around a moving subject, a lower
+shape tracked to a product, a screen replaced on a device.
+
+## Inputs
+
+The shot, brand assets with licence lines, the design tokens from
+`brand-guidelines`, the platform zones from `platform-specs`.
+
+## Steps
+
+1. Say which kind it is: a layer on the picture (screen space), or a
+   thing in the scene (scene space). A logo on a wall is scene space; a
+   price badge is screen space.
+2. Screen space: place by the safe zones of the platform; contrast of
+   text against the picture at least 4.5 to 1 measured on the busiest
+   frame under it [S30] (use a scrim if needed); keep out of the top and
+   bottom bands the platform covers. Sizes come from `platform-specs`.
+3. Scene space: track (track and attach), then match perspective,
+   light, softness and grain. A logo on a surface takes the surface's
+   texture: multiply, with the plate's highlights kept on top.
+4. Real words, real type: letters on screen are set by the type
+   engine as live text from the Arabic brand sheet or the copy; never
+   asked of a model. If a generated shot carries malformed letters,
+   cover them with correct artwork or change the shot.
+5. Animation numbers come from the motion-design pack; keep to one
+   curve family for the piece.
+6. Check legibility on a phone-size view for the full duration of
+   the graphic, not only the first frame.
+7. Check the graphic with the sound off: it still makes sense.
+
+## Decision points
+
+- Logo must be in the product's reflection but the plate has none:
+  add a faint reflection (10 to 20 per cent) only if the surface is
+  glossy. [judgment]
+- Graphic overlaps a face: move it. A face always wins.
+- A bilingual graphic: Arabic reads right to left; place the Arabic
+  where reading starts. The Arabic is set separately, never mirrored.
+
+## Quality gate
+
+Safe zones respected; contrast measured; the graphic does not slide;
+brand colours match the tokens within 2 levels of each channel
+[judgment];
+the licence line exists for every brand asset.
+
+## Output
+
+Row in the `composite-pass`; the graphic's source file reference.
+
+## Failure modes
+
+- A tracked logo with no light on it: a sticker.
+- A stroke or glow that clips into white on a bright plate.
+- Graphics placed before steadying, then shifted.
+- Text in the picture drawn by a model.
+
+## Effort
+
+A screen-space graphic: 15 minutes. A scene-space graphic with track
+and surface match: 1 to 2 hours. [judgment]

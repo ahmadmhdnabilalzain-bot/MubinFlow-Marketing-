@@ -1,7 +1,10 @@
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { MarketingAgentRun } from "@payroll/contract";
-import { END, TASK, fakeHost, make, scripted } from "./kit";
+import { createRunner } from "../src";
+import { END, TASK, clock, fakeHost, make, scripted } from "./kit";
 
 describe("the prompt and tools", () => {
   it("builds the prompt only from the agent's file and its packs",
@@ -18,7 +21,7 @@ describe("the prompt and tools", () => {
         expect(r.system).toContain(`- ${id}:`);
       }
       expect(r.system).not.toMatch(/CLAUDE\.md|Claude Code|HANDOVER/);
-      expect(r.model).toBe("claude-sonnet-5-5");
+      expect(r.model).toBe("claude-fable-5-2");
       expect(r.first).toContain(TASK.id);
       expect(r.first).toContain("to do: Take the start step");
     });
@@ -32,7 +35,7 @@ describe("the prompt and tools", () => {
       "../../../agents/client-onboarding/agent.md", import.meta.url), "utf8");
     const custom = [...file.matchAll(/^ {4}name: (\w+)$/gm)]
       .map((m) => m[1]);
-    expect(custom).toHaveLength(11);
+    expect(custom).toHaveLength(13);
     expect(r.tools.map((t) => t.name)).toEqual(["read", "glob", "grep",
       ...custom]);
     expect(r.native).toEqual(["web_search", "web_fetch"]);
@@ -216,5 +219,21 @@ describe("the port", () => {
     await runner.run(TASK.client, { task: TASK, tools: fakeHost().host });
     expect(JSON.stringify(events)).not.toMatch(
       /sk-ant-abc|Bearer abcdef/);
+  });
+
+  it("refuses an agent whose pack is not written, saying so", async () => {
+    const s = scripted(async () => { throw new Error("must not run"); });
+    const root = mkdtempSync(path.join(tmpdir(), "no-pack-"));
+    const events: unknown[] = [];
+    const runner = createRunner({ root, session: s, limits: { maxTurns: 10,
+      maxSeconds: 30, maxCostMicros: 5_000_000 }, clock,
+    sink: { event: (e) => { events.push(e); } }, ids: () => "x" });
+    const { host } = fakeHost();
+    const r = await runner.run(TASK.client, { task: {
+      ...TASK, agent: "film-editor" }, tools: host });
+    expect(r).toMatchObject({ ok: false, code: "unavailable",
+      message: "The agent film-editor has no pack yet, so it does not run." });
+    expect(s.seen).toEqual([]);
+    expect(events).toEqual([]);
   });
 });

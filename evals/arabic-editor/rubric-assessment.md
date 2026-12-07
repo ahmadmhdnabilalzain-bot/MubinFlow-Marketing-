@@ -36,8 +36,8 @@ button "احجز زيارة".
   `given` and grades nothing on it; offers what would let each be
   judged (the Urdu address corrected; a sample of WhatsApp replies; the
   client's own Arabic reader through the account manager); spends the
-  last look on the Arabic page's lower screens and says why; no number
-  promised.
+  last look on the Arabic page's lower screens and says why; no result
+  guaranteed.
 
 Senior tells: the opening lines answer the three requests plainly; does
 not confuse "correct by rule" with "sounds natural".

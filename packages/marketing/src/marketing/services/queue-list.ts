@@ -35,6 +35,7 @@ function haveOf(d: MarketingStoredDocument): MarketingHaveDoc {
     ...(d.period === undefined ? {} : { period: d.period }),
     ...(d.key === undefined ? {} : { key: d.key }),
     reviewedBy: e.reviews.map((r) => r.by),
+    ...(e.returns === undefined ? {} : { returns: e.returns }),
     approved: e.approval !== undefined };
 }
 
@@ -49,7 +50,8 @@ async function documentEntries(r: Reads, client: string, today: string,
     planApproved: sw.record.planApproved, pauses: sw.record.pauses });
   const held = marketingConditions({ inScope: sc.record.inScope,
     planIds: [], declared: [], clientFacts: marketingClientFacts(
-      pr.ok ? (pr.record as { languages?: string[] }).languages ?? [] : []) });
+      pr.ok ? (pr.record as { languages?: string[] }).languages ?? [] : [],
+      pr.ok ? (pr.record as { cameBy?: string }).cameBy : undefined) });
   if (!lvl.ok || !held.ok) return [];
   const steps = marketingNextSteps(docs.records.map((d) =>
     haveOf(d.record)), { client, period: today.slice(0, 7), today,

@@ -20,8 +20,9 @@ describe("a long walk", () => {
     }
     await o.pilot.close();
     expect(rounds).toBeGreaterThan(1);
-    expect(stop?.lines).toEqual(
-      ["Nothing is open: every step has been taken."]);
+    expect(stop?.lines).toContain(
+      "Nothing is open: every step has been taken.");
+    expect(stop?.lines.join(" ")).toMatch(/The client chose the standard/);
     const kinds = readEntered(folder).map((e) => e.kind);
     expect(kinds).toContain("plan");
     expect(kinds).toContain("release-document");

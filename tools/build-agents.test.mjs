@@ -250,17 +250,17 @@ test('the files in the repository are up to date with the data', () => {
   assert.match(run.stdout, /up to date/);
 });
 
-test('the real files carry the eleven tools and no shell', () => {
+test('the real files carry the thirteen tools and no shell', () => {
   const dir = path.join(ROOT, 'agents');
   const ids = fs.readdirSync(dir);
-  assert.equal(ids.length, 18);
+  assert.equal(ids.length, 26);
   for (const id of ids) {
     const text = fs.readFileSync(path.join(dir, id, 'agent.md'), 'utf8');
     const names = [...text.matchAll(/^ {4}name: (\w+)$/gm)].map((m) => m[1]);
     assert.deepEqual(names.sort(), ['artifact_read', 'artifact_submit',
       'escalate', 'intake_read', 'media_render', 'platform_read',
-      'release_request', 'review_record', 'signoff_decide',
-      'site_look', 'task_update']);
+      'public_read', 'release_request', 'review_record', 'signoff_decide',
+      'site_look', 'targets_project', 'task_update']);
     assert.ok(!/name: bash|name: write|name: edit/.test(text));
   }
 });
@@ -353,7 +353,10 @@ test('every never row naming a role pack is in that agent file', () => {
 test('every consumer of every produced artifact is in the file', () => {
   const arts = JSON.parse(fs.readFileSync(
     path.join(ROOT, 'org/artifacts.json'), 'utf8')).artifacts;
+  const packs = JSON.parse(fs.readFileSync(
+    path.join(ROOT, 'org/packs.json'), 'utf8')).packs;
   for (const a of arts) {
+    if (packs[a.producer]?.awaitingPack) continue;
     const text = fs.readFileSync(
       path.join(ROOT, `agents/${a.producer}/agent.md`), 'utf8');
     const at = text.indexOf(`- \`${a.id}\`: `);

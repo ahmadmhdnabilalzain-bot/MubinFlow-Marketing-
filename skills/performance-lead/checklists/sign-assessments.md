@@ -11,8 +11,9 @@ evidence in the document.
 - [ ] (M) It states only what the looks, the reads and intake support:
   each `observed` finding names the row of `looked` it rests on, and
   the row's `how` is `seen`, `read` or `given`.
-- [ ] (M) No number is promised as a result: no lift, rank, cost per
-  result, return, revenue or date for any result, in any field.
+- [ ] (M) No result is guaranteed: no lift, rank, cost per
+  result, return, revenue or date is stated as certain, in any field.
+  Targets are written only by the targets record, never here.
 - [ ] (M) At least three findings; every one graded `observed`,
   `inferred` or `assumed`; a cause of behaviour, traffic or spend
   is never graded `observed`.

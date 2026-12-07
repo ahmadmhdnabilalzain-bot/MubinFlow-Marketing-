@@ -44,6 +44,9 @@ export type MarketingOrchestratorOptions = {
   /** Most steps of agents run side by side; 4 if unset, 1 for one at
    * a time. Steps on one piece never run side by side. */
   parallel?: number;
+  /** A bound that is reached tells the operator nothing: for a service
+   * that cuts a walk short on purpose, to give another client its turn. */
+  quietBound?: boolean;
   /** Documents (artifact ids) the walk may take steps on; every step
    * on another document is left, and reported as left. Unset: all. */
   only?: readonly string[];

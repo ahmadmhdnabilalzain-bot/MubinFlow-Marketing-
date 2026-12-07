@@ -118,7 +118,7 @@ Each of these passes on evidence:
   when it can start;
 - "Not assessed" lists every profile or fact not reached and what
   would let it be judged;
-- no number is promised.
+- no result is guaranteed.
 
 ## Output
 

@@ -1,0 +1,130 @@
+# @payroll/marketing-connect-meta
+
+Meta's connector for `instagram` and `facebook`, reading side, and
+the public figures adapter for Instagram (business discovery).
+
+`createMetaConnector(options)` gives `{ connector, publicFigures,
+signIn }`.
+`connector` is a `MarketingConnector`. It reads, publishes, answers
+comments and (on a Page) removes a post; campaigns, audiences, boosts
+and limits, `readSpend`, `readInvoices` and `handleCallback` refuse
+`operation-not-offered`. `signIn` is the server's half of the
+client's sign-in (pages read 2026-12-06; see "Writing" below).
+`publicFigures` is the product's own port
+(`MarketingPublicFigures`) and answers its two records. A lapsed
+grant answers `provider-error` and says to link again; a client with
+no Instagram grant answers `not-offered`, so a host goes on.
+
+## What it does
+
+- **link**: takes the token the client granted (Facebook Login),
+  reads `me/permissions` and `me/accounts`, finds the Page and the
+  Instagram professional account behind it, keeps the connection with
+  the permissions that are missing named in its label and in the
+  answer (`missing`). Two Pages: say `pageId`. The token, Page token
+  and account ids are sealed together in one Secrets value; the
+  connection record holds only the reference.
+- **refresh**: checks the token again (permissions, Pages) and keeps
+  the new state; a lapsed token marks the link `lapsed`. Renewing a
+  long-lived user token needs the app's id and secret, which this
+  unit does not hold.
+- **unlink**: forgets the sealed value and revokes the connection.
+  It does not revoke the grant at Meta.
+- **readResults / read (`results`, `audiences`)**: Instagram: each
+  day's reach, views, accounts engaged, interactions, follows and
+  unfollows, profile link taps; the audience (country, city, age,
+  gender, hours online); each post's figures. Facebook: the Page's
+  days. Names are Meta's current ones with the old beside them
+  (`names`); what Meta did not give is in `notRead`, never 0.
+- **public figures**: `account` and `posts` of another professional
+  account by handle, through the client's own grant. Without a grant
+  the answer is `not-offered`, so a host can try another adapter.
+
+## The token
+
+It goes in `Authorization: Bearer <token>`, never in an address and
+never in a message (Meta's words are scrubbed of it). Meta's pages
+read in this unit show the token only as an `access_token` query
+parameter and do not say the header is accepted; the live proof
+shows whether it is.
+
+## Limits
+
+Throttling answers (codes 4, 17, 32, 341, 613, or HTTP 429) become
+`rate-limited` and say when to come back: the longest
+`estimated_time_to_regain_access` of the `x-business-use-case-usage`
+header, else the rolling hour. Calls for that client and platform
+are then refused without being sent until that time.
+
+## Live proof
+
+`MARKETING_META_LIVE=1 MARKETING_META_TOKEN=... MARKETING_META_HANDLE=...
+MARKETING_META_OUT=/path/outside/repo pnpm --filter
+@payroll/marketing-connect-meta test`.
+
+## Writing (read 2026-12-06)
+
+Pages: Instagram `content-publishing` and the `ig-user/media`,
+`media_publish`, `content_publishing_limit`, `ig-container` references;
+Pages API `posts`, the page `photos`, `feed`, `videos` and `page-post`
+references, and video-api `reels-publishing`; Instagram
+`comment-moderation` and the comment references; Facebook Login
+`manual-flow` and `get-long-lived`. None shows a date.
+
+Every writing call takes the worker capability (checked first) and an
+idempotency key. The ledger (`MetaOptions.ledger`) keeps, for each
+key, the shape of the call, the steps taken (a container, an upload,
+a photo) and the first outcome. A repeat returns the first outcome
+(`replayed: true`) and touches nothing; the key for another call is
+`idempotency-conflict`; a call that stopped part-way resumes from its
+steps; two calls with one key at once share one run. Meta's own
+refusals are final; no answer, a rate limit or a lapsed token may be
+repeated with the key. The default ledger is in memory and a restart
+forgets it: a host must give a durable one.
+
+Instagram (token: the user's): picture, carousel (2 to 20), reel,
+story. A picture or a cover is an address Meta fetches (`files.
+publicAddress`, 1 hour by default); a film goes up as bytes to the
+upload host. The quota is read (`content_publishing_limit`) before a
+publication; the container is looked at up to 6 times a minute apart
+(`polls`); `media_publish` follows. Not offered: removing a post
+(no page says how), text, long films, reporting a comment, direct
+messages. Platform fields (`platformFields.other`): `altText`,
+`altText1..n`, `coverFile`, `thumbOffsetMs`, `shareToFeed`,
+`locationId`, `collaborators` (`a,b`), `tags` (`name:x:y;...`).
+
+Facebook Page (token: the Page's): plain post (`feed`), picture (bytes
+in a form), several pictures (each unpublished, then one post), film
+(an address), reel (start, bytes to the upload host, finish). Removing
+is `DELETE`. Not offered: stories, a film's place and tags, reporting
+a comment. Also `title`, `link`.
+
+Before any file is sent, `check` (the delivery profiles' checker) is
+called and a file that fails is refused. With no `files` option,
+nothing that needs a file is sent.
+
+Comments: `listConversations` gives top-level comments the account has
+not answered, on its latest 10 posts, each as a made UUID; `reply` and
+`moderate` take only an id this connector listed. Direct messages are
+out; the Instagram messaging page lists `instagram_business_manage_
+messages` (and `instagram_business_basic`), webhook subscriptions, a
+24-hour window and Advanced Access for accounts not owned.
+
+## Sign-in
+
+`signIn.address` (the Login dialog address with the permissions and a
+`state`), `signIn.complete` (checks the single-use `state`, exchanges
+the code, then the long-lived token, then `link`, and notes
+`lapsesOn`), `signIn.due` and `signIn.renew` (exchanges the token
+again; whether Meta extends it is read from its answer: `extended`).
+The id and secret are sealed under purpose `platform-app` and given
+by `app: { holder, idRef, secretRef, adapter }`. The pages show the
+secret only in the address of the exchange, so it travels there; it
+is never logged or kept, and is scrubbed from every message.
+
+## Live write proof
+
+`MARKETING_META_WRITE_LIVE=1` with `MARKETING_META_TOKEN`,
+`MARKETING_META_WRITE_PAGE`, `MARKETING_META_WRITE_PICTURE` (a JPEG)
+and `MARKETING_META_OUT`: publishes one picture to the named Page and
+removes it. It shows on a real page: run it only on the owner's word.

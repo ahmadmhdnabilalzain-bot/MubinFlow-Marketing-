@@ -1,0 +1,51 @@
+// What a host gives the application: the ports, a way to sign a person
+// in, the people a development form may offer, and the agents' notes
+// that live beside the records. A host on disk and (later) a host on a
+// database each make one.
+import type {
+  MarketingChanges, MarketingIntake, MarketingPorts, MarketingQueue,
+  MarketingSetup, MarketingSwitches,
+} from "@payroll/marketing/marketing";
+import type { MarketingSigner } from "@payroll/contract";
+
+/** What one tool call of an agent's run left. */
+export type ToolNote = {
+  at: string; name: string; accepted: boolean; refusal?: string;
+  ms: number; images: string[];
+  /** A look at a page: its number and the pictures it kept. */
+  look?: number; pictures?: string[];
+};
+
+/** One attempt at a task, as the host kept it. */
+export type RunNote = {
+  attempt: number; model: string; startedAt: string; endedAt?: string;
+  state: string; reason: string; turns: number; seconds: number;
+  costMicros: number; packFilesRead: string[]; tools: ToolNote[];
+};
+
+/** A person the development form lists. */
+export type DevPerson = {
+  key: string; signer: MarketingSigner; client: string | null;
+};
+
+/** The product's services, made over the host's ports. */
+export type Services = {
+  queue: MarketingQueue; switches: MarketingSwitches;
+  /** The client's set-up steps and the intake (part W2). */
+  setup: MarketingSetup; intake: MarketingIntake;
+  /** A piece or a document sent back with a comment. */
+  changes: MarketingChanges;
+};
+
+export type HostKit = {
+  ports: MarketingPorts;
+  services: Services;
+  /** Development only: opens a session for a person. */
+  signIn(p: DevPerson): { ok: true; session: string }
+  | { ok: false; message: string };
+  signOut(session: string): void;
+  people(): DevPerson[];
+  /** The notes of the attempts at one task. */
+  notes(client: string, task: string): RunNote[];
+  close(): Promise<void>;
+};

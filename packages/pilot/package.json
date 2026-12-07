@@ -15,15 +15,21 @@
     "@payroll/contract": "workspace:*",
     "@payroll/engine": "workspace:*",
     "@payroll/marketing": "workspace:*",
+    "@payroll/marketing-connect-google": "workspace:*",
+    "@payroll/marketing-connect-meta": "workspace:*",
+    "@payroll/marketing-field-library": "workspace:*",
     "@payroll/marketing-intake-reader": "workspace:*",
     "@payroll/marketing-host-file": "workspace:*",
+    "@payroll/marketing-host-pg": "workspace:*",
     "@payroll/marketing-media-studio": "workspace:*",
-    "@payroll/marketing-viewer-frames": "workspace:*",
+    "@payroll/marketing-public-provider": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",
     "@payroll/marketing-site-look": "workspace:*",
+    "@payroll/marketing-viewer-frames": "workspace:*",
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
     "@types/node": "22.20.7",
     "tsx": "4.23.15"
   }

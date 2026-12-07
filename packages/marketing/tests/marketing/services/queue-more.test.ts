@@ -62,7 +62,7 @@ describe("a payload kept in the payload collection", () => {
       if (!w.ok) throw new Error(w.message);
     }
     const a = action(n, r.client, { classId: "send-reply-in-listed-classes",
-      agent: "social-media-manager", payload: ref, platform: "instagram",
+      agent: "community-manager", payload: ref, platform: "instagram",
       item: { type: "reply-class", id: "opening-hours" },
       carriesArabic: false, allowedBy: { by: "awaiting", person: "client" } });
     const w = await r.host.ports.store.create(r.client, "action", a);

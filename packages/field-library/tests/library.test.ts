@@ -226,3 +226,59 @@ describe("the quarter and the folder", () => {
     expect(() => checkRecord(r2)).toThrow(/phone/);
   });
 });
+
+describe("a maps source that keeps the identifier alone", () => {
+  const idOnly = (id: string, r: number) => priced(id, 3, { keep:
+    "id-only", rating: r, name: `Maps name ${id}`,
+  address: "Maps street", seenIn: ["maps"] });
+  const src = scriptedSource("maps", { "made-up-widgets|dubai": [
+    idOnly("a", 4.9), idOnly("b", 4.8), idOnly("c", 4.7)] });
+  const own = (id: string) => ({ ...study(["x"]), name: { text:
+    `Own name ${id}`, where: "its own site", on: TODAY }, address: {
+    text: "Own street 1", where: "its own site", on: TODAY } });
+
+  it("keeps no rating, score, signal, name or address of its own",
+    async () => {
+      const r = await buildRecord(WIDGETS, TOWN, method([src]));
+      const text = JSON.stringify(r);
+      for (const x of r.grades.flatMap((g) => g.leaders)) {
+        expect(x.keptFrom).toBe("id-only");
+        expect(x.score).toBeNull();
+        expect(x.name).toBeNull();
+        expect(x.placeId).toMatch(/^[abc]$/);
+        expect(x.evidence.map((e) => e.kind)).not.toContain("signals");
+        expect(x.evidence.find((e) => e.kind === "rating")!.value)
+          .toMatch(/^not kept/);
+      }
+      expect(text).not.toMatch(/Maps name|Maps street|4\.9|4\.8/);
+      expect(() => checkRecord(r)).not.toThrow();
+    });
+  it("takes name and address only from its own pages, and says where",
+    async () => {
+      const reader = scriptedReader({ a: own("a"), b: own("b"),
+        c: own("c") });
+      const r = await buildRecord(WIDGETS, TOWN, method([src], reader));
+      const a = r.grades[0]!.leaders.find((l) => l.placeId === "a")!;
+      expect(a.name).toBe("Own name a");
+      expect(a.evidence.find((e) => e.kind === "place")!.value)
+        .toBe("Own street 1 (from its own site)");
+      expect(() => checkRecord(r)).not.toThrow();
+    });
+  it("refuses a record that keeps what the terms do not let", async () => {
+    const r = await buildRecord(WIDGETS, TOWN, method([src]));
+    const l = r.grades[0]!.leaders[0]!;
+    expect(() => checkRecord({ ...r, grades: [{ ...r.grades[0]!,
+      leaders: [{ ...l, score: 0.9 }] }] })).toThrow(/score/);
+    expect(() => checkRecord({ ...r, grades: [{ ...r.grades[0]!,
+      leaders: [{ ...l, name: "Maps name a" }] }] })).toThrow(/name/);
+    expect(() => checkRecord({ ...r, grades: [{ ...r.grades[0]!,
+      leaders: [{ ...l, evidence: [...l.evidence, { kind: "signals",
+        value: "{}", readOn: TODAY }] }] }] })).toThrow(/signals/);
+  });
+  it("still ranks on the rating in the run, then lets it go",
+    async () => {
+      const r = await buildRecord(WIDGETS, TOWN, method([src]));
+      expect(r.grades[0]!.leaders.map((l) => l.placeId))
+        .toEqual(["a", "b", "c"]);
+    });
+});

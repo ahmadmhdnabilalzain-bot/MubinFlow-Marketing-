@@ -31,11 +31,12 @@ const at = (s: { safeParse(v: unknown): any }, v: unknown) =>
   firstIssuePath(s, v);
 
 describe("MARKETING_TOOLS", () => {
-  it("names the eleven tools, each with an input and a description", () => {
+  it("names the thirteen tools, each with an input and a description", () => {
     expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
       "artifact_read", "artifact_submit", "escalate", "intake_read",
-      "media_render", "platform_read", "release_request", "review_record",
-      "signoff_decide", "site_look", "task_update"]);
+      "media_render", "platform_read", "public_read", "release_request",
+      "review_record", "signoff_decide", "site_look", "targets_project",
+      "task_update"]);
     for (const [name, t] of Object.entries(MARKETING_TOOLS) as
       [string, ToolRow][]) {
       expect(t.description.length).toBeGreaterThan(10);
@@ -158,9 +159,31 @@ describe("review_record", () => {
       { ...good, verdict: "change", note: "Tighten the ceiling." }))
       .toEqual([]);
   });
-  it.each(["change", "object"])("needs a note for %s, at note", (verdict) => {
-    expect(at(MarketingReviewRecordInput, { ...good, verdict }))
+  it("needs a note for object, at note", () => {
+    expect(at(MarketingReviewRecordInput, { ...good, verdict: "object" }))
       .toBe("note");
+  });
+  const point = { id: "ops-1", text: "The figure has no basis.",
+    rule: "a figure has a basis", kind: "blocking", ground: "figure" };
+  it("takes points, closes and touches, and the verdict may follow", () => {
+    const input = { client: "Test Clinic", ref, points: [point,
+      { ...point, id: "ops-2", kind: "note", ground: undefined }],
+    closes: [{ point: "ops-0", how: "fixed" }], touches: ["budget"] };
+    expect(issues(MarketingReviewRecordInput, input)).toEqual([]);
+  });
+  it("needs a ground for a blocking point and none for a note", () => {
+    const { ground: _g, ...bare } = point;
+    expect(at(MarketingReviewRecordInput, { ...good, points: [bare] }))
+      .toBe("points.0.ground");
+    expect(at(MarketingReviewRecordInput, { ...good, points: [
+      { ...point, kind: "note" }] })).toBe("points.0.ground");
+  });
+  it("uses a point id and closes it once", () => {
+    expect(at(MarketingReviewRecordInput, { ...good,
+      points: [point, point] })).toBe("points");
+    const close = { point: "ops-0", how: "fixed" };
+    expect(at(MarketingReviewRecordInput, { ...good,
+      closes: [close, close] })).toBe("closes");
   });
   it("rejects an unknown verdict and a bad ref", () => {
     expect(at(MarketingReviewRecordInput, { ...good, verdict: "ok" }))

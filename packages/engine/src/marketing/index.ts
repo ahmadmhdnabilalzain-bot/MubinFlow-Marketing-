@@ -1,4 +1,5 @@
 export * from "./common";
+export * from "./points";
 export * from "./status";
 export * from "./gates";
 export * from "./release";
@@ -25,3 +26,11 @@ export * from "./worker-rules";
 export * from "./billing-rules";
 export * from "./plan-triggers";
 export * from "./standing-expert";
+export * from "./generation-rule";
+export * from "./reviewers-when";
+export * from "./measures";
+export * from "./measures-set";
+export * from "./targets-sources";
+export * from "./targets-project";
+export * from "./targets-standing";
+export * from "./silence";

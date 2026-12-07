@@ -10,6 +10,8 @@ import { marketingArtifact } from "./marketing-envelope";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingNoPromise } from "./marketing-assessment";
 import { MarketingContentKind } from "./marketing-product-ids";
+import { MarketingTargetOpen, MarketingTargetRow } from
+  "./marketing-targets";
 
 /** The nine disciplines and the agent that assesses each. */
 export const MARKETING_ASSESSMENT_MAKERS = {
@@ -70,9 +72,12 @@ const Tier = z.strictObject({
   tier: z.enum(["lean", "standard", "ambitious"]),
   monthlyContent: Money,
   monthlyBoosting: Money,
-  buys: marketingTable(Buys, { min: 1 }),
+  buys: marketingTable(Buys),
   holds: z.array(text(1, 40)).min(1),
   leavesOut: z.array(text(1, 300)),
+  // What this tier aims at: a larger sum reaches further.
+  targets: z.array(MarketingTargetRow),
+  noBasisYet: z.array(MarketingTargetOpen),
 });
 
 const Wait = z.strictObject({
