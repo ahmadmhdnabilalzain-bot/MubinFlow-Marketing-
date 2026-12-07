@@ -74,7 +74,7 @@ export function redoCount(rows: readonly MakeAttempt[]) {
   const judged = new Set(rows.filter((a) => a.state === "accepted")
     .map((a) => a.asset)).size;
   return { attempts: paid.length, redone, redoPercent: paid.length === 0
-    ? 0 : Math.round(redone * 1000 / paid.length) / 10,
+    ? 0 : Math.floor(redone * 1000 / paid.length) / 10,
   acceptedFirstTime: first, assetsAccepted: judged };
 }
 
