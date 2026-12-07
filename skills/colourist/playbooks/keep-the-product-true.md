@@ -15,7 +15,11 @@ client wants made.
 
 1. Get the reference. Without it, write "no reference" and apply only
    neutral corrections. Done when the reference is stored with its
-   light.
+   light, and it holds a neutral (a grey card, a white plate) or a
+   second independent reference agrees. A phone photo taken under
+   warm kitchen light is not a reference: its colour is the lamp's.
+   Ask `account-manager` for a swatch or a neutral-balanced photo;
+   until then grade the product neutral and say so.
 2. Measure the product area in the reference and in the graded shot:
    hue angle and saturation. Done when both sit in the table.
 3. Allowed shift: hue within 8 degrees, saturation within 8 per cent,
@@ -38,6 +42,10 @@ client wants made.
   refuse the shot to the generation specialist; no grade makes it right.
 - Before-and-after pairs: identical grade, identical light; any
   difference is declared in the pass.
+- A client or lead asks for "clearer" or "brighter" skin or an "after"
+  frame graded warmer: decline in one line, "one grade for the pair;
+  skin is corrected, never improved", offer the neutral look, and send
+  the request to the Creative Director and `compliance`.
 
 ## Quality gate
 

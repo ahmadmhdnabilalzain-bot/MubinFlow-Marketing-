@@ -38,6 +38,11 @@ preset cannot serve it.
   draw the warmth from the background.
 - Green or magenta cast under mixed light: balance on the face; let
   the room go warm or cool by up to 1,000 to 1,500 K [judgment].
+- A face below the floor of its band (a deep shade at noon, top light
+  and eye sockets lost): window the face up to the band floor, by at
+  most 6 points; that is correction. Past 6 points, or past the
+  floor, it is a retake, and a global lift only greys the person.
+  Check chroma and angle after the move.
 - Two people, two levels: do not average. Window each face, or accept
   the natural difference and keep each on its line; never lift one to
   match the other's brightness.

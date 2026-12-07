@@ -13,7 +13,9 @@
 - S3 (frames 91 to 180, 3.0 s at 30 fps, vertical 1080 x 1920):
   - Work: replace the outdoor air-conditioning unit's generated
     badge. The generated unit carried a brand mark that is not Daleel's
-    and not a product Daleel services. Method: plain panel texture
+    and not a product Daleel services; the shot needs a believable
+    generic unit, not a named one, so no artwork is placed. Method:
+    plain panel texture
     from the supplied service-van photograph of the same unit type,
     tracked on the unit's front face by a planar track (four points),
     with the plate's light and a 1.5 per cent grain pass. No claim

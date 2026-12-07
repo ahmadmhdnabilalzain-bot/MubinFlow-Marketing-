@@ -38,7 +38,7 @@
   cures: banding in the sky behind the roaster, grain 1.5 per cent.
 - s2: hero no, scene hero s1; gain 1.08, balance +120 K; CDL in
   rec709; product: crema hue 3 degrees off reference, inside 8.
-- s3: hero yes; gain 0.97, saturation -4 per cent; CDL in rec709;
+- s3: hero no, scene hero s1; gain 0.97, saturation -4 per cent; CDL in rec709;
   cures: face window with a wide feather; waxy skin, see skin.
 
 All three shots take the look LUT after their CDL.
@@ -77,9 +77,9 @@ All three shots take the look LUT after their CDL.
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Retake if banding shows after re-encode | `colourist` | - |
+| Retake if banding shows after re-encode | `colourist` | 2027-03-11 |
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `film-editor` | takes the graded shots into the final | - |
+| `film-editor` | takes the graded shots into the final | 2027-03-11 |

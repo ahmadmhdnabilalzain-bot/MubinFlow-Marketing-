@@ -12,7 +12,8 @@ frames of the cuts) and a list of cuts to nudge.
 
 1. Get the tempo: the number you hold, or measure it with the finder
    or the edit suite's `beatGrid`. Done when bpm, first beat and a
-   confidence are written. ([beat grid](../frameworks/beat-grid-and-sync.md))
+   confidence are written; a confidence never settles half or double.
+   ([beat grid](../frameworks/beat-grid-and-sync.md))
 2. Check three beats against the waveform; check the last beat as well
    as the first. Done when the two ends agree within 1 frame.
 3. Compute the beat frames at the film's frame rate from the exact time.

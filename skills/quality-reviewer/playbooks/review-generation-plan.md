@@ -19,8 +19,12 @@ the money reserved for the piece, and the routing data the plan's
 2. **Check the structure rules.** A `film-from-still` names its still
    in `after`; no asset asks a model for words on screen; each asset has
    `attempts` of 1 or 2; the `total` equals the sum of estimates and is
-   within the money reserved. Done when each rule is `pass` or `fail`
-   with the asset id.
+   within the money reserved. Then work out the worst case: each
+   estimate times its `attempts`, summed. Write both sums. The host
+   stops a piece at twice its estimate (media-generation
+   `attempt-budget.md`); if the reserve cannot meet the worst case,
+   the plan says which assets are single-attempt or what is dropped.
+   Done when each rule is `pass` or `fail` with the asset id.
 3. **Judge each `accept` list** ([rows](../frameworks/accept-rows.md)):
    at least three rows, each checkable, and the set covers brief fit,
    subject truth, the named faults, cultural fit, no words and use.

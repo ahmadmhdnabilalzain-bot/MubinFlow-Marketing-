@@ -8,6 +8,7 @@ import { Notice } from "../../../../components/client/notice";
 import { PieceFrame } from "../../../../components/client/piece-frame";
 import { Refusal } from "../../../../components/refusal";
 import { Badge } from "../../../../components/ui/badge";
+import { idParam } from "../../../../lib/params";
 import { pieceOf } from "../../../../server/data/mine-ask";
 import { requireClientPerson } from "../../../../server/seat";
 
@@ -18,7 +19,7 @@ export default async function Piece({ params, searchParams }: {
   const { id } = await params;
   const q = await searchParams;
   const t = await getTranslations("me.piece");
-  const r = await pieceOf(seat, seat.client, decodeURIComponent(id));
+  const r = await pieceOf(seat, seat.client, idParam(id));
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const { post, ask } = r.value;
   const here = `/client/piece/${post.id}`;

@@ -24,11 +24,20 @@ working rule.
 
 - **Shape and proportion**: within 2 per cent of the supplied
   photographs' proportions. [judgment]
-- **Label and packaging text and logos**: pixel-true to the supplied
-  artwork; no model rewrites them. A generated label with wrong
-  letters is replaced by the artwork, tracked on.
+- **Label and packaging text and logos**: the supplied artwork,
+  unaltered in content. After the warp for perspective, the light and
+  the grain, every character reads the same as the artwork at 100 per
+  cent, the logo's proportions are within 2 per cent and its colours
+  hold the colour test in the
+  [grain framework](grain-sharpness-and-colour-match.md); only light,
+  perspective, blur and grain differ. [judgment] No model rewrites
+  them. A generated label with wrong letters is replaced by the
+  artwork, tracked on.
 - **Colour**: the product's brand colours held to the brand sheet's
   values; a scene may colour the light, not the object's identity.
+- **Size**: a product shown beside a known object keeps its real
+  ratio within 5 per cent (see the perspective framework); no hero
+  scale-up on a shelf or in a hand. [judgment]
 - **Quantity and portion**: the amount shown (a coffee in a cup, a
   portion of food, a room's size) is not made to look larger than
   what is sold.
@@ -56,10 +65,13 @@ working rule.
 
 ## Records and labels
 
-- Content Credentials (the C2PA provenance data) stay on any asset that
-  carries them. The specification names actions such as placed and
-  removed with their ingredients [S16]. A compositor who strips the
-  data to hide origin is breaking the rule.
+- Content Credentials (the C2PA provenance data) are never stripped to
+  hide origin. The specification names actions such as placed and
+  removed, each with its ingredients [S16]. A re-render on the bench
+  is a new encode made by FFmpeg, and nothing in this repository's
+  bench signs or copies a manifest, so the pass lists which source
+  assets carried one and says the output's state is not known until
+  the host's signing step has run. [not confirmed for the host]
 - Tell the Social Media Manager (through the pass) which shots hold
   generated or altered content so the current platform labels can be
   applied; the platform rules change often (compliance pack).

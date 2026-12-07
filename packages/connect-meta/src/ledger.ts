@@ -4,7 +4,8 @@
 // steps already taken (a container's id), and the first outcome.
 import { createHash } from "node:crypto";
 import {
-  marketingOk, marketingRefuse, type MarketingAnswer,
+  marketingOk, marketingRefuse, marketingStoreLedger,
+  type MarketingAnswer, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
 import type { MetaCtx } from "./ctx";
 import type { Code } from "./graph";
@@ -39,6 +40,14 @@ export function memoryLedger(): MetaLedger {
     },
     put: async (c, k, e) => { m.set(`${c}\n${k}`, JSON.stringify(e)); },
   };
+}
+
+/** A durable ledger: the Store's, shared by every connector process
+ * of the host. Hand it to `createMetaConnector` as `ledger`. */
+export function storeLedger(store: MarketingStoreOps,
+  now?: () => string): MetaLedger {
+  const l = marketingStoreLedger(store, now);
+  return { get: l.get as MetaLedger["get"], put: l.put };
 }
 
 /** A hash of a call's input, without its key. */

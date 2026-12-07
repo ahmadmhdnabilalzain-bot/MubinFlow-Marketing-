@@ -31,7 +31,8 @@ reviewer's notes; `video-brief`, `creative-brief`, `copy-deliverable`;
    frame at the start, the middle and the end. Write the fault-free
    window in frames: first good frame, last good frame, and any fault
    inside with its frame ([faults](../frameworks/generated-faults.md)).
-   Done when every asset has a window.
+   A fault shows before its first plain frame: end the window 2 to 4
+   frames before it. [judgment] Done when every asset has a window.
 5. Check what the voice and music assets give you: length, loudness,
    silences, the beat grid with `beats` on [S19]. Done when the voice has
    its phrase table and the music its tempo and phase.

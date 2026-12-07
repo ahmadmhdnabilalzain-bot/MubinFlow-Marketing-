@@ -69,9 +69,9 @@ Craft judgement unless tagged [judgment].
 
 ### Prompt facts that matter
 
-- Name the garment as the maker does (kandura with a tarboosh, an abaya
-  with open front, a shayla), its fabric, cut and colour, and bind it to a
-  reference image [S7]. Dress is described in plain, specific terms (see
+- Name the garment as the maker does (kandura with ghutra and agal, an
+  abaya with open front, a shayla), its fabric, cut and colour, and bind
+  it to a reference image [S7]. Dress is described in plain, specific terms (see
   [dress and settings](emirates-dress-settings.md)).
 - Pose and gaze in words; hands at the sides, holding a bag by its handle,
   or out of frame.

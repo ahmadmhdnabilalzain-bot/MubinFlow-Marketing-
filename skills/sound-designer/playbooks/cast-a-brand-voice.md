@@ -45,7 +45,11 @@ settings, seed, sample line).
 - The brand's voice differs by language: use two voices and state it;
   one voice across languages only if the same character holds.
 - A person is available: for a founder-led brand, their own voice with
-  consent beats any generated one.
+  consent beats any generated one. A phone recording is a rough source:
+  ask for a quiet room, the phone close and level, and clean it (see
+  video-editing dialogue cleanup) before use. For a clone, the consent
+  names the term, each use, and what happens if the person leaves: the
+  voice is deleted and no new film is made with it.
 - A default voice: do not use; defaults expire 2026-12-31. [S12]
 
 ## Failure modes

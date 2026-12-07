@@ -40,9 +40,14 @@ job on its best model. Two surfaces: the API and the app.
 - Retention: seven days after the request finishes; `expires_at` is in the
   reply; a shorter period can be set with a header of at least one hour
   [S19]. Billing records stay.
-- Training: an account setting excludes inputs and outputs from Higgsfield's
-  training; off by default [S22].
-- Failed and moderated requests are not charged [S16].
+- Training: an account setting excludes the inputs and outputs of API
+  requests from Higgsfield's training; off by default [S22]. Whether it
+  also covers the app or the host's connector is not confirmed.
+- Failed and moderated requests are not charged [S16]. A request that
+  passes its model's timeout is marked failed and not charged; resubmit,
+  and report repeated timeouts with the request id [S21].
+- Media inputs are public HTTPS addresses; `asset://` references are
+  rejected on the Seedance 2.5 endpoints [S10][S11][S12].
 - Models in the API docs: Seedance 2.5 with five workflows [S9]. GPT Image
   2.6 and Nano Banana 2.1 are not on the API catalogue page read [S26]; their
   settings are shown in the app, and the maker's own APIs are not used by
@@ -66,6 +71,14 @@ Features that matter to this role, from Higgsfield's own notes [S24][S23]:
   paid step the plan must declare.
 - Nano Banana 2.1 and GPT Image 2.6 in the model selector, with quality,
   resolution, background and format settings [S24].
+
+- Finishing order: content, then identity, then audio (re-voice, lip
+  sync), then format (reframe), then upscale, always last: an upscale
+  before a lip sync is work thrown away [S23]. Lip sync takes a video and
+  an audio track and has a duration-mismatch mode (bounce, loop, cut-off,
+  silence, remap); the default is bounce; use cut-off or silence [S23].
+- Seedance 2.5, Flash, Draft Mode and 4K are listed as not offered in the
+  US; the UAE is not mentioned [S24]. Read the host's model list.
 
 Pitfalls: the app's surface and the API's differ (4K, variants, settings);
 read the host's list for the surface in use. Do not assume a feature in one

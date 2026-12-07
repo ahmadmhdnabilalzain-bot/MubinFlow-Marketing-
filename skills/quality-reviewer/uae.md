@@ -19,14 +19,26 @@ Ask them of every asset that shows a person or a place. A "no" or an
    technician, a clinician, a barista and a customer each have a
    public-facing norm; shoulders, knees and sleeves covered is the
    safe default for a mass audience.
-2. **National dress, if shown**: a kandura, ghutra and agal, or an
-   abaya and sheyla, is drawn correctly: a model often gets the agal,
-   the fold of the ghutra and the sleeve wrong, and a wrong garment is
-   worse than none. Refuse a wrong garment; do not accept "close".
+2. **National dress, if shown**: a man's kandura with a ghutra held by
+   an agal, or a woman's abaya with a sheyla, is drawn correctly. The
+   tells to look at [judgment; unverified against a page]: the agal
+   is a black double cord that sits on top of the ghutra at the
+   crown, not behind or under it; the ghutra covers the head evenly
+   and falls to both shoulders, not one; the kandura is a plain
+   ankle-length robe, its collar closed or with a short tassel; the
+   sheyla covers the hair without gaps and does not slip. A model
+   often gets these wrong, and a wrong garment is worse than none.
+   Refuse a wrong garment; do not accept "close". Where the brand
+   sheet does not describe the dress, confirming it is a person's
+   item (an Emirati colleague or the client's contact), because the
+   regional variants are many.
 3. **Gesture and contact**: no public intimacy between a man and a
    woman; no pointing the sole of a foot at a person; a left hand
    offering or taking food or a gift is avoided where the shot allows;
-   a handshake with a woman is not shown as expected.
+   no touch between a man and a woman who are not family, a handshake
+   included: some people decline it and the client's brand may too.
+   Show a greeting with a hand on the chest, a nod or a word, unless
+   the brand sheet or the client's person says a handshake is right.
 4. **Setting**: no alcohol, pork or gambling in a mass-audience shot
    for a brand that is not in those trades; a prayer space is not
    used as a backdrop; a mosque is not used as set dressing.
@@ -45,9 +57,15 @@ Ask them of every asset that shows a person or a place. A "no" or an
 
 ## People generated and people real
 
-- A generated person has no likeness to clear; but a generated person
-  in a medical or testimonial setting can be read as a real patient or
-  customer. Where a viewer could take it for a record, the piece
+- A generated person has no likeness to clear, unless the face or
+  voice can be taken for a real person: a known presenter, an
+  influencer, the client's own owner or a competitor's face. A
+  resemblance a colleague names, or a viewer would name, is treated as
+  that person's likeness: hold, and route to compliance
+  ([compliance](../compliance/SKILL.md)). A "sounds like" voice is
+  the same. A generated person in a medical or testimonial setting
+  can also be read as a real patient or customer. Where a viewer could
+  take it for a record, the piece
   carries its kind in a label, and no generated image stands as
   evidence (creative director's `frameworks/honest-picture.md`).
 - A real person's likeness or voice needs consent on file before the

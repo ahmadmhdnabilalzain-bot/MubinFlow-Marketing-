@@ -33,13 +33,21 @@ and after files; the signed `rough-cut` and `generation-plan`.
 5. Name each paid task with its generation-plan asset id and its
    estimate; sum them; the sum is within the plan's estimate.
 6. List the labels and records: generated or altered content that the
-   platform or the law asks to be labelled (compliance pack);
-   Content Credentials preserved; a note of what was placed or removed
-   in the provenance record where the tool keeps it (the C2PA
+   platform or the law asks to be labelled (compliance pack); which
+   source assets carried Content Credentials and what is known of each
+   output (a bench re-render carries none that is confirmed; write
+   "Not known:" and who will find out); a note of what was placed or
+   removed in the provenance record where the tool keeps it (the C2PA
    specification has "placed" and "removed" as named actions [S16]).
 7. Open items: every held shot, with owner and due date.
 8. Hand off: to the Film Editor with the changed files named by shot
-   and frame range; copy to the Creative Director.
+   and frame range; copy to the Creative Director. Each file has the
+   rough cut clip's size, frame rate, frame count and in and out
+   points to the frame, a stated colour space and range, and a form
+   that loses little (a lossless or high-quality intermediate, with
+   alpha only where a layer is handed over). Done when the frame
+   count of every file equals the cut's, checked, not assumed.
+   [judgment]
 9. Run the [pre-hand-off check](../checklists/pre-handoff.md).
 
 ## Decision points

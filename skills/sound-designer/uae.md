@@ -30,10 +30,14 @@ with the regulator or counsel before acting.
   key it. Place names (Al Quoz, Jumeirah, Al Ain) go through the
   pronunciation dictionary and a listener who knows them.
 - Prices are said in dirhams, written out in words in the script;
-  say "درهم" in the singular or plural form the number needs.
+  say the form the number needs.
 - Religious phrases and greetings only as the sheet allows; the
   `arabic-editor` reads them. Never put a phrase in a voice to sound
-  local.
+  local. Recitation of scripture is never a music bed under a sales
+  line; refer the idea to the Director with the `arabic-editor`.
+  [judgment]
+- Prices: the unit agrees with the number (3 to 10 "دراهم", 11 to 99
+  "درهماً", 100 and over "درهم"); the rule is in the registers file.
 
 ## Calendar and tone
 

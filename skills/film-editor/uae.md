@@ -51,15 +51,19 @@ cut.
   [S16]. Rulers, royal family and national figures never appear without
   written permission through `compliance`; the flag and emblem only on the
   conditions `compliance` confirms.
-- Prayer, mosque and Quran imagery are not used to sell.
+- Prayer, mosque and Quran imagery are not used to sell. [judgment] The
+  guide's call to respect God and other heavenly religions [S16] is the
+  ground; `compliance` rules on a given image.
 
 ## Season and calendar
 
 - Ramadan: calmer cutting, holds longer by about a quarter [judgment];
-  no eating or drinking in daytime scenes; evening-first light; the music
+  no eating or drinking in daytime scenes (the agency's rule, [judgment];
+  the dates and the rule's scope are in
+  [uae-market](../uae-market/SKILL.md)); evening-first light; the music
   and voice lower; the `sound-designer` knows the rule for music.
 - Eid and National Day: brighter and faster, but a day of mourning or a
-  solemn day (Commemoration Day) has no sale creative. Ask the
+  solemn day (Commemoration Day) has no sale creative [judgment]. Ask the
   `social-media-manager` for the calendar.
 - Summer: indoors and cooling; fits Daleel Home Care and similar.
 

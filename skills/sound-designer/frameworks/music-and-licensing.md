@@ -1,6 +1,6 @@
 # Music and licensing
 
-Verified: 2026-12-06
+Verified: 2026-12-07
 
 Read when choosing the route for a film's music. The law of music in
 the UAE is in [compliance](../../compliance/SKILL.md); music editing is
@@ -33,8 +33,12 @@ routes and what the vendor's own terms allow.
   section durations of a plan are always enforced. [S9]
 - Audio reference: up to about 30 s to guide style, paid plans only,
   screened for copyright; it is not a remix tool. [S8]
-- Output MP3 44.1 kHz 128 to 192 kbps, or WAV. [S8]
-- Seed gives similar, not identical, results. [S9]
+- Output MP3 44.1 kHz 128 to 192 kbps, or WAV, on the product page; the
+  API's automatic format is 48 kHz 192 kbps MP3 for v2 models. [S8][S9]
+- Seed (0 to 2,147,483,647) gives similar, not identical, results and
+  the API page allows it with a composition plan only, not a prompt.
+  `force_instrumental` is the reverse: a prompt only. [S9] Record the
+  seed, but a remake of a prompt track will not match it.
 
 ## Generated music: what the terms allow
 

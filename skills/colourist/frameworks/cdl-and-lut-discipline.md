@@ -28,11 +28,27 @@ reproduced in the other engine is not a hand-off.
 
 ## What a CDL does not carry
 
-Contrast about a pivot, curves, hue-against-hue moves, masks, noise
-reduction, grain. The edit suite writes contrast beside the CDL as its
-own field and says it is not carried. Rule: if a shot needs more than
-the ten numbers, say which extra move it needs and where it lives
-(the project file), in the `perShot` row.
+Contrast about a pivot, curves, hue rotation, hue-against-hue moves,
+masks, noise reduction, grain. The edit suite writes contrast beside
+the CDL as its own field and says it is not carried. Rule: if a shot
+needs more than the ten numbers, say which extra move it needs and
+where it lives (the project file), in the `perShot` row.
+
+## The same numbers in another space
+
+Slope, offset and power act on whatever values they are fed. If the
+encoding were a pure power of 1/g, a slope s on encoded values equals
+s to the power g in linear light, a power p stays p, and an offset has
+no clean equivalent [judgment]. BT.709 is not a pure power [S10], so
+this is a guide only. A grade made on display-referred values and
+applied in a scene-linear compositor will not match. Blender's Color
+Balance node has an Offset/Power/Slope (ASC-CDL) type that takes the
+same ten numbers [S19]; whether it sees linear or encoded values
+depends on the node tree [unverified]. Ask for the space. Prefer converting the
+image into that space and back to converting the numbers. Prove it by
+the round trip below. The
+saturation step uses fixed luma weights [unverified]; read them from
+the spec before reproducing it by hand.
 
 ## Name the space, every time
 

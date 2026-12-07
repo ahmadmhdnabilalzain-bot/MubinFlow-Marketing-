@@ -28,7 +28,9 @@ and loudness are in the shared packs and are not repeated here.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: BT.709 for SDR; assumed tags when unset; recommended bitrates
+- supports: BT.709 for SDR; assumed tags when unset; full range
+  converted to limited; recommended bitrates (8 Mbps 1080p, 16 Mbps
+  1440p at 24 to 30 fps)
 
 ## S4
 - title: Upload High Dynamic Range (HDR) videos
@@ -61,10 +63,11 @@ and loudness are in the shared packs and are not repeated here.
 - title: Blender Manual: Color Management
 - publisher: Blender Foundation
 - url: https://docs.blender.org/manual/en/latest/render/color_management/index.html
-- published: 2026-12-06
-- retrieved: 2026-12-06
+- published: n.d.
+- retrieved: 2026-12-07
 - tier: P
-- supports: working space, displays, views, OCIO, ACES, wide gamut, HDR
+- supports: section index only (working space, views, OCIO, ACES, wide
+  gamut, HDR); the page body did not load, defaults not confirmed
 
 ## S8
 - title: FFmpeg Filters Documentation
@@ -73,7 +76,8 @@ and loudness are in the shared packs and are not repeated here.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: lut3d, haldclut, tonemap and zscale filters and their warnings
+- supports: lut3d, haldclut, tonemap warning on missing mastering
+  data, signalstats (YMIN to YMAX, 0 to 255), deflicker, deband
 
 ## S9
 - title: ASC CDL
@@ -109,7 +113,8 @@ and loudness are in the shared packs and are not repeated here.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: origin of the Monk Skin Tone Scale (page is script-driven)
+- supports: not confirmed: the page needs JavaScript and shows no text;
+  the scale's origin rests on S11
 
 ## S13
 - title: Fitzpatrick scale
@@ -134,9 +139,10 @@ and loudness are in the shared packs and are not repeated here.
 - publisher: C2PA
 - url: https://c2pa.org/specifications/specifications/2.1/index.html
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-07
 - tier: P
-- supports: the provenance standard behind Content Credentials
+- supports: the provenance standard behind Content Credentials; the
+  page now lists release 2.3 as current, so check the newest release
 
 ## S16
 - title: DaVinci Resolve
@@ -145,4 +151,44 @@ and loudness are in the shared packs and are not repeated here.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: Resolve Studio is paid; vendor claims 32-bit float, wide gamut
+- supports: Resolve Studio is paid ($295 on the page, 2026-12-07);
+  vendor claims 32-bit float, wide gamut for Resolve; free edition exists
+
+## S17
+- title: ITU-R BT.2100: Image parameter values for HDR television
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BT.2100
+- published: 2025-02
+- retrieved: 2026-12-07
+- tier: P
+- supports: BT.2100-3 is the HDR television recommendation; the page
+  does not name PQ or HLG
+
+## S18
+- title: ITU-R BT.2020: Parameter values for UHDTV systems
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BT.2020
+- published: n.d.
+- retrieved: 2026-12-07
+- tier: P
+- supports: BT.2020 is the UHDTV parameter recommendation
+
+## S19
+- title: Blender Manual: Color Balance Node
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/compositing/types/color/adjust/color_balance.html
+- published: n.d.
+- retrieved: 2026-12-07
+- tier: P
+- supports: Offset/Power/Slope (ASC-CDL) type and formula; White Point
+  type with input and output temperature
+
+## S20
+- title: ffprobe documentation
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffprobe.html
+- published: n.d.
+- retrieved: 2026-12-07
+- tier: P
+- supports: ffprobe reports stream properties; field names color_range,
+  color_space, color_transfer, color_primaries not confirmed on the page
