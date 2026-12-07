@@ -2175,3 +2175,24 @@ The owner's words are in
   a stated day. A cost row built from these is an estimate and
   may price a client; a demonstration figure still may not. An
   estimate is replaced by observed cost as pieces are made.
+
+### 4bp. The client is not asked what can be found (owner, 2026-12-07)
+
+The owner's words: "for the questions asked to the client, all of
+them could have been avoided if the agents really checked the
+website and social media links fully. All these would have been
+know already".
+
+- **A question is never asked when its answer is on the client's
+  site, its linked profiles, its maps listing or a public
+  register**: the name, the licence and its authority, the
+  address and numbers, the hours, the services and prices shown,
+  the accounts, the languages used, who the customers are as the
+  site addresses them.
+- **What only the client can know is not asked as a form.** The
+  agency proposes it and the client corrects it: a goal and a
+  target the agency recommends, a budget that is the option
+  chosen. Figures the client holds (enquiries a month, capacity)
+  are asked at most as a short optional list, never as a
+  condition of the proposal.
+- The host refuses a question whose answer is in what was read.
