@@ -569,6 +569,41 @@
             "2026-12-16"
           ]
         }
+      },
+      "leaders": {
+        "field": "home air-conditioning, mid grade, Dubai",
+        "widened": "no",
+        "table": [
+          {
+            "name": "Leader A",
+            "reading": {
+              "platform": "instagram",
+              "handle": "leader.a",
+              "since": "2026-09-08",
+              "until": "2026-12-06"
+            },
+            "followers": 18400,
+            "postsPerWeek": 3.4,
+            "byKind": [
+              {
+                "kind": "reel",
+                "perWeek": 1.9
+              },
+              {
+                "kind": "image",
+                "perWeek": 1.5
+              }
+            ],
+            "engagementPercent": 2.1,
+            "best": [
+              {
+                "address": "https://www.instagram.com/reel/made-up-1/",
+                "what": "A same-day repair"
+              }
+            ],
+            "siteOffers": "A booking form"
+          }
+        ]
       }
     },
     "keywords": {

@@ -2225,6 +2225,18 @@ computed it, with the count it rests on; a median of fewer than five
 is read with care. A handle that is not public, or a platform no
 source serves, is a refusal: say so.
 
+The leaders of the client's field (five of the same speciality and
+grade in its city) are studied in figures in the research dossier's
+competitors section: each figure rests on a stored reading and the
+host refuses one that rests on none or is not the one it computed. From
+the dossier and the nine assessments the strategist makes the `win-plan`
+(where each leader is strong, what none does, what we will do better by
+discipline, what we will not copy), reviewed by the creative director,
+the social media manager, the performance lead and the trend analyst
+and signed by the managing director. The `win-plan` is the agency's own
+paper: it is never shown to a client, no leader is named in anything a
+client sees, and the host refuses both. The recommendation needs it.
+
 ## 14. Making media
 
 Make each generated picture, clip, voice line or music track in at

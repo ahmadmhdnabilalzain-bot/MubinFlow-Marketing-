@@ -76,7 +76,13 @@ the summary, in one line.
     which programme actions it holds; what it leaves out. A tier
     leaves out something real. Nothing in a tier is priced from your
     memory of the agency's fees. The ambitious sum stays inside the
-    client's stated media budget, or says it does not.
+    client's stated media budget, or says it does not. Each tier
+    carries its own targets: the rows the performance lead or the
+    analyst made for that tier with `targets_project`, unchanged (the
+    host refuses rows that differ from the record), with the "no basis
+    yet" lines as they are. Read the signed `win-plan` for what the
+    agency will do better; it is internal, so name no leader in the
+    recommendation.
 12. **Say what is measured and when.** `measures`: what counts from
     day one with no access (orders or enquiries the client reports,
     followers, replies) and what waits for access, with the access

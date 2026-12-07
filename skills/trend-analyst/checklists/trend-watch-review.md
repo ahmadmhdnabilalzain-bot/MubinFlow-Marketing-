@@ -21,3 +21,11 @@ sending. Agree, change or object, with reasons.
 - [ ] Arabic and English terms were both searched.
 - [ ] The make chain is realistic for the client's team.
 - [ ] Nothing in the note would embarrass the client if a viewer saw it.
+
+## When the `win-plan` reaches you as a reviewer
+
+- [!] "What none of them does" shows by a count of leaders' posts read
+  that none does it, and no rising thing you know of contradicts it.
+- [!] A thing the plan will not copy is not a thing the weekly watch has
+  found rising and fitting for this client without a reason given.
+- [ ] The plan's slots for rides agree with the watch's moments.
