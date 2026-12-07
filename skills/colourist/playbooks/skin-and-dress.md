@@ -21,7 +21,11 @@ consent), `brand-guidelines`, the shots' readings.
    to 93 per cent so folds still show; black cloth: keep detail at 3 to
    8 per cent so the edge does not merge with the background
    [judgment].
-4. If face and white dress compete (a darker face beside a bright
+4. Read the cloth's ceiling first. Cloth clipped at or above 98 per
+   cent has no folds left and no grade restores them: pulling it down
+   gives flat grey-white. Pull it to 93 per cent, say so, and ask for
+   a retake or a wider or shaded shot if the cloth fills the frame.
+   If face and white dress compete (a darker face beside a bright
    kandura or ghutra), do not lower the exposure of the frame. Add a
    soft window on the cloth and pull its top down 5 to 10 per cent, or
    apply a highlight roll-off. Done when the face holds its band and

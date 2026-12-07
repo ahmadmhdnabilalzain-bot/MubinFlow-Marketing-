@@ -11,7 +11,8 @@ engine and its colour management is OpenColorIO with ACES available
 
 - The same working space and delivery space are named in the pass.
 - The same CDL numbers or the same `.cube` file give the same result
-  to within the tolerance in measures-and-tolerances.md.
+  to within the tolerance in measures-and-tolerances.md, once the space
+  they act in is the same (cdl-and-lut-discipline).
 - The look is a switchable step, never baked into the clips.
 - Every export carries correct tags (BT.709 primaries, transfer and
   matrix for SDR) [S3].
@@ -46,12 +47,15 @@ installed version's manual before relying on a name [unverified].
 - Lift, gamma, gain: lift moves the floor, gain scales the top, gamma
   bends the middle. In CDL terms: offset, slope, power [S9].
 - Balance: Resolve's temperature and tint, or three-channel gain.
-  Blender: Color Balance in gain mode.
+  Blender: the Color Balance node, whose Offset/Power/Slope type takes
+  CDL numbers [S19]; its White Point type takes input and output
+  colour temperatures [S19].
 
 ## Where they differ, and the safe habit
 
-- Defaults for the view transform differ; a Blender scene opens with a
-  filmic or neutral view, not plain BT.709. Set the view explicitly
+- Defaults for the view transform differ and change between Blender
+  versions; the default is not confirmed here [unverified]. A creative
+  view transform is not plain BT.709. Set display and view explicitly
   before comparing with Resolve [S7].
 - Rounding and interpolation differ in LUT application; a small
   difference in deep blues and reds is normal. Compare on a test
