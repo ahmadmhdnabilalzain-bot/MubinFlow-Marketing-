@@ -17,8 +17,10 @@ const EXTS = new Set(['.ts', '.tsx', '.css', '.html', '.json', '.mjs',
   '.md', '.sql']);
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'test-results',
   'playwright-report', '.next']);
+// next-env.d.ts and AGENTS.md are written by `next dev`.
 const SKIP_FILES = new Set(['pnpm-lock.yaml', 'package-lock.json',
-  'yarn.lock', 'next-env.d.ts']);
+  'yarn.lock', 'next-env.d.ts',
+  'AGENTS.md']);
 
 export function isChecked(name) {
   const base = path.basename(name);

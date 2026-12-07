@@ -7,7 +7,6 @@ const config: NextConfig = {
   typescript: { ignoreBuildErrors: true },
   poweredByHeader: false,
   agentRules: false,
-  experimental: { agentUpgrade: false },
   async headers() {
     return [{ source: "/:path*", headers: [
       { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
