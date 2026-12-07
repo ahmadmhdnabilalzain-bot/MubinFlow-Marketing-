@@ -161,6 +161,7 @@ export * from "./marketing-standing-release";
 export * from "./marketing-targets";
 export * from "./marketing-tools";
 export * from "./marketing-tools-figures";
+export * from "./marketing-tools-finish";
 export * from "./marketing-tools-make";
 export * from "./marketing-tools-media";
 export * from "./marketing-tools-public";

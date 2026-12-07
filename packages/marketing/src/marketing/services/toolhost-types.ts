@@ -11,6 +11,7 @@ import {
 import type { MarketingFlagger } from "./flagger";
 import type { MakeAttempts } from "./make-attempts";
 import type { MakeRoute } from "./make-routes";
+import type { FinishHost } from "./finish-types";
 
 /** Why a tool call is refused; the message begins with the reason. */
 export const MARKETING_TOOL_REASONS = [
@@ -59,6 +60,8 @@ export type MarketingToolOptions = {
   /** `media_make`: where attempts are kept (in memory if unset) and
    * the route table (the marketing package's own if unset). */
   make?: { attempts?: MakeAttempts; routes?: readonly MakeRoute[] };
+  /** `film_finish`: the runner of an engine and the job table. */
+  finish?: FinishHost;
 };
 
 /** Everything a tool needs. */

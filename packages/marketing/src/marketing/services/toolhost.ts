@@ -20,6 +20,8 @@ import { marketingMemoryMakeAttempts } from "./make-attempts";
 import { MARKETING_MAKE_ROUTES } from "./make-routes";
 import { marketingToolAlarm, marketingToolNote } from "./toolhost-figures";
 import { marketingToolIntake } from "./toolhost-intake";
+import { marketingMemoryFinishJobs } from "./finish-types";
+import { marketingToolFinish } from "./toolhost-finish";
 import { marketingToolMake } from "./toolhost-make";
 import { marketingToolPublic } from "./toolhost-public";
 import { marketingToolTargets } from "./toolhost-targets-project";
@@ -46,7 +48,7 @@ const TOOLS: Record<MarketingToolName,
   release_request: marketingToolRelease, task_update: marketingToolTask,
   escalate: marketingToolEscalate, platform_read: marketingToolPlatform,
   intake_read: marketingToolIntake, media_render: marketingToolRender,
-  media_make: marketingToolMake,
+  media_make: marketingToolMake, film_finish: marketingToolFinish,
   public_read: marketingToolPublic,
   targets_project: marketingToolTargets,
   alarm_answer: marketingToolAlarm, learning_note: marketingToolNote,
@@ -119,7 +121,9 @@ export function marketingToolHost(ports: MarketingToolPorts,
   options: MarketingToolOptions) {
   const opts: MarketingToolOptions = { ...options, make: {
     attempts: options.make?.attempts ?? marketingMemoryMakeAttempts(),
-    routes: options.make?.routes ?? MARKETING_MAKE_ROUTES } };
+    routes: options.make?.routes ?? MARKETING_MAKE_ROUTES },
+  finish: { ...options.finish, jobs: options.finish?.jobs
+    ?? marketingMemoryFinishJobs() } };
   return {
     /** The tools of one run. A run that is not whole is refused. */
     forRun(run: MarketingToolRun): MarketingToolHost {
