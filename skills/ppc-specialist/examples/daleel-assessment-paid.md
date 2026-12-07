@@ -22,6 +22,14 @@
 - Quote page, mobile; daleelhome.example/quote; seen; 2026-12-06 09:38
 - Public ad library for the name; platform library; read; 2026-12-06 09:44
 
+## Coverage
+
+- home: read 1 of 1
+- service: read 6 of 6
+- about: read 1 of 1
+- contact: read 1 of 1
+- guide: read 2 of 2
+
 ## Findings
 - F1 (observed, high): The quote page asks eleven fields before anyone can book.
   Evidence: Eleven fields; one button "Submit request"; row 7.

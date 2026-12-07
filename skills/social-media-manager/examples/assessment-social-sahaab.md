@@ -44,6 +44,14 @@ Fictional client, made-up profiles: Sahaab Skin Clinic.
   - how: measured
   - when: 2027-03-01
 
+## Coverage
+
+- home: read 1 of 1
+- service: read 6 of 6
+- about: read 1 of 1
+- contact: read 1 of 1
+- guide: read 2 of 2
+
 ## Findings
 
 - F1: Posting is steady at about two a week; the format is almost

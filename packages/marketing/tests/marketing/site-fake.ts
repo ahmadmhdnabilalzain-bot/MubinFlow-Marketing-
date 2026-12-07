@@ -4,6 +4,7 @@
 import {
   marketingOk, marketingRefuse, type MarketingFiles, type MarketingSite,
 } from "../../src/marketing";
+import { worldAnswers } from "./site-world";
 
 export type FakeSiteOptions = {
   /** Every look is refused with these words (`site-refused`). */
@@ -22,6 +23,9 @@ export type FakeSiteOptions = {
   tooMany?: boolean;
   /** The look throws. */
   throws?: boolean;
+  /** The pages and profiles the cheap read answers from: the made-up
+   * site of `site-world.ts`. Unset: the cheap read is not connected. */
+  world?: ReturnType<typeof worldAnswers>;
 };
 
 const yes = <T>(value: T) => ({ measured: true as const, value });
@@ -53,7 +57,19 @@ export function fakeFacts(title = "Sunrise Bakery") {
 /** A fake viewer; `log` holds every request it was given. */
 export function fakeSite(files: MarketingFiles, o: FakeSiteOptions = {}) {
   const log: { client: string; request: unknown }[] = [];
-  const site: MarketingSite = { look: async (client, request) => {
+  const site: MarketingSite = {
+    read: async (client, request) => {
+      log.push({ client, request });
+      if (!o.world) return marketingRefuse("not-connected", "off");
+      return marketingOk({ reads: request.addresses.map((a) =>
+        o.world!.read(a, request.allowed) as never) });
+    },
+    text: async (client, request) => {
+      log.push({ client, request });
+      if (!o.world) return marketingRefuse("not-connected", "off");
+      return marketingOk(o.world.text(request.address));
+    },
+    look: async (client, request) => {
     log.push({ client, request });
     if (o.throws) throw new Error("boom");
     if (o.off) return marketingRefuse("not-connected", "off");

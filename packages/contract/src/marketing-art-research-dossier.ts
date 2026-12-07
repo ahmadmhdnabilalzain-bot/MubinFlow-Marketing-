@@ -200,6 +200,9 @@ const Leader = z.strictObject({
   best: z.array(z.strictObject({ address: z.httpUrl(),
     what: text(1, 200) })).max(3),
   siteOffers: marketingKnown(text(1, 300)),
+  /** The pages of its own that were looked at: home and a service
+   * page (LEDGER 4bl). */
+  looked: z.array(z.httpUrl()).max(6).optional(),
 });
 
 /** What a platform's line says where no source can read it now. */
@@ -216,6 +219,18 @@ const Found = z.strictObject({
   name: text(1, 120),
   foundBy: z.enum(["web", "maps"]),
   siteShows: text(1, 300),
+  looked: z.array(z.httpUrl()).max(6).optional(),
+});
+
+/** One business the search considered, and what became of it: the
+ * trail that shows how the five were found (LEDGER 4bl). */
+const Candidate = z.strictObject({
+  name: text(1, 120),
+  /** How far the search had widened when it was met. */
+  step: z.enum(["speciality", "city", "country", "web"]),
+  status: z.enum(["confirmed", "set-aside"]),
+  /** Why it is a leader, or why it was set aside. */
+  why: text(1, 200),
 });
 
 /** The five leaders of the client's field (LEDGER 4ax): in figures
@@ -226,6 +241,8 @@ const Leaders = marketingSection({
   widened: marketingProse(300),
   table: marketingTable(Leader, { max: 8 }),
   found: marketingTable(Found, { max: 8 }),
+  /** Every business considered, with what became of it. */
+  trail: marketingTable(Candidate, { max: 80 }).optional(),
   /** One line for each platform no source can read now. */
   notRead: marketingTable(z.strictObject({
     platform: MarketingPlatform,

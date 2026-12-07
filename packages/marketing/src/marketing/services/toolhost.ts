@@ -30,6 +30,7 @@ import { marketingToolTargets } from "./toolhost-targets-project";
 import { marketingToolRelease } from "./toolhost-release";
 import { marketingToolRender } from "./toolhost-render";
 import { marketingToolSite } from "./toolhost-site";
+import { marketingToolSurvey } from "./toolhost-survey";
 import { marketingToolAd } from "./toolhost-ad";
 import { marketingToolBrandKit } from "./toolhost-brand-kit";
 import { marketingToolHour } from "./toolhost-hour";
@@ -64,6 +65,7 @@ const TOOLS: Record<MarketingToolName,
   alarm_answer: marketingToolAlarm, learning_note: marketingToolNote,
   site_speed: marketingToolSpeed,
   site_look: marketingToolSite,
+  site_survey: marketingToolSurvey,
   brand_kit: marketingToolBrandKit, message_send: marketingToolMessage,
   ad_build: marketingToolAd, reply_send: marketingToolReply,
   comment_moderate: marketingToolModerate, hour_to_post: marketingToolHour,

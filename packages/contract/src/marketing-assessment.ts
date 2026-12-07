@@ -9,6 +9,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingPromises } from "./marketing-promises";
+import { MarketingCoverageRow } from "./marketing-site-survey";
 import { marketingArtifact } from "./marketing-envelope";
 import type { MarketingArtifactId } from "./marketing-org";
 
@@ -67,6 +68,9 @@ export const MarketingAssessmentBody = marketingSection({
   notAssessed: marketingTable(NotAssessed, { min: 1 }),
   doNot: marketingTable(Against),
   topThree: z.array(text(1, 40)).min(1).max(3),
+  /** "Read N of M pages" for each kind of page: the host's own numbers
+   * (LEDGER 4bl). Absent only where the host holds no survey. */
+  coverage: marketingTable(MarketingCoverageRow, { max: 7 }).optional(),
 }).superRefine((b, ctx) => {
   const bad = (path: (string | number)[], message: string) =>
     ctx.addIssue({ code: "custom", path, message });
@@ -117,6 +121,7 @@ export const MARKETING_ASSESSMENT_SECTIONS = {
   "Not assessed": "notAssessed",
   "Do not": "doNot",
   "Top three": "topThree",
+  "Coverage": "coverage",
 } as const;
 
 /** Assessment body keys that hold header facts: none. */

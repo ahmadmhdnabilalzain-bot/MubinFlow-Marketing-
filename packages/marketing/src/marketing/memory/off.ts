@@ -42,5 +42,6 @@ export function marketingViewerOff(): MarketingViewer {
 
 /** A site viewer that refuses every call. */
 export function marketingSiteOff(): MarketingSite {
-  return { look: async () => no() };
+  return { look: async () => no(), read: async () => no(),
+    text: async () => no() };
 }

@@ -25,7 +25,8 @@ The whole structure sits in the block below.
 
 ## Field and leaders
 - Speciality, grade and city, from the field library. Leaders studied
-  (at most 8; five where five exist). Widened: "no", or how the choice
+  (five; fewer only where the dossier's trail shows twelve or
+  more businesses considered). Widened: "no", or how the choice
   widened, one step at a time, and what was added.
 
 ## Where each leader is strong

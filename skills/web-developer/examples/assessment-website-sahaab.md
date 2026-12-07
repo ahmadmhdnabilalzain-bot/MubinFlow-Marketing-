@@ -20,6 +20,14 @@
   2026-12-06 09:16.
 - Platform and tags in use. Where: intake. How: given. When: 2026-12-02.
 
+## Coverage
+
+- home: read 1 of 1
+- service: read 6 of 6
+- about: read 1 of 1
+- contact: read 1 of 1
+- guide: read 2 of 2
+
 ## Findings
 - F1 (observed, high): the booking page is heavy on a phone. Evidence:
   the booking look: 2.6 MB, of which hero 1.9 MB, fonts 180 KB, a chat

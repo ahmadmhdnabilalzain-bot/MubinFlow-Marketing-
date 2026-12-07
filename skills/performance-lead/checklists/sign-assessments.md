@@ -31,6 +31,9 @@ evidence in the document.
   gave at intake; rivals are read as a customer reads them.
 - [ ] Sector claims (health, tax) are marked for the client's expert
   and [compliance](../../compliance/SKILL.md), not drafted.
+- [ ] (M) `coverage` reads N of M pages for each kind as `site_survey`
+  gives them, and every service page was read. An assessment that
+  judged the site from fewer than every service page is returned.
 
 ## Search (`assessment-search`)
 

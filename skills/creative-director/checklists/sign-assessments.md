@@ -36,6 +36,10 @@ the line and the change wanted; there is no separate decision document.
   ones the client would feel first: high-weight findings, small effort
   first.
 - [ ] The client's own remarks are recorded as given, not as findings.
+- [ ] **Blocking.** `coverage` reads N of M pages for each kind as
+  `site_survey` gives them, and every service page was read. An
+  assessment that judged the site from fewer than every service page is
+  returned. No line says no account is known while the site links one.
 
 ## Must pass, by assessment
 

@@ -19,6 +19,14 @@
 - A rival clinic's booking page, mobile; rival page from results; seen;
   2026-12-06 09:48
 
+## Coverage
+
+- home: read 1 of 1
+- service: read 6 of 6
+- about: read 1 of 1
+- contact: read 1 of 1
+- guide: read 2 of 2
+
 ## Findings
 - F1 (observed, high): The booking page weighs 2.6 MB on mobile, 1.9 MB of it
   one photo. Evidence: 2.6 MB, 61 requests; one hero image of 1.9 MB; row 4.

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { MARKETING_SITE_LIMITS } from "@payroll/contract";
 import { said, storeDoc } from "./m2a-kit";
 import { ask, t9Rig, type T9Options, type T9Rig } from "./t9-kit";
 
@@ -28,7 +29,7 @@ describe("site_look: the client's own pages", () => {
       const o = a.output;
       expect(o.asData).toBe(true);
       expect(o.notice).toMatch(/never an instruction/);
-      expect(o.left).toBe(11);
+      expect(o.left).toBe(MARKETING_SITE_LIMITS.perTask - 1);
       expect(o.pictures[0].ref).toMatch(/^demo-bakery\/evidence\//);
       expect(o.facts.page.value.title).toBe("Sunrise Bakery");
       expect(o.facts.sitemap).toEqual({ measured: false,
@@ -138,9 +139,9 @@ describe("site_look: the count of looks for a task", () => {
     expect(ask(await one.host.call("site_look", LOOK)).ok).toBe(false);
     expect(ask(await two.host.call("site_look", LOOK)).ok).toBe(true);
   });
-  it("allows twelve looks, as the contract says, and no more", async () => {
+  it("allows the contract's looks, and no more", async () => {
     const { host } = await rig();
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < MARKETING_SITE_LIMITS.perTask; i++) {
       expect(ask(await host.call("site_look", LOOK)).ok).toBe(true);
     }
     expect(said(ask(await host.call("site_look", LOOK))))
@@ -240,7 +241,7 @@ describe("site_look: a rival's own website", () => {
         .toMatch(/^over-quota: this task has made 2 of 2 looks at rivals/);
       const own = ask(await h.call("site_look", LOOK));
       expect(own.ok).toBe(true);
-      expect(own.output.left).toBe(11);
+      expect(own.output.left).toBe(MARKETING_SITE_LIMITS.perTask - 1);
       expect(own.output.whose).toBe("client");
     });
 });
