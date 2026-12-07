@@ -185,7 +185,9 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock) {
   const cap = host.capabilities;
   const billing = marketingBilling(ports, cap.billing, read);
   const rawPlan = marketingPlan(ports, billing, cap.billing);
-  const orchestrator = (owner: string, more: { maxRuns?: number } = {}) =>
+  const orchestrator = (owner: string,
+    more: { maxRuns?: number; parallel?: number;
+      quietBound?: boolean } = {}) =>
     marketingOrchestrator(ports, { run: cap.run, tools, meter }, { owner,
       maxRuns: o.maxRuns ?? 100, leaseSeconds: o.leaseSeconds ?? 60,
       parallel: o.parallel ?? PILOT_PARALLEL,
