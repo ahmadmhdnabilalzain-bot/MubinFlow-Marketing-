@@ -105,6 +105,10 @@ export function scriptedX() {
       return j(200, { data: { id: "4242", username: "demobakery",
         name: "Demo", public_metrics: { followers_count: 120,
           following_count: 30, post_count: 77, listed_count: 2 } } }); }
+    if (u.pathname === "/2/oauth2/token") return j(200, {
+      token_type: "bearer", expires_in: 7200, scope: "tweet.read",
+      access_token: "ACC-" + "x".repeat(16),
+      refresh_token: "REF-" + "y".repeat(16) });
     if (u.pathname === "/2/tweets" && r.method === "POST") {
       n.posts += 1;
       return j(201, { data: { id: String(5000 + n.posts),

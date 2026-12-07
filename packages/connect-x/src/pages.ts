@@ -55,6 +55,9 @@ export function capabilityRecords(): MarketingCapability[] {
   const publish = (contentKind: typeof PUBLISHES[number]):
   MarketingCapability => ({ ...base, operation: "publish", contentKind,
     offered: true, source: src(PAGE.create),
+    // the page: 100 posts in 15 minutes for each user; the figure is
+    // restated as 100 an hour, which is narrower than the page says
+    quota: { amount: 100, per: "hour", heldBy: "account" },
     limits: [{ name: "posts in 15 minutes, for each user", value: 100,
       unit: "posts" }, { name: "posts in 24 hours, for the app",
       value: 10_000, unit: "posts" }],

@@ -26,7 +26,7 @@ import { operatorService, type OperatorService } from "./operator";
 import { ledgerService } from "./ledger";
 import { migrateAll } from "./migrate";
 import { partBook, type PartReport } from "./parts";
-import { withCapabilities } from "./capabilities";
+import { withCapabilities, type LimitOf } from "./capabilities";
 import { hostClock, type HostClock } from "./clock";
 import { openClient } from "./open-client";
 import { toolParts } from "./tool-parts";
@@ -151,7 +151,8 @@ Promise<MarketingAnswer<{ host: ProdHost }, "unusable">> {
   const r = await openPgHost(db, { clock: time.port,
     ...(blobs ? { blobs } : {}) });
   if (!r.ok) return r;
-  const ctx = { ...d, time };
+  const limit = { fn: (async () => undefined) as LimitOf };
+  const ctx = { ...d, time, limit };
   return marketingOk({ host: await assemble(config, ctx, env, db, r.host,
     (v) => { vault = v; }) });
 }
@@ -159,7 +160,9 @@ Promise<MarketingAnswer<{ host: ProdHost }, "unusable">> {
 type Env = Record<string, string | undefined>;
 type Parts = ReturnType<typeof partBook>;
 /** What a caller gave, with the host's one clock. */
-type Ctx = HostDeps & { time: HostClock };
+type Ctx = HostDeps & { time: HostClock;
+  /** The operator's limit reader, set once the operator exists. */
+  limit: { fn: LimitOf } };
 
 /** The Secrets port: the operator's keys in memory, clients' tokens in
  * the database when the master key is there. */
@@ -182,6 +185,7 @@ async function parties(c: HostConfig, d: Ctx, db: SqlRunner,
     store: base.store, secrets: base.secrets, clock: base.clock,
     files: base.files, adapter: pg.capabilities.adapter,
     app: pg.capabilities.adapter, check: profileCheck(d.time.day),
+    limitOf: (p) => d.limit.fn(p),
     ledger: () => ledgerService(base.store, d.time.iso).connector(),
     ...(d.http ? { http: d.http } : {}),
     ...(d.sleep ? { sleep: d.sleep } : {}) });
@@ -218,7 +222,7 @@ Promise<ProdHost> {
   const reg = registry(base.connector, built.on,
     (id) => parts.find(`connector:${id}`));
   const ports: MarketingPorts = { ...base, connector: withCapabilities(
-    reg.connector, base.store),
+    reg.connector, base.store, (p) => d.limit.fn(p)),
     publicFigures: vendors.publicFigures, media: vendors.media,
     site: createSiteLook({ files: base.files }) };
   const inner = await core(config, d, db, pg, ports, vault, parts,
@@ -248,6 +252,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
       { isolation: config.database.isolation, now: d.time.ms,
       fallbackMicros: config.queue.dailyBudgetMicros }) };
   const operator = operatorService(ports, db, d.time.iso);
+  d.limit.fn = async (p) => operator.platformLimitOf(p);
   await operator.seed({ userId: "u-host", name: "Host", role: "operator" });
   await operator.seedTables();
   ports.people = storePeople(ports.store);
