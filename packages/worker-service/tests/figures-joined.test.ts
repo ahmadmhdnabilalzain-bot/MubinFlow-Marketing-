@@ -35,8 +35,10 @@ describe("the service's own readers of figures", () => {
     async () => {
       const { h, sh } = host();
       const j = joinedJobs(sh);
+      // not linked at all: a day not read with its reason, once
       const r = await j.readDay(C, "instagram", "2026-12-06");
-      expect(r.ok).toBe(false);
+      expect(r.ok).toBe(true);
+      expect((r as { note?: string }).note).toContain("not read");
       const got = await h.ports.store.get(C, "daily-reading",
         "instagram/2026-12-06");
       expect(got.ok && got.record.state).toBe("failed");

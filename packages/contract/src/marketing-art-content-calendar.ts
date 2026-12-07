@@ -13,6 +13,7 @@ import {
   MarketingOwner,
   MarketingPercent,
   MarketingPeriod,
+  MarketingWeek,
   marketingOrNotApplicable,
   marketingProse,
   marketingSection,
@@ -64,6 +65,15 @@ const Header = marketingSection({
     owner: MarketingOwner,
     ends: IsoDate,
   })),
+  /** The signed learning note of the week before this calendar, and what
+   * changed because of it (`applied`) or why nothing did. A structured
+   * field: the week is a key, not prose, so no name in it is read as
+   * a word. Required by the host where such a note exists. */
+  learningNote: z.strictObject({
+    week: MarketingWeek,
+    applied: z.boolean(),
+    line: text(20, 300),
+  }).optional(),
 });
 
 const Slot = z.strictObject({

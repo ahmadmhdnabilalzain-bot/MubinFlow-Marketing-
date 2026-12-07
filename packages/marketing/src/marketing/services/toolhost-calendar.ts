@@ -64,9 +64,9 @@ export async function marketingCalendarCheck(env: MarketingToolEnv,
   const week = first ? await noteBefore(tx, client, first) : undefined;
   if (week && !marketingCalendarCitesNote(i.document.body as never, week)) {
     return marketingToolNo("not-ready", `held: the signed learning note of `
-      + `${week} is not cited. In reservePosts.changesSinceLastVersion put `
-      + `a line \`learning-note/${week}\` and what you did about it, or why `
-      + "you did not (at least twenty characters)");
+      + `${week} is not cited. In calendarHeader.learningNote put `
+      + `{ week: "${week}", applied, line }: what changed because of it, `
+      + "or why nothing did (at least twenty characters)");
   }
   return null;
 }

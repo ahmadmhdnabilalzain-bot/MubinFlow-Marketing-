@@ -68,11 +68,10 @@ export function scriptedSession(seen: MarketingTask[] = [],
         .exec(a.text);
       if (held) {
         const doc = shifted as any;
-        const rp = doc.document.body.reservePosts ??= {};
-        rp.changesSinceLastVersion = [...(Array.isArray(
-          rp.changesSinceLastVersion) ? rp.changesSinceLastVersion : []),
-        `learning-note/${held[1]} more questions to the audience, as the `
-          + "note found they did better"];
+        const head = doc.document.body.calendarHeader ??= {};
+        head.learningNote = { week: held[1], applied: true, line:
+          "more questions to the audience, as the note found they did "
+          + "better" };
         const b = await r.dispatch(tool, doc);
         said.push({ tool, text: b.text.slice(0, 400) });
         return b;

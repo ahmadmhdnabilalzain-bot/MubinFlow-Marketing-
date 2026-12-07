@@ -71,26 +71,15 @@ export function marketingNoteProblems(note: MarketingLearningNote,
   return out;
 }
 
-const MARK = (week: string) => `learning-note/${week}`;
-const lines = (changes: unknown): string[] => {
-  if (Array.isArray(changes)) return changes.map(String);
-  const n = (changes as { notApplicable?: unknown } | undefined)
-    ?.notApplicable;
-  return typeof n === "string" ? [n] : [];
-};
-
-/** Whether a calendar cites a signed note (`learning-note/<week>`)
- * with what it did about it, or says why not: a line that names the
- * note and gives at least 20 characters of words. */
+/** Whether a calendar cites a signed note: its header names the week
+ * and says in at least 20 characters what changed because of it, or why
+ * nothing did. */
 export function marketingCalendarCitesNote(
-  calendar: { calendarHeader?: unknown; reservePosts?: unknown },
-  week: string): boolean {
-  const r = calendar.reservePosts as { changesSinceLastVersion?: unknown }
-    | undefined;
-  return lines(r?.changesSinceLastVersion).some((l) => {
-    const at = l.indexOf(MARK(week));
-    return at >= 0 && l.slice(at + MARK(week).length).trim().length >= 20;
-  });
+  calendar: { calendarHeader?: unknown }, week: string): boolean {
+  const n = (calendar.calendarHeader as { learningNote?: {
+    week?: unknown; line?: unknown } } | undefined)?.learningNote;
+  return n?.week === week && typeof n.line === "string"
+    && n.line.trim().length >= 20;
 }
 
 /** The ISO week of a date, as `2026-W49`. */

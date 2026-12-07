@@ -46,3 +46,5 @@ export * from "./figures-alarms";
 export * from "./figures-note";
 export * from "./figures-read";
 export * from "./source-reopen";
+export * from "./figures-shapes";
+export * from "./figures-totals";

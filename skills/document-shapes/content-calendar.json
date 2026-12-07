@@ -512,6 +512,19 @@
                 "additionalProperties": false
               }
             ]
+          },
+          "learningNote": {
+            "type": "object",
+            "properties": {
+              "week": {
+                "type": "string",
+                "pattern": "^\\d{4}-W(0[1-9]|[1-4]\\d|5[0-3])$"
+              },
+              "applied": {"type": "boolean"},
+              "line": {"type": "string", "minLength": 20, "maxLength": 300}
+            },
+            "required": ["week", "applied", "line"],
+            "additionalProperties": false
           }
         },
         "required": [

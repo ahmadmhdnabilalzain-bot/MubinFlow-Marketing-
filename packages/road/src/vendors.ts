@@ -34,6 +34,15 @@ export function scriptedXVendor(followers: () => number) {
         name: "Rimal Cafe", public_metrics: { followers_count: followers(),
           following_count: 30, tweet_count: 77 + log.xPosts.length,
           listed_count: 2 } } }); }
+    if (u.pathname === "/2/users/4242/tweets") {
+      // the account's own posts, with the figures X holds for them
+      return reply(200, { data: log.xPosts.map((text, i) => ({
+        id: String(5001 + i), text, created_at: "2026-12-11T10:00:00.000Z",
+        public_metrics: { like_count: 3 + i, reply_count: 1,
+          repost_count: 0, quote_count: 0, bookmark_count: 1,
+          impression_count: 100 + 10 * i + log.xReads } })),
+      meta: { result_count: log.xPosts.length } });
+    }
     if (u.pathname === "/2/media/upload" && r.method === "POST") {
       log.xMedia += 1;
       return reply(200, { data: { id: String(900000 + log.xMedia) } });
