@@ -260,6 +260,20 @@ next month's calendar is still refused for naming the learning
 note; Meta's return address; a dossier with Meta on from the
 start; the viewer not connected on the host.
 
+*The price measurement is blocked (09:28 UTC).* The agents run
+on the top model; this account's allowance for it ran out after
+about 31 US dollars of measuring runs (it resets on 13 December),
+before any piece was measured. Measured so far, sample client,
+per run in US dollars: client brief 0.90 and 2.05; access
+checklist 0.96 and 0.44; an assessment about 1.2 to 1.8 to make
+and 0.4 to 0.6 to review; research dossier 3.71 and 0.92; brand
+guidelines 0.66. The rest of `claude/p2-prices-shown` (bases,
+price-table rows, totals, categories, the operator's table) is
+built without runs. The whole measurement, about fourteen pieces
+and a month of account work, is expected to cost 300 to 600 US
+dollars of model use: run it on the new account or through the
+model provider's API key once the owner says so.
+
 *Small things owed.* Target rows in an option when no baseline
 exists; `tools/run-costs.mjs` reads the role wrongly; identity
 sessions on the production host are in memory; the sign-up's
