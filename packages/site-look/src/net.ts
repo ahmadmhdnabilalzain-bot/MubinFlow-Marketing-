@@ -1,8 +1,7 @@
 // What the look watches on the wire: every request is checked before
 // it goes, nothing but a read goes out, and the weight, the count and
 // the console's errors are kept. A page that tries to leave the
-// client's own site, or whose answer comes from a private address,
-// ends the look.
+// client's own site ends the look, and then nothing more is sent.
 import type {
   BrowserContext, CDPSession, Page,
 } from "playwright-core";
@@ -14,8 +13,12 @@ const MAX_BYTES = 60 * 1024 * 1024;
 export type Net = {
   requests: number; bytes: number; sizes: Map<string, number>;
   console: string[]; blocked: string[];
+  /** Hosts the door refused, with the reason, in the door's words. */
+  refused: Map<string, string>;
   /** Set when the look must end: the reason, as words for the agent. */
   stop: string | null;
+  /** Runs once when the look ends: nothing more may leave. */
+  onStop: (() => void) | undefined;
 };
 
 /** Nothing is sent from a form, by a person or by the page's own
@@ -29,7 +32,9 @@ HTMLFormElement.prototype.submit = () => undefined;
 HTMLFormElement.prototype.requestSubmit = () => undefined;`;
 
 function end(net: Net, why: string) {
-  net.stop ??= why;
+  if (net.stop !== null) return;
+  net.stop = why;
+  net.onStop?.();
 }
 
 type Paused = { requestId: string; frameId?: string; resourceType?: string;
@@ -55,18 +60,12 @@ async function decide(net: Net, guard: Guard, cdp: CDPSession,
   await done.catch(() => undefined);
 }
 
-async function onResponse(net: Net, guard: Guard,
-  res: import("playwright-core").Response) {
-  const addr = await res.serverAddr().catch(() => null);
-  const why = guard.served(addr?.ipAddress);
-  if (why !== null) end(net, why);
-}
-
 /** Starts watching a context and its page. */
 export async function watch(context: BrowserContext, page: Page,
   guard: Guard): Promise<Net> {
   const net: Net = { requests: 0, bytes: 0, sizes: new Map(),
-    console: [], blocked: [], stop: null };
+    console: [], blocked: [], refused: new Map(), stop: null,
+    onStop: undefined };
   await context.addInitScript(NO_SUBMIT);
   const cdp = await context.newCDPSession(page);
   const tree = await cdp.send("Page.getFrameTree");
@@ -75,7 +74,6 @@ export async function watch(context: BrowserContext, page: Page,
   await cdp.send("Fetch.enable", { patterns: [{ urlPattern: "*" }] });
   await context.routeWebSocket(/.*/, (ws) => { void ws.close(); });
   context.on("request", () => { net.requests += 1; });
-  context.on("response", (res) => { void onResponse(net, guard, res); });
   context.on("requestfinished", (req) => { void req.sizes().then((s) => {
     const n = s.responseBodySize + s.responseHeadersSize;
     net.bytes += n;

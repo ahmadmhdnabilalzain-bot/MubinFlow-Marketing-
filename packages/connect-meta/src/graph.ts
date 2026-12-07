@@ -120,26 +120,50 @@ async function waiting(ctx: MetaCtx, w: Who): Ans<object> {
 const safePath = (p: string) =>
   p.split("/").map(encodeURIComponent).join("/");
 
-/** GET `path` with `query`, the token in a header. `also` lists other
- * secrets to keep out of any message. */
-export async function graph(ctx: MetaCtx, w: Who, token: string,
-  path: string, query: Record<string, string | number> = {},
+/** What one call to Meta is made of. */
+export type Send = {
+  method: "GET" | "POST" | "DELETE"; path: string;
+  query?: Record<string, string | number>;
+  /** Form fields, sent as the body so that words stay out of addresses. */
+  form?: Record<string, string | number | boolean>;
+  /** Raw bytes and their content type, for an upload. */
+  bytes?: { data: Uint8Array; type: string };
+  /** Another host (an upload host) and the word before the token. */
+  host?: string; scheme?: "Bearer" | "OAuth";
+  /** A whole address, for an upload host (its path is checked by the
+   * caller: identifiers are digits). */
+  url?: string;
+  headers?: Record<string, string>;
+};
+
+const enc = (s: string) => new TextEncoder().encode(s);
+
+/** One call, any method. Never repeated here: a write is sent once. */
+export async function send(ctx: MetaCtx, w: Who, token: string, c: Send,
   also: string[] = []): Ans<{ json: Json }> {
   const wait = await waiting(ctx, w);
   if (!wait.ok) return wait;
   ctx.known.add(token);
   also.forEach((t) => ctx.known.add(t));
   const secrets = [...ctx.known];
-  const qs = new URLSearchParams(
-    Object.entries(query).map(([k, v]) => [k, String(v)]));
-  const url = `https://graph.facebook.com/`
-    + `${ctx.version}/${safePath(path)}${qs.size ? `?${qs}` : ""}`;
+  const qs = new URLSearchParams(Object.entries(c.query ?? {})
+    .map(([k, v]) => [k, String(v)]));
+  const url = c.url ?? `${c.host ?? "https://graph.facebook.com"}/`
+    + `${ctx.version}/${safePath(c.path)}${qs.size ? `?${qs}` : ""}`;
+  const form = c.form ? new URLSearchParams(Object.entries(c.form)
+    .map(([k, v]) => [k, String(v)])).toString() : undefined;
+  const body = c.bytes?.data ?? (form ? enc(form) : undefined);
+  const type = c.bytes?.type ?? (form ? "application/x-www-form-urlencoded"
+    : undefined);
   let res: HttpResponse;
   try {
     if (ctx.slow) await (ctx.o.sleep ?? sleep)(SLOW_GAP_MS);
-    res = await ctx.http({ method: "GET", url, maxBytes:
-      ctx.o.maxBytes ?? DEFAULT_MAX_BYTES, headers: {
-      authorization: `Bearer ${token}`, accept: "application/json" } });
+    res = await ctx.http({ method: c.method, url, maxBytes:
+      ctx.o.maxBytes ?? DEFAULT_MAX_BYTES, ...(body ? { body } : {}),
+    headers: { ...(token ? { authorization:
+      `${c.scheme ?? "Bearer"} ${token}` } : {}),
+    accept: "application/json", ...(type ? { "content-type": type } : {}),
+      ...c.headers } });
   } catch (e) {
     return marketingRefuse("platform-error", scrub(
       `Meta gave no answer: ${(e as Error).message}`, secrets));
@@ -152,6 +176,12 @@ export async function graph(ctx: MetaCtx, w: Who, token: string,
     return marketingRefuse("platform-error", "Meta's answer was not JSON");
   }
 }
+
+/** GET `path` with `query`, the token in a header. `also` lists other
+ * secrets to keep out of any message. */
+export const graph = (ctx: MetaCtx, w: Who, token: string, path: string,
+  query: Record<string, string | number> = {}, also: string[] = []) =>
+  send(ctx, w, token, { method: "GET", path, query }, also);
 
 /** Ids Meta gives are digits only; a cursor is a short strict string.
  * Anything else from an answer is never put in a request. */

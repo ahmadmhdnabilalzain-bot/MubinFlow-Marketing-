@@ -74,15 +74,44 @@ async function inspect(ctx: MetaCtx, client: string, platform: P,
     missing: missingFor(platform, g.granted) });
 }
 
+/** Writes a connection record: new if no version, else replaced. */
+export const keepOf = (ctx: MetaCtx) => async (client: string,
+  rec: unknown, version?: number) => {
+  const w = version === undefined
+    ? await ctx.o.store.create(client, "connection", rec)
+    : await ctx.o.store.replace(client, "connection", rec, version);
+  return w.ok ? marketingOk({ connection: rec as MarketingConnection })
+    : bad(w.message);
+};
+
+/** Checks the link again and keeps the new state; with `token` the
+ * link goes on under that user token (a renewed one). */
+export async function refreshWith(ctx: MetaCtx, client: string,
+  platform: string, token?: string) {
+  const keep = keepOf(ctx);
+  const o = await openSession(ctx, client, platform);
+  if (!o.ok) return o;
+  const c = await ctx.o.store.get(client, "connection", platform);
+  if (!c.ok || !mine(platform)) return bad("platform");
+  const f = await inspect(ctx, client, platform, token ?? o.session.user,
+    o.session.page);
+  if (!f.ok) return markLapsed(ctx, client, c, f);
+  const sealed = await sealSession(ctx, client, f.s);
+  if (!sealed.ok) return sealed;
+  const rec = { ...c.record, secretRef: sealed.ref,
+    accountLabelData: label("", f.s, f.missing),
+    updatedAt: await now(ctx) };
+  const out = await keep(client, rec, c.version);
+  const gone = await forgetSecret(ctx, client, out.ok
+    ? c.record.secretRef : sealed.ref);
+  if (!gone.ok) return gone;
+  return out.ok ? { ...out, missing: f.missing, linkedTo: linked(f.s) }
+    : out;
+}
+
 /** The linking operations of the Meta connector. */
 export function metaLinks(ctx: MetaCtx): Links {
-  const keep = async (client: string, rec: unknown, version?: number) => {
-    const w = version === undefined
-      ? await ctx.o.store.create(client, "connection", rec)
-      : await ctx.o.store.replace(client, "connection", rec, version);
-    return w.ok ? marketingOk({ connection: rec as MarketingConnection })
-      : bad(w.message);
-  };
+  const keep = keepOf(ctx);
   const link: Links["link"] = async (_cap, client, i) => {
     const given = marketingData(200).refine(marketingIsPlainText)
       .safeParse(i?.accountLabelData);
@@ -120,26 +149,8 @@ export function metaLinks(ctx: MetaCtx): Links {
     return out.ok ? { ...out, missing: f.missing, linkedTo: linked(f.s) }
       : out;
   };
-  const refresh: Links["refresh"] = async (_cap, client, platform) => {
-    const o = await openSession(ctx, client, platform);
-    if (!o.ok) return o;
-    const c = await ctx.o.store.get(client, "connection", platform);
-    if (!c.ok || !mine(platform)) return bad("platform");
-    const f = await inspect(ctx, client, platform, o.session.user,
-      o.session.page);
-    if (!f.ok) return markLapsed(ctx, client, c, f);
-    const sealed = await sealSession(ctx, client, f.s);
-    if (!sealed.ok) return sealed;
-    const rec = { ...c.record, secretRef: sealed.ref,
-      accountLabelData: label("", f.s, f.missing),
-      updatedAt: await now(ctx) };
-    const out = await keep(client, rec, c.version);
-    const gone = await forgetSecret(ctx, client, out.ok
-      ? c.record.secretRef : sealed.ref);
-    if (!gone.ok) return gone;
-    return out.ok ? { ...out, missing: f.missing, linkedTo: linked(f.s) }
-      : out;
-  };
+  const refresh: Links["refresh"] = (_cap, client, platform) =>
+    refreshWith(ctx, client, platform);
   const rest = metaRest(ctx, keep);
   const ops = { link, refresh, unlink: rest.unlink } as Record<string,
     (...x: unknown[]) => unknown>;

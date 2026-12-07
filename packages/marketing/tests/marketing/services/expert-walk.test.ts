@@ -99,6 +99,19 @@ describe("the expert decides, on the orchestrator's walk", () => {
     expect(VIDEO_KEY).toBeDefined();
   }, 90_000);
 
+  it("a problem found on any question stops the choice, deaf or not",
+    async () => {
+      const r = await w1Rig({ on: { question: "motion",
+        problemFound: true } });
+      await planned(r);
+      await arabicOff(r, await choose(r));
+      const w = await walkAll(r);
+      expect((await status(r, "video-deliverable"))?.clientApproval)
+        .toBeUndefined();
+      expect(w.held.some((h: any) => h.artifact === "video-deliverable"
+        && h.why.includes("viewer-holds"))).toBe(true);
+    }, 90_000);
+
   it("a design the viewer faulted is not approved by the choice",
     async () => {
       const r = await w1Rig({ deaf: true }, {}, true,
