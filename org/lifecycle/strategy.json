@@ -116,8 +116,7 @@
         }
       ],
       "needsFields": [
-        "budget.mediaMonthly",
-        "budget.vatBasis"
+        "budget.mediaMonthly"
       ],
       "cadence": "monthly",
       "clientApproval": "always",

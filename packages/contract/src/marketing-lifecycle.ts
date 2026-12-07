@@ -1032,7 +1032,7 @@ export const MARKETING_LIFECYCLE = {
         clientApproved: true,
       },
     ],
-    needsFields: ["budget.mediaMonthly", "budget.vatBasis"],
+    needsFields: ["budget.mediaMonthly"],
     cadence: "monthly",
     clientApproval: "always",
     release: true,
