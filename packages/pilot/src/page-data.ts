@@ -78,10 +78,9 @@ export async function gather(folder: string): Promise<
       run: runs.filter((x) => x.task === task.id),
       attempts: readRuns(folder, task.id) })),
     media, intake, expertUses, entered: readEntered(folder),
-    walks: readWalks(folder),
-    budgets: await all(store, client, "period-budget"),
-    reads: readReads(folder),
+    walks: readWalks(folder), reads: readReads(folder),
     attached: readAttached(folder),
+    budgets: await all(store, client, "period-budget"),
     audit: (a as any).entries ?? [], files: kept } };
   } finally { await r.host.close(); }
 }
