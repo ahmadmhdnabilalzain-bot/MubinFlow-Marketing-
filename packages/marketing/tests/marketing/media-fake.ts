@@ -102,11 +102,12 @@ export function fakeViewer(o: FakeViewerOptions = {}): MarketingViewer {
       || o.firstFrame === undefined ? a : o.firstFrame === "problem"
       ? { ...a, problemFound: true } : { question: a.question,
         result: o.firstFrame, reasonData: "No answer." };
-    const set = (a: any) => a.question !== o.on?.question ? a
-      : { ...a, ...(o.on.problemFound === undefined ? {}
-        : { problemFound: o.on.problemFound }),
-      ...(o.on.confidence === undefined ? {}
-        : { confidence: o.on.confidence }) };
+    const on = o.on;
+    const set = (a: any) => on === undefined || a.question !== on.question
+      ? a : { ...a, ...(on.problemFound === undefined ? {}
+        : { problemFound: on.problemFound }),
+      ...(on.confidence === undefined ? {}
+        : { confidence: on.confidence }) };
     const answers = r.answers.map(frame).map(set).map((a) =>
       o.soundNotApplicable
       && SOUND.includes(a.question) ? { question: a.question,
