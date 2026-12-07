@@ -46,3 +46,27 @@ describe("research-dossier", () => {
       .toBe("envelope.signOff.by");
   });
 });
+
+describe("research-dossier: client-only values may be not known", () => {
+  const nk = { notKnown: "The owner states it", askedOf: "the owner" };
+  const fields = [
+    "body.summary.goalArithmetic.date",
+    "body.summary.goalArithmetic.monthlyBudget",
+    "body.summary.bindingLimit",
+    "body.companyOffer.products.0.priceAed",
+    "body.companyOffer.products.0.contributionAed",
+    "body.companyOffer.capacityLimits.0.limit",
+    "body.funnelBaseline.stages.0.volume",
+    "body.funnelBaseline.stages.0.rate",
+    "body.claimsLimits.approval.leadTime",
+    "body.claimsLimits.claimSignOff",
+    "body.claimsLimits.complianceOwner",
+  ];
+  it.each(fields)("takes not known, with who is asked, at %s", (p) => {
+    expect(path(p, nk)).toBe("");
+  });
+  it.each(fields)("refuses a not known with no one asked at %s", (p) => {
+    expect(path(p, { notKnown: nk.notKnown })).not.toBe("");
+  });
+});
+

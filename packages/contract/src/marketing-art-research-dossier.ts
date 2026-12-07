@@ -8,6 +8,7 @@ import {
   MarketingPerson,
   MarketingQuantity,
   marketingKnown,
+  marketingKnownAsked as KA,
   marketingOptionalSection,
   marketingProse,
   marketingSection,
@@ -30,29 +31,29 @@ const Finding = z.strictObject({
 const Summary = marketingSection({
   goalArithmetic: z.strictObject({
     goal: marketingProse(500),
-    date: IsoDate,
-    monthlyBudget: Money,
+    date: KA(IsoDate),
+    monthlyBudget: KA(Money),
     runRate: marketingKnown(MarketingMeasure),
     gap: marketingKnown(MarketingMeasure),
   }),
-  bindingLimit: z.strictObject({
+  bindingLimit: KA(z.strictObject({
     kind: z.enum(["capacity", "budget", "demand", "conversion"]),
     number: MarketingMeasure,
     reasoning: marketingProse(800),
-  }),
+  })),
   findings: marketingTable(Finding, { min: 3, max: 3 }),
   diagnosis: marketingProse(800),
 });
 
 const Product = z.strictObject({
   product: text(1, 120),
-  priceAed: Money,
-  contributionAed: Money,
+  priceAed: KA(Money),
+  contributionAed: KA(Money),
 });
 
 const Capacity = z.strictObject({
   kind: z.enum(["staff", "sessions", "stock", "delivery"]),
-  limit: MarketingLooseMeasure,
+  limit: KA(MarketingLooseMeasure),
   basis: text(1, 300),
 });
 
@@ -70,8 +71,8 @@ const CompanyOffer = marketingSection({
 
 const Stage = z.strictObject({
   stage: text(1, 120),
-  volume: z.number().min(0),
-  rate: MarketingPercent,
+  volume: KA(z.number().min(0)),
+  rate: KA(MarketingPercent),
   source: text(1, 80),
   grade: MarketingGrade,
   date: IsoDate,
@@ -248,10 +249,10 @@ const ClaimsLimits = marketingSection({
   approval: z.strictObject({
     route: text(1, 300),
     regulator: text(1, 300),
-    leadTime: MarketingMeasure,
+    leadTime: KA(MarketingMeasure),
   }),
-  claimSignOff: MarketingPerson,
-  complianceOwner: MarketingPerson,
+  claimSignOff: KA(MarketingPerson),
+  complianceOwner: KA(MarketingPerson),
 });
 
 const MethodLimits = marketingSection({
