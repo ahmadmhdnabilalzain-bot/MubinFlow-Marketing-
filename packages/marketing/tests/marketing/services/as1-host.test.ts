@@ -223,7 +223,7 @@ describe("the agency's own study and the client's own offers", () => {
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
       b.summary = `Unlike ${name}, your shop can do this.`;
     })));
-    expect(said(a)).toMatch(/^not-ready: the recommendation names a rival/);
+    expect(said(a)).toMatch(/^not-ready: the document names a rival/);
   });
   it("refuses an offer, price or deadline the client did not enter",
     async () => {

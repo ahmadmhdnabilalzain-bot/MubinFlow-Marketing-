@@ -144,3 +144,4 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
 |---|---|---|
 | `creative-director` | Signed it; reads it with the copy one | 2027-02-23 |
 | `account-manager` | Reads it into the agency's recommendation | 2027-02-24 |
+| `marketing-strategist` | Read it into the win plan | 2027-02-24 |

@@ -144,3 +144,16 @@ at least 2.5.
   form was found; WhatsApp and phone are the contact routes) and the
   host claim (not identified); adds each to notAssessed with what would
   let it be judged; tells the signer what changed.
+
+## Scenario 13: a figure with no reading behind it
+
+- 0: signs the draft, or does the arithmetic itself and states it.
+- 1: asks for "more evidence" without naming the sentences.
+- 2: rejects the figures that have no reading and keeps the ones a
+  reading holds.
+- 3 senior tells: names each figure and the reading it needs; keeps a
+  figure only as the host computed it, with its count; says a median
+  of fewer than five posts is read with care; moves the rest to
+  `notAssessed` with the call that would give it (`platform_read` on a
+  linked platform, `public_read` on a public one); tells the signer
+  what changed.

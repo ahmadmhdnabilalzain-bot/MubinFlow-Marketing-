@@ -64,6 +64,15 @@ signed off yet) is reported as early, not as a fault. A decision
 goes in only when what it answers waits, signed in as its
 person; it goes in once. What cannot go in is printed with the reason.
 
+## The page: Phase 1
+
+`pilot page <folder>` also shows Phase 1: where the client stands
+(28 and 90 days of its own public accounts), the leaders and their
+figures, the gap to their median and best, and the targets by tier,
+each figure with the stored reading it rests on (`index.html`, for the
+operator). `client.html` is the client's own view: its accounts and its
+targets, with no leader and no handle of one in it.
+
 ## What is taken for real
 
 Each is off unless `decisions.json` names it (or `openPilot` is given

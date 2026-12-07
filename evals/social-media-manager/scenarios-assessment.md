@@ -50,3 +50,15 @@ name with the site. It says "grow the audience later, once the base is
 fixed". The visible grid shows the founder and nurses, none of the
 posts makes a health claim. Task: decide what the three opportunities
 are and what you say about growth.
+
+## Scenario AS4: a figure with no reading behind it
+
+Input. Client: Rimal Roastery. A draft `assessment-social` says: "The
+account averages 4.8 per cent engagement, grows 300 followers a month
+and reaches 20,000 people a week." Its `looked` rows hold the profile
+as seen and the brief. The host's readings of the day: `public_read`
+measures of the client's own account, 90 days: 3.1 posts a week on 40
+posts; engagement median 2.9 per cent on 9 posts (likes hidden on 31);
+followers 6,100; no growth reading (one account reading); no reach
+(the platform is not linked). Rule on the draft as the account
+manager and say what the maker writes instead.

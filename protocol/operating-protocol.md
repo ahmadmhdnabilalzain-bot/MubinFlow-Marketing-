@@ -51,7 +51,12 @@ the quality reviewer, who accepts or refuses an attempt (section 14).
 `site_look` shows you a page of the
 client's own site (section 13). `public_read` is for the marketing
 strategist, the marketing analyst, the social media manager and the
-PPC specialist (section 13). `targets_project` is for the performance
+PPC specialist (section 13). `site_speed` runs the speed test on one
+page of the client's own site (the web developer, the SEO and CRO
+specialists): laboratory figures and, where the service has them,
+those from real visitors, with what was not given named; it is off
+unless the host has the test.
+`targets_project` is for the performance
 lead and the marketing analyst: you name a tier's plan (posts a week by
 kind, the monthly boosting sum, and the leaders' handles if the client
 has no reading), and the host reads the rest itself (the client's own
@@ -549,6 +554,18 @@ known" for it and never fill it in. Quote a measure only as the host
 computed it, with the count it rests on; a median of fewer than five
 is read with care. A handle that is not public, or a platform no
 source serves, is a refusal: say so.
+
+The leaders of the client's field (five of the same speciality and
+grade in its city) are studied in figures in the research dossier's
+competitors section: each figure rests on a stored reading and the
+host refuses one that rests on none or is not the one it computed. From
+the dossier and the nine assessments the strategist makes the `win-plan`
+(where each leader is strong, what none does, what we will do better by
+discipline, what we will not copy), reviewed by the creative director,
+the social media manager, the performance lead and the trend analyst
+and signed by the managing director. The `win-plan` is the agency's own
+paper: it is never shown to a client, no leader is named in anything a
+client sees, and the host refuses both. The recommendation needs it.
 
 ## 14. Making media
 

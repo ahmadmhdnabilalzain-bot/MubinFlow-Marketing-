@@ -109,3 +109,12 @@ the host is slow." The tool returned one lab look of one page; it found no
 form; no tag tool was available; the host was not identified. The
 operations manager is waiting to sign. Task: say which sentences you keep,
 which you change and how, and what you write under what was not assessed.
+
+## Scenario 13: a figure with no reading behind it
+
+Client: Sahaab Skin Clinic. A draft `assessment-website` says: "The
+site is fast: 1.8 seconds on mobile, and real visitors agree." The
+host gave the speed test's laboratory figures for the home page,
+mobile: largest paint 3.9 seconds; desktop: 1.6 seconds; no figure
+from real visitors ("not given"). Rule on the draft as the operations
+manager and say what the maker writes instead.

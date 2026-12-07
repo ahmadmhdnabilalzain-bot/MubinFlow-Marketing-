@@ -79,6 +79,26 @@ the maker.
     [assessment checks](../checklists/assessment-checks.md).** Hand
     the assessment to the operations-manager.
 
+## Figures: what the host reads for you
+
+Site speed: run `site_speed` on the home page and the page the goal
+depends on, for the mobile and the desktop view: the laboratory
+figures and the figures from real visitors where the service has them,
+each with the address and the day. It is off unless the host has the
+test (then write the figures as not read); `site_look` measures the
+page you see. A figure the test
+did not give is written "not read", never filled in. A channel's
+films: `public_read` (platform `youtube`) where the site embeds the
+client's channel.
+Every figure you state is one of these, as the host computed it (the
+measures: posts a week, engagement, the median and the best, each with
+its count), written with its reading in a `looked` row whose `how` is
+`measured` (the call and the day). Never do the arithmetic yourself. A
+figure with no reading behind it is not written: say "not read" and
+put what would give it in `needs`. A median of fewer than five posts
+is read with care. The client's own reach and impressions come only
+from `platform_read` on a linked platform, never from `public_read`.
+
 ## The grade test
 
 - `observed`: you saw it with `site_look` or read it on a page, and

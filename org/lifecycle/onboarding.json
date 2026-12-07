@@ -16,6 +16,7 @@
     "assessment-conversion",
     "assessment-lifecycle",
     "assessment-website",
+    "win-plan",
     "agency-recommendation",
     "resource-confirmation"
   ],
@@ -254,12 +255,67 @@
         {
           "artifact": "assessment-website",
           "status": "signed-off"
+        },
+        {
+          "artifact": "win-plan",
+          "status": "signed-off"
         }
       ],
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
       "releasedBy": "person"
+    },
+    "win-plan": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "research-dossier",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-social",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-copy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-design",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-arabic",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-search",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-paid",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-conversion",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-lifecycle",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-website",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
     }
   }
 }

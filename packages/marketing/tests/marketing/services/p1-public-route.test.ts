@@ -1,7 +1,8 @@
 // The composed public-figures port: each route, each refusal.
 import { describe, expect, it } from "vitest";
 import {
-  marketingPublicOff, marketingPublicRoute, marketingRefuse,
+  marketingPublicIsOff, marketingPublicOff, marketingPublicRoute,
+  marketingRefuse,
   marketingScriptedPublic, type MarketingClock, type MarketingPublicFigures,
   type MarketingScriptedPublic,
 } from "../../../src/marketing";
@@ -66,6 +67,13 @@ describe("the composed public figures port", () => {
       expect(await asks(port, "instagram", "rival"))
         .toMatchObject({ ok: false, code: "rate-limited" });
       expect(provider.test.calls.account).toBe(0);
+    });
+  it("a route with no adapter is off, and one with an adapter is not",
+    () => {
+      expect(marketingPublicIsOff(marketingPublicRoute({}))).toBe(true);
+      expect(marketingPublicIsOff(marketingPublicOff())).toBe(true);
+      expect(marketingPublicIsOff(marketingPublicRoute({
+        provider: scripted().port }))).toBe(false);
     });
   it("TikTok and Facebook: the provider", async () => {
     const provider = scripted(account("tiktok", "tt1"),

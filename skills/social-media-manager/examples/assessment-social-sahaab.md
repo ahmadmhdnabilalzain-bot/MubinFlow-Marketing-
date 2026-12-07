@@ -37,14 +37,22 @@ Fictional client, made-up profiles: Sahaab Skin Clinic.
   - where: intake
   - how: given
   - when: 2027-02-24
+- L6: The clinic's own Instagram account, public readings: followers,
+  the latest twelve posts, and the measures the host computed over
+  them (posts a week, engagement median with its count)
+  - where: `public_read` account, posts and measures, instagram
+  - how: measured
+  - when: 2027-03-01
 
 ## Findings
 
 - F1: Posting is steady at about two a week; the format is almost
   always one image.
-  - evidence: L1, latest 12 posts across 40 days: 1.9 a week, longest
+  - evidence: L1 and L6, latest 12 posts across 40 days: 1.9 a week, longest
     gap 6 days; 9 single images, 2 carousels, 1 reel, the reel 31 days
-    ago. Sample of 12: a sketch, not a rate.
+    ago. Sample of 12: a sketch, not a rate. Host measures (L6):
+    1.9 posts a week on 12 posts; engagement median not known (likes
+    hidden on 4 of 12).
   - grade: observed
   - weight: medium
 - F2: Every caption is in English; the audience writes in Arabic too.
@@ -157,3 +165,4 @@ Fictional client, made-up profiles: Sahaab Skin Clinic.
 | To | What they do next | By |
 |---|---|---|
 | `account-manager` | Signed it; reads it into the recommendation | 2027-03-02 |
+| `marketing-strategist` | Read it into the win plan | 2027-03-02 |

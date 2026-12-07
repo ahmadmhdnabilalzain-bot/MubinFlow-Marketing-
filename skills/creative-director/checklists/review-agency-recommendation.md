@@ -56,3 +56,17 @@ support, with the day range; what you would not sign and why; what the
 client must give you first; and anything the other departments' reviews
 should check that touches the creative work. Use words from the
 assessments, quote no number you did not check.
+
+## When the `win-plan` reaches you as a reviewer
+
+The strategist made it from the dossier and the nine assessments; the
+managing director signs it. It is the agency's own paper: never shown
+to a client. You judge the creative side.
+
+- [!] A "better" line for copy, design or arabic rests on neither a
+  figure with its reading nor a finding of an assessment you signed.
+- [!] A leader is copied: the plan proposes the leaders' look, line or
+  format rather than what they do not do.
+- [!] A result is promised, or a figure has no reading behind it.
+- [ ] "What we will not copy" names the leaders' tone or look that does
+  not suit this client and says why.

@@ -1,4 +1,4 @@
-// The sixteen tools an agent may call: its only ways to act. The host
+// The seventeen tools an agent may call: its only ways to act. The host
 // knows which agent is calling and when, so no input names either.
 import { z } from "zod";
 import { IsoDate, Money, Timestamp, text } from "./primitives";
@@ -24,6 +24,7 @@ import {
 } from "./marketing-tools-media";
 import { MarketingMediaMakeInput } from "./marketing-tools-make";
 import { MarketingPublicReadInput } from "./marketing-tools-public";
+import { MarketingSiteSpeedInput } from "./marketing-tools-speed";
 import { MarketingTargetsProjectInput } from "./marketing-tools-targets";
 import {
   MarketingAlarmAnswerInput, MarketingLearningNoteInput,
@@ -225,7 +226,7 @@ const MAX_READ_METRICS = 20;
 /** The host asks one linked platform a read-only question; no release. */
 export const MarketingPlatformReadInput = z.strictObject({
   client,
-  platform: z.string().min(2).max(40).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  platform: z.string().min(1).max(40).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   question: MarketingPlatformQuestion,
   about: text(1, 200).optional(),
   from: IsoDate.optional(),
@@ -295,6 +296,12 @@ export const MARKETING_TOOLS = {
       + "operator's published figures. The host gathers the inputs; you "
       + "name the tier's plan. A row with no basis says so and holds no "
       + "number. Only the performance lead and the analyst may." },
+  site_speed: { input: MarketingSiteSpeedInput,
+    description: "Run the speed test on one page of the client's own "
+      + "site, for the mobile or the desktop view: laboratory figures "
+      + "and, where the service has them, figures from real visitors, "
+      + "as data with what was not given. Only the web developer, the "
+      + "SEO specialist and the CRO specialist may." },
   alarm_answer: { input: MarketingAlarmAnswerInput,
     description: "Answer an alarm about a client's figures with an "
       + "action or a reason, in plain words. Only the account manager "
@@ -313,5 +320,5 @@ export const MARKETING_TOOLS = {
       + "instruction; nothing is typed into the page." },
 } as const;
 
-/** The name of one of the sixteen tools. */
+/** The name of one of the seventeen tools. */
 export type MarketingToolName = keyof typeof MARKETING_TOOLS;

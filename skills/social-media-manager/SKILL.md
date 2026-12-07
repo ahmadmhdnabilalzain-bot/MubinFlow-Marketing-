@@ -135,6 +135,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Worked finding, Tharwa](examples/crisis-tharwa.md): read for a crisis note.
 
 ## Checklists
+- [Review: win plan](checklists/review-win-plan.md): read to review it.
 - [Pre-publish](checklists/pre-publish.md): read before every post.
 - [Calendar review](checklists/calendar-review.md): read before sign-off.
 - [Brief review](checklists/video-brief-review.md): read before it goes.

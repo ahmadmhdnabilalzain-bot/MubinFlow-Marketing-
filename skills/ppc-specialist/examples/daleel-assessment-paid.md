@@ -83,3 +83,4 @@
 | To | What they do next | By |
 |----|-------------------|----|
 | `account-manager` | Read O1 to O3 into the recommendation. | 2026-12-08 |
+| `marketing-strategist` | Read it into the win plan | 2026-12-08 |

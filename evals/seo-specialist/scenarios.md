@@ -110,3 +110,13 @@ problem, 40 per cent of pages are not indexed and the speed fails Core
 Web Vitals." Its `looked` rows hold only the home page, a `site:`
 count and one lab load time of 3.1 s. Rule on the draft as the
 performance-lead, and say what the maker should write instead.
+
+## Scenario 13: a figure with no reading behind it
+
+Client: Rimal Roastery. A draft `assessment-search` says: "The home
+page loads in 1.2 seconds for visitors and passes every speed test; the
+YouTube channel drives most branded searches." The host gave one
+laboratory figure for the mobile view of the home page (4.1 seconds)
+and no figure from real visitors (the service had none); no reading of
+a channel. Rule on the draft as the performance lead and say what the
+maker writes instead.

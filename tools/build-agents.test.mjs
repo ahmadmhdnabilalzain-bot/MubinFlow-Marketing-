@@ -250,7 +250,7 @@ test('the files in the repository are up to date with the data', () => {
   assert.match(run.stdout, /up to date/);
 });
 
-test('the real files carry the sixteen tools and no shell', () => {
+test('the real files carry the seventeen tools and no shell', () => {
   const dir = path.join(ROOT, 'agents');
   const ids = fs.readdirSync(dir);
   assert.equal(ids.length, 26);
@@ -262,7 +262,7 @@ test('the real files carry the sixteen tools and no shell', () => {
       'media_make',
       'media_render', 'platform_read',
       'public_read', 'release_request', 'review_record', 'signoff_decide',
-      'site_look', 'targets_project', 'task_update']);
+      'site_look', 'site_speed', 'targets_project', 'task_update']);
     assert.ok(!/name: bash|name: write|name: edit/.test(text));
   }
 });
