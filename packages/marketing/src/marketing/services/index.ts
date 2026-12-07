@@ -8,6 +8,7 @@ export * from "./sync";
 export * from "./arabic";
 export * from "./toolhost";
 export * from "./make-attempts";
+export * from "./make-attempts-store";
 export * from "./make-routes";
 export { redoCount as marketingMakeRedoCount } from "./toolhost-make-view";
 export * from "./orchestrator";

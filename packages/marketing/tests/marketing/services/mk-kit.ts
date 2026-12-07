@@ -1,14 +1,18 @@
 // The rig of `media_make`: a client with a generation plan for the
 // piece `k1` (a still, two films and a voice priced past its
 // estimate), the tool host over a scripted Media and a fake viewer.
+import {
   marketingFlagger, marketingScriptedClassifier, marketingScriptedMedia,
-  marketingMemoryMakeAttempts, marketingToolHost, marketingTaskId,
+  marketingMemoryMakeAttempts, marketingStoreMakeAttempts,
+  marketingToolHost, marketingTaskId,
   marketingTodoOf,
 } from "../../../src/marketing";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { fakeViewer, type FakeViewerOptions } from "../media-fake";
 import { CLIENT, PERIOD, m2aRig, storeDoc } from "./m2a-kit";
 
+/** Which port keeps the attempts: the tests run on both. */
+export const backing = { store: false };
 export const PIECE = "k1";
 export const ask = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
@@ -57,7 +61,8 @@ export async function mkRig(o: MkOptions = {}) {
     viewer: fakeViewer(o.viewer ?? {}) };
   const flagger = marketingFlagger({ ...ports,
     classifier: marketingScriptedClassifier(() => undefined) });
-  const attempts = marketingMemoryMakeAttempts();
+  const attempts = backing.store ? marketingStoreMakeAttempts(ports.store)
+    : marketingMemoryMakeAttempts();
   const tools = marketingToolHost(ports, flagger, { make: { attempts } });
   async function run(agent: string, artifact = "generation-plan",
     key: string | null = PIECE, kind = "start", version = 1) {

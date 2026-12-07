@@ -56,7 +56,8 @@ export async function loadPlan(env: MarketingToolEnv,
 export function historyOf(rows: readonly MakeAttempt[]):
   MarketingAttemptMade[] {
   return rows.map((a) => ({ piece: a.piece, step: a.asset,
-    state: a.state === "made" ? "succeeded" : a.state === "accepted"
+    state: a.state === "pending" ? "queued"
+      : a.state === "made" ? "succeeded" : a.state === "accepted"
       ? "accepted" : a.state === "rejected" ? "rejected"
         : a.state === "failed-charged" ? "failed-charged" : "failed",
     ...(["failed", "refused", "cancelled"].includes(a.state) ? {}
@@ -65,7 +66,8 @@ export function historyOf(rows: readonly MakeAttempt[]):
 
 /** The redoes of a piece, counted: never hidden. */
 export function redoCount(rows: readonly MakeAttempt[]) {
-  const paid = rows.filter((a) => a.state !== "failed");
+  const paid = rows.filter((a) => a.state !== "failed"
+    && a.state !== "pending");
   const redone = paid.filter((a) => a.replaces !== undefined).length;
   const first = rows.filter((a) => a.attempt === 1
     && a.state === "accepted").length;

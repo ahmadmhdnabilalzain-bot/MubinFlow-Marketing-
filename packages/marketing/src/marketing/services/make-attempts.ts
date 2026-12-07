@@ -5,18 +5,20 @@
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports";
 
-/** Where an attempt stands. `made` waits for the reviewer. */
-export type MakeAttemptState = "made" | "accepted" | "rejected"
+/** Where an attempt stands. `pending` is claimed, not yet answered;
+ * `made` waits for the reviewer. */
+export type MakeAttemptState = "pending" | "made" | "accepted" | "rejected"
   | "failed" | "failed-charged";
 
 /** One attempt at one asset. */
 export type MakeAttempt = {
   client: string; piece: string; asset: string; attempt: number;
+  kind: "image" | "video" | "voice" | "music" | "sound";
   /** The act-once key: a second call with it is the first answer. */
   key: string;
   provider: string; model: string; prompt: string; seed: number;
   /** Millionths of a dollar, as the provider charged. */
-  cost: number; file?: string; state: MakeAttemptState;
+  estimate: number; cost: number; file?: string; state: MakeAttemptState;
   replaces?: number; why?: string;
   /** What the viewer made of the file; none until it looked. */
   looked?: "usable" | "problem" | "not-available";
@@ -29,7 +31,8 @@ type R<T extends object> = Promise<MarketingAnswer<T, "refused">>;
 export interface MakeAttempts {
   claim(a: MakeAttempt): R<{ claimed: boolean; attempt: MakeAttempt }>;
   update(a: MakeAttempt): R<object>;
-  byKey(client: string, key: string): Promise<MakeAttempt | null>;
+  byKey(client: string, piece: string, key: string):
+  Promise<MakeAttempt | null>;
   /** Every attempt of a piece, in the order made. */
   list(client: string, piece: string): Promise<MakeAttempt[]>;
 }
@@ -43,7 +46,7 @@ export function marketingMemoryMakeAttempts(): MakeAttempts {
   return {
     async claim(a) {
       const old = rows.find((b) => b.client === a.client
-        && b.key === a.key) ?? rows.find(same(a));
+        && b.piece === a.piece && b.key === a.key) ?? rows.find(same(a));
       if (old) return marketingOk({ claimed: false, attempt: { ...old } });
       rows.push({ ...a });
       return marketingOk({ claimed: true, attempt: { ...a } });
@@ -54,8 +57,9 @@ export function marketingMemoryMakeAttempts(): MakeAttempts {
       rows[i] = { ...a };
       return marketingOk();
     },
-    async byKey(client, key) {
-      const r = rows.find((b) => b.client === client && b.key === key);
+    async byKey(client, piece, key) {
+      const r = rows.find((b) => b.client === client
+        && b.piece === piece && b.key === key);
       return r ? { ...r } : null;
     },
     async list(client, piece) {

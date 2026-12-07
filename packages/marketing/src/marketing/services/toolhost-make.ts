@@ -55,7 +55,7 @@ export async function marketingToolMake(env: MarketingToolEnv,
 async function make(env: MarketingToolEnv, i: Input,
   view: MarketingGenerationPlanView): Promise<MarketingToolAnswer> {
   const { attempts, routes } = makeKit(env);
-  const old = await attempts.byKey(env.run.client, i.key!);
+  const old = await attempts.byKey(env.run.client, i.piece, i.key!);
   const rows = await attempts.list(env.run.client, i.piece);
   if (old) {
     return old.piece === i.piece && old.asset === i.asset
@@ -160,7 +160,7 @@ async function ask(c: Ctx, redo: { replaces?: number; why?: string },
   if (!e.ok) return refusedBy(c, e.code, e.message);
   const stop = rule(c, e.estimate);
   if (stop) return stop;
-  return spend(c, req, redo, sheet);
+  return spend(c, req, redo, sheet, e.estimate);
 }
 
 function refusedBy(c: Ctx, code: string, message: string):
@@ -173,17 +173,18 @@ function refusedBy(c: Ctx, code: string, message: string):
 }
 
 async function spend(c: Ctx, req: MarketingMediaRequest,
-  redo: { replaces?: number; why?: string }, sheet: Sheet):
-  Promise<MarketingToolAnswer> {
+  redo: { replaces?: number; why?: string }, sheet: Sheet,
+  estimate: number): Promise<MarketingToolAnswer> {
   const { env, i, asset, route } = c;
   const { attempts } = makeKit(env);
   const at = await env.ports.clock.now();
   if (!at.ok) return marketingToolNo("facts-unreadable", "no clock");
   const row: MakeAttempt = { client: env.run.client, piece: i.piece,
-    asset: asset.id, attempt: c.rows.filter((a) => a.asset === asset.id)
+    asset: asset.id, kind: route.makes,
+    attempt: c.rows.filter((a) => a.asset === asset.id)
       .length + 1, key: i.key!, provider: route.provider,
-    model: route.model, prompt: sheet.prompt, seed: sheet.seed, cost: 0,
-    state: "made", ...redo, at: at.instant };
+    model: route.model, prompt: sheet.prompt, seed: sheet.seed, estimate,
+    cost: 0, state: "pending", ...redo, at: at.instant };
   const got = await attempts.claim(row);
   if (!got.ok) return marketingToolNo("store-failed", got.message);
   if (!got.claimed) return madeAnswer(got.attempt, c.rows, [], true);
@@ -207,7 +208,8 @@ async function generate(c: Ctx, req: MarketingMediaRequest,
     await attempts.update(next);
     return refusedBy(c, r.code, r.message);
   }
-  return looked(c, { ...row, file: r.result, cost: r.actualCost });
+  return looked(c, { ...row, state: "made", file: r.result,
+    cost: r.actualCost });
 }
 
 async function looked(c: Ctx, row: MakeAttempt):
