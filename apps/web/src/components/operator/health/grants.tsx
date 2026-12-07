@@ -3,9 +3,8 @@ import type { GrantRow, HealthSnapshot, ReadRow }
 import { lapsing } from "@payroll/marketing-watch";
 import { Badge } from "../../ui/badge";
 import { Card } from "../../ui/card";
-import { fill } from "../../../lib/health-text";
 import { dateTime } from "../../../lib/format";
-import { words } from "./text";
+import { fill, words } from "./text";
 
 export async function Grants({ s, only }: { s: HealthSnapshot;
   only?: GrantRow[] }) {

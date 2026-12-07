@@ -3,10 +3,9 @@ import type { HealthSnapshot } from "@payroll/marketing-watch";
 import { vendorUse } from "@payroll/marketing-watch";
 import { Badge } from "../../ui/badge";
 import { Card } from "../../ui/card";
-import { fill } from "../../../lib/health-text";
 import { dateTime, day, num } from "../../../lib/format";
 import { Meter } from "./meter";
-import { words } from "./text";
+import { fill, words } from "./text";
 
 export async function Vendors({ s }: { s: HealthSnapshot }) {
   const { t, locale } = await words();

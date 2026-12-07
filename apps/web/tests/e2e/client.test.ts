@@ -10,9 +10,11 @@ let app: Server;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
 beforeAll(async () => {
   const folder = makeRun();
-  const r = spawnSync("npx", ["tsx", "scripts/add-pieces.ts", folder],
-    { cwd: WEB, encoding: "utf8" });
-  if (r.status !== 0) throw new Error(r.stderr || r.stdout);
+  for (const script of ["add-pieces", "add-figures"]) {
+    const r = spawnSync("npx", ["tsx", `scripts/${script}.ts`, folder],
+      { cwd: WEB, encoding: "utf8" });
+    if (r.status !== 0) throw new Error(r.stderr || r.stdout);
+  }
   app = await startApp(folder, 3122);
   browser = await chromium.launch();
 }, 240_000);
@@ -141,8 +143,9 @@ describe("the client's side", () => {
     const { p, ctx } = await as("owner");
     await p.goto(`${app.url}/client/figures`);
     const text = await main(p);
-    expect(text).toContain("Sample figures");
-    expect(text).toMatch(/On course|Ahead|Behind|Too early/);
+    expect(text).not.toContain("Sample figures");
+    expect(text).toMatch(/On the path|Ahead|Behind|Not read yet/);
+    expect(await p.locator("[data-testid=target]").count()).toBe(2);
     await ctx.close();
   }, 120_000);
 

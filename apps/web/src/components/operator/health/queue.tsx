@@ -2,9 +2,8 @@ import type { HealthSnapshot } from "@payroll/marketing-watch";
 import { failuresByCause, queueView } from "@payroll/marketing-watch";
 import { Badge } from "../../ui/badge";
 import { Card } from "../../ui/card";
-import { fill } from "../../../lib/health-text";
 import { num } from "../../../lib/format";
-import { words } from "./text";
+import { fill, words } from "./text";
 
 const mins = (ms: number | null) => ms === null ? null
   : Math.round(ms / 60_000);
