@@ -5,9 +5,8 @@
 // of them, are its content sum. Where there is no price list
 // or no cost table nothing is enforced, as for the sizing.
 import {
-  marketingCeilDirham, marketingCostFault, marketingFilsToMoney,
-  marketingMoneyToFils, marketingPartsTotal, marketingPiecePriceFils,
-  marketingRateScaled, marketingUsdToFils,
+  marketingCostFault, marketingFilsToMoney, marketingMoneyToFils,
+  marketingOptionFigures, marketingRateScaled, type OptionFigures,
 } from "@payroll/engine/marketing";
 import {
   MARKETING_LIFECYCLE, marketingCheckTotals, marketingHiddenNameIn,
@@ -17,12 +16,12 @@ import type { MarketingCostTable } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 import type { MarketingToolEnv } from "./toolhost-types";
 
-type Piece = { kind: string; presents: string; lengthSeconds?: number;
-  perWeek: number; priceEach?: string };
+type Piece = { platform?: string; kind: string; presents: string;
+  lengthSeconds?: number; perWeek: number; priceEach?: string };
 type Service = { service: string; workId: string;
   priceMonthly?: string };
 export type PricedTier = { tier: string; monthlyContent: string;
-  pricesToFollow?: true;
+  monthlyBoosting?: string; pricesToFollow?: true;
   plan: Piece[]; services?: Service[] };
 
 const fils = (m: string) => marketingMoneyToFils(m) ?? -1;
@@ -49,47 +48,61 @@ function faultOf(t: PricedTier, c: Ctx): string | null {
     const f = marketingCostFault(w, c.today, c.sample);
     if (f) return f.message;
   }
-  return null;
+  const acc = c.table.account && t.plan.length > 0
+    ? marketingCostFault(c.table.account, c.today, c.sample) : null;
+  return acc ? acc.message : null;
+}
+
+/** What the product makes of a tier, said in plain words so that an
+ * agent can state it right the next time: each line's price and month,
+ * the content sum, each category and the option's total. */
+function rightFigures(t: PricedTier, f: OptionFigures): string {
+  const lines = t.plan.map((x, j) => `${x.perWeek} a week of ${x.presents}`
+    + `${x.lengthSeconds ? ` of ${x.lengthSeconds} seconds` : ""}: `
+    + `priceEach ${money(f.lines[j]!.priceEachFils)}, monthlyCount `
+    + `${f.lines[j]!.monthlyCount}, monthTotal ${
+      money(f.lines[j]!.monthFils)}`);
+  const svc = (t.services ?? []).map((x, j) => `${x.service} priceMonthly `
+    + money(f.services[j]!.priceFils));
+  return `the figures are: ${[...lines, ...svc].join("; ")}; content sum `
+    + `${money(f.contentFils)}; total for the month ${money(f.totalFils)}`;
 }
 
 function linesOf(t: PricedTier, c: Ctx): string | null {
-  let month = 0;
-  for (const x of t.plan) {
-    const row = c.table.rows.find((r) => r.kind === x.kind)!;
-    const each = marketingPiecePriceFils(row, x.lengthSeconds,
-      c.multiplier, c.rate);
-    if (each === null || each !== fils(x.priceEach ?? "")) {
+  const f = marketingOptionFigures({ table: c.table,
+    multiplier: c.multiplier, rate: c.rate, lines: t.plan,
+    services: (t.services ?? []).map((s) => s.workId),
+    boostingFils: Math.max(0, fils(t.monthlyBoosting ?? "0.00")) });
+  if (f === null) return `the ${t.tier} tier cannot be priced`;
+  for (const [j, x] of t.plan.entries()) {
+    if (f.lines[j]!.priceEachFils !== fils(x.priceEach ?? "")) {
       return `the ${t.tier} tier prices a ${x.presents} at AED `
-        + `${x.priceEach}; its cost times ${c.multiplier} is AED `
-        + money(each);
+        + `${x.priceEach}; its whole cost times ${c.multiplier} is AED `
+        + `${money(f.lines[j]!.priceEachFils)}: ${rightFigures(t, f)}`;
     }
-    month += each * marketingMonthlyCount(x.perWeek);
   }
-  if (month !== fils(t.monthlyContent)) {
-    return `the ${t.tier} tier's pieces come to AED ${money(month)} a `
-      + `month and its content sum is AED ${t.monthlyContent}: the sum `
-      + "is the sum of its lines";
+  if (f.contentFils !== fils(t.monthlyContent)) {
+    return `the ${t.tier} tier's pieces come to AED ${money(f.contentFils)}`
+      + ` a month and its content sum is AED ${t.monthlyContent}: the sum `
+      + `is the sum of its lines: ${rightFigures(t, f)}`;
   }
-  for (const s of t.services ?? []) {
-    const w = c.table.works!.find((x) => x.id === s.workId)!;
-    const raw = marketingUsdToFils(marketingPartsTotal(w), c.rate,
-      c.multiplier);
-    const price = raw === null ? null : marketingCeilDirham(raw);
-    if (price === null || price !== fils(s.priceMonthly ?? "")) {
+  for (const [j, s] of (t.services ?? []).entries()) {
+    if (f.services[j]!.priceFils !== fils(s.priceMonthly ?? "")) {
       return `the ${t.tier} tier prices ${s.service} at AED `
         + `${s.priceMonthly} a month; its cost times ${c.multiplier} `
-        + `is AED ${money(price)}`;
+        + `is AED ${money(f.services[j]!.priceFils)}`;
     }
   }
-  return totalsOf(t);
+  return totalsOf(t, f);
 }
 
 /** The first figure of a priced tier that is not what its lines make
  * it: each line's month, each category and the option's total. */
-function totalsOf(t: PricedTier): string | null {
+function totalsOf(t: PricedTier, f: OptionFigures): string | null {
   const said: string[] = [];
   marketingCheckTotals(t as never, 0, (_at, m) => said.push(m), true);
-  return said[0] === undefined ? null : `the ${t.tier} tier: ${said[0]}`;
+  return said[0] === undefined ? null
+    : `the ${t.tier} tier: ${said[0]}: ${rightFigures(t, f)}`;
 }
 
 /** The refusal for a tier whose prices are not its cost times the

@@ -4,8 +4,8 @@ import {
   marketingRateScaled, marketingUsdToFils,
 } from "@payroll/engine/marketing";
 import {
-  marketingFixture, marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost,
+  marketingFixture, marketingFlagger, marketingScriptedClassifier,
+  marketingTaskId, marketingTodoOf, marketingToolHost,
 } from "../../../src/marketing";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import {
@@ -193,8 +193,11 @@ describe("the host and the recommendation", () => {
       const a = ask(await host.call("artifact_submit", recommendation((b) => {
         b.tiers[1].plan[0].priceEach = "1.00";
       })));
-      expect(said(a)).toMatch(/prices a picture-post at AED 1.00; its cost/);
+      expect(said(a)).toMatch(/prices a picture-post at AED 1.00; its whole/);
       expect(said(a)).toMatch(/times 5 is AED 9.00/);
+      // the refusal says the right figures, so the next try is right
+      expect(said(a)).toMatch(/priceEach 9.00, monthlyCount 12, monthTotal/);
+      expect(said(a)).toMatch(/total for the month/);
     });
   it("refuses a service price that is not five times its cost",
     async () => {

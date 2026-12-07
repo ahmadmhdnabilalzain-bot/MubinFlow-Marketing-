@@ -5,14 +5,16 @@
 // the host against the cost table.
 
 /** What of a tier the arithmetic reads. */
-type Line = { presents: string; lengthSeconds?: number; perWeek: number;
-  priceEach?: string; monthlyCount?: number; monthTotal?: string };
-type Cat = { presents: string; lengthSeconds?: number;
+type Line = { presents: string; lengthSeconds?: number | undefined;
+  perWeek: number; priceEach?: string | undefined;
+  monthlyCount?: number | undefined; monthTotal?: string | undefined };
+type Cat = { presents: string; lengthSeconds?: number | undefined;
   monthlyCount: number; total: string };
 export type MarketingTotalsTier = { monthlyContent: string;
-  monthlyBoosting: string; totalMonthly?: string;
-  pricesToFollow?: true; plan: Line[];
-  services: { priceMonthly?: string }[]; categories?: Cat[] };
+  monthlyBoosting: string; totalMonthly?: string | undefined;
+  pricesToFollow?: true | undefined; plan: Line[];
+  services: { priceMonthly?: string | undefined }[];
+  categories?: Cat[] | undefined };
 
 /** Days a month holds when a weekly count is stated for a month. */
 const MONTH_DAYS = 30;
@@ -48,7 +50,8 @@ function linesOf(t: MarketingTotalsTier, i: number, bad: Bad): number {
 }
 
 function categoriesOf(t: MarketingTotalsTier, i: number, bad: Bad) {
-  const key = (x: { presents: string; lengthSeconds?: number }) =>
+  const key = (x: { presents: string;
+    lengthSeconds?: number | undefined }) =>
     `${x.presents}/${x.lengthSeconds ?? 0}`;
   const want = new Map<string, { n: number; total: number;
     presents: string; lengthSeconds?: number }>();

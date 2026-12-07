@@ -149,6 +149,19 @@ const WorkRow = z.strictObject({
   parts: z.array(CostPart).min(1),
 }).superRefine(partsRule);
 
+/** The cost of a month of account work (the strategy, the calendar,
+ * the creative direction, the weekly note, the monthly report, and the
+ * reviews and sign-offs of each), or of the study: in the same parts.
+ * The month's cost is spread over an option's lines in proportion to
+ * each line's own cost; the study is priced as a line of its own. */
+const UnitRow = z.strictObject({
+  name: text(1, 80),
+  typicalCost: MarketingUsdMicros,
+  asOf: IsoDate,
+  source: text(1, 300),
+  parts: z.array(CostPart).min(1),
+}).superRefine(partsRule);
+
 /** What one piece of each kind typically costs to make. Key: the
  * version. */
 export const MarketingCostTable = z.strictObject({
@@ -157,6 +170,10 @@ export const MarketingCostTable = z.strictObject({
   rows: z.array(CostRow).min(1),
   /** Services that make no piece, each priced from its own cost. */
   works: z.array(WorkRow).optional(),
+  /** A month of account work, spread over the pieces of an option. */
+  account: UnitRow.optional(),
+  /** The study, charged once and shown beside the options. */
+  study: UnitRow.optional(),
 }).superRefine((t, ctx) => {
   const ws = (t.works ?? []).map((w) => w.id);
   if (new Set(ws).size !== ws.length) {

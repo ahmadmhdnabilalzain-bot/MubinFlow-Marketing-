@@ -13,6 +13,7 @@ export * from "./plan-size";
 export * from "./expectation";
 export * from "./cost-parts";
 export * from "./cost-spread";
+export * from "./option-figures";
 export * from "./attempts";
 export * from "./right-size";
 export * from "./funding";
