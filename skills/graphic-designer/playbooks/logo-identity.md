@@ -44,6 +44,52 @@ if any, `creative-brief`, usage list (where the logo appears).
 11. Compile identity guidelines: logo, colour, type, imagery, layout,
     do and do not, in the brand template system.
 
+## Writing the identity decision as data
+
+When the identity is signed, it is written as data for
+`packages/brand-kit`, and the package builds the files; the designer
+does not export by hand. The decision holds:
+
+- **The mark** as shapes on a grid (path data, rectangles, circles,
+  polygons), each filled with a palette colour. Curves only, no arc
+  commands. A hole is a path wound the other way, never a shape
+  filled with the paper colour.
+- **The wordmarks** as text, a font named in the registry and a
+  colour. The package shapes the line (Arabic joins and direction)
+  and then converts it to outlines. Arabic is its own wordmark, in an
+  Arabic face; a Latin face for Arabic text is refused.
+- **Clear space** as x, a fraction of the mark's height, and how many
+  x; **smallest sizes** (print mm, screen px, icon px); the gap
+  between mark and wordmark; the cap height of the wordmark against
+  the mark.
+- **The palette** (hex; CMYK only as a starting point for a printer's
+  proof), the colour of the one-colour version, the paper colour, and
+  every text and background pair with its use.
+- **The type** for Latin and Arabic, from fonts whose licence allows
+  logo use, outlining and delivery.
+
+A generated picture may inform the sketch. It is never the delivered
+logo, and the package has no step that traces a bitmap: a logo
+supplied as a bitmap is redrawn as shapes on a grid.
+
+## What the package refuses
+
+- A logo as a bitmap, a traced picture, or an SVG with live text, an
+  embedded image, a reference, a gradient or a transform.
+- A colour outside the palette in any file (SVG, PDF, PNG).
+- A text and background pair under WCAG AA, with the ratio stated.
+- A mark whose strokes or counters fall under one pixel at the
+  smallest stated size.
+- A lockup whose artboard leaves less than the clear space, or whose
+  parts overlap.
+- Arabic that is not shaped and joined, not right to left, or is a
+  mirrored Latin lockup.
+- A font whose licence does not allow commercial use, outlining and
+  logo use, or that is not in the registry with its licence text.
+
+A kit is written only when every check passes; a refusal lists the
+reasons, and the fix is made in the decision, not in the files.
+
 ## Decision points
 
 - Redraw vs trace: always redraw from a bitmap; auto-trace leaves

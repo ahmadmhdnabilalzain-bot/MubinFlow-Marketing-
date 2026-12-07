@@ -8,6 +8,7 @@ import {
 } from "./enter";
 import type { Pilot } from "./host";
 import { noteWalk } from "./ledger";
+import { linkReal } from "./link-real";
 import { seedClient } from "./seed";
 import { describeActions, describeStep, heldLines, type Held }
   from "./waiting";
@@ -105,6 +106,9 @@ export async function drive(p: Pilot, d: Decisions,
   const log = o.log ?? (() => undefined);
   const seeded = await seedClient(p, d);
   if (!seeded.ok) return refused(seeded.message);
+  const real = await linkReal(p, d);
+  if (!real.ok) return refused(real.message);
+  for (const l of real.linked) log(`linked ${l} for real`);
   const sessionOf = sessions(p, d);
   const intake = await enterIntake(p, d, sessionOf);
   if (!intake.ok) return refused(`the intake did not go in: ${
