@@ -10,6 +10,7 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Shorts length limit of three minutes, audio library limits
+  (most songs 90 seconds in a three-minute Short, some 30 or 60)
 ## S2
 - title: Creative best practices for performance ads
 - publisher: TikTok for Business
@@ -18,7 +19,8 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: hook in the first 6 seconds, proposition in the first 3,
-  text overlays, the platform's words-a-second figure
+  text overlays, the platform's words-a-second figure, sound or music
+  among its basics, the Commercial Music Library
 ## S3
 - title: Arabic Timed Text Style Guide
 - publisher: Netflix Backlot
@@ -75,7 +77,8 @@ Every source used in this pack. Tags in the pack are source ids.
 - published: 2020-08
 - retrieved: 2026-12-06
 - tier: P
-- supports: programme loudness, maximum true peak, tolerance
+- supports: programme loudness -23 LUFS, maximum short-term loudness
+  -18 LUFS, maximum true peak -1 dBTP; a broadcast reference
 ## S10
 - title: C2PA Technical Specification 2.1
 - publisher: Coalition for Content Provenance and Authenticity
@@ -83,7 +86,8 @@ Every source used in this pack. Tags in the pack are source ids.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: Content Credentials travel with a file
+- supports: Content Credentials are a C2PA provenance specification
+  (the index page does not say how a file keeps them)
 ## S11
 - title: FFmpeg filters documentation
 - publisher: FFmpeg

@@ -75,7 +75,11 @@ the sound pass takes.
 - Cutting to music while speech suffers.
 - Speeding the picture after the voice is placed.
 - A voice that does not breathe: ask the sound pass for breath and room.
-- Rights: music with no licence record stays out of the timeline.
+- Rights: music with no licence record stays out of the timeline. A
+  sound trending in a platform's app is not a licence for a business
+  film: TikTok points advertisers to its Commercial Music Library [S2].
+  Ask the `sound-designer` for a licensed or generated track; a sound
+  played in the background of client footage is a track too.
 
 ## Effort
 

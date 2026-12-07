@@ -13,9 +13,14 @@ reviewer, the client, a pass's maker, a claim change. Read
 1. Say what is asked in one line and who asked. Done when the request is
    a sentence with a frame or a shot.
 2. Classify it:
-   - same-length swap or title text inside its hold: allowed, no new
-     version of the rough cut, a note in the changelog;
-   - anything else: a new version.
+   - A: same-length swap or title text inside its hold: allowed, no new
+     version of the rough cut, a note in the changelog. Text that needs a
+     longer hold than the one locked is not A.
+   - B: a title's timing or hold, nothing else: new version; the picture,
+     grid and stems do not move; the composite re-runs only where the
+     compositor built the title.
+   - C: any shot's in, out, speed, order or position, or a new shot: new
+     version; every pass in progress re-runs.
 3. For a new version list what moves: the passes that must run again
    (grade for new shots, sound for any length change, composite for
    changed shots), the money (attempts, a new asset), the time. Done when
@@ -35,7 +40,9 @@ reviewer, the client, a pass's maker, a claim change. Read
 
 - A change that touches a claim comes from `compliance` or the client:
   do it, quickly; a claim wrong on screen is the one change that cannot
-  wait.
+  wait. If the new words do not fit the locked hold, ask the
+  `copywriter` for a form that does, or move the rest to the caption and
+  the end card, before you ask for class B.
 - A change to the first two seconds after lock: it is a new version of
   the hook; consider a variant instead, for a test, and keep the master.
 - A change request after release: the film is out; a new version is a

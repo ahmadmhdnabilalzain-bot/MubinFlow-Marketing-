@@ -28,7 +28,11 @@ A crop shows fewer pixels; blown up to the delivery size it softens.
 
 - **A second angle from one shot**: a wide, a medium punch-in at 115 to
   125 per cent, a close punch-in at 150 per cent only where the source
-  allows. Change the scale by one step or 30 degrees to avoid a jump cut.
+  allows. Change the scale by one step (at least 1.25 times, [judgment])
+  or 30 degrees to avoid a jump cut. A source 1440 wide, delivered at
+  1080, stops at 133 per cent: that is two framings (100 and 133), not
+  three, because 100, 120 and 133 are less than a step apart. Take the
+  third angle from another shot or leave it out.
 - **Hide a fault**: crop it out, if the fault is at an edge, by moving the
   frame, not the clip.
 - **A slow push**: 3 to 8 per cent over the shot; start after the first
