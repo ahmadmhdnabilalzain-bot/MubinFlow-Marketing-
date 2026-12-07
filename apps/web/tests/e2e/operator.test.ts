@@ -91,3 +91,35 @@ describe("the operator's console", () => {
     await ctx.close();
   }, 120_000);
 });
+
+describe("what the address may hold", () => {
+  it("answers 404, never 500, to a malformed address", async () => {
+    const { p, ctx } = await page("operator");
+    // a broken percent-escape is answered by Next itself, with 400
+    const bad = await p.goto(`${app.url}/operator/%E0%A4%A`);
+    expect(bad?.status()).toBe(400);
+    for (const path of ["/operator/..%2f..",
+      "/operator/demo-bakery/doc/x%20y/1",
+      "/operator/demo-bakery/doc/client-brief/0",
+      "/operator/demo-bakery/doc/client-brief/abc",
+      "/operator/demo-bakery/doc/client-brief/99999999999",
+      "/operator/a%00b"]) {
+      const r = await p.goto(`${app.url}${path}`);
+      expect(r?.status(), path).toBe(404);
+    }
+    const f = await ctx.request.get(`${app.url}/api/file/demo-bakery/../x`);
+    expect([403, 404]).toContain(f.status());
+    await ctx.close();
+  }, 120_000);
+
+  it("sends the page a policy with a nonce", async () => {
+    const ctx = await browser.newContext();
+    const r = await ctx.request.get(`${app.url}/sign-in`);
+    const csp = r.headers()["content-security-policy"] ?? "";
+    expect(csp).toMatch(/nonce-[A-Za-z0-9+/=]+/);
+    expect(csp).toContain("frame-ancestors 'none'");
+    expect(r.headers()["x-content-type-options"]).toBe("nosniff");
+    expect(r.headers()["strict-transport-security"]).toContain("max-age");
+    await ctx.close();
+  }, 120_000);
+});

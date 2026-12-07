@@ -15,7 +15,8 @@
       "dev-off": "The development sign-in is off.",
       "unknown": "That person is not listed.",
       "refused": "The sign-in was refused."
-    }
+    },
+    "notConnected": "Sign-in is not yet connected. Please come back soon."
   },
   "client": {
     "soon": "Your side of the work",

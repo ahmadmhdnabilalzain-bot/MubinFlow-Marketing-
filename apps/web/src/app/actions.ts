@@ -2,6 +2,7 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { isLocale, LOCALE_COOKIE } from "../i18n/config";
+import { safePath } from "../lib/safe-path";
 
 /** Sets the language and returns to where the person was. */
 export async function setLocale(form: FormData) {
@@ -14,5 +15,5 @@ export async function setLocale(form: FormData) {
   let back = "/";
   try { if (ref) { const u = new URL(ref); back = u.pathname + u.search; } }
   catch { /* keep "/" */ }
-  redirect(back);
+  redirect(safePath(back));
 }
