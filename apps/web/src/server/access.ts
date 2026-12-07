@@ -8,7 +8,7 @@ import product from "../../../../org/product.json";
  * names them. */
 export const INTERNAL_ARTIFACTS: readonly string[] = [
   "research-dossier", "competitor-watch", "agency-scorecard",
-  "account-plan",
+  "account-plan", "win-plan",
 ];
 
 type Screens = Record<string, { documents?: { artifact: string }[] }>;
