@@ -206,7 +206,7 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
     expect(a.ok, a.message).toBe(true);
     const r = a.output.rows.find((x: any) => x.measure === "unpaid reach");
     expect(r.baseline).toEqual({ noReading: expect.stringMatching(
-      /no reading yet/) });
+      /set after your first two weeks/) });
     expect(r.basis).toMatch(/the leaders' median/);
   });
 

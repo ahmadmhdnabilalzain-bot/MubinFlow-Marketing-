@@ -338,7 +338,7 @@
           "platform": "instagram",
           "unit": "count",
           "baseline": {
-            "noReading": "no reading yet: the first reading is the baseline"
+            "noReading": "set after your first two weeks of counted figures"
           },
           "low": {
             "d30": 75000,

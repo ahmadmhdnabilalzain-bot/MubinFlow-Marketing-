@@ -12,7 +12,7 @@ import { MarketingPlatformId, MarketingClientId } from
 
 /** What a row says when the client has no reading yet. */
 export const MARKETING_NO_READING =
-  "no reading yet: the first reading is the baseline";
+  "set after your first two weeks of counted figures";
 
 /** What a row says where an input has no source. */
 export const MARKETING_NO_BASIS = "no basis yet";

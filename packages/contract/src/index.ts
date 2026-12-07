@@ -4,6 +4,7 @@ export * from "./primitives";
 export * from "./marketing-art-access-checklist";
 export * from "./marketing-art-account-plan";
 export * from "./marketing-art-agency-recommendation";
+export * from "./marketing-proposal";
 export * from "./marketing-art-agency-scorecard";
 export * from "./marketing-art-agency-scorecard-rows";
 export * from "./marketing-art-arabic-brand-sheet";

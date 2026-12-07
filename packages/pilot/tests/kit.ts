@@ -38,25 +38,43 @@ async function ceilings(r: Dispatch) {
 
 const filsOf = (m: string) => Number(m.replace(".", ""));
 
-/** A plan on Instagram: the first two kinds the sizing holds, a few a
- * week each, and `excess` more on the first, which the sizing refuses. */
-async function planOf(r: Dispatch, sum: string, excess: number,
-  each: number) {
+/** What each option publishes, in the order pieces are added: the
+ * larger the option, the more platforms; one a week of each. */
+const SPEC: [string, string, number][] = [
+  ["instagram", "short-video", 0], ["instagram", "carousel", 0],
+  ["instagram", "image", 0], ["instagram", "story", 0],
+  ["facebook", "image", 0], ["google-business-profile", "image", 1],
+  ["snapchat", "story", 2]];
+const PRESENTS: Record<string, string> = { image: "picture-post",
+  "short-video": "reel", carousel: "carousel", story: "story" };
+const OFFERED = ["short-video", "carousel", "image", "story"];
+
+/** A plan across platforms and kinds, within what the sizing holds
+ * (the bound it asks), and `excess` more of the first piece, which the
+ * sizing refuses. Kinds the sizing cannot hold are left out, said. */
+async function planOf(r: Dispatch, sum: string, excess: number, n: number) {
   const q = await r.dispatch("intake_read", { part: "sizing",
     budget: sum, days: 30 });
   const j = JSON.parse(q.text.split("\n")[1] ?? "{}");
   const held = (j.output?.sizing?.perWeek?.perKind ?? []) as {
     kind: string; count: number; price: string;
     lengthEachSeconds?: number }[];
-  const presents: Record<string, string> = { image: "picture-post",
-    "short-video": "reel", carousel: "carousel", story: "story" };
-  return held.filter((k) => k.count > 0 && presents[k.kind]).slice(0, 2)
-    .map((k, i) => ({ platform: "instagram", kind: k.kind,
-      presents: presents[k.kind], priceEach: k.price,
+  const used = new Map<string, number>();
+  const plan = [] as Record<string, unknown>[];
+  for (const [platform, kind, from] of SPEC) {
+    const k = held.find((h) => h.kind === kind);
+    const add = plan.length === 0 ? 1 + excess : 1;
+    if (n < from || !k || (used.get(kind) ?? 0) + add > k.count) continue;
+    used.set(kind, (used.get(kind) ?? 0) + add);
+    plan.push({ platform, kind, presents: PRESENTS[kind], perWeek: add,
+      priceEach: k.price, reason: `A steady ${kind}.`,
       ...(k.lengthEachSeconds ? { lengthSeconds: k.lengthEachSeconds }
-        : {}), reason: `A steady ${k.kind}.`,
-      perWeek: i === 0 && excess > 0 ? k.count + excess
-        : Math.min(each, k.count) }));
+        : {}) });
+  }
+  const kinds = new Set(plan.map((p) => p["kind"]));
+  const leftOut = OFFERED.filter((k) => !kinds.has(k) && plan.length > 0)
+    .map((kind) => ({ kind, why: "The sum is too small for it." }));
+  return { plan, leftOut };
 }
 
 /** The operator's cost table with every demonstration figure entered as
@@ -114,9 +132,11 @@ export function scripted(seen: MarketingTask[] = [],
             a.id === id)?.discipline === "social";
           (x as unknown as { services: unknown[] }).services = [];
           // the sizing bound is the sum entered; none: a notional one
-          const bound = cap?.contentCreating ?? "500.00";
-          x.plan = x.holds.some(social) ? await planOf(r, bound,
-            opts.excess ?? 0, n + 1) : [];
+          const bound = cap?.contentCreating ?? "3000.00";
+          const made = x.holds.some(social) ? await planOf(r, bound,
+            opts.excess ?? 0, n) : { plan: [], leftOut: [] };
+          x.plan = made.plan;
+          (x as unknown as { leftOut: unknown[] }).leftOut = made.leftOut;
           const y = x as unknown as { monthlyContent: string;
             monthlyBoosting: string; unspent?: string };
           // a tier's total is the sum of its lines, a month of them

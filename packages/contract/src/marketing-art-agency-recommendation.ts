@@ -16,6 +16,10 @@ import {
 } from "./marketing-product-ids";
 import { MarketingTargetOpen, MarketingTargetRow } from
   "./marketing-targets";
+import {
+  MarketingLeftOut, MarketingPlatformRow, MarketingProposal,
+  marketingProposalCheck,
+} from "./marketing-proposal";
 
 /** The nine disciplines and the agent that assesses each. */
 export const MARKETING_ASSESSMENT_MAKERS = {
@@ -121,6 +125,8 @@ const Tier = z.strictObject({
   // screen. The tier's sum is not forced to equal pieces.
   otherWork: marketingProse(300),
   holds: z.array(text(1, 40)).min(1),
+  // A kind the tier's platforms offer and its plan leaves out, and why.
+  leftOut: marketingTable(MarketingLeftOut),
   leavesOut: z.array(text(1, 300)),
   // What this tier aims at: a larger sum reaches further.
   targets: z.array(MarketingTargetRow),
@@ -220,6 +226,12 @@ const fils = (m: string) => Number(m.replace(".", ""));
 
 /** The body of the agency's recommendation. */
 const MarketingAgencyRecommendationBodyShape = marketingSection({
+  // What the client reads first: short, and written to win.
+  proposal: MarketingProposal,
+  // Every platform the product can publish to, in or out, with a line.
+  platforms: marketingTable(MarketingPlatformRow, { min: 8, max: 8 }),
+  // One line, where fewer than four platforms are in.
+  fewerPlatforms: marketingNoPromise(300).optional(),
   summary: marketingNoPromise(1200),
   threeThings: marketingTable(Three, { min: 3, max: 3 }),
   whatWeSaw: marketingTable(Saw, { min: 9, max: 9 }),
@@ -278,6 +290,7 @@ export const MarketingAgencyRecommendationBody =
     });
     checkPlan(b, t, i, bad);
   });
+  marketingProposalCheck(b, bad);
 });
 export type MarketingAgencyRecommendationBody =
   z.infer<typeof MarketingAgencyRecommendationBody>;
@@ -306,6 +319,9 @@ export type MarketingAgencyRecommendation =
 
 /** Template heading -> body key. */
 export const MARKETING_AGENCY_RECOMMENDATION_SECTIONS = {
+  "The proposal": "proposal",
+  "Platforms": "platforms",
+  "Why fewer platforms": "fewerPlatforms",
   "Summary": "summary",
   "The three things that matter most": "threeThings",
   "What we saw": "whatWeSaw",
