@@ -16,6 +16,12 @@ Run before sending a `content-calendar` for sign-off.
 - [ ] The calendar is built from signed `brand-guidelines` (and the
       Arabic brand sheet when a post carries Arabic).
 
+## Must pass: both tracks
+
+- [ ] A client's first calendar has posts from week one that need no
+      access and no unproved claim; each post held names its claim
+      and the proof it waits for.
+
 ## The rest
 
 - [ ] Header complete: goal, platforms, cadence, mix, moments,

@@ -99,3 +99,7 @@ change that would make the enquiry viable, and a date to revisit.
   cover production or tools. Ask what the figure includes.
 - Mixing currencies or VAT-inclusive and VAT-exclusive figures. Ask,
   then record the basis (see the UAE angle).
+
+A budget, a goal or a baseline the client has not given is "Not known:"
+with who is asked. It is never 0 and never a placeholder, and no ratio
+is computed from it: the verdict says "Not known:" until it is known.

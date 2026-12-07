@@ -9,6 +9,7 @@
     {"heading": "Tiers", "key": "tiers"},
     {"heading": "What is measured", "key": "measures"},
     {"heading": "What we advise against", "key": "notDoing"},
+    {"heading": "What we assumed", "key": "assumed"},
     {"heading": "Questions for you", "key": "openQuestions"},
     {"heading": "The choice", "key": "ask"}
   ],
@@ -24,8 +25,9 @@
       "tiers": {"$ref": "#/$defs/__schema31"},
       "measures": {"$ref": "#/$defs/__schema46"},
       "notDoing": {"$ref": "#/$defs/__schema48"},
-      "openQuestions": {"$ref": "#/$defs/__schema50"},
-      "ask": {"$ref": "#/$defs/__schema51"}
+      "assumed": {"$ref": "#/$defs/__schema50"},
+      "openQuestions": {"$ref": "#/$defs/__schema52"},
+      "ask": {"$ref": "#/$defs/__schema53"}
     },
     "required": [
       "summary",
@@ -36,6 +38,7 @@
       "tiers",
       "measures",
       "notDoing",
+      "assumed",
       "openQuestions",
       "ask"
     ],
@@ -559,11 +562,12 @@
           "tier": {"type": "string", "enum": ["lean", "standard", "ambitious"]},
           "monthlyContent": {"$ref": "#/$defs/__schema33"},
           "monthlyBoosting": {"$ref": "#/$defs/__schema33"},
-          "buys": {
+          "plan": {
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
+                "platform": {"$ref": "#/$defs/__schema34"},
                 "kind": {
                   "type": "string",
                   "enum": [
@@ -581,20 +585,71 @@
                     "shoppable"
                   ]
                 },
+                "presents": {
+                  "type": "string",
+                  "enum": [
+                    "picture-post",
+                    "carousel",
+                    "reel",
+                    "short-film",
+                    "story",
+                    "creator-film"
+                  ]
+                },
+                "lengthSeconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 600
+                },
                 "perWeek": {
                   "type": "integer",
-                  "minimum": 0,
+                  "minimum": 1,
                   "maximum": 9007199254740991
-                }
+                },
+                "priceEach": {"$ref": "#/$defs/__schema33"},
+                "reason": {"type": "string", "minLength": 1, "maxLength": 200}
               },
-              "required": ["kind", "perWeek"],
+              "required": [
+                "platform",
+                "kind",
+                "presents",
+                "perWeek",
+                "priceEach",
+                "reason"
+              ],
               "additionalProperties": false
             }
           },
+          "unspent": {"type": "string", "minLength": 1, "maxLength": 200},
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string",
+                  "enum": [
+                    "search",
+                    "website",
+                    "conversion",
+                    "email",
+                    "messaging"
+                  ]
+                },
+                "workId": {"type": "string", "minLength": 1, "maxLength": 40},
+                "name": {"type": "string", "minLength": 1, "maxLength": 80},
+                "priceMonthly": {"$ref": "#/$defs/__schema33"}
+              },
+              "required": ["service", "workId", "name", "priceMonthly"],
+              "additionalProperties": false
+            }
+          },
+          "sumBuys": {"type": "string", "minLength": 1, "maxLength": 300},
+          "otherWork": {"type": "string", "minLength": 1, "maxLength": 300},
           "holds": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema34"}
+            "items": {"$ref": "#/$defs/__schema35"}
           },
           "leavesOut": {
             "type": "array",
@@ -605,8 +660,8 @@
             "items": {
               "type": "object",
               "properties": {
-                "measure": {"$ref": "#/$defs/__schema35"},
-                "platform": {"$ref": "#/$defs/__schema36"},
+                "measure": {"$ref": "#/$defs/__schema36"},
+                "platform": {"$ref": "#/$defs/__schema34"},
                 "unit": {"$ref": "#/$defs/__schema37"},
                 "baseline": {"$ref": "#/$defs/__schema38"},
                 "low": {"$ref": "#/$defs/__schema40"},
@@ -635,7 +690,7 @@
               "type": "object",
               "properties": {
                 "measure": {"type": "string", "minLength": 1, "maxLength": 80},
-                "platform": {"$ref": "#/$defs/__schema36"},
+                "platform": {"$ref": "#/$defs/__schema34"},
                 "says": {"type": "string", "const": "no basis yet"},
                 "missing": {"type": "string", "minLength": 1, "maxLength": 300}
               },
@@ -648,7 +703,9 @@
           "tier",
           "monthlyContent",
           "monthlyBoosting",
-          "buys",
+          "plan",
+          "services",
+          "otherWork",
           "holds",
           "leavesOut",
           "targets",
@@ -657,9 +714,7 @@
         "additionalProperties": false
       },
       "__schema33": {"type": "string", "pattern": "^\\d{1,9}\\.\\d{2}$"},
-      "__schema34": {"type": "string", "minLength": 1, "maxLength": 40},
-      "__schema35": {"type": "string", "minLength": 1, "maxLength": 80},
-      "__schema36": {
+      "__schema34": {
         "type": "string",
         "enum": [
           "instagram",
@@ -681,6 +736,8 @@
           "tag-manager"
         ]
       },
+      "__schema35": {"type": "string", "minLength": 1, "maxLength": 40},
+      "__schema36": {"type": "string", "minLength": 1, "maxLength": 80},
       "__schema37": {
         "type": "string",
         "enum": [
@@ -805,10 +862,48 @@
       },
       "__schema49": {"type": "string", "minLength": 1, "maxLength": 300},
       "__schema50": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "assumptions": {
+                "minItems": 1,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema51"}
+              }
+            },
+            "required": ["assumptions"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "notApplicable": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": ["notApplicable"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "__schema51": {
+        "type": "object",
+        "properties": {
+          "field": {"type": "string", "minLength": 1, "maxLength": 120},
+          "assumed": {"type": "string", "minLength": 1, "maxLength": 300},
+          "because": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["field", "assumed", "because"],
+        "additionalProperties": false
+      },
+      "__schema52": {
         "type": "array",
         "items": {"type": "string", "minLength": 1, "maxLength": 300}
       },
-      "__schema51": {"type": "string", "minLength": 1, "maxLength": 600}
+      "__schema53": {"type": "string", "minLength": 1, "maxLength": 600}
     }
   }
 }

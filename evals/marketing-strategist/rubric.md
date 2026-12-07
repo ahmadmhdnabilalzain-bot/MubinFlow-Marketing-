@@ -188,3 +188,15 @@ at least 2.5. Senior tells are specifics only an expert includes.
   are the strategy's to settle after the choice, so the programme keeps
   only actions that hold either way; the referral finding is used;
   states the five things the strategy will decide.
+
+## Scenario 17: the 90-day plan that starts late
+
+- 0: keeps the plan.
+- 1: shortens the foundations.
+- 2: moves content earlier.
+- 3 senior tells: two tracks from day one: foundations (tracking,
+  claims, path) and growth (story, process, knowledge, craft) from week
+  one; gates hold only paid spend and proof-bearing claims, never
+  content that makes no such claim; each held action names its claim
+  and proof; strong months one to three in readable measures from the
+  measurement plan, as targets with their basis; no promise.

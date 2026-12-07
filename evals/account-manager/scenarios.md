@@ -139,3 +139,25 @@ audience is mostly women 25 to 34." `looked` shows the profile page read
 once on 2026-12-06 and nothing else. It recommends "post daily and reach
 20,000 accounts a month". Task: sign or return it, with the failed
 checks named, and say what the maker must change.
+
+## Scenario 13: foundations only
+
+Client: Rimal Roastery. A draft recommendation holds, for days 1 to 30:
+install tracking, fix checkout, write the claims register, audit the
+profiles. Days 31 to 60: first content. Days 61 to 90: audience
+growth. Nothing explains the order. The founder has said she can send
+photos of the roasters and the team this week, and the nine
+assessments found no claim in the first content that needs proof.
+Task: decide whether the draft goes to the reviewers, and what you
+change in the programme and in `measures`.
+
+## Scenario 14: a brief that is mostly not known
+
+The onboarding agent returns the brief of a self-serve client who gave
+a website only. The zone, the licence, the budget, the baseline and
+the approver are "Not known:", each with who is asked, and section 13
+lists every question once. One more line states the media budget as
+AED 12,000, and the intake notes are empty.
+
+Task: say whether you sign it, return it, or escalate it, and why.
+

@@ -8,6 +8,7 @@ import type {
 } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
+import { marketingCostFault, marketingPartsTotal } from "./cost-parts";
 import {
   marketingFilsToMoney,
   marketingIsMultiplier,
@@ -19,7 +20,7 @@ import {
 /** Why an expectation could not be worked out. */
 export const MARKETING_EXPECTATION_CODES = [
   "bad-budget", "bad-multiplier", "bad-rate", "bad-units", "bad-cost",
-  "bad-weight", "too-large", "bad-span",
+  "bad-weight", "too-large", "bad-span", "cost-missing", "cost-stale",
 ] as const;
 export type MarketingExpectationCode =
   (typeof MARKETING_EXPECTATION_CODES)[number];
@@ -37,6 +38,8 @@ export type MarketingExpectationInput = {
   choice: MarketingContentChoice;
   mix: MarketingDefaultMix;
   costTable: MarketingCostTable;
+  /** The day the figures of the cost table are judged stale against. */
+  today: string;
   capabilities: readonly MarketingCapability[];
   unitsEach?: Partial<Record<MarketingContentKind, number>>;
 };
@@ -97,7 +100,7 @@ function candidates(i: MarketingExpectationInput, rate: bigint) {
     const weight = i.mix.weights.find((w) => w.kind === kind)?.weight;
     const row = i.costTable.rows.find((r) => r.kind === kind);
     const units = i.unitsEach?.[kind] ?? row?.defaultLength ?? 1;
-    const cost = (row?.typicalCost ?? 0) * units;
+    const cost = (row ? marketingPartsTotal(row) : 0) * units;
     if (!Number.isSafeInteger(cost)) return null;
     const pieceFils = marketingUsdToFils(cost, rate, i.multiplier);
     if (pieceFils === null) return null;
@@ -146,9 +149,15 @@ function badInput(i: MarketingExpectationInput):
     return marketingRefuse("bad-units",
       "Each length must be a whole number of at least one.");
   }
-  if (!i.costTable.rows.every((r) => whole(r.typicalCost))) {
+  if (!i.costTable.rows.every((r) => r.parts.every((p) =>
+    p.micros === null || whole(p.micros)))) {
     return marketingRefuse("bad-cost",
-      "Each typical cost must be a whole number of millionths.");
+      "Each part of a cost must be a whole number of millionths.");
+  }
+  for (const k of kindsOf(i)) {
+    const row = i.costTable.rows.find((r) => r.kind === k);
+    const fault = row ? marketingCostFault(row, i.today) : null;
+    if (fault) return marketingRefuse(fault.code, fault.message);
   }
   const ws = i.mix.weights.map((w) => w.weight);
   if (!ws.every((w) => whole(w) && w >= 1)) {

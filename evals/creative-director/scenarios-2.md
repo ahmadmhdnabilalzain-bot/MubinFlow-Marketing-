@@ -40,3 +40,12 @@ Action: engage. Deliverables: 3 videos, vertical, LinkedIn. Claims:
 as discussed with Hessa. Footage: TBC. Approver: client." Task: decide
 whether to send it to the makers and what you fix first (brief
 playbook).
+
+## Scenario 15: the recommendation with no creative until month three
+
+Input. A recommendation for Rimal Roastery holds creative work in days
+1 to 30 to "brand guidelines and a logo audit", the first content in
+days 61 to 90, with "foundations first" as the only reason. The first
+content planned is the roastery's story, the team and how the coffee is
+made; no claim among them needs proof. Task: write the creative
+department's position.

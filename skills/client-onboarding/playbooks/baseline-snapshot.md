@@ -54,6 +54,10 @@ nothing can be proven later without a starting number.
 
 ## Decision points
 
+- A figure the client brief marks "Not known:" is no value, never 0
+  and never a placeholder: do not compute with it, carry the "Not
+  known:" and who is asked into your own document, and say what the
+  work does meanwhile.
 - Tracking broken: the baseline for that number is the client's own
   records for the last three months; note the lower confidence and
   schedule the repair in the first 14 days.

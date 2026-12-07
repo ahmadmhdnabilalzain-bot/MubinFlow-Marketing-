@@ -60,6 +60,10 @@ unchanged; re-read the client's results each week with `platform_read`
 and judge standing against `low`, never against `high`.
 
 ## Decision points
+- A figure the client brief marks "Not known:" is no value, never 0
+  and never a placeholder: do not compute with it, carry the "Not
+  known:" and who is asked into your own document, and say what the
+  work does meanwhile.
 - **Offline outcome rule.** If more than about 30% of outcomes arrive by
   phone or WhatsApp `[judgment]`, plan call tracking and a click-to-chat
   parameter first; web events alone will mislead.

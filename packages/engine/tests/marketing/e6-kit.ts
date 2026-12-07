@@ -7,19 +7,28 @@ import type {
 
 export const RATE: MarketingRate =
   { aedPerUsd: "3.6725", date: "2026-12-01", source: "test" };
+const parts = (generation: number) => ["generation", "finishing", "sound",
+  "agents", "review"].map((part) => ({ part, micros: part === "generation"
+  ? generation : 0, basis: part === "generation" ? "price-table" : "setting",
+  asOf: "2026-12-01", source: "t" })) as MarketingCostTable["rows"][number][
+  "parts"];
+/** A cost row whose whole cost sits in its generation part. */
+export const costRow = (kind: MarketingCostTable["rows"][number]["kind"],
+  craft: MarketingCostTable["rows"][number]["craft"],
+  per: MarketingCostTable["rows"][number]["per"], defaultLength: number,
+  typicalCost: number): MarketingCostTable["rows"][number] =>
+  ({ kind, craft, per, defaultLength, typicalCost, asOf: "2026-12-01",
+    source: "t", parts: parts(typicalCost) });
+/** The same row at another cost. */
+export const withCost = (r: MarketingCostTable["rows"][number],
+  typicalCost: number) => costRow(r.kind, r.craft, r.per, r.defaultLength,
+  typicalCost);
+export const TODAY = "2026-12-01";
 export const TABLE: MarketingCostTable = {
   version: 1, updatedOn: "2026-12-01",
-  rows: [
-    { kind: "short-video", per: "second", defaultLength: 15,
-      typicalCost: 120000,
-      asOf: "2026-12-01", source: "t" },
-    { kind: "image", per: "piece", defaultLength: 1,
-      typicalCost: 40000,
-      asOf: "2026-12-01", source: "t" },
-    { kind: "long-video", per: "minute", defaultLength: 1,
-      typicalCost: 9000000,
-      asOf: "2026-12-01", source: "t" },
-  ],
+  rows: [costRow("short-video", "film-one-shot", "second", 15, 120000),
+    costRow("image", "single-picture", "piece", 1, 40000),
+    costRow("long-video", "film-multi-shot", "minute", 1, 9000000)],
 };
 export const MIX: MarketingDefaultMix = {
   version: 1, updatedOn: "2026-12-01",
