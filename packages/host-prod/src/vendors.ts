@@ -138,7 +138,8 @@ export function buildVendors(d: VendorDeps): Vendors {
         ...(model.on && d.vault.ref(model.keySecret)
           ? { ref: d.vault.ref(model.keySecret)! } : {}) },
       prices: withRows(priceTable(), d.prices),
-      today: () => d.time.iso().slice(0, 10), ...(d.http?.model ? { http: d.http.model } : {}) },
+      today: () => d.time.iso().slice(0, 10),
+      ...(d.http?.model ? { http: d.http.model } : {}) },
     pay: async (given) => {
       const s = c.vendors.stripe;
       const r = await choosePay({ secrets: d.ports.secrets,

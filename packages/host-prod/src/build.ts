@@ -151,7 +151,8 @@ Promise<MarketingAnswer<{ host: ProdHost }, "unusable">> {
   const r = await openPgHost(db, { clock: time.port,
     ...(blobs ? { blobs } : {}) });
   if (!r.ok) return r;
-  return marketingOk({ host: await assemble(config, { ...d, time }, env, db, r.host,
+  const ctx = { ...d, time };
+  return marketingOk({ host: await assemble(config, ctx, env, db, r.host,
     (v) => { vault = v; }) });
 }
 
@@ -206,7 +207,8 @@ async function assemble(config: HostConfig, d: Ctx, env: Env,
   db: SqlRunner, pg: PgHost, setVault: (v: Vault) => void):
 Promise<ProdHost> {
   const parts = partBook(), cap = pg.capabilities;
-  const base = { ...pg.ports, secrets: secretsOf(config, db, env, parts, d.time.iso) };
+  const base = { ...pg.ports, secrets: secretsOf(config, db, env, parts,
+    d.time.iso) };
   const vault = await sealVault(base.secrets, { [TOKEN]: cap.adapter,
     [PAY]: cap.adapter }, config.holder, config.secrets, env,
   purposeOf(config));

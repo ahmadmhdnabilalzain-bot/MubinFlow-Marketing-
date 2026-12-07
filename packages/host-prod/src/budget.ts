@@ -31,7 +31,8 @@ export async function budgetWait(h: Pick<ProdHost, "db" | "config" | "time">,
 
 /** Lets go the units held for a budget that now has room: as many as
  * fit, for each client. Says how many. */
-export async function releaseBudgetHeld(h: Pick<ProdHost, "db" | "config" | "time">,
+export async function releaseBudgetHeld(
+  h: Pick<ProdHost, "db" | "config" | "time">,
   now = h.time.ms()): Promise<number> {
   const held = await h.db.query("select * from queue_units where state "
     + "= 'held' and held_reason like 'budget:%' order by seq");
