@@ -37,10 +37,12 @@ describe("the generation figures of the cost table", () => {
     expect(row("carousel")).toMatchObject({ craft: "carousel",
       per: "slide" });
   });
-  it("keeps every other part a setting until it is measured", () => {
+  it("keeps every other part a demonstration until it is set", () => {
     for (const r of table.rows) {
       for (const p of r.parts) {
-        if (p.part !== "generation") expect(p.basis).toBe("setting");
+        if (p.part !== "generation") {
+          expect(p.basis).toBe("demonstration");
+        }
       }
     }
   });

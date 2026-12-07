@@ -66,6 +66,20 @@ describe("the prompt and tools", () => {
     expect(events.find((e) => e.kind === "tool")).toMatchObject({
       accepted: true, input });
   });
+  it("records a tool call that throws, with its reason", async () => {
+    let text = "";
+    const s = scripted(async (r) => {
+      text = (await r.dispatch("artifact_read", {})).text;
+    });
+    const { runner, events } = make(s);
+    const host = { call: async () => { throw new TypeError("no tools"); } };
+    await runner.run(TASK.client, { task: TASK, tools: host as never });
+    const e = events.find((x) => x.kind === "tool");
+    expect(e).toMatchObject({ accepted: false });
+    expect((e as { refusal: string }).refusal).toBe(
+      "unavailable: the tool host failed: no tools");
+    expect(text).toContain("the tool host failed: no tools");
+  });
   it("hands a refusal to the model as data", async () => {
     let text = "";
     const s = scripted(async (r) => {

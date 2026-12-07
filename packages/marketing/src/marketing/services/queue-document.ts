@@ -119,6 +119,13 @@ export async function marketingChooseDocument(
   s: MarketingStoreOps, a: MarketingDocumentArgs,
 ): Promise<MarketingActAnswer<{ status: string; note?: string }>> {
   const doc = await marketingFindDocument(s, a.client, a);
+  const chosen = doc.ok ? ((doc.found.record.body as { tiers?: Tier[] })
+    .tiers ?? []).find((x) => x.tier === a.tier) : undefined;
+  if ((chosen as { pricesToFollow?: boolean } | undefined)
+    ?.pricesToFollow) {
+    return marketingActRefuse("rule-refused", `the ${a.tier} tier's `
+      + "prices are to follow: it cannot be chosen until they are stated");
+  }
   const first = await applied(s, a, (d) => [approve(a),
     releaseMove(a, d.level, d.records, false)]);
   if (!first.ok || !doc.ok) return first;

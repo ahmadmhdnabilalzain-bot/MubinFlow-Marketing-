@@ -31,6 +31,12 @@ export const MarketingCostEntry = z.strictObject({
   client: MarketingClientId,
   period: MarketingPeriod,
   piece: MarketingId.optional(),
+  /** Where an agent's run belongs: its task, agent, document and
+   * version, so a cost can be summed by role, document and stage. */
+  task: MarketingId.optional(),
+  agent: text(1, 60).optional(),
+  artifact: text(1, 60).optional(),
+  version: z.number().int().min(1).optional(),
   provider: text(1, 60),
   source: z.strictObject({
     type: MarketingCostSource,

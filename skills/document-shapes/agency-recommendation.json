@@ -609,17 +609,11 @@
                 "priceEach": {"$ref": "#/$defs/__schema33"},
                 "reason": {"type": "string", "minLength": 1, "maxLength": 200}
               },
-              "required": [
-                "platform",
-                "kind",
-                "presents",
-                "perWeek",
-                "priceEach",
-                "reason"
-              ],
+              "required": ["platform", "kind", "presents", "perWeek", "reason"],
               "additionalProperties": false
             }
           },
+          "pricesToFollow": {"type": "boolean", "const": true},
           "unspent": {"type": "string", "minLength": 1, "maxLength": 200},
           "services": {
             "type": "array",
@@ -640,7 +634,7 @@
                 "name": {"type": "string", "minLength": 1, "maxLength": 80},
                 "priceMonthly": {"$ref": "#/$defs/__schema33"}
               },
-              "required": ["service", "workId", "name", "priceMonthly"],
+              "required": ["service", "workId", "name"],
               "additionalProperties": false
             }
           },
