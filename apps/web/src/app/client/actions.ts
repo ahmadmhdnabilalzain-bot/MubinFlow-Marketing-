@@ -5,6 +5,8 @@
 // service's own words.
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
+import { POSTING } from "../../lib/platforms";
+import { composeNotes, parseNotes } from "../../server/data/mine-notes";
 import { kit } from "../../server/host";
 import { requireClientPerson } from "../../server/seat";
 import { services } from "../../server/services";
@@ -33,12 +35,16 @@ async function seatOf() {
 
 /** Step 1: the business. */
 export async function saveBusiness(f: FormData) {
-  const { s, base } = await seatOf();
+  const { seat, s, base } = await seatOf();
   const where = text(f, "where");
-  back("/client/setup?step=business", await s.setup.saveBusiness({ ...base,
+  const saved = await s.setup.saveBusiness({ ...base,
     names: { en: text(f, "en"), ar: text(f, "ar") },
     sector: text(f, "sector"),
-    languages: list(f, "languages"), ...(where ? { where } : {}) }));
+    languages: list(f, "languages"), ...(where ? { where } : {}) });
+  // the profile now exists: the client may be opened for the walk
+  if (saved.ok) await (await kit()).prod?.openClient(seat.client,
+    seat.signer);
+  back("/client/setup?step=business", saved);
 }
 
 /** Step 2: the website, the notes and the papers. */
@@ -48,9 +54,13 @@ export async function saveFiles(f: FormData) {
   const website = text(f, "website");
   const notes = text(f, "notes");
   if (website || notes) {
+    // the notes box holds the client's own words; the business step's
+    // line and the answers to questions are kept beside them
+    const held = await readNotes(seat.client);
     const d = await s.intake.saveDetails({ ...base,
       ...(website ? { website } : {}),
-      ...(notes ? { notesData: notes } : {}) });
+      ...(notes || held.where || Object.keys(held.answers).length > 0
+        ? { notesData: composeNotes({ ...held, notes }) } : {}) });
     if (!d.ok) back(to, d);
   }
   const files: { purpose: string; ref: string }[] = [];
@@ -68,6 +78,27 @@ export async function saveFiles(f: FormData) {
   if (files.length === 0) back(to, { ok: true });
   const a = await s.intake.attach({ ...base, files });
   back(to, a);
+}
+
+async function readNotes(client: string) {
+  const g = await (await kit()).ports.store.get(client, "intake", client);
+  return parseNotes(g.ok ? g.record.notesData : "");
+}
+
+/** The answers to the questions for the client, kept in the intake. */
+export async function saveAnswers(f: FormData) {
+  const { seat, s, base } = await seatOf();
+  const to = "/client/questions";
+  const held = await readNotes(seat.client);
+  const answers = { ...held.answers };
+  for (const [k, v] of f.entries()) {
+    if (!k.startsWith("q:") || typeof v !== "string") continue;
+    const field = k.slice(2);
+    if (!/^[a-zA-Z0-9_.-]{1,120}$/.test(field)) continue;
+    if (v.trim() === "") delete answers[field]; else answers[field] = v;
+  }
+  const notesData = composeNotes({ ...held, answers });
+  back(to, await s.intake.saveDetails({ ...base, notesData }));
 }
 
 /** Step 3: the platforms ticked, each with the account's address. */
@@ -152,4 +183,17 @@ export async function approvePiece(f: FormData) {
   back(text(f, "to") || "/client/waiting", await s.queue.release({
     ...base, shown: [{ action: text(f, "action"),
       hash: text(f, "hash") }] }));
+}
+
+/** Ends a platform's link: the connector forgets the credential. */
+export async function disconnectPlatform(f: FormData) {
+  const { seat } = await seatOf();
+  const platform = text(f, "platform");
+  const to = "/client/setup?step=platforms";
+  if (!(POSTING as readonly string[]).includes(platform)) {
+    back(to, { ok: false, code: "bad-input", message: "no such platform" });
+  }
+  const r = await (await kit()).connect.unlink({ client: seat.client,
+    platform });
+  back(to, r.ok ? { ok: true } : r);
 }

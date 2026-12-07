@@ -17,7 +17,7 @@ export const readPage = () => ({
 export const readHeadings = () => [...document.querySelectorAll(
   "h1,h2,h3,h4,h5,h6")].map((h) => ({ level: Number(h.tagName.slice(1)),
   text: (h.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 160) }))
-  .filter((h) => h.text !== "");
+  .filter((h) => h.text !== "").slice(0, 60);
 
 /** The words the page shows, counted in its visible text. */
 export const readWords = () => (document.body?.innerText ?? "")

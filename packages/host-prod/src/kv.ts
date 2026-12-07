@@ -6,7 +6,7 @@ import type { SqlRunner } from "@payroll/marketing-host-pg";
 
 /** One area of `host_kv` as the watch package's key-value port. */
 export function pgKeyValue(db: SqlRunner, area: string,
-  now: () => string = () => new Date().toISOString()): KeyValue {
+  now: () => string): KeyValue {
   return {
     get: async (key) => {
       const r = await db.query("select value from host_kv where area = "
@@ -25,8 +25,9 @@ export function pgKeyValue(db: SqlRunner, area: string,
 }
 
 /** The worker service's records, in the database. */
-export function pgRecords(db: SqlRunner): ServiceRecords {
-  const kv = (c: string) => pgKeyValue(db, `svc/${c}`);
+export function pgRecords(db: SqlRunner, now: () => string):
+ServiceRecords {
+  const kv = (c: string) => pgKeyValue(db, `svc/${c}`, now);
   return {
     get: async <T>(c: string, k: string) => {
       const v = await kv(c).get(k);

@@ -30,8 +30,8 @@ export type SignupOptions = { supplier?: Supplier; textsDir?: string;
 /** The sign-up world over a host. */
 export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   const supplier = o.supplier ?? PLACEHOLDER_SUPPLIER;
-  const now = o.now ?? (() => new Date());
-  const proof = scriptedProof(() => Date.now());
+  const now = o.now ?? (() => new Date(h.time.ms()));
+  const proof = scriptedProof(h.time.ms);
   const scripted = scriptedPay(o.payHook ?? "scripted-secret");
   const chosen = await h.vendors.pay(scripted.port);
   const book = storeBook(h.ports.store, h.capabilities.billing);

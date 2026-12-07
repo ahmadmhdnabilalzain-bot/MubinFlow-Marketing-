@@ -8,7 +8,7 @@ import type { MarketingStep } from "@payroll/engine/marketing";
 import { workRound } from "@payroll/marketing-queue";
 import { PERIOD, storeDoc } from
   "../../marketing/tests/marketing/services/m2a-kit";
-import { CLIENT, freshDb, host } from "./kit";
+import { CLIENT, freshDb, hand, host } from "./kit";
 
 const signed = { signOff: { by: "creative-director", date: "2026-12-06" } };
 const ON = { queue: { leaseMs: 1000, dailyBudgetMicros: 20_000_000, slots: 4,
@@ -46,8 +46,9 @@ describe("film_finish on the queue", () => {
         new Error("the process died")); });
       const a: FinishRunner = async () => { calls.a++; return lost; };
       const b: FinishRunner = async (q) => { calls.b++; return answer(q); };
-      const ha = await host(db, { finishing: { runner: a } }, ON);
-      const hb = await host(db, { finishing: { runner: b },
+      const now = hand();
+      const ha = await host(db, { now, finishing: { runner: a } }, ON);
+      const hb = await host(db, { now, finishing: { runner: b },
         migrate: false }, ON);
       const tl = await ha.ports.files.put(CLIENT, { purpose: "other",
         extension: "json", bytes: new TextEncoder().encode("{}") });
@@ -58,18 +59,18 @@ describe("film_finish on the queue", () => {
         fin(tl.ref, "conform", "key-conf-01") as never);
       expect(first.output.state).toBe("running");
       // Worker A takes the unit and is lost in the render: no heartbeat.
-      const doomed = workRound({ db, now: () => Date.now(), id: "A",
+      const doomed = workRound({ db, now, id: "A",
         handlers: ha.queue.handlers, slots: 1,
         settings: ha.queue.settings }).catch(() => 0);
       for (let i = 0; i < 100 && calls.a === 0; i++) await sleep(20);
       expect(calls.a).toBe(1);
-      // Its lease lapses; the other process takes the unit.
-      await sleep(1300);
+      // Its lease lapses (the hand moves); the other process takes it.
+      now.add(2000);
       const keyed: any = await editor.call("film_finish" as never,
         fin(tl.ref, "conform", "key-conf-01") as never);
       expect(keyed.output).toMatchObject({ replayed: true,
         state: "running" });
-      const n = await workRound({ db, now: () => Date.now(), id: "B",
+      const n = await workRound({ db, now, id: "B",
         handlers: hb.queue.handlers, slots: 1,
         settings: hb.queue.settings });
       expect(n).toBe(1);

@@ -73,9 +73,22 @@ export function config(extra: Partial<HostConfigInput> = {}) {
   return r.config;
 }
 
+/** A clock a test moves by hand; `tick` moves it on each read, for a
+ * test that waits on a deadline the clock alone can pass. */
+export function hand(start = Date.UTC(2026, 11, 7, 9), tick = 0) {
+  let t = start;
+  const now = () => { const v = t; t += tick; return v; };
+  return Object.assign(now, { set: (x: number) => { t = x; },
+    add: (x: number) => { t += x; } });
+}
+export type Hand = ReturnType<typeof hand>;
+
+/** The host over `db`, on the one injected clock (a hand clock at a
+ * fixed instant unless given); it is `h.time.ms`. */
 export async function host(db: SqlRunner, deps: HostDeps = {},
   extra: Partial<HostConfigInput> = {}) {
-  const r = await buildHost(config(extra), { db, env: ENV, ...deps });
+  const r = await buildHost(config(extra), { db, env: ENV,
+    now: hand(), ...deps });
   if (!r.ok) throw new Error(r.message);
   return r.host;
 }

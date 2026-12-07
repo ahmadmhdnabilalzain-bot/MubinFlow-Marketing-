@@ -37,7 +37,7 @@ function refOf(what: string, detail: string, at: string): string {
 }
 
 export function operatorService(ports: MarketingPorts, db: SqlRunner,
-  now: () => string = () => new Date().toISOString()) {
+  now: () => string) {
   const read = marketingStoredSettings(ports.store, OPERATOR, seed());
   const costs = pgKeyValue(db, "cost-table", now);
   const audit = async (who: unknown, what: string, detail = ""):

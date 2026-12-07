@@ -7,6 +7,7 @@ import { Grants, Reads }
 import { Failures, Queue, RunsByState }
   from "../../../components/operator/health/queue";
 import { words } from "../../../components/operator/health/text";
+import { Parts } from "../../../components/operator/health/parts";
 import { Vendors } from "../../../components/operator/health/vendors";
 import { Refusal } from "../../../components/refusal";
 import { Card, SectionTitle } from "../../../components/ui/card";
@@ -26,11 +27,14 @@ export default async function Health() {
       <Card className="mt-6 text-ink-2">{t.notJoined}
         <p className="mt-1 text-sm">{r.message}</p></Card></div>
     : <Refusal code={r.code} message={r.message} />;
-  const { snapshot: s, alerts } = r.value;
+  const { snapshot: s, alerts, parts } = r.value;
   return <div className="rise">
     <H1 title={t.title} lead={t.lead} />
     <p className="mt-1 text-sm text-ink-3">
       {t.asOf} {dateTime(locale, s.at)}</p>
+    {parts ? <>
+      <SectionTitle hint={t.partsHint}>{t.parts}</SectionTitle>
+      <Parts parts={parts} /></> : null}
     <SectionTitle hint={t.alertsHint}>{t.alerts}</SectionTitle>
     <Alerts alerts={alerts} />
     <SectionTitle>{t.runs}</SectionTitle>

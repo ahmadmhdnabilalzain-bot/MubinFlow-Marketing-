@@ -2,6 +2,14 @@
 
 Part 6 of 7.
 
+#### `agency-recommendation`
+Service: always. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: recommendation.
+Needs: client-brief, research-dossier, assessment-social, assessment-copy,
+assessment-design, assessment-arabic, assessment-search, assessment-paid,
+assessment-conversion, assessment-lifecycle, assessment-website, win-plan.
+
 #### `win-plan`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
@@ -91,12 +99,12 @@ Needs: marketing-strategy, research-dossier, arabic-brand-sheet
 (piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
 
 #### `creative-direction`
-Service: always. Cadence: per-campaign.
+Service: always. Cadence: monthly.
 Client approval: always. Release: yes, by person.
 Screen: plan.
-Needs: creative-brief, marketing-strategy, content-pillars, research-dossier,
-brand-guidelines, arabic-brand-sheet (piece-carries-arabic), arabic-brand-sheet
-(client-writes-arabic).
+Needs: marketing-strategy, content-pillars, research-dossier, brand-guidelines,
+work-request (work-from-request), arabic-brand-sheet (piece-carries-arabic),
+arabic-brand-sheet (client-writes-arabic).
 
 #### `creative-brief`
 Service: always. Cadence: per-campaign.
@@ -276,10 +284,3 @@ Client approval: always. Release: yes, by person.
 Screen: plan.
 Needs: budget-allocation, marketing-strategy, measurement-plan,
 research-dossier, keyword-map (campaign-is-search).
-
-#### `campaign-build`
-Service: paid. Cadence: per-campaign.
-Client approval: none. Release: yes, by person.
-Screen: campaign.
-Needs: paid-media-plan, copy-deliverable, design-deliverable
-(campaign-uses-media), keyword-map (campaign-is-search).

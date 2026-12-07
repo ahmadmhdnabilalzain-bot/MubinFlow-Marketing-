@@ -18,6 +18,8 @@ export type FakeSiteOptions = {
   wrongPurpose?: boolean;
   /** Page text to put in the title (a card number, say). */
   title?: string;
+  /** A large page: more headings than a fact can hold. */
+  tooMany?: boolean;
   /** The look throws. */
   throws?: boolean;
 };
@@ -63,7 +65,9 @@ export function fakeSite(files: MarketingFiles, o: FakeSiteOptions = {}) {
     if (!put.ok) return marketingRefuse("failed", put.message);
     return marketingOk({ looked: { view: request.view, pageHeightPx: 2400,
       pictures: [{ ref: put.ref, fromTop: 0, part: "top" as const }],
-      facts: fakeFacts(o.title) } });
+      facts: o.tooMany ? { ...fakeFacts(o.title), headings: yes(
+        Array.from({ length: 90 }, (_, i) => ({ level: 2,
+          text: `Heading ${i}` }))) } : fakeFacts(o.title) } });
   } };
   return { site, log };
 }

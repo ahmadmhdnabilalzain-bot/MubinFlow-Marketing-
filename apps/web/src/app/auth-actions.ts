@@ -2,7 +2,10 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { config, kit } from "../server/host";
-import { SESSION_COOKIE } from "../server/seat";
+import { PKCE_COOKIE, SESSION_COOKIE } from "../server/seat";
+import { authOf } from "../server/auth";
+import { loadServer } from "../server/load";
+import type { directoryOf } from "../server/directory";
 
 const cookieOptions = () => ({ httpOnly: true, sameSite: "lax" as const,
   secure: process.env.NODE_ENV === "production", path: "/",
@@ -30,4 +33,29 @@ export async function signOut() {
   if (s) (await kit()).signOut(s);
   jar.delete(SESSION_COOKIE);
   redirect("/sign-in");
+}
+
+/** Sends the sign-in link to a person the product knows. The page
+ * answers the same whoever the address is, so it tells no one who is
+ * a client. */
+export async function sendSignInLink(form: FormData) {
+  const auth = authOf(config());
+  if (!auth) redirect("/sign-in?error=no-provider");
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  if (!/^[^@\s]{1,64}@[^@\s]{1,255}$/.test(email)) {
+    redirect("/sign-in?error=bad-email");
+  }
+  const k = await kit();
+  const { directoryOf: make } = await loadServer<{ directoryOf:
+    typeof directoryOf }>("directory.ts");
+  if (await make(k)(email)) {
+    const r = await auth.provider.sendLink(email);
+    if (!r.ok) redirect("/sign-in?error=link-failed");
+    (await cookies()).set(PKCE_COOKIE, r.verifier, { httpOnly: true,
+      sameSite: "lax", secure: process.env.NODE_ENV === "production",
+      path: "/auth", maxAge: 600 });
+  }
+  const to = new URLSearchParams({ sent: "1" });
+  if (auth.scripted) to.set("for", email);
+  redirect(`/sign-in?${to}`);
 }

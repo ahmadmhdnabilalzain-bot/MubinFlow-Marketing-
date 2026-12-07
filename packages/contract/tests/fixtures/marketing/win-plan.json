@@ -99,16 +99,24 @@
     },
     "strengths": [
       {
+        "basis": "figure",
         "leader": "Leader 1",
         "where": "Reels of a single hand-pour",
         "figure": "3.1 posts a week; engagement median 3.2%",
         "reading": "public_read measures, 90 days to 2027-02-09"
       },
       {
+        "basis": "figure",
         "leader": "Leader 2",
         "where": "A steady weekly rhythm",
         "figure": "4.0 posts a week; followers 41,200",
         "reading": "public_read account 2027-02-09"
+      },
+      {
+        "basis": "observed",
+        "leader": "Leader 3",
+        "where": "A roast-day page on its own site",
+        "observed": "Seen on its own pages, 2027-02-09: a roast date on bags"
       }
     ],
     "noneDo": [

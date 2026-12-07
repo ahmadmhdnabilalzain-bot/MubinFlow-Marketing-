@@ -50,6 +50,7 @@ export type QueueDeps = { config: HostConfig; db: SqlRunner;
   ports: MarketingPorts; cap: MarketingCapabilities; session: ModelSession;
   settings: () => Promise<MarketingOperatorSettings>;
   root?: string; ids: () => string; now: () => number; parts: PartBook;
+  time?: unknown;
   alerts: { port: HealthPort; book: AlertBook; notifiers: Notifier[] };
   callback?: (body: string, sig: string) => Promise<{ ok: boolean }>;
   /** The real parts the tools reach: brand kit, senders, finishing,

@@ -9,18 +9,19 @@ import type {
 import { finishRunner } from "@payroll/marketing-finish";
 import type { PgHost, SqlRunner } from "@payroll/marketing-host-pg";
 import type { HostConfig } from "./config";
+import type { HostClock } from "./clock";
 import { brandKitPart } from "./kit-part";
 import { messagesPart } from "./messages-part";
 import type { QueueDeps } from "./queue";
 import type { Vendors } from "./vendors";
 
 type D = { finishing?: { python?: string | undefined;
-  runner?: FinishRunner } };
+  runner?: FinishRunner }; time: HostClock };
 
 export function toolParts(config: HostConfig, d: D, db: SqlRunner,
   ports: MarketingPorts, pg: PgHost, vendors: Vendors):
 NonNullable<QueueDeps["tools"]> {
-  const at = () => new Date().toISOString();
+  const at = d.time.iso;
   return {
     parts: { brandKit: brandKitPart(ports.store, ports.files, at),
       messages: messagesPart({ ports, vendors, config,

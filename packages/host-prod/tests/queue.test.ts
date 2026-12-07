@@ -2,13 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   getUnit, PRIORITY, setLimits, workRound, type Handler,
 } from "@payroll/marketing-queue";
-import { CLIENT, freshDb, host } from "./kit";
+import { CLIENT, freshDb, host, type Hand } from "./kit";
 
 const MIN = 60_000;
-const hand = (start = Date.now() + MIN) => {
-  let t = start;
-  return Object.assign(() => t, { add: (x: number) => { t += x; } });
-};
 
 /** The host's own handlers, with the agent made a counting script. */
 async function rig() {
@@ -19,7 +15,7 @@ async function rig() {
   run: async (u) => { ran.push(u.id); return { ok: true,
     result: { run: { id: u.id } } }; } };
   const handlers = { ...h.queue.handlers, "agent-run": agent };
-  const now = hand();
+  const now = h.time.ms as Hand;
   const work = (id: string, slots = 4) => workRound({ db: h.db, now,
     handlers, id, slots, settings: h.queue.settings });
   return { h, ran, now, work };
