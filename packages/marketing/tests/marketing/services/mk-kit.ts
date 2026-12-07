@@ -1,6 +1,6 @@
 // The rig of `media_make`: a client with a generation plan for the
-// piece `k1` (a still, two films and a voice priced past its estimate), the tool host over a scripted Media and a fake viewer.
-import {
+// piece `k1` (a still, two films and a voice priced past its
+// estimate), the tool host over a scripted Media and a fake viewer.
   marketingFlagger, marketingScriptedClassifier, marketingScriptedMedia,
   marketingMemoryMakeAttempts, marketingToolHost, marketingTaskId,
   marketingTodoOf,

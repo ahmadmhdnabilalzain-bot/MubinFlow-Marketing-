@@ -20,12 +20,9 @@ export const MARKETING_TOOL_REASONS = [
   "no-link", "over-quota", "facts-unreadable", "store-failed",
   "internal", "arabic-unknown", "not-ready", "arabic-review-missing",
   "render-refused", "not-rendered", "not-connected", "over-size",
-<<<<<<< HEAD
-  "site-refused", "plan-refused", "redo-refused", "make-refused",
+  "plan-refused", "redo-refused", "make-refused",
   "key-used", "already-decided", "not-usable",
-=======
   "not-offered", "source-refused", "site-refused",
->>>>>>> f375d2f8ee62d739b8f82dc864e5a975fcf73f17
 ] as const;
 /** A reason a tool call is refused. */
 export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
