@@ -296,6 +296,138 @@
         }
       }
     ],
+    "growthTargets": {
+      "tier": "standard",
+      "rows": [
+        {
+          "measure": "unpaid reach",
+          "platform": "instagram",
+          "unit": "count",
+          "baseline": {
+            "value": 6000,
+            "spanDays": 28,
+            "reading": "account reading, 28 days to 2026-12-01, scaled to 30"
+          },
+          "low": {
+            "d30": 12857,
+            "d60": 12857,
+            "d90": 12857
+          },
+          "high": {
+            "d30": 32143,
+            "d60": 32143,
+            "d90": 32143
+          },
+          "basis": {
+            "$lines": [
+              "Aimed at as a target: posts a week by kind, each a month of",
+              "30 days, times the reach of one own post of the kind (the",
+              "median to the best), held flat. Inputs: image posts a week 3",
+              "to 3 (the tier's own figure); reach of one image post 400 to",
+              "900 (the client's own reading: median and best reach of 28",
+              "days of own image posts); short-video posts a week 2 to 2",
+              "(the tier's own figure); reach of one short-video post 900",
+              "to 2400 (the client's own reading: median and best reach of",
+              "28 days of own films)."
+            ]
+          },
+          "readBy": "the analyst reads the account weekly, on Mondays"
+        },
+        {
+          "measure": "paid reach",
+          "platform": "instagram",
+          "unit": "count",
+          "baseline": {
+            "noReading": "no reading yet: the first reading is the baseline"
+          },
+          "low": {
+            "d30": 75000,
+            "d60": 75000,
+            "d90": 75000
+          },
+          "high": {
+            "d30": 125000,
+            "d60": 125000,
+            "d90": 125000
+          },
+          "basis": {
+            "$lines": [
+              "Aimed at as a target: the boosting sum over the cost of a",
+              "thousand reached, times a thousand (the dearer cost gives",
+              "the low end), held flat. Inputs: boosting AED a month 1500",
+              "to 1500 (the tier's own figure); AED for a thousand people",
+              "reached 12 to 20 (published figure,",
+              "https://example.com/benchmarks, read 2026-12-01)."
+            ]
+          },
+          "readBy": "the analyst reads the account weekly, on Mondays"
+        },
+        {
+          "measure": "profile visits",
+          "platform": "instagram",
+          "unit": "count",
+          "baseline": {
+            "value": 140,
+            "spanDays": 28,
+            "reading": "account reading, 28 days to 2026-12-01, scaled to 30"
+          },
+          "low": {
+            "d30": 1757,
+            "d60": 1757,
+            "d90": 1757
+          },
+          "high": {
+            "d30": 5500,
+            "d60": 5500,
+            "d90": 5500
+          },
+          "paidPart": {
+            "low": {
+              "d30": 1500,
+              "d60": 1500,
+              "d90": 1500
+            },
+            "high": {
+              "d30": 4375,
+              "d60": 4375,
+              "d90": 4375
+            }
+          },
+          "unpaidPart": {
+            "low": {
+              "d30": 257,
+              "d60": 257,
+              "d90": 257
+            },
+            "high": {
+              "d30": 1125,
+              "d60": 1125,
+              "d90": 1125
+            }
+          },
+          "basis": {
+            "$lines": [
+              "Aimed at as a target: unpaid plus paid reach, times the",
+              "client's ratio of visits to people reached, held flat.",
+              "Inputs: image posts a week 3 to 3 (the tier's own figure);",
+              "reach of one image post 400 to 900 (the client's own",
+              "reading: median and best reach of 28 days of own image",
+              "posts); short-video posts a week 2 to 2 (the tier's own",
+              "figure); reach of one short-video post 900 to 2400 (the",
+              "client's own reading: median and best reach of 28 days of",
+              "own films); boosting AED a month 1500 to 1500 (the tier's",
+              "own figure); AED for a thousand people reached 12 to 20",
+              "(published figure, https://example.com/benchmarks, read",
+              "2026-12-01); visits for each person reached 0.02 to 0.035",
+              "(the client's own reading: profile visits over reach, 28",
+              "days)."
+            ]
+          },
+          "readBy": "the analyst reads the account weekly, on Mondays"
+        }
+      ],
+      "noBasisYet": []
+    },
     "events": {
       "expected": {
         "$lines": [
