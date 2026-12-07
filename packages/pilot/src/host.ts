@@ -27,13 +27,19 @@ import { createSiteLook } from "@payroll/marketing-site-look";
 import {
   createFrameViewer, defaultViewerModel, type ViewerEvent,
 } from "@payroll/marketing-viewer-frames";
-import { hostDir } from "./ledger";
-import { noteViewer } from "./ledger";
+import {
+  createIntakeReader, sdkSee, type ReaderLimits, type See,
+} from "@payroll/marketing-intake-reader";
+import { hostDir, noteRead, noteViewer } from "./ledger";
 import { withPictures } from "./pictures";
-import { reader } from "./reader";
 import { openSources, type OpenedSources, type PilotSources }
   from "./real";
 import { taskSink } from "./sinks";
+
+/** What a viewer that calls a provider needs of the host: the secrets
+ * and the adapter capability to open its key. */
+export type ViewerHost = { secrets: MarketingSecrets;
+  adapter: MarketingAdapterCapability };
 
 /** What the caller chooses. Media and viewer may be absent: the "off"
  * forms are used then. */
@@ -50,7 +56,7 @@ export type PilotOptions = {
    * frame viewer, over this host's files. `false`: the "off" form. */
   media?: MarketingMedia | false | ((f: MarketingFiles) => MarketingMedia);
   viewer?: MarketingViewer | false
-  | ((f: MarketingFiles) => MarketingViewer);
+  | ((f: MarketingFiles, h: ViewerHost) => MarketingViewer);
   /** Wraps the media form chosen above with one that also makes what
    * the studio cannot (`createGeneratingMedia`). Unset: no wrap, and
    * nothing is bought. */
@@ -76,6 +82,11 @@ export type PilotOptions = {
   /** The classifier the flagger and the intake screen are given; the
    * scripted "off" one if unset (the pilot has no other). */
   classifier?: MarketingClassifier;
+  /** The model that sees pages that are pictures; the signed-in
+   * client if unset. */
+  see?: See;
+  /** Limits of the intake reader, over its defaults. */
+  readerLimits?: Partial<ReaderLimits>;
   /** The intake screen; made from the classifier if unset. */
   screen?: MarketingIntakeScreen;
   /** Seconds a walk holds the client; the walk renews it while it
@@ -91,6 +102,10 @@ export type PilotOptions = {
   /** Only for tests: lets the folder lie inside the repository. */
   allowInsideRepository?: boolean;
 };
+
+/** The kinds of file the intake reader can read. */
+const READABLE = ["pdf", "docx", "pptx", "xlsx", "txt", "md", "csv",
+  "png", "jpg", "jpeg", "webp"];
 
 /** Steps side by side when nothing says otherwise. */
 export const PILOT_PARALLEL = 6;
@@ -150,10 +165,13 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
       session: o.session ? o.session(input.task)
         : sdkSession(o.claude),
       sink: taskSink(o.folder, input.task.id) }).run(client, input) };
-  const pick = <T>(v: T | false | ((f: MarketingFiles) => T) | undefined,
+  const vh: ViewerHost = { secrets: base.secrets,
+    adapter: host.capabilities.adapter };
+  const pick = <T>(
+    v: T | false | ((f: MarketingFiles, h: ViewerHost) => T) | undefined,
     off: T, def: () => T): T => v === false ? off : v === undefined ? def()
-    : typeof v === "function" ? (v as (f: MarketingFiles) => T)(base.files)
-      : v;
+    : typeof v === "function"
+      ? (v as (f: MarketingFiles, h: ViewerHost) => T)(base.files, vh) : v;
   const chosen = pick(o.media, base.media, () =>
     createStudioMedia({ files: base.files, clock }));
   const media = o.wrapMedia ? o.wrapMedia(chosen, { files: base.files,
@@ -189,13 +207,20 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
       maxRuns: o.maxRuns ?? 100, leaseSeconds: o.leaseSeconds ?? 60,
       parallel: o.parallel ?? PILOT_PARALLEL,
       ...more });
+  const r = createIntakeReader({
+    see: o.see ?? sdkSee(undefined, o.claude),
+    ...(o.readerLimits ? { limits: o.readerLimits } : {}),
+    sink: { file: (f) => noteRead(o.folder, f) } });
   return { host, ports, folder: o.folder, orchestrator,
+    newIntake: r.newIntake,
     /** The maps source for the field library; absent unless Google
      * is named in the decisions file. */
     mapsSource: src.mapsSource,
     /** The platforms linked for real, to be linked again each run. */
     real: src.real, tokenFor: src.tokenFor,
-    intake: marketingIntake(ports, { reader,
+    intake: marketingIntake(ports, { reader: r.reader,
+      allowedExtensions: READABLE, maxBytes: r.limits.maxBytes,
+      readerTimeoutMs: (r.limits.maxSeconds + 30) * 1000,
       sorter: o.sorter ?? modelSorter(sdkAsk(undefined, o.claude)),
       screen: o.screen ?? marketingScreenFromClassifier(classifier) }),
     plan: rawPlan, queue: marketingQueue(ports, read),

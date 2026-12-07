@@ -74,8 +74,7 @@ describe.skipIf(reason !== null)('motion blur', () => {
 describe.skipIf(reason !== null)('a changing numeral under blur', () => {
   it('shows exactly one value at every frame of a count', async () => {
     const count = { id: 'n', component: 'counter', from: 0, to: 59,
-      layer: 3, props: { to: 2850, size: 200, y: 0.5, duration: 40,
-        scrim: 'none' } };
+      layer: 3, props: { to: 2850, size: 200, y: 0.5, duration: 40 } };
     const sharp = await open(base([], [black, count]));
     const soft = await open(base([], [black, count],
       { render: { blurSamples: 4, shutter: 0.9 } }));

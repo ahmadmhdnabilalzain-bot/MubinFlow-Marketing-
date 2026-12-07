@@ -16,9 +16,17 @@ export type MarketingIntakePart = z.infer<typeof MarketingIntakePart>;
  * the account manager may add a sum and days to ask what they buy. */
 export const MarketingIntakeReadInput = z.strictObject({
   part: MarketingIntakePart.optional(),
+  /** With part "files": which paper, by name, and which part of its
+   * text (from 1); without them each paper's first part and fields. */
+  file: z.string().min(1).max(200).optional(),
+  n: z.number().int().min(1).max(200).optional(),
   budget: Money.optional(),
   days: z.number().int().min(1).max(366).optional(),
 }).superRefine((v, ctx) => {
+  if ((v.file === undefined) !== (v.n === undefined)) {
+    ctx.addIssue({ code: "custom", path: ["n"],
+      message: "file and n go together" });
+  }
   if ((v.budget !== undefined || v.days !== undefined)
     && v.part !== "sizing") {
     ctx.addIssue({ code: "custom", path: ["part"],

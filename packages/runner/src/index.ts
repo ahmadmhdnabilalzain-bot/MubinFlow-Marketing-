@@ -7,3 +7,4 @@ export type * from "./types";
 export {
   modelSorter, readKinds, sdkAsk, sorterPrompt, type AskModel,
 } from "./sorter";
+export { cleanEnv } from "./env";

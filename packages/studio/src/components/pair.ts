@@ -2,7 +2,7 @@ import { defineComponent } from '../component';
 import { ease, progress } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p, type TextValue } from '../props';
-import { SCRIM_PROPS, bandOf, plateFor } from '../scrim';
+import { PANEL_PROPS, bandOf, panelFor } from '../scrim';
 import {
   exitFade, fitPx, safeBox, safeWidth, textAlign, textStyle, widest,
 } from '../textkit';
@@ -18,8 +18,8 @@ interface Props {
   align: 'start' | 'centre';
   color: string;
   exitFrames: number;
-  scrim: 'auto' | 'none';
-  contrast: number;
+  panel: 'none' | 'solid';
+  panelColor: string;
 }
 
 function line(
@@ -49,7 +49,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
   const fade = exitFade(ctx, pr.exitFrames);
   const wide = Math.max(...tvs.map((t) => widest(ctx, t, size)));
   const h = size * (1.08 + 1.3 * 0.96 + pr.gap);
-  return [...plateFor(ctx, pr, { y: pr.y, w: wide, h, size, lang: 'en',
+  return [...panelFor(ctx, pr, { y: pr.y, w: wide, h, size, lang: 'en',
     align: pr.align }, fade),
   { key: 'pair', tag: 'div', children: lines,
     style: { ...safeBox(ctx, pr.y, { display: 'flex',
@@ -92,7 +92,7 @@ export const pair = defineComponent<Props>({
     p.color('color', 'Text colour.', { def: '#ffffff' }),
     p.int('exitFrames', 'Frames of fade at the clip end.',
       { def: 0, min: 0, max: 60 }),
-    ...SCRIM_PROPS,
+    ...PANEL_PROPS,
   ],
   render,
   band: (pr, env) => bandOf(env, pr.y, pr.size * 3.2, pr.size),

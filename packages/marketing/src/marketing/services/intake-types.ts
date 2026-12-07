@@ -1,5 +1,7 @@
 // What the intake service takes and answers with.
-import type { MarketingFilePurpose, MarketingRole } from "@payroll/contract";
+import type {
+  MarketingFilePurpose, MarketingReadField, MarketingRole,
+} from "@payroll/contract";
 import type { z } from "zod";
 import type {
   MarketingPorts, MarketingRefusal,
@@ -17,7 +19,12 @@ export type MarketingIntakePurpose = z.infer<typeof MarketingFilePurpose>;
 
 /** Why a file could not be read into text. */
 export type MarketingReaderReason =
-  "unsupported" | "unreadable" | "image-only";
+  "unsupported" | "unreadable" | "image-only" | "too-large";
+
+/** A field a paper states, as the reader found it. */
+export type MarketingReadFieldFound = {
+  field: MarketingReadField["field"]; value: string; page: number;
+};
 
 // ports: missing. No port turns a file into text; this is the smallest
 // reader, given to the factory. It is told the bytes and the kind, and
@@ -25,7 +32,8 @@ export type MarketingReaderReason =
 /** Turns a file's bytes into text. */
 export type MarketingIntakeReader = (input: {
   bytes: Uint8Array; extension: string; purpose: MarketingIntakePurpose;
-}) => Promise<{ ok: true; text: string; truncated?: boolean }
+}) => Promise<{ ok: true; text: string; truncated?: boolean;
+  fields?: MarketingReadFieldFound[] }
   | { ok: false; reason: MarketingReaderReason }>;
 
 /** What the factory is given besides the ports. */
@@ -39,6 +47,11 @@ export type MarketingIntakeOptions = {
   maxText?: number;
   /** Extensions allowed, lower case. */
   allowedExtensions?: readonly string[];
+  /** Most characters of a paper's whole text kept in parts. A paper
+   * longer than this is cut and says so. Default 60000. */
+  maxFullText?: number;
+  /** Characters in one part of a paper's text. Default 4000. */
+  partChars?: number;
   /** Longest text the verdict on a licence will read. Default 100000. */
   maxJudgeChars?: number;
   /** Milliseconds the reader may take for one file. Default 30000. */
