@@ -3,10 +3,13 @@
   "headings": [
     {"heading": "Shots", "key": "shots"},
     {"heading": "Structure", "key": "structure"},
+    {"heading": "Length", "key": "lengthSeconds"},
     {"heading": "Rhythm", "key": "rhythm"},
+    {"heading": "Timeline", "key": "timelineRef"},
+    {"heading": "Draft", "key": "draftRef"},
     {"heading": "Open issues", "key": "openIssues"}
   ],
-  "headerKeys": ["lengthSeconds", "timelineRef", "draftRef"],
+  "headerKeys": [],
   "body": {
     "type": "object",
     "properties": {

@@ -2,6 +2,12 @@
 
 Part 6 of 7.
 
+#### `research-dossier`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
 #### `competitor-watch`
 Service: always. Cadence: monthly.
 Client approval: none. Release: no.
@@ -281,9 +287,3 @@ Service: search-optimisation. Cadence: quarterly.
 Client approval: none. Release: no.
 Screen: none.
 Needs: client-brief, access-checklist, measurement-plan.
-
-#### `seo-change-set`
-Service: search-optimisation. Cadence: monthly.
-Client approval: none. Release: yes, by person.
-Screen: queue, with the action it feeds.
-Needs: seo-audit, keyword-map.

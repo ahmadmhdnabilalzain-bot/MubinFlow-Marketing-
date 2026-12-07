@@ -2,6 +2,10 @@
 
 Part 5 of 7.
 
+#### `email-and-messaging`
+Email and messaging: not available yet.
+Documents: lifecycle-map, email-campaign, lifecycle-report.
+
 #### `conversion`
 Conversion: not available yet.
 Documents: cro-audit, experiment-plan, landing-page-spec.
@@ -279,9 +283,3 @@ Screen: recommendation.
 Needs: client-brief, research-dossier, assessment-social, assessment-copy,
 assessment-design, assessment-arabic, assessment-search, assessment-paid,
 assessment-conversion, assessment-lifecycle, assessment-website.
-
-#### `research-dossier`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.

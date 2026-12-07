@@ -610,7 +610,10 @@ tools:
             sign-off-or-return, onboarding-internal-setup,
             send-onboarding-message-in-signed-flow,
             send-onboarding-message-outside-flow, send-contract-for-e-signature,
-            share-folder-with-client, write-copy-inside-released-calendar,
+            share-folder-with-client, send-reply-in-listed-classes,
+            send-reply-outside-listed-classes,
+            moderate-comment-in-listed-classes,
+            write-copy-inside-released-calendar,
             write-copy-inside-approved-flow,
             write-copy-inside-released-paid-plan,
             create-creative-inside-released-calendar, send-creative-to-client,
@@ -651,10 +654,8 @@ tools:
             pause-own-social-schedule-and-replies,
             publish-post-in-released-calendar,
             publish-post-made-after-calendar-release,
-            publish-post-outside-calendar, send-reply-in-listed-classes,
-            send-reply-outside-listed-classes, send-boost-brief,
-            send-creator-brief, send-social-report-to-client,
-            restart-social-after-stop, moderate-comment-in-listed-classes,
+            publish-post-outside-calendar, send-boost-brief, send-creator-brief,
+            send-social-report-to-client, restart-social-after-stop,
             take-down-own-post, build-and-test-on-staging,
             stop-own-broken-page-or-form, apply-low-risk-site-fixes,
             publish-page-or-site-change, change-tracking-tags-and-pixels,
@@ -1920,8 +1921,8 @@ supplies with the customer's permission; never generate one.
   - needs first: `client-brief` (signed-off); `marketing-strategy` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `social-media-manager`,
     `creative-director`, `crm-email-specialist`, `ppc-specialist`,
-    `account-manager`, `sound-designer`, `film-editor`, `community-manager` (one
-    Hand-off row for each)
+    `account-manager`, `sound-designer`, `film-editor`, `community-manager`,
+    `generation-specialist` (one Hand-off row for each)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `assessment-arabic`: Arabic assessment of a new client

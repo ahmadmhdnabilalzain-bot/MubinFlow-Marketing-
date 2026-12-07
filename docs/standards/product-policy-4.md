@@ -2,6 +2,10 @@
 
 Part 4 of 7.
 
+#### `pause-another-roles-channel`
+Pause another role's channel
+Person: operator.
+
 #### `share-one-clients-data-with-another`
 Share one client's data with another
 Person: no-one (the product never does it, whoever asks).
@@ -280,7 +284,3 @@ Documents: seo-audit, seo-change-set, ranking-report.
 Search keywords: available.
 In scope when any of: search-optimisation, paid-search.
 Documents: keyword-map.
-
-#### `email-and-messaging`
-Email and messaging: not available yet.
-Documents: lifecycle-map, email-campaign, lifecycle-report.

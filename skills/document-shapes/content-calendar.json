@@ -505,9 +505,10 @@
           },
           "pillar": {"type": "string", "minLength": 1, "maxLength": 80},
           "job": {"type": "string", "enum": ["reach", "trust", "action"]},
-          "series": {"type": "string", "minLength": 1, "maxLength": 80}
+          "series": {"type": "string", "minLength": 1, "maxLength": 80},
+          "made": {"type": "string", "enum": ["studio", "generated"]}
         },
-        "required": ["id", "contentType", "pillar", "job", "series"],
+        "required": ["id", "contentType", "pillar", "job", "series", "made"],
         "additionalProperties": false
       },
       "__schema18": {
