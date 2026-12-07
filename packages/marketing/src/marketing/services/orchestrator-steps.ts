@@ -15,7 +15,9 @@ import {
   marketingRefuse, type MarketingAnswer, type MarketingStoreOps,
 } from "../ports";
 import type { MarketingView } from "./orchestrator-facts";
-import { marketingAskedReviewers } from "./orchestrator-reviewers";
+import {
+  marketingAskedReviewers, marketingOnboardingReviewers,
+} from "./orchestrator-reviewers";
 
 
 type Doc = MarketingStoredDocument;
@@ -119,6 +121,9 @@ export function marketingStepsOf(v: MarketingView,
     const d = v.docs.find((x) => x.envelope.artifact === h.artifact
       && x.envelope.version === h.version && x.key === h.key);
     const no = marketingReviewersNotAsked(h.artifact, d?.body);
+    const every = marketingOnboardingReviewers(h.artifact);
+    if (every !== null) return { ...h, requiredReviewers: every.filter(
+      (r) => !no.includes(r)) };
     return no.length === 0 ? h : { ...h, requiredReviewers:
       asked.filter((r) => !no.includes(r)) };
   });

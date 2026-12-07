@@ -20,7 +20,12 @@ describe("a website-only client, walked with no model", () => {
       const o = await openPilot({ folder, root: ROOT,
         session: scripted() });
       if (!o.ok) throw new Error(o.message);
-      const d = decisionsOf({ choices: { profile: { cameBy: "self-serve",
+      const d = decisionsOf({ only: ["client-brief", "access-checklist",
+        "research-dossier", "assessment-social", "assessment-copy",
+        "assessment-design", "assessment-arabic", "assessment-search",
+        "assessment-paid", "assessment-conversion", "assessment-lifecycle",
+        "assessment-website", "win-plan", "agency-recommendation"],
+        choices: { profile: { cameBy: "self-serve",
           names: { en: "Wadi Dental", ar: "أسنان الوادي" },
           sector: "Dental clinic",
           regulated: { verdict: "not-regulated", value: false,
@@ -46,8 +51,12 @@ describe("a website-only client, walked with no model", () => {
       const dossier = JSON.stringify(of("research-dossier")?.body);
       expect(dossier).toContain("The owner sends the price list");
       expect(dossier).toContain("The owner names the signer");
-      // no source is connected, and the win plan is signed all the same
+      // no source is connected, and the win plan is signed all the same,
+      // after all four of its reviewers
       expect(of("win-plan")?.envelope.status).toBe("signed-off");
+      expect(of("win-plan")?.envelope.reviews.map((r) => r.by).sort())
+        .toEqual(["creative-director", "performance-lead",
+          "social-media-manager", "trend-analyst"]);
       // the nine assessments ran
       expect(all.filter((x) => x.envelope.artifact
         .startsWith("assessment-"))).toHaveLength(9);
