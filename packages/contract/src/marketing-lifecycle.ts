@@ -268,7 +268,16 @@ export const MARKETING_LIFECYCLE = {
   },
   "client-brief": {
     stage: "onboarding",
-    needs: [{ artifact: "proposal", status: "draft" }],
+    needs: [],
+    needsWhen: [
+      {
+        artifact: "proposal",
+        status: "draft",
+        when: "the client came by a proposal",
+        whenId: "came-by-proposal",
+        holdsWhen: "client",
+      },
+    ],
     cadence: "once",
     clientApproval: "always",
     release: true,
@@ -948,6 +957,11 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "client-brief", status: "signed-off" },
       { artifact: "access-checklist", status: "signed-off" },
+      {
+        artifact: "agency-recommendation",
+        status: "signed-off",
+        clientApproved: true,
+      },
     ],
     needsV2: [
       {
@@ -984,6 +998,11 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "client-brief", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off", version: "v1" },
       { artifact: "research-dossier", status: "signed-off" },
+      {
+        artifact: "agency-recommendation",
+        status: "signed-off",
+        clientApproved: true,
+      },
     ],
     cadence: "once",
     clientApproval: "always",

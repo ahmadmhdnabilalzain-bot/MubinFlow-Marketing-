@@ -172,7 +172,8 @@ async function document(p: Ports, input: unknown, releasing: boolean):
   const said = i.proof ?? `signed in as ${seat.signer.userId}`;
   const args = { client: i.client, signer: seat.signer, today: day.date,
     artifact: i.artifact, version: i.version, period: i.period,
-    key: i.key, proof: choosing ? `Tier chosen: ${i.tier}. ${said}` : said };
+    key: i.key, tier: i.tier,
+    proof: choosing ? `Tier chosen: ${i.tier}. ${said}` : said };
   const tx = await marketingTx(p.store, i.client, (s) => choosing
     ? marketingChooseDocument(s, args) : releasing
       ? marketingReleaseDocument(s, args) : marketingApproveDocument(s, args));
@@ -183,8 +184,9 @@ async function document(p: Ports, input: unknown, releasing: boolean):
     marketingKeyedId("audit-document", i.client, i.artifact,
       String(i.version), i.period ?? "-", i.key ?? "-",
       releasing ? "release" : "approve"));
-  return a.ok ? marketingOk({ status: (tx as { status?: string }).status! })
-    : a;
+  const note = (tx as { note?: string }).note;
+  return a.ok ? marketingOk({ status: (tx as { status?: string }).status!,
+    ...(note ? { note } : {}) }) : a;
 }
 
 async function request(p: Ports, input: unknown):
