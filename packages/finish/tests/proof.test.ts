@@ -1,0 +1,160 @@
+// The proof of part F, scripted, no model and no paid call: a film of
+// three shots walked from a signed generation plan through media_make
+// (scripted adapters, real small files; one redo, one refused
+// over-estimate, one refused unplanned asset) and film_finish (the
+// Blender engine) to a deliverable that passes the reel profile and
+// the viewer; the cost of the piece from its records.
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { marketingPieceCost } from "@payroll/marketing/marketing";
+import { marketingEditBlenderEngine } from "@payroll/marketing-edit";
+import {
+  judge, make,
+} from "../../marketing/tests/marketing/services/mk-kit";
+import {
+  said, storeDoc,
+} from "../../marketing/tests/marketing/services/m2a-kit";
+import { ask, CLIENT, finishRig, PIECE, planBody } from "./kit";
+
+const OUT = path.join(os.tmpdir(), "finish-proof-out");
+const hasBlender = (() => { try {
+  marketingEditBlenderEngine({}); return !!(process.env.MARKETING_BPY_PYTHON
+    ?? fs.existsSync(path.join(os.homedir(),
+      ".cache/mubinflow-bpy/bin/python"))); } catch { return false; } })();
+const signed = { signOff: { by: "creative-director", date: "2026-12-06" } };
+
+const fin = (act: string, key: string, timeline: string,
+  more: Record<string, unknown> = {}) => ({ client: CLIENT, act,
+  piece: PIECE, key, timeline, ...more });
+const wait = (job: string) => ({ client: CLIENT, act: "wait",
+  piece: PIECE, job });
+
+describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
+  it("goes from the signed plan to a deliverable, refusals once", async () => {
+    fs.rmSync(OUT, { recursive: true, force: true });
+    fs.mkdirSync(OUT, { recursive: true });
+    const r = await finishRig(OUT);
+    const gen = await r.run("generation-specialist", "generation-plan");
+    const rev = await r.run("quality-reviewer", "generation-plan");
+    const call = async (h: typeof gen, tool: string, x: unknown) =>
+      ask(await h.call(tool as never, x));
+    // media_make: the unplanned asset and the over-estimate, unpaid.
+    expect(said(await gen.call("media_make", make("surprise",
+      "key-surprise")))).toMatch(/not-in-plan/);
+    expect(said(await gen.call("media_make", make("voice-one",
+      "key-voice")))).toMatch(/over-estimate/);
+    expect(r.media.log).toHaveLength(0);
+    // The still: refused once, redone, accepted; then the shots, music.
+    await call(gen, "media_make", make("still-one", "key-still-1"));
+    await call(rev, "media_make", judge("still-one", 1, "refuse",
+      { note: "The light is cold" }));
+    await call(gen, "media_make", make("still-one", "key-still-2",
+      { redo: { replaces: 1, why: "The light is cold" } }));
+    await call(rev, "media_make", judge("still-one", 2, "accept"));
+    for (const id of ["shot-one", "shot-two", "shot-three", "music-one"]) {
+      expect((await call(gen, "media_make", make(id, `key-${id}`)))
+        .output.usable).toBe(true);
+      await call(rev, "media_make", judge(id, 1, "accept"));
+    }
+    expect(r.media.log).toHaveLength(6);
+    // The plan is amended without the voice and signed again.
+    await storeDoc(r, "generation-plan", 2, "signed-off", signed, CLIENT,
+      false, (b: any) => ({ ...planBody(b), total: { total: 2_000_000 },
+        assets: planBody(b).assets.filter((a: any) =>
+          a.id !== "voice-one") }));
+    const files = (await r.attempts.list(CLIENT, PIECE))
+      .filter((a) => a.state === "accepted");
+    const of = (id: string) => files.find((a) => a.asset === id)!.file!;
+    const put = await r.ports.files.put(CLIENT, { purpose: "other",
+      extension: "json", bytes: new TextEncoder().encode(JSON.stringify({
+        canvas: { width: 1080, height: 1920, fps: 30 },
+        sources: [["s1", "shot-one"], ["s2", "shot-two"],
+          ["s3", "shot-three"], ["music", "music-one"]].map(([id, a]) =>
+          ({ id, path: of(a!) })),
+        tracks: [{ id: "v1", kind: "video", items: [
+          { id: "c1", source: "s1", in: 0, out: 1.6 },
+          { id: "c2", source: "s2", in: 0, out: 1.6,
+            join: { kind: "dissolve", seconds: 0.3, props: {} } },
+          { id: "c3", source: "s3", in: 0, out: 1.6, grade:
+            { temperature: 0.08 },
+          join: { kind: "dissolve", seconds: 0.3, props: {} } }] },
+        { id: "a1", kind: "audio", items: [{ id: "bed", source: "music",
+          at: 0, gainDb: -6, fadeIn: 0.2, fadeOut: 0.6 }] }],
+        grade: { contrast: 1.06, saturation: 1.08 } })) });
+    if (!put.ok) throw new Error(put.message);
+    const tl = put.ref;
+    const editor = await r.run("film-editor", "rough-cut");
+    const colour = await r.run("colourist", "grade-pass");
+    const sound = await r.run("sound-designer", "sound-pass");
+    const maker = await r.run("film-editor", "video-deliverable");
+    // Refusals of film_finish, each once.
+    expect(said(await colour.call("film_finish", fin("grade", "key-grade-0",
+      tl)))).toMatch(/not-ready: the piece has no rough-cut/);
+    expect(said(await colour.call("film_finish", fin("conform", "key-conf-0",
+      tl)))).toMatch(/not-your-task/);
+    // The rough cut: a job at once, then its result.
+    const c = ask(await editor.call("film_finish", fin("conform",
+      "key-conform-1", tl)));
+    expect(c.output.state).toBe("running");
+    const cw = ask(await editor.call("film_finish", wait(c.output.job)));
+    expect(cw.output).toMatchObject({ state: "done", act: "conform" });
+    await storeDoc(r, "rough-cut", 1, "signed-off", signed);
+    expect(ask(await editor.call("film_finish", fin("conform",
+      "key-conform-1", tl))).output.replayed).toBe(true);
+    // Grade (frames) and mix (a draft with sound), each its own pass.
+    const g = ask(await colour.call("film_finish", fin("grade", "key-grade-1",
+      tl, { times: [0.4, 2.1, 3.9] })));
+    const gw = ask(await colour.call("film_finish", wait(g.output.job)));
+    expect(gw.output.frames).toHaveLength(3);
+    await storeDoc(r, "grade-pass", 1, "draft");
+    const m = ask(await sound.call("film_finish", fin("mix", "key-mix-1",
+      tl)));
+    const mw = ask(await sound.call("film_finish", wait(m.output.job)));
+    expect(mw.output.state).toBe("done");
+    // The export needs both passes: one is missing, then it is there.
+    expect(said(await maker.call("film_finish", fin("export",
+      "key-export-n", tl, { profile: "instagram.reel" }))))
+      .toMatch(/not-ready: the piece has no sound-pass/);
+    await storeDoc(r, "sound-pass", 1, "draft");
+    // The export goes by its profile: a file off it is refused.
+    expect(said(await maker.call("film_finish", fin("export", "key-export-0",
+      tl, { draft: true, profile: "instagram.reel" })))).toMatch(/draft/);
+    const bad = ask(await maker.call("film_finish", fin("export",
+      "key-export-1", tl, { profile: "youtube.long-film" })));
+    const badw = ask(await maker.call("film_finish", wait(
+      bad.output.job)));
+    expect(badw.output.state).toBe("refused");
+    expect(badw.output.why).toMatch(/delivers 1920x1080/);
+    const e = ask(await maker.call("film_finish", fin("export", "key-export-2",
+      tl, { profile: "instagram.reel" })));
+    const ew = ask(await maker.call("film_finish", wait(e.output.job)));
+    console.log(JSON.stringify(ew.output));
+    expect(ew.output).toMatchObject({ state: "done", deliverable: true,
+      looked: "usable", profile: "instagram.reel" });
+    // The piece's cost, from its records.
+    const cost = await marketingPieceCost(r.ports.store, CLIENT,
+      r.pieceId, { cpu: 1_200_000 });
+    console.log(JSON.stringify(cost));
+    expect(cost.byCraft.generation).toBe(40_000 * 2 + 600_000 * 3
+      + 100_000);
+    expect(cost.machineMs).toBeGreaterThan(0);
+    expect(cost.byCraft.finishing).toBeGreaterThan(0);
+    // The frames of the finished film, to look at.
+    const file = await r.ports.files.read(CLIENT, ew.output.file);
+    if (!file.ok) throw new Error(file.message);
+    fs.writeFileSync(path.join(OUT, "film.mp4"), file.bytes);
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i",
+      path.join(OUT, "film.mp4"), "-vf", "fps=2,scale=270:480,tile=4x2",
+      "-frames:v", "1", path.join(OUT, "sheet.png")]);
+    const acts = await r.ports.store.list(CLIENT, "finishing-act",
+      () => true);
+    expect(acts.ok && acts.records.map((x) =>
+      `${x.record.pass}#${x.record.n}:${x.record.outcome}`).sort())
+      .toEqual(["grade-pass#1:done", "rough-cut#1:done",
+        "sound-pass#1:done", "video-deliverable#1:refused",
+        "video-deliverable#2:done"]);
+  });
+});

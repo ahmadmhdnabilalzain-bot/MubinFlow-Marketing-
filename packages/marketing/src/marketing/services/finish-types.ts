@@ -1,0 +1,105 @@
+// What `film_finish` is given by its host: a runner that finishes a
+// film on an engine, the job table that holds each act while it runs,
+// and the data that chooses the engine. The marketing package knows no
+// editing program: the runner is another package's.
+import type { MarketingFinishingAct } from "@payroll/contract";
+
+export type FinishEngineId = MarketingFinishingAct["engine"];
+export type FinishAct = Exclude<MarketingFinishingAct["act"], never>;
+
+/** One act, as the runner is asked for it. Files are by reference. */
+export type FinishRequest = {
+  client: string; piece: string; act: FinishAct;
+  pass: MarketingFinishingAct["pass"]; engine: FinishEngineId;
+  timeline: string; profile?: string; times?: number[];
+};
+
+/** What the runner gives back; the host stores nothing else of it. */
+export type FinishOutput = {
+  file?: string; frames: { ref: string; atMs: number }[];
+  measures: Record<string, unknown>; device: string; machineMs: number;
+  /** The delivery profile the file passed, for an export. */
+  delivered?: string;
+};
+
+export type FinishAnswer =
+  | { ok: true; out: FinishOutput }
+  | { ok: false; code: "not-connected" | "refused" | "failed";
+    message: string };
+
+/** The runner of a host: it never throws; a failure is an answer. */
+export type FinishRunner = (r: FinishRequest) => Promise<FinishAnswer>;
+
+export type FinishState = "running" | "done" | "refused" | "failed"
+  | "not-connected";
+
+/** One act held as a job: its key makes the call act once. */
+export type FinishJob = {
+  id: string; client: string; piece: string; key: string;
+  act: FinishAct; engine: FinishEngineId; state: FinishState;
+  at: string; message?: string; out?: FinishOutput;
+  /** What the viewer made of an exported file. */
+  looked?: "usable" | "problem" | "not-available"; found?: string[];
+};
+
+/** The jobs of finishing. The host may back it with the worker
+ * service; the memory one runs the work in the process. */
+export interface FinishJobs {
+  byKey(client: string, piece: string, key: string):
+  Promise<FinishJob | null>;
+  byId(client: string, id: string): Promise<FinishJob | null>;
+  /** Holds the job and starts its work; the work settles it. */
+  start(job: FinishJob, work: (j: FinishJob) => Promise<FinishJob>):
+  Promise<void>;
+  /** Resolves when the job is no longer running. */
+  wait(client: string, id: string): Promise<FinishJob | null>;
+}
+
+/** Jobs held in memory; a claim by key is atomic in the process. */
+export function marketingMemoryFinishJobs(): FinishJobs {
+  const jobs = new Map<string, FinishJob>();
+  const running = new Map<string, Promise<void>>();
+  const k = (c: string, id: string) => `${c}/${id}`;
+  return {
+    byKey: async (c, p, key) => [...jobs.values()].find((j) =>
+      j.client === c && j.piece === p && j.key === key) ?? null,
+    byId: async (c, id) => jobs.get(k(c, id)) ?? null,
+    async start(job, work) {
+      jobs.set(k(job.client, job.id), job);
+      running.set(k(job.client, job.id), work(job).then((d) => {
+        jobs.set(k(job.client, job.id), d);
+      }, (e) => {
+        jobs.set(k(job.client, job.id), { ...job, state: "failed",
+          message: String((e as Error)?.message ?? e).slice(0, 300) });
+      }));
+    },
+    async wait(c, id) {
+      await running.get(k(c, id));
+      return jobs.get(k(c, id)) ?? null;
+    },
+  };
+}
+
+/** The engines of the finish, as data: which one does what, and when. */
+export const MARKETING_FINISH_ENGINES = [
+  { engine: "blender" as const, use: "the default for every act",
+    needs: "nothing the host must say", draftOnly: false },
+  { engine: "resolve" as const, use: "the finish, where the host says "
+    + "it is installed and licensed", needs: "host: resolve installed "
+    + "and licensed", draftOnly: false },
+  { engine: "draft" as const, use: "a draft to look at, never a "
+    + "deliverable", needs: "an act that asks for a draft",
+  draftOnly: true },
+] as const;
+
+/** What the host says about the engines it has. */
+export type FinishHost = { runner?: FinishRunner; jobs?: FinishJobs;
+  /** The professional engine to prefer, if the host has it. */
+  resolveLicensed?: boolean };
+
+/** The engine of an act: by the data above, never by the agent. */
+export function marketingFinishEngine(act: FinishAct, draft: boolean,
+  host: FinishHost | undefined): FinishEngineId {
+  if (draft && act !== "export") return "draft";
+  return host?.resolveLicensed ? "resolve" : "blender";
+}
