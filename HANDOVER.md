@@ -212,6 +212,15 @@ proof on the owner's own company.
   `claude/p6-host-pg` (the host on PostgreSQL and object storage),
   `claude/p5-worker` (the background worker service). None is
   proved live: each waits for a key (`LEDGER.md` 4bk).
+- MERGED 2026-12-07 00:50 UTC after the lead's joined check:
+  `claude/p2-guards` (a viewer's found problem or low confidence
+  holds a piece; the site viewer reaches the network only through
+  its own door), `claude/p5-meta-write` with `claude/p1-meta`
+  (Meta: reading, publishing to Instagram and Pages, comments,
+  sign-in; nothing run live; its acts-once ledger is in memory
+  until a store collection is added), `claude/p4-app-operator`
+  (`apps/web`: the operator's console, sign-in seam, English and
+  Arabic).
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on

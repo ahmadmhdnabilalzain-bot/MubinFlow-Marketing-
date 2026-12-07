@@ -121,13 +121,16 @@ async function citing(host: Host, key: string, input: any) {
   if (!made.ok) throw new Error(`render: ${made.message}`);
   const h = MARKETING_VIEWER_HOLD;
   const body = input.document.body;
-  const held = (made.output.checks.answers as { question: string;
-    result: string }[]).filter((a) => a.result === "not answered");
+  const said = made.output.checks.answers as { question: string;
+    result: string }[];
+  const held = (made.output.checks.heldForClient as string[]).map((q) => ({
+    question: q, result: said.find((a) => a.question === q)?.result }));
   return { ...input, document: { ...input.document, body: { ...body,
     files: body.files.map((f: object) => ({ ...f,
       fileHash: made.output.fileHash })),
     stillToConfirm: [...(body.stillToConfirm ?? []), ...held.map((a) => ({
-      item: h.itemPrefix + a.question, heldFor: h.heldFor,
+      item: (a.result === "answered" ? h.foundPrefix : h.itemPrefix)
+        + a.question, heldFor: h.heldFor,
       who: h.who }))] } } };
 }
 

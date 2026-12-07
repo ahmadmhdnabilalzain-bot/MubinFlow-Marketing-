@@ -111,6 +111,9 @@ export const MarketingClientSettings = z.strictObject({
   client: MarketingClientId,
   replies: z.enum(["client", "agents"]).nullable(),
   arabicCheck: z.boolean(),
+  /** The confidence below which the viewer's answer does not clear a
+   * question (0 to 1). Unset: the engine's default. */
+  viewerFloor: z.number().min(0).max(1).optional(),
   changedAt: Timestamp,
 });
 export type MarketingClientSettings =
