@@ -40,12 +40,16 @@ function namedIn(d: Doc): [string, string | null, boolean][] {
 
 /** The rivals that may be looked at, from the signed documents. The
  * later document wins: a rival the latest watch dropped is out. */
-export async function signedRivals(env: MarketingToolEnv):
-  Promise<SiteRival[]> {
+export async function signedRivals(env: MarketingToolEnv,
+  drafts = false): Promise<SiteRival[]> {
   const { run, ports } = env;
+  // The strategist may look at the leaders of its own draft dossier,
+  // so that it can confirm each on its own pages before it signs.
   const l = await ports.store.list(run.client, "document", (d) =>
     ["research-dossier", "competitor-watch"].includes(d.envelope.artifact)
-    && SIGNED.includes(d.envelope.status));
+    && (SIGNED.includes(d.envelope.status) || (drafts
+      && d.envelope.artifact === "research-dossier"
+      && d.envelope.author === "marketing-strategist")));
   if (!l.ok) return [];
   const docs = l.records.map((r) => r.record as Doc).sort((a, b) =>
     (a.period ?? "").localeCompare(b.period ?? "")

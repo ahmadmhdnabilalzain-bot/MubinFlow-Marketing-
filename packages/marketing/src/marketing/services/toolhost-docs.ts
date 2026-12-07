@@ -17,6 +17,10 @@ import { marketingCalendarCheck } from "./toolhost-calendar";
 import { marketingSizeCheck } from "./toolhost-size";
 import { marketingRecommendCheck } from "./toolhost-recommend";
 import { marketingLeadersCheck } from "./toolhost-leaders";
+import { marketingFiveCheck } from "./toolhost-five";
+import {
+  marketingAccountsCheck, marketingCoverageCheck,
+} from "./toolhost-coverage";
 import { marketingBriefCheck } from "./toolhost-brief";
 import { marketingTargetsCheck } from "./toolhost-targets";
 import { marketingCiteCheck, marketingCiteSweep } from "./toolhost-cite";
@@ -166,6 +170,13 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
         .replace(/^not-ready: /, ""));
       const bf = await marketingBriefCheck(env, tx, i);
       if (bf) return marketingRefuse("not-ready", bf.message
+        .replace(/^not-ready: /, ""));
+      const cov = await marketingCoverageCheck(env, tx, i)
+        ?? await marketingAccountsCheck(env, tx, i);
+      if (cov) return marketingRefuse("not-ready", cov.message
+        .replace(/^not-ready: /, ""));
+      const five = await marketingFiveCheck(env, tx, i);
+      if (five) return marketingRefuse("not-ready", five.message
         .replace(/^not-ready: /, ""));
       const led = await marketingLeadersCheck(env, tx, i);
       if (led) return marketingRefuse("not-ready", led.message

@@ -84,7 +84,7 @@ describe("site_look", () => {
 
 describe("rivals", () => {
   it("have a smaller count of their own", () => {
-    expect(MARKETING_SITE_LIMITS.rivalsPerTask).toBe(6);
+    expect(MARKETING_SITE_LIMITS.rivalsPerTask).toBe(30);
     expect(MARKETING_SITE_LIMITS.rivalsPerTask)
       .toBeLessThan(MARKETING_SITE_LIMITS.perTask);
   });

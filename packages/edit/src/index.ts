@@ -25,6 +25,10 @@ export { toCdl as marketingEditToCdl, fromCdl as marketingEditFromCdl }
 export { blenderEngine as marketingEditBlenderEngine, findBlenderPython
   as marketingEditFindBlender } from "./blender";
 export { studioLayers as marketingEditStudioLayers } from "./layers-studio";
+export { checkLayers as marketingEditCheckLayers } from "./layers-check";
+export {
+  safeOf as marketingEditSafeOf, type Safe as MarketingEditSafe,
+} from "./compose";
 export { resolveEngine as marketingEditResolveEngine } from "./resolve";
 export { deliver as marketingEditDeliver, exportFromProfile
   as marketingEditExportFromProfile } from "./deliver";

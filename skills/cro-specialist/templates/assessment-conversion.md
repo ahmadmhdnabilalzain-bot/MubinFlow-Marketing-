@@ -26,6 +26,15 @@ Where is an address, or "intake". How is `seen` (the site tool),
 `read` (a page or a search) or `given` (told at intake). When is the
 date and time of the look.
 
+## Coverage
+
+One row for each kind of page the site has (home, service, about,
+contact, guide, legal, other): how many were read of how many exist,
+the host's own numbers from `site_survey`. A service line that reads
+fewer than all is returned.
+
+- <kind>: read <N> of <M>
+
 ## Findings
 At least three lines, in the form
 `- F1 (grade, weight): finding. Evidence: the fact, and the row`.

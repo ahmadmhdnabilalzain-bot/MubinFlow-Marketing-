@@ -25,6 +25,8 @@ import {
   MarketingProcessedEvent, MarketingProviderFunding, MarketingQueueItem,
   MarketingRelease,
   MarketingScope, MarketingSiteLook, MarketingSpendEntry,
+  MarketingSitePage, MarketingSiteReading, MarketingSiteSurvey,
+  MarketingLinkedAccount, MarketingProfileReading, marketingAddressKey,
   MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
   MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
@@ -127,6 +129,17 @@ export const MARKETING_COLLECTIONS = {
   payload: def(MarketingStoredPayload, (r) => r.ref.ref, true),
   conversation: def(MarketingConversation, (r) => r.id),
   "site-look": def(MarketingSiteLook, (r) => `${r.task}/${r.n}`, true),
+  // The survey of the client's own site (LEDGER 4bl): its pages, a
+  // cheap read of each, the whole, the accounts it links and what
+  // each profile shows to anyone.
+  "site-page": def(MarketingSitePage, (r) => marketingAddressKey(r.address)),
+  "site-reading": def(MarketingSiteReading,
+    (r) => marketingAddressKey(r.address)),
+  "site-survey": def(MarketingSiteSurvey, (r) => r.client),
+  "linked-account": def(MarketingLinkedAccount,
+    (r) => marketingAddressKey(r.address)),
+  "profile-reading": def(MarketingProfileReading,
+    (r) => marketingAddressKey(r.address)),
   document: def(MarketingStoredDocument, marketingDocumentStorageKey),
   "expert-choice": def(MarketingExpertChoice, (r) => r.id),
   "expert-use": def(MarketingExpertUse, (r) => r.id, true),

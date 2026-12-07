@@ -19,6 +19,14 @@
 - Cart page, mobile; rimalroastery.example/cart; seen; 2026-12-06 09:33
 - Results for the brand name; web search; read; 2026-12-06 09:40
 
+## Coverage
+
+- home: read 1 of 1
+- service: read 6 of 6
+- about: read 1 of 1
+- contact: read 1 of 1
+- guide: read 2 of 2
+
 ## Findings
 - F1 (observed, high): The footer sign-up has one field and the button "Join",
   with no promise. Evidence: One email field; button "Join"; no words of

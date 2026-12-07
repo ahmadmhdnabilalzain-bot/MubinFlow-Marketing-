@@ -119,6 +119,9 @@ export const MarketingFinishingAct = z.strictObject({
   profile: text(1, 60).optional(),
   outcome: z.enum(["done", "refused", "failed"]),
   reason: text(1, 300).optional(),
+  /** The key of the job that made the act: an act that ran again after
+   * a crash is recorded once. */
+  key: text(1, 120).optional(),
   at: Timestamp,
 }).superRefine((a, ctx) => {
   if (a.engine === "draft" && a.pass === "video-deliverable") {

@@ -10,6 +10,8 @@ import type { MarketingPorts } from "../ports";
 import { marketingBilling } from "./billing";
 import { marketingChanges } from "./changes";
 import { marketingIntake, type MarketingIntakeOptions } from "./intake";
+import { marketingSiteSurvey } from "./survey";
+import { marketingAccountsConfirm } from "./survey-accounts";
 import { marketingMeter } from "./meter";
 import type { MarketingSettingsReader } from "./meter-types";
 import {
@@ -40,6 +42,27 @@ const NO_TOOLS = { forRun: () => ({ call: async () => ({ ok: false,
   code: "unavailable", message: "this process runs no agents" }) }) } as
   unknown as MarketingOrchestratorDeps["tools"];
 
+/** The intake, which reads the client's site when the client gives it
+ * (LEDGER 4bl): the pages its own map lists, the accounts it links. A
+ * site that cannot be read leaves what the client gave as it is. */
+function surveyed(ports: MarketingPorts,
+  intake: ReturnType<typeof marketingIntake>) {
+  return { ...intake, saveDetails: async (i: unknown) => {
+    const r = await intake.saveDetails(i);
+    const given = i as { client?: string; website?: string;
+      socialLinks?: { platform: string; url: string }[] };
+    if (!r.ok || typeof given.client !== "string") return r;
+    if (given.socialLinks !== undefined) {
+      await marketingAccountsConfirm(ports, given.client,
+        given.socialLinks).catch(() => undefined);
+    }
+    if (given.website !== undefined) {
+      await marketingSiteSurvey(ports, given.client).catch(() => undefined);
+    }
+    return r;
+  } };
+}
+
 /** Makes every service over the ports. */
 export function marketingServices(ports: MarketingPorts,
   o: MarketingServicesOptions) {
@@ -57,7 +80,8 @@ export function marketingServices(ports: MarketingPorts,
     plan: marketingPlan(ports, billing, o.caps.billing),
     queue: marketingQueue(ports, o.settings),
     switches: marketingSwitches(ports), setup: marketingSetup(ports),
-    intake: marketingIntake(ports, o.intake),
+    intake: surveyed(ports, marketingIntake(ports, o.intake)),
+    survey: (client: string) => marketingSiteSurvey(ports, client),
     changes: marketingChanges(ports) };
 }
 

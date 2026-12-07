@@ -21,8 +21,12 @@ shows little) and the web tools (read, never seen).
 1. Read the brief. List the platforms the client says it is on, the
    handles given, the languages of the audience, the sector's limits
    (for example regulator pre-approval) and the goal the channels
-   serve. Done when each handle is a given address or marked "not
-   given".
+   serve. Add every profile the client's own site links in its header
+   or footer: `site_survey` (`accounts`) lists them with the page each
+   was found on, and (`profile`) gives what each shows to anyone not
+   signed in. Done when each handle is a given address, a linked one or
+   marked "not given"; never write that no account is known while the
+   site links one.
 2. Look at each profile given, mobile view. Record what loaded: name,
    handle, picture, bio, link, highlights, pinned post, follower count
    and the posts shown. A sign-in wall or an error is written down as
@@ -132,6 +136,23 @@ from `platform_read` on a linked platform, never from `public_read`.
   ([ranking signals](../frameworks/ranking-signals.md)).
 - That a post is lawful, approved or disclosed correctly; any promise of
   a result; any claim of compliance.
+
+## Coverage: the whole site
+
+The host reads the client's site once, at intake, and gives the same
+reading to every assessment: the pages its own map lists, by language
+and kind, and a cheap read of each. Open it first with `site_survey`
+(`coverage`, then `pages` by kind and language, then `reading` of each
+page you judge from). Do not look again at a page the host holds; use
+`site_look` only for what a reading cannot show: a picture, the phone
+view.
+
+State "read N of M pages" for each kind in `coverage`, with the host's
+numbers; the host refuses numbers that are not its own. Judge from
+every service page. Where the bound cut some, read the rest with
+`site_look` and count them, or say in `notAssessed` which you did not
+read. A signer returns an assessment that judged the site from fewer
+than every service page.
 
 ## Quality gate
 

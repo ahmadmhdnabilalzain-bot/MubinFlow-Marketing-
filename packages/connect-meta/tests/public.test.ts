@@ -106,6 +106,16 @@ describe("public figures through business discovery", () => {
         .toMatchObject({ ok: false, code: "invalid-input" });
     }
   });
+  it("a lapsed grant is not offered, saying the link has lapsed",
+    async () => {
+      const r = rig([...healthy(), on("2001", () => json(400, { error: {
+        code: 190, message: "token expired" } }))]);
+      await link(r);
+      const a: any = await r.publicFigures.account(CLIENT,
+        { platform: "instagram", handle: "rival" });
+      expect(a).toMatchObject({ ok: false, code: "not-offered" });
+      expect(a.message).toMatch(/^the client's own Meta link has lapsed/);
+    });
   it("passes Meta's refusal on in its words, under the port's code",
     async () => {
       const r = rig([...healthy(), on("2001", () => json(400, { error: {

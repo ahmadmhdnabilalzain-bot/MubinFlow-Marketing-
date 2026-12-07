@@ -116,4 +116,27 @@ describe("film_finish", () => {
         if (viewer.on) expect(w.output.viewerFound?.length).toBeGreaterThan(0);
       }
     });
+  it("gates the composite act by what the plan declares", async () => {
+    const declare = (d: string[]) => (b: any) => ({ ...b, piece:
+      { ...b.piece, declares: d } });
+    const r = await rig(ok);
+    const comp = await r.run("compositor", "composite-pass");
+    expect(said(await call(comp, act(r.tl, "composite", "key-comp-01"))))
+      .toMatch(/not-ready: the piece has no production-plan/);
+    await storeDoc(r, "production-plan", 1, "signed-off", signed,
+      CLIENT, false, declare(["piece-is-generated"]));
+    expect(said(await call(comp, act(r.tl, "composite", "key-comp-01"))))
+      .toMatch(/not-ready: the piece has no rough-cut/);
+    await storeDoc(r, "rough-cut", 1, "in-review");
+    expect(said(await call(comp, act(r.tl, "composite", "key-comp-01"))))
+      .toMatch(/rough-cut is in-review/);
+    await storeDoc(r, "rough-cut", 2, "signed-off", signed);
+    expect(said(await call(comp, act(r.tl, "composite", "key-comp-01"))))
+      .toMatch(/not planned: the production plan does not declare/);
+    await storeDoc(r, "production-plan", 2, "signed-off", signed,
+      CLIENT, false, declare(["piece-is-generated",
+        "piece-needs-compositing"]));
+    const a = await call(comp, act(r.tl, "composite", "key-comp-01"));
+    expect(a.output.state).toBe("running");
+  });
 });

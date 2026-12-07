@@ -22,6 +22,7 @@ import {
   nextInvoice, thirtyDays,
 } from "../src/steps-days";
 import { silenceRefused } from "../src/steps-silence";
+import { filmFinishRefused, finishPicture } from "../src/steps-finish";
 import { linkBySignIn, setUp, signUp } from "../src/steps-start";
 
 let r: Road;
@@ -51,6 +52,8 @@ describe("the road", () => {
   it("7b the piece chain walks", () => pieceChain(r), T);
   it("8 makes a picture and a film", () => makeMedia(r), T);
   it("9 turns Meta on", () => turnMetaOn(r));
+  it("9b a picture is finished", () => finishPicture(r), T);
+  it("9c a film is not finished", () => filmFinishRefused(r), T);
   it("10 four pieces wait", () => piecesWait(r));
   it("11 the client answers", () => clientAnswers(r));
   it("12 publishes at the hours", () => publishAtTheHours(r), T);

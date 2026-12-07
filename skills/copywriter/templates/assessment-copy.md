@@ -5,9 +5,9 @@ by the creative director; no reviewers. It stays inside the agency and
 feeds the `agency-recommendation`, which the account manager builds
 from it. Fill every field; write "Not known:" and how it will be found
 rather than leave one empty. The body is the shared assessment body:
-`looked`, `findings`, `opportunities`, `notAssessed`, `doNot` and
-`topThree`. No result is guaranteed anywhere in it. Build it
-with [the playbook](../playbooks/assess-new-client.md).
+`looked`, `findings`, `opportunities`, `notAssessed`, `doNot`,
+`topThree` and `coverage`. No result is guaranteed anywhere in it.
+Build it with [the playbook](../playbooks/assess-new-client.md).
 
 ```
 # Copy assessment (`assessment-copy`)
@@ -30,6 +30,15 @@ for every finding that is observed.
   - how: seen (with `site_look`) | read (a page or a search) | given
     (at intake)
   - when: <YYYY-MM-DD>
+
+## Coverage
+
+One row for each kind of page the site has (home, service, about,
+contact, guide, legal, other): how many were read of how many exist,
+the host's own numbers from `site_survey`. A service line that reads
+fewer than all is returned.
+
+- <kind>: read <N> of <M>
 
 ## Findings
 

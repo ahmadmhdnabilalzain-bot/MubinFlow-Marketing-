@@ -69,8 +69,12 @@ Staleness | null {
     + `read the platform's pages again (the limit is ${max} days)` };
 }
 
-const hard = (p: DeliveryProfile, x: Finding) =>
-  !x.path.endsWith(".deliver") && factFor(p, x.path)?.status === "published";
+/** A figure the platform published is a refusal. Loudness is held
+ * both ways whoever chose the target: a file too quiet or too loud
+ * by more than the profile's tolerance is refused. */
+const hard = (p: DeliveryProfile, x: Finding) => x.path === "loudness"
+  || (!x.path.endsWith(".deliver")
+    && factFor(p, x.path)?.status === "published");
 
 const NEEDS_GOP = ["video.closedGop", "video.gopSeconds"] as const;
 

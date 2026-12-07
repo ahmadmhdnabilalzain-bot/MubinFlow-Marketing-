@@ -12,6 +12,7 @@ export * from "./make-attempts";
 export * from "./make-attempts-store";
 export * from "./make-routes";
 export * from "./finish-types";
+export { marketingFinishAct } from "./toolhost-finish";
 export { redoCount as marketingMakeRedoCount } from "./toolhost-make-view";
 export * from "./orchestrator";
 export * from "./orchestrator-facts";
@@ -34,12 +35,21 @@ export {
 } from "./switches-expert";
 export * from "./plan-stated";
 export * from "./public-route";
+export {
+  marketingSiteSurvey, marketingCoverage, type SurveyOptions,
+  type SurveyPorts,
+} from "./survey";
+export {
+  marketingAccountsConfirm, marketingLinkedFrom, marketingProfileFrom,
+} from "./survey-accounts";
+export * from "./survey-map";
 export * from "./records-ledger";
 export * from "./records-attempt";
 export * from "./records-act";
 export * from "./post-make";
 export { marketingPieceIdOf } from "./piece-id";
 export * from "./records-price";
+export * from "./machine-rates";
 export * from "./records-cost";
 export * from "./records-account";
 export * from "./public-route";

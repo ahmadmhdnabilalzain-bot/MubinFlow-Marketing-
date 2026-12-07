@@ -75,6 +75,17 @@ function route(req: IncomingMessage, seen: Site["seen"],
   if (u === "/post") return { type: "text/html", body: `<html><body>
 <form id=f method=post action=/book><input name=a value=1></form>
 <script>document.getElementById("f").submit()</script></body></html>` };
+  if (u === "/cheap") return { type: "text/html", body: `<html lang="en">
+<head><title>Cheap page</title><meta name="description" content="Plain">
+<link rel="canonical" href="/cheap"></head><body>
+<header><a href="/">Home</a><a href="/menu">Menu</a></header>
+<h1>Cheap</h1><p>Some words on the page here.</p>
+<article><a href="https://www.instagram.example/p/AAA/"><time
+ datetime="2026-11-30T08:00:00Z">30 Nov</time></a></article>
+<a href="/deep">Deep</a><form><input name=q></form>
+<footer><a href="https://www.instagram.com/sand.cafe/">Instagram</a>
+<a href="https://wa.me/971500000000">WhatsApp</a></footer>
+</body></html>` };
   void base;
   return { type: "text/html", status: 404, body: "<h1>Not found</h1>" };
 }

@@ -41,6 +41,14 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
   - how: given
   - when: 2027-02-17
 
+## Coverage
+
+- home: read 1 of 1
+- service: read 6 of 6
+- about: read 1 of 1
+- contact: read 1 of 1
+- guide: read 2 of 2
+
 ## Findings
 
 - F1: The name has two Arabic forms (level 3, wrong name).

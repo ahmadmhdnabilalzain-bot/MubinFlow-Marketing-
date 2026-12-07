@@ -2,7 +2,7 @@
 // measures it. The real form is the browser package; the off form
 // refuses with `not-connected`.
 import type {
-  MarketingSiteOutput, MarketingSiteView,
+  MarketingPageReadResult, MarketingSiteOutput, MarketingSiteView,
 } from "@payroll/contract";
 import type { MarketingAnswer } from "./common";
 
@@ -19,6 +19,16 @@ export type MarketingSiteRequest = {
   allowed: readonly string[];
 };
 
+/** A cheap read of pages: no picture. At most `batch` addresses. */
+export type MarketingSiteReadRequest = {
+  addresses: readonly string[]; allowed: readonly string[];
+};
+
+/** A file of the site (its map, its robots file), read as text. */
+export type MarketingSiteTextRequest = {
+  address: string; allowed: readonly string[];
+};
+
 type R<T extends object> = Promise<MarketingAnswer<T, MarketingSiteCode>>;
 
 /** The site viewer. */
@@ -27,4 +37,11 @@ export interface MarketingSite {
    * and the facts measured in it. Nothing is typed into the page. */
   look(client: string, request: MarketingSiteRequest):
   R<{ looked: MarketingSiteOutput }>;
+  /** Reads pages cheaply (text, headings, links, forms, metadata; no
+   * picture). One result for each address, in order. */
+  read(client: string, request: MarketingSiteReadRequest):
+  R<{ reads: MarketingPageReadResult[] }>;
+  /** Reads a file of the site as text, at most 2 MB of it. */
+  text(client: string, request: MarketingSiteTextRequest):
+  R<{ text: string; status: number }>;
 }

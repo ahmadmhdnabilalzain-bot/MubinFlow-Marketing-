@@ -1,2 +1,3 @@
-export { createSiteLook, type SiteLookOptions } from "./look";
+export { createSiteLook } from "./look";
+export { type SiteLookOptions } from "./session";
 export { findChromium } from "./chromium";

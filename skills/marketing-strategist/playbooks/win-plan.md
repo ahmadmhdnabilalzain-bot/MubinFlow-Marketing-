@@ -14,8 +14,9 @@ library's note on whether the choice widened.
 ## Steps
 
 1. Read the field: speciality, grade, city, and whether the leaders
-   were widened. Done when the first section says so, in the library's
-   own words.
+   were widened. Study five leaders; the host refuses fewer unless the
+   dossier's `trail` shows twelve or more businesses considered. Done
+   when the first section says so, in the library's own words.
 2. For each leader, say where it is strong: in one figure computed by
    the host (`public_read` measures: posts a week, engagement median,
    the best pieces) with the reading it rests on, where the dossier

@@ -166,6 +166,82 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
+**FINAL STATE AT THE MOVE (2026-12-07, 11:00 UTC). This block
+overrides the items below where they differ.** Every sub-session
+of the old account has stopped; none will push again. `main`
+holds pull request 2 and the final join (`claude/final-join`):
+the lapsed-Meta fall-through for public figures (the last fix of
+`claude/p1-join`), `claude/p6-road` and `claude/p1-coverage`,
+after the lead's own full check. `claude/int-b` is superseded
+(main has the newer composition). Two branches stay OUT of main
+and are the next lead's first work:
+
+- `claude/p1-proposal` (tip f9cdb378, part S). Built: the
+  proposal part of the recommendation (450 and 90 words; the
+  table of all eight platforms with in or out and a reason; two,
+  three and four platforms by option; four kinds in each option
+  or a left-out line; target rows never empty), the appendix
+  built by the host, the client's and the pilot's pages showing
+  the proposal first, blocking lines in the account manager's
+  checks and the sign-off, refusal proofs. NOT green: the road's
+  walk (`packages/road` `road.test.ts`, steps 4 to 14) refuses
+  the recommendation at the road client's ceilings (AED 800 for
+  boosting, the plan kit shapes for 1500 of content); read the
+  refusal in the road's log and fix the shared kit
+  (`packages/pilot/tests/kit.ts`). Not built: decision 7 (Arabic
+  only on the two grounds, `LEDGER.md` 4bm), decision 8 (nothing
+  about agents, runs or cost before a client, 4bn), the totals in
+  the proposal (4bo); no web render test for the new components;
+  the platform reasons are not checked against the packs.
+- `claude/p2-prices-shown` (tip b029a102; it already contains
+  `claude/p1-proposal` 32628e3e and main). Built: the bases
+  (price table, measured, demonstration), whole-dirham prices at
+  five times, an option's figures (each line's cost plus its share
+  of the account's month), the totals and category fields with
+  host checks, the account and study rows of the cost table, the
+  measurement scripts and how to run them
+  (`packages/pilot/scripts/README.md`). Its only failing test is
+  part S's site-only test (fixed in f9cdb378). NOT done: every
+  measurement with real models (blocked by the model allowance;
+  about 300 to 600 US dollars: ask the owner), the committed seed
+  table, machine seconds and the rates table, services' monthly
+  costs, the operator's and the cheaper-model tables, the scripted
+  totals proof.
+- Join order for the next lead: take `claude/p1-proposal`, fix
+  the road walk, merge `claude/p2-prices-shown`, then build
+  decisions 7, 8 and the totals; one full check; merge.
+
+`claude/p1-coverage` (merged) left NOT built: the observed
+language of the client's posts; the five choices with their
+defaults and the six tick boxes on the set-up screen (`LEDGER.md`
+4bp to 4br) and their settings; removing the questions section,
+the questions view and the pilot's questions file; the full looks
+(pictures, phone and desktop) are planned by `site_survey plan`
+but not made by the host; a check that each leader's linked
+profiles were read; the survey runs inside `saveDetails` and
+should be a queued job. Built: the site's map and a cheap read of
+every page up to 150, page kinds and languages, accounts linked
+in headers and footers kept and shown "found on the site", public
+profiles kept as observed, coverage counts checked against the
+host's, five leaders (or a trail of twelve), proofs.
+
+FIRST FIX: `packages/edit` `tests/loudnorm.test.ts` fails about
+one run in three. Its pink noise is random and, after the two
+loudness passes and the AAC encoder, the true peak sometimes ends
+0.1 to 1.5 dB over the limit (a fixed seed made the loud case fail
+every time; a sample limiter after loudnorm made it worse). The
+platform's checker refuses such a file, so nothing wrong is
+published, but finishing must meet the limit: measure the true
+peak after encoding and lower the gain until it does. The final
+join merged on a full check that passed.
+
+`claude/p6-road` (merged) fixed the picture join (the queued act
+now carries the picture profiles). Still open there: posts are
+made only from finishing acts and the rules never lead a
+generated picture to one; the next month's calendar is refused
+for naming the learning note; Meta's return address; a dossier
+with Meta on from the start; the viewer not connected on the host.
+
 **HANDOVER TO A NEW ACCOUNT (2026-12-07, 09:30 UTC). READ THIS
 FIRST.** The owner is moving to another account and carries on
 from there. A new lead cannot reach this account's sub-sessions:

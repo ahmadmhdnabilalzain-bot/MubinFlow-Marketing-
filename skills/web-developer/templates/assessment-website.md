@@ -24,6 +24,15 @@ How: `seen` with `site_look` (say desktop or mobile); `read` from a
 page or a search; `given` at intake. One line for each look, so the
 two views of one page are two lines.
 
+## Coverage
+
+One row for each kind of page the site has (home, service, about,
+contact, guide, legal, other): how many were read of how many exist,
+the host's own numbers from `site_survey`. A service line that reads
+fewer than all is returned.
+
+- <kind>: read <N> of <M>
+
 ## Findings
 - F1 (observed, high): <one plain sentence>. Evidence: <the looked
   line, the fact, the number>.

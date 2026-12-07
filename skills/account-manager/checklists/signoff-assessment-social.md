@@ -31,4 +31,13 @@ and due date, and the assessment is returned.
 12. [ ] A claim or offer in an account's posts is flagged under the
         compliance pack, not judged here.
 
+13. [ ] **Blocking.** `coverage` reads N of M pages for each kind as
+        `site_survey` gives them, and every service page was read. An
+        assessment that judged the site from fewer than every service
+        page is returned.
+14. [ ] **Blocking.** Every profile the client's own site links is in
+        `looked` with what its public page showed, or "not visible
+        without an account". An assessment that says no account is
+        known while the site links one is returned.
+
 Sign when all pass; fill the Sign-off line in the same step.

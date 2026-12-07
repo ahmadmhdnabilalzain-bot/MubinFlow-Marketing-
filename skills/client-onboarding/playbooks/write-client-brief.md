@@ -53,6 +53,13 @@ Output: `client-brief` using
    the client forbids. Each is stated, observed or assumed; where the
    intake is silent, write "Not known:" and the question that finds it
    (ask once, through the account manager).
+   Read `site_survey` (`accounts`, then `profile` of each) before you
+   write the channels: every social profile, maps listing, messaging
+   number or app the client's own site links in its header or footer
+   is the client's account, found by the host with the page it was
+   found on. Write each as "linked from the site" and ask the client
+   to confirm it. Never write that no account is known while the site
+   links one: the host refuses such a brief.
 7. Add the brand inventory result and the access status. Done when
    missing items have owners.
 8. Add the baseline section once the snapshot is done (see

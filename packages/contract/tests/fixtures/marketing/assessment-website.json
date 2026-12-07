@@ -150,6 +150,13 @@
       "o1",
       "o2",
       "o3"
+    ],
+    "coverage": [
+      { "kind": "home", "read": 1, "of": 1 },
+      { "kind": "service", "read": 6, "of": 6 },
+      { "kind": "about", "read": 1, "of": 1 },
+      { "kind": "contact", "read": 1, "of": 1 },
+      { "kind": "guide", "read": 2, "of": 2 }
     ]
   }
 }

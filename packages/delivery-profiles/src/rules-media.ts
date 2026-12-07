@@ -57,8 +57,10 @@ export function loudnessRules(m: Measured, p: P): Finding[] {
   const out: Finding[] = [];
   const off = m.loudness.integratedLufs - l.targetLufs;
   if (Math.abs(off) > l.toleranceLu) out.push(f("loudness", `loudness is `
-    + `${n(m.loudness.integratedLufs)} LUFS; the target is ${l.targetLufs}`
-    + ` LUFS within ${l.toleranceLu} LU`));
+    + `${n(m.loudness.integratedLufs)} LUFS, ${off < 0 ? "quieter"
+      : "louder"} than the target of ${l.targetLufs} LUFS by more than `
+    + `${l.toleranceLu} LU${l.toleranceJudgement ? " (a judgement)" : ""}`
+    + ` (${l.toleranceBasis ?? "the profile's own"})`));
   if (m.loudness.truePeakDb > l.maxTruePeakDb) out.push(f("loudness",
     `peak is ${n(m.loudness.truePeakDb)} dB; the limit is `
     + `${l.maxTruePeakDb} dB`));

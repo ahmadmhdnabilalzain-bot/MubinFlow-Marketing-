@@ -21,6 +21,14 @@
 - Results for "tharwa advisory"; web search; read; 2026-12-06 09:44
 - Rough indexed count, `site:` search; web search; read; 2026-12-06 09:47
 
+## Coverage
+
+- home: read 1 of 1
+- service: read 6 of 6
+- about: read 1 of 1
+- contact: read 1 of 1
+- guide: read 2 of 2
+
 ## Findings
 - F1 (observed, high): One Services page carries VAT, corporate tax and
   bookkeeping. Evidence: Three H2 headings, 410 words, one title; looked row 4.
