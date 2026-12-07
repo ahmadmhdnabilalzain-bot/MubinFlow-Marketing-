@@ -18,7 +18,7 @@ export type RunPlan = {
  * host for the client; the host decides what each is. */
 export type AgentRunDeps = {
   plan(u: Unit): RunPlan;
-  runner(u: Unit, more: (n: Need) => Promise<boolean>): MarketingRunner;
+  runner(u: Unit, ctx: RunContext): MarketingRunner;
   tools(u: Unit): Parameters<MarketingRunner["run"]>[1]["tools"];
 };
 
@@ -33,7 +33,7 @@ export function agentRunHandler(d: AgentRunDeps): Handler {
       costCeilingMicros: d.plan(u).costCeilingMicros }),
     run: async (u: Unit, ctx: RunContext): Promise<Outcome> => {
       const task = (u.payload as { task: MarketingTask }).task;
-      const r = await d.runner(u, ctx.more).run(u.client,
+      const r = await d.runner(u, ctx).run(u.client,
         { task, tools: d.tools(u) });
       if (!r.ok) return { ok: false, cause: `${r.code}: ${r.message}`,
         retryable: r.code === "unavailable" };

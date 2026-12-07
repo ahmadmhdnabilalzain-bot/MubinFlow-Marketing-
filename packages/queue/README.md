@@ -7,23 +7,28 @@ rows apart by rule of the database.
 
 ## What is here
 
-| File | What it does |
-|---|---|
-| `sql/001_queue.sql` | units, round-robin memory, vendor limits, usage buckets, slow-down, budgets |
-| `src/units.ts` | `enqueue` (a key held twice answers the first), `getUnit`, `unitsOf` |
-| `src/claim.ts` | `claim`: caps, priority, round-robin by client; lapsed leases put back |
-| `src/lease.ts` | `heartbeat`, `complete`, `fail`, `putBack`, `hold`, `releaseHeld` |
-| `src/limits.ts` | limits as data, `reserve`/`refund`, `slowDown`, `whenFree` |
-| `src/budget.ts` | a budget for each client and Gulf day: reserve, settle |
-| `src/execute.ts` | one unit: budget, limits, handler, settle; `intervalBeat` |
-| `src/worker.ts` | `workRound`, `runWorker` (any number of processes) |
-| `src/agent-handler.ts` | the kind `agent-run` through the runner's port |
-| `src/metered-session.ts` | the model provider's metered interface as a `ModelSession` |
-| `src/choose-session.ts` | metered with a stored key, else the present way, and says which |
-| `src/isolation.ts` | row-level rules, `asClient`, `asOperator` |
-| `src/client-blobs.ts` | a client reaches only its own prefix in the object store |
-| `src/sim/` | the load proof's day, workload and audit |
-| `data/` | vendor limits and model prices, each with page and date |
+- `sql/001_queue.sql`: units, the round-robin's memory, vendor
+  limits, usage buckets, slow-down, budgets.
+- `src/units.ts`: `enqueue` (a key held twice answers the first),
+  `getUnit`, `unitsOf`.
+- `src/claim.ts`: `claim` (caps, priority, round-robin by client; units
+  of a lapsed lease are put back first).
+- `src/lease.ts`: `heartbeat`, `complete`, `fail`, `putBack`, `hold`,
+  `releaseHeld`.
+- `src/limits.ts`: limits as data, `reserve`, `refund`, `slowDown`,
+  `whenFree`.
+- `src/budget.ts`: a budget for each client and Gulf day.
+- `src/execute.ts`: one unit (budget, limits, handler, settling),
+  `takeMore`, `intervalBeat`.
+- `src/worker.ts`: `workRound`, `runWorker`; any number of processes.
+- `src/agent-handler.ts`: the kind `agent-run` through the runner's
+  port.
+- `src/metered-session.ts`: the model provider's metered interface as
+  a `ModelSession`; `src/choose-session.ts` picks it and says which.
+- `src/isolation.ts`: row-level rules, `asClient`, `asOperator`.
+- `src/client-blobs.ts`: a client reaches only its own file prefix.
+- `src/sim/`: the load proof's day, workload and audit.
+- `data/`: vendor limits and model prices, each with page and date.
 
 ## The promises, and where each is proved
 
