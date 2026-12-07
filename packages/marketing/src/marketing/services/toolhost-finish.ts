@@ -111,9 +111,10 @@ async function work(env: MarketingToolEnv, i: Input, j: FinishJob):
     `the act was not recorded: ${kept.message}`.slice(0, 500) };
 }
 
-/** The act as a record: engine, device, machine time and file. An act
- * that ran again after a restart is recorded once: the record of the
- * same job (its start instant) stands. */
+/** The act as a record: engine, device, machine time and file. The
+ * queue settles a unit once, and the record is made when the act
+ * ends, so an act lost in a render leaves no record until it runs
+ * again. */
 async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
   const { client } = env.run;
   const id = await marketingPieceIdFor(env.ports.store, client, i.piece,
@@ -121,9 +122,6 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
   const pass = MARKETING_FINISH_PASS[j.act];
   const had = (await marketingActsOf(env.ports.store, client, id))
     .filter((a) => a.pass === pass);
-  if (had.some((a) => a.at === j.at && a.act === j.act)) {
-    return { ok: true as const };
-  }
   const n = had.length + 1;
   const bad = j.state !== "done" || j.looked === "problem";
   const file = j.out?.file ?? j.out?.frames[0]?.ref;
