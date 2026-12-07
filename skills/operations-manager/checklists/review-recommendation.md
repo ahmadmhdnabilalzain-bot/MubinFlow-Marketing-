@@ -33,7 +33,7 @@ director signs. You do not rewrite another discipline's content.
 8. [!] Each of the nine assessments is in `whatWeSaw` with its
        version, and each is signed; the recommendation does not
        repeat what an assessment says as if newly found.
-9. [!] No number is promised as a result; no claim of compliance.
+9. [!] No result is guaranteed; no claim of compliance.
 10. [ ] The note names one thing you would change first, if any.
 
 Position wording, one of: `agree`; `change: <what and why>`;
