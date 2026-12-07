@@ -10,6 +10,12 @@ import {
 } from "./status-moves";
 import type { MarketingMove, MarketingMoveFacts } from "./status-moves";
 import {
+  marketingReturnPoints,
+  marketingReviewPoints,
+  marketingSignPoints,
+  marketingSignerOnly,
+} from "./points";
+import {
   marketingClientApprove,
   marketingRelease,
   marketingShow,
@@ -57,9 +63,7 @@ function review(c: Ctx, m: Move<"review">): Out {
     return no("already-reviewed", `${m.by} has already reviewed it.`);
   }
   const bad = badDate(c, m.date);
-  if (bad) return bad;
-  const { kind: _kind, ...rest } = m;
-  return done(c.env, { reviews: [...c.env.reviews, rest] });
+  return bad ?? marketingReviewPoints(c, m);
 }
 
 function decider(c: Ctx, by: MarketingAgentId): Out | null {
@@ -70,21 +74,35 @@ function decider(c: Ctx, by: MarketingAgentId): Out | null {
   return null;
 }
 
-function signOff(c: Ctx, m: Move<"sign-off">): Out {
-  const bad = decider(c, m.by) ?? badDate(c, m.date);
-  if (bad) return bad;
+/** What the reviewers owe a sign-off: every required review, each one
+ * agreeing. After two returns the reviewers are not asked again: only
+ * the Arabic editor's review stands, where the host needs it. */
+function reviewsProblem(c: Ctx): Out | null {
   const have = c.env.reviews.map((r) => r.by);
-  if (!c.required.every((r) => have.includes(r as MarketingAgentId))) {
+  const need = marketingSignerOnly(c.env)
+    ? c.required.filter((r) => r === MARKETING_ARABIC_REVIEWER)
+    : c.required;
+  if (!need.every((r) => have.includes(r as MarketingAgentId))) {
     return no("reviews-missing", "A required review is still missing.");
   }
-  const asked = c.env.reviews.find((r) => r.verdict !== "agree");
-  if (asked) {
-    return no("reviews-ask-change", `${asked.by} asks for a change `
-      + "on this version, so it cannot be signed off.");
+  const asked = marketingSignerOnly(c.env) ? undefined
+    : c.env.reviews.find((r) => r.verdict !== "agree");
+  return asked ? no("reviews-ask-change", `${asked.by} asks for a change `
+    + "on this version, so it cannot be signed off.") : null;
+}
+
+function signOff(c: Ctx, m: Move<"sign-off">): Out {
+  const bad = decider(c, m.by) ?? badDate(c, m.date) ?? reviewsProblem(c);
+  if (bad) return bad;
+  const kept = marketingSignPoints(c.env, m.by, m.recorded ?? []);
+  if ("missing" in kept) {
+    return no("points-unrecorded", "Record each open point as an open "
+      + `item with an owner and a date: ${kept.missing.join(", ")}.`);
   }
   return done(c.env, {
     status: "signed-off",
     signOff: { by: m.by, date: m.date },
+    ...(c.env.ledger === undefined ? {} : { ledger: kept.ledger }),
   });
 }
 
@@ -105,7 +123,8 @@ function approverReturn(c: Ctx, m: Move<"return">): Out {
 function giveBack(c: Ctx, m: Move<"return">): Out {
   if (c.env.status === "signed-off") return approverReturn(c, m);
   const bad = decider(c, m.by) ?? badDate(c, m.date);
-  return bad ?? done(c.env, { status: "changes-requested" });
+  return bad ?? done(c.env, { status: "changes-requested",
+    ...marketingReturnPoints(c.env, m.by, m.items ?? []) });
 }
 
 function approve(c: Ctx, m: Move<"approve">): Out {
