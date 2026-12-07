@@ -52,6 +52,11 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
   prompt. Re-anchor from the last accepted still instead of extending the
   extension; extend once or twice, then start afresh from an accepted
   frame [S23].
+- A series where each picture is edited from the last: small changes
+  (a prop, a colour) may chain; a new room or pose is edited from the
+  anchor, not from the previous picture, because each pass can shift
+  colour and softness and the shifts add up [S23][judgment]. Audit each
+  edit at full zoom before the next one starts.
 - Two models in one piece (a still from one, motion from another): the
   still is the anchor; test that the second model keeps the product.
 - The client supplies one low-quality picture: ask for more pictures (the

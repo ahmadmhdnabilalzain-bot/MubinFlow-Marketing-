@@ -16,8 +16,9 @@ none is the answer to every job.
 
 - Pictures where the layout, the real product or an edit must hold:
   GPT Image 2.6.
-- Pictures where many references, a character across edits or a real place
-  matter, and film frames: Nano Banana 2.1.
+- Pictures where many references, an edit of an accepted picture or a
+  real place matter: Nano Banana 2.1. The first face of an invented
+  person is not its job (see "The rest of the catalogue").
 - Film, from a still, from references or from words, with sound:
   Seedance 2.5.
 
@@ -65,9 +66,11 @@ none is the answer to every job.
   fetch a person.
 - Every output carries C2PA Content Credentials and a SynthID mark [S3].
   Never strip either (SKILL.md, Never).
-- Strengths: many references with roles, a character kept across edits,
-  conversational edits ("change only the shirt"), wide and tall formats,
-  cheap drafts at a small size [S3][S4].
+- Strengths: many references with roles, conversational edits ("change
+  only the shirt"), wide and tall formats [S3][S4]. Google says 2.1 keeps
+  a character across multi-turn edits [S5]; the first face is still made
+  elsewhere (below). The smallest size listed for 2.1 is 1K [S5]; the
+  512 px draft belongs to Nano Banana 2 [S4] and is not confirmed for 2.1.
 - Limits: on the board read it ranks below GPT Image 2.6 and several others
   (`docs/research/s4-sb-leaders.md`) [judgment]; Higgsfield's guide advises
   against generating a person from scratch with the Pro model because
@@ -109,17 +112,32 @@ none is the answer to every job.
 - Limits: timestamps are time budgets, not edit points; subtitles, signs
   and exact figures need prepared material and post-production [S7].
 
-## The rest of the catalogue, as second opinions
+## The rest of the catalogue
 
-Higgsfield's own routing: exact text or layout, GPT Image; a person, Soul
-2.0 or Seedream Pro or a trained character; vector and brand, Recraft;
-film frames, Soul Cinema; extreme tall or wide formats, Grok Imagine; an
-end-frame clip with audio, Veo 3.1 Lite or the Seedance family; a sound-
-critical brief, compare HappyHorse; a transferred performance, motion
-control [S23]. Kling 4.0 and its Flash version exist for film [S24].
-Use these when the first choice fails twice for one kind of job
+Higgsfield's own routing [S23]:
+
+- Exact text or layout: GPT Image. Its page names 2.5, was dated 2026-11-01
+  and so predates 2.6 (2026-11-05 [S24]): not confirmed for 2.6.
+- A new person: Soul 2.0. A recurring person: a Soul ID into Soul 2.0.
+  A real photograph edited so the person stays the same: Seedream 5.0
+  Pro. These are first choices for a person, not fall-backs.
+- Vector and brand: Recraft. Film frames: Soul Cinema. Extreme tall or
+  wide formats (1:2, 2:1): Grok Imagine.
+- An end-frame clip: Veo 3.1 Lite (silent unless audio is enabled) or the
+  Seedance family. A sound-critical brief: compare HappyHorse. A
+  transferred performance: motion control. Kling 4.0 and its Flash
+  version also exist for film [S24].
+
+For the other kinds of job, use these when the first choice fails twice
 (see [after a refusal](../playbooks/after-a-refusal.md)), and name the
 reason in `why`.
+
+## Where a model is offered
+
+The changelog says Seedance 2.5, Flash, Draft Mode and 4K are not offered
+in the US [S24]. It says nothing about the UAE: whether the account's
+region offers each model is not confirmed. The host's model list for the
+account decides what the plan may name.
 
 ## What no model here does
 

@@ -10,15 +10,17 @@ generator's craft. Dress, settings and gestures have their own file:
 
 ## Language
 
-1. Arabic lettering is never asked of a model: a model that renders Latin
-   text well can still break Arabic joining, direction and marks, and no
-   page read states otherwise [judgment]. The renderer lays Arabic from the
-   `arabic-brand-sheet`; the plan places clean areas on the right half of
-   the frame where the eye starts [judgment].
+1. Arabic lettering is never asked of a model: Latin text can render well
+   while Arabic joining, direction and marks break, and no test of the
+   brand's own lettering has been read [judgment]. One maker (ByteDance,
+   for Seedream 5.0 Pro) claims native Arabic text rendering [S24]: a
+   maker's claim, untested here, so the policy stands. The renderer lays
+   Arabic from the `arabic-brand-sheet`; the plan places clean areas on
+   the right half of the frame where the eye starts [judgment].
 2. Arabic speech to camera takes Route A: the voice is made first and the
-   clip follows it (see speech to camera). The maker's guide shows dialogue
-   examples in English, Chinese and Japanese only [S7]: Gulf Arabic in the
-   film pass is not found.
+   clip follows it (see speech to camera). The maker's guide treats Chinese
+   as the default dialogue language and shows English and Japanese
+   examples [S7]: Gulf Arabic in the film pass is not found.
 3. Layouts are designed for right-to-left reading: the subject's gaze and
    motion lead toward the left, where the Arabic eye ends; so a push-in or
    a walk goes right to left in an Arabic version [judgment]. Do not flip
