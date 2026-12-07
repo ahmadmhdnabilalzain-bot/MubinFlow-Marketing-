@@ -137,8 +137,9 @@ messages` (and `instagram_business_basic`), webhook subscriptions, a
 `MetaOptions.redirectUris`), `signIn.complete` (the same seat and
 `expectedHandle` or `expectedPage` are required; the `state` is
 claimed once, then the code is exchanged, then the long-lived token,
-then `link`, and `lapsesOn` is noted), `signIn.due` and `signIn.renew` (exchanges the token
-again; whether Meta extends it is read from its answer: `extended`).
+then `link`, and `lapsesOn` is noted), `signIn.due` and
+`signIn.renew` (exchanges the token again; whether Meta extends it is
+read from its answer: `extended`).
 The id and secret are sealed under purpose `platform-app` and given
 by `app: { holder, idRef, secretRef, adapter }`. The Login pages
 (read again 2026-12-07) show both exchanges as GET with the
