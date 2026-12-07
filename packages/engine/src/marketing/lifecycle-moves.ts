@@ -34,6 +34,9 @@ export type MarketingStep = {
   /** The week or the thing (slot, campaign, event) it is made for. */
   key?: string;
   by: MarketingAgentId | "person" | "client";
+  /** On a sign-off: the reviewers of the row not asked, because the
+   * client's scope excuses them. The signer's words say who. */
+  excused?: string[];
   person?: "client";
   screen?: MarketingScreenId;
   standing?: string;
@@ -117,7 +120,10 @@ function inReview(d: D, e: Entry, f: F): Out {
   const pending = marketingSignerOnly(d) ? left.filter((r) => r === ED)
     : left;
   if (pending.length > 0) return pending.map((r) => step(d, "review", r));
-  return e.signOff === null ? [] : [step(d, "sign-off", e.signOff)];
+  if (e.signOff === null) return [];
+  const excused = e.reviewers.filter((r) => r !== ED && !asked.includes(r));
+  return [{ ...step(d, "sign-off", e.signOff),
+    ...(excused.length === 0 ? {} : { excused }) }];
 }
 
 /** The agent that shows a document to the client: its producer, when
