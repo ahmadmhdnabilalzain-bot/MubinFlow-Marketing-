@@ -4,9 +4,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  marketingStudioRender, marketingStudioValidate,
+  marketingStudioRender, marketingStudioStill, marketingStudioValidate,
 } from "@payroll/marketing-studio";
-import { ff, frameAt } from "./ff";
+import { ff } from "./ff";
 import { withSoundEvents } from "./sound-events";
 import { studioRoot } from "./studio-root";
 import type { RouteInput, RouteMade, RouteRefused } from "./types";
@@ -81,24 +81,33 @@ Promise<RouteMade | RouteRefused> {
   const why = refusal(source, file, i);
   if (why) return { ok: false, message: why };
   const film = path.join(i.work, "composition.mp4");
+  if (i.mode === "stills") return stillsOf(file, source, i);
   try {
     await marketingStudioRender(file, film, i.opts.workers);
   } catch (e) {
     return { ok: false, message: String((e as Error).message).slice(0, 500) };
   }
-  if (i.mode === "stills") return stillsOf(film, i);
   if (i.mode === "final") return { ok: true, blocked: [], frames: [], film };
   const draft = path.join(i.work, "composition-draft.mp4");
   await halve(film, draft);
   return { ok: true, blocked: [], frames: [], film: draft };
 }
 
-async function stillsOf(film: string, i: RouteInput): Promise<RouteMade> {
+/** Stills straight from the page, lossless: no film is made, so the
+ * PNG is what the composition draws and not a frame of an encode. */
+async function stillsOf(file: string, source: string, i: RouteInput):
+  Promise<RouteMade | RouteRefused> {
+  const fps = (JSON.parse(source) as Comp).canvas?.fps ?? 30;
   const frames = [];
-  for (const t of i.times) {
-    const f = path.join(i.work, `still-${t}.png`);
-    fs.writeFileSync(f, await frameAt(film, t));
-    frames.push({ path: f, atMs: Math.round(t * 1000) });
+  try {
+    for (const t of i.times) {
+      const f = path.join(i.work, `still-${t}.png`);
+      fs.writeFileSync(f, await marketingStudioStill(file,
+        Math.round(t * fps), i.opts.workers));
+      frames.push({ path: f, atMs: Math.round(t * 1000) });
+    }
+  } catch (e) {
+    return { ok: false, message: String((e as Error).message).slice(0, 500) };
   }
   return { ok: true, blocked: [], frames };
 }

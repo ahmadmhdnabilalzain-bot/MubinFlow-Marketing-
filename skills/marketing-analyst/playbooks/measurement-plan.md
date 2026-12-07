@@ -51,7 +51,19 @@ The plan is written twice (order of work in the hand-offs standard).
     has a test (debug view, test order, test call).
 12. **Submit to the Account Manager** for sign-off. Done on sign-off.
 
+## Targets
+
+The plan's "Growth targets" show the rows of the tier the client chose,
+as the machine's record holds them (`targets_project` made them: you
+or the performance lead call it for each tier). Copy the rows
+unchanged; re-read the client's results each week with `platform_read`
+and judge standing against `low`, never against `high`.
+
 ## Decision points
+- A figure the client brief marks "Not known:" is no value, never 0
+  and never a placeholder: do not compute with it, carry the "Not
+  known:" and who is asked into your own document, and say what the
+  work does meanwhile.
 - **Offline outcome rule.** If more than about 30% of outcomes arrive by
   phone or WhatsApp `[judgment]`, plan call tracking and a click-to-chat
   parameter first; web events alone will mislead.

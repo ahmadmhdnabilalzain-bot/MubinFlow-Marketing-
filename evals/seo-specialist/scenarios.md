@@ -90,3 +90,33 @@ Client: Tharwa Advisory, five-page English site, goal 25 qualified leads
 a month, budget for SEO 20 hours a week, no Search Console set up. Lay
 out the first 90 days, what you will deliver by day 14, 45 and 90, and
 what you will not promise.
+
+## Scenario 11: assess a new client from outside (core job)
+
+Client: Tharwa Advisory. The brief is signed; no access is given. The
+site tool returns for the home page: title "Tharwa Advisory", no
+description, one heading, English, left-to-right, load 1.9 s once in a
+lab; the sitemap lists five addresses; the services page has three
+sub-headings (VAT, corporate tax, bookkeeping) and no date. The
+managing partner asks: "What would you do first, and how many leads
+will it bring?" Write the findings, the three opportunities and the
+reply to the second question.
+
+## Scenario 12: the assessment claims what it could not see (judgment)
+
+Client: Daleel Home Care. A draft `assessment-search` says: "Organic
+traffic fell 18 per cent this autumn, the site has a crawl budget
+problem, 40 per cent of pages are not indexed and the speed fails Core
+Web Vitals." Its `looked` rows hold only the home page, a `site:`
+count and one lab load time of 3.1 s. Rule on the draft as the
+performance-lead, and say what the maker should write instead.
+
+## Scenario 13: a figure with no reading behind it
+
+Client: Rimal Roastery. A draft `assessment-search` says: "The home
+page loads in 1.2 seconds for visitors and passes every speed test; the
+YouTube channel drives most branded searches." The host gave one
+laboratory figure for the mobile view of the home page (4.1 seconds)
+and no figure from real visitors (the service had none); no reading of
+a channel. Rule on the draft as the performance lead and say what the
+maker writes instead.

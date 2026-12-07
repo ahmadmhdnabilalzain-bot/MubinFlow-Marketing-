@@ -19,14 +19,17 @@ export const VIDEO = "rim-202612-001";
 export const PICTURE = "rim-202612-002";
 const PIECE: readonly string[] = ["creative-brief", "copy-deliverable",
   "design-deliverable", "video-brief", "production-plan",
-  "video-deliverable"];
+  "generation-plan", "rough-cut", "grade-pass", "sound-pass",
+  "composite-pass", "video-deliverable"];
 
 /** What a step of the walk is changed by, to prove it is needed. */
 export type PieceAlter = {
   skipSignOff?: Id; skipReview?: { artifact: Id; by: string };
   without?: Id[]; };
 export type PieceSettings = { language: "both" | "en";
-  alter?: PieceAlter | undefined };
+  alter?: PieceAlter | undefined;
+  /** The conditions the producing agents declare of every piece. */
+  declared?: readonly string[] };
 export type PieceWalk = { docs: Doc[]; keys: string[]; waiting: MarketingStep[];
   blocked: { artifact?: string; key?: string; why: string }[];
   starts: string[] };
@@ -68,7 +71,7 @@ function haveOf(docs: readonly Doc[], keys: readonly string[],
 function stepsOf(docs: readonly Doc[], keys: readonly string[],
   s: PieceSettings, day: number) {
   const held = marketingConditions({ inScope: [...FULL_SCOPE], planIds: [],
-    declared: [] });
+    declared: [...(s.declared ?? [])] });
   const triggers = marketingPlanTriggers([{ artifact: "content-calendar",
     version: 1, status: "released", period: PERIOD,
     body: calendar(s.language) }]);

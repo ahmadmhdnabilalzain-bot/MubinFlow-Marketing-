@@ -51,6 +51,18 @@ approved offers and events, `copy-deliverable` and
 10. After sign-off, brief the Copywriter, Graphic Designer and
     video work from the calendar rows.
 
+## The first month
+
+A new client's first calendar is not empty while foundations are
+built. Fill it, from week one, with posts that make no claim needing
+proof and need no access: the business and its people, how the work
+is done, answers to questions customers ask, the craft. Posts that
+carry a result, a before-and-after, an endorsement or a regulated
+claim wait for their proof or approval, and the calendar names which.
+State what a strong month one looks like in the readable measures
+(posts published, replies answered, followers gained, enquiries the
+client reports), as targets with their basis, never as a promise.
+
 ## Decision points
 
 - Sensitive dates: nothing promotional on a day of national mourning
@@ -67,6 +79,8 @@ post has a reviewed Arabic caption.
 
 ## Failure modes
 
+- First calendar held back "until the foundations are done". Detect:
+  no post before day 31 and no claim named as the reason.
 - Calendar full on day one, empty by week three: assets late. Detect
   with the five-day asset-status check and cut early.
 - All posts on the same weekday: reach clusters; spread.

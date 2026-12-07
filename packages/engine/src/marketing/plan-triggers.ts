@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   MARKETING_CAMPAIGN_DOCUMENTS, MARKETING_PIECE_DECLARES,
+  MARKETING_STARTS_ON,
   MARKETING_PIECE_DOCUMENTS, MARKETING_PIECE_KINDS,
   MARKETING_PIECE_LANGUAGES, MarketingPeriod,
 } from "@payroll/contract";
@@ -22,6 +23,7 @@ const Released = z.object({
   version: z.number().int().min(1),
   status: z.string(),
   period: MarketingPeriod,
+  key: z.string().optional(),
   body: z.unknown(),
 });
 const Slots = z.object({ postSlots: z.array(z.object({
@@ -115,6 +117,7 @@ function slotsOf(d: z.output<typeof Released>, body: z.output<typeof Slots>):
   { rows: Row[]; blocked: MarketingSlotBlock[] } {
   const types = said(body.postContent, "contentType");
   const langs = said(body.postMessage, "language");
+  const made = said(body.postContent, "made");
   const count = new Map<string, number>();
   for (const x of body.postSlots) {
     count.set(keyOf(x.id), (count.get(keyOf(x.id)) ?? 0) + 1);
@@ -135,8 +138,12 @@ function slotsOf(d: z.output<typeof Released>, body: z.output<typeof Slots>):
       blocked.push({ artifact: "content-calendar", version: d.version,
         period: d.period, key, why: `The slot starts nothing: ${why}.` });
     } else {
+      // The creative brief's choice, written in the calendar: a piece
+      // made by a model declares it, and starts its generation plan.
+      const generated = (made.get(x.id) ?? []).includes("generated");
       rows.push({ key, artifacts: MARKETING_PIECE_DOCUMENTS[said_.kind],
-        conditions: said_.conditions });
+        conditions: generated ? [...said_.conditions,
+          "piece-is-generated"].sort() : said_.conditions });
     }
   }
   return { rows, blocked };
@@ -157,11 +164,45 @@ function rowsOf(d: z.output<typeof Released>):
   return null;
 }
 
-const releasedOf = (docs: readonly MarketingReleasedDoc[]) =>
+const parsedOf = (docs: readonly MarketingReleasedDoc[]) =>
   (Array.isArray(docs) ? docs : []).map((d) => marketingParse(Released, d))
-    .flatMap((p) => p.ok && p.data.status === "released" ? [p.data] : [])
+    .flatMap((p) => p.ok ? [p.data] : [])
     .sort((a, b) => b.version - a.version
       || a.artifact.localeCompare(b.artifact));
+
+type Rule = { when: "submitted" | "signed-off" | "released";
+  starts: readonly string[];
+  each?: { path: readonly string[]; name: string } };
+const RULES = MARKETING_STARTS_ON as Record<string, readonly Rule[]>;
+const REACHED: Record<Rule["when"], readonly string[]> = {
+  submitted: ["in-review", "signed-off", "released"],
+  "signed-off": ["signed-off", "released"], released: ["released"] };
+
+/** The rows of a table at a path of a body, or none. */
+function tableAt(body: unknown, path: readonly string[]): unknown[] {
+  let at: unknown = body;
+  for (const k of path) {
+    at = (at as Record<string, unknown> | null | undefined)?.[k];
+  }
+  return Array.isArray(at) ? at : [];
+}
+
+/** What a document that has reached a status starts: each document its
+ * row names, with the document's own key, or one for each row of a table
+ * of its body, keyed by the row's name. */
+function startedBy(d: z.output<typeof Released>): Row[] {
+  const out: Row[] = [];
+  for (const rule of RULES[d.artifact] ?? []) {
+    if (!REACHED[rule.when].includes(d.status)) continue;
+    const keys = rule.each
+      ? tableAt(d.body, rule.each.path).map((r) => slug(String(
+        (r as Record<string, unknown> | null)?.[rule.each?.name ?? ""]
+        ?? ""))).filter((k) => k.length > 0)
+      : d.key === undefined ? [] : [d.key];
+    for (const key of keys) out.push({ key, artifacts: rule.starts });
+  }
+  return out;
+}
 
 /** The triggers a client's released documents call for, and the slots
  * that start nothing and why. One trigger for each slot of a released
@@ -175,14 +216,16 @@ export function marketingPlanSlots(docs: readonly MarketingReleasedDoc[]):
   { triggers: MarketingTrigger[]; blocked: MarketingSlotBlock[] } {
   const out = new Map<string, MarketingTrigger>();
   const blocked = new Map<string, MarketingSlotBlock>();
-  for (const d of releasedOf(docs)) {
-    const got = rowsOf(d);
+  for (const d of parsedOf(docs)) {
+    const got = d.status === "released" ? rowsOf(d) : null;
+    const more = startedBy(d);
+    const rows2 = [...(got?.rows ?? []), ...more];
     for (const b of got?.blocked ?? []) {
       if (!blocked.has(`${b.period}/${b.key}`)) {
         blocked.set(`${b.period}/${b.key}`, b);
       }
     }
-    for (const row of got?.rows ?? []) {
+    for (const row of rows2) {
       if (blocked.has(`${d.period}/${row.key}`)) continue;
       for (const artifact of row.artifacts) {
         const id = `${artifact}/${d.period}/${row.key}`;

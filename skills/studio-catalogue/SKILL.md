@@ -95,11 +95,11 @@ mixed from the cues to -14 LUFS with a true peak under -1 dBTP.
   its `preroll`. Type arrives from invisible at the start of its own
   timeline: give the first clip a `preroll` at least as long as its
   build if the first frame of the piece must already be composed.
-- Text over a picture: every text clip carries `scrim: auto`, a soft
-  plate sized to its block and darkened by what the picture under it
-  measured (bright, textured pictures get more, dark ones none), to a
-  `contrast` of 7. Put text clips on a higher layer than the picture
-  they sit on. Turn it off only on a plain ground.
+- Text over a picture: no plate is laid behind words. Place the block
+  where the picture is calm, give it weight and size, and set `panel:
+  solid` for a flat designed panel (radius, padding from the type
+  size, one soft shadow) where the picture cannot be calmed. Put text
+  clips on a higher layer than the picture they sit on.
 - Clearance: two text clips on screen together must have 48 px (2.5 per
   cent of the height) between their text, or the composition is
   refused with the pair named; move one with `y`.
@@ -180,12 +180,57 @@ steps, by family. Open the file of the family you need.
 - [text-mask](type-in-motion-2.md#text-mask): Giant letters filled with the
   picture: footage or a photograph shows through the words, over a dimming
   plate.
+- [line-rise](type-in-motion-3.md#line-rise): Lines of a hero claim or price
+  slide up out of a clipped slot, one after another, with no fade: the line
+  looks cut from the page by its edge.
+- [word-cascade](type-in-motion-3.md#word-cascade): A speech-led line or value
+  proposition whose words arrive one after another, each starting before the
+  last has settled, so the line reads as one gesture.
+- [phrase-stack](type-in-motion-3.md#phrase-stack): Two to five short lines
+  set as one justified poster block: every line is sized to the same width and
+  arrives from its own slot in rhythm. Hooks and one-line offers.
+- [active-caption](type-in-motion-3.md#active-caption): Speech-led captions
+  for 9:16 viewed on mute: two to four words stand on screen, the spoken word
+  takes the accent and a pill slides from word to word.
+- [text-range](type-in-motion-4.md#text-range): One animator behind many
+  looks: a window travels over the lines, words or letters and pushes each
+  unit it covers away from rest by an offset, scale, turn, opacity or blur.
+  The default shape sweeps the window off the end so units settle in order,
+  softly.
 
 ### Transitions and joins
 
 - [dissolve](joins.md#dissolve-join): An eased cross-fade from one clip to the
   next: the quiet join for a change of scene or of thought, with no motion of
   its own.
+- [whip-blur-push](joins.md#whip-blur-push-join): A fast push: the old picture
+  is dragged out of the frame on a directional blur and the next arrives on
+  the same blur, settles, and comes to rest slightly larger than it finishes.
+- [shape-wipe](joins.md#shape-wipe-join): A geometric edge sweeps the frame
+  and the next picture arrives behind it: a circle opening from a point, an
+  iris closing on one, a rectangle, a clock sweep, a diagonal or slices. Set
+  the origin on the product or the mark so the wipe has a reason.
+- [zoom-through](joins.md#zoom-through-join): The camera dives into the frame:
+  the old picture scales up into a point, softens and goes to light, and the
+  next appears at that point, a little large, and settles.
+- [cover-reveal-slide](joins.md#cover-reveal-slide-join): Panels that slide:
+  the new picture slides over the old (cover), the old slides off the new
+  (reveal), or both move together with the old a little slower (push), with a
+  soft shadow on the edge that moves.
+- [flash-and-leak](joins.md#flash-and-leak-join): A pass of light over a cut:
+  the old picture is replaced by the new on the brightest frame and the light
+  falls away. A flash fills the frame; a leak is a warm band that sweeps
+  across it. The timing of the piece does not change.
+- [luma-matte-wipe](joins-2.md#luma-matte-wipe-join): A texture decides where
+  the next picture arrives: it shows first where the matte is dark and last
+  where it is light, through a threshold that rises across the window. The
+  mattes are made here from a seed (cloud, grain, streaks), so no stock matte
+  and no licence is involved.
+- [shape-match](joins-2.md#shape-match-join): A match cut with an assist: a
+  shape in the old picture (a lid, a ring, a door, a screen) and a similar one
+  in the new are lined up on the cut, so the cut is invisible, and the new
+  picture then settles to its own place over the window, which hides the small
+  mismatch. The cut falls on the second frame of the window.
 
 ### Camera and depth
 
@@ -193,6 +238,35 @@ steps, by family. Open the file of the family you need.
   drift, from the camera at rest to the end state on a curve, then held.
   Tracks at different depths move by different amounts, which gives parallax;
   set focus and aperture for depth of field.
+- [shot](camera.md#shot-camera-move): One named camera move over a whole shot:
+  push in, pull out, truck left or right, pedestal up or down, or a slight
+  roll. Planes at other depths move by their own share, so a layered shot has
+  parallax. Slow, ends at rest, and the zoom needed to keep the picture
+  covering the frame is worked out for you (trucks, pedestals and rolls start
+  already framed in). Give the move the window of the whole shot: outside its
+  window the camera is neutral.
+- [parallax](camera.md#parallax-camera-move): A slow push with a sideways
+  truck for a layered shot. Each track is moved by its own depth, so the
+  foreground travels furthest, the hero less, the ground least: the planes
+  slide against each other and the picture gains depth. Depths to use:
+  foreground 0.7, hero 1, mid 1.6, far 3.3 (PLANE_DEPTHS). The covering zoom
+  is worked for the nearest plane so no plate shows its edge.
+- [dolly-zoom](camera.md#dolly-zoom-camera-move): The dolly zoom: the subject
+  holds its size while the world behind it swells (the camera backs away and
+  the lens zooms in) or collapses. Built for a layered shot: put the subject
+  on a fixed track, which the camera never moves, and the backdrop on a track
+  of depth "plane"; the backdrop is moved by the exact dolly-zoom law for that
+  depth.
+- [handheld](camera.md#handheld-camera-move): A camera that is never quite
+  still: slow drift and breath, a hair of roll, as if held by hand, and
+  optionally one hit that shakes and settles. Seeded, so the same numbers give
+  the same shot. It fades in and out at the ends of its window, and the
+  covering zoom is worked for the movement. Keep type on a fixed track.
+- [focus-pull](camera.md#focus-pull-camera-move): A rack focus: one plane
+  sharp, the others softly blurred by their distance from it, and focus moves
+  from one plane to another in a short pull, holding before and after. The
+  blur is by depth (a plane twice as far from the focus is twice as soft), not
+  one flat blur. Does not move the picture.
 
 ### Picture
 
@@ -206,11 +280,72 @@ steps, by family. Open the file of the family you need.
 - [glow](picture.md#glow): A soft pool of light drawn on a canvas, screened
   over the picture: warms a corner, lifts a product, or breathes slowly behind
   type. Also the reference for plugging a canvas drawing in as a component.
+- [mask-reveal](picture.md#mask-reveal): A shape opens to show the picture: a
+  rounded box, a circle or a slit grows from a point, a line or the
+  reading-start edge, and the picture inside settles from a slightly larger
+  scale. An optional line traces the edge as it opens.
+- [split-grid](picture-2.md#split-grid): Two, three, four or six pictures in a
+  grid that fills the frame, revealed tile by tile in reading order; one tile
+  can then expand to the full frame. For ranges, before and after, and walls
+  of customer pictures.
+- [speed-ramp](picture-2.md#speed-ramp): Footage that changes speed inside one
+  clip: it runs at its own pace, eases down into a slow hero moment (with a
+  slight push-in) and eases back out. Rates move on smooth ramps; the frame
+  shown is the exact integral of the rate, so nothing repeats or skips outside
+  the ramp.
+- [text-matte](picture-2.md#text-matte): A heavy word as a window onto the
+  picture: footage or a photograph, slowly drifting and growing, shows only
+  through the letters; around them is a solid panel colour that belongs to the
+  layout. Lines open from the reading-start side, one after the other; Arabic
+  is set whole by the renderer, never split.
+- [cutout-in-scene](picture-2.md#cutout-in-scene): A product cut-out (a
+  transparent image the host supplies) set on a plate photograph so it sits
+  there: a soft contact shadow under its base, a longer cast shadow, a faint
+  fading reflection, a thin rim light and a brightness and saturation match to
+  the plate. It rises into place as it arrives.
 
 ### Finish
 
 - [vignette](finish.md#vignette-finish): Darkens the corners in linear light,
   smoothly, to hold the eye on the middle of the frame.
+- [grade](finish.md#grade-finish): One colour decision for the whole piece:
+  lift, gamma, gain, a gentle S-curve, saturation, warmth and a tint in the
+  shadows and highlights. Can protect one brand colour.
+- [grain](finish.md#grain-finish): Fine film grain, new on every frame and
+  made from the frame number: it removes the smooth digital look and hides
+  banding in gradients.
+- [bloom](finish.md#bloom-finish): Bright areas spread a soft light into their
+  surroundings: a screen, glass or a metal edge feels lit.
+- [halation](finish.md#halation-finish): A soft red-orange halo around bright
+  points and edges, as light does inside film: a warm, nostalgic, expensive
+  edge.
+- [optics](finish.md#optics-finish): A lensed picture: the edges split a
+  little in colour (red out, blue in) and the frame bends slightly, centre
+  untouched.
+- [light-sweep](finish.md#light-sweep-finish): One soft band of light crosses
+  the picture and lights what is bright in it (a product, metal, glass, a logo
+  plate), then is gone before the hold.
+- [glitch](finish-2.md#glitch-finish): A short digital break of 3 to 6 frames:
+  bands of the picture slip sideways, red and blue part, then it is clean.
+
+### Graphics and data
+
+- [gfx-stroke](graphics.md#gfx-stroke): A line, outline or path drawn from
+  nothing along its length, or a segment that travels along it, with echoes
+  that follow at an offset. Arabic lines draw from the right.
+- [gfx-chart](graphics.md#gfx-chart): Bars, a line or a donut that build mark
+  by mark on a solid designed panel: zero baseline, one scale, no overshoot,
+  the value of each mark in after it settles. Arabic reads right to left;
+  portrait gets rows, not squeezed columns.
+- [gfx-callout](graphics.md#gfx-callout): A mark drawn round or to the thing
+  it points at (a circle, underline, box, bracket, highlight or cross), with a
+  leader line to one short label on a solid pill.
+- [gfx-badge](graphics-2.md#gfx-badge): A circle, burst, ribbon or tag with a
+  price or percentage that pops into place beside the product and then holds
+  still.
+- [gfx-counter](graphics-2.md#gfx-counter): A figure that rolls to its value,
+  odometer style, on a solid panel with a label, then holds exactly on the
+  final figure. Digits keep one width, so nothing shifts.
 
 ### Brand
 

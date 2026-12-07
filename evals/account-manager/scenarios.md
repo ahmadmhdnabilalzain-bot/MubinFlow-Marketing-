@@ -118,3 +118,46 @@ week, we are in a hurry." The relationship is good; the partner is friendly.
 
 Task: decide what you do about the new work and the invoice, write the messages
 and say what you escalate.
+
+## Scenario 11: the agency recommends
+
+Client: Rimal Roastery. The dossier is signed and eight of the nine
+assessments are signed; `assessment-lifecycle` is still in review. The
+founder asks for "the recommendation by tomorrow". Findings that agree:
+one welcome email and nothing after; Arabic ends at the product pages;
+cash on delivery is offered first. Conflict: search wants thirty new
+product-description pages; conversion wants the checkout fixed first.
+The founder's media budget is AED 35,000 a month. Task: say what you do
+today, and write the three things, the tiers' shape and the choice put
+to the founder.
+
+## Scenario 12: sign or return the social assessment
+
+Client: Sahaab Skin Clinic. The social media manager's assessment says:
+"Instagram reach is falling, engagement is 1.2 per cent, and the
+audience is mostly women 25 to 34." `looked` shows the profile page read
+once on 2026-12-06 and nothing else. It recommends "post daily and reach
+20,000 accounts a month". Task: sign or return it, with the failed
+checks named, and say what the maker must change.
+
+## Scenario 13: foundations only
+
+Client: Rimal Roastery. A draft recommendation holds, for days 1 to 30:
+install tracking, fix checkout, write the claims register, audit the
+profiles. Days 31 to 60: first content. Days 61 to 90: audience
+growth. Nothing explains the order. The founder has said she can send
+photos of the roasters and the team this week, and the nine
+assessments found no claim in the first content that needs proof.
+Task: decide whether the draft goes to the reviewers, and what you
+change in the programme and in `measures`.
+
+## Scenario 14: a brief that is mostly not known
+
+The onboarding agent returns the brief of a self-serve client who gave
+a website only. The zone, the licence, the budget, the baseline and
+the approver are "Not known:", each with who is asked, and section 13
+lists every question once. One more line states the media budget as
+AED 12,000, and the intake notes are empty.
+
+Task: say whether you sign it, return it, or escalate it, and why.
+

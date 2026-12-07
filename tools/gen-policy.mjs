@@ -122,6 +122,12 @@ function lifecycleRow(stage, a, id) {
     + 'true or false');
   const row = { stage };
   for (const k of ROW_KEYS) if (a[k] !== undefined) row[k] = a[k];
+  if (a.needsFields !== undefined) {
+    need(Array.isArray(a.needsFields) && a.needsFields.every((f) =>
+      typeof f === 'string' && f.length > 0), `lifecycle ${id}: `
+      + 'needsFields is not a list of brief field paths');
+    row.needsFields = a.needsFields;
+  }
   row.cadence = a.cadence;
   row.clientApproval = a.clientApproval;
   if (a.waivedBy !== undefined) row.waivedBy = a.waivedBy;
@@ -142,6 +148,10 @@ function pieceConstants(stages) {
     constant('MARKETING_PIECE_LANGUAGES', p.languages),
     '/** The documents a slot of each kind starts, in order of work. */',
     constant('MARKETING_PIECE_DOCUMENTS', p.documents),
+    '/** Documents that start only where a slot declares one of these. */',
+    constant('MARKETING_PIECE_STARTS_WHEN', p.startsWhen),
+    '/** What a document that has reached a status starts, by its key. */',
+    constant('MARKETING_STARTS_ON', p.startsOn),
     '/** The documents each campaign of a released paid plan starts. */',
     constant('MARKETING_CAMPAIGN_DOCUMENTS', p.campaign),
   ];

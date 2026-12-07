@@ -6,8 +6,14 @@ import { join } from "node:path";
 import { afterAll } from "vitest";
 import { storeContract } from "../../marketing/tests/marketing/contracts/store";
 import {
+  recordsContract,
+} from "../../marketing/tests/marketing/contracts/records";
+import {
   auditContract, filesContract,
 } from "../../marketing/tests/marketing/contracts/small";
+import {
+  signupContract,
+} from "../../marketing/tests/marketing/contracts/signup";
 import { openFileHost } from "../src";
 
 const opened: { close(): Promise<void>; dir: string }[] = [];
@@ -27,6 +33,11 @@ async function fresh() {
 }
 
 storeContract(async () => (await fresh()).ports.store);
+recordsContract(async () => (await fresh()).ports.store);
+signupContract(async () => {
+  const h = await fresh();
+  return { store: h.ports.store, billing: h.capabilities.billing };
+});
 auditContract(async () => (await fresh()).ports.audit);
 filesContract(async () => {
   const host = await fresh();

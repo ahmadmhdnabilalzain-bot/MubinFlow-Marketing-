@@ -112,3 +112,60 @@ sizes [S62]; IAB lightweight guidance [S63]. See banners playbook.
    compress, name, write the manifest row.
 3. A check script verifies weight, size, name regex and that every
    matrix row has a file. Done when the script returns no failures.
+
+## site_look (the agency's own tool)
+
+- Use: see one page of the client's own site as a person does, and
+  read facts measured in it (title, headings, links, forms, weight,
+  load times, console errors, fonts, colours).
+- Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
+- Limits: twelve looks a task at the client's pages and six at a rival's
+  own website, a failed look counted; 45 seconds a look; up to four
+  pictures. Only the client's own site, a link given at intake, and a
+  rival's own website that a signed research dossier or competitor
+  watch names. The assessments come before the dossier, so they look at
+  no rival's site. Private and local addresses are refused.
+- Does not: type, log in, send a form or keep a cookie. A page behind a
+  sign-in is refused: write "not seen: behind a sign-in".
+- Pitfall: a load time is one lab reading from one machine; a fact
+  that could not be measured says so, and is never filled in.
+
+## brand_kit (the agency's own tool)
+
+- Use: have the brand kit built from your identity decision, under the
+  signed brand guidelines: logo files as true vectors, colours, type,
+  tokens, a guide and a manifest of every file with its hash.
+- Settings: `decision` (the signed brand guidelines), `key` (a new
+  one for each build) and `identity` (the decision as data: palette,
+  mark shapes on a grid, wordmark text and font, clear space, smallest
+  sizes, contrast pairs, type).
+- Limits: the package's own checks (contrast against WCAG AA, the mark
+  legible at its smallest size, clear space, no colour outside the
+  palette, Arabic joined and right to left). A refusal lists every
+  reason in the package's words; nothing is written on a refusal.
+- Does not: trace a picture, take a font whose licence is not on
+  record, or build without signed guidelines.
+- Pitfall: CMYK values are a starting point for a printer's proof,
+  never exact. Say so when you hand the kit on.
+
+## film_finish, act export-picture (the host's finishing tool)
+
+- Use: write a signed design deliverable's master as each platform's
+  own file: its format, colour space, pixel size and ratio, from the
+  delivery profile of the placement. One call names the stored picture
+  sheet (each picture's lossless master, its ratio and, for a layout
+  the plan designed, the composition to render again), the `profiles`
+  (placements) and a new `key`. A carousel's slides go in the sheet in
+  order. The call answers at once with a job; call act `wait` for it.
+- Gate: the production plan and the design deliverable are signed. The
+  plan's `ratios` are the shapes you designed; the host reads them and
+  your brand colours itself, and writes nothing for a shape the plan
+  lacks. It never crops or stretches a picture to another shape.
+- Gives: a file for each placement and slide, each through the
+  profile's checker and a colour check after encoding (brand colours
+  and text edges against the master), and an act recorded for each.
+- Limits: JPEG quality and chroma are the product's judgement, marked
+  so, where the platform's pages state none. No viewer looks at a
+  picture.
+- Pitfall: a master smaller than the largest size wanted is refused,
+  not enlarged; render it larger.

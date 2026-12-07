@@ -29,6 +29,8 @@ export type MarketingLifecycleRow = {
   needs: readonly MarketingNeed[];
   needsV2?: readonly MarketingNeed[];
   needsWhen?: readonly MarketingNeed[];
+  /** Brief fields the document needs known before it may start. */
+  needsFields?: readonly string[];
   clientApproval: "always" | "none" | "unless-standing";
   release: boolean;
   cadence?: string;
@@ -181,8 +183,9 @@ export function marketingScreenOf(id: MarketingArtifactId):
 }
 
 
-/** The documents that lead to the first plan: every one the strategy
- * and plan screens list, and every one those need, through `needs` and
+/** The documents that lead to the first plan: every one the
+ * recommendation, strategy and plan screens list, and every one those
+ * need, through `needs` and
  * through the conditional needs whose condition holds, counting only
  * what is in scope and in the product (a need out of scope is no gate). */
 export function marketingPlanClosure(f: {
@@ -200,7 +203,7 @@ function closureOf(f: {
 }): ReadonlySet<MarketingArtifactId> {
   const screens = MARKETING_SCREENS as unknown as Record<string,
     { documents?: readonly { artifact: string }[] }>;
-  const todo = ["strategy", "plan"].flatMap((k) =>
+  const todo = ["recommendation", "strategy", "plan"].flatMap((k) =>
     (screens[k]?.documents ?? []).map((d) => d.artifact)) as
     MarketingArtifactId[];
   const seen = new Set<MarketingArtifactId>();

@@ -1,6 +1,7 @@
 // A release withdrawn by the same kind of person, until the action is
 // carried out.
 import { marketingOk, type MarketingStoreOps } from "../ports";
+import { marketingAwaitAgain } from "./queue-allow";
 import {
   marketingActRefuse, type MarketingActAnswer,
 } from "./queue-types";
@@ -35,6 +36,7 @@ export async function marketingWithdrawStep(
   }
   const w = await s.replace(a.client, "release",
     { ...r, withdrawnAt: a.now }, got.version);
-  return w.ok ? marketingOk({ release: r.id })
-    : marketingActRefuse("store-failed", w.message);
+  if (!w.ok) return marketingActRefuse("store-failed", w.message);
+  const back = await marketingAwaitAgain(s, a.client, a.action, r.id);
+  return back.ok ? marketingOk({ release: r.id }) : back;
 }

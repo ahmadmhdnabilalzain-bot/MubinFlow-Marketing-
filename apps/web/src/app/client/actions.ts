@@ -1,0 +1,199 @@
+"use server";
+// Every act of the client's side. Each goes through a service with the
+// signed-in person's session, so every rule the services hold holds
+// here; the answer comes back as a note in the address, in the
+// service's own words.
+import { randomUUID } from "node:crypto";
+import { redirect } from "next/navigation";
+import { POSTING } from "../../lib/platforms";
+import { composeNotes, parseNotes } from "../../server/data/mine-notes";
+import { kit } from "../../server/host";
+import { requireClientPerson } from "../../server/seat";
+import { services } from "../../server/services";
+
+type Said = { ok: boolean; code?: string; message?: string };
+const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
+const list = (f: FormData, k: string) => f.getAll(k).map(String);
+
+function back(to: string, said: Said): never {
+  const u = new URL(to, "http://x");
+  u.searchParams.delete("r"); u.searchParams.delete("e");
+  u.searchParams.delete("m");
+  if (said.ok) u.searchParams.set("r", "ok");
+  else {
+    u.searchParams.set("e", said.code ?? "other");
+    u.searchParams.set("m", String(said.message ?? "").slice(0, 200));
+  }
+  redirect(u.pathname + u.search);
+}
+
+async function seatOf() {
+  const seat = await requireClientPerson();
+  const s = await services();
+  return { seat, s, base: { session: seat.session, client: seat.client } };
+}
+
+/** Step 1: the business. */
+export async function saveBusiness(f: FormData) {
+  const { seat, s, base } = await seatOf();
+  const where = text(f, "where");
+  const saved = await s.setup.saveBusiness({ ...base,
+    names: { en: text(f, "en"), ar: text(f, "ar") },
+    sector: text(f, "sector"),
+    languages: list(f, "languages"), ...(where ? { where } : {}) });
+  // the profile now exists: the client may be opened for the walk
+  if (saved.ok) await (await kit()).prod?.openClient(seat.client,
+    seat.signer);
+  back("/client/setup?step=business", saved);
+}
+
+/** Step 2: the website, the notes and the papers. */
+export async function saveFiles(f: FormData) {
+  const { seat, s, base } = await seatOf();
+  const to = "/client/setup?step=files";
+  const website = text(f, "website");
+  const notes = text(f, "notes");
+  if (website || notes) {
+    // the notes box holds the client's own words; the business step's
+    // line and the answers to questions are kept beside them
+    const held = await readNotes(seat.client);
+    const d = await s.intake.saveDetails({ ...base,
+      ...(website ? { website } : {}),
+      ...(notes || held.where || Object.keys(held.answers).length > 0
+        ? { notesData: composeNotes({ ...held, notes }) } : {}) });
+    if (!d.ok) back(to, d);
+  }
+  const files: { purpose: string; ref: string }[] = [];
+  const k = await kit();
+  for (const purpose of ["licence", "profile", "logo"]) {
+    const up = f.get(purpose);
+    if (!(up instanceof File) || up.size === 0) continue;
+    const ext = up.name.split(".").pop()?.toLowerCase() ?? "";
+    const put = await k.ports.files.put(seat.client, { purpose:
+      purpose as "licence", bytes: new Uint8Array(await up.arrayBuffer()),
+      extension: ext });
+    if (!put.ok) back(to, put);
+    files.push({ purpose, ref: put.ref });
+  }
+  if (files.length === 0) back(to, { ok: true });
+  const a = await s.intake.attach({ ...base, files });
+  back(to, a);
+}
+
+async function readNotes(client: string) {
+  const g = await (await kit()).ports.store.get(client, "intake", client);
+  return parseNotes(g.ok ? g.record.notesData : "");
+}
+
+/** The answers to the questions for the client, kept in the intake. */
+export async function saveAnswers(f: FormData) {
+  const { seat, s, base } = await seatOf();
+  const to = "/client/questions";
+  const held = await readNotes(seat.client);
+  const answers = { ...held.answers };
+  for (const [k, v] of f.entries()) {
+    if (!k.startsWith("q:") || typeof v !== "string") continue;
+    const field = k.slice(2);
+    if (!/^[a-zA-Z0-9_.-]{1,120}$/.test(field)) continue;
+    if (v.trim() === "") delete answers[field]; else answers[field] = v;
+  }
+  const notesData = composeNotes({ ...held, answers });
+  back(to, await s.intake.saveDetails({ ...base, notesData }));
+}
+
+/** Step 3: the platforms ticked, each with the account's address. */
+export async function savePlatforms(f: FormData) {
+  const { s, base } = await seatOf();
+  const platforms = list(f, "platform").filter((p) => text(f, `url-${p}`))
+    .map((platform) => ({ platform, url: text(f, `url-${platform}`) }));
+  back("/client/setup?step=platforms",
+    await s.setup.savePlatforms({ ...base, platforms }));
+}
+
+/** Step 4: the kinds of content, or the experts decide. */
+export async function saveContent(f: FormData) {
+  const { s, base } = await seatOf();
+  const kinds = list(f, "kind");
+  const choice = text(f, "mode") === "experts" || kinds.length === 0
+    ? { mode: "experts" as const } : { mode: "boxes" as const, kinds };
+  back("/client/setup?step=content",
+    await s.setup.saveContentChoice({ ...base, choice }));
+}
+
+const money = (v: string) => /^\d+$/.test(v) ? `${v}.00`
+  : /^\d+\.\d$/.test(v) ? `${v}0` : v;
+
+/** Step 5: the two monthly sums; each may be left empty. */
+export async function saveBudgets(f: FormData) {
+  const { s, base } = await seatOf();
+  const c = money(text(f, "content")), b = money(text(f, "boost"));
+  back("/client/setup?step=budgets", await s.setup.saveBudgets({ ...base,
+    ...(c ? { contentCreating: c } : {}),
+    ...(b ? { boostingAndOthers: b } : {}) }));
+}
+
+/** Step 6: who answers comments, and when silence counts. */
+export async function savePeople(f: FormData) {
+  const { s, base } = await seatOf();
+  const to = "/client/setup?step=people";
+  const replies = text(f, "replies");
+  if (replies === "client" || replies === "agents") {
+    const r = await s.switches.setReplies({ ...base, replies });
+    if (!r.ok) back(to, r);
+  }
+  const raw = text(f, "silence");
+  const hours = raw === "never" ? null : raw === "" ? 24 : Number(raw);
+  back(to, await s.setup.saveSilence({ ...base, hours }));
+}
+
+/** Approves or releases a document as shown (a tier for the
+ * recommendation). */
+export async function decideDocument(f: FormData) {
+  const { s, base } = await seatOf();
+  const releasing = text(f, "move") === "release";
+  const tier = text(f, "tier");
+  const input = { ...base, artifact: text(f, "artifact"),
+    version: Number(text(f, "version")),
+    ...(text(f, "period") ? { period: text(f, "period") } : {}),
+    ...(tier ? { tier } : {}) };
+  back("/client/waiting", await (releasing ? s.queue.releaseDocument(input)
+    : s.queue.approveDocument(input)));
+}
+
+/** Says no to a piece or a document, with a comment its maker puts
+ * right; the piece goes back as changes-requested. */
+export async function sayNo(f: FormData) {
+  const { s, base } = await seatOf();
+  const words = text(f, "comment");
+  const to = text(f, "to") || "/client/waiting";
+  if (!words) back(to, { ok: false, code: "bad-input",
+    message: "say what to put right" });
+  const about = text(f, "type") === "piece"
+    ? { type: "piece", action: text(f, "action") }
+    : { type: "document", artifact: text(f, "artifact"),
+      version: Number(text(f, "version")),
+      ...(text(f, "period") ? { period: text(f, "period") } : {}) };
+  back(to, await s.changes.ask({ ...base, id: randomUUID(), about,
+    wordsData: words.slice(0, 2000) }));
+}
+
+/** Releases one piece exactly as it was shown (by its hash). */
+export async function approvePiece(f: FormData) {
+  const { s, base } = await seatOf();
+  back(text(f, "to") || "/client/waiting", await s.queue.release({
+    ...base, shown: [{ action: text(f, "action"),
+      hash: text(f, "hash") }] }));
+}
+
+/** Ends a platform's link: the connector forgets the credential. */
+export async function disconnectPlatform(f: FormData) {
+  const { seat } = await seatOf();
+  const platform = text(f, "platform");
+  const to = "/client/setup?step=platforms";
+  if (!(POSTING as readonly string[]).includes(platform)) {
+    back(to, { ok: false, code: "bad-input", message: "no such platform" });
+  }
+  const r = await (await kit()).connect.unlink({ client: seat.client,
+    platform });
+  back(to, r.ok ? { ok: true } : r);
+}

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "settings": {
-    "multiplier": 3,
+    "multiplier": 5,
     "attemptsPerStep": 2,
     "pieceCeilingFactor": 2,
     "masterKeptDays": 30,

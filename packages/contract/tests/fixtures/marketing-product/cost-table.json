@@ -1,22 +1,331 @@
 {
   "version": 1,
-  "updatedOn": "2026-12-01",
+  "updatedOn": "2026-12-06",
   "rows": [
     {
       "kind": "short-video",
+      "craft": "film-one-shot",
       "per": "second",
-      "typicalCost": 120000,
-      "asOf": "2026-12-01",
-      "source": "Provider price page, 2026-12-01",
-      "defaultLength": 15
+      "defaultLength": 15,
+      "typicalCost": 274008,
+      "asOf": "2026-12-06",
+      "source": "Parts below, 2026-12-06",
+      "parts": [
+        {
+          "part": "generation",
+          "micros": 139008,
+          "basis": "price-table",
+          "asOf": "2026-12-06",
+          "source": "Google price table, tokens x rate, 2 attempts",
+          "attempts": 2
+        },
+        {
+          "part": "finishing",
+          "micros": 30000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "sound",
+          "micros": 15000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "agents",
+          "micros": 60000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "review",
+          "micros": 30000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        }
+      ]
     },
     {
       "kind": "image",
+      "craft": "single-picture",
       "per": "piece",
-      "typicalCost": 40000,
+      "defaultLength": 1,
+      "typicalCost": 437200,
+      "asOf": "2026-12-06",
+      "source": "Parts below, 2026-12-06",
+      "parts": [
+        {
+          "part": "generation",
+          "micros": 67200,
+          "basis": "price-table",
+          "asOf": "2026-12-06",
+          "source": "Google price table, tokens x rate, 2 attempts",
+          "attempts": 2
+        },
+        {
+          "part": "finishing",
+          "micros": 20000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "sound",
+          "micros": 0,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "agents",
+          "micros": 250000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "review",
+          "micros": 100000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        }
+      ]
+    },
+    {
+      "kind": "carousel",
+      "craft": "carousel",
+      "per": "slide",
+      "defaultLength": 5,
+      "typicalCost": 247200,
+      "asOf": "2026-12-06",
+      "source": "Parts below, 2026-12-06",
+      "parts": [
+        {
+          "part": "generation",
+          "micros": 67200,
+          "basis": "price-table",
+          "asOf": "2026-12-06",
+          "source": "Google price table, tokens x rate, 2 attempts",
+          "attempts": 2
+        },
+        {
+          "part": "finishing",
+          "micros": 20000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "sound",
+          "micros": 0,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "agents",
+          "micros": 120000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "review",
+          "micros": 40000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "craft": "single-picture",
+      "per": "piece",
+      "defaultLength": 1,
+      "typicalCost": 297200,
+      "asOf": "2026-12-06",
+      "source": "Parts below, 2026-12-06",
+      "parts": [
+        {
+          "part": "generation",
+          "micros": 67200,
+          "basis": "price-table",
+          "asOf": "2026-12-06",
+          "source": "Google price table, tokens x rate, 2 attempts",
+          "attempts": 2
+        },
+        {
+          "part": "finishing",
+          "micros": 20000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "sound",
+          "micros": 0,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "agents",
+          "micros": 150000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "review",
+          "micros": 60000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        }
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "search-month",
+      "service": "search",
+      "name": "Search optimisation",
+      "typicalCost": 7500000,
       "asOf": "2026-12-01",
-      "source": "Provider price page, 2026-12-01",
-      "defaultLength": 1
+      "source": "Demo setting for tests",
+      "parts": [
+        {
+          "part": "generation",
+          "micros": 0,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "finishing",
+          "micros": 0,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "sound",
+          "micros": 0,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "agents",
+          "micros": 6000000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "review",
+          "micros": 1500000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        }
+      ]
+    },
+    {
+      "id": "website-month",
+      "service": "website",
+      "name": "Website upkeep",
+      "typicalCost": 5000000,
+      "asOf": "2026-12-01",
+      "source": "Demo setting for tests",
+      "parts": [
+        {
+          "part": "generation",
+          "micros": 0,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "finishing",
+          "micros": 0,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "sound",
+          "micros": 0,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "agents",
+          "micros": 4000000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "review",
+          "micros": 1000000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        }
+      ]
+    },
+    {
+      "id": "email-month",
+      "service": "email",
+      "name": "Email programme",
+      "typicalCost": 3800000,
+      "asOf": "2026-12-01",
+      "source": "Demo setting for tests",
+      "parts": [
+        {
+          "part": "generation",
+          "micros": 0,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "finishing",
+          "micros": 0,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "sound",
+          "micros": 0,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "agents",
+          "micros": 3000000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        },
+        {
+          "part": "review",
+          "micros": 800000,
+          "basis": "demonstration",
+          "asOf": "2026-12-01",
+          "source": "Demonstration figure for tests"
+        }
+      ]
     }
   ]
 }

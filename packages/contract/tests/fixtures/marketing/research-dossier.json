@@ -509,13 +509,15 @@
           "name": "Local AC firms",
           "whyIncluded": "Win head searches",
           "offer": "Same-day",
-          "priceSignal": "AED 150 call-out"
+          "priceSignal": "AED 150 call-out",
+          "website": "https://rayyan.example"
         },
         {
           "name": "App marketplaces",
           "whyIncluded": "Compete on ease",
           "offer": "App booking",
-          "priceSignal": "Fixed menu"
+          "priceSignal": "Fixed menu",
+          "website": "https://sanad.example"
         },
         {
           "name": "Handymen on WhatsApp",

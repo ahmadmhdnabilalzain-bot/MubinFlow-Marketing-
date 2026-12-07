@@ -52,6 +52,23 @@ review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
    organically, who runs paid ads and the Business Profile rating and
    review count against the client's. Done when you have a presence
    grid.
+   **Then the leaders, in figures.** Fix the client's field, grade and
+   city with the field library; find candidates through the maps
+   source; confirm each on its own pages; read each leader's public
+   accounts for 90 days with `public_read` (`account`, `posts`, then
+   `measures`); and set down for each the followers, posts a week by
+   kind, engagement, the best pieces with their address and what its
+   site offers. Quote only the host's figures, each with its reading.
+   Fewer than five in the field: widen as the library's rule says and
+   write that it widened. Figures are needed for a platform only where
+   a source can read public accounts now for this client: Meta only
+   with the client's own link, the provider only with its token stored,
+   Google for YouTube with its key. Where none can, name the leaders
+   found on the web and in the maps source with what their own pages
+   show, write "figures not read: no source connected" once for each
+   platform, and add the open item "read the leaders' figures when a
+   source is connected" for yourself. The engine opens the dossier
+   again when a source can.
 8. **State the implications.** Three to five findings that change a
    decision: where to differ, where to match, where to avoid a fight.
    Done when each finding links to a recommended action.

@@ -16,10 +16,16 @@ import {
   w1Rig, type W1Rig,
 } from "./w1-kit";
 
+// The scripted production plan declares that its piece is generated and
+// needs compositing, so a video runs the whole path: the plan of each
+// generated asset, the cut, the three passes, the final.
 const VIDEO_CHAIN = ["creative-brief", "copy-deliverable", "video-brief",
-  "production-plan", "video-deliverable"];
+  "production-plan", "generation-plan", "rough-cut", "grade-pass",
+  "sound-pass", "composite-pass", "video-deliverable"];
 const PICTURE_CHAIN = ["creative-brief", "copy-deliverable",
   "design-deliverable"];
+const STILL_CHAIN = ["creative-brief", "copy-deliverable",
+  "production-plan", "generation-plan", "design-deliverable"];
 
 async function walkPieces(r: W1Rig, skip: (s: MarketingStep) => boolean =
   () => false) {
@@ -49,7 +55,7 @@ async function made(r: W1Rig) {
 const names = (xs: string[]) => xs.map((x) => x.split("@")[0]).sort();
 
 describe("a released calendar starts the documents of each slot", () => {
-  it("calls for five documents of the video, three of the picture",
+  it("calls for ten documents of the video, five of the picture",
     async () => {
       const r = await w1Rig();
       await planned(r);
@@ -61,7 +67,7 @@ describe("a released calendar starts the documents of each slot", () => {
       const of = (k: string) => t.filter((x) => x.key === k)
         .map((x) => x.artifact).sort();
       expect(of(VIDEO_KEY)).toEqual([...VIDEO_CHAIN].sort());
-      expect(of(PICTURE_KEY)).toEqual([...PICTURE_CHAIN].sort());
+      expect(of(PICTURE_KEY)).toEqual([...STILL_CHAIN].sort());
       expect(t.find((x) => x.key === VIDEO_KEY)?.conditions).toEqual([
         "asset-carries-copy", "piece-carries-arabic", "piece-is-video"]);
       expect(t.find((x) => x.key === PICTURE_KEY)?.conditions)
@@ -106,7 +112,8 @@ describe("a released calendar starts the documents of each slot", () => {
     await planned(r);
     await walkPieces(r);
     const m = await made(r);
-    for (const a of ["video-brief", "production-plan", "video-deliverable"]) {
+    for (const a of ["video-brief", "production-plan", "generation-plan",
+      "rough-cut", "video-deliverable"]) {
       expect(names(m.of(PICTURE_KEY))).not.toContain(a);
     }
     expect(names(m.of(VIDEO_KEY))).not.toContain("design-deliverable");
@@ -134,18 +141,21 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
     const startedOf = async (r: W1Rig, key: string) =>
       names((await made(r)).of(key));
 
-    it("holds the video's documents with no Arabic sheet, not the picture's",
+    it("holds every document of a client who writes Arabic, with no sheet",
       async () => {
         const r = await w1Rig();
         await planned(r, calendarBody(), ["arabic-brand-sheet"]);
         await walkPieces(r);
         expect(await startedOf(r, VIDEO_KEY)).toEqual([]);
-        expect(await startedOf(r, PICTURE_KEY))
-          .toEqual([...PICTURE_CHAIN].sort());
+        expect(await startedOf(r, PICTURE_KEY)).toEqual([]);
       }, 60_000);
 
-    it("lets an English video go on with no Arabic sheet", async () => {
+    it("lets an English client's video go on with no Arabic sheet",
+      async () => {
       const r = await w1Rig();
+      const p: any = await r.ports.store.get(CLIENT, "profile", CLIENT);
+      await r.ports.store.replace(CLIENT, "profile",
+        { ...p.record, languages: ["en"] }, p.version);
       const b = calendarBody();
       b["postMessage"] = (b["postMessage"] as { language: string }[])
         .map((m) => ({ ...m, language: "en" }));

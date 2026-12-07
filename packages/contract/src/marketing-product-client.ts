@@ -32,6 +32,11 @@ export const MarketingClientProfile = z.strictObject({
   names: MarketingBilingualName,
   sector: text(1, 120),
   regulated: MarketingRegulatedAnswer,
+  /** How the client came: by itself (set-up only) or by a signed
+   * proposal. A client fact `came-by-proposal` follows from it. */
+  cameBy: z.enum(["self-serve", "proposal"]),
+  /** A made-up client: it may be priced with demonstration costs. */
+  sample: z.literal(true).optional(),
   languages: z.array(Lang).min(1).refine(
     (l) => new Set(l).size === l.length, { message: "no repeats" }),
   links: z.array(z.strictObject({
@@ -63,6 +68,42 @@ export const MarketingSortedStatement = z.strictObject({
 export type MarketingSortedStatement =
   z.infer<typeof MarketingSortedStatement>;
 
+/** What a paper states, as a field. */
+export const MARKETING_READ_FIELDS = [
+  "name_en", "name_ar", "number", "authority", "legal_form", "activity",
+  "issue_date", "expiry_date", "service", "place", "contact",
+] as const;
+
+/** A field a client's paper states, with the page it was read from.
+ * It is the client's own word, never checked. */
+export const MarketingReadField = z.strictObject({
+  field: z.enum(MARKETING_READ_FIELDS),
+  value: marketingData(300),
+  page: z.number().int().min(1).max(500),
+  basis: z.literal("given by the client, not checked"),
+});
+export type MarketingReadField = z.infer<typeof MarketingReadField>;
+
+/** One part of a long paper's text, screened and sorted before an
+ * agent reads it. A held part counts as unproven claims. */
+export const MarketingReadPart = z.strictObject({
+  held: z.boolean(),
+  claims: z.array(marketingData(400)).max(60),
+});
+
+/** How a paper was read: its whole text kept in Files in parts, the
+ * fields it states. Key: the file. */
+export const MarketingIntakeRead = z.strictObject({
+  ref: MarketingFileRef,
+  textRef: MarketingFileRef,
+  chars: z.number().int().min(0),
+  /** The characters of one part; the last may be shorter. */
+  partChars: z.number().int().min(100),
+  parts: z.array(MarketingReadPart).min(1).max(200),
+  fields: z.array(MarketingReadField).max(80),
+});
+export type MarketingIntakeRead = z.infer<typeof MarketingIntakeRead>;
+
 /** What the client handed over, and the notes box. Key: the client. */
 export const MarketingClientIntake = z.strictObject({
   client: MarketingClientId,
@@ -78,6 +119,8 @@ export const MarketingClientIntake = z.strictObject({
   notesData: marketingData(5000, 0),
   /** The notes, statement by statement; absent until sorted. */
   sorted: z.array(MarketingSortedStatement).max(60).optional(),
+  /** How each long or field-bearing paper was read; absent if none. */
+  reads: z.array(MarketingIntakeRead).max(20).optional(),
   submittedAt: Timestamp,
 });
 export type MarketingClientIntake = z.infer<typeof MarketingClientIntake>;
@@ -108,6 +151,13 @@ export const MarketingClientSettings = z.strictObject({
   client: MarketingClientId,
   replies: z.enum(["client", "agents"]).nullable(),
   arabicCheck: z.boolean(),
+  /** After how many hours of silence a piece counts as approved: a
+   * whole number from 1 to 720, or null for never. Absent: 24. */
+  silenceApprovesAfterHours: z.number().int().min(1).max(720)
+    .nullable().optional(),
+  /** The confidence below which the viewer's answer does not clear a
+   * question (0 to 1). Unset: the engine's default. */
+  viewerFloor: z.number().min(0).max(1).optional(),
   changedAt: Timestamp,
 });
 export type MarketingClientSettings =

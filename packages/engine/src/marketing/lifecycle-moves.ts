@@ -18,6 +18,7 @@ import type {
   MarketingLifecycleRow,
   MarketingScreenId,
 } from "./common";
+import { marketingSignerOnly } from "./points";
 import { marketingStandingCovers } from "./standing-cover";
 import type { MarketingMove } from "./status";
 
@@ -25,7 +26,7 @@ import type { MarketingMove } from "./status";
  * its own steps; a person acts on a screen, and `person` says which
  * kind of person. */
 export type MarketingStep = {
-  kind: MarketingMove["kind"] | "start";
+  kind: Exclude<MarketingMove["kind"], "client-return"> | "start";
   artifact: MarketingArtifactId;
   version: number;
   /** The period of the document the step is on or starts. */
@@ -33,6 +34,9 @@ export type MarketingStep = {
   /** The week or the thing (slot, campaign, event) it is made for. */
   key?: string;
   by: MarketingAgentId | "person" | "client";
+  /** On a sign-off: the reviewers of the row not asked, because the
+   * client's scope excuses them. The signer's words say who. */
+  excused?: string[];
   person?: "client";
   screen?: MarketingScreenId;
   standing?: string;
@@ -46,6 +50,8 @@ export type MarketingBlocked = {
   version?: number;
   period?: string;
   key?: string;
+  /** The brief fields still "not known" that this document waits for. */
+  fields?: string[];
   why: string;
 };
 
@@ -63,6 +69,8 @@ export type MarketingMoveDoc = {
   requiredReviewers?: readonly string[] | undefined;
   /** True when this document carries Arabic. */
   carriesArabic?: boolean | undefined;
+  /** How many times the document has been returned. */
+  returns?: number | undefined;
 };
 /** The facts a move is judged by. */
 export type MarketingMoveFactsIn = {
@@ -106,9 +114,16 @@ function inReview(d: D, e: Entry, f: F): Out {
     && !(r === ED && (own || d.carriesArabic !== true)));
   // The editor is asked only where the row lists it: Arabic in a
   // working paper asks nothing of it.
-  const pending = row.filter((r) => !done.includes(r));
+  // After two returns the reviewers are not asked again; only the
+  // editor, whose review the host itself needs, may still be.
+  const left = row.filter((r) => !done.includes(r));
+  const pending = marketingSignerOnly(d) ? left.filter((r) => r === ED)
+    : left;
   if (pending.length > 0) return pending.map((r) => step(d, "review", r));
-  return e.signOff === null ? [] : [step(d, "sign-off", e.signOff)];
+  if (e.signOff === null) return [];
+  const excused = e.reviewers.filter((r) => r !== ED && !asked.includes(r));
+  return [{ ...step(d, "sign-off", e.signOff),
+    ...(excused.length === 0 ? {} : { excused }) }];
 }
 
 /** The agent that shows a document to the client: its producer, when

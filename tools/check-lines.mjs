@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 export const MAX = 80;
 export const ROOTS = ['skills', 'evals', 'org', 'tools', 'agents',
-  'packages', 'scripts', 'docs', 'protocol'];
+  'packages', 'apps', 'scripts', 'docs', 'protocol'];
 // The owner's words are kept verbatim: never reflowed, never checked.
 export const SKIP_PATHS = ['docs/direction'];
 // Skills copied from public sources keep their own text; a folder that
@@ -16,9 +16,11 @@ const ROOT_EXTS = new Set(['.md', '.json']);
 const EXTS = new Set(['.ts', '.tsx', '.css', '.html', '.json', '.mjs',
   '.md', '.sql']);
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'test-results',
-  'playwright-report']);
+  'playwright-report', '.next']);
+// next-env.d.ts and AGENTS.md are written by `next dev`.
 const SKIP_FILES = new Set(['pnpm-lock.yaml', 'package-lock.json',
-  'yarn.lock']);
+  'yarn.lock', 'next-env.d.ts',
+  'AGENTS.md']);
 
 export function isChecked(name) {
   const base = path.basename(name);
@@ -30,7 +32,8 @@ export function listFiles(dir, skip = () => false) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const abs = path.join(dir, e.name);
     if (e.isDirectory()) {
-      if (!SKIP_DIRS.has(e.name) && !skip(abs)) {
+      if (!SKIP_DIRS.has(e.name) && !e.name.startsWith(".next-")
+          && !skip(abs)) {
         out.push(...listFiles(abs, skip));
       }
     } else if (isChecked(e.name)) out.push(abs);

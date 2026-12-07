@@ -1,16 +1,25 @@
 // One attached file, read: through the Files port, into text through
 // the reader, cut and cleaned. Nothing here stores anything.
+import type { MarketingIntakeRead as ReadRecord } from "@payroll/contract";
+import { marketingLooksLikeCardNumber } from "@payroll/contract";
 import type {
   MarketingIntakeFileReason, MarketingIntakePorts,
-  MarketingIntakePurpose, MarketingIntakeSettings, MarketingReaderReason,
+  MarketingIntakePurpose, MarketingIntakeSettings, MarketingReadFieldFound,
+  MarketingReaderReason,
 } from "./intake-types";
-import { marketingIntakeText } from "./intake-text";
+import { marketingIntakeClean, marketingIntakeText } from "./intake-text";
 import { marketingIntakeWithin } from "./intake-time";
 
 /** A file read: its text ready to keep, or the reason it was refused. */
 export type MarketingIntakeRead =
   | { ok: true; ref: string; purpose: MarketingIntakePurpose;
     text: string; leftOut: number; cut: boolean;
+    /** The whole text, cleaned, card numbers out, cut to the most kept
+     * in parts; `fullCut` says it was cut. */
+    full: string; fullCut: boolean;
+    fields: MarketingReadFieldFound[];
+    /** How it was read, kept on the intake record; set by the parts. */
+    record?: ReadRecord | null;
     /** The whole extracted text, uncut, for a verdict; null when it
      * is longer than the judge reads or the reader cut it. */
     whole: string | null }
@@ -39,8 +48,31 @@ const extensionOf = (ref: string): string => {
 const fail = (ref: string, reason: MarketingIntakeFileReason,
   leftOut = 0): MarketingIntakeRead => ({ ok: false, ref, reason, leftOut });
 
-type Said = { ok: true; text: string; truncated: boolean }
+type Said = { ok: true; text: string; truncated: boolean;
+  fields: MarketingReadFieldFound[] }
   | { ok: false; reason: MarketingReaderReason };
+
+const FIELDS = new Set(["name_en", "name_ar", "number", "authority",
+  "legal_form", "activity", "issue_date", "expiry_date", "service",
+  "place", "contact"]);
+
+/** The fields the reader gave that are well formed and hold no card
+ * number; the rest are dropped. */
+function wellFormed(v: unknown): MarketingReadFieldFound[] {
+  if (!Array.isArray(v)) return [];
+  const out: MarketingReadFieldFound[] = [];
+  for (const f of v.slice(0, 80) as unknown[]) {
+    const x = f as { field?: unknown; value?: unknown; page?: unknown };
+    if (typeof x?.field !== "string" || !FIELDS.has(x.field)
+      || typeof x.value !== "string" || typeof x.page !== "number"
+      || !Number.isInteger(x.page) || x.page < 1 || x.page > 500) continue;
+    const value = marketingIntakeClean(x.value).trim().slice(0, 300);
+    if (value === "" || marketingLooksLikeCardNumber(value)) continue;
+    out.push({ field: x.field as MarketingReadFieldFound["field"],
+      value, page: x.page });
+  }
+  return out;
+}
 const UNREADABLE: Said = { ok: false, reason: "unreadable" };
 
 /** What the reader said, checked: text must be a string. */
@@ -53,10 +85,12 @@ async function ask(
   const r = a as { ok?: unknown; text?: unknown; truncated?: unknown;
     reason?: unknown } | null;
   if (r && r.ok === true && typeof r.text === "string") {
-    return { ok: true, text: r.text, truncated: r.truncated === true };
+    return { ok: true, text: r.text, truncated: r.truncated === true,
+      fields: wellFormed((r as { fields?: unknown }).fields) };
   }
-  return r && r.ok === false && r.reason === "unsupported"
-    ? { ok: false, reason: "unsupported" } : UNREADABLE;
+  if (r && r.ok === false && (r.reason === "unsupported"
+    || r.reason === "too-large")) return { ok: false, reason: r.reason };
+  return UNREADABLE;
 }
 
 /** Reads one file of a client into text, or says why not. */
@@ -75,18 +109,22 @@ export async function marketingIntakeRead(
   if (got.bytes.length > s.maxBytes) return fail(ref, "too-large");
   if (purpose === "logo") {
     return { ok: true, ref, purpose, text: "", leftOut: 0, cut: false,
-      whole: null };
+      full: "", fullCut: false, fields: [], whole: null };
   }
   const said = await ask(s, got.bytes, extension, purpose);
   if (!said.ok) {
-    return fail(ref, said.reason === "unsupported"
-      ? "kind-not-allowed" : "unreadable");
+    return fail(ref, said.reason === "unsupported" ? "kind-not-allowed"
+      : said.reason === "too-large" ? "too-large" : "unreadable");
   }
   const t = marketingIntakeText(said.text, s.maxText);
-  if (t.refuse) return fail(ref, "card-number", Math.max(t.leftOut, 1));
+  const f = marketingIntakeText(said.text, s.maxFullText);
+  if (t.refuse || f.refuse) {
+    return fail(ref, "card-number", Math.max(t.leftOut, 1));
+  }
   if (t.text === "") return fail(ref, "empty");
   const whole = said.truncated || said.text.length > s.maxJudgeChars
     ? null : said.text;
   return { ok: true, ref, purpose, text: t.text, leftOut: t.leftOut,
-    cut: t.cut, whole };
+    cut: t.cut, whole, full: f.text, fullCut: f.cut,
+    fields: said.fields };
 }

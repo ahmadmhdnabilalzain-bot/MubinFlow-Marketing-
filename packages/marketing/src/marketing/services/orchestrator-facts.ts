@@ -2,12 +2,13 @@
 // the level and why, the scope, the conditions, the documents that
 // exist. The engine judges these; nothing here is a rule.
 import {
-  marketingMayAdvertise, marketingMustReleasePublic,
+  MarketingPlatform, marketingMayAdvertise, marketingMustReleasePublic,
   type MarketingServiceId,
   type MarketingStoredDocument,
 } from "@payroll/contract";
 import {
-  marketingCarriesArabic, marketingConditions, marketingLevel, marketingScope,
+  marketingBriefAsks, marketingCarriesArabic, marketingClientFacts,
+  marketingConditions, marketingLevel, marketingScope,
   type MarketingHaveDoc,
 } from "@payroll/engine/marketing";
 import {
@@ -16,7 +17,8 @@ import {
 } from "../ports";
 
 /** The ports the facts are read through. */
-export type MarketingFactsPorts = Pick<MarketingPorts, "clock" | "audit">;
+export type MarketingFactsPorts = Pick<MarketingPorts, "clock" | "audit">
+  & Partial<Pick<MarketingPorts, "publicFigures">>;
 
 /** Everything the engine is asked about a client for one period. */
 export type MarketingView = {
@@ -26,6 +28,11 @@ export type MarketingView = {
   docs: MarketingStoredDocument[]; have: MarketingHaveDoc[];
   arabicCheck: boolean; replies: "client" | "agents" | null;
   regulated: boolean; paidAdvertising: "allowed" | "prohibited" | "unknown";
+  /** The fields of the signed client brief still "not known". */
+  briefUnknown: string[];
+  /** Whether a source can now read public accounts for the client;
+   * set only when a stored dossier waits for one. */
+  sourceReady?: boolean;
 };
 
 /** Why the facts could not be read. */
@@ -43,6 +50,40 @@ function majorOf(docs: readonly Doc[]): boolean {
   return top?.major === true;
 }
 
+const SIGNED = ["signed-off", "released"];
+
+/** The brief fields still "not known" in the latest signed brief. */
+export function marketingBriefUnknownOf(docs: readonly Doc[]): string[] {
+  const top = docs.filter((d) => d.envelope.artifact === "client-brief"
+    && SIGNED.includes(d.envelope.status)).sort((a, b) =>
+    b.envelope.version - a.envelope.version)[0];
+  return top === undefined ? []
+    : marketingBriefAsks(top.body).map((a) => a.field);
+}
+
+/** A research dossier that said "figures not read" waits for a source. */
+function waitsOf(d: Doc): boolean {
+  const L = (d.body as { competitors?: { leaders?: { notRead?: unknown } } })
+    .competitors?.leaders?.notRead;
+  return d.envelope.artifact === "research-dossier"
+    && Array.isArray(L) && L.length > 0;
+}
+
+/** Whether any source can read a public account of the client now. */
+async function sourceReadyOf(ports: MarketingFactsPorts,
+  ops: MarketingStoreOps, client: string): Promise<boolean> {
+  if (ports.publicFigures === undefined) return false;
+  const [t, c] = await Promise.all([ops.get(client, "intake", client),
+    ops.list(client, "connection")]);
+  const seen = [...(t.ok ? t.record.socialLinks.map((l) => l.platform)
+    : []), ...(c.ok ? c.records.map((r) => r.record.platform) : [])];
+  const asks = [...new Set(seen)].filter((p) =>
+    MarketingPlatform.safeParse(p).success) as MarketingPlatform[];
+  const ok = await Promise.all(asks.map((p) =>
+    ports.publicFigures!.can(client, p)));
+  return ok.some(Boolean);
+}
+
 function haveOf(d: Doc): MarketingHaveDoc {
   const e = d.envelope;
   return { artifact: e.artifact, version: e.version, status: e.status,
@@ -50,33 +91,40 @@ function haveOf(d: Doc): MarketingHaveDoc {
     ...(d.period === undefined ? {} : { period: d.period }),
     ...(d.key === undefined ? {} : { key: d.key }),
     reviewedBy: e.reviews.map((r) => r.by),
+    ...(e.returns === undefined ? {} : { returns: e.returns }),
     carriesArabic: marketingCarriesArabic(JSON.stringify(d.body)),
-    approved: e.approval !== undefined };
+    approved: e.approval !== undefined,
+    ...(waitsOf(d) ? { waitsForSource: true } : {}) };
 }
 
-function paidOf(p: Parameters<typeof marketingMayAdvertise>[0]):
+export function marketingPaidOf(p: Parameters<typeof marketingMayAdvertise>[0]):
   "allowed" | "prohibited" | "unknown" {
   if (p?.regulated?.verdict === undefined) return "unknown";
   return marketingMayAdvertise(p) ? "allowed" : "prohibited";
 }
 
-async function scopeOf(ops: MarketingStoreOps, client: string,
-  period: string, paidAdvertising: "allowed" | "prohibited" | "unknown") {
+/** The scope the engine works out from the client's stored records:
+ * the services in scope and each service out with its reason. */
+export async function marketingScopeOf(ops: MarketingStoreOps,
+  client: string, period: string,
+  paidAdvertising: "allowed" | "prohibited" | "unknown") {
   const [b, c, conn, caps] = await Promise.all([
     ops.get(client, "period-budget", period),
     ops.get(client, "content-choice", client),
     ops.list(client, "connection"), ops.list(client, "capability")]);
-  if (!b.ok || !c.ok || !conn.ok || !caps.ok) return null;
+  // No budget stored is a state of its own, never a budget of zero.
+  const none = !b.ok && b.code === "not-found";
+  if ((!b.ok && !none) || !c.ok || !conn.ok || !caps.ok) return null;
   const connections = conn.records.map((r) => ({
     platform: r.record.platform, state: r.record.state }));
   const s = marketingScope({ client, period, paidAdvertising,
-    budgets: b.record.budgets,
+    ...(b.ok ? { budgets: b.record.budgets } : {}),
     ticked: connections.map((x) => x.platform), connections,
     capabilities: caps.records.map((r) => ({ platform: r.record.platform,
       ...(r.record.contentKind === undefined ? {}
         : { contentKind: r.record.contentKind }),
       offered: r.record.offered })), choice: c.record });
-  return s.ok ? s.scope.inScope : null;
+  return s.ok ? s.scope : null;
 }
 
 /** Reads what the engine is asked about a client, for one period. The
@@ -94,12 +142,16 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     return no("a record of the client");
   }
   const lv = marketingLevel(sw.record);
-  const scope = await scopeOf(ops, client, period, paidOf(pr.record));
+  const full = await marketingScopeOf(ops, client, period,
+    marketingPaidOf(pr.record));
+  const scope = full === null ? null : full.inScope;
   const stored = docs.records.map((r) => r.record);
   const major = majorOf(stored);
   if (!lv.ok || scope === null) return no("the level or scope");
   const held = marketingConditions({ inScope: scope, planIds: [],
-    declared: [] });
+    declared: [], clientFacts: marketingClientFacts(
+      (pr.record as { languages?: string[] }).languages ?? [],
+      (pr.record as { cameBy?: string }).cameBy) });
   if (!held.ok) return no("the conditions");
   return marketingOk({ view: { client, period, today: day.date,
     level: lv.level, ...(lv.why === undefined ? {}
@@ -110,5 +162,8 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     have: stored.map(haveOf),
     arabicCheck: st.record.arabicCheck, replies: st.record.replies,
     regulated: marketingMustReleasePublic(pr.record),
-    paidAdvertising: paidOf(pr.record) } });
+    paidAdvertising: marketingPaidOf(pr.record),
+    briefUnknown: marketingBriefUnknownOf(stored),
+    ...(stored.some(waitsOf) ? { sourceReady: await sourceReadyOf(
+      ports, ops, client) } : {}) } });
 }

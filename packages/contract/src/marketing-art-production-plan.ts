@@ -18,11 +18,24 @@ import {
 
 const Where = z.strictObject({ where: text(1, 300), rows: text(1, 120) });
 
+/** What a plan may declare of its piece: the conditions that start the
+ * generation plan and the composite pass of the piece. */
+export const MARKETING_PLAN_DECLARES = ["piece-is-generated",
+  "piece-needs-compositing"] as const;
+
+/** A ratio as a plan writes it: `4:5`, `1:1`, `9:16`, `1.91:1`. */
+export const MarketingPlanRatio = z.string().regex(
+  /^\d+(\.\d+)?:\d+(\.\d+)?$/, "a ratio is written 4:5, 9:16, 1.91:1");
+
 const Piece = marketingSection({
   pieceId: text(1, 60),
   kind: z.enum(["video", "motion", "picture", "voice", "sound"]),
   briefLine: marketingProse(300),
   leadingPiece: z.boolean(),
+  declares: z.array(z.enum(MARKETING_PLAN_DECLARES)),
+  /** The ratios a picture is designed for, each with a layout of its
+   * own; a picture is never cropped or stretched to another. */
+  ratios: z.array(MarketingPlanRatio).max(8).optional(),
 });
 
 const Destination = z.strictObject({
@@ -173,6 +186,36 @@ function checkScore(b: MarketingProductionPlanBody, ctx: Ctx) {
   }
 }
 
+function checkDeclares(b: MarketingProductionPlanBody, ctx: Ctx) {
+  const d = b.piece.declares;
+  const generated = b.routes.some((r) => r.route === "generated");
+  if (d.includes("piece-is-generated") !== generated) {
+    fail(ctx, ["piece", "declares"], "a plan declares piece-is-generated "
+      + "exactly when a route is generated");
+  }
+  if (d.includes("piece-needs-compositing") && !generated) {
+    fail(ctx, ["piece", "declares"], "compositing is declared of a piece "
+      + "that is generated");
+  }
+  if (new Set(d).size !== d.length) {
+    fail(ctx, ["piece", "declares"], "a declaration is made once");
+  }
+}
+
+function checkRatios(b: MarketingProductionPlanBody, ctx: Ctx) {
+  const r = b.piece.ratios;
+  if (b.piece.kind === "picture" && (r === undefined || r.length === 0)) {
+    fail(ctx, ["piece", "ratios"], "a picture's plan names the ratios "
+      + "it is designed for");
+  }
+  if (r !== undefined && b.piece.kind !== "picture") {
+    fail(ctx, ["piece", "ratios"], "only a picture names ratios");
+  }
+  if (r !== undefined && new Set(r).size !== r.length) {
+    fail(ctx, ["piece", "ratios"], "a ratio is named once");
+  }
+}
+
 const REQUIRED_REFS = ["creative-brief"];
 
 /** The whole production plan: frame and body. */
@@ -182,6 +225,8 @@ export const MarketingProductionPlan = marketingArtifact(
   checkSteps(doc.body, ctx);
   checkDestinations(doc.body, ctx);
   checkScore(doc.body, ctx);
+  checkDeclares(doc.body, ctx);
+  checkRatios(doc.body, ctx);
   requireBuiltFrom(doc, ctx, ["brand-guidelines"], "a production plan");
   const have = doc.envelope.builtFrom.map((r) => r.artifact);
   for (const need of REQUIRED_REFS) {

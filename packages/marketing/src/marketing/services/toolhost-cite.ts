@@ -12,7 +12,9 @@ import {
 } from "./toolhost-render-ledger";
 import {
   marketingHashOfFile, marketingFoundQuestions, marketingHeldQuestions,
+  marketingViewerWords,
 } from "./toolhost-render-final";
+import { marketingViewerFloorOf } from "./viewer-floor";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
 type Row = { fileHash?: unknown; mediaType?: unknown };
@@ -74,7 +76,8 @@ function limitsText(body: Record<string, unknown>): string {
  * unanswered: a `stillToConfirm` row for the client in a video, the
  * same words in `summary.limits` of a design. */
 function holdCarried(artifact: string, body: Record<string, unknown>,
-  held: string[], found: string[]): Refusal | null {
+  held: string[], found: string[], said: (q: string) => string):
+  Refusal | null {
   const h = MARKETING_VIEWER_HOLD;
   const prefix = (q: string) => found.includes(q) ? h.foundPrefix
     : h.itemPrefix;
@@ -91,7 +94,8 @@ function holdCarried(artifact: string, body: Record<string, unknown>,
       + `and an item that begins "${h.itemPrefix}<question>"`
     : `the words "${h.itemPrefix}<question>" in summary.limits`;
   const open = missing.filter((q) => !found.includes(q));
-  const bad = missing.filter((q) => found.includes(q));
+  const bad = missing.filter((q) => found.includes(q))
+    .map((q) => `${q} (the viewer said: ${said(q).slice(0, 200)})`);
   const why = [open.length ? `the viewer did not answer: ${open.join(", ")}`
     : "", bad.length ? `${h.foundPrefix}${bad.join(", ")}` : ""]
     .filter(Boolean).join("; ");
@@ -123,8 +127,11 @@ export async function marketingCiteCheck(env: MarketingToolEnv,
   }
   const an = await analysisOf(env, tx, top.file);
   if (!("parts" in an)) return an;
-  return holdCarried(artifact, i.document.body, marketingHeldQuestions(an),
-    marketingFoundQuestions(an));
+  const floor = await marketingViewerFloorOf(tx, env.run.client);
+  const held = marketingHeldQuestions(an, floor);
+  const found = marketingFoundQuestions(an, floor);
+  return holdCarried(artifact, i.document.body, held, found,
+    (q) => marketingViewerWords(an, q));
 }
 
 /** Clears render jobs that stayed queued, before the check. */

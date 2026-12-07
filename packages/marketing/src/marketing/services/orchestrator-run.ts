@@ -95,10 +95,16 @@ async function run(p: Ports, d: Deps, s: MarketingStep,
     await tellOnce(p, client, task.id, "failed");
     return "failed";
   }
-  await p.store.create(client, "agent-run", r.run);
+  const kept = await p.store.create(client, "agent-run", r.run);
+  if (!kept.ok) await tellOnce(p, client, r.run.id, "run-not-kept");
   if (r.run.actualCost > 0) {
-    await d.meter.recordCost({ client, provider: "claude",
-      cost: r.run.actualCost, source: { type: "run", id: r.run.id } });
+    // the cost of a run is a cost entry linked to its task, agent and
+    // document; one that cannot be kept is told to the operator
+    const c = await d.meter.recordCost({ client, provider: "claude",
+      cost: r.run.actualCost, source: { type: "run", id: r.run.id },
+      task: task.id, agent: task.agent, artifact: task.artifact,
+      version: task.version });
+    if (!c.ok) await tellOnce(p, client, r.run.id, "cost-not-kept");
   }
   const state = r.run.state === "done" ? "done" : "failed";
   await marketingSetTask(p.store, client, task.id, state);
@@ -116,7 +122,7 @@ export type MarketingReady = { step: MarketingStep; task: MarketingTask;
  * will run; "bound" that the bound is reached. */
 export async function marketingPrepareStep(p: Ports, d: Deps,
   v: MarketingView, s: MarketingStep, w: MarketingWalk, limit: number,
-  retries = 1, reserved = 0):
+  retries = 1, reserved = 0, quiet = false):
   Promise<MarketingReady | "stopped" | "bound"> {
   const now = await p.clock.now();
   if (!now.ok) return "stopped";
@@ -130,7 +136,7 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
     return "stopped";
   }
   if (await countRuns(p, v.client, v.period) + reserved >= limit) {
-    await p.notify.put(v.client, { to: { kind: "operator" },
+    if (!quiet) await p.notify.put(v.client, { to: { kind: "operator" },
       kind: "operator-advice", refersTo: [marketingKeyedId("bound",
         v.client, v.period)],
       idempotencyKey: `bound-${v.client}-${v.period}` });

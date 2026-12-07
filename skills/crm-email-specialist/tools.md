@@ -93,3 +93,37 @@ Under 5,000 contacts and no sales team: Mailchimp or the store platform.
 Sales team and deals: HubSpot or Zoho, with the store platform for
 flows. Store with repeat purchase: Klaviyo or equivalent flow engine.
 Choose the tool the client will keep using after the engagement.
+
+## site_look (the agency's own tool)
+
+- Use: see one page of the client's own site as a person does, and
+  read facts measured in it (title, headings, links, forms, weight,
+  load times, console errors, fonts, colours).
+- Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
+- Limits: twelve looks a task at the client's pages and six at a rival's
+  own website, a failed look counted; 45 seconds a look; up to four
+  pictures. Only the client's own site, a link given at intake, and a
+  rival's own website that a signed research dossier or competitor
+  watch names. The assessments come before the dossier, so they look at
+  no rival's site. Private and local addresses are refused.
+- Does not: type, log in, send a form or keep a cookie. A page behind a
+  sign-in is refused: write "not seen: behind a sign-in".
+- Pitfall: a load time is one lab reading from one machine; a fact
+  that could not be measured says so, and is never filled in.
+
+## message_send (the agency's own tool)
+
+- Use: send an email or a WhatsApp template campaign of a signed
+  `email-campaign` to customers named by id.
+- Settings: `campaign` (the signed plan), `channel`, `key`, `audience`
+  (customer ids, at most 1000), `subject` (email) or `template`
+  (WhatsApp), `body`, `flow` for a send inside a signed approved flow.
+- Limits: the release rules for sends come first; a one-off send
+  waits for a person. Consent is read for each customer (marketing
+  email, or marketing messages for WhatsApp); a customer without it,
+  or who withdrew it, is left out and counted. The sender's own
+  hours, weekly cap and unsubscribe rules apply and are its answer.
+- Does not: send to anyone without consent, send twice for one key,
+  or reach a customer the plan does not name.
+- Pitfall: an unknown outcome is never sent again; read the sender's
+  record before a new key.

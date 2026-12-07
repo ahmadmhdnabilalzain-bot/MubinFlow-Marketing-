@@ -1,0 +1,55 @@
+// The signed-in person's seat: read from the session cookie, asked of
+// the Identity port, never from what the cookie says about itself.
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import type { MarketingSigner } from "@payroll/contract";
+import { kit } from "./host";
+import type { Reader } from "./access";
+
+export const SESSION_COOKIE = "mf_session";
+/** Holds the PKCE verifier between the link sent and the code that
+ * comes back: this browser only, ten minutes. */
+/** Which platform a sign-in with a platform was started for. */
+export const CONNECT_COOKIE = "mf_connect";
+export const PKCE_COOKIE = "mf_pkce";
+
+export type Seat = {
+  session: string; signer: MarketingSigner;
+  /** The client of a client's person; null for the operator. */
+  client: string | null; reader: Reader;
+};
+
+/** The seat of this request, or null when no one is signed in. */
+export async function currentSeat(): Promise<Seat | null> {
+  const jar = await cookies();
+  const session = jar.get(SESSION_COOKIE)?.value;
+  if (!session) return null;
+  const k = await kit();
+  const r = await k.ports.identity.current(session);
+  if (!r.ok) return null;
+  const { signer, client } = r;
+  return { session, signer, client,
+    reader: signer.role === "operator" ? "operator" : "client" };
+}
+
+/** Any signed-in person; others go to the sign-in page. */
+export async function requireSeat(): Promise<Seat> {
+  const s = await currentSeat();
+  if (!s) redirect("/sign-in");
+  return s;
+}
+
+/** The operator; a client's person is sent to their own side. */
+export async function requireOperator(): Promise<Seat> {
+  const s = await requireSeat();
+  if (s.reader !== "operator") redirect("/client");
+  return s;
+}
+
+/** A client's person (owner or member), for their own client. */
+export async function requireClientPerson(): Promise<Seat & {
+  client: string }> {
+  const s = await requireSeat();
+  if (s.reader !== "client" || s.client === null) redirect("/operator");
+  return s as Seat & { client: string };
+}

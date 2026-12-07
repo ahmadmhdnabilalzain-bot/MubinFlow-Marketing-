@@ -22,7 +22,7 @@ import {
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
-import { marketingSpendFacts } from "./toolhost-spend";
+import { marketingNoBudgetFor, marketingSpendFacts } from "./toolhost-spend";
 import { marketingAttentionHoldOf } from "./toolhost-review";
 import { marketingDocumentReady, marketingStepCalls } from "./toolhost-gate";
 
@@ -31,7 +31,7 @@ type Basis = MarketingAction["allowedBy"];
 const HOUR = 3_600_000;
 const iso = (ms: number) => new Date(ms).toISOString();
 
-async function judge(env: MarketingToolEnv, tx: MarketingStoreOps,
+export async function judge(env: MarketingToolEnv, tx: MarketingStoreOps,
   v: MarketingView, i: Input, b: MarketingBuilt,
   flags: readonly string[]): Promise<MarketingActionDecision> {
   const { client, agent } = env.run;
@@ -113,6 +113,9 @@ async function store(env: MarketingToolEnv, i: Input) {
     if (!v.ok) return marketingRefuse("facts-unreadable", v.message);
     const gate = await gateOf(env, tx, i, v.view);
     if (gate) return marketingRefuse("gated", gate.message);
+    const none = await marketingNoBudgetFor(tx, run.client, run.task.period,
+      i.action);
+    if (none) return marketingRefuse("action-refused", none);
     const p = await marketingBuildPayload(env, tx, i);
     if (!p.ok) return marketingRefuse("no-payload", p.message);
     const d = await judge(env, tx, v.view, i, p.built, []);
@@ -159,6 +162,10 @@ export async function marketingToolRelease(env: MarketingToolEnv,
   const { run, ports } = env;
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
+  }
+  if (i.ref?.artifact === "win-plan") {
+    return marketingToolNo("action-refused", "the win plan is the "
+      + "agency's own paper: it is never shown to a client (LEDGER 4ba)");
   }
   const r = await store(env, i);
   if (!r.ok && r.code === "gated") {

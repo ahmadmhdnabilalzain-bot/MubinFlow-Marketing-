@@ -137,7 +137,7 @@ describe("generated lifecycle", () => {
         const cond = JSON.stringify([n.when, n.holdsWhen]);
         expect(seen.get(n.whenId) ?? cond).toBe(cond);
         seen.set(n.whenId, cond);
-        if (n.holdsWhen !== "agent" && n.holdsWhen !== "plan") {
+        if (!["agent", "plan", "client"].includes(n.holdsWhen as string)) {
           for (const x of n.holdsWhen) expect(services).toContain(x);
         }
       }

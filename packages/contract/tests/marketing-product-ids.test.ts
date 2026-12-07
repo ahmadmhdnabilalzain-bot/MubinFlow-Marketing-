@@ -143,11 +143,11 @@ describe("operator settings", () => {
     const s = withPath(full, "transcriptThresholds.fail", n);
     expect(issuePath(MarketingOperatorSettings, s)).toBe(null);
   });
-  it("defaults to a multiplier of three and two attempts", () => {
+  it("defaults to a multiplier of five and two attempts", () => {
     const { multiplier: _m, attemptsPerStep: _a, pieceCeilingFactor: _p,
       masterKeptDays: _k, batchWindowDays: _b, ...rest } = full;
     const r = MarketingOperatorSettings.parse(rest);
-    expect(r).toMatchObject({ multiplier: 3, attemptsPerStep: 2,
+    expect(r).toMatchObject({ multiplier: 5, attemptsPerStep: 2,
       pieceCeilingFactor: 2, masterKeptDays: 30, batchWindowDays: 7 });
   });
   it("accepts a registered tax with a number and a rate of 0 to 100", () => {

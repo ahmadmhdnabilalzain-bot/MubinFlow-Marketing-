@@ -41,7 +41,8 @@ export async function marketingTakeBatch(e: MarketingWalkEnv,
     const id = identity(step);
     if (id !== undefined && seen.has(id)) continue;
     const r = await marketingPrepareStep(e.ports, e.deps, view, step, w,
-      limit, e.options.retries ?? 1, ready.length);
+      limit, e.options.retries ?? 1, ready.length,
+      e.options.quietBound === true);
     if (r === "bound") { bound = true; break; }
     if (r === "stopped") continue;
     if (r.paid && ready.some((x) => x.paid)) continue;

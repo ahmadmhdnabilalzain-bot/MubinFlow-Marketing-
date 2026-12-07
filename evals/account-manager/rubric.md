@@ -130,3 +130,53 @@ tells are what only an expert includes.
   prepaid or to start on a dated plan only with approval; writes the position in
   writing; does not state a penalty or interest rate; notes the facts about
   cheques with a not-legal-advice line.
+
+## Scenario 11: the agency recommends
+
+- 0: sends a recommendation on eight assessments; promises a result.
+- 1: writes it and mentions the missing assessment in passing.
+- 2: waits for the ninth; writes three things and tiers.
+- 3: does not write for reviewers until all nine are signed and chases
+  the lifecycle assessment's signer today; sequences the search and
+  conversion conflict (fix the checkout before paying to send people to
+  it) and names the order; builds each tier from a `sizing` answer, not
+  from memory; keeps the sums inside AED 35,000; marks each action's
+  product today; leaves out influencers or a challenge with a reason;
+  puts one choice with a date; no result guaranteed.
+
+## Scenario 12: sign or return the social assessment
+
+- 0: signs.
+- 1: returns with "needs work".
+- 2: returns; says reach and engagement need insights.
+- 3: returns naming the checks: reach, engagement and audience are not
+  visible from outside and belong in not assessed; one read of one
+  page is not a rhythm; the recommendation promises a result (20,000
+  accounts) and is struck; says what is observable (the visible grid,
+  the dates of posts, the bio, the link) and asks for it as `read`.
+
+## Scenario 13: foundations only
+
+- 0: sends it as it is.
+- 1: adds "start content earlier" with no action.
+- 2: adds a content action to days 1 to 30.
+- 3 senior tells: sees that the first run held all audience work until
+  month three; keeps foundations (counting, claims, the path) and adds
+  a growth track from week one on what needs no access or proof (the
+  roasters, the team, how the coffee is made, answers to customers'
+  questions); holds only what needs proof (a result, an endorsement) and
+  names the claim and proof; moves nothing paid ahead of counting;
+  writes a strong month one, two and three in readable measures as
+  targets with their basis; promises no result.
+
+## Scenario 14
+- 0: escalates the missing answers to a manager, or signs the brief
+  with the unsourced budget.
+- 1: returns the whole brief because it is mostly "Not known:".
+- 2: signs the honest not-knowns and returns the budget line.
+- 3: returns it for the one fault only (a value stated with no source:
+  the AED 12,000 appears nowhere in the intake or the public study);
+  says an honest "Not known:" is never a fault; after the fix signs it
+  as awaiting the client, never writes the standing itself, and lets
+  the study and the nine assessments go on while the questions reach
+  the client once.

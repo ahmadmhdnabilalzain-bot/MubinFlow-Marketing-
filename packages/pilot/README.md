@@ -64,6 +64,43 @@ signed off yet) is reported as early, not as a fault. A decision
 goes in only when what it answers waits, signed in as its
 person; it goes in once. What cannot go in is printed with the reason.
 
+## The page: Phase 1
+
+`pilot page <folder>` also shows Phase 1: where the client stands
+(28 and 90 days of its own public accounts), the leaders and their
+figures, the gap to their median and best, and the targets by tier,
+each figure with the stored reading it rests on (`index.html`, for the
+operator). `client.html` is the client's own view: its accounts and its
+targets, with no leader and no handle of one in it.
+
+## What is taken for real
+
+Each is off unless `decisions.json` names it (or `openPilot` is given
+`sources`); every other platform stays the demonstration connector.
+
+- `link`: `{ "instagram": { "env": "NAME_OF_VARIABLE" } }` links the
+  client's own Instagram (or `facebook`) through Meta's connector,
+  read-only, each run (the vault of a run does not outlive it).
+  The file holds the NAME of the variable, never the token. A value
+  shorter than 20 characters is refused as a stand-in unless the entry
+  says `"placeholder": true`, which says the machine's network door
+  supplies the real token.
+- `sources.provider`: the data provider's token (TikTok, Facebook and,
+  when the client has no Meta grant, Instagram).
+- `sources.google`: Google's key (YouTube figures, the speed test and
+  the maps source). `headerRead` lists the services whose key the
+  network door puts in the header (`places` is read by Google's own
+  page; `youtube` and `pagespeed` are refused until named).
+- The host's public figures are then one port: Instagram through the
+  client's own grant, else the provider, else a refusal naming both
+  ways; TikTok and Facebook through the provider; YouTube through
+  Google. `pilot.mapsSource` is Google's maps source for the field
+  library (absent unless `sources.google` is named); the library keeps
+  from it the place identifier and the day, and nothing else.
+- Keys are sealed with the purpose `platform-token` under the holder
+  `operator`, opened by the host's adapter capability for one call, and
+  go out in a request header, never in an address.
+
 ## Options and parts not merged yet
 
 `openPilot` takes `media` and `viewer` (a port, or a function of the

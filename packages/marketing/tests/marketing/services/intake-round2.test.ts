@@ -115,7 +115,7 @@ describe("who is told", () => {
 
 describe("true words", () => {
   it("says what was cut and what was left out", async () => {
-    const r = await rig({ maxText: 40 });
+    const r = await rig({ maxText: 40, maxFullText: 100 });
     const a = await attach(r, `${"word ".repeat(30)} 4111 1111 1111 1111`);
     expect(a.files[0].message).toMatch(/cut/);
     expect(a.files[0].message).not.toBe("Kept.");

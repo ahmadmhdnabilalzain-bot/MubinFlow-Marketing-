@@ -4,8 +4,10 @@ import type {
   MarketingEscalateInput, MarketingPlatformReadInput,
   MarketingTaskUpdateInput,
 } from "@payroll/contract";
+import { marketingBriefAsks } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingPlatformsOf } from "./toolhost-leaders";
 import { marketingEscalationTodo } from "./orchestrator-todo";
 import { refusal } from "./toolhost-docs";
 import {
@@ -85,12 +87,66 @@ async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
     replay: !w.ok } }) : marketingToolNo("store-failed", w.message);
 }
 
+const SIGNED = ["signed-off", "released"];
+const SOURCE_WORDS = /source|reading|figure|post|connected|not read|leader/i;
+
+/** A missing source is a state, not a fault: where a platform of the
+ * client has no source that can read it now, an input said to be
+ * missing for want of one is refused with what to do instead. */
+async function lacksSource(env: MarketingToolEnv,
+  i: MarketingEscalateInput): Promise<boolean> {
+  if (i.reason !== "missing-input" || !SOURCE_WORDS.test(i.summary)) {
+    return false;
+  }
+  const ps = await marketingPlatformsOf(env, env.ports.store);
+  const can = await Promise.all(ps.map((p) =>
+    env.ports.publicFigures.can(env.run.client, p as never)));
+  return can.some((c) => !c);
+}
+
+/** The field of the signed brief's questions that the summary names as
+ * missing, or null: a field already asked of the client is no reason
+ * to escalate. The summary names a field by its path or its last word. */
+async function askedField(env: MarketingToolEnv, i: MarketingEscalateInput):
+  Promise<string | null> {
+  if (i.reason !== "missing-input") return null;
+  const { run, ports } = env;
+  const l = await ports.store.list(run.client, "document", (d) =>
+    d.envelope.artifact === "client-brief"
+    && SIGNED.includes(d.envelope.status));
+  const top = l.ok ? l.records.map((r) => r.record).sort((a, b) =>
+    b.envelope.version - a.envelope.version)[0] : undefined;
+  if (top === undefined) return null;
+  const said = i.summary.toLowerCase();
+  const hit = marketingBriefAsks(top.body).find((a) => {
+    const last = a.field.split(".").filter((x) => !/^\d+$/.test(x))
+      .at(-1) ?? a.field;
+    return said.includes(a.field.toLowerCase())
+      || said.includes(last.toLowerCase());
+  });
+  return hit?.field ?? null;
+}
+
 /** `escalate`: a task to an agent, or an inbox item to a person; never
  * both, and never for another client. */
 export async function marketingToolEscalate(env: MarketingToolEnv,
   i: MarketingEscalateInput): Promise<MarketingToolAnswer> {
   if (i.client !== env.run.client) {
     return marketingToolNo("other-client", "not the task's client");
+  }
+  const asked = await askedField(env, i);
+  if (asked !== null) {
+    return marketingToolNo("not-ready", `${asked} is already asked of the `
+      + "client in the signed brief's questions: a missing answer is a "
+      + 'state, not a fault. Write "not known" with who is asked, and go '
+      + "on with the rest of your document");
+  }
+  if (await lacksSource(env, i)) {
+    return marketingToolNo("not-ready", "a source that is not connected "
+      + "is a state, not a fault. Write from what you observed (site_look "
+      + 'on the leader\'s own pages), say "among what we could see" and '
+      + '"figures not read: no source connected", add the open item, and '
+      + "go on with the document");
   }
   const key = marketingKeyedId("escalation", env.run.client,
     env.run.task.id, String(i.to), i.reason,

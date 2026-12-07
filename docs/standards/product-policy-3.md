@@ -1,24 +1,6 @@
 # The product policy map, part 3
 
-Part 3 of 6.
-
-#### `pause-own-sends`
-Pause own live sends on any channel when a stop rule trips
-Agent: crm-email-specialist. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
-#### `process-unsubscribes-and-suppression`
-Honour an unsubscribe or do-not-contact request at once
-Agent: crm-email-specialist. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
-#### `send-in-approved-flow`
-Send inside an approved flow: email, WhatsApp or SMS
-Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: approved-message-flow. Person: client.
+Part 3 of 7.
 
 #### `send-one-off-campaign`
 Send a one-off campaign: email, WhatsApp or SMS
@@ -132,6 +114,26 @@ Agent: marketing-analyst. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
 
+### community-manager
+
+#### `send-reply-in-listed-classes`
+Send a reply of a listed class
+Agent: community-manager. Kind: public. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: reply-rules. Person: client.
+
+#### `send-reply-outside-listed-classes`
+Send a reply outside the classes
+Agent: community-manager. Kind: public. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: client.
+
+#### `moderate-comment-in-listed-classes`
+Hide or delete a comment of a class the rules list
+Agent: community-manager. Kind: live-change. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: reply-rules. Person: client.
+
 ## Standing releases
 
 A standing release with no base document is created only by the named person's
@@ -158,7 +160,7 @@ Must state: wording, send times, named recipients, owner, limits, end date.
 
 #### `reply-rules`
 Reply rules.
-Agent: social-media-manager. In product: yes.
+Agent: community-manager. In product: yes.
 Based on: community-rules. From level 1.
 Must state: reply classes, platforms, limits, owner, end date.
 
@@ -283,7 +285,3 @@ Person: no-one (the product never does it, whoever asks).
 #### `delete-live-data-or-accounts`
 Delete live data, accounts, backups or logs
 Person: client.
-
-#### `pause-another-roles-channel`
-Pause another role's channel
-Person: operator.

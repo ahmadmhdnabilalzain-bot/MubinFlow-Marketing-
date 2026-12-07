@@ -9,11 +9,12 @@ import {
 } from "@payroll/contract";
 import {
   marketingApplyMove, marketingCarriesArabic, marketingCatalogueEntry,
-  marketingIsPieceDocument,
+  marketingIsPieceDocument, marketingReviewersNotAsked,
   type MarketingMove, type MarketingStep,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingFindDocument } from "./queue-docs";
+import { marketingAttentionHoldOf } from "./toolhost-review";
 import { marketingKeyedId, marketingNow } from "./common";
 import type { MarketingView } from "./orchestrator-facts";
 import { marketingRequiredReviewers } from "./orchestrator-reviewers";
@@ -54,6 +55,7 @@ async function moneyOf(s: MarketingStoreOps, client: string,
   period: string) {
   const [b, r] = await Promise.all([s.get(client, "period-budget", period),
     s.list(client, "piece-reservation", (x) => x.period === period)]);
+  if (!b.ok && b.code === "not-found") return "no-budget" as const;
   if (!b.ok || !r.ok) return null;
   const fils = r.records.reduce((n, x) => n + Number(
     x.record.reservedPrice.replace(".", "")), 0);
@@ -80,6 +82,8 @@ async function asked(s: MarketingStoreOps, v: MarketingView,
   const money = await moneyOf(s, v.client, v.period);
   const flags = await raised(s, v.client,
     String(live.records[0]!.record["chosenAt"]));
+  if (money === "no-budget") return marketingActRefuse("facts-missing",
+    "no budget is entered yet: nothing is reserved for the expert's choice");
   if (!found.ok || !entry || !money || !flags) return marketingActRefuse(
     "facts-missing", "a record the choice needs cannot be read");
   const d = found.found.record;
@@ -87,10 +91,14 @@ async function asked(s: MarketingStoreOps, v: MarketingView,
   if (arabic && v.arabicCheck) return marketingActRefuse("rule-refused",
     "the client sees a piece with Arabic first");
   const read = marketingExpertReads(d);
+  const seen = step.key !== undefined && await marketingAttentionHoldOf(s,
+    v.client, { type: "piece", id: step.key } as never);
+  if (seen) read.viewerHolds.push("the viewer's latest report holds it");
   const used = await marketingExpertUseStep(ops, { client: v.client,
     covers: "piece", ref: { artifact: step.artifact,
       version: step.version }, envelope: d.envelope, major: v.major,
-    required: marketingRequiredReviewers(entry.reviewers, v.scope, arabic),
+    required: marketingRequiredReviewers(entry.reviewers, v.scope, arabic,
+      marketingReviewersNotAsked(d.envelope.artifact, d.body)),
     money, regulatedSector: v.regulated, flags, ...read }, today);
   if (!used.ok) return used;
   const given = used.use.givenAs;

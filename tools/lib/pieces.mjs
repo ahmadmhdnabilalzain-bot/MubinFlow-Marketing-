@@ -3,7 +3,9 @@
 // slot (the calendar's content types of each, and the conditions a
 // slot of that kind declares), `pieceLanguages` the conditions a
 // language declares, `perPiece` on a row the kinds it is made for, and
-// `perCampaignStart` marks a document each campaign of a paid plan starts.
+// `perCampaignStart` marks a document each campaign of a paid plan starts,
+// and `startsWhenAny` the conditions (`whenId`s), any one of which a
+// slot must declare for that document to start at all.
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -66,18 +68,89 @@ function checkRow(id, a, kinds) {
     `${id}: perCampaignStart is true or absent`);
 }
 
-function checkOrder(documents, rows) {
+// A need that holds only when a condition another kind declares and
+// this kind does not is never asked of this kind.
+function absent(n, kinds, kind) {
+  if (n.whenId === undefined || kinds[kind].declares.includes(n.whenId)) {
+    return false;
+  }
+  return Object.values(kinds).some((k) => k.declares.includes(n.whenId));
+}
+
+function checkOrder(documents, rows, kinds) {
   for (const [kind, ids] of Object.entries(documents)) {
     ids.forEach((id, i) => {
       const wanted = [...list(rows[id]?.needs), ...list(rows[id]?.needsWhen)];
       for (const n of wanted) {
         const j = ids.indexOf(n.artifact);
         const mine = list(rows[n.artifact]?.perPiece).length > 0;
-        need(j < 0 ? !mine : j < i, `piece kind ${kind}: ${id} needs `
+        const ok = j < 0 ? !mine || absent(n, kinds, kind) : j < i;
+        need(ok, `piece kind ${kind}: ${id} needs `
           + `${n.artifact}, which is not before it in the order`);
       }
     });
   }
+}
+
+// The conditions every row of the data can name: those of its needs and
+// those a kind of slot declares.
+function knownConditions(rows, kinds) {
+  const ids = new Set(Object.values(kinds).flatMap((k) => k.declares));
+  for (const r of Object.values(rows)) {
+    for (const n of list(r.needsWhen)) ids.add(n.whenId);
+  }
+  return ids;
+}
+
+function startsOf(rows, kinds) {
+  const known = knownConditions(rows, kinds);
+  const out = {};
+  for (const [id, a] of Object.entries(rows)) {
+    if (a.startsWhenAny === undefined) continue;
+    need(Array.isArray(a.startsWhenAny) && a.startsWhenAny.length > 0,
+      `${id}: startsWhenAny is not a list`);
+    need(list(a.perPiece).length > 0, `${id}: startsWhenAny is for a `
+      + 'document made for each piece');
+    for (const w of a.startsWhenAny) {
+      need(known.has(w), `${id}: startsWhenAny "${w}" is no condition`);
+    }
+    out[id] = [...a.startsWhenAny].sort();
+  }
+  return out;
+}
+
+const WHEN = ['submitted', 'signed-off', 'released'];
+
+// `startsOn` on a row: what its document starts, and when. A document of
+// the row that has reached `when` (submitted for review, signed off or
+// released) starts each of `starts`, with its own key, or, with `each`,
+// one for each row of a table of its body, keyed by the row's name.
+function startsOnOf(rows) {
+  const out = {};
+  for (const [id, a] of Object.entries(rows)) {
+    if (a.startsOn === undefined) continue;
+    need(Array.isArray(a.startsOn) && a.startsOn.length > 0,
+      `${id}: startsOn is not a list`);
+    out[id] = a.startsOn.map((r) => {
+      need(WHEN.includes(r.when), `${id}: startsOn when "${r.when}"`);
+      need(Array.isArray(r.starts) && r.starts.length > 0,
+        `${id}: startsOn starts is not a list`);
+      for (const t of r.starts) {
+        need(rows[t] !== undefined && ['per-campaign', 'on-event']
+          .includes(rows[t].cadence), `${id}: starts ${t}, which is `
+          + 'not a keyed document');
+      }
+      if (r.each !== undefined) {
+        need(Array.isArray(r.each.path) && r.each.path.length > 0
+          && typeof r.each.name === 'string',
+        `${id}: startsOn each has a path and a name`);
+      }
+      return { when: r.when, starts: [...r.starts],
+        ...(r.each ? { each: { path: [...r.each.path],
+          name: r.each.name } } : {}) };
+    });
+  }
+  return out;
 }
 
 /** The piece kinds, the languages, the documents of each kind in order
@@ -104,12 +177,14 @@ export function generatePieces(stages) {
   for (const [k, ids] of Object.entries(documents)) {
     need(ids.length > 0, `piece kind ${k} is named by no row`);
   }
-  checkOrder(documents, rows);
+  checkOrder(documents, rows, kinds);
   const sorted = (o) => Object.fromEntries(Object.keys(o).sort()
     .map((k) => [k, o[k]]));
   return { kinds: sorted(Object.fromEntries(Object.entries(kinds)
     .map(([k, v]) => [k, v.types]))),
   declares: sorted(Object.fromEntries(Object.entries(kinds)
     .map(([k, v]) => [k, v.declares]))),
-  languages: sorted(languagesOf(stages)), documents, campaign };
+  languages: sorted(languagesOf(stages)), documents, campaign,
+  startsWhen: sorted(startsOf(rows, kinds)),
+  startsOn: sorted(startsOnOf(rows)) };
 }

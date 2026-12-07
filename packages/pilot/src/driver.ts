@@ -8,6 +8,8 @@ import {
 } from "./enter";
 import type { Pilot } from "./host";
 import { noteWalk } from "./ledger";
+import { sendQuestions } from "./questions";
+import { linkReal } from "./link-real";
 import { seedClient } from "./seed";
 import { describeActions, describeStep, heldLines, type Held }
   from "./waiting";
@@ -56,12 +58,13 @@ async function pulse(p: Pilot, client: string): Promise<string> {
 }
 
 type Walked = { waiting: MarketingStep[]; bound: boolean;
-  held?: Held[]; refused?: string };
+  held?: Held[]; left?: MarketingStep[]; refused?: string };
 
 async function walkOnce(p: Pilot, d: Decisions, owner: string,
   o: DriveOptions): Promise<Walked> {
-  const orch = p.orchestrator(owner, o.untilPerson === true
-    ? { maxRuns: Number.MAX_SAFE_INTEGER } : {});
+  const orch = p.orchestrator(owner, {
+    ...(o.untilPerson === true ? { maxRuns: Number.MAX_SAFE_INTEGER } : {}),
+    ...(d.only ? { only: d.only } : {}) });
   const idle = o.untilPerson === true ? Infinity : o.idleWalks ?? 3;
   let still = 0;
   let last = await pulse(p, d.client);
@@ -85,13 +88,14 @@ async function walkOnce(p: Pilot, d: Decisions, owner: string,
       continue;
     }
     const held = w.walk.held ?? [];
+    const left = w.walk.left ?? [];
     if (w.walk.boundReached) return { waiting: w.walk.waiting,
-      bound: true, held };
+      bound: true, held, left };
     const now = await pulse(p, d.client);
     still = now === last ? still + 1 : 0;
     last = now;
     if (w.walk.ran.length === 0 || still >= idle) {
-      return { waiting: w.walk.waiting, bound: false, held };
+      return { waiting: w.walk.waiting, bound: false, held, left };
     }
   }
 }
@@ -103,6 +107,9 @@ export async function drive(p: Pilot, d: Decisions,
   const log = o.log ?? (() => undefined);
   const seeded = await seedClient(p, d);
   if (!seeded.ok) return refused(seeded.message);
+  const real = await linkReal(p, d);
+  if (!real.ok) return refused(real.message);
+  for (const l of real.linked) log(`linked ${l} for real`);
   const sessionOf = sessions(p, d);
   const intake = await enterIntake(p, d, sessionOf);
   if (!intake.ok) return refused(`the intake did not go in: ${
@@ -110,20 +117,23 @@ export async function drive(p: Pilot, d: Decisions,
   const owner = `pilot-${d.client}`;
   let waiting: MarketingStep[] = [];
   let held: Held[] = [];
+  let left: MarketingStep[] = [];
   const rounds = o.untilPerson === true ? Infinity : o.rounds ?? 60;
   for (let round = 0; round < rounds; round += 1) {
     const w = await walkOnce(p, d, owner, o);
     if (w.refused) return refused(w.refused);
     waiting = w.waiting;
     held = w.held ?? [];
+    left = w.left ?? [];
     log(`walk ${round + 1}: ${waiting.length} waiting`);
     if (w.bound) return await stop(p, d, "bound", waiting, sessionOf,
-      [...heldLines(held),
+      [...heldLines(held), ...leftLines(d, left),
         "The walk reached its bound before every open step was taken."]);
     const e = await enterDecisions(p, d, sessionOf, waiting);
     for (const x of e.entered) log(`entered ${x.id}: ${x.result}`);
     if (e.entered.length === 0) {
-      const notes = [...heldLines(held), ...e.pending.map((x) => x.early
+      const notes = [...heldLines(held), ...leftLines(d, left),
+        ...e.pending.map((x) => x.early
         ? `The decision "${x.id}" on file is early: ${x.message}.`
         : `The decision "${x.id}" on file cannot go in now: ${x.message}`)];
       return await stop(p, d, "waiting", waiting, sessionOf, notes);
@@ -131,6 +141,34 @@ export async function drive(p: Pilot, d: Decisions,
   }
   return await stop(p, d, "stuck", waiting, sessionOf,
     ["The rounds ran out while decisions kept going in."]);
+}
+
+/** What `only` left, said as left by the file. */
+function leftLines(d: Decisions, left: readonly MarketingStep[]) {
+  if (!d.only || left.length === 0) return [];
+  const names = [...new Set(left.map((s) => `${s.artifact} v${
+    s.version}`))];
+  return [`Left by the file ("only"), no step taken on: ${
+    names.join(", ")}.`];
+}
+
+/** What the client's choice of a tier came to, in plain words. */
+async function choiceLines(p: Pilot, d: Decisions): Promise<string[]> {
+  const l = await p.ports.store.list(d.client, "document", (x) =>
+    x.envelope.artifact === "agency-recommendation"
+    && x.envelope.clientApproval !== undefined);
+  const proof = l.ok ? l.records.at(-1)?.record.envelope.clientApproval
+    ?.proof : undefined;
+  if (!proof) return [];
+  const tier = /^Tier chosen: (\w+)\./.exec(proof)?.[1];
+  if (tier === "none") {
+    return ["The client chose to buy nothing: no budget was written, and "
+      + "the strategy does not start."];
+  }
+  const b = await p.ports.store.get(d.client, "period-budget", d.period);
+  return b.ok ? [`The client chose the ${tier} tier: the budget is AED ${
+    b.record.budgets.contentCreating} for content and AED ${
+    b.record.budgets.boostingAndOthers} for boosting.`] : [];
 }
 
 const refused = (m: string): Stop => ({ state: "refused", waiting: [],
@@ -149,7 +187,11 @@ async function stop(p: Pilot, d: Decisions, state: Stop["state"],
   if (lines.length === 0 && state === "waiting") {
     lines.push("Nothing is open: every step has been taken.");
   }
-  return { state, waiting, lines: [...lines, ...notes] };
+  const sent = await sendQuestions(p, d.client);
+  const said = sent === null ? [] : [
+    `The questions for the client are written to ${sent}.`];
+  return { state, waiting,
+    lines: [...lines, ...await choiceLines(p, d), ...said, ...notes] };
 }
 
 /** Tasks an agent could not finish: blocked, failed or waiting. */

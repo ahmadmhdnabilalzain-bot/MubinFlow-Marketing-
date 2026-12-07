@@ -28,7 +28,14 @@
         "seo-specialist",
         "operations-manager",
         "managing-director",
-        "arabic-editor"
+        "arabic-editor",
+        "copywriter",
+        "graphic-designer",
+        "social-media-manager",
+        "ppc-specialist",
+        "cro-specialist",
+        "crm-email-specialist",
+        "web-developer"
       ],
       "signOff": "account-manager"
     },
@@ -88,9 +95,169 @@
         "creative-director",
         "crm-email-specialist",
         "ppc-specialist",
-        "account-manager"
+        "account-manager",
+        "sound-designer",
+        "film-editor",
+        "community-manager",
+        "generation-specialist"
       ],
       "signOff": "creative-director"
+    },
+    {
+      "id": "assessment-social",
+      "name": "Social assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "social-media-manager",
+      "consumers": [
+        "account-manager",
+        "marketing-strategist"
+      ],
+      "reviewers": [],
+      "signOff": "account-manager"
+    },
+    {
+      "id": "assessment-copy",
+      "name": "Copy assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "copywriter",
+      "consumers": [
+        "account-manager",
+        "marketing-strategist"
+      ],
+      "reviewers": [],
+      "signOff": "creative-director"
+    },
+    {
+      "id": "assessment-design",
+      "name": "Design assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "graphic-designer",
+      "consumers": [
+        "account-manager",
+        "marketing-strategist"
+      ],
+      "reviewers": [],
+      "signOff": "creative-director"
+    },
+    {
+      "id": "assessment-arabic",
+      "name": "Arabic assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "arabic-editor",
+      "consumers": [
+        "account-manager",
+        "marketing-strategist"
+      ],
+      "reviewers": [],
+      "signOff": "creative-director"
+    },
+    {
+      "id": "assessment-search",
+      "name": "Search assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "seo-specialist",
+      "consumers": [
+        "account-manager",
+        "marketing-strategist"
+      ],
+      "reviewers": [],
+      "signOff": "performance-lead"
+    },
+    {
+      "id": "assessment-paid",
+      "name": "Paid media assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "ppc-specialist",
+      "consumers": [
+        "account-manager",
+        "marketing-strategist"
+      ],
+      "reviewers": [],
+      "signOff": "performance-lead"
+    },
+    {
+      "id": "assessment-conversion",
+      "name": "Conversion assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "cro-specialist",
+      "consumers": [
+        "account-manager",
+        "marketing-strategist"
+      ],
+      "reviewers": [],
+      "signOff": "performance-lead"
+    },
+    {
+      "id": "assessment-lifecycle",
+      "name": "Email and lifecycle assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "crm-email-specialist",
+      "consumers": [
+        "account-manager",
+        "marketing-strategist"
+      ],
+      "reviewers": [],
+      "signOff": "performance-lead"
+    },
+    {
+      "id": "assessment-website",
+      "name": "Website assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "web-developer",
+      "consumers": [
+        "account-manager",
+        "marketing-strategist"
+      ],
+      "reviewers": [],
+      "signOff": "operations-manager"
+    },
+    {
+      "id": "win-plan",
+      "name": "How we win: the leaders in figures, and what we do better",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "marketing-strategist",
+      "consumers": [
+        "account-manager",
+        "trend-analyst"
+      ],
+      "reviewers": [
+        "creative-director",
+        "social-media-manager",
+        "performance-lead",
+        "trend-analyst"
+      ],
+      "signOff": "managing-director",
+      "approval": null
+    },
+    {
+      "id": "agency-recommendation",
+      "name": "The agency's recommendation",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "account-manager",
+      "consumers": [
+        "marketing-strategist"
+      ],
+      "reviewers": [
+        "marketing-strategist",
+        "marketing-analyst",
+        "project-manager",
+        "creative-director",
+        "performance-lead",
+        "operations-manager"
+      ],
+      "signOff": "managing-director",
+      "approval": null
     },
     {
       "id": "research-dossier",
@@ -103,7 +270,8 @@
         "performance-lead",
         "seo-specialist",
         "ppc-specialist",
-        "copywriter"
+        "copywriter",
+        "trend-analyst"
       ],
       "signOff": "account-manager"
     },
@@ -140,7 +308,8 @@
         "ppc-specialist",
         "cro-specialist",
         "crm-email-specialist",
-        "marketing-analyst"
+        "marketing-analyst",
+        "community-manager"
       ],
       "reviewers": [
         "creative-director",
@@ -282,7 +451,12 @@
         "graphic-designer",
         "copywriter",
         "social-media-manager",
-        "web-developer"
+        "web-developer",
+        "generation-specialist",
+        "film-editor",
+        "sound-designer",
+        "community-manager",
+        "colourist"
       ],
       "signOff": "account-manager",
       "reviewers": [
@@ -310,7 +484,10 @@
       "producer": "creative-director",
       "consumers": [
         "copywriter",
-        "graphic-designer"
+        "graphic-designer",
+        "generation-specialist",
+        "film-editor",
+        "sound-designer"
       ],
       "signOff": null
     },
@@ -340,7 +517,8 @@
         "crm-email-specialist",
         "web-developer",
         "seo-specialist",
-        "creative-director"
+        "creative-director",
+        "film-editor"
       ],
       "reviewers": [
         "seo-specialist",
@@ -366,7 +544,8 @@
       "signOff": "creative-director",
       "reviewers": [
         "social-media-manager",
-        "arabic-editor"
+        "arabic-editor",
+        "quality-reviewer"
       ]
     },
     {
@@ -378,19 +557,90 @@
       "consumers": [
         "social-media-manager",
         "creative-director",
-        "account-manager"
+        "account-manager",
+        "compositor",
+        "colourist"
       ],
       "signOff": "creative-director",
       "reviewers": [
-        "social-media-manager"
+        "social-media-manager",
+        "generation-specialist",
+        "film-editor"
       ]
+    },
+    {
+      "id": "generation-plan",
+      "name": "Plan of each generated asset, with its model, prompt and checks",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "generation-specialist",
+      "consumers": [
+        "film-editor",
+        "graphic-designer",
+        "compositor",
+        "sound-designer",
+        "colourist"
+      ],
+      "reviewers": [
+        "quality-reviewer",
+        "sound-designer"
+      ],
+      "signOff": "creative-director"
+    },
+    {
+      "id": "rough-cut",
+      "name": "Locked cut of a film: shots, timing and structure",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "film-editor",
+      "consumers": [
+        "colourist",
+        "sound-designer",
+        "compositor",
+        "quality-reviewer"
+      ],
+      "signOff": "creative-director"
+    },
+    {
+      "id": "grade-pass",
+      "name": "Colour grade of a film, shot by shot",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "colourist",
+      "consumers": [
+        "film-editor"
+      ],
+      "signOff": null
+    },
+    {
+      "id": "sound-pass",
+      "name": "Voice, effects, music and mix of a film",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "sound-designer",
+      "consumers": [
+        "film-editor",
+        "quality-reviewer"
+      ],
+      "signOff": null
+    },
+    {
+      "id": "composite-pass",
+      "name": "Composite work on the shots of a film that need it",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "compositor",
+      "consumers": [
+        "film-editor"
+      ],
+      "signOff": null
     },
     {
       "id": "video-deliverable",
       "name": "Finished video or audio piece with its checks",
       "stage": "production",
       "inProduct": true,
-      "producer": "graphic-designer",
+      "producer": "film-editor",
       "consumers": [
         "social-media-manager",
         "ppc-specialist",
@@ -399,6 +649,7 @@
       ],
       "signOff": "creative-director",
       "reviewers": [
+        "quality-reviewer",
         "social-media-manager",
         "arabic-editor"
       ]
@@ -417,8 +668,25 @@
       "signOff": "account-manager",
       "reviewers": [
         "creative-director",
-        "arabic-editor"
+        "arabic-editor",
+        "trend-analyst"
       ]
+    },
+    {
+      "id": "trend-watch",
+      "name": "Weekly watch of what is rising, with fit and risk",
+      "stage": "execution",
+      "inProduct": true,
+      "producer": "trend-analyst",
+      "consumers": [
+        "social-media-manager",
+        "creative-director",
+        "copywriter"
+      ],
+      "reviewers": [
+        "marketing-strategist"
+      ],
+      "signOff": "account-manager"
     },
     {
       "id": "video-brief",
@@ -428,7 +696,8 @@
       "producer": "social-media-manager",
       "consumers": [
         "graphic-designer",
-        "copywriter"
+        "copywriter",
+        "film-editor"
       ],
       "signOff": "creative-director",
       "reviewers": [
@@ -440,7 +709,7 @@
       "name": "Community response rules and escalation paths",
       "stage": "execution",
       "inProduct": true,
-      "producer": "social-media-manager",
+      "producer": "community-manager",
       "consumers": [
         "account-manager"
       ],
@@ -465,10 +734,11 @@
       "name": "Log of community replies and escalations",
       "stage": "execution",
       "inProduct": true,
-      "producer": "social-media-manager",
+      "producer": "community-manager",
       "consumers": [
         "account-manager",
-        "marketing-analyst"
+        "marketing-analyst",
+        "social-media-manager"
       ],
       "signOff": null
     },

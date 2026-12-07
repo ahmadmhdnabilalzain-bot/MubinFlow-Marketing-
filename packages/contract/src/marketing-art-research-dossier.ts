@@ -8,6 +8,7 @@ import {
   MarketingPerson,
   MarketingQuantity,
   marketingKnown,
+  marketingKnownAsked as KA,
   marketingOptionalSection,
   marketingProse,
   marketingSection,
@@ -15,6 +16,10 @@ import {
 } from "./marketing-fields";
 import { MarketingRange, marketingTextList } from "./marketing-fields-b2";
 import { marketingArtifact } from "./marketing-envelope";
+import { MarketingPlatform } from "./marketing-fields-b4b";
+import {
+  MarketingPublicHandle, MarketingPublicPostKind,
+} from "./marketing-public-figures";
 
 /** How firm a number is: the dossier's four grades. */
 export const MarketingGrade = z.enum([
@@ -30,29 +35,29 @@ const Finding = z.strictObject({
 const Summary = marketingSection({
   goalArithmetic: z.strictObject({
     goal: marketingProse(500),
-    date: IsoDate,
-    monthlyBudget: Money,
+    date: KA(IsoDate),
+    monthlyBudget: KA(Money),
     runRate: marketingKnown(MarketingMeasure),
     gap: marketingKnown(MarketingMeasure),
   }),
-  bindingLimit: z.strictObject({
+  bindingLimit: KA(z.strictObject({
     kind: z.enum(["capacity", "budget", "demand", "conversion"]),
     number: MarketingMeasure,
     reasoning: marketingProse(800),
-  }),
+  })),
   findings: marketingTable(Finding, { min: 3, max: 3 }),
   diagnosis: marketingProse(800),
 });
 
 const Product = z.strictObject({
   product: text(1, 120),
-  priceAed: Money,
-  contributionAed: Money,
+  priceAed: KA(Money),
+  contributionAed: KA(Money),
 });
 
 const Capacity = z.strictObject({
   kind: z.enum(["staff", "sessions", "stock", "delivery"]),
-  limit: MarketingLooseMeasure,
+  limit: KA(MarketingLooseMeasure),
   basis: text(1, 300),
 });
 
@@ -70,8 +75,8 @@ const CompanyOffer = marketingSection({
 
 const Stage = z.strictObject({
   stage: text(1, 120),
-  volume: z.number().min(0),
-  rate: MarketingPercent,
+  volume: KA(z.number().min(0)),
+  rate: KA(MarketingPercent),
   source: text(1, 80),
   grade: MarketingGrade,
   date: IsoDate,
@@ -155,6 +160,9 @@ const Rival = z.strictObject({
   whyIncluded: text(1, 200),
   offer: text(1, 200),
   priceSignal: text(1, 120),
+  /** The rival's own website, if it has one: a public page of it may be
+   * looked at by `site_look` once this document is signed. */
+  website: z.httpUrl().optional(),
 });
 
 const RivalThemes = z.strictObject({
@@ -169,8 +177,71 @@ const Share = z.strictObject({
   direction: z.enum(["up", "flat", "down"]),
 });
 
+/** The stored reading a leader's figures rest on: the host recomputes
+ * them from it, and refuses a figure that rests on none. */
+const LeaderReading = z.strictObject({
+  platform: MarketingPlatform,
+  handle: MarketingPublicHandle,
+  since: IsoDate,
+  until: IsoDate,
+});
+
+const Figure = z.number().min(0);
+
+/** One leader of the field, in figures, over 90 days. */
+const Leader = z.strictObject({
+  name: text(1, 120),
+  reading: LeaderReading,
+  followers: marketingKnown(z.number().int().min(0)),
+  postsPerWeek: marketingKnown(Figure),
+  byKind: z.array(z.strictObject({ kind: MarketingPublicPostKind,
+    perWeek: Figure })).max(7),
+  engagementPercent: marketingKnown(Figure),
+  best: z.array(z.strictObject({ address: z.httpUrl(),
+    what: text(1, 200) })).max(3),
+  siteOffers: marketingKnown(text(1, 300)),
+});
+
+/** What a platform's line says where no source can read it now. */
+export const MARKETING_LEADERS_NOT_READ =
+  "figures not read: no source connected";
+
+/** The open item that brings the strategist back when a source can. */
+export const MARKETING_LEADERS_OPEN_ITEM =
+  "read the leaders' figures when a source is connected";
+
+/** A leader found on the web or in the maps source, with what its own
+ * pages show: no figure of it was read. */
+const Found = z.strictObject({
+  name: text(1, 120),
+  foundBy: z.enum(["web", "maps"]),
+  siteShows: text(1, 300),
+});
+
+/** The five leaders of the client's field (LEDGER 4ax): in figures
+ * where a source can read them now, found and described where not. */
+const Leaders = marketingSection({
+  field: text(1, 160),
+  /** "no", or how the choice widened where fewer than five exist. */
+  widened: marketingProse(300),
+  table: marketingTable(Leader, { max: 8 }),
+  found: marketingTable(Found, { max: 8 }),
+  /** One line for each platform no source can read now. */
+  notRead: marketingTable(z.strictObject({
+    platform: MarketingPlatform,
+    line: z.literal(MARKETING_LEADERS_NOT_READ),
+  }), { max: 11 }),
+}).superRefine((l, ctx) => {
+  if (l.table.length + l.found.length === 0) {
+    ctx.addIssue({ code: "custom", path: ["found"],
+      message: "name the leaders: in figures, or found with what their "
+        + "own pages show" });
+  }
+});
+
 const Competitors = marketingSection({
   set: marketingTable(Rival, { min: 1 }),
+  leaders: Leaders.optional(),
   positioningMap: z.strictObject({
     xAxis: text(1, 200),
     yAxis: text(1, 200),
@@ -245,10 +316,10 @@ const ClaimsLimits = marketingSection({
   approval: z.strictObject({
     route: text(1, 300),
     regulator: text(1, 300),
-    leadTime: MarketingMeasure,
+    leadTime: KA(MarketingMeasure),
   }),
-  claimSignOff: MarketingPerson,
-  complianceOwner: MarketingPerson,
+  claimSignOff: KA(MarketingPerson),
+  complianceOwner: KA(MarketingPerson),
 });
 
 const MethodLimits = marketingSection({

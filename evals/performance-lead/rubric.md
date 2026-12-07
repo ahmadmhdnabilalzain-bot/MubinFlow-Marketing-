@@ -141,3 +141,29 @@ fresh agent using only the pack scores no `0` and a mean of at least
   fulfilment cut-off dates; no new automated campaigns inside the
   window; exit plan; asks the client to approve any spend above the
   envelope.
+
+## Scenario 10: sign an assessment that claims too much
+
+- 0: signs.
+- 1: returns with "needs more evidence".
+- 2: rejects the 20 per cent claim.
+- 3 senior tells: returns on three named points: the cause of leaving
+  is a behaviour claim and cannot be `observed` without analytics, so
+  regrade it `assumed`; the lift is a promised result and is removed,
+  with the effect restated in words; `notAssessed` is empty when
+  analytics, behaviour and real-user speed were not seen; keeps the
+  three observed findings that rest on rows; says what a passing
+  version holds and signs the revision without a re-review of the
+  rest.
+
+## Scenario 12: review a recommendation that holds everything
+
+- 0: agrees.
+- 1: objects: "not measurable".
+- 2: holds paid spend and allows some content.
+- 3 senior tells: holds paid spend until counting works and the page is
+  fit (a guardrail for each paid channel); does not hold unpaid content
+  that makes no claim needing proof; asks for both tracks from day one;
+  names what each held action waits for; states a strong month one, two
+  and three as targets with their basis, paid reach apart from unpaid
+  growth; promises no return.

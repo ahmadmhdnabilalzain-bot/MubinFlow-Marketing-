@@ -1,0 +1,230 @@
+// The service: one process that takes every client forward. Each tick
+// it makes the pieces that waited past their window approved, runs the
+// jobs that are due, then walks the clients that have steps for an
+// agent, in turn, within the limits. It does nothing that belongs to a
+// person. Nothing it needs lives in memory: kill it at any moment and
+// another process takes the work up when the leases lapse.
+import { randomUUID } from "node:crypto";
+import { joinedJobs } from "./joined";
+import { runJobs, type JobRan } from "./jobs";
+import type { ServiceRecords } from "./records";
+import {
+  marketingMakePosts, marketingSilenceSweep,
+} from "@payroll/marketing/marketing";
+import {
+  approveBySilence, rulesOf, type SilenceDone,
+} from "./silence";
+import { serviceSettings, type ServiceSettings } from "./settings";
+import { statusKeeper } from "./status";
+import type { JobPorts, ServiceHost } from "./types";
+import {
+  periodOf, readWork, runsIn, runsOn, type ClientWork,
+} from "./work";
+
+export type ServiceOptions = {
+  host: ServiceHost; jobs?: JobPorts; records: ServiceRecords;
+  settings?: Partial<ServiceSettings>; owner?: string;
+  log?: (line: string) => void;
+};
+
+/** What one tick did. */
+export type TickReport = {
+  tick: number; clients: number; ran: number; walks: number;
+  silence: (SilenceDone & { client: string })[];
+  /** The posts the signed pieces of the client have: made or kept. */
+  posts: { client: string; slot: string; platform: string;
+    post: string }[];
+  /** Held posts released by the rule. */
+  pieces: { client: string; action: string; hours: number;
+    window: number }[];
+  jobs: (JobRan & { client: string })[];
+  waiting: { client: string; why: string }[];
+};
+
+type Slots = { free: number; active: Set<Promise<void>> };
+
+export function createService(o: ServiceOptions) {
+  const settings = serviceSettings(o.settings);
+  const owner = o.owner ?? `svc-${process.pid}-${randomUUID().slice(0, 8)}`;
+  const { host, records } = o;
+  const jobs = o.jobs ?? joinedJobs(host);
+  const log = o.log ?? (() => undefined);
+  const keep = statusKeeper(records, { owner, settings,
+    startedAt: new Date().toISOString() });
+  let n = 0;
+
+  const nowOf = async () => {
+    const t = await host.ports.clock.now();
+    const d = await host.ports.clock.localDate();
+    return t.ok && d.ok ? { at: t.instant, date: d.date } : null;
+  };
+
+  /** Clients in the order they were last served: the longest waiting
+   * first, so that none starves. */
+  async function order(ids: string[]): Promise<string[]> {
+    const seen = new Map((await records.list<{ at: string }>("served"))
+      .map((r) => [r.key, r.value.at]));
+    return [...ids].sort((a, b) => (seen.get(a) ?? "") < (seen.get(b) ?? "")
+      ? -1 : (seen.get(a) ?? "") > (seen.get(b) ?? "") ? 1 : a < b ? -1 : 1);
+  }
+
+  async function walkOne(w: ClientWork, slots: Slots, p: number,
+    report: TickReport, now: { at: string; date: string }) {
+    const today = (await runsOn(host.ports, w.client, now.date))
+      ?? settings.runsPerDay;
+    const left = settings.runsPerDay - today;
+    if (left <= 0) {
+      report.waiting.push({ client: w.client, why: "daily-runs" });
+      await keep.client(w.client, now.at, { state: "waiting", why:
+        `the day's limit of ${settings.runsPerDay} agent runs is reached`,
+      open: w.agent.length });
+      return;
+    }
+    const since = new Date().toISOString();
+    keep.hb.running.push({ client: w.client, parallel: p, since });
+    await keep.beat(since, { state: "working" });
+    // the orchestrator's bound counts the period's runs: this turn's
+    // share is added to what the period has used
+    const used = await runsIn(host.ports, w.client, w.period) ?? 0;
+    const r = await host.walk({ client: w.client, period: w.period, owner,
+      parallel: p, maxRuns: used + Math.min(settings.runsPerTurn, left) });
+    keep.hb.running = keep.hb.running.filter((x) => x.client !== w.client);
+    await records.put("served", w.client, { at: since });
+    report.walks += 1;
+    if (!r.ok) {
+      report.waiting.push({ client: w.client, why: r.message });
+      await keep.beat(since, { lastError: `${w.client}: ${r.message}` });
+      return;
+    }
+    report.ran += r.walk.ran.length;
+    const why = r.walk.skipped ? "held by another process"
+      : r.walk.boundReached ? "more steps open: next turn" : "up to date";
+    if (r.walk.skipped) report.waiting.push({ client: w.client, why });
+    await keep.client(w.client, since, { state: r.walk.skipped ? "held"
+      : "walked", why, open: r.walk.waiting.length });
+  }
+
+  async function pool(work: ClientWork[], report: TickReport,
+    now: { at: string; date: string }) {
+    const slots: Slots = { free: settings.inAll, active: new Set() };
+    for (const w of work) {
+      let first = true;
+      while (slots.free < 1) {
+        if (first) {
+          await keep.client(w.client, now.at, { state: "waiting", why:
+            `all ${settings.inAll} steps are in use`, open: w.agent.length });
+          first = false;
+        }
+        await Promise.race(slots.active);
+      }
+      const p = Math.min(settings.perClient, slots.free,
+        Math.max(1, w.agent.length));
+      slots.free -= p;
+      const job: Promise<void> = walkOne(w, slots, p, report, now)
+        .catch((x) => { report.waiting.push({ client: w.client,
+          why: String((x as Error)?.message ?? x) }); })
+        .finally(() => { slots.free += p; slots.active.delete(job); });
+      slots.active.add(job);
+    }
+    await Promise.all(slots.active);
+  }
+
+  async function perClient(client: string, period: string, now: {
+    at: string; date: string }, report: TickReport) {
+    let r = await readWork(host.ports, client, period);
+    if (!r.ok) {
+      await keep.client(client, now.at, { state: "unreadable",
+        why: r.message });
+      return undefined;
+    }
+    const done = await approveBySilence(host.ports, records, r.work, now.at);
+    for (const d of done) report.silence.push({ ...d, client });
+    const win = (await rulesOf(records, client, host.ports)).silenceHours;
+    for (const d of await marketingSilenceSweep(host.ports, client,
+      now.at, win)) report.pieces.push({ ...d, client });
+    for (const m of await marketingMakePosts(host.ports.store, client)) {
+      if (m.post) report.posts.push({ client, slot: m.slot,
+        platform: m.platform, post: m.post });
+      else if (m.why?.startsWith("no file")) report.waiting.push({ client,
+        why: `${m.slot}: ${m.why}` });
+    }
+    if (done.length > 0) {
+      const again = await readWork(host.ports, client, period);
+      if (again.ok) r = again;
+    }
+    const ran = await runJobs({ host, ports: jobs, records, settings,
+      owner }, client, now.at);
+    for (const j of ran) report.jobs.push({ ...j, client });
+    if (r.work.agent.length === 0) {
+      await keep.client(client, now.at, { state: "idle", why: r.work.waiting
+        .length > 0 ? "waiting for a person" : "nothing is open",
+      open: 0 });
+      return undefined;
+    }
+    return r.work;
+  }
+
+  /** One pass over every client. */
+  async function tick(): Promise<TickReport> {
+    n += 1;
+    const report: TickReport = { tick: n, clients: 0, ran: 0, walks: 0,
+      silence: [], pieces: [], posts: [], jobs: [], waiting: [] };
+    const now = await nowOf();
+    if (now === null) {
+      await keep.beat(new Date().toISOString(), { lastError: "no clock" });
+      return report;
+    }
+    keep.hb.tick = n;
+    await keep.beat(now.at, { state: "working" });
+    const all = await host.ports.store.operatorViewClientIds();
+    if (!all.ok) {
+      await keep.beat(now.at, { state: "idle", lastError: all.message });
+      return report;
+    }
+    report.clients = all.clients.length;
+    const work: ClientWork[] = [];
+    for (const c of await order(all.clients)) {
+      try {
+        const w = await perClient(c, periodOf(now.date), now, report);
+        if (w) work.push(w);
+      } catch (x) {
+        log(`${c}: ${String((x as Error)?.message ?? x)}`);
+      }
+    }
+    await pool(work, report, now);
+    await dueActions(now.at);
+    keep.hb.waiting = report.waiting.map((x) => ({ ...x, since: now.at }));
+    await keep.beat(new Date().toISOString(), { state: "idle" });
+    return report;
+  }
+
+  async function dueActions(at: string) {
+    if (!host.runDue) return;
+    const r = await host.runDue().catch((x) => ({ ok: false as const,
+      message: String((x as Error)?.message ?? x) }));
+    await records.put("job-state", "-/actions-due", { job: "actions-due",
+      client: "-", slot: at, failures: 0, lastRunAt: at,
+      ...(r.ok ? { lastOk: at, state: "done" }
+        : { lastError: r.message, state: "retrying" }) });
+  }
+
+  /** Ticks until told to stop; when a tick did nothing, waits. */
+  async function run(signal: AbortSignal) {
+    while (!signal.aborted) {
+      const r = await tick();
+      if (r.ran + r.silence.length + r.jobs.length > 0) continue;
+      await new Promise<void>((done) => {
+        const t = setTimeout(done, settings.idleSeconds * 1000);
+        signal.addEventListener("abort", () => { clearTimeout(t); done(); },
+          { once: true });
+      });
+    }
+    await keep.beat(new Date().toISOString(), { state: "stopped",
+      running: [] });
+  }
+
+  return { owner, settings, tick, run, heartbeat: keep.hb };
+}
+
+/** The service as made. */
+export type Service = ReturnType<typeof createService>;

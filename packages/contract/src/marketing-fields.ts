@@ -131,6 +131,28 @@ export function marketingKnown<T extends z.ZodType>(schema: T) {
   return z.union([schema, z.strictObject({ notKnown: text(1, 300) })]);
 }
 
+/** What a new client may not know yet: what would make it known, and
+ * who is asked. Never read as zero: see `marketingKnownValue`. */
+export const MarketingNotKnown = z.strictObject({
+  notKnown: text(1, 300),
+  askedOf: text(1, 160),
+});
+export type MarketingNotKnown = z.infer<typeof MarketingNotKnown>;
+
+/** A number or fact asked of a new client: the value, or "not known"
+ * with what would make it known and who is asked. */
+export function marketingKnownAsked<T extends z.ZodType>(schema: T) {
+  return z.union([schema, MarketingNotKnown]);
+}
+
+/** The value of a field that may be not known, or `undefined`: a
+ * missing value is never a zero, so a reader branches on this. */
+export function marketingKnownValue<T>(
+  v: T | MarketingNotKnown): T | undefined {
+  return typeof v === "object" && v !== null && "notKnown" in v
+    ? undefined : (v as T);
+}
+
 /** One line of a budget: where the AED goes. */
 export const MarketingBudgetLine = z.strictObject({
   label: text(1, 120),

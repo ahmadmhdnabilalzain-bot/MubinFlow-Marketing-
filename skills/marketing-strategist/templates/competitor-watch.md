@@ -29,6 +29,7 @@ under it, one line per field says what a senior fills in.
 
 ## Set watched
 - Table: Rival | Status (kept, added, dropped, watch list) | Reason.
+- Websites: a rival's own address, if it has one, one line each.
 - New entrants noticed, each with where it was seen.
 
 ## What they published

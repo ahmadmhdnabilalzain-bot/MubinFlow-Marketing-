@@ -24,12 +24,24 @@ import {
   MarketingPlanApproval, MarketingPlatformCampaign, MarketingPost,
   MarketingProcessedEvent, MarketingProviderFunding, MarketingQueueItem,
   MarketingRelease,
-  MarketingScope, MarketingSpendEntry, MarketingStandingRelease,
+  MarketingScope, MarketingSiteLook, MarketingSpendEntry,
+  MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
   MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
-  MarketingClientRequest, marketingDocumentStorageKey,
+  MarketingClientRequest, MarketingClientChange,
+  marketingDocumentStorageKey,
   MarketingExpertChoice, MarketingExpertUse,
+  MarketingConnectorLedger, MarketingMediaAttempt,
+  MarketingFinishingAct, MarketingServicePrice,
+  MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
+  marketingPublicAccountKey, marketingPublicPostKey,
+  MarketingGrowthTargets, MarketingPublishedFigures,
+  MarketingDailyReading, marketingDailyKey, MarketingPostReading,
+  MarketingPostJudgement, MarketingLearningNote, MarketingAlarm,
+  marketingAlarmKey, MarketingTargetStanding,
+  MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
+  MarketingSignupAccount,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -69,6 +81,7 @@ export const MARKETING_COLLECTIONS = {
   classification: def(MarketingClassification, (r) => r.event, true),
   "plan-shown": def(MarketingPlanShown, (r) => r.approval, true),
   "client-request": def(MarketingClientRequest, (r) => r.id, true),
+  "client-change": def(MarketingClientChange, (r) => r.id, true),
   release: def(MarketingRelease, (r) => r.id),
   batch: def(MarketingBatch, (r) => r.id),
   "standing-release": def(MarketingStandingRelease, (r) => r.id),
@@ -113,9 +126,45 @@ export const MARKETING_COLLECTIONS = {
   "callback-event": def(MarketingCallbackEvent, (r) => r.id, true),
   payload: def(MarketingStoredPayload, (r) => r.ref.ref, true),
   conversation: def(MarketingConversation, (r) => r.id),
+  "site-look": def(MarketingSiteLook, (r) => `${r.task}/${r.n}`, true),
   document: def(MarketingStoredDocument, marketingDocumentStorageKey),
   "expert-choice": def(MarketingExpertChoice, (r) => r.id),
   "expert-use": def(MarketingExpertUse, (r) => r.id, true),
+  "connector-ledger": def(MarketingConnectorLedger, (r) => r.id),
+  "media-attempt": def(MarketingMediaAttempt,
+    (r) => `${r.piece}/${r.asset}/${r.attempt}`),
+  "finishing-act": def(MarketingFinishingAct,
+    (r) => `${r.piece}/${r.pass}/${r.n}`),
+  "service-price": def(MarketingServicePrice,
+    (r) => `${r.period}/${r.service}`),
+  // A reading of a public account for a day, a reading of a public
+  // post for a day, and what each task has read (its limits).
+  "public-account": def(MarketingPublicAccount,
+    marketingPublicAccountKey),
+  "public-post": def(MarketingPublicPost, marketingPublicPostKey),
+  "public-use": def(MarketingPublicUse, (r) => r.task),
+  // The machine's targets for a period: the plan and the tiers show
+  // these rows. Published figures: operator data, like the cost table.
+  targets: def(MarketingGrowthTargets, (r) => r.period),
+  "published-figures": def(MarketingPublishedFigures,
+    (r) => String(r.version)),
+  // A new client's order, what the provider reported for it (once for
+  // each event id) and its invoices (once for each number).
+  "signup-account": def(MarketingSignupAccount, (r) => r.client, true),
+  "signup-order": def(MarketingSignupOrder, (r) => r.id),
+  "signup-payment": def(MarketingSignupPayment, (r) => r.id, true),
+  "signup-invoice": def(MarketingSignupInvoice, (r) => r.number, true),
+  // Figures (phase 5): a day of an account, a post at a mark, the
+  // 72-hour judgement, the week's note, alarms, standing on targets.
+  "daily-reading": def(MarketingDailyReading,
+    (r) => marketingDailyKey(r.platform, r.day)),
+  "post-reading": def(MarketingPostReading,
+    (r) => `${r.post}/${r.mark}`),
+  "post-judgement": def(MarketingPostJudgement, (r) => r.post, true),
+  "learning-note": def(MarketingLearningNote, (r) => r.week, true),
+  alarm: def(MarketingAlarm, marketingAlarmKey),
+  standing: def(MarketingTargetStanding,
+    (r) => `${r.platform}/${r.measure}`),
 } as const;
 
 /** The name of a collection. */

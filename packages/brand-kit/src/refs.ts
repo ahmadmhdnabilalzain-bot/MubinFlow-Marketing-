@@ -1,0 +1,49 @@
+// What the decision names must exist, and must be allowed.
+import { fontRecord } from "./fonts";
+import type { Identity } from "./types";
+
+export function refuseIfBroken(id: Identity): void {
+  const bad: string[] = [];
+  const ids = new Set(id.palette.map((c) => c.id));
+  const need = (what: string, c: string) => {
+    if (!ids.has(c)) bad.push(`${what} names ${c}, not in the palette`);
+  };
+  need("ink", id.ink); need("paper", id.paper);
+  id.mark.shapes.forEach((s, i) => {
+    need(`mark shape ${i}`, s.fill);
+    if (s.fill === id.paper) {
+      bad.push(`mark shape ${i} is filled with the paper colour: ` +
+        "draw a hole in the path instead");
+    }
+  });
+  for (const k of ["latin", "arabic"] as const) {
+    const w = id.wordmark[k];
+    if (!w) continue;
+    need(`${k} wordmark`, w.colour);
+    try {
+      const f = fontRecord(w.font);
+      if (f.script !== k) bad.push(`${k} wordmark uses ${f.family}, a ` +
+        `${f.script} font`);
+    } catch (e) { bad.push((e as Error).message); }
+  }
+  for (const c of id.contrast) {
+    need("contrast text", c.text); need("contrast background", c.background);
+  }
+  for (const [k, t] of Object.entries(id.type)) {
+    if (!t) continue;
+    for (const f of [t.heading, t.body]) {
+      try { fontRecord(f); } catch (e) { bad.push((e as Error).message); }
+    }
+    if (k === "arabic" && !id.wordmark.arabic) {
+      bad.push("an Arabic type family without an Arabic wordmark");
+    }
+  }
+  if (id.palette.length !== ids.size) bad.push("palette ids repeat");
+  if (bad.length) throw new KitRefused(bad);
+}
+
+export class KitRefused extends Error {
+  constructor(public reasons: string[]) {
+    super("brand kit refused: " + reasons.join("; "));
+  }
+}

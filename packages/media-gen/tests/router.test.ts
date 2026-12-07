@@ -31,7 +31,7 @@ describe("who answers which call", () => {
     async () => {
       const r = await rig();
       const ref = await sheet(r, { kind: "image", prompt: "x" });
-      const q = ask(r, ref, { provider: "higgsfield" });
+      const q = ask(r, ref, { provider: "someprovider" });
       for (const f of [r.media.estimate, r.media.generate]) {
         expect(await f(CLIENT, q)).toMatchObject({ ok: false,
           code: "not-connected" });

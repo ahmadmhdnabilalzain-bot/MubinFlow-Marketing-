@@ -56,6 +56,30 @@ export function storeContract(make: () => Promise<MarketingStore>) {
         expect(await s.replace(A, "profile", fx("client-profile", A), 1))
           .toMatchObject({ code: "not-found" });
       });
+    it("lists a key range in key order, at most the limit", async () => {
+      const s = await make();
+      const day = (n: number) => `2026-03-${String(n).padStart(2, "0")}`;
+      const rec = (platform: string, d: string) => ({ client: A, platform,
+        day: d, state: "failed", failure: { code: "x", reason: "down",
+          attempts: 1 }, readAt: `${d}T06:00:00.000Z`,
+        source: { platform, via: "test" } });
+      for (const n of [5, 3, 4, 1, 2]) {
+        await s.create(A, "daily-reading", rec("instagram", day(n)));
+        await s.create(A, "daily-reading", rec("facebook", day(n)));
+      }
+      const r = await s.range(A, "daily-reading", {
+        from: `instagram/${day(2)}`, to: `instagram/${day(4)}`, limit: 10 });
+      expect(r.ok && r.records.map((x: any) => x.record.day))
+        .toEqual([day(2), day(3), day(4)]);
+      const l = await s.range(A, "daily-reading", {
+        from: "instagram/2026-03-01", to: "instagram/2026-03-31",
+        limit: 2 });
+      expect(l.ok && l.records.length).toBe(2);
+      expect(await s.range(B, "daily-reading", { from: "a", to: "z",
+        limit: 5 })).toEqual({ ok: true, records: [] });
+      expect(await s.range(A, "daily-reading", { from: "a", to: "z",
+        limit: 0 })).toMatchObject({ ok: false, code: "invalid-record" });
+    });
     it("holds the unique keys itself", async () => {
       const s = await make();
       await s.create(A, "action", action(1));

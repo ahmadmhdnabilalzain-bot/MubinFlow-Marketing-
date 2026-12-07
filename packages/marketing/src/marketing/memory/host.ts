@@ -16,8 +16,9 @@ import { marketingIds } from "./ids";
 import { marketingMemoryNotify } from "./notify";
 import {
   marketingFinanceOff, marketingMediaOff, marketingPeopleOff,
-  marketingViewerOff,
+  marketingSiteOff, marketingViewerOff,
 } from "./off";
+import { marketingPublicOff } from "./public";
 import {
   marketingDemoPayments, type MarketingPaymentHands,
 } from "./payments";
@@ -69,7 +70,8 @@ export function marketingMemoryHost(
     ...(options.transactionMs === undefined ? {}
       : { transactionMs: options.transactionMs }) });
   const secrets = marketingMemorySecrets();
-  const minted = marketingMintCapabilities({}, ["platform-token"]);
+  const minted = marketingMintCapabilities({}, ["platform-token",
+    "payment-provider"]);
   if (!minted.ok) throw new Error("host: capabilities were minted");
   const { capabilities } = minted;
   const scriptFor = options.scriptFor
@@ -91,6 +93,8 @@ export function marketingMemoryHost(
     runner: marketingScriptedRunner({ clock: clock.port, ids, scriptFor }),
     connector: connector.port,
     media: marketingMediaOff(), viewer: marketingViewerOff(),
+    publicFigures: marketingPublicOff(),
+    site: marketingSiteOff(),
   };
   return { ports, capabilities, ids, test: { clock: clock.test,
     audit: audit.test, identity: identity.test, payments: payments.test,

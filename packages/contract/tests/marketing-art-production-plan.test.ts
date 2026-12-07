@@ -56,4 +56,15 @@ describe("production-plan", () => {
     d = withPath(d, "body.steps.pieceEstimate", 0);
     expect(MarketingProductionPlan.safeParse(d).success).toBe(true);
   });
+  it("asks a picture for its ratios, and only a picture", () => {
+    expect(path("body.piece.kind", "picture")).toBe("body.piece.ratios");
+    const pic = withPath(withPath(good, "body.piece.kind", "picture"),
+      "body.piece.ratios", ["4:5", "9:16"]);
+    const r = MarketingProductionPlan.safeParse(pic);
+    expect(r.success ? [] : r.error.issues.map((x) => x.path.join("."))
+      .filter((x) => x.includes("ratios"))).toEqual([]);
+    expect(path("body.piece.ratios", ["4:5"])).toBe("body.piece.ratios");
+    expect(path("body.piece.ratios", ["wide"])).toBe(
+      "body.piece.ratios.0");
+  });
 });

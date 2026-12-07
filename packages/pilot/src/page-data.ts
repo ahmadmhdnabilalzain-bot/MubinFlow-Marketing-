@@ -5,7 +5,8 @@ import { openFileHost } from "@payroll/marketing-host-file";
 import { marketingTestClock } from "@payroll/marketing/marketing";
 import { readDecisions, type Decisions } from "./decisions";
 import {
-  hostDir, readEntered, readWalks, type Entered, type WalkNote,
+  hostDir, readAttached, readEntered, readReads, readWalks,
+  type Attached, type Entered, type FileNote, type WalkNote,
 } from "./ledger";
 import { readRuns } from "./sinks";
 
@@ -24,8 +25,12 @@ export type RunData = {
   intake: Rec | undefined;
   /** Each use of "let the expert decide", as the product kept it. */
   expertUses: Rec[];
-  entered: Entered[]; walks: WalkNote[];
+  entered: Entered[]; walks: WalkNote[]; budgets: Rec[];
+  /** How the reader read each attached file, and which file it was. */
+  reads: FileNote[]; attached: Attached[];
   audit: Rec[]; files: Map<string, Uint8Array>;
+  /** What was read of public accounts, and the machine's targets. */
+  figures: { accounts: Rec[]; posts: Rec[]; targets: Rec | undefined };
 };
 
 async function all(store: any, client: string, name: string):
@@ -67,6 +72,9 @@ export async function gather(folder: string): Promise<
         if (g.ok) kept.set(f.ref, g.bytes);
       }
     }
+    const figures = { accounts: await all(store, client, "public-account"),
+      posts: await all(store, client, "public-post"),
+      targets: (await all(store, client, "targets"))[0] };
     const a = await audit.list(client);
     return { ok: true, data: { decisions: read.ok ? read.decisions
       : undefined, client, docs,
@@ -75,7 +83,9 @@ export async function gather(folder: string): Promise<
       run: runs.filter((x) => x.task === task.id),
       attempts: readRuns(folder, task.id) })),
     media, intake, expertUses, entered: readEntered(folder),
-    walks: readWalks(folder),
-    audit: (a as any).entries ?? [], files: kept } };
+    walks: readWalks(folder), reads: readReads(folder),
+    attached: readAttached(folder),
+    budgets: await all(store, client, "period-budget"),
+    audit: (a as any).entries ?? [], files: kept, figures } };
   } finally { await r.host.close(); }
 }

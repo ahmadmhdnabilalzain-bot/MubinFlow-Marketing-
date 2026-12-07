@@ -1,6 +1,6 @@
 // The operator's own settings: what the service charges and allows.
 import { z } from "zod";
-import { Timestamp, text } from "./primitives";
+import { Money, Timestamp, text } from "./primitives";
 import {
   MarketingClientId,
   MarketingRatePercent,
@@ -19,13 +19,13 @@ const Tax = z.discriminatedUnion("status", [
 const unit = z.number().min(0).max(1);
 
 /** The operator's settings. One record for the service. The ledger
- * gives a default only for the first five (3, 2, 2, 30 days, 7 days);
+ * gives a default only for the first five (5, 2, 2, 30 days, 7 days);
  * every other field is required. `transcriptThresholds.fail` is the
  * share of words, 0 to 1, that may differ from the script before an
  * unsure transcript counts as a failed one; a transcript passes only
  * when it is the script word for word. */
 export const MarketingOperatorSettings = z.strictObject({
-  multiplier: z.number().int().min(1).default(3),
+  multiplier: z.number().int().min(1).default(5),
   attemptsPerStep: z.number().int().min(1).default(2),
   pieceCeilingFactor: z.number().int().min(1).default(2),
   masterKeptDays: z.number().int().min(1).default(30),
@@ -37,6 +37,11 @@ export const MarketingOperatorSettings = z.strictObject({
   minViewerConfidence: unit,
   transcriptThresholds: z.strictObject({ fail: unit }),
   operatorClient: MarketingClientId,
+  /** What sign-up takes (AED, net of VAT) before the study of a new
+   * client starts, credited to its first order. Absent: no fee, and
+   * the study starts at sign-up. The owner's decision. */
+  studyFee: Money.refine((v) => Number(v) > 0,
+    { message: "a fee above zero, or none" }).optional(),
 });
 export type MarketingOperatorSettings =
   z.infer<typeof MarketingOperatorSettings>;

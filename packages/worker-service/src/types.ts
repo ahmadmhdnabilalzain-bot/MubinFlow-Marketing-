@@ -1,0 +1,61 @@
+// What the service is built over: the host (ports, a way to walk one
+// client) and the records it keeps. The pilot's host is one form of it.
+import type {
+  MarketingPorts, MarketingRunCapability, MarketingWalk,
+} from "@payroll/marketing/marketing";
+
+/** The ports the service reads and writes through. */
+export type ServicePorts = Pick<MarketingPorts,
+  "store" | "clock" | "audit" | "notify" | "connector">;
+
+/** What one walk of a client is told. */
+export type WalkRequest = {
+  client: string; period: string; owner: string;
+  /** Most steps side by side in this walk. */
+  parallel: number;
+  /** Most agent runs in this walk. */
+  maxRuns: number;
+};
+
+/** Where the service gets its work done. */
+export interface ServiceHost {
+  ports: ServicePorts;
+  /** The capability that takes a run lease and nothing else. */
+  run: MarketingRunCapability;
+  /** Walks one client with the orchestrator; a client another process
+   * holds answers `skipped`. */
+  walk(r: WalkRequest): Promise<
+    { ok: true; walk: MarketingWalk } | { ok: false; message: string }>;
+  /** Runs what the action worker has due, for every client; absent
+   * when the host has no worker. */
+  runDue?(): Promise<
+    { ok: true; ran: number } | { ok: false; message: string }>;
+}
+
+/** The result of a job that came by the clock. */
+export type JobResult =
+  | { ok: true; note?: string }
+  | { ok: false; code: "not-connected" | "failed"; message: string };
+
+/** What the clock's jobs need of the rest of the product. Each is a
+ * small door: the store of daily figures and the readers of platform
+ * figures are other units, and join here. */
+export interface JobPorts {
+  /** The linked platforms of a client, by id. */
+  platforms(client: string): Promise<string[]>;
+  /** Reads one platform's figures for a Gulf day (yesterday). */
+  readDay(client: string, platform: string, day: string):
+  Promise<JobResult>;
+  /** Public posts that went out at or before `before`, with the
+   * platform and the instant each went out. */
+  posts(client: string, before: string): Promise<
+    { post: string; platform: string; publishedAt: string }[]>;
+  /** Reads a post's figures at a mark (1h, 24h, 72h, 7d; 72h when
+   * none is named), each ready that many hours after it went out. */
+  readPost(client: string, post: string, mark?: "1h" | "24h" | "72h"
+    | "7d"): Promise<JobResult>;
+  /** Starts the weekly trend watch of a client. */
+  startTrendWatch(client: string, week: string): Promise<JobResult>;
+  /** Refreshes the study of the rivals for a quarter. */
+  refreshRivals(client: string, quarter: string): Promise<JobResult>;
+}

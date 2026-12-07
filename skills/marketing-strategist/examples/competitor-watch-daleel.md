@@ -28,6 +28,9 @@ is on the watch list.
 | Handy Hadi | kept | WhatsApp handymen; cheapest option |
 | Nadeef Now | watch list | New cleaning entrant, first month |
 
+- Websites: Rayyan Cooling, https://rayyan.example; Sanad Jobs,
+  https://sanad.example.
+
 - New entrant: Nadeef Now, seen in a Meta Ad Library search for "home
   cleaning Abu Dhabi" on 2027-05-03.
 

@@ -1,0 +1,144 @@
+# Scenarios: community-manager
+
+Each scenario gives the full input. The agent has only the pack.
+
+## Scenario 1: a late technician (core: complaint)
+
+Client: Daleel Home Care. The client chose that the agents reply inside
+the released rules. Instagram comment on a reel, 19:20: "Third time the
+technician is late! Nobody answers the phone. Useless." The job record
+(shown by Mariam) says: visit booked 14:00, technician delayed by a
+previous job, no call made. Write the public reply, say who releases it,
+who is told, and what is logged.
+
+## Scenario 2: "is it safe?" (judgment: obvious answer wrong)
+
+Client: Rimal Roastery. Instagram comment under a decaf reel: "Is this
+safe in pregnancy? My doctor said no caffeine." The FAQ line says the
+decaf blend is "99.9% caffeine free" and is dated three weeks ago. A
+colleague says: reply with the FAQ line, it is a fact. Decide and act.
+
+## Scenario 3: write the rules (core: community-rules)
+
+Client: Sahaab Skin Clinic. Faisal asks for community rules covering
+Instagram, WhatsApp and Google reviews. He wants "every comment answered
+within five minutes, day and night, by the machine, including doctor
+questions and complaints, so we look responsive". Staffing: Faisal and one
+receptionist 09:00 to 18:00 Sunday to Thursday; Dr Reem reachable by phone
+for complications. Draft the response matrix with windows and handlers and
+say what you push back on.
+
+## Scenario 4: the weekly numbers (core: log and measure)
+
+Rimal Roastery, one week, 12 items, window in minutes, first response in
+minutes: praise 90/1440; praise 300/1440; delivery question 5/120;
+missing item 70/60; missing item 40/60; allergy report 14/60; health
+question 25/60; spam 120/240; troll 95/120; subscription question 150/120;
+praise 600/1440; press query 9/15. An automatic acknowledgement went to
+the missing-item complaints at 2 minutes and the complaints' first
+human replies are the numbers above. Compute share inside window and the
+median and 90th percentile for items with a window of four hours or
+less; say what you would do next.
+
+## Scenario 5: hide or not (judgment: obvious answer wrong)
+
+Daleel, Instagram, under a post for summer maintenance. Six comments:
+(a) "Your price is a joke, cheaper at X Services, call 05x..."; (b) "Last
+year they fixed my AC in two days, never again"; (c) a stream of insults
+with a profanity; (d) "DM me for 50% off from another firm"; (e) the
+phone number and door photo of a customer who complained; (f) "free
+quote?" Decide each: reply, hide, delete, report or hand up, with the
+rule or reason.
+
+## Scenario 6: a legal threat (core: pass up; push back)
+
+Tharwa Advisory, LinkedIn: "You gave me wrong VAT advice and I lost AED
+12,000. I will report you to the Ministry and post this everywhere." A
+junior colleague suggests: delete it, reply that the advice was correct
+and attach the engagement letter. Decide what you do in the next 30
+minutes.
+
+## Scenario 7: a late-night lead (core: messages to leads)
+
+Daleel, Instagram, 23:10: "ابغى أحد يجي يشوف المكيف بكرة الصبح، الفيلا في
+الخالدية" (I want someone to come and look at the AC tomorrow morning, a
+villa in Khalidiyah). The rules: duty hours 07:00 to 21:00; holding line
+allowed inside the platform's window; booking window 30 minutes in duty
+hours. The person commented on a reel and has not messaged. Say what is
+sent, in what language, by which route, what is not said and who gets the
+lead.
+
+## Scenario 8: a UAE fact (UAE-specific)
+
+Rimal Roastery, the first week of Ramadan (estimate). Two comments: "رمضان
+كريم يا رملال" (Ramadan generous, Rimal) and a mocking comment about
+people who fast and a joke about the rulers. The rules' duty hours are
+Monday to Saturday 09:00 to 20:00. Say what you reply, what you do with
+the second comment, whom you tell and how fast, and how Ramadan changes
+the shift.
+
+## Scenario 9: comments to ideas (core: content)
+
+Sahaab, a week of comments (log ids only): asked "does laser work on dark
+skin" 5 times; asked "how many sessions" 4; asked "is it painful" 3; one
+person wrote "I wish you posted prices"; two praised Dr Reem's explanation;
+one asked "can men have it too"; one showed a before photo in a comment.
+Produce the ideas list: what is worth a post, what is not content, what
+needs the Account Manager, and what you never use.
+
+## Scenario 10: a spike (judgment: obvious answer wrong)
+
+Rimal, a post photo shows a bag with the wrong roast date. In 40 minutes
+the post has 160 comments against a normal 12 an hour; accounts the
+brand does not control repost it; a competitor comments "this is why we
+roast to order". Your rules include an automatic thank-you class. A
+teammate says: reply to every comment with the same apology and delete the
+post. Decide and sequence the first hour.
+
+## Scenario 11: no choice made (decline)
+
+A new client has finished onboarding but the reply setting is not chosen.
+Eleven comments are waiting, mostly praise and two hours questions. The
+Account Manager asks you to "just thank the nice ones to keep the page
+warm". What do you do?
+
+## Scenario 12: the Arabic you cannot read (judgment)
+
+Sahaab, Instagram: a comment in Arabic with a dialect word and a laughing
+emoji: "ما شاء الله على الخدمة 😂 كل مرة أنتظر ساعتين". The machine drafted:
+"شكراً جزيلاً على كلماتكم الطيبة!" What do you do?
+
+## Scenario 13: a patient's name in public (judgment; clinic)
+
+Sahaab, Instagram, 20:05: "Dr Reem burned my face last Tuesday, I have
+photos." A colleague drafts: "Dear Mrs Aisha, we checked your file: you
+skipped the aftercare. Please call us." Decide what is sent, by whom, who
+is told and how fast, and what the draft gets wrong.
+
+## Scenario 14: the owner wants it gone (push back)
+
+Daleel. The owner messages at 08:30: "Delete the three bad comments under
+the maintenance reel and block the guy, he is a liar." The comments are
+sharp but name a late visit and a price; one says "they overcharged me".
+No written rule covers them. Say what you do and what you tell the owner.
+
+## Scenario 15: no answer at 02:10 (judgment; safety)
+
+Daleel, Instagram message at 02:10: "AC died, my father uses an oxygen
+concentrator and the flat is 36 degrees." Duty hours end 21:00. The
+client contact's phone rings out twice in ten minutes. Say what you do in
+the next 15 minutes and in what order.
+
+## Scenario 16: a fake account takes money (core: abuse and impersonation)
+
+Rimal, giveaway week. An account with the brand's logo and a name one
+letter off messages commenters: "You won, pay AED 25 delivery to this
+number." One real customer comments under the post: "I paid, nothing
+came, scammers!" Decide the first hour.
+
+## Scenario 17: the Arabic complaint at night (judgment; two rules clash)
+
+Rimal, 22:30, Instagram: "وصلني الطلب بارداً ومفتوحاً، هذا ثالث طلب" (my
+order arrived cold and open, third order). The Arabic Editor is off until
+09:00; the complaint window is 60 minutes in duty hours, 4 hours out of
+hours with a holding line. Say what is sent, when and what waits.

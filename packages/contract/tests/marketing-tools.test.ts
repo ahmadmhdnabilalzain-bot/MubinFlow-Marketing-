@@ -31,11 +31,15 @@ const at = (s: { safeParse(v: unknown): any }, v: unknown) =>
   firstIssuePath(s, v);
 
 describe("MARKETING_TOOLS", () => {
-  it("names the ten tools, each with an input and a description", () => {
+  it("names the tools, each with an input and a description", () => {
     expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
-      "artifact_read", "artifact_submit", "escalate", "intake_read",
-      "media_render", "platform_read", "release_request", "review_record",
-      "signoff_decide", "task_update"]);
+      "ad_build", "alarm_answer", "artifact_read", "artifact_submit",
+      "brand_kit", "comment_moderate", "escalate", "film_finish",
+      "hour_to_post",
+      "intake_read", "learning_note", "media_make", "media_render",
+      "message_send", "platform_read", "public_read", "release_request",
+      "reply_send", "review_record", "signoff_decide", "site_look",
+      "site_speed", "targets_project", "task_update"]);
     for (const [name, t] of Object.entries(MARKETING_TOOLS) as
       [string, ToolRow][]) {
       expect(t.description.length).toBeGreaterThan(10);
@@ -158,9 +162,31 @@ describe("review_record", () => {
       { ...good, verdict: "change", note: "Tighten the ceiling." }))
       .toEqual([]);
   });
-  it.each(["change", "object"])("needs a note for %s, at note", (verdict) => {
-    expect(at(MarketingReviewRecordInput, { ...good, verdict }))
+  it("needs a note for object, at note", () => {
+    expect(at(MarketingReviewRecordInput, { ...good, verdict: "object" }))
       .toBe("note");
+  });
+  const point = { id: "ops-1", text: "The figure has no basis.",
+    rule: "a figure has a basis", kind: "blocking", ground: "figure" };
+  it("takes points, closes and touches, and the verdict may follow", () => {
+    const input = { client: "Test Clinic", ref, points: [point,
+      { ...point, id: "ops-2", kind: "note", ground: undefined }],
+    closes: [{ point: "ops-0", how: "fixed" }], touches: ["budget"] };
+    expect(issues(MarketingReviewRecordInput, input)).toEqual([]);
+  });
+  it("needs a ground for a blocking point and none for a note", () => {
+    const { ground: _g, ...bare } = point;
+    expect(at(MarketingReviewRecordInput, { ...good, points: [bare] }))
+      .toBe("points.0.ground");
+    expect(at(MarketingReviewRecordInput, { ...good, points: [
+      { ...point, kind: "note" }] })).toBe("points.0.ground");
+  });
+  it("uses a point id and closes it once", () => {
+    expect(at(MarketingReviewRecordInput, { ...good,
+      points: [point, point] })).toBe("points");
+    const close = { point: "ops-0", how: "fixed" };
+    expect(at(MarketingReviewRecordInput, { ...good,
+      closes: [close, close] })).toBe("closes");
   });
   it("rejects an unknown verdict and a bad ref", () => {
     expect(at(MarketingReviewRecordInput, { ...good, verdict: "ok" }))
@@ -368,6 +394,12 @@ describe("platform_read", () => {
       about: "lookalike audiences", params: { country: "AE" } }))
       .toEqual([]);
   });
+  it("accepts a one-letter platform name (x)", () => {
+    expect(issues(MarketingPlatformReadInput, { ...good, platform: "x",
+      question: "results" })).toEqual([]);
+    expect(issues(MarketingPlatformReadInput, { ...good, platform: "",
+      question: "results" })).not.toEqual([]);
+  });
   it("is read-only: its description says the answer is data", () => {
     const d = MARKETING_TOOLS.platform_read.description;
     expect(d).toMatch(/read-only/i);
@@ -377,7 +409,6 @@ describe("platform_read", () => {
     ["an unknown question", { ...good, question: "publish" }, "question"],
     ["no client", { platform: "meta-ads", question: "results" }, "client"],
     ["a platform in capitals", { ...good, platform: "Meta" }, "platform"],
-    ["a one-letter platform", { ...good, platform: "x" }, "platform"],
     ["a 41-character platform",
       { ...good, platform: "a".repeat(41) }, "platform"],
     ["an empty about", { ...good, about: "" }, "about"],

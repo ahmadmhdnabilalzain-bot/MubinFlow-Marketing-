@@ -3,6 +3,14 @@
 // This file may pass 300 lines: it is data, and is never split.
 /** For each artifact: stage, needs, cadence, release flag. */
 export const MARKETING_LIFECYCLE = {
+  "trend-watch": {
+    stage: "execution",
+    needs: [{ artifact: "research-dossier", status: "signed-off" }],
+    cadence: "weekly",
+    clientApproval: "none",
+    release: false,
+    feeds: ["content-calendar"],
+  },
   "community-rules": {
     stage: "execution",
     needs: [
@@ -96,6 +104,7 @@ export const MARKETING_LIFECYCLE = {
         holdsWhen: ["paid-search"],
       },
     ],
+    needsFields: ["budget.mediaMonthly", "budget.platformPayer"],
     cadence: "quarterly",
     clientApproval: "always",
     release: true,
@@ -124,6 +133,7 @@ export const MARKETING_LIFECYCLE = {
         holdsWhen: ["paid-search"],
       },
     ],
+    needsFields: ["budget.platformPayer"],
     cadence: "per-campaign",
     clientApproval: "none",
     release: true,
@@ -191,9 +201,23 @@ export const MARKETING_LIFECYCLE = {
     stage: "execution",
     needs: [
       { artifact: "landing-page-spec", status: "signed-off" },
-      { artifact: "copy-deliverable", status: "signed-off" },
-      { artifact: "design-deliverable", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
+    ],
+    needsWhen: [
+      {
+        artifact: "copy-deliverable",
+        status: "signed-off",
+        when: "the page carries a piece's copy",
+        whenId: "page-carries-copy",
+        holdsWhen: "agent",
+      },
+      {
+        artifact: "design-deliverable",
+        status: "signed-off",
+        when: "the page carries a piece's designs",
+        whenId: "page-carries-designs",
+        holdsWhen: "agent",
+      },
     ],
     cadence: "per-campaign",
     clientApproval: "always",
@@ -204,7 +228,7 @@ export const MARKETING_LIFECYCLE = {
   "qa-report": {
     stage: "execution",
     needs: [
-      { artifact: "landing-page-build", status: "signed-off" },
+      { artifact: "landing-page-build", status: "draft" },
       { artifact: "landing-page-spec", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
     ],
@@ -230,11 +254,17 @@ export const MARKETING_LIFECYCLE = {
     stage: "execution",
     needs: [
       { artifact: "marketing-strategy", status: "signed-off" },
-      { artifact: "copy-deliverable", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
       { artifact: "lifecycle-map", status: "signed-off" },
     ],
     needsWhen: [
+      {
+        artifact: "copy-deliverable",
+        status: "signed-off",
+        when: "the email carries a piece's copy",
+        whenId: "email-carries-copy",
+        holdsWhen: "agent",
+      },
       {
         artifact: "design-deliverable",
         status: "signed-off",
@@ -268,7 +298,16 @@ export const MARKETING_LIFECYCLE = {
   },
   "client-brief": {
     stage: "onboarding",
-    needs: [{ artifact: "proposal", status: "draft" }],
+    needs: [],
+    needsWhen: [
+      {
+        artifact: "proposal",
+        status: "draft",
+        when: "the client came by a proposal",
+        whenId: "came-by-proposal",
+        holdsWhen: "client",
+      },
+    ],
     cadence: "once",
     clientApproval: "always",
     release: true,
@@ -298,7 +337,10 @@ export const MARKETING_LIFECYCLE = {
   },
   "arabic-brand-sheet": {
     stage: "onboarding",
-    needs: [{ artifact: "client-brief", status: "signed-off" }],
+    needs: [
+      { artifact: "client-brief", status: "signed-off" },
+      { artifact: "marketing-strategy", status: "signed-off" },
+    ],
     cadence: "once",
     clientApproval: "always",
     release: true,
@@ -312,6 +354,120 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "client-brief", status: "signed-off" },
       { artifact: "access-checklist", status: "signed-off" },
       { artifact: "onboarding-pack", status: "signed-off" },
+    ],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
+  "assessment-social": {
+    stage: "onboarding",
+    needs: [{ artifact: "client-brief", status: "signed-off" }],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
+  "assessment-copy": {
+    stage: "onboarding",
+    needs: [{ artifact: "client-brief", status: "signed-off" }],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
+  "assessment-design": {
+    stage: "onboarding",
+    needs: [{ artifact: "client-brief", status: "signed-off" }],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
+  "assessment-arabic": {
+    stage: "onboarding",
+    needs: [{ artifact: "client-brief", status: "signed-off" }],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
+  "assessment-search": {
+    stage: "onboarding",
+    needs: [{ artifact: "client-brief", status: "signed-off" }],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
+  "assessment-paid": {
+    stage: "onboarding",
+    needs: [{ artifact: "client-brief", status: "signed-off" }],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
+  "assessment-conversion": {
+    stage: "onboarding",
+    needs: [{ artifact: "client-brief", status: "signed-off" }],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
+  "assessment-lifecycle": {
+    stage: "onboarding",
+    needs: [{ artifact: "client-brief", status: "signed-off" }],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
+  "assessment-website": {
+    stage: "onboarding",
+    needs: [{ artifact: "client-brief", status: "signed-off" }],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
+  "agency-recommendation": {
+    stage: "onboarding",
+    needs: [
+      { artifact: "client-brief", status: "signed-off" },
+      { artifact: "research-dossier", status: "signed-off" },
+      { artifact: "assessment-social", status: "signed-off" },
+      { artifact: "assessment-copy", status: "signed-off" },
+      { artifact: "assessment-design", status: "signed-off" },
+      { artifact: "assessment-arabic", status: "signed-off" },
+      { artifact: "assessment-search", status: "signed-off" },
+      { artifact: "assessment-paid", status: "signed-off" },
+      { artifact: "assessment-conversion", status: "signed-off" },
+      { artifact: "assessment-lifecycle", status: "signed-off" },
+      { artifact: "assessment-website", status: "signed-off" },
+      { artifact: "win-plan", status: "signed-off" },
+    ],
+    cadence: "once",
+    clientApproval: "always",
+    release: true,
+    releasedBy: "person",
+    feeds: [],
+  },
+  "win-plan": {
+    stage: "onboarding",
+    needs: [
+      { artifact: "client-brief", status: "signed-off" },
+      { artifact: "research-dossier", status: "signed-off" },
+      { artifact: "assessment-social", status: "signed-off" },
+      { artifact: "assessment-copy", status: "signed-off" },
+      { artifact: "assessment-design", status: "signed-off" },
+      { artifact: "assessment-arabic", status: "signed-off" },
+      { artifact: "assessment-search", status: "signed-off" },
+      { artifact: "assessment-paid", status: "signed-off" },
+      { artifact: "assessment-conversion", status: "signed-off" },
+      { artifact: "assessment-lifecycle", status: "signed-off" },
+      { artifact: "assessment-website", status: "signed-off" },
     ],
     cadence: "once",
     clientApproval: "none",
@@ -501,6 +657,13 @@ export const MARKETING_LIFECYCLE = {
         whenId: "piece-carries-arabic",
         holdsWhen: "plan",
       },
+      {
+        artifact: "arabic-brand-sheet",
+        status: "signed-off",
+        when: "the client writes Arabic",
+        whenId: "client-writes-arabic",
+        holdsWhen: "client",
+      },
     ],
     cadence: "once",
     clientApproval: "always",
@@ -531,6 +694,13 @@ export const MARKETING_LIFECYCLE = {
         whenId: "piece-carries-arabic",
         holdsWhen: "plan",
       },
+      {
+        artifact: "arabic-brand-sheet",
+        status: "signed-off",
+        when: "the client writes Arabic",
+        whenId: "client-writes-arabic",
+        holdsWhen: "client",
+      },
     ],
     cadence: "per-campaign",
     clientApproval: "none",
@@ -540,7 +710,6 @@ export const MARKETING_LIFECYCLE = {
   "creative-direction": {
     stage: "production",
     needs: [
-      { artifact: "creative-brief", status: "draft" },
       { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "content-pillars", status: "signed-off" },
       { artifact: "research-dossier", status: "signed-off" },
@@ -548,14 +717,28 @@ export const MARKETING_LIFECYCLE = {
     ],
     needsWhen: [
       {
+        artifact: "work-request",
+        status: "draft",
+        when: "the work is asked for by a client's request",
+        whenId: "work-from-request",
+        holdsWhen: "agent",
+      },
+      {
         artifact: "arabic-brand-sheet",
         status: "signed-off",
         when: "the piece carries Arabic",
         whenId: "piece-carries-arabic",
         holdsWhen: "plan",
       },
+      {
+        artifact: "arabic-brand-sheet",
+        status: "signed-off",
+        when: "the client writes Arabic",
+        whenId: "client-writes-arabic",
+        holdsWhen: "client",
+      },
     ],
-    cadence: "per-campaign",
+    cadence: "monthly",
     clientApproval: "always",
     release: true,
     releasedBy: "person",
@@ -614,6 +797,13 @@ export const MARKETING_LIFECYCLE = {
         holdsWhen: "agent",
       },
       {
+        artifact: "generation-plan",
+        status: "signed-off",
+        when: "the piece is generated",
+        whenId: "piece-is-generated",
+        holdsWhen: "agent",
+      },
+      {
         artifact: "arabic-brand-sheet",
         status: "signed-off",
         when: "the piece carries Arabic",
@@ -650,12 +840,82 @@ export const MARKETING_LIFECYCLE = {
     cadence: "per-campaign",
     clientApproval: "none",
     release: false,
+    feeds: ["generation-plan", "rough-cut", "video-deliverable"],
+  },
+  "generation-plan": {
+    stage: "production",
+    needs: [{ artifact: "production-plan", status: "signed-off" }],
+    needsWhen: [
+      {
+        artifact: "arabic-brand-sheet",
+        status: "signed-off",
+        when: "the piece carries Arabic",
+        whenId: "piece-carries-arabic",
+        holdsWhen: "plan",
+      },
+    ],
+    cadence: "per-campaign",
+    clientApproval: "none",
+    release: false,
+    feeds: ["rough-cut", "design-deliverable"],
+  },
+  "rough-cut": {
+    stage: "production",
+    needs: [{ artifact: "production-plan", status: "signed-off" }],
+    needsWhen: [
+      {
+        artifact: "generation-plan",
+        status: "signed-off",
+        when: "the piece is generated",
+        whenId: "piece-is-generated",
+        holdsWhen: "agent",
+      },
+    ],
+    cadence: "per-campaign",
+    clientApproval: "none",
+    release: false,
+    feeds: ["grade-pass", "sound-pass", "composite-pass", "video-deliverable"],
+  },
+  "grade-pass": {
+    stage: "production",
+    needs: [{ artifact: "rough-cut", status: "signed-off" }],
+    cadence: "per-campaign",
+    clientApproval: "none",
+    release: false,
+    feeds: ["video-deliverable"],
+  },
+  "sound-pass": {
+    stage: "production",
+    needs: [{ artifact: "rough-cut", status: "signed-off" }],
+    cadence: "per-campaign",
+    clientApproval: "none",
+    release: false,
+    feeds: ["video-deliverable"],
+  },
+  "composite-pass": {
+    stage: "production",
+    needs: [{ artifact: "rough-cut", status: "signed-off" }],
+    cadence: "per-campaign",
+    clientApproval: "none",
+    release: false,
     feeds: ["video-deliverable"],
   },
   "video-deliverable": {
     stage: "production",
-    needs: [{ artifact: "production-plan", status: "signed-off" }],
+    needs: [
+      { artifact: "production-plan", status: "signed-off" },
+      { artifact: "rough-cut", status: "signed-off" },
+      { artifact: "grade-pass", status: "draft" },
+      { artifact: "sound-pass", status: "draft" },
+    ],
     needsWhen: [
+      {
+        artifact: "composite-pass",
+        status: "draft",
+        when: "the production plan declares compositing",
+        whenId: "piece-needs-compositing",
+        holdsWhen: "agent",
+      },
       {
         artifact: "copy-deliverable",
         status: "draft",
@@ -700,7 +960,15 @@ export const MARKETING_LIFECYCLE = {
         whenId: "piece-carries-arabic",
         holdsWhen: "plan",
       },
+      {
+        artifact: "arabic-brand-sheet",
+        status: "signed-off",
+        when: "the client writes Arabic",
+        whenId: "client-writes-arabic",
+        holdsWhen: "client",
+      },
     ],
+    needsFields: ["people.approver"],
     cadence: "monthly",
     clientApproval: "always",
     release: true,
@@ -824,6 +1092,11 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "client-brief", status: "signed-off" },
       { artifact: "access-checklist", status: "signed-off" },
+      {
+        artifact: "agency-recommendation",
+        status: "signed-off",
+        clientApproved: true,
+      },
     ],
     needsV2: [
       {
@@ -832,6 +1105,11 @@ export const MARKETING_LIFECYCLE = {
         clientApproved: true,
       },
       { artifact: "budget-allocation", status: "signed-off" },
+    ],
+    needsFields: [
+      "goalTargetCeilingLeadDefinition.metric",
+      "goalTargetCeilingLeadDefinition.baselineValue",
+      "goalTargetCeilingLeadDefinition.targetValue",
     ],
     cadence: "once",
     clientApproval: "none",
@@ -860,6 +1138,16 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "client-brief", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off", version: "v1" },
       { artifact: "research-dossier", status: "signed-off" },
+      {
+        artifact: "agency-recommendation",
+        status: "signed-off",
+        clientApproved: true,
+      },
+    ],
+    needsFields: [
+      "goalTargetCeilingLeadDefinition.baselineValue",
+      "goalTargetCeilingLeadDefinition.targetValue",
+      "goalTargetCeilingLeadDefinition.targetDate",
     ],
     cadence: "once",
     clientApproval: "always",
@@ -876,6 +1164,7 @@ export const MARKETING_LIFECYCLE = {
         clientApproved: true,
       },
     ],
+    needsFields: ["budget.mediaMonthly"],
     cadence: "monthly",
     clientApproval: "always",
     release: true,
@@ -917,6 +1206,7 @@ export const MARKETING_LIFECYCLE = {
 /** The order of work in each stage. */
 export const MARKETING_ORDER = {
   execution: [
+    "trend-watch",
     "community-rules",
     "engagement-log",
     "publishing-log",
@@ -939,6 +1229,17 @@ export const MARKETING_ORDER = {
     "access-checklist",
     "onboarding-pack",
     "arabic-brand-sheet",
+    "assessment-social",
+    "assessment-copy",
+    "assessment-design",
+    "assessment-arabic",
+    "assessment-search",
+    "assessment-paid",
+    "assessment-conversion",
+    "assessment-lifecycle",
+    "assessment-website",
+    "win-plan",
+    "agency-recommendation",
     "resource-confirmation",
   ],
   operations: ["escalation", "sop", "ops-review", "agency-scorecard"],
@@ -960,10 +1261,15 @@ export const MARKETING_ORDER = {
     "creative-brief",
     "creative-direction",
     "copy-deliverable",
-    "design-deliverable",
     "content-calendar",
     "video-brief",
     "production-plan",
+    "generation-plan",
+    "design-deliverable",
+    "rough-cut",
+    "grade-pass",
+    "sound-pass",
+    "composite-pass",
     "video-deliverable",
     "review-decision",
   ],
@@ -1008,13 +1314,44 @@ export const MARKETING_PIECE_LANGUAGES = {
 
 /** The documents a slot of each kind starts, in order of work. */
 export const MARKETING_PIECE_DOCUMENTS = {
-  picture: ["creative-brief", "copy-deliverable", "design-deliverable"],
+  picture: [
+    "creative-brief",
+    "copy-deliverable",
+    "production-plan",
+    "generation-plan",
+    "design-deliverable",
+  ],
   video: [
     "creative-brief",
     "copy-deliverable",
     "video-brief",
     "production-plan",
+    "generation-plan",
+    "rough-cut",
+    "grade-pass",
+    "sound-pass",
+    "composite-pass",
     "video-deliverable",
+  ],
+} as const;
+
+/** Documents that start only where a slot declares one of these. */
+export const MARKETING_PIECE_STARTS_WHEN = {
+  "composite-pass": ["piece-needs-compositing"],
+  "generation-plan": ["piece-is-generated"],
+  "production-plan": ["piece-is-generated", "piece-is-video"],
+} as const;
+
+/** What a document that has reached a status starts, by its key. */
+export const MARKETING_STARTS_ON = {
+  "landing-page-build": [{ when: "submitted", starts: ["qa-report"] }],
+  "landing-page-spec": [{ when: "released", starts: ["landing-page-build"] }],
+  "lifecycle-map": [
+    {
+      when: "signed-off",
+      starts: ["email-campaign"],
+      each: { path: ["flows", "flows"], name: "flow" },
+    },
   ],
 } as const;
 

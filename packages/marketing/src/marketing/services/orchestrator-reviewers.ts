@@ -5,7 +5,9 @@ import { MARKETING_ARTIFACTS } from "@payroll/contract";
 import type {
   MarketingAgentId, MarketingArtifactId, MarketingServiceId,
 } from "@payroll/contract";
-import { marketingServiceOf } from "@payroll/engine/marketing";
+import {
+  marketingReviewersNotAsked, marketingServiceOf,
+} from "@payroll/engine/marketing";
 
 /** The language editor, who reviews only a document that carries Arabic. */
 export const MARKETING_ARABIC_EDITOR: MarketingAgentId = "arabic-editor";
@@ -28,8 +30,10 @@ export function marketingReviewerInScope(agent: MarketingAgentId,
 export function marketingRequiredReviewers(
   reviewers: readonly MarketingAgentId[],
   scope: readonly MarketingServiceId[], carriesArabic: boolean,
+  notAsked: readonly string[] = [],
 ): MarketingAgentId[] {
-  return reviewers.filter((r) => r === MARKETING_ARABIC_EDITOR
+  return reviewers.filter((r) => !notAsked.includes(r)).filter((r) =>
+    r === MARKETING_ARABIC_EDITOR
     ? carriesArabic : marketingReviewerInScope(r, scope));
 }
 
@@ -41,4 +45,16 @@ export function marketingAskedReviewers(
   const all = new Set(MARKETING_ARTIFACTS.flatMap((a) => a.reviewers));
   return [...all].filter((r) => r === MARKETING_ARABIC_EDITOR
     || marketingReviewerInScope(r, scope));
+}
+
+/** Every reviewer of an onboarding document's row, or null for any
+ * other document. An onboarding paper is made before the client's scope
+ * is settled and is read by the whole agency, so no scope excuses a
+ * reviewer of it: the trend analyst reads the win plan of a client with
+ * no social account yet. */
+export function marketingOnboardingReviewers(artifact: string):
+  readonly MarketingAgentId[] | null {
+  const row = MARKETING_ARTIFACTS.find((a) => a.id === artifact);
+  return row !== undefined && row.stage === "onboarding"
+    ? row.reviewers as readonly MarketingAgentId[] : null;
 }

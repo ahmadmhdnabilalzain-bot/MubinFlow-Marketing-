@@ -9,6 +9,10 @@ import {
   type MarketingToolCode,
 } from "../ports";
 import type { MarketingFlagger } from "./flagger";
+import type { MakeAttempts } from "./make-attempts";
+import type { MakeRoute } from "./make-routes";
+import type { MarketingToolParts } from "./toolhost-parts-types";
+import type { FinishHost } from "./finish-types";
 
 /** Why a tool call is refused; the message begins with the reason. */
 export const MARKETING_TOOL_REASONS = [
@@ -18,6 +22,10 @@ export const MARKETING_TOOL_REASONS = [
   "no-link", "over-quota", "facts-unreadable", "store-failed",
   "internal", "arabic-unknown", "not-ready", "arabic-review-missing",
   "render-refused", "not-rendered", "not-connected", "over-size",
+  "plan-refused", "redo-refused", "make-refused",
+  "key-used", "already-decided", "not-usable",
+  "not-offered", "source-refused", "site-refused", "not-read",
+  "kit-refused", "no-consent",
 ] as const;
 /** A reason a tool call is refused. */
 export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
@@ -25,7 +33,7 @@ export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
 /** The ports the tool host works through. */
 export type MarketingToolPorts = Pick<MarketingPorts,
   "store" | "clock" | "audit" | "notify" | "connector" | "files"
-  | "media" | "viewer">;
+  | "media" | "viewer" | "site" | "publicFigures" | "people">;
 
 /** What the host knows of a run, and the input never says. */
 export type MarketingToolRun = {
@@ -39,13 +47,33 @@ export type MarketingToolOptions = {
   notAfterHours?: number;
   /** The most bytes of a platform's answer returned; 8000 if unset. */
   readBytes?: number;
+  /** The most characters one tool answer holds; the contract's if
+   * unset. Longer answers are paged. */
+  answerChars?: number;
   /** Renders one task may make, by mode; the contract's if unset. */
   renders?: { stills: number; draft: number; final: number };
   /** Failed renders one task may have; the contract's if unset. */
   failedRenders?: number;
+  /** Looks at the client's site one task may make; the contract's
+   * if unset. */
+  looks?: number;
+  /** Looks at rivals' websites one task may make; the contract's. */
+  rivalLooks?: number;
   /** The multiplier and today's rate, for sizing a plan. None: no
    * sizing, and nothing is enforced by it. */
   pricing?: MarketingPricing;
+  /** The speed test of a page, for `site_speed`; none: not connected. */
+  speed?: (client: string, ask: { address: string; view: "mobile"
+    | "desktop" }) => Promise<{ ok: true; report: unknown }
+  | { ok: false; code: string; message: string }>;
+  /** `media_make`: where attempts are kept (in memory if unset) and
+   * the route table (the marketing package's own if unset). */
+  make?: { attempts?: MakeAttempts; routes?: readonly MakeRoute[] };
+  /** The brand kit's package and the senders of messages; not
+   * connected if unset. */
+  parts?: MarketingToolParts;
+  /** `film_finish`: the runner of an engine and the job table. */
+  finish?: FinishHost;
 };
 
 /** Everything a tool needs. */
@@ -53,7 +81,19 @@ export type MarketingToolEnv = {
   ports: MarketingToolPorts;
   flagger: Pick<MarketingFlagger, "flagAction">;
   opts: MarketingToolOptions; run: MarketingToolRun;
+  /** What this run has read of documents, and of paged answers. */
+  reads?: MarketingReads;
 };
+
+/** What one run has read: which documents it has the outline of, which
+ * parts it has read to the last page, and the pages seen of each ask. */
+export type MarketingReads = {
+  outline: Set<string>; done: Set<string>; seen: Map<string, Set<number>>;
+  cache: Map<string, string>;
+};
+/** An empty record of reads. */
+export const marketingNewReads = (): MarketingReads => ({
+  outline: new Set(), done: new Set(), seen: new Map(), cache: new Map() });
 
 /** The answer of a tool: its output, or a refusal. */
 export type MarketingToolAnswer =

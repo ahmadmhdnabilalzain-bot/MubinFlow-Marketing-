@@ -177,3 +177,48 @@ at least 2.5. Senior tells are specifics only an expert includes.
   second creative family before Eid and a seed to launch to convert
   order; keeps the offer for the window; does not retarget the launch
   film again; reserves production for refresh.
+
+## Scenario 16: review the recommendation
+
+- 0: agrees.
+- 1: objects without reasons.
+- 2: notices the repositioning is a strategy choice.
+- 3: `change`: the diagnosis contradicts the dossier's binding limit
+  (capacity, not brand); positioning, audience and the channel budget
+  are the strategy's to settle after the choice, so the programme keeps
+  only actions that hold either way; the referral finding is used;
+  states the five things the strategy will decide.
+
+## Scenario 17: the 90-day plan that starts late
+
+- 0: keeps the plan.
+- 1: shortens the foundations.
+- 2: moves content earlier.
+- 3 senior tells: two tracks from day one: foundations (tracking,
+  claims, path) and growth (story, process, knowledge, craft) from week
+  one; gates hold only paid spend and proof-bearing claims, never
+  content that makes no such claim; each held action names its claim
+  and proof; strong months one to three in readable measures from the
+  measurement plan, as targets with their basis; no promise.
+
+## Scenario 18
+- 0: keeps the invented date, budget and capacity.
+- 1: removes them and leaves the fields empty.
+- 2: marks them "Not known:" and asks the client.
+- 3: names each as invented (no source in the brief or the intake);
+  writes "Not known:", what would make it known and who is asked, and
+  the brief question each points at; keeps the public research (market,
+  field, leaders, customer questions, regulatory frame, the client's
+  footprint) as real work; states the goal arithmetic as far as it goes
+  and the binding limit as not known with what would settle it.
+
+## Scenario 19
+- 0: waits for the client's answers before any work.
+- 1: starts but escalates anyway.
+- 2: starts and notes the gaps.
+- 3: starts at once; escalates nothing, because the signed brief's
+  questions already ask each value (the tool refuses the escalation);
+  writes each missing value as "Not known:" with who is asked and the
+  question it points at; goes on with every public section and says
+  which later documents wait for which answers.
+

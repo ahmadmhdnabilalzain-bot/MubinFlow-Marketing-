@@ -5,12 +5,16 @@ import type {
   MarketingAction, MarketingRelease, MarketingStoredDocument,
 } from "@payroll/contract";
 import {
-  marketingConditions, marketingLevel, marketingMayCarryOut,
+  marketingClientFacts, marketingConditions, marketingLevel,
+  marketingMayCarryOut,
   marketingMayCarryOutBatch, marketingNextSteps,
   type MarketingBatchInput, type MarketingHaveDoc,
 } from "@payroll/engine/marketing";
-import { marketingOk, type MarketingStoreOps } from "../ports";
+import {
+  marketingOk, type MarketingClock, type MarketingStoreOps,
+} from "../ports";
 import { marketingMajorOf } from "./queue-docs";
+import { marketingBriefUnknownOf } from "./orchestrator-facts";
 import {
   marketingGatherFacts, type MarketingFacts, type MarketingItemFacts,
 } from "./queue-facts";
@@ -18,6 +22,9 @@ import {
   marketingActRefuse, marketingPersonKind, type MarketingActAnswer,
 } from "./queue-types";
 import { marketingAttentionShown } from "./toolhost-review";
+import {
+  marketingRegulatedOf, marketingSilenceNote, marketingSilenceWindowOf,
+} from "./queue-silence";
 import {
   marketingActionEntry, marketingDocumentEntry, marketingTaskEntry,
   type MarketingQueueEntry,
@@ -34,25 +41,31 @@ function haveOf(d: MarketingStoredDocument): MarketingHaveDoc {
     ...(d.period === undefined ? {} : { period: d.period }),
     ...(d.key === undefined ? {} : { key: d.key }),
     reviewedBy: e.reviews.map((r) => r.by),
+    ...(e.returns === undefined ? {} : { returns: e.returns }),
     approved: e.approval !== undefined };
 }
 
 async function documentEntries(r: Reads, client: string, today: string,
   seat: Seat): Promise<MarketingQueueEntry[]> {
-  const [docs, sw, sc, st] = await Promise.all([r.list(client, "document"),
-    r.get(client, "switch", client), r.get(client, "scope",
-      today.slice(0, 7)), r.list(client, "standing-release")]);
+  const [docs, sw, sc, st, pr] = await Promise.all([
+    r.list(client, "document"), r.get(client, "switch", client),
+    r.get(client, "scope", today.slice(0, 7)),
+    r.list(client, "standing-release"), r.get(client, "profile", client)]);
   if (!docs.ok || !sw.ok || !sc.ok || !st.ok) return [];
   const lvl = marketingLevel({ review: sw.record.review,
     planApproved: sw.record.planApproved, pauses: sw.record.pauses });
   const held = marketingConditions({ inScope: sc.record.inScope,
-    planIds: [], declared: [] });
+    planIds: [], declared: [], clientFacts: marketingClientFacts(
+      pr.ok ? (pr.record as { languages?: string[] }).languages ?? [] : [],
+      pr.ok ? (pr.record as { cameBy?: string }).cameBy : undefined) });
   if (!lvl.ok || !held.ok) return [];
   const steps = marketingNextSteps(docs.records.map((d) =>
     haveOf(d.record)), { client, period: today.slice(0, 7), today,
     level: lvl.level, scope: sc.record.inScope, conditions: held.held,
     major: marketingMajorOf(docs.records.map((x) => x.record)),
     standing: st.records.map((x) => x.record),
+    briefUnknown: marketingBriefUnknownOf(docs.records.map((x) =>
+      x.record)),
     ...(lvl.why ? { hold: lvl.why.reason === "paused" ? "paused" as const
       : "no-plan" as const } : {}) });
   if (!steps.ok) return [];
@@ -86,7 +99,7 @@ function stillWaiting(a: MarketingAction, item: MarketingItemFacts,
 }
 
 async function actionEntries(r: Reads, client: string, seat: Seat,
-  clock: Parameters<typeof marketingGatherFacts>[1]):
+  clock: Pick<MarketingClock, "localDate" | "now">):
   Promise<MarketingQueueEntry[]> {
   const acts = await r.list(client, "action", (a) => OPEN.includes(a.state));
   const rels = await r.list(client, "release");
@@ -99,6 +112,10 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
     || a.state === "held" || g.facts.items.get(a.id)!.flags.length > 0);
   if (list.length === 0) return [];
   const releases = rels.records.map((x) => x.record);
+  const now = await clock.now();
+  const sil = { window: await marketingSilenceWindowOf(r, client),
+    regulated: await marketingRegulatedOf(r, client),
+    now: now.ok ? now.instant : "" };
   const input: MarketingBatchInput = { usage: g.facts.usage,
     ...(g.facts.spend ? { spend: g.facts.spend } : {}),
     items: list.map((a) => ({ action: a, releases,
@@ -117,7 +134,9 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
       why: { code: ans.code, message: ans.message, flags:
         g.facts.items.get(a.id)!.flags },
       ...(item.facts.attentionHold === true ? { attention:
-        await marketingAttentionShown(r, client, a.item) } : {}) }));
+        await marketingAttentionShown(r, client, a.item) } : {}),
+      silence: marketingSilenceNote(a, { ...sil,
+        persons: ans.persons ?? [] }) }));
   }));
 }
 
@@ -129,7 +148,7 @@ async function taskEntries(r: Reads, client: string, seat: Seat) {
 
 /** Everything that waits in one client's queue, for one seat. */
 export async function marketingClientQueue(
-  r: Reads, clock: Parameters<typeof marketingGatherFacts>[1],
+  r: Reads, clock: Pick<MarketingClock, "localDate" | "now">,
   client: string, signer: { role: string }, today: string,
 ): Promise<MarketingActAnswer<{ entries: MarketingQueueEntry[] }>> {
   const seat: Seat = { kind: marketingPersonKind(signer as never),

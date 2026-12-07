@@ -10,7 +10,9 @@ import {
 } from "@payroll/engine/marketing";
 import type { Decision, Decisions } from "./decisions";
 import type { Pilot } from "./host";
-import { noteEntered, readEntered, type Entered } from "./ledger";
+import {
+  noteAttached, noteEntered, readEntered, type Entered,
+} from "./ledger";
 
 /** `early`: not a fault, the decision waits for what it answers. */
 type Out = { ok: true; result: string }
@@ -62,6 +64,7 @@ async function document(p: Pilot, d: Decisions, x: Decision & {
   const a = await call({ session: s, client: d.client,
     artifact: step.artifact, version: step.version,
     ...(x.proof ? { proof: x.proof } : {}),
+    ...(x.tier ? { tier: x.tier } : {}),
     ...(step.period ? { period: step.period } : {}),
     ...(step.key ? { key: step.key } : {}) });
   return a.ok ? { ok: true, result: `${want} ${step.artifact} version ${
@@ -182,7 +185,8 @@ function covered(d: Decisions, waiting: readonly MarketingStep[]):
     if (rule && marketingIsPieceDocument(s.artifact)) continue;
     const kind = s.kind === "client-approve" ? "approve-document"
       : s.kind === "release" ? "release-document" : undefined;
-    if (!kind || !st.covers.includes(kind) || s.screen === "plan") continue;
+    if (!kind || !st.covers.includes(kind) || s.screen === "plan"
+      || s.artifact === "agency-recommendation") continue;
     out.push({ kind, id: `standing-${kind}-${s.artifact}-${s.version}${
       s.key ? `-${s.key}` : ""}`, by: st.by, at: st.at,
     authority: st.words, artifact: s.artifact, version: s.version,
@@ -245,13 +249,16 @@ export async function enterIntake(p: Pilot, d: Decisions,
     if (!abs.startsWith(path.resolve(p.folder) + path.sep)) {
       return fail(`${f.path} lies outside the run folder`);
     }
+    const bytes = new Uint8Array(readFileSync(abs));
+    noteAttached(p.folder, { id: createHash("sha256").update(bytes)
+      .digest("hex").slice(0, 12), path: f.path, purpose: f.purpose });
     const put = await p.ports.files.put(d.client, { purpose: f.purpose as
-      never, bytes: new Uint8Array(readFileSync(abs)),
-    extension: path.extname(abs).slice(1).toLowerCase() });
+      never, bytes, extension: path.extname(abs).slice(1).toLowerCase() });
     if (!put.ok) return fail(said(put));
     files.push({ purpose: f.purpose, ref: put.ref });
   }
   if (files.length > 0) {
+    p.newIntake();
     const a = await p.intake.attach({ session: s, client: d.client,
       files });
     if (!a.ok) return fail(said(a));

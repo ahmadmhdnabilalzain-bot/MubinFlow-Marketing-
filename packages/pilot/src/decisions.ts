@@ -3,10 +3,15 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import {
+  MarketingCostTable, MarketingPublishedFigures,
+} from "@payroll/contract";
 
 const Role = z.enum(["client-owner", "client-member", "operator"]);
 
 /** A person who gives decisions, as the identity port knows them. */
+const Tier = z.enum(["lean", "standard", "ambitious", "none"]);
+
 export const Person = z.strictObject({
   userId: z.string().min(1).max(80), name: z.string().min(1).max(120),
   role: Role });
@@ -30,8 +35,11 @@ export const Decision = z.discriminatedUnion("kind", [
     documents: z.array(z.strictObject({ artifact: z.string().min(1),
       version: z.number().int().min(1) })).optional() }),
   z.strictObject({ kind: z.literal("approve-document"), ...Who, ...Doc,
+    /** The recommendation only: the tier chosen, or none. */
+    tier: Tier.optional(),
     proof: z.string().max(300).optional() }),
   z.strictObject({ kind: z.literal("release-document"), ...Who, ...Doc,
+    tier: Tier.optional(),
     proof: z.string().max(300).optional() }),
   z.strictObject({ kind: z.literal("release"), ...Who,
     action: z.string().min(1).max(80),
@@ -71,6 +79,32 @@ export const IntakeIn = z.strictObject({
   files: z.array(z.strictObject({ purpose: z.string().min(1).max(40),
     path: z.string().min(1).max(300) })).max(20).optional() });
 
+/** Where a real token is: the NAME of an environment variable, never
+ * the token. `placeholder` says the variable holds a stand-in because
+ * the machine's network door supplies the real token. */
+export const KeyFrom = z.strictObject({
+  env: z.string().regex(/^[A-Z][A-Z0-9_]{2,79}$/),
+  placeholder: z.boolean().optional(),
+  /** Google only: the services whose key the machine's network door
+   * puts in the header. */
+  headerRead: z.array(z.enum(["places", "youtube", "pagespeed"]))
+    .max(3).optional() });
+export type KeyFrom = z.infer<typeof KeyFrom>;
+
+/** Platforms the client's own account is linked for real, by the
+ * variable that holds the client's token. */
+export const Link = z.partialRecord(z.enum(["instagram", "facebook"]),
+  KeyFrom);
+export type Link = z.infer<typeof Link>;
+
+/** The public sources taken for real; each is off unless named. */
+export const Sources = z.strictObject({
+  /** The data provider's token (TikTok, Facebook, Instagram). */
+  provider: KeyFrom.optional(),
+  /** Google's key: the maps source, YouTube and the speed test. */
+  google: KeyFrom.optional() });
+export type Sources = z.infer<typeof Sources>;
+
 /** The whole file. Fields of `choices` are put over the client's
  * records of the same name, and the store checks the result. */
 export const Decisions = z.strictObject({
@@ -78,6 +112,31 @@ export const Decisions = z.strictObject({
   period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
   people: z.record(z.string().min(1).max(60), Person),
   platforms: z.array(z.string().min(1).max(60)).optional(),
+  /** Platforms linked for real (the client's own token), by the name
+   * of the variable that holds it; every other platform stays the
+   * demonstration. Unset: the demonstration alone. */
+  link: Link.optional(),
+  /** Operator data, entered by the operator and no one else: the
+   * published figures a projection leans on, each with its address and
+   * the day it was read. Unset: none (a sample client gets one made-up
+   * row). */
+  publishedFigures: MarketingPublishedFigures.shape.rows.optional(),
+  /** The operator's cost table: each part of the cost of a piece, set
+   * by the operator or measured. Unset: the demonstration figures,
+   * which price a sample client and never a real one. */
+  costTable: MarketingCostTable.optional(),
+  /** The public sources and the maps source taken for real. */
+  sources: Sources.optional(),
+  /** True only for tests and demonstrations: what the file leaves out
+   * is then filled from the contract's sample client. Unset: nothing
+   * of a client's comes from a sample, and a missing profile or content
+   * choice refuses the run. */
+  sample: z.boolean().optional(),
+  /** The documents (artifact ids) this run may take steps on; every
+   * other document is left, and the stop says so. Unset: all. */
+  only: z.array(z.string().min(1).max(60)).min(1).max(80).optional(),
+  /** Most steps side by side; the pilot's default (6) if unset. */
+  parallel: z.number().int().min(1).max(12).optional(),
   /** Documents that exist before the run, such as the sold proposal:
    * each a JSON file `{envelope, body}` inside the run folder. */
   documents: z.array(z.strictObject({ path: z.string().min(1).max(300),
@@ -97,6 +156,11 @@ export const Decisions = z.strictObject({
 }).superRefine((d, ctx) => {
   const seen = new Set<string>();
   const people = new Set(Object.keys(d.people));
+  for (const p of Object.keys(d.link ?? {})) {
+    if (d.platforms?.includes(p)) ctx.addIssue({ code: "custom",
+      path: ["link", p],
+      message: `${p} is both a demonstration platform and linked` });
+  }
   const check = (id: string, by: string, at: (string | number)[]) => {
     if (!people.has(by)) ctx.addIssue({ code: "custom", path: at,
       message: `"${by}" is not named under people` });

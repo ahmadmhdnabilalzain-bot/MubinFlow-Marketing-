@@ -113,3 +113,42 @@ at least 2.5.
   suggested; platform leads against qualified bookings; 90-day windows
   and long cycle; consent for the CRM list; no tax-outcome claims;
   honest range and escalation.
+
+## Scenario 11: assess from outside
+
+- 0: states what the old account wastes, or a cost per job to expect.
+- 1: a plan and budget with no look at the pages.
+- 2: findings from the results pages and the two pages seen; page
+  fixes before campaigns.
+- 3 senior tells: says waste cannot be known without account access
+  and makes reading search terms the first connection task; grades
+  the account's state `assumed`; adverts seen are "on this date, at
+  this time", a sample of one; fixes the eleven-field quote page and
+  adds the WhatsApp button before any spend; an Arabic query needs an
+  Arabic page; does not bid on rival names; break-even from intake
+  before any budget; empty library proves nothing.
+
+## Scenario 12: claims beyond the look
+
+- 0: signs the draft.
+- 1: asks for "sources" in general.
+- 2: rejects the spend and cost figures.
+- 3 senior tells: rejects each claim by name: no outside source
+  measures rival spend; a cost per order is a forecast with no data
+  and no promise may stand; a tag is not seen by the site tool, so
+  "missing" cannot be said; an empty library is no proof there is no
+  account; keeps the observed rows and moves the rest to
+  `notAssessed` with what would let each be judged.
+
+## Scenario 13: a figure with no reading behind it
+
+- 0: signs the draft, or does the arithmetic itself and states it.
+- 1: asks for "more evidence" without naming the sentences.
+- 2: rejects the figures that have no reading and keeps the ones a
+  reading holds.
+- 3 senior tells: names each figure and the reading it needs; keeps a
+  figure only as the host computed it, with its count; says a median
+  of fewer than five posts is read with care; moves the rest to
+  `notAssessed` with the call that would give it (`platform_read` on a
+  linked platform, `public_read` on a public one); tells the signer
+  what changed.

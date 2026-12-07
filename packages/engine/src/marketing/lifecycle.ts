@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   MARKETING_ORDER,
+  MARKETING_PIECE_STARTS_WHEN,
   MARKETING_TRIGGER_EVENT_KINDS,
   MarketingAgentId,
   MarketingArtifactId,
@@ -31,9 +32,11 @@ import {
   marketingStartIndex,
 } from "./gates";
 import type { MarketingHave, MarketingStartIndex } from "./gates";
+import { marketingWaitsFor } from "./brief-standing";
 import { marketingMovesFor } from "./lifecycle-moves";
 import type { MarketingBlocked, MarketingStep }
   from "./lifecycle-moves";
+import { marketingSourceReopens } from "./source-reopen";
 import { MARKETING_TRIGGERED, MarketingTrigger } from "./triggers";
 
 export type { MarketingBlocked, MarketingStep } from "./lifecycle-moves";
@@ -54,6 +57,10 @@ export type MarketingHaveDoc = MarketingHave & {
    * `marketingCarriesArabic`): the Arabic editor reviews it only if its
    * row lists the editor. */
   carriesArabic?: boolean;
+  /** How many times the document has been returned. */
+  returns?: number;
+  /** The document waits for a source to read the leaders' figures. */
+  waitsForSource?: boolean;
 };
 
 const Doc = z.object({
@@ -67,6 +74,9 @@ const Doc = z.object({
   approved: z.boolean().optional(),
   requiredReviewers: z.array(MarketingAgentId).optional(),
   carriesArabic: z.boolean().optional(),
+  returns: z.number().int().min(0).optional(),
+  /** The document waits for a source to read the leaders' figures. */
+  waitsForSource: z.boolean().optional(),
 });
 const Facts = z.object({
   client: MarketingClientId,
@@ -82,12 +92,18 @@ const Facts = z.object({
   requiredReviewers: z.array(MarketingAgentId).optional(),
   standing: z.array(z.unknown()).optional(),
   triggers: z.array(z.unknown()).optional(),
+  briefUnknown: z.array(z.string()).optional(),
+  /** A source can read public accounts now for this client. */
+  sourceReady: z.boolean().optional(),
 });
 
 /** What holds for the client now: the period, the level and, at 0, why
  * (`hold`), the scope, the conditions, the client's local date, its
  * standing releases, and the triggers that call for work. A trigger
- * that does not read is answered in `blocked`, the rest still are. */
+ * that does not read is answered in `blocked`, the rest still are.
+ * `briefUnknown` lists the fields of the signed brief that are still
+ * "not known": a start that needs one of them waits, and `blocked`
+ * names the fields. */
 export type MarketingNextFacts = z.input<typeof Facts>;
 
 /** The answer: every step open now, and what cannot move. */
@@ -207,7 +223,10 @@ type Seen = {
 
 function seenOf(have: readonly D[]): Seen {
   return { made: new Set(have.map((h) => marketingIdentity(h))),
-    released: new Set(have.filter((h) => h.status === "released").map((h) =>
+    // A document stands for what it starts once it is submitted, signed
+    // or released (its row says which: `startsOn`).
+    released: new Set(have.filter((h) => ["in-review", "signed-off",
+      "released"].includes(h.status)).map((h) =>
       `${h.artifact}/${h.version}/${marketingLifecycleRow(h.artifact)
         ?.cadence === "once" ? "" : h.period ?? ""}`)), dups: new Map() };
 }
@@ -251,6 +270,17 @@ function fromTrouble(t: Trigger, seen: Seen): string | null {
     : "The document it names is not released for this period or the last.";
 }
 
+/** Whether a piece's document is wanted at all: a document that lists
+ * `startsWhenAny` starts only where one of those conditions holds (a
+ * generation plan only for a piece that is generated). A document that
+ * is not wanted is neither started nor blocked. */
+function startsWhenHeld(id: MarketingArtifactId,
+  conditions: readonly string[]): boolean {
+  const any = (MARKETING_PIECE_STARTS_WHEN as Record<string,
+    readonly string[] | undefined>)[id];
+  return any === undefined || any.some((c) => conditions.includes(c));
+}
+
 /** One answer for each trigger, by its place in the list: a start, or
  * the reason it is not one. */
 function triggered(index: MarketingStartIndex, seen: Seen, f: F): Out {
@@ -279,6 +309,7 @@ function triggered(index: MarketingStartIndex, seen: Seen, f: F): Out {
     const asked = "event" in t.from ? ["work-from-request"] : [];
     const conditions = [...new Set([...f.conditions, ...asked,
       ...(t.conditions ?? [])])];
+    if (!startsWhenHeld(doc.artifact, conditions)) return;
     const gate = marketingStartCheck(doc.artifact, index,
       options(f, null, { period: t.period, key: t.key, conditions }));
     if (!gate.ok) {
@@ -325,9 +356,33 @@ function assemble(have: D[], given: z.output<typeof Facts>):
   const moves = live.map((d) => marketingMovesFor(d, f));
   const t = triggered(index, seenOf(have), f);
   const starts = selfStarts(live, index, f);
+  const again = marketingSourceReopens(live, f.sourceReady)
+    .filter((s) => may(s.artifact, f));
+  const held = awaiting([...starts, ...t.steps, ...again],
+    f.briefUnknown ?? []);
   return { ok: true,
     steps: [...moves.flatMap((m) => m.steps).sort(compare),
-      ...[...starts, ...t.steps].sort(compare)],
-    blocked: [...moves.flatMap((m) => m.blocked), ...t.blocked]
-      .sort(compare) };
+      ...held.go.sort(compare)],
+    blocked: [...moves.flatMap((m) => m.blocked), ...t.blocked,
+      ...held.wait].sort(compare) };
+}
+
+/** Starts split by whether the client's answers are all in: a start
+ * that needs a field still "not known" waits and names the fields. */
+function awaiting(starts: readonly MarketingStep[],
+  unknown: readonly string[]):
+  { go: MarketingStep[]; wait: MarketingBlocked[] } {
+  const go: MarketingStep[] = [];
+  const wait: MarketingBlocked[] = [];
+  for (const s of starts) {
+    const fields = marketingWaitsFor(s.artifact, unknown);
+    if (fields.length === 0) go.push(s);
+    else {
+      wait.push({ artifact: s.artifact, version: s.version,
+        ...(s.period === undefined ? {} : { period: s.period }),
+        ...(s.key === undefined ? {} : { key: s.key }), fields,
+        why: "Waits for the client's answer: " + fields.join(", ") });
+    }
+  }
+  return { go, wait };
 }

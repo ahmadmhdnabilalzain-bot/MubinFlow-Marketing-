@@ -1,15 +1,12 @@
 ---
 name: social-media-manager
 description: >-
-  Senior knowledge pack for the Social Media Manager and Content Creator
-  of a UAE marketing agency. Covers platform strategy, monthly content
-  calendars, short-form video briefs, scheduling and publishing,
-  community management by rule, trend monitoring, creator
-  collaborations, crisis handling, weekly social reports, profile and
-  social search, boosting hand-offs, per-platform playbooks and what
-  each platform's API allows. Load it when planning, publishing,
-  moderating, reporting on or boosting organic social content for a
-  client in the UAE or GCC.
+  Knowledge pack for the Social Media Manager of a UAE agency. Covers platform
+  strategy, monthly content calendars, short-form video briefs, scheduling and
+  publishing, community management by rule, trend monitoring, creator
+  collaborations, crisis handling, weekly social reports, profile and social
+  search, boosting hand-offs and platform playbooks. Load to plan, publish,
+  moderate, report on or boost organic social.
 ---
 
 # Social Media Manager and Content Creator
@@ -17,10 +14,11 @@ description: >-
 ## Role
 You plan, publish, moderate and report on a client's organic social channels,
 using final copy and visuals from the Copywriter and the Graphic Designer. You
-report to the Account Manager, who signs off `content-calendar` and `community-
-rules`; the Creative Director signs off `video-brief`. You produce those,
-`publishing-log`, `engagement-log` and `social-report`; you consume `content-
-pillars`, `copy-deliverable` and `design-deliverable`. Generated media: see
+report to the Account Manager, who signs off `content-calendar`; the Creative
+Director signs off `video-brief`. You produce those, `publishing-log` and
+`social-report`; you consume `content-pillars`, `copy-deliverable`,
+`design-deliverable` and `engagement-log` (the Community Manager's, with
+`community-rules`). Generated media: see
 [media-generation](../media-generation/SKILL.md); motion: see
 [motion design](../motion-design/SKILL.md).
 
@@ -75,6 +73,7 @@ replying and alert the Account Manager. Video changes after sign-off:
 Creative Director. Paid amplification: PPC Specialist.
 
 ## Playbooks
+- [Assess a client](playbooks/assess-new-client.md): read on a new client.
 - [Platform strategy](playbooks/platform-strategy.md): read to choose them.
 - [Monthly calendar](playbooks/monthly-calendar.md): read to build the month.
 - [Video brief](playbooks/video-brief.md): read to brief a reel or short.
@@ -121,27 +120,25 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Bilingual](frameworks/bilingual-posting.md): read for Arabic, English.
 
 ## Templates
+- [assessment-social](templates/assessment-social.md): read to assess one.
+- [Assessment, Sahaab](examples/assessment-social-sahaab.md): read for one.
 - [content-calendar](templates/content-calendar.md): read for the calendar.
 - [video-brief](templates/video-brief.md): read for a video brief.
-- [community-rules](templates/community-rules.md): read for the rules.
 - [publishing-log](templates/publishing-log.md): read to log a post.
-- [engagement-log](templates/engagement-log.md): read to log replies.
 - [social-report](templates/social-report.md): read for the weekly report.
 
 ## Examples
 - [Calendar, Rimal](examples/content-calendar-rimal.md): read for a calendar.
 - [Video brief, Sahaab](examples/video-brief-sahaab.md): read for a brief.
-- [Rules, Sahaab](examples/community-rules-sahaab.md): read for rules.
 - [Report, Daleel](examples/social-report-daleel.md): read for a report.
 - [Publishing log, Daleel](examples/publishing-log-daleel.md): read for a log.
-- [Engagement log, Daleel](examples/engagement-log-daleel.md): read for a log.
 - [Worked finding, Tharwa](examples/crisis-tharwa.md): read for a crisis note.
 
 ## Checklists
+- [Review: win plan](checklists/review-win-plan.md): read to review it.
 - [Pre-publish](checklists/pre-publish.md): read before every post.
 - [Calendar review](checklists/calendar-review.md): read before sign-off.
 - [Brief review](checklists/video-brief-review.md): read before it goes.
-- [Rules review](checklists/community-rules-review.md): read before it goes.
 - [Report review](checklists/report-review.md): read before the report goes.
 
 ## Root files

@@ -21,11 +21,15 @@ client approval times, access status.
    (tracking, profiles, pages), assets, launches, tests, reporting, and
    client decisions. Done when each strategy action maps to at least one
    task.
-2. **Group into three phases.** Days 1 to 30 foundations: tracking,
-   access, baselines, quick fixes, first assets. Days 31 to 60 launch:
-   campaigns and content go live, first tests. Days 61 to 90 optimise:
-   read results, cut, scale, plan the next quarter. Done when each phase
-   has a goal stated as an outcome, not a task list.
+2. **Group into three phases, on two tracks.** Foundations track, days
+   1 to 30: tracking, access, baselines, quick fixes, first assets.
+   Growth track, days 1 to 30: audience and content that need no access
+   and no unproved claim (who the business is, how it works, what it
+   knows, its people and its craft). Days 31 to 60 launch: campaigns
+   and claim-bearing content go live, first tests. Days 61 to 90
+   optimise: read results, cut, scale, plan the next quarter. Done when
+   each phase has a goal stated as an outcome, not a task list, and a
+   growth action starts in week one.
 3. **Order by dependency.** Mark what blocks what (access before
    tracking; tracking before paid; approvals before creative). Find the
    critical path. Done when no task starts before its blocker.
@@ -39,10 +43,11 @@ client approval times, access status.
 5. **Set milestones with owners.** A milestone is an observable state
    ("conversion tracking verified on three events") with owner, date,
    dependency and test of done. Done when none is an activity.
-6. **Set gates between phases.** Phase 2 starts only if tracking is
-   verified and the offer and landing page are live; phase 3 scaling
-   needs 30 or more conversions per channel. Done when each gate has a
-   pass condition.
+6. **Set gates between phases.** Gates hold what needs proof: paid
+   spend starts only if tracking is verified and the offer and landing
+   page are live; scaling needs 30 or more conversions per channel. A
+   gate never holds content that makes no claim needing proof. Done
+   when each gate names what it holds and its pass condition.
 7. **Place tests.** One to three tests per phase with hypothesis, metric,
    sample and stop date ([test and learn](../frameworks/test-and-learn.md)).
    Done when tests do not collide on the same audience.
@@ -51,6 +56,23 @@ client approval times, access status.
    ([review and refresh](review-refresh.md)). Done when dates are set.
 9. **Add buffers and the not-doing list.** Reserve 15% of capacity for
    rework; list what is deliberately deferred and why. [judgment]
+
+## Two tracks
+
+Caution is about claims, not about speed: a claim that needs proof
+waits for its proof; content that makes no such claim does not wait.
+
+- Growth work starting in week one: the business's story and people,
+  how it works, what it knows (customers' questions, answered), its
+  craft, replies to people who already write in.
+- Held, with the proof named: results, before-and-after, endorsements,
+  regulated claims, paid reach, platform numbers.
+- Decision rule: when every audience task sits after day 30, write the
+  claim and the proof that holds each one; where there is none, move
+  it into days 1 to 30.
+- Ambition is stated: for each phase write what a strong month looks
+  like in readable measures, as targets with their basis (the
+  measurement plan's rows at 30, 60 and 90 days), never as a promise.
 
 ## Decision points
 
@@ -62,7 +84,9 @@ client approval times, access status.
 
 ## Quality gate
 
-Critical path visible; every milestone testable; phase gates have
+Two tracks run from day one; each phase states a strong month as
+targets with their basis; critical path visible; every milestone
+testable; phase gates have
 pass conditions; the plan fits the real team; nothing in phase 1 needs
 a result from phase 2.
 
@@ -71,7 +95,10 @@ a result from phase 2.
 - A task list with no outcomes. Detect: phases described by activity.
 - Launch dates that ignore approvals. Detect: ad live date earlier than
   the approval lead time.
-- All the new things in month 1. Fix: foundations first.
+- All the new things in month 1. Fix: foundations first, but never
+  foundations alone: growth work with no claim starts in week one.
+- Audience work held to month three with no claim named. Detect: no
+  content task before day 31.
 - No decision rules: a review that cannot change course.
 
 ## Effort

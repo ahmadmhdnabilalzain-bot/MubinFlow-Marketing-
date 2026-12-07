@@ -28,7 +28,8 @@ type Row = Record<string, any>;
 
 /** The calendar fixture, cut to a video slot (English and Arabic) and a
  * picture slot (English). */
-export function calendarBody(): Row {
+export function calendarBody(made: readonly [string, string] =
+  ["studio", "studio"]): Row {
   const b = (loadFixture("content-calendar") as { body: Row }).body;
   const cut = (k: string, f: (r: Row, i: number) => Row) =>
     [0, 1].map((i) => f({ ...(b[k][i] as Row) }, i));
@@ -39,7 +40,7 @@ export function calendarBody(): Row {
     calendarHeader: { ...b["calendarHeader"], month: PERIOD },
     postSlots: set("postSlots", (r) => r),
     postContent: set("postContent", (r, i) => ({ ...r,
-      contentType: i === 0 ? "reel" : "static" })),
+      contentType: i === 0 ? "reel" : "static", made: made[i] })),
     postMessage: set("postMessage", (r, i) => ({ ...r,
       language: i === 0 ? "both" : "en" })),
     postAttentionCase: set("postAttentionCase", (r) => r),
@@ -86,7 +87,7 @@ export async function planned(r: M2aRig, body: Row = calendarBody(),
   for (const a of all.filter(has)) await put(r, a, "signed-off");
   if (has("work-request")) await put(r, "work-request", "draft", {}, "r1");
   if (has("creative-direction")) {
-    await put(r, "creative-direction", "signed-off", {}, "campaign-1");
+    await put(r, "creative-direction", "signed-off");
   }
   await put(r, "content-calendar", "released", { body, envelope: {
     release: { by: "Faisal", date: DATE, level: 1 },
@@ -120,13 +121,16 @@ async function citing(host: Host, key: string, input: any) {
   if (!made.ok) throw new Error(`render: ${made.message}`);
   const h = MARKETING_VIEWER_HOLD;
   const body = input.document.body;
-  const held = (made.output.checks.answers as { question: string;
-    result: string }[]).filter((a) => a.result === "not answered");
+  const said = made.output.checks.answers as { question: string;
+    result: string }[];
+  const held = (made.output.checks.heldForClient as string[]).map((q) => ({
+    question: q, result: said.find((a) => a.question === q)?.result }));
   return { ...input, document: { ...input.document, body: { ...body,
     files: body.files.map((f: object) => ({ ...f,
       fileHash: made.output.fileHash })),
     stillToConfirm: [...(body.stillToConfirm ?? []), ...held.map((a) => ({
-      item: h.itemPrefix + a.question, heldFor: h.heldFor,
+      item: (a.result === "answered" ? h.foundPrefix : h.itemPrefix)
+        + a.question, heldFor: h.heldFor,
       who: h.who }))] } } };
 }
 

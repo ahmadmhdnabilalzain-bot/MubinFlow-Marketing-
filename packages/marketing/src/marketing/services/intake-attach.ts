@@ -6,6 +6,7 @@ import { marketingDoor } from "./common";
 import { marketingIntakeRead } from "./intake-file";
 import type { MarketingIntakeRead } from "./intake-file";
 import { MarketingIntakeAttachIn } from "./intake-input";
+import { marketingIntakeParts } from "./intake-parts";
 import { marketingIntakeKeep, type MarketingIntakeKept } from "./intake-keep";
 import {
   marketingIntakeAuditFiles, marketingIntakeTellLeftOut,
@@ -17,6 +18,15 @@ import {
 } from "./intake-types";
 
 type File = { purpose: MarketingIntakePurpose; ref: string };
+
+/** A read paper, with its whole text kept in parts and screened. */
+async function withParts(
+  ports: MarketingIntakePorts, s: MarketingIntakeSettings, client: string,
+  r: MarketingIntakeRead,
+): Promise<MarketingIntakeRead> {
+  if (!r.ok) return r;
+  return { ...r, record: await marketingIntakeParts(ports, s, client, r) };
+}
 
 /** Reads each file once; a second ask for a file under another
  * purpose is refused, for it has one. */
@@ -35,7 +45,8 @@ async function readAll(
       continue;
     }
     first.set(f.ref, f.purpose);
-    reads.push(await marketingIntakeRead(ports, s, client, f));
+    reads.push(await withParts(ports, s, client,
+      await marketingIntakeRead(ports, s, client, f)));
   }
   return reads;
 }

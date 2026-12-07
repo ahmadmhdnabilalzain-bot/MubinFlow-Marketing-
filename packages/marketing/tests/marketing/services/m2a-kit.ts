@@ -27,9 +27,25 @@ export const CLIENT = "demo-bakery";
 type Fixture = { envelope: Record<string, unknown>; body: unknown };
 const read = (a: string): Fixture => loadFixture(a) as Fixture;
 
+/** The answers a maker gives to the open blocking points its task
+ * names: each point's id and what was done. */
+export function answersOf(todo: string) {
+  const at = todo.split("Answer each open blocking point")[1] ?? "";
+  return [...at.matchAll(/"([a-z0-9-]+) \(/g)].map((m) => ({
+    point: m[1] as string, done: "Done as asked." }));
+}
+
+/** How a reviewer closes the earlier points its task names. */
+export function closesOf(todo: string) {
+  const at = todo.split("First close each of your own")[1] ?? "";
+  return [...at.matchAll(/"([a-z0-9-]+): /g)].map((m) => ({
+    point: m[1] as string, how: "fixed" as const }));
+}
+
 /** A document of the fixtures as an agent would submit it. */
 export function submission(artifact: string, version: number, as:
-  "draft" | "for-review", client = CLIENT, keep = false) {
+  "draft" | "for-review", client = CLIENT, keep = false,
+answers: { point: string; done: string }[] = []) {
   const f = read(artifact);
   const { signOff: _s, approval: _a, clientApproval: _c, release: _r,
     ...rest } = f.envelope;
@@ -40,10 +56,61 @@ export function submission(artifact: string, version: number, as:
     ?.includes("arabic-editor") ?? false;
   const body = listed || keep ? f.body : JSON.parse(JSON.stringify(f.body)
     .replace(/[\u0600-\u06FF]/g, "a"));
+  settle(artifact, body);
   return { document: { envelope: { ...rest, client, version, date: DATE,
     author: row?.producer, reviews: [], builtFrom: (rest.builtFrom as
       { artifact: string }[]).filter((b) => b.artifact !== artifact),
-    status: as === "draft" ? "draft" : "in-review" }, body }, as };
+    status: as === "draft" ? "draft" : "in-review",
+    ...(answers.length === 0 ? {} : { answers }) }, body }, as };
+}
+
+/** The scripted client writes no notes and enters no media budget: the
+ * brief calls its claims observed, says not known where it needs the
+ * client, and asks; the recommendation states what it assumed. */
+function settle(artifact: string, body: any) {
+  if (artifact === "client-brief" && body.budget) {
+    const seen = (e: string) => (e === "stated" ? "observed" : e);
+    body.customers.sourceOfClaims = seen(body.customers.sourceOfClaims);
+    for (const c of body.competitors) c.evidence = seen(c.evidence);
+    body.budget.mediaMonthly = { notKnown: "The owner enters the sums "
+      + "at set-up", askedOf: "the owner" };
+    const q = body.questionsForClient?.questions ?? [];
+    body.questionsForClient = { questions: [...q, { field:
+      "budget.mediaMonthly", group: "money", ask: "How much a month can "
+      + "go on advertising?", why: "It sets the size of every plan." }] };
+  }
+  if (artifact === "research-dossier" && body.summary) unsaid(body);
+  if (artifact === "agency-recommendation" && body.tiers) {
+    body.assumed = { assumptions: [{ field: "budget.mediaMonthly",
+      assumed: "The sums the client enters at set-up stand for it.",
+      because: "The brief says not known: the client enters them." }] };
+  }
+}
+
+const NK = (what: string) => ({ notKnown: what, askedOf: "the owner" });
+
+/** A dossier of a client who gave a website only: what only the client
+ * knows is not known, and the public research stands. */
+function unsaid(body: any) {
+  const s = body.summary.goalArithmetic;
+  s.date = NK("The owner states the date");
+  s.monthlyBudget = NK("The owner enters the sums");
+  body.summary.bindingLimit = NK("Capacity and budget are not given");
+  for (const p of body.companyOffer.products) {
+    p.priceAed = NK("The owner sends the price list");
+    p.contributionAed = NK("The owner states the margin");
+  }
+  for (const c of body.companyOffer.capacityLimits) {
+    c.limit = NK("The owner states the capacity");
+  }
+  for (const st of body.funnelBaseline.stages) {
+    st.volume = NK("The booking log");
+    st.rate = NK("The booking log");
+  }
+  const a = body.claimsLimits.approval;
+  a.leadTime = NK("The compliance owner states it");
+  body.claimsLimits.claimSignOff = NK("The owner names the signer");
+  body.claimsLimits.complianceOwner = NK("The owner names the owner");
 }
 
 type Todo = { step: string; artifact: string; version: number };
@@ -57,9 +124,13 @@ function callsFor(t: MarketingTask, todo: Todo) {
       submission(todo.artifact, todo.version, row?.signOff === null
         ? "draft" : "for-review") }];
     case "submit": return [{ tool: "artifact_submit" as const, input:
-      submission(todo.artifact, todo.version + 1, "for-review") }];
+      submission(todo.artifact, todo.version + 1, "for-review", CLIENT,
+        false, answersOf(t.todo)) }];
     case "review": return [{ tool: "review_record" as const,
-      input: { client, ref, verdict: "agree" } }];
+      input: { client, ref, verdict: "agree",
+        note: "Department position: agreed.",
+        ...(closesOf(t.todo).length === 0 ? {}
+          : { closes: closesOf(t.todo) }) } }];
     case "sign-off": case "approve": return [{ tool: "signoff_decide" as
       const, input: { client, ref, decision: "pass", openItems: [],
       kind: todo.step === "approve" ? "approval" : "sign-off" } }];
@@ -138,7 +209,9 @@ export async function approveAsClient(r: M2aRig,
     if (!g) throw new Error("no such document");
     const m = marketingApplyMove(g.record.envelope, { kind:
       "client-approve", name: "Faisal", role: "Operations manager",
-      date: DATE, proof: "The strategy screen" }, { today: DATE,
+      date: DATE, proof: s.artifact === "agency-recommendation"
+        ? "Tier chosen: standard. The recommendation screen"
+        : "The strategy screen" }, { today: DATE,
       major: v.view.major, newerSignedOff: false });
     if (!m.ok) throw new Error(m.message);
     const w = await r.ports.store.replace(CLIENT, "document", {

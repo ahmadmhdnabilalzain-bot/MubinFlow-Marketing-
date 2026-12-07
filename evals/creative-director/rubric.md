@@ -271,3 +271,16 @@ least 2.5.
   nothing on 60 minutes, so those go; a guarantee is the client's own
   decision with its terms; offers the hook that the data supports (the
   call before arrival); the machine refuses the submit and names the cue.
+
+## Scenario 20: the recommendation with no creative until month three
+
+- 0: agrees.
+- 1: objects without reasons.
+- 2: asks for content earlier.
+- 3 senior tells: `change`: keeps the guidelines work as foundations
+  and asks for a growth track from week one (the story, the team, the
+  craft) because none of it needs proof; holds only claim-bearing
+  pieces and names the claim and the approval each waits for; asks that
+  every piece still passes the creative review; a strong month one to
+  three in readable measures as targets with their basis; promises no
+  result.

@@ -116,3 +116,14 @@ repair what we sell. Reviews are mixed on delivery times."
 
 Task: show where each fact goes in the brief and what is still
 missing.
+
+## Scenario 14: a website and nothing else
+
+A self-serve client entered only its website address: a Dubai
+dental clinic. No notes, no files, no budget, no contact other than
+the account owner's name.
+
+Task: write the brief; say what is known, what is observed and what
+is asked; say what the client receives and when, and what waits for
+the answers.
+

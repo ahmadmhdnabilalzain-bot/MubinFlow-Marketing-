@@ -38,6 +38,8 @@ export const MarketingDocumentIn = z.strictObject({
   version: z.number().int().min(1),
   proof: marketingData(300).refine((v) => !marketingLooksLikeCardNumber(v),
     { message: MARKETING_CARD_ISSUE }).optional(),
+  /** The agency's recommendation only: the tier chosen, or none. */
+  tier: z.enum(["lean", "standard", "ambitious", "none"]).optional(),
   period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
   key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/).optional() });
 /** A request the client makes in the app. Its words are data. */

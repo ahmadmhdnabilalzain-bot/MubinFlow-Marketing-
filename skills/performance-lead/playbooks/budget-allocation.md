@@ -36,6 +36,17 @@ Managing Director.
 9. **Submit to the Managing Director** with the one-paragraph
    rationale and the decision needed from the client, if any.
 
+## Targets for each tier
+
+For each tier of the recommendation, call `targets_project` with the
+platform, the tier, the posts a week by kind the tier plans and its
+monthly boosting sum (name the leaders' handles if the client has no
+reading). The host gathers the client's baseline and own reach, the
+leaders' median and the published cost for a thousand reached, and
+returns the engine's rows with their arithmetic. Pass the rows on
+unchanged; a row that says "no basis yet" stays so, with what is
+missing. Never write a number the tool did not give, or a guarantee.
+
 ## Decision points
 
 - Marginal return of the best channel above allowable and spare

@@ -12,6 +12,11 @@ export const OLD_HEADINGS = ['hand-off notes', 'handover', 'hand-over',
   'risks and dependencies'];
 const HEADER_KEYS = ['Client', 'Version', 'Author', 'Status'];
 
+// A document whose maker changed, whose template waits in this pack
+// for the new maker's pack (org/packs.json `handedOver`).
+export const handedOver = (ctx, art) => (ctx.cfg.handedOver ?? [])
+  .some((h) => h.artifact === art.id && h.to === art.producer);
+
 export function loadArtifacts(root) {
   const file = path.join(root, 'org', 'artifacts.json');
   try {
@@ -98,6 +103,7 @@ function fileProblems(ctx, f, art, id) {
   const bad = (line, msg) => problem('frame', ctx.show(f.rel), line, msg);
   if (!art) return [bad(null, `no artifact "${id}" in org/artifacts.json`)];
   if (art.producer !== ctx.id) {
+    if (handedOver(ctx, art)) return [];
     return [bad(null, `artifact ${id} is produced by ${art.producer}`)];
   }
   return [
@@ -116,7 +122,9 @@ export function checkFrame(ctx) {
   const { list, error } = loadArtifacts(ctx.root);
   if (error) return [problem('frame', 'org/artifacts.json', null, error)];
   return ctx.md
-    .filter((f) => /^templates\/[^/]+\.md$/.test(f.rel))
+    // A review is a way of judging a document, not a document: a file
+    // named `review-...` is not one of the catalogue's.
+    .filter((f) => /^templates\/(?!review-)[^/]+\.md$/.test(f.rel))
     .flatMap((f) => {
       const id = path.basename(f.rel, '.md');
       return fileProblems(ctx, f, list.find((a) => a.id === id), id);

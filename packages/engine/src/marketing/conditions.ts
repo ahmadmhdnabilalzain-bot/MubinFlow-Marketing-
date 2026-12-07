@@ -22,9 +22,11 @@ const Input = z.object({
   inScope: z.array(MarketingServiceId),
   planIds: z.array(z.string()),
   declared: z.array(z.string()),
+  clientFacts: z.array(z.string()).default([]),
 });
 /** What the conditions are read from: the scope, the ids the host
- * derived from the released plan, and the producing agent's own. */
+ * derived from the released plan, the producing agent's own, and the
+ * ids the host read from the client's profile (`client`). */
 export type MarketingConditionsInput = z.input<typeof Input>;
 
 /** The `whenId`s that hold, sorted, or why the input is refused. */
@@ -33,9 +35,10 @@ export type MarketingConditionsAnswer =
   | MarketingRefusal<MarketingConditionCode>;
 
 /** The conditions that hold. A `holdsWhen` that lists services holds
- * when one is in scope; `plan` holds on the plan's ids and `agent` on
- * the agent's declaration; an id is only taken from the source its row
- * names, and a row whose rule is not known never holds. */
+ * when one is in scope; `plan` holds on the plan's ids, `agent` on
+ * the agent's declaration and `client` on the client's own facts; an
+ * id is only taken from the source its row names, and a row whose rule
+ * is not known never holds. */
 export function marketingConditions(input: MarketingConditionsInput):
   MarketingConditionsAnswer {
   const r = marketingParse(Input, input);
@@ -51,10 +54,20 @@ export function marketingConditions(input: MarketingConditionsInput):
   return { ok: true, held: held.sort() };
 }
 
+/** The facts of a client that conditions read, from its languages and
+ * how it came (`proposal` or `self-serve`). */
+export function marketingClientFacts(languages: readonly string[],
+  cameBy?: string): string[] {
+  const r = marketingParse(z.array(z.string()), languages);
+  return [...(r.ok && r.data.includes("ar") ? ["client-writes-arabic"] : []),
+    ...(cameBy === "proposal" ? ["came-by-proposal"] : [])];
+}
+
 function holdsOn(id: string, rule: string | readonly string[],
   i: z.output<typeof Input>): boolean {
   if (rule === "plan") return i.planIds.includes(id);
   if (rule === "agent") return i.declared.includes(id);
+  if (rule === "client") return i.clientFacts.includes(id);
   if (Array.isArray(rule)) {
     return rule.some((s) => (i.inScope as string[]).includes(s));
   }

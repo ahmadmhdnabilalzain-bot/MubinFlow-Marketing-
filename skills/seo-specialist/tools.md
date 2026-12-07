@@ -122,3 +122,20 @@ is their home, with the sources:
 - Search Console performance data: last 16 months. [S109]
 - Search Console API: 25,000 rows a request, 50,000 rows a day per
   search type, query and inspection quotas. [S19][S22][S100]
+
+## site_look (the agency's own tool)
+
+- Use: see one page of the client's own site as a person does, and
+  read facts measured in it (title, headings, links, forms, weight,
+  load times, console errors, fonts, colours).
+- Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
+- Limits: twelve looks a task at the client's pages and six at a rival's
+  own website, a failed look counted; 45 seconds a look; up to four
+  pictures. Only the client's own site, a link given at intake, and a
+  rival's own website that a signed research dossier or competitor
+  watch names. The assessments come before the dossier, so they look at
+  no rival's site. Private and local addresses are refused.
+- Does not: type, log in, send a form or keep a cookie. A page behind a
+  sign-in is refused: write "not seen: behind a sign-in".
+- Pitfall: a load time is one lab reading from one machine; a fact
+  that could not be measured says so, and is never filled in.

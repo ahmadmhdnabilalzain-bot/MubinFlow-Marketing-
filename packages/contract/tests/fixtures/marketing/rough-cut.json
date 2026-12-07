@@ -1,0 +1,114 @@
+{
+  "_from": "skills/film-editor/examples/rimal-rough-cut.md",
+  "envelope": {
+    "artifact": "rough-cut",
+    "client": "Rimal Roastery (fictional)",
+    "version": 1,
+    "date": "2027-02-09",
+    "author": "film-editor",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "production-plan",
+        "version": 1
+      },
+      {
+        "artifact": "generation-plan",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "creative-director",
+      "date": "2027-02-10"
+    },
+    "openItems": [],
+    "handOff": [
+      {
+        "to": "colourist",
+        "next": "Grade the three shots from the locked cut",
+        "by": "2027-02-11"
+      },
+      {
+        "to": "sound-designer",
+        "next": "Mix to the beat grid in the timeline",
+        "by": "2027-02-11"
+      },
+      {
+        "to": "compositor",
+        "next": "Lay the steam plate over the filmed cup",
+        "by": "2027-02-11"
+      }
+    ]
+  },
+  "body": {
+    "shots": [
+      {
+        "id": "s1",
+        "asset": "steam-motion",
+        "in": 0.0,
+        "out": 8.0,
+        "why": {
+          "$lines": [
+            "The steady take, the steam is clean from the",
+            "first frame."
+          ]
+        }
+      },
+      {
+        "id": "s2",
+        "asset": "pour-motion",
+        "in": 0.5,
+        "out": 8.0,
+        "why": {
+          "$lines": [
+            "The first half second shows the pot too",
+            "early, so it starts later."
+          ]
+        }
+      },
+      {
+        "id": "s3",
+        "asset": "cup-motion",
+        "in": 0.0,
+        "out": 6.5,
+        "why": {
+          "$lines": [
+            "The drift ends with the cup centred, a clean",
+            "final frame."
+          ]
+        }
+      }
+    ],
+    "structure": {
+      "firstTwoSeconds": {
+        "$lines": [
+          "The steam fills the frame at once, so a new",
+          "viewer sees the roast before any words."
+        ]
+      },
+      "beats": [
+        "The pour, at the 8 second cut",
+        "The cup in the room, with the voice line"
+      ],
+      "end": {
+        "$lines": [
+          "The cup sits still and the price card",
+          "follows from the renderer."
+        ]
+      }
+    },
+    "lengthSeconds": 22.0,
+    "rhythm": {
+      "$lines": [
+        "Three cuts, on the beat of the music bed,",
+        "longest first and shortest last."
+      ]
+    },
+    "timelineRef": "files/rim-c0142-timeline-v1.json",
+    "draftRef": "files/rim-c0142-draft-v1.mp4",
+    "openIssues": {
+      "notApplicable": "Nothing is open: the picture is locked."
+    }
+  }
+}

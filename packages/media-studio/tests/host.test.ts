@@ -19,7 +19,7 @@ async function wired() {
 async function cite(r: T9Rig, hash: string) {
   const s = submission("video-deliverable", 1, "draft", "demo-bakery", true);
   for (const f of (s.document.body as any).files) f.fileHash = hash;
-  const { host } = await r.run("graphic-designer", "video-deliverable");
+  const { host } = await r.run("film-editor", "video-deliverable");
   return ask(await host.call("artifact_submit", s));
 }
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import {
   MARKETING_LIFECYCLE, MARKETING_PIECE_DOCUMENTS, MARKETING_PIECE_KINDS,
-  MarketingLanguageChoice,
+  MARKETING_PIECE_STARTS_WHEN, MarketingLanguageChoice,
 } from "@payroll/contract";
 import { MarketingContentCalendarBody }
   from "../../../contract/src/marketing-art-content-calendar";
@@ -52,13 +52,22 @@ describe("the data names the documents of a slot, by its kind", () => {
       expect(ids.every((id) => rows.includes(id)), kind).toBe(true);
     }
   });
-  it("gives a video slot its five documents in order of work", () => {
+  it("gives a video slot its ten documents in order of work", () => {
     expect(MARKETING_PIECE_DOCUMENTS.video).toEqual(["creative-brief",
       "copy-deliverable", "video-brief", "production-plan",
-      "video-deliverable"]);
+      "generation-plan", "rough-cut", "grade-pass", "sound-pass",
+      "composite-pass", "video-deliverable"]);
     expect(MARKETING_PIECE_DOCUMENTS.picture).toEqual(["creative-brief",
-      "copy-deliverable", "design-deliverable"]);
+      "copy-deliverable", "production-plan", "generation-plan",
+      "design-deliverable"]);
   });
+  it("starts a document only where its condition holds, when it says so",
+    () => {
+      expect(MARKETING_PIECE_STARTS_WHEN).toEqual({
+        "composite-pass": ["piece-needs-compositing"],
+        "generation-plan": ["piece-is-generated"],
+        "production-plan": ["piece-is-generated", "piece-is-video"] });
+    });
   it("puts every document after what it needs of its own kind", () => {
     for (const ids of Object.values(MARKETING_PIECE_DOCUMENTS)) {
       ids.forEach((id, i) => {
@@ -83,7 +92,7 @@ describe("a released calendar starts what each slot's content needs", () => {
     expect(docsOf(t, "rim-202612-003")).toEqual([
       ...MARKETING_PIECE_DOCUMENTS.video].sort());
   });
-  it("keeps the three documents of a slot that is not a video", () => {
+  it("keeps the documents of a slot that is not a video", () => {
     expect(docsOf(t, "rim-202612-002")).toEqual([
       ...MARKETING_PIECE_DOCUMENTS.picture].sort());
     expect(docsOf(t, "rim-202612-004")).toEqual([
@@ -91,8 +100,10 @@ describe("a released calendar starts what each slot's content needs", () => {
   });
   it("starts no video document for a slot that is not a video", () => {
     for (const k of ["rim-202612-002", "rim-202612-004"]) {
-      for (const a of ["video-brief", "production-plan",
-        "video-deliverable"]) expect(docsOf(t, k)).not.toContain(a);
+      for (const a of ["video-brief", "rough-cut", "grade-pass",
+        "sound-pass", "composite-pass", "video-deliverable"]) {
+        expect(docsOf(t, k)).not.toContain(a);
+      }
     }
   });
   it("carries what the slot says of its piece", () => {
@@ -260,12 +271,26 @@ describe("a piece's documents share a key, the direction does not", () => {
     const made = (...ids: string[]) => [...base, have("work-request", "r"),
       have("creative-direction", "c"), ...ids.map((i) => have(i, "a"))];
     const chain = ["creative-brief", "copy-deliverable", "video-brief",
-      "production-plan", "video-deliverable"];
+      "production-plan", "rough-cut"];
     chain.forEach((id, i) => {
       expect(ask(id, made(...chain.slice(0, i)), "a").ok, id).toBe(true);
       if (i > 0) expect(ask(id, made(...chain.slice(0, i - 1)), "a").ok,
         `${id} without ${chain[i - 1]}`).toBe(false);
     });
+  });
+  it("makes the final wait for the cut and for both passes", () => {
+    const made = (...ids: string[]) => [...base, have("work-request", "r"),
+      have("creative-direction", "c"), ...ids.map((i) => have(i, "a"))];
+    const all = ["creative-brief", "copy-deliverable", "video-brief",
+      "production-plan", "rough-cut", "grade-pass", "sound-pass"];
+    expect(ask("video-deliverable", made(...all), "a").ok).toBe(true);
+    for (const gone of ["production-plan", "rough-cut", "grade-pass",
+      "sound-pass"]) {
+      const r = ask("video-deliverable", made(...all.filter((x) =>
+        x !== gone)), "a");
+      expect(r.ok, gone).toBe(false);
+      expect(r.missing.map((m) => m.artifact)).toContain(gone);
+    }
   });
 });
 
@@ -344,7 +369,7 @@ describe("the kind of a slot, read from a calendar", () => {
   });
 });
 
-describe("a piece needs the creative directions of its period, all done",
+describe("a piece needs the creative direction of its period, signed",
   () => {
     const have = (artifact: string, status: string, key: string | undefined,
       period = "2026-12") => ({ artifact, version: 1, status,
@@ -356,7 +381,7 @@ describe("a piece needs the creative directions of its period, all done",
     const copy = (docs: object[]) => marketingCanStart(
       "copy-deliverable" as never, [...base, ...docs] as never, {
         scope: FULL_SCOPE, period: "2026-12", key: "a", conditions: [] });
-    it("starts on a signed direction of this period, of any key", () => {
+    it("starts on a signed direction of this period", () => {
       expect(copy([have("creative-direction", "signed-off", "x")]).ok)
         .toBe(true);
     });
@@ -367,23 +392,13 @@ describe("a piece needs the creative directions of its period, all done",
       expect(r.missing.map((m) => m.artifact))
         .toEqual(["creative-direction"]);
     });
-    it("holds for a draft direction beside a signed one, in any key order",
-      () => {
-        for (const [a, b] of [["a", "b"], ["b", "a"], ["z", "a"]]) {
-          const r = copy([have("creative-direction", "signed-off", a),
-            have("creative-direction", "draft", b)]);
-          expect(r.ok, `${a} ${b}`).toBe(false);
-        }
-      });
+    it("holds for a direction that is only a draft", () => {
+      expect(copy([have("creative-direction", "draft", undefined)]).ok)
+        .toBe(false);
+    });
     it("holds with no direction at all", () => {
       expect(copy([]).ok).toBe(false);
     });
-    it("is not helped by a direction of an old period beside a draft",
-      () => {
-        expect(copy([have("creative-direction", "signed-off", "x",
-          "2026-11"), have("creative-direction", "draft", "y")]).ok)
-          .toBe(false);
-      });
   });
 
 describe("a keyed judgement of a start", () => {
@@ -458,5 +473,20 @@ describe("a client with no identity: the guidelines come first", () => {
   it("starts the brief once the guidelines are signed: no deadlock", () => {
     const r = ask("creative-brief", [...ground, done("brand-guidelines")]);
     expect(r.ok).toBe(true);
+  });
+});
+
+describe("a slot says in the calendar how its piece is made", () => {
+  const cal = (made: string) => ({ artifact: "content-calendar",
+    version: 1, status: "released", period: "2026-12",
+    body: { postSlots: [{ id: "rim_202612_001" }],
+      postContent: [{ id: "rim_202612_001", contentType: "static", made }],
+      postMessage: [{ id: "rim_202612_001", language: "en" }] } });
+  const of = (made: string) => marketingPlanTriggers([cal(made)])
+    .find((x) => x.artifact === "production-plan")?.conditions;
+  it("declares a generated piece, and no other", () => {
+    expect(of("generated")).toEqual(["asset-carries-copy",
+      "piece-is-generated"]);
+    expect(of("studio")).toEqual(["asset-carries-copy"]);
   });
 });

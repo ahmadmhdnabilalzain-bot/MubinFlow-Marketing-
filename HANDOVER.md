@@ -12,11 +12,14 @@
   `docs/handover/2026-12-06-session-summary.md` (the conversation so
   far, the owner's turn on media, what is in flight);
   `LEDGER.md` (every owner decision; later sections override
-  earlier ones; 4ab to 4af are the newest);
+  earlier ones; 4ao to 4bc are the newest);
   `docs/briefs/s3-media-in-flight.md`.
 - The integration branch is `claude/zen-fermi-i987q2`. `main` holds
-  only the first commit. No pull request is opened unless the owner
-  says "open the pull request".
+  the work: the lead opens a pull request from the integration
+  branch and merges it once its own checks and the pull request's
+  quick check pass (`LEDGER.md` 4bb). Pull request 1 was merged on
+  2026-12-06; after a merge the integration branch is moved forward
+  to `main`.
 - The way of working is in `CLAUDE.md`: a lead session plans, briefs,
   monitors, reviews and merges; Sonnet 5.5 sub-sessions build.
 - A new account cannot reach the old account's sub-sessions: their
@@ -162,6 +165,503 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
   to limit the sites.
 
 ## Next step
+
+**HANDOVER TO A NEW ACCOUNT (2026-12-07, 09:30 UTC). READ THIS
+FIRST.** The owner is moving to another account and carries on
+from there. A new lead cannot reach this account's sub-sessions:
+their work is on their branches, which they keep pushing until
+they finish. Nothing of a client is in the repository; the
+example client's documents were given to the owner in chat.
+
+*The whole session in one page*:
+`docs/handover/2026-12-07-session-summary-2.md`. Pull request 2
+(the lead branch into `main`) was opened at the handover and its
+quick check was running: merge it when it passes.
+
+*Where the work is.* The lead branch is
+`claude/zen-fermi-i987q2`. Every unit listed below as MERGED passed the lead's
+own full check (`npm run check`, which fetches the studio's
+assets and must end "rendered tests: N ran, none skipped").
+
+*What is finished.* No phase is accepted by the owner. Phase 1
+ran end to end on the example client with real models and the
+owner refused it (see the next block). Phases 2 to 6 are built
+and merged in large part and proved only on scripted agents and
+platforms (`packages/road` walks sign-up to a month's invoice).
+
+*The owner's directions of 2026-12-07, all open, in order of
+priority* (`LEDGER.md` 4bl to 4bs; his words in
+`docs/direction/2026-12-07-owner-direction-53.md` to `-57.md`):
+
+1. The whole site is read; the accounts in a site's footer are
+   the client's and are looked at; five leaders always; no
+   question to the client that reading would answer. Brief
+   `docs/briefs/p1-owner-corrections.md` part C, branch
+   `claude/p1-coverage` (nothing pushed at the handover).
+2. The client reads a short commercial proposal, the study is
+   an appendix; every platform weighed, two, three and four
+   platforms by option, each option a mix with stories; Arabic
+   only where the client's posts are Arabic or the box is
+   ticked; nothing about agents, runs or cost to a client. Same
+   brief, part S, branch `claude/p1-proposal` (first step
+   pushed, 020d4065).
+3. Each of the three options shows its total price: five times
+   the whole cost, the cost built only from a real run's
+   measurement or a provider's dated price table. Brief
+   `docs/briefs/p2-prices-shown.md`, branch
+   `claude/p2-prices-shown` (measurement scripts pushed,
+   7db964d5; no figure yet). The owner is waiting for the
+   measured figures, with a column for a cheaper model on the
+   routine roles: that choice is his.
+4. The client is asked six tick boxes at set-up and nothing
+   else (prices or offers; WhatsApp or platform messages; the
+   licence's emirate or the whole UAE; who replies to messages;
+   who replies to comments; consider Arabic). Part C builds the
+   group; no agent writes questions any more.
+5. NOT YET BRIEFED (`LEDGER.md` 4bs): monthly terms only, with
+   an email a week before the month ends asking whether to
+   extend, nothing renewing by itself; sign-up by mobile number
+   and email with a code sent to the email; the application is
+   independent and takes its design (colours, visuals,
+   interface) from the owner's other repository
+   `ahmadmhdnabilalzain-bot/MubinFlow` (public; read it and
+   restyle `apps/web` to it); a MubinFlow client sees this
+   product's insights there in a tab that carries the product's
+   name; the name is the owner's to choose (offer a short list
+   with domains checked); WhatsApp's embedded sign-up as a
+   connect button was offered, not answered.
+6. OWED TO THE OWNER, asked for and not yet done: pictures of
+   the application's screens (run `apps/web` on a demo folder:
+   `apps/web/scripts/make-demo-run.ts`, the e2e kit shows how a
+   server is started; phone and desktop, English and Arabic).
+7. After 1 to 4 are merged: run the example client again with
+   real models (from outside the repository, as before) and give
+   the owner two things: the proposal as the client reads it,
+   and a separate operator note with runs and cost. Only the
+   owner confirms Phase 1.
+
+*Other work in flight, to check and merge when green.*
+`claude/p6-road` (afb801a3: the road with `film_finish` walked;
+it carries `claude/p4-finish-tool-2` 7bf63183, finishing as
+queued units, words on screen, loudness set at export, which
+conflicts with the lead in `packages/host-prod` and is resolved
+there); `claude/p6-host-2` (8371369a, its last items).
+
+*The road's last report (09:28 UTC).* `claude/p6-road` tip
+01cac5b9 carries `claude/p4-finish-tool-2` and the gap fixes; its
+full check is NOT green: `packages/host-prod`
+`tests/picture.test.ts` ends "done" with no picture, so the
+queued finishing act does not reach the picture export path
+after the join. Open on that tip, each pinned by a road
+assertion: a picture that is not generated has no production
+plan, so it can never be exported to its profile or become a
+post (the post maker exists; the rules never lead to it); the
+next month's calendar is still refused for naming the learning
+note; Meta's return address; a dossier with Meta on from the
+start; the viewer not connected on the host.
+
+*The price measurement is blocked (09:28 UTC).* The agents run
+on the top model; this account's allowance for it ran out after
+about 31 US dollars of measuring runs (it resets on 13 December),
+before any piece was measured. Measured so far, sample client,
+per run in US dollars: client brief 0.90 and 2.05; access
+checklist 0.96 and 0.44; an assessment about 1.2 to 1.8 to make
+and 0.4 to 0.6 to review; research dossier 3.71 and 0.92; brand
+guidelines 0.66. The rest of `claude/p2-prices-shown` (bases,
+price-table rows, totals, categories, the operator's table) is
+built without runs. The whole measurement, about fourteen pieces
+and a month of account work, is expected to cost 300 to 600 US
+dollars of model use: run it on the new account or through the
+model provider's API key once the owner says so.
+
+*Small things owed.* Target rows in an option when no baseline
+exists; `tools/run-costs.mjs` reads the role wrongly; identity
+sessions on the production host are in memory; the sign-up's
+email proof is scripted; the viewer is not connected on the
+host; `docs/owner/keys-and-accounts.md` lists every key and the
+sixteen decisions that are the owner's.
+
+*Keys.* None has been given. The owner was asked, in this
+order, for: the model provider's API key, Meta, Higgsfield,
+OpenAI, Google. A key is taken only through the secure form,
+never in chat.
+
+**PHASE 1 IS NOT ACCEPTED BY THE OWNER (2026-12-07, `LEDGER.md`
+4bl).** He read the example client's result and found: too little
+of the site read, the social accounts linked in the site's footer
+not looked at, three leaders where five were asked, and a client
+document that is a long audit where a short commercial proposal
+was wanted, with too few platforms and too little variety. The
+corrections are `docs/briefs/p1-owner-corrections.md`
+(`claude/p1-coverage`, `claude/p1-proposal`). What follows is
+the record of the run he read.
+
+**The run of 2026-12-07, 08:30 UTC.** Every build unit of Phase 1 is
+in the lead branch after the lead's own full check. Its proof ran
+on the example client with real models and no key: from a website
+address alone the product's agents made and signed the brief (as
+awaiting the client), the client's questions, the access
+checklist, the research dossier, nine assessments, the internal
+win plan (four reviewers) and the agency's recommendation (six
+reviewers, signed on its second version), which now waits for the
+client's approval: 48 agent runs, 74 US dollars of model time,
+measured by `tools/run-costs.mjs`. The run's documents are kept
+outside the repository and were given to the owner. NOT PROVED,
+waiting for keys: the client's own figures through Meta, the
+leaders' public figures through Google and the data provider,
+and therefore targets with numbers (each tier's targets were
+left empty, not invented). The tiers carry no price: the product
+refuses to price a real client from a demonstration cost.
+
+**Read this block first (2026-12-06, late).** The owner restated
+the whole plan in six phases (`LEDGER.md` 4bd, 4be;
+`docs/direction/2026-12-06-owner-direction-49.md`). The plan and
+the order of work are `docs/plan/phases.md`. In short: real
+connections, real generation, a finishing engine and the client's
+app come before more depth in rules, and each phase ends with a
+proof on the owner's own company.
+
+- Phase 1 is in hand first. MERGED after the lead's joined check
+  (every package passes): the assessment stage (`claude/s4-as1`
+  with `s4-as2`, `s3-ab` and the three pack branches): nine
+  assessments and the agency's recommendation with three tiers,
+  the client's choice of a tier, the site viewer (`site_look`,
+  `packages/site-look`), a client who has entered no budget as its
+  own state, a seed that takes nothing of a real client's from a
+  sample, a run limited to named documents (`only`). Not yet
+  proved with a real model. Reported done and with the worker who
+  joins them (`claude/int-b`): `claude/s4-rd` (a client's
+  papers), `claude/s4-wa` (a viewer that watches and hears),
+  `claude/s4-fl` (the field library), `claude/s4-ed` (the edit
+  suite), `claude/s3-join-fam` (families and render speed).
+- The owner has been asked for: a Meta app and token for his own
+  account, a Google key and a Gemini key, a data provider's token,
+  a Higgsfield key, an ElevenLabs key, a GPU account with a
+  DaVinci Resolve Studio licence, and a key for the model
+  provider's metered interface. Keys come only through the secure
+  form.
+- RUNNING since 2026-12-06 23:17 UTC, each a Sonnet sub-session on
+  its own branch (`docs/briefs/p-common.md` binds them all):
+  `claude/p1-figures`, `claude/p1-targets`, `claude/p1-meta`,
+  `claude/p1-google`, `claude/p1-provider`
+  (`docs/briefs/p1-market-intelligence.md`, parts A1, A2, B, C,
+  D); `claude/p3-higgsfield` (`p3-higgsfield.md`);
+  `claude/p3-delivery` (`p3-delivery-profiles.md`);
+  `claude/p4-finish` (`p4-finishing-engine.md`);
+  `claude/p6-host-pg` (`p6-host-on-postgres.md`); `claude/int-b`
+  (`int-b-join-finished-units.md`: the five finished units joined
+  on the lead branch). The lead reads each, re-runs its checks and
+  merges; live proofs wait for the owner's keys.
+- MERGED 2026-12-07 00:35 UTC after the lead's joined check
+  (every package passes): `claude/p3-higgsfield` (film, music,
+  effects and voice through one adapter), `claude/p3-delivery`
+  (each platform's delivery profile and a file checker),
+  `claude/p6-host-pg` (the host on PostgreSQL and object storage),
+  `claude/p5-worker` (the background worker service). None is
+  proved live: each waits for a key (`LEDGER.md` 4bk).
+- MERGED 2026-12-07 00:50 UTC after the lead's joined check:
+  `claude/p2-guards` (a viewer's found problem or low confidence
+  holds a piece; the site viewer reaches the network only through
+  its own door), `claude/p5-meta-write` with `claude/p1-meta`
+  (Meta: reading, publishing to Instagram and Pages, comments,
+  sign-in; nothing run live; its acts-once ledger is in memory
+  until a store collection is added), `claude/p4-app-operator`
+  (`apps/web`: the operator's console, sign-in seam, English and
+  Arabic).
+- MERGED 2026-12-07 01:00 UTC after the lead's check:
+  `claude/p2-reviews` (a review is points, blocking or note; a
+  reviewer closes its own points; the maker answers each; after
+  two returns the signer decides; agreed reviewers are not asked
+  again for untouched parts).
+- MERGED 2026-12-07 01:15 UTC after the lead's check:
+  `claude/p-roster` with the eight `claude/pack-*` branches: 26
+  agents (generation specialist, film editor, colourist, sound
+  designer, compositor, quality reviewer, trend analyst,
+  community manager), the film path as documents, the
+  paid-request rule, reviewers that follow the piece. The eight
+  new packs have not yet been examined independently.
+- MERGED 2026-12-07 01:30 UTC after the lead's joined check:
+  `claude/p1-join` (Phase 1's five units as one: one public
+  figures port routed to Meta, Google or the data provider; the
+  pilot linked for real by a named variable; maps data kept as
+  identifiers only; a 13th tool `targets_project`),
+  `claude/p4-app-client` (the client's side of `apps/web`:
+  set-up, what waits, preview of a piece, approve or say no with
+  a comment through a real service, figures on made-up series),
+  `claude/p5-x`, `claude/p5-gbp` (connectors for X and Google
+  Business Profile), `claude/p6-brand-kit` (a logo system as true
+  vectors with checks, built by code).
+- MERGED 2026-12-07 01:45 UTC after the lead's joined check:
+  connectors `claude/p5-tiktok`, `claude/p5-youtube`,
+  `claude/p5-linkedin`, `claude/p5-snapchat`,
+  `claude/p6-whatsapp`, `claude/p6-email` (each a package of its
+  own, built from the platform's pages read that day, nothing run
+  live; each package's README lists the owner's steps, the
+  platform's reviews and the terms that bear on an agency);
+  three of the eight new packs examined and corrected by a
+  stranger (`claude/exam-trend-analyst`,
+  `claude/exam-community-manager`, `claude/exam-sound-designer`).
+- Terms the owner must weigh before a platform is switched on
+  (from the platforms' own pages, in each README): TikTok's
+  sharing guidelines list a tool that uploads to accounts a team
+  manages as not acceptable (drafts to the client's inbox are the
+  safer way); X's agreement bars a managed-service use; LinkedIn
+  needs its approval for posting for clients; Snapchat's profile
+  interface is by allowlist; Google Business Profile needs an
+  application and bars automated review replies without consent.
+- MERGED 2026-12-07 02:00 UTC after the lead's joined check:
+  `claude/p3-records` (connector ledger with an atomic claim,
+  media attempts, finishing acts, service prices, the cost of a
+  finished piece from records), `claude/p4-app-hard` (the app:
+  random sessions that lapse, a content security policy, a
+  production run proved), four more examined packs
+  (`claude/exam-colourist`, `-compositor`,
+  `-generation-specialist`, `-film-editor`). Seven of the eight
+  new packs are now examined; the quality reviewer's is running.
+- MERGED 2026-12-07 02:15 UTC after the lead's check:
+  `claude/exam-quality-reviewer` (all eight new packs are now
+  examined and corrected by a stranger; each exam was marked by
+  its own examiner, so a practitioner's eye is still owed),
+  `claude/p6-signup` (sign-up with terms by version, an order of
+  priced lines with VAT as its own line, payment through a hosted
+  page behind a port with a Stripe adapter, invoices by code;
+  the terms and privacy texts are placeholders the owner
+  supplies).
+- MERGED 2026-12-07 02:40 UTC after the lead's joined check:
+  `claude/p1-site-only` carrying four units (`claude/p2-words`:
+  a promise is judged by sentence, any number of the brief may be
+  "not known" with who is asked; `claude/p2-growth`: growth from
+  week one; `claude/p2-tiers`: a tier is a plan of pieces by kind
+  with counts and lengths, each priced at five times its whole
+  cost in AED, the client's sums are ceilings, no model or
+  provider is named to a client, other services are their own
+  lines; and the website-only client: a brief signed as awaiting
+  the client, its questions, later documents held by the fields
+  they need), `claude/p5-figures` (daily readings, each post read
+  at 1, 24 and 72 hours and 7 days, the engine's judgement,
+  learning notes, alarms, the hour to post, targets against
+  actuals), `claude/p5-meta-hard` (the Meta package's writes
+  claimed atomically through the store, an unknown outcome never
+  resent), `claude/p3-make` (a 14th tool, `media_make`: the
+  generation specialist makes what a signed plan names, the
+  quality reviewer judges it, every attempt and redo kept).
+- MERGED 2026-12-07 03:20 UTC after the lead's joined check:
+  `claude/p5-meta-hard` with `claude/p5-meta-ads` (paid work on
+  Meta: campaigns made paused from a plan, boosts, limits first,
+  spend and results by day, stop at once; an unknown outcome is
+  never resent), `claude/p6-signup-2` (sign-up routes behind the
+  session, orders, payments and invoices in the stores, the
+  invoice in English and Arabic), `claude/p5-dashboard` with
+  `claude/p6-watch` (the client's figures on real records, the
+  operator's standing and health screens, alerts as records),
+  and the brief's own faults checked at submit with the client's
+  questions written to a file by the pilot.
+- THE EXAMPLE CLIENT, second real-model run (website only, the
+  merged build): the brief was signed as awaiting the client and
+  the nine assessments were made and signed, each from what the
+  site shows. It stopped at the research dossier, whose shape
+  demands the client's figures. Round 3 of
+  `claude/p1-site-only` audits every study document for this.
+- MERGED 2026-12-07 03:45 UTC after the lead's joined check,
+  which now fetches the studio's assets itself and ends with
+  "rendered tests: 1123 ran, none skipped":
+  `claude/p-roster-fix` (rendered tests can no longer be skipped
+  unseen), `claude/p4-finish` carrying `claude/int-c` (the edit
+  suite, the reader of a client's papers, the viewer that watches
+  and hears, the field library; a finishing engine on Blender
+  with joins, retiming, grade, layers and sound, a Resolve engine
+  written from its document and not yet run on Resolve, export
+  through a delivery profile with its file checker; the same
+  film now renders to the same file every time),
+  `claude/p6-queue` (a queue with leases and fairness, vendor
+  limits kept across workers, budgets by client and day, each
+  client's rows and files apart in the database, the agents on
+  the provider's metered interface when a key is stored),
+  `claude/p5-figures-wire` (alarms and learning notes as agents'
+  tools, a calendar held if it ignores a signed note, daily jobs
+  joined to the service).
+- The queue's load proof, on assumed run times (no real run
+  record exists yet): 50 new clients beside 200 in a day needs 6
+  worker processes; the longest wait of a person-facing step was
+  87 seconds; the first thing to give way is the model
+  provider's limit on tokens a minute for the model the agents
+  name, at about 250 clients on the middle tier of the
+  provider's account.
+- MERGED 2026-12-07 04:05 UTC after the lead's check:
+  round 3 of `claude/p1-site-only` (every study document may say
+  "not known" for what the client alone knows: the dossier and
+  the access checklist were widened, the assessments and the
+  recommendation needed nothing; a missing client answer can no
+  longer be escalated; a website-only dossier is real research
+  from public sources), `claude/p6-signup-2` to its tip (tiers
+  read from the client's own recommendation, service prices
+  written at the choice, the study's progress shown while tiers
+  are prepared, an optional study fee credited to the first
+  order, off by default).
+- MERGED 2026-12-07 04:30 UTC after the lead's check:
+  `claude/p1-use` (Part K: the assessments read figures the host
+  computed; the five leaders in figures in the dossier, checked
+  against stored readings; a new internal document `win-plan`,
+  never shown to a client; targets from figures through
+  `targets_project`; a 17th tool `site_speed`; the pilot's Phase 1
+  page and the client's view of it) and the finishing engine's
+  latest tip (drafts and finals encode from frames on disk).
+  EVERY BUILD UNIT OF PHASE 1 IS NOW MERGED. Its proof on the
+  example client with real models is running; what only a key
+  can prove (the client's own Meta figures, the leaders' public
+  figures through Google and the data provider) waits for keys.
+- MERGED 2026-12-07 05:00 UTC after the lead's check:
+  `claude/p6-host` (`packages/host-prod`: one configuration, as
+  data, builds the whole product on PostgreSQL: every connector
+  behind one registry with one durable ledger, the worker
+  service on the queue, health, alerts, payments, the vault
+  sealed from named variables; commands `migrate`, `app`,
+  `worker`; a compose file for local use; a report of every part
+  as on, off or not connected). Not run against a real
+  PostgreSQL here; nothing deployed.
+- THE EXAMPLE CLIENT, third real-model run (website only): brief
+  signed as awaiting the client, questions written, dossier
+  signed, nine assessments signed, the recommendation written
+  with three tiers as plans and reviewed by six heads in one
+  round. It stopped at the managing director's sign-off: the
+  document with its reviews was longer than one tool answer can
+  carry. `claude/p2-read-in-parts` fixes reading; and
+  `claude/p2-costs-measured` stops a real client's tier being
+  priced from a demonstration cost (the tiers came out at AED 229
+  to 1,036 a month while the study alone used about 53 US dollars
+  of model time).
+- MERGED 2026-12-07 05:30 UTC after the lead's check:
+  `claude/p2-read-in-parts` (no tool answer exceeds a bound; a
+  long document is read by outline, ledger, answers and sections;
+  a reviewer or signer who has not read what its role must is
+  refused).
+- THE EXAMPLE CLIENT, fourth real-model run: brief, questions,
+  dossier and nine assessments again; it stopped at the new
+  internal win plan, whose shape demands the leaders' figures
+  while no figures source is connected. `claude/p1-use-2` lets a
+  leader's strength rest on an observed fact where no source can
+  read figures, and never blocks for want of a source.
+- AN END-TO-END WALK on the production host (`claude/p6-road`,
+  no model) has found nine places where two parts do not fit;
+  each is with the worker who owns that part: the queued runner
+  not in the host's ports; the step lost through the queue; no
+  step that opens a new client's records; two separate
+  compositions of the services; the day's budget not passed and
+  a budget hold failing a run; the leaders rule against a route
+  that cannot read yet; capability rows only for demonstration
+  platforms; and nothing starting the creative direction that
+  every piece needs (`claude/p-roster-chain`).
+- MERGED 2026-12-07 06:05 UTC after the lead's check:
+  `claude/p6-tools` carrying `claude/p4-finish-tool` (24 tools
+  in all: `film_finish` finishes a film through the Blender
+  engine as jobs, gated by the signed passes, exported through a
+  delivery profile; `brand_kit`, `message_send`, `ad_build`,
+  `reply_send`, `comment_moderate`, `hour_to_post`),
+  `claude/p2-costs-measured` (a demonstration cost can never
+  price a real client's tier: the recommendation then gives the
+  plan and says its prices follow; every agent run's cost is an
+  entry linked to its client and document; the study's and the
+  month's costs are summed for the operator; `/operator/costs`;
+  `tools/run-costs.mjs` reads a run folder).
+- MERGED 2026-12-07 08:00 UTC after the lead's joined check:
+  `claude/p6-host-2` (the production host, round two: the queued
+  runner in its ports and the step carried through the queue;
+  `openClient`; one composition of the services used by the
+  pilot, the application and the host; a budget hold waits and
+  never fails a run; capability rows by connector; each tool
+  given its real part; Blender the final engine; one injected
+  clock everywhere, proved at other hours and dates),
+  `claude/p6-app` (the application on that host: sign-in by an
+  e-mail link, accounts linked through each connector's sign-in,
+  the client's questions as a screen, plan and tiers as priced
+  lines, orders and invoices, a returned piece's new version, an
+  unsubscribe page; English and Arabic), `claude/p-roster-chain`
+  (creative direction starts by itself each period; from a
+  released calendar the product's own rules lead to every
+  document of a picture, a carousel and a film), and
+  `claude/p1-use-2` (leaders' figures required only where a
+  source can read them now; the win plan may rest on observed
+  facts and is never blocked for want of a source).
+- MERGED 2026-12-07 08:25 UTC after the lead's check: the fourth
+  reviewer fix of `claude/p1-use-2` (a study document is reviewed
+  by every reviewer its row names, whatever the client's scope;
+  a reviewer excused by scope is named to the signer),
+  `claude/p6-app` to its final tip (the unsubscribe page, the
+  payment call-back through the host), `claude/p-roster-chain`
+  round two (landing page builds, QA reports and email campaigns
+  each have a starter; no catalogued document is without one).
+- MERGED 2026-12-07 09:20 UTC after the lead's check:
+  `claude/p6-road` carrying five units. `packages/road`: one
+  test with no model walks a made-up client on the production
+  host from sign-up, payment, set-up and two platforms linked,
+  through the study, a tier, the calendar, every document of the
+  pieces, publishing, thirty days of figures, a post judged
+  behind, alarms, the learning note and the next month's
+  invoice; its ACCOUNT.md is the account of the last run and
+  lists what still does not fit. `claude/p6-gap-release` (a
+  person's release reaches the worker; a piece the client does
+  not answer within the client's hours is released by the
+  silence rule, never for a regulated client, spending or
+  messages; a signed piece becomes a post awaiting the client).
+  `claude/p6-gap-picture` (a picture is exported through each
+  platform's profile from a lossless master, by re-drawing the
+  layout at the ratio, never stretched). `claude/p5-figures-2`
+  (every platform's answer read as it truly comes; one alarm for
+  a platform not read; a calendar cites the learning note in a
+  field). The host's later tip (capability rows at sign-in, each
+  platform's stated quota).
+- A client who gives only a website was run with real models and
+  stopped at the brief (returned twice, then blocked on the zone
+  field). The fix is `docs/briefs/p2-brief-from-a-website.md` on
+  `claude/p1-site-only`; the example client's study is rerun when
+  it is merged.
+- MERGED after the lead's check: `claude/p1-setup`
+  (`p1-setup-and-order.md`: a self-serve client needs no
+  proposal, the choice writes the budget, the measurement plan
+  and the strategy wait for the choice; a profile says how the
+  client came).
+- RUNNING since 23:29 UTC: `claude/p-roster` and eight pack writers
+  `claude/pack-<agent id>` (`p-roster-eight-agents.md`,
+  `LEDGER.md` 4bf).
+- The first run with real models of the assessment stage, for
+  the owner's company (outside the repository; its page was
+  published to the owner privately): all eighteen agents took
+  part, the brief, the access checklist, the nine assessments
+  and the research dossier were signed, and the recommendation
+  was returned three times by the managing director and was not
+  signed; the lead stopped the run there. What it showed, each
+  now a unit: a tier stated the price list's ceiling as its
+  pieces, and the price list prices a piece at the cost of one
+  generation (`docs/briefs/p2-tiers-and-prices.md`); six
+  reviewers found new points every round
+  (`p2-reviews-that-converge.md`); nothing could read the
+  client's social accounts or a rival's figures
+  (`p1-join-and-use.md`). Still to brief from it: a word such as
+  "promises" in a description of the client's own site is
+  refused as a promise of a result; the client brief's shape
+  forces a number where nothing is known; the agents hold growth
+  work back until every foundation is laid.
+- RUNNING since 23:32 to 23:45 UTC: `claude/p4-app-operator` and
+  `claude/p4-app-client` (`p4-client-app.md`), `claude/p5-worker`
+  (`p5-worker-service.md`), `claude/p5-meta-write`
+  (`p5-meta-publishing.md`, with a fix round on `claude/p1-meta`
+  first), `claude/p1-join` (`p1-join-and-use.md`, part J; part K
+  follows it). Reported done and waiting for the join: the five
+  parts of Phase 1 (three of them in a short fix round after an
+  independent reading), `claude/p3-higgsfield`,
+  `claude/p3-delivery`, four of the eight packs. What the
+  connections found is in `LEDGER.md` 4bg; the owner's steps for
+  the keys are `docs/owner/keys-for-phase-1.md`.
+- Still to brief: the agents' tool for a paid generation and the
+  edit tools in the host;
+  publishing through Meta; daily figures and the dashboard; the
+  documents and packs that rest on readings and the internal "how
+  we win" session; the page that shows Phase 1; the site viewer's
+  network guard made stricter; a hold when the viewer answers with
+  a found problem; the strategy after the client's choice, the
+  choice writing the budget, the brief starting from the intake.
+- The lines below are the state before that restatement; they
+  stay as the record of what is merged.
 
 Stage 3, part 3A (the core, with no network) is on this branch and
 `npm run check` exits 0: contract 2592 tests, engine 1484, marketing
@@ -353,10 +853,10 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
   fetched the fonts and test pictures; with them, 299 studio tests
   pass. The 3D package's Blender tests skip until
   `packages/studio/three-d/scripts/install-blender.sh` has run.
-- Owner's words: `docs/direction/` files 2 to 35. Rulings and the
-  lead's reading: `LEDGER.md` 4 to 4an. Later sections override
-  earlier ones; 4ab to 4an (the media bar, the studio, the public
-  repository, the new lead) are the newest.
+- Owner's words: `docs/direction/` files 2 to 48. Rulings and the
+  lead's reading: `LEDGER.md` 4 to 4bc. Later sections override
+  earlier ones; 4ao to 4bc (the aim, the film bar, the edit suite,
+  rivals, the client's set-up, the repository) are the newest.
 - Design: `docs/superpowers/specs/` (product, core, studio). Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Briefs:
   `docs/briefs/s3-*.md`. Facts: `docs/research/`.
