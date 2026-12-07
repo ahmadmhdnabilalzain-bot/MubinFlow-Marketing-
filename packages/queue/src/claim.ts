@@ -3,9 +3,9 @@
 // pick itself uses `for update skip locked`, so a row another
 // transaction holds is passed over, never waited for.
 //
-// Order: higher priority first; then each client's first waiting unit
-// before any client's second (round-robin within a priority); then the
-// client served longest ago; then the oldest unit.
+// Order: higher priority first; then the client served longest ago
+// (round-robin by client within a priority: each client's turn comes
+// once before any client's second); then the oldest unit.
 import { randomUUID } from "node:crypto";
 import type { SqlQuery, SqlRunner } from "@payroll/marketing-host-pg";
 import { COLS } from "./units";
@@ -19,19 +19,19 @@ with run as (
   where state = 'running' group by client, kind),
 per_client as (select client, sum(n) n from run group by client),
 cand as (
-  select u.id, u.priority, u.client, u.seq,
-    row_number() over (partition by u.client, u.priority
-      order by u.seq) rn
+  select distinct on (u.client, u.priority)
+    u.id, u.priority, u.client, u.seq
   from queue_units u
   where u.state = 'queued' and u.not_before_ms <= $1
     and coalesce((select n from per_client c where c.client = u.client),
       0) < $2
     and coalesce((select n from run r where r.client = u.client
       and r.kind = u.kind), 0)
-      < coalesce(($4::json ->> u.kind)::int, $3))
+      < coalesce(($4::json ->> u.kind)::int, $3)
+  order by u.client, u.priority, u.seq)
 select c.id from cand c
 left join queue_client_turns t on t.client = c.client
-order by c.priority desc, c.rn, coalesce(t.last_ms, 0), c.seq
+order by c.priority desc, coalesce(t.last_ms, 0), c.seq
 limit 1`;
 
 /** Puts back the units whose worker went silent: once more, then they

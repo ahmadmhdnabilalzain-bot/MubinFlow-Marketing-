@@ -25,7 +25,8 @@ import type {
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest,
 } from "@payroll/marketing-runner";
-import { costOf, priceOf, type PriceTable } from "./vendor-data";
+import { costOf, priceOf, type ModelPrice, type PriceTable } from
+  "./vendor-data";
 
 export const API_URL = "https://api.anthropic.com/v1/messages";
 export const API_VERSION = "2026-10-21";
@@ -97,53 +98,66 @@ function marked(msgs: Json[]): Json[] {
   });
 }
 
+const fin = (reason: SessionEnd["reason"], turns: number, usage: RunUsage,
+  costMicros: number, error?: string): SessionEnd =>
+  ({ reason, turns, usage, costMicros, ...(error ? { error } : {}) });
+
+/** Adds a reply's usage to the run's; the cost of that reply. */
+function tally(price: ModelPrice, u: Json, usage: RunUsage): number {
+  usage.inputTokens += (u.input_tokens ?? 0)
+    + (u.cache_creation_input_tokens ?? 0);
+  usage.outputTokens += u.output_tokens ?? 0;
+  usage.cachedTokens += u.cache_read_input_tokens ?? 0;
+  return costOf(price, { input: u.input_tokens ?? 0,
+    output: u.output_tokens ?? 0,
+    cacheWrite: u.cache_creation_input_tokens ?? 0,
+    cacheRead: u.cache_read_input_tokens ?? 0 });
+}
+
 /** The provider's metered interface as a model session. */
 export function meteredSession(c: MeteredConfig): ModelSession {
   const http = c.http ?? fetchMetered;
   const sleep = c.sleep ?? ((ms) => new Promise((f) => setTimeout(f, ms)));
   return { async run(r: SessionRequest): Promise<SessionEnd> {
     const key = await openKey(c);
-    const end = (reason: SessionEnd["reason"], turns: number,
-      usage: RunUsage, costMicros: number, error?: string): SessionEnd =>
-      ({ reason, turns, usage, costMicros, ...(error ? { error } : {}) });
-    if (!key) return end("error", 0, zero(), 0,
+    if (!key) return fin("error", 0, zero(), 0,
       `not-connected: the secret "${c.key.name}" is missing`);
     const price = priceOf(r.model, c.today(), c.prices);
-    if ("refused" in price) return end("error", 0, zero(), 0,
+    if ("refused" in price) return fin("error", 0, zero(), 0,
       price.refused);
     const msgs: Json[] = [{ role: "user", content: [{ type: "text",
       text: r.first }] }];
     const usage = zero();
     let cost = 0, turns = 0;
     for (;;) {
-      if (r.signal.aborted) return end("aborted", turns, usage, cost);
-      if (turns >= r.limits.maxTurns) return end("max-turns", turns,
-        usage, cost);
-      if (c.gate && !await c.gate(turns + 1)) return end("error", turns,
-        usage, cost, "limit: a vendor limit stops the run");
+      const stop = await before(c, r, turns, usage, cost);
+      if (stop) return stop;
       const a = await post(http, sleep, c, key, r, body(r, marked(msgs),
         c.maxTokens ?? 16_000));
-      if ("error" in a) return end("error", turns, usage, cost, a.error);
+      if ("error" in a) return fin("error", turns, usage, cost, a.error);
       turns += 1;
-      const u = a.json.usage ?? {};
-      usage.inputTokens += (u.input_tokens ?? 0)
-        + (u.cache_creation_input_tokens ?? 0);
-      usage.outputTokens += u.output_tokens ?? 0;
-      usage.cachedTokens += u.cache_read_input_tokens ?? 0;
-      cost += costOf(price, { input: u.input_tokens ?? 0,
-        output: u.output_tokens ?? 0,
-        cacheWrite: u.cache_creation_input_tokens ?? 0,
-        cacheRead: u.cache_read_input_tokens ?? 0 });
+      cost += tally(price, a.json.usage ?? {}, usage);
       r.emit({ kind: "turn", turns, costMicros: cost,
         usage: { ...usage } });
       const next = await follow(r, a.json, msgs);
-      if (next === "finished") return end("finished", turns, usage, cost);
-      if (next === "cut") return end("error", turns, usage, cost,
+      if (next === "finished") return fin("finished", turns, usage, cost);
+      if (next === "cut") return fin("error", turns, usage, cost,
         "the reply was cut at max_tokens");
-      if (cost > r.limits.maxCostMicros) return end("max-cost", turns,
+      if (cost > r.limits.maxCostMicros) return fin("max-cost", turns,
         usage, cost);
     }
   } };
+}
+
+/** Whether the run may take another turn; the end if not. */
+async function before(c: MeteredConfig, r: SessionRequest, turns: number,
+  usage: RunUsage, cost: number): Promise<SessionEnd | null> {
+  if (r.signal.aborted) return fin("aborted", turns, usage, cost);
+  if (turns >= r.limits.maxTurns) return fin("max-turns", turns, usage,
+    cost);
+  if (c.gate && !await c.gate(turns + 1)) return fin("error", turns,
+    usage, cost, "limit: a vendor limit stops the run");
+  return null;
 }
 
 async function post(http: MeteredHttp, sleep: (ms: number) => Promise<void>,

@@ -68,6 +68,30 @@ async function window(db: SqlRunner, v: string, k: string, d: string,
   return r.rows.map((x) => [Number(x.sec), Number(x.amount)]);
 }
 
+type Row = Record<string, unknown>;
+
+/** When every limit row has room for `want`: 0 for now, a time to come
+ * back, or null with a reason when a request alone is over a limit. */
+async function roomAt(q: SqlRunner, vendor: string, keyId: string,
+  want: Want, factor: number, sec: number, rows: Row[]):
+Promise<{ at: number; why: string } | { never: string }> {
+  let at = 0, why = "";
+  for (const l of rows) {
+    const need = want[String(l.dim)];
+    if (!need) continue;
+    for (const [col, win] of [["per_min", MIN], ["per_day", DAY]] as
+      const) {
+      if (l[col] === null) continue;
+      const b = await window(q, vendor, keyId, String(l.dim), sec - win);
+      const free = whenFree(b, need, Number(l[col]) * factor, win);
+      if (free === null) return { never: `${vendor} ${l.dim}: ${need} `
+        + `is over the ${col} limit` };
+      if (free > at) { at = free; why = `${vendor} ${l.dim} ${col}`; }
+    }
+  }
+  return { at, why };
+}
+
 /** Takes `want` from the counter, or says when it may be taken. A
  * vendor and key with no limit row are not limited (`limitsKnown`
  * tells the operator which have none). */
@@ -83,23 +107,12 @@ export async function reserve(db: SqlRunner, now: Clock, vendor: string,
       why: `${vendor} asked to slow down` };
     const lim = await tx.query("select dim, per_min, per_day from "
       + "vendor_limits where vendor = $1 and key_id = $2", [vendor, keyId]);
-    let at = 0, why = "";
-    for (const l of lim.rows) {
-      const need = want[String(l.dim)];
-      if (!need) continue;
-      for (const [col, win] of [["per_min", MIN], ["per_day", DAY]] as
-        const) {
-        if (l[col] === null) continue;
-        const cap = Number(l[col]) * slow.factor;
-        const b = await window(q, vendor, keyId, String(l.dim),
-          sec - win);
-        const free = whenFree(b, need, cap, win);
-        if (free === null) return { ok: false, atMs: 0, impossible: true,
-          why: `${vendor} ${l.dim}: ${need} is over the ${col} limit` };
-        if (free > at) { at = free; why = `${vendor} ${l.dim} ${col}`; }
-      }
-    }
-    if (at > 0) return { ok: false, atMs: Math.max(at, t + 1000), why };
+    const room = await roomAt(q, vendor, keyId, want, slow.factor, sec,
+      lim.rows);
+    if ("never" in room) return { ok: false, atMs: 0, impossible: true,
+      why: room.never };
+    if (room.at > 0) return { ok: false, atMs: Math.max(room.at, t + 1000),
+      why: room.why };
     for (const [dim, amount] of Object.entries(want)) {
       await tx.query("insert into vendor_usage values ($1,$2,$3,$4,$5) on "
         + "conflict (vendor, key_id, dim, sec) do update set amount = "

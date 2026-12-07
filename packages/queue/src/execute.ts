@@ -25,9 +25,9 @@ export type Outcome =
 
 /** What a handler is given besides the unit. */
 export type RunContext = {
-  /** Takes more from a vendor in the middle of a run; false when it
-   * would pass a limit (the run should stop and say so). */
-  more(need: Need): Promise<boolean>;
+  /** Takes more from a vendor in the middle of a run: granted, or the
+   * time it may be asked again (the run waits; see `takeMore`). */
+  more(need: Need): Promise<Reserved>;
 };
 
 export interface Handler {
@@ -106,8 +106,8 @@ async function finish(d: ExecDeps, u: Unit, h: Handler, plan: Plan,
   got: { n: Need; r: { sec: number } }[], s: QueueSettings):
 Promise<Executed> {
   const stop = d.beat?.(u);
-  const ctx: RunContext = { more: async (n) => (await reserve(d.db, d.now,
-    n.vendor, n.keyId, n.want)).ok };
+  const ctx: RunContext = { more: (n) => reserve(d.db, d.now, n.vendor,
+    n.keyId, n.want) };
   let out: Outcome;
   try { out = await h.run(u, ctx); } catch (e) {
     out = { ok: false, retryable: true,
@@ -143,4 +143,18 @@ export function intervalBeat(db: SqlRunner, now: Clock,
       .catch(() => undefined); }, s.leaseMs / 3);
     return () => clearInterval(t);
   };
+}
+
+/** Takes more in the middle of a run, waiting for the vendor's room up
+ * to `maxWaitMs` altogether; false when it did not come. */
+export async function takeMore(ctx: RunContext, need: Need, now: Clock,
+  sleep: (ms: number) => Promise<void>, maxWaitMs = 300_000):
+Promise<boolean> {
+  const until = now() + maxWaitMs;
+  for (;;) {
+    const r = await ctx.more(need);
+    if (r.ok) return true;
+    if (r.impossible || r.atMs > until) return false;
+    await sleep(Math.max(0, r.atMs - now()));
+  }
 }
