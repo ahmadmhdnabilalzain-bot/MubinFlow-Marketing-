@@ -5,11 +5,10 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { finishRunner } from "@payroll/marketing-finish";
 import { queuedFinishJobs } from "./finish-jobs";
 import {
-  marketingFinishAct, marketingFixture, marketingFlagger,
-  type FinishPayload, type FinishRunner, marketingScriptedClassifier,
+  marketingFinishAct, marketingFlagger, marketingScriptedClassifier,
+  type FinishPayload,
   marketingToolHost, marketingRefuse, marketingOk,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
@@ -20,7 +19,7 @@ import {
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { createRunner, type ModelSession } from "@payroll/marketing-runner";
 import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
-import { MarketingOperatorSettings } from "@payroll/contract";
+import type { MarketingOperatorSettings } from "@payroll/contract";
 import { DEFAULT_KINDS, type HostConfig } from "./config";
 import { agentHandler, kindHandlers } from "./handlers";
 import type { KindBounds } from "./health";
@@ -47,63 +46,113 @@ export type NewWork = { client: string; kind: string; key?: string;
 
 export type HostQueue = ReturnType<typeof buildQueue>;
 
-type Push = (w: NewWork) => Promise<{ unit: Unit }>;
-
 export type QueueDeps = { config: HostConfig; db: SqlRunner;
-  /** A finishing runner in place of the edit suite's (tests). */
-  finishRunner?: FinishRunner;
   ports: MarketingPorts; cap: MarketingCapabilities; session: ModelSession;
+  settings: () => Promise<MarketingOperatorSettings>;
   root?: string; ids: () => string; now: () => number; parts: PartBook;
   alerts: { port: HealthPort; book: AlertBook; notifiers: Notifier[] };
-  callback?: (body: string, sig: string) => Promise<{ ok: boolean }> };
+  callback?: (body: string, sig: string) => Promise<{ ok: boolean }>;
+  /** The real parts the tools reach: brand kit, senders, finishing,
+   * the speed test. */
+  tools?: Pick<Parameters<typeof marketingToolHost>[2], "parts" | "finish"
+    | "speed"> };
 
-/** What one agent run may take from the vendor, before it starts. */
+/** What one agent run may take from the vendor, before it starts; the
+ * cost ceiling is the configuration's (`queue.runCeilingMicros`). */
 export const RUN_PLAN = { requests: 1, inputTokens: 40_000,
-  outputTokens: 12_000, costCeilingMicros: 5_000_000 } as const;
+  outputTokens: 12_000 } as const;
 
-export function buildQueue(d: QueueDeps) {
-  const { kinds, bounds, settings } = kindTable(d.config);
-  const known = new Set(kinds.map((k) => k.kind));
-  const prio = Object.fromEntries(kinds.map((k) => [k.kind, k.priority]));
-  const push = async (w: NewWork) => {
-    if (!known.has(w.kind)) throw new Error(`no such kind: ${w.kind}`);
+/** The unit door: a kind from the table, its priority, one key. */
+function door(d: QueueDeps, prio: Record<string, number>) {
+  return async (w: NewWork) => {
+    if (!(w.kind in prio)) throw new Error(`no such kind: ${w.kind}`);
     return enqueue(d.db, d.now, { id: `u-${d.ids()}-${randomUUID()
       .slice(0, 8)}`, client: w.client, kind: w.kind,
     priority: prio[w.kind]!, ...(w.key ? { uniqueKey: w.key } : {}),
     payload: w.payload ?? null,
     ...(w.notBeforeMs ? { notBeforeMs: w.notBeforeMs } : {}) });
   };
-  const operator = MarketingOperatorSettings.parse(
-    marketingFixture("operator-settings"));
+}
+
+/** The tool host an agent run works through. */
+function toolsOf(d: QueueDeps) {
   const clock = d.ports.clock;
   const flagger = marketingFlagger({ ...d.ports,
     classifier: marketingScriptedClassifier(() => undefined) });
-  const finish = finishWiring(d, push);
-  const tools = marketingToolHost(d.ports, flagger, { pricing: async () => {
+  const pricing = async () => {
     const day = await clock.localDate();
     const r = day.ok ? await d.ports.rates.rateOn(day.date) : null;
-    return r?.ok ? { multiplier: operator.multiplier, rate: r.rate } : null;
-  }, ...(finish ? { finish: { runner: finish.runner, jobs: finish.jobs } }
-    : {}) });
+    return r?.ok ? { multiplier: (await d.settings()).multiplier,
+      rate: r.rate } : null;
+  };
+  return marketingToolHost(d.ports, flagger, { ...d.tools, pricing });
+}
+
+/** The run a tool host was made for; it travels in the unit's payload
+ * so that the worker can make the same host (`forRun`) on its side. */
+const RUN = Symbol("tool-run");
+type Inner = ReturnType<typeof toolsOf>;
+type RunOf = Parameters<Inner["forRun"]>[0];
+
+/** The same tool host, marking each host it makes with its run. */
+function tracked(inner: Inner): Inner {
+  return { forRun: (run) => Object.assign(inner.forRun(run),
+    { [RUN]: run }) };
+}
+
+const noRun = { call: async () => ({ ok: false as const,
+  code: "unavailable" as const, message: "the unit carries no run for "
+  + "its tools" }) };
+
+/** The handler of `agent-run`, over the real runner. */
+function agentOf(d: QueueDeps, inner: Inner): Handler {
   const real: MarketingRunner = createRunner({ root: d.root ?? ROOT,
     limits: { maxTurns: 60, maxSeconds: 900, maxCostMicros:
-      RUN_PLAN.costCeilingMicros }, clock, ids: d.ids,
+      d.config.queue.runCeilingMicros }, clock: d.ports.clock, ids: d.ids,
     session: d.session, sink: { event: () => undefined } });
   const model = d.config.vendors.model;
+  const tools = (u: { payload: unknown }) => {
+    const run = (u.payload as { run?: RunOf } | null)?.run;
+    return (run ? inner.forRun(run) : noRun) as never;
+  };
+  return agentHandler(real, tools, () => ({ needs: [{
+    vendor: `anthropic:${model.name}`, keyId: "default", want: {
+      requests: RUN_PLAN.requests, "input-tokens": RUN_PLAN.inputTokens,
+      "output-tokens": RUN_PLAN.outputTokens } }],
+  costCeilingMicros: d.config.queue.runCeilingMicros }));
+}
+
+/** Finishing on the queue: the host's runner joined to jobs the queue
+ * holds (each act a unit of the kind `finish-act`, with a lease), and
+ * the work a worker does for an act. None where the host has no
+ * runner. */
+function finishOf(d: QueueDeps, push: ReturnType<typeof door>) {
+  const f = d.tools?.finish;
+  const runner = f?.runner;
+  if (!f || !runner) return null;
+  const jobs = queuedFinishJobs(d.db, push, d.now);
+  return { host: { ...f, jobs },
+    act: (p: FinishPayload) => marketingFinishAct({ ports: d.ports,
+      runner }, p) };
+}
+
+export function buildQueue(d: QueueDeps) {
+  const { kinds, bounds, settings } = kindTable(d.config);
+  const push = door(d, Object.fromEntries(kinds.map((k) =>
+    [k.kind, k.priority])));
+  const finish = finishOf(d, push);
+  const inner = toolsOf(finish ? { ...d, tools: { ...d.tools,
+    finish: finish.host } } : d), tools = tracked(inner);
+  const iso = () => new Date(d.now()).toISOString();
   const handlers: Record<string, Handler> = kindHandlers({ ports: d.ports,
-    cap: d.cap, now: () => new Date(d.now()).toISOString(),
+    cap: d.cap, now: iso, agent: agentOf(d, inner), alerts: d.alerts,
     figures: { store: d.ports.store, read: (c, i) =>
-      d.ports.connector.read(c, i), now: async () =>
-      new Date(d.now()).toISOString() }, alerts: d.alerts,
-    ...(d.callback ? { callback: d.callback } : {}),
+      d.ports.connector.read(c, i), now: async () => iso() },
     ...(finish ? { finish: finish.act } : {}),
-    agent: agentHandler(real, () => tools as never, () => ({ needs: [{
-      vendor: `anthropic:${model.name}`, keyId: "default", want: {
-        requests: RUN_PLAN.requests, "input-tokens": RUN_PLAN.inputTokens,
-        "output-tokens": RUN_PLAN.outputTokens } }],
-    costCeilingMicros: RUN_PLAN.costCeilingMicros })) });
+    ...(d.callback ? { callback: d.callback } : {}) });
+  const model = d.config.vendors.model;
   return { settings, kinds, bounds, handlers, enqueue: push, tools,
-    runner: queuedRunner(d.db, push, d.now),
+    runner: queuedRunner(d.db, push, d.now, { tools: RUN }),
     /** The vendor limits and budgets the queue binds the kinds by. */
     init: async () => {
       if (model.on) await setLimits(d.db, limitRowsFor(model.name,
@@ -113,29 +162,16 @@ export function buildQueue(d: QueueDeps) {
     } };
 }
 
-/** The finishing of the host: the runner of the edit suite, the jobs
- * held by the queue and the work a worker does for an act. None where
- * the configuration does not switch it on. */
-function finishWiring(d: QueueDeps, push: Push) {
-  const f = d.config.finishing.runner;
-  if (!f.on) { d.parts.off("finishing:runner"); return null; }
-  const runner = d.finishRunner ?? finishRunner({ files: d.ports.files,
-    ...(f.python ? { python: f.python } : {}),
-    ...(f.work ? { work: f.work } : {}) });
-  d.parts.on("finishing:runner", "film_finish on the edit suite; each "
-    + "act is a queued unit");
-  return { runner, jobs: queuedFinishJobs(d.db, push, d.now),
-    act: (p: FinishPayload) => marketingFinishAct({ ports: d.ports,
-      runner }, p) };
-}
-
 /** The runner port of the host: a run is a unit of the kind
  * `agent-run`; this waits for it and hands back the run it made. */
 export function queuedRunner(db: SqlRunner,
   push: (w: NewWork) => Promise<{ unit: Unit }>, now: () => number,
-  o: { pollMs?: number; waitMs?: number } = {}): MarketingRunner {
-  return { run: async (client, { task }) => {
-    const unit = await place(push, client, task);
+  o: { pollMs?: number; waitMs?: number; tools?: symbol } = {}):
+MarketingRunner {
+  return { run: async (client, { task, tools }) => {
+    const run = o.tools ? (tools as unknown as Record<symbol, unknown>)
+      ?.[o.tools] : undefined;
+    const unit = await place(push, client, task, run);
     const until = now() + (o.waitMs ?? 30 * MIN);
     for (;;) {
       const u = await getUnit(db, unit.id);
@@ -144,7 +180,9 @@ export function queuedRunner(db: SqlRunner,
         return run ? marketingOk({ run: run as never })
           : marketingRefuse("unavailable", "the run left no record");
       }
-      if (u?.state === "failed" || u?.state === "held") {
+      const budgetHeld = u?.state === "held"
+        && (u.heldReason ?? "").startsWith("budget:");
+      if (u?.state === "failed" || (u?.state === "held" && !budgetHeld)) {
         return marketingRefuse("unavailable", `the run did not finish: `
           + `${u.state === "held" ? u.heldReason : u.lastCause}`);
       }
@@ -158,10 +196,11 @@ export function queuedRunner(db: SqlRunner,
 /** The unit of a task: a failed or held one is not reused, a new one
  * takes its place under the next key, so a retry can happen. */
 async function place(push: (w: NewWork) => Promise<{ unit: Unit }>,
-  client: string, task: { id: string }): Promise<Unit> {
+  client: string, task: { id: string }, run?: unknown): Promise<Unit> {
   let unit!: Unit;
   for (let i = 0; i < 5; i++) {
-    unit = (await push({ client, kind: "agent-run", payload: { task },
+    unit = (await push({ client, kind: "agent-run",
+      payload: { task, ...(run ? { run } : {}) },
       key: i === 0 ? `run:${task.id}` : `run:${task.id}:r${i}` })).unit;
     if (unit.state !== "failed" && unit.state !== "held") break;
   }

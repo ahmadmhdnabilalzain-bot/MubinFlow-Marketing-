@@ -64,7 +64,12 @@ export const HostConfigSchema = z.strictObject({
   connectors: z.strictObject(Object.fromEntries(CONNECTORS.map((c) =>
     [c, Platform.optional()]))).default({}),
   email: Switch.extend({ region: z.enum(["us", "eu"]).default("us"),
-    keySecret: Name.optional() }).default({ on: false, region: "us" }),
+    keySecret: Name.optional(),
+    /** Who the mail is from, until each client has a domain of its own.
+     * The unsubscribe address comes from `app.origin`. */
+    sending: z.strictObject({ domain: z.string(), fromAddress: z.string(),
+      fromName: z.string().optional() }).optional(),
+  }).default({ on: false, region: "us" }),
   whatsapp: Switch.extend({ tokenSecret: Name.optional(),
     appSecret: Name.optional(), verifyToken: Name.optional() })
     .default({ on: false }),
@@ -90,10 +95,13 @@ export const HostConfigSchema = z.strictObject({
   queue: z.strictObject({
     leaseMs: z.number().int().min(1000).default(120_000),
     dailyBudgetMicros: z.number().int().min(0).default(20_000_000),
+    /** What one agent run reserves of the day's budget before it starts
+     * (its ceiling); data, to follow the model's measured cost. */
+    runCeilingMicros: z.number().int().min(1).default(5_000_000),
     slots: z.number().int().min(1).max(64).default(4),
     idleMs: z.number().int().min(50).default(2000),
   }).default({ leaseMs: 120_000, dailyBudgetMicros: 20_000_000,
-    slots: 4, idleMs: 2000 }),
+    runCeilingMicros: 5_000_000, slots: 4, idleMs: 2000 }),
   notifier: z.discriminatedUnion("kind", [
     z.strictObject({ kind: z.literal("off") }),
     z.strictObject({ kind: z.literal("scripted") }),
@@ -101,13 +109,20 @@ export const HostConfigSchema = z.strictObject({
       urlSecret: Name, keySecret: Name.optional() }),
   ]).default({ kind: "off" }),
   /** Finishing engines by id (`draft` is the FFmpeg one). */
-  finishing: z.strictObject({ engines: z.array(z.string())
-    .default(["draft"]),
-    /** The runner of `film_finish` on the edit suite (Blender): each
-     * act is a unit of the kind `finish-act`. Off unless switched on. */
-    runner: Switch.extend({ python: z.string().optional(),
-      work: z.string().optional() }).default({ on: false }) })
-    .default({ engines: ["draft"], runner: { on: false } }),
+  finishing: z.strictObject({
+    /** `blender` (the default final), `resolve` (only where a Resolve
+     * session is given), `draft` (FFmpeg: drafts and stills only). */
+    engines: z.array(z.enum(["blender", "resolve", "draft"]))
+      .default(["blender", "draft"]),
+    /** The engine that makes a final; the first professional one on. */
+    final: z.enum(["blender", "resolve"]).default("blender"),
+  }).default({ engines: ["blender", "draft"], final: "blender" }),
+  /** The application's public origin, from which each connector's
+   * return address `<origin>/client/connect/<connector>/return` is
+   * derived and handed to its sign-in as the one allowed address. */
+  app: z.strictObject({ origin: z.url().refine((u) =>
+    new URL(u).protocol === "https:" || new URL(u).hostname === "localhost",
+  { message: "https, or localhost for local use" }) }).optional(),
   /** One health address for each process. */
   health: z.strictObject({ appPort: z.number().int().default(3001),
     workerPort: z.number().int().default(3002) })
@@ -165,4 +180,11 @@ export function usedSecrets(c: HostConfig): string[] {
   if (c.notifier.kind === "webhook") out.push(c.notifier.urlSecret,
     c.notifier.keySecret);
   return out.filter((x): x is string => x !== undefined);
+}
+
+/** A connector's return address, or undefined with no origin. */
+export function returnAddress(c: HostConfig, id: ConnectorId):
+string | undefined {
+  return c.app ? `${new URL(c.app.origin).origin}/client/connect/${id}`
+    + "/return" : undefined;
 }

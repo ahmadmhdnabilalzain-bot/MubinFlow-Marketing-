@@ -487,12 +487,18 @@ importers:
       '@payroll/marketing-edit':
         specifier: workspace:*
         version: link:../edit
+      '@payroll/marketing-field-library':
+        specifier: workspace:*
+        version: link:../field-library
       '@payroll/marketing-finish':
         specifier: workspace:*
         version: link:../finish
       '@payroll/marketing-host-pg':
         specifier: workspace:*
         version: link:../host-pg
+      '@payroll/marketing-intake-reader':
+        specifier: workspace:*
+        version: link:../intake-reader
       '@payroll/marketing-media-gen':
         specifier: workspace:*
         version: link:../media-gen

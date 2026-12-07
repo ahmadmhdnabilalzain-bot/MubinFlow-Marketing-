@@ -153,7 +153,7 @@ describe("the host and the recommendation", () => {
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
       b.tiers[1].services[0].workId = "unknown-work";
     })));
-    expect(said(a)).toMatch(/unknown-work that the cost table does not/);
+    expect(said(a)).toMatch(/holds no work unknown-work for search/);
   });
   it("refuses a client document that names a model or a tool",
     async () => {
@@ -165,6 +165,52 @@ describe("the host and the recommendation", () => {
       })));
       expect(said(a)).toMatch(/names "seedance"/);
     });
+  it("is not available for a real client on demonstration costs",
+    async () => {
+      const r = await rig("50000.00");
+      const pr: any = await r.ports.store.get(CLIENT, "profile", CLIENT);
+      const { sample: _s, ...real } = pr.record;
+      await r.ports.store.replace(CLIENT, "profile", real, pr.version);
+      const host = await r.run("account-manager", "agency-recommendation");
+      const size: any = ask(await host.call("intake_read",
+        { part: "sizing", budget: "5000.00" }));
+      expect(size.output.sizing.available).toBe(false);
+      expect(size.output.sizing.why).toMatch(
+        /the cost of \w+ for [\w-]+ is not yet set by the operator/);
+    });
+  it("takes a plan with prices to follow where a real client's costs "
+    + "are not yet set", async () => {
+    const r = await rig("50000.00");
+    await signAll(r);
+    const pr: any = await r.ports.store.get(CLIENT, "profile", CLIENT);
+    const { sample: _s, ...real } = pr.record;
+    await r.ports.store.replace(CLIENT, "profile", real, pr.version);
+    const host = await r.run("account-manager", "agency-recommendation");
+    const priced = ask(await host.call("artifact_submit", recommendation()));
+    expect(said(priced)).toMatch(
+      /sizing is not available: the cost of \w+ for/);
+    expect(said(priced)).toMatch(/prices are to follow/);
+    const a = ask(await host.call("artifact_submit", recommendation((b) => {
+      for (const t of b.tiers.slice(1)) {
+        t.pricesToFollow = true; t.monthlyContent = "0.00";
+        for (const p of t.plan) delete p.priceEach;
+        for (const x of t.services) delete x.priceMonthly;
+      }
+    })));
+    expect(a.ok, a.message).toBe(true);
+  });
+  it("refuses prices to follow where the costs are set", async () => {
+    const r = await rig("50000.00");
+    await signAll(r);
+    const host = await r.run("account-manager", "agency-recommendation");
+    const a = ask(await host.call("artifact_submit", recommendation((b) => {
+      const t = b.tiers[1];
+      t.pricesToFollow = true; t.monthlyContent = "0.00";
+      for (const p of t.plan) delete p.priceEach;
+      for (const x of t.services) delete x.priceMonthly;
+    })));
+    expect(said(a)).toMatch(/standard tier can be priced now/);
+  });
   it("is not available, naming the part, when a cost part is missing",
     async () => {
       const r = await rig("50000.00");

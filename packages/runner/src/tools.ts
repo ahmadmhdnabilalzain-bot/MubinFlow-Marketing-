@@ -63,9 +63,12 @@ async function custom(d: Deps, name: string, input: unknown):
   let r;
   try {
     r = await d.host.call(name as MarketingToolName, input);
-  } catch {
+  } catch (e) {
+    // never silent: the reason is the call's record and the model's
+    // answer (scrubbed like every answer is)
+    const why = e instanceof Error ? e.message : String(e);
     r = { ok: false as const, code: "unavailable",
-      message: "the tool host failed" };
+      message: `the tool host failed: ${why.slice(0, 200)}` };
   }
   if (!r.ok) {
     const body = { refused: true, code: r.code, message: r.message };

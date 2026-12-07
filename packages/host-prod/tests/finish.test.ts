@@ -11,8 +11,7 @@ import { PERIOD, storeDoc } from
 import { CLIENT, freshDb, host } from "./kit";
 
 const signed = { signOff: { by: "creative-director", date: "2026-12-06" } };
-const ON = { finishing: { engines: ["draft"], runner: { on: true } },
-  queue: { leaseMs: 1000, dailyBudgetMicros: 20_000_000, slots: 4,
+const ON = { queue: { leaseMs: 1000, dailyBudgetMicros: 20_000_000, slots: 4,
     idleMs: 50 } };
 const answer = (q: { client: string }) => ({ ok: true as const, out: {
   frames: [], measures: {}, device: "cpu", machineMs: 4000,
@@ -47,8 +46,8 @@ describe("film_finish on the queue", () => {
         new Error("the process died")); });
       const a: FinishRunner = async () => { calls.a++; return lost; };
       const b: FinishRunner = async (q) => { calls.b++; return answer(q); };
-      const ha = await host(db, { finishRunner: a }, ON);
-      const hb = await host(db, { finishRunner: b, migrate: false }, ON);
+      const ha = await host(db, { finishing: { runner: a } }, ON);
+      const hb = await host(db, { finishing: { runner: b }, migrate: false }, ON);
       const tl = await ha.ports.files.put(CLIENT, { purpose: "other",
         extension: "json", bytes: new TextEncoder().encode("{}") });
       if (!tl.ok) throw new Error(tl.message);
