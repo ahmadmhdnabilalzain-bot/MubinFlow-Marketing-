@@ -29,7 +29,7 @@
     "sentTitle": "Check your e-mail",
     "sentLead": "If this address has an account, a link is on its way.",
     "scriptedNote": "Scripted sign-in: nothing is sent. The link is here.",
-    "googleNote": "Google sign-in is not offered: the provider's pages are silent on a step."
+    "googleNote": "Google sign-in is not offered yet."
   },
   "client": {
     "soon": "Your side of the work",
@@ -228,8 +228,6 @@
       "addressHint": "https://… the account's address",
       "address": "Address of the {p} account",
       "connect": "Connect",
-      "connectSoon": "Connections are built later",
-      "soon": "Soon",
       "platformsNote": "Tick where you post and give its address.",
       "experts": "Let the experts decide",
       "expertsNote": "Recommended",
@@ -261,7 +259,9 @@
       "silenceTitle": "When does silence count as approval?",
       "silenceHours": "After {n, plural, one {# hour} other {# hours}}",
       "silenceNever": "Never: I approve each piece",
-      "silenceNote": "24 hours if you change nothing."
+      "silenceNote": "24 hours if you change nothing.",
+      "connected": "Connected",
+      "linkedBadge": "linked"
     },
     "waiting": {
       "title": "What waits for me",
@@ -460,6 +460,21 @@
       "neverFill": "A missing day is never filled in or counted as zero.",
       "stepsLead": "A target, not a promise. You started at {start} a month.",
       "stepsPath": "Path: day 30 {a}–{b}, day 60 {c}–{d}, day 90 {e}–{f}."
+    },
+    "connect": {
+      "back": "Platforms",
+      "title": "Connect {p}",
+      "what": "What this does",
+      "reads": "We read the figures of this account.",
+      "posts": "We publish the posts you have approved.",
+      "never": "We never post anything you have not approved.",
+      "consent": "You sign in on {p} and say yes there. End it any time.",
+      "agree": "I agree: go to {p}",
+      "needAddress": "First give this account's address in the step, and save.",
+      "notAvailable": "This connection is not on yet. We will say when it is.",
+      "linked": "Connected",
+      "lapses": "Needs renewing by {on}",
+      "disconnect": "Disconnect"
     }
   },
   "signup": {

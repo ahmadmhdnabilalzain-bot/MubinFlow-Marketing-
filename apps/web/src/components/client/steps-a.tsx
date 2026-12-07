@@ -1,17 +1,15 @@
 // Set-up steps one to three: the business, the papers, the platforms.
 import { getTranslations } from "next-intl/server";
+import Link from "next/link";
 import { Plug } from "lucide-react";
 import {
   saveBusiness, saveFiles, savePlatforms,
 } from "../../app/client/actions";
+import { POSTING } from "../../lib/platforms";
 import type { SetupView } from "../../server/data/mine-types";
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
 import { Area, Field, Input, Tick } from "./form";
-
-/** The platforms a client may tick: where posts are made. */
-export const POSTING = ["instagram", "facebook", "tiktok", "youtube",
-  "x", "linkedin", "snapchat", "google-business-profile"] as const;
 
 export async function Business({ v }: { v: SetupView }) {
   const t = await getTranslations("me.setup");
@@ -59,6 +57,8 @@ export async function Platforms({ v }: { v: SetupView }) {
   const t = await getTranslations("me.setup");
   const url = (p: string) => v.links.find((l) => l.platform === p);
   const foundAny = v.links.some((l) => l.found);
+  const done = (p: string) => v.connections.some((c) => c.platform === p
+    && c.state === "linked");
   return <form action={savePlatforms} className="grid gap-3">
     {foundAny ? <p className={
       "rounded-2xl bg-warn-wash p-3 text-sm text-warn"
@@ -73,10 +73,14 @@ export async function Platforms({ v }: { v: SetupView }) {
           <Input name={`url-${p}`} type="url" inputMode="url"
             defaultValue={l?.url ?? ""} placeholder={t("addressHint")}
             aria-label={t("address", { p: t(`platform.${p}`) })} />
-          <Button type="button" variant="outline" size="sm" disabled
-            title={t("connectSoon")} className="justify-self-start">
-            <Plug size={14} aria-hidden />{t("connect")}
-            <Badge>{t("soon")}</Badge></Button>
+          <Link href={`/client/connect/${p}`} data-testid={`connect-${p}`}
+            className={"inline-flex min-h-11 items-center gap-2 "
+              + "justify-self-start rounded-xl border border-line px-4 "
+              + "text-sm font-medium"}>
+            <Plug size={14} aria-hidden />
+            {done(p) ? t("connected") : t("connect")}
+            {done(p) ? <Badge tone="accent">{t("linkedBadge")}</Badge>
+              : null}</Link>
         </div>
       </div>;
     })}

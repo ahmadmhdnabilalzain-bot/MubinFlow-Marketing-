@@ -9,6 +9,7 @@ import type {
 } from "@payroll/marketing/marketing";
 import type { MarketingSigner } from "@payroll/contract";
 import type { ProdHost } from "@payroll/marketing-host-prod";
+import type { ConnectDriver } from "./connect";
 
 /** What one tool call of an agent's run left. */
 export type ToolNote = {
@@ -51,6 +52,8 @@ export type HostKit = {
   | { ok: false; message: string };
   signOut(session: string): void;
   people(): DevPerson[];
+  /** The client's sign-in with a platform. */
+  connect: ConnectDriver;
   /** The notes of the attempts at one task. */
   notes(client: string, task: string): RunNote[];
   /** The production host, when that is the host: its report of every

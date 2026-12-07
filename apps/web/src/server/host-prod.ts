@@ -5,10 +5,11 @@
 // workspace packages.
 import { readFileSync } from "node:fs";
 import {
-  buildHost, parseConfig, type HostDeps, type ProdHost,
+  buildHost, OWNER, parseConfig, type HostDeps, type ProdHost,
 } from "@payroll/marketing-host-prod";
 import { MarketingSigner } from "@payroll/contract";
 import type { DevPerson, HostKit } from "./kit";
+import { connectDriver } from "./connect";
 import { buildServices } from "./services-build";
 
 /** What a caller may give besides the file: tests give scripted seams,
@@ -40,6 +41,12 @@ export function kitOf(host: ProdHost): HostKit {
     people: () => [OPERATOR],
     // the notes of a run live with the worker's records, not here
     notes: () => [],
+    connect: connectDriver({ signIns: host.built.signIn, owner: OWNER,
+      cap: host.capabilities.link, now: () => new Date().toISOString(),
+      unlink: (c, p) => host.ports.connector.unlink(
+        host.capabilities.link, c, p as never) as never,
+      why: (id) => host.report().parts.find((p) =>
+        p.id === `connector:${id}`)?.note ?? null }),
     prod: host,
     close: () => host.close(),
   };

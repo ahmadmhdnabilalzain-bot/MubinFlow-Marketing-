@@ -45,6 +45,9 @@ export type SetupView = {
   files: { purpose: string; ref: string }[];
   website: string; notes: string;
   links: { platform: string; url: string; found: boolean }[];
+  /** What each platform's link stands at, where one was started. */
+  connections: { platform: string; state: string; label: string;
+    lapsesOn?: string }[];
   content: { mode: "boxes" | "experts" | null; kinds: string[] };
   budgets: { contentCreating: string; boostingAndOthers: string };
   replies: "client" | "agents" | null; silence: number | null;

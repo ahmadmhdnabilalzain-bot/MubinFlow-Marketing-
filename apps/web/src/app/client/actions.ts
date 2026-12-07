@@ -5,6 +5,7 @@
 // service's own words.
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
+import { POSTING } from "../../lib/platforms";
 import { kit } from "../../server/host";
 import { requireClientPerson } from "../../server/seat";
 import { services } from "../../server/services";
@@ -152,4 +153,17 @@ export async function approvePiece(f: FormData) {
   back(text(f, "to") || "/client/waiting", await s.queue.release({
     ...base, shown: [{ action: text(f, "action"),
       hash: text(f, "hash") }] }));
+}
+
+/** Ends a platform's link: the connector forgets the credential. */
+export async function disconnectPlatform(f: FormData) {
+  const { seat } = await seatOf();
+  const platform = text(f, "platform");
+  const to = "/client/setup?step=platforms";
+  if (!(POSTING as readonly string[]).includes(platform)) {
+    back(to, { ok: false, code: "bad-input", message: "no such platform" });
+  }
+  const r = await (await kit()).connect.unlink({ client: seat.client,
+    platform });
+  back(to, r.ok ? { ok: true } : r);
 }

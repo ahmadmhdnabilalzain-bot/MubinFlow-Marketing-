@@ -80,8 +80,8 @@ describe("who an address is, in the product's own records", () => {
         createdAt: "2026-12-07T08:00:00Z" }, { version: "1+1",
         wording: "terms", at: "2026-12-07T08:00:00Z",
         by: { userId: "owner-noor@example.test", name: "Kestrel" } });
-      const dir = directoryOf(kit, { MARKETING_OPERATOR_EMAILS:
-        "ops@example.test, lead@example.test" });
+      const dir = directoryOf(kit, { ...process.env,
+        MARKETING_OPERATOR_EMAILS: "ops@example.test, lead@example.test" });
       const o = await dir("lead@example.test");
       expect(o?.signer.role).toBe("operator");
       expect(o?.client).toBeNull();
