@@ -532,6 +532,12 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/watch:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/worker-service:
     dependencies:
       '@payroll/contract':
