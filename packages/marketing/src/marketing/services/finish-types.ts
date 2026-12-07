@@ -53,15 +53,26 @@ export type FinishJob = {
   looked?: "usable" | "problem" | "not-available"; found?: string[];
 };
 
-/** The jobs of finishing. The host may back it with the worker
- * service; the memory one runs the work in the process. */
+/** What a job needs to run in another process than the one that
+ * asked: the job, the input of the act and the run that asked. All of
+ * it is plain data, so a queue can hold it and a worker can run it
+ * again after a restart. */
+export type FinishPayload = {
+  job: FinishJob; run: import("./toolhost-types").MarketingToolRun;
+  input: { piece: string; timeline: string; profile?: string;
+    times?: number[] };
+};
+
+/** The jobs of finishing. The memory one runs the work in the
+ * process; a queue-backed one holds `again` as a unit and the work is
+ * done by a worker (`marketingFinishAct`), once and only once. */
 export interface FinishJobs {
   byKey(client: string, piece: string, key: string):
   Promise<FinishJob | null>;
   byId(client: string, id: string): Promise<FinishJob | null>;
   /** Holds the job and starts its work; the work settles it. */
-  start(job: FinishJob, work: (j: FinishJob) => Promise<FinishJob>):
-  Promise<void>;
+  start(job: FinishJob, work: (j: FinishJob) => Promise<FinishJob>,
+    again: FinishPayload): Promise<void>;
   /** Resolves when the job is no longer running. */
   wait(client: string, id: string): Promise<FinishJob | null>;
 }

@@ -26,7 +26,8 @@ describe("the table of kinds is data", () => {
     const { h } = await rig();
     const k = Object.fromEntries(h.queue.kinds.map((x) => [x.kind, x]));
     expect(Object.keys(k).sort()).toEqual(["agent-run", "alarm-pass",
-      "alert-pass", "daily-read", "due-action", "grant-renewal",
+      "alert-pass", "daily-read", "due-action", "finish-act",
+      "grant-renewal",
       "payment-callback", "post-read"]);
     expect(k["due-action"]!.priority).toBe(PRIORITY.person);
     expect(h.queue.settings.kinds["agent-run"]).toBe(6);

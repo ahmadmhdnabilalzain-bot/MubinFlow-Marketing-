@@ -3,8 +3,8 @@
 // kind. A handler that finds a part not connected ends the unit as
 // done with that note: a part that is off is a state, not a failure.
 import {
-  marketingWorker, type MarketingCapabilities, type MarketingPorts,
-  type MarketingRunner,
+  marketingWorker, type FinishJob, type FinishPayload,
+  type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
 import type { MarketingTask } from "@payroll/contract";
 import type { Handler, Outcome, Unit } from "@payroll/marketing-queue";
@@ -21,6 +21,9 @@ export type Work = {
   alerts: { port: HealthPort; book: AlertBook; notifiers: Notifier[] };
   /** The runner that really runs an agent, and its plan. */
   agent: Handler;
+  /** Runs a queued act of finishing (`film_finish`); absent where the
+   * host has no finishing runner. */
+  finish?: (p: FinishPayload) => Promise<FinishJob>;
   /** The payment call-back, applied once; absent with no payments. */
   callback?: (body: string, signature: string) =>
   Promise<{ ok: boolean; message?: string }>;
@@ -40,6 +43,20 @@ export function outcomeOf(r: JobResult): Outcome {
 
 type P = Record<string, string>;
 const pay = (u: Unit) => (u.payload ?? {}) as P;
+
+/** The handler of the kind `finish-act`: the unit's payload is the
+ * act, whole; its result is the finished job, kept for the one who
+ * waits. A host with no runner ends the unit as not connected. */
+export function finishHandler(act?: (p: FinishPayload) =>
+  Promise<FinishJob>): Handler {
+  return job(async (u) => {
+    const p = u.payload as FinishPayload;
+    if (!act) return { ok: true, result: { job: { ...p.job,
+      state: "not-connected", message: "no finishing runner on this "
+        + "host" } } };
+    return { ok: true, result: { job: await act(p) } };
+  });
+}
 
 /** The handlers of every kind. */
 export function kindHandlers(w: Work): Record<string, Handler> {
@@ -74,6 +91,7 @@ export function kindHandlers(w: Work): Record<string, Handler> {
           : { ok: false, retryable: r.code !== "token-lapsed",
             cause: `renew: ${r.code}` };
     }),
+    "finish-act": finishHandler(w.finish),
     "payment-callback": job(async (u) => {
       if (!w.callback) return { ok: true,
         result: { notConnected: "payments: no provider" } };

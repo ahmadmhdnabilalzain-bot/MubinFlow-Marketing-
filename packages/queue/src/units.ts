@@ -46,3 +46,21 @@ Promise<Unit[]> {
     + `= $1 order by seq`, [client]);
   return r.rows.map(unitOf);
 }
+
+/** One unit by the key it was queued under, or null. */
+export async function unitByKey(db: SqlRunner, client: string,
+  key: string): Promise<Unit | null> {
+  const r = await db.query(`select ${COLS} from queue_units where client `
+    + `= $1 and unique_key = $2`, [client, key]);
+  return r.rows[0] ? unitOf(r.rows[0]) : null;
+}
+
+/** The units of a kind whose payload holds `at` at the path `path`
+ * (one level: `payload -> a ->> b`), newest first. */
+export async function unitsByPayload(db: SqlRunner, client: string,
+  kind: string, path: [string, string], value: string): Promise<Unit[]> {
+  const r = await db.query(`select ${COLS} from queue_units where client `
+    + `= $1 and kind = $2 and (payload::jsonb -> $3 ->> $4) = $5 `
+    + `order by seq desc`, [client, kind, path[0], path[1], value]);
+  return r.rows.map(unitOf);
+}

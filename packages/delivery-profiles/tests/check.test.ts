@@ -15,8 +15,8 @@ const MP4 = ["-movflags", "+faststart", "-use_editlist", "0"];
 
 const reelFile = (size = "1080x1920", rate = 30, secs = 3,
   extra: string[] = [], hz = 48000) => make("mp4", [...video(size, rate,
-  secs), ...tone(secs, hz), ...H264, ...AAC, "-ar", String(hz),
-  "-shortest", ...MP4, ...extra]);
+  secs), ...tone(secs, hz), "-af", "loudnorm=I=-14:TP=-2:LRA=7",
+  ...H264, ...AAC, "-ar", String(hz), "-shortest", ...MP4, ...extra]);
 
 const diffs = async (f: string, p: DeliveryProfile = reel) =>
   (await checkFile(f, p, NOW)).differences;
@@ -122,13 +122,35 @@ describe("advice is not refusal", () => {
     expect(r.advice.join()).toContain("the size to deliver is 1080 x 1920");
   });
 
-  it("holds a figure the product chose as advice only", async () => {
+  it("refuses a file louder than the target, advice or not", async () => {
     const loud = make("mp4", [...video("1080x1920", 30, 3), "-f", "lavfi",
-      "-i", "sine=frequency=440:duration=3", "-af", "volume=0.9",
+      "-i", "sine=frequency=440:duration=3", "-af", "volume=7",
       ...H264, ...AAC, "-shortest", ...MP4]);
     const r = await checkFile(loud, reel, NOW);
-    expect(r.ok).toBe(true);
-    expect(r.advice.join()).toContain("LUFS");
+    expect(r.ok).toBe(false);
+    expect(r.differences.join()).toMatch(/louder than the target of -14/);
+    expect(r.differences.join()).toContain("(a judgement)");
+  });
+
+  it("refuses a file too quiet: -29 LUFS against a -14 target",
+    async () => {
+      const quiet = make("mp4", [...video("1080x1920", 30, 3), "-f",
+        "lavfi", "-i", "sine=frequency=440:duration=3", "-af",
+        "loudnorm=I=-29:TP=-9:LRA=7", ...H264, ...AAC, "-shortest",
+        ...MP4]);
+      const r = await checkFile(quiet, reel, NOW);
+      expect(r.measured.loudness!.integratedLufs).toBeLessThan(-26);
+      expect(r.ok).toBe(false);
+      expect(r.differences.join()).toMatch(/quieter than the target of -14/);
+      expect(r.differences.join()).toContain("EBU R 128");
+    });
+
+  it("passes a file at the target", async () => {
+    const right = make("mp4", [...video("1080x1920", 30, 3), "-f", "lavfi",
+      "-i", "sine=frequency=440:duration=3", "-af",
+      "loudnorm=I=-14:TP=-2:LRA=7", ...H264, ...AAC, "-shortest", ...MP4]);
+    const r = await checkFile(right, reel, NOW);
+    expect(r.differences.filter((d) => /LUFS/.test(d))).toEqual([]);
   });
 
   it("refuses on loudness where the platform published it", async () => {

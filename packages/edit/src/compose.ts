@@ -32,16 +32,36 @@ export function lay(work: string): string {
 
 type Conformed = Map<string, string>;
 
+/** The margins words keep from the edge, in pixels. */
+export type Safe = { top: number; bottom: number; left: number;
+  right: number };
+
+/** The product's own margins: a tenth top and bottom, 6% at the sides. */
+export const defaultSafe = (t: Timeline): Safe => ({
+  top: Math.round(t.canvas.height * 0.1),
+  bottom: Math.round(t.canvas.height * 0.1),
+  left: Math.round(t.canvas.width * 0.06),
+  right: Math.round(t.canvas.width * 0.06) });
+
+/** A profile's safe zone (a share of the frame, or pixels) in pixels. */
+export function safeOf(t: Timeline, z: { unit: "fraction" | "px"; top:
+  number; bottom: number; left: number; right: number }): Safe {
+  const k = (v: number, of: number) => Math.round(z.unit === "px" ? v
+    : v * of);
+  return { top: k(z.top, t.canvas.height), bottom: k(z.bottom,
+    t.canvas.height), left: k(z.left, t.canvas.width),
+  right: k(z.right, t.canvas.width) };
+}
+
 /** One layer alone for `frames` frames over a flat plate (a solid
  * colour movie), so the layer's own transparency can be recovered by
  * rendering it over two plates. */
 export function layerComposition(t: Timeline, l: Timeline["layers"][number],
-  plate: string): Record<string, unknown> {
+  plate: string, safe?: Safe): Record<string, unknown> {
   const { width: w, height: h, fps } = t.canvas;
   const frames = Math.max(1, Math.round(l.seconds * fps));
   return { title: l.id, canvas: { width: w, height: h, fps, frames },
-    safe: { top: Math.round(h * 0.1), bottom: Math.round(h * 0.1),
-      left: Math.round(w * 0.06), right: Math.round(w * 0.06) },
+    safe: safe ?? defaultSafe(t),
     fonts: FONTS.map(([id, lang, weight, f]) => ({ id, lang, weight,
       file: `../assets/fonts/${f}.woff2`, ...(lang === "ar"
         ? { scale: 1.17 } : {}) })),

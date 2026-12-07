@@ -56,6 +56,10 @@ const Audio = z.strictObject({
 });
 const Loudness = z.strictObject({
   targetLufs: num, maxTruePeakDb: num, toleranceLu: num,
+  /** Where the tolerance comes from; marked as judgement where no
+   * page states it. */
+  toleranceBasis: z.string().optional(),
+  toleranceJudgement: z.boolean().optional(),
 });
 const Zone = z.strictObject({
   unit: z.enum(["fraction", "px"]),
