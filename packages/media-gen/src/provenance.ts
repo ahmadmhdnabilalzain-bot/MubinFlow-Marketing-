@@ -23,7 +23,7 @@ export type MadeRecord = {
   modelReported: string;
   /** What the piece was for, and whether the host's setting chose
    * the provider and model (otherwise the request did). */
-  purpose: string; chosenBy: "setting" | "request";
+  purpose: string; chosenBy: "setting" | "request" | "route";
   billableUnits?: string;
   /** The provider's own words on a mark it embeds, or that its pages
    * state none. */
@@ -38,7 +38,7 @@ const NONE = "the provider's pages state no mark embedded in this output";
 export function madeRecord(i: {
   request: MarketingMediaRequest; provider: ProviderId; made: Made;
   sheetHash: string; readAt: string; at: string;
-  purpose: string; bySetting: boolean;
+  purpose: string; chosenBy: "setting" | "request" | "route";
 }): { record: MadeRecord; resultHash: string } {
   const resultHash = createHash("sha256").update(i.made.bytes).digest("hex");
   const r = i.request;
@@ -49,7 +49,7 @@ export function madeRecord(i: {
     costBasis: i.made.costBasis, currency: "USD",
     priceTableReadAt: i.readAt, mark: i.made.mark ?? NONE, at: i.at,
     modelReported: i.made.reportedModel ?? UNREPORTED,
-    purpose: i.purpose, chosenBy: i.bySetting ? "setting" : "request",
+    purpose: i.purpose, chosenBy: i.chosenBy,
     ...(i.made.billableUnits ? { billableUnits: i.made.billableUnits }
       : {}),
     ...(i.made.providerRequestId

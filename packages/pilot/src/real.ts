@@ -17,9 +17,9 @@ import {
 import type { Source } from "@payroll/marketing-field-library";
 import {
   marketingPublicRoute, type MarketingClock, type MarketingConnector,
+  type MarketingMemoryHost,
   type MarketingPublicFigures,
 } from "@payroll/marketing/marketing";
-import type { FileHost } from "@payroll/marketing-host-file";
 import type { KeyFrom, Link, Sources } from "./decisions";
 import { routeConnector } from "./route";
 
@@ -70,7 +70,7 @@ export type OpenedSources = {
 
 type Held = { ok: true } & OpenedSources | { ok: false; message: string };
 
-async function seal(host: FileHost, what: string, k: KeyFrom,
+async function seal(host: MarketingMemoryHost, what: string, k: KeyFrom,
   env: Record<string, string | undefined>) {
   const t = tokenOf(k, env);
   if (!t.ok) return { ok: false as const,
@@ -83,7 +83,7 @@ async function seal(host: FileHost, what: string, k: KeyFrom,
 
 /** Opens what the file turned on; nothing else is touched. */
 export async function openSources(s: PilotSources | undefined,
-  host: FileHost, clock: MarketingClock): Promise<Held> {
+  host: MarketingMemoryHost, clock: MarketingClock): Promise<Held> {
   const env = s?.env ?? process.env;
   const real = Object.keys(s?.link ?? {});
   const out: OpenedSources = { real, tokenFor: (p) => {
