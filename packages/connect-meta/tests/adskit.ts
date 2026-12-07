@@ -23,7 +23,8 @@ export type Acct = { spend_cap: string; amount_spent: string;
   currency: string; account_status: number; min_daily_budget: string };
 
 export function ads(o: { acct?: Partial<Acct>; days?: string[];
-  running?: string[]; stuck?: { on: boolean } } = {}) {
+  running?: string[]; stuck?: { on: boolean }; lying?: boolean;
+  current?: object } = {}) {
   const seen: Seen = { posts: [], n: 9000 };
   const acct: Acct = { spend_cap: "0", amount_spent: "0",
     currency: "AED", account_status: 1, min_daily_budget: "500",
@@ -42,9 +43,11 @@ export function ads(o: { acct?: Partial<Acct>; days?: string[];
       seen.posts.push({ path: u.pathname, form: f,
         auth: r.headers.authorization! });
       const v = f.get("spend_cap");
-      if (v) acct.spend_cap = String(Math.round(Number(v) * 100));
+      if (v && !o.lying) acct.spend_cap = String(Math.round(Number(v) * 100));
       return json(200, { success: true });
     }),
+    on(/^\d+$/, (_u, r) => r.method === "GET" && o.current
+      ? json(200, o.current) : undefined),
     create("campaigns"), create("adsets"), create("adcreatives"),
     create("ads"),
     on("search", (u) => json(200, { data: [{ id: "6003", name:
@@ -76,7 +79,7 @@ export const aud = (over: object = {}) => ({ id: AUD, client: CLIENT,
   targeting: { locations: ["AE"], languages: [], interests: ["Bakeries"],
     ageMin: 21, ageMax: 55 }, settings: {}, ...over });
 
-export const spec = (settings: object = {}, common: object = {}) => ({
+export const spec = (settings: object = {}, common: object = {}): any => ({
   id: SPEC, client: CLIENT, period: "2026-12", statusAtCreation: "paused",
   common: { objective: "traffic", budget: { amount: "50.00", per: "day" },
     total: "300.00", schedule: { start: "2026-12-10T08:00:00.000Z",
