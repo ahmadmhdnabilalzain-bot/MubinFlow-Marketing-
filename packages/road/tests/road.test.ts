@@ -1,10 +1,12 @@
 import { marketingStepsOf } from "../../marketing/src/marketing/services/orchestrator-steps";
+import { MarketingAction } from "@payroll/contract";
+import { marketingWorker } from "@payroll/marketing/marketing";
 import { marketingPlanSlots } from "@payroll/engine/marketing";
 import { marketingReadView } from "@payroll/marketing/marketing";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { freshDb } from "../../host-prod/tests/kit";
 import {
-  accountBook, decide, openClient, openSignup, openWorld, scriptedStripe, scriptedTikTok, scriptedXVendor, type SignupWorld,
+  accountBook, bindRelease, decide, enterPiece, makeFilm, makePicture, openClient, openSignup, openWorld, scriptedStripe, scriptedTikTok, scriptedXVendor, type SignupWorld,
   type World,
 } from "../src";
 
@@ -310,6 +312,107 @@ describe("the work after the choice", () => {
       console.log("COLL", c, l.ok ? l.records.length : l.code);
     }
   }, 480_000);
+});
+
+let pictureRef = "", filmRef = "";
+describe("the media", () => {
+  it("8. a picture and a film are made on the studio", async () => {
+    const p: any = await makePicture(w, client, "piece-picture-1");
+    expect(p.ok, JSON.stringify(p)).toBe(true);
+    pictureRef = p.frame;
+    const f: any = await makeFilm(w, client, "piece-film-1");
+    expect(f.ok, JSON.stringify(f)).toBe(true);
+    filmRef = f.file;
+    const a = await w.ports.media.analyse(client, filmRef);
+    console.log("FILM", JSON.stringify(a).slice(0, 800));
+    acct.add("Media", "A picture (a still of a composition) and a film "
+      + "(its final render) were made on the studio; nothing was bought.",
+    { picture: pictureRef, film: filmRef });
+  }, 300_000);
+});
+
+const pieces: any[] = [];
+describe("the pieces and the client", () => {
+  it("9. four pieces wait for the client; it approves one, returns one "
+    + "with a comment and is silent on two", async () => {
+    const at = (h: number) => new Date(w.time.ms() + h * 3_600_000)
+      .toISOString();
+    const defs = [
+      { n: 1, platform: "x", kind: "image", media: [pictureRef],
+        words: "Fresh loaves at seven.", dueAt: at(1), slot: "slot-1" },
+      { n: 2, platform: "tiktok", kind: "short-video", media: [filmRef],
+        words: "Made slowly.", dueAt: at(2), slot: "slot-2",
+        fields: { privacy: "public", other: { allowComment: true,
+          allowDuet: false, allowStitch: false, musicUsageConfirmed: true,
+          privacyLevel: "SELF_ONLY" } } },
+      { n: 3, platform: "x", kind: "text", media: [],
+        words: "Our oat flat white is back.", dueAt: at(3), slot: "slot-3" },
+      { n: 4, platform: "x", kind: "text", media: [],
+        words: "Closing early on Friday.", dueAt: at(4), slot: "slot-4" }];
+    for (const d of defs) pieces.push(await enterPiece(w, client,
+      d as never));
+    const q: any = await w.services.queue.list({ session, client });
+    expect(q.ok, JSON.stringify(q)).toBe(true);
+    const mine = q.entries.filter((e: any) => e.kind === "action"
+      && e.canAct);
+    console.log("QUEUE", mine.length, JSON.stringify(q.entries.slice(0, 2))
+      .slice(0, 700));
+    expect(mine.length).toBe(4);
+  });
+  it("10. the client approves two pieces, returns one, is silent on one",
+    async () => {
+      const q: any = await w.services.queue.list({ session, client });
+      const entry = (n: number) => q.entries.find((e: any) => e.id
+        === pieces[n]!.action.id);
+      const shown = [0, 1].map((n) => ({ action: pieces[n]!.action.id,
+        hash: entry(n).prepared.payload.hash }));
+      const r: any = await w.services.queue.release({ session, client,
+        shown });
+      expect(r.ok, JSON.stringify(r)).toBe(true);
+      for (const n of [0, 1]) {
+        await bindRelease(w, client, pieces[n]!.action.id);
+      }
+      const back: any = await w.services.changes.ask({ session, client,
+        id: "00000000-0000-4000-8000-0000000000f1", about: { type: "piece",
+          action: pieces[2]!.action.id },
+        wordsData: "Please say oat milk, not plant milk." });
+      expect(back.ok, JSON.stringify(back)).toBe(true);
+      const post3: any = await w.ports.store.get(client, "post",
+        pieces[2]!.post.id);
+      expect(post3.record.state).toBe("changes-requested");
+      const a4: any = await w.ports.store.get(client, "action",
+        pieces[3]!.action.id);
+      expect(a4.record.state).toBe("held");
+      acct.add("The client's answers", "The owner released two pieces "
+        + "(a picture for X, a film for TikTok), sent one back with a "
+        + "comment (its post is now changes-requested) and left one "
+        + "unanswered (its action stays held).", { released: shown.length,
+        returned: post3.record.state, silent: a4.record.state });
+    });
+  it("11. the worker publishes at the hour, once", async () => {
+    w.time.advanceHours(2.5);
+    const u = await w.h.queue.enqueue({ client, kind: "due-action",
+      key: "due-1" });
+    const done: any = await w.waitUnit(u.unit.id, 120_000);
+    console.log("DUE", JSON.stringify(done.result), done.state);
+    const posts: any = await w.ports.store.list(client, "post");
+    console.log("POSTS", JSON.stringify(posts.records.map((p: any) =>
+      [p.record.platform, p.record.state, p.record.platformPostId])));
+    console.log("XLOG", JSON.stringify(x.log).slice(0, 300), tt.seen.inits
+      .length, tt.calls.length);
+    const acts: any = await w.ports.store.list(client, "action");
+    const direct: any = await marketingWorker(w.ports as never,
+      w.h.capabilities.worker).runClient({ client });
+    for (const a of acts.records) {
+      const p = MarketingAction.safeParse(a.record);
+      console.log("ACTPARSE", a.record.id.slice(-3), p.success ? "ok"
+        : JSON.stringify(p.error.issues.slice(0, 3)));
+    }
+    console.log("DIRECT", JSON.stringify(direct).slice(0, 1800));
+    console.log("ACTS", JSON.stringify(acts.records.map((a: any) => [
+      a.record.id.slice(-3), a.record.state, a.record.attempts, JSON.stringify(a.record.allowedBy), a.record.lastRefusal ?? a.record
+        .refusal ?? null])));
+  }, 180_000);
 });
 
 afterAll(() => {

@@ -15,11 +15,12 @@ const reply = (status: number, v: unknown) => ({ status, headers: {
 
 /** What the scripted vendors did, for the account and the asserts. */
 export type VendorLog = { xPosts: string[]; xReads: number;
-  tokens: string[] };
+  tokens: string[]; xMedia: number; xMediaIds: string[][] };
 
 /** A scripted X: sign-in's token exchange, the account, a post. */
 export function scriptedXVendor(followers: () => number) {
-  const log: VendorLog = { xPosts: [], xReads: 0, tokens: [] };
+  const log: VendorLog = { xPosts: [], xReads: 0, tokens: [], xMedia: 0,
+    xMediaIds: [] };
   const http = async (r: Req) => {
     const u = new URL(r.url);
     if (u.pathname === "/2/oauth2/token") {
@@ -33,8 +34,14 @@ export function scriptedXVendor(followers: () => number) {
         name: "Rimal Cafe", public_metrics: { followers_count: followers(),
           following_count: 30, tweet_count: 77 + log.xPosts.length,
           listed_count: 2 } } }); }
+    if (u.pathname === "/2/media/upload" && r.method === "POST") {
+      log.xMedia += 1;
+      return reply(200, { data: { id: String(900000 + log.xMedia) } });
+    }
     if (u.pathname === "/2/tweets" && r.method === "POST") {
-      const text = JSON.parse(new TextDecoder().decode(r.body)).text;
+      const sent = JSON.parse(new TextDecoder().decode(r.body));
+      const text = sent.text;
+      log.xMediaIds.push(sent.media?.media_ids ?? []);
       log.xPosts.push(text);
       return reply(201, { data: { id: String(5000 + log.xPosts.length),
         text } });

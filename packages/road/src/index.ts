@@ -6,3 +6,5 @@ export * from "./signup";
 export * from "./vendors";
 export * from "./open-client";
 export * from "./decide";
+export * from "./media";
+export * from "./pieces";
