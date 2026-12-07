@@ -65,7 +65,11 @@ def export(job, s):
     r.image_settings.file_format = "FFMPEG"
     f = r.ffmpeg
     f.format, f.codec = e["container"], e["codec"]
-    f.constant_rate_factor = e["quality"]
+    if e.get("videoKbps"):
+        f.constant_rate_factor = "NONE"
+        f.video_bitrate = int(e["videoKbps"])
+    else:
+        f.constant_rate_factor = e["quality"]
     f.ffmpeg_preset = e["preset"]
     f.gopsize = e["gop"]
     f.audio_codec, f.audio_bitrate = e["audioCodec"], e["audioBitrate"]

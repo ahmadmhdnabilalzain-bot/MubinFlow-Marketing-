@@ -91,8 +91,8 @@ TimelineIn {
   grade: { contrast: 1.08, saturation: 1.1, temperature: 0.05 },
   look: { lut: cube, strength: 0.6, protectSkin: false },
   layers: [{ id: "title", component: "headline", at: 0.4, seconds: 2.8,
-    props: { text: { lang: "en", text: "Made up" }, scrim: "none" } },
-  { id: "lower", component: "lower-third", at: 8, seconds: 3,
-    props: { name: { lang: "en", text: "Sample Name" },
-      role: { lang: "en", text: "Made-up role" } } }] };
+    props: { text: { lang: "en", text: "Made up" }, panel: "none" } },
+  { id: "lower", component: "headline", at: 8, seconds: 3,
+    props: { text: { lang: "en", text: "Made-up cut" }, size: 64, y: 0.78,
+      align: "start", panel: "none" } }] };
 }

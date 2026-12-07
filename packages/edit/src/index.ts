@@ -25,3 +25,5 @@ export { toCdl as marketingEditToCdl, fromCdl as marketingEditFromCdl }
 export { blenderEngine as marketingEditBlenderEngine } from "./blender";
 export { studioLayers as marketingEditStudioLayers } from "./layers-studio";
 export { resolveEngine as marketingEditResolveEngine } from "./resolve";
+export { deliver as marketingEditDeliver, exportFromProfile
+  as marketingEditExportFromProfile } from "./deliver";

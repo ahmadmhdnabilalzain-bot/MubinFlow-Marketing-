@@ -25,7 +25,7 @@ export type RunData = {
   intake: Rec | undefined;
   /** Each use of "let the expert decide", as the product kept it. */
   expertUses: Rec[];
-  entered: Entered[]; walks: WalkNote[];
+  entered: Entered[]; walks: WalkNote[]; budgets: Rec[];
   /** How the reader read each attached file, and which file it was. */
   reads: FileNote[]; attached: Attached[];
   audit: Rec[]; files: Map<string, Uint8Array>;
@@ -78,7 +78,9 @@ export async function gather(folder: string): Promise<
       run: runs.filter((x) => x.task === task.id),
       attempts: readRuns(folder, task.id) })),
     media, intake, expertUses, entered: readEntered(folder),
-    walks: readWalks(folder), reads: readReads(folder),
+    walks: readWalks(folder),
+    budgets: await all(store, client, "period-budget"),
+    reads: readReads(folder),
     attached: readAttached(folder),
     audit: (a as any).entries ?? [], files: kept } };
   } finally { await r.host.close(); }

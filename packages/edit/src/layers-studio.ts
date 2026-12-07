@@ -1,6 +1,6 @@
 // Graphics from the studio with transparency. The studio renders to
 // an opaque movie, so each layer is rendered twice, over black and
-// over white, and its alpha is recovered from the pair (a PNG
+// over a mid-grey plate, and its alpha is recovered from the pair (a PNG
 // sequence with straight alpha). The Blender engine lays these over
 // the film.
 import { execFile } from "node:child_process";
@@ -37,7 +37,7 @@ export async function studioLayers(t: Timeline, work: string,
     const dir = path.join(work, "layers", l.id);
     fs.mkdirSync(dir, { recursive: true });
     const movies: string[] = [];
-    for (const [name, colour] of [["black", "black"], ["white", "white"]]) {
+    for (const [name, colour] of [["black", "black"], ["white", "0x666666"]]) {
       const pl = await plate(dir, name as string, colour as string, t,
         l.seconds);
       const file = lay(path.join(dir, `c-${name}`));

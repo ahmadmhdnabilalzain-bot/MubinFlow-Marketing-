@@ -22,7 +22,8 @@ export type ExportSettings = { container: "MPEG4" | "QUICKTIME"
   | "MATROSKA"; codec: "H264" | "H265" | "PRORES"; quality: "LOSSLESS"
   | "PERCEPTUAL_LOSSLESS" | "HIGH" | "MEDIUM" | "LOW"; preset: "BEST"
   | "GOOD" | "REALTIME"; audioCodec: "AAC" | "PCM"; audioBitrate: number;
-  gop: number };
+  gop: number; /** A bit rate in place of a quality, where a profile gives
+   * one. */ videoKbps?: number };
 
 export const DEFAULT_EXPORT: ExportSettings = { container: "MPEG4",
   codec: "H264", quality: "HIGH", preset: "GOOD", audioCodec: "AAC",
