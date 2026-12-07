@@ -2,6 +2,19 @@
 
 Part 7 of 7.
 
+#### `social-report`
+Service: organic-social. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: publishing-log, engagement-log, measurement-plan.
+
+#### `paid-media-plan`
+Service: paid. Cadence: quarterly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: budget-allocation, marketing-strategy, measurement-plan,
+research-dossier, keyword-map (campaign-is-search).
+
 #### `campaign-build`
 Service: paid. Cadence: per-campaign.
 Client approval: none. Release: yes, by person.
@@ -50,9 +63,9 @@ Service: email-and-messaging. Cadence: per-campaign.
 Client approval: unless-standing, waived by approved-message-flow. Release: yes,
 by person.
 Screen: queue, with the action it feeds.
-Needs: marketing-strategy, copy-deliverable, measurement-plan, lifecycle-map,
-design-deliverable (email-carries-designs), arabic-brand-sheet
-(piece-carries-arabic).
+Needs: marketing-strategy, measurement-plan, lifecycle-map, copy-deliverable
+(email-carries-copy), design-deliverable (email-carries-designs),
+arabic-brand-sheet (piece-carries-arabic).
 
 #### `lifecycle-report`
 Service: email-and-messaging. Cadence: monthly.
@@ -84,8 +97,8 @@ Needs: marketing-strategy, measurement-plan, optimisation-plan
 Service: website. Cadence: per-campaign.
 Client approval: always. Release: yes, by person.
 Screen: queue, with the action it feeds.
-Needs: landing-page-spec, copy-deliverable, design-deliverable,
-measurement-plan.
+Needs: landing-page-spec, measurement-plan, copy-deliverable
+(page-carries-copy), design-deliverable (page-carries-designs).
 
 #### `qa-report`
 Service: website. Cadence: per-campaign.

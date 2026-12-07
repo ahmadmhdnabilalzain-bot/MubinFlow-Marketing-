@@ -150,6 +150,8 @@ function pieceConstants(stages) {
     constant('MARKETING_PIECE_DOCUMENTS', p.documents),
     '/** Documents that start only where a slot declares one of these. */',
     constant('MARKETING_PIECE_STARTS_WHEN', p.startsWhen),
+    '/** What a document that has reached a status starts, by its key. */',
+    constant('MARKETING_STARTS_ON', p.startsOn),
     '/** The documents each campaign of a released paid plan starts. */',
     constant('MARKETING_CAMPAIGN_DOCUMENTS', p.campaign),
   ];
