@@ -21,7 +21,7 @@ rows apart by rule of the database.
 - `src/execute.ts`: one unit (budget, limits, handler, settling),
   `takeMore`, `intervalBeat`.
 - `src/worker.ts`: `workRound`, `runWorker`; any number of processes.
-- `src/agent-handler.ts`: the kind `agent-run` through the runner's
+- `src/run-handler.ts`: the kind `agent-run` through the runner's
   port.
 - `src/metered-session.ts`: the model provider's metered interface as
   a `ModelSession`; `src/choose-session.ts` picks it and says which.

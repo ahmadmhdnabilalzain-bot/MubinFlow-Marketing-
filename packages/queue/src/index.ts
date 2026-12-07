@@ -8,7 +8,7 @@ export * from "./types";
 export * from "./units";
 export * from "./client-blobs";
 export * from "./isolation";
-export * from "./agent-handler";
+export * from "./run-handler";
 export * from "./choose-session";
 export * from "./metered-session";
 export * from "./vendor-data";
