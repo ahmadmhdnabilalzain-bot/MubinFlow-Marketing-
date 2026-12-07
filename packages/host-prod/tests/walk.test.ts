@@ -12,7 +12,7 @@ const own = (name: string, extra: object = {}) => ({
 /** What sign-up and set-up write for a client: its own records. */
 async function setUp(h: Awaited<ReturnType<typeof host>>) {
   const s = h.ports.store;
-  const rec = own("period-budget") as { period: string };
+  const rec = own("period-budget") as unknown as { period: string };
   for (const [c, r] of [["period-budget", rec],
     ["content-choice", own("content-choice")],
     ["scope", own("scope", { period: rec.period })],
