@@ -1,14 +1,20 @@
 # Checklist: review paid work
 
+Marks: `[!]` is a line whose failure may block the document, but
+only on a ground the protocol names: a fault of fact, a broken rule, a
+figure with no basis, harm to the client, or your own department
+unable to deliver what the document commits it to. A failure of a
+line marked `[ ]` is a note: advice that never holds the document.
+
 For `paid-media-plan`, `campaign-build` and `paid-report`. Part of
 [plan sign-off](../playbooks/plan-signoff.md). Each item passes or
 fails on evidence; items marked (M) must pass.
 
 ## Fit with the allocation
 
-- [ ] (M) Budget sits inside the channel line of the current
+- [!] (M) Budget sits inside the channel line of the current
   `budget-allocation`; totals reconcile to the envelope.
-- [ ] (M) Target CPA or ROAS is at or inside allowable CPA and
+- [!] (M) Target CPA or ROAS is at or inside allowable CPA and
   break-even; the arithmetic is shown.
 - [ ] Channel role in the plan matches the strategy.
 - [ ] The plan names its stop-loss and scale trigger.
@@ -27,11 +33,11 @@ fails on evidence; items marked (M) must pass.
 
 ## Bidding and budget
 
-- [ ] (M) Bid strategy matches the conversion volume: automated
+- [!] (M) Bid strategy matches the conversion volume: automated
   bidding only where the volume rules in
   [automation governance](../frameworks/automation-governance.md)
   are met.
-- [ ] Budget per campaign can fund at least 10 times target CPA a day
+- [!] Budget per campaign can fund at least 10 times target CPA a day
   for automated strategies [judgment].
 - [ ] No shared budget across campaigns with different roles.
 - [ ] Learning-phase plan: no scheduled edits for 7 days after
@@ -39,7 +45,7 @@ fails on evidence; items marked (M) must pass.
 
 ## Measurement
 
-- [ ] (M) Conversion goal is the valued outcome; the
+- [!] (M) Conversion goal is the valued outcome; the
   [launch-readiness gate](../playbooks/launch-readiness-gate.md)
   is passed.
 - [ ] Attribution window and model are stated and unchanged.
@@ -49,11 +55,11 @@ fails on evidence; items marked (M) must pass.
 
 - [ ] At least three angles; headline and description variety on
   search assets; Arabic written natively.
-- [ ] Claims and imagery are within sector rules; approvals logged.
+- [!] Claims and imagery are within sector rules; approvals logged.
 
 ## Report quality (for `paid-report`)
 
-- [ ] (M) Business-side result reconciled against the platform; the
+- [!] (M) Business-side result reconciled against the platform; the
   over-claim ratio is shown.
 - [ ] Cost per qualified result, not only cost per click or lead.
 - [ ] Search-terms or placement waste is reported with action taken.

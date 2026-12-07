@@ -1,4 +1,5 @@
 export * from "./common";
+export * from "./points";
 export * from "./status";
 export * from "./gates";
 export * from "./release";

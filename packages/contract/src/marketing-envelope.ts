@@ -3,6 +3,10 @@ import { IsoDate, text } from "./primitives";
 import { MarketingOwner, MarketingRef } from "./marketing-fields";
 import { MARKETING_ARABIC_REVIEWER } from "./marketing-product-review";
 import {
+  MarketingLedgerPoint, MarketingPoint, MarketingPointAnswer,
+  MarketingPointClose, MarketingPointId, MarketingSection,
+} from "./marketing-points";
+import {
   MARKETING_ARTIFACTS,
   MarketingAgentId,
   MarketingArtifactId,
@@ -28,6 +32,15 @@ const Review = z.strictObject({
   verdict: MarketingVerdict,
   date: IsoDate,
   note: text(1, 500).optional(),
+  /** The points this review raises; the verdict follows from them. */
+  points: z.array(MarketingPoint).max(30).optional(),
+  /** How it closed its own earlier blocking points. */
+  closes: z.array(MarketingPointClose).max(30).optional(),
+  /** The sections its department rests on: a later version that
+   * changes none of them does not ask it again. */
+  touches: z.array(MarketingSection).max(30).optional(),
+  /** The version this review was carried over from, when it was. */
+  carried: z.number().int().min(1).optional(),
 });
 
 const Decision = z.strictObject({ by: MarketingAgentId, date: IsoDate });
@@ -50,6 +63,8 @@ const OpenItem = z.strictObject({
   item: text(1, 300),
   owner: MarketingOwner,
   due: IsoDate.optional(),
+  /** The point of the ledger this item records, when it does. */
+  point: MarketingPointId.optional(),
 });
 
 const HandOff = z.strictObject({
@@ -74,6 +89,15 @@ export const MarketingEnvelope = z.strictObject({
   release: Release.optional(),
   openItems: z.array(OpenItem),
   handOff: z.array(HandOff),
+  /** The maker's answer to each open blocking point of the version
+   * before; the host refuses a version that leaves one unanswered. */
+  answers: z.array(MarketingPointAnswer).max(60).optional(),
+  /** Every point of the document so far; the host keeps it. */
+  ledger: z.array(MarketingLedgerPoint).max(300).optional(),
+  /** How many times the document has been returned; the host counts. */
+  returns: z.number().int().min(0).max(20).optional(),
+  /** The sections this version changed against the one before. */
+  changed: z.array(MarketingSection).max(100).optional(),
 });
 export type MarketingEnvelope = z.infer<typeof MarketingEnvelope>;
 

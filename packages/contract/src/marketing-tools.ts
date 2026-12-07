@@ -6,6 +6,9 @@ import { MarketingEnvelope } from "./marketing-envelope";
 import { MarketingRef } from "./marketing-fields";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
 import {
+  MarketingPoint, MarketingPointClose, MarketingSection,
+} from "./marketing-points";
+import {
   MARKETING_ACTION_CLASSES,
   MarketingActionClassId,
 } from "./marketing-policy";
@@ -83,15 +86,28 @@ export const MarketingArtifactSubmitInput = z.strictObject({
 export type MarketingArtifactSubmitInput =
   z.infer<typeof MarketingArtifactSubmitInput>;
 
-/** The host records the calling agent's verdict on a version. */
+/** The host records the calling agent's review of a version: points,
+ * and the closing of its own earlier blocking points. The verdict
+ * follows from them; one given must agree with them. */
 export const MarketingReviewRecordInput = z.strictObject({
   client,
   ref: MarketingRef,
-  verdict: z.enum(["agree", "change", "object"]),
+  verdict: z.enum(["agree", "change", "object"]).optional(),
   note: note.optional(),
+  points: z.array(MarketingPoint).max(30).optional(),
+  closes: z.array(MarketingPointClose).max(30).optional(),
+  touches: z.array(MarketingSection).max(30).optional(),
 }).superRefine((v, ctx) => {
-  if (v.verdict !== "agree" && v.note === undefined) {
-    fail(ctx, ["note"], `a review that says ${v.verdict} needs a note`);
+  if (v.verdict === "object" && v.note === undefined) {
+    fail(ctx, ["note"], "a review that says object needs a note");
+  }
+  const ids = (v.points ?? []).map((p) => p.id);
+  if (new Set(ids).size !== ids.length) {
+    fail(ctx, ["points"], "a point id is used once in a review");
+  }
+  const shut = (v.closes ?? []).map((c) => c.point);
+  if (new Set(shut).size !== shut.length) {
+    fail(ctx, ["closes"], "a point is closed once in a review");
   }
 });
 export type MarketingReviewRecordInput =

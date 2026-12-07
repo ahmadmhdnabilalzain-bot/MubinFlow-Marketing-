@@ -220,6 +220,63 @@ tools:
                         maxLength: 500
                         pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u2\
                           02e\\u2066-\\u2069]*$"
+                      points:
+                        maxItems: 30
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              pattern: "^[a-z0-9][a-z0-9-]{0,39}$"
+                            text:
+                              type: string
+                              minLength: 1
+                              maxLength: 300
+                              pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202\
+                                a-\\u202e\\u2066-\\u2069]*$"
+                            rule:
+                              type: string
+                              minLength: 1
+                              maxLength: 160
+                              pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202\
+                                a-\\u202e\\u2066-\\u2069]*$"
+                            kind:
+                              type: string
+                              enum: [blocking, note]
+                            ground:
+                              type: string
+                              enum: [fact, rule, figure, harm, delivery,
+                                revision]
+                            section:
+                              type: string
+                              pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"
+                          required: [id, text, rule, kind]
+                          additionalProperties: false
+                      closes:
+                        maxItems: 30
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            point:
+                              type: string
+                              pattern: "^[a-z0-9][a-z0-9-]{0,39}$"
+                            how:
+                              type: string
+                              enum: [fixed, not-fixed, withdrawn]
+                          required: [point, how]
+                          additionalProperties: false
+                      touches:
+                        maxItems: 30
+                        type: array
+                        items:
+                          type: string
+                          pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"
+                      carried:
+                        type: integer
+                        minimum: 1
+                        maximum: 9007199254740991
                     required: [by, verdict, date]
                     additionalProperties: false
                 signOff:
@@ -372,6 +429,9 @@ tools:
                           (?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[4\
                           69]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2\
                           [0-8])))$"
+                      point:
+                        type: string
+                        pattern: "^[a-z0-9][a-z0-9-]{0,39}$"
                     required: [item, owner]
                     additionalProperties: false
                 handOff:
@@ -408,6 +468,100 @@ tools:
                           [0-8])))$"
                     required: [to, next]
                     additionalProperties: false
+                answers:
+                  maxItems: 60
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      point:
+                        type: string
+                        pattern: "^[a-z0-9][a-z0-9-]{0,39}$"
+                      done:
+                        type: string
+                        minLength: 1
+                        maxLength: 300
+                        pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u2\
+                          02e\\u2066-\\u2069]*$"
+                    required: [point, done]
+                    additionalProperties: false
+                ledger:
+                  maxItems: 300
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        pattern: "^[a-z0-9][a-z0-9-]{0,39}$"
+                      by:
+                        type: string
+                        enum: [managing-director, account-manager,
+                          client-onboarding, marketing-strategist,
+                          project-manager, operations-manager,
+                          creative-director, copywriter, graphic-designer,
+                          arabic-editor, social-media-manager, performance-lead,
+                          seo-specialist, ppc-specialist, cro-specialist,
+                          crm-email-specialist, web-developer,
+                          marketing-analyst]
+                      version:
+                        type: integer
+                        minimum: 1
+                        maximum: 9007199254740991
+                      text:
+                        type: string
+                        minLength: 1
+                        maxLength: 300
+                        pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u2\
+                          02e\\u2066-\\u2069]*$"
+                      rule:
+                        type: string
+                        minLength: 1
+                        maxLength: 160
+                        pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u2\
+                          02e\\u2066-\\u2069]*$"
+                      kind:
+                        type: string
+                        enum: [blocking, note]
+                      ground:
+                        type: string
+                        enum: [fact, rule, figure, harm, delivery, revision]
+                      section:
+                        type: string
+                        pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"
+                      state:
+                        type: string
+                        enum: [open, fixed, withdrawn, recorded]
+                      closedBy:
+                        type: string
+                        enum: [managing-director, account-manager,
+                          client-onboarding, marketing-strategist,
+                          project-manager, operations-manager,
+                          creative-director, copywriter, graphic-designer,
+                          arabic-editor, social-media-manager, performance-lead,
+                          seo-specialist, ppc-specialist, cro-specialist,
+                          crm-email-specialist, web-developer,
+                          marketing-analyst]
+                      closedIn:
+                        type: integer
+                        minimum: 1
+                        maximum: 9007199254740991
+                      notFixed:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                    required: [id, by, version, text, rule, kind, state]
+                    additionalProperties: false
+                returns:
+                  type: integer
+                  minimum: 0
+                  maximum: 20
+                changed:
+                  maxItems: 100
+                  type: array
+                  items:
+                    type: string
+                    pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"
               required: [artifact, client, version, date, author, status,
                 builtFrom, reviews, openItems, handOff]
               additionalProperties: false
@@ -475,7 +629,59 @@ tools:
           maxLength: 500
           pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u\
             2069]*$"
-      required: [client, ref, verdict]
+        points:
+          maxItems: 30
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                pattern: "^[a-z0-9][a-z0-9-]{0,39}$"
+              text:
+                type: string
+                minLength: 1
+                maxLength: 300
+                pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u20\
+                  66-\\u2069]*$"
+              rule:
+                type: string
+                minLength: 1
+                maxLength: 160
+                pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u20\
+                  66-\\u2069]*$"
+              kind:
+                type: string
+                enum: [blocking, note]
+              ground:
+                type: string
+                enum: [fact, rule, figure, harm, delivery, revision]
+              section:
+                type: string
+                pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"
+            required: [id, text, rule, kind]
+            additionalProperties: false
+        closes:
+          maxItems: 30
+          type: array
+          items:
+            type: object
+            properties:
+              point:
+                type: string
+                pattern: "^[a-z0-9][a-z0-9-]{0,39}$"
+              how:
+                type: string
+                enum: [fixed, not-fixed, withdrawn]
+            required: [point, how]
+            additionalProperties: false
+        touches:
+          maxItems: 30
+          type: array
+          items:
+            type: string
+            pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"
+      required: [client, ref]
       additionalProperties: false
   - type: custom
     name: signoff_decide
@@ -566,6 +772,9 @@ tools:
                   ]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1\
                   [02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\
                   d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              point:
+                type: string
+                pattern: "^[a-z0-9][a-z0-9-]{0,39}$"
             required: [item, owner]
             additionalProperties: false
       required: [client, ref, kind, decision, openItems]
@@ -1638,10 +1847,17 @@ Rules of submission:
   drop a field to get past it.
 - Work that has a scoring sheet in its pack is scored before it goes
   to sign-off. A line with no input is "not scored", never guessed.
-- After a return, your task carries the signer's open items. Fix them
-  and submit again `for-review` at the same version; the reviews
-  restart. A new version number is only for a change to a document
-  that was already signed off, with the earlier version in `builtFrom`.
+- After a return, your task carries the signer's open items and every
+  open blocking point of the reviewers. Submit the next version
+  `for-review`, built from the same sources, with `answers`: one row
+  `{ "point", "done" }` for each open blocking point, saying what you
+  did, or why you did not. The host refuses a version that leaves one
+  unanswered, and refuses answers to points that are not open. It sets
+  `ledger`, `returns` and `changed` itself: submit none of them. A
+  reviewer who agreed and whose part you left untouched is not asked
+  again; the others review the new version. A new version number is
+  also the way to change a document that was already signed off, with
+  the earlier version in `builtFrom`.
 
 ## 5. Review and sign-off
 
@@ -1649,20 +1865,60 @@ You review only when the catalogue names you a reviewer of the
 artifact. You sign off or approve only when it names you signer or
 approver.
 
-- A reviewer records one verdict with `review_record` (`client`,
-  `ref`, `verdict`): `agree`, `change` or `object`. A `change` or an
-  `object` carries a `note` that says what is wrong and what would
-  fix it. A review does not pass or block the work on its own.
+- A reviewer records its review with `review_record` (`client`, `ref`,
+  `points`, `closes`, `touches`, and a `note` that states its
+  department's position). A **point** is `{ id, text, rule, kind,
+  ground, section }`: the words, the checklist line or rule it rests
+  on, its kind, and the section of the document (a body key) it is
+  about. The verdict follows from the points and the host works it
+  out: any open blocking point makes the review `change`, none makes
+  it `agree`; a verdict you name that disagrees with them is refused.
+  `object` is for a matter the signer must take to the manager, with a
+  note. A review does not pass or block the work on its own.
+- **What may block.** A point is `blocking` only on one of these
+  grounds, named in `ground`: `fact` (the document says what its
+  sources do not), `rule` (something the host or this protocol
+  refuses), `figure` (a figure with no basis), `harm` (harm to the
+  client), `delivery` (your own department cannot deliver what the
+  document commits it to). Completeness, order, wording and anything a
+  later document settles are `note`s: advice, never holding the
+  document. In your checklist, a line marked `[!]` may block; a line
+  marked `[ ]` raises a note. A `note` names no ground.
+- **From the second round** (the document has been returned), first
+  close each of your own earlier blocking points in `closes`:
+  `fixed`, `not-fixed` (it still blocks) or `withdrawn`. The host
+  refuses a review that leaves one unclosed. You may open a new
+  blocking point only for a fault the revision itself brought in
+  (ground `revision`, naming a `section` the new version changed), or
+  a fault of `fact` or of `rule`; the host refuses any other ground
+  with the reason. New notes are always allowed.
+- Name in `touches` the sections your department rests on. A later
+  version that changes none of them, and none a point of yours named,
+  does not ask you again if you agreed. A review that names none is in
+  doubt: you are asked again.
 - A signer decides with `signoff_decide` (`client`, `ref`, `kind`
   `sign-off`, `decision`, `openItems`). First check with
   `artifact_read` that every reviewer the task names has recorded a
-  verdict, or every reviewer your role section lists when the task
+  review, or every reviewer your role section lists when the task
   names none. If one is missing, do not decide: say you are blocked
   (`task_update`). If you do not accept an `object`, `escalate` it to
   your manager with reason `conflict` before you decide.
-- `pass` carries `openItems: []`. `return` carries at least one open
-  item, each with an owner, saying what must change. The host writes
-  them into the document and into the author's task.
+- `pass` records every open point still standing, notes included, as
+  an open item `{ item, owner, due, point }` with the point's id, an
+  owner and a date; the host refuses a pass that leaves one out. A
+  signer never signs a version while a reviewer's review of it asks for
+  a change. `return` carries at least one open item, each with an
+  owner, saying what must change: the host keeps each as a blocking
+  point of your own, the maker answers it, and your pass in the next
+  round closes it.
+- **After two returns** the next step is the signer's alone: the
+  reviewers are not asked again (the Arabic editor only where a rule
+  of the host needs its review). Read the open points and the maker's
+  answers, then either pass, recording each open point as an open
+  item, or return it once more with your own points. A third return
+  goes to your own lead (the operator, for the managing director)
+  through the host. A rule the host itself refuses is never waived by
+  a pass: fix it or return it.
 - The approver is never also a reviewer of the same artifact. The
   managing director approves a major strategy with `signoff_decide`,
   `kind` `approval`, after sign-off. If the managing director does not
@@ -1763,8 +2019,8 @@ as needing proof, a regulated client, anything the flagger raised, or a
 piece whose questions the viewer left open: those go to a person as
 before. Do not ask the client for what it covers; the host decides,
 keeps each use in a record the client reads, and audits it. A signer
-never signs off a version while any reviewer's word on it asks for a
-change (`change` or `object`); the producer revises and resubmits.
+never signs off a version while any reviewer's review of it asks for
+a change (`change` or `object`); the producer revises and resubmits.
 
 **Sending for approval is shown to the client:** a document goes to
 the client through `release_request` with your class for it. Its own
