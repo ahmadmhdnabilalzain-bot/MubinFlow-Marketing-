@@ -86,6 +86,8 @@ export type FakeViewerOptions = {
   soundNotApplicable?: boolean; throws?: boolean;
   /** What the viewer says of the first frame (an attention question). */
   firstFrame?: "problem" | "not-applicable" | "not-answered";
+  /** A problem found, or a confidence, on any one question. */
+  on?: { question: string; problemFound?: boolean; confidence?: number };
 };
 
 /** A fake viewer that answers the fixed list for the file. */
@@ -100,7 +102,13 @@ export function fakeViewer(o: FakeViewerOptions = {}): MarketingViewer {
       || o.firstFrame === undefined ? a : o.firstFrame === "problem"
       ? { ...a, problemFound: true } : { question: a.question,
         result: o.firstFrame, reasonData: "No answer." };
-    const answers = r.answers.map(frame).map((a) => o.soundNotApplicable
+    const set = (a: any) => a.question !== o.on?.question ? a
+      : { ...a, ...(o.on.problemFound === undefined ? {}
+        : { problemFound: o.on.problemFound }),
+      ...(o.on.confidence === undefined ? {}
+        : { confidence: o.on.confidence }) };
+    const answers = r.answers.map(frame).map(set).map((a) =>
+      o.soundNotApplicable
       && SOUND.includes(a.question) ? { question: a.question,
         result: "not-applicable", reasonData: "No sound." }
       : o.deaf && SOUND.includes(a.question)

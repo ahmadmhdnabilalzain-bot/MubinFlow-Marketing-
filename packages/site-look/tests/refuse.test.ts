@@ -59,19 +59,19 @@ describe.skipIf(findChromium() === null)("a name that resolves badly",
   });
 
 describe("the guard", () => {
-  it("refuses an answer that came from a private address", () => {
-    const g = makeGuard(["a.example.com"], {});
-    expect(g.served("10.0.0.9")).toMatch(/private/);
-    expect(g.served("::1")).toMatch(/private/);
-    expect(g.served("93.184.216.34")).toBeNull();
-  });
   it("lets only the allowed hosts be the page", async () => {
-    answer = [{ address: "93.184.216.34", family: 4 }];
     const g = makeGuard(["a.example.com"], {});
     expect(await g.request("https://a.example.com/x", true)).toBeNull();
     expect(await g.request("https://b.example.com/", true))
       .toMatch(/own site/);
     expect(await g.request("https://b.example.com/x.png", false))
       .toBeNull();
+  });
+  it("refuses a private address or a local name, page or not", async () => {
+    const g = makeGuard(["a.example.com"], {});
+    for (const a of ["http://10.0.0.9/", "http://[::1]/",
+      "http://localhost/x.png", "http://db.internal/"]) {
+      expect(await g.request(a, false)).not.toBeNull();
+    }
   });
 });

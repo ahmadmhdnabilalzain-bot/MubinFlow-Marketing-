@@ -5,8 +5,9 @@ import { ask, maker, scene, t9Rig, type T9Options, type T9Rig }
 import {
   marketingAttentionHoldOf, marketingAttentionShown,
 } from "../../../src/marketing/services/toolhost-review";
-import { marketingHeldQuestions }
-  from "../../../src/marketing/services/toolhost-render-final";
+import {
+  marketingFoundQuestions, marketingHeldQuestions, marketingViewerWords,
+} from "../../../src/marketing/services/toolhost-render-final";
 
 const final = { mode: "final", times: undefined };
 const SLOT = { type: "calendar-slot", id: "k1" };
@@ -109,5 +110,53 @@ describe("the deliverable carries the hold the viewer puts on it", () => {
     const h = await heldOf(r);
     expect(h.filter((q) => q.includes("first-frame")
       || q.includes("about-after") || q.includes("remembered"))).toEqual([]);
+  });
+});
+
+describe("a problem found or low confidence on any question holds", () => {
+  const motion = { question: "motion", problemFound: true };
+  it("holds the piece for a problem found on a question of craft",
+    async () => {
+      const r = await t9Rig({ viewer: { on: motion } });
+      await render(r);
+      expect(await held(r)).toBe(true);
+    });
+  it("holds the piece for a confidence below the floor", async () => {
+    const r = await t9Rig({ viewer: { on: { question: "artefacts",
+      confidence: 0.3 } } });
+    await render(r);
+    expect(await held(r)).toBe(true);
+  });
+  it("holds on a confidence between the default floor and a higher "
+    + "one the client set", async () => {
+    const r = await t9Rig({ viewer: { on: { question: "artefacts",
+      confidence: 0.7 } } });
+    await render(r);
+    expect(await held(r)).toBe(false);
+    const cur = await r.ports.store.get("demo-bakery", "settings",
+      "demo-bakery") as any;
+    expect(cur.ok).toBe(true);
+    expect((await r.ports.store.replace("demo-bakery", "settings",
+      { ...cur.record, viewerFloor: 0.9 }, cur.version)).ok).toBe(true);
+    expect(await held(r)).toBe(true);
+  });
+  it("names the question and the viewer's words in the deliverable",
+    async () => {
+      const r = await t9Rig({ viewer: { on: motion } });
+      await render(r);
+      const l = await r.ports.store.list("demo-bakery", "analysis");
+      const a = (l as any).records[0].record;
+      expect(marketingHeldQuestions(a)).toContain("motion");
+      expect(marketingFoundQuestions(a)).toContain("motion");
+      expect(marketingViewerWords(a, "motion").length).toBeGreaterThan(0);
+    });
+  it("is lifted by a later final that is clear", async () => {
+    const o: T9Options = { viewer: { on: motion } };
+    const r = await t9Rig(o);
+    await render(r);
+    expect(await held(r)).toBe(true);
+    delete o.viewer!.on;
+    await render(r);
+    expect(await held(r)).toBe(false);
   });
 });
