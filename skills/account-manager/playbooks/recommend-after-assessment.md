@@ -95,6 +95,10 @@ the summary, in one line.
 
 ## Decision points
 
+- A figure the client brief marks "Not known:" is no value, never 0
+  and never a placeholder: do not compute with it, carry the "Not
+  known:" and who is asked into your own document, and say what the
+  work does meanwhile.
 - Fewer than nine signed assessments: stop; do not send reviewers a
   partial draft.
 - The client's media budget is not stated: tiers start from the

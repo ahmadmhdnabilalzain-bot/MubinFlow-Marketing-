@@ -52,6 +52,10 @@ The plan is written twice (order of work in the hand-offs standard).
 12. **Submit to the Account Manager** for sign-off. Done on sign-off.
 
 ## Decision points
+- A figure the client brief marks "Not known:" is no value, never 0
+  and never a placeholder: do not compute with it, carry the "Not
+  known:" and who is asked into your own document, and say what the
+  work does meanwhile.
 - **Offline outcome rule.** If more than about 30% of outcomes arrive by
   phone or WhatsApp `[judgment]`, plan call tracking and a click-to-chat
   parameter first; web events alone will mislead.

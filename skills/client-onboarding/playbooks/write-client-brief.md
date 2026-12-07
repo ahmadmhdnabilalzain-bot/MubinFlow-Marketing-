@@ -6,8 +6,9 @@ way (or its date is set). Inputs: the intake files, links and notes,
 triage note, observed data, and the set-up (profile, content choice,
 settings). The `proposal` too, only for a client who came by one; a
 self-serve client has none, and the brief starts once the intake is
-stored and the set-up is whole. A budget may still be absent: write
-"Not known:" for it, never zero.
+stored and the set-up is whole. A budget, a baseline, a rate, a target
+or a date may still be absent: write "Not known:", what would make it
+known and who is asked; never zero, never a placeholder.
 Output: `client-brief` using
 [the template](../templates/client-brief.md).
 
@@ -58,8 +59,8 @@ Output: `client-brief` using
 - The goal cannot be reached at the stated budget: say so plainly in
   section 5; do not soften it to keep the client comfortable.
 - A section cannot be filled: write "Not known:" with how it will
-  be found; never delete the section. Ask once if work depends on it,
-  otherwise record the assumption and continue.
+  be found and who is asked; never delete the section. Ask once if
+  work depends on it, otherwise record the assumption and continue.
 
 ## Quality gate
 

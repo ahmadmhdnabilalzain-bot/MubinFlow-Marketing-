@@ -134,6 +134,7 @@ export * from "./marketing-product-result";
 export * from "./marketing-product-review";
 export * from "./marketing-product-stored";
 export * from "./marketing-product-switch";
+export * from "./marketing-promises";
 export * from "./marketing-registry";
 export * from "./marketing-site-address";
 export * from "./marketing-stage-convert";
