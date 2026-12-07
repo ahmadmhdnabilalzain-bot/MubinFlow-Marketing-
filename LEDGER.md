@@ -2075,3 +2075,17 @@ The owner's words are in
   that is not content (website, conversion, email and messaging):
   each is its own line at five times its own cost, until the
   owner says otherwise.
+
+### 4bj. The example client, and no waiting for keys (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-52.md`.
+
+- **One client is the example for every phase.** The owner named
+  it; its name and address stay outside the repository. Each
+  phase's proof is run on it.
+- **The builds do not wait for keys.** Each phase is built, joined
+  and merged on stand-ins; what a key would prove is listed as
+  waiting, and the phase is still confirmed as built.
+- **After every phase**: the lead confirms the phase's completion
+  and merge to the owner and updates `HANDOVER.md`.
