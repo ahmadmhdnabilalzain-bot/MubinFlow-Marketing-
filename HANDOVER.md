@@ -166,6 +166,24 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
+**PHASE 1 IS BUILT, MERGED AND PROVED AS FAR AS A PUBLIC SITE
+ALLOWS (2026-12-07, 08:30 UTC).** Every build unit of Phase 1 is
+in the lead branch after the lead's own full check. Its proof ran
+on the example client with real models and no key: from a website
+address alone the product's agents made and signed the brief (as
+awaiting the client), the client's questions, the access
+checklist, the research dossier, nine assessments, the internal
+win plan (four reviewers) and the agency's recommendation (six
+reviewers, signed on its second version), which now waits for the
+client's approval: 48 agent runs, 74 US dollars of model time,
+measured by `tools/run-costs.mjs`. The run's documents are kept
+outside the repository and were given to the owner. NOT PROVED,
+waiting for keys: the client's own figures through Meta, the
+leaders' public figures through Google and the data provider,
+and therefore targets with numbers (each tier's targets were
+left empty, not invented). The tiers carry no price: the product
+refuses to price a real client from a demonstration cost.
+
 **Read this block first (2026-12-06, late).** The owner restated
 the whole plan in six phases (`LEDGER.md` 4bd, 4be;
 `docs/direction/2026-12-06-owner-direction-49.md`). The plan and
@@ -435,6 +453,14 @@ proof on the owner's own company.
   `claude/p1-use-2` (leaders' figures required only where a
   source can read them now; the win plan may rest on observed
   facts and is never blocked for want of a source).
+- MERGED 2026-12-07 08:25 UTC after the lead's check: the fourth
+  reviewer fix of `claude/p1-use-2` (a study document is reviewed
+  by every reviewer its row names, whatever the client's scope;
+  a reviewer excused by scope is named to the signer),
+  `claude/p6-app` to its final tip (the unsubscribe page, the
+  payment call-back through the host), `claude/p-roster-chain`
+  round two (landing page builds, QA reports and email campaigns
+  each have a starter; no catalogued document is without one).
 - A client who gives only a website was run with real models and
   stopped at the brief (returned twice, then blocked on the zone
   field). The fix is `docs/briefs/p2-brief-from-a-website.md` on
