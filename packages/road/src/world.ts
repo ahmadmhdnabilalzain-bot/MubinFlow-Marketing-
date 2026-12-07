@@ -57,7 +57,7 @@ export async function openWorld(o: RoadOptions) {
   const said: { tool: string; text: string }[] = [];
   const c = parseConfig(o.config ?? ROAD_CONFIG);
   if (!c.ok) throw new Error(c.message);
-  const r = await buildHost(c.config, { db: o.db, env: ENV, clock: time,
+  const r = await buildHost(c.config, { db: o.db, env: ENV,
     now: () => time.ms(), root: ROOT, session: scriptedSession(seen, said),
     http: (o.http ?? {}) as never, sleep: async () => undefined });
   if (!r.ok) throw new Error(r.message);

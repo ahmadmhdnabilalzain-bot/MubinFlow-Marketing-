@@ -15,7 +15,7 @@ import type { World } from "./world";
 /** The service of the worker process, over the host. */
 export function openService(w: World) {
   return createService({ host: serviceHost(w.h), jobs: serviceJobs(w.h),
-    records: pgRecords(w.h.db), owner: "road-service" });
+    records: pgRecords(w.h.db, w.h.time.iso), owner: "road-service" });
 }
 export type Service = ReturnType<typeof openService>;
 

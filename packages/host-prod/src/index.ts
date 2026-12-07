@@ -24,3 +24,5 @@ export { hostServices, type HostServices, type ServicesOptions }
   from "./services";
 export { signupOf, PLACEHOLDER_SUPPLIER, type SignupWorld }
   from "./signup";
+export { signInWithRows, syncRows, resyncPlatform, withCapabilities, rowsFor,
+  type LimitOf, type Quota } from "./capabilities";
