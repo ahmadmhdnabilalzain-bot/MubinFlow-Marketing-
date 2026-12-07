@@ -77,11 +77,17 @@ ceilings); `production-plan` destinations. Dated field facts:
 
 - The estimate exceeds the reserve by under 10 per cent: trim a duration
   before asking for money [judgment].
-- A 4K master requested by the brief: check the destination; if the
-  platform re-encodes to 1080p, deliver 1080p [judgment]; the platform's
-  own limits are in `platform-specs`.
-- Funds on the account expire one year after they are added: not a plan
-  matter, but never prepay a quarter's generation for one client [S19].
+- Over by more, with every film at the needed tier, the levers in order of
+  least harm [judgment]:
+  1. a film from words replaced by a film from a still;
+  2. duration cut to the beats;
+  3. attempts 2 to 1 on assets whose risk score is 0 (a refusal then
+     versions the plan);
+  4. resolution lowered, but only to the destination's ceiling;
+  5. an asset dropped.
+  Never cut the stills that gate the films, and never lower an estimate
+  to fit. List each lever's saving and its effect for the Creative
+  Director to choose.
 
 ## Quality gate
 

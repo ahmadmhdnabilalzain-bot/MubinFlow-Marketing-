@@ -60,7 +60,12 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
 - Two models in one piece (a still from one, motion from another): the
   still is the anchor; test that the second model keeps the product.
 - The client supplies one low-quality picture: ask for more pictures (the
-  piece is held) rather than invent the sides [judgment].
+  piece is held) rather than invent the sides [judgment]. Ask for the
+  original files sent as documents, since a chat app's photo send
+  compresses them, or the packaging artwork file from their printer. Do
+  not enlarge a small picture to reach 1,500 px: enlarging adds no label
+  detail [judgment]. While it is held, the plate (the scene with an empty
+  place for the product) can proceed.
 - A character whose likeness is a real person's: consent first, and a
   trained character (Soul ID) is a likeness [S23]; see [people and
   consent](people-and-consent.md).
