@@ -1,0 +1,271 @@
+{
+  "leafId": "cafe",
+  "cityId": "dubai",
+  "label": "leaders on these signals, as read on 2026-12-06; to be read again by 2027-03-06",
+  "readOn": "2026-12-06",
+  "readAgainBy": "2027-03-06",
+  "grades": [
+    {
+      "grade": "not known",
+      "leaders": [
+        {
+          "rank": 1,
+          "placeId": "c1",
+          "name": "HEAL",
+          "chain": false,
+          "score": 0.713,
+          "keptFrom": "all",
+          "evidence": [
+            {
+              "kind": "rating",
+              "value": "4.7, review count not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "query",
+              "value": "web search: best specialty coffee shops Dubai (Foursquare score out of 10 halved; editorial lists)",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "seen-in",
+              "value": "search",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "place",
+              "value": "address not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "licence",
+              "value": "not checked",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "following",
+              "value": "no official way gave it",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "signals",
+              "value": "{\"adjusted\":0.923,\"standing\":0.333,\"following\":0}",
+              "readOn": "2026-12-06"
+            }
+          ],
+          "tier": "same kind and grade",
+          "grade": "not known",
+          "gradeBasis": "no price level, published price or classification shown",
+          "study": null
+        },
+        {
+          "rank": 2,
+          "placeId": "c2",
+          "name": "Cypher Urban Roastery",
+          "chain": false,
+          "score": 0.713,
+          "keptFrom": "all",
+          "evidence": [
+            {
+              "kind": "rating",
+              "value": "4.7, review count not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "query",
+              "value": "web search: best specialty coffee shops Dubai (Foursquare score out of 10 halved; editorial lists)",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "seen-in",
+              "value": "search",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "place",
+              "value": "address not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "licence",
+              "value": "not checked",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "following",
+              "value": "no official way gave it",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "signals",
+              "value": "{\"adjusted\":0.923,\"standing\":0.333,\"following\":0}",
+              "readOn": "2026-12-06"
+            }
+          ],
+          "tier": "same kind and grade",
+          "grade": "not known",
+          "gradeBasis": "no price level, published price or classification shown",
+          "study": null
+        },
+        {
+          "rank": 3,
+          "placeId": "c3",
+          "name": "The Coffee Lab",
+          "chain": false,
+          "score": 0.713,
+          "keptFrom": "all",
+          "evidence": [
+            {
+              "kind": "rating",
+              "value": "4.65, review count not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "query",
+              "value": "web search: best specialty coffee shops Dubai (Foursquare score out of 10 halved; editorial lists)",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "seen-in",
+              "value": "search",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "place",
+              "value": "address not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "licence",
+              "value": "not checked",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "following",
+              "value": "no official way gave it",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "signals",
+              "value": "{\"adjusted\":0.923,\"standing\":0.333,\"following\":0}",
+              "readOn": "2026-12-06"
+            }
+          ],
+          "tier": "same kind and grade",
+          "grade": "not known",
+          "gradeBasis": "no price level, published price or classification shown",
+          "study": null
+        },
+        {
+          "rank": 4,
+          "placeId": "c4",
+          "name": "The Espresso Lab",
+          "chain": false,
+          "score": 0.713,
+          "keptFrom": "all",
+          "evidence": [
+            {
+              "kind": "rating",
+              "value": "4.6, review count not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "query",
+              "value": "web search: best specialty coffee shops Dubai (Foursquare score out of 10 halved; editorial lists)",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "seen-in",
+              "value": "search",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "place",
+              "value": "address not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "licence",
+              "value": "not checked",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "following",
+              "value": "no official way gave it",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "signals",
+              "value": "{\"adjusted\":0.923,\"standing\":0.333,\"following\":0}",
+              "readOn": "2026-12-06"
+            }
+          ],
+          "tier": "same kind and grade",
+          "grade": "not known",
+          "gradeBasis": "no price level, published price or classification shown",
+          "study": null
+        },
+        {
+          "rank": 5,
+          "placeId": "c5",
+          "name": "RAW Coffee Company",
+          "chain": false,
+          "score": 0.713,
+          "keptFrom": "all",
+          "evidence": [
+            {
+              "kind": "rating",
+              "value": "4.55, review count not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "query",
+              "value": "web search: best specialty coffee shops Dubai (Foursquare score out of 10 halved; editorial lists)",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "seen-in",
+              "value": "search",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "place",
+              "value": "address not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "licence",
+              "value": "not checked",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "following",
+              "value": "no official way gave it",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "signals",
+              "value": "{\"adjusted\":0.923,\"standing\":0.333,\"following\":0}",
+              "readOn": "2026-12-06"
+            }
+          ],
+          "tier": "same kind and grade",
+          "grade": "not known",
+          "gradeBasis": "no price level, published price or classification shown",
+          "study": null
+        }
+      ],
+      "independents": 5,
+      "chains": 0,
+      "independentsBeside": [],
+      "short": false,
+      "shortNote": "",
+      "widened": [],
+      "field": null
+    }
+  ],
+  "sourceNotes": [
+    "maps source (file)",
+    "review count unknown: kept, rating fully shrunk",
+    "some of the five tie on score: their order is not meaningful"
+  ]
+}

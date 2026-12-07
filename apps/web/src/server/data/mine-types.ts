@@ -1,0 +1,49 @@
+// What the client's pages are given: plain data, made through the
+// services and ports with the signed-in person's seat.
+export type PostView = {
+  id: string; platform: string; kind: string; words: string;
+  media: string[]; dueAt: string; state: string;
+};
+
+export type AskDoc = {
+  type: "document"; id: string; artifact: string; name: string;
+  version: number; move: string; tier: boolean; period?: string;
+  key?: string; date: string; body: Record<string, unknown>;
+  why: string;
+};
+
+export type AskPiece = {
+  type: "piece"; action: string; hash: string; why: string;
+  post: PostView;
+};
+
+export type AskOther = {
+  type: "other"; action: string; hash: string; what: string;
+  why: string;
+};
+
+export type Ask = AskDoc | AskPiece | AskOther;
+
+/** One kind of content and how many of it a tier buys each week. */
+export type Tier = {
+  tier: "lean" | "standard" | "ambitious"; monthlyContent: string;
+  monthlyBoosting: string; buys: { kind: string; perWeek: number }[];
+  leavesOut: string[];
+};
+
+export type StepState = {
+  business: boolean; files: boolean; platforms: boolean;
+  content: boolean; budgets: boolean; people: boolean;
+};
+
+export type SetupView = {
+  period: string; steps: StepState;
+  business: { en: string; ar: string; sector: string; languages: string[];
+    where: string };
+  files: { purpose: string; ref: string }[];
+  website: string; notes: string;
+  links: { platform: string; url: string; found: boolean }[];
+  content: { mode: "boxes" | "experts" | null; kinds: string[] };
+  budgets: { contentCreating: string; boostingAndOthers: string };
+  replies: "client" | "agents" | null; silence: number | null;
+};

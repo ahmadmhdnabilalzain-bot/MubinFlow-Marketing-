@@ -122,4 +122,20 @@ describe("what the address may hold", () => {
     expect(r.headers()["strict-transport-security"]).toContain("max-age");
     await ctx.close();
   }, 120_000);
+
+  it("holds the same for a client's own pages", async () => {
+    const { p, ctx } = await page("owner");
+    for (const path of ["/client/piece/%20x", "/client/piece/a%00b",
+      "/client/piece/..%2f..", "/client/piece/%2F"]) {
+      const r = await p.goto(`${app.url}${path}`);
+      expect(r?.status(), path).toBe(404);
+    }
+    const ok = await ctx.request.get(`${app.url}/client`);
+    const csp = ok.headers()["content-security-policy"] ?? "";
+    expect(csp).toMatch(/nonce-[A-Za-z0-9+/=]+/);
+    expect(csp).toContain("frame-ancestors 'none'");
+    const a = await ctx.request.get(`${app.url}/client/waiting`);
+    expect(a.headers()["content-security-policy"]).toBeTruthy();
+    await ctx.close();
+  }, 120_000);
 });

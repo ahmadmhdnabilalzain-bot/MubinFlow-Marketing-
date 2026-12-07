@@ -23,3 +23,10 @@ export function artifactParam(raw: string): string {
 export function versionParam(raw: string): number {
   return VERSION.test(raw) ? Number(raw) : notFound();
 }
+
+const ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$/;
+
+export function idParam(raw: string): string {
+  const v = decode(raw);
+  return ID.test(v) ? v : notFound();
+}

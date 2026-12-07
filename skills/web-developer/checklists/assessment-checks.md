@@ -19,7 +19,7 @@ Each item passes or fails on evidence.
       delivery, backups, domain ownership and anything behind a
       login, each with why and what would let it be judged.
 - [ ] No form was filled, no login tried, no cookie kept.
-- [ ] No number is promised as a result; load times say "one lab
+- [ ] No result is guaranteed; load times say "one lab
       look".
 - [ ] Findings that belong to another maker are named to that maker
       in one line, not argued here.

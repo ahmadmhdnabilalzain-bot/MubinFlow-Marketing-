@@ -43,7 +43,7 @@ In the form `- O1: action. Because: F1. Effect: in words. Effort: small.
 Needs: what it waits on. Can start: now.`
 Action: a flow, a sign-up change or a consent fix the customer would meet within
 weeks.
-Because lists finding ids. Effect is in words, never a number promised.
+Because lists finding ids. Effect is in words, no result guaranteed.
 Effort is small, medium or large. Needs is the access, connection or
 answer it waits on. Can start is now, after-connection or needs-client.
 
@@ -74,7 +74,7 @@ the `agency-recommendation`; by a date.
 
 ## Notes for the author
 
-- No number is promised as a result anywhere in the document.
+- No result is guaranteed anywhere in the document.
 - A lab figure is written as "measured once, in a lab".
 - Pass this to the `performance-lead` once the quality gate of the playbook has
   been run.

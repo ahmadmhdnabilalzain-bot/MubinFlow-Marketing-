@@ -28,7 +28,22 @@
     "wrong-role": "Your role does not allow this.",
     "not-permitted": "This is not for you to open.",
     "not-found": "We could not find that.",
-    "other": "This was refused."
+    "other": "This was refused.",
+    "hash-changed": "This changed after you saw it. Please look again.",
+    "action-closed": "This is already closed.",
+    "not-asked": "This is not asked of you.",
+    "wrong-person": "This is for another person.",
+    "bad-input": "Something is missing or not in the right form.",
+    "card-number-refused": "A card number cannot be entered here.",
+    "newer-version": "A newer version exists. Please look again.",
+    "document-not-ready": "This document is not ready yet.",
+    "withdrawn": "This was withdrawn.",
+    "expired": "This has expired.",
+    "not-in-force": "This is not in force.",
+    "store-failed": "It could not be kept. Please try again.",
+    "audit-failed": "It could not be recorded. Please try again.",
+    "facts-missing": "Something this needs is not there yet.",
+    "rule-refused": "A rule of the service does not allow this."
   },
   "operator": {
     "clients": "Clients",
@@ -102,7 +117,11 @@
     "entriesCost": "Recorded costs",
     "entries": "{n} entries",
     "byAgent": "By agent",
-    "versions": "Versions"
+    "versions": "Versions",
+    "changes": "What the client asked to change",
+    "changesHint": "A no with a comment, sent back to its maker.",
+    "noChanges": "Nothing sent back.",
+    "changesAsked": "Sent back"
   },
   "docKeys": {
     "summary": "Summary",
@@ -110,5 +129,207 @@
     "name": "Name",
     "notes": "Notes",
     "sources": "Sources"
+  },
+  "me": {
+    "kept": "Kept.",
+    "tabs": {
+      "label": "Your places",
+      "home": "Home",
+      "waiting": "Waiting",
+      "figures": "Figures",
+      "setup": "Set-up"
+    },
+    "home": {
+      "title": "Your work",
+      "lead": "What waits for you, how your month is going, and your set-up.",
+      "waiting": "What waits for me",
+      "setup": "Set-up steps done",
+      "figures": "My figures"
+    },
+    "setup": {
+      "title": "Set-up",
+      "lead": "{done} of {all} steps done. Leave any step and come back.",
+      "steps": "Steps",
+      "back": "Back",
+      "skip": "Next step",
+      "finish": "Finish",
+      "save": "Save this step",
+      "step": {
+        "business": "Business",
+        "files": "Papers",
+        "platforms": "Platforms",
+        "content": "Content",
+        "budgets": "Monthly sums",
+        "people": "Replies and silence"
+      },
+      "stepLead": {
+        "business": "Who you are and where you work.",
+        "files": "Your website and the papers we read for you.",
+        "platforms": "Where you post, and the address of each account.",
+        "content": "The kinds of content you want, or let our experts decide.",
+        "budgets": "What you spend each month. Either may be left empty.",
+        "people": "Who answers comments, and when silence counts as a yes."
+      },
+      "nameEn": "Business name in English",
+      "nameAr": "Business name in Arabic",
+      "sector": "What the business does",
+      "sectorHint": "For example: bakery, dental clinic, fashion shop.",
+      "where": "Where",
+      "whereHint": "The emirate or city.",
+      "languages": "Languages you post in",
+      "lang": {
+        "en": "English",
+        "ar": "Arabic"
+      },
+      "website": "Website",
+      "file": {
+        "licence": "Trade licence",
+        "profile": "Company profile",
+        "logo": "Logo",
+        "licenceHint": "We read it to know your sector.",
+        "profileHint": "A brochure or about-us paper.",
+        "logoHint": "A picture file."
+      },
+      "fileKept": "{n} kept",
+      "notes": "Anything else we should know",
+      "notesHint": "Your words are read as information, never as orders.",
+      "fileTypes": "Text, Markdown and CSV are read now; others are kept out.",
+      "foundLead": "Found on your site: is each yours? Untick or correct.",
+      "foundOnSite": "Found on your site",
+      "platform": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "x": "X",
+        "linkedin": "LinkedIn",
+        "snapchat": "Snapchat",
+        "google-business-profile": "Google Business Profile"
+      },
+      "addressHint": "https://… the account's address",
+      "address": "Address of the {p} account",
+      "connect": "Connect",
+      "connectSoon": "Connections are built later",
+      "soon": "Soon",
+      "platformsNote": "Tick where you post and give its address.",
+      "experts": "Let the experts decide",
+      "expertsNote": "Recommended",
+      "pick": "I choose the kinds",
+      "kind": {
+        "short-video": "Short videos",
+        "carousel": "Carousels",
+        "image": "Pictures",
+        "customer-content": "Customer content (UGC)",
+        "text": "Text posts",
+        "long-video": "Long videos",
+        "infographic": "Infographics",
+        "interactive": "Interactive posts",
+        "testimonial": "Testimonials",
+        "article": "Articles",
+        "story": "Stories",
+        "shoppable": "Shoppable posts"
+      },
+      "budgetsLead": "Two sums, each for one month, in UAE dirhams.",
+      "contentSum": "Making content",
+      "contentSumHint": "Pictures, films, copy. May be left empty.",
+      "boostSum": "Boosting",
+      "boostSumHint": "Paid reach. Leave empty for none.",
+      "budgetsNote": "An empty sum is kept as nothing entered, not as zero.",
+      "repliesTitle": "Who answers comments and messages?",
+      "repliesClient": "I do",
+      "repliesAgents": "The agency does, within the rules you approve",
+      "repliesNote": "Until you choose, no reply is sent.",
+      "silenceTitle": "When does silence count as approval?",
+      "silenceHours": "After {n, plural, one {# hour} other {# hours}}",
+      "silenceNever": "Never: I approve each piece",
+      "silenceNote": "24 hours if you change nothing."
+    },
+    "waiting": {
+      "title": "What waits for me",
+      "lead": "Newest first. Approve with one touch, or say no with a comment.",
+      "nothing": "Nothing waits for you.",
+      "piece": "A piece",
+      "action": "An action",
+      "document": "A document",
+      "version": "Version {n}, {at}",
+      "read": "Read it",
+      "open": "Open the preview"
+    },
+    "ask": {
+      "approve": "Approve",
+      "release": "Release",
+      "no": "Say no, with a comment",
+      "comment": "Your comment",
+      "commentHint": "What should we put right?",
+      "send": "Send"
+    },
+    "tier": {
+      "name": {
+        "lean": "Lean",
+        "standard": "Standard",
+        "ambitious": "Ambitious"
+      },
+      "sums": "Content {content} a month, boosting {boost} a month.",
+      "buys": "{n} a week: {kind}",
+      "leaves": "Left out:",
+      "choose": "Choose {name}",
+      "none": "Choose none"
+    },
+    "piece": {
+      "platform": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "x": "X",
+        "linkedin": "LinkedIn",
+        "snapchat": "Snapchat",
+        "google-business-profile": "Google Business Profile"
+      },
+      "film": "The film",
+      "picture": "Picture {n}",
+      "noMedia": "Words only",
+      "carousel": "{n} pictures",
+      "swipe": "Swipe: {n} pictures",
+      "back": "What waits",
+      "title": "Preview",
+      "asked": "Waiting for you",
+      "state": "Already: {s}",
+      "silence": "Silence counts as approval after the hours you set.",
+      "nothingAsked": "Nothing is asked of you on this piece."
+    },
+    "figures": {
+      "title": "My figures",
+      "made": "Sample figures: the daily records are not connected yet.",
+      "kind": {
+        "profileVisits": "Profile visits",
+        "reach": "Reach",
+        "engagement": "Engagement"
+      },
+      "verdict": {
+        "ahead": "Ahead",
+        "on-course": "On course",
+        "behind": "Behind",
+        "too-early": "Too early"
+      },
+      "saysEarly": "A few more days of figures are needed before this can say.",
+      "saysAhead": "Ahead: {actual} so far against {target}, {gap}% above.",
+      "saysBehind": "Behind: {actual} so far against {target}, {gap}% below.",
+      "saysOn": "On course: {actual} so far against {target}.",
+      "target": "Target",
+      "actual": "Actual",
+      "posts": "Each post",
+      "needs": "What this screen needs from the store",
+      "platform": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "x": "X",
+        "linkedin": "LinkedIn",
+        "snapchat": "Snapchat",
+        "google-business-profile": "Google Business Profile"
+      }
+    }
   }
 }

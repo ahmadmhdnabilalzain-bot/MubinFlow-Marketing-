@@ -172,3 +172,11 @@ async function rescope(s: MarketingStoreOps, a: MarketingDocumentArgs,
     + "the chosen tier and the scope is worked out again" } })
     : marketingActRefuse("store-failed", w.message);
 }
+
+/** The client sends a document back to its maker, with the plan's own
+ * documents included: sending back approves nothing, so the rule that
+ * the plan alone approves them does not stand in its way. */
+export const marketingReturnDocument = (
+  s: MarketingStoreOps, a: MarketingDocumentArgs,
+) => applied(s, { ...a, via: "plan" }, () => [{ kind: "client-return",
+  name: a.signer.name, role: a.signer.role, date: a.today }]);

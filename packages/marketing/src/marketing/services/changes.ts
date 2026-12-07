@@ -1,0 +1,106 @@
+// The client owner says no to a piece or a document, with a comment.
+// A piece goes back to its maker as changes-requested and leaves the
+// client's queue; a document goes back through the status machine. The
+// comment is kept as a record the maker and the operator read, and an
+// audit entry says who asked.
+import type { MarketingSigner } from "@payroll/contract";
+import { marketingOk, type MarketingStoreOps } from "../ports";
+import {
+  marketingDoor, marketingKeyedId, marketingRefuseInternal,
+  marketingSafely,
+} from "./common";
+import { MarketingChangesIn } from "./changes-input";
+import { marketingReturnDocument } from "./queue-document";
+import { marketingAuditSigner, marketingSeat, marketingTx,
+} from "./queue-seat";
+import {
+  marketingActRefuse, type MarketingActAnswer, type MarketingActPorts,
+} from "./queue-types";
+
+type Ports = MarketingActPorts;
+type In = NonNullable<ReturnType<typeof MarketingChangesIn.parse>>;
+const OWNER = ["client-owner"] as const;
+const OPEN = ["stored", "held", "awaiting-holder"];
+const SENDABLE = ["draft", "ready", "scheduled"];
+
+/** Makes the service that sends things back. */
+export function marketingChanges(ports: Ports) {
+  return {
+    /** Says no to a piece or a document, with a comment. */
+    ask: (i: unknown) => marketingSafely(() => ask(ports, i),
+      marketingRefuseInternal),
+  };
+}
+
+/** The service that sends things back. */
+export type MarketingChanges = ReturnType<typeof marketingChanges>;
+
+type Go = { s: MarketingStoreOps; i: In; signer: MarketingSigner;
+  now: string; today: string };
+
+type Moved = MarketingActAnswer<{ post: string }>;
+
+async function piece(g: Go, action: string): Promise<Moved> {
+  const a = await g.s.get(g.i.client, "action", action);
+  if (!a.ok) return marketingActRefuse("not-found", "no such action");
+  const act = a.record;
+  if (!OPEN.includes(act.state) || act.payload.type !== "post"
+    || act.allowedBy.by !== "awaiting" || act.allowedBy.person !== "client") {
+    return marketingActRefuse("not-asked", "this piece is not asked of "
+      + "the client now");
+  }
+  const p = await g.s.get(g.i.client, "post", act.payload.ref);
+  if (!p.ok) return marketingActRefuse("not-found", "no such piece");
+  if (!SENDABLE.includes(p.record.state)) {
+    return marketingActRefuse("action-closed", "the piece has gone on");
+  }
+  const w = await g.s.replace(g.i.client, "post",
+    { ...p.record, state: "changes-requested" }, p.version);
+  const x = await g.s.replace(g.i.client, "action",
+    { ...act, state: "cancelled" }, a.version);
+  if (!w.ok || !x.ok) return marketingActRefuse("store-failed",
+    "the piece could not be sent back");
+  return marketingOk({ post: act.payload.ref });
+}
+
+async function document(g: Go, about: Extract<In["about"],
+  { type: "document" }>): Promise<Moved> {
+  const r = await marketingReturnDocument(g.s, { client: g.i.client,
+    signer: g.signer, today: g.today, artifact: about.artifact,
+    version: about.version, proof: "returned with a comment",
+    ...(about.period ? { period: about.period } : {}),
+    ...(about.key ? { key: about.key } : {}) });
+  return r.ok ? marketingOk({ post: "" }) : r;
+}
+
+async function ask(p: Ports, input: unknown):
+  Promise<MarketingActAnswer<{ id: string }>> {
+  const d = marketingDoor(MarketingChangesIn, input);
+  if (!d.ok) return d;
+  const i = d.value;
+  const seat = await marketingSeat(p, i.session, i.client, OWNER);
+  const day = await p.clock.localDate();
+  if (!seat.ok) return seat;
+  if (!day.ok) return marketingActRefuse("no-clock", day.message);
+  const tx = await marketingTx(p.store, i.client, async (s) => {
+    const g = { s, i, signer: seat.signer, now: seat.now, today: day.date };
+    const moved = i.about.type === "piece"
+      ? await piece(g, i.about.action) : await document(g, i.about);
+    if (!moved.ok) return moved;
+    const w = await s.create(i.client, "client-change", { id: i.id,
+      client: i.client, by: seat.signer, about: i.about.type === "piece"
+        ? { type: "piece", post: moved.post, action: i.about.action }
+        : i.about,
+      wordsData: i.wordsData, at: seat.now });
+    return w.ok || w.code === "exists" ? marketingOk({})
+      : marketingActRefuse("store-failed", w.message);
+  });
+  if (!tx.ok) return tx as never;
+  const refers = i.about.type === "piece" ? i.about.action
+    : marketingKeyedId("document", i.client, i.about.artifact,
+      String(i.about.version));
+  const a = await marketingAuditSigner(p, i.client, seat.signer, seat.now,
+    i.about.type === "piece" ? "release" : "move", [refers],
+    marketingKeyedId("audit-changes", i.client, i.id));
+  return a.ok ? marketingOk({ id: i.id }) : a;
+}
