@@ -1,8 +1,7 @@
 // The host, chosen by configuration and opened once for the process.
-import path from "node:path";
-import { pathToFileURL } from "node:url";
 import type { HostKit } from "./kit";
 import { readConfig, type AppConfig } from "./config";
+import { loadServer } from "./load";
 
 type Slot = { kit?: Promise<HostKit>; config?: AppConfig };
 const slot = globalThis as unknown as { __mubin?: Slot };
@@ -16,13 +15,6 @@ export function config(): AppConfig {
   const c = readConfig();
   if (!c.ok) throw new ConfigError(c.message);
   return (state.config = c.config);
-}
-
-/** Loads one host adapter by its file address. */
-async function adapter<T>(name: string): Promise<T> {
-  const file = path.join(process.cwd(), "src", "server", name);
-  return await import(/* webpackIgnore: true */
-    /* turbopackIgnore: true */ pathToFileURL(file).href) as T;
 }
 
 /** The payment call-back, applied by the sign-up service once the kit
@@ -41,10 +33,10 @@ async function open(): Promise<HostKit> {
   // they are loaded by Node as they are (the scripts set `--import
   // tsx`) and never bundled: the address is opaque to the bundler.
   const k = c.host.kind === "prod"
-    ? await (await adapter<{ openProdKit(f: string, o: object):
+    ? await (await loadServer<{ openProdKit(f: string, o: object):
     Promise<HostKit | { error: string }> }>("host-prod.ts"))
       .openProdKit(c.host.file, { callback })
-    : await (await adapter<{ openFileKit(f: string):
+    : await (await loadServer<{ openFileKit(f: string):
     Promise<HostKit | { error: string }> }>("host-file.ts"))
       .openFileKit(c.host.folder);
   if ("error" in k) throw new ConfigError(k.error);

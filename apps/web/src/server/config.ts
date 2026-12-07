@@ -33,6 +33,11 @@ export function readConfig(env: Env = process.env):
     return { ok: false, message: "MARKETING_HOST_CONFIG names the "
       + "production host's configuration file; it is unset." };
   }
+  if (env.MARKETING_AUTH === "scripted"
+    && env.NODE_ENV === "production") {
+    return { ok: false, message: "The scripted sign-in is refused in "
+      + "production: unset MARKETING_AUTH." };
+  }
   const flag = env.MARKETING_DEV_SIGNIN === "1";
   if (flag && env.NODE_ENV === "production") {
     return { ok: false, message: "The development sign-in is refused in "

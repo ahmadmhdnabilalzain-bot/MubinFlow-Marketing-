@@ -7,6 +7,9 @@ import { kit } from "./host";
 import type { Reader } from "./access";
 
 export const SESSION_COOKIE = "mf_session";
+/** Holds the PKCE verifier between the link sent and the code that
+ * comes back: this browser only, ten minutes. */
+export const PKCE_COOKIE = "mf_pkce";
 
 export type Seat = {
   session: string; signer: MarketingSigner;
