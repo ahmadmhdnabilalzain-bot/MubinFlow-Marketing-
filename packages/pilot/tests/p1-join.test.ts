@@ -45,7 +45,8 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
     link: { instagram: { env: "CLIENT_META" } },
     provider: { env: "PROVIDER_TOKEN" },
     google: { env: "GOOGLE_KEY", headerRead: ["places" as const] },
-    http: { meta: meta.http, provider: prov.http, google: goog.http } };
+    http: { meta: meta.http as never, provider: prov.http,
+      google: goog.http } };
   const state: { pilot?: Awaited<ReturnType<typeof open>>;
     host?: Awaited<ReturnType<typeof toolsFor>> } = {};
 
