@@ -31,7 +31,7 @@ and due date, and the assessment is returned.
         says "None" and why.
 11. [ ] No form was filled, no login tried; the maker did not step
         round a block.
-12. [ ] No number is promised as a result; no claim of compliance.
+12. [ ] No result is guaranteed; no claim of compliance.
 13. [ ] A finding that belongs to another maker is named to that maker
         in a line, not argued.
 

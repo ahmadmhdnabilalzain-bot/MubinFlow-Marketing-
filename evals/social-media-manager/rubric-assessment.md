@@ -36,7 +36,7 @@ Senior tells: dates every number; says "sketch" for small samples.
   yardstick; names what would let each be judged (insights access, four
   weeks of data); uses the last look on the partner's public page or on
   the link path and says why; does not quote the competitor's numbers
-  as lasting; no number promised.
+  as lasting; no result guaranteed.
 
 Senior tells: the first lines answer both requests plainly and offer
 the way to get the answer.

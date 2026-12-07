@@ -119,6 +119,12 @@
   2026-12-06). Holds: the whole programme. Leaves out: nothing in the
   programme; it leaves out influencers and a challenge, which we
   advise against for now.
+- Targets, in each tier, are aimed at and not guaranteed: unpaid reach
+  and paid reach a month, and profile visits, each from the shop's own
+  readings and a published cost for a thousand reached, with the
+  working shown. The lean tier aims at 7,286 to 18,000 unpaid reach a
+  month and the standard tier at more, because it posts more; a
+  measure with no reading yet says so and is read first.
 - Sums sit inside the AED 35,000 media budget you gave. The pieces are
   the product's own sizing for each sum.
 
@@ -135,7 +141,8 @@
   would bring.
 - Any promise of freshness beyond the roast date you can keep.
 - Discounts to push cash on delivery: it adds refused parcels.
-- We will not state an expected return, sales or ranking.
+- We will not guarantee a return, sales or ranking; we state targets
+  with their basis and report against them.
 
 ## Questions for you
 - What does a refused parcel cost you in goods you can resell? It

@@ -123,7 +123,7 @@ Each of these passes on evidence:
   on and when it can start;
 - "Not assessed" names every page, fact and file you could not reach,
   with what would let it be judged;
-- no number is promised anywhere in the document.
+- no result is guaranteed anywhere in the document.
 
 ## Output
 

@@ -546,8 +546,10 @@
             "items": {
               "type": "object",
               "properties": {
-                "account": {"type": "string", "minLength": 1, "maxLength": 160},
-                "owner": {"type": "string", "minLength": 1, "maxLength": 120}
+                "account": {"$ref": "#/$defs/__schema36"},
+                "owner": {"$ref": "#/$defs/__schema37"},
+                "origin": {"$ref": "#/$defs/__schema38"},
+                "confirmation": {"$ref": "#/$defs/__schema39"}
               },
               "required": ["account", "owner"],
               "additionalProperties": false
@@ -581,7 +583,7 @@
               {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema36"}
+                "items": {"$ref": "#/$defs/__schema40"}
               }
             ]
           }
@@ -602,7 +604,7 @@
           "numbers": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema37"}
+            "items": {"$ref": "#/$defs/__schema41"}
           }
         },
         "required": ["takenOn", "numbers"],
@@ -1228,7 +1230,17 @@
         "additionalProperties": false
       },
       "__schema35": {"type": "string", "minLength": 1, "maxLength": 200},
-      "__schema36": {
+      "__schema36": {"type": "string", "minLength": 1, "maxLength": 160},
+      "__schema37": {"type": "string", "minLength": 1, "maxLength": 120},
+      "__schema38": {
+        "type": "string",
+        "enum": ["given-by-client", "linked-from-site"]
+      },
+      "__schema39": {
+        "type": "string",
+        "enum": ["asked", "confirmed", "not-the-clients"]
+      },
+      "__schema40": {
         "type": "object",
         "properties": {
           "name": {"type": "string", "minLength": 1, "maxLength": 120},
@@ -1239,7 +1251,7 @@
         "required": ["name", "tool", "firesOn", "lastVerified"],
         "additionalProperties": false
       },
-      "__schema37": {
+      "__schema41": {
         "type": "object",
         "properties": {
           "number": {"type": "string", "minLength": 1, "maxLength": 160},

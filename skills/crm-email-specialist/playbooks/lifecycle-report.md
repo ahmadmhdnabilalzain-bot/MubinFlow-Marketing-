@@ -43,7 +43,7 @@ one for open decisions.
 ## Quality gate
 
 Every figure defined and dated; Apple caveat on opens; one decision
-requested; no number from a vendor benchmark presented as a target.
+requested; a vendor benchmark is a target only with its address and date.
 
 ## Output
 

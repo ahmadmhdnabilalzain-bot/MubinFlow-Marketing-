@@ -42,6 +42,19 @@ target (unit); basis. Definitions are in the shared measurement pack.
 - Landing page conversion (diagnostic): `generate_lead`; GA4; target Not
   known: baseline read on 2027-01-26; basis: history.
 
+## Growth targets
+Tier chosen: standard. The rows are the targets record's, unchanged.
+- Unpaid reach, instagram: baseline 6,000 (28 days to 2027-01-04,
+  scaled to 30); aimed at 7,286 to 18,000 in each of the three months;
+  basis: posts a week by kind times the reach of one own post (median
+  to best). Read by the analyst, weekly.
+- Paid reach, instagram: no reading yet: the first reading is the
+  baseline; aimed at 25,000 to 41,667 a month from the boosting sum
+  over a published cost for a thousand reached.
+- Profile visits, instagram: baseline 140; paid part and unpaid part
+  shown apart; basis: reach times the client's own ratio of visits.
+- No basis yet: none open.
+
 ## Events
 Events to expect and what should exist: none exist today; all four are
 built by 2027-01-12. Names follow the measurement pack's event taxonomy.
