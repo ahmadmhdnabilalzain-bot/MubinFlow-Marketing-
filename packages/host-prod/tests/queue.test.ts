@@ -5,7 +5,7 @@ import {
 import { CLIENT, freshDb, host } from "./kit";
 
 const MIN = 60_000;
-const hand = (start = Date.UTC(2026, 11, 7, 6)) => {
+const hand = (start = Date.now() + MIN) => {
   let t = start;
   return Object.assign(() => t, { add: (x: number) => { t += x; } });
 };
