@@ -1,7 +1,10 @@
+import { marketingStepsOf } from "../../marketing/src/marketing/services/orchestrator-steps";
+import { marketingPlanSlots } from "@payroll/engine/marketing";
+import { marketingReadView } from "@payroll/marketing/marketing";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { freshDb } from "../../host-prod/tests/kit";
 import {
-  accountBook, decide, openClient, openSignup, openWorld, scriptedStripe, scriptedXVendor, type SignupWorld,
+  accountBook, decide, openClient, openSignup, openWorld, scriptedStripe, scriptedTikTok, scriptedXVendor, type SignupWorld,
   type World,
 } from "../src";
 
@@ -13,10 +16,12 @@ let session = "";
 let followers = 120;
 const x = scriptedXVendor(() => followers);
 const stripe = scriptedStripe("whsec_0001");
+const videos: object[] = [];
+const tt = scriptedTikTok(() => videos, () => followers);
 
 beforeAll(async () => {
   w = await openWorld({ db: await freshDb(), start: START,
-    http: { x: x.http, stripe: stripe.http } });
+    http: { x: x.http, tiktok: tt.http, stripe: stripe.http } });
   s = await openSignup(w);
 });
 afterAll(async () => { await w.stop(); });
@@ -65,6 +70,19 @@ describe("the road", () => {
 });
 
 describe("the platforms", () => {
+  it("3a. the client links TikTok through its sign-in", async () => {
+    const si = (w.h.built.signIn as Record<string, any>)["tiktok"];
+    const a = await si.address(client, { redirectUri:
+      "https://app.example.test/connect/tiktok" });
+    expect(a.ok, JSON.stringify(a)).toBe(true);
+    const done = await si.complete(w.h.capabilities.link, client, {
+      state: a.state, code: "CODE-123456", accountLabelData: "Rimal",
+      consents: [{ wording: "Allow posting and reading my figures.",
+        givenAt: w.time.iso() }] });
+    expect(done.ok, JSON.stringify(done)).toBe(true);
+    acct.add("Link TikTok", "The client signed in with TikTok.",
+      { client });
+  });
   it("3. the client links X through its sign-in", async () => {
     const si = (w.h.built.signIn as Record<string, any>)["x"];
     const redirect = "https://app.example.test/connect/x";
@@ -82,13 +100,14 @@ describe("the platforms", () => {
 
 const PERIOD = "2026-12";
 let waiting: any[] = [];
+let lastWalk: any;
 async function walk(rounds = 40) {
   let ran = 0, last: any;
   for (let i = 0; i < rounds; i += 1) {
     const r = await w.orchestrator("road-owner").runClient({ client,
       period: PERIOD });
     if (!r.ok) throw new Error(r.message);
-    last = r.walk; ran += r.walk.ran.length; waiting = r.walk.waiting;
+    last = r.walk; lastWalk = r.walk; ran += r.walk.ran.length; waiting = r.walk.waiting;
     if (r.walk.ran.length === 0 && !r.walk.skipped) break;
   }
   return { ran, last };
@@ -189,6 +208,108 @@ describe("the order and the payment", () => {
       + "an invoice was numbered.", { order: o.id, gross: o.grossFils,
       invoice: invs[0]!.number, provider: s.provider });
   });
+});
+
+/** What the client's owner decides for each step that waits. */
+async function answerOwner(skip: (s: any) => boolean = () => false) {
+  const out: string[] = [];
+  const d = { client, period: PERIOD };
+  // the plan screen is approved once, when nothing else is still coming
+  const planOnly = waiting.every((x: any) => x.screen === "plan");
+  let planDone = false;
+  for (const st of waiting) {
+    if (skip(st)) continue;
+    if (st.screen === "plan" && (!planOnly || planDone)) continue;
+    if (st.screen === "plan") planDone = true;
+    const x = st.screen === "plan"
+      ? { kind: "plan", card: "pm_demo_a1" }
+      : st.kind === "client-approve" ? { kind: "approve-document",
+        artifact: st.artifact, version: st.version,
+        ...(st.key ? { key: st.key } : {}) }
+        : st.kind === "release" ? { kind: "release-document",
+          artifact: st.artifact, version: st.version,
+          ...(st.key ? { key: st.key } : {}) } : null;
+    if (!x) { out.push(`? ${st.kind} ${st.artifact}`); continue; }
+    const r: any = await decide(w, d, session, waiting, x);
+    out.push(`${r.ok ? "ok" : "REFUSED " + r.message} ${x.kind} ${
+      st.artifact} v${st.version}`);
+  }
+  return out;
+}
+
+describe("the work after the choice", () => {
+  it("7. the owner answers what waits, round by round", async () => {
+    for (let round = 0; round < 12; round += 1) {
+      const said = await answerOwner();
+      console.log("ROUND", round, JSON.stringify(said));
+      const r = await walk();
+      console.log("WALKOBJ", JSON.stringify({ held: (lastWalk as any)?.held,
+        left: (lastWalk as any)?.left, stopped: (lastWalk as any)?.stopped,
+        keys: Object.keys(lastWalk ?? {}) }).slice(0, 1200));
+      console.log("WAITS", round, r.ran, JSON.stringify(waiting.map(
+        (x: any) => `${x.kind} ${x.artifact} v${x.version}${x.screen
+          ? " [" + x.screen + "]" : ""}`)));
+      if (said.length === 0) break;
+    }
+    const docs = await w.ports.store.list(client, "document");
+    console.log("DOCS", JSON.stringify(docs.ok ? docs.records.map((x: any) =>
+      `${x.record.envelope.artifact}:v${x.record.envelope.version}:${
+        x.record.envelope.status}`) : docs));
+    const cal = await w.ports.store.list(client, "document", (x: any) =>
+      x.envelope.artifact === "content-calendar");
+    const cr: any = cal.ok ? cal.records[0]?.record : null;
+    console.log("CAL", JSON.stringify({ env: cr?.envelope, slots:
+      cr?.body?.postSlots?.map((x: any) => x.id),
+      content: cr?.body?.postContent?.slice(0, 2),
+      keys: Object.keys(cr?.body ?? {}) }).slice(0, 1800));
+    console.log("REFUSALS", JSON.stringify(w.said.filter((x) =>
+      /refused/.test(x.text)).map((x) => x.text.replace(/\\"/g, "'")
+      .slice(60, 500))));
+    const allDocs: any = await w.ports.store.list(client, "document");
+    const rel = allDocs.records.map((x: any) => ({ artifact:
+      x.record.envelope.artifact, version: x.record.envelope.version,
+      status: x.record.envelope.status, period: x.record.envelope.period
+        ?? PERIOD, body: x.record.body }));
+    const sl = marketingPlanSlots(rel as never);
+    console.log("SLOTS", sl.triggers.length, JSON.stringify(sl.blocked
+      .slice(0, 3)), JSON.stringify(rel.filter((x: any) => x.artifact ===
+      "content-calendar").map((x: any) => [x.status, x.period])));
+    const vv: any = await marketingReadView(w.ports as never,
+      w.ports.store as never, client, PERIOD);
+    const trg = sl.triggers;
+    const st = marketingStepsOf(vv.view, trg);
+    console.log("STEPS", JSON.stringify(st.ok ? { steps: st.steps.length,
+      first: st.steps.slice(0, 3), blocked: st.blocked.length,
+      b: st.blocked.slice(0, 6) } : st).slice(0, 1800));
+    const cnt: Record<string, number> = {};
+    for (const x of allDocs.records) {
+      const k = `${x.record.envelope.artifact}:${x.record.envelope.status}`;
+      cnt[k] = (cnt[k] ?? 0) + 1;
+    }
+    console.log("DOCCOUNT", JSON.stringify(cnt));
+    console.log("BLOCKWHY", JSON.stringify([...new Set(st.ok ? st.blocked
+      .map((b: any) => `${b.artifact}: ${b.why}`) : [])]));
+    console.log("SWITCH", JSON.stringify(await w.ports.store.get(client,
+      "switch", client)));
+    const v = await marketingReadView(w.ports as never,
+      w.ports.store as never, client, PERIOD);
+    console.log("VIEW", JSON.stringify(v.ok ? { level: v.view.level,
+      hold: v.view.hold, scope: v.view.scope, have: v.view.have.length }
+      : v).slice(0, 600));
+    const sc = await w.ports.store.get(client, "scope", PERIOD);
+    console.log("SCOPE", JSON.stringify(sc).slice(0, 1500));
+    const cp = await w.ports.store.list(client, "capability");
+    console.log("CAPS", JSON.stringify(cp.ok ? cp.records.map((x: any) =>
+      x.record.platform + ":" + x.record.contentKind) : cp));
+    const cn = await w.ports.store.list(client, "connection");
+    console.log("CONN", JSON.stringify(cn.ok ? cn.records.map((x: any) =>
+      x.record.platform + ":" + x.record.state) : cn));
+    for (const c of ["piece", "action", "media-job", "plan", "switch",
+      "figure", "public-account", "alarm", "learning-note"]) {
+      const l = await w.ports.store.list(client, c as never);
+      console.log("COLL", c, l.ok ? l.records.length : l.code);
+    }
+  }, 480_000);
 });
 
 afterAll(() => {

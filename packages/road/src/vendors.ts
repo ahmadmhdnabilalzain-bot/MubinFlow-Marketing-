@@ -44,6 +44,31 @@ export function scriptedXVendor(followers: () => number) {
   return { http, log };
 }
 
+import {
+  at as ttAt, ok as ttOk, scripted as ttScripted, tokens as ttTokens,
+  user as ttUser,
+} from "../../connect-tiktok/tests/kit";
+import { server as ttServer } from "../../connect-tiktok/tests/pkit";
+
+/** A scripted TikTok: sign-in, the account, posts taken, and the
+ * list of videos (the figures) as `videos()` says each day. */
+export function scriptedTikTok(videos: () => object[],
+  followers: () => number) {
+  const srv = ttServer();
+  const list = ttAt("POST", "/v2/video/list/", () => ttOk({
+    videos: videos(), cursor: 0, has_more: false }));
+  const t = ttScripted(ttTokens().h,
+    ttUser({ follower_count: followers() }), list, ...srv.handlers);
+  const user = ttAt("GET", "/v2/user/info/", () => ttOk({ user: {
+    open_id: "open-id-demo-1", display_name: "Rimal Cafe",
+    username: "rimalcafe", is_verified: false,
+    follower_count: followers(), following_count: 30, likes_count: 9000,
+    video_count: videos().length } }));
+  const all = ttScripted(ttTokens().h, user, list, ...srv.handlers);
+  void t;
+  return { http: all.http, seen: srv.seen, calls: all.seen };
+}
+
 export { at, healthy, igMeta, json, on, metaScripted };
 
 /** A scripted Stripe: one hosted page for each order, and the signed

@@ -28,16 +28,20 @@ import { makeTime } from "./time";
 export const ENV = { MARKETING_SECRETS_KEY: "0123456789abcdef".repeat(4),
   X_APP_ID: "x-app-id-0001", X_APP_SECRET: "x-app-secret-0001",
   META_APP_ID: "meta-app-id-0001", META_APP_SECRET: "meta-app-secret-1",
+  TT_APP_ID: "ck-road-0001", TT_APP_SECRET: "tt-app-secret-0001",
   STRIPE_KEY: "sk_test_0001", HOOK: "whsec_0001" };
 
 /** The road's configuration: two platforms and the payment provider
  * on and stored; the rest named and off. */
 export const ROAD_CONFIG: HostConfigInput = {
   secrets: { "x-id": "X_APP_ID", "x-secret": "X_APP_SECRET",
+    "tt-id": "TT_APP_ID", "tt-secret": "TT_APP_SECRET",
     "meta-id": "META_APP_ID", "meta-secret": "META_APP_SECRET",
     "stripe-key": "STRIPE_KEY", "stripe-hook": "HOOK" },
   connectors: {
     x: { on: true, app: { idSecret: "x-id", secretSecret: "x-secret" } },
+    tiktok: { on: true, app: { idSecret: "tt-id",
+      secretSecret: "tt-secret" } },
   },
   vendors: { stripe: { on: true, keySecret: "stripe-key",
     webhookSecret: "stripe-hook" } },

@@ -21,13 +21,24 @@ export function taskOfMessage(first: string): MarketingTask {
   key: field(first, "key"), builtFrom: [] } as unknown as MarketingTask;
 }
 
+const prevMonth = (m: string) => {
+  const [y, mo] = m.split("-").map(Number) as [number, number];
+  return mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, "0")}`;
+};
+
 /** The sample documents name the pilot's client; a script of the road
  * writes for the client the task names. */
-function forClient(v: unknown, client: string): unknown {
+function forClient(v: unknown, client: string, month: string,
+  shift: boolean): unknown {
   if (v === "demo-bakery") return client;
-  if (Array.isArray(v)) return v.map((x) => forClient(x, client));
+  if (!shift && typeof v === "string") return v;
+  // the sample calendar's slots say another month than the period's
+  if (typeof v === "string") return v.replace(/_202702_/g,
+    `_${month.replace("-", "")}_`).replace(/^2027-0([12])((?:-\d\d)?)$/, (_m, n: string, d: string) =>
+      `${n === "2" ? month : prevMonth(month)}${d}`);
+  if (Array.isArray(v)) return v.map((x) => forClient(x, client, month, shift));
   if (v && typeof v === "object") return Object.fromEntries(
-    Object.entries(v).map(([k, x]) => [k, forClient(x, client)]));
+    Object.entries(v).map(([k, x]) => [k, forClient(x, client, month, shift)]));
   return v;
 }
 
@@ -37,7 +48,8 @@ export function scriptedSession(seen: MarketingTask[] = [],
   return { run: (r) => scripted(seen)(taskOfMessage(r.first)).run({ ...r,
     dispatch: async (tool, input) => {
       const task = taskOfMessage(r.first);
-      const a = await r.dispatch(tool, forClient(input, task.client));
+      const a = await r.dispatch(tool, forClient(input, task.client, task.period, (input as any)?.document
+        ?.envelope?.artifact === "content-calendar"));
       said.push({ tool, text: a.text.slice(0, 400) });
       return a;
     } }) };
