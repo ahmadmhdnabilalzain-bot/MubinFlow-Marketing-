@@ -42,7 +42,7 @@ export function widthsAt(cmds: Cmd[], vw: number, vh: number,
   const mask = new Uint8Array(w * h);
   cov.forEach((c, i) => { mask[i] = c >= 0.5 ? 1 : 0; });
   const r = runs(mask, w, h);
-  return { stroke: p10(r.ink), counter: p10(r.gap) };
+  return { stroke: r.ink.length ? p10(r.ink) : 0, counter: p10(r.gap) };
 }
 
 export function legibleCheck(name: string, cmds: Cmd[], vw: number,
