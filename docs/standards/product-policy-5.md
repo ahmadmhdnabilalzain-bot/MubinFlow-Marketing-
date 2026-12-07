@@ -111,6 +111,11 @@ Row: creative-brief needs arabic-brand-sheet (signed-off).
 When: the client writes Arabic.
 Holds when in scope: the client's profile says so.
 
+#### `work-from-request`
+Row: creative-direction needs work-request (draft).
+When: the work is asked for by a client's request.
+Holds when in scope: the producing agent only.
+
 #### `piece-carries-arabic`
 Row: creative-direction needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
@@ -275,11 +280,3 @@ Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
 Needs: client-brief.
-
-#### `agency-recommendation`
-Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: recommendation.
-Needs: client-brief, research-dossier, assessment-social, assessment-copy,
-assessment-design, assessment-arabic, assessment-search, assessment-paid,
-assessment-conversion, assessment-lifecycle, assessment-website, win-plan.
