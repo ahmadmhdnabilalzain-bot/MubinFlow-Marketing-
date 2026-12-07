@@ -79,10 +79,55 @@ figures route and its `can`.
    the trail. A dossier or win plan with fewer than five is
    refused by the host unless the trail shows at least twelve
    candidates considered and why each other one was set aside.
-4. **Proof, no model**: a made-up site of thirty pages in two
+4. **The language of the client's posts is observed.** For each
+   linked profile the host records the languages of the latest
+   posts it could see (script and, where the text is long
+   enough, language), with the count seen; this feeds the rule of
+   `LEDGER.md` 4bm, which part S builds.
+5. **The client is asked five things and nothing else**
+   (`LEDGER.md` 4bp, 4bq, the owner's rule). The brief is filled
+   from the whole site, the linked profiles, the maps listing
+   where a source is connected, and what a public register
+   shows: the legal and trade names, the licence, its authority
+   and emirate where the site, its footer or its legal pages
+   state them, the address, numbers and hours, the services and
+   any prices shown, the accounts, the languages, who the pages
+   address; each marked observed with its page. What cannot be
+   found is "not known" and is NOT asked: no question on
+   enquiries, capacity, reply times, close rates, goals or
+   budgets exists any more (the goal and target are the agency's
+   recommendation; the budget is the option chosen). The
+   questions document and the set-up screen carry exactly the
+   five of 4bq, each a choice of two with a stated default
+   (prices and offers: no; interested people: the client's
+   WhatsApp where the site shows one, else the platform; focus:
+   the licence's emirate where known, else the whole UAE;
+   messages and comments: the client handles them), kept as
+   client settings; "yes" to prices or offers opens one field
+   for the offer and its end date. The contract's question
+   fields, the engine's standing and review rules, the host's
+   brief check, the set-up service and the packs are changed to
+   this; a brief or a questions document with any other question
+   is refused. Each setting is read where it acts: what a piece
+   may state (the copy and the claims rules), where its call to
+   act leads, the place a plan and a paid plan aim at, and who
+   answers (the reply rules of the community manager: with "the
+   client handles it" no reply or moderation step is given).
+   Wire the readers you can reach in your files and list the
+   rest for the lead.
+   The five are tick boxes on the client's set-up screen
+   (`LEDGER.md` 4br), in one group with "Consider Arabic for
+   content creation" (part S builds that box's rule; you build
+   the group and the six settings' screen, English and Arabic,
+   phone first, with a browser test). No agent writes questions:
+   the questions section of the brief, the questions view and
+   the pilot's questions file are removed; the pilot's decisions
+   file carries the six answers.
+6. **Proof, no model**: a made-up site of thirty pages in two
    languages with footer links to four profiles: every page read,
    the named pages looked at, four accounts recorded and their
-   public pages kept, assessments carrying their counts; a
+   public pages kept, assessments carrying their counts; a brief
+   whose only questions are the five, with defaults; a
    dossier with three leaders refused, with five passing.
 
 ## Part S: the proposal
@@ -138,13 +183,48 @@ plan screen in `apps/web`.
 6. **Targets shown.** Each option shows its target rows; where
    no baseline exists the row reads "set after your first two
    weeks of counted figures" and never an empty table.
-7. **Proof, no model**: the scripted website-only walk ends with
+7. **Arabic only on one of two grounds** (`LEDGER.md` 4bm, the
+   owner's rule). One engine function answers whether Arabic
+   content may be proposed and made for a client: yes when the
+   client's own linked profiles show posts in Arabic (from part
+   C's record; build to a small port with a scripted default
+   until it lands), or when the client ticked "Consider Arabic
+   for content creation" at set-up (a new setting, unticked by
+   default, in the set-up service and the client's set-up
+   screen, English and Arabic labels); else no. The answer and
+   its ground are kept and shown to the operator. Where it is no:
+   the proposal, the options' reasons, the calendar and every
+   piece are English only; no option names Arabic; no Arabic
+   brand sheet, Arabic copy or Arabic check is started (the
+   engine does not give those steps) and a document that
+   proposes Arabic content is refused by the host with the rule
+   named. A site with Arabic pages is not a ground: the Arabic
+   editor's assessment of the site's existing Arabic still runs
+   and its findings go to the appendix, but it proposes no Arabic
+   social content. Where it is yes, today's rules stand. The
+   existing client-language rule and its tests are brought under
+   this one function.
+8. **The client never sees how the work was made** (`LEDGER.md`
+   4bn). No document or screen a client reads states a count of
+   agents or runs, the agency's own cost, or machine time. The
+   hidden-names check gains this class (figures of runs, agents
+   and internal cost by their words and by the fields that carry
+   them), with tests; the pilot's client page and the client's
+   screens in `apps/web` are checked by a test that renders each
+   and searches it; the operator's pages keep them.
+9. **Proof, no model**: the scripted website-only walk ends with
    a signed recommendation whose proposal is within the counts,
-   with the platform table, four kinds in each option and target
-   rows; an audit-length proposal, a two-platform largest option
-   and an option without stories are each refused.
+   with the platform table, four kinds in each option, target rows
+   and, with neither ground, no Arabic anywhere; an audit-length
+   proposal, a two-platform largest option, an option without
+   stories and an Arabic option with neither ground are each
+   refused.
 
 ## Out of scope
 
-Prices (they follow measured costs); connectors; `HANDOVER.md`,
-`LEDGER.md`.
+How a price is worked out (`docs/briefs/p2-prices-shown.md`,
+branch `claude/p2-prices-shown`, another worker: the proposal
+shows each option's total for the month and each category's
+total from that unit's figures, `LEDGER.md` 4bo; build the
+places for them and refuse a proposal shown to a client without
+totals); connectors; `HANDOVER.md`, `LEDGER.md`.
