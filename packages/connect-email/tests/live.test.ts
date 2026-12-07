@@ -3,8 +3,7 @@
 // calls Mailgun with a real key, so it runs only when
 // MARKETING_EMAIL_LIVE=1. Needs MARKETING_EMAIL_KEY and
 // MARKETING_EMAIL_DOMAIN; MARKETING_EMAIL_REGION is `us` or `eu`. It
-// sends nothing: a send is proved with MARKETING_EMAIL_SEND_TO, one
-// address that has asked for it, and always in Mailgun's test mode.
+// sends nothing.
 import { describe, expect, it } from "vitest";
 import { marketingMemoryHost } from "../../marketing/src/marketing";
 import { createEmailConnector } from "../src";

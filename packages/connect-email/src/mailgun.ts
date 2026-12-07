@@ -1,3 +1,7 @@
+// Mailgun, read 2026-12-07 at documentation.mailgun.com (API reference
+// pages `send`, `domains`, `events`, `bounces`, `complaints`,
+// `unsubscribe`, `mg-auth`, and the user manual). Hosts: api.mailgun.net
+// (US) and api.eu.mailgun.net (EU).
 // One call to Mailgun. The key goes in the Authorization header (HTTP
 // Basic, user `api`) and nowhere else; no address, message or record
 // carries it. Mailgun's refusals come back in its own words under

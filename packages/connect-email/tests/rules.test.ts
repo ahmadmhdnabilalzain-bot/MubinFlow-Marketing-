@@ -181,3 +181,25 @@ describe("the guard", () => {
     expect(r.posts()).toHaveLength(0);
   });
 });
+
+describe("reads and regions", () => {
+  it("reads event times in seconds or nanoseconds", async () => {
+    const t = Date.parse("2026-12-07T07:05:00Z") / 1000;
+    const mk = (id: string, ts: number) => ({ id, event: "delivered",
+      timestamp: ts, envelope: { targets: "a@b.example" } });
+    const r = await rig({ events: [mk("e1", t), mk("e2", t * 1e9)] });
+    const a = ok(await r.email.readEvents(CLIENT, { domain: DOMAIN,
+      from: "2026-12-07T00:00:00Z", to: "2026-12-08T00:00:00Z" }));
+    expect(a.events.map((e: any) => e.at)).toEqual(
+      ["2026-12-07T07:05:00.000Z", "2026-12-07T07:05:00.000Z"]);
+  });
+
+  it("uses the EU host when asked, and refuses a bad domain", async () => {
+    const r = await rig({}, { region: "eu" });
+    ok(await r.email.checkDomain(CLIENT, { domain: DOMAIN }));
+    expect(r.seen[0]?.url.startsWith("https://api.eu.mailgun.net/"))
+      .toBe(true);
+    expect(await r.email.checkDomain(CLIENT, { domain: "a/../b" }))
+      .toMatchObject({ ok: false, code: "invalid-input" });
+  });
+});
