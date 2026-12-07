@@ -35,14 +35,91 @@ export const MarketingCostUnit = z.enum([
   "piece", "second", "slide", "minute",
 ]);
 
+/** The grade of craft a finished piece is made at. */
+export const MarketingCraft = z.enum([
+  "single-picture", "carousel", "film-one-shot", "film-multi-shot",
+  "text-only",
+]);
+export type MarketingCraft = z.infer<typeof MarketingCraft>;
+
+/** The parts the cost of a finished piece is built from. */
+export const MARKETING_COST_PARTS = [
+  "generation", "finishing", "sound", "agents", "review",
+] as const;
+export const MarketingCostPartId = z.enum(MARKETING_COST_PARTS);
+export type MarketingCostPartId = z.infer<typeof MarketingCostPartId>;
+
+/** One part of a cost, for one unit of its row. `micros` is null while
+ * nobody has entered it: a missing part, which refuses a sizing. A
+ * `price-table` part names the price page it was worked from; a
+ * `setting` is a figure the operator entered, until it is measured. */
+const CostPart = z.strictObject({
+  part: MarketingCostPartId,
+  micros: MarketingUsdMicros.nullable(),
+  basis: z.enum(["price-table", "setting"]),
+  asOf: IsoDate,
+  source: text(1, 300),
+  /** Generation only: the attempts the figure is priced at. */
+  attempts: z.number().int().min(1).optional(),
+});
+export type MarketingCostPart = z.infer<typeof CostPart>;
+
+/** The rules a list of parts keeps, for a row and for a kind of work. */
+function partsRule(r: { typicalCost: number;
+  parts: z.infer<typeof CostPart>[] }, ctx: z.RefinementCtx) {
+  const bad = (path: (string | number)[], message: string) =>
+    ctx.addIssue({ code: "custom", path, message });
+  const ids = r.parts.map((p) => p.part);
+  if (new Set(ids).size !== ids.length) {
+    bad(["parts"], "one figure for each part");
+  }
+  r.parts.forEach((p, i) => {
+    if (p.basis === "price-table" && p.part !== "generation") {
+      bad(["parts", i, "basis"], "only generation comes from a price table");
+    }
+  });
+  const all = r.parts.every((p) => p.micros !== null);
+  const sum = r.parts.reduce((n, p) => n + (p.micros ?? 0), 0);
+  if (all && r.typicalCost !== sum) {
+    bad(["typicalCost"], "the cost is the sum of its parts");
+  }
+  if (!all && r.typicalCost !== 0) {
+    bad(["typicalCost"], "a cost with a missing part is 0");
+  }
+}
+
 const CostRow = z.strictObject({
   kind: MarketingContentKind,
+  craft: MarketingCraft,
   per: MarketingCostUnit,
   defaultLength: z.number().int().min(1),
+  /** The sum of the parts; 0 while a part is missing. */
   typicalCost: MarketingUsdMicros,
   asOf: IsoDate,
   source: text(1, 300),
-});
+  parts: z.array(CostPart).min(1),
+}).superRefine(partsRule);
+
+/** The services a client may buy apart from content. */
+export const MARKETING_WORK_SERVICES = [
+  "search", "website", "conversion", "email", "messaging",
+] as const;
+export const MarketingWorkService = z.enum(MARKETING_WORK_SERVICES);
+export type MarketingWorkService = z.infer<typeof MarketingWorkService>;
+
+/** The cost of a month of a service that makes no piece: its own
+ * interfaces' cost, in the same parts. The price is the multiplier
+ * times this cost. */
+const WorkRow = z.strictObject({
+  id: text(1, 40),
+  service: MarketingWorkService,
+  /** What a client reads: plain, with no model, provider or tool. */
+  name: text(1, 80),
+  typicalCost: MarketingUsdMicros,
+  asOf: IsoDate,
+  source: text(1, 300),
+  parts: z.array(CostPart).min(1),
+}).superRefine(partsRule);
 
 /** What one piece of each kind typically costs to make. Key: the
  * version. */
@@ -50,15 +127,21 @@ export const MarketingCostTable = z.strictObject({
   version: z.number().int().min(1),
   updatedOn: IsoDate,
   rows: z.array(CostRow).min(1),
+  /** Services that make no piece, each priced from its own cost. */
+  works: z.array(WorkRow).optional(),
 }).superRefine((t, ctx) => {
+  const ws = (t.works ?? []).map((w) => w.id);
+  if (new Set(ws).size !== ws.length) {
+    ctx.addIssue({ code: "custom", path: ["works"],
+      message: "one row for each kind of work" });
+  }
   const seen = new Set<string>();
   t.rows.forEach((r, i) => {
-    const key = `${r.kind}/${r.per}`;
-    if (seen.has(key)) {
+    if (seen.has(r.kind)) {
       ctx.addIssue({ code: "custom", path: ["rows", i, "kind"],
-        message: "one row for each kind and unit" });
+        message: "one row for each kind" });
     }
-    seen.add(key);
+    seen.add(r.kind);
   });
 });
 export type MarketingCostTable = z.infer<typeof MarketingCostTable>;

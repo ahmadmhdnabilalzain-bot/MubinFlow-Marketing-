@@ -5,13 +5,13 @@ import {
 import type {
   MarketingSizingInput,
 } from "../../src/marketing/expectation";
-import { CAPS, MIX, RATE, TABLE } from "./e6-kit";
+import { CAPS, MIX, RATE, TABLE, TODAY } from "./e6-kit";
 
 const base = (over: Partial<MarketingSizingInput> = {}):
   MarketingSizingInput => ({
   budget: "1000.00", spanDays: 30, multiplier: 3, rate: RATE,
   choice: { mode: "ticked", kinds: ["short-video", "image"] },
-  mix: MIX, costTable: TABLE, capabilities: CAPS,
+  mix: MIX, costTable: TABLE, today: TODAY, capabilities: CAPS,
   unitsEach: { "short-video": 15 }, ...over,
 });
 const run = (over?: Partial<MarketingSizingInput>) => {

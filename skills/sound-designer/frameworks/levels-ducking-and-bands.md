@@ -1,0 +1,83 @@
+# Levels, ducking and bands
+
+Read when setting the numbers of a mix. The standing detail (gain
+staging, equalisation, compression, loudness by destination) is in
+[video-editing](../../video-editing/SKILL.md) `mixing-and-loudness.md`
+and `loudness-standards.md`; this file adds what a sound designer does
+on top of them and where a generated voice changes the rule. Numbers
+are starting points. [judgment]
+
+## Reference order
+
+1. Clean, level and set the voice first. Voice stem at about -14 to -15
+   LUFS for a -14 LUFS social mix; speech short-term loudness within 3
+   LU across the film.
+2. Add the bed, then effects. Duck, equalise, limit, then measure the
+   export and correct.
+
+## Gaps against the voice (short-term loudness)
+
+- Music under speech after ducking: 12 to 18 dB below the voice; a
+  music-led spot with one line of speech 8 to 10 dB.
+- Music unducked, between lines: 6 to 8 dB below the voice; never above
+  the voice.
+- Accent effects 6 to 10 dB below the voice; beds 20 to 30 dB below.
+- If the measured gap in speech is under 12 dB, lower the music first.
+
+## The duck in this engine
+
+The engine's mix plan writes a gain curve from the speech windows. It
+is not a side-chain compressor. Depth 6 to 12 dB, default 8; ramp down
+starts 3 to 6 frames before a window (default 4); ramp up ends 12 to 24
+frames after it (default 18); windows less than 0.6 s apart are joined.
+It also cuts the music below 100 to 200 Hz inside the speech windows
+(default 150). Voice stays 16 dB over the music in speech by default
+and the plan warns below 12 dB. Limiter at -8 dBFS, then two loudness
+passes to the targets.
+Ducking measured on made signals sat within 1 dB of the stated depth;
+real recorded speech was not tested. [engine note]
+
+## Generated voice: what changes
+
+- Generated speech arrives clean, with no room and no noise floor. Add
+  the bed's room, a little ambience or a very short reverb to place the
+  voice in the picture; a dry voice over an outdoor shot sounds pasted.
+- High-pass at 80 to 100 Hz; check 5 to 8 kHz for harshness on sibilant
+  lines, and cut 2 to 3 dB wide if so. A de-esser only on proof.
+- Compression: 2:1, at most 3 to 4 dB of reduction; generated speech
+  is already even. More flattens it.
+- Level lines made apart to one loudness before any bus processing;
+  takes from different requests often differ by 2 to 4 LU. [judgment]
+
+## Music: carve and fit
+
+- One wide cut of 3 dB at 2 to 4 kHz under speech; a low cut at 150
+  Hz in speech windows.
+- Generated music is often loud and dense in the mids. Leave the voice
+  space by choosing a sparser prompt before you fight it with EQ.
+
+## Targets and the export
+
+- Social and web: about -14 LUFS integrated, true peak -1 dBTP or
+  lower. [judgment] A music platform normalises at -14 LUFS and asks for
+  true peak under -2 dB when a master is louder. [S13] For broadcast
+  and other destinations take the target from the destination's
+  written specification, never from this file.
+- A video platform applies its own stable-volume balancing on playback,
+  which a viewer may turn off; do not mix against it. [S16]
+- Measure the exported file with a BS.1770 meter; encoding adds up to
+  1 dB overshoot. If off by under 1 LU, change the final gain; by more,
+  revisit the mix.
+- Stems at -6 dBFS peak or lower before the bus.
+
+## Failure modes
+
+- Ducking so deep that the music vanishes and returns as a pump:
+  join windows, lengthen release, or carve the band instead.
+- A mix that meets loudness only because the limiter works 6 dB:
+  lower the voice level the mix started from.
+- Reading the timeline meter and not the export.
+
+Mini-example: voice -15 LUFS, bed unducked -22, ducked -31 (a 16 dB
+gap). The spot's music rises at the end to -21 and the short-term
+maximum climbs 3 LU; the end swell was lowered 2 dB.

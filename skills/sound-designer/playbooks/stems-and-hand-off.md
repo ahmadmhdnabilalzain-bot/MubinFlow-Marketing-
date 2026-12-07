@@ -1,0 +1,43 @@
+# Stems and hand-off
+
+Read when naming, referencing and handing over stems.
+
+**Trigger:** the mix passes and the `sound-pass` is ready.
+**Inputs:** the stems, the export, the `sound-pass`.
+**Output:** the `stems` rows (by reference) and the Hand-off table.
+
+## Steps
+
+1. Export these stems, each the length of the film, at the film's
+   start: `voice`, `music`, `effects`, `bed` (ambience), and the
+   `mixdown`. Done when all start at 0 and equal the film's length.
+2. Name each by the creative file pattern: client code, creative id,
+   `snd`, the stem, language, version (for example
+   `rim_c0142_snd_voice_en_v2.wav`). The pattern's home is
+   [measurement](../../measurement/SKILL.md).
+3. Set formats: WAV 48 kHz 24-bit for stems; the mixdown as the
+   destination needs. Peaks at -6 dBFS or lower on stems.
+4. Reference each by its place in the store; no file is pasted in the
+   document. Record length, level and loudness of each.
+5. Write the sound-pass: voice, effects, music, mix, stems, rights,
+   what was not heard.
+6. Hand to the `film-editor` with the cues, the offsets and anything
+   that depends on the picture (a line placed after a title).
+7. For a language version: the voice stem changes, the others do not;
+   say which stems are common.
+
+## Decision points
+
+- A stem with a lip-sync need: ask the editor to place it; you give the
+  frame.
+- A re-cut after hand-off: new version; re-run the grid and the fit.
+- A mixdown for broadcast: the specification's file type and a person's
+  final listen.
+
+## Failure modes
+
+- Stems that do not start at 0: the film editor's timeline drifts.
+- A stem with the limiter baked in: the editor cannot remix.
+- Names that drop the language: the wrong version ships.
+
+**Effort:** 15 minutes.

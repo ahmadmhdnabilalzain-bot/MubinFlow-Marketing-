@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   MARKETING_ORDER,
+  MARKETING_PIECE_STARTS_WHEN,
   MARKETING_TRIGGER_EVENT_KINDS,
   MarketingAgentId,
   MarketingArtifactId,
@@ -259,6 +260,17 @@ function fromTrouble(t: Trigger, seen: Seen): string | null {
     : "The document it names is not released for this period or the last.";
 }
 
+/** Whether a piece's document is wanted at all: a document that lists
+ * `startsWhenAny` starts only where one of those conditions holds (a
+ * generation plan only for a piece that is generated). A document that
+ * is not wanted is neither started nor blocked. */
+function startsWhenHeld(id: MarketingArtifactId,
+  conditions: readonly string[]): boolean {
+  const any = (MARKETING_PIECE_STARTS_WHEN as Record<string,
+    readonly string[] | undefined>)[id];
+  return any === undefined || any.some((c) => conditions.includes(c));
+}
+
 /** One answer for each trigger, by its place in the list: a start, or
  * the reason it is not one. */
 function triggered(index: MarketingStartIndex, seen: Seen, f: F): Out {
@@ -287,6 +299,7 @@ function triggered(index: MarketingStartIndex, seen: Seen, f: F): Out {
     const asked = "event" in t.from ? ["work-from-request"] : [];
     const conditions = [...new Set([...f.conditions, ...asked,
       ...(t.conditions ?? [])])];
+    if (!startsWhenHeld(doc.artifact, conditions)) return;
     const gate = marketingStartCheck(doc.artifact, index,
       options(f, null, { period: t.period, key: t.key, conditions }));
     if (!gate.ok) {

@@ -15,8 +15,19 @@ Run it yourself first. Each item passes or fails on evidence.
       `productToday`.
 - [ ] A `productToday` of `after-connection` names the connection;
       `not-yet` is written out.
-- [ ] Each tier's pieces a week come from a `sizing` answer for its
-      sum, dated; no count is typed from memory.
+- [ ] Each tier with a publishing action states a plan by platform:
+      kind, pieces a week, a one-line reason. It stays inside the
+      `sizing` answer for its sum, dated, and inside what an account
+      keeps. A tier with no publishing action names no piece and says
+      what its sum buys.
+- [ ] Pieces are named as a client reads them, each with its price from
+      the product; services apart from content are lines of their own;
+      no model, provider or tool is named.
+- [ ] Each tier's content total is the sum of its priced lines, at or
+      under the sum the client entered, with a line on what is left
+      unspent where it is under.
+- [ ] Each tier says that work making no piece is priced by the
+      operator's price screen.
 - [ ] Each tier holds different actions and leaves out something.
 - [ ] Days 1 to 30 hold a foundations track and a growth track; growth
       starts in week one on work that needs no access and no unproved

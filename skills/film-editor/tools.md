@@ -1,0 +1,105 @@
+# Tools
+
+Verified: 2026-12-06
+
+For each tool: what you use it for, the settings that matter, limits,
+what a program can do through it, pitfalls. The edit suite is a bench
+the lead built for the editor's eyes and plan; the finished cut and
+grade are made by professional software behind a finishing engine, not
+by the bench [S19]. Read the live README before relying on a bound.
+
+## The edit suite (`packages/edit`)
+
+Three tools are proposed and not yet in the product's contract or host
+[S19]. Until they are, work as the playbooks say and write what you could
+not do as `not checked: <tool>`.
+
+### `edit_look`
+- Use: look before you cut. Up to 12 sources and 12 times a call.
+- Gives, per source: size, rate, length, sound, loudness (EBU R 128),
+  shot changes, a contact sheet at the times you ask, and per shot
+  exposure, colour balance, saturation, skin-coloured share, sharpness
+  and grain [S19].
+- Options: `align` finds the offset between recordings by sound (a clear
+  match is a confidence above about 5); `beats` gives tempo (60 to 200)
+  and phase; `speech` is refused.
+- Pitfall: a slow dissolve is not found as a shot change, and the answer
+  says so; generated clips have no clap, so `align` is for real footage.
+
+### `edit_try`
+- Use: apply one change and see before and after. One `op` a call:
+  `trim`, `split`, `order`, `remove`, `beat-cut`, `takes`, `choose`,
+  `grade`, `expose`, `match`, `look`, `local`, `steady`, `denoise`, or
+  `refuse` for a need the suite cannot meet [S19].
+- Gives: the timeline with the op applied; a before-above, after-below
+  sheet; both sets of measures.
+- Pitfall: its grade, steady and denoise are for judging the edit; they
+  are not finished work [S19]. Ask the `colourist` for the grade.
+
+### `edit_render`
+- Use: `stills` at chosen times (up to 12), `draft` for pace and joins,
+  `final` through the finishing engine.
+- Gives: a file reference, frame references, measures (frames, seconds,
+  bytes, loudness, SHA-256), the plan of clips and the engine; the draft
+  engine's answers carry `draft: true` and are never delivered [S19].
+- Pitfall: stills and a draft render the whole film first, so budget
+  them.
+
+### Bounds
+12 sources, 200 clips, 12 stills, 600 seconds, 6 takes per call; per task
+20 looks, 30 tries, 6 stills, 3 drafts, 2 finals; over a piece 60, 90,
+24, 12, 6. Renders count against the same ledger as other renders [S19].
+
+## The timeline document
+
+One picture track (V1), any number of sound tracks, titles as studio
+layers; each clip has source, in, out, speed, ramp, reverse, hold,
+grade, local grade, fix, audio, join and position, all in frames at the
+film's rate [S19]. It follows OpenTimelineIO's model: a stack of tracks of
+clips with a source range [S7][S8]. Only one picture track is built: no
+picture in picture.
+
+## Interchange
+
+OTIO, FCPXML 1.10 and CMX3600 EDL are written and read; a grade travels
+as ASC CDL and a look as a named `.cube` table [S19]. What does not
+travel: masks, stabilising, titles and sound tracks in some forms; the
+file says so. Always read the view a round trip must keep: each clip's
+source, in and out, speed, join and grade. After any hand-over to
+professional software, check it against the lock list.
+
+## Finishing engines
+
+- `draftEngine`: FFmpeg, tier `draft`. It has the filters this work
+  needs, such as `xfade`, `setpts`, `loudnorm` and `minterpolate` [S11], and
+  the suite does not offer `minterpolate` because it tears on real footage
+  [S19].
+- A professional engine: DaVinci Resolve Studio's Python scripting is a
+  Studio feature [S12]. The licence for use on a server is a question the
+  lead has put to the vendor [unverified]; do not assume it.
+
+## What is refused (`not-connected`)
+
+Speech as timed words (a Whisper-class model), relighting, cutting a
+subject out, removing an object, enlargement to cinema size and added
+frames [S19]. Each needs a model or service; none is faked. Write the
+need and the frames in Open items and name who it goes to (the
+`compositor` for the cut-outs and clean-up).
+
+## Probing and loudness
+
+Probe every export (size, rate, duration, bytes, loudness, true peak) with
+the host's probe; measure loudness on the exported file, not the mix.
+Short-form loudness guidance is in EBU R 128 s1 [S9]; the platform's own
+figure from [platform-specs](../platform-specs/SKILL.md) overrides it.
+
+## Captions and titles
+
+Titles are studio layers set in Arabic-capable fonts; set text is looked at
+in a render, because shaping and joining can fail in a tool [S17]. A caption
+file is made from the locked cut and rebuilt after every change.
+
+## Limits you carry
+
+You cannot hear and you cannot watch motion; you judge from measures and
+stills. State the input behind every check, or write `not checked`.

@@ -177,6 +177,9 @@ export function generate(root, ctx) {
     path.join(root, 'protocol/operating-protocol.md'), 'utf8');
   const out = shapeFiles(ctx.shapes);
   for (const a of data.org.agents) {
+    // An agent whose pack is not written yet has no definition: it is
+    // refused at run time, and nothing stands in for it.
+    if (data.packs[a.id]?.awaitingPack === true) continue;
     out[`agents/${a.id}/agent.md`] = fileText(a.id, data, ctx, root,
       protocol);
   }

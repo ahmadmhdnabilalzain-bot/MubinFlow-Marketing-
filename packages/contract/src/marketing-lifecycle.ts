@@ -3,6 +3,14 @@
 // This file may pass 300 lines: it is data, and is never split.
 /** For each artifact: stage, needs, cadence, release flag. */
 export const MARKETING_LIFECYCLE = {
+  "trend-watch": {
+    stage: "execution",
+    needs: [{ artifact: "research-dossier", status: "signed-off" }],
+    cadence: "weekly",
+    clientApproval: "none",
+    release: false,
+    feeds: ["content-calendar"],
+  },
   "community-rules": {
     stage: "execution",
     needs: [
@@ -742,6 +750,13 @@ export const MARKETING_LIFECYCLE = {
         holdsWhen: "agent",
       },
       {
+        artifact: "generation-plan",
+        status: "signed-off",
+        when: "the piece is generated",
+        whenId: "piece-is-generated",
+        holdsWhen: "agent",
+      },
+      {
         artifact: "arabic-brand-sheet",
         status: "signed-off",
         when: "the piece carries Arabic",
@@ -778,12 +793,82 @@ export const MARKETING_LIFECYCLE = {
     cadence: "per-campaign",
     clientApproval: "none",
     release: false,
+    feeds: ["generation-plan", "rough-cut", "video-deliverable"],
+  },
+  "generation-plan": {
+    stage: "production",
+    needs: [{ artifact: "production-plan", status: "signed-off" }],
+    needsWhen: [
+      {
+        artifact: "arabic-brand-sheet",
+        status: "signed-off",
+        when: "the piece carries Arabic",
+        whenId: "piece-carries-arabic",
+        holdsWhen: "plan",
+      },
+    ],
+    cadence: "per-campaign",
+    clientApproval: "none",
+    release: false,
+    feeds: ["rough-cut", "design-deliverable"],
+  },
+  "rough-cut": {
+    stage: "production",
+    needs: [{ artifact: "production-plan", status: "signed-off" }],
+    needsWhen: [
+      {
+        artifact: "generation-plan",
+        status: "signed-off",
+        when: "the piece is generated",
+        whenId: "piece-is-generated",
+        holdsWhen: "agent",
+      },
+    ],
+    cadence: "per-campaign",
+    clientApproval: "none",
+    release: false,
+    feeds: ["grade-pass", "sound-pass", "composite-pass", "video-deliverable"],
+  },
+  "grade-pass": {
+    stage: "production",
+    needs: [{ artifact: "rough-cut", status: "signed-off" }],
+    cadence: "per-campaign",
+    clientApproval: "none",
+    release: false,
+    feeds: ["video-deliverable"],
+  },
+  "sound-pass": {
+    stage: "production",
+    needs: [{ artifact: "rough-cut", status: "signed-off" }],
+    cadence: "per-campaign",
+    clientApproval: "none",
+    release: false,
+    feeds: ["video-deliverable"],
+  },
+  "composite-pass": {
+    stage: "production",
+    needs: [{ artifact: "rough-cut", status: "signed-off" }],
+    cadence: "per-campaign",
+    clientApproval: "none",
+    release: false,
     feeds: ["video-deliverable"],
   },
   "video-deliverable": {
     stage: "production",
-    needs: [{ artifact: "production-plan", status: "signed-off" }],
+    needs: [
+      { artifact: "production-plan", status: "signed-off" },
+      { artifact: "rough-cut", status: "signed-off" },
+      { artifact: "grade-pass", status: "draft" },
+      { artifact: "sound-pass", status: "draft" },
+    ],
     needsWhen: [
+      {
+        artifact: "composite-pass",
+        status: "draft",
+        when: "the production plan declares compositing",
+        whenId: "piece-needs-compositing",
+        holdsWhen: "agent",
+      },
       {
         artifact: "copy-deliverable",
         status: "draft",
@@ -1074,6 +1159,7 @@ export const MARKETING_LIFECYCLE = {
 /** The order of work in each stage. */
 export const MARKETING_ORDER = {
   execution: [
+    "trend-watch",
     "community-rules",
     "engagement-log",
     "publishing-log",
@@ -1127,10 +1213,15 @@ export const MARKETING_ORDER = {
     "creative-brief",
     "creative-direction",
     "copy-deliverable",
-    "design-deliverable",
     "content-calendar",
     "video-brief",
     "production-plan",
+    "generation-plan",
+    "design-deliverable",
+    "rough-cut",
+    "grade-pass",
+    "sound-pass",
+    "composite-pass",
     "video-deliverable",
     "review-decision",
   ],
@@ -1175,14 +1266,32 @@ export const MARKETING_PIECE_LANGUAGES = {
 
 /** The documents a slot of each kind starts, in order of work. */
 export const MARKETING_PIECE_DOCUMENTS = {
-  picture: ["creative-brief", "copy-deliverable", "design-deliverable"],
+  picture: [
+    "creative-brief",
+    "copy-deliverable",
+    "production-plan",
+    "generation-plan",
+    "design-deliverable",
+  ],
   video: [
     "creative-brief",
     "copy-deliverable",
     "video-brief",
     "production-plan",
+    "generation-plan",
+    "rough-cut",
+    "grade-pass",
+    "sound-pass",
+    "composite-pass",
     "video-deliverable",
   ],
+} as const;
+
+/** Documents that start only where a slot declares one of these. */
+export const MARKETING_PIECE_STARTS_WHEN = {
+  "composite-pass": ["piece-needs-compositing"],
+  "generation-plan": ["piece-is-generated"],
+  "production-plan": ["piece-is-generated", "piece-is-video"],
 } as const;
 
 /** The documents each campaign of a released paid plan starts. */

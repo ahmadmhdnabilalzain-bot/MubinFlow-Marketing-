@@ -128,6 +128,7 @@ log (`id`) that hold its proof. No promise of reach.
 | `ppc-specialist`, `seo-specialist` | prepare fields and tracking | date |
 | `crm-email-specialist` | build the flow from templates | YYYY-MM-DD |
 | `web-developer` | set lang, direction, links | YYYY-MM-DD |
+| `film-editor` | time words on screen to the cut | YYYY-MM-DD |
 | `creative-director` | sign off or return | YYYY-MM-DD |
 ```
 

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { Money, text } from "./primitives";
+import { MarketingWorkService } from "./marketing-product-money";
 import {
   marketingOptionalSection,
   marketingProse,
@@ -10,7 +11,9 @@ import {
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingNoPromise } from "./marketing-assessment";
-import { MarketingContentKind } from "./marketing-product-ids";
+import {
+  MarketingContentKind, MarketingPlatformId,
+} from "./marketing-product-ids";
 import { MarketingTargetOpen, MarketingTargetRow } from
   "./marketing-targets";
 
@@ -64,16 +67,55 @@ const Action = z.strictObject({
   connection: text(1, 120).optional(),
 });
 
-const Buys = z.strictObject({
+// One line of a publishing plan: what the tier publishes on a platform
+// each week, and what that is for.
+/** How a piece is named to a client, and the cost-table kind it is
+ * made and priced as. */
+export const MARKETING_PIECE_PRESENTS = {
+  "picture-post": "image", "carousel": "carousel",
+  "reel": "short-video", "short-film": "short-video",
+  "story": "story", "creator-film": "short-video",
+} as const;
+const FILMS = ["reel", "short-film", "creator-film"];
+
+const Piece = z.strictObject({
+  platform: MarketingPlatformId,
   kind: MarketingContentKind,
-  perWeek: z.number().int().min(0),
+  presents: z.enum(Object.keys(MARKETING_PIECE_PRESENTS) as
+    [keyof typeof MARKETING_PIECE_PRESENTS,
+      ...(keyof typeof MARKETING_PIECE_PRESENTS)[]]),
+  /** Seconds, for a film. */
+  lengthSeconds: z.number().int().min(1).max(600).optional(),
+  perWeek: z.number().int().min(1),
+  /** The price of one piece in AED: its cost times the multiplier. */
+  priceEach: Money,
+  reason: marketingProse(200),
+});
+
+// A service sold apart from content, with its own monthly price.
+const Service = z.strictObject({
+  service: MarketingWorkService,
+  workId: text(1, 40),
+  name: text(1, 80),
+  priceMonthly: Money,
 });
 
 const Tier = z.strictObject({
   tier: z.enum(["lean", "standard", "ambitious"]),
   monthlyContent: Money,
   monthlyBoosting: Money,
-  buys: marketingTable(Buys),
+  // The publishing plan; empty when the tier holds no publishing action.
+  plan: marketingTable(Piece),
+  // One line: what is left of the client's sums where the tier is under.
+  unspent: marketingProse(200).optional(),
+  // Each service apart from content, as a line of its own: never
+  // folded into the content sum.
+  services: marketingTable(Service),
+  // Said in one line when the plan is empty: what the sum buys instead.
+  sumBuys: marketingNoPromise(300).optional(),
+  // How work that makes no piece is priced: by the operator's price
+  // screen. The tier's sum is not forced to equal pieces.
+  otherWork: marketingProse(300),
   holds: z.array(text(1, 40)).min(1),
   leavesOut: z.array(text(1, 300)),
   // What this tier aims at: a larger sum reaches further.
@@ -108,10 +150,59 @@ const Assumed = z.strictObject({
   because: marketingProse(300),
 });
 
+type Body = z.infer<typeof MarketingAgencyRecommendationBodyShape>;
+type Bad = (path: (string | number)[], message: string) => void;
+
+/** A tier holds a publishing action when a social action is held. */
+const publishes = (b: Body, t: Body["tiers"][number]) =>
+  t.holds.some((id) => b.programme.find((a) => a.id === id)
+    ?.discipline === "social");
+
+function checkPlan(b: Body, t: Body["tiers"][number], i: number,
+  bad: Bad) {
+  const live = publishes(b, t);
+  if (live && t.plan.length === 0) {
+    bad(["tiers", i, "plan"], "a tier with a publishing action states "
+      + "its plan: the pieces a week for each platform");
+  }
+  if (!live && t.plan.length > 0) {
+    bad(["tiers", i, "plan"], "a tier that holds no publishing action "
+      + "names no pieces");
+  }
+  if (!live && !t.sumBuys) {
+    bad(["tiers", i, "sumBuys"], "say in one line what the sum buys");
+  }
+  const seen = new Set<string>();
+  t.plan.forEach((p, j) => {
+    const key = `${p.platform}/${p.presents}/${p.lengthSeconds ?? 0}`;
+    if (seen.has(key)) bad(["tiers", i, "plan", j], `${key} is named once`);
+    seen.add(key);
+    if (MARKETING_PIECE_PRESENTS[p.presents] !== p.kind) {
+      bad(["tiers", i, "plan", j, "kind"],
+        `a ${p.presents} is made as ${MARKETING_PIECE_PRESENTS[p.presents]}`);
+    }
+    if (FILMS.includes(p.presents) !== (p.lengthSeconds !== undefined)) {
+      bad(["tiers", i, "plan", j, "lengthSeconds"],
+        "a film states its length in seconds; other pieces none");
+    }
+  });
+  const svc = new Set<string>();
+  t.services.forEach((x, j) => {
+    if (svc.has(x.workId)) {
+      bad(["tiers", i, "services", j], `${x.workId} is named once`);
+    }
+    svc.add(x.workId);
+  });
+  if (!/price screen/i.test(t.otherWork)) {
+    bad(["tiers", i, "otherWork"], "say that work making no piece is "
+      + "priced by the operator's price screen");
+  }
+}
+
 const fils = (m: string) => Number(m.replace(".", ""));
 
 /** The body of the agency's recommendation. */
-export const MarketingAgencyRecommendationBody = marketingSection({
+const MarketingAgencyRecommendationBodyShape = marketingSection({
   summary: marketingNoPromise(1200),
   threeThings: marketingTable(Three, { min: 3, max: 3 }),
   whatWeSaw: marketingTable(Saw, { min: 9, max: 9 }),
@@ -124,7 +215,9 @@ export const MarketingAgencyRecommendationBody = marketingSection({
     assumptions: marketingTable(Assumed, { min: 1 }) }),
   openQuestions: z.array(text(1, 300)),
   ask: marketingNoPromise(600),
-}).superRefine((b, ctx) => {
+});
+export const MarketingAgencyRecommendationBody =
+  MarketingAgencyRecommendationBodyShape.superRefine((b, ctx) => {
   const bad = (path: (string | number)[], message: string) =>
     ctx.addIssue({ code: "custom", path, message });
   const seen = new Set<string>();
@@ -158,14 +251,15 @@ export const MarketingAgencyRecommendationBody = marketingSection({
     fils(t.monthlyContent) + fils(t.monthlyBoosting);
   b.tiers.forEach((t, i) => {
     const prev = b.tiers[i - 1];
-    if (prev && sum(t) <= sum(prev)) {
-      bad(["tiers", i], "each tier costs more than the one before");
+    if (prev && sum(t) < sum(prev)) {
+      bad(["tiers", i], "no tier costs less than the one before");
     }
     t.holds.forEach((id, j) => {
       if (!b.programme.some((a) => a.id === id)) {
         bad(["tiers", i, "holds", j], `${id} is not an action`);
       }
     });
+    checkPlan(b, t, i, bad);
   });
 });
 export type MarketingAgencyRecommendationBody =

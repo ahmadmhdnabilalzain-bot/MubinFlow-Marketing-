@@ -25,7 +25,7 @@ export async function marketingSizeCheck(env: MarketingToolEnv,
   const { run, opts } = env;
   const sizing = await marketingSizingFor(tx, opts.pricing, run.client,
     run.task.period);
-  if (!sizing) return null;
+  if (!sizing || "unavailable" in sizing) return null;
   const slots = (i.document.body as { postSlots?: Slot[] }).postSlots ?? [];
   if (slots.length > sizing.askedPieces) {
     return marketingToolNo("over-size", `the calendar holds ${slots.length}`

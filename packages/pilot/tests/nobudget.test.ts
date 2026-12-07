@@ -65,8 +65,12 @@ describe("a client with no budget yet", () => {
       const body: any = docs.records.find((r) => r.record.envelope
         .artifact === "agency-recommendation")!.record.body;
       for (const t of body.tiers) {
-        expect(t.buys.length).toBeGreaterThan(0);
-        expect(t.buys.every((b: any) => b.perWeek > 0)).toBe(true);
+        const live = t.holds.some((id: string) => body.programme.find(
+          (a: any) => a.id === id)?.discipline === "social");
+        expect(t.plan.length > 0).toBe(live);
+        expect(t.plan.every((b: any) => b.perWeek > 0 && b.reason))
+          .toBe(true);
+        if (!live) expect(t.sumBuys).toBeTruthy();
       }
       expect(rec.signOff?.by).toBe("managing-director");
       expect(rec.clientApproval).toBeUndefined();
@@ -128,11 +132,11 @@ describe("a client with no budget yet", () => {
     }
   }, 120_000);
 
-  it("refuses a tier that names one piece more than its sum holds",
+  it("refuses a plan above what an account keeps",
     async () => {
       const folder = tempRun();
       const o = await openPilot({ folder, root: ROOT, parallel: 12,
-        session: scripted([], { excess: 1 }) });
+        session: scripted([], { excess: 50 }) });
       if (!o.ok) throw new Error(o.message);
       const s = await drive(o.pilot, fileOf());
       const l = await o.pilot.ports.store.list(CLIENT, "document",
@@ -168,8 +172,13 @@ describe("a client with no budget yet", () => {
       const next = await drive(o.pilot, d);
       const b: any = await st.get(CLIENT, "period-budget", "2026-12");
       expect(b.record.via).toBe("tier-choice");
-      expect(b.record.budgets).toEqual({ contentCreating: "1500.00",
-        boostingAndOthers: "800.00" });
+      // the tier's own totals, not a ceiling
+      const rec = await st.list(CLIENT, "document", (x) =>
+        x.envelope.artifact === "agency-recommendation");
+      const std = (rec.ok ? rec.records[0]!.record.body as any : { tiers: [] })
+        .tiers.find((t: any) => t.tier === "standard");
+      expect(b.record.budgets).toEqual({ contentCreating:
+        std.monthlyContent, boostingAndOthers: std.monthlyBoosting });
       const sc: any = await st.get(CLIENT, "scope", "2026-12");
       expect(JSON.stringify(sc.record.out))
         .not.toContain("No budget is entered yet.");

@@ -71,18 +71,38 @@ the summary, in one line.
    what the product does now; `after-connection` names the connection;
    `not-yet` says so. Check against the service list, never from
    memory or from what a maker hopes. [judgment]
-10. **Size the tiers from the product.** For each of three monthly
+10. **Bound the tiers by the product.** For each of three monthly
     sums, ask `intake_read` with part `sizing` for the sum (and the
-    days if the client's term is not thirty). Copy the pieces a week
-    by kind from the answer. Never type a count that the answer did
-    not give. Done when each tier's pieces match an answer you can
-    cite by its date.
-11. **Shape the tiers.** `lean`, `standard`, `ambitious`: a monthly
-    sum for content and a monthly sum for boosting; what it buys;
-    which programme actions it holds; what it leaves out. A tier
+    days if the client's term is not thirty). The answer is the
+    ceiling of what a sum can hold, never the plan: a ceiling is not
+    a rhythm an account keeps. If the answer says it is not
+    available, and names a part of a cost, say so; name no pieces.
+    Done when you hold an answer for each sum, dated.
+11. **Plan the tiers.** `lean`, `standard`, `ambitious`: a monthly
+    sum for content and a monthly sum for boosting; which programme
+    actions it holds; what it leaves out. A tier that holds a
+    publishing action states its plan: for each platform the tier
+    uses, the kinds of piece and how many a week, each with its
+    reason in one line. Choose them from the assessments and, where
+    they exist, the leaders' rhythm and the targets, staying inside
+    the sizing and inside what an account keeps (the product refuses
+    a rhythm above its table and names the row). A tier that holds no
+    publishing action names no piece and says in one line what its
+    sum buys. Name each piece as a client reads it: picture post,
+    carousel, reel, short film or creator-style film (with its length
+    in seconds), story. Put the price of one from the product, never
+    your own sum: it is the cost times the operator's multiplier, and
+    the product refuses another. Services apart from content (search
+    optimisation, website, conversion, email, messaging) are lines of
+    their own with their own monthly price, never inside the content
+    sum. Say in one line that work making no piece (set up, a claims
+    sheet) is priced by the operator's price screen. A client document
+    never names a model, a provider or a tool; the product refuses it. A tier
     leaves out something real. Nothing in a tier is priced from your
-    memory of the agency's fees. The ambitious sum stays inside the
-    client's stated media budget, or says it does not.
+    memory of the agency's fees. The client's stated sums are
+    ceilings: a tier's content total is the sum of its lines for a
+    month, its boosting stays at or under the sum entered, and where a
+    tier is under either it says in one line what is left unspent.
 12. **Say what is measured and when.** `measures`: what counts from
     day one with no access (orders or enquiries the client reports,
     followers, replies) and what waits for access, with the access
@@ -136,8 +156,8 @@ content that makes no such claim does not wait.
   work does meanwhile.
 - Fewer than nine signed assessments: stop; do not send reviewers a
   partial draft.
-- The client's media budget is not stated: tiers start from the
-  sizing's smallest useful sum; the ask includes the budget.
+- The client's media budget is not stated: each tier's total is the
+  sum of its lines; the ask includes the budget as a ceiling.
 - Two assessments name the same fix: one programme action, both
   makers named as sources.
 - An assessment contradicts the dossier: both go to the reviewers
@@ -150,7 +170,8 @@ content that makes no such claim does not wait.
 - All nine disciplines in `whatWeSaw`, each with a version.
 - No sentence promises a result, a rank, a return or a date of
   arrival of one.
-- Every tier agrees with the sizing answer for its sum.
+- Every tier's plan stays inside the sizing answer for its sum and
+  inside what an account keeps, with a reason on each line.
 - A client who reads only the summary and `ask` can choose.
 - Days 1 to 30 hold a growth track that starts in week one, or a
   reason for each audience action held, naming the claim and its

@@ -11,8 +11,10 @@ import { scriptOf } from
   "../../marketing/tests/marketing/services/m2a-kit";
 import type { Decisions } from "../src/decisions";
 
-export const ROOT = path.resolve(path.dirname(fileURLToPath(
+const REPO = path.resolve(path.dirname(fileURLToPath(
   import.meta.url)), "../../..");
+
+export const ROOT = REPO;
 export const CLIENT = "demo-bakery";
 
 export const tempRun = () =>
@@ -21,23 +23,39 @@ export const tempRun = () =>
 const money = (fils: number) => `${Math.floor(fils / 100)}.${
   String(fils % 100).padStart(2, "0")}`;
 
-/** Where the client entered budgets, the standard tier carries them,
- * the lean tier half and the ambitious tier double. */
-async function shaped(r: { dispatch: (n: string, i: unknown) =>
-  Promise<{ text: string }> }, tiers: { monthlyContent: string;
-  monthlyBoosting: string }[]) {
+type Dispatch = { dispatch: (n: string, i: unknown) =>
+  Promise<{ text: string }> };
+
+/** The sums the client entered, which are ceilings; none: null. */
+async function ceilings(r: Dispatch) {
   const q = await r.dispatch("intake_read", { part: "budgets" });
   const j = JSON.parse(q.text.split("\n")[1] ?? "{}");
   const list = j.output?.intake?.budgets ?? [];
-  const b = list.at(-1)?.budgets;
-  if (!b) return;
-  const f = (m: string) => Number(m.replace(".", ""));
-  [[0.5, 0], [1, 1], [2, 2]].forEach(([k, i]) => {
-    tiers[i!]!.monthlyContent = money(Math.round(f(b.contentCreating)
-      * k!));
-    tiers[i!]!.monthlyBoosting = money(Math.round(f(b.boostingAndOthers)
-      * k!));
-  });
+  return (list.at(-1)?.budgets ?? null) as
+    { contentCreating: string; boostingAndOthers: string } | null;
+}
+
+const filsOf = (m: string) => Number(m.replace(".", ""));
+
+/** A plan on Instagram: the first two kinds the sizing holds, a few a
+ * week each, and `excess` more on the first, which the sizing refuses. */
+async function planOf(r: Dispatch, sum: string, excess: number,
+  each: number) {
+  const q = await r.dispatch("intake_read", { part: "sizing",
+    budget: sum, days: 30 });
+  const j = JSON.parse(q.text.split("\n")[1] ?? "{}");
+  const held = (j.output?.sizing?.perWeek?.perKind ?? []) as {
+    kind: string; count: number; price: string;
+    lengthEachSeconds?: number }[];
+  const presents: Record<string, string> = { image: "picture-post",
+    "short-video": "reel", carousel: "carousel", story: "story" };
+  return held.filter((k) => k.count > 0 && presents[k.kind]).slice(0, 2)
+    .map((k, i) => ({ platform: "instagram", kind: k.kind,
+      presents: presents[k.kind], priceEach: k.price,
+      ...(k.lengthEachSeconds ? { lengthSeconds: k.lengthEachSeconds }
+        : {}), reason: `A steady ${k.kind}.`,
+      perWeek: i === 0 && excess > 0 ? k.count + excess
+        : Math.min(each, k.count) }));
 }
 
 /** The model of a test: it makes the calls the step asks for. */
@@ -53,20 +71,37 @@ export function scripted(seen: MarketingTask[] = [],
       if (t.artifact === "community-rules" && doc?.body?.machineBoundaries) {
         doc.body.machineBoundaries.sendAlone = [];
       }
-      // the tiers name what the sizing holds for each sum, asked of the
-      // product itself: `excess` pieces more than it holds is refused
+      // a tier with a publishing action states a plan, asked of the
+      // product's own sizing as its upper bound: a tier with none names
+      // no pieces. `excess` pieces more than the sizing holds is refused
       const tiers = (doc?.body as { tiers?: { monthlyContent: string;
-        buys: { kind: string; perWeek: number }[] }[] } | undefined)?.tiers;
-      if (t.artifact === "agency-recommendation" && tiers) {
-        await shaped(r, tiers as never);
-        for (const x of tiers) {
-          const q = await r.dispatch("intake_read", { part: "sizing",
-            budget: x.monthlyContent, days: 30 });
-          const j = JSON.parse(q.text.split("\n")[1] ?? "{}");
-          const held = (j.output?.sizing?.perWeek?.perKind ?? []) as {
-            kind: string; count: number }[];
-          x.buys = held.filter((k) => k.count > 0).slice(0, 2).map((k) =>
-            ({ kind: k.kind, perWeek: k.count + (opts.excess ?? 0) }));
+        holds: string[]; plan: unknown[] }[]; programme?: {
+        id: string; discipline: string }[] } | undefined);
+      if (t.artifact === "agency-recommendation" && tiers?.tiers) {
+        const cap = await ceilings(r);
+        for (const [n, x] of tiers.tiers.entries()) {
+          const social = (id: string) => tiers.programme?.find((a) =>
+            a.id === id)?.discipline === "social";
+          (x as unknown as { services: unknown[] }).services = [];
+          // the sizing bound is the sum entered; none: a notional one
+          const bound = cap?.contentCreating ?? "500.00";
+          x.plan = x.holds.some(social) ? await planOf(r, bound,
+            opts.excess ?? 0, n + 1) : [];
+          const y = x as unknown as { monthlyContent: string;
+            monthlyBoosting: string; unspent?: string };
+          // a tier's total is the sum of its lines, a month of them
+          const week = (x.plan as { priceEach: string; perWeek: number }[])
+            .reduce((a, q) => a + filsOf(q.priceEach) * q.perWeek, 0);
+          y.monthlyContent = money(Math.floor(week * 30 / 7));
+          if (cap) y.monthlyBoosting = money(Math.round(filsOf(
+            cap.boostingAndOthers) * [0.25, 0.5, 1][n]!));
+          y.unspent = "The rest of the sums you entered stays unspent.";
+          // a sum too small to hold a piece holds no publishing action
+          if (x.plan.length === 0) {
+            x.holds = x.holds.filter((i) => !social(i));
+            (x as { sumBuys?: string }).sumBuys = "Its sum buys the "
+              + "set-up and the fixes first; no piece is published.";
+          }
         }
       }
       await r.dispatch(c.tool, c.input);
