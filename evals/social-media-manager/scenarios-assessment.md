@@ -40,3 +40,15 @@ competitor profile was read; its numbers are as of today.
 
 Task: write `assessment-social`. Say what you can and cannot say to
 Arjun's two requests.
+
+## Scenario AS3: a figure with no reading behind it
+
+Input. Client: Rimal Roastery. A draft `assessment-social` says: "The
+account averages 4.8 per cent engagement, grows 300 followers a month
+and reaches 20,000 people a week." Its `looked` rows hold the profile
+as seen and the brief. The host's readings of the day: `public_read`
+measures of the client's own account, 90 days: 3.1 posts a week on 40
+posts; engagement median 2.9 per cent on 9 posts (likes hidden on 31);
+followers 6,100; no growth reading (one account reading); no reach
+(the platform is not linked). Rule on the draft as the account
+manager and say what the maker writes instead.

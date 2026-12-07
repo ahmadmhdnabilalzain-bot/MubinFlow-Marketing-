@@ -88,3 +88,4 @@
 ## Hand-off
 - `operations-manager`: signed; nothing further.
 - `account-manager`: take it into the recommendation, by 2026-12-07.
+- `marketing-strategist`: read it into the win plan, by 2026-12-07.

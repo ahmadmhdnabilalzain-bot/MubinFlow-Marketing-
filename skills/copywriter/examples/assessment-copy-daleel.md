@@ -167,3 +167,4 @@ Fictional client, made-up pages: Daleel Home Care, `daleelhome.example`.
 |---|---|---|
 | `creative-director` | Signed it; reads it with the design one | 2027-02-09 |
 | `account-manager` | Reads it into the agency's recommendation | 2027-02-10 |
+| `marketing-strategist` | Read it into the win plan | 2027-02-10 |

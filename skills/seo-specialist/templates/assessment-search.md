@@ -68,6 +68,7 @@ or a named person and role; due a date or a dash.
 |----|-------------------|----|
 One row for `account-manager`: reads the findings and opportunities into
 the `agency-recommendation`; by a date.
+One row for `marketing-strategist`: reads it into the win plan; by a date.
 ```
 
 ## Notes for the author
