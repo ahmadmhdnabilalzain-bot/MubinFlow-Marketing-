@@ -44,11 +44,12 @@ export async function marketingSizingFor(ops: MarketingStoreOps,
   ask: MarketingSizingAsk = {},
 ): Promise<MarketingSizing | MarketingSizingUnavailable | null> {
   if (!pricing) return null;
-  const [b, c, t, m, caps, p] = await Promise.all([
+  const [b, c, t, m, caps, p, pr] = await Promise.all([
     ops.get(client, "period-budget", period),
     ops.get(client, "content-choice", client),
     ops.list(client, "cost-table"), ops.list(client, "default-mix"),
-    ops.list(client, "capability"), pricing()]);
+    ops.list(client, "capability"), pricing(),
+    ops.get(client, "profile", client)]);
   const noBudget = !b.ok && ask.budget === undefined;
   if (noBudget || !c.ok || !t.ok || !m.ok || !caps.ok || !p) return null;
   const table = latest(t.records.map((r) => r.record));
@@ -64,10 +65,11 @@ export async function marketingSizingFor(ops: MarketingStoreOps,
     choice: c.record.mode === "boxes"
       ? { mode: "ticked", kinds: c.record.kinds } : { mode: "experts" },
     mix, costTable: table, today: p.rate.date,
+    ...(pr.ok && pr.record.sample ? { sample: true } : {}),
     capabilities: caps.records.map((x) => x.record) });
   if (!r.ok) {
     return r.code === "cost-missing" || r.code === "cost-stale"
-      ? { unavailable: r.message } : null;
+      || r.code === "cost-unset" ? { unavailable: r.message } : null;
   }
   return { days, asked: r.asked, perWeek: r.perWeek, perMonth: r.perMonth,
     askedPieces: r.asked.perKind.reduce((n, k) => n + k.count, 0) };

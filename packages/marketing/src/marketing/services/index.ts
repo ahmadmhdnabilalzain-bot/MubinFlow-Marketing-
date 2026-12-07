@@ -36,6 +36,7 @@ export * from "./records-attempt";
 export * from "./records-act";
 export * from "./records-price";
 export * from "./records-cost";
+export * from "./records-account";
 export * from "./public-route";
 export * from "./figures-learning";
 export { marketingExpectedForPost } from "./toolhost-calendar";

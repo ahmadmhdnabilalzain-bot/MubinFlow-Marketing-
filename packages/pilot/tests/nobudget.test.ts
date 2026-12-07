@@ -5,7 +5,7 @@ import { drive } from "../src/driver";
 import { openPilot } from "../src/host";
 import { readEntered } from "../src/ledger";
 import type { Decisions } from "../src/decisions";
-import { CLIENT, ROOT, scripted, tempRun } from "./kit";
+import { CLIENT, ROOT, operatorCosts, scripted, tempRun } from "./kit";
 
 const ONLY = ["client-brief", "research-dossier", "assessment-social",
   "assessment-copy", "assessment-design", "assessment-arabic",
@@ -19,6 +19,7 @@ const at = () => new Date().toISOString();
 function fileOf(extra: Partial<Decisions> = {}): Decisions {
   return { client: CLIENT, period: "2026-12",
     people: { owner: OWNER }, platforms: [], only: ONLY,
+    costTable: operatorCosts(),
     intake: { by: "owner", at: "2026-12-06T08:00:00+04:00",
       website: "https://demo-bakery.example/",
       notes: "A made-up bakery. Nothing else is entered." },

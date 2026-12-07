@@ -66,6 +66,9 @@ words. No result is guaranteed.
     in AED (the product's, five times its cost), because <what it is
     for, one line>. A tier that holds no publishing action names no
     piece; it says in one line what its sum buys.
+  - Where the product says a cost is not yet set by the operator or
+    measured: the plan with its reasons and counts, no price, and one
+    line that prices follow.
   - Services apart from content (search optimisation, website,
     conversion, email, messaging): one line each with its plain name
     and its own monthly price in AED, never inside the content sum.

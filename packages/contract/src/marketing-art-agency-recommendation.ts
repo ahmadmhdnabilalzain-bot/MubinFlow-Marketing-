@@ -87,8 +87,9 @@ const Piece = z.strictObject({
   /** Seconds, for a film. */
   lengthSeconds: z.number().int().min(1).max(600).optional(),
   perWeek: z.number().int().min(1),
-  /** The price of one piece in AED: its cost times the multiplier. */
-  priceEach: Money,
+  /** The price of one piece in AED: its cost times the multiplier.
+   * None while the tier says its prices are to follow. */
+  priceEach: Money.optional(),
   reason: marketingProse(200),
 });
 
@@ -97,7 +98,7 @@ const Service = z.strictObject({
   service: MarketingWorkService,
   workId: text(1, 40),
   name: text(1, 80),
-  priceMonthly: Money,
+  priceMonthly: Money.optional(),
 });
 
 const Tier = z.strictObject({
@@ -106,6 +107,9 @@ const Tier = z.strictObject({
   monthlyBoosting: Money,
   // The publishing plan; empty when the tier holds no publishing action.
   plan: marketingTable(Piece),
+  // Set where a cost is not yet set by the operator or measured: the
+  // plan stands with its reasons and counts, and no price is stated.
+  pricesToFollow: z.literal(true).optional(),
   // One line: what is left of the client's sums where the tier is under.
   unspent: marketingProse(200).optional(),
   // Each service apart from content, as a line of its own: never
@@ -186,6 +190,19 @@ function checkPlan(b: Body, t: Body["tiers"][number], i: number,
         "a film states its length in seconds; other pieces none");
     }
   });
+  const priced = t.plan.every((p) => p.priceEach !== undefined)
+    && t.services.every((x) => x.priceMonthly !== undefined);
+  const none = t.plan.every((p) => p.priceEach === undefined)
+    && t.services.every((x) => x.priceMonthly === undefined);
+  if (t.pricesToFollow === true ? !none : !priced) {
+    bad(["tiers", i, "pricesToFollow"], t.pricesToFollow === true
+      ? "a tier whose prices are to follow states no price"
+      : "state the price of each line, or say the prices are to follow");
+  }
+  if (t.pricesToFollow === true && t.monthlyContent !== "0.00") {
+    bad(["tiers", i, "monthlyContent"],
+      "a tier whose prices are to follow has no content sum yet: 0.00");
+  }
   const svc = new Set<string>();
   t.services.forEach((x, j) => {
     if (svc.has(x.workId)) {

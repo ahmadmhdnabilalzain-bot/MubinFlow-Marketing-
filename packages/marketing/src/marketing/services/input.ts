@@ -37,6 +37,10 @@ export const MarketingCostIn = z.object({
   client, provider: slug, cost: MarketingUsdMicros,
   source: z.object({ type: MarketingCostSource, id }),
   piece: id.optional(),
+  task: id.optional(),
+  agent: slug.optional(),
+  artifact: slug.optional(),
+  version: z.number().int().min(1).optional(),
 });
 /** A request to attempt a step. Free: none. */
 export const MarketingAttemptIn = z.object({
