@@ -1,9 +1,13 @@
 // The checker: small real files that pass, and that fail each rule.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   checkFile, getProfile, staleness, type DeliveryProfile,
 } from "../src/index";
 import { AAC, H264, make, text, tone, video } from "./kit";
+
+// Each test encodes real files with ffmpeg (one is 2160 x 3840), which
+// takes longer when other packages run beside it: a wide time limit.
+vi.setConfig({ testTimeout: 60_000 });
 
 const reel = getProfile("instagram.reel")!;
 const NOW = { now: "2026-12-07" };

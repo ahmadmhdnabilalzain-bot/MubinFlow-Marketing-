@@ -37,7 +37,10 @@ export function metaRest(ctx: MetaCtx, keep: Keep): Rest {
       const rec = { ...rest, state: "revoked" as const,
         updatedAt: await now(ctx) } as MarketingConnection;
       const out = await keep(client, rec, c.version);
-      if (out.ok) ctx.known.drop(client, platform);
+      if (out.ok) {
+        ctx.known.drop(client, platform);
+        ctx.known.drop(client, "meta-ads");
+      }
       return out;
     },
     accountState: async (client, platform) => {

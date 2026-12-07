@@ -11,7 +11,7 @@ import {
 import { fromMinor, toMinor } from "./ads-money";
 import type { MetaCtx } from "./ctx";
 import { send, type Ans } from "./graph";
-import { once } from "./ledger";
+import { once, outcomeUnknown, sendOnce } from "./ledger";
 
 const bad = (m: string) => marketingRefuse("invalid-input", m);
 
@@ -35,7 +35,8 @@ export async function setAccountLimit(ctx: MetaCtx, client: string,
   const w = { client, platform: "meta-ads" };
   const amount = i.amount;
   return once(ctx, client, i.idempotencyKey, "setAccountLimit", i,
-    async () => {
+    async (st) => {
+      if (st.pending()) return outcomeUnknown();
       const a = await readAcct(ctx, client, o);
       if (!a.ok) return a;
       const want = toMinor(amount, a.acct.currency);
@@ -43,12 +44,13 @@ export async function setAccountLimit(ctx: MetaCtx, client: string,
         + `smallest unit of ${a.acct.currency}`);
       const set = (v: string) => send(ctx, w, o.token, { method: "POST",
         path: `act_${o.acct}`, form: { spend_cap: v } });
-      const r = await set(amount);
+      const r = await sendOnce(st, "limit", () => set(amount));
       if (!r.ok) return r;
       const b = await readAcct(ctx, client, o);
       if (b.ok && b.acct.capMinor === want) return marketingOk(
         { account: describe(b.acct) });
-      const back = await set(restore(a.acct.capMinor, a.acct.currency));
+      const back = await sendOnce(st, "restore", () => set(restore(
+        a.acct.capMinor, a.acct.currency)));
       return marketingRefuse("platform-error", "the limit did not land "
         + `as asked; ${back.ok ? "it was put back" : "putting it back "
         + "failed: check the account"}`);

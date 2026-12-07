@@ -251,3 +251,18 @@ non-discrimination policy.
 `MARKETING_META_OUT`: reads the limit,
 reads seven days of spend and pauses what runs. Run it only on the
 owner's word.
+
+## The paid side under the same rules
+
+Every paid write goes through the same `once` claim (a key is held by
+one call, in one process or several over one ledger). A `sending` step
+is noted before each request that can spend or make an object:
+creating a campaign, ad set, creative or ad, switching an object on,
+setting the account's limit (and putting it back), and lowering a
+campaign. A repeat that finds one with no answer refuses with the
+final outcome "outcome unknown: look at the account" and sends
+nothing. Pausing and stopping everything are safe to repeat, so they
+carry no such step. The chosen ad account is kept in the ledger, so
+with `storeLedger` every connector over the Store sees it. Ids are
+digits, Meta's words and the token are scrubbed as elsewhere, and the
+scrubbed set for `meta-ads` is dropped on unlink.

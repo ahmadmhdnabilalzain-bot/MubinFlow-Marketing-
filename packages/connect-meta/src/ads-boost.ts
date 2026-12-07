@@ -17,7 +17,7 @@ import { BoostMeta, categoriesOk, objectiveOf } from "./ads-plan";
 import { now, recordFor } from "./ads-record";
 import type { MetaCtx } from "./ctx";
 import type { Ans } from "./graph";
-import { once, type Steps } from "./ledger";
+import { once, outcomeUnknown, type Steps } from "./ledger";
 import { randomUUID } from "node:crypto";
 
 const bad = (m: string) => marketingRefuse("invalid-input", m);
@@ -28,6 +28,7 @@ type In = { idempotencyKey: string; platform: unknown;
 
 async function run(ctx: MetaCtx, client: string, o: Opened, st: Steps,
   i: In, m: BoostMeta) {
+  if (st.pending()) return outcomeUnknown();
   const a = await readAcct(ctx, client, o);
   if (!a.ok) return a;
   const cur = a.acct.currency;

@@ -10,7 +10,7 @@ import { toMinor } from "./ads-money";
 import { campaignOf } from "./ads-record";
 import type { MetaCtx } from "./ctx";
 import { graph, send, type Ans } from "./graph";
-import { once } from "./ledger";
+import { once, outcomeUnknown, sendOnce } from "./ledger";
 
 const bad = (m: string) => marketingRefuse("invalid-input", m);
 
@@ -30,7 +30,8 @@ export async function updateCampaign(ctx: MetaCtx, client: string,
   if (!o.ok) return o;
   const w = { client, platform: "meta-ads" };
   return once(ctx, client, i.idempotencyKey, "updateCampaign", i,
-    async () => {
+    async (st) => {
+      if (st.pending()) return outcomeUnknown();
       const a = await readAcct(ctx, client, o);
       if (!a.ok) return a;
       const now = await graph(ctx, w, o.token, c.pid, { fields:
@@ -39,8 +40,8 @@ export async function updateCampaign(ctx: MetaCtx, client: string,
       const f = lowered(now.json, p.value, a.acct.currency);
       if (typeof f === "string") return bad(f);
       if (Object.keys(f).length) {
-        const r = await send(ctx, w, o.token, { method: "POST",
-          path: c.pid, form: f });
+        const r = await sendOnce(st, "update", () => send(ctx, w,
+          o.token, { method: "POST", path: c.pid, form: f }));
         if (!r.ok) return r;
       }
       return marketingOk({ campaign: { ...c.rec,

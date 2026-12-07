@@ -4,7 +4,7 @@
 import { randomUUID } from "node:crypto";
 import { marketingMemoryHost } from "../../marketing/src/marketing";
 import { createMetaConnector } from "../src";
-import type { Http } from "../src";
+import type { Http, HttpRequest, HttpResponse } from "../src";
 import { at, healthy, json, link, on, CLIENT } from "./wkit";
 import { scripted, START } from "./kit";
 import type { Handler } from "./kit";
@@ -23,7 +23,9 @@ export type Acct = { spend_cap: string; amount_spent: string;
   currency: string; account_status: number; min_daily_budget: string };
 
 export function ads(o: { acct?: Partial<Acct>; days?: string[];
-  running?: string[]; stuck?: { on: boolean }; lying?: boolean;
+  running?: string[]; stuck?: { on: boolean; as?: "reset" | "token" };
+  /** May answer or throw for any request before the scripted Meta. */
+  hook?: (q: HttpRequest) => HttpResponse | undefined; lying?: boolean;
   current?: object } = {}) {
   const seen: Seen = { posts: [], n: 9000 };
   const acct: Acct = { spend_cap: "0", amount_spent: "0",
@@ -65,7 +67,8 @@ export function ads(o: { acct?: Partial<Acct>; days?: string[];
       status.set(u.pathname.split("/").pop()!, f.get("status") ?? "");
       return json(200, { success: true });
     })];
-  return { seen, handlers, acct, status, stuck: o.stuck };
+  return { seen, handlers, acct, status, stuck: o.stuck,
+    hook: o.hook };
 }
 
 const row = (d: string, level: string) => ({ date_start: d,
@@ -97,8 +100,13 @@ function mk(h: ReturnType<typeof ads>, start: string) {
   const s = scripted(...h.handlers);
   const token = "USER-" + randomUUID();
   const http: Http = async (q) => {
+    const hooked = h.hook?.(q);
+    if (hooked) return hooked;
     if (h.stuck?.on && q.method === "POST"
       && /\/ads$/.test(new URL(q.url).pathname)) {
+      if (h.stuck.as === "token") return { status: 401, headers: {},
+        body: new TextEncoder().encode(JSON.stringify({ error: {
+          code: 190, message: "token" } })) };
       throw new Error("connection reset");
     }
     return s.http(q);

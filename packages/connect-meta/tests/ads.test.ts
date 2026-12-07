@@ -85,9 +85,25 @@ describe("a campaign from a plan", () => {
       expect(a.message).toContain("spending limit");
       expect(h.seen.posts).toHaveLength(0);
     });
-  it("a campaign that stopped part-way resumes without repeating",
+  it("a create with no answer is an unknown outcome, never resent",
     async () => {
       const stuck = { on: true };
+      const { r, w, h } = await ready(ads({ stuck }));
+      const i = { idempotencyKey: KEY(60), spec: spec() };
+      expect(await r.connector.createCampaign(w, CLIENT, i))
+        .toMatchObject({ ok: false });
+      const made = edges(h).length;
+      stuck.on = false;
+      for (let n = 0; n < 2; n++) {
+        expect(await r.connector.createCampaign(w, CLIENT, i))
+          .toMatchObject({ ok: false, message:
+            "outcome unknown: look at the account" });
+      }
+      expect(edges(h).length).toBe(made);
+    });
+  it("a campaign that stopped part-way resumes without repeating",
+    async () => {
+      const stuck = { on: true, as: "token" as const };
       const { r, w, h } = await ready(ads({ stuck }));
       const i = { idempotencyKey: KEY(6), spec: spec() };
       const a: any = await r.connector.createCampaign(w, CLIENT, i);

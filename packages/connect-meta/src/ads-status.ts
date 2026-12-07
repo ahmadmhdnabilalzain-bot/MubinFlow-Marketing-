@@ -7,7 +7,7 @@ import {
 } from "@payroll/marketing/marketing";
 import type { MetaCtx } from "./ctx";
 import { graph, isCursor, isId, send, type Ans } from "./graph";
-import type { Steps } from "./ledger";
+import { sendOnce, type Steps } from "./ledger";
 import type { Opened } from "./ads-account";
 
 /** Sets the status of one object, once for each step name. */
@@ -15,8 +15,12 @@ export async function setStatus(ctx: MetaCtx, client: string, o: Opened,
   st: Steps, id: string, status: "ACTIVE" | "PAUSED"): Ans<object> {
   const step = `${status}:${id}`;
   if (st.get(step)) return marketingOk();
-  const r = await send(ctx, { client, platform: "meta-ads" }, o.token,
+  const go = () => send(ctx, { client, platform: "meta-ads" }, o.token,
     { method: "POST", path: id, form: { status } });
+  // Switching on can spend, so a lost answer is never sent again;
+  // pausing is safe to repeat.
+  const r = await (status === "ACTIVE" ? sendOnce(st, `on:${id}`, go)
+    : go());
   if (!r.ok) return r;
   if (r.json.success !== true) return marketingRefuse("platform-error",
     "Meta did not confirm the change");

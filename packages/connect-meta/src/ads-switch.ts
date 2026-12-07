@@ -9,7 +9,7 @@ import { campaignOf } from "./ads-record";
 import { listIds, setStatus } from "./ads-status";
 import type { MetaCtx } from "./ctx";
 import type { Ans } from "./graph";
-import { once, type Steps } from "./ledger";
+import { once, outcomeUnknown, type Steps } from "./ledger";
 
 async function turnOn(ctx: MetaCtx, client: string, o: Opened,
   st: Steps, pid: string): Ans<object> {
@@ -32,6 +32,7 @@ export async function activate(ctx: MetaCtx, client: string,
   const o = await openAds(ctx, client);
   if (!o.ok) return o;
   return once(ctx, client, i.idempotencyKey, "activate", i, async (st) => {
+    if (st.pending()) return outcomeUnknown();
     const r = await turnOn(ctx, client, o, st, c.pid);
     return r.ok ? marketingOk({ campaign: { ...c.rec,
       state: "active" as const } }) : r;

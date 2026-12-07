@@ -21,7 +21,7 @@ import { now, recordFor } from "./ads-record";
 import { restricted, targetingOf } from "./ads-target";
 import type { MetaCtx } from "./ctx";
 import type { Ans } from "./graph";
-import { once, type Steps } from "./ledger";
+import { once, outcomeUnknown, type Steps } from "./ledger";
 
 type Spec = ReturnType<typeof MarketingCampaignSpec.parse>;
 type Made = { spec: Spec; m: MetaSettings; auds: MarketingAudienceSpec[];
@@ -126,6 +126,7 @@ function shape(x: Made, sets: Plan["sets"], budgetMinor: number,
 
 async function create(ctx: MetaCtx, client: string, o: Opened, st: Steps,
   x: Made) {
+  if (st.pending()) return outcomeUnknown();
   const p = await planOf(ctx, client, o, x);
   if (!p.ok) return p;
   const b = await build(ctx, client, o, st, p.plan);

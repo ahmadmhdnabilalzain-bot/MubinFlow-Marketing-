@@ -7,7 +7,7 @@
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import type { MetaCtx } from "./ctx";
 import { isId, send, type Ans } from "./graph";
-import type { Steps } from "./ledger";
+import { sendOnce, type Steps } from "./ledger";
 import type { Opened } from "./ads-account";
 
 export type Plan = {
@@ -28,8 +28,9 @@ async function make(ctx: MetaCtx, client: string, o: Opened, st: Steps,
   Ans<{ id: string }> {
   const have = st.get(step);
   if (have) return marketingOk({ id: have });
-  const r = await send(ctx, { client, platform: "meta-ads" }, o.token,
-    { method: "POST", path: `act_${o.acct}/${edge}`, form });
+  const r = await sendOnce(st, `make:${step}`, () => send(ctx,
+    { client, platform: "meta-ads" }, o.token,
+    { method: "POST", path: `act_${o.acct}/${edge}`, form }));
   if (!r.ok) return r;
   if (!isId(r.json.id)) return marketingRefuse("platform-error",
     "Meta's answer to a create had no id");
