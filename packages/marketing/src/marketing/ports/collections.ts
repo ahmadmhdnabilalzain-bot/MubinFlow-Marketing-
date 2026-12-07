@@ -157,13 +157,6 @@ export const MARKETING_COLLECTIONS = {
   alarm: def(MarketingAlarm, marketingAlarmKey),
   standing: def(MarketingTargetStanding,
     (r) => `${r.platform}/${r.measure}`),
-  "connector-ledger": def(MarketingConnectorLedger, (r) => r.id),
-  "media-attempt": def(MarketingMediaAttempt,
-    (r) => `${r.piece}/${r.asset}/${r.attempt}`),
-  "finishing-act": def(MarketingFinishingAct,
-    (r) => `${r.piece}/${r.pass}/${r.n}`),
-  "service-price": def(MarketingServicePrice,
-    (r) => `${r.period}/${r.service}`),
 } as const;
 
 /** The name of a collection. */
