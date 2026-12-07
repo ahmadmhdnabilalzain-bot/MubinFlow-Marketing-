@@ -2229,3 +2229,22 @@ instead of chat questions".
   beside "Consider Arabic for content creation" (4bm). No agent
   writes them as questions, and no questions document is made
   for a client.
+
+### 4bs. Monthly terms, sign-up, the app's place and look (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-57.md`.
+
+- **Monthly only.** A client buys one month at a time. A week
+  before the month ends the client is sent a reminder by email
+  asking whether to extend; nothing renews by itself.
+- **Sign-up**: a mobile number and an email, proved by a code
+  sent to the email.
+- **An independent application** with its own name (to be
+  chosen by the owner). A client of the owner's MubinFlow
+  platform sees this product's insights there in a tab that
+  carries the same name.
+- **The design follows MubinFlow**: its colours, visuals and
+  interface, taken from that repository.
+- **The owner is shown the interface**: screens are sent to him,
+  not described.
