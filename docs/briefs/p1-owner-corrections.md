@@ -79,7 +79,12 @@ figures route and its `can`.
    the trail. A dossier or win plan with fewer than five is
    refused by the host unless the trail shows at least twelve
    candidates considered and why each other one was set aside.
-4. **Proof, no model**: a made-up site of thirty pages in two
+4. **The language of the client's posts is observed.** For each
+   linked profile the host records the languages of the latest
+   posts it could see (script and, where the text is long
+   enough, language), with the count seen; this feeds the rule of
+   `LEDGER.md` 4bm, which part S builds.
+5. **Proof, no model**: a made-up site of thirty pages in two
    languages with footer links to four profiles: every page read,
    the named pages looked at, four accounts recorded and their
    public pages kept, assessments carrying their counts; a
@@ -138,11 +143,34 @@ plan screen in `apps/web`.
 6. **Targets shown.** Each option shows its target rows; where
    no baseline exists the row reads "set after your first two
    weeks of counted figures" and never an empty table.
-7. **Proof, no model**: the scripted website-only walk ends with
+7. **Arabic only on one of two grounds** (`LEDGER.md` 4bm, the
+   owner's rule). One engine function answers whether Arabic
+   content may be proposed and made for a client: yes when the
+   client's own linked profiles show posts in Arabic (from part
+   C's record; build to a small port with a scripted default
+   until it lands), or when the client ticked "Consider Arabic
+   for content creation" at set-up (a new setting, unticked by
+   default, in the set-up service and the client's set-up
+   screen, English and Arabic labels); else no. The answer and
+   its ground are kept and shown to the operator. Where it is no:
+   the proposal, the options' reasons, the calendar and every
+   piece are English only; no option names Arabic; no Arabic
+   brand sheet, Arabic copy or Arabic check is started (the
+   engine does not give those steps) and a document that
+   proposes Arabic content is refused by the host with the rule
+   named. A site with Arabic pages is not a ground: the Arabic
+   editor's assessment of the site's existing Arabic still runs
+   and its findings go to the appendix, but it proposes no Arabic
+   social content. Where it is yes, today's rules stand. The
+   existing client-language rule and its tests are brought under
+   this one function.
+8. **Proof, no model**: the scripted website-only walk ends with
    a signed recommendation whose proposal is within the counts,
-   with the platform table, four kinds in each option and target
-   rows; an audit-length proposal, a two-platform largest option
-   and an option without stories are each refused.
+   with the platform table, four kinds in each option, target rows
+   and, with neither ground, no Arabic anywhere; an audit-length
+   proposal, a two-platform largest option, an option without
+   stories and an Arabic option with neither ground are each
+   refused.
 
 ## Out of scope
 

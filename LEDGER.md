@@ -2126,3 +2126,19 @@ example client.
   platform the product can publish to being weighed, and each
   option is a varied plan: short films, carousels, pictures and
   stories.
+
+### 4bm. Arabic content only on one of two grounds (owner, 2026-12-07)
+
+The owner's words are in
+`docs/direction/2026-12-07-owner-direction-54.md`.
+
+- **Arabic content is proposed and made only when** the client's
+  own social accounts already carry posts in Arabic, as observed
+  on those accounts, **or** the client ticked "Consider Arabic
+  for content creation" at set-up. The box is unticked by
+  default.
+- **Neither holding, everything is in English**: the proposal,
+  the options, the calendar, every piece. A site that has Arabic
+  pages is not a ground.
+- The ground is recorded with its evidence and shown to the
+  operator.
