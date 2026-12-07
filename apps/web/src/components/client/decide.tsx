@@ -7,8 +7,10 @@ import { approvePiece, decideDocument, sayNo } from
 import { Button } from "../ui/button";
 import { Area } from "./form";
 
-export async function NoBox({ about, to }:
-  { about: string; to: string }) {
+type About = { type: "piece"; action: string } | { type: "document";
+  artifact: string; version: number; period?: string | undefined };
+
+export async function NoBox({ about, to }: { about: About; to: string }) {
   const t = await getTranslations("me.ask");
   return <details className="group mt-3">
     <summary className={
@@ -16,7 +18,14 @@ export async function NoBox({ about, to }:
       + "px-3 text-sm font-medium text-ink-2 hover:bg-wash"
     }><MessageSquareWarning size={16} aria-hidden />{t("no")}</summary>
     <form action={sayNo} className="mt-2 grid gap-2">
-      <input type="hidden" name="about" value={about} />
+      <input type="hidden" name="type" value={about.type} />
+      {about.type === "piece"
+        ? <input type="hidden" name="action" value={about.action} />
+        : <>
+          <input type="hidden" name="artifact" value={about.artifact} />
+          <input type="hidden" name="version" value={about.version} />
+          <input type="hidden" name="period" value={about.period ?? ""} />
+        </>}
       <input type="hidden" name="to" value={to} />
       <Area name="comment" required maxLength={1500}
         aria-label={t("comment")} placeholder={t("commentHint")} />

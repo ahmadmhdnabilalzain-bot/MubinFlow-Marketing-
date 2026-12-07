@@ -3,8 +3,8 @@
 // records. Part W2 adds the intake and the plan here.
 import { MarketingOperatorSettings } from "@payroll/contract";
 import {
-  marketingFixture, marketingIntake, marketingQueue, marketingSetup,
-  marketingSwitches, type MarketingPorts,
+  marketingChanges, marketingFixture, marketingIntake, marketingQueue,
+  marketingSetup, marketingSwitches, type MarketingPorts,
 } from "@payroll/marketing/marketing";
 import type { Services } from "./kit";
 import { reader } from "./reader";
@@ -16,5 +16,6 @@ export function buildServices(ports: MarketingPorts): Services {
     marketingFixture("operator-settings"));
   return { queue: marketingQueue(ports, async () => settings),
     switches: marketingSwitches(ports), setup: marketingSetup(ports),
-    intake: marketingIntake(ports, { reader }) };
+    intake: marketingIntake(ports, { reader }),
+    changes: marketingChanges(ports) };
 }

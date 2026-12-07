@@ -116,7 +116,11 @@
     "entriesCost": "التكاليف المسجّلة",
     "entries": "{n} قيد",
     "byAgent": "حسب الوكيل",
-    "versions": "النسخ"
+    "versions": "النسخ",
+    "changes": "ما طلب العميل تغييره",
+    "changesHint": "رفض مع تعليق، أُعيد إلى صانعه.",
+    "noChanges": "لم يُعَد شيء.",
+    "changesAsked": "أُعيد"
   },
   "docKeys": {
     "summary": "الملخص",

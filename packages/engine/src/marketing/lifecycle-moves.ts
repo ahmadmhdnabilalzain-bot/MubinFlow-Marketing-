@@ -25,7 +25,7 @@ import type { MarketingMove } from "./status";
  * its own steps; a person acts on a screen, and `person` says which
  * kind of person. */
 export type MarketingStep = {
-  kind: MarketingMove["kind"] | "start";
+  kind: Exclude<MarketingMove["kind"], "client-return"> | "start";
   artifact: MarketingArtifactId;
   version: number;
   /** The period of the document the step is on or starts. */

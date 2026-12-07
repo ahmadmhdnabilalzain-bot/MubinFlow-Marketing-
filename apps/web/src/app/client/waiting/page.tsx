@@ -36,7 +36,8 @@ export default async function Waiting({ searchParams }: {
       <div className="mt-4 grid gap-1">
         <ApprovePiece action={a.action} hash={a.hash}
           to="/client/waiting" />
-        <NoBox about={a.post.id} to="/client/waiting" />
+        <NoBox about={{ type: "piece", action: a.action }}
+          to="/client/waiting" />
         <Link href={`/client/piece/${a.post.id}`} className={
           "flex min-h-11 items-center justify-center gap-1 text-sm "
           + "text-ink-2"
@@ -57,8 +58,8 @@ export default async function Waiting({ searchParams }: {
         at: day(locale, a.date) })}</p>
       <div className="mt-4">
         {tiers ? <Tiers tiers={tiers} d={a} /> : <ApproveDoc d={a} />}
-        {tiers ? null : <NoBox about={a.artifact}
-          to="/client/waiting" />}
+        <NoBox about={{ type: "document", artifact: a.artifact,
+          version: a.version, period: a.period }} to="/client/waiting" />
       </div>
       <details className="mt-4">
         <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium">

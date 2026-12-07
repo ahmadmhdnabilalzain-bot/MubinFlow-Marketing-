@@ -65,7 +65,7 @@ describe("the client's side", () => {
       await o.ctx.close();
     }, 120_000);
 
-  it("takes a no with a comment, and a piece's approval",
+  it("sends a piece back with a comment, and the operator sees it",
     async () => {
       const { p, ctx } = await as("owner");
       await p.goto(`${app.url}/client/piece/${PIECE}`);
@@ -73,19 +73,39 @@ describe("the client's side", () => {
       await p.fill("textarea[name=comment]", "Use the blue cup.");
       await p.click("button:has-text('Send')");
       await p.waitForSelector("main [role=status]");
-      await p.goto(`${app.url}/client/piece/${PIECE}`);
-      await p.click("button:has-text('Approve')");
-      await p.waitForSelector("main [role=status]");
       expect(await main(p)).toContain("Nothing is asked of you");
+      expect(await main(p)).toContain("changes-requested");
       const m = await as("member");
       await m.p.goto(`${app.url}/client/piece/${PIECE2}`);
-      await m.p.click("button:has-text('Approve')");
+      await m.p.click("summary:has-text('Say no')");
+      await m.p.fill("textarea[name=comment]", "Not mine to say.");
+      await m.p.click("button:has-text('Send')");
       await m.p.waitForSelector("main [role=alert]");
       expect(await m.p.locator("main [role=alert]").innerText())
         .toContain("wrong-role");
       await m.ctx.close();
+      const o = await as("operator", 1440);
+      await o.p.goto(`${app.url}/operator/demo-bakery`);
+      expect(await main(o.p)).toContain("Use the blue cup.");
+      await o.ctx.close();
       await ctx.close();
     }, 120_000);
+
+  it("approves a piece as the owner and refuses a member", async () => {
+    const m = await as("member");
+    await m.p.goto(`${app.url}/client/piece/${PIECE2}`);
+    await m.p.click("button:has-text('Approve')");
+    await m.p.waitForSelector("main [role=alert]");
+    expect(await m.p.locator("main [role=alert]").innerText())
+      .toContain("wrong-role");
+    await m.ctx.close();
+    const { p, ctx } = await as("owner");
+    await p.goto(`${app.url}/client/piece/${PIECE2}`);
+    await p.click("button:has-text('Approve')");
+    await p.waitForSelector("main [role=status]");
+    expect(await main(p)).toContain("Nothing is asked of you");
+    await ctx.close();
+  }, 120_000);
 
   it("keeps a set-up step, and refuses a card number", async () => {
     const { p, ctx } = await as("owner");

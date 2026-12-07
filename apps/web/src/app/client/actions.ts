@@ -129,15 +129,21 @@ export async function decideDocument(f: FormData) {
     : s.queue.approveDocument(input)));
 }
 
-/** Says no to something, with a comment the agency puts right. */
+/** Says no to a piece or a document, with a comment its maker puts
+ * right; the piece goes back as changes-requested. */
 export async function sayNo(f: FormData) {
   const { s, base } = await seatOf();
-  const about = text(f, "about"), words = text(f, "comment");
+  const words = text(f, "comment");
   const to = text(f, "to") || "/client/waiting";
   if (!words) back(to, { ok: false, code: "bad-input",
     message: "say what to put right" });
-  back(to, await s.queue.request({ ...base, id: randomUUID(),
-    wordsData: `No, ${about}: ${words}`.slice(0, 2000) }));
+  const about = text(f, "type") === "piece"
+    ? { type: "piece", action: text(f, "action") }
+    : { type: "document", artifact: text(f, "artifact"),
+      version: Number(text(f, "version")),
+      ...(text(f, "period") ? { period: text(f, "period") } : {}) };
+  back(to, await s.changes.ask({ ...base, id: randomUUID(), about,
+    wordsData: words.slice(0, 2000) }));
 }
 
 /** Releases one piece exactly as it was shown (by its hash). */

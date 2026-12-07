@@ -29,7 +29,8 @@ import {
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
   MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
-  MarketingClientRequest, marketingDocumentStorageKey,
+  MarketingClientRequest, MarketingClientChange,
+  marketingDocumentStorageKey,
   MarketingExpertChoice, MarketingExpertUse,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -70,6 +71,7 @@ export const MARKETING_COLLECTIONS = {
   classification: def(MarketingClassification, (r) => r.event, true),
   "plan-shown": def(MarketingPlanShown, (r) => r.approval, true),
   "client-request": def(MarketingClientRequest, (r) => r.id, true),
+  "client-change": def(MarketingClientChange, (r) => r.id, true),
   release: def(MarketingRelease, (r) => r.id),
   batch: def(MarketingBatch, (r) => r.id),
   "standing-release": def(MarketingStandingRelease, (r) => r.id),

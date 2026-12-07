@@ -116,7 +116,11 @@
     "entriesCost": "Recorded costs",
     "entries": "{n} entries",
     "byAgent": "By agent",
-    "versions": "Versions"
+    "versions": "Versions",
+    "changes": "What the client asked to change",
+    "changesHint": "A no with a comment, sent back to its maker.",
+    "noChanges": "Nothing sent back.",
+    "changesAsked": "Sent back"
   },
   "docKeys": {
     "summary": "Summary",

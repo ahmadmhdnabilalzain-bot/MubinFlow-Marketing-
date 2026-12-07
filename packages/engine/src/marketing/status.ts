@@ -11,6 +11,7 @@ import {
 import type { MarketingMove, MarketingMoveFacts } from "./status-moves";
 import {
   marketingClientApprove,
+  marketingClientReturn,
   marketingRelease,
   marketingShow,
 } from "./status-release";
@@ -140,6 +141,7 @@ function dispatch(c: Ctx, move: MarketingMove): Out {
     case "return": return giveBack(c, move);
     case "approve": return approve(c, move);
     case "client-approve": return marketingClientApprove(c, move);
+    case "client-return": return marketingClientReturn(c, move);
     case "release": return marketingRelease(c, move);
     case "show": return marketingShow(c, move);
     case "supersede": return supersede(c);

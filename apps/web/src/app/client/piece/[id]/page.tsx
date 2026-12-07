@@ -37,7 +37,7 @@ export default async function Piece({ params, searchParams }: {
     <PieceFrame post={post} client={seat.client} />
     {ask && ask.type === "piece" ? <div className="mt-5 grid gap-1">
       <ApprovePiece action={ask.action} hash={ask.hash} to={here} />
-      <NoBox about={post.id} to={here} />
+      <NoBox about={{ type: "piece", action: ask.action }} to={here} />
       <p className="mt-2 text-xs text-ink-2">{t("silence")}</p>
     </div> : <p className="mt-4 text-sm text-ink-2">{t("nothingAsked")}
     </p>}

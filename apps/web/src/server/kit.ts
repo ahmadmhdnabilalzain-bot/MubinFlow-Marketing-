@@ -3,8 +3,8 @@
 // that live beside the records. A host on disk and (later) a host on a
 // database each make one.
 import type {
-  MarketingIntake, MarketingPorts, MarketingQueue, MarketingSetup,
-  MarketingSwitches,
+  MarketingChanges, MarketingIntake, MarketingPorts, MarketingQueue,
+  MarketingSetup, MarketingSwitches,
 } from "@payroll/marketing/marketing";
 import type { MarketingSigner } from "@payroll/contract";
 
@@ -33,6 +33,8 @@ export type Services = {
   queue: MarketingQueue; switches: MarketingSwitches;
   /** The client's set-up steps and the intake (part W2). */
   setup: MarketingSetup; intake: MarketingIntake;
+  /** A piece or a document sent back with a comment. */
+  changes: MarketingChanges;
 };
 
 export type HostKit = {
