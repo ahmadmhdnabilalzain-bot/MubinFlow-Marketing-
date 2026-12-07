@@ -36,6 +36,7 @@ describe.skipIf(!live)("live: Meta writing", () => {
     const { connector } = createMetaConnector({
       store: host.ports.store, secrets: host.ports.secrets,
       adapter: host.capabilities.adapter, clock: host.ports.clock,
+      check: async () => ({ ok: true }),
       files: { read: async () => ({ ok: true, bytes }),
         publicAddress: async () => ({ ok: false, code: "not-public",
           message: "not used for a Page picture" }) } as never });

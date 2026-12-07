@@ -57,7 +57,8 @@ saying no. All figures are invented. Follows the
    - Figures it rests on: 7 posts in 14 days, 0 in the 28 before;
      median views over followers 0.16 against 0.09 for those accounts'
      other reels (7 and 48 posts); likes hidden on 1 account, views
-     used.
+     used. Second kind: the person's reading of the beauty hashtag
+     list on 2027-01-09 shows its hashtag new on the list.
    - First seen: 2026-12-30.
    - Stage: rise.
    - Fit: yes. Voice passes: the doctor speaks plainly.
@@ -65,19 +66,6 @@ saying no. All figures are invented. Follows the
    - Rights: cleared (no sound; room voice).
    - Call: ride. By Thu 2027-01-14 12:00 Gulf time, after Dr Reem
      reads the script.
-3. What: a "glass skin" before-and-after format.
-   - Kind: format.
-   - Where seen: Instagram and TikTok, beauty creators; 5 of the 6
-     accounts; widely.
-   - Figures it rests on: share of posts 22 per cent against 9 per
-     cent; strong median.
-   - First seen: 2026-12-02.
-   - Stage: peak.
-   - Fit: no. Product fails (it is a result claim); a before-and-after
-     image is restricted for a clinic.
-   - Risk: large; a report to the regulator.
-   - Rights: not known (the sound is a user's original).
-   - Call: watch. Not for this client; see passed.
 
 ## Passed
 - What: the "glass skin" before-and-after format. Why: the clinic's
@@ -112,7 +100,8 @@ saying no. All figures are invented. Follows the
   three days of slack). Source: market pack sport calendar. Meaning:
   family evening; low relevance. Open slot: none. Care: do not state
   one day before the moon sighting.
-- 2027-01-29 to 02-07, Chinese New Year (fixed). Meaning: none for
+- 2027-01-29 to 02-07, Chinese New Year period (rule, lunar; as the
+  market pack gives it). Meaning: none for
   this audience. Open slot: none. Care: none.
 - About 2027-02-08, Ramadan begins (moon; an estimate, crescent sought
   on 2027-02-07). Source: market pack moving calendar. Meaning: the

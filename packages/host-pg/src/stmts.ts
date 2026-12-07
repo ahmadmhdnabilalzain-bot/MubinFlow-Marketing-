@@ -43,6 +43,9 @@ export const S = {
     where client = $1 and collection = $2 and key = $3`),
   recList: client("recList", `select key, version, record from records
     where client = $1 and collection = $2 order by key collate "C"`),
+  recRange: client("recRange", `select key, version, record from records
+    where client = $1 and collection = $2 and key >= $3 collate "C"
+    and key <= $4 collate "C" order by key collate "C" limit $5`),
   recInsert: client("recInsert", `insert into records
     (client, collection, key, version, record, unique_key, state,
     due_ms, lease_ms) values ($1, $2, $3, 1, ${PUT})`),

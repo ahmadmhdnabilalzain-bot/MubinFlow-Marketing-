@@ -1,4 +1,4 @@
-// The recording host: the product's thirteen tools as a test sees them.
+// The recording host: the product's fourteen tools as a test sees them.
 // Input is checked with the contract's own schema, so a malformed call
 // is refused as the real host refuses it. A well-formed call is
 // recorded and answered as the real host would, but nothing is kept,

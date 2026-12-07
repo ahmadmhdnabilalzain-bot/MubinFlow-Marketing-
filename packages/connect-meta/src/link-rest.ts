@@ -36,7 +36,9 @@ export function metaRest(ctx: MetaCtx, keep: Keep): Rest {
       if (!gone.ok) return gone;
       const rec = { ...rest, state: "revoked" as const,
         updatedAt: await now(ctx) } as MarketingConnection;
-      return keep(client, rec, c.version);
+      const out = await keep(client, rec, c.version);
+      if (out.ok) ctx.known.drop(client, platform);
+      return out;
     },
     accountState: async (client, platform) => {
       const o = await openSession(ctx, client, platform);

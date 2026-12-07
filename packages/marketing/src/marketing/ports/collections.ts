@@ -32,9 +32,14 @@ import {
   MarketingClientRequest, MarketingClientChange,
   marketingDocumentStorageKey,
   MarketingExpertChoice, MarketingExpertUse,
+  MarketingConnectorLedger, MarketingMediaAttempt,
+  MarketingFinishingAct, MarketingServicePrice,
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
   marketingPublicAccountKey, marketingPublicPostKey,
   MarketingGrowthTargets, MarketingPublishedFigures,
+  MarketingDailyReading, marketingDailyKey, MarketingPostReading,
+  MarketingPostJudgement, MarketingLearningNote, MarketingAlarm,
+  marketingAlarmKey, MarketingTargetStanding,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -123,6 +128,13 @@ export const MARKETING_COLLECTIONS = {
   document: def(MarketingStoredDocument, marketingDocumentStorageKey),
   "expert-choice": def(MarketingExpertChoice, (r) => r.id),
   "expert-use": def(MarketingExpertUse, (r) => r.id, true),
+  "connector-ledger": def(MarketingConnectorLedger, (r) => r.id),
+  "media-attempt": def(MarketingMediaAttempt,
+    (r) => `${r.piece}/${r.asset}/${r.attempt}`),
+  "finishing-act": def(MarketingFinishingAct,
+    (r) => `${r.piece}/${r.pass}/${r.n}`),
+  "service-price": def(MarketingServicePrice,
+    (r) => `${r.period}/${r.service}`),
   // A reading of a public account for a day, a reading of a public
   // post for a day, and what each task has read (its limits).
   "public-account": def(MarketingPublicAccount,
@@ -134,6 +146,17 @@ export const MARKETING_COLLECTIONS = {
   targets: def(MarketingGrowthTargets, (r) => r.period),
   "published-figures": def(MarketingPublishedFigures,
     (r) => String(r.version)),
+  // Figures (phase 5): a day of an account, a post at a mark, the
+  // 72-hour judgement, the week's note, alarms, standing on targets.
+  "daily-reading": def(MarketingDailyReading,
+    (r) => marketingDailyKey(r.platform, r.day)),
+  "post-reading": def(MarketingPostReading,
+    (r) => `${r.post}/${r.mark}`),
+  "post-judgement": def(MarketingPostJudgement, (r) => r.post, true),
+  "learning-note": def(MarketingLearningNote, (r) => r.week, true),
+  alarm: def(MarketingAlarm, marketingAlarmKey),
+  standing: def(MarketingTargetStanding,
+    (r) => `${r.platform}/${r.measure}`),
 } as const;
 
 /** The name of a collection. */

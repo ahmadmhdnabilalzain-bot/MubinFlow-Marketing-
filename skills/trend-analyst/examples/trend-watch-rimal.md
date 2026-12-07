@@ -62,6 +62,9 @@ read at set-up. All figures are invented. Follows the
      per cent in the 28 days before and 17 per cent in the last 14
      (31 of 182 posts, 3 accounts); strength not computed, only 4
      posts per account.
+     A person's reading of the food and drink list on 2026-12-12: the
+     gifting hashtag is up 12 places. The same weeks of 2025 rose
+     alike: a season.
    - First seen: 2026-12-04.
    - Stage: rise, with the gifting season as the cause.
    - Fit: partly. Pillar pass (gifting), product pass, make pass;
@@ -71,6 +74,7 @@ read at set-up. All figures are invented. Follows the
    - Rights: cleared (no sound).
    - Call: adapt. Use the box, drop the price; add the roast date. By
      Fri 2026-12-18.
+     A season: no standing lane; ends 2027-01-03.
 3. What: a search for the Arabic for "cold brew" (a term with two
    common spellings).
    - Kind: search.

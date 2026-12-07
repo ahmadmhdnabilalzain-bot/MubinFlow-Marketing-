@@ -30,6 +30,11 @@ dropping a layer hands that decision to the model's default [S8].
   prompt with "no subtitles, no on-screen text" [S8].
 - Generation parameters (ratio, length, resolution) are fields, not words
   in the prompt [S7].
+- The guide's marks, when sound must be told apart from picture: music in
+  round brackets, a sound effect in angle brackets, dialogue in braces,
+  an on-screen caption in square corner brackets [S7]. Use the brackets
+  for audio only; the caption mark is never used here (no words on
+  screen).
 
 ## Mode 1: image to video
 

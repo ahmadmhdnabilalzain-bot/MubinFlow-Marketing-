@@ -15,9 +15,11 @@ export default async function SignIn({ searchParams }:
   const t = await getTranslations("signIn");
   const { error } = await searchParams;
   let dev: { key: string; label: string }[] = [];
+  let connected = false;
   let problem: string | null = null;
   try {
     const c = config();
+    connected = c.devSignIn;
     if (c.devSignIn) {
       dev = (await kit()).people().map((p) => ({ key: p.key,
         label: `${p.signer.name} · ${p.signer.role}` }));
@@ -49,6 +51,8 @@ export default async function SignIn({ searchParams }:
     {problem ? <p role="alert" className={
       "rounded-xl bg-bad-wash px-4 py-3 text-sm text-bad"
     }>{problem}</p> : null}
+    {!connected && !problem ? <Card role="status">{t("notConnected")}</Card>
+      : null}
     {dev.length > 0 ? <Card>
       <p className="mb-1 text-sm font-medium">{t("devTitle")}</p>
       <p className="mb-3 text-xs text-ink-3">{t("devNote")}</p>

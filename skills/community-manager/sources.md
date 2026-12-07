@@ -104,7 +104,9 @@ Instagram help) were not read, and nothing here rests on them.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: Law 15 of 2020; Ministry of Economy complaints; 800 1222
+- supports: Law 15 of 2020 as amended by Decree-Law 5 of 2023; Arabic
+  invoice and e-commerce information; Ministry of Economy complaints;
+  800 1222
 
 ## S12
 - title: Data protection laws
@@ -137,7 +139,7 @@ Instagram help) were not read, and nothing here rests on them.
 - title: Introducing new tools to protect our community from abuse
 - publisher: Instagram
 - url: https://about.instagram.com/blog/announcements/introducing-new-tools-to-protect-our-community-from-abuse
-- published: n.d.
+- published: 2021-04-21
 - retrieved: 2026-12-06
 - tier: P
 - supports: hidden words filter; misspellings of listed words also hidden

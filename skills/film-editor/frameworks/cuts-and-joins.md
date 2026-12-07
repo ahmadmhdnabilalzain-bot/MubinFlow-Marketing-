@@ -14,6 +14,8 @@ choose the join for what the viewer should infer.
 - The default. Frame-accurate, no overlap.
 - Wrong when two shots of one subject differ too little: change the
   angle by 30 degrees or the scale by one step, or it reads as a jump cut.
+  One step is a change of at least 1.25 times in the subject's size.
+  [judgment]
 - Wrong between two generated shots whose subject differs in a small,
   noticeable way (a different cup handle, a different ring): the cut
   makes the viewer compare. Keep one such shot, or cover with a close.
@@ -44,6 +46,13 @@ choose the join for what the viewer should infer.
   24 frames out and in, for a chapter or an end.
 - Wrong on generated footage in most cases: a dissolve holds two frames
   at once and doubles any morph or ghosting. Use a hard cut or a match.
+- A dissolve is paid for in frames. It overlaps the two shots, so the
+  film is shorter by its length, and every frame of the overlap must be
+  fault-free: a 16-frame dissolve uses the last 16 frames of the window
+  of the first shot and the first 16 of the second, unless a shot has
+  spare clean frames past its out or before its in. Look at the overlap
+  at speed before you agree. A window of 62 frames and one of 78 with a
+  16-frame dissolve make 124 frames, not 140.
 - Wrong inside a spoken line, and wrong in a 6-second film.
 
 ## Whip, smash and push

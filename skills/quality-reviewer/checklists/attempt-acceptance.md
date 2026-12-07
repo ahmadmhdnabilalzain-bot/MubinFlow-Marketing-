@@ -16,7 +16,8 @@ asset.
 - [ ] Dress, gesture and setting pass the UAE check.
 - [ ] No flag, emblem, ruler's image or religious text; no refused
   or risky element.
-- [ ] No real person's likeness without consent on file.
+- [ ] No real person's likeness without consent on file, and no
+  generated face or voice a viewer would take for a real person.
 
 ## Rows
 - [ ] Every `accept` row of the asset is answered with evidence and a
@@ -38,7 +39,8 @@ asset.
 - [ ] The clean range is as long as the beat the shot serves.
 
 ## Voice, effects, music
-- [ ] No clipping; true peak under the limit; ends clean.
+- [ ] No clipped samples; true peak noted against the plan's ceiling
+  (over it without clipping is a note for the mix); ends clean.
 - [ ] Voice: transcript equals the script as strings, or the
   difference is resolved by the viewer or a person.
 - [ ] Voice length within 5 per cent of the slot.

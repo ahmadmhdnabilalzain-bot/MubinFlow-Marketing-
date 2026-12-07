@@ -20,6 +20,9 @@ finished composite is a person's work in a desk tool today.
   new frames with `not-connected` and says what would do the work
   (who does the work). One picture track: no picture-in-picture. Grade
   and steady are draft quality. A render says which engine made it.
+- **Output**: an FFmpeg re-render drops metadata it is not told to
+  carry; nothing here signs a Content Credentials manifest [not
+  confirmed for the host].
 - **Pitfall**: treating a draft as a finish.
 
 ## FFmpeg filters (draft engine, host program)
@@ -36,7 +39,8 @@ From the filters documentation [S7]:
 - `delogo`: a rectangle interpolated from its surroundings; for flat
   corner marks only.
 - `vidstabdetect` and `vidstabtransform` (steadying) if the build has
-  them; the library is GPL, so the host decides [S19].
+  them [S7]; their library's licence is not on the legal page [S19]
+  and is not confirmed here, so the host decides the build.
 - Licence: FFmpeg is LGPL; some optional parts are GPL [S19].
 - **Pitfall**: a one-line filter that looks right on one frame.
 

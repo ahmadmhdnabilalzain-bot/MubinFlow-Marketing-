@@ -6,7 +6,7 @@
 // secret goes where the pages put it, in the address of the exchange
 // (the pages show no header form); it is never logged, stored in a
 // record or put in a message.
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import {
   marketingHolds, marketingOk, marketingRefuse, type MarketingConnector,
 } from "@payroll/marketing/marketing";
@@ -39,7 +39,7 @@ async function appOf(ctx: MetaCtx): Ans<{ id: string; secret: string }> {
     ctx.o.secrets.open(a.holder, a.secretRef, a.adapter)]);
   if (!id.ok || !sec.ok) return marketingRefuse("not-linked", "the "
     + "application's id or secret could not be opened");
-  ctx.known.add(sec.value);
+  ctx.known.addApp(sec.value);
   return marketingOk({ id: id.value, secret: sec.value });
 }
 
@@ -49,15 +49,38 @@ async function exchange(ctx: MetaCtx, client: string, platform: Plat,
   query: Record<string, string>, secret: string):
   Ans<{ token: string; days?: number }> {
   const r = await send(ctx, { client, platform }, "", { method: "GET",
-    path: "oauth/access_token", query }, [secret]);
+    path: "oauth/access_token", query },
+  [secret, ...(query.code ? [query.code] : [])]);
   if (!r.ok) return r;
   const t = r.json.access_token;
   if (typeof t !== "string" || t.length < 8 || t.length > 4096) {
     return marketingRefuse("platform-error", "Meta gave no usable token");
   }
-  ctx.known.add(t);
+  ctx.known.add(client, platform, t);
   const s = Number(r.json.expires_in);
   return marketingOk({ token: t, ...(s > 0 ? { days: s / 86_400 } : {}) });
+}
+
+const seatOk = (v: unknown): v is string => typeof v === "string"
+  && /^[A-Za-z0-9._:-]{1,120}$/.test(v);
+
+/** The state of a sign-in, if it is this client's, this seat's and
+ * young enough; then claimed so that only one caller uses it. */
+async function takeState(ctx: MetaCtx, client: string, i: {
+  state?: unknown; seat?: unknown }, at: number) {
+  const key = `state:${String(i.state)}`;
+  const seen = typeof i.state === "string" && i.state.length <= 100
+    ? await ctx.ledger.get(client, key) : undefined;
+  const s = seen?.steps;
+  if (!s?.platform || seen?.outcome || !seatOk(i.seat)
+    || s.seat !== i.seat
+    || at - Number(s.at) > STATE_MINUTES * 60_000) return undefined;
+  const c = await ctx.ledger.claim(client, key, { shape: "", op: "state",
+    steps: {}, owner: randomUUID(), until: at + 60_000 }, at);
+  if (!c.mine) return undefined;
+  c.entry.outcome = { ok: true, value: {} };
+  await ctx.ledger.put(client, key, c.entry);
+  return c.entry.steps;
 }
 
 const day = (ms: number, days: number) =>
@@ -74,9 +97,13 @@ export function metaSignIn(ctx: MetaCtx) {
   return {
     /** Where to send the client, and the `state` to check on return. */
     address: async (client: string, i: { platform: Plat;
-      redirectUri: string }): Ans<{ url: string; state: string }> => {
-      if (!mine(i?.platform) || !/^https:\/\/[^\s#]{1,400}$/.test(
-        String(i.redirectUri))) return bad("platform or redirect address");
+      redirectUri: string; seat: string }):
+    Ans<{ url: string; state: string }> => {
+      if (!mine(i?.platform) || !seatOk(i.seat)) return bad("platform "
+        + "or seat");
+      if (!(ctx.o.redirectUris ?? []).includes(i.redirectUri)) {
+        return bad("that return address is not one that was allowed");
+      }
       const app = await appOf(ctx);
       if (!app.ok) return app;
       const at = await nowMs(ctx);
@@ -84,7 +111,7 @@ export function metaSignIn(ctx: MetaCtx) {
       const state = randomBytes(24).toString("base64url");
       await ctx.ledger.put(client, `state:${state}`, { shape: "",
         op: "state", steps: { platform: i.platform, at: String(at),
-          redirect: i.redirectUri } });
+          redirect: i.redirectUri, seat: i.seat } });
       const q = new URLSearchParams({ client_id: app.id,
         redirect_uri: i.redirectUri, state, response_type: "code",
         scope: [...NEEDS[i.platform], ...NEEDS_WRITE[i.platform]]
@@ -94,21 +121,21 @@ export function metaSignIn(ctx: MetaCtx) {
     },
     /** The code came back: exchange it, make it long-lived, link. */
     complete: async (cap: Link[0], client: string, i: {
-      state: string; code: string; accountLabelData: string;
+      state: string; code: string; seat: string; accountLabelData: string;
       consents: Link[2]["consents"]; pageId?: string;
       expectedHandle?: string; expectedPage?: string }) => {
       if (!marketingHolds(cap, "link")) return marketingRefuse(
         "not-permitted", "the linking service alone links");
-      const seen = typeof i?.state === "string"
-        ? await ctx.ledger.get(client, `state:${i.state}`) : undefined;
+      if (!i?.expectedHandle && !i?.expectedPage) return bad("a sign-in "
+        + "names the account the client entered: expectedHandle or "
+        + "expectedPage");
       const at = await nowMs(ctx);
-      if (!seen || seen.steps.used || at === undefined
-        || at - Number(seen.steps.at) > STATE_MINUTES * 60_000
-        || typeof i.code !== "string" || i.code.length < 4
-        || i.code.length > 1000) return bad("the state or code is not "
-        + "one this sign-in made, or it has lapsed");
-      seen.steps.used = "1";
-      await ctx.ledger.put(client, `state:${i.state}`, seen);
+      const steps = at === undefined ? undefined
+        : await takeState(ctx, client, i, at);
+      if (!steps || at === undefined || typeof i.code !== "string"
+        || i.code.length < 4 || i.code.length > 1000) return bad("the "
+        + "state or code is not one this sign-in made, or it has lapsed");
+      const seen = { steps };
       const platform = seen.steps.platform as Plat;
       const app = await appOf(ctx);
       if (!app.ok) return app;

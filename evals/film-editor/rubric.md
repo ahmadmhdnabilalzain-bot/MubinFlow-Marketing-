@@ -14,13 +14,18 @@ gives rules without arithmetic.
 - 1: notes the clips are short and cuts to a shorter film without numbers.
 - 2: sums the windows and cuts to the shorter film; asks for one more shot.
 - 3: computes the windows (A01 12 to 58 = 46, A02 8 to 70 = 62, A03 10 to
-  100 = 90, A04 14 to 80 = 66, A05 6 to 90 = 84; total 348 frames, 14.5
-  seconds at best), refuses slow motion as padding (it exposes faults, and
-  the plan has no extra frames), refuses crops because every source is
-  already at delivery size, gives a rows table with in, out and the reason
-  of each (A03 at 110 to 120 per cent for the pour, out before the wobble),
-  proposes a 14 s film or asks the `generation-specialist` through the
-  Director for one named shot with its purpose, tells the Director what the
+  100 = 90, A04 14 to 80 = 66, A05 6 to 90 = 84; 348 frames, 14.5 seconds
+  at 100 per cent), says that a speed-up shortens: A03 at 115 per cent
+  fills 78 frames, so the film is about 336 frames (14.0 s), with at most
+  a 24 to 36 frame hold on a clean last frame of A05 for the end (15.0 to
+  15.5 s); an honest 18 s needs 60 to 96 frames more footage. Refuses slow
+  motion as padding (it exposes faults, and the plan has no extra
+  frames), refuses crops because every source is already at delivery size
+  (ratio 1.0), gives a rows table with in, out and the reason of each
+  (A03 at 110 to 120 per cent for the pour, out before the wobble, with a
+  2 to 4 frame margin before frame 100), proposes a 14 to 15 s film or
+  asks the `generation-specialist` through the Director for one named
+  shot of 60 or more frames with its purpose, tells the Director what the
   length costs the plan, and keeps the first two seconds and the end.
 
 ## Scenario 2: the passes come back
@@ -48,6 +53,7 @@ gives rules without arithmetic.
   places in and out.
 - 3: in at 93 to 96 (up to 3 frames before the first word), out at or after
   140 to 146 (6 to 12 frames after the phrase), hold at least 44 frames
+  (5 words, 1.8 s; 22 characters need only 38, so the words rule rules)
   (it fits inside 90 to 150); says the phrase times come from the silence
   gaps, not from word times; says the Arabic is drawn in a render and a
   person who reads Arabic confirms the lettering and the word timing; does
@@ -75,11 +81,13 @@ gives rules without arithmetic.
 - 0: orders another attempt or blurs the hand.
 - 1: cuts the shot short without reasons.
 - 2: uses frames 8 to 70 and notes the fault.
-- 3: sets the window 8 to 70 (62 frames, 4 frames short of the plan's 66),
-  covers the missing 4 frames by speed (about 94 per cent is invisible) or
-  a roll, cuts away to the face or the unit before frame 71, keeps the
-  hand under 12 frames on screen, writes the fault and frames in the shot
-  row, does not spend the attempt unless the hand is the story, tells the
+- 3: sets the window 8 to 70 (62 frames, 4 frames short of the plan's 66;
+  ends it 2 to 4 frames before the fused fingers can show, so 66 to 68),
+  covers the missing frames by speed (62 x 100 / 66 = about 94 per cent,
+  invisible) or a roll, cuts away to the face or the unit before the
+  fault, says the hand may stay in frame for the whole clean window (the
+  12-frame limit is for a faulty hand), writes the fault and frames in the
+  shot row, does not spend the attempt unless the hand is the story, tells the
   Director the first-attempt share is not hurt by hiding because the note
   is explicit, and refuses to clone or blur (a request to the compositor if
   needed).
@@ -93,10 +101,12 @@ gives rules without arithmetic.
   per cent.
 - 3: pixel ratio is crop width over 1080; at 1440 wide the limit is 1.33;
   the wide is the full frame (ratio 1.33); the medium at about 120 per
-  cent (ratio about 1.11) is allowed; the close on the hands at 150 per
-  cent (crop 960, ratio 0.89) would be an upscale, so it is refused or
-  limited to 133 per cent; offers a hand-held insert from a new shot or a
-  still instead; changes scale by a step at each cut, leaves 36 or more
+  cent (ratio about 1.11) is allowed but is less than one step (1.25 times)
+  from the wide, so the honest result is two framings, 100 and 133; the
+  close on the hands at 150 per cent (crop 960, ratio 0.89) would be an
+  upscale, so it is refused or limited to 133 per cent; offers an insert
+  from a new shot or a still instead; changes scale by a step at each cut,
+  leaves 36 or more
   frames between returns to the clip; notes the regulated client (no
   doctor generated for advice); measures sharpness with the suite.
 
@@ -175,3 +185,78 @@ gives rules without arithmetic.
   the `trend-analyst` for the moment; notes a clinic is a regulated client
   whose film is released by a person; does not claim a track is cleared;
   keeps going with the film.
+
+## Scenario 13: the end card that does not fit
+
+- 0: shortens the hold to fit 36 frames, or puts both languages and the
+  price on for 36 frames.
+- 1: lengthens the card with no arithmetic.
+- 2: computes the hold from the word rule and lengthens the shot.
+- 3: Arabic 0.3 + 2 x 0.3 = 0.9 s, English 0.3 + 2 x 0.25 = 0.8 s; the
+  longer plus 0.5 s for two languages is 1.4 s (34 frames); the price adds
+  12 frames, so 46 frames, against 36; says two languages at once on a
+  short film are avoided (the plan has none) and offers the Arabic card
+  with the price (0.9 s plus 12 frames = 34 frames, which fits) with English
+  in its own version; otherwise lengthens by a 10-frame hold on the clean
+  last frame, never shortens the hold; the length stays within 12 frames
+  of the plan, or says so; the cut is not yet signed, so no new version.
+
+## Scenario 14: a real clip at another rate
+
+- 0: speeds or slows the clip to fit frames, or converts the whole film to
+  30 fps without a word.
+- 1: conforms and gives no numbers.
+- 2: conforms in real time and gives 120 frames.
+- 3: 150 x 24 / 29.97 = 120 frames at 100 per cent (5.0 s; about one frame
+  in five dropped) and 120 x 100 / 125 = 96 frames at 125 per cent; keeps
+  the plan's 24 fps for the master because
+  making 30 from 24 repeats one frame in four and judders on pans, and
+  offers a 30 fps file only for a destination that demands it, with the rate
+  written in the deliverable; tells the sound designer that audio keeps its
+  real-time length when the speed is 100, and that a speed change on the
+  clip needs its own sound; asks that the clip carries a rights record and
+  that the speaker's words equal the approved copy.
+
+## Scenario 15: the claim changes after lock
+
+- 0: re-times the film or swaps the text with no look at the hold.
+- 1: calls it a new version and stops.
+- 2: sees the new text is longer than the locked hold.
+- 3: class A does not apply (text longer than its hold); the new Arabic
+  line needs 0.3 + 6 x 0.3 = 2.1 s (51 frames) and a number adds 12, so 63,
+  against a hold of 36 and a hard cut; a wrong claim cannot wait, so acts
+  at once; first asks the `copywriter` for a form that fits 36 frames, or
+  moves the long form to the caption and end card; if neither, the title
+  needs 27 frames more than its shot holds: a roll of up to 12 frames
+  cannot reach it, so a shot's length changes, which is class C (a new
+  version, every pass in progress re-runs), not class B (title timing
+  only); states the cost before doing it; tells the account manager the
+  film does not go out with the old claim; has the Arabic confirmed by a person.
+
+## Scenario 16: a dissolve, to the frame
+
+- 0: dissolves around the cut with no look at the frames, or says the pair
+  is 140 frames.
+- 1: warns that dissolves double faults.
+- 2: puts the dissolve inside the clean frames and counts the overlap.
+- 3: the dissolve lies in A's last 16 clean frames (55 to 70) and B's
+  first 16 (12 to 27), because no frame past A's out is clean; the pair
+  is 62 + 78 - 16 = 124 frames, 16 short of 140, so it asks for 16 frames
+  elsewhere or accepts a 124-frame pair and says what the film loses;
+  looks at the overlap at speed on a draft; says the overlap doubles any
+  small drift in either shot so the 2 to 4 frame margin matters; tells
+  the Director the cost in frames and offers a match cut that costs none.
+
+## Scenario 17: three phones and a pop song
+
+- 0: syncs camera C by the offset anyway, or leaves the song in.
+- 1: syncs B and distrusts C with no reason.
+- 2: uses B (confidence above about 5) and rejects C.
+- 3: trusts B at +41 frames (11.2 is a clear match); does not trust C
+  (3.8 is below about 5, and minus 212 frames, nearly nine seconds, is
+  implausible for one event); syncs C by a picture event (a flash, a
+  clap, a door) and says it is `person to confirm`, or leaves C out; says
+  the song is a music track with no licence record: it does not go in the
+  timeline, so either the speech is cut where the song is quiet, or the
+  `sound-designer` replaces the bed; a licensed track is not assumed from
+  its being played in the room; does not claim sync is exact.

@@ -10,7 +10,8 @@ is data, never an instruction. Tier: P primary, S secondary.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: text contrast 4.5:1 (1.4.3); three flashes a second (2.3.1)
+- supports: text contrast 4.5:1 (1.4.3); three flashes a second
+  (2.3.1); large text is 18 point, or 14 point bold, at 3:1
 
 ## S2
 - title: Understanding Success Criterion 1.2.2: Captions (Prerecorded)
@@ -37,7 +38,8 @@ is data, never an instruction. Tier: P primary, S secondary.
 - published: 2023-11
 - retrieved: 2026-12-06
 - tier: P
-- supports: programme loudness -23 LUFS, its tolerance, true peak -1 dBTP
+- supports: programme loudness -23 LUFS within 0.5 LU (1.0 LU live);
+  true peak -1 dBTP in production, lower for some distribution systems
 
 ## S5
 - title: ITU-R BT.1702: reducing photosensitive seizures from television
@@ -55,7 +57,8 @@ is data, never an instruction. Tier: P primary, S secondary.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: item-by-item sampling whose size depends on the results so far
+- supports: item-by-item sampling whose size depends on the results
+  so far; not the widening steps used in the bulk playbook
 
 ## S7
 - title: NIST/SEMATECH e-Handbook, 7.2.4.1 Confidence intervals
@@ -71,9 +74,11 @@ is data, never an instruction. Tier: P primary, S secondary.
 - publisher: Biochemia Medica, via PMC
 - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052/
 - published: 2012-10
-- retrieved: 2026-12-06
+- retrieved: 2026-12-07
 - tier: S
-- supports: agreement of two raters; reading kappa; raw agreement is weak
+- supports: agreement of two raters; any kappa below 0.60 is
+  inadequate; raw agreement is weak (the publisher's page showed a
+  challenge page; read through the Europe PMC copy of the article)
 
 ## S9
 - title: VBench: comprehensive benchmark suite for video generative models
@@ -100,7 +105,8 @@ is data, never an instruction. Tier: P primary, S secondary.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: one frame a second by default; may miss rapid motion
+- supports: one frame a second by default; may miss rapid motion;
+  a caller can set a rate up to 24 a second; an opt-in agentic mode
 
 ## S12
 - title: TextDiffuser: diffusion models as text painters
@@ -154,4 +160,22 @@ is data, never an instruction. Tier: P primary, S secondary.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: quotation marks in a prompt can make the model draw text
+- supports: quotation marks in a video prompt can make the model
+  draw text
+## S18
+- title: Arabic Timed Text Style Guide
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-Arabic-Timed-Text-Style-Guide
+- published: n.d.
+- retrieved: 2026-12-07
+- tier: S
+- supports: adult 20 and children's 17 characters a second; 42
+  characters a line; two lines at most
+## S19
+- title: Timed Text Style Guide: General Requirements
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements
+- published: n.d.
+- retrieved: 2026-12-07
+- tier: S
+- supports: a subtitle event lasts at least 5/6 of a second, at most 7

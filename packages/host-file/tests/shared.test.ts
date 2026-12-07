@@ -6,6 +6,9 @@ import { join } from "node:path";
 import { afterAll } from "vitest";
 import { storeContract } from "../../marketing/tests/marketing/contracts/store";
 import {
+  recordsContract,
+} from "../../marketing/tests/marketing/contracts/records";
+import {
   auditContract, filesContract,
 } from "../../marketing/tests/marketing/contracts/small";
 import { openFileHost } from "../src";
@@ -27,6 +30,7 @@ async function fresh() {
 }
 
 storeContract(async () => (await fresh()).ports.store);
+recordsContract(async () => (await fresh()).ports.store);
 auditContract(async () => (await fresh()).ports.audit);
 filesContract(async () => {
   const host = await fresh();

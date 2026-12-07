@@ -37,11 +37,23 @@ A thing that meets one rule is a **sign**. Two rules from two
 different kinds of source make it **rising**. A sign goes under
 "watch" in the note, never under a call to ride.
 
+The kinds of source are three: search interest; the public posts of
+named accounts (`public_read`); a platform's own list or chart, read
+by a person. The posts rule and the strength rule both read the same
+posts, so together they are one kind, not two. A sign may still take
+an open slot as a labelled test, see
+[calendar slots](../playbooks/calendar-slots.md).
+
 ## What the sources can and cannot show
 
 - Search interest is relative. Google scales each point from 0 to
   100 by its share of all searches in that place and time, so two
-  topics are comparable only inside one query [S1].
+  topics are comparable only inside one query [S1]. The 100 is the
+  highest point of that query's window [unverified], so "interest at
+  100" says where in the window it peaked, never how many searched.
+- Take the 7-day mean and the 28-day mean from one saved daily
+  series (a 90-day window), never from two pulls: each pull is
+  scaled on its own window [judgment].
 - A low-volume term shows as 0, and low queries carry deliberate
   statistical noise, so a jump from 0 to 12 proves nothing [S1].
   Compare against a familiar steady term to judge scale [S1].
@@ -70,6 +82,16 @@ kinds of source: rising. The note gives both ratios and the sets.
 - A seasonal return is not rising: hot-weather iced drinks rise every
   June. Compare with the same weeks a year earlier; a rise that
   matches last year's is season, and goes to the calendar.
+- Ramadan, Eid and Haq Al Laila move about 11 days earlier each
+  Gregorian year, so "the same weeks last year" is the wrong week.
+  Align by days from the moon event: Ramadan day 1 to day 1. Inside
+  Ramadan the 28 days before are a different regime: every evening
+  term has a ratio above 2.0. Compare with last Ramadan's same days
+  [judgment].
+- A season is an operating fact for some clients. Where a surge hits
+  a service that cannot add capacity (cooling repair in the hot
+  months), write "no new rising" and tell the Account Manager, who
+  may need the client to slow marketing, not speed it [judgment].
 - A brand's own campaign lifts its own terms: drop branded terms.
 - A new small account can show a huge ratio from a tiny base: need at
   least 5 posts in the set and 3 accounts.
@@ -81,5 +103,7 @@ kinds of source: rising. The note gives both ratios and the sets.
 1. The region is set to the UAE, not worldwide.
 2. The term is in the language people search in: Arabic terms return
    data from regions that use the characters, so set the place [S2].
-3. The window is the same length and weekday mix as its comparison.
+3. The window is the same length and weekday mix as its comparison,
+   and no regime change (Ramadan, Eid, school break, a sale) sits
+   between them.
 4. The set has the minimum count. If not, report "not enough to say".

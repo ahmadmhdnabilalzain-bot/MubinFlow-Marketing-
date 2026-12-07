@@ -9,6 +9,10 @@ export async function GET(_: Request, ctx: { params: Promise<
   if (!seat) return new NextResponse("sign in", { status: 401 });
   const { client, ref } = await ctx.params;
   const key = ref.join("/");
+  if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/.test(client)
+    || ref.some((x) => x === ".." || x === "." || x === "")) {
+    return new NextResponse("not found", { status: 404 });
+  }
   if (!(await fileAllowed(seat, client, key))) {
     return new NextResponse("not allowed", { status: 403 });
   }

@@ -11,10 +11,13 @@ changes in compositing.
 ## Light and place
 
 - **Harsh sun, hard shadows**: most outdoor Gulf plates between 10:00
-  and 16:00 have a hard key high overhead; shadows are short and
-  sharp (edge width under 2 per cent of an object's height).
-  [judgment] A soft, wide shadow under a product set on a sunlit
-  terrace looks wrong. Match the sun.
+  and 16:00 have a hard key high overhead; shadows are sharp (edge
+  width under 2 per cent of an object's height) and short in summer,
+  longer in winter (about 0.03 of an object's height at the June
+  solstice, 1.1 at the December one, at solar noon; see the light
+  framework). [judgment] A soft, wide shadow under a product set on a
+  sunlit terrace looks wrong. Match the sun and the plate's own shadow
+  length.
 - **Golden hour and haze**: low sun, warm light, a pale dust haze over
   distance. A product placed in a skyline plate needs the haze: lift
   its blacks toward the plate's by 3 to 6 per cent for distant things;
@@ -68,10 +71,12 @@ changes in compositing.
 
 - **Ramadan**: scenes are evening; the iftar light is warm and low;
   composites must match a lamp-lit table: a product placed in a
-  bright noon plate during the month looks off. Food and drink are
-  not shown being consumed in daylight in public scenes of the month
-  (check the uae-market calendar and compliance pack for the current
-  rule) [unverified].
+  bright noon plate during the month looks off. Whether food and
+  drink may be shown consumed in daylight in public scenes is not
+  confirmed: no rule was found on the UAE advertising guide [S28].
+  Default to evening or private scenes as a courtesy [judgment] and
+  ask the Creative Director (the uae-market calendar and compliance
+  pack hold the current position).
 - **Eid and gifting seasons**: gold, packaging and ribbons; the
   highlight on foil and gold needs a hard specular and a real
   reflection; foil that is flat looks cheap.

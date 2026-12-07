@@ -41,8 +41,11 @@ and fall-backs; the attempt number; the money left.
 - **Change the shot instead of trying again** when the fault is of a
   family the model cannot make reliably (fine text, crowds, fast hands):
   say "the cause is the shot".
-- **Two faults** in one attempt: refuse for the one that matters most;
-  list the other as a note only if it will recur.
+- **Two faults** in one attempt: name both with their places, because
+  a fault left out fails the next attempt too. If one change cures
+  both (a framing that leaves the hand and the badge out of shot),
+  give it. If not, say which fault governs and take the fall-back
+  rather than spend attempt 2 on a change that cures only one.
 - **Do not name the maker's prompt words** unless the plan allows
   reviewers to; say what the request must achieve. Rewriting the
   prompt is the maker's.

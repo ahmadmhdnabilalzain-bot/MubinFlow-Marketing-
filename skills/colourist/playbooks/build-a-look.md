@@ -39,6 +39,11 @@ version.
 - Seasons: Ramadan evenings or National Day may move the accent; the
   base look stays and is versioned.
 - Continuing a series: do not edit the look silently; new version.
+  New footage from a changed model or camera will not meet an old
+  LUT the same way. Grade the three stored reference frames and the
+  new shots to the same readings, not the same numbers; keep the old
+  LUT only if the references still read within the strict table,
+  else make `look-v2` from the readings and say what moved.
 
 ## Quality gate
 

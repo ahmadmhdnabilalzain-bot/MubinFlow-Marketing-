@@ -1,6 +1,8 @@
 // Shared by the writing tests: a file store of made-up bytes, a
 // scripted Meta that takes writes, and a post built by hand.
-import { healthy, json, link, on, rig, CLIENT } from "./kit";
+import {
+  healthy, json, link, on, rig, scripted, CLIENT,
+} from "./kit";
 import type { Handler } from "./kit";
 import type { HttpRequest } from "../src";
 
@@ -61,4 +63,43 @@ export function igMeta(o: { statuses?: string[]; used?: number } = {}) {
   return { seen, handlers };
 }
 
+const dec = (b?: Uint8Array) => b ? new TextDecoder().decode(b) : "";
+
+export function fbMeta() {
+  const seen = { posts: [] as { path: string; body: string;
+    auth: string }[] };
+  const mark = (path: string, auth: string, body?: Uint8Array) =>
+    seen.posts.push({ path, body: dec(body), auth });
+  const handlers = [...healthy(),
+    at("POST", "1001/feed", (u, r, f) => {
+      mark(u.pathname, r.headers.authorization!, r.body);
+      return json(200, { id: "1001_501" });
+    }),
+    at("POST", "1001/photos", (u, r) => {
+      mark(u.pathname, r.headers.authorization!, r.body);
+      return json(200, { id: "601", post_id: "1001_602" });
+    }),
+    at("POST", "1001/videos", (u, r, f) => {
+      mark(u.pathname, r.headers.authorization!, r.body);
+      return json(200, { id: "701" });
+    }),
+    at("POST", "1001/video_reels", (u, r, f) => {
+      mark(u.pathname + ":" + (f.get("upload_phase") ?? ""),
+        r.headers.authorization!, r.body);
+      return f.get("upload_phase") === "start"
+        ? json(200, { video_id: "801" }) : json(200, { success: true });
+    }),
+    at("POST", /^\/video-upload\//, (u, r) => {
+      mark(u.pathname, r.headers.authorization!, undefined);
+      seen.posts.at(-1)!.body = `${r.headers.offset}/${r.headers.file_size}`;
+      return json(200, { success: true });
+    }),
+    at("DELETE", /^1001_\d+$/, (u, r) => {
+      mark(`DELETE ${u.pathname}`, r.headers.authorization!);
+      return json(200, { success: true });
+    })];
+  return { seen, handlers };
+}
+
+export const scriptedAll = (hs: Handler[]) => scripted(...hs);
 export { CLIENT, healthy, json, link, on, rig };
