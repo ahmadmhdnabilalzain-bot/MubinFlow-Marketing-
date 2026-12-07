@@ -77,8 +77,8 @@ export async function openFileKit(folder: string):
   return {
     ports: host.ports,
     capabilities: { billing: host.capabilities.billing,
-      adapter: host.capabilities.adapter },
-    services: buildServices(host.ports),
+      adapter: host.capabilities.adapter, run: host.capabilities.run },
+    services: buildServices(host.ports, host.capabilities),
     signIn: (p) => {
       const s = host.test.identity.signIn(p.signer, p.client);
       return s.ok ? { ok: true, session: s.session }
