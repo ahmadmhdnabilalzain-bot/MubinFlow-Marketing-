@@ -50,7 +50,8 @@ const TOOLS: Record<MarketingToolName,
   media_make: marketingToolMake,
   public_read: marketingToolPublic,
   targets_project: marketingToolTargets,
-  alarm_answer: marketingToolAlarm, learning_note: marketingToolNote, site_speed: marketingToolSpeed,
+  alarm_answer: marketingToolAlarm, learning_note: marketingToolNote,
+  site_speed: marketingToolSpeed,
   site_look: marketingToolSite,
 };
 
