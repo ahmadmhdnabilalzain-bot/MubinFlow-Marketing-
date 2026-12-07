@@ -35,12 +35,16 @@ async function seatOf() {
 
 /** Step 1: the business. */
 export async function saveBusiness(f: FormData) {
-  const { s, base } = await seatOf();
+  const { seat, s, base } = await seatOf();
   const where = text(f, "where");
-  back("/client/setup?step=business", await s.setup.saveBusiness({ ...base,
+  const saved = await s.setup.saveBusiness({ ...base,
     names: { en: text(f, "en"), ar: text(f, "ar") },
     sector: text(f, "sector"),
-    languages: list(f, "languages"), ...(where ? { where } : {}) }));
+    languages: list(f, "languages"), ...(where ? { where } : {}) });
+  // the profile now exists: the client may be opened for the walk
+  if (saved.ok) await (await kit()).prod?.openClient(seat.client,
+    seat.signer);
+  back("/client/setup?step=business", saved);
 }
 
 /** Step 2: the website, the notes and the papers. */

@@ -31,7 +31,7 @@ type Basis = MarketingAction["allowedBy"];
 const HOUR = 3_600_000;
 const iso = (ms: number) => new Date(ms).toISOString();
 
-async function judge(env: MarketingToolEnv, tx: MarketingStoreOps,
+export async function judge(env: MarketingToolEnv, tx: MarketingStoreOps,
   v: MarketingView, i: Input, b: MarketingBuilt,
   flags: readonly string[]): Promise<MarketingActionDecision> {
   const { client, agent } = env.run;

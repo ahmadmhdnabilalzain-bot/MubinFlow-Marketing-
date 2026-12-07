@@ -5,12 +5,11 @@
 // workspace packages.
 import { readFileSync } from "node:fs";
 import {
-  buildHost, OWNER, parseConfig, type HostDeps, type ProdHost,
+  buildHost, hostServices, OWNER, parseConfig, type HostDeps, type ProdHost,
 } from "@payroll/marketing-host-prod";
 import { MarketingSigner } from "@payroll/contract";
 import type { DevPerson, HostKit } from "./kit";
 import { connectDriver } from "./connect";
-import { buildServices } from "./services-build";
 
 /** What a caller may give besides the file: tests give scripted seams,
  * the running application gives the payment call-back it will apply. */
@@ -23,13 +22,21 @@ const OPERATOR: DevPerson = { key: "operator", client: null,
   signer: { userId: "u-operator", name: "Operator",
     role: "operator" } as MarketingSigner };
 
+/** The product's one composition over the host, as the pages use it. */
+function servicesOf(host: ProdHost) {
+  const s = hostServices(host);
+  return { queue: s.queue, switches: s.switches, setup: s.setup,
+    intake: s.intake, changes: s.changes };
+}
+
 /** The kit of an opened production host. */
 export function kitOf(host: ProdHost): HostKit {
   return {
     ports: host.ports,
     capabilities: { billing: host.capabilities.billing,
-      adapter: host.capabilities.adapter, link: host.capabilities.link },
-    services: buildServices(host.ports),
+      adapter: host.capabilities.adapter, link: host.capabilities.link,
+      run: host.capabilities.run },
+    services: servicesOf(host),
     signIn: (p) => {
       const s = host.test.identity.signIn(p.signer, p.client);
       return s.ok ? { ok: true, session: s.session }

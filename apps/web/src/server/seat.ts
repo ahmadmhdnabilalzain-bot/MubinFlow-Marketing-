@@ -9,6 +9,8 @@ import type { Reader } from "./access";
 export const SESSION_COOKIE = "mf_session";
 /** Holds the PKCE verifier between the link sent and the code that
  * comes back: this browser only, ten minutes. */
+/** Which platform a sign-in with a platform was started for. */
+export const CONNECT_COOKIE = "mf_connect";
 export const PKCE_COOKIE = "mf_pkce";
 
 export type Seat = {

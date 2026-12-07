@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
-    "./marketing": "./src/marketing/index.ts"
+    "./marketing": "./src/marketing/index.ts",
+    "./records": "./src/marketing/services/records-index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",

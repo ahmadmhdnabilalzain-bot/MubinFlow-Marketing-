@@ -22,6 +22,8 @@ export type MarketingCostInput = {
   /** Millionths of a US dollar, as the provider charged. */
   cost: number;
   piece?: string;
+  /** Where a run belongs, so its cost is summed by role and document. */
+  task?: string; agent?: string; artifact?: string; version?: number;
 };
 
 type In = ReturnType<typeof MarketingCostIn.parse>;
@@ -129,6 +131,10 @@ async function build(
   const parsed = MarketingCostEntry.safeParse({
     id, client: i.client, period: f.period ?? day.date.slice(0, 7),
     ...(f.piece === undefined ? {} : { piece: f.piece }),
+    ...(i.task === undefined ? {} : { task: i.task }),
+    ...(i.agent === undefined ? {} : { agent: i.agent }),
+    ...(i.artifact === undefined ? {} : { artifact: i.artifact }),
+    ...(i.version === undefined ? {} : { version: i.version }),
     provider: i.provider, source: { type: i.source.type, id: i.source.id },
     cost: i.cost, rate: r.rate, costAed: aed, recordedAt: now.instant });
   return parsed.success ? marketingOk({ value: parsed.data })

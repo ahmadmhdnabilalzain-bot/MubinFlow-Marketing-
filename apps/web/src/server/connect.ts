@@ -27,6 +27,8 @@ export interface ConnectDriver {
   Promise<Done>;
   /** Forgets the credential and revokes the link. */
   unlink(a: { client: string; platform: string }): Promise<Done>;
+  /** The name the platform's return address carries: its connector. */
+  returnId(platform: string): string;
   /** Why this platform cannot be signed in here, or null. */
   why(platform: string): string | null;
 }
@@ -87,6 +89,7 @@ export function connectDriver(o: { signIns: Partial<Record<string,
         ? ` (${o.why(id)})` : ""}`
       : `not connected: no connector serves ${platform}` });
   return {
+    returnId: (p) => o.owner[p] ?? p,
     why: (p) => { const { id, si } = of(p);
       return si ? null : refuse(p, id).message; },
     async address(a) {
@@ -116,6 +119,7 @@ export function connectDriver(o: { signIns: Partial<Record<string,
 
 /** A host with no platform sign-in says so, by name. */
 export const noConnect = (why: string): ConnectDriver => ({
+  returnId: (p) => p,
   why: () => why,
   address: async () => ({ ok: false, code: "not-connected",
     message: why }),
@@ -141,6 +145,7 @@ export function scriptedConnect(o: { link: Link;
     Map<string, { client: string; platform: string; seat: string }> };
   const held = (g.__mubinConnect ??= new Map());
   return {
+    returnId: (p) => p,
     why: () => null,
     async address(a) {
       const state = `scripted-${held.size + 1}-${seatOf(a.client)}`

@@ -39,6 +39,22 @@ describe("the application on the production host", () => {
         "intake", "queue", "setup", "switches"]);
     });
 
+  it("opens a client for the walk only once it has a profile",
+    async () => {
+      const { kit } = await prodKit();
+      open.push(kit);
+      const who = owner("demo-bakery").signer;
+      const early = await kit.prod!.openClient("demo-bakery", who);
+      expect(early).toMatchObject({ ok: false, code: "no-profile" });
+      const a = kit.signIn(owner("demo-bakery"));
+      if (!a.ok) throw new Error(a.message);
+      await kit.services.setup.saveBusiness({ session: a.session,
+        client: "demo-bakery", names: { en: "Kestrel Bakery",
+          ar: "مخبز الباشق" }, sector: "Bakery", languages: ["en"] });
+      const now = await kit.prod!.openClient("demo-bakery", who);
+      expect(now.ok).toBe(true);
+    });
+
   it("signs a person in through the host's Identity, and out",
     async () => {
       const { kit } = await prodKit();

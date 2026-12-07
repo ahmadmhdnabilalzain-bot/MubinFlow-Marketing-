@@ -45,7 +45,7 @@ export type HostKit = {
   /** The two capabilities the sign-up service holds: it issues
    * invoice numbers (billing) and opens the payment secrets. */
   capabilities: Pick<MarketingCapabilities, "billing" | "adapter"
-  | "link">;
+  | "link" | "run">;
   services: Services;
   /** Development only: opens a session for a person. */
   signIn(p: DevPerson): { ok: true; session: string }

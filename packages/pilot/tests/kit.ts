@@ -9,6 +9,7 @@ import type { MarketingTask } from "@payroll/contract";
 import type { ModelSession } from "@payroll/marketing-runner";
 import { scriptOf } from
   "../../marketing/tests/marketing/services/m2a-kit";
+import { marketingFixture } from "@payroll/marketing/marketing";
 import type { Decisions } from "../src/decisions";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(
@@ -56,6 +57,22 @@ async function planOf(r: Dispatch, sum: string, excess: number,
         : {}), reason: `A steady ${k.kind}.`,
       perWeek: i === 0 && excess > 0 ? k.count + excess
         : Math.min(each, k.count) }));
+}
+
+/** The operator's cost table with every demonstration figure entered as
+ * the operator's own: for a real client a test prices. */
+export function operatorCosts() {
+  const t = marketingFixture("cost-table") as { rows: { parts:
+    { basis: string; source: string }[] }[]; works?: { parts:
+    { basis: string; source: string }[] }[] };
+  for (const r of [...t.rows, ...(t.works ?? [])]) {
+    for (const p of r.parts) {
+      if (p.basis === "demonstration") {
+        p.basis = "setting"; p.source = "Entered by the test operator";
+      }
+    }
+  }
+  return t as never;
 }
 
 /** The model of a test: it makes the calls the step asks for. */

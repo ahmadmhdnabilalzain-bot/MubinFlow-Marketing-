@@ -15,7 +15,9 @@ import { createSnapchatConnector } from "@payroll/marketing-connect-snapchat";
 import { createTikTokConnector } from "@payroll/marketing-connect-tiktok";
 import { createXConnector } from "@payroll/marketing-connect-x";
 import { createYoutubeConnector } from "@payroll/marketing-connect-youtube";
-import type { ConnectorId, HostConfig } from "./config";
+import {
+  returnAddress, type ConnectorId, type HostConfig,
+} from "./config";
 import type { PlatformLedger } from "./ledger";
 import type { PartBook } from "./parts";
 import type { Vault } from "./vault";
@@ -83,7 +85,9 @@ export function buildConnectors(d: ConnectorDeps): Built {
         ? { keyRef: d.vault.ref(a.idSecret)! }
         : { idRef: d.vault.ref(a.idSecret)! }),
       secretRef: d.vault.ref(a.secretSecret)! };
+    const back = returnAddress(d.config, id);
     const m = MAKERS[id]({ ...base(d, id), app,
+      ...(id === "meta" && back ? { redirectUris: [back] } : {}),
       ...(cfg.checkFiles ? {} : { check: undefined }) });
     out.on[id] = m.connector;
     out.signIn[id] = m.signIn;

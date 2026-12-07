@@ -51,3 +51,4 @@ export function createYoutubeConnector(o: YtOptions): {
     connector: marketingGuard(port as unknown as MarketingConnector,
       "invalid-input") };
 }
+export { capabilityRecords } from "./pages";

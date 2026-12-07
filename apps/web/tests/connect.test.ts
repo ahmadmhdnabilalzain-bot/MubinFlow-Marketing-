@@ -30,6 +30,7 @@ connectors: { ...CONFIG.connectors, x: { on: true, app: {
 const env = { ...ENV, X_APP_ID: "x-app-id-0001",
   X_APP_SECRET: "x-app-secret-0001" };
 const RETURN = "https://app.example.test/client/connect/x/return";
+const CONF_META = { ...CONF, app: { origin: "https://app.example.test" } };
 
 describe("the client's sign-in with a platform", () => {
   it("reads a handle from the address the client typed", () => {
@@ -69,6 +70,20 @@ describe("the client's sign-in with a platform", () => {
       const again = await kit.connect.complete({ client: "demo-bakery",
         platform: "x", session: "s".repeat(64), state, code: "abcd-1234" });
       expect(again.ok).toBe(false);
+    });
+
+  it("sends a Meta account to Meta, at the return address the host allows",
+    async () => {
+      const { kit } = await prodKit({ env }, CONF_META);
+      open.push(kit);
+      expect(kit.connect.returnId("instagram")).toBe("meta");
+      const go = await kit.connect.address({ client: "demo-bakery",
+        platform: "instagram", session: "s".repeat(64),
+        redirectUri: "https://app.example.test/client/connect/meta/return",
+        typed: "https://www.instagram.com/demobakery/" });
+      if (!go.ok) throw new Error(go.message);
+      expect(new URL(go.url).host).toContain("facebook.com");
+      expect(go.url).not.toContain("meta-app-secret-1");
     });
 
   it("refuses a state that another client made", async () => {

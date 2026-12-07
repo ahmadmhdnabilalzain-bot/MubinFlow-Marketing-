@@ -139,7 +139,8 @@
       "label": "Operator pages",
       "clients": "Clients",
       "standing": "Standing",
-      "health": "Health"
+      "health": "Health",
+      "costs": "Costs"
     }
   },
   "docKeys": {
@@ -752,5 +753,51 @@
     "partOn": "on",
     "partOff": "off",
     "partNc": "not connected"
+  },
+  "costs": {
+    "title": "Costs",
+    "lead": "Each part of a piece's cost and the cost of work with no piece.",
+    "table": "The cost table",
+    "tableHint": "Setting beside observed, and which is in use.",
+    "part": "Part",
+    "setting": "Setting",
+    "observed": "Observed",
+    "inUse": "In use",
+    "notSet": "not set",
+    "notMeasured": "not measured",
+    "pieces": "{n} pieces",
+    "per": "per {unit}",
+    "whole": "Whole cost",
+    "service": "service: {service}",
+    "noTable": "No cost table is kept yet.",
+    "parts": {
+      "generation": "Generation",
+      "finishing": "Finishing",
+      "sound": "Sound",
+      "agents": "Agents",
+      "review": "Review"
+    },
+    "crafts": {
+      "single-picture": "single picture",
+      "carousel": "carousel",
+      "film-one-shot": "film, one shot",
+      "film-multi-shot": "film, several shots",
+      "text-only": "text only"
+    },
+    "used": {
+      "observed": "observed",
+      "setting": "setting",
+      "demonstration": "demonstration"
+    },
+    "clients": "Work that makes no piece, by client",
+    "clientsHint": "The study and each month, from the agents' runs.",
+    "noClients": "No client yet.",
+    "study": "Study cost",
+    "fee": "study fee setting: {fee}",
+    "feeNone": "no study fee set",
+    "months": "Account work by month",
+    "noMonths": "No month yet.",
+    "spread": "The latest month, by each standard line's own cost",
+    "unlinked": "{n} runs name no document."
   }
 }

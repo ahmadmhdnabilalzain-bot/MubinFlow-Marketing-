@@ -13,8 +13,8 @@ import { Button } from "../../../../components/ui/button";
 export const metadata = { title: "Connect" };
 
 export default async function Connect({ params }:
-  { params: Promise<{ platform: string }> }) {
-  const platform = platformParam((await params).platform);
+  { params: Promise<{ id: string }> }) {
+  const platform = platformParam((await params).id);
   const seat = await requireClientPerson();
   const t = await getTranslations("me.connect");
   const p = await getTranslations("me.setup.platform");

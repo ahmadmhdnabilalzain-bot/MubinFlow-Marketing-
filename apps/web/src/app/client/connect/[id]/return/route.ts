@@ -3,25 +3,35 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { platformParam } from "../../../../../lib/platforms";
 import { kit } from "../../../../../server/host";
-import { requireClientPerson } from "../../../../../server/seat";
+import {
+  CONNECT_COOKIE, requireClientPerson,
+} from "../../../../../server/seat";
 import { setupOf } from "../../../../../server/data/mine-setup";
 
 const SETUP = "/client/setup?step=platforms";
 
 export async function GET(req: NextRequest,
-  { params }: { params: Promise<{ platform: string }> }) {
-  const platform = platformParam((await params).platform);
+  { params }: { params: Promise<{ id: string }> }) {
+  const id = (await params).id;
+  const platform = platformParam(req.cookies.get(CONNECT_COOKIE)?.value
+    ?? id);
+  const k = await kit();
+  if (k.connect.returnId(platform) !== id) return NextResponse.redirect(
+    new URL(`${SETUP}&e=invalid-input&m=${encodeURIComponent(
+      "this sign-in was not started here")}`, req.url), 303);
   const seat = await requireClientPerson();
   const q = req.nextUrl.searchParams;
   const setup = await setupOf(seat, seat.client);
   const typed = setup.ok ? setup.value.links
     .find((l) => l.platform === platform)?.url : undefined;
-  const r = await (await kit()).connect.complete({ client: seat.client,
+  const r = await k.connect.complete({ client: seat.client,
     platform, session: seat.session, state: q.get("state") ?? "",
     ...(q.get("code") ? { code: q.get("code")! } : {}),
     ...(q.get("error") ? { error: q.get("error")! } : {}),
     ...(typed ? { typed } : {}) });
   const to = r.ok ? `${SETUP}&r=ok` : `${SETUP}&e=${r.code}&m=`
     + encodeURIComponent(r.message.slice(0, 200));
-  return NextResponse.redirect(new URL(to, req.url), 303);
+  const out = NextResponse.redirect(new URL(to, req.url), 303);
+  out.cookies.delete({ name: CONNECT_COOKIE, path: "/client/connect" });
+  return out;
 }
