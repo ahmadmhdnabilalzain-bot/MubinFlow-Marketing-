@@ -41,6 +41,7 @@ export const DEFAULT_RULES: readonly Rule[] = [
 
 const DAY = 86_400_000;
 const T = (s: string) => Date.parse(s);
+const at = (iso: string) => `${iso.slice(0, 16).replace("T", " ")} UTC`;
 const mins = (ms: number) => Math.round(ms / 60_000);
 
 function over(spent: number, budget: number | null, pct: number) {
@@ -93,14 +94,14 @@ const refusing = (r: R<"vendor-refusing">, { s, now }: Ctx): Cause[] =>
     key: `${r.id}:${v.vendor}:${v.key}:${v.refusedUntil}`,
     subject: v.vendor, client: null,
     message: `${v.vendor} (${v.key}) is refusing; calls wait until `
-      + `${v.refusedUntil}.` }));
+      + `${at(v.refusedUntil ?? "")}.` }));
 
 const lapse = (r: R<"grant-lapse">, { s, now }: Ctx): Cause[] =>
   s.grants.filter((g) => T(g.expiresAt) - now <= r.days * DAY)
     .map((g) => ({ rule: r.id, severity: r.severity,
       key: `${r.id}:${g.client}:${g.connector}:${g.expiresAt}`,
       subject: g.connector, client: g.client,
-      message: `The ${g.connector} grant lapses at ${g.expiresAt}.` }));
+      message: `The ${g.connector} grant lapses at ${at(g.expiresAt)}.` }));
 
 function run(r: Rule, c: Ctx): Cause[] {
   switch (r.kind) {
