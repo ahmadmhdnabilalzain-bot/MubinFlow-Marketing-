@@ -15,6 +15,8 @@ export * from "./orchestrator-walk";
 export * from "./orchestrator-steps";
 export * from "./worker";
 export * from "./intake";
+export * from "./setup";
+export * from "./changes";
 export * from "./queue";
 export * from "./queue-types";
 export * from "./queue-view";

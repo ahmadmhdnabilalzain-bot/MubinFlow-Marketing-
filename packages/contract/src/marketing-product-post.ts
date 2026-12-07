@@ -13,8 +13,8 @@ import {
 
 /** Where a post stands. */
 export const MarketingPostState = z.enum([
-  "draft", "ready", "scheduled", "publishing", "public", "failed",
-  "removed",
+  "draft", "ready", "changes-requested", "scheduled", "publishing",
+  "public", "failed", "removed",
 ]);
 export type MarketingPostState = z.infer<typeof MarketingPostState>;
 
