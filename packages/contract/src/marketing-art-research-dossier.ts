@@ -202,12 +202,41 @@ const Leader = z.strictObject({
   siteOffers: marketingKnown(text(1, 300)),
 });
 
-/** The five leaders of the client's field, in figures (LEDGER 4ax). */
+/** What a platform's line says where no source can read it now. */
+export const MARKETING_LEADERS_NOT_READ =
+  "figures not read: no source connected";
+
+/** The open item that brings the strategist back when a source can. */
+export const MARKETING_LEADERS_OPEN_ITEM =
+  "read the leaders' figures when a source is connected";
+
+/** A leader found on the web or in the maps source, with what its own
+ * pages show: no figure of it was read. */
+const Found = z.strictObject({
+  name: text(1, 120),
+  foundBy: z.enum(["web", "maps"]),
+  siteShows: text(1, 300),
+});
+
+/** The five leaders of the client's field (LEDGER 4ax): in figures
+ * where a source can read them now, found and described where not. */
 const Leaders = marketingSection({
   field: text(1, 160),
   /** "no", or how the choice widened where fewer than five exist. */
   widened: marketingProse(300),
-  table: marketingTable(Leader, { min: 1, max: 8 }),
+  table: marketingTable(Leader, { max: 8 }),
+  found: marketingTable(Found, { max: 8 }),
+  /** One line for each platform no source can read now. */
+  notRead: marketingTable(z.strictObject({
+    platform: MarketingPlatform,
+    line: z.literal(MARKETING_LEADERS_NOT_READ),
+  }), { max: 11 }),
+}).superRefine((l, ctx) => {
+  if (l.table.length + l.found.length === 0) {
+    ctx.addIssue({ code: "custom", path: ["found"],
+      message: "name the leaders: in figures, or found with what their "
+        + "own pages show" });
+  }
 });
 
 const Competitors = marketingSection({

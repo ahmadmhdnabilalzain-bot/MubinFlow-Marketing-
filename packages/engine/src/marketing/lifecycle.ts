@@ -36,6 +36,7 @@ import { marketingWaitsFor } from "./brief-standing";
 import { marketingMovesFor } from "./lifecycle-moves";
 import type { MarketingBlocked, MarketingStep }
   from "./lifecycle-moves";
+import { marketingSourceReopens } from "./source-reopen";
 import { MARKETING_TRIGGERED, MarketingTrigger } from "./triggers";
 
 export type { MarketingBlocked, MarketingStep } from "./lifecycle-moves";
@@ -58,6 +59,8 @@ export type MarketingHaveDoc = MarketingHave & {
   carriesArabic?: boolean;
   /** How many times the document has been returned. */
   returns?: number;
+  /** The document waits for a source to read the leaders' figures. */
+  waitsForSource?: boolean;
 };
 
 const Doc = z.object({
@@ -72,6 +75,8 @@ const Doc = z.object({
   requiredReviewers: z.array(MarketingAgentId).optional(),
   carriesArabic: z.boolean().optional(),
   returns: z.number().int().min(0).optional(),
+  /** The document waits for a source to read the leaders' figures. */
+  waitsForSource: z.boolean().optional(),
 });
 const Facts = z.object({
   client: MarketingClientId,
@@ -88,6 +93,8 @@ const Facts = z.object({
   standing: z.array(z.unknown()).optional(),
   triggers: z.array(z.unknown()).optional(),
   briefUnknown: z.array(z.string()).optional(),
+  /** A source can read public accounts now for this client. */
+  sourceReady: z.boolean().optional(),
 });
 
 /** What holds for the client now: the period, the level and, at 0, why
@@ -346,7 +353,10 @@ function assemble(have: D[], given: z.output<typeof Facts>):
   const moves = live.map((d) => marketingMovesFor(d, f));
   const t = triggered(index, seenOf(have), f);
   const starts = selfStarts(live, index, f);
-  const held = awaiting([...starts, ...t.steps], f.briefUnknown ?? []);
+  const again = marketingSourceReopens(live, f.sourceReady)
+    .filter((s) => may(s.artifact, f));
+  const held = awaiting([...starts, ...t.steps, ...again],
+    f.briefUnknown ?? []);
   return { ok: true,
     steps: [...moves.flatMap((m) => m.steps).sort(compare),
       ...held.go.sort(compare)],

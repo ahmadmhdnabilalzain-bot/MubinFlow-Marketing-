@@ -3,9 +3,10 @@
 // holds. The host recomputes it from the stored public readings with
 // the engine's measures and refuses a figure that rests on none, or
 // that is not the one the engine gives.
-import type {
-  MarketingArtifactSubmitInput, MarketingPublicAccount,
-  MarketingPublicPost,
+import {
+  MARKETING_LEADERS_NOT_READ, MARKETING_LEADERS_OPEN_ITEM,
+  MarketingPlatform, type MarketingArtifactSubmitInput,
+  type MarketingPublicAccount, type MarketingPublicPost,
 } from "@payroll/contract";
 import { marketingMeasuresOf } from "@payroll/engine/marketing";
 import { marketingPublicIsOff, type MarketingStoreOps } from "../ports";
@@ -52,17 +53,57 @@ function problems(r: Row, accounts: readonly MarketingPublicAccount[],
   return out ?? null;
 }
 
+/** The platforms the client is on: the links it gave and the links it
+ * made. */
+async function platformsOf(env: MarketingToolEnv, tx: MarketingStoreOps) {
+  const t = await tx.get(env.run.client, "intake", env.run.client);
+  const c = await tx.list(env.run.client, "connection");
+  return [...new Set([...(t.ok ? t.record.socialLinks.map((l) =>
+    l.platform as string) : []), ...(c.ok ? c.records.map((r) =>
+    r.record.platform as string) : [])])]
+    .filter((p) => MarketingPlatform.safeParse(p).success);
+}
+
+/** Figures are required for a platform only where a source can read
+ * public accounts now for this client; where none can, the dossier says
+ * so for the platform, names the leaders found, and holds the open item
+ * that brings the strategist back when a source can. */
+async function sourceRule(env: MarketingToolEnv, tx: MarketingStoreOps,
+  i: MarketingArtifactSubmitInput, L: any): Promise<string | null> {
+  const rows: Row[] = L?.table ?? [];
+  const lines: { platform: string }[] = L?.notRead ?? [];
+  for (const p of await platformsOf(env, tx)) {
+    const now = await env.ports.publicFigures.can(env.run.client,
+      p as never);
+    const has = rows.some((r) => r.reading.platform === p);
+    if (now && !has) return `a source can read ${p} now: read the `
+      + "leaders with public_read and write their figures in the table";
+    if (!now && !lines.some((x) => x.platform === p)) {
+      return `no source reads ${p} now: write "${
+        MARKETING_LEADERS_NOT_READ}" for it, and name the leaders found`
+        + " on the web or in the maps source with what their pages show";
+    }
+  }
+  if (L === undefined) return "the dossier's competitors section holds "
+    + "the leaders of the client's field: in figures where a source can "
+    + "read them, found with what their pages show where not";
+  const open = i.document.envelope.openItems.some((o) =>
+    o.item.includes(MARKETING_LEADERS_OPEN_ITEM)
+    && o.owner === "marketing-strategist");
+  return lines.length > 0 && !open ? `the open items carry "${
+    MARKETING_LEADERS_OPEN_ITEM}" for the strategist` : null;
+}
+
 /** The refusal for a dossier whose leaders' figures rest on no stored
  * reading or differ from it, or null. */
 export async function marketingLeadersCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
   if (i.document.envelope.artifact !== "research-dossier") return null;
-  const rows: Row[] = (i.document.body as any)?.competitors?.leaders
-    ?.table ?? [];
-  if (rows.length === 0 && !marketingPublicIsOff(env.ports.publicFigures)) {
-    return marketingToolNo("not-ready", "the dossier's competitors "
-      + "section holds the leaders of the client's field in figures: "
-      + "read them with public_read and write the table");
+  const L = (i.document.body as any)?.competitors?.leaders;
+  const rows: Row[] = L?.table ?? [];
+  if (!marketingPublicIsOff(env.ports.publicFigures)) {
+    const why = await sourceRule(env, tx, i, L);
+    if (why !== null) return marketingToolNo("not-ready", why);
   }
   for (const r of rows) {
     const { platform, handle, since, until } = r.reading;

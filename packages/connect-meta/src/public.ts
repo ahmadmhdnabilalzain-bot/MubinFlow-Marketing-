@@ -75,6 +75,9 @@ MarketingPublicPost {
 /** The Instagram adapter of the public figures port. */
 export function metaPublicFigures(ctx: MetaCtx): Port {
   return {
+    // A client's own linked Instagram account is the way in.
+    can: async (client, platform) => (await grant(ctx, client,
+      platform)).ok,
     account: async (client, i) => {
       const handle = clean(i?.handle);
       const g = await grant(ctx, client, String(i?.platform));

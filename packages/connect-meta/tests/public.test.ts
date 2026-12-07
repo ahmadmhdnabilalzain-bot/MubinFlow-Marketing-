@@ -28,6 +28,15 @@ const routes = () => [...healthy(), on("2001", (u) => {
 })];
 
 describe("public figures through business discovery", () => {
+  it("can read only where the client has linked the account", async () => {
+    const r = rig(routes());
+    expect(await r.publicFigures.can(CLIENT, "instagram")).toBe(false);
+    await link(r);
+    expect(await r.publicFigures.can(CLIENT, "instagram")).toBe(true);
+    expect(await r.publicFigures.can(CLIENT, "tiktok")).toBe(false);
+    expect(await r.publicFigures.can("other-client", "instagram"))
+      .toBe(false);
+  });
   it("gives an account, with what was not given named", async () => {
     const r = rig(routes());
     await link(r);

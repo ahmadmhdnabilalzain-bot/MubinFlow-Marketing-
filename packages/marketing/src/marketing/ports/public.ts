@@ -26,6 +26,10 @@ export type MarketingPublicWho = {
 
 /** The port. */
 export interface MarketingPublicFigures {
+  /** Whether this source can read public accounts of the platform NOW
+   * for this client (a linked account with the permission, a stored
+   * token or key). Spends nothing, calls nothing. */
+  can(client: string, platform: MarketingPlatform): Promise<boolean>;
   /** The account as the source shows it now. */
   account(client: string, who: MarketingPublicWho):
   R<{ account: MarketingPublicAccount }>;
@@ -58,6 +62,8 @@ export function marketingPublicFirst(
       "no adapter serves this platform") as unknown as T;
   }
   return {
+    can: async (c, p) => (await Promise.all(adapters.map((a) =>
+      a.can(c, p)))).some(Boolean),
     account: (c, w) => first((a) => a.account(c, w)),
     posts: (c, q) => first((a) => a.posts(c, q)),
   };

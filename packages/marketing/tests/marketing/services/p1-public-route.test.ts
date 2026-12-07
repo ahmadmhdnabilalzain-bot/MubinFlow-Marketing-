@@ -59,7 +59,7 @@ describe("the composed public figures port", () => {
   });
   it("Instagram: Meta's own refusal is passed on, not bypassed",
     async () => {
-      const meta: MarketingPublicFigures = {
+      const meta: MarketingPublicFigures = { can: async () => true,
         account: async () => marketingRefuse("rate-limited", "come back"),
         posts: async () => marketingRefuse("rate-limited", "come back") };
       const provider = scripted(account("instagram", "rival"));
@@ -105,7 +105,7 @@ describe("the composed public figures port", () => {
   });
   it("an adapter that answers for the platform keeps its own words",
     async () => {
-      const google: MarketingPublicFigures = {
+      const google: MarketingPublicFigures = { can: async () => true,
         account: async () => marketingRefuse("not-offered", "its page "
           + "does not say the header is read"),
         posts: async () => marketingRefuse("not-offered", "same") };
