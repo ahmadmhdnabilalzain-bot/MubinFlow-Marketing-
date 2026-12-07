@@ -35,4 +35,11 @@ describe("a missing answer is never escalated", () => {
     const a = await call(r, "The brand colours file is unreadable.");
     expect(a.ok, a.message).toBe(true);
   });
+  it("refuses a missing source: write from what was observed", async () => {
+    const r = await m2aRig();
+    const a = await call(r, "No post was read: a source is not connected.");
+    expect(a.ok).toBe(false);
+    expect(a.message).toMatch(/state, not a fault/);
+    expect(a.message).toMatch(/among what we could see/);
+  });
 });

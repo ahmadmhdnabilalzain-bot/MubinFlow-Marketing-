@@ -55,7 +55,8 @@ function problems(r: Row, accounts: readonly MarketingPublicAccount[],
 
 /** The platforms the client is on: the links it gave and the links it
  * made. */
-async function platformsOf(env: MarketingToolEnv, tx: MarketingStoreOps) {
+export async function marketingPlatformsOf(env: MarketingToolEnv,
+  tx: MarketingStoreOps) {
   const t = await tx.get(env.run.client, "intake", env.run.client);
   const c = await tx.list(env.run.client, "connection");
   return [...new Set([...(t.ok ? t.record.socialLinks.map((l) =>
@@ -72,7 +73,7 @@ async function sourceRule(env: MarketingToolEnv, tx: MarketingStoreOps,
   i: MarketingArtifactSubmitInput, L: any): Promise<string | null> {
   const rows: Row[] = L?.table ?? [];
   const lines: { platform: string }[] = L?.notRead ?? [];
-  for (const p of await platformsOf(env, tx)) {
+  for (const p of await marketingPlatformsOf(env, tx)) {
     const now = await env.ports.publicFigures.can(env.run.client,
       p as never);
     const has = rows.some((r) => r.reading.platform === p);

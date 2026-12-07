@@ -46,6 +46,8 @@ describe("a website-only client, walked with no model", () => {
       const dossier = JSON.stringify(of("research-dossier")?.body);
       expect(dossier).toContain("The owner sends the price list");
       expect(dossier).toContain("The owner names the signer");
+      // no source is connected, and the win plan is signed all the same
+      expect(of("win-plan")?.envelope.status).toBe("signed-off");
       // the nine assessments ran
       expect(all.filter((x) => x.envelope.artifact
         .startsWith("assessment-"))).toHaveLength(9);
