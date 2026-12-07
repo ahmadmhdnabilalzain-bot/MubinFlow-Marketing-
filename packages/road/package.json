@@ -13,6 +13,7 @@
   "dependencies": {
     "@payroll/contract": "workspace:*",
     "@payroll/marketing": "workspace:*",
+    "@payroll/marketing-finish": "workspace:*",
     "@payroll/marketing-host-pg": "workspace:*",
     "@payroll/marketing-host-prod": "workspace:*",
     "@payroll/marketing-queue": "workspace:*",

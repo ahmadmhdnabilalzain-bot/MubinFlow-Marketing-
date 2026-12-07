@@ -20,3 +20,23 @@ adapters, real small files) and `film_finish` on Blender to a file that
 passes the Instagram Reel profile and the viewer. It is skipped where
 Blender's Python is not installed
 (`packages/studio/three-d/scripts/install-blender.sh`).
+
+## Pictures
+
+`exportPicture` (`src/picture-export.ts`) writes a signed design
+deliverable's master through each platform's delivery profile: the
+format, colour space (an sRGB profile is put into the JPEG), pixel size
+and ratio the profile states. Where the production plan designed a
+layout for a ratio the composition is rendered again at it (the host's
+`layout`); a ratio the plan did not design is refused, never cropped or
+stretched to; a carousel's slides go alike, in order. The profile's
+checker runs on every file, and so does a colour check after encoding
+(`picture-check.ts`: brand colours by CIE76 colour difference, text
+edges by strength kept, each against the lossless picture scaled the
+same way); a file that fails is removed and refused. JPEG quality and
+chroma are the product's judgement, marked so, as no page read for the
+profiles states them. The act `export-picture` of `film_finish` runs it
+(`picture-runner.ts`). Proof: `tests/picture.test.ts` (the engine) and
+`tests/picture-tool.test.ts` (the tool), neither needing a model, a
+network or Blender.
+

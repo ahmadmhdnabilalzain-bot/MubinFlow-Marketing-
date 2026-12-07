@@ -96,9 +96,10 @@ export type MarketingMediaAttempt = z.infer<typeof MarketingMediaAttempt>;
 /** The passes of a finished film, each a document of the roster. */
 export const MarketingFinishPass = z.enum([
   "rough-cut", "grade-pass", "sound-pass", "composite-pass",
-  "video-deliverable",
+  "video-deliverable", "picture-export",
 ]);
-export const MarketingFinishEngine = z.enum(["blender", "resolve", "draft"]);
+export const MarketingFinishEngine = z.enum(["blender", "resolve", "draft",
+  "ffmpeg"]);
 
 /** One act of finishing: engine, device, machine time, file. Key:
  * `piece/pass/n`. A draft is never a deliverable. */
@@ -107,7 +108,8 @@ export const MarketingFinishingAct = z.strictObject({
   piece: MarketingId,
   pass: MarketingFinishPass,
   n: z.number().int().min(1).max(99),
-  act: z.enum(["conform", "grade", "mix", "composite", "export"]),
+  act: z.enum(["conform", "grade", "mix", "composite", "export",
+    "export-picture"]),
   engine: MarketingFinishEngine,
   device: text(1, 60),
   machineMs: z.number().int().min(0),

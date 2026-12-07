@@ -1,0 +1,64 @@
+// What `film_finish` reads for a picture export: the ratios the
+// signed production plan designed the piece for, and the brand
+// colours of the signed design specification. The agent names
+// neither; a plan or design that says nothing is a refusal.
+import { MARKETING_FINISH_PASS } from "@payroll/contract";
+import type { FinishJob } from "./finish-types";
+import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
+
+type Record_ = (store: MarketingToolEnv["ports"]["store"],
+  input: unknown) => Promise<{ ok: boolean; message?: string }>;
+
+type Doc = { envelope: { version: number }; body: unknown };
+
+async function latest(env: MarketingToolEnv, artifact: string,
+  piece: string): Promise<Doc | undefined> {
+  const l = await env.ports.store.list(env.run.client, "document", (d) =>
+    d.envelope.artifact === artifact && d.key === piece);
+  return l.ok ? l.records.map((r) => r.record as unknown as Doc)
+    .sort((a, b) => b.envelope.version - a.envelope.version)[0]
+    : undefined;
+}
+
+type Plan = { piece?: { ratios?: string[] } };
+type Design = { designSpecification?: { colour?: { swatches?:
+  { token: string; hex: string }[] } } };
+
+/** The ratios and brand colours of a picture's signed documents, or
+ * the refusal. */
+export async function marketingPictureAsk(env: MarketingToolEnv,
+  piece: string) {
+  const plan = await latest(env, "production-plan", piece);
+  const ratios = (plan?.body as Plan | undefined)?.piece?.ratios;
+  if (!ratios?.length) return marketingToolNo("not-ready", "the signed "
+    + "production plan names no ratio the picture is designed for");
+  const design = await latest(env, "design-deliverable", piece);
+  const sw = (design?.body as Design | undefined)?.designSpecification
+    ?.colour?.swatches ?? [];
+  return { designedRatios: ratios, brandColours: sw.map((s) => ({
+    name: s.token, hex: s.hex })) };
+}
+
+/** Each file of the export as an act of its own, in order: the
+ * record says which placement it is for. */
+export async function marketingKeepPictures(env: MarketingToolEnv,
+  j: FinishJob, id: string, first: number, record: Record_) {
+  const pass = MARKETING_FINISH_PASS["export-picture"];
+  const files = j.out?.pictures ?? [];
+  const rows = j.state === "done" && files.length > 0 ? files
+    : [undefined];
+  let last: Awaited<ReturnType<Record_>> | undefined;
+  for (const [k, f] of rows.entries()) {
+    last = await record(env.ports.store, { client: env.run.client,
+      piece: id, pass, n: first + k, act: "export-picture",
+      engine: j.engine, device: j.out?.device ?? "none",
+      machineMs: k === 0 ? j.out?.machineMs ?? 0 : 0,
+      ...(f ? { file: f.ref } : {}),
+      outcome: f ? "done" : j.state === "failed"
+        || j.state === "not-connected" ? "failed" : "refused",
+      ...(f ? {} : { reason: (j.message ?? "no file").slice(0, 300) }),
+      at: j.at });
+    if (!last.ok) return last;
+  }
+  return last!;
+}

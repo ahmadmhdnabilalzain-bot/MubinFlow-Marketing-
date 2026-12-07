@@ -104,12 +104,13 @@ design-deliverable; nothing starts creative-direction, which is per-campaign)
 
 A picture (a 4:5 still of a composition) and a film (its final render) were
 made on the studio; nothing was bought. The still came out a PNG and was
-turned into a JPEG by the road.
+written as the JPEG of Instagram's feed profile by the finishing package's
+picture export, and passed that profile's checker.
 
-**Does not fit:** media-studio (a still is a PNG) and the platforms' pictures
-(Instagram takes JPEG only): nothing turns one into the other; film_finish's
-export is for films, and the host does not hold the finishing engines
-(host-prod builds them and drops them)
+**Does not fit:** host-prod (it builds the finishing runners and drops them,
+so the act export-picture of film_finish is not reachable on the host): the
+road calls the export function itself; and the host has no studio layout
+renderer for a ratio the master is not
 
 - picture: rimal-cafe-e84d05/media/cc66646a46b74ab465c192ba.jpg
 - film: rimal-cafe-e84d05/media/55a3698c30150dd9864652b1.mp4

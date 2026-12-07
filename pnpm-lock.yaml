@@ -754,6 +754,9 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
+      '@payroll/marketing-finish':
+        specifier: workspace:*
+        version: link:../finish
       '@payroll/marketing-host-pg':
         specifier: workspace:*
         version: link:../host-pg
