@@ -85,8 +85,11 @@ a rate limit or a lapsed token may be repeated with the key.
 operation: it stores `entry` and says it is yours, unless an entry
 with an outcome is there, or one whose lease (`until`) has not passed
 is held by another owner; a lapsed lease is taken over with its steps
-kept. A durable ledger must make `claim` one conditional write. The
-default is in memory.
+kept. A durable ledger must make `claim` one conditional write.
+`memoryLedger()` is the default; `storeLedger(store)` keeps the ledger
+in the Store's `connector-ledger` collection, with `claim` as one
+conditional write (create, or replace at a version), so connectors in
+several processes over one Store publish once.
 
 Before a request that cannot safely be sent twice (a Page post or
 film, a single picture, a reel's finish, a comment reply, Instagram's

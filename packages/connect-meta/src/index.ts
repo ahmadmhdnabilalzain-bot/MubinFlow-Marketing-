@@ -21,7 +21,7 @@ import { metaWrites } from "./write";
 export type { MetaOptions } from "./ctx";
 export type { Http, HttpRequest, HttpResponse } from "./http";
 export { fetchHttp, withTimeout } from "./http";
-export { memoryLedger } from "./ledger";
+export { memoryLedger, storeLedger } from "./ledger";
 export type { Entry, MetaLedger } from "./ledger";
 export { Seen } from "./seen";
 

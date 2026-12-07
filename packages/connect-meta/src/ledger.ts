@@ -7,7 +7,8 @@
 // claim a key at the same moment, one holds it.
 import { createHash, randomUUID } from "node:crypto";
 import {
-  marketingOk, marketingRefuse, type MarketingAnswer,
+  marketingOk, marketingRefuse, marketingStoreLedger,
+  type MarketingAnswer, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
 import type { MetaCtx } from "./ctx";
 import type { Code } from "./graph";
@@ -67,6 +68,16 @@ export function memoryLedger(): MetaLedger {
       return { mine: true, entry: took };
     },
   };
+}
+
+/** A durable ledger: the Store's, shared by every connector process
+ * of the host. Hand it to `createMetaConnector` as `ledger`. */
+export function storeLedger(store: MarketingStoreOps,
+  now?: () => string): MetaLedger {
+  const l = marketingStoreLedger(store, now);
+  return { get: l.get as MetaLedger["get"],
+    put: l.put as MetaLedger["put"],
+    claim: l.lease as MetaLedger["claim"] };
 }
 
 /** A hash of a call's input, without its key. */
