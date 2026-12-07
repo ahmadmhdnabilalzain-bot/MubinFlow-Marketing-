@@ -4,7 +4,9 @@
 import { randomUUID } from "node:crypto";
 import { marketingMemoryHost } from "../../marketing/src/marketing";
 import { createMetaConnector } from "../src";
-import type { Http, HttpRequest, HttpResponse } from "../src";
+import type {
+  Http, HttpRequest, HttpResponse, MetaOptions,
+} from "../src";
 
 export const CLIENT = "demo-bakery";
 export const START = "2026-12-06T09:00:00.000Z";
@@ -48,15 +50,16 @@ export const healthy = (granted = ALL): Handler[] => [
   on("me/accounts", () => json(200, PAGES)),
 ];
 
+type Host = ReturnType<typeof marketingMemoryHost>;
 /** A whole in-memory rig. */
 export function rig(handlers: Handler[] = healthy(),
-  start = START) {
+  start = START, extra: (h: Host) => Partial<MetaOptions> = () => ({})) {
   const host = marketingMemoryHost({ start });
   const s = scripted(...handlers);
   const token = "USER-" + randomUUID();
   const m = createMetaConnector({ store: host.ports.store,
     secrets: host.ports.secrets, adapter: host.capabilities.adapter,
-    clock: host.ports.clock, http: s.http });
+    clock: host.ports.clock, http: s.http, ...extra(host) });
   return { host, token, seen: s.seen, ...m };
 }
 export type Rig = ReturnType<typeof rig>;

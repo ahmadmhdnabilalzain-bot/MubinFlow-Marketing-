@@ -3,7 +3,10 @@
 // only place a request leaves the package. A redirect is a refusal,
 // the time limit stops the request, and the bytes read are capped.
 export type HttpRequest = {
-  method: "GET"; url: string; headers: Record<string, string>;
+  method: "GET" | "POST" | "DELETE"; url: string;
+  headers: Record<string, string>;
+  /** The bytes sent, for a POST. */
+  body?: Uint8Array;
   /** Stops the request when the time limit comes. */
   signal?: AbortSignal;
   /** The most bytes of answer to read; 2 MB if unset. */
@@ -39,7 +42,8 @@ async function readCapped(res: Response, max: number): Promise<Uint8Array> {
 /** The real seam. */
 export const fetchHttp: Http = async (r) => {
   const res = await fetch(r.url, { method: r.method, headers: r.headers,
-    redirect: "error", ...(r.signal ? { signal: r.signal } : {}) });
+    redirect: "error", ...(r.signal ? { signal: r.signal } : {}),
+    ...(r.body ? { body: r.body as BodyInit } : {}) });
   const headers: Record<string, string> = {};
   res.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
   return { status: res.status, headers,
