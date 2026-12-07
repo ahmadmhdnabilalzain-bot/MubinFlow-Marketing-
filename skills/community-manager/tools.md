@@ -44,14 +44,15 @@ not quoted. Windows and limits are in
 - The business app or the platform: opt-in, the 24-hour service window,
   templates outside it, opt-out honoured. [S4][S5]
 - Pitfalls: a template message is a release (a message to real people);
-  an automated first reply needs a route to a person.
+  an automated first reply needs a route to a person. [S4]
 
 ## YouTube Studio
 
 - Comments page: held, blocked words, blocked links, hidden users,
   comment pause. The Held tab keeps items up to 60 days. [S6]
-- Pitfall: the AI hold setting can wrongly catch a real question; review
-  the Held tab daily.
+- Pitfall: the Basic and Strict hold settings, and close matches to a
+  blocked word, can catch a real question; review the Held tab daily.
+  [S6]
 
 ## X and LinkedIn
 
