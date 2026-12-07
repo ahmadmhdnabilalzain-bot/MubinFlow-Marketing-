@@ -40,7 +40,9 @@ export async function ensureInvoice(i: {
     customer: { name: a?.business ?? o.client,
       ...(a ? { contact: a.email } : {}) },
     lines: o.lines, netFils: o.netFils, vat: o.vat,
-    grossFils: o.grossFils, currency: "AED",
+    grossFils: o.grossFils, creditFils: o.creditFils,
+    ...(o.creditFrom ? { creditFrom: o.creditFrom } : {}),
+    currency: "AED",
     title: s.taxNumber ? "Tax invoice" : "Invoice" };
   await i.book.saveInvoice(inv);
   return inv;
@@ -82,6 +84,13 @@ export function invoiceRows(v: Invoice): Row[] {
     value: fromFils(v.vat.amountFils) },
   { en: "Total (AED)", ar: "الإجمالي بالدرهم",
     value: fromFils(v.grossFils) });
+  if (v.creditFils > 0) {
+    rows.push({ en: "Credit for the study fee paid (AED)",
+      ar: "رصيد رسوم الدراسة المدفوعة بالدرهم",
+      value: fromFils(v.creditFils) },
+    { en: "Amount due (AED)", ar: "المبلغ المستحق بالدرهم",
+      value: fromFils(v.grossFils - v.creditFils) });
+  }
   if (s.placeholder) rows.push({ en: "Supplier details are placeholders.",
     ar: "بيانات المورّد نصوص بديلة." });
   return rows;

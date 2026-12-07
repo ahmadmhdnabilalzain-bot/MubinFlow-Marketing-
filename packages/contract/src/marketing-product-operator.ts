@@ -1,6 +1,6 @@
 // The operator's own settings: what the service charges and allows.
 import { z } from "zod";
-import { Timestamp, text } from "./primitives";
+import { Money, Timestamp, text } from "./primitives";
 import {
   MarketingClientId,
   MarketingRatePercent,
@@ -37,6 +37,11 @@ export const MarketingOperatorSettings = z.strictObject({
   minViewerConfidence: unit,
   transcriptThresholds: z.strictObject({ fail: unit }),
   operatorClient: MarketingClientId,
+  /** What sign-up takes (AED, net of VAT) before the study of a new
+   * client starts, credited to its first order. Absent: no fee, and
+   * the study starts at sign-up. The owner's decision. */
+  studyFee: Money.refine((v) => Number(v) > 0,
+    { message: "a fee above zero, or none" }).optional(),
 });
 export type MarketingOperatorSettings =
   z.infer<typeof MarketingOperatorSettings>;

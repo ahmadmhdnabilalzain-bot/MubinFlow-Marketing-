@@ -8,7 +8,8 @@ let app: Server;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
 beforeAll(async () => {
   const folder = mkdtempSync(path.join(tmpdir(), "web-signup-"));
-  app = await startApp(folder, 3130, { MARKETING_SIGNUP: "scripted" });
+  app = await startApp(folder, 3130, { MARKETING_SIGNUP: "scripted",
+    MARKETING_SIGNUP_DEMO_TIERS: "1" });
   browser = await chromium.launch();
 }, 240_000);
 afterAll(async () => { await browser?.close(); app?.stop(); });
@@ -117,7 +118,7 @@ describe("sign-up, tier, payment, invoice", () => {
     await signInAs(p, app.url, "operator");
     await p.goto(`${app.url}/operator/orders`);
     const body = await p.locator("main").innerText();
-    expect(body).toContain("accountant");
+    expect(body).toContain("at cost");
     expect(body).toContain("rimal-cafe-");
     await p.screenshot({ path: path.join(tmpdir(), "orders.png") });
     await ctx.close();
@@ -130,4 +131,23 @@ describe("sign-up, tier, payment, invoice", () => {
     expect(r.status).toBe(400);
     expect((await r.json()).code).toBe("bad-signature");
   });
+});
+
+
+describe("study progress and the study fee", () => {
+  it("with no fee, shows the study's progress at once", async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390,
+      height: 844 } });
+    const p = await ctx.newPage();
+    await signUp(p, "np@example.test", "Nofee Cafe");
+    expect(await p.locator("[data-testid=progress-count]").innerText())
+      .toContain("0 of 11");
+    expect(await p.locator("[data-testid=questions]").count()).toBe(1);
+    expect(await p.locator("[data-testid=study-fee-card]").count())
+      .toBe(0);
+    await p.screenshot({ path: path.join(tmpdir(), "progress.png"),
+      fullPage: true });
+    await ctx.close();
+  }, 120_000);
+
 });
