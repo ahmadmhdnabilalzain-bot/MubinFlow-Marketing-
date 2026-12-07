@@ -54,7 +54,7 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     await migrateAll(db);
     const now = () => Date.now();
     const jobs = queuedFinishJobs(db, async (w) => enqueue(db, now, {
-      id: `u-${w.key}`, client: w.client, kind: w.kind, uniqueKey: w.key,
+      id: `u-${w.key}`, client: w.client, kind: w.kind, uniqueKey: w.key!,
       payload: w.payload }), now, { pollMs: 100 });
     const r = await finishRig(OUT, jobs);
     const stop = new AbortController();
