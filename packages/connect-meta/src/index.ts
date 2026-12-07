@@ -61,3 +61,4 @@ export function createMetaConnector(o: MetaOptions): {
     "invalid-input"), publicFigures: marketingGuard(
     metaPublicFigures(ctx), "invalid-input") };
 }
+export { capabilityRecords } from "./pages";
