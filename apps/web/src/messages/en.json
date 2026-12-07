@@ -27,9 +27,9 @@
     "email": "E-mail address",
     "send": "Send me a link",
     "sentTitle": "Check your e-mail",
-    "sentLead": "If this address is on an account, a link is on its way. Open it in this browser.",
+    "sentLead": "If this address has an account, a link is on its way.",
     "scriptedNote": "Scripted sign-in: nothing is sent. The link is here.",
-    "googleNote": "Google sign-in is not offered: the provider's pages do not show every step."
+    "googleNote": "Google sign-in is not offered: the provider's pages are silent on a step."
   },
   "client": {
     "soon": "Your side of the work",
