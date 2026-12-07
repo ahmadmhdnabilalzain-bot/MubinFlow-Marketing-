@@ -37,6 +37,8 @@ export * from "./public-route";
 export * from "./records-ledger";
 export * from "./records-attempt";
 export * from "./records-act";
+export * from "./post-make";
+export { marketingPieceIdOf } from "./piece-id";
 export * from "./records-price";
 export * from "./records-cost";
 export * from "./records-account";

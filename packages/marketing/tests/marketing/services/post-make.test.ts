@@ -1,0 +1,118 @@
+import { describe, expect, it } from "vitest";
+import {
+  marketingMakePosts, marketingPieceIdOf, marketingRecordAct,
+} from "../../../src/marketing";
+import { document, peopleRig } from "./people-kit";
+
+type R = Awaited<ReturnType<typeof peopleRig>>;
+const SLOT = "rim_202702_001";
+const KEY = "rim-202702-001";
+const SIGNED = { signOff: { by: "creative-director", date: "2026-12-05" } };
+const S = (r: R) => r.host.ports.store;
+
+async function put(r: R, name: string, more: object = {}, key?: string) {
+  const d: any = document(name, r.client, more);
+  const rec = { ...d, key: key ?? d.key };
+  const w = await S(r).create(r.client, "document", rec);
+  if (!w.ok) throw new Error(`${name}: ${w.message}`);
+}
+const calendar = (r: R) => put(r, "content-calendar",
+  { status: "released", clientApproval: { name: "Sam Owner", role:
+    "founder", date: "2026-12-05", proof: "signed in" }, release: { by:
+    "Sam Owner", date: "2026-12-05", level: 1 } }, undefined);
+const exported = (r: R, n: number, profile: string, file: string) =>
+  marketingRecordAct(S(r), { client: r.client, piece:
+    marketingPieceIdOf(r.client, KEY, "slot"), pass: "video-deliverable", n,
+  act: "export", engine: "resolve", device: "test", machineMs: 1, file,
+  profile, outcome: "done", at: "2026-12-06T09:00:00Z" });
+const posts = async (r: R) => ((await S(r).list(r.client, "post")) as any)
+  .records.map((x: any) => x.record);
+const actions = async (r: R) => ((await S(r).list(r.client, "action")) as any)
+  .records.map((x: any) => x.record);
+
+async function rigged() {
+  const r = await peopleRig();
+  await calendar(r);
+  return r;
+}
+
+describe("a signed piece becomes a post", () => {
+  it("is not made while the deliverable or the copy is unsigned",
+    async () => {
+      const r = await rigged();
+      const out = await marketingMakePosts(S(r) as any, r.client);
+      expect(out.find((x) => x.slot === SLOT)).toMatchObject({
+        why: "the deliverable is not signed" });
+      await put(r, "design-deliverable", {}, KEY);
+      const next = await marketingMakePosts(S(r) as any, r.client);
+      expect(next.find((x) => x.slot === SLOT)).toMatchObject({
+        why: "the copy is not signed" });
+      expect(await posts(r)).toEqual([]);
+    });
+  it("is not made without a file exported for its platform, and says so",
+    async () => {
+      const r = await rigged();
+      await put(r, "design-deliverable", {}, KEY);
+      await put(r, "copy-deliverable", SIGNED, KEY);
+      await exported(r, 1, "tiktok.video", `${r.client}/media/aa.mp4`);
+      const out = await marketingMakePosts(S(r) as any, r.client);
+      expect(out.find((x) => x.slot === SLOT)).toMatchObject({
+        why: "no file is exported for instagram" });
+      expect(await posts(r)).toEqual([]);
+    });
+  it("stores the post and the held action once, with the platform's "
+    + "files", async () => {
+    const r = await rigged();
+    await put(r, "design-deliverable", {}, KEY);
+    await put(r, "copy-deliverable", SIGNED, KEY);
+    await exported(r, 1, "instagram.carousel-item", `${r.client}/media/a1.jpg`);
+    await exported(r, 2, "instagram.carousel-item", `${r.client}/media/a2.jpg`);
+    await exported(r, 3, "tiktok.video", `${r.client}/media/aa.mp4`);
+    const out = await marketingMakePosts(S(r) as any, r.client);
+    const mine = out.find((x) => x.slot === SLOT)!;
+    expect(mine.why).toBeUndefined();
+    const [p] = await posts(r);
+    expect(p).toMatchObject({ id: mine.post, platform: "instagram",
+      state: "ready", kind: "carousel", dueAt: "2027-02-01T08:30:00.000Z",
+      media: [`${r.client}/media/a1.jpg`, `${r.client}/media/a2.jpg`] });
+    expect(p.words).toBeTruthy();
+    const [a] = (await actions(r)).filter((x: any) => x.payload.ref === p.id);
+    expect(a).toMatchObject({ state: "held", allowedBy: { by: "awaiting",
+      person: "client" }, platform: "instagram", item: { type:
+      "calendar-slot", id: KEY } });
+    // asked again: nothing is made twice
+    await marketingMakePosts(S(r) as any, r.client);
+    expect((await posts(r)).filter((x: any) => x.id === p.id)).toHaveLength(1);
+    expect((await actions(r)).filter((x: any) => x.payload.ref === p.id))
+      .toHaveLength(1);
+  });
+  it("replaces the content of a returned piece and asks again",
+    async () => {
+      const r = await rigged();
+      await put(r, "design-deliverable", {}, KEY);
+      await put(r, "copy-deliverable", SIGNED, KEY);
+      await exported(r, 1, "instagram.carousel-item",
+        `${r.client}/media/a1.jpg`);
+      await marketingMakePosts(S(r) as any, r.client);
+      const [p] = await posts(r);
+      const g: any = await S(r).get(r.client, "post", p.id);
+      await S(r).replace(r.client, "post", { ...g.record, state:
+        "changes-requested" }, g.version);
+      const old = (await actions(r)).find((x: any) => x.payload.ref === p.id);
+      const ga: any = await S(r).get(r.client, "action", old.id);
+      await S(r).replace(r.client, "action", { ...ga.record, state:
+        "cancelled" }, ga.version);
+      // the same versions: still returned
+      await marketingMakePosts(S(r) as any, r.client);
+      expect((await posts(r))[0].state).toBe("changes-requested");
+      // a new version of the copy
+      await put(r, "copy-deliverable", { ...SIGNED, version: 9 }, KEY);
+      const again = await marketingMakePosts(S(r) as any, r.client);
+      expect(again.find((x) => x.slot === SLOT), JSON.stringify(again))
+        .toMatchObject({ post: p.id });
+      expect((await posts(r))[0].state).toBe("ready");
+      const held = (await actions(r)).filter((x: any) =>
+        x.payload.ref === p.id && x.state === "held");
+      expect(held).toHaveLength(1);
+    });
+});
