@@ -17,6 +17,9 @@ reviewer; this file covers what the grade can touch.
   sector by 3 to 5 per cent; add a little local contrast to the face
   with a mask, low radius. Stop when the face reads as skin on a
   phone at arm's length.
+- Grain does not make pores. The true cure is texture from a better
+  source: a retake at native resolution without a smoothing upscale, or
+  a skin-texture plate from the compositor.
 - If it stays waxy: refuse the shot to the generation specialist with
   the sample; a stronger grade only paints over it.
 
@@ -24,6 +27,10 @@ reviewer; this file covers what the grade can touch.
 - Sign: stepped bands in a sky, a wall, a soft background or a
   vignette. Banding is rounding to the nearest available level, and 8
   bits per channel has few levels [S14].
+- Steps already in an 8-bit source stay; a higher working depth only
+  stops the grade making new ones. Smooth the source first (the
+  `deband` filter in the draft engine, or a dithered gradient in the
+  finisher), then grade, then add grain [S8][judgment].
 - Cure: work above 8 bits where the engine allows; keep the curve
   gentle across gradients; add 1 to 2 per cent grain before the final
   encode so the encoder keeps the dither; avoid a vignette that
