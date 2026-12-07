@@ -299,26 +299,121 @@
     },
     "figures": {
       "title": "My figures",
-      "made": "Sample figures: the daily records are not connected yet.",
-      "kind": {
-        "profileVisits": "Profile visits",
-        "reach": "Reach",
-        "engagement": "Engagement"
-      },
-      "verdict": {
+      "lead": "Where each target stands, day by day, from your accounts.",
+      "spanLabel": "Period",
+      "span30": "Last 30 days",
+      "span90": "Last 90 days",
+      "asOf": "As of {day}",
+      "standing": {
         "ahead": "Ahead",
-        "on-course": "On course",
+        "on-the-path": "On the path",
         "behind": "Behind",
-        "too-early": "Too early"
+        "not-read": "Not read yet"
       },
-      "saysEarly": "A few more days of figures are needed before this can say.",
-      "saysAhead": "Ahead: {actual} so far against {target}, {gap}% above.",
-      "saysBehind": "Behind: {actual} so far against {target}, {gap}% below.",
-      "saysOn": "On course: {actual} so far against {target}.",
-      "target": "Target",
-      "actual": "Actual",
-      "posts": "Each post",
-      "needs": "What this screen needs from the store",
+      "says": {
+        "ahead": "Ahead of the path.",
+        "on-the-path": "On the path.",
+        "behind": "Behind the path.",
+        "not-read": "Too few days read to say yet."
+      },
+      "measure": {
+        "reach": "Reach",
+        "views": "Views",
+        "profileVisits": "Profile visits",
+        "followers": "Followers",
+        "interactions": "Interactions",
+        "linkTaps": "Link taps",
+        "likes": "Likes",
+        "comments": "Comments",
+        "shares": "Shares",
+        "saves": "Saves"
+      },
+      "lowLine": "Low line of the path",
+      "highLine": "High line of the path",
+      "actual": "Actual (pace of the week)",
+      "noBaseline": "No first reading yet, so no path is drawn.",
+      "how": "How this was worked out",
+      "targets": {
+        "title": "Your targets",
+        "lead": "Each target you chose, against the path to it.",
+        "none": "Targets appear here once you have chosen a plan."
+      },
+      "unread": {
+        "title": "Days we could not read",
+        "lead": "{n} days have no figure. They are never counted as zero.",
+        "failed": "Could not be read; we try again",
+        "notRead": "Not read",
+        "none": "Every day in this period was read."
+      },
+      "posts": {
+        "title": "Each post",
+        "none": "No post has been read yet.",
+        "lead": "Each post is read at 1 hour, 1 day, 3 days and 7 days."
+      },
+      "kind": {
+        "short-video": "Short video",
+        "carousel": "Carousel",
+        "image": "Image",
+        "customer-content": "Customer content",
+        "text": "Text",
+        "long-video": "Long video",
+        "infographic": "Infographic",
+        "interactive": "Interactive",
+        "testimonial": "Testimonial",
+        "article": "Article",
+        "story": "Story",
+        "shoppable": "Shoppable"
+      },
+      "notGiven": "Not given by the platform",
+      "mark": {
+        "1h": "1 hour",
+        "24h": "24 hours",
+        "72h": "3 days",
+        "7d": "7 days"
+      },
+      "readAt": "Read {mark} after it went public.",
+      "notReadYet": "Not read yet.",
+      "judged": {
+        "ahead": "Ahead of your usual",
+        "as-expected": "As expected",
+        "behind": "Behind your usual",
+        "too-few-to-judge": "Too few posts to judge",
+        "waiting": "Judged at 3 days"
+      },
+      "judgedFigures": "{actual} {measure}; usual for this kind: {median}.",
+      "learning": {
+        "title": "This week's learning",
+        "lead": "Fewer than five posts is only ever an early sign.",
+        "none": "The first note is written after the first full week.",
+        "week": "Week {week}",
+        "better": "Did better",
+        "worse": "Did worse",
+        "finding": "Finding",
+        "early-sign": "Early sign",
+        "rests": "Rests on {n} posts"
+      },
+      "alarms": {
+        "title": "What needs attention",
+        "lead": "Where a target is behind, and what we are doing.",
+        "none": "Nothing needs attention.",
+        "kind": {
+          "post-behind": "A post did less than usual",
+          "week-behind": "A week behind the path",
+          "days-not-read": "Figures not read",
+          "grant-lapse": "Access about to end"
+        },
+        "doing": "What we are doing",
+        "waiting": "Your account manager answers by {by}.",
+        "action": "Action",
+        "reason": "Reason",
+        "escalated": "Sent up to the operations manager"
+      },
+      "sources": {
+        "title": "Readings and their sources",
+        "lead": "Each day's reading, where it came from and any failure.",
+        "read": "Read",
+        "failed": "Failed"
+      },
       "platform": {
         "instagram": "Instagram",
         "facebook": "Facebook",
@@ -328,7 +423,27 @@
         "linkedin": "LinkedIn",
         "snapchat": "Snapchat",
         "google-business-profile": "Google Business Profile"
-      }
+      },
+      "pace": "{actual} a month at the recent pace, against {low} to {high}.",
+      "neverFill": "A missing day is never filled in or counted as zero.",
+      "stepsLead": "A target, not a promise. You started at {start} a month.",
+      "stepsPath": "Path: day 30 {a}–{b}, day 60 {c}–{d}, day 90 {e}–{f}."
     }
+  },
+  "standing": {
+    "title": "Standing against targets",
+    "lead": "Every client's standing, the open alarms and how old they are.",
+    "none": "No client has targets yet.",
+    "standing": {
+      "ahead": "Ahead",
+      "on-the-path": "On the path",
+      "behind": "Behind",
+      "not-read": "Not read"
+    },
+    "noAlarms": "No open alarm",
+    "alarms": "Open alarms: {n}, the oldest {days} days",
+    "escalated": "{n} sent up",
+    "back": "All clients",
+    "clientTitle": "Figures of {client}"
   }
 }

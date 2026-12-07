@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@payroll/contract": "workspace:*",
+    "@payroll/engine": "workspace:*",
     "@payroll/marketing": "workspace:*",
     "@payroll/marketing-host-file": "workspace:*",
     "@radix-ui/react-slot": "1.5.2",
