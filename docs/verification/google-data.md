@@ -8,7 +8,7 @@ Google services were read on their own pages on 2026-12-10.
 `skills/google-data/`: a shared knowledge pack on the Places API
 (New), the YouTube Data API v3 and PageSpeed Insights, with 19 topic
 files, `sources.md` (30 sources, all primary) and a router in
-`SKILL.md`. `evals/google-data/`: 49 factual questions. The entry
+`SKILL.md`. `evals/google-data/`: 51 factual questions. The entry
 in `org/packs.json` registers the pack as shared.
 
 ## Coverage map
@@ -42,15 +42,23 @@ Results of the final run are recorded in the worker's report to the
 lead: `node tools/validate-pack.mjs skills/google-data`,
 `node tools/check-org.mjs` and `node tools/check-lines.mjs`.
 
+## Live measurement
+
+On 2026-12-10 a small set of read-only calls was made through the
+project's relay (no key written anywhere): Places text search paging
+and error bodies, a Place Details ID check, YouTube channel, video,
+search and comment calls, and PageSpeed runs. Results are marked
+`[measured]` in the files. No Enterprise field and no photo was
+requested from Places.
+
 ## What remains
 
-- Items marked `[unverified]` in the pack were not confirmed on a
-  page opened that day; they are listed by file in the report.
-- Numeric rate limits for Places (per minute) and PageSpeed were not
-  on the pages read; they sit in the Cloud console quota pages.
-- The meaning of the asterisk on some Place type names, the end
-  date of First Input Delay, and the Shorts maximum length were not
-  on pages read.
-- No call to any of the three services was made.
+- Places per-minute quotas and PageSpeed quotas are shown only in the
+  Cloud console; no public page gives them.
+- The asterisk legend on some Place type names was not settled.
+- Whether using Places or YouTube data to train a model is allowed is
+  not addressed on the pages read; named as a question for counsel.
+- The year of the INP announcement did not show in the excerpt read.
+- No call to any service was made except the measurements above.
 - Role packs that hold this pack link to it from their own files;
   that wiring is outside this unit.

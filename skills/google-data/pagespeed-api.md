@@ -12,8 +12,9 @@ JSON that comes back.
 `GET https://www.googleapis.com/pagespeedonline/v5/runPagespeed`
 with query parameters; no body [S25][S26]. The product's adapter
 calls the host `pagespeedonline.googleapis.com` (adapter-today.md);
-the pages read show only the `www.googleapis.com` form, so treat
-the adapter's host as proven only by its live test [unverified].
+the pages read show only the `www.googleapis.com` form. Both were
+exercised on 2026-12-10 through the `www.googleapis.com` path
+[measured]; the adapter's host is proven only by its own live test.
 
 - `url` (required): the page to test [S26].
 - `strategy`: `desktop` or `mobile`. The default is `desktop`, so a
@@ -54,9 +55,16 @@ Names the product reads: `FIRST_CONTENTFUL_PAINT_MS`,
 (adapter-today.md). The get-started page's JavaScript sample reads
 `INTERACTION_TO_NEXT_PAINT` from `loadingExperience` [S25]; its
 long JSON sample is from 2018 and shows `FIRST_INPUT_DELAY_MS`
-[S25]. The CLS field value is a scaled integer in some versions
-[unverified]: divide only after reading the band edges in
-`distributions`.
+[S25]. Measured on 2026-12-10 (mobile run of a public page): the
+field metrics returned were `CUMULATIVE_LAYOUT_SHIFT_SCORE`,
+`EXPERIMENTAL_TIME_TO_FIRST_BYTE`, `FIRST_CONTENTFUL_PAINT_MS`,
+`INTERACTION_TO_NEXT_PAINT` and `LARGEST_CONTENTFUL_PAINT_MS`, and
+no `FIRST_INPUT_DELAY_MS` [measured]. The CLS value is the score
+times 100: `percentile` 0 with bands 0 to 10, 10 to 25, 25 and up
+[measured]. Divide by 100 only after reading the bands.
+The same run reported Lighthouse 13.7.0, no run warnings, a
+`timing.total` of about 17 seconds, and a performance score of
+0.71 [measured].
 
 ## Answer: lighthouseResult [S26]
 
@@ -92,9 +100,18 @@ long JSON sample is from 2018 and shows `FIRST_INPUT_DELAY_MS`
 
 ## Limits and failure modes
 
-- Quota: the pages read give no figure; read the Cloud console
-  quota for the key's project, and never assume. Older material
-  gave a daily figure near 25,000 [unverified].
+- Quota: no public page read gives a figure; the numbers are in
+  the Cloud console Quotas page of the key's project. Read them
+  there and record them; do not assume. Not testable by a few
+  calls without risking the shared key's quota.
+- Measured errors, 2026-12-10: `url=notaurl` gave 400
+  `INVALID_ARGUMENT` with the required pattern
+  `(url:|origin:)?http(s)?://.*`; an unreachable site gave 400
+  `lighthouseUserError` "FAILED_DOCUMENT_REQUEST ...
+  net::ERR_CONNECTION_FAILED"; a government site that blocks
+  automated browsers gave 400 "NO_FCP" [measured]. A failed test is
+  an HTTP 400 with the Lighthouse code in the message, not a
+  200 with `runtimeError`.
 - A page that blocks Google's test agent, needs a login, or
   loads only after consent returns an error or a flattering
   empty page: say what was tested.

@@ -7,8 +7,8 @@ Verified: 2026-12-10
 A Places call fails, returns fewer places than expected, or returns
 the wrong place. The pages read list a few Places-specific errors;
 the rest follow Google's standard API status codes. Where a code is
-not on a Places page it is tagged [unverified]: read the error body
-before acting.
+not on a Places page is cited to another Google page or marked
+measured: read the error body before acting.
 
 ## From the Places pages
 
@@ -40,13 +40,39 @@ before acting.
   invalid-request case 404 in a heading but 400 in its text; trust
   the response body.
 
-## Standard Google API codes (not on the Places pages)
+## Measured on 2026-12-10 (exact bodies, no key shown)
 
-- 400 `INVALID_ARGUMENT`: a bad value; fix, do not retry [unverified].
-- 403 `PERMISSION_DENIED`: key missing, wrong, API not enabled or
-  key restricted away from this API or IP [unverified].
-- 429 `RESOURCE_EXHAUSTED`: per-minute quota; slow down, retry
-  once after a pause [unverified].
+- No field mask, Text Search: 400 `INVALID_ARGUMENT`, message
+  "FieldMask is a required parameter" with an example mask
+  [measured].
+- Unknown field `places.bogusField`: 400 `INVALID_ARGUMENT` with
+  `details[].fieldViolations[]` naming the field: "Cannot find
+  matching fields for path" [measured].
+- Page-2 call with a changed query: 400 `INVALID_ARGUMENT`, "Request
+  parameters for paging requests must match the initial SearchText
+  request" [measured].
+- Details with a malformed ID (`ChIJbogus123`, or a real ID with
+  one character changed): 400 `INVALID_ARGUMENT`, "The provided
+  Place ID ... is not valid" [measured]. So a bad ID is not
+  always `INVALID_REQUEST` or `NOT_FOUND`: the status word is
+  `INVALID_ARGUMENT`; `NOT_FOUND` was not reproduced (it needs a
+  once-valid ID).
+- Nearby Search with `maxResultCount` 25: 400 `INVALID_ARGUMENT`,
+  "must be between 1 and 20 inclusively" [measured]. Unlike Text
+  Search `pageSize`, it is not coerced.
+- Details with `fields=id` on a real ID: 200 with only `id`
+  [measured].
+
+## Standard Google API codes (from other Google pages)
+
+- 400 `INVALID_ARGUMENT`: a bad value; fix, do not retry
+  [S34][S35].
+- 403 `PERMISSION_DENIED`: key missing or not allowed; the Routes
+  page shows "The request is missing a valid API key" [S34].
+  A disabled API or restricted key give the same status
+  [judgment].
+- 429 `RESOURCE_EXHAUSTED`: quota exceeded or overload; wait, back
+  off, reduce the rate [S35].
 - 5xx: Google side; one retry after a pause, then stop.
 
 ## When results look wrong

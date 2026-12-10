@@ -61,10 +61,17 @@ JSON body and the field mask header [S1].
 ## How many results can you get
 
 The pages read give 20 per page and a token for more, but do not
-state a total cap [S1][S14]. The adapter assumes at most 3 pages
-(60 results), which its notes call subject to change
-(adapter-today.md). Treat 60 as [unverified]: measure the pages
-returned on the first run of a new category and record it.
+state a total cap [S1][S14]. Measured on 2026-12-10: the query
+"dentist in Dubai" with an IDs-only mask returned 20, 20 and 20
+places, 60 distinct IDs, and the third page had no
+`nextPageToken` [measured]. So 60 is the practical cap per query.
+It is "subject to change" in the adapter's notes; re-measure once
+for a new category before relying on it.
+Also measured: `pageSize` 25 returned 20 places without error
+(coerced, as the reference says) [measured][S14]. A second-page
+call with a different `textQuery` failed 400 `INVALID_ARGUMENT`:
+"Request parameters for paging requests must match the initial
+SearchText request" [measured].
 
 ## Decision rules
 

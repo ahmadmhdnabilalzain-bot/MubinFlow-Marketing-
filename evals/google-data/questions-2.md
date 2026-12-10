@@ -1,7 +1,6 @@
-# Questions, continued
+# Questions
 
-Questions 37 onwards. The count in `questions.md` is the one
-`org/packs.json` asks for.
+Factual questions an agent must answer from the pack.
 
 ### Q37
 State playlistItems.list maxResults.
@@ -58,9 +57,8 @@ File: `pagespeed-api.md`
 ### Q44
 Does PageSpeed need a key, and does the page document a numeric quota?
 
-Expected answer: A key is optional (advised for frequent automated queries). The
-pages read give no numeric quota; read it from the Cloud console [unverified
-older figure near 25,000 a day].
+Expected answer: A key is optional (advised for frequent automated queries). No
+public page gives a numeric quota; read it from the Cloud console Quotas page.
 File: `pagespeed-api.md`
 
 ### Q45
@@ -104,3 +102,15 @@ Expected answer: Lab is lighthouseResult; field is loadingExperience (page) and
 originLoadingExperience (origin), and may be absent for small sites. Report both
 and name the gap.
 File: `pagespeed-metrics.md`
+
+### Q50
+How deep did a live search.list query go, and what did totalResults hold?
+Expected answer: About 600 items (12 pages of 50 and a 13th of 1), then no
+token. totalResults read 1,000,000 on every page: a placeholder, not a count.
+File: `youtube-search-comments.md`
+
+### Q51
+What do live PageSpeed field answers now contain, and how is CLS scaled?
+Expected answer: INP, LCP, FCP, CLS and an experimental time to first byte,
+with no FID. The CLS value is the score times 100 (bands 0 to 10, 10 to 25).
+File: `pagespeed-api.md`

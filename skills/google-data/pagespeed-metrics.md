@@ -21,12 +21,19 @@ segmented by mobile and desktop [S27]:
 
 A page passes when all three meet their target at the 75th
 percentile [S27]. INP replaced First Input Delay (FID) as the
-interactivity vital: the web.dev page lists INP as stable, and says
-INP was promoted in 2023 with the intent to retire FID [S27]. The
-retirement date was not on the page read [unverified]. Thresholds for
-"poor" were in images on the page, not text [unverified]; take band
-edges for each metric from `distributions` in the answer, which
-carries `min` and `max` for FAST, AVERAGE and SLOW [S26].
+interactivity vital on 12 March, announced in a web.dev post that
+also deprecates FID [S33]; the page read lists INP as stable [S27].
+The post's year did not show in the excerpt read; the live answers
+below carry no FID, which matches.
+
+Band edges, measured in a live answer on 2026-12-10 (`distributions`
+of a field metric): LCP good up to 2,500 ms, poor over 4,000;
+INP good up to 200 ms, poor over 500; CLS good up to 0.10, poor
+over 0.25 (the values are scaled by 100); FCP good up to 1,800 ms,
+poor over 3,000; experimental time to first byte good up to 800 ms,
+poor over 1,800 [measured]. Take edges from `distributions` in each
+answer, which carries `min` and `max` for FAST, AVERAGE and SLOW
+[S26].
 
 Stable Core Web Vitals do not change more than once a year, with
 notice and a public changelog [S27]. Re-read the page before a
@@ -59,9 +66,11 @@ client report.
   Diagnostics do not feed it [S28].
 - Lighthouse 10 weights: FCP 10 per cent, Speed Index 10, LCP 25,
   TBT 30, CLS 25. Lighthouse 8 had Time to Interactive at 10 and
-  CLS at 15 [S28]. The page does not list later versions; read the
-  weights from `categories.performance.auditRefs[].weight` and the
-  version from `lighthouseVersion` in the answer [S26].
+  CLS at 15 [S28]. Measured: a 2026-12-10 run reported Lighthouse
+  13.7.0 with weights FCP 10, LCP 25, TBT 30, CLS 25, Speed Index
+  10, the same as version 10 [measured]. Still read the weights
+  from `categories.performance.auditRefs[].weight` and the version
+  from `lighthouseVersion` in each answer [S26].
 - Each metric value is mapped to 0 to 100 on a log-normal curve
   set by HTTP Archive data: the 25th percentile maps to 50 and the
   8th percentile to 90 [S28]. Near 0.96 there is diminishing

@@ -25,8 +25,9 @@ a returned place is.
 - Table A values in a response appear only if the mask holds
   `places.types` or `places.primaryType` [S11].
 - The page marks some Table A types with an asterisk; the legend
-  was not in the capture read, so check the page before relying on
-  one of them [unverified].
+  was not in the capture read. Not settled by a call: when filtering
+  on a starred type, test it on one free IDs-only query and check
+  that results are not empty [judgment].
 
 ## Single primary type versus many types
 

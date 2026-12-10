@@ -42,6 +42,13 @@ views, likes, comments.
 
 ## Figures and their limits
 
+- Measured on 2026-12-10: `forHandle=YouTube` returned
+  `subscriberCount` "46800000", three significant figures, with
+  `hiddenSubscriberCount` false [measured]. An unknown handle
+  returned 200 with `totalResults` 0 and no `items`, not an error;
+  `id` plus `forHandle` returned 400 `incompatibleParameters`; no
+  filter returned 400 `missingRequiredParameter` listing the
+  accepted filters [measured].
 - `subscriberCount` is rounded down to three significant figures:
   1,234,567 shows as 1,230,000. If `hiddenSubscriberCount` is true
   the figure is for the owner only [S29]. Treat it as a band, and
@@ -83,8 +90,9 @@ views, likes, comments.
 ## Shorts
 
 The API has no "is a Short" field on the pages read. People infer
-from duration and an aspect ratio; the Shorts maximum length has
-changed over time and was not on a page read [unverified]. Mark
+from duration and an aspect ratio. YouTube Help says Shorts can be
+up to three minutes long [S32]; the rule changed over time, so
+a film of 61 to 180 seconds can be either. Mark
 the classification as inferred and give the rule used (for
 example, duration at or under a stated number of seconds), and
 never claim a Shorts-only average from it. [judgment]
@@ -101,8 +109,14 @@ viewers are. Viewer geography is not in the public API.
 - `channels.list` with the page's URL slug instead of the handle:
   not found. Take the handle from the channel page.
 - Using `maxResults` with `videos.list id=`: ignored [S18].
-- Asking `videos.list` for 80 ids at once: the page allows 50;
-  split [S18].
+- Asking `videos.list` for 51 ids: 400 `invalidFilters`
+  [measured]; the page allows 50, so split [S18]. An unknown id in
+  a list is silently omitted: two ids, one bad, returned one item
+  [measured].
+- `videos:batchGetStats?id=...&part=statistics` answered 200 with
+  `viewCount`, `likeCount`, `commentCount` per id [measured]; no
+  `favoriteCount`. Its reference page was not read; confirm
+  parameters before building on it [S23].
 - A channel with an empty uploads playlist: no public films, or
   an invalid channel. Say "no public uploads read".
 - Reporting an engagement rate with a rounded subscriber figure

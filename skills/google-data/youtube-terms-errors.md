@@ -34,9 +34,9 @@ use complies.
   soon as possible and within 7 or 30 calendar days depending on
   the case [S24]; relevant only if OAuth is added later.
 
-The pages read do not address training a model on API data
-[unverified]; do not. API data is YouTube's; the product shows it
-with its date and source and does not claim ownership.
+The pages read do not address training a model on API data; do
+not train on it, and ask counsel. API data is YouTube's; the product
+shows it with its date and source and does not claim ownership.
 
 What this means for the product:
 
@@ -83,8 +83,9 @@ From the errors page [S22]:
   write paths; not used.
 
 HTTP 400 on `channels.list` also follows from no filter or two
-filters [S17]. A missing key returns 403 `forbidden` or a message
-that the request lacks a valid key [S22][unverified for exact text].
+filters [S17][measured]. The missing-key body was not tested: the
+key is added outside the request. Google's other pages show a
+missing key as 403 `PERMISSION_DENIED` [S34].
 
 ## What to check first when results are wrong
 

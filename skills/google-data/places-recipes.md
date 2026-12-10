@@ -68,6 +68,11 @@ still not a census, and results can vary day to day [S1].
   them; if not, the closest language is used [S1]. Run English and
   Arabic queries separately when the category is Arabic-led
   (bakeries, barbers, tailoring) and compare IDs.
+- Measured on 2026-12-10: an Arabic query ("bakery in Jumeirah",
+  in Arabic) with `languageCode` `ar` and `regionCode` `ae`
+  returned names with `displayName.languageCode` `en`, so Arabic
+  names exist only where the business has one [measured]. Do not
+  assume `ar` yields Arabic text; read the returned language.
 - The same business can show different names by language; match on
   ID, never on name.
 - A query in Arabic script with an English district may mis-rank;

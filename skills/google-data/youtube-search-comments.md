@@ -23,8 +23,12 @@ first: search is scarce.
   `locationRadius`, `safeSearch`, `topicId`, `channelType` [S19].
 - Cost: its own bucket of 100 calls a day per project, 1 each
   [S12][S23]. Plan on a handful a day, not a library.
-- The page states no cap on pages for a query and no `maxResults`
-  range; measure before promising depth [unverified].
+- Measured on 2026-12-10: `q=dubai restaurant`, `type=video`,
+  `regionCode=AE`, `maxResults=50` returned 12 pages of 50 and a
+  13th of 1: 601 items, then no token [measured]. So a query's
+  depth is about 600, and each page is one of the 100 daily
+  calls. `pageInfo.totalResults` read 1,000,000 on every page: it
+  is a placeholder, not a count [measured].
 - A search result points to a video, channel or playlist and has
   no persistent data of its own [S13]: it returns ids and
   snippets, not statistics. Follow with
@@ -53,10 +57,16 @@ Decision rules:
   `order=relevance` [S21].
 - `part` values: `id`, `replies`, `snippet`. A thread's `replies`
   holds only some replies; to read all replies use `comments.list`
-  with the parent id (not read on a page here) [S21][unverified].
+  with `parentId`: it returned all 17 replies of one thread in one
+  call [S21][measured].
 - `pageInfo.totalResults` is the count in the current response,
   not the total threads [S21]. Never quote it as the comment count;
   use the video's `statistics.commentCount`.
+- Measured: 8 pages of 100 threads were returned for one popular
+  video without the token ending, so depth is at least 800
+  [measured]. `maxResults=101` was clamped to 100; an unknown
+  video id gave 404 `videoNotFound`; `order=relevance` with
+  `searchTerms` gave 400 `processingFailure` [measured].
 - API key is enough for public published threads; held-for-review,
   members-only and unlisted-video comments need OAuth [S21].
 - Errors: `commentsDisabled` (403) when comments are off or when
@@ -93,7 +103,7 @@ handle in a client deck.
 
 - Burning the 100 searches in a loop over handles.
 - Quoting `totalResults` from comments as a comment count [S21];
-  for search the page gives no assurance it is exact [unverified].
+  for search it read 1,000,000 on every page [measured].
 - Reading thread `replies` as complete.
 - Comment pulls on a client's film with comments disabled: handle
   `commentsDisabled`, report "comments off".

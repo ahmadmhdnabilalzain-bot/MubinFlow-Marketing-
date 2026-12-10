@@ -72,8 +72,8 @@ Does the documentation state a total cap on Text Search results, and what does
 the product's adapter assume?
 
 Expected answer: The pages read state 20 per page and a token, but no total cap.
-The adapter assumes 3 pages (60 results), 'subject to change'. The pack marks 60
-[unverified]; measure it.
+A live test on 2026-12-10 returned 20, 20, 20 and then no token (60 distinct
+IDs), so 60 is the practical cap, as the adapter assumes.
 File: `places-text-search.md`
 
 ### Q10
@@ -142,9 +142,9 @@ File: `places-cost-and-quota.md`
 ### Q18
 Cost 12 categories x 5 districts x 3 pages of Enterprise Text Search.
 
-Expected answer: 180 requests x USD 0.035 = USD 6.30 gross (about AED 23 at a
-3.67 peg, an unverified rate); net zero if at least 180 of the 1,000 free events
-remain.
+Expected answer: 180 requests x USD 0.035 = USD 6.30 gross (about AED 23 at the
+Central Bank of the UAE rate of 3.6725); net zero if at least 180 of the 1,000
+free events remain.
 File: `places-cost-and-quota.md`
 
 ### Q19

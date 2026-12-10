@@ -60,8 +60,9 @@ All three adapters call Google through one door.
 - Cost: `estimatePlaces(pages, today)` uses USD 35 per 1,000, does
   not subtract the 1,000 free requests, and refuses when its table
   is older than 45 days [S6].
-- Assumptions to re-check: the page maximum of 60 results (not on
-  the pages read) [unverified].
+- The adapter's cap of 3 pages (60 results) matches what a live
+  paging test returned: 20, 20, 20, then no token [measured].
+  Its host for PageSpeed also answered live [measured].
 
 Not supported yet: Nearby Search, Place Details (ID refresh, status
 checks), Autocomplete, Photos; `locationRestriction` and
@@ -92,7 +93,9 @@ a second language pass; IDs-only discovery.
 - Cost: 1 + pages + video chunks. For 50 films: 3 units [S12].
 - Gate: refuses until `headerRead.youtube` is set and a key opens.
 
-Not supported yet: `search.list` (its 100 a day bucket) [S12];
+Not supported yet: `videos:batchGetStats` (answered live with
+statistics for given ids [measured]); `search.list` (its 100 a day
+bucket) [S12];
 comments; captions; reading many channels in one `id=` call
 [S17]; `videos.batchGetStats` [S23]; Shorts classification; tags,
 category, region restrictions, definition, language; `hl`;
@@ -108,7 +111,9 @@ by `since`; a channel posting many films a day needs a larger
   port.
 - Reads: lab score, and numeric values for FCP, LCP, TBT, CLS and
   Speed Index; field data from the page else the origin, for FCP,
-  LCP, INP, CLS and FID, with percentile and category; final
+  LCP, INP, CLS and FID, with percentile and category (the live
+  answer also carries `EXPERIMENTAL_TIME_TO_FIRST_BYTE`, which is
+  reported as one metric not on its list [measured]); final
   address and analysis time. Anything absent is listed as "not
   read", including that the service may stop giving field data
   [S25 summary].

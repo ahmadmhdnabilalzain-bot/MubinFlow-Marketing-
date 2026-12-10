@@ -5,9 +5,9 @@ Verified: 2026-12-10
 ## Use this when
 
 Before a run that bills, when quoting a client, and when a quota
-error appears. Prices are USD on the global list [S6]; the dirham
-has long been pegged near 3.67 to the dollar [unverified], so
-multiply by 3.67 and say it is an estimate.
+error appears. Prices are USD on the global list [S6]; the Central
+Bank of the UAE publishes 3.6725 dirhams to the US dollar [S31], so
+multiply by 3.6725 and say it is an estimate.
 
 ## How billing works
 
@@ -58,9 +58,10 @@ used; it refuses a table older than 45 days (adapter-today.md).
 ## Quota
 
 - Rate limits are per API method per project and per minute [S5].
-  The number is on the Cloud console Quotas page; the pages read
-  do not state it. Read it from the console and record it; do
-  not assume.
+  The numbers are shown on the Cloud console Quotas page of the
+  project, not on any public documentation page (searches of the
+  Google developer pages found none). Read them from the console
+  and record them; do not assume.
 - To raise a quota: Cloud console, Google Maps Platform, Quotas,
   select the API and the limit, Edit, submit the request [S5].
 - At quota the service stops responding to requests [S5].

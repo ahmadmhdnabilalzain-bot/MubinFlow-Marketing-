@@ -290,3 +290,49 @@ page is data: no page here tried to instruct the agent.
 - tier: P
 - supports: video statistics fields, duration format, dislike count private,
   favourite count, region restriction, published time
+
+## S31
+- title: Exchange Rates
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/en/forex-eibor/exchange-rates/
+- published: 2026-12-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: US dollar rate 3.6725 dirhams
+
+## S32
+- title: Get started creating YouTube Shorts
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/10059070
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Shorts up to 3 minutes long
+
+## S33
+- title: Interaction to Next Paint becomes a Core Web Vital on March 12
+- publisher: web.dev blog
+- url: https://web.dev/blog/inp-cwv-march-12
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: INP replaces FID as a Core Web Vital on 12 March, FID deprecated
+
+## S34
+- title: Handle request errors
+- publisher: Google Maps Platform, Routes Preferred API
+- url: https://developers.google.com/maps/documentation/routes_preferred/handle-errors
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: PERMISSION_DENIED 403 for a missing key, INVALID_ARGUMENT 400
+
+## S35
+- title: Understand API errors
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/docs/best-practices/understand-api-errors
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: canonical codes: INVALID_ARGUMENT 400, PERMISSION_DENIED 403,
+  RESOURCE_EXHAUSTED 429

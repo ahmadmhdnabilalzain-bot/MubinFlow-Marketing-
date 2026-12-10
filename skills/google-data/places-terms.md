@@ -94,7 +94,8 @@ generated summary into a client deck as the agent's own finding.
 The policies page read says nothing about using Places content to
 train or fine-tune a model, and its derived-content and storage
 rules point against it [S7]. Treat training use as not allowed;
-confirm in the Service Specific Terms with counsel [unverified].
+confirm in the Service Specific Terms with counsel; the pages read
+are silent, so name this as a question for counsel.
 The content stays Google's: the product receives a right to show it
 inside the service it builds, not ownership. Selling Places-derived
 lists to third parties is the "redistribute" case the page lists

@@ -33,6 +33,17 @@ meanings in pagespeed-api.md.
 4. Note one decisive point only, such as "LCP is the hero image in
    all three".
 
+## 2b. What a small UAE site returns
+
+Measured on 2026-12-10, mobile: a large tourism site returned page
+and origin field data (origin SLOW) after redirecting to `/en`
+(`finalUrl` differed from the request); a small cultural site
+returned page-level data for two metrics and origin data for five
+(origin FAST); a government site returned `NO_FCP` and another
+returned `FAILED_DOCUMENT_REQUEST`, so no figures at all
+[measured]. A page can hold fewer field metrics than its origin;
+state which level and which metrics you got.
+
 ## 3. What commonly drives UAE sites' numbers
 
 These are patterns to check for, not facts about any site.
@@ -41,8 +52,9 @@ These are patterns to check for, not facts about any site.
 - Server or CDN far from the UAE: a slow first byte raises LCP.
   The pages read do not say where Google's lab test runs from, so
   treat lab TTFB as a Google datacentre figure, not a UAE one
-  [unverified]. Field data reflects real visitors worldwide for
-  the origin; it is not a UAE-only figure [unverified].
+  [judgment]. Field data comes from Chrome visitors of the page or
+  origin; the answer has no country field, so it is not a UAE-only
+  figure [measured: no country key in the answer].
 - Large hero images and video autoplay on mobile.
 - Arabic web fonts: several weights loaded without subsetting or
   `font-display`, causing late text and layout shift.
@@ -66,8 +78,9 @@ These are patterns to check for, not facts about any site.
 ## 5. Retest rules
 
 - After a fix, field data moves only as new visitors accumulate;
-  do not promise it in days. The collection period was not on the
-  pages read [unverified]: record the date and recheck weekly.
+  do not promise it in days. The collection window is not stated
+  in the pages read: record the date and recheck weekly
+  [judgment].
 - Retest in the lab the same day to confirm the mechanism.
 
 ## 6. Hand-offs
