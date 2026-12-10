@@ -9,8 +9,9 @@ import type { SpendDay, SpendPlan }
 const plan: SpendPlan = { campaignId: "c1", currency: "AED",
   totalBudget: 1000, startDate: "2026-03-01", endDate: "2026-03-10",
   dailyCap: 150, lifetimeCap: 1000 };
-const day = (date: string, spend: number, conversions = 2): SpendDay => ({
-  date, platform: "tiktok", campaignId: "c1", campaignName: "Spring",
+const day = (date: string, spend: number,
+  conversions: number | null = 2): SpendDay => ({
+  date, platform: "tiktok" as const, campaignId: "c1", campaignName: "Spring",
   spend, currency: "AED", impressions: 1000, clicks: 50, conversions });
 const run = (n: number, spend: number, conv = 2) => Array.from(
   { length: n }, (_, i) => day(`2026-03-${String(i + 1).padStart(2, "0")}`,
@@ -89,6 +90,22 @@ describe("no conversions", () => {
   it("is quiet at the threshold", () => {
     expect(kinds([day("2026-03-01", 500, 0)], "2026-03-01"))
       .not.toContain("spend-no-conversions");
+  });
+});
+
+describe("conversions not given", () => {
+  it("is never read as zero", () => {
+    const rows = [day("2026-03-01", 300, null), day("2026-03-02", 300, null)];
+    expect(kinds(rows, "2026-03-02")).not.toContain("spend-no-conversions");
+  });
+  it("leaves unknown days out of the baseline and today", () => {
+    const base = run(5, 100, 5);
+    expect(kinds([...base, day("2026-03-06", 500, null)], "2026-03-06"))
+      .not.toContain("spend-cost-rise");
+    const mixed = [day("2026-03-00", 900, null), ...base,
+      day("2026-03-06", 100, 2)].slice(1);
+    expect(kinds([day("2026-02-28", 900, null), ...mixed], "2026-03-06"))
+      .toContain("spend-cost-rise");
   });
 });
 

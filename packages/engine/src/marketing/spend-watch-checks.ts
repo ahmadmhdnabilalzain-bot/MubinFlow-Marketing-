@@ -68,8 +68,9 @@ export function checkRise(plan: SpendPlan, days: readonly SpendDay[],
   const base = days.filter((d) => d.date < last.date
     && daysBetween(d.date, last.date) <= rules.baselineDays);
   const b = sumDays(base);
-  const baseCpr = costPerResult(b.spend, b.conversions);
-  const nowCpr = costPerResult(minor(last.spend), last.conversions);
+  const baseCpr = costPerResult(b.known, b.conversions);
+  const nowCpr = last.conversions === null ? null
+    : costPerResult(minor(last.spend), last.conversions);
   if (baseCpr === null || nowCpr === null
     || b.conversions < rules.baselineMinConversions) return null;
   if (nowCpr <= baseCpr * (1 + rules.cprRise)) return null;
@@ -86,7 +87,7 @@ export function checkNoResults(plan: SpendPlan, days: readonly SpendDay[],
   let since = 0;
   let n = 0;
   for (const d of [...days].reverse()) {
-    if (d.conversions > 0) break;
+    if (d.conversions === null || d.conversions > 0) break;
     since += minor(d.spend); n += 1;
   }
   if (since <= minor(rules.noConversionSpend)) return null;

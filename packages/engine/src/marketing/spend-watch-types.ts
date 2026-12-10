@@ -6,14 +6,15 @@ import type { MarketingAgentId } from "@payroll/contract";
 /** One campaign's figures for one day, read from an ad platform. */
 export interface SpendDay {
   date: string; // YYYY-MM-DD
-  platform: string;
+  platform: "tiktok" | "linkedin" | "snapchat" | "google" | "meta";
   campaignId: string;
   campaignName: string;
   spend: number; // major units of `currency`
   currency: string;
-  impressions: number;
-  clicks: number;
-  conversions: number;
+  /** null: the platform did not give it. Never read as 0. */
+  impressions: number | null;
+  clicks: number | null;
+  conversions: number | null;
 }
 
 /** What was agreed for one campaign. */
