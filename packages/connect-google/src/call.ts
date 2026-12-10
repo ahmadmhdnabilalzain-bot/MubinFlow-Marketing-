@@ -79,7 +79,8 @@ function scope(o: GoogleOptions, http: Http, max: number,
       : {}) };
     const to = relay === undefined ? url : viaRelay(relay, url);
     return answer(service, await attempt(method, to, headers, body),
-      k.key, o.keys.slots[service]?.name ?? service, bytes);
+      k.key, o.keys.slots[service]?.name ?? service, bytes,
+      relay !== undefined);
   };
   // A transport error's words are never passed on: they can hold a
   // header value.
@@ -100,7 +101,7 @@ function scope(o: GoogleOptions, http: Http, max: number,
 }
 
 function answer(service: string, res: Awaited<ReturnType<Http>> | null,
-  key: string, secret: string, bytes: number) {
+  key: string, secret: string, bytes: number, relayed: boolean) {
   if (res === null) return refuse("provider-error",
     `google ${service}: the call went out and no answer came`);
   if (res.body.length > bytes) return refuse("provider-error",
@@ -110,7 +111,7 @@ function answer(service: string, res: Awaited<ReturnType<Http>> | null,
     "provider-error", `google ${service}: HTTP ${res.status}, a `
     + "redirect is refused");
   if (res.status < 200 || res.status > 299) {
-    return refusal(service, res, key, secret);
+    return refusal(service, res, key, secret, relayed);
   }
   try {
     return marketingOk({ json: JSON.parse(

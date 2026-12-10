@@ -112,3 +112,30 @@ describe("without a relay, as before", () => {
       expect(s.seen).toHaveLength(0);
     });
 });
+
+describe("a refusal from the relay", () => {
+  it("says the relay or the proxy refused, not the key", async () => {
+    const { options } = await rig([]);
+    const s = scripted(() => json(403, { error: { code: 403,
+      message: "denied" } }));
+    const f = youtubeFigures({ ...options, relay: RELAY, http: s.http,
+      now: () => "x" });
+    const a: any = await f.account("proof", { platform: "youtube",
+      handle: "acme" });
+    expect(a.ok).toBe(false);
+    expect(a.code).toBe("not-connected");
+    expect(a.message).toContain("the relay or the network proxy refused");
+    expect(a.message).not.toContain("did not accept the key");
+  });
+  it("without a relay, the message is unchanged", async () => {
+    const { options } = await rig();
+    const s = scripted(() => json(403, { error: { code: 403,
+      message: "denied" } }));
+    const f = youtubeFigures({ ...options, headerRead: { youtube: true },
+      http: s.http, now: () => "x" });
+    const a: any = await f.account("proof", { platform: "youtube",
+      handle: "acme" });
+    expect(a.message).toContain("did not accept the key in the secret");
+    expect(a.message).not.toContain("relay");
+  });
+});
