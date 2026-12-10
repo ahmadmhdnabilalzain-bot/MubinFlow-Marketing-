@@ -2814,3 +2814,14 @@ The owner's words are in
   one does a job best, we call it from our own code through an
   adapter in `packages/media-gen`, so the capability is still in our
   code (4dg). Brief: `docs/briefs/higgsfield-samples.md`.
+
+### 4di. Build and study first, proofs later (owner, 2026-12-10)
+
+- **Owner's words**: "no you need to finish the build and the
+  higgsfield study. what i have in mind is totally a different
+  standard."
+- **Meaning**: no proof pieces are asked for now. The lead finishes
+  the code build rounds and the Higgsfield study (4dh), then wires
+  the chosen tools, before any proof is proposed again. The owner's
+  bar is far above anything shown so far; the Higgsfield samples
+  are the floor, not the target.
