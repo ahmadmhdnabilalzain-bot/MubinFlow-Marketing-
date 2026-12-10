@@ -65,3 +65,23 @@ show no AI-character example.
 - Route 2 adds Sync at USD 0.107 to 0.133 a second (sync-3, quoted
   on their docs): USD 0.86 to 1.06 for 8 s. Two attempts each: about
   USD 6 to 8 a finished clip.
+
+## Built in code (2026-12-10, BG3)
+
+`packages/media-gen/src/lipsync-*.ts`, tested without a paid call:
+candidates with their clip limits (`lipsync-models.ts`), a planner that
+refuses a clip over the limit and plans longer speech as face shots and
+cut-aways (`lipsync-plan.ts`), and the accept checks, transcript diff,
+lost figures and mouth scores (`lipsync-check.ts`). Playbook:
+`skills/generation-specialist/playbooks/talking-head-lip-sync.md`.
+No model is ranked: ranking needs the paid proof below.
+
+## Proof still needed
+
+- Test: one English line of 40 words, one invented front-facing character,
+  Seedance 2.5 with the audio against a silent clip through Sync Lipsync
+  3, 8 s, 720p, 9:16, two attempts each.
+- Cost (2026-12-10 quotes): voice under USD 0.03; Seedance route USD 2.74
+  an 8 s clip; Sync USD 0.86 to 1.06 an 8 s clip; about USD 6 to 8 for
+  the finished clip. Run `estimate_video_cost` first.
+- Pass: transcript equal, mouth, teeth and hands each 4 of 5 or more.
