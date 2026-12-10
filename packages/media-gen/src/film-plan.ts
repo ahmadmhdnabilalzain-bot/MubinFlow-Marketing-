@@ -2,6 +2,8 @@
 // shows, the same wardrobe, light, lens and grade notes, and (where
 // chained) the last frame of the shot before. A shot that names a
 // character or product with no reference is refused, never guessed.
+import { filmChecks, type FilmChecks, type FilmGuard }
+  from "./film-chain-guard";
 import type { ContinuitySheet, Identity, Subject } from "./continuity";
 
 /** One shot as the planner is told it. */
@@ -23,8 +25,9 @@ export type PlannedShot = { id: string; prompt: string; seconds: number;
   references: PlannedRef[]; identities: Identity[];
   firstFrameOf: string | null; looks: string[] };
 
-export type PlanOut = { ok: true; shots: PlannedShot[] }
-  | { ok: false; message: string };
+/** `checks` is present when the film passed the free checks. */
+export type PlanOut = { ok: true; shots: PlannedShot[];
+  checks?: FilmChecks } | { ok: false; message: string };
 
 const pick = <T extends { id: string }>(l: T[], id: string) =>
   l.find((x) => x.id === id);
@@ -88,8 +91,21 @@ PlannedShot | string {
     firstFrameOf: s.chain && prev ? prev.id : null, looks: l.out };
 }
 
-/** Plans every shot of a film against the continuity sheet. */
-export function planFilm(c: ContinuitySheet, shots: ShotIn[]): PlanOut {
+/** Plans every shot of a film against the continuity sheet. With a
+ * guard, the free checks run first, in order, and any refusal stops
+ * the film before a paid create; warnings and swaps stay on the plan. */
+export function planFilm(c: ContinuitySheet, shots: ShotIn[],
+  guard?: FilmGuard): PlanOut {
+  const checked = guard ? filmChecks(guard, shots) : undefined;
+  if (checked && !checked.ok) return { ok: false,
+    message: checked.message };
+  const out = planShots(c, shots);
+  return out.ok && checked?.ok ? { ...out, checks: {
+    warnings: checked.warnings, swaps: checked.swaps,
+    models: checked.models } } : out;
+}
+
+function planShots(c: ContinuitySheet, shots: ShotIn[]): PlanOut {
   const seen = new Set<string>(); const out: PlannedShot[] = [];
   for (const [i, s] of shots.entries()) {
     if (seen.has(s.id)) return { ok: false,
