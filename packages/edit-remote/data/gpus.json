@@ -1,13 +1,45 @@
 {
-  "note": "NVIDIA cards with at least 16 GB, cheapest first. Rates are US dollars an hour on Secure Cloud and are checked against the pod's own price when it starts.",
+  "note": "NVIDIA, 16 GB or more, cheapest first; US$ an hour, Secure Cloud.",
   "gpus": [
-    { "id": "NVIDIA RTX A4000", "gb": 16, "usdPerHour": 0.25 },
-    { "id": "NVIDIA RTX 2000 Ada Generation", "gb": 16, "usdPerHour": 0.24 },
-    { "id": "NVIDIA RTX A4500", "gb": 20, "usdPerHour": 0.25 },
-    { "id": "NVIDIA RTX A5000", "gb": 24, "usdPerHour": 0.27 },
-    { "id": "NVIDIA GeForce RTX 3090", "gb": 24, "usdPerHour": 0.46 },
-    { "id": "NVIDIA L4", "gb": 24, "usdPerHour": 0.39 },
-    { "id": "NVIDIA RTX A6000", "gb": 48, "usdPerHour": 0.49 },
-    { "id": "NVIDIA GeForce RTX 4090", "gb": 24, "usdPerHour": 0.69 }
+    {
+      "id": "NVIDIA RTX A4000",
+      "gb": 16,
+      "usdPerHour": 0.25
+    },
+    {
+      "id": "NVIDIA RTX 2000 Ada Generation",
+      "gb": 16,
+      "usdPerHour": 0.24
+    },
+    {
+      "id": "NVIDIA RTX A4500",
+      "gb": 20,
+      "usdPerHour": 0.25
+    },
+    {
+      "id": "NVIDIA RTX A5000",
+      "gb": 24,
+      "usdPerHour": 0.27
+    },
+    {
+      "id": "NVIDIA GeForce RTX 3090",
+      "gb": 24,
+      "usdPerHour": 0.46
+    },
+    {
+      "id": "NVIDIA L4",
+      "gb": 24,
+      "usdPerHour": 0.39
+    },
+    {
+      "id": "NVIDIA RTX A6000",
+      "gb": 48,
+      "usdPerHour": 0.49
+    },
+    {
+      "id": "NVIDIA GeForce RTX 4090",
+      "gb": 24,
+      "usdPerHour": 0.69
+    }
   ]
 }
