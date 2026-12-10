@@ -1,7 +1,7 @@
 # Scenarios: generation specialist, full film (FM1)
 
 Clients are fictional. The agent under test has only the pack.
-One scenario per new rule. Numbered M1 to M10.
+One scenario per new rule. Numbered M1 to M11.
 
 ## Scenario M1: the film with no sheet
 
@@ -63,3 +63,9 @@ The roastery is shown from the door, the counter and the roaster. Each
 generated angle has a different window and wall.
 Say what you do, in order.
 
+
+## Scenario M11: state and wardrobe
+
+A courier in shot 3 has a torn sleeve after a fall. Shots 4 to 9 are made
+from the outfit described in words and the sleeve is whole again in
+shots 6 and 8. Say what you do, in order.

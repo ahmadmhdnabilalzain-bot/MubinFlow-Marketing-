@@ -1,7 +1,7 @@
 # Scenarios: film editor, full film (FM1)
 
 Clients are fictional. The agent under test has only the pack.
-One scenario per new rule. Numbered N1 to N6.
+One scenario per new rule. Numbered N1 to N7.
 
 ## Scenario N1: the strip
 
@@ -40,3 +40,9 @@ The plan resets from a fresh still after three chained shots, and the join
 shows a small jump in light.
 Say what you do, in order.
 
+
+## Scenario N7: the mended sleeve
+
+A courier's sleeve is torn in shot 3, whole in shot 6, torn again in
+shot 9. The picture is otherwise clean and the client is pleased. Say
+what you do, in order.

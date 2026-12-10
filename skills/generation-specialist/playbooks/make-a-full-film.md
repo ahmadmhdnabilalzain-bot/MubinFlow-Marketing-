@@ -94,6 +94,14 @@ own product pictures (their website or files: that is the real product,
 - A model offers multi-shot in one pass: use it for coverage inside
   one scene, with the sheet bound to the subject; still draw the
   boundaries of the film yourself.
+- Give each character one or two bold, simple, repeatable markers (a
+  hair shape, a scar, a colour of jacket): the best-held characters in
+  the makers' own films had them.
+- A scripted pass: references plus a story outline can be turned into
+  a shot-by-shot script and run as one multi-shot generation inside a
+  scene; check it as any other shot, then cut it.
+- Face drifts in an otherwise good still: edit the still with a second
+  image model rather than starting over, then re-test.
 - Two characters in one scene: a sheet each, each named in the prompt,
   plus the place; if they blend or swap dress, split the shot.
 - The reference is weak: replace it before shots are made; the

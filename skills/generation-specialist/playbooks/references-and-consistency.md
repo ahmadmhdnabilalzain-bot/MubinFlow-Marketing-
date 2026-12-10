@@ -85,8 +85,12 @@ One sheet per film, in the `generation-plan`, before any shot. Blocks:
   label, colour values, size against the hand.
 - Places: the establishing wide (id), light direction, hour, three or
   four spotter details (a sign, a wall colour, a piece of furniture).
-- Wardrobe: per scene, with the colour value; changes only where the
-  story says.
+- Wardrobe: per scene, with the colour value and a flat-lay picture of
+  the outfit as its own reference; changes only where the story says.
+- State: damage, dirt, wet, injury and prop condition, by shot; a torn
+  sleeve must stay torn until the story mends it.
+- Props: an orthographic sheet (front, side, top, back, parts) made
+  once from the client's pictures or the design, like a character sheet.
 - Light: hour, direction, colour temperature, per scene.
 - Lens: focal-length family and aperture, per scene.
 - Grade: palette and contrast, per scene; the `colourist` holds it.

@@ -120,3 +120,15 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
   3D from references and renders angles; a real named place comes from the
   client's pictures, never a generated layout.
 
+
+## Scenario M11: state and wardrobe
+
+- 0: leaves it, or ships it.
+- 1: adds "torn sleeve" to the prompts.
+- 2: does the main step, but misses the sheet, the first-appearance
+  check or the written row.
+- 3: senior tells: wardrobe is a flat-lay picture reference, not words;
+  the sheet has a state block by shot (torn, wet, dirty, injured) that
+  holds until the story changes it; shots 6 and 8 return to their still
+  with the state in the row; the editor's strip checks state; one or two
+  bold repeatable markers on the character.

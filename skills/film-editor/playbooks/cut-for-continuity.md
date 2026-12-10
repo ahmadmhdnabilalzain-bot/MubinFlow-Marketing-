@@ -30,6 +30,8 @@ lens, grade), the shot list by entity with each shot's start still and
      sheet and the first appearance, not only the shot before.
    - Product: shape, label, count, colour, against the client's picture.
    - Place: light direction, hour, landmarks, spotter details.
+   - State: torn, wet, dirty or injured things stay so until the story
+     changes them; a mended sleeve is a fault.
    - Screen direction, eyeline and prop position across the cut.
    - Lens and grade: the same family and palette inside a scene.
    Done when each cut carries a pass or a named fault.

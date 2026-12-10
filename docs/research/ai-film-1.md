@@ -285,3 +285,69 @@ What they add, with what we do with it:
   3 videos, 3 audio clips). Same shape as our steps 1 to 5; the six layers
   are the same idea as our six face markers. Limits quoted are the
   tool's own for Seedance 2.0 and must be checked against our connector.
+
+## Addendum: films and breakdowns viewed with Gemini (2026-12-10)
+
+Method: Gemini flash model, low media resolution, viewing only, one
+question per video. Ten views. Cost: the relay shows no price; tokens
+were 81,000 in, about 5,000 out and 9,000 of thinking in all, which at
+published flash rates is well under USD 0.50, so under the USD 3 cap.
+A viewer model can misread small details: points below are from its
+report and match, or correct, the written sources as stated.
+
+| View | What | Tokens in/out/think |
+|------|------|---------------------|
+| V1 | Google, Ingredients to Video demo (YouTube 8Uf6OO-XG00) | 3983/889/603 |
+| V2 | Google, Extend demo (AuLw1H1opgE) | 2820/359/712 |
+| V3 | Google, Veo 3.1 in Flow reel (B78BJuPxmBU) | 4179/498/843 |
+| V4 | Google, Veo 3.1 features reel (I06Ef8alr2Y) | 8275/377/943 |
+| V5 | Google, First and last frame demo (ZFh6gVarloc) | 3719/469/810 |
+| V6 | Google, add and remove object demo (yuQ7p3d4LLk) | 1265/371/428 |
+| V7 | Google, Flow short film (bhmZflwma64) | 5184/483/1019 |
+| V8 | Google, Flow short film (0md0S8u8XXE) | 22005/443/664 |
+| V9 | Higgsfield Academy, animated short, scene 1 lesson | 15569/532/1392 |
+| V10 | Higgsfield Academy, animated short, full-film replay | 14188/503/1464 |
+
+V9 and V10 are the course's own videos (higgsfield.ai/academy/courses/
+ai-animated-short, pages "scene-1-the-bedroom" and "full-film-replay"),
+cut to a small copy for viewing.
+
+What viewing showed:
+
+- V1 and V4: one Ingredients clip took three separate pictures: a face, a
+  place, and a flat-lay of the outfit (top, skirt, bag, sunglasses); the
+  clip kept face, outfit and place. So wardrobe is a reference of its own,
+  not words. Packs corrected: wardrobe block of the continuity sheet now
+  holds a flat-lay reference.
+- V5: first and last frame took two stills (inside a barn, a rider in a
+  field) and bridged them with one tracking move; light and colour
+  carried. Consistent with Step 5.
+- V2: Extend continued a clip past its end into a longer scene and
+  brought a second person in; confirms extend as a way to grow a shot,
+  not to hold a face.
+- V3, V7, V8: in reels and films from the makers, face, costume and
+  prop held across many shots when each had a fixed look (a masked suit
+  and weapon; a hair-and-tattoo look). Strongest holds were the
+  characters with strong, simple, repeatable markers: a design lesson
+  for our characters (see pack: give each character one or two bold,
+  repeatable markers).
+- V9: the maker (1) made the character as stills in batches and picked
+  one; (2) fixed a drifting face by editing the still with a second image
+  model rather than starting over; (3) asked an assistant model to write
+  a prop sheet prompt, then made an orthographic sheet of the prop
+  (front, side, top, back, exploded parts, materials); (4) gave the
+  character picture, the prop sheet and a story outline to the assistant,
+  which wrote a shot-by-shot script; (5) ran it as one 15 second
+  multi-shot generation. Packs corrected: props and products get an
+  orthographic sheet; face repair is an edit of the still; a scripted
+  multi-shot pass is an option inside one scene.
+- V9, V10: the viewer reported faults even in the vendor's own film: an
+  outfit and art style that changed at a scene join, a torn sleeve that
+  vanished and came back, a watch face that changed with the art style.
+  Some style change there was by design (each scene a different style),
+  so only the state faults count: damage, dress and prop details are
+  story state. Packs corrected: the continuity sheet and strip track
+  state changes (torn, wet, dirty, injured), not only identity.
+- Not visible in any: seeds, first and last frame settings in the course
+  videos, or prices. No view contradicted a numerical claim in the
+  written sources.

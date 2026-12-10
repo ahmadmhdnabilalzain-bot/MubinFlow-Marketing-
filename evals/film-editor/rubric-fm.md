@@ -66,3 +66,15 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
   story allows; checks the join at phone size; otherwise returns the first
   shot after the reset to the scene settings; writes it in the row.
 
+
+## Scenario N7: the mended sleeve
+
+- 0: passes it, or ships it.
+- 1: mentions it in the notes.
+- 2: does the main step, but misses the sheet, the first-appearance
+  check or the written row.
+- 3: senior tells: state is part of the strip (torn, wet, dirty, injured
+  stay so until the story changes them); returns shot 6 with frames and
+  the sheet row through the Director; checks the order by entity; does
+  not hide it by a cut away unless the story allows; reports what was
+  accepted by name.
