@@ -195,3 +195,9 @@ async function store(o: GeneratingMediaOptions, client: string,
   return marketingOk({ result: put.ref, actualCost: made.cost, ...extras });
 }
 export * from "./prompt-index";
+export { classify, retryAfterMs } from "./fault-classify";
+export { Breakers } from "./fault-breaker";
+export { backoffMs, callOnce, callRead } from "./fault-retry";
+export { guardedRead } from "./fault-guard";
+export { FAULT_ACTIONS, FAULT_KINDS, faultSchema } from "./fault-types";
+export type { Fault, FaultAction, FaultKind } from "./fault-types";
