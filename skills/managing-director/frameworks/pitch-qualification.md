@@ -25,8 +25,8 @@ Score each gate pass, doubt or fail. Evidence goes in the pitch note.
 4. **Timing**: the decision date and start date are real. Doubt if
    either moves twice.
 5. **Process**: you know the decision steps, who scores and on what.
-   Fail for a tender whose scoring is price only, unless the agency is
-   priced to win at its floor margin.
+   Fail for a tender whose scoring is price only, unless the cost sheet
+   times five can win on price.
 6. **Reputation and risk**: the client's sector, claims and behaviour are
    acceptable under the [risk register](risk-register.md). Fail for
    claims the agency cannot support or a client who will not accept

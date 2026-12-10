@@ -73,8 +73,8 @@ would have stopped it [S82].
    (see [uae-market](../../uae-market/SKILL.md)); never promise a date
    operations has not placed in the plan.
 5. Margin: client delivery margin with and without the change. A change
-   priced below the floor goes to the Managing Director with the
-   number.
+   is priced by a new cost sheet; the Managing Director gets the
+   margin number.
 
 ## Hold and release
 

@@ -125,6 +125,14 @@
         "assessment-arabic"
       ]
     },
+    "costing-analyst": {
+      "kind": "role",
+      "minPlaybooks": 3,
+      "minFrameworks": 8,
+      "minExamples": 3,
+      "minSources": 11,
+      "templates": []
+    },
     "gulf-reader": {
       "kind": "role",
       "minPlaybooks": 3,

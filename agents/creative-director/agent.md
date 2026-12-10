@@ -111,9 +111,10 @@ tools:
                 creative-director, copywriter, graphic-designer, arabic-editor,
                 gulf-reader, social-media-manager, performance-lead,
                 seo-specialist, ppc-specialist, cro-specialist,
-                crm-email-specialist, web-developer, marketing-analyst,
-                generation-specialist, film-editor, colourist, sound-designer,
-                compositor, quality-reviewer, trend-analyst, community-manager]
+                crm-email-specialist, costing-analyst, web-developer,
+                marketing-analyst, generation-specialist, film-editor,
+                colourist, sound-designer, compositor, quality-reviewer,
+                trend-analyst, community-manager]
           required: [kind]
           additionalProperties: false
         cursor:
@@ -185,10 +186,10 @@ tools:
                     creative-director, copywriter, graphic-designer,
                     arabic-editor, gulf-reader, social-media-manager,
                     performance-lead, seo-specialist, ppc-specialist,
-                    cro-specialist, crm-email-specialist, web-developer,
-                    marketing-analyst, generation-specialist, film-editor,
-                    colourist, sound-designer, compositor, quality-reviewer,
-                    trend-analyst, community-manager]
+                    cro-specialist, crm-email-specialist, costing-analyst,
+                    web-developer, marketing-analyst, generation-specialist,
+                    film-editor, colourist, sound-designer, compositor,
+                    quality-reviewer, trend-analyst, community-manager]
                 status:
                   type: string
                   enum: [draft, in-review, changes-requested, signed-off,
@@ -246,10 +247,11 @@ tools:
                           creative-director, copywriter, graphic-designer,
                           arabic-editor, gulf-reader, social-media-manager,
                           performance-lead, seo-specialist, ppc-specialist,
-                          cro-specialist, crm-email-specialist, web-developer,
-                          marketing-analyst, generation-specialist, film-editor,
-                          colourist, sound-designer, compositor,
-                          quality-reviewer, trend-analyst, community-manager]
+                          cro-specialist, crm-email-specialist, costing-analyst,
+                          web-developer, marketing-analyst,
+                          generation-specialist, film-editor, colourist,
+                          sound-designer, compositor, quality-reviewer,
+                          trend-analyst, community-manager]
                       verdict:
                         type: string
                         enum: [agree, change, object]
@@ -337,9 +339,9 @@ tools:
                         copywriter, graphic-designer, arabic-editor,
                         gulf-reader, social-media-manager, performance-lead,
                         seo-specialist, ppc-specialist, cro-specialist,
-                        crm-email-specialist, web-developer, marketing-analyst,
-                        generation-specialist, film-editor, colourist,
-                        sound-designer, compositor, quality-reviewer,
+                        crm-email-specialist, costing-analyst, web-developer,
+                        marketing-analyst, generation-specialist, film-editor,
+                        colourist, sound-designer, compositor, quality-reviewer,
                         trend-analyst, community-manager]
                     date:
                       type: string
@@ -362,9 +364,9 @@ tools:
                         copywriter, graphic-designer, arabic-editor,
                         gulf-reader, social-media-manager, performance-lead,
                         seo-specialist, ppc-specialist, cro-specialist,
-                        crm-email-specialist, web-developer, marketing-analyst,
-                        generation-specialist, film-editor, colourist,
-                        sound-designer, compositor, quality-reviewer,
+                        crm-email-specialist, costing-analyst, web-developer,
+                        marketing-analyst, generation-specialist, film-editor,
+                        colourist, sound-designer, compositor, quality-reviewer,
                         trend-analyst, community-manager]
                     date:
                       type: string
@@ -461,7 +463,7 @@ tools:
                               arabic-editor, gulf-reader, social-media-manager,
                               performance-lead, seo-specialist, ppc-specialist,
                               cro-specialist, crm-email-specialist,
-                              web-developer, marketing-analyst,
+                              costing-analyst, web-developer, marketing-analyst,
                               generation-specialist, film-editor, colourist,
                               sound-designer, compositor, quality-reviewer,
                               trend-analyst, community-manager]
@@ -505,7 +507,7 @@ tools:
                               arabic-editor, gulf-reader, social-media-manager,
                               performance-lead, seo-specialist, ppc-specialist,
                               cro-specialist, crm-email-specialist,
-                              web-developer, marketing-analyst,
+                              costing-analyst, web-developer, marketing-analyst,
                               generation-specialist, film-editor, colourist,
                               sound-designer, compositor, quality-reviewer,
                               trend-analyst, community-manager]
@@ -561,10 +563,11 @@ tools:
                           creative-director, copywriter, graphic-designer,
                           arabic-editor, gulf-reader, social-media-manager,
                           performance-lead, seo-specialist, ppc-specialist,
-                          cro-specialist, crm-email-specialist, web-developer,
-                          marketing-analyst, generation-specialist, film-editor,
-                          colourist, sound-designer, compositor,
-                          quality-reviewer, trend-analyst, community-manager]
+                          cro-specialist, crm-email-specialist, costing-analyst,
+                          web-developer, marketing-analyst,
+                          generation-specialist, film-editor, colourist,
+                          sound-designer, compositor, quality-reviewer,
+                          trend-analyst, community-manager]
                       version:
                         type: integer
                         minimum: 1
@@ -601,10 +604,11 @@ tools:
                           creative-director, copywriter, graphic-designer,
                           arabic-editor, gulf-reader, social-media-manager,
                           performance-lead, seo-specialist, ppc-specialist,
-                          cro-specialist, crm-email-specialist, web-developer,
-                          marketing-analyst, generation-specialist, film-editor,
-                          colourist, sound-designer, compositor,
-                          quality-reviewer, trend-analyst, community-manager]
+                          cro-specialist, crm-email-specialist, costing-analyst,
+                          web-developer, marketing-analyst,
+                          generation-specialist, film-editor, colourist,
+                          sound-designer, compositor, quality-reviewer,
+                          trend-analyst, community-manager]
                       closedIn:
                         type: integer
                         minimum: 1
@@ -821,9 +825,10 @@ tools:
                       graphic-designer, arabic-editor, gulf-reader,
                       social-media-manager, performance-lead, seo-specialist,
                       ppc-specialist, cro-specialist, crm-email-specialist,
-                      web-developer, marketing-analyst, generation-specialist,
-                      film-editor, colourist, sound-designer, compositor,
-                      quality-reviewer, trend-analyst, community-manager]
+                      costing-analyst, web-developer, marketing-analyst,
+                      generation-specialist, film-editor, colourist,
+                      sound-designer, compositor, quality-reviewer,
+                      trend-analyst, community-manager]
                   - type: object
                     properties:
                       person:
@@ -1406,9 +1411,10 @@ tools:
                 creative-director, copywriter, graphic-designer, arabic-editor,
                 gulf-reader, social-media-manager, performance-lead,
                 seo-specialist, ppc-specialist, cro-specialist,
-                crm-email-specialist, web-developer, marketing-analyst,
-                generation-specialist, film-editor, colourist, sound-designer,
-                compositor, quality-reviewer, trend-analyst, community-manager]
+                crm-email-specialist, costing-analyst, web-developer,
+                marketing-analyst, generation-specialist, film-editor,
+                colourist, sound-designer, compositor, quality-reviewer,
+                trend-analyst, community-manager]
             - type: string
               const: person
         reason:

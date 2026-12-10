@@ -18,7 +18,7 @@ decisions stay with the specialist.
 | Decision | Mode | Who holds it |
 |---|---|---|
 | Positioning, catalogue, rate card | Decide | You |
-| Price below floor, any discount | Decide | You |
+| Any change to a quoted price (a new cost sheet) | Decide | You |
 | Take or decline a new client | Decide | You |
 | Contract terms off the template | Decide | You, with counsel |
 | Major strategy before client | Decide | You, after Account Mgr |
