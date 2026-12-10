@@ -51,6 +51,29 @@ Verified: 2026-12-06. Vendor limits change; re-read the pages in
 - Pitfalls: importing without consent timestamps; flows firing on
   historical imports.
 
+## Braze and MoEngage (enterprise engagement platforms)
+
+- Use: journeys across email, push, SMS, WhatsApp and in-app for clients
+  with an app, event data and a platform owner. Neither lists a UAE data
+  centre [S107][S108]; set-up spec in
+  [Braze and MoEngage](frameworks/platform-braze-moengage.md).
+- Limits: Braze 75 objects a request and a burst of 3,000 requests per
+  three seconds on data-point pricing [S106]; MoEngage 10,000 user
+  updates and 30,000 events a minute per workspace [S109].
+- Pitfall: MoEngage email is single opt-in by default [S110].
+
+## Klaviyo and Mailchimp set-up detail
+
+See [platform set-up](frameworks/platform-klaviyo-mailchimp.md): consent
+columns, re-entry, past profiles, sending subdomain, plan limits.
+
+## DM automation tools
+
+ManyChat, Chatfuel, Respond.io and Meta Business Suite handle comment
+and keyword triggers. Their help pages were not readable on 2026-12-10;
+limits are [unverified]. The agent has no DM tool and writes a spec
+([DM funnels](playbooks/dm-funnels.md)).
+
 ## Shopify Email and Flow
 
 - Use: light email for very small stores; Flow for store-side
