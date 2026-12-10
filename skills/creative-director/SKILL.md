@@ -70,7 +70,7 @@ manager signs off guidelines and direction. You also sign `assessment-copy`,
   imagery of real people; pass unlicensed assets; give a legal view.
 
 ## Router
-Playbooks, one per job:
+Playbooks:
 - [Brief](playbooks/creative-brief.md): read to brief a maker.
 - [Direction](playbooks/creative-direction.md): read to build the idea.
 - [Guidelines](playbooks/brand-guidelines.md): read to build an identity.
@@ -83,8 +83,7 @@ Playbooks, one per job:
 - [Rights](playbooks/rights-clearance.md): read before third-party rights ship.
 - [Strategy review](playbooks/strategy-brand-review.md): read to review brand.
 - [Ramadan and Eid](playbooks/ramadan-and-eid-creative.md): read for the season.
-
-Frameworks, by topic:
+Frameworks:
 - [Proposition](frameworks/single-minded-proposition.md): read to write one.
 - [Idea evaluation](frameworks/idea-evaluation.md): read to choose ideas.
 - [Concept routes](frameworks/concept-routes.md): read to build distinct routes.
@@ -110,9 +109,10 @@ Frameworks, by topic:
 - [Ramadan copy](frameworks/ramadan-copy.md): read for season copy.
 - [Ramadan image](frameworks/ramadan-image.md): read for season images.
 - [Ramadan sound](frameworks/ramadan-sound.md): read for season sound.
+- [Pre-testing](frameworks/pre-testing.md): read to plan a test.
+- [Long and short](frameworks/long-and-short.md): read for brand vs sales.
 - [Production budgets](frameworks/production-budgets.md): read to scope a shoot.
 - [AI assets](frameworks/ai-asset-direction.md): read to direct AI imagery.
-
 Templates, examples, checklists:
 - [creative-brief](templates/creative-brief.md): read to write one
   (Ramadan block).
@@ -137,7 +137,6 @@ Templates, examples, checklists:
   review the agency's recommendation.
 - [Cultural review](checklists/cultural-review.md): read before a
   concept reaches the client.
-
 Pack files:
 - [UAE angle](uae.md): read for how the UAE and GCC change the craft.
 - [Tools](tools.md): read to choose or operate design and AI tools.

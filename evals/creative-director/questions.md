@@ -97,3 +97,32 @@ frameworks/ramadan-sound.md.
 Role of the month, locked date, phase plan, Eid switch owner, sound
 plan, food rule, giving, offer rules, Arabic check, dates, last
 year's lessons. File: templates/creative-brief.md.
+
+## Mastery build: pre-testing and the long and the short
+
+### Q20: in which order do you read a pre-test result?
+Brand link first, emotion second, then compare to the category norm,
+then write the decision with the reason. File:
+frameworks/pre-testing.md.
+
+### Q21: strong emotion but weak brand link: what do you fix?
+The branding cues (earlier logo, asset in the first seconds), not the
+story. File: frameworks/pre-testing.md.
+
+### Q22: name three ways a pre-test misleads.
+Panel not matching the audience or language, rough cut under-reading
+an idea, small samples, forced exposure, novelty bias. File:
+frameworks/pre-testing.md.
+
+### Q23: what is the 60:40 figure and how is it used?
+About 60 per cent of budget on brand building, 40 on activation, per
+the IPA cases; a diagnostic that varies by category and brand age,
+not a law. File: frameworks/long-and-short.md.
+
+### Q24: what two tests define a distinctive asset?
+Fame (known to buyers) and uniqueness (linked to this brand alone).
+File: frameworks/long-and-short.md.
+
+### Q25: where is the effectiveness case written?
+It is the marketing-analyst's template; the creative director links
+it by name only. File: frameworks/long-and-short.md.

@@ -87,6 +87,11 @@ To measure or finish:
 - Platform seasonal guides: only TikTok's playbook was read in full.
   Meta's and Snap's guides were not opened; their figures are not used.
 - Award cases (Dubai Lynx, MENA Effie) were not read case by case.
-- Pre-testing and long-and-short units are not started.
-- Evals: ten questions added; scenarios and rubric for the season not
+- Pre-testing and long-and-short: written from search snippets only;
+  every System1, IPA and Ehrenberg-Bass fact is tagged [unverified].
+  Pages to re-read and clear: system1group.com metrics and Spike
+  pages; ipa.co.uk Long and the Short presentation; Ehrenberg-Bass
+  distinctive assets pages; Meta Ramadan hub; Snap Ramadan 2026
+  insights; Dubai Lynx Lunar Treats entry.
+- Evals: sixteen questions added; scenarios and rubric for the season not
   yet written.
