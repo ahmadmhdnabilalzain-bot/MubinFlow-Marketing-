@@ -421,6 +421,12 @@
       "minTopicFiles": 14,
       "minSources": 30,
       "minQuestions": 30
+    },
+    "out-of-home": {
+      "kind": "shared",
+      "minTopicFiles": 14,
+      "minSources": 30,
+      "minQuestions": 30
     }
   }
 }
