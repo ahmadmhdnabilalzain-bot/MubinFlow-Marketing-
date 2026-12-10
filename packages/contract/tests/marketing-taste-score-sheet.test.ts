@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { TASTE_LINES, TasteScoreSheet } from "../src/taste-score-sheet";
+import {
+  TASTE_LINES, TasteScoreSheet,
+} from "../src/marketing-taste-score-sheet";
 
 const base = { pieceId: "p1", medium: "post", purpose: "handoff",
   date: "2026-12-10", scorer: "quality-reviewer", makers: ["copywriter"],
