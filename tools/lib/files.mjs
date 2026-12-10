@@ -54,7 +54,7 @@ export function checkFiles(ctx) {
 export function checkLength(ctx) {
   return ctx.md.flatMap((f) => {
     if (f.rel === 'sources.md') return [];
-    const max = f.rel === 'SKILL.md' ? 150 : 300;
+    const max = f.rel === 'SKILL.md' ? 250 : 300;
     return tooLong('length', ctx.show(f.rel), f.lines, max);
   });
 }

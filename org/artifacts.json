@@ -15,6 +15,18 @@
       "signOff": null
     },
     {
+      "id": "security-questionnaire-answers",
+      "name": "Answers to a buyer's security questionnaire",
+      "stage": "onboarding",
+      "inProduct": false,
+      "producer": "operations-manager",
+      "consumers": [
+        "account-manager",
+        "managing-director"
+      ],
+      "signOff": "managing-director"
+    },
+    {
       "id": "client-brief",
       "name": "Structured client brief with baseline",
       "stage": "onboarding",
@@ -500,6 +512,18 @@
       "consumers": [
         "copywriter",
         "graphic-designer",
+        "social-media-manager"
+      ],
+      "signOff": null
+    },
+    {
+      "id": "disclosure-record",
+      "name": "Disclosure record: marks, labels and platform rules per piece",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "quality-reviewer",
+      "consumers": [
+        "creative-director",
         "social-media-manager"
       ],
       "signOff": null

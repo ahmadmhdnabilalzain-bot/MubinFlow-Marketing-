@@ -132,6 +132,12 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: none.
 
+#### `disclosure-record`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
 #### `copy-deliverable`
 Service: always. Cadence: per-campaign.
 Client approval: unless-standing, waived by released-content-calendar,
@@ -277,9 +283,3 @@ Service: organic-social. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.
 Needs: content-calendar, copy-deliverable, design-deliverable.
-
-#### `engagement-log`
-Service: organic-social. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: community-rules.

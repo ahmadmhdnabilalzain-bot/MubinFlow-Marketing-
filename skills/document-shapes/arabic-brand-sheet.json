@@ -321,6 +321,7 @@
         "type": "string",
         "enum": [
           "proposal",
+          "security-questionnaire-answers",
           "client-brief",
           "access-checklist",
           "onboarding-pack",
@@ -353,6 +354,7 @@
           "creative-direction",
           "creative-brief",
           "review-decision",
+          "disclosure-record",
           "copy-deliverable",
           "design-deliverable",
           "production-plan",
