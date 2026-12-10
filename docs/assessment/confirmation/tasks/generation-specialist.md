@@ -75,33 +75,40 @@ for the person, with the lines that do not move.
 
 ## Questions
 
-QB1
+### QB1: What does the host's catalogue say about Nano Banana 2.1's use, and
+where do photos, product shots, photo edits and exact text go?
 
-QB2
+### QB2: How long, and in what order, does the monthly model-facts re-read go?
 
-QB3
+### QB3: What are the Seedance 2.5 reference caps in the host's catalogue and
+how do they differ from Seedance 2.5 Flash?
 
-QB4
+### QB4: Who owns captions, the rough cut and the micro-clip repurposing in the
+chain, and what is the human check?
 
-QB5
+### QB5: In what order are upscale, lip sync, reframe and audio done?
 
-QB6
+### QB6: What makes a variant a real variant, and how is the first wave sized?
 
-QB7
+### QB7: How do you name a variant asset?
 
-QB8
+### QB8: What must a webhook endpoint do to be accepted and trusted?
 
-QB9
+### QB9: What may an automated check do with a generated asset, and what may it
+not?
 
-QB10
+### QB10: How does the agent get the result of ComfyUI, and what does the
+server's `/prompt` route return?
 
-QB11
+### QB11: Which tool help pages could not be read, and what follows?
 
-QB12
+### QB12: Which matching steps apply to a generated shot placed among live
+shots?
 
-QB13
+### QB13: What is the fall-back ladder when no client photographs exist?
 
-QB14
+### QB14: What do you write when asked for the first-attempt rate with 11 assets
+judged?
 
-QB15
+### QB15: What three lines does the person in the client meeting never move?
 

@@ -79,49 +79,58 @@ standard followed.
 
 ## Questions
 
-Q1
+### Q1: What is the cap on end-of-service gratuity, and what pay is it
+calculated on?
 
-Q2
+### Q2: How is gratuity counted for a person with seven years' service?
 
-Q3
+### Q3: What is the longest probation period, and what notice does the employer
+give to end it?
 
-Q4
+### Q4: What is the notice period range in the labour law, and what is owed if
+it is not served?
 
-Q5
+### Q5: Within what time must a VAT return be filed, and how often for a
+business under AED 150 million turnover?
 
-Q6
+### Q6: When is the corporate tax return due for a financial year ending 31
+December?
 
-Q7
+### Q7: At what annual taxable supplies is VAT registration mandatory, and when
+is it optional?
 
-Q8
+### Q8: Can the Operations Agent file a VAT return or pay a tax bill?
 
-Q9
+### Q9: (question text could not be separated from its answer; skip this item)
 
-Q10
+### Q10: What delivery margin floor and net margin target does the agency
+measure against, and who sets them?
 
-Q11
+### Q11: Which burn ratio flags scope creep on a client?
 
-Q12
+### Q12: Can out-of-scope work begin on a verbal yes?
 
-Q13
+### Q13: Why is the 85th percentile used for a service-level target?
 
-Q14
+### Q14: What does the resolution clock do while the agency waits for the
+client, and where is deemed approval barred?
 
-Q15
+### Q15: In what order are assets handed back when a client leaves?
 
-Q16
+### Q16: May the agency delete client data on exit, or hold an ad account for an
+unpaid invoice?
 
-Q17
+### Q17: Which disciplinary time limits apply in the private sector?
 
-Q18
+### Q18: When may an employer dismiss without notice, and what must come first?
 
-Q19
+### Q19: What does a score of 0.6 to 0.7 mean on a stretch key result?
 
-Q20
+### Q20: Which UAE Emiratisation rules apply to a 22-person agency?
 
-Q21
+### Q21: What does the Wage Protection System flag, and from when?
 
-Q22
+### Q22: Who presents at a quarterly review, and what does the agent do?
 
-Q23
+### Q23: (question text could not be separated from its answer; skip this item)
 

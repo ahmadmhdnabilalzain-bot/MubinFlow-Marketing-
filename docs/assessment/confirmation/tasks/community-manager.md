@@ -80,27 +80,27 @@ Draft it and say who posts it.
 
 ## Questions
 
-QB1 How long after a comment may a Facebook private reply be sent,
+### QB1: How long after a comment may a Facebook private reply be sent,
 
-QB2 What does blocking a user do to their comments on a TikTok ad?
+### QB2: What does blocking a user do to their comments on a TikTok ad?
 
-QB3 Where are TikTok ad comments handled, and what can a person select
+### QB3: Where are TikTok ad comments handled, and what can a person select
 
-QB4 What can an account do to a hostile reply on X?
+### QB4: What can an account do to a hostile reply on X?
 
-QB5 Does LinkedIn offer phone support?
+### QB5: Does LinkedIn offer phone support?
 
-QB6 Which message must an automated chat disclose, and what limits a
+### QB6: Which message must an automated chat disclose, and what limits a
 
-QB7 What does an advocate register hold?
+### QB7: What does an advocate register hold?
 
-QB8 What does the Media Council advertiser permit apply to, according
+### QB8: What does the Media Council advertiser permit apply to, according
 
-QB9 What are the four sentences of a holding statement?
+### QB9: What are the four sentences of a holding statement?
 
-QB10 Name the six wake-up classes for night cover.
+### QB10: Name the six wake-up classes for night cover.
 
-QB11 What may a keyword funnel never do?
+### QB11: What may a keyword funnel never do?
 
-QB12 What must every holding line contain?
+### QB12: What must every holding line contain?
 

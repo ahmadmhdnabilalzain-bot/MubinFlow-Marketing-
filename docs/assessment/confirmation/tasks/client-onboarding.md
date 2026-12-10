@@ -84,27 +84,31 @@ service levels you would state at the next onboarding.
 
 ## Questions
 
-Q1
+### Q1: Which roles does the stakeholder map separate, and why are the approver
+of work and the claims approver named apart?
 
-Q2
+### Q2: You find no named approver and an unmerged mix of edits from three
+people. What do you do?
 
-Q3
+### Q3: Which share-of-search tool does the baseline use, and what does it
+measure?
 
-Q4
+### Q4: Can the agent run the AI-answer prompt set? Who does and where is the
+result recorded?
 
-Q5
+### Q5: A term shows no figure in the tool. What do you record?
 
-Q6
+### Q6: What counts as a revision round, and what does not?
 
-Q7
+### Q7: What does silence from the approver mean?
 
-Q8
+### Q8: Who prices a scope change and who signs it off?
 
-Q9
+### Q9: Who runs the kick-off meeting and what does the agent do?
 
-Q10
+### Q10: (question text could not be separated from its answer; skip this item)
 
-Q11
+### Q11: How is time to live measured?
 
-Q12
+### Q12: What do you say to a founder who asks for a guaranteed number?
 

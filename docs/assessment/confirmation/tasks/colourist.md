@@ -88,29 +88,32 @@ do and what the record shows.
 
 ## Questions
 
-Q1
+### Q1: Which Resolve features need the Studio edition, and what does the free
+edition cap?
 
-Q2
+### Q2: In what order do the serial nodes sit, and where is the look?
 
-Q3
+### Q3: Which engine does `film_finish` use by default and what does it refuse?
 
-Q4
+### Q4: (question text could not be separated from its answer; skip this item)
 
-Q5
+### Q5: How far apart must subject and background be in the first frame, and
+what caption contrast?
 
-Q6
+### Q6: Which hexes do you give a designer, and from which frame?
 
-Q7
+### Q7: What goes in the first frame of every set-up when you brief a shooter?
 
-Q8
+### Q8: What do you keep and what do you skip in a same-day grade?
 
-Q9
+### Q9: What bit depth and codec do you ask for as the grade master?
 
-Q10
+### Q10: What contrast ratio for Arabic text and why?
 
-Q11
+### Q11: Which standards name the reference display and room, and what could not
+be read?
 
-Q12
+### Q12: Who runs a live look session, and what counts as an approval?
 
-Q13
+### Q13: How does the pack treat the Instagram HDR row?
 

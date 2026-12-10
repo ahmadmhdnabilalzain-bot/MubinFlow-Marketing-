@@ -74,41 +74,49 @@ allows, and how you will accept the work as done.
 
 ## Questions
 
-Q1
+### Q1: How many private replies may a business send to one comment on an
+Instagram post, and within how long?
 
-Q2
+### Q2: How many private replies an hour can an app send per Instagram account
+to post and reel comments, and how long do 3,000 keyword comments take?
 
-Q3
+### Q3: Why is a comment with a keyword not consent to marketing?
 
-Q4
+### Q4: What does the pack say a DM funnel spec must name for hand-over?
 
-Q5
+### Q5: How does a Klaviyo CSV import record consent, and what happens to a
+blank consent cell?
 
-Q6
+### Q6: What are Klaviyo's three re-entry choices and which flows use which?
 
-Q7
+### Q7: How many steps does a Mailchimp automation allow on Essentials and on
+Standard?
 
-Q8
+### Q8: Does Braze or MoEngage have a UAE data centre?
 
-Q9
+### Q9: What is the maximum window for an SMS frequency cap in MoEngage and what
+follows for a 30-day cap?
 
-Q10
+### Q10: What is MoEngage's default for email opt-in and why does it matter on
+an import?
 
-Q11
+### Q11: In Braze, which is applied first, rate limiting or frequency capping?
 
-Q12
+### Q12: How does the agent's build sheet reach a client's Klaviyo account?
 
-Q13
+### Q13: What are the first four things done in a mis-send, in order?
 
-Q14
+### Q14: When is a correction email sent after a mis-send?
 
-Q15
+### Q15: How long before a Gmail bulk sender with spam rate above 0.30 per cent
+is eligible for mitigation again?
 
-Q16
+### Q16: What controls does the pack add to stop a wrong-audience send?
 
-Q17
+### Q17: What exercise ends operator training, and what is the pass mark?
 
-Q18
+### Q18: How many people must be able to pause every channel for a client
+account?
 
-Q19
+### Q19: (question text could not be separated from its answer; skip this item)
 

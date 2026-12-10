@@ -78,27 +78,34 @@ Thursday. Write the verdict and route the listen.
 
 ## Questions
 
-Q1
+### Q1: The brand guideline is not on file for a design review. What do you
+write for the brand row, and what do you not do?
 
-Q2
+### Q2: (question text could not be separated from its answer; skip this item)
 
-Q3
+### Q3: A piece is on brand but below the five leaders of the field. What is the
+review?
 
-Q4
+### Q4: How do you test that meaning is not carried by colour alone?
 
-Q5
+### Q5: You are given a flattened export of an HTML landing-page banner. Can you
+pass reduced motion and reading order? What do you write?
 
-Q6
+### Q6: What does alt text for an image that carries a price contain, and who
+checks the Arabic version?
 
-Q7
+### Q7: (question text could not be separated from its answer; skip this item)
 
-Q8
+### Q8: A hook rate is low and a hold rate is healthy. Where do you look?
 
-Q9
+### Q9: A licence number on an end card differs from the record in one digit.
+Severity?
 
-Q10
+### Q10: The medical director approved version 2; the Reel is version 3 with a
+new claim. What do you record?
 
-Q11
+### Q11: Can you confirm that a QR code on an end card works? What do you do?
 
-Q12
+### Q12: Who does the final listen of a paid spot, on what file, and what does
+the spot stay as until it is done?
 

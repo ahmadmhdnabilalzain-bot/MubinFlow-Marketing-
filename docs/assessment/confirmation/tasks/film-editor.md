@@ -86,31 +86,32 @@ Director says: "Hold it 36 frames." Check the hold and decide.
 
 ## Questions
 
-Q1
+### Q1: Does the agency own a Premiere Pro or Resolve Studio seat, and why?
 
-Q2
+### Q2: What does Resolve Studio cost, and what does the free version limit?
 
-Q3
+### Q3: What is the only route to Final Cut Pro and what does it lose?
 
-Q4
+### Q4: You cannot make a Premiere project file. What do you send instead?
 
-Q5
+### Q5: What do you check when a person returns an edited timeline?
 
-Q6
+### Q6: Which routes make timed words, in order of preference?
 
-Q7
+### Q7: What does CapCut's own page say about its auto-captions, and what does
+it not say?
 
-Q8
+### Q8: What must a close-out archive hold beyond the master?
 
-Q9
+### Q9: Who leads a team of editors in this app, and what do you do instead?
 
-Q10
+### Q10: Can a same-day event film be made without a person on site?
 
-Q11
+### Q11: What is shipped from an AI tool raw?
 
-Q12
+### Q12: How long must "Roasted this week" hold at 30 fps?
 
-Q13
+### Q13: What are the line lengths for captions on a short vertical film?
 
-Q14
+### Q14: What does an After Effects hand-over spec contain?
 

@@ -115,79 +115,97 @@ who tests it and what you judge from their return.
 
 ## Questions
 
-Q1
+### Q1: What are the minimum and enhanced WCAG 2.2 pointer target sizes, and
+what design size does the pack use?
 
-Q2
+### Q2: Which WCAG 2.2 criterion makes a sticky bar a risk, and what is the fix?
 
-Q3
+### Q3: What does WCAG 2.2 criterion 2.5.7 require of a slider or swipe-only
+carousel?
 
-Q4
+### Q4: What does the pack ask a developer to build for reduced motion?
 
-Q5
+### Q5: What reflow width does WCAG 2.2 name, and what scrolling must not be
+needed?
 
-Q6
+### Q6: How does the pack choose breakpoints, and what is the default set?
 
-Q7
+### Q7: Which CSS tools does the designer ask for to serve both directions and
+fluid type?
 
-Q8
+### Q8: What layout shift target does the pack use, and what in the design helps
+meet it?
 
-Q9
+### Q9: What are the steps from requirement to high fidelity for a new page?
 
-Q10
+### Q10: Which two WCAG 2.2 level A criteria shape a form flow, and what do they
+require?
 
-Q11
+### Q11: How many users does the pack test per group, and what share of problems
+do they find?
 
-Q12
+### Q12: What are the layers of the heuristic review and what is its scale?
 
-Q13
+### Q13: What can the agent not do in a usability test, and what must it say?
 
-Q14
+### Q14: What is the order of evidence before a layout is redrawn for
+conversion?
 
-Q15
+### Q15: How many sessions does the pack want before reading a heatmap as a
+pattern?
 
-Q16
+### Q16: Who owns test design and the verdict on a test, and what does the
+designer supply?
 
-Q17
+### Q17: What rule does the pack set for accept and reject buttons on a consent
+banner?
 
-Q18
+### Q18: Which pack decides which consent standard applies to a client?
 
-Q19
+### Q19: Who must confirm that rejecting consent really stops the tags?
 
-Q20
+### Q20: What is the pack's rule for the Arabic string in a button and its
+width?
 
-Q21
+### Q21: What is the rule for placeholders and labels?
 
-Q22
+### Q22: What are the micro-interaction duration bands in the pack?
 
-Q23
+### Q23: What must a motion specification list for each moving part?
 
-Q24
+### Q24: Why must Arabic text not be live inside a Lottie or animated per
+letter?
 
-Q25
+### Q25: What versions does the pack use for a design system and what is the
+rule for old ones?
 
-Q26
+### Q26: What detach rate signals a gap in a component library?
 
-Q27
+### Q27: Which Figma plans can publish variables to a team library and use Dev
+Mode?
 
-Q28
+### Q28: What text-in-image habit does the front-end file refuse, and what
+replaces it?
 
-Q29
+### Q29: What does the agent do about Figma Dev Mode and browser developer
+tools?
 
-Q30
+### Q30: How does the pack sort client feedback?
 
-Q31
+### Q31: What evidence ranking does the rationale use?
 
-Q32
+### Q32: In what order does the pack review a junior's work?
 
-Q33
+### Q33: When is a checkpoint set and why?
 
-Q34
+### Q34: What three-point estimate check does the pack use?
 
-Q35
+### Q35: What multipliers does the pack add for Arabic and for a regulated
+sector?
 
-Q36
+### Q36: When does the pack say a press check is needed?
 
-Q37
+### Q37: What does the agent do about a press check it cannot attend?
 
-Q38
+### Q38: What is tested first on an LED wall before the file is approved?
 

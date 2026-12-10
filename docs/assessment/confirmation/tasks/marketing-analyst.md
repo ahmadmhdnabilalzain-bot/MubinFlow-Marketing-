@@ -61,27 +61,27 @@ value.
 
 ## Questions
 
-QB1: Can the agent run a BigQuery query?
+### QB1: Can the agent run a BigQuery query?
 
-QB2: Which time zone converts GA4 export timestamps for the UAE?
+### QB2: Which time zone converts GA4 export timestamps for the UAE?
 
-QB3: Two sources for a sized prize differ by more than about 30 per
+### QB3: Two sources for a sized prize differ by more than about 30 per
 
-QB4: What is the score used to rank options?
+### QB4: What is the score used to rank options?
 
-QB5: What spam rate should a sender stay below, and what is the
+### QB5: What spam rate should a sender stay below, and what is the
 
-QB6: Why not report open rate?
+### QB6: Why not report open rate?
 
-QB7: Which list tests run weekly on a CRM list?
+### QB7: Which list tests run weekly on a CRM list?
 
-QB8: What do you do first when reviewing a junior's report?
+### QB8: What do you do first when reviewing a junior's report?
 
-QB9: Someone wants "doubled" in the report; what is the first test?
+### QB9: Someone wants "doubled" in the report; what is the first test?
 
-QB10: Who runs the tracking validation test order?
+### QB10: Who runs the tracking validation test order?
 
-QB11: Name one leading metric each for a clinic and a subscription
+### QB11: Name one leading metric each for a clinic and a subscription
 
-QB12: Can the agent build in Tableau or QuickSight?
+### QB12: Can the agent build in Tableau or QuickSight?
 

@@ -81,41 +81,41 @@ footer, what you do with the two lines, and who approves.
 
 ## Questions
 
-QB1: how is a woman-facing service addressed in Arabic?
+### QB1: how is a woman-facing service addressed in Arabic?
 
-QB2: why does "موعدك" not prove a line is feminine?
+### QB2: why does "موعدك" not prove a line is feminine?
 
-QB3: one page serves women and men. What do you write?
+### QB3: one page serves women and men. What do you write?
 
-QB4: what are the two separate gender decisions?
+### QB4: what are the two separate gender decisions?
 
-QB5: where does the lead phrase for a social post appear?
+### QB5: where does the lead phrase for a social post appear?
 
-QB6: what does the platform page confirm about social search?
+### QB6: what does the platform page confirm about social search?
 
-QB7: you cannot type in the apps. How do you source a lead phrase?
+### QB7: you cannot type in the apps. How do you source a lead phrase?
 
-QB8: what date status does each seasonal asset carry?
+### QB8: what date status does each seasonal asset carry?
 
-QB9: what do you do on Commemoration Day?
+### QB9: what do you do on Commemoration Day?
 
-QB10: name three seasonal clichés to remove.
+### QB10: name three seasonal clichés to remove.
 
-QB11: how many priorities in a note to a junior writer?
+### QB11: how many priorities in a note to a junior writer?
 
-QB12: in what order do you triage another writer's faults?
+### QB12: in what order do you triage another writer's faults?
 
-QB13: which faults go to the Arabic Editor?
+### QB13: which faults go to the Arabic Editor?
 
-QB14: what states must a UX string table cover?
+### QB14: what states must a UX string table cover?
 
-QB15: can the agent edit a Figma frame?
+### QB15: can the agent edit a Figma frame?
 
-QB16: what do hook rate and hold rate each tell you?
+### QB16: what do hook rate and hold rate each tell you?
 
-QB17: who does the on-camera part of a hook?
+### QB17: who does the on-camera part of a hook?
 
-QB18: what three facts do you hold before drafting regulated copy?
+### QB18: what three facts do you hold before drafting regulated copy?
 
-QB19: you were not given a licence number. What goes in the footer?
+### QB19: you were not given a licence number. What goes in the footer?
 

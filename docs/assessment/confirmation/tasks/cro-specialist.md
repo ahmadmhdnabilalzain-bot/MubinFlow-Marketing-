@@ -78,45 +78,45 @@ partner says "put in the proposal that Arabic pages lift conversion
 
 ## Questions
 
-Q1: why can an SEO test not split by visitor?
+### Q1: why can an SEO test not split by visitor?
 
-Q2: how many similar pages do you need for a page-group SEO split?
+### Q2: how many similar pages do you need for a page-group SEO split?
 
-Q3: which redirect and canonical rules apply to a URL test?
+### Q3: which redirect and canonical rules apply to a URL test?
 
-Q4: what guardrail goes with an SEO title test?
+### Q4: what guardrail goes with an SEO title test?
 
-Q5: what contrast ratios does WCAG require for text?
+### Q5: what contrast ratios does WCAG require for text?
 
-Q6: what is the minimum target size and what does the pack use for
+### Q6: what is the minimum target size and what does the pack use for
 
-Q7: what can a machine accessibility score not tell you?
+### Q7: what can a machine accessibility score not tell you?
 
-Q8: who runs the screen-reader pass, and what if nobody can?
+### Q8: who runs the screen-reader pass, and what if nobody can?
 
-Q9: what makes an error message good?
+### Q9: what makes an error message good?
 
-Q10: what is built before microcopy is rewritten?
+### Q10: what is built before microcopy is rewritten?
 
-Q11: who owns final brand wording and Arabic correctness?
+### Q11: who owns final brand wording and Arabic correctness?
 
-Q12: what does a component rule give for each component?
+### Q12: what does a component rule give for each component?
 
-Q13: at which widths are wireframes drawn, and which first?
+### Q13: at which widths are wireframes drawn, and which first?
 
-Q14: who draws and who builds?
+### Q14: who draws and who builds?
 
-Q15: who counts as a native reviewer?
+### Q15: who counts as a native reviewer?
 
-Q16: how many readers suit an Arabic native read, and what if fewer?
+### Q16: how many readers suit an Arabic native read, and what if fewer?
 
-Q17: how is a single-period Arabic gap graded?
+### Q17: how is a single-period Arabic gap graded?
 
-Q18: who recruits and hosts a usability round?
+### Q18: who recruits and hosts a usability round?
 
-Q19: who is excluded by the screener?
+### Q19: who is excluded by the screener?
 
-Q20: how many reviewers does a heuristic evaluation want?
+### Q20: how many reviewers does a heuristic evaluation want?
 
-Q21: what grade is an expert review finding?
+### Q21: what grade is an expert review finding?
 

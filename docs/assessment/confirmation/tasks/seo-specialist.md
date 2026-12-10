@@ -132,73 +132,86 @@ Advise.
 
 ## Questions
 
-Q1
+### Q1: A page's raw HTML carries a robots meta `noindex`, and a script removes
+it after load. What may Google do?
 
-Q2
+### Q2: What does Google say about dynamic rendering, and how may you use it?
 
-Q3
+### Q3: Which browser state does Googlebot's renderer keep between page loads,
+and what does that mean for a single-page app?
 
-Q4
+### Q4: What is `@id` used for in a JSON-LD graph, and what must you never do
+with it?
 
-Q5
+### Q5: What date format and zone do you use in `datePublished` for a UAE page,
+and when may `dateModified` change?
 
-Q6
+### Q6: Does Google need special markup, a text file or `llms.txt` for its AI
+features?
 
-Q7
+### Q7: Traffic falls on one date. Which two Search Console reports do you open
+before any other theory?
 
-Q8
+### Q8: What three things should a reconsideration request do?
 
-Q9
+### Q9: How do you view a possibly hacked page safely?
 
-Q10
+### Q10: For an unnatural-links manual action, what is the disavow rule?
 
-Q11
+### Q11: May you resubmit a reconsideration request while one is pending?
 
-Q12
+### Q12: How many prompts, how often, and how reported, in a GEO baseline?
 
-Q13
+### Q13: What is Google's position on GEO and AEO, and on rewriting pages for
+AI?
 
-Q14
+### Q14: (question text could not be separated from its answer; skip this item)
 
-Q15
+### Q15: What flags a page as decayed, and what size of page?
 
-Q16
+### Q16: When do you judge a refresh, and when not?
 
-Q17
+### Q17: What base size makes a survey headline usable, and what below it?
 
-Q18
+### Q18: How many follow-ups to a journalist, and who sends outreach?
 
-Q19
+### Q19: (question text could not be separated from its answer; skip this item)
 
-Q20
+### Q20: Who counts as a search rival, and where do you find them?
 
-Q21
+### Q21: What is the default structure for a UAE-led brand adding a Saudi
+version, and when do hreflang codes get a region?
 
-Q22
+### Q22: When does a country version deserve its own URLs?
 
-Q23
+### Q23: What are the Business Profile API limits that matter for bulk edits?
 
-Q24
+### Q24: Which route is used for ten or more suspended locations?
 
-Q25
+### Q25: (question text could not be separated from its answer; skip this item)
 
-Q26
+### Q26: What does the SEO role own in app-store work, and what does it hand
+over?
 
-Q27
+### Q27: How does an offline CRM event with no session show in GA4, and how long
+until reports show imports?
 
-Q28
+### Q28: Why keep Search Console site and URL impression tables in separate
+Looker Studio sources?
 
-Q29
+### Q29: Using the Tharwa fixture, what is a qualified lead worth in first-year
+revenue and contribution?
 
-Q30
+### Q30: What are the minimum sample rules for an SEO split test?
 
-Q31
+### Q31: What does Google say about running URL-based tests?
 
-Q32
+### Q32: What must an SEO ticket to a developer contain?
 
-Q33
+### Q33: What are the five lines of the executive headline?
 
-Q34
+### Q34: (question text could not be separated from its answer; skip this item)
 
-Q35
+### Q35: Who runs a Screaming Frog crawl for this agent, and what does the agent
+do?
 
