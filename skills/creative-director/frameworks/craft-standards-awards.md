@@ -80,6 +80,16 @@ Before signing, add three lines to the `review-decision`:
 
 If a line cannot be written, the decision is "sign off with changes".
 
+Write each as a finished line, not an analysis. Example: "Idea: a
+technician's name on screen before the offer; passes swap,
+remove-the-brand, remove-the-month. Craft: frame 3 (technician at the
+door, Arabic title) and frame 9 (price card, bilingual lock-up).
+Evidence: bookings per week, baseline of the prior four weeks, read
+on a named date, no offer in either window." For Cannes and D&AD say
+the criteria were not read here and are to be checked in the current
+entry kit. Effie judges effectiveness, weighted to results; a year may
+have no winner.
+
 ## Build the credited portfolio
 
 A body of work is built from the first day, not at the end.

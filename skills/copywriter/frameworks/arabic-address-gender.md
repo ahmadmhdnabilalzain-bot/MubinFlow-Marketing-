@@ -91,6 +91,18 @@ section. A draft reads "هل تعاني من الشعر الزائد؟ احجز 
   "excess hair" is a plain description, not a claim, and no outcome
   is promised.
 
+## One page, two audiences: two assets, never a default
+
+A page or post that both women and men read is two assets, each with
+its own stated address, not one asset in the masculine "as the
+conventional default". The pack holds no such default, and a
+masculine default is a fault on a woman-facing line. Where only one
+line is allowed (a title tag, a single ad slot), write it with no
+gendered verb or suffix: a noun line or the brand "we" ("خدمة حجز
+المواعيد"). If a verb is needed and the audiences cannot be
+separated, ask the account manager which audience the line serves and
+say so in the hand-off; do not guess.
+
 ## Failure modes
 
 - Masculine default left in a woman-facing service.

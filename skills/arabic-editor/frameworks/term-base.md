@@ -66,6 +66,20 @@ proposed row is not used.
   enters the base; it belongs to a sheet. [judgment]
 - **Open questions**: terms waiting for a reader.
 
+## A draft that clashes with a confirmed row
+
+Never add the draft's form as confirmed, and never replace the
+confirmed row. The same pass:
+
+1. Log the new form as "proposed" (or "disputed" if its author
+   defends it) with its source, by role, no client name.
+2. Keep the confirmed form in the draft; ask its author to change it.
+   If the new client's own sheet names the other form, record a client
+   exception, not a change to the base.
+3. Ask the new client's reader through the account manager.
+4. Send the clash to the creative director in this pass, so the next
+   draft meets a logged decision, not the same clash again.
+
 ## How a row is added and kept
 
 Read the maintain-term-base playbook. In short: a term first appears

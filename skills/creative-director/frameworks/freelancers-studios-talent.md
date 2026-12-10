@@ -24,6 +24,24 @@ that first ([production budgets](production-budgets.md)).
 - You give no legal view on a contract. You list the terms the brief
   needs, and a person with authority signs.
 
+## Hire or freelancer: your craft view, their decision
+
+You never post a job or interview. When someone asks for a permanent
+maker, reply with the route and your craft view:
+
+- The managing director decides. Their rule: hire when the role is
+  needed above 60 per cent of a full week for six months or more,
+  otherwise a freelancer (`skills/managing-director/` resources and
+  capacity). Say it is theirs to apply; do not apply it for them.
+- Meanwhile offer a short freelancer trial inside the operations
+  manager's monthly cap, so the work is not stuck.
+- Craft screen for a senior motion designer: a reel of the last 12
+  months; the credit line for each piece (what they did, not the
+  studio); Arabic motion work shown (joins, direction, reading
+  order); a paid, scoped trial on a real frame set; one reference
+  not on their list. Done when you can say what they made, and how
+  their Arabic holds, from the evidence. [judgment]
+
 ## Choose the kind of vendor
 
 - **Freelancer:** one skill, short job, low overhead, key-person risk.
@@ -56,6 +74,15 @@ that first ([production budgets](production-budgets.md)).
 6. Decide on craft fit, reliability, then price. A cheap quote is not
    a reason to pick; it is a reason to ask what is missing.
 
+## Gate order for a regulated film
+
+For a clinical or patient-story film, put the approvals before the
+spend they would waste: claim review by the named doctor on the
+script, regulator approval and consent letters before the fine cut,
+permits named before the shoot day, usage letter before delivery.
+The client's budget is the account manager's conversation and the
+managing director's limit; you do not set it or sign the contract.
+
 ## The vendor brief
 
 Send the `creative-brief` plus a vendor sheet:
@@ -74,9 +101,9 @@ Send the `creative-brief` plus a vendor sheet:
 ## Terms the brief must carry (a person signs)
 
 - **Scope and fee in AED,** by stage, with what is not included.
-- **Payment by milestone,** for example 30 per cent on start, 40 on
-  approved rough, 30 on final delivery [judgment]; never 100 per cent
-  up front for a new vendor.
+- **Payment by milestone:** 30 per cent on start, 40 on approved
+  rough, 30 on final delivery (30/40/30) [judgment]; never 100 per
+  cent up front for a new vendor, however fast they offer to start.
 - **Kill fee** if the client cancels after a gate, stated as a
   percentage of the stage reached.
 - **Usage rights:** media, territory, duration, platforms, paid
@@ -111,6 +138,13 @@ Send the `creative-brief` plus a vendor sheet:
 Hold the line on rounds: a vendor who is sent contradictory notes
 will bill for them. One consolidated note per round
 ([operations](creative-operations.md)).
+
+When a vendor bills past the agreed rounds, ask first for the
+stage-gate sheet and what was approved at each gate. Separate
+unrequested elements (the vendor's cost) from real changes (a priced
+extra round). Ask the account manager to settle with the client what
+the contradictory notes cost. Log reliability and cost honesty. Give
+no view on the contract.
 
 ## Rate each vendor, every job
 
