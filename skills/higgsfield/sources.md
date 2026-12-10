@@ -271,3 +271,39 @@ Every source below was opened and read on 2026-12-10.
 - retrieved: 2026-12-10
 - tier: P
 - supports: ownership, commercial use, training, indemnity, no exclusivity
+
+## S31
+- title: Higgsfield MCP connector (read-only) instructions
+- publisher: Higgsfield MCP connector
+- url: https://higgsfield.ai/mcp?tab=claude
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: what the read-only connector can and cannot do
+
+## S32
+- title: SOUL V2: Text to image API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/soul-2/generate.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Soul 2 schema, batch 1 or 4, style id, usage-note bugs
+
+## S33
+- title: Marketing Studio Image: 2.5 Flare API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/marketing-studio-image/flare.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: quality tiers, presets, enhance_prompt rules, 16 references
+
+## S34
+- title: Soul ID: Create character API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/soul-id/create-character.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: custom-references endpoint, 1 to 100 images, statuses
