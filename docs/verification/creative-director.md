@@ -67,3 +67,24 @@ a rubric) kept outside the pack.
   match. The UAE legal texts (media regulation, copyright law) returned
   access errors on re-check, so those statements rest on the first read.
 - The independent fact review and the fresh-agent eval run are due.
+
+## Mastery build, part B (2026-12-10)
+
+Built: four new files, router lines, eight sources (S201 to S209),
+evals.
+
+- Creator brief and delivery review: `playbooks/brief-a-creator.md`.
+- Campaign systems, naming, platform-generated creative:
+  `frameworks/campaign-systems.md`.
+- Pitch, tissue session, defence, AI-made work, pricing:
+  `playbooks/pitch-and-defend-an-idea.md`.
+- Client notes: `frameworks/handling-client-notes.md`.
+- Evals: `evals/creative-director/questions-part-b.md`,
+  `scenarios-part-b.md`, `rubric-part-b.md`.
+
+Still to measure: the effect of each Advantage+ enhancement on a test
+cell; the live-variant cap against real spend; creator usage-period
+choices against fatigue. Read the Meta partnership permission and
+TikTok authorisation pages again on a first real job (read from search
+excerpts, not opened in full). No market rate for creative pricing was
+sourced.

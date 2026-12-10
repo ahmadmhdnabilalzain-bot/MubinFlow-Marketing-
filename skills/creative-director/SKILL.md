@@ -85,6 +85,8 @@ Playbooks, one per job:
 - [Testing](playbooks/creative-testing.md): read to plan or read a test.
 - [Rights](playbooks/rights-clearance.md): read before third-party rights ship.
 - [Strategy review](playbooks/strategy-brand-review.md): read to review brand.
+- [Creator](playbooks/brief-a-creator.md): read to brief a creator.
+- [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
 
 Frameworks, by topic:
 
@@ -95,22 +97,22 @@ Frameworks, by topic:
 - [Honest picture](frameworks/honest-picture.md): read to label picture kinds.
 - [Distinctive assets](frameworks/distinctive-assets.md): read to build assets.
 - [Story](frameworks/story-structures.md): read to shape a narrative.
-- [Platform-native](frameworks/platform-native-creative.md): read to
-  adapt an idea per placement.
+- [Platform-native](frameworks/platform-native-creative.md): read to adapt.
 - [Critique](frameworks/critique-method.md): read to judge and phrase notes.
 - [Logo and identity](frameworks/logo-identity.md): read to assess a logo.
-- [Architecture and naming](frameworks/brand-architecture-naming.md):
-  read to structure brands or name something.
-- [Colour](frameworks/colour-accessibility.md): read to pick palettes
-  or check contrast.
-- [Arabic and Latin type](frameworks/typography-arabic-latin.md): read
-  to pair type or build bilingual lockups.
+- [Architecture and naming](frameworks/brand-architecture-naming.md): read
+  to structure brands or name.
+- [Colour](frameworks/colour-accessibility.md): read to pick palettes.
+- [Arabic and Latin type](frameworks/typography-arabic-latin.md): read to
+  pair type.
 - [Imagery and motion](frameworks/imagery-motion.md): read to set photo style.
 - [Operations](frameworks/creative-operations.md): read to set rounds, records.
 - [Cultural sensitivity](frameworks/cultural-sensitivity.md): read to
-  review religion, symbols and representation.
+  review symbols.
 - [Production budgets](frameworks/production-budgets.md): read to scope a shoot.
 - [AI assets](frameworks/ai-asset-direction.md): read to direct AI imagery.
+- [Campaign systems](frameworks/campaign-systems.md): read to build a kit.
+- [Client notes](frameworks/handling-client-notes.md): read to answer notes.
 
 Templates, examples, checklists:
 
@@ -118,24 +120,17 @@ Templates, examples, checklists:
 - [creative-direction](templates/creative-direction.md): read to write one.
 - [brand-guidelines](templates/brand-guidelines.md): read to write one.
 - [review-decision](templates/review-decision.md): read to record one.
-- [Sahaab direction](examples/sahaab-creative-direction.md): read for a
-  regulated concept.
-- [Rimal guidelines](examples/rimal-brand-guidelines.md): read for a
-  bilingual system.
-- [Daleel decision](examples/daleel-review-decision.md): read for a decline.
-- [Rimal decision](examples/rimal-review-decision.md): read for a scored
-  sign-off with the release record.
-- [Tharwa brief](examples/tharwa-creative-brief.md): read for a B2B brief.
-- [Pre-handoff](checklists/pre-handoff.md): read before sending an
-  artifact you produce.
-- [Sign-off](checklists/signoff-review.md): read before approving
-  others' work.
-- [Sign assessments](checklists/sign-assessments.md): read before signing
-  an assessment of a new client.
+- [Sahaab direction](examples/sahaab-creative-direction.md): regulated idea.
+- [Rimal guidelines](examples/rimal-brand-guidelines.md): bilingual system.
+- [Daleel decision](examples/daleel-review-decision.md): a decline.
+- [Rimal decision](examples/rimal-review-decision.md): scored sign-off.
+- [Tharwa brief](examples/tharwa-creative-brief.md): a B2B brief.
+- [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
+- [Sign-off](checklists/signoff-review.md): read before approving work.
+- [Sign assessments](checklists/sign-assessments.md): read before signing.
 - [Recommendation](checklists/review-agency-recommendation.md): read to
-  review the agency's recommendation.
-- [Cultural review](checklists/cultural-review.md): read before a
-  concept reaches the client.
+  review it.
+- [Cultural review](checklists/cultural-review.md): read before client.
 
 Pack files:
 

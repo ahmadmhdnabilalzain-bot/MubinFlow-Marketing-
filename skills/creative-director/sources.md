@@ -402,3 +402,67 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: advertiser permit for promotional content on social media
+## S201
+- title: About Advantage+ creative
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/297506218282224
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Advantage+ creative enhancements, defaults, AI info label
+## S202
+- title: Creative best practices for text in ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/223409425500940
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: multiple text options and text generation
+## S203
+- title: Demand Gen campaigns specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091672
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Demand Gen text, image and video limits
+## S204
+- title: Demand Gen campaign creative: asset specifications and guidelines
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13704860
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Demand Gen ratios, file sizes, placements, Google AI assets
+## S206
+- title: About partnership ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/342728904797642
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: partnership ads and creator content in Ads Manager
+## S207
+- title: About partnership ad permissions
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/711659943695726
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: content-level and account-level boost permission
+## S208
+- title: About Spark Ads
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/resources/help/article/spark-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: creator video authorisation for ads
+## S209
+- title: Create Spark Ads for Smart+ Campaigns in TikTok Ads Manager
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/resources/help/article/how-to-create-spark-ads-for-smart-campaigns-on-tiktok-ads-manager
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: authorisation duration options 7, 30, 60, 365 days
