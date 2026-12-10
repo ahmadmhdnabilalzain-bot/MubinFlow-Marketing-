@@ -324,3 +324,64 @@
 - tier: S
 - supports: near solar noon the zenith angle is the absolute value of
   latitude minus solar declination
+
+## S36
+- title: Using RotoPaint (Nuke 17.1 documentation)
+- publisher: Foundry
+- url: https://learn.foundry.com/nuke/content/comp_environment/rotopaint/using_rotopaint.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: RotoPaint for rotoscoping, rig removal, garbage matting and
+  dustbusting; Roto draws shapes only, RotoPaint adds paint strokes
+
+## S37
+- title: Roto Brush and Refine Matte in After Effects
+- publisher: Adobe
+- url: https://helpx.adobe.com/after-effects/using/roto-brush-refine-edge.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI-assisted object matte that selects a subject, propagates
+  the matte across frames and is refined by hand; the tool is renamed
+  in the beta
+
+## S38
+- title: Remove objects from your videos with Content-Aware Fill
+- publisher: Adobe
+- url: https://helpx.adobe.com/after-effects/using/content-aware-fill.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: fill methods Object and Surface, alpha expansion, lighting
+  correction strengths, output as a fill layer
+
+## S39
+- title: C2PA Technical Specification 2.2
+- publisher: C2PA
+- url: https://spec.c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: placed and removed actions require ingredients; hard and
+  soft binding definitions; transcoded and repackaged actions
+
+## S40
+- title: Add Content Credentials to images in Photoshop
+- publisher: Adobe
+- url: https://helpx.adobe.com/photoshop/using/content-credentials.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Photoshop can attach Content Credentials on export (page
+  text was mostly navigation when fetched; detail not confirmed)
+
+## S41
+- title: OpenColorIO
+- publisher: Academy Software Foundation
+- url: https://opencolorio.org/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: OCIO is the colour management library and configs used
+  across compositing tools

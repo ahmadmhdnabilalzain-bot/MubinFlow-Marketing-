@@ -71,6 +71,18 @@ Each answer is `not-connected`, with what would do the work:
 - Anything about smoothness or feel from still frames: that needs a
   viewer or a person, and is marked so.
 
+## Briefing and checking a person's work
+
+A `held for a person` row is not a dead end: write the brief
+([brief the desk](../playbooks/brief-the-desk.md), [enlargement and
+repair](../playbooks/brief-enlarge-and-repair.md)), choose the tool
+([Nuke and After Effects](
+../playbooks/hand-off-to-nuke-and-after-effects.md)), check the return
+([accept returned work](../playbooks/accept-returned-work.md)), and for
+a live review write what the person carries in
+([client in the room](../playbooks/client-in-the-room.md)). The agent
+cannot do the desk work, view a phone or attend a room; say so.
+
 ## Estimating people's time
 
 Put hours in the pass for every `held for a person` row, so the
