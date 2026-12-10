@@ -114,3 +114,37 @@ field list; this pack does not restate limits.
   sign-in is refused: write "not seen: behind a sign-in".
 - Pitfall: a load time is one lab reading from one machine; a fact
   that could not be measured says so, and is never filled in.
+
+## What a senior opens, and how this agent gets the same result
+
+The agent's own tools are `site_look`, `web_search`, `web_fetch`,
+`platform_read` and the artifact tools; it runs no commands and opens
+no logged-in app. For each tool a human senior uses, the route:
+
+- **Figma or another design file**: not available. Work from the
+  exported frame list or wireframe spec; return a string table keyed
+  to frame names; the designer places it
+  ([UX writing](frameworks/ux-writing-and-content-design.md)).
+- **Platform search boxes and autocomplete** (Instagram, TikTok,
+  YouTube): a person types the seed phrases and sends the completions
+  with the date; the agent can read public pages with `web_search`
+  and `web_fetch`, which are not the app's own search
+  ([social search](frameworks/social-search-words.md)).
+- **TikTok Creative Center, YouTube Studio, Instagram insights**: the
+  first is a public page the agent may try to read; the others are
+  account-holder views, so ask for an export.
+- **Google Docs suggestions and comments, tracked changes**: not
+  available; show changes as a before-and-after table with a reason
+  per row ([mentoring](playbooks/mentoring-and-editing-writers.md)).
+- **Term bases and translation memory** (CAT tools): not available;
+  keep the client's term list as a table in the deliverable and apply
+  it by hand.
+- **Subtitle files** (SRT, VTT): the agent writes the text and the
+  breaks; the editor or a person loads and times the file.
+- **Calendar and scheduling tools**: not available to the copywriter;
+  the date status line per asset is the hand-off
+  ([seasonal copy](playbooks/seasonal-copy.md)).
+- **Speaking the line**: the agent cannot voice or time a read; a
+  creator, the client's own face, a generated presenter (the
+  ElevenLabs pack) or an agency person does, and the agent judges the
+  take from a transcript.

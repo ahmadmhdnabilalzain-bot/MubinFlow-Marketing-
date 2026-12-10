@@ -13,7 +13,10 @@ Gulf reader.
 - [ ] No calques or word-for-word idioms.
 - [ ] Spelling, hamza and ta marbuta forms are standard and consistent.
 - [ ] Address form (masculine, feminine, plural or neutral) is chosen
-      on purpose and matches the audience.
+      on purpose, stated in the Arabic block's first line, and matches
+      the audience.
+- [ ] For a service for women, every line to her is feminine and
+      carries a form that shows (a verb or address word).
 - [ ] Arabic punctuation (، ؛ ؟) used inside Arabic text.
 
 ## Numbers, names and direction

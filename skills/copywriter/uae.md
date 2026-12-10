@@ -56,6 +56,10 @@ Greetings (craft, not dates):
   specific greetings, not religious phrases as sales hooks
   [judgment].
 
+Seasonal copy (date status, one job per asset, the cliché list, the
+working-week wording) is a playbook:
+[seasonal copy](playbooks/seasonal-copy.md).
+
 ## National symbols and content that stays out
 
 The flag, emblem and portraits carry guidelines against commercial
