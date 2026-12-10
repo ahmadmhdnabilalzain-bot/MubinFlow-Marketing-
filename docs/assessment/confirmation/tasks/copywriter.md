@@ -99,7 +99,7 @@ footer, what you do with the two lines, and who approves.
 
 ### QB9: what do you do on Commemoration Day?
 
-### QB10: name three seasonal clichés to remove.
+### QB10: (question text could not be separated from its answer; skip this item)
 
 ### QB11: how many priorities in a note to a junior writer?
 

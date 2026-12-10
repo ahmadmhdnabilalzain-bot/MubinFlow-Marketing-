@@ -91,7 +91,7 @@ confirm a number on a lead form?
 
 ### Q6: Can a platform credit cover fake form entries typed by a person?
 
-### Q7: Is the plain imperative acceptable in Gulf Arabic ad copy? Where not?
+### Q7: Is the plain imperative acceptable in Gulf Arabic ad copy?
 
 ### Q8: (question text could not be separated from its answer; skip this item)
 

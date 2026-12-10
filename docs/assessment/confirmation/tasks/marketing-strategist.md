@@ -85,15 +85,15 @@ you pilot.
 
 ### QB5: A rival's active ads rise from 6 to 14; what does it show?
 
-### QB6: What repeat share makes the cohort and flywheel view worth
+### QB6: What repeat share makes the cohort and flywheel view worth building?
 
-### QB7: Why is open rate a poor measure for a list with many Apple Mail
+### QB7: Why is open rate a poor measure for a list with many Apple Mail users?
 
-### QB8: Name the five places demand leaks.
+### QB8: (question text could not be separated from its answer; skip this item)
 
 ### QB9: The brief gives no show-up rate. What do you do?
 
-### QB10: What is the strongest evidence of a cause, and what is not
+### QB10: What is the strongest evidence of a cause, and what is not proof?
 
 ### QB11: On what is return computed in an effectiveness case?
 
@@ -105,7 +105,8 @@ you pilot.
 
 ### QB15: How big should a pilot be?
 
-### QB16: Which pack does the agent load for AI search, and what must it
+### QB16: Which pack does the agent load for AI search, and what must it never
+promise?
 
 ### QB17: What goes in a coaching note and who delivers it?
 

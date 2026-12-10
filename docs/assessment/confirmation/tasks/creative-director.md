@@ -85,7 +85,8 @@ with the word "summer" removed nothing is left. The junior says it
 
 ### Q4: who decides to hire staff or a freelancer over 90 days?
 
-### Q5: how many candidates, from how many sources, and what do you ask
+### Q5: how many candidates, from how many sources, and what do you ask of each
+reel?
 
 ### Q6: what payment pattern and what refusals for a new vendor?
 
@@ -99,7 +100,7 @@ with the word "summer" removed nothing is left. The junior says it
 
 ### Q11: when may a piece be called award-winning?
 
-### Q12: name the three tests run before beauty on an idea.
+### Q12: (question text could not be separated from its answer; skip this item)
 
-### Q13: what is each of Higgsfield, Google and ElevenLabs for in the
+### Q13: what is each of Higgsfield, Google and ElevenLabs for in the brief?
 

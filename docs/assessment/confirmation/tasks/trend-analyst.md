@@ -76,27 +76,30 @@ days from 4 posts each, one source kind only. Write its row.
 
 ## Questions
 
-### QB1: (question text could not be separated from its answer; skip this item)
+### QB1: What must every call end in, even watch and pass?
 
-### QB2: (question text could not be separated from its answer; skip this item)
+### QB2: How is the "by" built?
 
-### QB3: (question text could not be separated from its answer; skip this item)
+### QB3: How long is the brief window for several sites and when is a silent
+site dropped?
 
-### QB4: (question text could not be separated from its answer; skip this item)
+### QB4: What are the five places social search reads, and how is a field
+tested?
 
-### QB5: (question text could not be separated from its answer; skip this item)
+### QB5: What sixth test does a premium brand add to the five fit tests?
 
 ### QB6: (question text could not be separated from its answer; skip this item)
 
-### QB7: (question text could not be separated from its answer; skip this item)
+### QB7: What is the test for an owned format?
 
-### QB8: (question text could not be separated from its answer; skip this item)
+### QB8: How many replies make a theme read, and what is stored?
 
-### QB9: (question text could not be separated from its answer; skip this item)
+### QB9: Where does a drop in the first three seconds point?
 
-### QB10: (question text could not be separated from its answer; skip this item)
+### QB10: How is a ride classed against the median?
 
-### QB11: (question text could not be separated from its answer; skip this item)
+### QB11: Who reads the live trending lists and ad libraries the product cannot
+read?
 
-### QB12: (question text could not be separated from its answer; skip this item)
+### QB12: How many days ahead is a watch row's re-read at most?
 

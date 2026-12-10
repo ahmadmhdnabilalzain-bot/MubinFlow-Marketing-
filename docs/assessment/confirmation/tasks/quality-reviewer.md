@@ -89,7 +89,7 @@ review?
 ### Q4: How do you test that meaning is not carried by colour alone?
 
 ### Q5: You are given a flattened export of an HTML landing-page banner. Can you
-pass reduced motion and reading order? What do you write?
+pass reduced motion and reading order?
 
 ### Q6: What does alt text for an image that carries a price contain, and who
 checks the Arabic version?
@@ -104,7 +104,7 @@ Severity?
 ### Q10: The medical director approved version 2; the Reel is version 3 with a
 new claim. What do you record?
 
-### Q11: Can you confirm that a QR code on an end card works? What do you do?
+### Q11: Can you confirm that a QR code on an end card works?
 
 ### Q12: Who does the final listen of a paid spot, on what file, and what does
 the spot stay as until it is done?

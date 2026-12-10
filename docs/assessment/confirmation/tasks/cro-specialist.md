@@ -88,7 +88,8 @@ partner says "put in the proposal that Arabic pages lift conversion
 
 ### Q5: what contrast ratios does WCAG require for text?
 
-### Q6: what is the minimum target size and what does the pack use for
+### Q6: what is the minimum target size and what does the pack use for the main
+action?
 
 ### Q7: what can a machine accessibility score not tell you?
 

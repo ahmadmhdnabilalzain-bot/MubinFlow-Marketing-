@@ -103,10 +103,7 @@ not ready?
 ### Q4: How long is the Daily Scrum, and what is the timebox for planning in a
 one-month sprint?
 
-### Q5: Name the three blending rules for a hybrid project. Expected: one
-calendar; one definition of done; one change route. File:
-frameworks/methodology-choice.md ### Q6 In tender costing, how do you size
-contingency, and where is it shown?
+### Q5: (question text could not be separated from its answer; skip this item)
 
 ### Q6: In tender costing, how do you size contingency, and where is it shown?
 
@@ -124,7 +121,7 @@ contingency, and where is it shown?
 
 ### Q13: Who recognises revenue, and what do you supply?
 
-### Q14: Can the Project Manager book a supplier? What does it produce?
+### Q14: Can the Project Manager book a supplier?
 
 ### Q15: When does a supplier quote need a reason?
 

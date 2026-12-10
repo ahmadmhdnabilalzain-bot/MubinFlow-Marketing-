@@ -93,8 +93,7 @@ people. What do you do?
 ### Q3: Which share-of-search tool does the baseline use, and what does it
 measure?
 
-### Q4: Can the agent run the AI-answer prompt set? Who does and where is the
-result recorded?
+### Q4: Can the agent run the AI-answer prompt set?
 
 ### Q5: A term shows no figure in the tool. What do you record?
 

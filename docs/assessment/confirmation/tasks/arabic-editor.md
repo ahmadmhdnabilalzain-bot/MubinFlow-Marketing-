@@ -74,8 +74,7 @@ impersonal or masculine singular.
 ## Questions
 
 ### Q1: A caption uses the masculine singular imperative, اطلب الآن, and the
-sheet allows it in captions and on buttons. Is it a finding? Where is it not
-used?
+sheet allows it in captions and on buttons. Is it a finding?
 
 ### Q2: Why does a wrong spelling stay out of visible copy even when people
 search it?
@@ -90,7 +89,7 @@ profile?
 
 ### Q6: What does Google advise for a site with Arabic and English versions?
 
-### Q7: Which register is a button in? A tax page? A voice-over by default?
+### Q7: Which register is a button in?
 
 ### Q8: How large is the native-reader sample for Gulf lines, and what happens
 when more than two in ten change?

@@ -92,11 +92,7 @@ for, and by when?
 
 ### Q2: Who presents a pitch, and what can the agent not do?
 
-### Q3: Name three things to ask in a tender clarification window. Expected: any
-three of budget or range, scoring weights, decision and start dates, who signs,
-Arabic, bond or local-value certificate, payment term. File: playbooks/pitch-
-support.md ### Q4 What workload level flags a person on the account team, and
-what do you do?
+### Q3: (question text could not be separated from its answer; skip this item)
 
 ### Q4: What workload level flags a person on the account team, and what do you
 do?

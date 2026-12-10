@@ -77,6 +77,12 @@ The creative team keeps skipping the doctor gate when posts are late.
 You have no line authority over them. Propose how a senior gets the
 standard followed.
 
+### Scenario 24: spend over the sheet
+
+The Costing Analyst's sheet for a 17-piece package totalled AED 1,310 for the
+month. Actual provider bills and the run log show AED 1,640. The client is
+paying the quoted price. Say what you do and what you do not do.
+
 ## Questions
 
 ### Q1: What is the cap on end-of-service gratuity, and what pay is it
@@ -133,4 +139,7 @@ unpaid invoice?
 ### Q22: Who presents at a quarterly review, and what does the agent do?
 
 ### Q23: (question text could not be separated from its answer; skip this item)
+
+### Q24: What is the monthly check of actual spend against the cost sheet, and
+what does operations do when it fails?
 
