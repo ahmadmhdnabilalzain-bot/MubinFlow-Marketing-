@@ -1,5 +1,7 @@
 # Playbook: build Demand Gen and YouTube
 
+Verified: 2026-12-10
+
 ## Trigger
 
 The plan needs visual or video reach on Google surfaces, or a client
@@ -38,6 +40,34 @@ wants to replace Display campaigns.
    ([incrementality](../frameworks/incrementality.md)).
 
 ## Decision points
+
+- Channel controls: run across all channels unless a creative needs one
+  (a vertical creator video for Shorts only). Google's guidance is that
+  all-channel delivery finds the lowest CPA over time [S807][S808].
+- Bidding ladder: start on Maximise conversions, move to target CPA or
+  ROAS after about 50 conversions; target CPC and Maximise clicks serve
+  traffic goals only and need no conversion tracking [S807][S809].
+- Budget: at least 10 times the target CPA, and under 80% of budget spent
+  when healthy [S807]. Rules for change size, waiting time and
+  evaluation are in
+  [Google scaling rules](../frameworks/google-scaling-rules.md).
+- Product feed: Demand Gen can use a Merchant Center feed, with
+  promotion assets on Shorts and in-stream when a feed is linked [S808].
+- Lookalike segments (past buyers, site visitors, channel viewers) can
+  extend reach; customer lists need consent and cannot use sensitive
+  categories [S808][S58].
+- Experiments: one variable; creative, audience, feed or bid strategy,
+  not budget; 50 conversions an arm; 50/50 split [S826]. When volume is
+  short, test on a shallow goal such as add to cart [S826].
+- Measurement: brand, search and conversion lift exist for Demand Gen and
+  YouTube; Brand Lift in Demand Gen is on an allowlist [S808]. Ask the
+  Google representative before promising a study to a client.
+- Creator videos: the creator partnerships hub in Google Ads manages
+  sponsored creator video discovery and reporting for linked videos
+  [S809]; permits and paid-use clauses still apply
+  ([creator ads](creator-spark-partnership-ads.md)).
+- Display campaigns are moving into Demand Gen; Video action campaigns
+  have been upgraded [S30][S809]. Do not build either as a new type.
 
 - Retargeting-only Demand Gen under 5,000 users: not worth a campaign;
   fold into Meta retargeting.

@@ -1,6 +1,6 @@
 # Google ads: search, Performance Max, Demand Gen, YouTube
 
-Verified: 2026-12-06
+Verified: 2026-12-10 (Google's per-campaign spec pages re-read)
 
 Text limits count characters, not pixels, except where the page says
 the ad may be shortened to fit. In Korean, Japanese and Chinese each
@@ -29,6 +29,16 @@ ppc-specialist frameworks/automation-controls.md.
   characters, put it in a 90-character description [S1].
 - On the Display Network Headline 2 may not show in some formats [S1].
 
+## Search business information [S824]
+
+- Business name: 25 characters, required. Logo: 1:1, 1200 x 1200
+  recommended, minimum 128 x 128, one image, marked required in the spec.
+- Business name in Performance Max must match the domain or the legally
+  verified name, with no extra symbols or promotional text [S821].
+  Advertiser verification supplies the legal name; see
+  ppc-specialist google-policy-and-verification-uae.md.
+- Search assets listing: final URL up to 2,048 characters [S824].
+
 ## Performance Max asset group
 
 Text [S16]:
@@ -44,6 +54,12 @@ Images (JPG or PNG, 5 MB or 5120 KB maximum, up to 20) [S16]:
 - Landscape 1.91:1: 1200 x 628; minimum 600 x 314.
 - Square 1:1: 1200 x 1200; minimum 300 x 300.
 - Portrait 4:5: 960 x 1200; minimum 480 x 600.
+- Recommended counts: 4 or more landscape and 4 or more square images, 2
+  or more portrait; 11 or more headlines, 2 or more long headlines, 4 or
+  more descriptions [S821]. Minimum to publish is lower: 3 headlines, 1
+  long headline, 2 descriptions.
+- Final URL expansion: if on, Google can swap the landing page and
+  generate a dynamic headline and description; the spec says so [S821].
 - Square logo 1:1: 1200 x 1200; minimum 128 x 128; up to 5.
 - Wide logo 4:1: 1200 x 300; minimum 512 x 128.
 - Transparent logos may sit on white, so avoid a mostly white mark.
@@ -70,6 +86,10 @@ Images [S17]:
 
 Video: 10 to 60 seconds recommended, three per ratio [S17].
 
+- Demand Gen spec check (2026-12-10): the 40-character headline, 90-
+  character description, 3 recommended images per ratio and 3 videos per
+  ratio still match Google's page [S823].
+
 ## Responsive display ads
 
 - Headlines: 30 characters, 1 to 5; long headline 90, one;
@@ -82,6 +102,12 @@ Video: 10 to 60 seconds recommended, three per ratio [S17].
 
 ## YouTube video ad formats [S19]
 
+- Video reach campaigns (the buying route for skippable in-stream,
+  bumper and non-skippable): Efficient Reach takes horizontal 15 s,
+  bumper 6 s, vertical 6 to 60 s for Shorts and square 6 to 60 s; Target
+  Frequency takes horizontal only [S822].
+- Video action campaigns have been upgraded to Demand Gen; the old spec
+  lists (10 s or more, three ratios) are history, not a build route.
 - Skippable in-stream: viewer can skip after 5 seconds; no maximum
   length, under 3 minutes recommended.
 - Non-skippable in-stream: 60 seconds or shorter.
