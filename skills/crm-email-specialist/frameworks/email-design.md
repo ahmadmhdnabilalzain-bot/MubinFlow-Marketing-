@@ -53,6 +53,35 @@ an email. Do not use for web pages; email is a hostile renderer.
 - Real headings or bold lines, descriptive link text (not "click
   here"), no information carried by colour alone.
 
+## Seed-test pass criteria
+
+Send the live build to a seed list before release: Gmail, Outlook.com,
+Yahoo, Apple Mail, and one phone set to Arabic. Pass [judgment]:
+- SPF, DKIM and DMARC show pass and align in the headers of each;
+- the message lands in the inbox, not junk or promotions, at Gmail
+  and Outlook (record the tab);
+- subject, preview text and the first line read as one message;
+- every link opens the right page on a phone, UTMs match the taxonomy;
+- a token with an empty value shows its fallback, not a blank or `{{`;
+- the Arabic version reads right to left with bullets and punctuation
+  on the right side, and AED amounts and dates correct;
+- dark mode keeps the logo and button readable;
+- unsubscribe works in one step and the one-click header is present.
+A fail on any line returns the build to the operator with the line
+named.
+
+## Arabic build, worked example (Rimal Eid email)
+
+Spec lines for the operator: document `lang="ar"` and `dir="rtl"`;
+separate Arabic template, not a translated paragraph in the English
+one; Arabic subject and preview text written by the arabic-editor's
+route, not machine-translated; button text "تسوّق الآن" aligned right,
+44 px high; Latin numerals in prices ("AED 138"), consistent with the
+client's style sheet; Tahoma then Arial as fonts. Seed test: Gmail
+app on an Arabic phone and Outlook on Windows, since Outlook can
+misplace links. Evidence returned: screenshot of each render and the
+header of the Gmail one.
+
 ## Failure modes
 
 - Pretty image-only email: scores low on blocked-image clients and
