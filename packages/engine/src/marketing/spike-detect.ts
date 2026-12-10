@@ -1,0 +1,153 @@
+// Spike and crisis detection on comments. Thresholds from
+// skills/social-listening/crisis-thresholds.md and
+// skills/community-manager/playbooks/run-a-comment-crisis.md, read
+// 2026-12-10, all marked [judgment] there: alert when any one signal
+// trips, escalate on two. Volume: an hour above 3 times the baseline
+// hourly mean, or above its 95th percentile for 3 hours in a row.
+// Negativity: share above baseline by 15 points over 3 hours with at
+// least 30 negative posts. Voice: a media, regulator, government, public
+// figure or large-reach account, at any volume. A named trigger word is
+// a fourth prompt. Levels: 0 watch, 1 alert (a cause is known), 2
+// crisis (two signals, a safety, finance or legal word, or a media or
+// regulator voice), 3 major (volume sustained 6 hours, or press).
+// Within the rules we hold; it does not say the claim is true.
+import { communityPercentile } from "./community-metrics";
+import {
+  SPIKE_DIRECT_TOPICS, SPIKE_LEVEL2_TOPICS, spikeWordHits,
+  type SpikeTopic,
+} from "./spike-words";
+
+export type SpikeVoice = "media" | "regulator" | "government"
+  | "public-figure" | "large-reach";
+
+export interface SpikeComment {
+  readonly id: string;
+  readonly platform: string;
+  /** The post, page or claim the comment sits on: the cause key. */
+  readonly subject: string;
+  readonly at: string;
+  readonly text: string;
+  /** Set only where the sentiment test passed; else leave out. */
+  readonly negative?: boolean;
+  readonly voice?: SpikeVoice;
+}
+
+export interface SpikeBaseline {
+  readonly hourlyMean: number;
+  readonly hourlyP95: number;
+  /** Usual negative share, 0 to 1, or null when not tested. */
+  readonly negativeShare: number | null;
+}
+
+/** A baseline from 8 weeks of hourly counts with known events removed. */
+export function spikeBaseline(hourlyCounts: readonly number[],
+  negativeShare: number | null = null): SpikeBaseline {
+  if (hourlyCounts.length === 0) throw new Error(
+    "a baseline needs hourly counts: pull 8 weeks before judging a spike");
+  const mean = hourlyCounts.reduce((a, b) => a + b, 0) / hourlyCounts.length;
+  return { hourlyMean: mean,
+    hourlyP95: communityPercentile(hourlyCounts, 0.95)!, negativeShare };
+}
+
+export type SpikeSignal = "volume" | "negativity" | "voice" | "trigger-word";
+
+export interface SpikeFinding {
+  readonly subject: string;
+  readonly level: 0 | 1 | 2 | 3;
+  readonly signals: readonly SpikeSignal[];
+  readonly topics: readonly SpikeTopic[];
+  readonly voices: readonly SpikeVoice[];
+  readonly routeToAccountManager: boolean;
+  readonly evidence: string;
+}
+
+export interface SpikeOptions {
+  readonly now: string;
+  readonly baseline: SpikeBaseline;
+  /** Subjects with a known cause (a post, an outage, a claim). */
+  readonly causeKnown?: ReadonlySet<string>;
+  readonly pressCoverage?: ReadonlySet<string>;
+}
+
+const HOUR = 3_600_000;
+export const SPIKE_VOLUME_FACTOR = 3;
+export const SPIKE_NEGATIVE_POINTS = 0.15;
+export const SPIKE_NEGATIVE_MIN = 30;
+
+/** Counts for the last `n` whole hours ending at `now`, oldest first. */
+function hourly(cs: readonly SpikeComment[], now: number, n: number,
+  pick: (c: SpikeComment) => boolean = () => true): number[] {
+  const out = new Array<number>(n).fill(0);
+  for (const c of cs) {
+    const ago = Math.floor((now - Date.parse(c.at)) / HOUR);
+    if (ago >= 0 && ago < n && pick(c)) out[n - 1 - ago]!++;
+  }
+  return out;
+}
+
+const tail = (a: readonly number[], n: number) => a.slice(a.length - n);
+
+function volumeLevel(counts: readonly number[], b: SpikeBaseline):
+  { tripped: boolean; sustained: boolean } {
+  const over3 = (n: number) => n > b.hourlyMean * SPIKE_VOLUME_FACTOR;
+  const p95 = (n: number) => n > b.hourlyP95;
+  const last = counts[counts.length - 1]!;
+  const tripped = over3(last) || tail(counts, 3).every(p95);
+  return { tripped, sustained: counts.length >= 6
+    && tail(counts, 6).every((n) => over3(n) || p95(n)) };
+}
+
+function negativity(cs: readonly SpikeComment[], now: number,
+  b: SpikeBaseline): boolean {
+  if (b.negativeShare === null) return false;
+  const all = tail(hourly(cs, now, 3), 3).reduce((a, c) => a + c, 0);
+  const neg = hourly(cs, now, 3, (c) => c.negative === true)
+    .reduce((a, c) => a + c, 0);
+  return neg >= SPIKE_NEGATIVE_MIN && all > 0
+    && neg / all >= b.negativeShare + SPIKE_NEGATIVE_POINTS;
+}
+
+function judgeSubject(subject: string, cs: readonly SpikeComment[],
+  o: SpikeOptions): SpikeFinding | null {
+  const now = Date.parse(o.now);
+  const vol = volumeLevel(hourly(cs, now, 6), o.baseline);
+  const hits = cs.filter((c) => Date.parse(c.at) <= now)
+    .flatMap((c) => spikeWordHits(c.text));
+  const topics = [...new Set(hits.map((h) => h.topic))];
+  const voices = [...new Set(cs.flatMap((c) => c.voice ?? []))];
+  const signals: SpikeSignal[] = [];
+  if (vol.tripped) signals.push("volume");
+  if (negativity(cs, now, o.baseline)) signals.push("negativity");
+  if (voices.length > 0) signals.push("voice");
+  if (topics.length > 0) signals.push("trigger-word");
+  if (signals.length === 0) return null;
+  const press = o.pressCoverage?.has(subject) === true;
+  const level = rate({ signals, topics, voices, press,
+    sustained: vol.sustained, cause: o.causeKnown?.has(subject) === true });
+  return { subject, level, signals, topics, voices,
+    routeToAccountManager: topics.some((t) =>
+      SPIKE_DIRECT_TOPICS.includes(t)),
+    evidence: `${cs.length} comments; signals ${signals.join(", ")}; `
+      + `topics ${topics.join(", ") || "none"}` };
+}
+
+function rate(x: { signals: SpikeSignal[]; topics: SpikeTopic[];
+  voices: SpikeVoice[]; press: boolean; sustained: boolean;
+  cause: boolean }): 0 | 1 | 2 | 3 {
+  if (x.press || x.sustained) return 3;
+  const strong = x.signals.length >= 2
+    || x.topics.some((t) => SPIKE_LEVEL2_TOPICS.includes(t))
+    || x.voices.some((v) => v === "media" || v === "regulator");
+  if (strong) return 2;
+  return x.cause ? 1 : 0;
+}
+
+/** Findings by subject, worst first. One finding per subject. */
+export function detectSpikes(comments: readonly SpikeComment[],
+  o: SpikeOptions): SpikeFinding[] {
+  const by = new Map<string, SpikeComment[]>();
+  for (const c of comments) by.set(c.subject,
+    [...(by.get(c.subject) ?? []), c]);
+  return [...by].flatMap(([s, cs]) => judgeSubject(s, cs, o) ?? [])
+    .sort((a, b) => b.level - a.level || (a.subject < b.subject ? -1 : 1));
+}
