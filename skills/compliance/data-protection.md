@@ -51,22 +51,20 @@ under Article 26 was found. [S21][S29]
 
 - Art 28 set six months for executive regulations; Art 29 gives
   controllers six months from their issue to regularise. [S21]
-- The report adds that no authority has shown visible oversight. [S29]
-- June 2026: a Federal AI and Data Authority was established and
-  absorbs the UAE Data Office, the regulator named in the law (the law
-  calls it the "Bureau"). [S29][S21]
-- Art 26 leaves administrative penalties to a Cabinet decision. I
-  found no such decision on the official portal and no penalty figure
-  in the PDPL text. [S21] Do not quote a PDPL fine to a client.
+- Report: no authority has shown visible oversight. [S29] June 2026:
+  a Federal AI and Data Authority absorbs the UAE Data Office, the
+  "Bureau" of the law. [S29][S21]
+- Art 26 leaves penalties to a Cabinet decision; none was found and
+  the text has no figure. [S21] Quote no PDPL fine to a client.
 - Not checked after 2026-11-25: re-check the portal before deadlines.
 
 Consequences for work:
 - Never tell a client "the PDPL is not enforced, so skip it"
-  [judgment]. The duties are law now; the regulations add deadlines
-  and thresholds, and the six-month catch-up is short. [S29]
-- Do tell clients that breach deadlines, DPO thresholds and transfer
-  conditions are not yet fixed onshore, so build to the strictest
-  workable standard and record it. [judgment]
+  [judgment]. The duties are law; the regulations add deadlines and
+  thresholds, and the six-month catch-up is short. [S29]
+- Breach deadlines, DPO thresholds and transfer conditions are not yet
+  fixed onshore: build to the strictest workable standard and record
+  it. [judgment]
 
 ## 3. Federal PDPL: the rules a marketer applies
 
@@ -83,24 +81,30 @@ Definitions that matter [S21] Art 1:
 - Consent must show a "specific, clear and unambiguous" acceptance
   through "a clear positive statement or action". [S21]
 
-Lawful processing (Art 4): processing without consent is prohibited
-except in listed cases. The ones a marketer can meet: data the subject
-made public (Art 4(2)); performing a contract or steps at the
-subject's request before one (Art 4(9)); legal obligation (Art 4(10));
-protecting the subject's interests (Art 4(7)). There is no general
-legitimate-interests basis. [S21][S29]
+Lawful processing, settled for marketing (Art 4): processing without
+the person's consent is prohibited except in listed cases, and none is
+marketing. The ones a marketer can meet: data the subject made public
+(Art 4(2)); a contract or steps requested before one (Art 4(9)); legal
+obligation (Art 4(10)); protecting the subject's interests (Art 4(7)).
+There is no general legitimate-interests ground [S21][S29]. So
+marketing to a person in the UAE needs recorded opt-in consent; the
+u.ae summary agrees [S140]. Scope is Art 2; the findings brief called
+Art 4 "scope and exclusions", but the text as read puts the no-consent
+cases in Art 4 [S21]. The portal refused a re-read on 2026-12-10 (403
+at uaelegislation.gov.ae/en/legislations/1972; the Data Office site
+refused the connection), so article numbers rest on the 2026-12-06
+reading [unverified in this round]. No executive regulations were
+found published at 2026-11-25 [S29].
 
 What that means for marketing [judgment]:
-
 - Cold email, SMS and WhatsApp marketing rests on consent. Do not
   look for another basis.
 - Art 4(9) covers service messages about a contract (booking,
   delivery). A promotion is a separate purpose; get consent.
 - "Made public by the subject" (Art 4(2)) tempts teams to scrape
-  LinkedIn or Instagram contacts. Do not build lists this way. The
-  DIFC Commissioner calls such scraping unfair and unlawful processing
-  [S25]; the PDPL requires fair, transparent, purpose-limited
-  processing (Art 5). [S21]
+  LinkedIn or Instagram contacts. Do not. The DIFC Commissioner calls
+  it unfair, unlawful processing [S25]; the PDPL requires fair,
+  purpose-limited processing (Art 5). [S21]
 
 Consent conditions (Art 6): the controller can prove it; it is
 clear, simple, unambiguous, easily accessible, written or electronic;
@@ -263,25 +267,21 @@ ADGM:
 
 ## 10. Worked mini-examples (fictional clients)
 
-Sahaab Clinic (Jumeirah, mainland Dubai, so PDPL plus health law):
-Faisal asks to upload last year's patient list to build a Meta
-lookalike. Patient names and visit records are health data [S28][S21].
-Do not upload. Offer a consented enquirer list with a purpose line
-"offers on consultations", and ask Dr Reem and counsel whether any
-patient-derived audience is allowed. Escalate.
+Sahaab Clinic (mainland Dubai, PDPL plus health law): Faisal asks to
+upload last year's patient list for a Meta lookalike. Patient names
+and visits are health data [S28][S21]. Do not upload. Offer a consented
+enquirer list; ask Dr Reem and counsel about any patient audience.
 
-Rimal Roastery (Shopify, 9,400 on Klaviyo, mainland): Layla wants a
-Ramadan promotion to the whole list. Check consent proof by segment:
-a checkout marketing opt-in with timestamp is usable; a welcome form
-with no purpose line is not. Send to the proven segment only; the
-usable segment will be smaller than 9,400.
+Rimal Roastery (9,400 on Klaviyo, mainland): Layla wants a Ramadan
+promotion to all. Check consent by segment: a checkout opt-in with a
+timestamp is usable; a welcome form with no purpose line is not. Send
+to the proven segment only.
 
 Tharwa Advisory (CRM of 1,900, "Dubai free zone", never emailed):
-Hessa wants a launch email. First question: which free zone? If DIFC
-or ADGM, legitimate interests may apply with a notice and an
-unsubscribe link [S25][S26]. If another free zone, apply the PDPL:
-no consent proof, no email: the 1,900 were collected for the
-engagement, another purpose (Art 5(2)). [S21]
+Hessa wants a launch email. Which free zone? DIFC or ADGM: legitimate
+interests may apply with a notice and unsubscribe link [S25][S26].
+Another free zone: apply the PDPL; no consent proof, no email, as the
+1,900 were collected for the engagement (Art 5(2)). [S21]
 
 ## 11. Stop and ask a person
 

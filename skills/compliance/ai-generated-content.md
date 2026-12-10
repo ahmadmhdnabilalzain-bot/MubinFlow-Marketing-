@@ -67,6 +67,14 @@ Meta
   AI-altered content) was found only in a search summary: [unverified].
 - Consequence for you: stripping metadata does not avoid the label.
   Label first on the creative when a person or event looks real.
+- The label now sits in "About this ad", in the three-dot menu on every
+  ad, and covers third-party tools by detection [S107]. It is a second
+  layer. The agency labels its own AI-made work first (section 3b).
+- Meta may withhold generative features from financial-services and
+  pharma or health ads (Meta help, About Advantage+ creative). The help
+  page was not opened; this rests on a worker report. [unverified]
+  Primary text still needed. Do not plan generated variants for those
+  sectors until the ad account shows the feature is on.
 
 TikTok (ads)
 - Significantly edited or AI-generated ad media is allowed if labelled
@@ -105,6 +113,19 @@ YouTube and Google
   rules and says the setting "doesn't guarantee compliance" [S109].
 - Election advertisers tick "Altered or synthetic content" in campaign
   settings [S109]. UAE clients are rarely election advertisers.
+- Merchant Center (page read 2026-12-10): images made with generative
+  AI must carry metadata saying so, for example the IPTC
+  DigitalSourceType TrainedAlgorithmicMedia tag; do not strip
+  DigitalSourceType from AI-made images, including those from Product
+  Studio [S131]. Two other IPTC values are named to keep:
+  CompositeSynthetic and AlgorithmicMedia [S131].
+- Feeds carry an AI flag on generated text: titles and descriptions
+  made with generative AI use the structured title or description
+  attribute with the value trained_algorithmic_media [S132].
+- Google lists the EU, India, New York, California, South Korea and
+  Vietnam as places whose AI rules call for labels on some AI assets
+  [S132]. The UAE is not named. The setting does not guarantee
+  compliance with any law [S109][S132].
 
 Snapchat
 - The advertising policies bar deception "whether through generative
@@ -165,6 +186,36 @@ Health and finance claims
   UAE group [S104]. Use real, consented photos, within the sector file.
 - AI "testimonials" or invented customer quotes are misleading; never
   produce them [judgment].
+
+## 3b. Provenance, labels and the agency's own record
+
+Provenance standards (what a file can carry)
+- C2PA Content Credentials: the current specification is version 2.5,
+  dated October 2026; 2.4 was April 2026 and 2.3 December 2025 [S133].
+  It adds actions c2pa.modified, c2pa.rendered and c2pa.reviewed and
+  deprecates c2pa.removed in favour of c2pa.deleted [S133].
+- Rule in the specification: a c2pa.created action records a
+  digitalSourceType value; a video from a generative model is the
+  worked example, with the IPTC value trainedAlgorithmicMedia [S133].
+- IPTC term "Created using Generative AI", code
+  digsrctype:trainedAlgorithmicMedia, modified 23 October 2024 [S134].
+- What this means for work [judgment]: ask the generation tool to write
+  the credential or the IPTC field; keep both on export; check after
+  every edit that they survived. A credential is a signal, not a
+  disclosure to the viewer, and its absence proves nothing.
+
+The agency labels first. Platform labels are the second layer.
+1. Decide the label from section 3 before upload, for every piece.
+2. Put the visible label on the asset, or in the caption, as the
+   platform allows. Never rely on "AI info" or YouTube's automatic label
+   to do it [S107][S108].
+3. Keep the file's credential and IPTC field. Never strip them.
+4. Record each piece in the disclosure record, one line per piece:
+   piece id; tool and version; what the AI did (generated, edited,
+   upscaled, voice); human edit made; label applied and where; person
+   who approved. An artifact id `disclosure-record` is planned.
+5. Done when the record line exists before the piece is released and a
+   person has checked the label on the final export.
 
 ## 4. Failure modes and checks
 
