@@ -7,9 +7,9 @@ client's own marketing consent (see
 [compliance](../../compliance/SKILL.md)) or an incident (see
 [incident response](../playbooks/incident-response.md)).
 
-Verified: 2026-12-10 for structure; facts marked `[unverified]` were
-not read on a primary page this session (the federal law portal and
-the model providers' trust pages could not be opened). Re-read them
+Verified: 2026-12-10. The model providers' pages were read that day
+(S67 to S71). Facts marked `[unverified]` were not read on a primary
+page: the federal law portal answered 403 to automated reads. Re-read
 before a person signs anything.
 
 ## The rule that governs every answer
@@ -83,12 +83,13 @@ for its own staff and prospects [judgment].
   delay; agree an hour limit you can meet (24 hours is the agency
   rule, see [incident response](../playbooks/incident-response.md)).
   The federal law sets the duty and leaves periods to regulations
-  not yet issued [unverified]; the
+  whose status was not read on a page [unverified]; the
   [compliance](../../compliance/SKILL.md) data-protection file holds
   the current status.
 - **Transfer basis:** where data leaves the UAE, the ground relied on
-  (contract binding the recipient to equivalent measures, consent,
-  adequacy) [unverified]; the compliance file holds the articles.
+  (the ground is the client's and counsel's to name). The federal law
+  sets requirements for cross-border transfer and sharing [S71]; the
+  compliance file holds the articles.
 - **Assistance:** help with access, correction and erasure requests
   within a stated time.
 - **Audit:** answers to a written questionnaire once a year; on-site
@@ -102,9 +103,15 @@ clause set; ask the account manager first.
 Keep a register: provider, service, data class it sees, region,
 contract term on training and retention, date read. For the model
 providers, read each one's own trust, privacy and sub-processor
-pages the week you answer; the pages change and training and
-retention terms differ by plan and by API or consumer product
-[unverified]. Rules [judgment]:
+pages the week you answer; the pages change and terms differ by plan
+and by product. Read on 2026-12-10: Anthropic's commercial terms say it
+may not train models on customer content from its services [S68] and
+its trust centre lists its sub-processors [S69]. Google says paid
+Gemini API quota is not used to improve its products, while unpaid
+quota and Google AI Studio without billing are, with human review
+possible [S67]. ElevenLabs lists sub-processors and hosting regions on
+its compliance portal, with a Zero Retention Mode filter [S70].
+Rules [judgment]:
 
 1. Client personal data goes only to a provider whose contract says
    inputs are not used for training and states a retention period.

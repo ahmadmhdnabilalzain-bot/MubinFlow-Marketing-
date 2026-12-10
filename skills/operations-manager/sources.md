@@ -471,3 +471,43 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: per-message pricing, free service tier, free entry point window
+## S67
+- title: Gemini API Additional Terms of Service
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/gemini-api/terms
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: paid versus unpaid data use; human review of unpaid inputs
+## S68
+- title: Anthropic Commercial Terms of Service
+- publisher: Anthropic
+- url: https://www.anthropic.com/legal/commercial-terms
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: no training on customer content from services
+## S69
+- title: Anthropic Trust Center: subprocessors
+- publisher: Anthropic
+- url: https://trust.anthropic.com/subprocessors
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: list of sub-processors with service and region
+## S70
+- title: ElevenLabs Compliance Portal: subprocessors
+- publisher: ElevenLabs
+- url: https://compliance.elevenlabs.io/subprocessors
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: sub-processors; hosting regions; zero retention mode
+## S71
+- title: Data protection laws
+- publisher: UAE Government Portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Decree-Law 45 of 2021: consent, rights, cross-border transfer

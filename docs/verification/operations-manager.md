@@ -87,10 +87,13 @@ Manager (pipeline: Operations Agent).
   `playbooks/cost-control.md`.
 - Evals: scenarios 12 to 14 and rubric entries.
 
-To measure: the federal law's Article 4 text (portal still refuses automated
-reads) and the model
-providers' sub-processor and training pages were not read on primary
-pages and stay tagged `[unverified]`. Meta's pricing page was read
-on 2026-12-10 (S66); the AED figures themselves are in a download
-and are not quoted. Check the questionnaire shape against a real buyer
+To measure: read on 2026-12-10: Gemini API terms (S67), Anthropic
+commercial terms and trust centre (S68, S69), ElevenLabs compliance
+portal (S70), u.ae data protection page (S71). Still unverified: the
+federal law's Article 4 and the breach-notice regulations
+(uaelegislation.gov.ae answered 403 on every path; the UAE Data Office
+host did not connect), free-zone freelance licences, vendor payment
+terms, tax-record retention, and the Make API. Meta's pricing page was
+read (S66); the AED service rate is in the community-manager pack.
+Check the questionnaire shape against a real buyer
 form in the first real job.
