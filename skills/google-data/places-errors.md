@@ -1,0 +1,77 @@
+# Places errors and recovery
+
+Verified: 2026-12-10
+
+## Use this when
+
+A Places call fails, returns fewer places than expected, or returns
+the wrong place. The pages read list a few Places-specific errors;
+the rest follow Google's standard API status codes. Where a code is
+not on a Places page it is tagged [unverified]: read the error body
+before acting.
+
+## From the Places pages
+
+- No field mask: the call returns an error [S1][S10]. Add the
+  mask. Never retry as is.
+- Invalid `languageCode`: `INVALID_ARGUMENT` [S1]. Fix the code.
+- Negative `pageSize`: `INVALID_ARGUMENT` [S14]. Fix it.
+- `pageToken` with changed parameters: `INVALID_ARGUMENT` [S14].
+  Rebuild from the first request.
+- Empty or inverted viewport in a location bias: error [S1].
+  Check low is south-west and high is north-east.
+- Type listed in both `includedTypes` and `excludedTypes`:
+  `INVALID_REQUEST`; in both primary lists: `INVALID_ARGUMENT`
+  [S2].
+- Autocomplete `includedPrimaryTypes`: more than five types, an
+  unknown type, or a type next to `(cities)` or `(regions)` is
+  `INVALID_REQUEST` [S16].
+- Place ID altered or truncated: `INVALID_REQUEST`; place ID
+  obsolete (business closed, moved, remapped): `NOT_FOUND` [S9].
+  Re-run the search that first returned it; the re-run is billed
+  at its normal SKU [S9].
+- Some ID kinds, such as inferred street addresses, intersections,
+  route segments and subpremise places, can return `NOT_FOUND` or a
+  different ID [S9]. Do not store those as stable keys.
+- Photo name expired or `maxHeightPx`/`maxWidthPx` missing or null:
+  invalid request; fetch a new photo name [S8].
+- Photo quota exceeded: HTTP 403 with an image saying so [S8].
+  Too many photos at once: HTTP 429 [S8]. The page labels the
+  invalid-request case 404 in a heading but 400 in its text; trust
+  the response body.
+
+## Standard Google API codes (not on the Places pages)
+
+- 400 `INVALID_ARGUMENT`: a bad value; fix, do not retry [unverified].
+- 403 `PERMISSION_DENIED`: key missing, wrong, API not enabled or
+  key restricted away from this API or IP [unverified].
+- 429 `RESOURCE_EXHAUSTED`: per-minute quota; slow down, retry
+  once after a pause [unverified].
+- 5xx: Google side; one retry after a pause, then stop.
+
+## When results look wrong
+
+1. Too few places: the area is too small or the type too strict.
+   Check `strictTypeFiltering` and the rectangle before
+   widening.
+2. Wrong district at the top: the query held two places. Split it.
+3. A business is missing: it may have no listing, be a service-
+   area business (set `includePureServiceAreaBusinesses`), or be
+   not yet open (`includeFutureOpeningBusinesses`) [S1].
+4. Two lists differ: results are not guaranteed consistent [S1].
+   Compare IDs; rerun once; record the date.
+5. Rating missing on a place: new or unrated; a missing rating is
+   "not read", not zero. The adapter drops such a place.
+6. Arabic query returns English names: names come in the language
+   of `languageCode` or the closest available; send `ar` and check
+   `displayName.languageCode`.
+
+## Failure modes
+
+- Retry loops on 403 or 400: pointless and billed. Stop on the
+  first non-transient error.
+- Treating `CLOSED_TEMPORARILY` as closed: report it as a status
+  to verify, not as a closure [S15].
+
+Guidance for marketers, not legal advice; confirm with the
+regulator or counsel before acting.
