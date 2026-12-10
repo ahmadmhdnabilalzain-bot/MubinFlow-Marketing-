@@ -39,3 +39,11 @@ export const getProfile = (id: string): DeliveryProfile | undefined =>
 export const profilesFor = (platform: string, placement?: string) =>
   PROFILES.filter((p) => p.platform === platform
     && (placement === undefined || p.placement === placement));
+
+export * from "./captions-types";
+export { captionLimits, LIMITS_TALL, LIMITS_WIDE } from "./captions-limits";
+export { directionOf, readLength, splitLines } from "./captions-text";
+export { buildCues, groupWords } from "./captions-build";
+export { assertCaptions, checkCues } from "./captions-check";
+export { stamp, toSrt, toVtt } from "./captions-write";
+export { burnInPlan, type BurnPlan, type PlanItem } from "./captions-plan";
