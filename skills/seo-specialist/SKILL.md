@@ -59,12 +59,12 @@ are tagged; the artifact follows its template; the
 The client's switch sets the level (1 by default, 2 when off).
 - Alone: look at the client's own site with `site_look` and write
   `assessment-search` without access; read data; crawl, audit, analyse;
-  draft artifacts; monitor rankings
-  and indexing weekly and raise alerts; re-rank the items of its own
-  `seo-change-set` and `keyword-map` (the automated "adjust strategy" task);
-  review the `landing-page-build`, `qa-report` and `copy-deliverable`, verdict
-  on that document's Reviews line; show the signed-off `ranking-report` to the
-  client in the inbox (not a release).
+  draft artifacts; monitor rankings and indexing weekly and raise alerts;
+  re-rank the items of its own `seo-change-set` and `keyword-map` (the
+  automated "adjust strategy" task); review the `landing-page-build`,
+  `qa-report` and `copy-deliverable`, verdict on that document's Reviews
+  line; show the signed-off `ranking-report` to the client in the inbox
+  (not a release).
 - Inside a standing release (level 2): the maintenance mandate, which
   the client grants, lists the allowed fixes; the web-developer
   applies them and the agent checks them against the change-set review.
@@ -115,8 +115,7 @@ Frameworks:
 - [Zero-click and AI](frameworks/zero-click-ai.md): read for AI answers
   ([ai-search](../ai-search/SKILL.md) holds citation craft).
 - [Other engines](frameworks/other-engines.md): read for Bing, YouTube.
-- [YouTube and video SEO](frameworks/youtube-and-video-seo.md): read to
-  rank videos on Google or YouTube.
+- [YouTube and video SEO](frameworks/youtube-and-video-seo.md): read for video.
 - [Programmatic SEO guardrails](frameworks/programmatic-seo-guardrails.md):
   read before any templated pages at scale.
 - [December 2026 update](frameworks/google-updates-december-2026.md): read
@@ -135,16 +134,17 @@ Examples:
 - [Daleel audit](examples/daleel-seo-audit.md): multi-city service site.
 - [Rimal change set](examples/rimal-change-set.md): store on-page changes.
 - [Tharwa ranking report](examples/tharwa-ranking-report.md): monthly.
-- [Tharwa assessment](examples/tharwa-assessment-search.md): read to see an
-  assessment signed before access.
+- [Tharwa assessment](examples/tharwa-assessment-search.md): no site access.
 
 Checklists:
 - [Pre-handoff](checklists/pre-handoff.md): run before any hand-off.
-- [Change-set review](checklists/change-set-review.md): run on the
-  web-developer's implementation before launch.
+- [Change-set review](checklists/change-set-review.md): run before launch.
 
 Reference:
 - [UAE](uae.md): read for Arabic, local, `.ae`, hosting, audience;
   dates come from [uae-market](../uae-market/SKILL.md).
 - [Tools](tools.md): read to choose a tool or use an API; holds limits.
 - [Sources](sources.md): the sources behind every tagged fact.
+- For PageSpeed, Places and YouTube data pulls, read
+  [google-data](../google-data/SKILL.md). For store listings, keywords and
+  Arabic store search, read [app-marketing](../app-marketing/SKILL.md).

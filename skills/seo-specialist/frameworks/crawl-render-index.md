@@ -90,6 +90,8 @@ appear in results; use authentication for what must stay private.
   differences in title, canonical, links or main text are findings.
 - Not every other crawler executes JavaScript, which matters for other
   engines and assistants ([other engines](other-engines.md)). [S6]
+- JS rendering and soft-404 checks on a client-rendered site are in
+  web-developer frameworks/headless-and-spa.md.
 
 ## Size limits
 
