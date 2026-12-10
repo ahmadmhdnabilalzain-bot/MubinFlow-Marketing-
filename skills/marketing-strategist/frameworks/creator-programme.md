@@ -76,10 +76,13 @@ agency; the strategist lists what the programme needs and why.
    file, matched to the posting account. Rules, who is exempt and how
    to check: [compliance](../../compliance/SKILL.md), permits file.
    A visiting creator's permit costs AED 500 and is stated to take 3
-   working days [S54]. The
-   regulator's start date was reported as 1 February 2026 by
-   secondary sources; read it on the issuing authority's own page,
-   because those sources disagree on dates and fees. [unverified]
+   working days [S54]. The NMA's initiative page says the permit is
+   needed to advertise on social media, paid or not; it lasts one
+   year for citizens and residents and three months for visitors,
+   and holders must show the permit number on the account [S57].
+   Own-business posts are exempt [S57]. The page states no start
+   date; secondary sources disagree on it, so do not quote one.
+   [unverified]
 2. Licence number of any sector approval where the category needs one
    (clinic, finance, property) before the post goes live.
 3. Disclosure: the paid or gifted relationship is shown with the

@@ -125,3 +125,13 @@ added as S54 to S56 (visitor permit fee and time, Meta partnership ad
 code and media ID, TikTok 365-day default). Still unverified: the
 resident permit page and start date, the RTA outdoor manual (the file
 downloaded corrupt), population shares and radio audience measures.
+
+Update 2026-12-10 (V-research): the NMA advertiser permit page was read
+[S57]: validity, exemptions and holder duties confirmed; it gives no
+start date or content-approval lead time, so both stay unverified.
+www.fcsc.gov.ae returned 403 (Cloudflare block) on the home page and
+the statistics page, so population shares stay unverified. www.rta.ae
+opened (200) but is a script portal; the outdoor advertising manual
+was not found on it, so outdoor permit lead times stay unverified.
+Meta partnership-ads and TikTok Spark pages were already cited (S55,
+S56); no change.

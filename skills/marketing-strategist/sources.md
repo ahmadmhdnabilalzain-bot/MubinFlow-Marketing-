@@ -402,3 +402,12 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: Spark authorisation requests default to 365 days
+## S57
+- title: Advertiser Permit
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: who needs the permit; one-year and three-month validity;
+  exemptions; holder duties; no start date or lead time stated
