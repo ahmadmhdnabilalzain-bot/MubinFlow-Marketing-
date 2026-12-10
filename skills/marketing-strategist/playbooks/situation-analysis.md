@@ -36,13 +36,20 @@ CRM or booking records.
    revenue. Where tracking is absent, rebuild from phone logs, WhatsApp
    counts and CRM exports and label the result an estimate with its
    error margin. Done when you hold a funnel with a baseline per stage.
+3b. **Find where demand leaks.** Run
+   [funnel diagnosis](../frameworks/funnel-conversion-diagnosis.md):
+   page speed on mobile, page match, form or checkout, call and chat
+   handling, follow-up and show-up. Done when each leak has a value per
+   point and an owner, and the first fix is named.
 4. **Size the category.** Use [market sizing](../frameworks/market-sizing.md):
    one top-down and one bottom-up estimate. Done when they land within a
    factor of 2 or the gap is explained.
-5. **Read demand.** Pull search volumes and trend for the category's
-   head terms and the client's brand, in English and Arabic (see
-   [research methods](../frameworks/research-methods.md)). Done when you
-   know seasonality shape, the Arabic share and the brand-search level.
+5. **Read demand.** Run the [market read](market-read-traffic.md) for
+   rivals' footprint and traffic ranges. Pull search volumes and trend
+   for the category's head terms and the client's brand, in English and
+   Arabic (see [research methods](../frameworks/research-methods.md)).
+   Done when you know seasonality shape, the Arabic share and the
+   brand-search level.
 6. **Profile the customer.** Run the
    [audience playbook](audience-segmentation.md). Done when segments,
    jobs and entry points are written down with their evidence grade.

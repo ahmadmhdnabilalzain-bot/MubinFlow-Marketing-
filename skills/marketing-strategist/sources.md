@@ -411,3 +411,32 @@
 - tier: P
 - supports: who needs the permit; one-year and three-month validity;
   exemptions; holder duties; no start date or lead time stated
+
+## S58
+- title: Web Vitals
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: largest contentful paint within 2.5 seconds; layout shift
+  of 0.1 or less; 75th percentile of visits is the measure
+
+## S59
+- title: Interaction to Next Paint (INP)
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/inp
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: INP at or under 200 ms is good; over 500 ms is poor
+
+## S60
+- title: Effectiveness
+- publisher: Institute of Practitioners in Advertising (IPA)
+- url: https://ipa.co.uk/effectiveness/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: IPA frames effectiveness as success measured by results
+  that activity achieved; Effectiveness Awards and accreditation exist
