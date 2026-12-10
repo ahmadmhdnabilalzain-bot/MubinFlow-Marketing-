@@ -130,47 +130,61 @@ Task: set up monitoring and prove the backups work.
 
 ## Questions
 
-Q1
+### Q1: (question text could not be separated from its answer; skip this item)
 
-Q2
+### Q2: How many users does an open card sort need, and what replaces a closed
+sort?
 
-Q3
+### Q3: What reflow width does WCAG 2.2 require, and what text-spacing values
+must not break content?
 
-Q4
+### Q4: Which WCAG 2.2 AA criterion stops a sticky banner hiding a focused
+control, and which criterion needs pause for motion over 5 seconds?
 
-Q5
+### Q5: A brand colour fails 4.5:1. What do you do, and who produces icons?
 
-Q6
+### Q6: Which CSS properties are cheap to animate, and what media feature must
+non- essential motion respect?
 
-Q7
+### Q7: What five questions rate a design element's feasibility, and what are
+the four ratings?
 
-Q8
+### Q8: In a Shopify theme, what do JSON templates hold, and where do theme-wide
+colour and type settings live?
 
-Q9
+### Q9: (question text could not be separated from its answer; skip this item)
 
-Q10
+### Q10: Where must a human check come in AI-assisted work, and what must be
+removed from generated copy?
 
-Q11
+### Q11: What does a consent banner give the first layer, and where is marketing
+consent placed?
 
-Q12
+### Q12: What average did Baymard find for checkout steps and form fields, and
+what share abandoned for complexity?
 
-Q13
+### Q13: What comes before a heatmap in diagnosing a drop, and how many
+recordings before naming a cause?
 
-Q14
+### Q14: How many users per audience in a qualitative usability test, and what
+is the average SUS score?
 
-Q15
+### Q15: What Arabic allowance do content limits include, and how must a button
+be worded?
 
-Q16
+### Q16: What order does a decision page follow for an executive?
 
-Q17
+### Q17: (question text could not be separated from its answer; skip this item)
 
-Q18
+### Q18: How many review rounds, and how is feedback written to a junior?
 
-Q19
+### Q19: Which overhead percentages go on an estimate?
 
-Q20
+### Q20: What are the six steps of the incident procedure, and what is sent to
+keep a maintenance page from being cached?
 
-Q21
+### Q21: (question text could not be separated from its answer; skip this item)
 
-Q22
+### Q22: When are certificate and domain expiry alerts raised, and how often is
+a restore sampled?
 

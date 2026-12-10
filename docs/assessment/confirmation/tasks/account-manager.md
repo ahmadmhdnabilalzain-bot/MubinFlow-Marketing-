@@ -87,37 +87,48 @@ offer.
 
 ## Questions
 
-Q1
+### Q1: When a tender invitation arrives, what do you ask the Managing Director
+for, and by when?
 
-Q2
+### Q2: Who presents a pitch, and what can the agent not do?
 
-Q3
+### Q3: Name three things to ask in a tender clarification window. Expected: any
+three of budget or range, scoring weights, decision and start dates, who signs,
+Arabic, bond or local-value certificate, payment term. File: playbooks/pitch-
+support.md ### Q4 What workload level flags a person on the account team, and
+what do you do?
 
-Q4
+### Q4: What workload level flags a person on the account team, and what do you
+do?
 
-Q5
+### Q5: How soon is feedback given, and in what shape?
 
-Q6
+### Q6: Who owns PR in an integrated campaign, and what do you do?
 
-Q7
+### Q7: What rule applies to creator posts and press notes before regulator
+approval?
 
-Q8
+### Q8: What column stops an adaptation being built from another adaptation?
 
-Q9
+### Q9: What is in the final delivery pack?
 
-Q10
+### Q10: How do you form the estimate from a specialist's three numbers?
 
-Q11
+### Q11: What is Phase 1?
 
-Q12
+### Q12: Which effective-rate gap flags an account, and which pace band flags
+media?
 
-Q13
+### Q13: When is a tax invoice issued, and what is true of a tax group's TIN
+under e-invoicing?
 
-Q14
+### Q14: Who drafts and who reviews the Arabic of a bilingual memo?
 
-Q15
+### Q15: May a creator licence from one Gulf market be used as evidence in
+another?
 
-Q16
+### Q16: In a sponsorship, what rule of thumb is given for activation spend?
 
-Q17
+### Q17: In a ministry programme, who approves public messages, and what is
+never used without written permission?
 

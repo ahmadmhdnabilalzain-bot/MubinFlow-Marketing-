@@ -90,35 +90,41 @@ check on the returned files and what you list as not heard.
 
 ## Questions
 
-Q1
+### Q1: In what order is a spoken recording repaired, and what is the cap on
+noise reduction?
 
-Q2
+### Q2: What does the ElevenLabs voice isolator cost and limit?
 
-Q3
+### Q3: What mains hum frequency is notched in the UAE?
 
-Q4
+### Q4: On 2026-12-10, how many Gulf-accent Arabic voices did the listing show,
+and what locale did they carry?
 
-Q5
+### Q5: Why prefer a voice with a notice period of 730 days over 90 for a
+series?
 
-Q6
+### Q6: What is the floor on every row of the native-listener sheet, and who may
+not be the only listener?
 
-Q7
+### Q7: What are EBU R 128 s1's figures for adverts?
 
-Q8
+### Q8: What do you know about Anghami's ad file limits?
 
-Q9
+### Q9: Which source do you choose for a hero pour that plays silent?
 
-Q10
+### Q10: What goes on an ADR request besides the line?
 
-Q11
+### Q11: Does a venue music licence cover a brand's Reel?
 
-Q12
+### Q12: Which tool do you hand a sonic logo to, and a 14-language batch?
 
-Q13
+### Q13: What is the default cloning strength in ElevenLabs dubbing v2, and what
+does a high value risk?
 
-Q14
+### Q14: What are the five steps of client feedback repair?
 
-Q15
+### Q15: A client wants music above the voice. What do you do?
 
-Q16
+### Q16: Who directs a phone voice-over shoot, and what do you check on the
+files?
 

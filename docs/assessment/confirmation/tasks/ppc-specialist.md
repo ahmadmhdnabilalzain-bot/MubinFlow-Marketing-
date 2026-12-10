@@ -76,35 +76,41 @@ read, what you do about brand terms and who owns each part.
 
 ## Questions
 
-Q1
+### Q1: How does a TikTok creator authorise a Spark Ad, and what cannot be
+changed afterwards?
 
-Q2
+### Q2: What are the two kinds of Meta partnership ad permission, and who can
+withdraw them?
 
-Q3
+### Q3: Which Spark Ad limits does the pack give?
 
-Q4
+### Q4: Which Meta form type adds a review step, and what does Google offer to
+confirm a number on a lead form?
 
-Q5
+### Q5: At what junk rate is a lead segment paused, and over how many leads?
 
-Q6
+### Q6: Can a platform credit cover fake form entries typed by a person?
 
-Q7
+### Q7: Is the plain imperative acceptable in Gulf Arabic ad copy? Where not?
 
-Q8
+### Q8: (question text could not be separated from its answer; skip this item)
 
-Q9
+### Q9: Google headline and description limits for Arabic, and what may not
+appear in ad text?
 
-Q10
+### Q10: Who attends a platform rep meeting, and what does the agent produce?
 
-Q11
+### Q11: How much of a channel budget may a rep-suggested test take?
 
-Q12
+### Q12: What is the rule of thumb for people per cell in a two-cell test?
 
-Q13
+### Q13: Rimal's sale price is AED 110.40 with unchanged costs and AED 5.45
+refusal cost. What is contribution and break-even return?
 
-Q14
+### Q14: Where do White Friday dates come from in the pack?
 
-Q15
+### Q15: What must be on record before a regulated-sector ad is built live?
 
-Q16
+### Q16: Where do marketplace ad set-up and outdoor buying live, and what does
+the PPC agent own?
 

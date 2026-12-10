@@ -131,69 +131,79 @@ return.
 
 ## Questions
 
-Q1
+### Q1: What is the minimum conversion history Google gives for Target ROAS on
+Search and Shopping, and for Demand Gen?
 
-Q2
+### Q2: How many weekly conversions does Meta recommend for goal-based bidding,
+and is the goal guaranteed?
 
-Q3
+### Q3: A platform reports a CPA of AED 46 and the over-claim is 1.41. The
+allowable CPA is AED 59.84. What target do you set in the platform?
 
-Q4
+### Q4: Which LinkedIn bidding strategy has no bid and is charged by impression?
 
-Q5
+### Q5: Which Meta audience settings are hard controls under Advantage+
+audience?
 
-Q6
+### Q6: When is a daily budget too small for an automated target CPA?
 
-Q7
+### Q7: (question text could not be separated from its answer; skip this item)
 
-Q8
+### Q8: Rimal's first-order CAC is AED 80 and contribution AED 53.59. How many
+orders pay it back?
 
-Q9
+### Q9: Tharwa's contribution per client over its life and the cost per client
+at the AED 900 ceiling?
 
-Q10
+### Q10: Which cohort is the base for LTV?
 
-Q11
+### Q11: What are the first three asks in a platform meeting brief?
 
-Q12
+### Q12: May the agent attend or negotiate with a platform rep?
 
-Q13
+### Q13: How much of a channel may a credit or beta take?
 
-Q14
+### Q14: What is the unmatched share above which tracking is fixed before any
+decision?
 
-Q15
+### Q15: What is the key to dedupe leads, and what time and tax basis does the
+sheet use?
 
-Q16
+### Q16: Does the pack have a GA4, CRM or Looker Studio connector?
 
-Q17
+### Q17: Why group leads by creation month and not close month?
 
-Q18
+### Q18: What are the six pages of the board and CMO pack?
 
-Q19
+### Q19: Who presents the board pack?
 
-Q20
+### Q20: Why is a platform-reported ROAS of 3.0 shown as 2.13 to a board?
 
-Q21
+### Q21: How many points go in a review note, and what else does it hold?
 
-Q22
+### Q22: What does the monthly pattern sheet for the coach hold?
 
-Q23
+### Q23: Who coaches the specialists?
 
-Q24
+### Q24: What must be settled before signing a performance fee?
 
-Q25
+### Q25: Who should own the ad accounts, and why?
 
-Q26
+### Q26: What VAT rate shows on agency fees and re-billed media?
 
-Q27
+### Q27: What are the SKAdNetwork conversion windows?
 
-Q28
+### Q28: What cap does a fully automated campaign start with, and when does it
+roll back?
 
-Q29
+### Q29: What is Rimal's break-even ad cost of sale on a AED 62 bag, and the
+launch target?
 
-Q30
+### Q30: How do you score a test idea and what runs first?
 
-Q31
+### Q31: When does the optimisation goal switch to the qualified event?
 
-Q32
+### Q32: (question text could not be separated from its answer; skip this item)
 
-Q33
+### Q33: What must an email-campaign report show, and why not opens?
 

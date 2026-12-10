@@ -79,33 +79,36 @@ sampled frames from the bench's preview encode. Answer.
 
 ## Questions
 
-Q1
+### Q1: Who does a hard roto of a hand and steam, and what does the agent write?
 
-Q2
+### Q2: What is the accept test for a returned matte?
 
-Q3
+### Q3: What does a senior check before a returned file is looked at?
 
-Q4
+### Q4: When is the third return on one task a stop?
 
-Q5
+### Q5: Which enlargement factor usually survives and what is the round-trip
+floor?
 
-Q6
+### Q6: Who repairs a hero or real person's face?
 
-Q7
+### Q7: What is the difference between a grade and a relight?
 
-Q8
+### Q8: Nuke Roto or RotoPaint: what is the difference?
 
-Q9
+### Q9: What are After Effects Content-Aware Fill's methods and what is its
+output?
 
-Q10
+### Q10: In what order is a layered still built, and in what form is the
+product?
 
-Q11
+### Q11: A client in the room asks for a bigger pack. What is the answer?
 
-Q12
+### Q12: Can the agent attend a client review?
 
-Q13
+### Q13: After a bench re-render, what is written about Content Credentials?
 
-Q14
+### Q14: Why can a re-render break a manifest?
 
-Q15
+### Q15: What does the agent measure after a preview encode, and what can't it?
 

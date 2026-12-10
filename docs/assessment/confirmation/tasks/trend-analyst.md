@@ -76,27 +76,27 @@ days from 4 posts each, one source kind only. Write its row.
 
 ## Questions
 
-QB1
+### QB1: (question text could not be separated from its answer; skip this item)
 
-QB2
+### QB2: (question text could not be separated from its answer; skip this item)
 
-QB3
+### QB3: (question text could not be separated from its answer; skip this item)
 
-QB4
+### QB4: (question text could not be separated from its answer; skip this item)
 
-QB5
+### QB5: (question text could not be separated from its answer; skip this item)
 
-QB6
+### QB6: (question text could not be separated from its answer; skip this item)
 
-QB7
+### QB7: (question text could not be separated from its answer; skip this item)
 
-QB8
+### QB8: (question text could not be separated from its answer; skip this item)
 
-QB9
+### QB9: (question text could not be separated from its answer; skip this item)
 
-QB10
+### QB10: (question text could not be separated from its answer; skip this item)
 
-QB11
+### QB11: (question text could not be separated from its answer; skip this item)
 
-QB12
+### QB12: (question text could not be separated from its answer; skip this item)
 

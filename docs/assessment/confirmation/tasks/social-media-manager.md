@@ -124,55 +124,63 @@ what you report, what you refuse.
 
 ## Questions
 
-Q1
+### Q1: What default split of slots between reach, trust and action does the
+pack use, and what caps the action posts?
 
-Q2
+### Q2: Where must a search keyword appear in a short video?
 
-Q3
+### Q3: How many hashtags does Instagram allow now?
 
-Q4
+### Q4: (question text could not be separated from its answer; skip this item)
 
-Q5
+### Q5: How many micro-assets should a pillar asset yield and how many moments
+do you mark first?
 
-Q6
+### Q6: The agent cannot be on set. What does it hand a producer for a short
+video?
 
-Q7
+### Q7: How often should a talking-head video change visually, and what is the
+hook window?
 
-Q8
+### Q8: What do the YouTube retention report need before they show key moments?
 
-Q9
+### Q9: When is a post a winner in the analytics ladder?
 
-Q10
+### Q10: How many items can an Instagram carousel hold, and what does Instagram
+crop to?
 
-Q11
+### Q11: Which thumbnail ratio for a YouTube video and for a Short?
 
-Q12
+### Q12: YouTube live in both formats: what is the default and when do the
+vertical metrics arrive?
 
-Q13
+### Q13: Who must be present on a live besides the host?
 
-Q14
+### Q14: A track is licensed for organic posts. Can it run in a Spark Ad?
 
-Q15
+### Q15: Which music library do TikTok business accounts use?
 
-Q16
+### Q16: Which uses of AI are never allowed for people in client posts?
 
-Q17
+### Q17: How many attempts per step may media generation make?
 
-Q18
+### Q18: Who can be the face of a video, and what does a generated presenter
+never stand in for?
 
-Q19
+### Q19: What are Spark Ads' limits on length and account count?
 
-Q20
+### Q20: Is TikTok Shop available to UAE sellers?
 
-Q21
+### Q21: What should the first DM of a keyword funnel contain?
 
-Q22
+### Q22: Which parts of an idea are localised rather than translated?
 
-Q23
+### Q23: How big a contingency does a production budget carry?
 
-Q24
+### Q24: How long should the content queue hold at minimum, and how many reserve
+posts per month?
 
-Q25
+### Q25: How is a creator's paid post labelled?
 
-Q26
+### Q26: How is a rival's public figure reported in the social report?
 

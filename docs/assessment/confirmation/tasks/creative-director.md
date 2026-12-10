@@ -77,29 +77,29 @@ with the word "summer" removed nothing is left. The junior says it
 
 ## Questions
 
-Q1: what are the four parts of a role's standard page?
+### Q1: what are the four parts of a role's standard page?
 
-Q2: when does a repeated fault become a coaching failure?
+### Q2: when does a repeated fault become a coaching failure?
 
-Q3: how many coaching rungs are there, and what is rung 3?
+### Q3: how many coaching rungs are there, and what is rung 3?
 
-Q4: who decides to hire staff or a freelancer over 90 days?
+### Q4: who decides to hire staff or a freelancer over 90 days?
 
-Q5: how many candidates, from how many sources, and what do you ask
+### Q5: how many candidates, from how many sources, and what do you ask
 
-Q6: what payment pattern and what refusals for a new vendor?
+### Q6: what payment pattern and what refusals for a new vendor?
 
-Q7: which four scores go in a vendor record?
+### Q7: which four scores go in a vendor record?
 
-Q8: what does Effie judge, and what can a category have?
+### Q8: what does Effie judge, and what can a category have?
 
-Q9: which body's criteria could the pack not read?
+### Q9: which body's criteria could the pack not read?
 
-Q10: what three lines go in a `review-decision` for craft standard?
+### Q10: what three lines go in a `review-decision` for craft standard?
 
-Q11: when may a piece be called award-winning?
+### Q11: when may a piece be called award-winning?
 
-Q12: name the three tests run before beauty on an idea.
+### Q12: name the three tests run before beauty on an idea.
 
-Q13: what is each of Higgsfield, Google and ElevenLabs for in the
+### Q13: what is each of Higgsfield, Google and ElevenLabs for in the
 

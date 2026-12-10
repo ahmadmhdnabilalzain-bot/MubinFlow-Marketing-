@@ -77,31 +77,38 @@ Prepare the leadership side: language, meeting, timing and review.
 
 ## Questions
 
-Q1
+### Q1: What range does UAE labour law set for the contract notice period?
 
-Q2
+### Q2: How is the end-of-service gratuity of a full-time foreign worker set,
+and what is the cap?
 
-Q3
+### Q3: What are the probation limits in the pack's checklist?
 
-Q4
+### Q4: How long may a non-compete run after the contract ends?
 
-Q5
+### Q5: What must the agent never claim to have done in a hiring case?
 
-Q6
+### Q6: What may the standing price band include by default, and what is never
+inside it?
 
-Q7
+### Q7: Who attends a pitch with a fee above AED 20,000 a month, and may an
+avatar present?
 
-Q8
+### Q8: What is the score needed to run a new service line pilot, and the
+minimum demand score?
 
-Q9
+### Q9: What are the stage gates for entering Saudi Arabia in the pack?
 
-Q10
+### Q10: What must happen before a new tool is bought?
 
-Q11
+### Q11: How many native reviewers does the pack start with per 20 Arabic pieces
+a week?
 
-Q12
+### Q12: What shape does coaching follow, and what does the manager state at the
+end?
 
-Q13
+### Q13: What is the entry test for a regulated or luxury sector?
 
-Q14
+### Q14: In the positioning case, which lines fall below the floor and what
+happens to brand identity?
 

@@ -73,23 +73,30 @@ impersonal or masculine singular.
 
 ## Questions
 
-Q1
+### Q1: A caption uses the masculine singular imperative, اطلب الآن, and the
+sheet allows it in captions and on buttons. Is it a finding? Where is it not
+used?
 
-Q2
+### Q2: Why does a wrong spelling stay out of visible copy even when people
+search it?
 
-Q3
+### Q3: How are words joined in an Arabic hashtag, and what character must never
+sit inside it?
 
-Q4
+### Q4: Where do the Arabic brand name and the Latin handle each go on a
+profile?
 
-Q5
+### Q5: What does a YouTube description do with hashtags?
 
-Q6
+### Q6: What does Google advise for a site with Arabic and English versions?
 
-Q7
+### Q7: Which register is a button in? A tax page? A voice-over by default?
 
-Q8
+### Q8: How large is the native-reader sample for Gulf lines, and what happens
+when more than two in ten change?
 
-Q9
+### Q9: What does a term-base row need before it is applied?
 
-Q10
+### Q10: When is a fault "recurring", and how many causes go in one coaching
+note?
 

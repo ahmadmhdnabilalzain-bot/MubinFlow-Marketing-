@@ -93,47 +93,53 @@ wait for the permit?" Task: answer and set what gates each task.
 
 ## Questions
 
-Q1
+### Q1: What are the four lists of a scope baseline, and what rule makes a plan
+not ready?
 
-Q2
+### Q2: A client approver is silent after a review request. Is that acceptance?
 
-Q3
+### Q3: Which four questions pick a methodology?
 
-Q4
+### Q4: How long is the Daily Scrum, and what is the timebox for planning in a
+one-month sprint?
 
-Q5
+### Q5: Name the three blending rules for a hybrid project. Expected: one
+calendar; one definition of done; one change route. File:
+frameworks/methodology-choice.md ### Q6 In tender costing, how do you size
+contingency, and where is it shown?
 
-Q6
+### Q6: In tender costing, how do you size contingency, and where is it shown?
 
-Q7
+### Q7: What management time percentage starts a costing, and what replaces it?
 
-Q8
+### Q8: You lack the agency rate card. What do you do in a costing?
 
-Q9
+### Q9: What are the four feedback classes and which one goes to change control?
 
-Q10
+### Q10: When does the third-round rule apply, and what happens?
 
-Q11
+### Q11: What forecast variances are green, amber and red?
 
-Q12
+### Q12: How do you compute forecast at completion?
 
-Q13
+### Q13: Who recognises revenue, and what do you supply?
 
-Q14
+### Q14: Can the Project Manager book a supplier? What does it produce?
 
-Q15
+### Q15: When does a supplier quote need a reason?
 
-Q16
+### Q16: What is the difference between a risk and an issue, and which sheet
+holds each?
 
-Q17
+### Q17: At what load does the portfolio view escalate, and to whom?
 
-Q18
+### Q18: What does a delivery stakeholder map hold for each approver?
 
-Q19
+### Q19: How soon are minutes sent, and what is binding?
 
-Q20
+### Q20: What is the master and adaptation rule for a Gulf plan?
 
-Q21
+### Q21: Who does the in-person part of a live event, and what do you prepare?
 
-Q22
+### Q22: Does the creator permit gate the creator brief?
 
