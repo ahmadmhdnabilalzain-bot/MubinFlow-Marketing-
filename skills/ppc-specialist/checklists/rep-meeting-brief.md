@@ -12,6 +12,14 @@ check, the dated notes on programmes and the way to weigh an offer; this
 template is the paid-account side: facts, questions, tests, record.
 
 Rules for the meeting [judgment]:
+- The optimisation score is a diagnostic, not a KPI: it measures
+  adherence to the platform's list, not business results. Accept a
+  step on it only if it passes our test.
+- The rep gains from a rise in spend or a switch to the platform's
+  automation: write that in the log's "Gains whom" column every time.
+- The brief carries only numbers the account or client supplied. If a
+  figure is missing, write "not supplied: pull it from the account",
+  never an estimate.
 - Nothing is accepted in the room. Every recommendation becomes a
   testable claim, a test and a read date.
 - No login, card, billing change or budget raise is agreed on a call.

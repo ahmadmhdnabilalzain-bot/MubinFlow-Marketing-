@@ -47,11 +47,12 @@ strategy cadence.
   page read for this pack. [unverified]
 - Carousels hold up to 20 items; all crop to the first item's ratio.
   [S54]
-- Caption hashtags: the current limit is 30 per the
-  [platform specs pack](../../platform-specs/SKILL.md) (its Instagram
-  file, from the platform's page). Press reports Instagram will cut it
-  to five; that is reported, not on the platform's page. [S65] Plan
-  for five or fewer.
+- Caption hashtags: five at most, the rule announced in December 2025
+  (Social Media Today quoting Instagram, 2025-12-18). [S65] Use five
+  in every plan and client line. The older 30 in the platform specs
+  pack is superseded here. [unverified: no Instagram help page read
+  for this pack; before any client line that cites the rule, open
+  Instagram's help page on hashtags and note its date]
 - Tune your algorithm: Instagram's Help Center says people can
   personalise the suggested content in Reels, Explore and Feed by tuning
   their algorithm, on the iPhone and Android apps. [S146] Consequence: a

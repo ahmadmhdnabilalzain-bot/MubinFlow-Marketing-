@@ -109,6 +109,26 @@ Hypothesis, element, pages (variant and control, counts), metric, start
 date, end date, minimum effect, decision rule, change implemented,
 result with interval, decision, date rolled out, owner.
 
+## Judging a test case on one screen
+
+Check each line against the case before any verdict; name the ones the
+case fails. [judgment]
+
+1. One change only? A second edit (a body rewrite beside a title)
+   hides which one worked.
+2. At least 20 pages an arm, and at least 1,000 organic clicks a week
+   in the variant arm? Thirty pages in total is below the line.
+3. Arms split by stratified traffic bucket, not by category.
+4. At least 8 weeks of pre-period that the model fits within error.
+5. At least 4 weeks of test; titles are reprocessed over days to
+   weeks, and no test across a core update rollout (end plus a week).
+6. Causal-model interval, not a raw before and after; seasonality
+   checked against the control arm.
+7. Minimum effect and decision rule written before launch.
+8. No different page shown to Googlebot (no cloaking).
+A case that fails lines 2 and 3 is "roll out with monitoring", not a
+test; say so and give the monitoring plan.
+
 ## Who implements
 
 The agent writes the spec; the web-developer applies the change in the

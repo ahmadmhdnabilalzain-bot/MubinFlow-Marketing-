@@ -37,6 +37,10 @@ Four kinds, treated differently [judgment]:
 2. Compute the junk rate by source: form, ad, placement, hour. A
    segment with more than 40% junk across 50 leads is paused, not the
    account ([invalid traffic](../frameworks/invalid-traffic.md)).
+   Count junk, never guess it: junk rate = leads marked junk divided
+   by all leads in the segment, over the stated dates. State it as
+   "junk 23 of 60 leads (38 per cent), 1 to 14 March, form A"; with
+   fewer than 50 leads in a segment, call it a lead, not a rate.
 3. Test the cheap signals on the export, in this order [judgment]:
    - Same phone or email twice, or numbers in a run (050 123 4561,
      ... 4562).

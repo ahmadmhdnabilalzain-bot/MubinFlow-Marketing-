@@ -41,7 +41,9 @@ Verified: 2026-12-10
    when to use, when not, content limits, RTL behaviour, a11y notes.
 6. **Map to the platform.** See
    [no-code and CMS builds](../playbooks/no-code-and-cms-builds.md).
-   Done when each token has a named home in the build.
+   Done when each token has a named home in the build (a `theme.json`
+   key, a Webflow variable, a `config/settings_schema.json` setting)
+   and the staff hand-over names where each lives and who may edit it.
 7. **Set governance.** Who may add a token or component, how it is
    versioned, and how the client's staff are told. Done when the
    rule is one paragraph in the hand-over notes.

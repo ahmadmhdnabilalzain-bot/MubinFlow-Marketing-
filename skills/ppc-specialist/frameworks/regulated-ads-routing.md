@@ -38,6 +38,10 @@ given: the client's expert and the regulator decide.
 7. Targeting: no audience built on a sensitive attribute; customer
    lists only with consent on record ([audiences](audiences.md)).
 8. Run the sign-off checklist; keep the approval ids in the build.
+   The build record names, per ad: the regulator's approval id (or
+   "none required, per the client's counsel"), the expert's name and
+   the date they signed the claims list. An ad with either blank is
+   not built live.
 
 ## Decision points
 

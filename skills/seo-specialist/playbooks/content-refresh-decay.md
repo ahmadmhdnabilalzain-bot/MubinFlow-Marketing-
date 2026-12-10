@@ -35,6 +35,13 @@ warns against changing dates without real changes. [S28][S128]
      Merge ([pruning](../frameworks/pruning-consolidation.md)).
    Done when every flagged page has one class.
 
+When the brief gives only a percentage and no data, state no position,
+impression or competitor fact. List the pulls (page clicks, impressions
+and position by quarter; the queries lost; the live results page; the
+change log for the period), then classify. Keep the URL in every
+action: refresh in place, never publish a new page for the same query.
+The worked example's figures belong to that example only.
+
 ## Step 2: choose the action (apply in order)
 
 1. Time-sensitive facts wrong (a tax rate, a price, a regulation, a

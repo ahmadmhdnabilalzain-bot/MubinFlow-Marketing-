@@ -50,6 +50,12 @@ creative and landing page. A plan that fails step 1 is returned.
   ([unit economics](../frameworks/unit-economics.md)), not last
   month's result. A change of more than 15 to 20 per cent in one step
   is a restart of learning [judgment].
+- [ ] Compare a platform goal with platform terms, never with the real
+  cost. Worked line: allowable CPA 59.84 divided by the over-claim
+  ratio 1.41 gives a goal of about AED 42 in platform terms; a goal of
+  60 in the platform would mean a real cost near AED 85. A goal of 40
+  is near that ceiling, so its fault is sitting below today's real
+  figure, not being too high. State which basis each number is on.
 - [ ] Daily budget is at least about 10 times the target CPA
   [judgment]; below it the learner starves.
 

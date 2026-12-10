@@ -11,10 +11,10 @@ words in captions, titles and profile fields; hashtags are one input.
 
 - Instagram: keywords and hashtags in the caption count for search; put
   them in the caption, not in a comment. [S62] Relevant trending tags
-  can help; irrelevant ones can reduce distribution. [S63] The current
-  limit is 30 per the [platform specs pack](../../platform-specs/SKILL.md)
-  (from the platform's page); press reports a cut to five, which is
-  reported, not on the platform's page. [S65] Plan three to five.
+  can help; irrelevant ones can reduce distribution. [S63] The limit
+  is five per caption (announced December 2025, 2025-12-18). [S65]
+  One number: five. The 30 in the platform specs pack is the older
+  figure. [unverified: confirm on Instagram's own help page]
 - TikTok: captions, sounds and hashtags are part of the video
   information used for recommendation. [S79][S80]
 - Pinterest: keywords in titles, descriptions, boards and URLs, in

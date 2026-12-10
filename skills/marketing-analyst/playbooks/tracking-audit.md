@@ -1,5 +1,9 @@
 # Playbook: audit tracking
 
+One-line answer to "who runs the test order?": a person does, from the
+agent's script, and the thank-you page refresh must not fire `purchase`
+again (see the validation protocol below).
+
 ## Trigger
 New account, numbers that disagree beyond tolerance, a sudden step
 change, a site rebuild, a consent banner change, or quarterly.

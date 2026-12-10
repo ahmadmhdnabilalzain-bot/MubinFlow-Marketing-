@@ -63,6 +63,17 @@ profile visits and attributed traffic.
 
 Rimal Roastery, two reels: A has 18,000 views, 40 saves, 12 profile
 visits, 3 taps; B has 6,000 views, 210 saves, 95 profile visits, 31
-taps. Median of the last eight reels: 9,000 views. B loses on reach and
-wins on value, interest and outcome: make a series like B; test its
-hook with wider appeal; A is entertainment, keep one a month.
+taps. Median of the last eight reels: 9,000 views. Per view, A saves
+0.2 per cent and taps 0.02 per cent; B saves 3.5 per cent and taps 0.5
+per cent. Reach is the one step B loses, and a wide, weak-fit audience
+explains A's reach but is not proved by the numbers: say "likely", and
+check the audience split. For the other steps pull the account's median
+rate per view for the same format; B is the winner when it beats those
+medians in two steps including the last (taps). With no median given,
+say the winner rule cannot be run yet and list the pulls.
+
+Next reel: keep B's narrow promise, its payoff and its call to action.
+Change only the first frame and first line, to fix the 3-second drop
+(45 per cent of A leave); never widen B's promise: wider appeal bought
+A its reach without the value. Test one hook change at a time, read
+it after the read date. A is entertainment: keep one a month.

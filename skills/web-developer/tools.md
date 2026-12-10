@@ -152,8 +152,8 @@ reads, web search and fetch, and artifacts.
 - Use: where clicks, scrolls and rage clicks fall; recordings of
   sessions; consent mode exists. [S207]
 - Agent: reads exports and notes a person supplies; never installs one
-  on a live site alone. See
-  [iterate from data](playbooks/iterate-from-data.md).
+  on a live site alone. What may be recorded at all is the recording
+  rule in [iterate from data](playbooks/iterate-from-data.md).
 
 ### Usability testing and card sorting tools
 - Use: moderated or unmoderated tests, card sorts, tree tests. [S183]
