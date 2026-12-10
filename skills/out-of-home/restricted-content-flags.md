@@ -73,5 +73,8 @@ and authority disagree; a claim has no evidence on file; the category
 is food or drink in Abu Dhabi; a licence line cannot fit at legible
 size. Say what is blocked and what is ready.
 
+Site permits and the Dubai content guidelines are in compliance
+outdoor-and-site-permits.md.
+
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

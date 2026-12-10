@@ -73,6 +73,12 @@ tagged; the client's reader and the sector's approver settle them.
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.
 
+## Government lines and luxury wordmarks
+
+Official government lines and luxury house wordmarks need your review
+before they run (creative-director frameworks/sector-government.md and
+sector-luxury.md).
+
 ## Worked mini-example
 
 Draft: "عيادة سحاب: علاج نهائي لحب الشباب، نتائج مضمونة." Findings:
