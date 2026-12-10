@@ -3,7 +3,9 @@
 Every source below was opened and read on 2026-12-06. S1, S3 to S5, S7 to
 S26 were opened again on 2026-12-07 and the statements the pack takes from
 them were compared with the pages; S2, S6 and S27 were not opened again.
-S1, S24 and S28 to S30 were opened on 2026-12-10.
+S1, S24 and S28 to S41 were opened on 2026-12-10 (S39, S40 index
+pages only). Midjourney, Runway and Firefly help pages refused
+automated reading and are not sources.
 
 ## S1
 - title: OpenAI image prompting guide, GPT-Image-2.6
@@ -283,3 +285,108 @@ S1, S24 and S28 to S30 were opened on 2026-12-10.
 - tier: P
 - supports: Nano Banana 3 named the maker's best and most precise image
   model; model family list
+
+## S31
+- title: Higgsfield model catalogue (models and parameters)
+- publisher: Higgsfield, read through the host's read-only catalogue
+- url: https://console.higgsfield.ai
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: host catalogue: image, film and finishing models, fields, caps,
+  purpose lines on 2026-12-10
+
+## S32
+- title: Rate limits
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/concepts/rate-limits.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: concurrency, queue limit, 429 account_queue_full, Retry-After, same
+  idempotency key
+
+## S33
+- title: Capacity and concurrency
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/enterprise/capacity.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: account and model concurrency; worker pool sized to concurrency
+
+## S34
+- title: Webhooks
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/how-to/webhooks.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hf_webhook parameter, HTTPS endpoint, ten-second reply, payload
+  envelope
+
+## S35
+- title: Webhook security
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/enterprise/webhook-security.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Standard Webhooks headers, five-minute tolerance, dedupe by webhook-
+  id, 24-hour secret rotation
+
+## S36
+- title: Higgsfield API documentation index
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/llms.txt
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: model discovery in the console; absence from the OpenAPI file proves
+  nothing
+
+## S37
+- title: ComfyUI official documentation
+- publisher: Comfy Org
+- url: https://docs.comfy.org/index.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: open-source node-based application; desktop, Comfy Cloud, server
+
+## S38
+- title: ComfyUI server routes
+- publisher: Comfy Org
+- url: https://docs.comfy.org/development/comfyui-server/comms_routes.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: workflow posted to /prompt; prompt_id and queue number returned
+
+## S39
+- title: C2PA guidance for AI and ML
+- publisher: C2PA
+- url: https://c2pa.org/specifications/specifications/2.2/ai-ml/ai_ml.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI-ML model, training data and output content credentials; index
+  read only
+
+## S40
+- title: C2PA specifications index
+- publisher: C2PA
+- url: https://c2pa.org/specifications/specifications/2.2/index.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: specification versions 2.2 to 2.5 listed; Content Credentials
+
+## S41
+- title: n8n documentation
+- publisher: n8n
+- url: https://docs.n8n.io/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: fair-code licensed workflow automation tool with AI features
