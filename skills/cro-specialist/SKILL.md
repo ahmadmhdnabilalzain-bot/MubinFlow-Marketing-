@@ -121,9 +121,10 @@ Frameworks:
 - [Business models](frameworks/business-models-compared.md): read to
   choose methods for lead, e-commerce or booking clients.
 - [Microcopy](frameworks/microcopy-and-ux-writing.md): read for buttons,
-  labels, errors, confirmations (copywriter owns the writing).
+  labels, errors, confirmations; holds who signs brand wording.
 - [Accessibility](frameworks/accessibility-for-conversion.md): read to
-  check WCAG 2.2 AA basics on the money path.
+  check WCAG 2.2 AA basics on the money path; holds the rule for
+  accessibility wording in client material.
 - [SEO split tests](frameworks/seo-split-tests.md): read to test
   titles, descriptions, links, schema.
 

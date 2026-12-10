@@ -5,23 +5,36 @@ Verified: 2026-12-10.
 Use when auditing a page, writing a `landing-page-spec` or reviewing a
 build. Accessibility is a conversion issue: a visitor who cannot read
 the button, reach the field or hear the error does not buy. The target
-here is WCAG 2.2 level AA [S95] as a quality bar the page is checked
-against. Never write that a page "is compliant" or "meets the law":
-only a named person with a full audit can say what was checked.
+here is WCAG 2.2 level AA [S95] as a quality bar we work towards.
+Never write that a page "is compliant" or "meets the law": only a
+named person with a full audit can say what was checked.
+
+## Wording in client material (one rule)
+
+Say "checked against" a standard only for the checks actually done,
+and name them: "contrast and tap target measured on the five key
+screens; keyboard, zoom, Arabic and screen-reader passes not done".
+Before a full audit the line may only be: "We design towards WCAG 2.2
+AA; an audit has not been done." Never "WCAG 2.2 AA checked",
+"accessible", "compliant" or "meets the law" in a brochure, proposal
+or page. Log each check with who did it and the date.
 
 ## What a senior does, in order
 
 1. Check the five blockers on the money path first (below), on a phone,
    in both languages. A blocker on the path outranks any copy test.
 2. Run the machine checks, then the hands-on checks; machines find
-   about a third of problems at best [judgment], so never stop at a
-   score.
+   only part of the problems, and no share is held here: do not quote
+   one in client material. [unverified; to check: the vendor and
+   public-body studies of what automated tools detect] Never stop at
+   a score.
 3. Write each finding as: criterion, where, who it stops, fix, owner.
 4. Add the fix to the backlog with its ICE score, or ship it straight
    when it is a defect and not a preference
    ([backlog](../playbooks/hypotheses-and-backlog.md)).
 5. Refuse: a "fix" that adds an overlay widget and calls the page
-   done; overlays do not repair the markup [judgment].
+   done; an overlay sits on top of the page and leaves the markup as
+   it was, so keyboard and screen-reader faults remain. [judgment]
 
 ## The five blockers on the money path
 

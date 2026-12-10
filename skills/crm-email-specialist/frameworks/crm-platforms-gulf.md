@@ -99,8 +99,11 @@ Salesforce
    contracts and ask counsel (see the
    [compliance pack](../../compliance/SKILL.md)). If yes, shortlist
    Salesforce (Hyperforce UAE) and Zoho (UAE data centres), and drop
-   HubSpot [S83][S84][S82]. Done when the answer is written with its
-   source.
+   HubSpot [S83][S84][S82]. Braze and MoEngage list no UAE data
+   centre either; MoEngage's Singapore centre is closed to new
+   onboarding, so it is not an option for a new account
+   ([Braze and MoEngage](platform-braze-moengage.md)). Done when the
+   answer is written with its source.
 2. Count users who will log in daily. Under about 5: a flat-price
    tool fits [judgment]; over 25: per-user pricing needs a quote.
 3. Name the lead sources that must arrive in the CRM: portals, ads,

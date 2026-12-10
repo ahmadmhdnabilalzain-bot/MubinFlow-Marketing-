@@ -105,6 +105,24 @@ Silence reads as unawareness; panic reads as unprofessional. [judgment]
 - Hiding a bad month in the appendix. Detect: bad news after screen one.
 - No decision asked. Detect: the report ends with "FYI".
 
+## Worked example: the message after a bad month (Daleel Home Care)
+
+Never refuse an angry owner's number; give a conditional range and no
+date. Lead with leads, not clicks. [judgment: range]
+
+"Hassan, last month we lost about [x] enquiry leads from Al Ain (from
+the form and call records; clicks fell 22 per cent). Cause: a rule on
+the site told Google to skip the Al Ain pages for nine days; it was
+removed on [date] and checked on the live site. Recovery: if Google
+re-reads the pages as expected, most of the lost visits should return
+in about two to six weeks, so a range of [low] to [high] leads a
+month, and it will be slower if re-reading is slow; I cannot give a
+date. To stop a repeat: no site release goes out without a robots
+check, and an alert fires if indexed pages drop 10 per cent in a
+week. Decision needed: approve the release check by [date]."
+
+Placeholders stay until the lead and call records are pulled.
+
 ## Worked example: the message to Tharwa's managing partner
 
 "Hessa, non-brand clicks rose 24 per cent in November (331 to 410) and

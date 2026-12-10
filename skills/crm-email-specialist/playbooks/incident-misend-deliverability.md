@@ -131,8 +131,10 @@ rise (Apple Mail inflates opens) are the other signals [judgment].
 
 ## 8. Fix the process (within five working days)
 
-Blameless review, one page: timeline; the fault class; the control
-that would have caught it; the owner and date. Standard controls
+Blameless review, one page, dated within five working days: timeline;
+the fault class; the control that would have caught it; the owner and
+date. Complaint lines to cite in the note: target under 0.10 per cent,
+never 0.30 per cent (Gmail user-reported spam rate). Standard controls
 [judgment]:
 - Lock the audience at approval: at send time the live count must be
   within 2 per cent of the signed count or the send holds.

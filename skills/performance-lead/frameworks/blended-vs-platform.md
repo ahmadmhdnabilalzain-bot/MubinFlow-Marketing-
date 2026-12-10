@@ -22,6 +22,13 @@ sum of platform claims therefore exceeds real orders.
   create demand ([demand capture](demand-creation-capture.md)).
 - **Modelled and delayed conversions.** Recent days are incomplete and
   later restated; read performance with a lag.
+- **Apple app installs (SKAdNetwork).** Postbacks come in up to three
+  windows (days 0 to 2, 3 to 7, 8 to 35); the first arrives 24 to 48
+  hours after its window ends, later ones 24 to 144 hours. A read
+  before then is incomplete, not broken. These are not the 24-hour
+  view and 30-day click windows of a web ad. Detail:
+  `skills/app-marketing/skan-adattributionkit.md`, which holds the
+  sources.
 - **Different definitions.** One platform counts a lead form, another
   a purchase, a third a call. The totals do not add.
 

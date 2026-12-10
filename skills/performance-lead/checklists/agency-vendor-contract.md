@@ -29,7 +29,9 @@ Marks: `[M]` must be settled before signing; the rest are notes.
   performance fee. A percentage of spend gives an incentive to raise
   spend; pair it with caps and the guardrails in this pack. A
   performance fee names the counted outcome (qualified leads or
-  delivered orders on the business side, not platform claims).
+  delivered orders on the business side, not platform claims). Any
+  fee on spend carries a written cap and an approval limit above it;
+  a fee that has neither is returned to the client's owner.
 - [M] Media is billed at cost or with a stated mark-up; any rebate,
   volume discount, credit or incentive earned on the client's media is
   disclosed and who keeps it is written [S28][S29].

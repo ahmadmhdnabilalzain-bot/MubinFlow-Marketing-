@@ -52,7 +52,9 @@ why. Do not change a design on a heatmap alone. [judgment]
 - Read a trend over four weeks; ignore single-day moves under about
   20% on low traffic. [judgment]
 - Session-recording sample: watch at least 20 sessions of the located
-  segment before naming a cause. [judgment]
+  segment before naming a cause, but only where the
+  [recording rule](#privacy-rules-for-behaviour-tools) allows
+  recording the page at all. [judgment]
 - A/B results: do not stop early; sample ratio mismatch means stop
   and check.
 
@@ -62,7 +64,13 @@ why. Do not change a design on a heatmap alone. [judgment]
   form fields, payment pages and anything medical; load them only
   after analytics consent; list them in the tag register. See
   [consent and trust](../frameworks/consent-and-trust-design.md).
-- Never record a healthcare or finance form page.
+- **Recording rule (the one rule; others point here).** On any page
+  with health, payment or identity fields, never record: no session
+  recording, and no heatmap that captures field content. Use
+  tester-run sessions with consent, funnel data and the form's own
+  error counts instead. On every other page, record with all inputs
+  masked by default and unmask nothing. The 20-session sample applies
+  only to pages that pass this rule.
 
 ## How this agent gets the result
 
