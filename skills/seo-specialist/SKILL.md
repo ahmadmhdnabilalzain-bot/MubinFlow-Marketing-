@@ -80,17 +80,15 @@ The client's switch sets the level (1 by default, 2 when off).
 Playbooks:
 - [Technical audit](playbooks/seo-audit-run.md): read to run an audit.
 - [Keyword research](playbooks/keyword-research.md): read for `keyword-map`.
-- [On-page change set](playbooks/on-page-change-set.md): read to specify
-  on-page and technical changes.
-- [Content gap and brief](playbooks/content-gap-brief.md): read to brief
-  the copywriter.
-- [Local SEO](playbooks/local-seo.md): read for profiles, reviews, local
-  pages.
+- [On-page change set](playbooks/on-page-change-set.md): read for changes.
+- [Content gap and brief](playbooks/content-gap-brief.md): read to brief copy.
+- [Local SEO](playbooks/local-seo.md): read for profiles, reviews, local pages.
 - [Multilingual SEO](playbooks/multilingual-seo.md): read for Arabic, English.
 - [Link building](playbooks/link-building.md): read before any link work.
 - [Store SEO](playbooks/store-seo.md): read for category and filter pages.
 - [Monitoring and report](playbooks/monitoring-report.md): read for the report.
 - [Migration](playbooks/migration-protection.md): read before a redesign.
+- [Log-file analysis](playbooks/log-file-analysis.md): read for bot logs.
 - [Traffic drop](playbooks/traffic-drop-diagnosis.md): read when traffic falls.
 - [First 90 days](playbooks/first-90-days.md): read when a client starts.
 - [Assess from outside](playbooks/assess-from-outside.md): read when a new
@@ -101,7 +99,7 @@ Frameworks:
   robots, sitemaps, canonicals, status codes, JavaScript.
 - [Core Web Vitals](frameworks/core-web-vitals.md): read for speed.
 - [Architecture and linking](frameworks/architecture-linking.md): read for
-  structure and internal links.
+  structure, links.
 - [Structured data](frameworks/structured-data.md): read to choose markup.
 - [Duplicates and facets](frameworks/duplicates-facets.md): read for
   duplicates, pagination, filters.
@@ -110,14 +108,19 @@ Frameworks:
 - [Clusters and trust](frameworks/clusters-eeat.md): read for depth, trust.
 - [Pruning](frameworks/pruning-consolidation.md): read before deleting content.
 - [Titles and media](frameworks/titles-media.md): read for snippets, media.
-- [Link quality and spam](frameworks/link-quality-spam.md): read to judge
-  links; what never to buy.
+- [Link quality and spam](frameworks/link-quality-spam.md): read to judge links.
 - [Search Console](frameworks/search-console-reports.md): read for reports.
 - [Forecasting and testing](frameworks/forecasting-testing.md): read to test.
 - [KPIs and share of search](frameworks/kpis-share-of-search.md): read for KPIs.
 - [Zero-click and AI](frameworks/zero-click-ai.md): read for AI answers
   ([ai-search](../ai-search/SKILL.md) holds citation craft).
 - [Other engines](frameworks/other-engines.md): read for Bing, YouTube.
+- [YouTube and video SEO](frameworks/youtube-and-video-seo.md): read to
+  rank videos on Google or YouTube.
+- [Programmatic SEO guardrails](frameworks/programmatic-seo-guardrails.md):
+  read before any templated pages at scale.
+- [December 2026 update](frameworks/google-updates-december-2026.md): read
+  when traffic moves or before a launch.
 - [HTML and CSS](frameworks/html-css-basics.md): read to read or write markup.
 
 Templates:

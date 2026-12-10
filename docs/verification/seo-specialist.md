@@ -90,3 +90,33 @@ artifacts and versions only; values typed as the templates ask; one
 target URL per cluster; change classes drawn from the template's list
 (which now includes indexing); each change row has its change set id,
 date and first read; each link won names the page it lifted.
+
+## Mastery build (2026-12-10)
+
+Units and files:
+
+- YouTube and video SEO: `frameworks/youtube-and-video-seo.md`
+  (own-site video checklist, key moments and the Arabic language gap,
+  YouTube chapters, captions, titles, descriptions, Arabic and English
+  titles).
+- Log-file analysis, including AI-crawler traffic:
+  `playbooks/log-file-analysis.md` (bot verification, waste and
+  coverage measures, thresholds, AI-crawler reading, worked example).
+- Programmatic SEO guardrails: `frameworks/programmatic-seo-guardrails.md`
+  (policy summary, value test, staged release, build rules).
+- Dated note on the December 2026 core update:
+  `frameworks/google-updates-december-2026.md`; the traffic-drop
+  playbook and the forecasting framework now carry the 2026-12-10
+  dashboard state.
+- Sources S110 to S123, read on 2026-12-10. Evals: scenarios 14 to 22
+  and their rubric entries.
+
+Still to measure:
+
+- The 30 per cent waste line, the 70 per cent pilot index line and the
+  30-day staleness line are working judgments; check them on the first
+  real logs and pilot.
+- A YouTube translation-fields claim is tagged `[unverified]`.
+- The December 2026 core update was announced and not released at the
+  verified date; the note must be refreshed when the dashboard changes.
+- A fresh agent has not yet taken scenarios 14 to 22.

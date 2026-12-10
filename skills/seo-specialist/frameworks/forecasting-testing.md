@@ -60,8 +60,9 @@ Procedure:
 5. Record the result either way, including inconclusive.
 
 Do not test during a core update rollout; wait until it ends plus a week.
-[S32] The December 2026 core update was pre-announced and not marked
-complete at the verified date, so check the dashboard first. [S33]
+[S32] The December 2026 core update was pre-announced on 24 November
+and not yet released on 2026-12-10, so check the dashboard first. [S123]
+See [the December note](google-updates-december-2026.md).
 
 ## Failure modes
 
