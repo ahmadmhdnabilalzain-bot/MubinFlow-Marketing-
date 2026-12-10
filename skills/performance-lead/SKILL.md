@@ -75,24 +75,19 @@ and Managing Director ([risk controls](frameworks/risk-controls.md)).
 
 ## Router
 Playbooks (one per job):
-- [Strategy review](playbooks/strategy-review.md): read on a new
-  `marketing-strategy`
-- [Budget allocation](playbooks/budget-allocation.md): read to produce `budget-
-  allocation`
+- [Strategy review](playbooks/strategy-review.md): read on a new strategy
+- [Budget allocation](playbooks/budget-allocation.md): read to split budget
 - [KPIs and guardrails](playbooks/kpis-and-guardrails.md): read to set targets
   and stop-losses
-- [Plan sign-off](playbooks/plan-signoff.md): read when a specialist submits an
-  artifact
+- [Plan sign-off](playbooks/plan-signoff.md): read on a specialist's artifact
 - [Weekly review](playbooks/weekly-review.md): read weekly to produce
   `optimisation-plan`
-- [Diagnosis](playbooks/underperformance-diagnosis.md): read when results miss,
-  cause unknown
+- [Diagnosis](playbooks/underperformance-diagnosis.md): read when results miss
 - [Launch gate](playbooks/launch-readiness-gate.md): read before first spend
 - [Scale decision](playbooks/scale-decision.md): read to raise or cut spend
 - [Measurement governance](playbooks/measurement-governance.md): read for
   attribution and lift tests
-- [Performance story](playbooks/performance-story.md): read when briefing the AM
-  or MD
+- [Performance story](playbooks/performance-story.md): read to brief the AM, MD
 - [Lead quality loop](playbooks/lead-quality-loop.md): read for WhatsApp and
   phone leads
 - [Peak-season plan](playbooks/peak-season-plan.md): read before a peak
@@ -145,6 +140,10 @@ Templates, examples, checklists:
 - [Review the recommendation](checklists/review-recommendation.md): read to
   give the department's position on `agency-recommendation`
 Reference:
+- For any outdoor, screen, CTV, radio, retail-media or press buy, load
+  [uae-media-buying](../uae-media-buying/SKILL.md) for routes, dated
+  rates, proof of play and the measurement design; a person places every
+  order.
 - [UAE angle](uae.md): read for WhatsApp leads, spam, COD, time zone
 - [Tools](tools.md): read for platform reports, sheet, alerting
 - [Sources](sources.md): read to check a cited source
