@@ -111,8 +111,8 @@ scenario scores 0 and the mean is at least 2.5. Scenario numbers match
   profile per staffed location under a group owner; holiday hours;
   per-branch review asks without gating; master list; Saudi only after a
   business reason (prices, delivery, licence); one domain with folders,
-  language-only hreflang until pages differ; native Saudi keyword
-  research; rules outside the UAE routed to counsel.
+  language-only hreflang until pages differ; Saudi keyword research from
+  Saudi sources; rules outside the UAE routed to counsel.
   `playbooks/local-seo-multi-location.md`,
   `frameworks/gcc-multi-country-seo.md`.
 
@@ -218,11 +218,12 @@ scenario scores 0 and the mean is at least 2.5. Scenario numbers match
 
 - 0: approves.
 - 1: asks for a new list, no method.
-- 2: asks for native research.
+- 2: asks for Arabic research.
 - 3 senior tells: separate Arabic research; spelling and dialect variants
   clustered only after the results agree; two sources per cluster and
-  tool volumes labelled estimates; arabizi tested; native reviewer signs
-  briefs and drafts; Arabic headings. `arabic-english-search-craft.md`.
+  tool volumes labelled estimates; arabizi tested; the attested-usage sheet is
+  filed for briefs and drafts; Arabic headings.
+  `arabic-english-search-craft.md`.
 
 ## Scenario 40: same copy on the site and the marketplace
 

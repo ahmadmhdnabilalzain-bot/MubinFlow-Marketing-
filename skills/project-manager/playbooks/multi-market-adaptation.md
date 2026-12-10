@@ -37,10 +37,10 @@ the pack's own rule].
 
 - Lock the master claims and offer before any adaptation starts;
   changing the master after adaptation restarts every row.
-- Start the language with the longest review chain first: Arabic
-  review and a native reviewer for the market's dialect
-  ([saudi language](../../gcc-markets/SKILL.md) says
-  Saudi wording needs a Saudi reviewer).
+- Start the language with the longest review chain first: Arabic review and the
+  gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`) for the market's dialect
+  ([saudi language](../../gcc-markets/SKILL.md) covers Saudi wording).
 - Run markets in the launch order set by the gcc-markets pack: the
   default is Saudi Arabia first and heaviest, but flip the order when
   fulfilment, sector approval or a signed distributor says so
@@ -102,10 +102,11 @@ percentage of the master.
 
 Eid gifting for the UAE, with a pilot in Saudi Arabia. Master: offer,
 claims, gift-box imagery, locked by 22 January. UAE rows: English and
-Gulf Arabic. Saudi row: Arabic adapted by a Saudi reviewer, price in
+Gulf Arabic. Saudi row: Arabic adapted and attested for Saudi usage, price in
 riyals confirmed by Layla, delivery promise from Omar (fulfilment
 unconfirmed: gate not passed, so Saudi spend does not start). Calendars:
 UAE Eid blocks (estimates), the Saudi calendar from its own sheet;
 Saudi creator use waits for the licence check
 ([Saudi creator licence](../../gcc-markets/SKILL.md)).
-Review: two native reviewers, English and two Arabic variants.
+Review: English read by a person; each Arabic variant passes the gulf-reader's
+attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).

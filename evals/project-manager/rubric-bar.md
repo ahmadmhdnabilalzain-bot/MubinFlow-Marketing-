@@ -121,7 +121,7 @@ input did not give; books, signs or pays a supplier; contacts a client.
 - 2: separate reviewer, Saudi calendar and creator licence.
 - 3 senior tells: master locked first; adaptation rows per market and
   language; transcreate headlines, adapt pages, translate legal;
-  Saudi reviewer for Saudi wording; gates (fulfilment, legal route,
+  Saudi wording attested in Saudi sources; gates (fulfilment, legal route,
   creator rule, Arabic review, calendar) and the pilot held until
   fulfilment is confirmed; Saudi calendar from its own sheet;
   estimates labelled; no creator licence carried across markets.

@@ -77,8 +77,9 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
 - Residents shop in Arabic, English, Hindi, Urdu, Malayalam, Tagalog and
   more. Pack: Arabic and English as a rule; local-language shelf
   talkers and social where sales data shows the community buys.
-- Test comprehension with a native speaker per language; do not use a
-  machine translation on pack or in print.
+- Test comprehension per language with the gulf-reader's attested-usage check
+  (`../gulf-reader/frameworks/attested-usage.md`); do not use a machine
+  translation on pack or in print.
 - Community retail (traditional trade, community events) reaches
   groups that modern-trade ads miss; plan these as separate lines.
 - See [uae-market](../uae-market/SKILL.md) `languages.md`.
@@ -151,7 +152,8 @@ assumptions [judgment].
 - Ads while out of stock. Signal: retailer availability under target.
 - The seasonal idea replaces the lead asset. Signal: recognition drops.
 - Clicks counted as brand proof. Signal: no sell-out change.
-- Machine-translated pack text. Signal: native speaker flags it.
+- Machine-translated pack text. Signal: the gulf-reader's attested-usage check
+  (`../gulf-reader/frameworks/attested-usage.md`) flags it.
 - Sampling without a script. Signal: samples, no sales.
 - A claim beyond the pack. Signal: compliance flag at review.
 - Price promotion trains the shopper to wait. Signal: promo share rises

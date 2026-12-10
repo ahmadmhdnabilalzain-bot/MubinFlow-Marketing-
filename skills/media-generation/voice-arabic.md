@@ -14,10 +14,11 @@ viewer's report). [judgment]
 - Modern Standard Arabic (MSA) is the safe register for adverts,
   explainers, finance, health and anything a regulator may read.
   [judgment]
-- Khaleeji suits lifestyle, retail and social pieces, but only with
-  a library voice described as Gulf and confirmed by a native
-  speaker (a person) before release. Without that confirmation write
-  "dialect not verified" on the sheet and use MSA.
+- Khaleeji suits lifestyle, retail and social pieces, but only with a library
+  voice described as Gulf and passing the gulf-reader's attested-usage check
+  (`../gulf-reader/frameworks/attested-usage.md`) (Gemini transcript and accent
+  rating) before release. Without a pass write "dialect not verified" on the
+  sheet and use MSA.
 - Choose from the free library previews. A paid test line is an
   attempt (attempt-budget.md); never "test with a short line" as a
   habit.

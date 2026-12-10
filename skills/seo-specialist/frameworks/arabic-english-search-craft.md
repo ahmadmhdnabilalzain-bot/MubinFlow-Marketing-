@@ -21,9 +21,10 @@ keyword research, briefs and pages. Structure and hreflang are in
 5. Page type per query comes from the live results in that language;
    Arabic results may be thinner or dominated by directories and forums.
    [S108]
-6. Arabic copy is written by a native writer from the brief, never
-   machine-translated; machine drafts only with native rewrite and added
-   local substance. [S26][S29]
+6. Arabic copy is written in Arabic from the brief, never machine-translated;
+   machine drafts only after rewrite, a pass of the gulf-reader's attested-usage
+   check (`../../gulf-reader/frameworks/attested-usage.md`) and added local
+   substance. [S26][S29]
 
 ## Data route (no Arabic volume is exact)
 
@@ -34,18 +35,19 @@ Google Trends relative values [S86]; competitor Arabic titles; sales and
 WhatsApp wording from the client. Done when each Arabic cluster has at
 least two sources and a note of which is a guess.
 
-## Native-review step (every Arabic brief and page)
+## Attested-usage step (every Arabic brief and page)
 
 1. Brief: written in Arabic for the key parts (title ideas, headings
    in the words customers use), with the English intent for the SEO.
-2. Draft: the arabic-editor role or a named native reviewer checks
-   meaning, tone, spelling variants, numerals, and that the target
-   phrase reads naturally.
+2. Draft: the arabic-editor role checks meaning, tone, spelling variants,
+   numerals, and that the target phrase reads naturally; the gulf-reader's
+   attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`)
+   attests the dialect words and search phrases.
 3. Page: right-to-left layout, title and description in Arabic, alt
    text, markup values, slugs (percent-encoded or transliterated, set
    by rule), hreflang pair.
-4. Release: a person releases; the reviewer's name and date go in the
-   change log. Medical and tax claims also need the client's expert.
+4. Release: a person releases; their name, the date and the filed sheet go in
+   the change log. Medical and tax claims also need the client's expert.
 
 ## Failure modes
 
@@ -60,4 +62,4 @@ least two sources and a note of which is a guess.
 Two Arabic spellings of laser hair removal in Dubai share one cluster
 after both show the same results page; the target is one `/ar/` URL;
 sources: Search Console Arabic rows, autocomplete and a tool estimate
-(labelled); the native reviewer signs; Dr Reem approves medical text.
+(labelled); the attested-usage sheet is filed; Dr Reem approves medical text.

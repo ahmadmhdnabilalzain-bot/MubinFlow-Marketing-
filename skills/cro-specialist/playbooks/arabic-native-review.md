@@ -1,4 +1,4 @@
-# Playbook: native Arabic review and the client's Arabic results log
+# Playbook: Arabic attested-usage review and the Arabic results log
 
 Trigger: any Arabic page, flow, ad landing or test variant; or a
 claim that Arabic converts better or worse. Output: a review note and
@@ -9,9 +9,7 @@ hours per page.
 Why: published evidence on Arabic web conversion is thin, so
 [the evidence file](../frameworks/arabic-rtl-evidence.md) grades most
 claims C. The way to learn what works for this client's Arabic readers
-is a native review plus the client's own results, kept in one log.
-
-## What a senior does and refuses
+is an attested-usage check plus the client's own results, kept in one log.
 
 - Treats the Arabic page as its own page: own wireframe, own copy,
   own test, own review.
@@ -19,7 +17,8 @@ is a native review plus the client's own results, kept in one log.
   bilingual colleague's glance.
 - Never quotes a figure for what Arabic does to conversion; quotes
   the client's own log with its limits.
-- Refuses to ship Arabic that no native speaker has read.
+- Refuses to ship Arabic that has not passed the gulf-reader's attested-usage
+  check (`../../gulf-reader/frameworks/attested-usage.md`).
 
 ## Review route, in order
 
@@ -35,23 +34,24 @@ is a native review plus the client's own results, kept in one log.
    editor's severity ranking sets what blocks release.
 3. The copywriter checks voice and transcreation when the text was
    written, not translated.
-4. A native reader from the audience reads the live page on a phone:
-   a client staff member, a recruited reader, or the client's
-   Arabic-speaking contact. Ask them to do the task aloud, then answer
-   three questions: what is this page for, what would you do next,
-   what sounds foreign or stiff. Five to six readers from the audience
-   suit most findings [S74][S75]; fewer is a lead.
-5. Ask about cost, trust and tone in the reader's words; note
+4. Run the gulf-reader's attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`) on the live page text: two
+   blind reads, a Gemini back-translation checked against the brief, and two
+   dated sources for every dialect word, idiom and call to action. Ask what the
+   page is for, what you would do next and what sounds foreign or stiff. Where
+   the client supplies Arabic readers from the audience, five to six suit most
+   findings [S74][S75]; fewer is a lead. They add evidence; they never replace
+   the check.
    dialect cues (Gulf, Levantine, Egyptian) without ranking dialects.
 6. Record: each finding with severity, owner, fix and status. Send
    defects to the web-developer, language to the arabic-editor.
-7. After the fix, a second native read of the changed lines only.
+7. After the fix, run the check again on the changed lines only.
 
-Who is a native reviewer here: a person who reads Arabic as a first
-language and belongs to the audience (country, age, gender). A
-translator who does not use the product is not one. If nobody is
-available, write "native review not done" in the audit; do not infer
-it from the editor's pass.
+What counts as a review here: the arabic-editor's pass plus the filed
+attested-usage sheet. A translator, a bilingual colleague or a machine
+back-translation alone is not one. If the sheet is not filed, write
+"attested-usage check not done" in the audit; do not infer it from the editor's
+pass.
 
 ## The client's Arabic results log
 
@@ -87,7 +87,7 @@ For each entry:
 - Segment: Arabic-browser visitors, device mix, source mix:
 - Sessions, conversions, rate (Arabic):
 - Same-period English rate, if compared, and why it differs:
-- Native review: who (role), date, readers, severity of findings:
+- Attested-usage sheet: date, reads, severity of findings:
 - arabic-editor review: date, sheet version:
 - Decision (ship, test, hold, revert) and who made it:
 - Grade (A, B, C) and the limit in one line:
@@ -102,7 +102,7 @@ finding to another client as a rule.
 Randomise by visitor inside the Arabic-browser segment, not by site
 language. Test one Arabic element at a time (headline, button,
 digits, form order). At small traffic use the
-[low-traffic](low-traffic-pages.md) method with native readers.
+[low-traffic](low-traffic-pages.md) method with the attested-usage check.
 
 ## Failure modes
 

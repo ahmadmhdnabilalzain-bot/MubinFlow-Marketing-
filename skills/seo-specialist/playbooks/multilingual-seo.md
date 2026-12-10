@@ -62,8 +62,10 @@ the US. [S41] See [UAE](../uae.md) for `.ae` notes.
 Machine translation to create pages at scale without review is a risk:
 Google's spam policies name scaled content abuse and mention translating
 as an obfuscation technique where users get little value. [S26] Use
-machine drafts only with native review and added local substance, and
-decline mass automated translation of a catalogue as the only plan.
+machine drafts only after the gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`) and with added local
+substance, and decline mass automated translation of a catalogue as the only
+plan.
 
 ## Decision points
 

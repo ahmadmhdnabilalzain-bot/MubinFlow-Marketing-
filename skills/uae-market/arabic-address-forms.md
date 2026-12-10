@@ -67,8 +67,9 @@ in the brand's `arabic-brand-sheet`; see [languages](languages.md).
    when the Arabic editor has ticked each line.
 2. No dialect suffix (-ج, -ش) unless the brand sheet lists it.
 3. Titles match what the person uses themselves.
-4. A native Gulf reader signs off any line meant to sound Emirati; an
-   agent cannot. See [tone and imagery](tone-imagery.md).
+4. Any line meant to sound Emirati passes the gulf-reader's attested-usage check
+   (`../gulf-reader/frameworks/attested-usage.md`); an agent's own read is not
+   enough. See [tone and imagery](tone-imagery.md).
 
-Guidance for marketers, not a style authority; the native reviewer has
-the last word.
+Guidance for marketers, not a style authority; where reads and sources disagree,
+the plainer Modern Standard line wins.

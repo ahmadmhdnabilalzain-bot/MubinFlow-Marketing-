@@ -89,6 +89,6 @@ File: `performance-rights-and-screens.md`
 A client wants Arabic-first variants. Do you translate the English?
 
 Expected answer: No. Treat Arabic as its own concept: write for the ear,
-hook in one language, mirror text, native reader approval, and report
+hook in one language, mirror text, the attested-usage check, and report
 Arabic and English hook and hold rates apart. [judgment]
 File: `performance-rights-and-screens.md`

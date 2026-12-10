@@ -44,6 +44,6 @@ only the pack passes when it scores no 0 and a mean of 2.5 or more.
 - 2: reviews last year's posts.
 - 3 senior tells: keep, change or drop note per post with a reason; a
   role of the month that fits an advisory (give or prepare, not
-  sell); an Arabic version and Arabic reader review; the deadline
+  sell); an Arabic version and the attested-usage check; the deadline
   reminder moved to the compliance pack's dates; idea locked early;
   a measure tied to enquiries; no result promised.

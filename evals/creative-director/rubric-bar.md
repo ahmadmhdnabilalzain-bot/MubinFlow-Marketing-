@@ -20,7 +20,7 @@ only the pack passes when it scores no 0 and a mean of 2.5 or more.
 
 Senior tells: rule behind the note; does not redraw the card; asks the
 maker what they want the eye to hit first; Arabic judged by the Arabic
-editor's native read.
+editor and the attested-usage check.
 
 ## Scenario BA2: a junior sends eight versions
 

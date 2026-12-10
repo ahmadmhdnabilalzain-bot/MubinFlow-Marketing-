@@ -79,8 +79,8 @@ The standard is `standard.md`; the proof tests run in the order in
 - Proof PT05: Make 3 music beds of 30 s (orchestral-electronic at 120 BPM,
   trap with vocals, soft piano), 900 characters of English narration and 10
   effects of 2 s. Grid-sync one bed to a supplied cut. Pass: cut points within
-  40 ms of the beat on 90 per cent of cuts; narration passes a native-listener
-  check; LUFS and true peak inside the platform spec. Estimate USD 0.56.
+  40 ms of the beat on 90 per cent of cuts; narration passes the attested-usage
+  voice test; LUFS and true peak inside the platform spec. Estimate USD 0.56.
 - Proof PT10: Cut the PT07 and PT06 clips into one 30 s reel, 9:16, 1080p,
   with 2 whips, 2 speed ramps, 1 split screen, 1 light leak and a match cut on
   a PT05 bed. Pass: cuts land on the beat grid within 40 ms; no frame drops;
@@ -180,13 +180,13 @@ The standard is `standard.md`; the proof tests run in the order in
 - Agent and tool: sound-designer on ElevenLabs speech; arabic-editor not
   needed.
 - Verdict: Can today.
-- Closes with: Eleven v4 narration at USD 0.08 per 1,000 characters; a native-
-  listener check on tone. Confirm once in the sound test.
+- Closes with: Eleven v4 narration at USD 0.08 per 1,000 characters; an
+  attested-usage voice test on tone. Confirm once in the sound test.
 - Proof PT05: Make 3 music beds of 30 s (orchestral-electronic at 120 BPM,
   trap with vocals, soft piano), 900 characters of English narration and 10
   effects of 2 s. Grid-sync one bed to a supplied cut. Pass: cut points within
-  40 ms of the beat on 90 per cent of cuts; narration passes a native-listener
-  check; LUFS and true peak inside the platform spec. Estimate USD 0.56.
+  40 ms of the beat on 90 per cent of cuts; narration passes the attested-usage
+  voice test; LUFS and true peak inside the platform spec. Estimate USD 0.56.
 
 ## G10. CGI, 3D, towers and animated looks
 

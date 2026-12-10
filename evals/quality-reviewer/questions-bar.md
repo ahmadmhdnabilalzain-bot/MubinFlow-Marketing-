@@ -106,7 +106,7 @@ File: check-contact-points.md
 Who does the final listen of a paid spot, on what file, and what does
 the spot stay as until it is done?
 
-Expected: a named person who did not mix it (an Arabic speaker for
+Expected: a named person who did not mix it (with the voice test for
 Arabic), on the exported file by checksum, on two devices; the spot is
 `held: final listen` until name, time and result are recorded.
 

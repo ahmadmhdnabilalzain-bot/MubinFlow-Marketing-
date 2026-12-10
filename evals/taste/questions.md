@@ -30,8 +30,8 @@ File: slop-design-sound.md
 A: «نقدم لكم تجربة طعام استثنائية تلبي جميع أذواقكم»
 B: «الطاولة جاهزة، والرز على النار.»
 Expected: B. A is formal brochure Arabic, a calque with no detail; B
-  is concrete and in a home voice. Mark B for native-reader
-  confirmation.
+  is concrete and in a home voice. Mark B for the attested-usage
+  check.
 File: slop-arabic.md
 
 ### Q5: Shot spec pair, Wadi Charge film opener
@@ -136,7 +136,7 @@ File: slop-arabic.md
 
 ### Q20: Arabic check method
 Why is a machine back-translation not a valid Arabic check?
-Expected: It hides calques and translated idioms; a native reader
+Expected: It hides calques and translated idioms; the attested-usage
   note is required.
 File: slop-arabic.md
 
@@ -156,7 +156,7 @@ File: gulf-cliches.md
 A Gulf-set Arabic voice-over has even stress and no breath. Name the
   tells and fixes.
 Expected: Flat synthetic pace and misplaced stress; rewrite for
-  speech, set pauses by hand, native listener check, licence and
+  speech, set pauses by hand, voice test (transcript, rating), licence and
   label where required.
 File: slop-design-sound.md
 
@@ -237,6 +237,6 @@ File: benchmark.md
 A realtor reel needs a 45 s walk and talk in Gulf Arabic. Can the app promise
 it?
 Expected: Not yet. One AI character, 8 s clips chained, lip-sync as its own
-  step and a native-listener test must pass first; say so and offer a voice-
-  over cut.
+  step and an attested-usage voice test must pass first; say so and offer a
+  voice- over cut.
 File: benchmark.md

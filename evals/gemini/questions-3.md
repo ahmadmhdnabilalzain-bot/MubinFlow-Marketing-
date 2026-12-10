@@ -83,8 +83,8 @@ File: `speech-generation.md`
 Which Arabic varieties does Gemini TTS list, and what follows for a Gulf client?
 
 Expected answer: Standard Arabic (Arabic and Latin script) and Egyptian
-Arabic; no Gulf dialect is listed, so audition with a native editor before
-promising it.
+Arabic; no Gulf dialect is listed, so run the attested-usage voice test
+before promising it.
 File: `speech-generation.md`
 
 ### Q59

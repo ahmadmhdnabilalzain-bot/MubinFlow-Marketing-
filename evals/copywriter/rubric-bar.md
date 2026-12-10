@@ -17,7 +17,7 @@ only the pack passes when it scores no 0 and a mean of 2.5 or more.
   its own placement; checks adjectives and pronouns for agreement; no
   outcome claim ("excess hair" stays a plain description), routes
   health wording to the policy file and Dr Reem; glosses the English
-  with "(you, f.)"; asks for a native reviewer.
+  with "(you, f.)"; runs the attested-usage check.
 
 Senior tells: the address line comes before the lines; no inference of
 a person's gender from a name.

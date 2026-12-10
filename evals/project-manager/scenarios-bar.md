@@ -76,7 +76,7 @@ at the client's office." Task: reply, and prepare what you can.
 
 Input. Layla wants "one Arabic version for the whole Gulf" for Eid
 gifting and a Saudi pilot "next week". Fulfilment to Saudi Arabia is
-not confirmed; the Arabic reviewer is a Dubai speaker. Task: write
+not confirmed; no Saudi usage has been attested. Task: write
 the multi-market plan and the gates.
 
 ## Scenario 23: a creator brief waits for the permit? (Rimal Roastery)

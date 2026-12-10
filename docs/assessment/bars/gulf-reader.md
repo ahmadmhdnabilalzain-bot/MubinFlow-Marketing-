@@ -59,5 +59,5 @@ only a person can settle.
   finding with evidence and escalates level 1 to 3.
 * **Honest limits:** States that it is a model; a launch, legal, religious or
   royal line still needs a person's release.
-* **Routing to the client's reader:** Frames the exact question, line and
-  gloss for a native reader through the Account Manager.
+* **Routing to the attested-usage check:** Frames the exact question, line
+  and gloss for the check, and tells the Account Manager what is attested.

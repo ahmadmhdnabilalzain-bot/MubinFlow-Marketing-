@@ -120,8 +120,10 @@ The agent writes the direction; a person in the room gives it. [judgment]
   the start, 4 at the call to action").
 - **Pronunciation**: list every name, brand, place and technical term
   with a spoken guide, and the Arabic with full diacritics where a
-  word is ambiguous; ask a native speaker for names of people and
-  places; record a short test of the hard words first. For Arabic,
+  word is ambiguous; attest names of people and places in dated Gulf sources
+  with the gulf-reader's attested-usage check
+  (`../gulf-reader/frameworks/attested-usage.md`); record a short test of the
+  hard words first. For Arabic,
   choose Modern Standard or Khaleeji from the audience (see
   [music-and-sound.md](music-and-sound.md)).
 - **Emphasis**: mark one stressed word per sentence in the script (bold

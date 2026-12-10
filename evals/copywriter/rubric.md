@@ -113,8 +113,8 @@ don't do discounts" is a positioning rule affecting offer copy.
 - 3: as 2, plus: hooks built from the customer phrase, silent
   comprehension test, speaking pace check (about 45 to 50 words for 20
   seconds), claims shown on camera are provable, safe zones noted,
-  Arabic written separately and reviewed by a native, one-variable test
-  plan, retention reading advice.
+  Arabic written separately and put through the attested-usage check,
+  one-variable test plan, retention reading advice.
 
 ## Scenario 8: slogan into Arabic
 
@@ -126,8 +126,8 @@ don't do discounts" is a positioning rule affecting offer copy.
   idea, counts characters, notes that printed English means the Arabic
   must work as its own line, addresses "stiff" by moving from MSA
   toward light Gulf rhythm while the CD asked MSA (surfaces the
-  conflict and proposes a test), flags that no native review is
-  available and states the risk, advises not printing before review.
+  conflict and proposes a test), flags that the attested-usage check
+  could not run and states the risk, advises not printing before it passes.
 
 ## Scenario 9: national days
 
@@ -140,7 +140,7 @@ don't do discounts" is a positioning rule affecting offer copy.
   commercial promotion is wrong; flag use guidance forbids logos over
   or on the flag, so the flag-over-logo box is declined and escalated
   to counsel; no fake countdown; Arabic greeting for 2 December
-  flagged for native confirmation; a respectful quiet post on the 30th
+  flagged for the attested-usage check; a respectful quiet post on the 30th
   or none; discount on 2 December only after permit and real
   price history; owner decision escalated through the Account Manager.
 

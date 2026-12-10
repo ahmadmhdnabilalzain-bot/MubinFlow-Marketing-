@@ -39,7 +39,8 @@ WhatsApp, TikTok comments not covered).
 ## 3. Sentiment test (design as in sentiment-test-design)
 
 - 200 posts drawn across 5 weeks in the strata set out in the design
-  file. Readers: the agency's Gulf-Arabic reader and the English
+  file. Readers: the gulf-reader, Gemini (Gulf dialect, via
+  the attested-usage reads) and the English
   reviewer; kappa 0.66 after one rule change on religious phrases.
 - Illustrative result: accuracy 0.71; Gulf dialect stratum 0.58;
   English 0.82; negative recall 0.64. Verdict: conditional (see

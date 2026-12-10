@@ -13,7 +13,7 @@ work, not the effort. Score 0 to 3 per line:
    paragraph on the gap line, and level elsewhere?
 4. **Words.** English: specific, plain, with rhythm and no stock
    phrases. [S1]
-5. **Arabic.** Written, not translated; register held; native note
+5. **Arabic.** Written, not translated; register held; attested-usage note
    attached. [S8]
 6. **Design.** Hierarchy, type, colour and space chosen for this
    brand; no default look. [S4]

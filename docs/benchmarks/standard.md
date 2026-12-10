@@ -16,7 +16,7 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
 - Lengths come from 541 films with a stated length; cut pace from 439
   films with a stated pace; hooks from 354 films with a hook field.
 - Plays and likes are public Instagram numbers. Arabic spelling on
-  screen was not checked by an Arabic reader. Fine print and brief
+  screen was not put through the attested-usage check. Fine print and brief
   cuts can be missed at low resolution.
 - Per-sector pages: `bm1-summary.md`, `tech-cars-venues-travel-
   summary.md`, `bm3-summary.md`, `bm4-summary.md`, `bm5-summary.md`.
@@ -127,7 +127,7 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
   - Podcast clip, 1.99M: https://www.instagram.com/reel/Df7a8aFsMt4/
 - Bar. One AI character with one face, hands, outfit and gait; 8 s
   clips chained to 30 to 60 s; mouth, jaw and teeth match the audio;
-  captions burned in; a voice a native listener rates natural; English
+  captions burned in; a voice that passes the attested-usage voice test; English
   and Gulf Arabic. The speaker is an invented person, never a copy of
   a real one.
 
@@ -199,7 +199,7 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
   9 per cent of frame height, 2 lines at most, inside the safe zone,
   Arabic right to left; the post caption in the account's language
   and dialect, no claim of compliance, prices and dates from the
-  client, and a native-reader check on every Arabic line.
+  client, and the attested-usage check on every Arabic line.
 
 ## Where the standard bites first
 

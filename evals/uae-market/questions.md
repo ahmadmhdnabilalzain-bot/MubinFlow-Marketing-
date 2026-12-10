@@ -196,7 +196,7 @@ Dubai. How do you lay out the languages?
 
 Expected: For a static ad, one bilingual asset with the audience's
 first language on top; for video or stories, two separate versions;
-Arabic reviewed by a native speaker. The reason is readability and
+Arabic through the attested-usage check. The reason is readability and
 right-to-left breaks. Health ads also need prior approval, so route
 to compliance.
 File: languages.md

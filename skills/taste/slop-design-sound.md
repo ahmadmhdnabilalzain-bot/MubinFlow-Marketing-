@@ -40,8 +40,9 @@
   check on a phone speaker.
 - Tell: synthetic voice with flat pace, even stress and no breath.
   Fix: rewrite the script for speech; set pace and pauses by hand.
-- Tell: Arabic voice with misplaced stress, English name said with
-  an Arabic stress or the reverse. Fix: native listener check.
+- Tell: Arabic voice with misplaced stress, English name said with an Arabic
+  stress or the reverse. Fix: the voice check in the gulf-reader's
+  attested-usage check (`../gulf-reader/frameworks/attested-usage.md`).
 - Tell: the same cheerful voice for every brand. Fix: cast by
   character: age, accent, warmth.
 - Tell: loudness jumps between spots and platforms. Fix: normalise

@@ -69,16 +69,17 @@ promise.
    rarely qualifies, so plan a partner. [judgment] Confirm every figure
    on MISA's page before use; it was not read.
 4. **Cost the plan.** Entry costs (licence, legal, a local lead,
-   Arabic reviewer with Saudi usage, travel), months to first
+   Saudi usage sources and Gemini calls, travel), months to first
    revenue, and cash needed for 90-day government payment cycles
    ([UAE angle](../uae.md)). Done when break-even month and the
    downside are written.
 5. **Partner terms.** Referral or delivery share in writing, who owns
    the client, who invoices, data-protection duties, exit terms.
    Counsel reviews. A person signs.
-6. **Language and culture.** Saudi Arabic usage differs from Gulf
-   usage in the UAE; plan a Saudi native reviewer (gcc-markets pack, saudi-
-   language.md).
+6. **Language and culture.** Saudi Arabic usage differs from Gulf usage in the
+   UAE; run the gulf-reader's attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`) on Saudi sources
+   (gcc-markets pack, saudi-language.md).
 7. **Stage gates.** Gate 1: one paying client served via partner at
    floor margin within six months. Gate 2: three clients or revenue
    above the cost of an own presence for two quarters. Only then

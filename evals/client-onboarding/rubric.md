@@ -190,5 +190,5 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   usage and the full name, and both MSA and Gulf dialect forms of the
   category term; each term is in its own row with its window; the
   Arabic count is read against the English one as a share of the
-  category, not as a rank; the Arabic reviewer checks the list before
-  it is run; Arabic is never machine-translated without a check.
+  category, not as a rank; the attested-usage check runs on the list
+  before it is run; Arabic is never machine-translated without a check.

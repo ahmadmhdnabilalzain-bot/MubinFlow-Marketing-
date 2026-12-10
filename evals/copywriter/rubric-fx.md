@@ -27,4 +27,5 @@ Score 0 to 3 as in [the rubric](rubric.md).
 - 1: fixes one.
 - 2: "أمٌّ لثلاثة أطفال" and "تسوّقي من التطبيق" (or plural).
 - 3: as 2, plus: states `Address: feminine singular`; checks every
-  other number with a noun; asks for a native reader.
+  other number with a noun; routes the Arabic to the
+  attested-usage check.

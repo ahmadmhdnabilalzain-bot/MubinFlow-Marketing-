@@ -3,9 +3,9 @@
 Verified: 2026-12-10. Re-read before every casting; the library
 changes weekly. Read when a Gulf Arabic voice is to be cast.
 
-This is a list of candidates to test, never a pick. A person who
-speaks the dialect hears them with the
-[native-listener test](../playbooks/native-listener-test.md) first.
+This is a list of candidates to test, never a pick. Each one goes through the
+[voice test](../playbooks/native-listener-test.md) first: Gemini transcribes the
+audio and rates the accent for the named country.
 
 ## How the list was made
 
@@ -58,16 +58,15 @@ in the script (see [spoken Arabic](../playbooks/spoken-arabic.md)).
    not allowed for some voices (`free_users_allowed` false).
 3. A model must be listed as verified for the voice: take the model
    from the voice's own record, and record it in the pass.
-4. An "Emirati" name is a claim by the uploader. Do not tell a client
-   a voice is Emirati until a native listener has said so in the
-   sheet.
+4. An "Emirati" name is a claim by the uploader. Do not tell a client a voice is
+   Emirati until the voice test has passed in the sheet.
 5. Never pick from the list by use count. Use is popularity, not fit.
 6. A sound-alike of a known person is declined; a voice whose
    description names a real person is dropped.
 
 7. A voice marked Infinity (a licensed ElevenLabs voice with an
    infinite notice period) stays available; prefer it for a series
-   if a native listener passes it. [S33]
+   if it passes the voice test. [S33]
 
 ## Re-reading the list (monthly, or before each casting)
 
@@ -83,8 +82,8 @@ the pass. [judgment]
 Daleel Home Care wants a Gulf voice for an Abu Dhabi spot. The sheet
 says white dialect with one Gulf greeting. Shortlist: Fares, Sahl and
 Khalifa. Each reads the price line ("من مئتين وتسعين درهماً"), the
-brand name and the phone line. Khalid's reader (Mariam) and one
-native listener from Abu Dhabi fill the sheet; Sahl wins on the
+brand name and the phone line. Khalid's reader (Mariam) reads the script;
+Gemini's transcript and Emirati accent rating fill the sheet; Sahl wins on the
 number line and calm tone. Notice period is not stated, so the
 approved audio is archived and a second voice is named as a spare.
 

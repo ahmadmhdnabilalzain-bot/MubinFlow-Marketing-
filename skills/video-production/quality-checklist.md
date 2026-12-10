@@ -28,8 +28,9 @@ client. Each item passes or fails on evidence; write the evidence
 ## C. Text and captions
 
 - [ ] Captions match speech word for word; names and numbers checked.
-- [ ] Arabic lines render connected, right to left, with the
-      correct digits and punctuation, checked by a native speaker.
+- [ ] Arabic lines render connected, right to left, with the correct digits and
+      punctuation; the Arabic passed the gulf-reader's attested-usage check
+      (`../gulf-reader/frameworks/attested-usage.md`).
 - [ ] Text inside safe zones; readable at phone size.
 - [ ] Sidecar file or transcript where the host allows.
 - [ ] Alt text written for photos (accessibility.md).

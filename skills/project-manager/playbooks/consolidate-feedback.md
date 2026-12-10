@@ -67,7 +67,7 @@ repeated rounds are an unclear brief; fix the brief, not the draft.
 
 ## Arabic and English
 
-Comments on Arabic copy: ask the Arabic reviewer for the intent behind a
+Comments on Arabic copy: ask the arabic-editor for the intent behind a
 client's edit before changing. Conflicts between a client's preference
 and the arabic-editor's finding are escalated through the Account
 Manager. Review time for each language is a task, not a surprise.

@@ -102,7 +102,7 @@ Playbooks (one per job):
   read when a fashionable sound is asked for.
 - [Stems and hand-off](playbooks/stems-and-hand-off.md):
   read to name and hand over stems.
-- [Native-listener test](playbooks/native-listener-test.md):
+- [Voice attestation test](playbooks/native-listener-test.md):
   read before an Arabic voice reaches a market.
 - [Broadcaster and radio spec intake](playbooks/broadcaster-spec-intake.md):
   read before any station, platform or venue master.

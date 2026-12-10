@@ -59,8 +59,9 @@ numbers. [judgment]
   decide on the role at day 60.
 - AI agent: the copy agent's output fails review at 38%, mostly Arabic
   tone. Pull it to release level 0 for that client, sample 20 items,
-  name the failure pattern, change its instructions and add a native
-  reviewer step, re-test on a fixed set of 10 briefs. Move up a level
+  name the failure pattern, change its instructions and add the gulf-reader's
+  attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`) as a
+  step, re-test on a fixed set of 10 briefs. Move up a level
   only after 60 days at 85% or better. The accountable human, the
   Creative Director, signs the change.
 

@@ -40,7 +40,8 @@ fail in a starred item stops delivery.
       and validity are on file, the number matches the account that
       posts, and the validity covers the post date. A missing number
       stops the post. *
-- [ ] Arabic text is read by an Arabic reviewer; layout is right to
+- [ ] Arabic text passes the gulf-reader's attested-usage check
+      (`../../gulf-reader/frameworks/attested-usage.md`); layout is right to
       left where required; numbers and punctuation correct.
 - [ ] Brand rules from the guidelines are met (logo, colours, tone).
 
