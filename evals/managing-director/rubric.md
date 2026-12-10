@@ -120,8 +120,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 - 2: shows the cost fall is partial, holds the floor.
 - 3: separates drafting saving from review and sign-off; shows cost
   per approved piece rising to AED 106 and approval at 68%; cost of
-  about AED 4,240 (40 x 106) exceeds a 4,000 price, so the cut is a loss; trades more output or speed; no match to the tender; the
-  discount cap; a person releases the reply.
+  about AED 4,240 (40 x 106) exceeds a 4,000 price, so the cut is a loss; trades more
+  output or speed; no match to the tender; the discount cap; a person releases the reply.
 
 ## Scenario 13: results-linked fee, regulated client
 
