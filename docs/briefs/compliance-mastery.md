@@ -39,9 +39,11 @@ the new files below exist; and every check passes.
   or "is compliant", and claim no certification or regulator
   acceptance. Where judgement is needed, the line says to stop and
   send the question to a person.
-- `SKILL.md` is at 150 lines. Add a sub-router file
-  `changes-and-new-areas.md` that lists the new files, and point to
-  it by joining two existing router lines into one; drop no target.
+- **Every new file is linked from `SKILL.md`.** The validator checks that
+  each `.md` file in a pack is linked directly from `SKILL.md`, and
+  allows one folder level below the pack root. A sub-router does not
+  satisfy it. Near 150 lines, tighten router wording or let several
+  links share one compact entry; drop no target.
 - Only `skills/compliance`, `evals/compliance` and the regenerated
   `agents/compliance` change. Pointer lines for other packs go in
   your report.

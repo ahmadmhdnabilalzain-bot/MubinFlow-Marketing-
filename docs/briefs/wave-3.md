@@ -21,9 +21,11 @@ is one worker on its own branch. Shared rules first.
   read-only call, such as a model list, is allowed. No key or relay
   address goes into the repository; keys come from the environment
   as the existing adapters do.
-- A `SKILL.md` near 150 lines: add one router line to a sub-router
-  file in the pack (for example `three-d.md`) rather than grow the
-  router.
+- **Every file is linked from `SKILL.md`.** The validator checks that
+  each `.md` file in a pack is linked directly from `SKILL.md`, and
+  allows one folder level below the pack root. A sub-router does not
+  satisfy it. Near 150 lines, tighten router wording or let several
+  links share one compact entry; drop no target.
 - Every line is at most 80 characters, and a file stays under about
   300 lines. Use British spelling. Make no compliance, certification
   or regulator claims.

@@ -27,11 +27,11 @@ branch.
   in `industry-playbooks`. Your files say what the creative does
   about a rule and name the compliance file in plain text.
 - **The five sectors and file names are fixed**, so the three packs
-  match: `sector-real-estate.md`, `sector-government.md`,
-  `sector-luxury.md`, `sector-hospitality.md`, `sector-fmcg.md`, in
-  a folder `frameworks/sectors/` of your pack, plus a sub-router
-  `frameworks/sectors/README.md` that lists the five with one line
-  each and says when to load which.
+  match: `frameworks/sector-real-estate.md`, `sector-government.md`,
+  `sector-luxury.md`, `sector-hospitality.md` and `sector-fmcg.md`,
+  flat in `frameworks/` (corrected 2026-12-10: no sub-folder and no
+  index file, because the validator wants one folder level and every
+  file linked from `SKILL.md`).
 - **Each sector file has these sections, in this order:** What the
   client buys (the business problem behind the brief); What great
   work looks like here (with two or three public, named campaigns or
@@ -41,10 +41,11 @@ branch.
   patterns and how a reviewer spots them); Rules to check (pointers
   to compliance and industry-playbooks files, in plain text);
   Hand-offs (which other pack picks up what, by name).
-- **One router line only.** Add one line to your pack's `SKILL.md`
-  pointing at `frameworks/sectors/README.md`. If `SKILL.md` is at
-  150 lines, make room by joining two existing router lines into
-  one; drop no target.
+- **One compact router entry.** `SKILL.md` links all five files in
+  one entry that says to load the client's sector. Stay at 150 lines
+  or fewer by tightening router wording; drop no target.
+- A page that could not be opened is not a source: its URL goes
+  inline next to the `[unverified]` tag.
 - **Evals:** add `evals/<pack>/scenarios-sectors.md` with five
   scenarios (one per sector) and `evals/<pack>/rubric-sectors.md`
   with their rubric entries, on the pattern of the pack's existing
@@ -53,7 +54,7 @@ branch.
   next free ids; a fact with no source is `[judgement]` or
   `[unverified]`.
 - Cross-pack mentions are plain text ("see copywriter
-  frameworks/sectors/sector-luxury.md"); shared packs are linked
+  frameworks/sector-luxury.md"); shared packs are linked
   only from `SKILL.md` as `../<pack>/SKILL.md`.
 - Pointer lines for other packs, compliance findings and anything
   left to measure go in your report, not into other packs' files.
