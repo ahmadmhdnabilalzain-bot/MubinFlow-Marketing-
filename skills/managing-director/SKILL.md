@@ -174,5 +174,5 @@ capacity to the Operations Manager.
 
 Shared: [UAE market](../uae-market/SKILL.md), [compliance](
 ../compliance/SKILL.md), [measurement](../measurement/SKILL.md),
-[gcc-markets](../gcc-markets/SKILL.md), [industry playbooks](
-../industry-playbooks/SKILL.md)
+[gcc-markets](../gcc-markets/SKILL.md),
+[industry-playbooks](../industry-playbooks/SKILL.md)
