@@ -107,7 +107,7 @@ Frameworks:
 - [Arabic in motion](frameworks/arabic-in-motion.md): read for animated Arabic.
 - [Packaging](frameworks/packaging-and-finishing.md): read for packs, finishes.
 - [Naming](frameworks/naming.md): read when naming or versioning files.
-- [Developer hand-off](frameworks/dev-handoff.md): read to spec for a developer.
+- [Developer hand-off](frameworks/dev-handoff.md): read to spec for dev.
 - [Visual language](frameworks/visual-language.md): read for shape, icons.
 - [Fonts](frameworks/font-governance.md): read for substitutes and approvals.
 - [Product screens](frameworks/product-interface.md): read when showing a UI.
