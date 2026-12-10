@@ -2355,3 +2355,28 @@ The owner's words are in
   weaknesses (`docs/assessment/`). Client names, figures and secrets
   stay out as before; other review notes keep the old rule until the
   owner widens it.
+
+### 4cc. The minimum bar is a senior capability list (owner, 2026-12-10)
+
+- **The direction** (owner): three files, a senior social media
+  content creator, a senior SEO expert and a senior website designer,
+  sent as "examples for the minimum standard required. i cant create
+  for each agent but i am showing you an example". Kept as
+  `docs/direction/2026-12-10-owner-direction-58.md`.
+- **The lead's reading**:
+  - Every agent gets a senior bar in the same shape: one line on what
+    a senior owns, four headed groups, about 20 to 25 bullets, each a
+    named capability with the platforms, tools or rules it uses.
+  - The three files are the floor for social-media-manager,
+    seo-specialist and web-developer (graphic-designer and
+    cro-specialist share the website designer's design and
+    conversion bullets). A bar may add bullets, never drop one.
+  - The assessors write the bars as `docs/assessment/bars/<agent>.md`
+    and rate each agent against every bullet. A build wave then
+    closes each gap in the owning agent's pack, with an eval that
+    proves it.
+  - A bullet the agency's team splits across roles has one owner
+    pack; the others carry a pointer. A bullet that needs a person
+    in the room, such as being on camera or hosting a live, is met
+    by a named route (a creator, a client face or a generated
+    presenter) and the knowledge to direct it, and says so.
