@@ -65,6 +65,11 @@ fails on evidence; items marked (M) must pass.
 - [ ] Search-terms or placement waste is reported with action taken.
 - [ ] Diagnosis names a layer and a test, not an opinion.
 - [ ] Next actions have owner, date and metric.
+- [ ] An optimisation log (what changed, when, why) and any outside
+  vendor or ad-server report sit with the report; broken-tag days
+  are named.
+- [ ] No rejected practice appears in the plan, creative or report
+  ([rejected practices](../frameworks/rejected-practices.md)).
 
 Result: approved / approved with changes / returned. Reviewer and date.
 
@@ -74,7 +79,8 @@ Result: approved / approved with changes / returned. Reviewer and date.
       source and date, reach and frequency targets.
 - [ ] Meta objectives are current; every control exists for its
       objective (PPC pack, Meta settings).
-- [ ] A holdout, geo split or lift design with owner and date.
+- [ ] A holdout, geo split or lift design with owner and date
+      (a platform lift study needs the rep's access) [S41].
 - [ ] One pause switch lists every platform; paid starts follow the
       launch they support (PPC pack, pause and start).
 - [ ] [Tie-out](tie-out.md) passed.

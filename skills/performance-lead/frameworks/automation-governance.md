@@ -66,6 +66,28 @@ also be a good one: apply only those that pass your own test
 ([platform representative advice](platform-rep-advice.md)). Switch
 off auto-apply for budgets, keywords and bids.
 
+## Blend the machine with your own filters
+
+Let the system find reach; keep what only you know. Keep manual
+exclusions, customer-list suppression and warm lists as separate
+lines; keep a manual-interest or narrow control for a planned
+head-to-head test with a written pass rule (the automated audience
+wins if cost per qualified result is lower on equal budget for two
+reads) [judgment]. Judge any automated audience on conversion
+quality, never on click volume. Audience controls (age floor,
+locations, languages, exclusions) stay as hard limits where the
+platform offers them [S35].
+
+## Automated rules: allowed shapes
+
+A platform rule may pause an ad above a cost ceiling or step a budget
+up after a sustained return. Write every rule with: the metric and
+window, the cap on one action (no budget step above 20 per cent), a
+daily action limit of one, a floor and ceiling the rule cannot pass,
+an alert to a person, and the owner. A rule never changes a budget
+inside the learning window and never lifts spend above the signed
+envelope.
+
 ## Learning-phase discipline
 
 - Do not edit budgets by more than about 20 per cent, change targets,

@@ -26,6 +26,15 @@ checklist in the `optimisation-plan`.
 5. **Pre-load** creative and landing pages two weeks ahead; offers
    differ in Arabic and English where the audience differs; confirm
    policy and claims.
+5a. **Clone, do not rewrite.** Copy the proven evergreen ads into
+   dated variants for the window; change the offer, the deadline and
+   the opening line, keep the structure that earned its place. Name
+   them with the window and year so the exit is a pause, not a hunt.
+   The offer must be real: the deal is the biggest element, what is
+   included is shown, the end date is the real one, and any "was"
+   price is a price the client actually charged
+   ([rejected practices](../frameworks/rejected-practices.md)). UAE
+   consumer law treats false discounts as misleading [S47].
 6. **Plan the day shape**: Ramadan evenings and after iftar, Friday
    and weekend patterns, payday weeks at month end; adjust
    schedules from your own hour-of-day data.
@@ -63,6 +72,7 @@ the Monday after Eid and return to base in a week.
 - Learning the window's date from the invoice.
 - Same creative in Ramadan as in October.
 - Spending to the surge with no one on WhatsApp after iftar.
+- A countdown timer that does not match the real end date.
 
 ## Effort
 
