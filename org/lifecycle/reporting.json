@@ -7,6 +7,7 @@
     "ranking-report",
     "lifecycle-report",
     "client-report",
+    "effectiveness-case",
     "client-update",
     "account-plan"
   ],
@@ -82,6 +83,15 @@
       "release": true,
       "releasedBy": "show",
       "feeds": ["client-update"]
+    },
+    "effectiveness-case": {
+      "needs": [
+        { "artifact": "measurement-plan", "status": "signed-off" },
+        { "artifact": "client-report", "status": "signed-off" }
+      ],
+      "cadence": "quarterly",
+      "clientApproval": "none",
+      "release": false
     },
     "account-plan": {
       "needs": [

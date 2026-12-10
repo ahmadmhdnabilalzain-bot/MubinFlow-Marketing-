@@ -135,3 +135,9 @@ Service: agency-only. Cadence: quarterly.
 Client approval: none. Release: no.
 Screen: not in the product.
 Needs: client-report, engagement-log, agency-scorecard.
+
+#### `effectiveness-case`
+Service: agency-only. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: not in the product.
+Needs: measurement-plan, client-report.

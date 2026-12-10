@@ -721,3 +721,23 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: a result below the minimum detectable effect is a draw;
   one asset tested at a time
+
+## S213
+- title: Set up Brand Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9049373
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Brand Lift minimum budgets over 10 days by country group
+  and questions measured; UAE in the lowest group
+
+## S214
+- title: Judging
+- publisher: Effie Worldwide
+- url: https://effie.org/judging/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: three judging rounds; four-pillar framework; scores
+  weighted in favour of results; percentages not stated on the page

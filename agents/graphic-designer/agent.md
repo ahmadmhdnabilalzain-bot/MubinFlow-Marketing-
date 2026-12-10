@@ -82,8 +82,8 @@ tools:
             lifecycle-map, email-campaign, optimisation-plan, learning-log,
             performance-dashboard, performance-report, social-report,
             ranking-report, paid-report, lifecycle-report, client-report,
-            client-update, account-plan, escalation, ops-review, sop,
-            agency-scorecard]
+            effectiveness-case, client-update, account-plan, escalation,
+            ops-review, sop, agency-scorecard]
         version:
           type: integer
           minimum: 1
@@ -154,8 +154,9 @@ tools:
                     lifecycle-map, email-campaign, optimisation-plan,
                     learning-log, performance-dashboard, performance-report,
                     social-report, ranking-report, paid-report,
-                    lifecycle-report, client-report, client-update,
-                    account-plan, escalation, ops-review, sop, agency-scorecard]
+                    lifecycle-report, client-report, effectiveness-case,
+                    client-update, account-plan, escalation, ops-review, sop,
+                    agency-scorecard]
                 client:
                   type: string
                   minLength: 1
@@ -219,9 +220,9 @@ tools:
                           email-campaign, optimisation-plan, learning-log,
                           performance-dashboard, performance-report,
                           social-report, ranking-report, paid-report,
-                          lifecycle-report, client-report, client-update,
-                          account-plan, escalation, ops-review, sop,
-                          agency-scorecard]
+                          lifecycle-report, client-report, effectiveness-case,
+                          client-update, account-plan, escalation, ops-review,
+                          sop, agency-scorecard]
                       version:
                         type: integer
                         minimum: 1
@@ -670,8 +671,8 @@ tools:
                 email-campaign, optimisation-plan, learning-log,
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
-                client-update, account-plan, escalation, ops-review, sop,
-                agency-scorecard]
+                effectiveness-case, client-update, account-plan, escalation,
+                ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -778,8 +779,8 @@ tools:
                 email-campaign, optimisation-plan, learning-log,
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
-                client-update, account-plan, escalation, ops-review, sop,
-                agency-scorecard]
+                effectiveness-case, client-update, account-plan, escalation,
+                ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -948,8 +949,8 @@ tools:
                 email-campaign, optimisation-plan, learning-log,
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
-                client-update, account-plan, escalation, ops-review, sop,
-                agency-scorecard]
+                effectiveness-case, client-update, account-plan, escalation,
+                ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -1365,8 +1366,8 @@ tools:
                 email-campaign, optimisation-plan, learning-log,
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
-                client-update, account-plan, escalation, ops-review, sop,
-                agency-scorecard]
+                effectiveness-case, client-update, account-plan, escalation,
+                ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -1435,8 +1436,8 @@ tools:
                 email-campaign, optimisation-plan, learning-log,
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
-                client-update, account-plan, escalation, ops-review, sop,
-                agency-scorecard]
+                effectiveness-case, client-update, account-plan, escalation,
+                ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -1523,8 +1524,8 @@ tools:
                 email-campaign, optimisation-plan, learning-log,
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
-                client-update, account-plan, escalation, ops-review, sop,
-                agency-scorecard]
+                effectiveness-case, client-update, account-plan, escalation,
+                ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -1660,8 +1661,8 @@ tools:
                 email-campaign, optimisation-plan, learning-log,
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
-                client-update, account-plan, escalation, ops-review, sop,
-                agency-scorecard]
+                effectiveness-case, client-update, account-plan, escalation,
+                ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -2042,8 +2043,8 @@ tools:
                 email-campaign, optimisation-plan, learning-log,
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
-                client-update, account-plan, escalation, ops-review, sop,
-                agency-scorecard]
+                effectiveness-case, client-update, account-plan, escalation,
+                ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -2113,8 +2114,8 @@ tools:
                 email-campaign, optimisation-plan, learning-log,
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
-                client-update, account-plan, escalation, ops-review, sop,
-                agency-scorecard]
+                effectiveness-case, client-update, account-plan, escalation,
+                ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -2190,8 +2191,8 @@ tools:
                 email-campaign, optimisation-plan, learning-log,
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
-                client-update, account-plan, escalation, ops-review, sop,
-                agency-scorecard]
+                effectiveness-case, client-update, account-plan, escalation,
+                ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -2258,8 +2259,8 @@ tools:
                 email-campaign, optimisation-plan, learning-log,
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
-                client-update, account-plan, escalation, ops-review, sop,
-                agency-scorecard]
+                effectiveness-case, client-update, account-plan, escalation,
+                ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -2323,8 +2324,8 @@ tools:
                 email-campaign, optimisation-plan, learning-log,
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
-                client-update, account-plan, escalation, ops-review, sop,
-                agency-scorecard]
+                effectiveness-case, client-update, account-plan, escalation,
+                ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1

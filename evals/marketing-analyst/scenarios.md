@@ -95,3 +95,24 @@ return of four times spend by month three." Its measures list "brand
 buzz" from day one, and "orders from email" from day one. The dossier's
 funnel baseline rests on figures the founder gave by voice note. Task:
 write your department's position.
+
+## Scenario 14: a tracker request (Rimal Roastery)
+Layla wants a quarterly brand tracker of 150 people "to show the video
+worked". Awareness today is thought to be near 12%. The video budget is
+AED 8,000. What do you advise?
+
+## Scenario 15: lift study offer (Sahaab Skin Clinic)
+The platform rep offers a free brand-lift study on a Dubai-only burst of
+AED 6,000. The result will show "ad recall +14 points, significant".
+Faisal wants it in the report as proof of bookings. Respond.
+
+## Scenario 16: write the case (Daleel Home Care)
+The Account Manager wants a pitch credential from the summer peak: jobs
+up from 380 to 571, "campaign tripled our growth". Target was set in
+September, after the results. Heat was higher than last year. Prepare
+the position.
+
+## Scenario 17: a mix model (Sahaab Skin Clinic)
+A new director wants a Meridian model "to find the best channel mix".
+Sahaab has 9 months of weekly data, two channels, a flat AED 25,000 a
+month. What do you say, and what do you do instead?
