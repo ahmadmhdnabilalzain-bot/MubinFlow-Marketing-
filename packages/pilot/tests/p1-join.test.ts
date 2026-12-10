@@ -100,7 +100,7 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
         expect(a.ok, a.message).toBe(true);
         expect(a.output.account.followers).toBe(l.followers);
         expect(a.output.account.source).toEqual({ kind: "provider",
-          providerData: "Apify: clockworks/tiktok-profile-scraper" });
+          providerData: "ScrapeCreators: /v1/tiktok/profile" });
         const p = ask(await state.host!.call("public_read", { client:
           CLIENT, platform: "tiktok", handle: l.handle, what: "posts",
           since: "2026-11-01", max: 6 }));
@@ -113,8 +113,7 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
         expect(m.output.measures.posts).toBe(6);
       }
       expect(prov.seen.every((r) => !r.url.includes(t.PROVIDER))).toBe(true);
-      expect(prov.seen[0]!.headers["authorization"]).toBe(
-        `Bearer ${t.PROVIDER}`);
+      expect(prov.seen[0]!.headers["x-api-key"]).toBe(t.PROVIDER);
     });
 
   it("Instagram goes through the client's own grant first", async () => {

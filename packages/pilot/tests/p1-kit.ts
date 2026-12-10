@@ -13,7 +13,7 @@ import type { MarketingStep } from "@payroll/engine/marketing";
 import type { MarketingTask } from "@payroll/contract";
 import { CLIENT } from "./kit";
 
-export const NOW = "2026-12-06T09:00:00.000Z";
+export const NOW = "2026-12-10T09:00:00.000Z";
 export const PERIOD = "2026-12";
 const enc = (s: string) => new TextEncoder().encode(s);
 export const json = (status: number, v: unknown,
@@ -110,20 +110,24 @@ export const LEADERS = [1, 2, 3, 4, 5].map((n) => ({ n,
 export const OWN = { n: 9, handle: "demo.bakery", place: "", own: "Demo",
   followers: 2000 };
 
-/** The provider's TikTok actors for the five leaders and the client. */
+/** The provider's TikTok calls for the five leaders and the client. */
 export const provider: Route = (r) => {
-  const own = (h: string) => r.body?.includes(`"${h}"`);
-  const l = [...LEADERS, OWN].find((x) => own(x.handle));
-  if (!r.url.includes("tiktok-profile-scraper") || !l) return undefined;
-  const wants = r.url.includes("maxItems=1&");
-  return json(201, Array.from({ length: wants ? 1 : 6 }, (_, i) => ({
-    id: `7${l.n}${i}`, createTimeISO: `2026-11-${20 - i}T10:00:00.000Z`,
-    text: "Fresh bread", webVideoUrl:
-      `https://www.tiktok.com/@${l.handle}/video/7${l.n}${i}`,
-    diggCount: 100 * l.n + i, commentCount: 5, playCount: 3000 * l.n,
-    shareCount: 7, collectCount: 3, videoMeta: { duration: 21 },
-    isSlideshow: false, authorMeta: { name: l.handle, nickName: l.own,
-      fans: l.followers, following: 30, video: 88, verified: false } })));
+  const u = new URL(r.url);
+  const h = u.searchParams.get("handle");
+  const l = [...LEADERS, OWN].find((x) => x.handle === h);
+  if (!l) return undefined;
+  if (u.pathname === "/v1/tiktok/profile") return json(200, {
+    success: true, credits_charged: 1, user: { nickname: l.own,
+      verified: false }, stats: { followerCount: l.followers,
+      followingCount: 30, heartCount: 9000, videoCount: 88 } });
+  if (u.pathname !== "/v3/tiktok/profile/videos") return undefined;
+  return json(200, { success: true, credits_charged: 1, has_more: false,
+    aweme_list: Array.from({ length: 6 }, (_, i) => ({
+      aweme_id: `7${l.n}${i}`, desc: "Fresh bread",
+      create_time: Date.parse(`2026-11-${20 - i}T10:00:00Z`) / 1000,
+      share_url: `https://www.tiktok.com/@${l.handle}/video/7${l.n}${i}`,
+      statistics: { digg_count: 100 * l.n + i, comment_count: 5,
+        play_count: 3000 * l.n, share_count: 7, collect_count: 3 } })) });
 };
 
 /** Google's text search: the five leaders as maps shows them. */
