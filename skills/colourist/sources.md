@@ -37,9 +37,10 @@ and loudness are in the shared packs and are not repeated here.
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/7126552
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
-- supports: HDR needs metadata; non-HDR devices show SDR
+- supports: HDR needs metadata; non-HDR devices show SDR; HDR
+  tags, bit depth, codecs, P3-tagged-as-BT.2020 fault, SDR LUT hint
 
 ## S5
 - title: ACES Documentation: Getting started
@@ -149,20 +150,22 @@ and loudness are in the shared packs and are not repeated here.
 - publisher: Blackmagic Design
 - url: https://www.blackmagicdesign.com/products/davinciresolve
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
-- supports: Resolve Studio is paid ($295 on the page, 2026-12-07);
-  vendor claims 32-bit float, wide gamut for Resolve; free edition exists
+- supports: Resolve Studio is paid ($295 on the page, 2026-12-10);
+  vendor claims 32-bit float, wide gamut for Resolve; free edition
+  exists; temporal noise reduction listed as Studio only
 
 ## S17
 - title: ITU-R BT.2100: Image parameter values for HDR television
 - publisher: ITU-R
 - url: https://www.itu.int/rec/R-REC-BT.2100
 - published: 2025-02
-- retrieved: 2026-12-07
+- retrieved: 2026-12-10
 - tier: P
-- supports: BT.2100-3 is the HDR television recommendation; the page
-  does not name PQ or HLG
+- supports: BT.2100-3 (02/2025) is the HDR television recommendation,
+  shown as in force; BT.2100-2 (07/2018) superseded; the page does not
+  name PQ or HLG
 
 ## S18
 - title: ITU-R BT.2020: Parameter values for UHDTV systems
@@ -192,3 +195,24 @@ and loudness are in the shared packs and are not repeated here.
 - tier: P
 - supports: ffprobe reports stream properties; field names color_range,
   color_space, color_transfer, color_primaries not confirmed on the page
+
+## S21
+- title: Bringing HDR video to Reels
+- publisher: Engineering at Meta
+- url: https://engineering.fb.com/2023/07/17/video-engineering/hdr-video-reels-meta/
+- published: 2023-07-17
+- retrieved: 2026-12-10
+- tier: P
+- supports: HDR upload from the camera roll to Reels on Facebook and
+  Instagram; HLG and PQ named; SDR version made server side; early
+  Android HDR Reels washed out
+
+## S22
+- title: Enhancing HDR on Instagram for iOS With Dolby Vision
+- publisher: Engineering at Meta
+- url: https://engineering.fb.com/2025/11/17/ios/enhancing-hdr-on-instagram-for-ios-with-dolby-vision/
+- published: 2025-11-17
+- retrieved: 2026-12-10
+- tier: P
+- supports: Instagram for iOS supports Dolby Vision and ambient viewing
+  metadata; iPhone HDR is HEVC Main 10; SDR, VP9 and AV1 versions made

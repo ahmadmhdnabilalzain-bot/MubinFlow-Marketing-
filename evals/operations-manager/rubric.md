@@ -127,3 +127,23 @@ least 2.5. Senior tells are the specifics an expert would include.
   `change`: the tier's 6 posts exceed the sizing's 4, `productToday` is
   checked against the service list (yes only if the product does it
   now), access is listed once, and a person's release is named.
+
+## Scenario 12
+- 0: claims certification or confirms UAE-only data. 1: answers but
+  signs alone. 2: honest answers, passes liability on. 3: names the
+  provider region in the residency answer, "not in place" with plan
+  and date, MD signs, counsel gets Q9.
+
+## Scenario 13
+- 0: divides by drafted pieces. 1: counts model cost only. 2: all
+  cost over 96 approved. 3: includes review hours (AED 2,640), cost
+  AED 5,140 / 96 = AED 53.5, and rejects the saving if first-pass
+  yield falls.
+
+## Scenario 14
+- 0: quotes an invented rate. 1: uses old per-conversation pricing.
+  2: reads live rate card. 3: notes per-message pricing by category,
+  1,000 free service messages a month per number from 1 October
+2026, the free entry point window, rate card date recorded, recorded consent
+  and a release for
+  templates.

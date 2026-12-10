@@ -41,3 +41,34 @@ are not catalogued documents, and the structure and counts it asks.
 
 The row in `org/packs.json` (part R). The `frame` check expects each
 template to be a catalogued document.
+
+## Mastery build (2026-12-10)
+
+### Units and files
+- Disclosure record and labelling: template
+  `templates/review-disclosure-record.md`; playbook
+  `playbooks/label-the-piece.md`; framework
+  `frameworks/marks-through-the-chain.md`; examples
+  `examples/disclosure-record-picture.md`, `-film.md` and `-voice.md`.
+- Creator piece: checklist `checklists/creator-piece.md`.
+- Evals: `evals/quality-reviewer/scenarios-4.md` (six scenarios) and
+  `rubric-2.md`.
+
+### Checks
+`validate-pack` and `check-lines` pass. See the lead's report for the
+other repository checks.
+
+### Still to measure
+- The chain test of `frameworks/marks-through-the-chain.md`: what
+  each tool in the chain keeps. Result: to measure in the first real
+  job.
+- Meta's ad-side labelling was read on 2026-12-10 (S22): it covers ad
+  images; whether an Ads Manager setting exists for video was not on the
+  page, so the PPC specialist checks it.
+- The per-platform label rules other than Meta: taken from the
+  `compliance` pack, not re-read in this session.
+- The label size and duration figures are judgement; test them in the
+  first real job.
+- The file name `review-disclosure-record.md` replaces the briefed
+  `disclosure-record.md`, because the checker expects a catalogued
+  artifact of that name.

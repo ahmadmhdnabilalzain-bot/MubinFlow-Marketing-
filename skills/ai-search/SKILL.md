@@ -40,6 +40,8 @@ page before telling a client to act on it.
 - Never use fake mentions, hidden prompts or cloaked text for AI
   systems; it risks the client's search standing and breaks trust.
 - Measure with a fixed prompt set and a log, not with screenshots.
+- Report Arabic and English visibility apart, never as one blended
+  score: see [measurement](measurement.md).
 
 ## Who changes what
 
@@ -78,6 +80,8 @@ pack; UAE facts to the [uae-market](../uae-market/SKILL.md) pack.
   sets or reports, or when a tool vendor shows a score.
 - [Arabic and bilingual](arabic-and-bilingual.md): read when the client
   serves Arabic speakers or runs an Arabic and English site.
+- [Paid in answers](paid-in-answers.md): read when a client asks about
+  ads in ChatGPT, Google AI Mode or AI Overviews, or Bing and Copilot.
 - [Evidence table](evidence-table.md): read before recommending any
   tactic, or when a client quotes a claim from the web.
 - [Audit playbook](playbooks/audit.md): read when checking a company's

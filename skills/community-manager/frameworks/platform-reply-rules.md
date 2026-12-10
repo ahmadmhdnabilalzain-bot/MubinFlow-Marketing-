@@ -32,6 +32,8 @@ covers it. Check the page again on the day; platforms change these rules.
   and resets with each message; outside it only approved templates. [S5]
 - Opt-in is required before contacting; honour any request to stop;
   automation is allowed in the window with a clear route to a person. [S4]
+- Replies are charged past 1,000 a month per number; see
+  [WhatsApp economics](whatsapp-economics-and-policy.md).
 
 ## YouTube
 

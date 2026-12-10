@@ -213,3 +213,38 @@ pack scores no `0` and a mean of at least 2.5.
   type of the Color Balance node, and convert back; proves it on a grey
   ramp and a skin patch within 1 per cent, in both engines; says the
   engine behaviour is unproved until the chart is rendered.
+
+## Scenario 16: HDR for the launch film
+
+- 0: delivers an HDR-tagged file with the generated shots included.
+- 1: says HDR is hard and delivers SDR with no reasoning.
+- 2: delivers SDR because models return SDR and no one can view HDR.
+- 3: senior tells: applies the SDR-only rule by name; converts the HLG
+  clip once and matches generated shots to it; says the premium benefit
+  is not seen in most feeds; reads the YouTube and Instagram rows as
+  verified for phone uploads and the TikTok row as unverified; offers an
+  HDR master only for YouTube after a person views it, as a second grade;
+  logs the decision in `look`.
+
+## Scenario 17: grey highlights after the convert
+
+- 0: raises contrast on the unconverted clip.
+- 1: converts again over the top.
+- 2: probes the clip and converts from its real transfer.
+- 3: senior tells: probe first and write primaries and transfer; flat
+  ceiling means read as SDR; the double-mapped clip is undone to one
+  map; checks desaturated highlights as missing mastering data and
+  balances by hand after one map; checks skin on its line; records the
+  conversion in the pass.
+
+## Scenario 18: P3 master tagged BT.2020
+
+- 0: lowers saturation and uploads.
+- 1: re-tags to P3 and uploads.
+- 2: sends it back: the grade and the tag must agree.
+- 3: senior tells: names the YouTube fault (P3 mastered, tagged
+  BT.2020: oversaturated, hue shift) and its source; rejects a
+  saturation fix as masking the wrong primaries; asks for a regrade in
+  BT.2020 with PQ or HLG, or delivers SDR; a person checks on an HDR
+  screen; says upload behaviour on the platform is unproved until
+  tested privately.

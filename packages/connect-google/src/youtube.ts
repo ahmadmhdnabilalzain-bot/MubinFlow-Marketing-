@@ -34,7 +34,10 @@ const SIG: NotRead = { what: "exact followers", why: "YouTube rounds "
   + "the subscriber count down to three significant figures" };
 
 export function youtubeFigures(o: GoogleOptions & {
-  now: () => string }): MarketingPublicFigures {
+  now: () => string;
+  /** Read figures from `videos:batchGetStats`, a bucket of its own
+   * (the shared units are not spent); it gives no title. */
+  batchStats?: boolean }): MarketingPublicFigures {
   const door = createDoor(o);
   const only = (p: string, h: string) => p !== "youtube"
     ? refuse("not-offered", `youtube figures serve youtube, not ${p}`)
@@ -66,7 +69,7 @@ export function youtubeFigures(o: GoogleOptions & {
         ?.relatedPlaylists?.uploads, 64);
       if (!VIDEO.test(up)) return refuse("not-found",
         "no uploads playlist was given");
-      return films(read, up, a, o.now());
+      return films(read, up, a, o.now(), o.batchStats === true);
     },
   };
 }
@@ -118,27 +121,34 @@ async function uploadIds(read: Read, list: string, max: number) {
   return { ok: true as const, ids, more };
 }
 
-async function films(read: Read, list: string, a: Span, readAt: string) {
+async function films(read: Read, list: string, a: Span, readAt: string,
+  batch = false) {
   const up = await uploadIds(read, list, a.max);
   if (!up.ok) return up;
   const posts: MarketingPublicPost[] = [];
   for (let i = 0; i < up.ids.length; i += 50) {
-    const r = await read(`${API}/videos?part=snippet,statistics,`
-      + `contentDetails&id=${up.ids.slice(i, i + 50).map(q).join(",")}`);
+    const ids = up.ids.slice(i, i + 50).map(q).join(",");
+    const r = await read(batch
+      ? `${API}/videos:batchGetStats?part=snippet,statistics,`
+        + `contentDetails&id=${ids}`
+      : `${API}/videos?part=snippet,statistics,contentDetails&id=${ids}`);
     if (!r.ok) return r;
     for (const v of r.json.items ?? []) {
       const p = post(v, a.handle, readAt);
       if (p && p.postedAt >= a.since) posts.push(p);
     }
   }
-  return marketingOk({ posts, complete: !up.more, notRead: [{
-    what: "shares, saves", why: "the videos resource gives neither" }] });
+  const notRead: NotRead[] = [{ what: "shares, saves",
+    why: "the videos resource gives neither" }];
+  if (batch) notRead.push({ what: "titles", why: "batchGetStats "
+    + "gives no title" });
+  return marketingOk({ posts, complete: !up.more, notRead });
 }
 
 function post(v: any, handle: string, readAt: string):
 MarketingPublicPost | null {
   if (typeof v.id !== "string" || !VIDEO.test(v.id)) return null;
-  const at = clean(v.snippet?.publishedAt, 40);
+  const at = clean(v.snippet?.publishedAt ?? v.snippet?.publishTime, 40);
   if (!at || !Number.isFinite(Date.parse(at))) return null;
   const st = v.statistics ?? {};
   const likes = count(st.likeCount);
@@ -152,7 +162,7 @@ MarketingPublicPost | null {
     ...(comments === undefined ? {} : { comments }),
     ...(views === undefined ? {} : { views }),
     ...(secs === undefined ? {} : { seconds: secs }),
-    ...(clean(v.snippet.title, 200) ? { captionData: clean(
+    ...(clean(v.snippet?.title, 200) ? { captionData: clean(
       v.snippet.title, 200) } : {}),
     readAt, source: SOURCE };
 }

@@ -471,3 +471,20 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: annual renewal of federal supplier registration
+## S62
+- title: Cannes Lions 2026 WPP Investor Session transcript
+- publisher: WPP plc
+- url: https://cdn.wpp.com/image/upload/v1782827937/WPP-Cannes-Investor-Session-Transcript-FINAL.pdf
+- published: 2026-06-25
+- retrieved: 2026-12-10
+- tier: P
+- supports: WPP chief executive on tying remuneration to client outcomes
+## S63
+- title: WPP Media Webinar transcript, 15 June 2026
+- publisher: WPP plc
+- url: https://cdn.wpp.com/image/upload/v1781797322/WPP-Media-Webinar-Transcript-June%202026-FINAL.pdf
+- published: 2026-06-15
+- retrieved: 2026-12-10
+- tier: P
+- supports: outcome and output pricing where creative, production and
+  media are consolidated; incentive pricing not new

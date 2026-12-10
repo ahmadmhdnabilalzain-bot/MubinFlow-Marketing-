@@ -42,6 +42,9 @@ the agency.
 7. Report: total, per client, per category, trend, three actions
    with expected saving and risk.
 
+Cost per approved piece and WhatsApp message cost:
+[cost-per-piece-and-messages](cost-per-piece-and-messages.md).
+
 ## Prices and caps
 
 Model prices are per million tokens and differ by model, with cache

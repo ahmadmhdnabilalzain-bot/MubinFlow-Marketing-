@@ -35,9 +35,10 @@ the person's own preference governs. Titles in the sheet are fixed.
 ## Platform rules to check
 
 A gendered verb that states a condition ("هل تعانين من حب الشباب؟")
-tells the reader the ad knows her sex and her health. Platforms
-restrict ads that assert personal attributes; the wording of that
-rule was not confirmed, as the page did not open. [S25][unverified]
+tells the reader the ad knows her sex and her health. Meta's standards
+bar ads that assert or imply personal attributes, health included, and
+name "you/your" wording as a way to do it. [S25] TikTok's wording was
+not read: its page did not render on 2026-12-10. [S26][unverified]
 Check the platform's current personal attributes rule before approving
 any ad that names a reader's body or condition in the second person,
 and prefer a form that carries no

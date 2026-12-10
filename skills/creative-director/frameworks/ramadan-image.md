@@ -1,0 +1,59 @@
+# Framework: Ramadan and Eid image direction
+
+## When to use it
+
+Use it when briefing a designer, a shoot or a generated image for the
+season. Image rules for people and symbols also sit in
+[cultural sensitivity](cultural-sensitivity.md) and the
+[honest picture](honest-picture.md) framework.
+
+## Iftar, suhoor and food
+
+1. **Food by clock.** Show food and drink as hero from sunset for
+   evening slots; in daytime slots show the table laid, the dates and
+   water jug waiting, the gathering, not a bite or a pour. This is
+   custom, not a rule [judgment].
+2. **Iftar is a gathering.** Cast a mix of ages; show sharing, not
+   one person eating alone, unless the idea is solitude.
+3. **Suhoor** is quieter and later: low light, small groups, soft
+   sound; schedule posts for that mood.
+
+## Family and majlis
+
+- Real homes and real tables beat staged identical dishes. Vary
+  clothes, food and relations across the cast; the UAE audience spans
+  nationalities, and many residents do not fast ([culture
+  note](../../uae-market/SKILL.md)).
+- Majlis imagery: respect seating, no shoes on the cushions, modest
+  dress for all cast. Brief the stylist in writing.
+- Prayer: do not stage prayer for a product; if it is in frame, it is
+  real, with consent and a cultural adviser.
+
+## Charity and giving, without exploitation
+
+1. Show the act of giving from the giver's and the receiver's
+   dignity: faces only with written consent
+   ([compliance](../../compliance/SKILL.md)).
+2. No hardship as the hook: no hungry child, no tears, no before and
+   after of need.
+3. The brand is not the hero of the gift. Credit the charity.
+4. Use only licensed, named charities; never launch an appeal without
+   a licensed partner ([uae-market culture](../../uae-market/SKILL.md)).
+5. Test: would the person shown be glad to see it posted?
+
+## Symbols
+
+Crescent and lantern are acceptable as accents but not as the idea;
+no flags, rulers' images or religious text ([acting alone
+limits](../SKILL.md)).
+
+## Failure modes
+
+- Food hero at noon. Detect: slot time before iftar.
+- Identical staged families. Detect: cast and dishes repeat across
+  assets.
+- Giving as a brand showcase. Detect: charity named smaller than
+  the brand.
+
+Guidance for marketers, not legal advice; confirm with the regulator
+or counsel before acting.

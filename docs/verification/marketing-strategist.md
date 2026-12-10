@@ -88,3 +88,50 @@ hierarchy, claims register, channel budgets, funnel and revenue bridges.
   marked `[judgment]` and are to be replaced by measured values.
 - No jobs-to-be-done primary source was readable; that framework is
   written from practice and carries no citation.
+
+## Mastery build (2026-12-10)
+
+Units built: creators, Gulf audience research, offline and earned
+media (with events and sponsorship).
+
+Coverage map:
+- Creator programme: `frameworks/creator-programme.md`,
+  `examples/creator-programme-rimal-roastery.md`.
+- Gulf audience research: `frameworks/gulf-audience-research.md`,
+  `playbooks/gulf-audience-research.md`,
+  `examples/audience-survey-daleel-home-care.md`.
+- Offline and earned media: `frameworks/offline-and-earned-media.md`,
+  `frameworks/events-and-sponsorship.md`,
+  `examples/offline-plan-daleel-home-care.md`.
+- Evals: questions Q23 to Q34 in `questions-2.md`; four scenarios and
+  rubric entries.
+
+Source limits: the build session could not open primary pages (the
+network policy refused the regulator and platform hosts and the
+scraping service had no credits). Search summaries only were read.
+No new source entry was added; new volatile facts are tagged
+`[unverified]` or `[judgment]`.
+
+To measure or confirm:
+- Permit start date, fees and Meta and TikTok authorisation periods
+  on their primary pages.
+- Outdoor permit lead times and station audience measures.
+- Survey and research cost ranges against real quotes.
+- Whitelisting pass line, offline lift lines and event break-evens in
+  the first real jobs.
+
+Update 2026-12-10 (network opened): three primary pages were read and
+added as S54 to S56 (visitor permit fee and time, Meta partnership ad
+code and media ID, TikTok 365-day default). Still unverified: the
+resident permit page and start date, the RTA outdoor manual (the file
+downloaded corrupt), population shares and radio audience measures.
+
+Update 2026-12-10 (V-research): the NMA advertiser permit page was read
+[S57]: validity, exemptions and holder duties confirmed; it gives no
+start date or content-approval lead time, so both stay unverified.
+www.fcsc.gov.ae returned 403 (Cloudflare block) on the home page and
+the statistics page, so population shares stay unverified. www.rta.ae
+opened (200) but is a script portal; the outdoor advertising manual
+was not found on it, so outdoor permit lead times stay unverified.
+Meta partnership-ads and TikTok Spark pages were already cited (S55,
+S56); no change.

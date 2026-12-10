@@ -131,3 +131,23 @@ the graded hero shot's grade. The shot's row reads: CDL in rec709
 sat 1.04. A colleague typed the same numbers into a Blender node and
 the cup came out brighter than the shot. Explain and give the fix and
 the proof.
+
+## Scenario 16: HDR for the launch film
+
+Client: Rimal Roastery. The brief says "deliver in HDR, it looks
+premium". Two of the three shots were made by a model; the third is a
+client phone clip tagged HLG. Destinations: Instagram Reels and
+YouTube. Nobody on the client side has an HDR screen to hand. Decide.
+
+## Scenario 17: grey highlights after the convert
+
+Client: Daleel Home Care. A technician's phone clip (HLG) was dropped
+into an SDR timeline; highlights are flat grey at about 80 per cent
+and skin looks dull. The editor says "add contrast". Another clip was
+mapped twice by two people. Say what you do and in what order.
+
+## Scenario 18: P3 master tagged BT.2020
+
+Client: Sahaab Clinic. A freelancer sends an HDR master graded in P3
+and tagged BT.2020 primaries for YouTube; reds and skin look neon. The
+account manager asks you to "just lower saturation". Decide.

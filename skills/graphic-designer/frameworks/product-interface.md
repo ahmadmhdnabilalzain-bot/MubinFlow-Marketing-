@@ -57,9 +57,10 @@ product, so it carries the same duty as a written claim
 ## Device frames
 
 - Use the platform owner's official frame where one is published.
-  Apple publishes product bezels with its design resources [S65]; read
-  the terms on the download before use, since frames are for showing
-  a product on its device, not for other purposes [unverified].
+  Apple publishes product bezels with its design resources and tells
+  marketers to review its Marketing Resources and Identity Guidelines
+  before use [S65]. Read the terms on the download; their wording on
+  other uses was not read [unverified].
 - A frame must match the product's device: an iPhone frame around an
   Android-only app is a small false statement.
 - Use a frame when the device matters to the message (a mobile-first

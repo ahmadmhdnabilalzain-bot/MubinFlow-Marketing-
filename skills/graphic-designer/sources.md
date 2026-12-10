@@ -88,7 +88,7 @@ Every source used in this pack. Tags in the pack are source ids.
 - publisher: W3C Internationalization Working Group
 - url: https://www.w3.org/TR/alreq/
 - published: 2025-10-02
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
 - supports: kashida and tatweel, numeral sets, justification
 ## S21
@@ -368,7 +368,7 @@ Every source used in this pack. Tags in the pack are source ids.
 - publisher: Microsoft Learn
 - url: https://learn.microsoft.com/en-us/typography/script-development/arabic
 - published: 2022-06-09
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
 - supports: Arabic OpenType feature order
 ## S31
@@ -513,9 +513,11 @@ Every source used in this pack. Tags in the pack are source ids.
 - publisher: Apple Developer
 - url: https://developer.apple.com/design/resources/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
-- supports: Apple publishes product bezels with its design resources
+- supports: Apple publishes product bezels with its design resources;
+  its page tells marketers to review its Marketing Resources and
+  Identity Guidelines before using them
 ## S66
 - title: Add preview assets to showcase your app
 - publisher: Google Play Console Help
@@ -559,3 +561,59 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: S
 - supports: include a generic family in every font stack
+## S71
+- title: fvar: Font Variations Table
+- publisher: Microsoft Learn, OpenType specification
+- url: https://learn.microsoft.com/en-us/typography/opentype/spec/fvar
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: variable font axes, registered wght tag, named instances,
+  out-of-range axis values clamped to the font's minimum or maximum
+## S72
+- title: OpenType Font Variations Overview
+- publisher: Microsoft Learn, OpenType specification
+- url: https://learn.microsoft.com/en-us/typography/opentype/spec/otvaroverview
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: variable fonts hold several faces in one font resource
+  with continuous variation along design axes
+## S73
+- title: The design brief (Typographic Matchmaking)
+- publisher: Khatt Foundation
+- url: https://www.khtt.net/page/1714/the-design-brief
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: Arabic fonts paired with Latin to share look and feel:
+  stem weight, colour, letter contrast, stroke endings
+## S74
+- title: Printing and finishes guide
+- publisher: UAE Label Printing
+- url: https://uaelabelprinting.com/?uelp_guide=printing-finishes
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: foil and emboss need separate effect artwork and an approved
+  sample; stock, motif and tooling limit relief
+
+## S75
+- title: SVGO: introduction
+- publisher: SVGO project
+- url: https://svgo.dev/docs/introduction/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: SVGO removes editor metadata, comments, hidden elements and
+  default values from SVG without changing the rendering
+
+## S76
+- title: FFmpeg filters: palettegen and paletteuse
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: palettegen makes one palette for a stream; paletteuse applies
+  a palette and can encode a GIF; reserve_transparent for GIF

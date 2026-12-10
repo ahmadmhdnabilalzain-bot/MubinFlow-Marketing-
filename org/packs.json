@@ -315,6 +315,12 @@
       "minSources": 30,
       "minQuestions": 20
     },
+    "uae-media-buying": {
+      "kind": "shared",
+      "minTopicFiles": 10,
+      "minSources": 30,
+      "minQuestions": 30
+    },
     "compliance": {
       "kind": "shared",
       "minTopicFiles": 16,
@@ -326,6 +332,12 @@
       "minTopicFiles": 14,
       "minSources": 35,
       "minQuestions": 25
+    },
+    "social-listening": {
+      "kind": "shared",
+      "minTopicFiles": 10,
+      "minSources": 30,
+      "minQuestions": 30
     },
     "measurement": {
       "kind": "shared",
@@ -410,6 +422,24 @@
       "minTopicFiles": 30,
       "minSources": 35,
       "minQuestions": 32
+    },
+    "app-marketing": {
+      "kind": "shared",
+      "minTopicFiles": 14,
+      "minSources": 30,
+      "minQuestions": 30
+    },
+    "out-of-home": {
+      "kind": "shared",
+      "minTopicFiles": 14,
+      "minSources": 30,
+      "minQuestions": 30
+    },
+    "gcc-markets": {
+      "kind": "shared",
+      "minTopicFiles": 10,
+      "minSources": 30,
+      "minQuestions": 30
     }
   }
 }

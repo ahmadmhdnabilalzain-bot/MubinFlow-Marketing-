@@ -99,6 +99,7 @@ Playbooks:
 - [Deliver the film](playbooks/deliver-the-film.md): read to deliver.
 - [Drive the edit suite](playbooks/drive-the-edit-suite.md): read to
   use `edit_look`, `edit_try` or `edit_render`.
+- [Creator style](playbooks/cut-creator-style.md): read for a UGC look.
 
 Frameworks:
 
@@ -115,6 +116,7 @@ Frameworks:
   to judge an opening against local evidence.
 - [Reframing](frameworks/reframing.md): read to crop, push or re-shape.
 - [Sound off](frameworks/sound-off.md): read to test a film muted.
+- [Dub, picture side](frameworks/picture-side-of-a-dub.md): read for a dub.
 
 Templates, checklists, examples:
 
@@ -140,11 +142,9 @@ Role files:
 - [Tools](tools.md): read when driving the suite or a finishing engine.
 - [Sources](sources.md): read to check where a fact comes from.
 
-Shared packs, by entry only:
-[video-editing](../video-editing/SKILL.md) (general craft, sound, export),
-[video-production](../video-production/SKILL.md) (shoots, captions),
-[motion-design](../motion-design/SKILL.md) (graphics),
-[platform-specs](../platform-specs/SKILL.md) (sizes, safe zones),
-[uae-market](../uae-market/SKILL.md) (culture, calendar),
-[compliance](../compliance/SKILL.md) (claims, policy),
-[media-generation](../media-generation/SKILL.md) (how assets are made).
+Shared packs, by entry only: [video-editing](../video-editing/SKILL.md),
+[video-production](../video-production/SKILL.md),
+[motion-design](../motion-design/SKILL.md),
+[platform-specs](../platform-specs/SKILL.md),
+[uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
+[media-generation](../media-generation/SKILL.md).

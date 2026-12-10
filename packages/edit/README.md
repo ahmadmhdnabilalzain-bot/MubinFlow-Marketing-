@@ -82,6 +82,8 @@ what a conform needs, and give back the same measures and frames.
 - **Blender** (`src/blender.ts`, `engines/blender/`): working and
   proved with frames; see `docs/finishing-blender.md`. Needs Blender's
   Python (`packages/studio/three-d/scripts/install-blender.sh`).
+- **Blender on a rented machine** (`packages/edit-remote`): the same
+  engine run on a RunPod pod per edit.
 - **DaVinci Resolve Studio** (`src/resolve.ts`, `engines/resolve/`):
   written against the scripting document and proved against a recorded
   stand-in only; see `docs/finishing-resolve.md`.

@@ -16,20 +16,29 @@ The row; the client's strategy and voice; the speed chain.
    are as recorded or you have updated the row.
 2. Re-run the sensitivity screen on the latest posts and replies.
    Done when it is clean at this hour.
-3. Write the ride pack: the format, the idea in the post's language,
+3. Run the licensed-field screen if the row touches a creator, a
+   health claim or a finance claim: the creator's permit number and
+   posting account, or the claim's clearance by the client's
+   authorised person ([sensitivity screen](../frameworks/sensitivity-screen.md),
+   second screen). Done when each licensed field is recorded clean,
+   or the ride stops here.
+4. Write the ride pack: the format, the idea in the post's language,
    the sound (cleared, named in the business library) or the
    substitute, the caption brief, the hashtags tried, the by hour in
    Gulf time.
-4. Name who makes, who checks language, who releases. Done when each
+5. Name who makes, who checks language, who releases. Done when each
    has a named agent or person.
-5. Send it. Done when the account manager has it and it states the
+6. Send it. Done when the account manager has it and it states the
    remaining window in hours.
-6. After posting, hand the result window to the learning step
+7. After posting, hand the result window to the learning step
    ([review rides](review-rides.md)).
 
 ## Decision points
 
 - Window shorter than the chain: pass; say so.
+- Licensed field with a check missing: do not ride. Keep the row in
+  `watch` with the field's owner named, and say which check is missing
+  and who holds it.
 - The post would need a boost: re-check the sound's right for paid use
   ([rights](../frameworks/rights-in-trends.md)).
 - The client declines: log it; do not argue; re-offer only a different

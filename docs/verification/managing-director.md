@@ -93,3 +93,23 @@ ids; items not confirmed on an opened page carry `[unverified]`.
   are described by pointing to the live page.
 - Shared packs (`uae-market`, `compliance`, `measurement`) were not yet
   merged when this was written; links are deferred.
+
+## Mastery build (2026-12-10)
+
+Unit: pricing for an agency run by agents.
+
+- Framework `frameworks/ai-agency-pricing.md`: repeatability and
+  measurability, output packages, cost per approved piece, the
+  discount reply, hybrid fee with a floor, media-money and honesty
+  limits.
+- Playbook `playbooks/ai-package-pricing.md`.
+- Cross-reference added in `frameworks/pricing-models.md`; scorecard
+  row "cost per approved piece" in the template and example.
+- Evals: scenarios 12 to 14 and rubric entries.
+
+Still to measure: cost per approved piece and approval rate in the
+first real job; the WPP outcome-pricing position was read on primary
+transcripts on 2026-12-10 [S62][S63] and the earlier "years away"
+line was dropped; Omnicom's investor pages did not open (www.omc.com
+/investor-relations/ 404; investor.omc.com 403 bot wall), so its
+position stays unverified.

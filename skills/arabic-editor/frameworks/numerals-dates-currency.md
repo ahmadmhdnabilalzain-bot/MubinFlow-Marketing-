@@ -33,8 +33,10 @@ departs from it.
 - Write "درهم" after the amount, in the form the sheet gives. In
   words the noun follows the number rules in the spelling and grammar
   framework. Do not mix "AED", "د.إ" and "درهم" in one piece.
-- The UAE dirham is reported to have a new symbol since 2025; whether
-  the client's platforms and fonts show it is untested. [unverified]
+- The Central Bank unveiled a new dirham symbol on 27 March 2025 [S30];
+  it is encoded as U+20C3 in Unicode 18.0, and devices must adopt that
+  version before it shows [S31]. Whether the client's platforms and
+  fonts show it is untested here.
   Write the word or the form the sheet gives.
 
 ## Dates

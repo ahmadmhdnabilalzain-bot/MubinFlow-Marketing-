@@ -14,5 +14,6 @@ export { RELAY_ENV, relayBase, viaRelay } from "./relay";
 export type { Http, HttpRequest, HttpResponse } from "./http";
 export type { KeyConfig, KeySlot, Service } from "./keys";
 export { HEADER_READ, PLACES_LIMITS, YOUTUBE_LIMITS, PAGESPEED_LIMITS,
-  estimatePlaces } from "./limits";
+  estimatePlaces, estimateYoutube, youtubeKeepUntil, youtubeKeepable }
+  from "./limits";
 

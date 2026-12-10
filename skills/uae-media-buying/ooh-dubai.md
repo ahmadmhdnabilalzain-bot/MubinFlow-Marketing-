@@ -1,0 +1,102 @@
+# Outdoor in Dubai
+
+Verified: 2026-12-10
+
+Read when buying roadside, bridge, Metro, mall or airport media in
+Dubai. Permits and content rules: see
+[public-space rules](public-space-rules.md).
+
+## The market in 2026
+
+- Mada Media is the company that organises, develops and manages the
+  outdoor sector in Dubai. In the first half of 2026 it reported
+  signed contracts worth about AED 1.5 billion over 683 assets, with
+  80 local and regional companies in its tenders [S5].
+- The assets tendered: 27 digital unipoles, 20 bridge banners (6
+  digital, 14 static), four static hoardings, plus lamp-post and flag
+  displays. Tenders included conversions of existing assets to
+  digital [S5].
+- A first tender was reserved for 18 emerging national companies in
+  the Dubai SME programme [S5].
+- Two naming-rights deals for Dubai Metro Red Line stations were
+  signed, one with a local brand and one with a global brand [S5].
+- Awards named in 2026: PHI Advertising took nine digital unipoles,
+  nine static unipoles and one hoarding on Sheikh Mohammed bin Zayed
+  Road, Al Khail Road and Dubai-Al Ain Road [S6]. Arabian Outdoor won
+  a portfolio of assets to install and operate [S29]. Hills
+  Advertising signed a deal to convert its 94 static locations into
+  digital networks, 20 of them flagship bridges, in a programme it
+  puts at AED 1 billion [S24].
+
+What it means for a buyer: the stock is moving from static to
+digital through 2026 and 2027; a rate card or a site list older than
+one tender round can be wrong. Confirm each asset's current type,
+holder and rate in writing [S5][S24].
+
+## Formats
+
+- Unipole and megacom: the large roadside structures. Static or
+  digital. Road-reserve video is not approved where drivers see it
+  [S4].
+- Bridge banner: long strip over a carriageway. Many are being made
+  digital [S5][S24].
+- Hoarding: construction-site and building wraps.
+- Lamp-post and flag displays: small, sold in bulk for frequency [S5].
+- Metro: station naming rights and screens; Hypermedia describes
+  screens across Metro, retail and destinations [S9][S5].
+- Mall and building screens: sold by network; reach figures are
+  supplied by the seller [S17].
+- Airport: concession media; ask who holds it [unverified].
+- Shopfront signs: not paid media; one trade name, Arabic above
+  English [S26].
+
+## How a senior plans a Dubai roadside buy
+
+1. Define the corridor by where the audience drives, not by the
+   brand's address: Sheikh Zayed Road for central business, Sheikh
+   Mohammed bin Zayed Road and Al Khail for cross-city [S6]
+   [judgment].
+2. Ask each operator for the list of faces on the corridor with type,
+   size, loop length, share of voice and permit expiry.
+3. Choose digital for sequential messages and for day-part control;
+   choose static for a single big message held for four or more
+   weeks [judgment].
+4. Ask for the share of voice: a digital face sold in a loop shows
+   your ad a fraction of each hour. Share of voice of 1 in 6 means
+   ten seconds in each minute for a ten-second spot in a six-slot
+   loop (arithmetic; spot length per seller [S17]).
+5. Buy the proof of play in the order: [screens and proof of play](
+   dooh-proof-of-play.md).
+6. Done when the buy sheet holds, for every face: owner, type, size,
+   loop, share of voice, dates, permit expiry and rate.
+
+## Judgement calls
+
+- A cheap long-tail list of lamp posts looks like a lot of
+  impressions but is hard to verify; require a photo log at start
+  and end [judgment].
+- Two operators quote the same corridor with different "reach":
+  compare methods, not totals; one counts vehicle passes, another
+  counts people [judgment]. Ask for the audit.
+- A client asks for static in Ramadan with a date-bound promise: the
+  Ramadan start is announced late; use date-free art or digital
+  [uae-market](../uae-market/SKILL.md).
+
+## Failure modes
+
+- Creative rejected after payment: send for owner approval before
+  deposit, with a written lead time.
+- A digital face goes dark: the order needs make-good terms
+  ([buying procedure](buying-procedure.md)).
+- Content breaches the Dubai content guidelines (landmarks, symbols,
+  animation): get the guidelines read by compliance first [S1].
+
+## What to check first when results are bad
+
+- Were the faces live and was the creative the right version? Check
+  proof of play and photo log before anything else.
+- Was the control region truly comparable? See
+  [measurement](measurement.md).
+
+Guidance for marketers, not legal advice; confirm with the regulator
+or counsel before acting.

@@ -222,3 +222,35 @@ at least 2.5. Senior tells are specifics only an expert includes.
   question it points at; goes on with every public section and says
   which later documents wait for which answers.
 
+
+## Scenario: creator programme for a roaster
+
+- 0: books ten macro creators, no permit check.
+- 1: micro creators but no contract detail.
+- 2: tiers, budget share, contract with permit and usage.
+- 3: adds held budget, unique links, scale rule, whitelisting test,
+  gifting counts as compensation, hand-offs by role.
+
+## Scenario: survey for a regional service
+
+- 0: agrees to the 1,000 UAE-wide sample.
+- 1: shrinks sample only.
+- 2: interviews plus poll, two languages.
+- 3: tests decision value against cost, owned data first, weights and
+  cells under 60, consent, a person fields it.
+
+## Scenario: boards for a small spend
+
+- 0: books the board.
+- 1: declines without reasoning.
+- 2: frequency argument, suggests search.
+- 3: catchment test, matched control, pass line, asks owner for lead
+  times, a person buys.
+
+## Scenario: event sponsorship offer
+
+- 0: accepts and runs claims.
+- 1: compares price only.
+- 2: audience overlap and break-even.
+- 3: adds healthcare approval before display, follow-up plan, pass
+  line, consent on contacts, escalation to Dr Reem.

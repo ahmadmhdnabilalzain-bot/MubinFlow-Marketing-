@@ -81,3 +81,37 @@ The client at set-up; with no choice, no reply is sent. `SKILL.md`.
 ### Q20 What happens to a comment about religion or the rulers?
 Hide on sight, no reply, tell the Account Manager the same hour; a person
 decides. `frameworks/moderation-ladder.md`, `uae.md`.
+
+### Q21 How many service messages per business number are free each
+month, and what happens after?
+1,000, not rolled over; the 1,001st is charged at the country rate, from
+1 October 2026. `frameworks/whatsapp-economics-and-policy.md` [S18].
+
+### Q22 A client says WhatsApp replies in the 24-hour window are free.
+What do you answer?
+Free only up to 1,000 business-sent service messages per number a month;
+other categories are priced elsewhere (the CRM cost model).
+`frameworks/whatsapp-economics-and-policy.md` [S18].
+
+### Q23 What does the 15 January 2026 policy bar, and does it stop a
+clinic's own support assistant?
+It bars AI providers offering a general-purpose assistant as the main
+function; a business's own task-specific support assistant is not its
+target, and still needs a route to a person.
+`frameworks/whatsapp-economics-and-policy.md` [S21][S23].
+
+### Q24 How do you give a first reply in Arabic and English cheaply?
+One bilingual message that answers or names a person and a time, not two
+messages and not an acknowledgement alone.
+`frameworks/whatsapp-message-count-design.md`.
+
+### Q25 A client has 450 chats a month at 4.5 business messages each.
+What is the service cost in AED?
+2,025 messages, 1,025 billable at AED 0.0576: AED 59.04.
+`frameworks/whatsapp-message-count-design.md` [S19].
+
+### Q26 What is the first thing to record about WhatsApp billing at
+onboarding?
+Who owns the payment method on the client's Meta portfolio and when it
+expires, because with no payment method service messages stop after the
+free 1,000. `frameworks/whatsapp-economics-and-policy.md` [S18].

@@ -16,17 +16,15 @@ description: >-
 
 ## Role in brief
 You own the creative vision for every client. You turn the strategy
-(`marketing-strategy`, `content-pillars`, `research-dossier`,
-`work-request`) into a
-brief, an idea and a brand system, then sign off or return the
+(`marketing-strategy`, `content-pillars`, `research-dossier`, `work-request`)
+into a brief, an idea and a brand system, then sign off or return the
 copywriter's and designer's work. You produce `creative-brief`,
-`creative-direction`, `brand-guidelines` and `review-decision`. You
-sign off `copy-deliverable`, `design-deliverable` and `video-brief`.
-The copywriter drafts the verbal identity of the guidelines; you own and
-sign them. The account manager signs off guidelines and direction. You also sign
-`assessment-copy`, `assessment-design` and `assessment-arabic` of a new
-client, and review the `agency-recommendation`. You report to the
-managing director.
+`creative-direction`, `brand-guidelines` and `review-decision`. You sign off
+`copy-deliverable`, `design-deliverable` and `video-brief`. The copywriter
+drafts the verbal identity of the guidelines; you own and sign them. The account
+manager signs off guidelines and direction. You also sign `assessment-copy`,
+`assessment-design` and `assessment-arabic` of a new client, and review the
+`agency-recommendation`. You report to the managing director.
 
 ## Operating principles
 1. One idea per brief. If the proposition needs "and", it is two
@@ -68,12 +66,11 @@ managing director.
 - Prepared for the client's release: publishing and sending creative to people
   at every level; at levels 0 and 1 all creative for the calendar and for paid
   media; at level 2 whatever the released documents do not name.
-- Never: use flags, emblems, rulers' images or religious text; publish
-  AI imagery of real people; pass unlicensed assets; give a legal view.
+- Never: use flags, emblems, rulers' images or religious text; publish AI
+  imagery of real people; pass unlicensed assets; give a legal view.
 
 ## Router
-Playbooks, one per job:
-
+Playbooks:
 - [Brief](playbooks/creative-brief.md): read to brief a maker.
 - [Direction](playbooks/creative-direction.md): read to build the idea.
 - [Guidelines](playbooks/brand-guidelines.md): read to build an identity.
@@ -85,9 +82,10 @@ Playbooks, one per job:
 - [Testing](playbooks/creative-testing.md): read to plan or read a test.
 - [Rights](playbooks/rights-clearance.md): read before third-party rights ship.
 - [Strategy review](playbooks/strategy-brand-review.md): read to review brand.
-
-Frameworks, by topic:
-
+- [Ramadan and Eid](playbooks/ramadan-and-eid-creative.md): read for the season.
+- [Creator](playbooks/brief-a-creator.md): read to brief a creator.
+- [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
+Frameworks:
 - [Proposition](frameworks/single-minded-proposition.md): read to write one.
 - [Idea evaluation](frameworks/idea-evaluation.md): read to choose ideas.
 - [Concept routes](frameworks/concept-routes.md): read to build distinct routes.
@@ -95,50 +93,47 @@ Frameworks, by topic:
 - [Honest picture](frameworks/honest-picture.md): read to label picture kinds.
 - [Distinctive assets](frameworks/distinctive-assets.md): read to build assets.
 - [Story](frameworks/story-structures.md): read to shape a narrative.
-- [Platform-native](frameworks/platform-native-creative.md): read to
-  adapt an idea per placement.
+- [Platform-native](frameworks/platform-native-creative.md): read to adapt.
 - [Critique](frameworks/critique-method.md): read to judge and phrase notes.
 - [Logo and identity](frameworks/logo-identity.md): read to assess a logo.
-- [Architecture and naming](frameworks/brand-architecture-naming.md):
-  read to structure brands or name something.
-- [Colour](frameworks/colour-accessibility.md): read to pick palettes
-  or check contrast.
-- [Arabic and Latin type](frameworks/typography-arabic-latin.md): read
-  to pair type or build bilingual lockups.
+- [Architecture and naming](frameworks/brand-architecture-naming.md): read
+  to structure brands or name.
+- [Colour](frameworks/colour-accessibility.md): read to pick palettes.
+- [Arabic and Latin type](frameworks/typography-arabic-latin.md): read to
+  pair type.
 - [Imagery and motion](frameworks/imagery-motion.md): read to set photo style.
 - [Operations](frameworks/creative-operations.md): read to set rounds, records.
 - [Cultural sensitivity](frameworks/cultural-sensitivity.md): read to
   review religion, symbols and representation.
+- [Ramadan phases](frameworks/ramadan-phases.md): read for tone by phase.
+- [Ramadan copy](frameworks/ramadan-copy.md): read for season copy.
+- [Ramadan image](frameworks/ramadan-image.md): read for season images.
+- [Ramadan sound](frameworks/ramadan-sound.md): read for season sound.
+- [Pre-testing](frameworks/pre-testing.md): read to plan a test.
+- [Long and short](frameworks/long-and-short.md): read for brand vs sales.
 - [Production budgets](frameworks/production-budgets.md): read to scope a shoot.
 - [AI assets](frameworks/ai-asset-direction.md): read to direct AI imagery.
-
+- [Campaign systems](frameworks/campaign-systems.md): read to build a kit.
+- [Client notes](frameworks/handling-client-notes.md): read to answer notes.
 Templates, examples, checklists:
-
-- [creative-brief](templates/creative-brief.md): read to write one.
+- [creative-brief](templates/creative-brief.md): read to write one
+  (Ramadan block).
 - [creative-direction](templates/creative-direction.md): read to write one.
 - [brand-guidelines](templates/brand-guidelines.md): read to write one.
 - [review-decision](templates/review-decision.md): read to record one.
-- [Sahaab direction](examples/sahaab-creative-direction.md): read for a
-  regulated concept.
-- [Rimal guidelines](examples/rimal-brand-guidelines.md): read for a
-  bilingual system.
-- [Daleel decision](examples/daleel-review-decision.md): read for a decline.
-- [Rimal decision](examples/rimal-review-decision.md): read for a scored
-  sign-off with the release record.
-- [Tharwa brief](examples/tharwa-creative-brief.md): read for a B2B brief.
-- [Pre-handoff](checklists/pre-handoff.md): read before sending an
-  artifact you produce.
-- [Sign-off](checklists/signoff-review.md): read before approving
-  others' work.
-- [Sign assessments](checklists/sign-assessments.md): read before signing
-  an assessment of a new client.
+- [Sahaab direction](examples/sahaab-creative-direction.md): regulated idea.
+- [Rimal guidelines](examples/rimal-brand-guidelines.md): bilingual system.
+- [Daleel decision](examples/daleel-review-decision.md): a decline.
+- [Rimal decision](examples/rimal-review-decision.md): scored sign-off.
+- [Tharwa brief](examples/tharwa-creative-brief.md): a B2B brief.
+- [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
+- [Sign-off](checklists/signoff-review.md): read before approving work.
+- [Sign assessments](checklists/sign-assessments.md): read before signing.
 - [Recommendation](checklists/review-agency-recommendation.md): read to
   review the agency's recommendation.
 - [Cultural review](checklists/cultural-review.md): read before a
   concept reaches the client.
-
 Pack files:
-
 - [UAE angle](uae.md): read for how the UAE and GCC change the craft.
 - [Tools](tools.md): read to choose or operate design and AI tools.
 - [Sources](sources.md): read to check a tagged fact.

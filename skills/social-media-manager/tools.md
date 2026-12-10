@@ -22,8 +22,8 @@ change often and none is quoted. Platform limits are in
   inbox, insights, Account Status for recommendation eligibility. [S60]
   Meta's help page confirms scheduling up to 365 days ahead with a Meta
   One Advanced plan or above, on mobile, for eligible public Instagram
-  accounts. [S143] The standard horizon is not on a page read today;
-  third-party guides say 75 days. [unverified] API: Graph API for
+  accounts. [S143] The standard horizon in the Instagram app is 30 days,
+  25 posts a day. [S145] API: Graph API for
   publishing, comments and messaging with rules in the API limits
   file. [S54][S57]
   Pitfall: stories with stickers, trial reels and some formats need

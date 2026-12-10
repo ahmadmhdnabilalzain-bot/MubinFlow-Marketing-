@@ -402,3 +402,100 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: advertiser permit for promotional content on social media
+## S51
+- title: Ramadan 2025 playbook for SMBs (PDF, 22 pages)
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/library/TikTok_Ramadan_2025_SMB_Playbook_ENG.pdf
+- published: 2025
+- retrieved: 2026-12-10
+- tier: P
+- supports: set up at least a month ahead; sound first; Ramadan shopping
+## S52
+- title: Test Your Ad: emotional ad testing and metrics
+- publisher: System1
+- url: https://system1group.com/test-your-ad
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: Star, Spike and Fluency definitions; AI screen ranges
+## S53
+- title: The Long and the Short of It (IPA publication page)
+- publisher: Institute of Practitioners in Advertising
+- url: https://ipa.co.uk/knowledge/publications-reports/the-long-and-the-short-of-it-balancing-short-and-long-term-marketing-strategies/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: report subject; page gives no 60:40 figure
+## S54
+- title: Building Distinctive Brand Assets (book page)
+- publisher: Ehrenberg-Bass Institute for Marketing Science
+- url: https://marketingscience.info/learn-with-us/books
+- published: 2018
+- retrieved: 2026-12-10
+- tier: P
+- supports: book on building and protecting distinctive assets
+## S55
+- title: Snapchat Ads for Ramadan (2026 activation guide)
+- publisher: Snap Inc.
+- url: https://forbusiness.snapchat.com/advertising/ramadan
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: start early; vendor-commissioned Ramadan shopping survey
+## S56
+- title: Advertiser Permit
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: who needs the permit; duration; exemptions; holder duties
+
+## S57
+- title: About Advantage+ creative
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/297506218282224
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Advantage+ creative enhancements, defaults, AI info label
+## S58
+- title: Creative best practices for text in ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/223409425500940
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: multiple text options and text generation
+## S59
+- title: Demand Gen campaigns specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091672
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Demand Gen text, image and video limits
+## S60
+- title: Demand Gen campaign creative: asset specifications and guidelines
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13704860
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Demand Gen ratios, file sizes, placements, Google AI assets
+## S61
+- title: About Spark Ads
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/resources/help/article/spark-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: creator video authorisation for ads
+## S62
+- title: Create Spark Ads for Smart+ Campaigns in TikTok Ads Manager
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/resources/help/article/how-to-create-spark-ads-for-smart-campaigns-on-tiktok-ads-manager
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: authorisation duration options 7, 30, 60, 365 days

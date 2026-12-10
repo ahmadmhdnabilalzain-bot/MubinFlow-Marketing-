@@ -1,0 +1,90 @@
+{
+ "note": "NVIDIA, 16 GB or more, cheapest first; US$/h, Secure Cloud.",
+ "gpus": [
+  {
+   "id": "NVIDIA RTX 2000 Ada Generation",
+   "gb": 16,
+   "usdPerHour": 0.24
+  },
+  {
+   "id": "NVIDIA RTX A4000",
+   "gb": 16,
+   "usdPerHour": 0.25
+  },
+  {
+   "id": "NVIDIA RTX A4500",
+   "gb": 20,
+   "usdPerHour": 0.25
+  },
+  {
+   "id": "NVIDIA RTX A5000",
+   "gb": 24,
+   "usdPerHour": 0.27
+  },
+  {
+   "id": "NVIDIA RTX 4000 Ada Generation",
+   "gb": 20,
+   "usdPerHour": 0.28
+  },
+  {
+   "id": "NVIDIA GeForce RTX 3090",
+   "gb": 24,
+   "usdPerHour": 0.5
+  },
+  {
+   "id": "NVIDIA RTX PRO 4000 Blackwell",
+   "gb": 24,
+   "usdPerHour": 0.57
+  },
+  {
+   "id": "NVIDIA A40",
+   "gb": 48,
+   "usdPerHour": 0.59
+  },
+  {
+   "id": "NVIDIA L4",
+   "gb": 24,
+   "usdPerHour": 0.69
+  },
+  {
+   "id": "NVIDIA RTX A6000",
+   "gb": 48,
+   "usdPerHour": 0.69
+  },
+  {
+   "id": "NVIDIA RTX PRO 4500 Blackwell",
+   "gb": 32,
+   "usdPerHour": 0.72
+  },
+  {
+   "id": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+   "gb": 32,
+   "usdPerHour": 0.72
+  },
+  {
+   "id": "NVIDIA L40",
+   "gb": 48,
+   "usdPerHour": 0.82
+  },
+  {
+   "id": "NVIDIA GeForce RTX 4090",
+   "gb": 24,
+   "usdPerHour": 0.89
+  },
+  {
+   "id": "NVIDIA RTX PRO 5000 Blackwell",
+   "gb": 48,
+   "usdPerHour": 0.96
+  },
+  {
+   "id": "NVIDIA L40S",
+   "gb": 48,
+   "usdPerHour": 1.09
+  },
+  {
+   "id": "NVIDIA RTX 6000 Ada Generation",
+   "gb": 48,
+   "usdPerHour": 1.09
+  }
+ ]
+}

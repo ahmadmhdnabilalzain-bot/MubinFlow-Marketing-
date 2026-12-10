@@ -63,11 +63,12 @@ white-dialect line is allowed when the sheet lists it.
 In April 2025 the press reported plans for a policy that would let
 only Emirati citizens use the Emirati dialect and national dress in
 social posts by content creators and advertisers. [S17] The report
-says it would not stop general use of the dialect. Its status was not
-confirmed when this pack was written. [unverified] So: never write an
-Emirati-dialect line for a non-Emirati persona, and tell the account
-manager when a client's plan has one, so the current rule is read
-before release.
+says it would not stop general use of the dialect. A 2026 report says
+the dress part is now in force and repeats the dialect policy [S29]; no
+regulator page read gives the dialect rule's wording. [unverified] So:
+never write an Emirati-dialect line for a non-Emirati persona, and tell
+the account manager when a client's plan has one, so the current rule is
+read before release.
 
 ## When the standard move is wrong
 

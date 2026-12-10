@@ -254,33 +254,30 @@ out-of-home:
 - marketing-strategist and uae-media-buying: creative craft and file
   specs for outdoor and screens are in the out-of-home pack.
 
-## Findings for the compliance unit
+## Third batch (uae-media-buying)
 
-- ai-generated-content: Meta's "AI info" label now covers
-  third-party AI tools through provenance detection and sits in
-  "About this ad" (Meta newsroom, updated 1 June 2026). Meta may
-  withhold generative features from financial-services and
-  pharma or health ads (Meta help, About Advantage+ creative).
-- ai-generated-content: Google's generative-AI content page
-  (updated 2026-12-01) says AI-generated product images need IPTC
-  TrainedAlgorithmicMedia metadata for Merchant Center.
-- Ads in AI answers: OpenAI's ad policy (updated 2026-12-09) bars
-  finance, legal and health ads outside the US unless approved, and
-  individual housing and job listings. Compliance has no note on
-  ads inside AI answers.
-- electronic-marketing: app push is also bound by Apple 4.5.4 and
-  the Android 13 permission; see app-marketing
-  push-and-in-app-messages.md.
-- advertiser-and-creator-permits: the NMA page says posts about your
-  own business are exempt, and the permit number must be shown on
-  the account. Check the pack against it.
-- Dubai Municipality Advertising Content Regulation Guidelines,
-  launched 17 Oct 2026 (dm.gov.ae press release); the text is
-  unread.
-- Dubai out-of-home permits go through Mada Media's unified platform
-  (since April 2025). Check any line that names another body.
-- Abu Dhabi DoH outdoor food and drink policy (SEHHI grades A and B
-  only, from the end of 2025, per one news report): primary text
-  still needed.
-- food-supplements-cosmetics and real-estate-advertising: pointers
-  to the out-of-home content-flags and approvals files.
+Holders:
+
+- performance-lead: "For any outdoor, screen, CTV, radio,
+  retail-media or press buy, load uae-media-buying for routes, dated
+  rates, proof of play and the measurement design; a person places
+  every order."
+- ppc-specialist: "When search or video spend is paired with other
+  routes, or you plan a brand-lift or geo test, load
+  uae-media-buying measurement and retail-media files."
+- marketing-strategist: "When choosing channels beyond social and
+  search, load uae-media-buying route-map first and the public-space
+  rules before any outdoor plan."
+
+Pointers:
+
+- uae-market media-platforms.md: buying routes outside social and
+  search are in uae-media-buying.
+- measurement router: brand-lift budgets, geo tests and DOOH proof of
+  play are in uae-media-buying measurement.
+- graphic-designer print.md and out-of-home: road-site rules (no
+  video visible to drivers, content guidelines, Arabic above English
+  on shopfronts) are in uae-media-buying public-space-rules.
+- ecommerce router: retail-media buying is in uae-media-buying.
+
+Compliance findings are collected in `compliance-findings.md`.

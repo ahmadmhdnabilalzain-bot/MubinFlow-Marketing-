@@ -76,3 +76,24 @@ Manager (pipeline: Operations Agent).
 - Examples pass: each example checked field by field against its
   template (versions whole numbers, dates YYYY-MM-DD, tables as Markdown
   tables, owners as agent ids, `client` or named people with role).
+
+## Mastery build (2026-12-10)
+
+- Client assurance: `frameworks/client-assurance.md`,
+  `frameworks/questionnaire-answers-structure.md`,
+  `examples/questionnaire-tharwa.md`,
+  `checklists/client-assurance-review.md`.
+- Cost lines: `playbooks/cost-per-piece-and-messages.md`, linked from
+  `playbooks/cost-control.md`.
+- Evals: scenarios 12 to 14 and rubric entries.
+
+To measure: read on 2026-12-10: Gemini API terms (S67), Anthropic
+commercial terms and trust centre (S68, S69), ElevenLabs compliance
+portal (S70), u.ae data protection page (S71). Still unverified: the
+federal law's Article 4 and the breach-notice regulations
+(uaelegislation.gov.ae answered 403 on every path; the UAE Data Office
+host did not connect), free-zone freelance licences, vendor payment
+terms, tax-record retention, and the Make API. Meta's pricing page was
+read (S66); the AED service rate is in the community-manager pack.
+Check the questionnaire shape against a real buyer
+form in the first real job.

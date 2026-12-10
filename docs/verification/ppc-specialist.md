@@ -68,3 +68,42 @@ Built 2026-12-06 on branch `claude/kb-ppc-specialist`.
   Google advertisers, Snapchat help-page minimums, UAE eligibility for
   Google monthly invoicing, Meta lift-study minimums, official
   Ramadan 2027 dates.
+
+## Mastery build 2026-12-10
+
+Built on branch `claude/mb-ppc-specialist`. Two units plus the summary
+row on paid placements in AI answers.
+
+Coverage map:
+
+- Google in the AI Max era: playbooks/ai-max-and-search-automation.md
+  (steps, experiment, pass line, budget-limited targets),
+  frameworks/automation-controls.md (each control, default, Gulf risk,
+  AI Brief, language setting, PMax controls, paid placements in AI
+  answers), frameworks/account-health-scorecard.md (one-page score),
+  examples/daleel-ai-max-test.md. Edits: playbooks/google-search.md (DSA
+  advice retired), playbooks/pmax-shopping.md, frameworks/bidding.md,
+  frameworks/guardrails.md (rule 10), uae.md.
+- Meta in the Andromeda era: playbooks/meta-andromeda.md (concepts, not
+  ads; fatigue by concept), frameworks/meta-automation-controls.md
+  (Advantage+ structure, API cut-off, enhancements and how to turn each
+  off, AI disclosure, incremental attribution),
+  frameworks/meta-lead-routes.md (instant form against click-to-WhatsApp),
+  examples/rimal-meta-concepts.md. Edit: playbooks/meta.md (the "3 to 6
+  concepts" rule retired).
+- Paid placements in AI answers: one section in
+  frameworks/automation-controls.md that points to the `ai-search` pack.
+- Evals: scenarios 14 to 19 and their rubric entries (three per unit).
+- Sources S115 to S135, retrieved 2026-12-10.
+
+Checks: validate-pack, check-lines and check-org pass on this branch.
+
+Still to measure in the first real job: whether AI Max beats the
+baseline on booked outcomes in a UAE account; the share of relevant
+terms in Arabic; whether generated Arabic text keeps a client's approved
+wording; the fatigue thresholds and the concept counts per budget band
+(set by judgement); the incremental attribution setting against a lift
+result; the reply-time threshold that decides form against chat.
+Not confirmed on a Meta page: the creative-diversity score and entity
+grouping reported by trade sources; whether text disclaimers and AI Brief
+exist in a given account.

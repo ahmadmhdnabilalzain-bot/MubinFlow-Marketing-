@@ -73,12 +73,13 @@ limits change; read the live page before relying on a limit.
 - avifenc: `-q` 0 to 100 (100 lossless); `--speed` 0 to 10 default 6 (0
   slowest) [S56].
 - oxipng and SVGO: lossless PNG optimisation and SVG clean-up;
-  SVGO strips editor metadata and redundant values [unverified for
-  flags; run `--help` before scripting].
+  SVGO strips editor metadata and redundant values [S75]; run `--help`
+  for the flags before scripting.
 - ffmpeg and gifski: gifski has `--quality`, `--lossy-quality`,
   `--motion-quality` (lower is smaller but noisier) and downsizes
   large input unless width is set [S57]. ffmpeg `palettegen` and
-  `paletteuse` improve GIF colour [unverified].
+  `paletteuse` make a palette for the whole clip and apply it when
+  encoding a GIF [S76].
 
 ## AI image models
 

@@ -88,3 +88,23 @@ per cent; below 10 per cent the client cannot ride. File:
 How is a ride judged a beat, a met or a miss? Beat at 1.5 times the
 median or more; met 0.8 to 1.5; missed under 0.8. File:
 `playbooks/review-rides.md`.
+
+### Q19
+Which checks must a trend that touches a creator, a health claim or a
+finance claim pass before a ride pack is written? The sensitivity
+screen's second screen: for a creator, a permit number on file that
+matches the posting account and covers the post date; for a health
+claim, clearance in writing by the client's authorised person; for a
+finance claim, the client's approved wording and the risk warning. File:
+`frameworks/sensitivity-screen.md`.
+
+### Q20
+What happens to a row when one licensed-field check is missing? It is
+not ridden. It stays in `watch` with the field's owner named, and the
+reply says which check is missing and who holds it. File:
+`playbooks/ride-a-trend.md`.
+
+### Q21
+Is a missing check "no" for the purposes of the second screen? No. A
+"not known" stops the ride until a named person clears it; it is never
+counted as "no" or as a pass. File: `frameworks/sensitivity-screen.md`.

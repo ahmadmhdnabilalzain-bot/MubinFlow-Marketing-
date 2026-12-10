@@ -3,9 +3,11 @@
 Every source used in this pack. Tiers: P primary, S reputable
 secondary, X practitioner or vendor material. Each page was opened
 and read on the retrieved date; a claim the page did not state is
-tagged `[unverified]` or `[judgment]` where it is used. Pages that
+marked unverified or judgment where it is used. Pages that
 did not load as text (Facebook Pages help, TikTok help, X help,
-Instagram help) were not read, and nothing here rests on them.
+Instagram help) were not read, and nothing here rests on them. S18 to
+S23 were read on 2026-12-10. uaelegislation.gov.ae answered 403 (a
+bot wall), so the law's articles were not read there.
 
 ## S1
 - title: Instagram Platform: comment moderation
@@ -161,3 +163,59 @@ Instagram help) were not read, and nothing here rests on them.
 - retrieved: 2026-12-06
 - tier: X
 - supports: survey of 4,000 consumers; cultural moments
+
+## S18
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 1,000 free service messages; billing lapse; free entry
+  window; business agent rate; quarterly updates
+
+## S19
+- title: WhatsApp Business Platform pricing and rate calculator
+- publisher: WhatsApp Business
+- url: https://business.whatsapp.com/products/platform-pricing
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: UAE service rate AED 0.0576, USD 0.0157 (the page's own
+  calculator feed)
+
+## S20
+- title: WhatsApp Business Messaging Policy
+- publisher: WhatsApp
+- url: https://business.whatsapp.com/policy
+- published: 2026-09-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: opt-in and opt-out; automation with escalation paths
+
+## S21
+- title: Meta Terms for WhatsApp Business Platform, section 4.7
+- publisher: WhatsApp
+- url: https://www.whatsapp.com/legal/business-solution-terms
+- published: 2026-09-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI Providers clause
+
+## S22
+- title: Get opt-in for WhatsApp
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/overview/getting-opt-in/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: opt-in requirements and methods
+
+## S23
+- title: Pricing policy for AI Providers on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers
+- published: 2026-10-15
+- retrieved: 2026-12-10
+- tier: P
+- supports: terms update of 15 January 2026
