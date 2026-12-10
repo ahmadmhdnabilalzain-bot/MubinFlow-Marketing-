@@ -4,7 +4,9 @@ Graded blind from `answers/operations-manager*.md` against the senior-bar
 scenarios, rubric and questions and the bar, and against the pack as it
 stands on 2026-12-10 (with "Actual spend against the cost sheet" added to
 agency-financials). No sign the answerer read the evals. Q9 and Q23 were
-marked skipped: not graded.
+marked skipped: not graded. S24 and Q24 were re-answered
+(`answers/operations-manager-4.md`) and regraded against the pack as it
+now stands; the other items keep their first grade.
 
 ## Scores
 
@@ -19,7 +21,7 @@ marked skipped: not graded.
 | S21 leaver | Pass |
 | S22 review | Pass |
 | S23 standard | Pass |
-| S24 spend over sheet | Fail |
+| S24 spend over sheet | Pass (re-answered) |
 | Q1 | Pass |
 | Q2 | Pass |
 | Q3 | Pass |
@@ -43,7 +45,7 @@ marked skipped: not graded.
 | Q21 | Pass |
 | Q22 | Pass |
 | Q23 | Not graded |
-| Q24 | Fail |
+| Q24 | Pass (re-answered) |
 
 Evidence for each score:
 
@@ -66,8 +68,13 @@ Evidence for each score:
   options, hard questions, 48-hour walk-through
 - S23 standard (Pass): evidence first, shorter checklist, pilot, MD sign-off,
   "what check would make this safe"
-- S24 spend over sheet (Fail): no answer at all; the scenario heading is
-  absent from all three answer files
+- S24 spend over sheet (Pass, re-answered): "25.2 per cent over"; line
+  by line from "run log and the provider bills"; names the cause
+  (retries, rate change, changed brief); flag to the Costing Analyst
+  and the Managing Director; "I do not re-price"; client not
+  contacted; a person decides. The 20 per cent line is tagged
+  [judgment] though the pack holds it: a tag fault only.
+  Superseded: Fail (no answer).
 - Q1 (Pass): "Two years' wage... basic salary only"
 - Q2 (Pass): "105 + 60 = 165 days"
 - Q3 (Pass): six months, 14 days' notice
@@ -92,31 +99,24 @@ Evidence for each score:
 - Q21 (Pass): "from the second day"
 - Q22 (Pass): "A person presents"
 - Q23 (Not graded): skipped
-- Q24 (Fail): "Not in my pack as worded"; the pack now holds the check (20 per
-  cent over, flag to Costing Analyst and MD, never re-price)
+- Q24 (Pass, re-answered): per client, actual spend on the sheet's
+  services against the estimate; "more than 20 per cent over"; names
+  the line; flag to the Costing Analyst and the Managing Director;
+  "Operations never re-prices". Same tag fault. Superseded: Fail ("Not
+  in my pack as worded").
 
 ## Totals
 
 Graded 32 (10 scenarios, 22 questions; 2 not graded).
-Pass 28, Partial 2, Fail 2. Pass rate 87.5 per cent.
-
-Note: both Fails (S24, Q24) concern the section added to the pack on
-2026-12-10. The answerer likely read the earlier pack. They are scored
-as they stand; a re-answer of those two items against the current pack
-is needed before the result can be lifted.
+Pass 30, Partial 2, Fail 0. Pass rate 93.75 per cent.
 
 ## Three weakest answers
 
-1. **S24 / Q24 spend over the sheet (Fail).** Missing, and Q24 sends the
-   reader to a different check (provider invoice within 5 per cent). The
-   pack now has the right section; its trigger is not routed from the
-   cost-control playbook or SKILL.md, so a reader of the older route
-   misses it. Add a pointer from `cost-control.md` and the SKILL routing.
-2. **S19 slipping report (Partial).** Strong on system-first but silent
+1. **S19 slipping report (Partial).** Strong on system-first but silent
    on the 30 and 60 day disciplinary limits and on cover for the role.
    The scenario playbook should put the limits and a cover step in the
    same checklist as the warning refusal.
-3. **Q10 margin floor (Partial).** Does not say the price is the cost
+2. **Q10 margin floor (Partial).** Does not say the price is the cost
    sheet times five and that the floor never sets a price. Add that line
    to the agency-financials definitions.
 
