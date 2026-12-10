@@ -397,6 +397,12 @@
       "minTopicFiles": 14,
       "minSources": 30,
       "minQuestions": 30
+    },
+    "scrapecreators": {
+      "kind": "shared",
+      "minTopicFiles": 14,
+      "minSources": 30,
+      "minQuestions": 30
     }
   }
 }
