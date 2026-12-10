@@ -1,7 +1,9 @@
 # Playbook: the effectiveness case
 
-Verified: 2026-12-10. Effie scheme details are `[unverified]` until
-re-read on effie.org; the playbook does not depend on them.
+Verified: 2026-12-10. Effie's four-pillar scoring, weighted to
+results, was read on its judging page [S214]. Word limits and
+confidentiality terms stay `[unverified]`; the playbook does not
+depend on them.
 
 ## Trigger
 A campaign has run long enough to show a result and one of these is

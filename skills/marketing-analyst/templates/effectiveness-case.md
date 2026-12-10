@@ -2,9 +2,10 @@
 
 The one case structure every pack links to. It follows the order of the
 Effie entry: challenge and objectives, insight and strategy, the idea
-brought to life, results. Effie's four sections carry roughly 23, 23,
-23 and 30 per cent of the score, so results weigh most and cannot
-rest on a weak chain before them `[unverified]`. Use it for the monthly
+brought to life, results. Effie judges score four pillars, weighted
+in favour of results [S214], so results weigh most and cannot rest
+on a weak chain before them. The page gives no percentages; do not
+quote any `[unverified]`. Use it for the monthly
 report's lead case, an award entry, and a pitch credential. Check the
 current entry kit of the scheme before an entry; this template is a
 working draft, not the form.

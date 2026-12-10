@@ -59,10 +59,12 @@ purchase.
 ## Platform brand-lift studies
 - Meta and Google run surveys on exposed against held-out people, so
   they are randomised tests of the platform's own ads `[unverified]`.
-- They need budget: Google's pages give country-specific minimums, for
-  example US$10,000 for Brand Lift in the US, and larger figures
-  per question for connected TV `[unverified]`. A single-city UAE
-  burst often falls below the level where a lift can be detected.
+- They need budget. Google's Brand Lift help page sets a minimum
+  across 10 days that rises with the questions measured; for the UAE
+  it lists US$5,000, US$10,000 and US$20,000 for 1, 2 and 3
+  questions, and US$10,000 for 1 question in the US [S213]. A burst
+  below the minimum is not eligible; above it, a small burst may
+  still be too thin to show a lift `[judgment]`.
 - Rules: ask for the design (question, sample, significance level,
   confidence interval) before the launch; accept a study only if the
   question matches the strategy's KPI; read "no significant lift" as
