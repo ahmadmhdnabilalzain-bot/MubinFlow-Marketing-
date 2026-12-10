@@ -57,3 +57,7 @@ export * from "./figures-learning";
 export { marketingExpectedForPost } from "./toolhost-calendar";
 export { marketingFigureSteps } from "./orchestrator-figures";
 export * from "./compose";
+export * from "./social-report-types";
+export * from "./social-report-roll";
+export * from "./social-report-check";
+export * from "./social-report-read";
