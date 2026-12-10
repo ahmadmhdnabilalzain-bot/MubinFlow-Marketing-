@@ -28,7 +28,9 @@ export function makeSounds(dir) {
 }
 
 /** Neutral stand-in picture and footage, used only when no licensed
- * material could be fetched. Abstract light, not a real scene. */
+ * material could be fetched. The skyline is dark and the villa light, so
+ * the rendered tests can tell the two by brightness. Abstract light,
+ * not a real scene. */
 export function makeStandIns(dir) {
   const grad = (d, size) => ['-f', 'lavfi', '-i',
     `gradients=s=${size}:d=${d}:speed=0.015:nb_colors=4:seed=11:`
@@ -39,9 +41,11 @@ export function makeStandIns(dir) {
     + 'allf=t,vignette=PI/5', '-c:v', 'libvpx-vp9', '-b:v', '2M',
   '-r', '30', '-an']);
   ff(dir, 'skyline.jpg', [...grad(1, '2400x1600'), '-vf', 'hue=h=-30,'
-    + 'noise=alls=6,vignette=PI/5', '-frames:v', '1', '-q:v', '2']);
+    + 'eq=brightness=-0.18,noise=alls=6,'
+    + 'vignette=PI/5', '-frames:v', '1', '-q:v', '2']);
   ff(dir, 'busy.jpg', [...grad(1, '2400x1600'), '-vf', 'hue=h=90,'
     + 'noise=alls=6,vignette=PI/5', '-frames:v', '1', '-q:v', '2']);
   ff(dir, 'villa.jpg', [...grad(1, '2400x1600'), '-vf', 'hue=h=40,'
-    + 'noise=alls=6,vignette=PI/5', '-frames:v', '1', '-q:v', '2']);
+    + 'eq=brightness=0.14,noise=alls=6,'
+    + 'vignette=PI/5', '-frames:v', '1', '-q:v', '2']);
 }
