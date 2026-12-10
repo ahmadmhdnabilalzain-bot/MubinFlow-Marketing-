@@ -53,9 +53,10 @@ make.
    same as the call to action and the landing page. Done when the metric
    and the action name the same step.
 9. **Set the deliverables per piece.** Each piece is made once; list
-   the ratios it publishes in, one line per size (from `platform-specs`), language, count, and a
-   duration range for video: shortest and longest, from the platform's limits and the
-   story. Done when each line has an owner and a due date.
+   the ratios it publishes in, one line per size (from
+   `platform-specs`), language, count, and a duration range for video:
+   shortest and longest, from the platform's limits and the story.
+   Done when each line has an owner and a due date.
 10. **List what the work needs.** People (with consent route), products,
    locations and footage, each with who holds it. Done when nothing is
    "to be found" without a date and a holder.
