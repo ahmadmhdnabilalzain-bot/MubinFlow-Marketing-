@@ -89,7 +89,7 @@ Playbooks:
 - [WhatsApp, lead forms](playbooks/whatsapp-lead-forms.md): read for chat leads
 - [LinkedIn](playbooks/linkedin.md): read for B2B targeting and lead forms
 - [TikTok and Snapchat](playbooks/tiktok-snapchat.md): read to buy short video
-- [Creator, Spark](playbooks/creator-spark-partnership-ads.md): read for creators
+- [Creator, Spark](playbooks/creator-spark-partnership-ads.md): creator ads
 - [Spam leads](playbooks/spam-leads-fake-forms.md): read when leads look fake
 - [Marketplace, outdoor](playbooks/marketplace-ooh-linkups.md): read to pair
 - [Programmatic](playbooks/programmatic.md): read to decide on display
