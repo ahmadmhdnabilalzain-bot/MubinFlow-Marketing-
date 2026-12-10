@@ -2461,3 +2461,10 @@ The owner's words are in
   hosting, and any service added later. Still open: the client's own
   ad spend and third-party licences or printing (on top at cost, or
   not), and a minimum package price.
+- **Owner, same day**: "of course those need to be included",
+  answering whether third-party licences and printing are added to
+  the quote on top at cost. Decided: the client's ad spend, permits,
+  third-party licences (music, stock, fonts, creator rights) and
+  printing are separate quote lines at what they cost the agency, not
+  multiplied by five. Still open: a minimum package price (none until
+  the owner sets one).

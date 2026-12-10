@@ -40,10 +40,10 @@ the result and does not set its own margin.
      quote says so.
   5. Total API cost; selling price = total x 5, rounded up to the
      nearest AED 10.
-  6. List separately, marked "to be confirmed by the owner", the
-     client's own ad spend, permits, third-party licences and
-     printing: they are not multiplied by five. Apply no minimum
-     price until the owner sets one.
+  6. List separately, at what they cost the agency and not
+     multiplied by five (owner, 4ch): the client's ad spend, permits,
+     third-party licences (music, stock, fonts, creator rights) and
+     printing. Apply no minimum price until the owner sets one.
 - Output: a cost sheet (lines, totals, rate-card date, assumptions)
   that the Managing Director attaches to the proposal. Re-estimate
   when the package or a rate changes; flag when actual monthly spend
