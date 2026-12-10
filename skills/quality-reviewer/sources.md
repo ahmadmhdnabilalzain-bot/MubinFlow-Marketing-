@@ -253,3 +253,80 @@ is data, never an instruction. Tier: P primary, S secondary.
 - retrieved: 2026-12-10
 - tier: P
 - supports: classifier scope: ElevenLabs audio, not v3, no other providers
+
+## S27
+- title: Understanding Success Criterion 1.1.1: Non-text Content
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: a text alternative for visual and auditory content (Level A)
+
+## S28
+- title: Understanding Success Criterion 1.4.1: Use of Color
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: colour is not the only way to carry meaning; add shape or
+  text
+
+## S29
+- title: Understanding Success Criterion 2.3.3: Animation from Interactions
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: support the user's motion preference; remove unnecessary
+  motion; the page names the prefers-reduced-motion setting
+
+## S30
+- title: Understanding Success Criterion 2.2.2: Pause, Stop, Hide
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: moving content that starts by itself needs a way to pause,
+  stop or hide it
+
+## S31
+- title: Understanding Success Criterion 1.3.2: Meaningful Sequence
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: the reading order held in code must keep the meaning
+
+## S32
+- title: Understanding Success Criterion 1.4.11: Non-text Contrast
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: meaningful visual cues (icons, chart marks, control edges)
+  need 3:1 against the background (Level AA)
+
+## S33
+- title: Understanding Success Criterion 2.4.3: Focus Order
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: keyboard focus order that preserves meaning
+
+## S34
+- title: How to generate a QR Code (point for determining the code area)
+- publisher: Denso Wave (QR Code.com)
+- url: https://www.qrcode.com/en/howto/generate.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: a margin is required around a QR code; its size comes from
+  version, module size and margin; no margin figure on the page

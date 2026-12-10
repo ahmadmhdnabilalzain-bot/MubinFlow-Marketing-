@@ -40,6 +40,19 @@ be run.
 - The only reason is time: a late answer is still an answer, a
   guessed one is not.
 
+## Routes that need a person
+Name the person, the file and what to hear, so the hold can be lifted:
+- **Final listen of a paid or broadcast spot**: a named listener who
+  did not mix it, on the exported file by checksum, on two devices,
+  with the list in [final listen](../checklists/final-listen.md).
+  The spot stays `held: final listen` until the listener's name, time
+  and result are on record; a re-export needs a new listen of the
+  changed range, the head and the tail.
+- **Live test of a phone, URL or QR**: a named person, a device and a
+  date ([contact points](check-contact-points.md)).
+- **Arabic lettering and cultural fit**: the Arabic editor, and an
+  Emirati colleague or the client's contact where the sheet is silent.
+
 ## Decision points
 - A hold that outlasts the piece's slot goes to the operations manager
   with the cost of waiting.

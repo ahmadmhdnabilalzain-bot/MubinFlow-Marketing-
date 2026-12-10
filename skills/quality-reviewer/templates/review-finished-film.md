@@ -41,6 +41,19 @@ strings and the transcript; legibility; safe zone; flash limit. End:
 the last frame, price and period, call to action. Each with
 timecodes.
 
+## Journey, access, regulator, contact points, brand
+Journey: the stage, the promise paid at what timecode, the one action
+and the destination it matches, results with threshold or `results:
+none yet`. Access: meaning not by sound or colour alone; motion on
+text. Regulator: approval ref, licence or permit number against the
+record. Contact points: each number, URL, handle and QR against the
+approved sheet, the live test (name, date) or `held`. Brand: logo,
+colour, type and tone against a cited rule.
+
+## Final listen
+For a paid or broadcast spot: listener's name and role, checksum
+heard, devices, result by item, or `held: final listen`.
+
 ## Shots
 | Shot | Asset | Attempt | Range used | Within clean range |
 |---|---|---|---|---|
