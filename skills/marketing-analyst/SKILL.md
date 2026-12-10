@@ -22,7 +22,10 @@ the Performance Lead and channel roles trusted numbers; no channels.
 Shared packs: [measurement](../measurement/SKILL.md) (KPIs),
 [uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
 [google-data](../google-data/SKILL.md) (PageSpeed, Places, YouTube pulls),
-[scrapecreators](../scrapecreators/SKILL.md) (public posts, ads). Run and log
+[scrapecreators](../scrapecreators/SKILL.md) (public posts, ads),
+[ai-search](../ai-search/SKILL.md) (AI referrals),
+[uae-media-buying](../uae-media-buying/SKILL.md) (radio, outdoor,
+press response). Run and log
 the sentiment and query tests in the
 [social-listening](../social-listening/SKILL.md) pack before any sentiment
 or share-of-voice figure is reported.
@@ -82,8 +85,7 @@ recommendation has an owner.
 
 Playbooks (one per recurring job):
 - [Measurement plan](playbooks/measurement-plan.md): read when no KPI map.
-- [Tracking audit](playbooks/tracking-audit.md): read before trusting
-  data or when numbers look wrong.
+- [Tracking audit](playbooks/tracking-audit.md): read when data looks off.
 - [Collect and join](playbooks/data-collection.md): read to join sources.
 - [Dashboard build](playbooks/dashboard-build.md): read to build one.
 - [Weekly analysis](playbooks/weekly-analysis.md): read every week.
@@ -92,8 +94,7 @@ Playbooks (one per recurring job):
 - [Experiment analysis](playbooks/experiment-analysis.md): read at a test end.
 - [Forecast and pacing](playbooks/forecast-and-pacing.md): read for targets.
 - [Anomaly alerts](playbooks/anomaly-alerts.md): read for a sharp move.
-- [Attribution](playbooks/attribution-incrementality.md): read when
-  channels claim the same sale.
+- [Attribution](playbooks/attribution-incrementality.md): read for overlap.
 - [Report automation](playbooks/report-automation.md): read to schedule.
 - [Learning log](playbooks/monthly-learning-log.md): read each month.
 - [Effectiveness case](playbooks/effectiveness-case.md): read for a case.
@@ -102,49 +103,44 @@ Frameworks (domain knowledge):
 - [Analytics data model](frameworks/analytics-data-model.md): read for GA4.
 - [Dashboard tool](frameworks/dashboard-tool.md): read for Looker Studio.
 - [Spreadsheets](frameworks/spreadsheet-methods.md): read for Sheets.
-- [Platform vs analytics](frameworks/platform-vs-analytics.md): read if
-  sources differ.
-- [Consent and privacy](frameworks/consent-and-privacy.md): read when
-  numbers drop after a consent change.
+- [Platform vs analytics](frameworks/platform-vs-analytics.md): read if differ.
+- [Consent and privacy](frameworks/consent-and-privacy.md): read after consent change.
 - [Data quality](frameworks/data-quality-checks.md): read before analysis.
-- [Baselines](frameworks/baselines-seasonality.md): read when comparing
-  periods, holidays or Ramadan.
-- [Signal vs noise](frameworks/signal-vs-noise.md): read before saying a
-  metric changed.
-- [Cohort, LTV and funnel](frameworks/cohort-ltv-funnel.md): read for
-  retention, value, funnel and segments.
-- [Media mix](frameworks/media-mix-incrementality.md): read for mix and
-  lift tests.
+- [Baselines](frameworks/baselines-seasonality.md): read for periods, Ramadan.
+- [Signal vs noise](frameworks/signal-vs-noise.md): read before a change claim.
+- [Cohort, LTV and funnel](frameworks/cohort-ltv-funnel.md): read for retention.
+- [Media mix](frameworks/media-mix-incrementality.md): read for mix, lift.
 - [Brand measurement](frameworks/brand-measurement.md): read for brand.
 - [Chart choice](frameworks/chart-choice.md): read to pick a chart.
 - [Writing an insight](frameworks/insight-writing.md): read to write up.
-- [Analysis traps](frameworks/analysis-traps.md): read when a result
-  looks too good, too bad or reverses on aggregation.
-- [Creative tests](frameworks/creative-test-reading.md): read to call a
-  creative winner.
+- [Analysis traps](frameworks/analysis-traps.md): read when a result looks odd.
+- [Creative tests](frameworks/creative-test-reading.md): read to call a winner.
 - [Reporting APIs](frameworks/reporting-apis.md): read for API limits.
-- [Personal data](frameworks/personal-data-reports.md): read before a
-  report holds names, phones or emails.
+- [Personal data](frameworks/personal-data-reports.md): read for names, phones.
+- [Sizing](frameworks/opportunity-sizing.md): read to size a prize, rank.
+- [SQL](frameworks/sql-and-bigquery.md): read to write a query to run.
+- [List health](frameworks/list-health-and-deliverability.md): read for lists.
+- [Challenge](frameworks/stakeholder-challenge.md): read for an unproven claim.
 
-Templates and examples:
-- [Plan](templates/measurement-plan.md): read to write `measurement-plan`.
-- [Dashboard](templates/performance-dashboard.md): read for
-  `performance-dashboard`.
-- [Weekly](templates/performance-report.md): read for `performance-report`.
-- [Client](templates/client-report.md): read for `client-report`.
-- [Learning](templates/learning-log.md): read for `learning-log`.
-- [Case](templates/effectiveness-case.md): read for `effectiveness-case`.
-- [Plan: Sahaab](examples/measurement-plan-sahaab.md): read for a plan.
-- [Weekly: Rimal](examples/performance-report-rimal.md): read for a week.
-- [Monthly: Daleel](examples/client-report-daleel.md): read for a month.
-- [Dashboard: Tharwa](examples/dashboard-tharwa.md): read for a dashboard.
-- [Learning: Rimal](examples/learning-log-rimal.md): read for a month.
-- [Case: Daleel](examples/effectiveness-case-daleel.md): read for a case.
+Templates and examples (read the one for the output you write):
+- [Plan](templates/measurement-plan.md),
+  [Dashboard](templates/performance-dashboard.md),
+  [Weekly](templates/performance-report.md),
+  [Client](templates/client-report.md),
+  [Learning](templates/learning-log.md),
+  [Case](templates/effectiveness-case.md).
+- [Plan: Sahaab](examples/measurement-plan-sahaab.md),
+  [Weekly: Rimal](examples/performance-report-rimal.md),
+  [Monthly: Daleel](examples/client-report-daleel.md),
+  [Dashboard: Tharwa](examples/dashboard-tharwa.md),
+  [Learning: Rimal](examples/learning-log-rimal.md),
+  [Case: Daleel](examples/effectiveness-case-daleel.md).
 
 Checklists and other files:
 - [Pre-handoff](checklists/pre-handoff.md): read before any handoff.
 - [Report review](checklists/report-review.md): read to review a report.
 - [Recommendation review](checklists/review-recommendation.md): read to review.
+- [Review and coaching](checklists/review-and-coaching.md): read to coach.
 - [UAE specifics](uae.md): read for AED, Gulf time, Ramadan, Arabic.
 - [Tools](tools.md): read for platform limits and pitfalls.
 - [Sources](sources.md): read to check a tagged fact.

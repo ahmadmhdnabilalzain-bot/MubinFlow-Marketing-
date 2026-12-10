@@ -14,7 +14,8 @@ writing from the requester.
 ## Steps
 1. **Restate the question as a decision.** "Should we move AED 5,000
    from A to B" beats "how is B doing". Done when the requester
-   agrees the decision.
+   agrees the decision. Size the prize and rank the options with
+   [opportunity sizing](../frameworks/opportunity-sizing.md) first.
 2. **Write the hypotheses before pulling data**: two or three, each
    with what you would see if true. Done when each is falsifiable.
 3. **Scope the data.** Window of at least two full cycles of the

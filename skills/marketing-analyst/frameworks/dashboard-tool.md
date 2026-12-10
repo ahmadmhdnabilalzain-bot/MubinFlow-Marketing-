@@ -62,6 +62,16 @@ use a sheet; for heavy joins use a warehouse view.
 - Use one colour for "ours" and grey for comparison; use status colours
   only with a rule and a second cue (icon or text) [S72].
 
+## Tableau, QuickSight and other tools
+Some clients already own Tableau, QuickSight or Power BI. The agent
+cannot build in them. It writes the same page map and metric
+dictionary ([dashboard build](../playbooks/dashboard-build.md)), the
+data source and grain, the calculated fields in plain formulas and the
+phone-first layout; the client's analyst builds it. Judge the result
+by the same checks: totals match the table, the date range is one
+setting, labels are in Arabic and English, credentials belong to a
+service account. Prefer one tool per client `[judgment]`.
+
 ## Pitfalls
 - Report owned by a staff account: when that person leaves, schedules
   and connectors break. Own client reports from an agency service

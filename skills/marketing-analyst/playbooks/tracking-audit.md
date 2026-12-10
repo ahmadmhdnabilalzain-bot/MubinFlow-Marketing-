@@ -62,5 +62,28 @@ standalone audit attached to the next `performance-report`.
 - Trusting the tag manager preview alone; confirm in the property's own
   debug view too.
 
+## Validation protocol: prove each event fires once, with the AED value
+The agent writes this script; a person (the web developer, the
+client's staff or a tester) runs it on a phone and a laptop, and sends
+back screenshots and ids. The agent cannot open the property's debug
+view or place an order. A GA4 reader is a code gap.
+1. **Name the test order**: a real low-value order or booking marked
+   in the order system as a test, so it can be excluded afterwards.
+2. **Run the journey** with consent granted: view, add to cart, begin
+   checkout, pay, land on the thank-you page, then refresh it.
+3. **In the tag manager preview and the property's debug view**, expect
+   each key event once, with the currency set to AED, the value equal
+   to the order value (VAT treatment as in the plan) and a unique
+   transaction id. The refresh must not fire `purchase` again.
+4. **Run it again with consent denied** and confirm what the plan says
+   (no tags, or cookieless pings only).
+5. **Next day**, find the test order in the reports and in the order
+   system; the ids, values and the Gulf date must match.
+6. **Record** pass or fail per event with the evidence, then ask the
+   release owner to fix the fails. Tag changes are released by a person.
+7. Offline and chat: do the same with a call to the tracking number and
+   a click-to-chat link carrying a source code; each must reach the
+   reception log or CRM with its source.
+
 ## Effort
 Two to four hours per property.
