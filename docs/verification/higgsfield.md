@@ -10,8 +10,7 @@ Shared pack `skills/higgsfield`, questions in
   centre, its pricing page and its read-only connector tool).
 - 41 factual questions with expected answers and the file that holds
   each.
-- A pack entry in `org/packs.json`, and one line linking the pack in
-  each of generation-specialist, graphic-designer and quality-reviewer.
+- A pack entry in `org/packs.json`.
 
 ## Coverage map
 
@@ -71,3 +70,4 @@ Shared pack `skills/higgsfield`, questions in
   with the data; the catalogue on disk is what the components
   generate; gen:check fails when the catalogue is stale, and gen
   repairs it; a stray file in the skill is stale, and gen removes it.
+- Holder links in the role SKILL.md files are left to a later unit.

@@ -146,4 +146,3 @@ and safe zones; [uae-market](../uae-market/SKILL.md) for culture;
 [video-editing](../video-editing/SKILL.md) for titles and motion;
 [media-generation](../media-generation/SKILL.md) for generated pictures;
 [motion design](../motion-design/SKILL.md) for motion.
-[higgsfield](../higgsfield/SKILL.md) for the generation platform.
