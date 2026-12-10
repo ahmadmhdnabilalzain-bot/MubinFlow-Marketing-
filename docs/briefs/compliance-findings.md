@@ -46,6 +46,26 @@ is a confirmed rule until that unit has read it.
   public-space-rules holds what was read. The Abu Dhabi permitting
   unit is unsettled (trade sources conflict).
 
+## From the fourth batch (gcc-markets)
+
+- Kuwait Decree-Law 102/2026: a licence and disclosure regime for
+  advertising creators, expected to apply from spring 2027. Read the
+  primary text before any Kuwait plan.
+- Oman Media Law executive regulations, Articles 89 and 90, on
+  advertising and creator content.
+- Saudi creator permits (Mawthooq, issued under GAMR): fee and term
+  as gcc-markets records them, with its source.
+- The compliance pack's creator-permit file covers the UAE only; it
+  should point to gcc-markets for the other five markets.
+
+## From the fifth batch (V-meta verify)
+
+- Meta labels ad images made with its tools "AI info". Compliance
+  should state when the agency labels AI-made work itself and point
+  to the platform labels as a second layer, never the only one.
+- UAE PDPL Article 4 (scope and exclusions) is still unread in
+  primary text.
+
 ## From the first batch
 
 The WhatsApp pricing and policy changes (crm-email-specialist

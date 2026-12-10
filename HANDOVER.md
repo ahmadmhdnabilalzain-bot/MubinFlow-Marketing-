@@ -193,13 +193,24 @@ approved, 2026-12-10). Facts the first workers could not open go to
 three verify units (`mastery-verify.md`) on the same `mb-*` branches.
 About 36 sessions can run at once; finished ones are archived to make
 room. Merged into the integration branch so far: the six platform
-packs, seven performance units (video-production, ecommerce,
-industry-playbooks, crm-email, measurement, cro, web-developer), the
-Google relay base and the loudness fix. Three studio picture tests
-were already red before the build; `w-studio-tests.md` fixes them.
-Pointer lines from the workers' reports wait for the links unit.
-With dependencies
-installed (`pnpm install`), all 445 tool tests pass here.
+packs; every first-round `mb-*` unit (28 role packs and shared
+packs); the verify passes (V-meta, V-research, V-media); the new
+shared packs ai-search-uae, app-marketing, social-listening,
+out-of-home, uae-media-buying and gcc-markets; the creative-director
+join; performance-lead (wave 3a); and code: loudness, Google relay
+base, Blender on RunPod, Google adapter gaps (3e1) and media adapter
+gaps (3e2). `validate-pack --all` passes 48 of 48. Still running:
+platform-specs (3b), blender part 2 (3c), gemini part 2 (3d),
+ScrapeCreators (3f), studio tests, and the effectiveness-case
+artifact (J2, `w-small-joins.md`). Three studio picture tests were
+already red before the build: Wikimedia refuses the stock-footage
+fetch (HTTP 429), so stand-ins make the transitions too flat;
+`w-studio-tests.md` fixes the cause. Pointer lines and compliance
+findings wait in `links-unit.md`, `links-unit-2.md` and
+`compliance-findings.md`. Open: the Blender gateway token lived only
+in an archived worker's container; rotate it and store it durably
+before the first real render. With dependencies installed
+(`pnpm install`), all 445 tool tests pass here.
 
 **FINAL STATE AT THE MOVE (2026-12-07, 11:00 UTC). This block
 overrides the items below where they differ.** Every sub-session
