@@ -112,6 +112,8 @@ because planning, listening and reporting are shared:
   **AED 1,248.65 a month**.
 - First month if all chosen: 9,437.35 + 5,123.14 + 1,248.65 =
   **AED 15,809.14**. Later months: AED 10,686.00.
+- Tease weeks (from 18 Jan) and Eid week fall outside the Ramadan month;
+  each month is quoted when it starts, by the same rule.
 - Rate card dated 2026-12-07 (model prices) and 2026-12-10 (Gemini,
   Higgsfield, ElevenLabs lists); take-up counts are estimates. A
   costing agent would re-read the cards before this is shown.
