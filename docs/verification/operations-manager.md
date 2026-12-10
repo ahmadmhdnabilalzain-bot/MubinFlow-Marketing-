@@ -76,3 +76,19 @@ Manager (pipeline: Operations Agent).
 - Examples pass: each example checked field by field against its
   template (versions whole numbers, dates YYYY-MM-DD, tables as Markdown
   tables, owners as agent ids, `client` or named people with role).
+
+## Mastery build (2026-12-10)
+
+- Client assurance: `frameworks/client-assurance.md`,
+  `frameworks/questionnaire-answers-structure.md`,
+  `examples/questionnaire-tharwa.md`,
+  `checklists/client-assurance-review.md`.
+- Cost lines: `playbooks/cost-per-piece-and-messages.md`, linked from
+  `playbooks/cost-control.md`.
+- Evals: scenarios 12 to 14 and rubric entries.
+
+To measure: the federal law's Article 4 text, the model providers'
+sub-processor and training pages, and Meta's current rate table were
+not read on primary pages (access blocked); statements are tagged
+`[unverified]`. Check the questionnaire shape against a real buyer
+form in the first real job.

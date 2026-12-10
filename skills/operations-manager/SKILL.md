@@ -89,11 +89,10 @@ sign-off says accepted or declined, with the failed check named.
 
 ## Router
 
-Route by task first:
-- New client or scope change: read confirm-resources, then
-  capacity-planning step 7 (shock test); recompute load with new hours.
-- Data, contract, freelancer or tool: read uae.md first (data regime,
-  DIFC or ADGM question, permits), then vendors or tool governance.
+Route by task first: new client or scope change, read confirm-resources
+then capacity-planning step 7. Data, contract, freelancer or tool: read
+uae.md first, then vendors or tool governance. Buyer security form: read
+client assurance.
 
 - [Operations review](playbooks/ops-review.md): read to build the review.
 - [Bottleneck](playbooks/bottleneck.md): read when work is late.
@@ -116,11 +115,15 @@ Route by task first:
 - [Continuity](frameworks/business-continuity.md): read for backups, recovery.
 - [Ad account risk](frameworks/ad-account-risk.md): read to prevent a ban.
 - [Resource models](frameworks/resource-models.md): read to place work.
-- [AI agent operations](frameworks/ai-agent-operations.md): read for run
-  logs, budgets, release queue.
-- [Auto-adjust ladder](frameworks/auto-adjust-ladder.md): read before
-  changing a workflow without a person's release.
+- [AI agent operations](frameworks/ai-agent-operations.md): read for runs.
+- [Auto-adjust](frameworks/auto-adjust-ladder.md): read before auto-edits.
+- [Client assurance](frameworks/client-assurance.md): read for buyer
+  security questionnaires and data processing agreements.
 - [Improvement](frameworks/continuous-improvement.md): read for PDCA, log.
+- [Questionnaire layout](frameworks/questionnaire-answers-structure.md):
+  read to lay out answers.
+- [Cost per piece](playbooks/cost-per-piece-and-messages.md): read for
+  piece and WhatsApp cost.
 - [ops-review](templates/ops-review.md): read to build the artifact.
 - [sop](templates/sop.md): read to build the artifact.
 - [resource-confirmation](templates/resource-confirmation.md): read to build it.
@@ -128,12 +131,14 @@ Route by task first:
 - [Daleel SOP](examples/sop-daleel.md): read for a finished SOP.
 - [Sahaab resources](examples/resource-confirmation-sahaab.md): read for one.
 - [Tharwa bottleneck](examples/bottleneck-tharwa.md): read for the method.
+- [Tharwa questionnaire](examples/questionnaire-tharwa.md): read for one.
+- [Assurance review](checklists/client-assurance-review.md): read to sign.
 - [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
 - [Sign-off: project-plan](checklists/signoff-project-plan.md): read to sign.
 - [Sign-off: landing page](checklists/signoff-landing-page.md): read to sign.
 - [Sign-off: qa-report](checklists/signoff-qa-report.md): read to sign.
 - [Sign-off: assessment-website](checklists/signoff-assessment-website.md):
-  read to sign the web developer's assessment of a new client's site.
+  read to sign the web developer's assessment.
 - [Review: agency-recommendation](checklists/review-recommendation.md): read
   to give the operations position on the agency's recommendation.
 - [Access review](checklists/access-review.md): read monthly.
