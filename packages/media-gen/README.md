@@ -160,3 +160,30 @@ MemeCalculate/moyin-creator (script to scenes to shots to batch
 generation); it is written by us from its documented behaviour, and
 no code is copied. Speech stays on the shot for the voice track; a
 picture prompt never carries the words.
+## Prompts, speech timing and captions (BC-E)
+
+Plain code, no calls, no keys. Barrel: `src/prompt-index.ts`.
+
+- `buildPrompt(spec)` turns a shot or picture spec into one family's
+  prompt, or refuses it with the reason. Film: Seedance 2.5 in all six
+  modes (`prompt-seedance.ts`), Kling, Veo and Wan as one plain shot
+  (`prompt-film-plain.ts`, marked unverified: no maker guide read).
+  Pictures: GPT Image 2.6, Nano Banana, Seedream (`prompt-picture.ts`),
+  each refused the jobs the host routes elsewhere.
+- Camera, size, angle, speed and light words are a closed list with
+  plain-word synonyms (`prompt-vocab.ts`); an unknown word is refused.
+  One move a shot; orbits past 120 degrees, handheld on a close face,
+  words on screen and planning labels are refused or warned.
+- Length, ratio and reference counts per family are data
+  (`prompt-limits.ts`); the prompt-length figures are ours. Over the
+  soft length the least valuable clauses go first, and the result says
+  which (`prompt-assemble.ts`).
+- `lintPrompt(text)` checks a hand-written prompt the same way.
+- `speech-timing.ts`, `speech-fit.ts`: spoken-word counts (figures,
+  spelled letters, pauses), pace tiers, word budgets per scene, scene
+  length from the measured voice. `captions.ts`: cues from timed words,
+  SRT and WebVTT text, a reading-speed check, the word being said.
+
+Does the same job as Emily2040/seedance-2.0 (prompt grammar and
+compiler) and parts of digitalsamba/agent-video-toolkit (timing,
+captions); written by us; no code copied.
