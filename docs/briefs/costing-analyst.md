@@ -71,7 +71,8 @@ the result and does not set its own margin.
    playbook for a package estimate, a checklist, the three package
    cost sheets as worked examples,
    and `sources.md`.
-3. Managing Director pack: change `playbooks/ai-package-pricing.md`,
+3. (Done first by unit CA0, below; check it and finish what it left.)
+   Managing Director pack: change `playbooks/ai-package-pricing.md`,
    `playbooks/pricing-and-packaging.md`,
    `frameworks/ai-agency-pricing.md`, `frameworks/pricing-models.md`,
    `templates/proposal.md` and any other pricing text so that the
@@ -100,3 +101,13 @@ Branch `claude/costing-analyst`; push only there; no pull request. 120
 minutes. Report to session `session_013JoX2f6CmJZ8tHqNeYqcwr` with
 send_message: files changed, wiring, the rate-card lines and dates,
 eval count, check output.
+
+## Unit CA0: pricing text only, run now beside GR1
+
+Do only goal items 3 and 4 above (Managing Director and Operations
+Manager packs and their evals), so they do not wait for the wiring.
+Where a file must name the new agent, write "the Costing Analyst"
+in prose and link nothing (its pack does not exist yet). Do not touch
+`org/`, `packages/`, `agents/` or `skills/costing-analyst/`. Branch
+`claude/pricing-x5`; 45 minutes; `npm run check` must pass; report
+to the same session.
