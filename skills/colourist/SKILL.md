@@ -142,4 +142,5 @@ generated film; [media-generation](../media-generation/SKILL.md) for
 how shots are made and refused; [platform-specs](../platform-specs/SKILL.md)
 for sizes, codecs and ceilings; [uae-market](../uae-market/SKILL.md)
 for culture and calendar; [compliance](../compliance/SKILL.md) for
-claims and results imagery.
+claims and results imagery; [blender](../blender/SKILL.md) for colour
+management and ACES.

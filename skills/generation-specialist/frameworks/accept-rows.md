@@ -74,6 +74,12 @@ Speech to camera:
   rows on the final tier.
 - No row for sound on a film with audio on.
 
+## Platform edits after generation
+
+Meta Advantage+ translation and uncrop change a finished picture. Each
+needs an Arabic review gate (platform-specs ads/meta-advantage-
+creative.md).
+
 ## Worked mini-example
 
 Asset: still `rr-still-1`, the tin on a counter. Rows: (1) label and lid

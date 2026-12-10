@@ -121,6 +121,12 @@ Draft: "لا تفوّت الفرصة: قم بحجز استشارتك الأول�
 tell: "قم بحجز" (5). No meaning-level tell. Edit: "احجز استشارتك
 الأولى اليوم." Finding level 4.
 
+## Platform translation tools
+
+Meta Advantage+ translation of copy, text in images and voice-over
+needs this review gate before it runs: an Arabic editor reads a sample
+of the output (platform-specs ads/meta-advantage-creative.md).
+
 ## Failure modes
 
 - Praising a fluent but empty line: the gloss test catches it.

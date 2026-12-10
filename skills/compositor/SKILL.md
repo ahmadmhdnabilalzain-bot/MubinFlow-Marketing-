@@ -145,6 +145,6 @@ Shared: [media-generation](../media-generation/SKILL.md),
 [motion-design](../motion-design/SKILL.md) (keying, tracking),
 [video-editing](../video-editing/SKILL.md),
 [video-production](../video-production/SKILL.md),
-[compliance](../compliance/SKILL.md),
-[uae-market](../uae-market/SKILL.md),
-[platform-specs](../platform-specs/SKILL.md).
+[compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md),
+[platform-specs](../platform-specs/SKILL.md),
+[blender](../blender/SKILL.md) (compositor nodes, keying, matte).

@@ -13,6 +13,7 @@ description: "Compositor. Senior compositing practice for UAE marketing film \
 model: claude-fable-5-2
 skills:
   - "../../skills/compositor"
+  - "../../skills/blender"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"

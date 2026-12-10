@@ -16,9 +16,13 @@ description: "Generation Specialist. Senior practice for generating pictures \
 model: claude-fable-5-2
 skills:
   - "../../skills/generation-specialist"
+  - "../../skills/blender"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/elevenlabs"
+  - "../../skills/gemini"
+  - "../../skills/higgsfield"
   - "../../skills/measurement"
   - "../../skills/media-generation"
   - "../../skills/motion-design"

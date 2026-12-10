@@ -142,6 +142,8 @@ Role files:
 Shared: [video-editing](../video-editing/SKILL.md) loudness;
 [video-production](../video-production/SKILL.md) captions;
 [media-generation](../media-generation/SKILL.md) routes;
+[blender](../blender/SKILL.md) sound in Blender;
+[elevenlabs](../elevenlabs/SKILL.md) voice, music, effects;
 [platform-specs](../platform-specs/SKILL.md) platform audio;
 [uae-market](../uae-market/SKILL.md) culture;
 [compliance](../compliance/SKILL.md) likeness, music, AI labels.

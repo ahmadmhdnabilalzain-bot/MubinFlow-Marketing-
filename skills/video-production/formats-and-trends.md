@@ -119,6 +119,9 @@ Public places, and what each shows:
    scrolled a feed.
    Trending audio licence for business accounts: check
    [music-and-sound.md](music-and-sound.md) before use.
+   Trial reels need a follower minimum, and scheduling allows 25 posts
+   a day up to 30 days ahead; the figures and sources are in
+   social-media-manager playbooks/platform-instagram.md.
 6. **YouTube Shorts**: search suggestions and the channel pages of
    sector leaders; Shorts are vertical videos made in the app or
    uploaded [S29].

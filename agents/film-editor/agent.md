@@ -14,12 +14,15 @@ description: "Film Editor. Senior film editing practice for short vertical \
 model: claude-fable-5-2
 skills:
   - "../../skills/film-editor"
+  - "../../skills/blender"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/gemini"
   - "../../skills/measurement"
   - "../../skills/media-generation"
   - "../../skills/motion-design"
+  - "../../skills/out-of-home"
   - "../../skills/platform-specs"
   - "../../skills/studio-catalogue"
   - "../../skills/uae-market"

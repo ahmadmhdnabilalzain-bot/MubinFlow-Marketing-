@@ -81,6 +81,11 @@ differ, the adapter's refusal wins and the difference goes in your note.
   be spoken aloud; listen for it in the transcript check (see the
   generated-audio-faults framework).
 
+## Gemini speech
+
+Gemini speech arrives as 24 kHz source, not a broadcast master. Measure
+its loudness and true peak before mastering (gemini speech-generation.md).
+
 ## Mini-example
 
 A 22-second roastery film in English, five lines, one voice. Model

@@ -78,5 +78,8 @@ Contact an authority or media owner without a person's release; state
 that an ad is approved before the written reply exists; imply that an
 approval makes the ad compliant [judgment].
 
+Site permits and the Dubai content guidelines are in compliance
+outdoor-and-site-permits.md.
+
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
