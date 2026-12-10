@@ -103,6 +103,8 @@ Playbooks, one per job:
   person in a film or picture set; held across shots.
 - [Product and place fidelity](playbooks/product-and-place-fidelity.md):
   read for a real product, a pack or a named place.
+- [Make a full film](playbooks/make-a-full-film.md): read for any film of
+  more than one take; the whole route and how long a film can run.
 - [People and consent](playbooks/people-and-consent.md):
   read when a person appears.
 - [Write the plan](playbooks/write-the-generation-plan.md):
