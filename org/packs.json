@@ -373,6 +373,12 @@
       "minTopicFiles": 10,
       "minSources": 28,
       "minQuestions": 20
+    },
+    "blender": {
+      "kind": "shared",
+      "minTopicFiles": 18,
+      "minSources": 25,
+      "minQuestions": 24
     }
   }
 }
