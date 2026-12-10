@@ -35,6 +35,27 @@ any gate is out, whatever its total.
 Pick the idea with the highest gate-1 and gate-2 scores first; legs
 and craft break ties [judgment].
 
+## Three tests before beauty
+
+Run each on the one-sentence idea; each yields pass or fail with a line
+of evidence, and a fail on any is a decline of the idea, not the
+execution.
+
+1. **Swap test.** Put a rival's logo on it. If it still works, it
+   is not the brand's idea.
+2. **Remove-the-brand test.** Hide the logo and name. Would a viewer
+   in the target audience say whose it is within three seconds, from
+   the asset, voice or device alone? Fails if only the logo tells
+   them ([distinctive assets](distinctive-assets.md)).
+3. **Remove-the-month test.** Strip the season and date. If the idea
+   dies, it is a promotion, not a campaign idea; fine for a launch
+   or Ramadan push, wrong for a platform meant to last. A seasonal
+   idea must still hold the brand in the other eleven months
+   [judgment].
+
+Order: fit, then these three, then legs, then beauty. Record the
+three results in the `creative-direction` (swap line already there).
+
 ## What the evidence says, and its limits
 
 - Long-run effectiveness analysis finds emotional priming builds
