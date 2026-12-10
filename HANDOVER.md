@@ -192,7 +192,13 @@ unit. The environment's network is open to the public web (owner
 approved, 2026-12-10). Facts the first workers could not open go to
 three verify units (`mastery-verify.md`) on the same `mb-*` branches.
 About 36 sessions can run at once; finished ones are archived to make
-room. With dependencies
+room. Merged into the integration branch so far: the six platform
+packs, seven performance units (video-production, ecommerce,
+industry-playbooks, crm-email, measurement, cro, web-developer), the
+Google relay base and the loudness fix. Three studio picture tests
+were already red before the build; `w-studio-tests.md` fixes them.
+Pointer lines from the workers' reports wait for the links unit.
+With dependencies
 installed (`pnpm install`), all 445 tool tests pass here.
 
 **FINAL STATE AT THE MOVE (2026-12-07, 11:00 UTC). This block
