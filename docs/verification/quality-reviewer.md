@@ -62,8 +62,9 @@ other repository checks.
 - The chain test of `frameworks/marks-through-the-chain.md`: what
   each tool in the chain keeps. Result: to measure in the first real
   job.
-- Meta's ad-side labelling and the Ads Manager setting: the pages
-  could not be opened in this session; marked `[unverified]`.
+- Meta's ad-side labelling was read on 2026-12-10 (S22): it covers ad
+  images; whether an Ads Manager setting exists for video was not on the
+  page, so the PPC specialist checks it.
 - The per-platform label rules other than Meta: taken from the
   `compliance` pack, not re-read in this session.
 - The label size and duration figures are judgement; test them in the

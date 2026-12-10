@@ -42,9 +42,9 @@ sign-in animation. TikTok and Instagram, paid.
   [compliance](../../compliance/SKILL.md)). Action: spoken-line
   disclosure is not enough; put the on-screen line and use the
   toggle. Set by the PPC specialist at set-up.
-- Instagram Reels ad: ads follow a separate Meta system not opened
-  here. [unverified] Action: the on-screen line; the PPC specialist checks the
-  Ads Manager screen for a setting.
+- Instagram Reels ad: Meta's ad help page covers labels on AI-made ad
+  images and not audio [S22]. Action: the on-screen line; the PPC
+  specialist checks the Ads Manager screen for a setting.
 
 ## 5. Visible label
 Arabic: "الصوت مُنشأ بالذكاء الاصطناعي"; English: "AI-generated

@@ -39,10 +39,10 @@ Rule steps taken:
 1. Hold on new releases of F2 the same day. F2 was due 2026-12-12 and
    is not live.
 2. Compare each row. Organic rows: changed (add the native
-   disclosure at upload). Paid rows: the rule page read does not
-   speak of ads; ads follow a separate system on a help page that
-   could not be opened here, so the paid rows carry [unverified] and
-   keep both the visible label and the person's check at set-up.
+   disclosure at upload). Paid rows: Meta's ad help page says it labels
+   ad images made or significantly edited with generative AI as "AI
+   info" [S22]; it speaks of images, so for a film ad keep both the
+   visible label and the person's check at set-up.
 3. Live pieces affected: Daleel's earlier piece F1 (real footage
    only, class none) is not affected.
 4. Issue version 2 and send both versions to the creative director
@@ -54,7 +54,9 @@ Platform rows, version 2:
   Page: Meta newsroom, read 2026-12-10 [S20].
 - Facebook Reels, organic: same, same role [S20].
 - Instagram Reels, paid: visible label; the Ads Manager setting, if
-  shown at set-up, set by the PPC specialist. Page not opened. [unverified]
+  shown at set-up, set by the PPC specialist. The page names image
+  ads and ads on social issues, elections or politics, where AI use
+  must be disclosed [S22]; video ads are not named, so check.
 
 Visible label tests, version 2 (label unchanged): crop test 9:16 and
 4:5 pass; re-encode test, viewer `words-on-screen-readable` clean,

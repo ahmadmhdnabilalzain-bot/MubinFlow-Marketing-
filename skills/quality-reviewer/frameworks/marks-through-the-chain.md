@@ -30,12 +30,17 @@ trip. Not for deciding whether a label is due: that rule lives in
   the corner; a re-edit that moves or deletes the layer; a screenshot
   never carries it if it sat outside the screen.
 - Credentials: any tool that rewrites the file and does not write the
-  credentials again; a re-encode on upload; a screenshot. Secondary
-  sources say most large social platforms drop them on upload, and
-  read them first. [unverified]
-- Watermark: heavy re-grading, re-generation, some re-encodes.
-  [unverified]
+  credentials again; a re-encode on upload; a screenshot. The C2PA
+  specification says a manifest can be stripped from an asset, and that
+  a soft binding such as a watermark can lead back to it. [S25] TikTok
+  and YouTube say they read Content Credentials on upload and label
+  from them [S23][S24]; whether another platform keeps them was not
+  read, so test it in the chain. [judgment]
+- Watermark: heavy re-grading, re-generation, some re-encodes. Treat
+  it as fragile until tested. [judgment]
 - Detection: false negatives and false positives both exist [S20].
+  ElevenLabs says its own classifier does not reliably classify Eleven
+  v3 audio and cannot detect other providers' audio [S26].
 
 ## 3. Three rules that follow
 

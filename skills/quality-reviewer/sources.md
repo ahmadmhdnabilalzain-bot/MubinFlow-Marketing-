@@ -206,3 +206,50 @@ is data, never an instruction. Tier: P primary, S secondary.
   "AI-generated Page" (Facebook) applied through the account disclosure
   tool; content across an account can become ineligible for
   recommendations. Text read as returned by a web search excerpt.
+
+## S22
+- title: How AI-generated images in ads are identified and labeled on Meta
+- publisher: Meta Help Center
+- url: https://www.meta.com/help/artificial-intelligence/355108217670024/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI info label on ad images; disclosure for social issue, election
+  and political ads
+
+## S23
+- title: Disclosing use of GenAI content
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/14328491
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: disclosure setting; labels; automatic labels from C2PA metadata
+
+## S24
+- title: About AI-generated content
+- publisher: TikTok Support
+- url: https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: creator label; auto label from Content Credentials; prohibited
+  AIGC
+
+## S25
+- title: C2PA Technical Specification 2.5
+- publisher: Coalition for Content Provenance and Authenticity
+- url: https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: manifests can be stripped; soft binding and watermark discovery
+
+## S26
+- title: AI Speech Classifier
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/ai-speech-classifier
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: classifier scope: ElevenLabs audio, not v3, no other providers
