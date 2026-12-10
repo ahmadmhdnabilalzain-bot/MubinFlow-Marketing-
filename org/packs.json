@@ -379,6 +379,12 @@
       "minTopicFiles": 24,
       "minSources": 30,
       "minQuestions": 35
+    },
+    "elevenlabs": {
+      "kind": "shared",
+      "minTopicFiles": 16,
+      "minSources": 30,
+      "minQuestions": 30
     }
   }
 }
