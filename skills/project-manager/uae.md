@@ -105,6 +105,21 @@ scheduling rules below.
   as a buffer and one more round for amendments. The medical
   director's turnaround has no published figure: get it in writing from
   the clinic's licensing contact before the calendar is fixed.
+- Creator advertiser permit (issued by the NMA; the press still says
+  Media Council): each person who posts paid or gifted content needs
+  their own permit, and a visitor uses the visitor route. The rules and
+  the stop cases are in the [compliance pack](../compliance/SKILL.md),
+  file `advertiser-and-creator-permits`; link to them, do not restate.
+- Creator permit lead time: the regulator's stated service time is
+  three working days once the documents are complete, and a request
+  with no decision in 15 working days is treated as refused
+  [unverified]. Guides that describe practice report 14 to 21 working
+  days, including the trade licence and police clearance steps
+  [unverified]. Agency rule [judgment]: plan 21 working days from the
+  day complete documents arrive, and move no creator post date until
+  the permit number and its validity are on file. The NMA's own page
+  was not opened for these figures: confirm them there before the plan
+  is signed.
 - The filer is usually the client's authorised person with a
   login (UAE PASS); schedule it as a client-owned task and give the
   Account Manager the filing documents early ([client input

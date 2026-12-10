@@ -81,3 +81,20 @@ rubric.
   approved strategy with the roadmap and content pillars.
 - The Account Manager is the client's only voice; the pack holds no
   standing release.
+
+## Mastery build (2026-12-10)
+
+Unit: small closes (creator advertiser permit as a hard step before
+publishing). Branch `claude/mb-small-closes`.
+
+- Permit gate: `uae.md` (creator permit and its lead time, in the
+  permits section); `frameworks/marketing-dependency-chains.md`
+  section 6 (creator posts: the permit gate); and the starred creator
+  item in `checklists/pre-delivery-gate.md`.
+- Evals: scenarios 11 to 13 in `evals/project-manager/scenarios.md`,
+  with rubric entries in `evals/project-manager/rubric.md`.
+- Lead time: the regulator's page was not opened. The figures in
+  `uae.md` are from secondary guides and are tagged `[unverified]`.
+- Still to measure: read the regulator's permit page and replace the
+  tagged figures with the published ones; confirm the start date of the
+  regulator's functions (the compliance pack cites 1 January 2026).
