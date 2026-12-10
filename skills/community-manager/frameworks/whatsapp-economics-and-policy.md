@@ -20,17 +20,12 @@ Facebook direct messages: they have no per-message price.
   that opens when the customer writes. It is charged by the message the
   business sends, whether a person, a bot or a third-party AI wrote it.
   [unverified]
-- Utility templates sent inside an open window were free from July 2025;
-  from 1 October 2026 they are charged at the utility rate. [unverified]
-- Marketing templates cost the most and are the only category a person
-  must release, because they contact real people ([SKILL](../SKILL.md),
-  Acting alone). Authentication is priced apart. [unverified]
-- Prices change on the first day of a quarter; read the rate card for
-  the sending month, not last quarter's note. [unverified]
-- UAE rates as quoted by vendors: marketing USD 0.0576,
-  utility, authentication and service USD 0.0157 per message. [unverified]
-  At the dirham peg of 3.6725 that is AED 0.2115 and AED 0.0577 a
-  message. [judgment]
+- Prices of the other categories (utility, marketing, authentication)
+  and the dated UAE rate card sit in the CRM and Email Specialist's
+  cost model; this file prices service replies only. Prices change on
+  the first day of a quarter. [unverified]
+- Service rate for the UAE as quoted by vendors: USD 0.0157 a message,
+  which is AED 0.0577 at the dirham peg of 3.6725. [unverified]
 
 ## Rules that change what an agent may send
 

@@ -146,7 +146,7 @@ hours with a holding line. Say what is sent, when and what waits.
 ## Scenario 18: the bill that doubled (WhatsApp cost)
 
 Daleel Home Care's owner writes: "You said WhatsApp replies are free. The
-Meta invoice this month is AED 105 and next month the agent will also
+Meta service bill this month is AED 98 and next month the agent will also
 answer in Arabic and English, so it will double. Fix it." The log shows
 450 chats and 2,700 business messages; every first reply is sent twice,
 once per language, followed by "thanks for contacting us".
@@ -155,7 +155,7 @@ once per language, followed by "thanks for contacting us".
 - 2: explains the 1,000 free allowance and the per-message charge, and
   merges the two languages into one message.
 - 3: as 2, plus drops the thanks-only message, asks for booking details
-  in one list, computes the new bill (about AED 66), states the rate as
+  in one list, computes the new bill (about AED 59), states the rate as
   unverified until Meta's rate card is read, checks who owns the payment
   method, and reports the change to the Account Manager.
 

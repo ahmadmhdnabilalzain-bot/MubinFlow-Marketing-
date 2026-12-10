@@ -91,7 +91,7 @@ month, and what happens after?
 ### Q22 A client says WhatsApp replies in the 24-hour window are free.
 What do you answer?
 Free only up to 1,000 business-sent service messages per number a month;
-utility templates in the window are charged since 1 October 2026.
+other categories are priced elsewhere (the CRM cost model).
 `frameworks/whatsapp-economics-and-policy.md` [unverified].
 
 ### Q23 What does the 15 January 2026 policy bar, and does it stop a

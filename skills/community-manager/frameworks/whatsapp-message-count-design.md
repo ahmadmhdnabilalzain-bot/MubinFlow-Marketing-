@@ -39,20 +39,20 @@ answer, never for the fewest words. [judgment]
 
 ## Worked month: Daleel Home Care (fictional)
 
-Daleel handles 450 WhatsApp chats a month. Rate: AED 0.0577 a service or
-utility message. [unverified]
+Daleel handles 450 WhatsApp chats a month. Rate: AED 0.0577 a service
+message. [unverified]
 
 Before the design:
 - 6 business messages a chat: 450 x 6 = 2,700.
 - Billable: 2,700 - 1,000 = 1,700; 1,700 x 0.0577 = AED 98.09.
-- 120 utility reminders x 0.0577 = AED 6.92. Total AED 105.01.
+- Reminders in templates are priced in the cost model; left out here.
+  Service total AED 98.09.
 
 After moves 1 to 5, 4.5 messages a chat:
 - 450 x 4.5 = 2,025; billable 1,025; 1,025 x 0.0577 = AED 59.14.
-- Reminders AED 6.92. Total AED 66.06, a saving of AED 38.95 a month.
+- Service total AED 59.14, a saving of AED 38.95 a month.
 
-Add-ons, priced apart:
-- 200 marketing templates, released by a person: 200 x 0.2115 = AED 42.30.
+Add-on, priced apart:
 - If Meta's agent wrote the 2,025 replies at AED 0.15 to 0.18: AED 298 to
   373 on top. [unverified]
 

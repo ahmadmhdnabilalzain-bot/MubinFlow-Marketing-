@@ -52,7 +52,7 @@ See the report to the lead for the run of `validate-pack` and
 
 Unit: WhatsApp economics, policy and message count.
 
-- `frameworks/whatsapp-economics-and-policy.md`: price model, rules, AI
+- `frameworks/whatsapp-economics-and-policy.md`: service price, rules, AI
   policy of 15 January 2026, Meta's business agent, billing lapse.
 - `frameworks/whatsapp-message-count-design.md`: six moves and a worked
   month in AED for a fictional client.
