@@ -54,14 +54,16 @@ export const imageAnswer = (usage: object | null = { total_input_tokens: 20,
   ...(usage ? { usage } : {}) });
 
 /** A whole in-memory rig with both provider keys sealed. */
-type P = "google" | "elevenlabs" | "openai" | "fal" | "higgsfield";
+type P = "google" | "elevenlabs" | "openai" | "fal" | "higgsfield"
+  | "runpod";
 export async function rig(more: Partial<GeneratingMediaOptions> = {},
   keys: Partial<Record<P, boolean>> = { google: true, elevenlabs: true,
-    openai: true, fal: true, higgsfield: true }) {
+    openai: true, fal: true, higgsfield: true, runpod: true }) {
   const host = marketingMemoryHost();
   const key = { google: randomUUID(), elevenlabs: randomUUID(),
     openai: randomUUID(), fal: randomUUID(),
-    higgsfield: `${randomUUID()}:${randomUUID()}` };
+    higgsfield: `${randomUUID()}:${randomUUID()}`,
+    runpod: randomUUID() };
   const seal = async (p: P) => {
     const r: any = await host.ports.secrets.seal("operator",
       { purpose: `media-${p}`, value: key[p] });
@@ -71,7 +73,7 @@ export async function rig(more: Partial<GeneratingMediaOptions> = {},
     name: `media-${p}-key`, ...(keys[p] ? { ref: await seal(p) } : {}) });
   const minted: any = marketingMintCapabilities({},
     ["media-google", "media-elevenlabs", "media-openai", "media-fal",
-      "media-higgsfield"]);
+      "media-higgsfield", "media-runpod"]);
   const calls: string[] = [];
   const inner: MarketingMedia = {
     analyse: async () => { calls.push("analyse"); return nope(); },
@@ -82,14 +84,16 @@ export async function rig(more: Partial<GeneratingMediaOptions> = {},
     generate: async () => { calls.push("generate"); return nope(); },
   };
   const s = scripted();
-  const media = createGeneratingMedia({ inner, files: host.ports.files,
+  const opts: GeneratingMediaOptions = { inner, files: host.ports.files,
     clock: host.ports.clock, http: s.http, sleep: async () => {},
     keys: { secrets: host.ports.secrets, cap: minted.capabilities.adapter,
       holder: "operator", slots: { google: await slot("google"),
         elevenlabs: await slot("elevenlabs"), openai: await slot("openai"),
         fal: await slot("fal"),
-        higgsfield: await slot("higgsfield") } }, ...more });
-  return { host, key, calls, inner, media, files: host.ports.files };
+        higgsfield: await slot("higgsfield"),
+        runpod: await slot("runpod") } }, ...more };
+  const media = createGeneratingMedia(opts);
+  return { host, key, calls, inner, media, opts, files: host.ports.files };
 }
 const nope = (): any => ({ ok: false, code: "not-connected",
   message: "stand-in" });

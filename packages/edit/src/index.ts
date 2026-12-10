@@ -40,3 +40,5 @@ export type {
   PlateLock as MarketingEditPlateLock, TrackPoint
   as MarketingEditTrackPoint,
 } from "./plate-lock";
+export { routeRefusal as marketingEditRouteRefusal } from "./refuse-route";
+export type { Connected as MarketingEditConnected } from "./refuse-route";
