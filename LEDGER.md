@@ -2748,3 +2748,15 @@ The owner's words are in
   (for example 1080x1920 for Reels); 4K is made or upscaled to only
   when the client's brief asks for it in writing. "Best model" (4db)
   is about the model, not the resolution.
+
+### 4dd. A massive upgrade from the courses (owner, 2026-12-10)
+
+- **Owner's words**: "i have collected as much as i can online to
+  help you. honestly i am expecting a massive upgrade and you need to
+  add as well on the top of what i shared in the similar strategy to
+  fulfil every gap".
+- **Meaning**: every gap the owner's courses show is filled, and the
+  agents go further by the same method (current primary sources,
+  senior practitioner standard) until no gap is left in any area.
+  The material itself stays out of the repository; only paraphrased
+  methods enter the packs. Brief: `docs/briefs/course-upgrade.md`.
