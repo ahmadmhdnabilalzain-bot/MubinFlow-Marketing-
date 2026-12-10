@@ -26,7 +26,7 @@ passes or fails on evidence; a failed item is a finding.
       and numbers sit mid-sentence; handles and addresses are on their
       own line.
 - [!] Every claim has its English or its proof; sector words checked.
-- [ ] Religious and cultural phrases are on the sheet or confirmed by
-      the client's reader.
+- [ ] Religious and cultural phrases are on the sheet or attested through the
+      attested-usage check.
 - [ ] Each finding has a level, a fix in Arabic with a gloss and its
       evidence; the result and the Reviews verdict are stated.

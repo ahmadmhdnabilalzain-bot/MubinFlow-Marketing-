@@ -1,12 +1,12 @@
 # Framework: bilingual decision memo (Arabic and English)
 
-A one-page memo that asks a client for a decision, written in English
-and formal Modern Standard Arabic with identical figures. Use for a
-decision, a recap of a meeting or a change. The Arabic is drafted by the
-agent from the English, then reviewed by the arabic-editor (or the
-client's native reviewer) before it is shown; the agent does not release
-its own Arabic unreviewed. Voice notes and late-hour asks on WhatsApp
-get a short written recap in this shape the next morning.
+A one-page memo that asks a client for a decision, written in English and formal
+Modern Standard Arabic with identical figures. Use for a decision, a recap of a
+meeting or a change. The Arabic is drafted by the agent from the English, then
+reviewed by the arabic-editor and put through the gulf-reader's attested-usage
+check (`../../gulf-reader/frameworks/attested-usage.md`) before it is shown; the
+agent does not release its own Arabic unreviewed. Voice notes and late-hour asks
+on WhatsApp get a short written recap in this shape the next morning.
 
 ## Rules
 
@@ -68,10 +68,9 @@ Arabic (formal, MSA):
 
 وتفضلوا بقبول فائق الاحترام والتقدير،
 
-Checks before it goes: figures match line by line; the weekday matches
-the date; the fallback is the client's own default, not ours to impose
-without their prior written agreement; the Arabic reviewer's name and
-date are in the ticket.
+Checks before it goes: figures match line by line; the weekday matches the date;
+the fallback is the client's own default, not ours to impose without their prior
+written agreement; the attested-usage sheet for the memo is in the ticket.
 
 ## Terms and recap lines (reuse)
 

@@ -187,7 +187,7 @@ working copy in the account folder.
 | Item | Owner | Due |
 |---|---|---|
 | Client approval of the guidelines | Layla, founder | 2026-12-20 |
-| Native review of Arabic samples | `copywriter` | 2026-12-15 |
+| Attested-usage check of Arabic samples | `copywriter` | 2026-12-15 |
 | Re-measure Arabic size if the font changes | `graphic-designer` | - |
 | Match Pantone on the printer's proof | `graphic-designer` | 2026-12-30 |
 

@@ -40,8 +40,8 @@ reviewers.
    - usability check (heuristic and brief): 3 to 4 h
    - design-system audit and kit: 20 to 40 h
 4. Add the multipliers [judgment]:
-   - Arabic as a designed layout (not a mirror): plus 30 to 50 per cent
-     on layout; plus an Arabic reader's review.
+   - Arabic as a designed layout (not a mirror): plus 30 to 50 per cent on
+     layout; plus the attested-usage check.
    - No templates or tokens: plus 50 per cent on the first job.
    - Client with many reviewers: plus 1 round per two extra
      reviewers; each round 10 to 20 per cent of layout time.
@@ -49,9 +49,9 @@ reviewers.
      time for compliance review and waiting (1 to 3 working days).
    - Ramadan and National Day weeks: plus a buffer of 20 per cent;
      response time and approvals slow down (`uae.md`).
-5. Include review: the Creative Director's sign-off, the Arabic
-   reader, `compliance`, the client; allow a full day each round
-   unless they commit to less.
+5. Include review: the Creative Director's sign-off, the attested-usage check,
+   `compliance`, the client; allow a full day each round unless they commit to
+   less.
 6. Find the bottleneck: the longest chain of tasks that wait on a
    person (copy, approval, photo, printer). Write it as the critical
    path. Done when the plan states who must deliver what by when.
@@ -91,15 +91,15 @@ design-deliverable or the production plan.
 
 ## Worked example (Rimal Roastery Ramadan set)
 
-Request: a bilingual carousel (7 slides), 3 story frames, 2 banner sizes
-and a bag insert for a Ramadan offer, in nine days. Likely: carousel 4 h,
-stories 3 h, banners 3 h, insert 6 h (with printer proof), direction 1 h,
-export and hand-off 2 h: 19 h. Arabic multiplier 40 per cent on layout
-(about 6 h): 25 h. Review: Creative Director 1 day, Arabic reader half a
-day, `compliance` 1 day, client 2 days. Ramadan buffer: plus 20 per cent.
-Critical path: client copy, then approval, then printer (3 working days
-from signed proof). Phase 1: carousel and one banner by day 3; phase 2:
-stories and banner by day 5; phase 3: insert on day 6 to the printer.
+Request: a bilingual carousel (7 slides), 3 story frames, 2 banner sizes and a
+bag insert for a Ramadan offer, in nine days. Likely: carousel 4 h, stories 3 h,
+banners 3 h, insert 6 h (with printer proof), direction 1 h, export and hand-off
+2 h: 19 h. Arabic multiplier 40 per cent on layout (about 6 h): 25 h. Review:
+Creative Director 1 day, attested-usage check half a day, `compliance` 1 day,
+client 2 days. Ramadan buffer: plus 20 per cent. Critical path: client copy,
+then approval, then printer (3 working days from signed proof). Phase 1:
+carousel and one banner by day 3; phase 2: stories and banner by day 5; phase 3:
+insert on day 6 to the printer.
 
 Best, likely and worst per task, then the verdict against the
 calendar (hours; B = best, L = likely, W = worst):

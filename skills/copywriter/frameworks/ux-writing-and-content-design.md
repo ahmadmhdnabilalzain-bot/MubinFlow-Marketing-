@@ -127,8 +127,8 @@ Flow: ad, landing page, quote form, confirmation, WhatsApp follow-up.
   dispatcher rings, and nobody else does."
 - Hierarchy with the designer: heading ranks 1 (the promise: a
   two-hour window), button 2, the phone reason line 3.
-- Arabic: button written as a masculine-neutral noun phrase because
-  customers include households and landlords; no address form
-  needed. A native reader checks the error line.
+- Arabic: button written as a masculine-neutral noun phrase because customers
+  include households and landlords; no address form needed. The attested-usage
+  check runs on the error line.
 - Hand-off: string table keyed to the frame names; open item: whether
   the form accepts Arabic-Indic digits, for the Web Developer.

@@ -35,9 +35,9 @@ read on a phone. Skip for scripts (they are heard, not scanned; see
   built for English school texts [S35]. Use a score as a
   smoke alarm (under 50 on a consumer page means find the long
   sentences), never as the target [judgment].
-- No syllable-count formula transfers to Arabic. Check Arabic by
-  sentence length (aim under about 25 words), plain vocabulary and a
-  native read [judgment].
+- No syllable-count formula transfers to Arabic. Check Arabic by sentence length
+  (aim under about 25 words), plain vocabulary and the attested-usage check
+  [judgment].
 
 ## Layout rules
 

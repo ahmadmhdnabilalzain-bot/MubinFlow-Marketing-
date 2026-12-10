@@ -277,7 +277,7 @@ The case is in the `creative-brief`; each row adds the hook as written.
   variable, the subject of email 1; random split of the 6,100 with consent.
 
 ## Self-check
-- Pre-handoff checklist: passed except the native Arabic review and the claims
+- Pre-handoff checklist: passed except the attested-usage check and the claims
   marked needs document.
 
 ## Open items
@@ -285,7 +285,7 @@ The case is in the `creative-brief`; each row adds the hook as written.
 |---|---|---|
 | Send to the 6,100; confirm consent records | Layla, founder | 2026-12-13 |
 | Confirm offer terms, delivery data, cut-off | Omar, operations | 2026-12-13 |
-| Native Arabic review of the six emails | `account-manager` | - |
+| Attested-usage check of the six emails | `account-manager` | - |
 
 ## Hand-off
 | To | What they do next | By |

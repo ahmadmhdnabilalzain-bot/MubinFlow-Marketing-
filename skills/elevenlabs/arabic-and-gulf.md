@@ -23,8 +23,10 @@ rules on advertising and consent in [compliance](../compliance/SKILL.md).
   voice [S8].
 - Transcription: Scribe v3 lists 90+ languages [S1]; Arabic and its
   dialect handling were not read on a page [unverified].
-- The platform states no figure for Arabic quality or accuracy. Anything
-  claimed about Gulf quality must be measured by a native listener.
+- The platform states no figure for Arabic quality or accuracy. Anything claimed
+  about Gulf quality must be measured by the voice step of the gulf-reader's
+  attested-usage check (`../gulf-reader/frameworks/attested-usage.md`): Gemini
+  transcribes the audio and rates the accent for the named country.
 
 ## Which Arabic to write
 
@@ -40,10 +42,11 @@ Choose the register before the voice [judgment]:
 3. Mixed (MSA frame, colloquial punch line): common in Gulf ads; use
    sparingly, one colloquial phrase per piece.
 
-Rule: choose MSA unless a native reviewer on the client side says the
-brand speaks dialect; if dialect, get a voice whose sample is that
-dialect and have the reviewer approve the first 15 seconds before the
-full run [judgment].
+Rule: choose MSA unless the lines are attested in Gulf use through the
+gulf-reader's attested-usage check
+(`../gulf-reader/frameworks/attested-usage.md`); if dialect, get a voice whose
+sample is that dialect and pass its first 15 seconds through the voice step
+before the full run [judgment].
 
 ## Script rules for Arabic speech
 
@@ -76,18 +79,19 @@ full run [judgment].
 
 ## Code-switching
 
-Gulf listeners hear English words in Arabic speech daily. A model may
-switch to an English accent for the foreign word and back. Judge this by
-ear: a small, natural switch is right; an abrupt jump in voice quality
-is a fail.
+Gulf listeners hear English words in Arabic speech daily. A model may switch to
+an English accent for the foreign word and back. Judge this from the Gemini
+transcript and accent rating: a small, natural switch is right; an abrupt jump
+in voice quality is a fail.
 
 ## Review before release (required)
 
-A native Arabic speaker approves every Arabic line before release: words
-as written, names, numbers, register, tone and any line that touches
-religion, family or honour. Arabic copy for health, finance or tax
-claims has the same review as English copy (see compliance) [judgment].
-The agent never marks Arabic delivery "approved" itself.
+Every Arabic line passes the gulf-reader's attested-usage check
+(`../gulf-reader/frameworks/attested-usage.md`) before release: words as
+written, names, numbers, register, tone and any line that touches religion,
+family or honour. Arabic copy for health, finance or tax claims has the same
+review as English copy (see compliance) [judgment]. The agent never marks Arabic
+delivery "approved" itself.
 
 ## Calendar and tone
 

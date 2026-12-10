@@ -121,9 +121,9 @@ record words per second for each language in the sheet below.
 
 ## Decision points
 
-- **Humour**: the voice guide allows it and a native listener confirms
-  that it travels across the station's listeners. A pun in one language
-  rarely survives the other; drop it before transcreating.
+- **Humour**: the voice guide allows it and the attested-usage check confirms
+  that it travels across the station's listeners. A pun in one language rarely
+  survives the other; drop it before transcreating.
 - **A music-led spot**: the words must still work with the music off;
   the sound designer owns the mix.
 - **Two executions in one flight**: write a pair with the same tag and

@@ -84,12 +84,12 @@ or counsel before acting.
   expatriate professionals; Urdu or Hindi where the client's customers
   use them (Daleel's customers write in Arabic, English and Urdu or
   Hindi).
-- Urdu is written in Nastaliq-style Arabic script and read right to
-  left; Hindi is written in Devanagari and read left to right. Never
-  machine-translate into either; a native reader of the same script
-  reviews every line and signs it before the client sees it. Hindi and
-  Urdu are close in speech but not in script; do not mix them in one
-  asset. Check the typeface covers the script [judgment].
+- Urdu is written in Nastaliq-style Arabic script and read right to left; Hindi
+  is written in Devanagari and read left to right. Never machine-translate into
+  either; every line passes the attested-usage method for that script (two blind
+  reads, a back-translation, two dated public sources per phrase) before the
+  client sees it. Hindi and Urdu are close in speech but not in script; do not
+  mix them in one asset. Check the typeface covers the script [judgment].
 - The Emirati kandura is reported to be reserved for Emirati citizens
   in promotional content [S30]; do not cast non-Emiratis in it.
 

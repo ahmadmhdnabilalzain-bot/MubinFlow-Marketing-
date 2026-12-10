@@ -51,8 +51,8 @@ decision. A beautiful asset that fails step 1 is declined.
 - One claim per sentence; a claim without proof is cut or evidenced.
 - Verbs over adjectives; numbers over "many" and "fast".
 - Read it aloud in the brand's voice. Stumbles mean rewrite.
-- Arabic copy is written in Arabic, not translated; read it as a
-  native reader would. Gloss it in English in your note.
+- Arabic copy is written in Arabic, not translated; read it through the
+  attested-usage sheet, not by your own ear. Gloss it in English in your note.
 
 ## How to phrase a decline
 

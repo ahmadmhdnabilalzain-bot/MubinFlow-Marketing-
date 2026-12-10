@@ -119,9 +119,10 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
   line: the English twin was looked at, not compared.
 - Arabic in social captions, emails, WhatsApp, packaging and ads: none
   seen. Samples would let them be reviewed.
-- How the name is said, a dialect nuance, a religious phrase: none
-  confirmable by a model; the owner or the client's reader settles
-  them. No religious phrase appeared on the pages seen.
+- How the name is said, a dialect nuance, a religious phrase: none confirmable
+  by a model; the owner settles the name, and the gulf-reader's attested-usage
+  check (`../../gulf-reader/frameworks/attested-usage.md`) settles the wording.
+  No religious phrase appeared on the pages seen.
 - Whether letters join correctly on a customer's phone: one rendering
   was seen.
 - The about page: not looked at.

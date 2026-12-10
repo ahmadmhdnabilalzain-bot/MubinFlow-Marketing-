@@ -15,10 +15,10 @@ a row with no evidence, and putting a client name in the base.
 1. **Collect.** After each signed sheet and each ranked review, list
    terms where the choice mattered: sector words, words not used,
    disputed forms. Done when each has a source line.
-2. **Check the evidence.** Look the term up in an Arabic-Arabic
-   dictionary (S24); for a regulated term read the regulator's own
-   Arabic page; for a Gulf word ask the client's reader through the
-   account manager. Done when the row has evidence or stays proposed.
+2. **Check the evidence.** Look the term up in an Arabic-Arabic dictionary
+   (S24); for a regulated term read the regulator's own Arabic page; for a Gulf
+   word run the attested-usage check. Done when the row has evidence or stays
+   proposed.
 3. **Write the row** in the row template. Strip names, figures
    and the client's brand; keep the sector.
 4. **Detect a clash.** Search the base for the English term and for
@@ -36,11 +36,10 @@ a row with no evidence, and putting a client name in the base.
 
 ## Tools
 
-Arabic-Arabic dictionaries and regulator pages: the agent reads them
-on the web. A glossary program or a shared spreadsheet: the app holds
-the base as a document the agent can read and store; a person keeps
-any external copy. A reader's confirmation reaches the agent only
-through the account manager.
+Arabic-Arabic dictionaries and regulator pages: the agent reads them on the web.
+A glossary program or a shared spreadsheet: the app holds the base as a document
+the agent can read and store; a person keeps any external copy. A client's
+confirmation reaches the agent only through the account manager.
 
 ## Failures and how to catch them
 

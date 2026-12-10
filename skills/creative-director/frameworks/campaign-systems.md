@@ -107,9 +107,8 @@ space of outputs.
   problem, not a design fault
   (`free-delivery-and-dated-claims.md` in
   [compliance](../../compliance/SKILL.md)).
-- **Language switch** by feed row is allowed only when the row's text
-  is checked by an Arabic reader, not machine output alone
-  (the Arabic editor).
+- **Language switch** by feed row is allowed only when the row's text passes the
+  attested-usage check, not machine output alone (the Arabic editor).
 
 ## Reading what the platforms generate (read live; dated 2026-12-10)
 

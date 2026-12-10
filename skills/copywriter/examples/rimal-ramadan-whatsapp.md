@@ -157,13 +157,13 @@ The case is in the `creative-brief`; each row adds the hook as written.
   reads reply and opt-out rates after the first send.
 
 ## Self-check
-- Pre-handoff checklist: passed except the native Arabic review.
+- Pre-handoff checklist: passed except the attested-usage check.
 
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
 | Confirm WhatsApp opt-in records | Layla, founder | 2026-12-13 |
-| Native Arabic review of both templates | `account-manager` | - |
+| Attested-usage check of both templates | `account-manager` | - |
 
 ## Hand-off
 | To | What they do next | By |

@@ -52,7 +52,8 @@ agrees.
   If any part has already run (a title tag, a live ad), the call is
   "return" and the live line is fixed first.
 - **Escalate**: any level 1; a level 2 or 3 the author disputes (see the
-  disagreement playbook); a matter only the client's reader can settle.
+  disagreement playbook); a matter only the client or the attested-usage check
+  can settle.
 
 A piece that is correct passes as it is: write "pass, no changes" and
 nothing else. Inventing level 5 findings to look thorough is itself a
@@ -66,7 +67,7 @@ One finding per issue, in this shape:
 - What is wrong: one sentence, with the rule or sheet entry.
 - Fix: the corrected Arabic, with a gloss.
 - Evidence: the sheet entry, the English line, or the reference.
-- Who settles it, if not the author: "client's reader" or "person to
+- Who settles it, if not the author: "attested-usage check" or "person to
   confirm".
 
 ## Unsourced figures

@@ -90,8 +90,9 @@ marketing agency can claim.
 2. Keyboard-only pass: every control reachable, focus visible, no trap.
 3. Screen reader pass in Arabic and English by a person; an agent
    cannot do this. Done when the person's name and tool are recorded.
-4. Native Arabic read of alt text, captions and error messages (see the
-   Arabic editor's checks).
+4. Attested-usage check (the gulf-reader's attested-usage check
+   (`../gulf-reader/frameworks/attested-usage.md`)) of alt text, captions and
+   error messages (see the Arabic editor's checks).
 5. Write the findings by criterion, severity and owner. Fix blockers
    (no keyboard access, missing form labels, no captions) before launch.
 

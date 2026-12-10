@@ -140,8 +140,10 @@ end 40. Overruns: +12, minus 4, +18, +4.
 6. One language burned in per version unless the plan says two; the other
    goes in a sidecar file or the post copy. Name files by version and
    language (`v2-ar`, `v2-en`).
-7. Confirm: a person who reads Arabic reads each line in the render,
-   not only in a list. Mark `person to confirm` until they have.
+7. Confirm: a Gemini read-back of each line in the render, not only in a list,
+   matches the script, and the lines have passed the gulf-reader's
+   attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`). Mark
+   `check pending` until they have.
 
 ## What does not change, and what does
 

@@ -37,14 +37,14 @@ Rule: a figure this agent did not pull and cannot show a file for is
 
 ## Step 1: terms, in both languages
 
-Brand: "Sahaab" in English; in Arabic as the owner writes it (ask; do
-not transliterate by guess). Rivals named by the client: two named
-clinics (the client supplies the names; invent none). Category terms:
-English "dermatologist Dubai", "laser hair removal Jumeirah";
-Arabic equivalents checked by a native reader through the arabic-editor
-(named in plain text) before the run, since Gulf users also search in
-transliterated Arabic and mixed script [judgment]. Done when each term
-has a language tag and a reviewer name.
+Brand: "Sahaab" in English; in Arabic as the owner writes it (ask; do not
+transliterate by guess). Rivals named by the client: two named clinics (the
+client supplies the names; invent none). Category terms: English "dermatologist
+Dubai", "laser hair removal Jumeirah"; Arabic equivalents put through the
+arabic-editor and the gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`) before the run, since Gulf
+users also search in transliterated Arabic and mixed script [judgment]. Done
+when each term has a language tag and an attested-usage sheet.
 
 ## Step 2: share of search
 

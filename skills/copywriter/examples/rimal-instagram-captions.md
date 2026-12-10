@@ -265,7 +265,7 @@ The case is in the `creative-brief`; each row adds the hook as written.
   pack; the variable is the opening line (post 1 control, post 2 challenger).
 
 ## Self-check
-- Pre-handoff checklist: passed except the native Arabic review and the claims
+- Pre-handoff checklist: passed except the attested-usage check and the claims
   marked needs document. Open question for the Creative Director: may post 3 use
   Layla's name?
 
@@ -274,7 +274,7 @@ The case is in the `creative-brief`; each row adds the hook as written.
 |---|---|---|
 | Confirm five-day promise and bag date | Omar, operations | 2026-12-13 |
 | Confirm 48-hour access, cut-off, her name | Layla, founder | 2026-12-13 |
-| Native Arabic review of the four captions | `account-manager` | - |
+| Attested-usage check of the four captions | `account-manager` | - |
 
 ## Hand-off
 | To | What they do next | By |

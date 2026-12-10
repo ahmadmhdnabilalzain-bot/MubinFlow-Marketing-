@@ -176,5 +176,5 @@ Western digits. Event 3, shown 1.8 seconds: `خصم ٢٠٪ على القهوة �
   على القهوة حتى 15 رمضان` (31 characters, 17 a second); the picture
   already shows the roasted beans.
 - Break: one line fits; no break needed.
-- Person to confirm: that the Latin `%` does not jump to the left end in
-  the export; the date wording with the client's reader.
+- Person to confirm: that the Latin `%` does not jump to the left end in the
+  export; the date wording through the attested-usage check.

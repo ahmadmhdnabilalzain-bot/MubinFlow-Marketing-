@@ -48,8 +48,9 @@ graphic's text layer.
 
 ## Quality gate
 
-Every Arabic row has a verdict and every shaping question has a
-"person to confirm" line naming who reads Arabic.
+Every Arabic row has a verdict and every shaping question has a "person to
+confirm" line naming the Gemini read-back or the attested-usage check that
+settles it.
 
 ## Output
 

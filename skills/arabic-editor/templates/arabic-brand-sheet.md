@@ -1,12 +1,13 @@
-Producer: arabic-editor. Sign-off: creative-director. Readers: every
-consumer in the Hand-off table. The client's own Arabic reader confirms
-each name and term; the agent cannot hear or look the client up. A field
-that is not yet confirmed says "Not known:" and how it will be found.
-Write each Arabic entry as the client or its documents write it, and
-vowel a name only where it can be read two ways. One block per channel
-and one block per entry; Arabic lines carry an English gloss in
-brackets. Risks and questions are rows of Open items. The sheet names
-words and rules only: it holds no copy of any piece.
+Producer: arabic-editor. Sign-off: creative-director. Readers: every consumer in
+the Hand-off table. The client confirms how each name and term is written; the
+Arabic wording passes the gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`). The agent cannot hear or
+look the client up. A field that is not yet confirmed says "Not known:" and how
+it will be found. Write each Arabic entry as the client or its documents write
+it, and vowel a name only where it can be read two ways. One block per channel
+and one block per entry; Arabic lines carry an English gloss in brackets. Risks
+and questions are rows of Open items. The sheet names words and rules only: it
+holds no copy of any piece.
 
 ```
 # Arabic brand sheet (`arabic-brand-sheet`)
@@ -78,11 +79,11 @@ One block per word or phrase:
   Arabic caption.
 
 ## Client confirmation
-- Reader: the client's own Arabic reader (name and role), or "Not
-  known:" and how it will be found.
+- Confirmed by: the client (name and role), or "Not known:" and how it will be
+  found.
 - Method: how each entry was confirmed (call, message, document).
-- Only their reader can settle: the entries and questions the agent
-  cannot close, one line each.
+- Only the client or the attested-usage check can settle: the entries and
+  questions the agent cannot close, one line each.
 
 ## Open items
 | Item | Owner | Due |
@@ -100,5 +101,5 @@ One block per word or phrase:
 | `generation-specialist` | Arabic in prompts as allowed | YYYY-MM-DD |
 | `film-editor` | Captions and on-screen words | YYYY-MM-DD |
 | `community-manager` | Reply register and handle rules | YYYY-MM-DD |
-| `account-manager` | Chase the client's reader | YYYY-MM-DD |
+| `account-manager` | Chase the client | YYYY-MM-DD |
 ```

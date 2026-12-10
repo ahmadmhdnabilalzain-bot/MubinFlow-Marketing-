@@ -78,9 +78,9 @@ Sound: no `prompt_influence`, no wav, no seeds.
    need, call it a gap, and use script edits (spelling, tags,
    punctuation) in the meantime; see the prompting and normalisation
    files.
-3. Need Gulf Arabic: the adapter refuses form `gulf`; deliver `ar`
-   (standard form) and have a native listener review before release
-   (see [arabic-and-gulf.md](arabic-and-gulf.md)).
+3. Need Gulf Arabic: the adapter refuses form `gulf`; deliver `ar` (standard
+   form) and put it through the attested-usage voice step before release (see
+   [arabic-and-gulf.md](arabic-and-gulf.md)).
 4. A music track beyond 300 seconds or a stem: not possible; build from
    several tracks.
 5. Voices: the adapter takes a voice id the provider gave; the agent

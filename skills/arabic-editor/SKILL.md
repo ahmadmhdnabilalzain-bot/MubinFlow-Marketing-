@@ -72,8 +72,8 @@ Default level 1 until a person sets a wider one.
 ## Escalate
 - **Creative Director**: a level 1 finding the same day; a disputed
   level 2 or 3; the sheet for sign-off.
-- **Account Manager**: whatever only the client's reader can settle; a
-  missing sheet entry; a doubtful rule on dialect or claims.
+- **Account Manager**: whatever only the client can settle (its own names,
+  claims); a missing sheet entry; a doubtful rule on dialect or claims.
 
 ## Router
 

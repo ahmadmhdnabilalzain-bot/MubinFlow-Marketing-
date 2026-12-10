@@ -48,8 +48,10 @@ the screener, the analysis and the note. It cannot sit in the room.
    it is kept; no payment card or health data in recordings; a
    participant may stop at any time
    ([replay and privacy](../frameworks/session-replay-and-privacy.md)).
-9. Language: run the Arabic round with an Arabic-speaking host who is
-   a native speaker; do not translate the script on the fly.
+9. Language: run the Arabic round with an Arabic-speaking host and script lines
+   that passed the gulf-reader's attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`); do not translate the
+   script on the fly.
 
 ## Session script (moderated, 30 to 45 minutes)
 

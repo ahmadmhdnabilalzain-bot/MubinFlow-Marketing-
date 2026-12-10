@@ -65,8 +65,10 @@ beans). Label the first translated, the second original.
 
 ## Quality gate
 
-- A native Gulf reader reads each Arabic item without seeing the
-  English and rates it natural, correct and on voice.
+- Two blind reads (the gulf-reader and Gemini) take each Arabic item without the
+  English and rate it natural, correct and on voice; each dialect word is
+  attested (the gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`)).
 - Numbers, names, prices and dates match across versions.
 
 ## Failure modes

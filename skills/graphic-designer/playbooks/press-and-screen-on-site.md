@@ -33,9 +33,9 @@ judge the photographs and notes they bring back.
    run with a signed printer proof [judgment, `packaging-and-finishing.md`].
 2. Send the printer the ten questions (`prepare-print-files.md`) and get
    the answers in writing.
-3. Write the check sheet (below) and a reference: the signed proof, the
-   brand colour values (Lab or CMYK, never RGB alone), and the Arabic
-   reader's signed text.
+3. Write the check sheet (below) and a reference: the signed proof, the brand
+   colour values (Lab or CMYK, never RGB alone), and the approved Arabic text
+   with its attested-usage sheet.
 4. Book: date, hour, the printer's contact, who attends, how long
    (about 1 to 2 hours for the first sheets), lighting. Ask for a
    daylight-balanced viewing booth (about 5,000 K, the print industry's
@@ -56,8 +56,8 @@ judge the photographs and notes they bring back.
    (`prepare-print-files.md`).
 3. Registration: no coloured fringe on small Arabic or Latin text; read
    the smallest line with the loupe.
-4. Arabic: dots, joins, order and numerals read by the Arabic reader
-   on the sheet, not only on the PDF.
+4. Arabic: dots, joins, order and numerals read back from a photograph of the
+   sheet, not only from the PDF.
 5. Finish: foil position, emboss alignment, spot UV on the right
    areas; glue flap clear of varnish (`packaging-and-finishing.md`).
 6. Trim and fold: against the dieline; text not near a fold.
@@ -106,19 +106,18 @@ and the cover note; says plainly "not seen by me; reported by [name]".
 
 ## Worked example (Rimal Roastery bag)
 
-A first run of 3,000 bags with a gold foil mark and a spot-UV
-Arabic wordmark. Press check booked for the first sheets; the
-marketing lead attends with the signed proof, the brand swatch and the
-Arabic reader's text. Notes return: the foil shifts 1 mm left; the
-wordmark dots print clean; the green is off by a visible step in the
-booth. The designer asks the printer for the measured numbers, asks to
-adjust the press curve (not the art), and sets a second check of the
-next sheets. Release only after the second.
+A first run of 3,000 bags with a gold foil mark and a spot-UV Arabic wordmark.
+Press check booked for the first sheets; the marketing lead attends with the
+signed proof, the brand swatch and the approved Arabic text. Notes return: the
+foil shifts 1 mm left; the wordmark dots print clean; the green is off by a
+visible step in the booth. The designer asks the printer for the measured
+numbers, asks to adjust the press curve (not the art), and sets a second check
+of the next sheets. Release only after the second.
 
 ## Failure modes
 
 - Checking colour on a phone screen or under shop lighting.
-- Signing off a sheet without the Arabic reader.
+- Signing off a sheet without a read-back of the Arabic.
 - A press check without the signed proof for comparison.
 - Large-format art at screen resolution.
 - Forgetting the glare and sun on an outdoor screen.

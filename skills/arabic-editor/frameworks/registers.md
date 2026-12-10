@@ -1,11 +1,10 @@
 # Registers and when each is right
 
-Read when judging whether a piece speaks the right kind of Arabic for
-its reader and channel, or when setting the Register section of the
-Arabic brand sheet. Not for dialect vocabulary lists: no agent holds a
-reliable one, and the client's reader settles any dialect word. For
-what each placement allows, with test lines, read gulf-dialect-by-
-placement.
+Read when judging whether a piece speaks the right kind of Arabic for its reader
+and channel, or when setting the Register section of the Arabic brand sheet. Not
+for dialect vocabulary lists: no agent holds a reliable one, and the
+attested-usage check settles any dialect word. For what each placement allows,
+with test lines, read gulf-dialect-by-placement.
 
 ## The four registers
 
@@ -49,16 +48,18 @@ white-dialect line is allowed when the sheet lists it.
 
 1. Read the Register block of the Arabic brand sheet. It decides;
    this framework only helps when the sheet is silent.
-2. Where the sheet is silent, apply the defaults: website, product
-   and legal text msa; social, WhatsApp, email and adverts
-   white-dialect; voice-over msa until a native reader has approved
-   a Gulf voice. [judgment]
+2. Where the sheet is silent, apply the defaults: website, product and legal
+   text msa; social, WhatsApp, email and adverts white-dialect; voice-over msa
+   until a Gulf voice has passed the voice step of the gulf-reader's
+   attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
+   [judgment]
 3. Practitioner guidance gives the same split: standard Arabic for
    formal and corporate content, a regional dialect for campaigns and
    social posts. [S23] It is a vendor view; weigh it as such.
-4. Gulf or Emirati only when the persona or voice is Emirati, a
-   native reader of that variety confirms every line, and the rule in
-   the next section has been checked.
+4. Gulf or Emirati only when the persona or voice is Emirati, every line passes
+   the gulf-reader's attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`), and the rule in the next
+   section has been checked.
 
 ## The rule on Emirati dialect
 
@@ -77,9 +78,9 @@ read before release.
 - Standard Arabic everywhere is not the safe choice for a reel or a
   WhatsApp reply: it reads like a news bulletin and lowers warmth.
   [judgment]
-- A "Gulf" line from a writer who is not Gulf often lands as
-  Levantine or Egyptian with a Gulf word or two. If the agency
-  cannot name a Gulf reader for the line, use white-dialect.
+- A "Gulf" line from a writer who is not Gulf often lands as Levantine or
+  Egyptian with a Gulf word or two. If the line cannot be attested in two dated
+  Gulf sources, use white-dialect.
 - Mixing registers to please everyone produces the unsteady voice
   above. Pick one per channel and hold it.
 
@@ -98,5 +99,5 @@ site selling to a mixed audience, the third would be a finding.
 
 - A register chosen by the writer's own habit, not the sheet.
 - A dialect word spelled one way on Monday and another on Friday.
-- A voice-over in msa for a persona who is meant to sound local, or
-  the reverse, with no native reader asked.
+- A voice-over in msa for a persona who is meant to sound local, or the reverse,
+  with no attested-usage check run.

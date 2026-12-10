@@ -11,7 +11,9 @@ a sheet already released (then write a new version).
 - `client-brief` (signed off): audience, languages, channels, goals.
 - Everything the client already shows in Arabic: site, packaging,
   menus, licences, social profiles, past posts, invoices.
-- The client's own Arabic reader, named by the account manager.
+- The client, who confirms how its own names and terms are written; language is
+  checked by the gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`).
 
 ## Steps
 
@@ -45,10 +47,10 @@ a sheet already released (then write a new version).
 9. **Write "Said as" for every name** in letters a reader can follow.
    The agent cannot hear: where unsure, write "Not known:" with who
    confirms. Done when no entry is left blank.
-10. **Send for confirmation.** Give the account manager the list of
-    entries and questions for the client's reader. Each entry gets the
-    confirmer's name and date, or stays "Not known:" with an Open item.
-    Done when the confirmations are recorded.
+10. **Send for confirmation.** Give the account manager the list of entries and
+    questions for the client. Each entry gets the confirmer's name and date, or
+    stays "Not known:" with an Open item. Done when the confirmations are
+    recorded.
 11. **Check and submit.** Run the sheet checklist; submit to the
     creative director for sign-off; then the client approves and a
     person releases. Done when the status is signed off.
@@ -59,9 +61,9 @@ a sheet already released (then write a new version).
   answer, use the one on the client's licence or legal documents.
 - The brand has no Arabic form: write "Latin only" as its Arabic form
   and say how it sits in an Arabic line.
-- The client has no Arabic reader: say so in the Client confirmation
-  section, mark every entry "Not known:" and raise it with the account
-  manager as a risk; the sheet is still useful as a draft.
+- The client cannot confirm a name or term: say so in the Client confirmation
+  section, mark every entry "Not known:" and raise it with the account manager
+  as a risk; the sheet is still useful as a draft.
 
 ## Quality gate
 
@@ -83,5 +85,5 @@ Examples: [Rimal](../examples/rimal-arabic-brand-sheet.md) and
 
 ## Effort
 
-About two hours of agent work; the confirmation takes the client's
-reader a day or more, so open it first.
+About two hours of agent work; the confirmation takes the client a day or more,
+so open it first.

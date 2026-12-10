@@ -42,9 +42,9 @@ finding says "person to confirm". [judgment]
    handles, no web address; the screen carries them.
 8. **Commas mark the breath groups**: put ، where a pause belongs; a
    group longer than the limit below is a finding.
-9. **Register**: a Gulf voice reading an msa script sounds stiff; a
-   Gulf script is only for a voice a native reader has approved
-   (registers framework).
+9. **Register**: a Gulf voice reading an msa script sounds stiff; a Gulf script
+   is only for a voice that has passed the attested-usage voice step (registers
+   framework).
 
 ## The counted test, for the text
 

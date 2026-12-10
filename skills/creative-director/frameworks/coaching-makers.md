@@ -139,9 +139,9 @@ Read it at every review start. Patterns to act on:
 
 ## UAE and Gulf specifics
 
-- Coach Arabic work by the Arabic editor's native read, not by your
-  own, unless you read Arabic natively; say which in the note
-  ([Arabic type](typography-arabic-latin.md)).
+- Coach Arabic work by the Arabic editor's review and the attested-usage check,
+  not by your own reading; say which in the note ([Arabic
+  type](typography-arabic-latin.md)).
 - A freelancer in the Gulf may work in two languages and three time
   zones; set review windows in Gulf time and state them in the brief.
 - Cultural and legal red lines are never coached by feel; point to

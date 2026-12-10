@@ -63,7 +63,7 @@ under the 3:1 non-text rule [S2].
 - A calligraphic logotype is drawn, not typed; commission a
   calligrapher or a type designer, and obtain the files and rights in
   writing.
-- Test legibility with five native readers who do not know the brand
+- Test legibility with five people from the audience who do not know the brand
   name; if fewer than four read it first time, simplify.
 - Do not fake a calligraphic style with a font filter.
 - A logo that uses a verse, a divine name or the national emblem

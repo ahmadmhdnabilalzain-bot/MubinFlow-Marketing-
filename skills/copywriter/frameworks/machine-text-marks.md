@@ -66,10 +66,10 @@ marks by themselves [S49].
 4. Verify every fact, name and figure against a source; machine text
    invents plausible ones.
 5. Read aloud; fix what no person would say.
-6. Arabic: look for stiff literal phrasing, calques from English
-   ("في نهاية اليوم" for "at the end of the day"), heavy
-   passive and a uniform formal register where the voice is warm.
-   Done when a native reviewer would not guess it was translated.
+6. Arabic: look for stiff literal phrasing, calques from English ("في نهاية
+   اليوم" for "at the end of the day"), heavy passive and a uniform formal
+   register where the voice is warm. Done when the attested-usage check finds
+   every phrase in real Gulf use, so none reads as translated.
 7. Done when the draft contains at least one thing only this client
    could say.
 

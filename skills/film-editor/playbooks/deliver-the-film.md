@@ -42,8 +42,8 @@ the plan's destinations; the rights and AI-use records; the cost.
    for the manifest and write the result, or `not checked`.
 7. Cost: the piece's record; estimate and actual; a cost over twice
    the estimate needs the operator's release.
-8. List what a person must confirm: Arabic lettering on screen, the final
-   listen, claim sense.
+8. List what must still pass: the attested-usage check on the Arabic lettering
+   and voice, the final listen, claim sense.
 9. Fill the template; submit to the reviewers in order.
 
 ## Decision points

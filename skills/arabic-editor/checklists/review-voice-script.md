@@ -20,7 +20,7 @@ Run before any Arabic speech is generated or recorded.
       two ways.
 - [ ] The pronunciation list covers every name and each line names who
       confirmed it.
-- [ ] The register is msa unless a Gulf voice is approved in writing
-      by the client's reader.
+- [ ] The register is msa unless a Gulf voice is approved by the attested-usage
+      voice step.
 - [ ] The verdict lists each "person to confirm" and says nothing
       about how the voice will sound.
