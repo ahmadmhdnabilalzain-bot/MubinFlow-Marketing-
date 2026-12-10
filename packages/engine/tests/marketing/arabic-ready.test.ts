@@ -141,6 +141,14 @@ describe("marketingArabicReady", () => {
       "graphic-designer") }))).toEqual(
       ["review-not-by-arabic-editor:arabic-editor"]);
   });
+  it("takes the Gulf reader as reviewer, never of its own text", () => {
+    expect(problems(ready({ review: review("arabic-editor",
+      "gulf-reader") }))).toEqual([]);
+    expect(problems(ready({ review: review("gulf-reader",
+      "gulf-reader") }))).toEqual(["review-by-author:arabic-editor"]);
+    expect(problems(ready({ review: review("copywriter", "gulf-reader",
+      "unsure") }))).toEqual(["review-unsure:client"]);
+  });
   it("accepts only `fail` in the transcript thresholds", () => {
     const t = (th: object) => ready({ speech: speech({ compare: {
       ...GOOD.speech.compare, transcriptThresholds: th } }) });

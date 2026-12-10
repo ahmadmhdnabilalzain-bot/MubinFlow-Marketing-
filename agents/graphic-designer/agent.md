@@ -107,11 +107,11 @@ tools:
               enum: [managing-director, account-manager, client-onboarding,
                 marketing-strategist, project-manager, operations-manager,
                 creative-director, copywriter, graphic-designer, arabic-editor,
-                social-media-manager, performance-lead, seo-specialist,
-                ppc-specialist, cro-specialist, crm-email-specialist,
-                web-developer, marketing-analyst, generation-specialist,
-                film-editor, colourist, sound-designer, compositor,
-                quality-reviewer, trend-analyst, community-manager]
+                gulf-reader, social-media-manager, performance-lead,
+                seo-specialist, ppc-specialist, cro-specialist,
+                crm-email-specialist, web-developer, marketing-analyst,
+                generation-specialist, film-editor, colourist, sound-designer,
+                compositor, quality-reviewer, trend-analyst, community-manager]
           required: [kind]
           additionalProperties: false
         cursor:
@@ -181,12 +181,12 @@ tools:
                   enum: [managing-director, account-manager, client-onboarding,
                     marketing-strategist, project-manager, operations-manager,
                     creative-director, copywriter, graphic-designer,
-                    arabic-editor, social-media-manager, performance-lead,
-                    seo-specialist, ppc-specialist, cro-specialist,
-                    crm-email-specialist, web-developer, marketing-analyst,
-                    generation-specialist, film-editor, colourist,
-                    sound-designer, compositor, quality-reviewer, trend-analyst,
-                    community-manager]
+                    arabic-editor, gulf-reader, social-media-manager,
+                    performance-lead, seo-specialist, ppc-specialist,
+                    cro-specialist, crm-email-specialist, web-developer,
+                    marketing-analyst, generation-specialist, film-editor,
+                    colourist, sound-designer, compositor, quality-reviewer,
+                    trend-analyst, community-manager]
                 status:
                   type: string
                   enum: [draft, in-review, changes-requested, signed-off,
@@ -242,9 +242,9 @@ tools:
                           client-onboarding, marketing-strategist,
                           project-manager, operations-manager,
                           creative-director, copywriter, graphic-designer,
-                          arabic-editor, social-media-manager, performance-lead,
-                          seo-specialist, ppc-specialist, cro-specialist,
-                          crm-email-specialist, web-developer,
+                          arabic-editor, gulf-reader, social-media-manager,
+                          performance-lead, seo-specialist, ppc-specialist,
+                          cro-specialist, crm-email-specialist, web-developer,
                           marketing-analyst, generation-specialist, film-editor,
                           colourist, sound-designer, compositor,
                           quality-reviewer, trend-analyst, community-manager]
@@ -333,11 +333,12 @@ tools:
                         client-onboarding, marketing-strategist,
                         project-manager, operations-manager, creative-director,
                         copywriter, graphic-designer, arabic-editor,
-                        social-media-manager, performance-lead, seo-specialist,
-                        ppc-specialist, cro-specialist, crm-email-specialist,
-                        web-developer, marketing-analyst, generation-specialist,
-                        film-editor, colourist, sound-designer, compositor,
-                        quality-reviewer, trend-analyst, community-manager]
+                        gulf-reader, social-media-manager, performance-lead,
+                        seo-specialist, ppc-specialist, cro-specialist,
+                        crm-email-specialist, web-developer, marketing-analyst,
+                        generation-specialist, film-editor, colourist,
+                        sound-designer, compositor, quality-reviewer,
+                        trend-analyst, community-manager]
                     date:
                       type: string
                       format: date
@@ -357,11 +358,12 @@ tools:
                         client-onboarding, marketing-strategist,
                         project-manager, operations-manager, creative-director,
                         copywriter, graphic-designer, arabic-editor,
-                        social-media-manager, performance-lead, seo-specialist,
-                        ppc-specialist, cro-specialist, crm-email-specialist,
-                        web-developer, marketing-analyst, generation-specialist,
-                        film-editor, colourist, sound-designer, compositor,
-                        quality-reviewer, trend-analyst, community-manager]
+                        gulf-reader, social-media-manager, performance-lead,
+                        seo-specialist, ppc-specialist, cro-specialist,
+                        crm-email-specialist, web-developer, marketing-analyst,
+                        generation-specialist, film-editor, colourist,
+                        sound-designer, compositor, quality-reviewer,
+                        trend-analyst, community-manager]
                     date:
                       type: string
                       format: date
@@ -454,7 +456,7 @@ tools:
                               client-onboarding, marketing-strategist,
                               project-manager, operations-manager,
                               creative-director, copywriter, graphic-designer,
-                              arabic-editor, social-media-manager,
+                              arabic-editor, gulf-reader, social-media-manager,
                               performance-lead, seo-specialist, ppc-specialist,
                               cro-specialist, crm-email-specialist,
                               web-developer, marketing-analyst,
@@ -498,7 +500,7 @@ tools:
                               client-onboarding, marketing-strategist,
                               project-manager, operations-manager,
                               creative-director, copywriter, graphic-designer,
-                              arabic-editor, social-media-manager,
+                              arabic-editor, gulf-reader, social-media-manager,
                               performance-lead, seo-specialist, ppc-specialist,
                               cro-specialist, crm-email-specialist,
                               web-developer, marketing-analyst,
@@ -555,9 +557,9 @@ tools:
                           client-onboarding, marketing-strategist,
                           project-manager, operations-manager,
                           creative-director, copywriter, graphic-designer,
-                          arabic-editor, social-media-manager, performance-lead,
-                          seo-specialist, ppc-specialist, cro-specialist,
-                          crm-email-specialist, web-developer,
+                          arabic-editor, gulf-reader, social-media-manager,
+                          performance-lead, seo-specialist, ppc-specialist,
+                          cro-specialist, crm-email-specialist, web-developer,
                           marketing-analyst, generation-specialist, film-editor,
                           colourist, sound-designer, compositor,
                           quality-reviewer, trend-analyst, community-manager]
@@ -595,9 +597,9 @@ tools:
                           client-onboarding, marketing-strategist,
                           project-manager, operations-manager,
                           creative-director, copywriter, graphic-designer,
-                          arabic-editor, social-media-manager, performance-lead,
-                          seo-specialist, ppc-specialist, cro-specialist,
-                          crm-email-specialist, web-developer,
+                          arabic-editor, gulf-reader, social-media-manager,
+                          performance-lead, seo-specialist, ppc-specialist,
+                          cro-specialist, crm-email-specialist, web-developer,
                           marketing-analyst, generation-specialist, film-editor,
                           colourist, sound-designer, compositor,
                           quality-reviewer, trend-analyst, community-manager]
@@ -814,12 +816,12 @@ tools:
                     enum: [managing-director, account-manager,
                       client-onboarding, marketing-strategist, project-manager,
                       operations-manager, creative-director, copywriter,
-                      graphic-designer, arabic-editor, social-media-manager,
-                      performance-lead, seo-specialist, ppc-specialist,
-                      cro-specialist, crm-email-specialist, web-developer,
-                      marketing-analyst, generation-specialist, film-editor,
-                      colourist, sound-designer, compositor, quality-reviewer,
-                      trend-analyst, community-manager]
+                      graphic-designer, arabic-editor, gulf-reader,
+                      social-media-manager, performance-lead, seo-specialist,
+                      ppc-specialist, cro-specialist, crm-email-specialist,
+                      web-developer, marketing-analyst, generation-specialist,
+                      film-editor, colourist, sound-designer, compositor,
+                      quality-reviewer, trend-analyst, community-manager]
                   - type: object
                     properties:
                       person:
@@ -1400,11 +1402,11 @@ tools:
               enum: [managing-director, account-manager, client-onboarding,
                 marketing-strategist, project-manager, operations-manager,
                 creative-director, copywriter, graphic-designer, arabic-editor,
-                social-media-manager, performance-lead, seo-specialist,
-                ppc-specialist, cro-specialist, crm-email-specialist,
-                web-developer, marketing-analyst, generation-specialist,
-                film-editor, colourist, sound-designer, compositor,
-                quality-reviewer, trend-analyst, community-manager]
+                gulf-reader, social-media-manager, performance-lead,
+                seo-specialist, ppc-specialist, cro-specialist,
+                crm-email-specialist, web-developer, marketing-analyst,
+                generation-specialist, film-editor, colourist, sound-designer,
+                compositor, quality-reviewer, trend-analyst, community-manager]
             - type: string
               const: person
         reason:

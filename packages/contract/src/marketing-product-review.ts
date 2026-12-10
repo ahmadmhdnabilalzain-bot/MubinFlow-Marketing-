@@ -123,11 +123,26 @@ export function marketingOwnerIds(
 /** The agent id of the Arabic language editor, found in the roster by
  * its title and its place under the creative director, not retyped. */
 export const MARKETING_ARABIC_REVIEWER: MarketingAgentId = (() => {
-  const found = MARKETING_AGENTS.filter((a) => /arabic/i.test(a.title)
+  const found = MARKETING_AGENTS.filter((a) => /arabic.*editor/i.test(a.title)
     && a.group === "creative" && a.reportsTo === "creative-director");
   if (found.length !== 1) throw new Error("one Arabic editor in the roster");
   return (found[0] as { id: MarketingAgentId }).id;
 })();
+
+/** The agent id of the Gulf Arabic reader, the second reader of
+ * finished Arabic, found in the roster the same way. */
+export const MARKETING_ARABIC_READER: MarketingAgentId = (() => {
+  const found = MARKETING_AGENTS.filter((a) => /arabic.*reader/i.test(a.title)
+    && a.group === "creative" && a.reportsTo === "creative-director");
+  if (found.length !== 1) throw new Error("one Arabic reader in the roster");
+  return (found[0] as { id: MarketingAgentId }).id;
+})();
+
+/** Everyone who may review Arabic: the editor, who writes and corrects
+ * to the rules, and the reader, who judges the finished text as a Gulf
+ * audience would. Neither reviews a text it wrote. */
+export const MARKETING_ARABIC_REVIEWERS: readonly MarketingAgentId[] = [
+  MARKETING_ARABIC_REVIEWER, MARKETING_ARABIC_READER];
 
 /** The words of a piece, as they were when it was checked: a caption,
  * a speech script, the lines on the screen. At least one part is
