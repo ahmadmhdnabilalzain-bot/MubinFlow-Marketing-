@@ -175,3 +175,82 @@ Expected: As soon as it is shown: production date is a subject of
   [judgment]; "made today" only on the day. Prefer a rule ("roasted to
   order").
 File: free-delivery-and-dated-claims.md
+
+### Q137: A client agency billed AED 80 million last year. By when must it
+  have a provider and by when must e-invoicing be running?
+Expected: Revenue of AED 50 million or more: appoint an Accredited
+  Service Provider by 30 October 2026 (moved from 31 July 2026) and
+  implement by 1 January 2027 [S151][S153]. Under AED 50 million: 31
+  March 2027 and 1 July 2027. The accountant sets the revenue band
+  (gross income in the last accounting period) [S151]. A person
+  appoints; the agent does not.
+File: e-invoicing-agency-invoices.md
+
+### Q138: A media owner sends a corrected PDF invoice after a make-good.
+  What does the e-invoicing decision require, and what is the new
+  issue deadline?
+Expected: A reduction or an error needs an electronic credit note, then
+  a new invoice, through the provider; do not overwrite a PDF [S150].
+  Issue within 14 business days of the transaction date, from 1 October
+  2026 (Decision 197 of 2026) [S152]. B2C-only sellers are not covered
+  [S151].
+File: e-invoicing-agency-invoices.md
+
+### Q139: A client asks whether UAE law requires its private website to
+  meet WCAG 2.1 AA. What is the sourced answer?
+Expected: The TDRA National Policy for Digital Accessibility (March
+  2024) fixes WCAG 2.1 AA for public service websites and binds federal
+  entities, semi-government bodies and their contractors; local
+  government and private entities are only encouraged (Art 3, Art 10)
+  [S154]. No private-site rule fixing a level was found; Federal Law 29
+  of 2006 text was not read, and vendor claims that it requires WCAG are
+  unsupported. Build to WCAG 2.2 AA, which also meets 2.1 AA [S154][S162].
+  Never write "compliant" or "certified".
+File: digital-accessibility.md
+
+### Q140: A cafe client says its EMRA licence covers the brand's Instagram
+  reels. Is that right, and what is the fee status?
+Expected: No source says so: the Ministry guide does not mention social
+  media or creators [S89]. EMRA and Music Nation license venue and
+  broadcast use; sync into a video needs publisher and label clearance.
+  Fee collection due 1 Dec 2026 was postponed on 30 Nov 2026 with no
+  new date [S156]; a postponement is not a licence. Use the platform's
+  commercial library or written licences.
+File: music-and-broadcast-rights.md
+
+### Q141: Which TikTok music library must a brand account use for an ad,
+  and does it clear the same track on Instagram?
+Expected: The Commercial Music Library for organic, video ads and
+  branded content; other sounds need the business's own licence [S159].
+  It does not clear other platforms: re-clear per platform
+  [judgment]. Meta Sound Collection terms are [unverified] (page did not
+  render).
+File: music-and-broadcast-rights.md
+
+### Q142: A creator's company holds the trade licence with two partners
+  and wants the agency to apply for its advertiser permit. What now?
+Expected: The permit goes only to an individual holding a sole
+  establishment or equivalent single-shareholder licence; a company, or
+  a licence with several or corporate shareholders, cannot hold it, and
+  a company cannot apply for its creators [S160]. Each creator applies,
+  or a visitor registers through a Council-approved agency. No public
+  look-up was found: check the profile number, the licence activity, the
+  validity and the approved agency [unverified].
+File: advertiser-and-creator-permits.md
+
+### Q143: The client's CRM was exposed on a public sheet. Who tells the
+  regulator and customers, and what must the agency's statement leave out?
+Expected: The client decides and sends; the agency tells the named
+  client contact within 24 hours, preserves evidence and drafts [S21]
+  [judgment]. Onshore deadlines are not set (executive regulations not
+  published) [S21][S29]. Leave out blame, "no data accessed", "secure",
+  unconfirmed counts, and any promotion in the same message.
+File: data-breach-communications.md
+
+### Q144: Where does the pack hold gratuity, notice and corporate filing
+  dates, and may the agent state them from memory?
+Expected: In the operations pack (hiring playbook and admin calendar),
+  not here; quote only from its tagged text. The agent never files or
+  pays. The labour check against the ministry was not made in this
+  unit [unverified].
+File: labour-and-admin-dates.md
