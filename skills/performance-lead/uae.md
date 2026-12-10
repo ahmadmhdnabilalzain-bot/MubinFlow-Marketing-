@@ -108,8 +108,9 @@ returns, so:
   section 1). No permit enforcement date was found on an official page;
   press reports differ [S45][S46] and the 1 Feb 2026 date is
   unverified. Before a paid post, ask for the permit number and log it
-  with the advertising label; the duty to disclose is Article 33(6) and 33(7) of the Executive
-  Regulation (Arabic text prevails). No fixed label wording was found.
+  with the advertising label; the duty to disclose is Article 33(6)
+  and 33(7) of the Executive Regulation (Arabic text prevails). No
+  fixed label wording was found.
 - Direct marketing to a list rests on recorded consent, with a way
   to opt out [S48]; the DIFC and ADGM have their own regimes.
 - A discount, prize or "was" price must be real; advertising a false
