@@ -174,3 +174,14 @@ author. A tag in the pack points to a block here.
 - tier: P
 - supports: a claim can monetise, track or block, and can differ by
   country or region; a claimed Short of 1 to 3 minutes is blocked
+
+## S19
+- title: About the Meta Ad Library
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: active ads of any Page shown; paid-partnership branded content
+  included; no results or spend for commercial ads; Report and API for
+  political and EU ads
