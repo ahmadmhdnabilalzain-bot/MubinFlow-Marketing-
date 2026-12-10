@@ -209,3 +209,11 @@ export { backoffMs, callOnce, callRead } from "./fault-retry";
 export { guardedRead } from "./fault-guard";
 export { FAULT_ACTIONS, FAULT_KINDS, faultSchema } from "./fault-types";
 export type { Fault, FaultAction, FaultKind } from "./fault-types";
+export * from "./lock-types";
+export {
+  addDraft, isLocked, latest, lockAsset, newState, versionsOf,
+} from "./lock-registry";
+export type { Registry } from "./lock-registry";
+export { judgeStress, stressPlan } from "./lock-stress";
+export { lockGate } from "./lock-gate";
+export type { GateOut } from "./lock-gate";
