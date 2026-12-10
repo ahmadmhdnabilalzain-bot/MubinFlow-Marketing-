@@ -1,15 +1,18 @@
 # FitnGlam (@fitnglamgym)
 
 Unit BM1. Public reference account, not a client (LEDGER 4cp).
-Data: ScrapeCreators profile, one posts page and one reels page,
+Data: ScrapeCreators profile, two pages of posts and of reels,
 read 2026-12-10. Counts are public logged-out counts.
 
 ## Method note
 
-The Gemini viewer route (mf-gemini-relay, mf-google-relay) answered "host not
-allowed" on every path, so no film or picture was watched. Everything below
-comes from numbers and captions. Production fields that need eyes are marked
-"not viewed" and listed as open questions, not guessed.
+Data: two pages of posts and two of reels per account (ScrapeCreators). Every
+pulled piece was opened and viewed by Gemini through the relay (low media
+resolution, one call per piece, all slides of a carousel together); each has a
+record in the pieces files named below. Viewer answers are one machine read:
+"not visible" means it could not tell. Facts, rates and engagement in the
+first section come from the first page of data and were not recomputed over
+the second page.
 
 ## Account facts
 
@@ -25,11 +28,18 @@ comes from numbers and captions. Production fields that need eyes are marked
 
 ## Production
 
-- Not viewed: the Gemini viewer route was blocked (see Method note).
-- Open questions: shot types, light, grade, trainers on camera, text overlays,
-  sound.
-- Metadata: reels are trainer, class and equipment explainers (CrossFit AMRAP,
-  glute machines) of 30 to 90 s.
+- Viewed: 33 pieces (24 films, 9 stills or carousels). Warm, high-contrast
+  grade (25 of 33 warm), pink interiors, bold sans-serif Latin type, Arabic in
+  2 records.
+- Sound: electronic dance (12), pop (5), hip-hop (5); a licensed pop track
+  named by the viewer; 15 of 24 films have no voice-over, 7 a male voice and 6
+  a female.
+- Pace: 2 to 10 cuts per 10 s; class montages cut fast, explainers slower.
+- People: groups of women in activewear, instructors with headsets, individual
+  trainers, a woman walking through a styled pink space.
+- Settings: gym floors, studios, branded interiors, event rooms with gift
+  bags.
+- Piece records: fitnglamgym-pieces-1.md to fitnglamgym-pieces-7.md.
 
 ## Copy
 
@@ -55,26 +65,29 @@ comes from numbers and captions. Production fields that need eyes are marked
 
 ## What the app must make to match this account
 
-| Capability | Agent and tool | Verdict |
-|---|---|---|
-| Class and trainer explainer reel | film-editor, Seedance 2.5 | Close |
-| Equipment how-to carousel | graphic-designer, Nano Banana | Can today |
-| Long captions with hashtags | copywriter | Can today |
-| Arabic version of captions | arabic-editor | Can today |
-| Women-only space imagery | none | Gap |
-| Seasonal UAE moments | social-media-manager | Can today |
-| Booking call to action | crm-email-specialist | Close |
+Capability: agent and tool: verdict.
+
+- Class montage reel, women in groups: generation-specialist: Gap
+- Single stylish woman in a styled interior: generation-specialist, Nano
+  Banana: Close
+- Trainer explainer, voice and text: generation-specialist, ElevenLabs: Close
+- Equipment how-to carousel: graphic-designer, Nano Banana: Close
+- Warm grade and pink brand look: colourist: Close
+- Electronic music edit on the beat: film-editor, sound-designer: Close
+- Hashtag-heavy caption copy: copywriter: Can today
+- Arabic caption version: arabic-editor: Can today
 
 What closes each Gap or Close:
 
-- Reels: real footage of classes needed; generated gym scenes can fill gaps
-  but not show real trainers.
-- Booking: needs the client's booking link and a tracking set-up.
-- Women-only imagery: a privacy matter; only consented footage.
+- Groups: many women exercising together with matching kit break continuity;
+  shoot real class footage and let the app edit.
+- Equipment how-to: needs correct machine use; a person checks the exercise.
+- Booking CTA: needs the client's booking link; a tracking test closes it.
 
 ## Needs real filming, people or products
 
-- Trainers and members: real people, consent, and a women-only set.
-- Real gym floors, equipment and classes: filmed.
-- Generated people must not pose as real trainers or members.
-- Member results and testimonials: real and consented.
+- The real gyms, machines and classes: filmed; a generated gym is not the
+  client's venue.
+- Real trainers and members: consented. AI characters may not pose as real
+  trainers.
+- Licensed pop tracks: rights; use cleared music only.

@@ -1,15 +1,18 @@
 # PUMA Middle East (@pumame)
 
 Unit BM1. Public reference account, not a client (LEDGER 4cp).
-Data: ScrapeCreators profile, one posts page and one reels page,
+Data: ScrapeCreators profile, two pages of posts and of reels,
 read 2026-12-10. Counts are public logged-out counts.
 
 ## Method note
 
-The Gemini viewer route (mf-gemini-relay, mf-google-relay) answered "host not
-allowed" on every path, so no film or picture was watched. Everything below
-comes from numbers and captions. Production fields that need eyes are marked
-"not viewed" and listed as open questions, not guessed.
+Data: two pages of posts and two of reels per account (ScrapeCreators). Every
+pulled piece was opened and viewed by Gemini through the relay (low media
+resolution, one call per piece, all slides of a carousel together); each has a
+record in the pieces files named below. Viewer answers are one machine read:
+"not visible" means it could not tell. Facts, rates and engagement in the
+first section come from the first page of data and were not recomputed over
+the second page.
 
 ## Account facts
 
@@ -27,11 +30,16 @@ comes from numbers and captions. Production fields that need eyes are marked
 
 ## Production
 
-- Not viewed: the Gemini viewer route was blocked (see Method note).
-- Open questions: shot types, grade, type, sound, hook, pace, whether reels
-  are partner footage.
-- Metadata: reels are long for the sector (about 38 s); content is motorsport-
-  led (F1 weekend, Aston Martin tie-in) plus Hyrox athletics.
+- Viewed: 35 pieces (24 films, 11 stills or carousels). Saturated grade; bold
+  sans-serif type; no Arabic type seen.
+- Sound: hip-hop or trap (13), electronic (11), pop (7); films mix English rap
+  with Arabic vocal samples; 11 of 24 have no voice-over.
+- Pace: 5 to 10 cuts per 10 s; long films (about 40 s) with several locations.
+- Settings: the Pyramids at Giza, rooftops, a futuristic product canister,
+  Saudi youth in thobes and tracksuits, F1 weekends.
+- People: Middle Eastern athletes, a veiled female runner, youth groups: the
+  sector's most local casting.
+- Piece records: pumame-pieces-1.md to pumame-pieces-8.md.
 
 ## Copy
 
@@ -57,26 +65,28 @@ comes from numbers and captions. Production fields that need eyes are marked
 
 ## What the app must make to match this account
 
-| Capability | Agent and tool | Verdict |
-|---|---|---|
-| Motorsport event carousel | graphic-designer, Nano Banana | Close |
-| 30-60 s lifestyle reel | generation-specialist, Seedance 2.5 | Close |
-| Event hashtag strategy | social-media-manager | Can today |
-| Athlete result posts | copywriter, graphic-designer | Close |
-| Insider caption voice | copywriter | Can today |
-| Arabic localisation | arabic-editor | Can today |
-| Access to teams and races | none | Gap |
+Capability: agent and tool: verdict.
+
+- Regional lifestyle film 30-60 s: generation-specialist, Seedance: Close
+- Landmark location plates: generation-specialist: Close
+- Product reveal, canister and shoe: generation-specialist, compositor: Close
+- Regional casting as AI characters: generation-specialist: Close
+- Group of youth in motion: generation-specialist: Gap
+- Beat-cut trap and Arabic sample mix: sound-designer: Close
+- Event carousel and hashtags: graphic-designer, social-media-manager: Close
+- Insider caption voice: copywriter: Can today
 
 What closes each Gap or Close:
 
-- Reels 30-60 s: generation caps at short clips; a long reel needs stitching
-  and checks by film-editor.
-- Athlete results: need the client to supply the real result and photo.
-- Access: a partnership matter; the app cannot create it.
+- Regional film: clips cap short; a 40 s film needs stitching and a continuity
+  check on face, outfit and shoe.
+- Casting: the character must keep face, headscarf or thobe and shoe across
+  shots; a reference-image workflow is needed and untested here.
+- Groups: several people moving and interacting break most generators; not
+  proven.
 
 ## Needs real filming, people or products
 
-- Racing weekends, drivers and teams: real access and licensed marks.
-- Hyrox and athletes: real people and events.
-- Product on feet and bodies: real shoots.
-- Paddock life: filmed on site.
+- The exact product line from the client; a generated shoe is not it.
+- A real race or Hyrox result: facts only the client has.
+- Licensed team marks.

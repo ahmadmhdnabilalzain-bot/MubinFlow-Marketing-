@@ -1,15 +1,18 @@
 # Nike (@nike)
 
 Unit BM1. Public reference account, not a client (LEDGER 4cp).
-Data: ScrapeCreators profile, one posts page and one reels page,
+Data: ScrapeCreators profile, two pages of posts and of reels,
 read 2026-12-10. Counts are public logged-out counts.
 
 ## Method note
 
-The Gemini viewer route (mf-gemini-relay, mf-google-relay) answered "host not
-allowed" on every path, so no film or picture was watched. Everything below
-comes from numbers and captions. Production fields that need eyes are marked
-"not viewed" and listed as open questions, not guessed.
+Data: two pages of posts and two of reels per account (ScrapeCreators). Every
+pulled piece was opened and viewed by Gemini through the relay (low media
+resolution, one call per piece, all slides of a carousel together); each has a
+record in the pieces files named below. Viewer answers are one machine read:
+"not visible" means it could not tell. Facts, rates and engagement in the
+first section come from the first page of data and were not recomputed over
+the second page.
 
 ## Account facts
 
@@ -26,11 +29,19 @@ comes from numbers and captions. Production fields that need eyes are marked
 
 ## Production
 
-- Not viewed: the Gemini viewer route was blocked (see Method note).
-- Open questions for a viewer: shot types, light, grade, type, sound, hook,
-  edit pace. Carousels dominate, so the first slide is the hook.
-- Metadata only: 8 of 12 posts are multi-slide carousels; reels are mostly
-  under 30 s and tied to drops, athletes or events (F1, a games tie-in).
+- Viewed: 37 pieces (23 films, 14 stills or carousels). Style: high-contrast,
+  saturated grade (25 and 26 of 37 records), bold sans-serif Latin type,
+  product and athlete as the hero.
+- Sound: films carry hip-hop or trap (7) and cinematic or orchestral (7)
+  music; 10 of 23 films have a male voice-over, some in other languages (a
+  Spanish voice-over seen); 6 have none.
+- Pace: 2 to 10 cuts per 10 s; long films are slower and story-led. Hooks are
+  a close face, a product on a big screen or a bold statement.
+- Carousels: collage and still-life collaboration pictures, cash-and-sneaker
+  props, athlete portraits; no moving image.
+- People: athletes and artists, shown close up, in motion and in staged
+  portraits.
+- Piece records: nike-pieces-1.md to nike-pieces-8.md.
 
 ## Copy
 
@@ -56,28 +67,34 @@ comes from numbers and captions. Production fields that need eyes are marked
 
 ## What the app must make to match this account
 
-| Capability | Agent and tool | Verdict |
-|---|---|---|
-| Premium carousel design | graphic-designer, Nano Banana | Close |
-| Short brand film 13-46 s | generation-specialist, Seedance 2.5 | Close |
-| Film grade and finish | colourist, film-editor | Close |
-| Sound and music design | sound-designer, ElevenLabs | Close |
-| Athlete and star content | none | Gap |
-| Licensed tie-ins (F1, games) | none | Gap |
-| English minimal caption voice | copywriter | Can today |
+Capability: agent and tool: verdict.
+
+- Brand film 13-46 s: generation-specialist, Seedance: Close
+- Long story film 60-157 s: film-editor, generation-specialist: Gap
+- Staged still-life carousel: graphic-designer, Nano Banana: Close
+- Athlete as AI character, close up: generation-specialist: Close
+- Athlete in fast sport motion: generation-specialist: Gap
+- Film grade, high contrast: colourist: Close
+- Music and bass-drone mix: sound-designer, ElevenLabs: Close
+- Male voice-over, any language: sound-designer, ElevenLabs: Close
+- Caption copy, English: copywriter: Can today
 
 What closes each Gap or Close:
 
-- Premium carousel: needs real product and athlete photography as inputs; the
-  app can then lay out, retouch and caption.
-- Brand film: needs a viewer-checked pipeline and real footage; generated
-  athletes cannot stand in for named stars.
-- Athletes and tie-ins: a rights matter; the app can only plan and brief.
+- Brand film: Seedance clips are short; a 30 s film needs stitching, a
+  continuity check and the viewer pass before it holds.
+- Long film: every shot must be consistent across minutes; not proven.
+- Athletes in sport: body, hands and ball or shoe contact in fast motion are
+  the weakest point; prove with a test set.
+- Voice-over: ElevenLabs voices exist; a quality test per language is needed
+  before a verdict above Close.
+- Grade: a LUT pack and a measured check close it; not yet shown at this
+  level.
 
 ## Needs real filming, people or products
 
-- Named athletes and celebrities: real people, real contracts; generation
-  cannot replace them and must not imitate them.
-- Real product on real bodies in motion: sports footage needs a shoot.
-- Licensed partner marks (F1, games): rights held by the brand.
-- Launch moments and events: filmed live.
+- Named stars: an AI character can be an invented athlete; it must never copy
+  a real one. Real endorsements need the person.
+- Product: the exact shoe must come from the client, with real photos as
+  input; a generated shoe is not the product.
+- Tie-in marks and partner brands: rights held by the brand.

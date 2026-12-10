@@ -1,15 +1,18 @@
 # adidas UAE (@adidasuae)
 
 Unit BM1. Public reference account, not a client (LEDGER 4cp).
-Data: ScrapeCreators profile, one posts page and one reels page,
+Data: ScrapeCreators profile, two pages of posts and of reels,
 read 2026-12-10. Counts are public logged-out counts.
 
 ## Method note
 
-The Gemini viewer route (mf-gemini-relay, mf-google-relay) answered "host not
-allowed" on every path, so no film or picture was watched. Everything below
-comes from numbers and captions. Production fields that need eyes are marked
-"not viewed" and listed as open questions, not guessed.
+Data: two pages of posts and two of reels per account (ScrapeCreators). Every
+pulled piece was opened and viewed by Gemini through the relay (low media
+resolution, one call per piece, all slides of a carousel together); each has a
+record in the pieces files named below. Viewer answers are one machine read:
+"not visible" means it could not tell. Facts, rates and engagement in the
+first section come from the first page of data and were not recomputed over
+the second page.
 
 ## Account facts
 
@@ -27,10 +30,18 @@ comes from numbers and captions. Production fields that need eyes are marked
 
 ## Production
 
-- Not viewed: the Gemini viewer route was blocked (see Method note).
-- Open questions: shot types, grade, type, sound, hook, pace.
-- Metadata: reels are 6 to 19 s, so a one-beat concept; a retail-store stunt
-  with a world champion drives the top three pieces.
+- Viewed: 39 pieces (24 films, 15 stills or carousels). High-contrast
+  saturated grade, bold sans-serif type; Arabic type appears in 5 records.
+- Sound: hip-hop or trap (9) and electronic (9) films; 12 of 24 films have no
+  voice-over, 8 a male voice (a creator speaking to camera in one); 3 have no
+  music.
+- Pace: 4 to 10 cuts per 10 s, whip pans and snap cuts on the beat. Store-
+  event recaps, mall F1 stunts with a 3D screen, a comic skit with text and
+  soft piano.
+- Hooks: a 3D screen reveal, a whip pan, a text gag line.
+- People: a star driver and fans (crowds), a creator in an inset, football-
+  style stars, staged boot portraits.
+- Piece records: adidasuae-pieces-1.md to adidasuae-pieces-8.md.
 
 ## Copy
 
@@ -56,25 +67,30 @@ comes from numbers and captions. Production fields that need eyes are marked
 
 ## What the app must make to match this account
 
-| Capability | Agent and tool | Verdict |
-|---|---|---|
-| Store-event reel 6-10 s | film-editor, Seedance 2.5 | Close |
-| Product launch carousel | graphic-designer, Nano Banana | Close |
-| Arabic caption and tags | arabic-editor | Can today |
-| Gulf-specific retail content | social-media-manager | Close |
-| Star appearances | none | Gap |
-| Local creator collabs | community-manager | Close |
+Capability: agent and tool: verdict.
+
+- Event recap reel 6-16 s, beat cuts: film-editor, compositor: Close
+- 3D screen mall stunt look: compositor, generation-specialist: Gap
+- Whip-pan and speed-ramp edit: film-editor: Close
+- Crowd scenes as AI characters: generation-specialist: Gap
+- Staged athlete portrait carousel: graphic-designer, Nano Banana: Close
+- Text-gag skit with piano: film-editor, copywriter: Close
+- Arabic type on screen: compositor, arabic-editor: Close
+- English caption copy: copywriter: Can today
 
 What closes each Gap or Close:
 
-- Event reel: needs real filmed clips from the store; the app can cut, grade
-  and caption them.
-- Gulf retail content: needs a client-supplied store and event calendar.
-- Stars: contracts and real people; cannot be generated.
+- Event reel: needs real clips or a believable generated crowd; one star plus
+  a crowd with continuity is not proven.
+- 3D mall stunt: a compositing job on real footage; the app can plan it, a
+  compositor pass is untested at this level.
+- Arabic type: a real check by the Arabic editor and the viewer pass; a run on
+  a test set closes it.
 
 ## Needs real filming, people or products
 
-- The world champion and any named athlete: real person and contract.
-- Store events and mall stunts: filmed live, real staff and public.
-- Real product, new boot launches: photographed physically.
-- Creator collabs: real people, consent and payment.
+- A real car stunt in a real mall and real fans: filmed; an AI crowd would
+  read as fake and is not proven.
+- The exact boots and kit: from the client.
+- The star driver: a real person under contract; an AI stand-in must not
+  imitate him.

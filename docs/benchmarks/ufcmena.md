@@ -1,15 +1,18 @@
 # UFC MENA (@ufcmena)
 
 Unit BM1. Public reference account, not a client (LEDGER 4cp).
-Data: ScrapeCreators profile, one posts page and one reels page,
+Data: ScrapeCreators profile, two pages of posts and of reels,
 read 2026-12-10. Counts are public logged-out counts.
 
 ## Method note
 
-The Gemini viewer route (mf-gemini-relay, mf-google-relay) answered "host not
-allowed" on every path, so no film or picture was watched. Everything below
-comes from numbers and captions. Production fields that need eyes are marked
-"not viewed" and listed as open questions, not guessed.
+Data: two pages of posts and two of reels per account (ScrapeCreators). Every
+pulled piece was opened and viewed by Gemini through the relay (low media
+resolution, one call per piece, all slides of a carousel together); each has a
+record in the pieces files named below. Viewer answers are one machine read:
+"not visible" means it could not tell. Facts, rates and engagement in the
+first section come from the first page of data and were not recomputed over
+the second page.
 
 ## Account facts
 
@@ -28,11 +31,16 @@ comes from numbers and captions. Production fields that need eyes are marked
 
 ## Production
 
-- Not viewed: the Gemini viewer route was blocked (see Method note).
-- Open questions: on-screen Arabic type, voice-over or subtitles, graphics,
-  music, fight footage use.
-- Metadata: the burst suggests templated fight-week content, one reel per
-  bout; dated Arabic captions name each fight.
+- Viewed: 31 pieces (24 films, 7 stills or carousels). Plainer than the other
+  accounts: talking heads, event audio and fight clips; 8 of 24 films have no
+  music; 16 have a male voice, mostly English from creators.
+- Arabic type appears in 5 records (fight cards, lower thirds). Pace: 3 to 5
+  cuts per 10 s in most films, slower than the other sport accounts.
+- Mixed content: creator talk pieces, event recaps, fight clips, and one piece
+  the viewer read as an unrelated skin-care ad with a female English voice-
+  over, which suggests paid or shared content on the feed.
+- People: fighters and creators speaking to camera with real lip-sync.
+- Piece records: ufcmena-pieces-1.md to ufcmena-pieces-6.md.
 
 ## Copy
 
@@ -59,27 +67,29 @@ comes from numbers and captions. Production fields that need eyes are marked
 
 ## What the app must make to match this account
 
-| Capability | Agent and tool | Verdict |
-|---|---|---|
-| Arabic fight-card posts | arabic-editor, graphic-designer | Close |
-| Fight-week reel series | film-editor, compositor | Close |
-| Arabic on-screen type | compositor, arabic-editor | Close |
-| Arabic voice-over | sound-designer, ElevenLabs | Close |
-| Fighter footage and photos | none | Gap |
-| Same-day turnaround | project-manager, operations-manager | Close |
-| Interactive polls | community-manager | Can today |
+Capability: agent and tool: verdict.
+
+- Arabic fight-card post, type and layout: arabic-editor, graphic-designer:
+  Close
+- Talking-head creator reel: generation-specialist: Close
+- Lip-sync, English or Arabic: generation-specialist, ElevenLabs: Close
+- Fight clip edit with event audio: film-editor: Close
+- Fighters as AI characters: generation-specialist: Gap
+- Arabic voice-over: sound-designer, ElevenLabs: Close
+- Same-day series turnaround: project-manager: Close
+- Arabic caption copy: arabic-editor: Can today
 
 What closes each Gap or Close:
 
-- Arabic type: needs a native check; the app can draft and check, a person
-  signs off.
-- Series: needs the client's licensed fight footage as input; the app edits,
-  subtitles and schedules.
-- Fighter footage: owned by the rights holder; no generation substitute.
+- Talking head: face, hands, and lip-sync must hold for 20 to 85 s; test long
+  runs per voice and language.
+- Fighters: a fighter's body, scars and gloves in combat motion are beyond
+  what is proven; fight footage comes from the rights holder.
+- Arabic voice-over: needs a dialect check by a person and a test set.
 
 ## Needs real filming, people or products
 
-- Fighters, fight footage and official photos: rights and real people.
-- Generated fighters must never imitate real athletes.
-- Event arrivals and press: filmed on site.
-- Arabic commentary: a real voice or a cleared synthetic voice.
+- Fight footage and real fighters: rights and real contact; cannot be
+  generated.
+- Event arrivals and press rooms: filmed.
+- A brand-new fighter must never be modelled on a real one.
