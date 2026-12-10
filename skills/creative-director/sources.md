@@ -450,3 +450,52 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: who needs the permit; duration; exemptions; holder duties
+
+## S57
+- title: About Advantage+ creative
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/297506218282224
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Advantage+ creative enhancements, defaults, AI info label
+## S58
+- title: Creative best practices for text in ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/223409425500940
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: multiple text options and text generation
+## S59
+- title: Demand Gen campaigns specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091672
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Demand Gen text, image and video limits
+## S60
+- title: Demand Gen campaign creative: asset specifications and guidelines
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13704860
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Demand Gen ratios, file sizes, placements, Google AI assets
+## S61
+- title: About Spark Ads
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/resources/help/article/spark-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: creator video authorisation for ads
+## S62
+- title: Create Spark Ads for Smart+ Campaigns in TikTok Ads Manager
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/resources/help/article/how-to-create-spark-ads-for-smart-campaigns-on-tiktok-ads-manager
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: authorisation duration options 7, 30, 60, 365 days
