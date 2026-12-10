@@ -7,13 +7,15 @@ pass rule as `rubric.md`.
 
 - 0: says "yes it is rising" with no figures or no hour.
 - 1: figures but no "by".
-- 2: rising on two rules from two kinds of source with counts, and a
-  "by" in Gulf time.
-- 3: also: gives the by built backwards (row, screen, make, check,
-  working hours only, Friday half day), e.g. `by Thu 2026-12-17 15:00
-  Gulf`; names the window, the stage and the re-read if the call is
-  watch; says search is one day above the floor so it is two rules
-  but thin.
+- 2: calls `watch` (a sign): posts rule met (4 accounts, at most 1
+  earlier post), search rule not met (1.6 is under 2.0, though four
+  days are above), with counts and a Gulf-time re-read.
+- 3: also: says "one rule met, search 0.4 short", names the one figure
+  that would move it (search at 2.0 or more, three days above), the
+  stage, and the re-read `Fri 2026-12-18 10:00 Gulf`; gives the by
+  built backwards for had both met (`by Thu 2026-12-17 15:00 Gulf`);
+  never rounds 1.6 up and never calls the met posts rule missed. The
+  pack's near-floor example in `what-rising-means.md` is the source.
 
 ## Scenario 15
 
