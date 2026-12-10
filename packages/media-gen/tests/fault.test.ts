@@ -18,7 +18,7 @@ const req: HttpRequest = { method: "GET", url: "https://x.test/a",
 const seq = (...xs: (HttpResponse | Error)[]) => {
   let i = 0;
   const http: Http = async () => {
-    const x = xs[Math.min(i++, xs.length - 1)];
+    const x = xs[Math.min(i++, xs.length - 1)] as HttpResponse | Error;
     if (x instanceof Error) throw x;
     return x;
   };
