@@ -166,6 +166,7 @@ export * from "./marketing-stage-results";
 export * from "./marketing-stage-strategy";
 export * from "./marketing-standing-release";
 export * from "./marketing-targets";
+export * from "./marketing-taste-score-sheet";
 export * from "./marketing-tools";
 export * from "./marketing-tools-admath";
 export * from "./marketing-tools-figures";
