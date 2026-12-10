@@ -120,6 +120,62 @@ Source: `docs/research/ai-film-2.md` (BKFILM master guide, pp. 10 to 12).
 8. Take log for every take: scene-shot, take, still, model and version,
    motion prompt, usable in and out, select or hold, reason.
 
+### Prompt templates by kind of piece
+
+Source: `docs/research/ai-film-2.md` (AI Video Creation Guide A-Z, pp. 1
+to 3). Image prompts run in this order: subject, environment, style,
+lighting, camera angle, details. Use the template that fits the piece,
+for the still brief and then for the motion brief:
+
+- Ad: subject, transformation or action, environment, lighting,
+  emotion, camera movement, style, level of detail.
+- Short-form hook: hook visual, fast motion, trend element, camera
+  style, lighting, loop effect; the hook is in the first second.
+- Luxury, hospitality, jewellery, fashion: one minimal subject, a premium
+  setting, soft light, slow motion, texture, one elegant angle.
+- Brand story: character or product, scene, emotion, lighting, camera
+  angle, depth, atmosphere.
+- Motion brief: camera movement, subject motion, environmental effects,
+  speed, mood.
+
+Make 3 to 5 stills of a concept, pick the clearest composition, then
+the video. A one-line prompt gives generic output; add the elements.
+
+### Start image, edit, then propagate
+
+- The start image defines identity: later frames drift toward it, so
+  make it clean, high quality and the right framing. Image first, then
+  video; text straight to video is for shots with no entity to hold.
+- If the start frame is wrong in a detail (a face, a colour, a prop,
+  a swapped subject), edit the first frame with an image editor and
+  run the video again from it; do not repaint the moving frames.
+- Pose and path: to move a person along a known action, or the camera
+  along a known path, use motion transfer from a reference clip or a
+  camera-path control, with the character's still as the identity
+  (our connector offers `motion_control`). Hands and hidden body parts
+  are weak; keep them out of the move. A real person's clip as the
+  motion source needs consent.
+
+### Faults and fixes
+
+- Flicker or frame-to-frame change: anchor on the first frame, shorten
+  the shot, one camera task, ask for the one move; or take another take.
+- Several people acting on each other or on objects: split into
+  singles and an insert, and cut; do not ask one clip for the contact.
+- Text and layout in an image (signs, labels, price lines): never
+  asked of a model; composite it.
+- People look generic or biased toward one look (skin tone, age): name
+  the markers on the sheet, use a reference and check each face
+  against the casting line; do not accept a default face.
+- Long clips lose identity: shorter shots and the reset plan.
+
+### The audit trail
+
+For each film keep who prompted, which model and version, the
+references and their source and consent, the post steps, and the
+labels. It is our protection if a claim, a likeness or a source is
+questioned later. Keep it with the master and the take log.
+
 ### Pace by shot class
 
 Establishing shots 3 to 5 seconds; dialogue and action 2 to 3 seconds;
