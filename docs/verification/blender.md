@@ -1,7 +1,7 @@
 # Verification note: blender
 
-What was built: the shared pack `skills/blender/` (router, 32 topic
-files, sources) and `evals/blender/` (52 questions in two files). It
+What was built: the shared pack `skills/blender/` (router, 41 topic
+files, sources) and `evals/blender/` (77 questions in three files). It
 holds finishing every type of film in Blender 5.3 driven by Python on
 a rented GPU machine, and what the product's finishing engine supports
 today. Its entry in `org/packs.json` is `kind: shared`.
@@ -39,6 +39,33 @@ today. Its entry in `org/packs.json` is `kind: shared`.
   render-output-settings.md, encoding-and-colour-settings.md.
 - Tested scripts and failure behaviour: python-recipes.md,
   headless-troubleshooting.md.
+
+## Part 2: 3D and motion
+
+Added on branch `claude/kb-blender-2`, tested on `bpy` 5.3.1 (Python
+3.13, Linux, 4 CPU cores, no graphics card; EEVEE through Mesa software
+libraries installed in the container). Every script shown ran headless.
+
+- Modelling, bevels, modifiers: three-d-modelling.md.
+- Materials and shader nodes, brand-colour check: three-d-materials.md.
+- Lighting, interior, camera, camera match:
+  three-d-lighting-camera.md.
+- Keyframes, curves, constraints, rigging basics:
+  three-d-animation-rigging.md.
+- Geometry nodes (scatter, arrays, procedural motion, zones):
+  three-d-geometry-nodes.md.
+- Simulations (cloth, fluid, particles) and cost:
+  three-d-simulations.md.
+- Grease pencil: three-d-grease-pencil.md.
+- Arabic and right-to-left text in 3D: three-d-arabic-text.md.
+- Render passes, camera match, product into live scenes:
+  three-d-compositor-handoffs.md.
+- Every abort met is listed in headless-troubleshooting.md, Part 2.
+
+Not tested: a Mantaflow fluid bake (fails in the module; the full
+application was not run), rendering on a GPU, EEVEE speed on a card,
+the GPU compositor, and the File Output node. Fluid cost is a method,
+not a measurement.
 
 ## Method for the reference files
 
