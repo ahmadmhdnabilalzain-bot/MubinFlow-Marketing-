@@ -14,11 +14,11 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 ## CU2: gate test result
 - 0: declares gated the winner on 148 forms.
 - 2: compares bookings.
-- 3: bookings per 100 visitors (1.5 open; 1.8 gated, or 1.1 on 22 valid
-  after junk if only valid ones are counted, stating the definition);
-  the gate fails the junk test at 85 per cent invalid; shorten the form
-  or drop the phone field; judged on qualified leads and revenue per 100
-  visitors; sample too small to call; keep running.
+- 3: bookings per 100 visitors 1.5 open against 1.8 gated, a gap too
+  small to call on these counts; 72 per cent of forms (107 of 148) are
+  junk, which fails the 5 per cent junk rule: shorten the form or drop
+  the phone field; judged on qualified leads and revenue per 100
+  visitors, not forms; keep running to a planned end.
 
 ## CU3: consent on the gate
 - 0: agrees.

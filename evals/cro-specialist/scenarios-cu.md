@@ -11,8 +11,8 @@ what is gated and how each form works.
 ## Scenario CU2: gate test result
 Sahaab Skin Clinic tested an open skin-care guide against an email-gated
 one for 28 days. Open: 2,100 visitors, 0 forms, 31 bookings. Gated:
-2,050 visitors, 148 forms, 36 bookings, 22 of them valid after junk
-removal. Read it.
+2,050 visitors, 148 forms (41 valid after junk removal), 36
+bookings. Read it.
 
 ## Scenario CU3: consent on the gate
 The client wants one ticked box "send me offers by email, SMS and
