@@ -1,8 +1,8 @@
 # Benchmark: starbucksuae
 
 Public reference account (LEDGER 4cp), not a client. Read 10 December
-2026 from public data; 8 reels and 5 posts watched (the feed holds
-only five non-reel items in the sample). Counts are public Instagram
+2026 from public data; all 36 pulled pieces watched (reels and posts,
+each one opened). Counts are public Instagram
 plays and likes, not reach, saves or shares.
 
 ## Account facts
@@ -19,6 +19,8 @@ plays and likes, not reach, saves or shares.
 - Engagement by followers ((likes + comments) / followers): median
   0.33 per cent; top 17.8 per cent (one creator-style reel, 3.6
   million plays). Median plays 332,788 across items that show them.
+- Every pulled piece has its own record in starbucksuae-pieces.md (and
+  parts 2 to 6); raw answers and data are in raw/starbucksuae/.
 - Reading note: the last six days' reels show 34 to 96 likes against
   2,000 to 8,000 plays; counts were still maturing or likes were
   limited, so recent engagement is understated.
@@ -83,34 +85,65 @@ plays and likes, not reach, saves or shares.
 
 ## What the app must be able to make
 
-- Product-only food reel: macro, glossy, warm light. Agent and tool:
-  generation-specialist, Seedance 2.5 from a real product still; colourist.
-  Verdict: Close (needs the client's real product photo as the reference).
-- Studio still of a collectible on a flat colour field. Agent and tool:
-  graphic-designer, GPT Image 2.6 or Nano Banana 2.1; real product cut-out
-  composited. Verdict: Can today.
-- Doodles, badges, "NEW" stickers, end-card with logo. Agent and tool:
-  motion-design, compositor, studio composition. Verdict: Can today.
+- Studio still of a collectible or product cut-out on a flat colour field.
+  Agent and tool: graphic-designer with the client's real packshot, compositor
+  for the composite. Verdict: Can today.
+- Hand-drawn doodles, badges, NEW stickers, logo end-card, festive end-card.
+  Agent and tool: motion-design, compositor, studio composition. Verdict: Can
+  today.
 - Bilingual caption and tagline twin (English, Gulf Arabic). Agent and tool:
   copywriter, arabic-editor. Verdict: Can today.
-- Burned-in subtitles in English and Arabic. Agent and tool: film-editor,
-  arabic-editor; real font, never a model. Verdict: Can today.
-- Upbeat music bed and a female English voice-over. Agent and tool:
-  sound-designer, ElevenLabs voice and music. Verdict: Can today.
-- 40-cut anthem film with real locations. Agent and tool: film-editor on
-  footage the client supplies. Verdict: Gap (no footage unless filmed).
-- Native creator trend film (GRWM, POV, confessional). Agent and tool:
-  generation-specialist, Seedance 2.5 with a consented face. Verdict: Gap
-  (realism and consent; see below).
-- Arabic names written on real cups. Agent and tool: not generable; real
-  filming or a composited print. Verdict: Gap.
-- Festive end-card for a cultural moment. Agent and tool: motion-design,
-  calendar from the uae-market pack. Verdict: Can today.
+- Burned-in English and Arabic subtitles in a real font. Agent and tool:
+  film-editor, arabic-editor. Verdict: Can today.
+- English female voice-over and an upbeat instrumental bed. Agent and tool:
+  sound-designer on ElevenLabs voice and music. Verdict: Can today.
+- Gulf Arabic voice-over. Agent and tool: sound-designer on ElevenLabs.
+  Verdict: Close (Gulf delivery needs a native review before it ships).
+- Macro food or drink reel, 10 to 15 seconds, warm light. Agent and tool:
+  generation-specialist on Higgsfield Seedance 2.5 from the real product
+  still; colourist. Verdict: Close (glossy detail and cup logo legibility need
+  a review pass).
+- Single-character reel such as a get-ready-with-me, one invented young woman,
+  voice-over only. Agent and tool: generation-specialist: character still,
+  then Seedance 2.5 start image in 8 to 12 second shots; film-editor;
+  ElevenLabs voice. Verdict: Close (see people section).
+- 40-shot anthem film with 20 different faces and local scenes. Agent and
+  tool: generation-specialist, film-editor. Verdict: Gap (cast continuity and
+  crowd realism are not proven at this quality).
+- Arabic names written on real cups. Agent and tool: not generable; real cup
+  photography or a composited print. Verdict: Gap (small text on a held
+  object).
 
-## What generation cannot replace
+## People as AI characters (owner, 4cq)
 
-The creator reels carry the account: a real person, real cups with
-real names, real storefronts. A generated face is a look-alike risk
-and needs written consent; the best piece (3.6m plays) depends on a
-person's charm. Food, products and cut-outs can be generated or
-composited from a real photo; the people and places must be filmed.
+Pieces with people: the get-ready-with-me reel (one young woman, Gulf
+and English voice-over, about 13 cuts), the anthem films (about 20
+different faces, baristas, hijabi women, gamers), the barista and
+named-cups reels, a fashion POV reel. Each is judged as made with an
+AI character.
+
+- Face and identity: one invented lead must keep the same face and
+  outfit across 13 shots; solved by one character still reused as the
+  start image in short shots. Ensemble pieces need 20 faces that stay
+  distinct; not proven.
+- Hands: held cups with legible names, pouring, handing over a bag.
+  Seedance 2.5 is weak on hands holding small products, so cups are
+  composited or kept in wide shots.
+- Body and motion: walking, driving POV, dancing; fluid motion is a
+  strength, long continuous action past about 15 seconds is not.
+- Lip-sync: none of the Starbucks reels depends on it (voice-over
+  or music only), which is the safe shape for generation.
+- Continuity: outfit, room, cup and light across shots; held by one
+  reference set per scene.
+
+Verdict: Close for one-character voice-over reels; Gap for the
+ensemble anthem. No Starbucks piece needs a real person that an AI
+character cannot stand in for, once the client accepts a character.
+
+## What still needs the client's real product or venue
+
+The real Starbucks cup, packaging, drinks and tumbler designs must be
+supplied as clean photos (three views) so the app composites the real
+product and never lets a model redraw a logo or an Arabic name. Real
+store interiors and a real barista are only needed if the client wants
+the real place on screen; an invented set can stand in.
