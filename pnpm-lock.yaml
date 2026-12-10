@@ -117,6 +117,9 @@ importers:
 
   packages/brand-kit:
     dependencies:
+      '@payroll/marketing-delivery-profiles':
+        specifier: workspace:*
+        version: link:../delivery-profiles
       fontkit:
         specifier: 2.0.4
         version: 2.0.4
