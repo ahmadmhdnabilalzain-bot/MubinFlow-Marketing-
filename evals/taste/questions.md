@@ -171,3 +171,72 @@ A route has a gorgeous finish and no clear client problem. Verdict?
 Expected: Weak. Awards rules need a real client brief and release;
   craft cannot carry a weak idea. Say the brief's problem in one line.
 File: award-principles.md
+
+### Q26: Reel opener against the standard
+A 20 s coffee launch reel opens on the logo on a plain ground. What does the
+25-account standard say?
+Expected: The standard puts a close-up, a person or a number in the first 2 s
+  (52, 42 and 35 per cent of 354 films), never a logo first. Move the logo to
+  the end card.
+File: benchmark.md
+
+### Q27: Property tour pace
+A 40 s villa tour has 6 cuts in all. Fit for the standard?
+Expected: No. Tours run 4 to 5 cuts per 10 s (median of all films 4.5; lower
+  quartile 2.5). Six cuts in 40 s is 1.5 per 10 s; slow tours drew 2,000 to
+  5,000 plays.
+File: benchmark.md
+
+### Q28: Film length
+A client asks for a 3-minute brand film as the first piece. What do you offer?
+Expected: 30 to 60 s as the standard length. Only 41 of 555 films run over 60
+  s; a long film waits for the 60 s test to pass.
+File: benchmark.md
+
+### Q29: Arabic type check
+An Arabic title in a reel shows separate, unjoined letters left to right.
+Verdict?
+Expected: Fail. The bar is shaped, joined, right-to-left Arabic with 0 faults,
+  signed by arabic-editor; only 13 per cent of pieces carry Arabic type.
+File: benchmark.md
+
+### Q30: Music brief
+The brief asks for the same hit song a rival used. What does the pack say?
+Expected: Do not generate or copy a named hit. Make an original bed in the
+  style, cut on the beat, and keep a rights log; hits and trends were 25 per
+  cent of films.
+File: benchmark.md
+
+### Q31: Burned-in captions
+A 15 s jewellery campaign reel is to carry word-by-word captions. Needed?
+Expected: Not for luxury work: music not voice, captions in 1 to 6 of 24
+  reels. Burned-in captions are the rule for creators and talking heads (38
+  per cent of films overall).
+File: benchmark.md
+
+### Q32: Named ambassador
+The brief wants the client's footballer ambassador in an AI film. What do you
+do?
+Expected: Never copy a real person. Use supplied footage with a written
+  agreement, or invent a host or fan character; log it in the rights step.
+File: benchmark.md
+
+### Q33: Ring film
+A 10 s ring reel is generated from text with no photograph. Verdict?
+Expected: Fail. A generated ring is not the client's ring. Lock the real
+  product plate and compare every frame to it before sign-off.
+File: benchmark.md
+
+### Q34: Carousel build
+A launch carousel has 14 slides, each in a different type and colour. Fix?
+Expected: Three to ten slides, one idea each, one locked grid and type pair, a
+  cover that works as a still, a call to action on the last slide.
+File: benchmark.md
+
+### Q35: Speaker
+A realtor reel needs a 45 s walk and talk in Gulf Arabic. Can the app promise
+it?
+Expected: Not yet. One AI character, 8 s clips chained, lip-sync as its own
+  step and a native-listener test must pass first; say so and offer a voice-
+  over cut.
+File: benchmark.md
