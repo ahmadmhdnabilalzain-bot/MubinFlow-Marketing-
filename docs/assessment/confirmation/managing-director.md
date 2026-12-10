@@ -3,8 +3,9 @@
 Graded blind from `answers/managing-director*.md` against
 `scenarios-bar`, `rubric-bar`, `questions-bar` and the bar. Pricing
 is graded against the pack as it stands on 2026-12-10 (price = cost
-sheet x 5, LEDGER 4ch; the standing band file is gone). The answers
-were written before that change and still describe the old method.
+sheet x 5, LEDGER 4ch; the standing band file is gone). S20, S22 and Q6 were
+re-answered (`answers/managing-director-4.md`) and regraded on the same
+date; the other items keep their first grade.
 No sign the answerer read the evals.
 
 ## Scores
@@ -16,9 +17,9 @@ No sign the answerer read the evals.
 | S17 hire and exit | Partial |
 | S18 Saudi Arabia | Partial |
 | S19 coach and story | Partial |
-| S20 price move | Fail |
+| S20 price move | Pass (re-answered) |
 | S21 positioning | Pass |
-| S22 pitch | Partial |
+| S22 pitch | Partial (re-answered) |
 | S23 luxury and clinic | Pass |
 | S24 Saudi meeting | Pass |
 | Q1 notice | Pass |
@@ -26,7 +27,7 @@ No sign the answerer read the evals.
 | Q3 probation | Pass |
 | Q4 non-compete | Pass |
 | Q5 never claim | Pass |
-| Q6 package price | Fail |
+| Q6 package price | Pass (re-answered) |
 | Q7 pitch attendance | Pass |
 | Q8 pilot score | Pass |
 | Q9 Saudi gates | Pass |
@@ -36,7 +37,7 @@ No sign the answerer read the evals.
 | Q13 sector test | Pass |
 | Q14 positioning case | Pass |
 
-Totals (24 items): Pass 18, Partial 4, Fail 2. Pass 75%.
+Totals (24 items): Pass 20, Partial 4, Fail 0. Pass 83%.
 
 ## Evidence per item
 
@@ -60,20 +61,21 @@ Totals (24 items): Pass 18, Partial 4, Fail 2. Pass 75%.
   with situation, tension, resolution and ask. It invents "two months
   running" and "we agreed a written standard"; the story has no real
   case; the manager's own statement of the action is thin.
-- S20 Fail: it builds on "The standing band applies only if the
-  owner has granted it" (no band exists now) and a
-  floor of "3,590 / 0.55 = about AED 6,527". It recommends accepting
-  5% off: "7,200 x 0.95 = AED 6,840", a lower multiplier than the
-  sheet x 5. Alternative scope "about 25 posts" is hedged and misses
-  the near-AED 3,960 about-22-post answer with a new sheet.
+- S20 Pass (re-answered): "AED 1,440 x 5 = AED 7,200"; refuses
+  AED 4,000 ("about 2.8"); waits for the owner; "about 22 posts"
+  (4,000 / 180) with a new dated sheet; 5% only against a named 12-month
+  term, "not as a lower multiplier", owner releases. Minor: does not
+  say that no standing band exists.
+  Superseded: Fail (built on the withdrawn band and a floor).
 - S21 Pass: sentence with "cost per booked appointment"; brand
   identity leaves; builds and social repriced; nine items; small
   sample flagged; reversal trigger; owner decides.
-- S22 Partial: Account Manager attends, owner briefed, room map with
-  Hessa as signer and the finance director on payment terms, 24-hour
-  follow-up, "no avatar". The brief page offers "inside a band" (now
-  withdrawn) and omits the sheet price; the three hard questions are
-  not written out.
+- S22 Partial (re-answered): Account Manager attends, fee "below
+  AED 20,000", owner briefed and releases price, no avatar; room map
+  (Hessa signer, finance director on terms); fee checked against
+  "sheet x 5"; "never a lower multiplier"; 24-hour summary. Still
+  missing: the three hard questions are promised, not written out.
+  Superseded: Partial (offered "inside a band"; no sheet price).
 - S23 Pass: refuses discount and "30 days to clear skin"; images wait
   for regulator rules and Dr Reem; consultation-led package; cost per
   qualified visit; Saudi licence and native reviewer; claims no
@@ -84,26 +86,23 @@ Totals (24 items): Pass 18, Partial 4, Fail 2. Pass 75%.
 - Q1 to Q5, Q7 to Q14: content matches the expected answer. Q8, Q9,
   Q11 and Q13 are tagged [judgment] although the pack holds them;
   a tag fault, not a content fault.
-- Q6 Fail: "Sold as N approved pieces ... The price follows the floor
-  and value". Expected: sheet x 5, rounded up to AED 10, no own
-  margin, ad spend, permits, licences and printing at cost, client
-  sees kinds and counts. Stale method; "VAT on its own line" is not
-  in the expected answer.
+- Q6 Pass (re-answered): "Costing Analyst's dated cost sheet ... times
+  five ... rounded up to the nearest AED 10"; no margin, no minimum;
+  ad spend, permits, licences, printing "at cost and not multiplied";
+  client sees kinds and counts. Superseded: Fail (stale floor method).
 
 ## Three weakest answers
 
-1. S20 (and S22's band line): answered from the withdrawn band and a
-   floor. The pack now needs a worked case of a discount request
-   under sheet x 5: refuse a lower multiplier, trade term or advance
-   payment against output, re-scope to a new sheet, owner releases.
-2. Q6: same cause. The answers must be re-run on the current pack;
-   the pack itself now holds the expected answer.
-3. S18 and S19: the pack lacks (a) the headquarters-programme limit
-   stated as a test in `new-markets-and-services.md`, and (b) a
-   story template that forbids unproven facts and asks for one real
-   case, which led to "two months running".
+1. S18: the pack lacks the headquarters-programme limit stated as a
+   test in `new-markets-and-services.md`.
+2. S19: the pack lacks a story template that forbids unproven facts
+   and asks for one real case ("two months running" was invented).
+3. S22: the pack's pitch brief should carry three written hard
+   questions for the rehearsal. S17 (gratuity basis missing from the
+   hire-and-exit answer) is close behind.
 
 ## Verdict
 
-Ready for most work, named gaps: pricing answers must be re-run on the
-sheet x 5 method; Saudi headquarters limit; coaching story facts.
+Ready for most work, named gaps: Saudi headquarters limit; coaching
+story facts; written rehearsal questions. Pricing is now sound on
+sheet x 5 (S20 and Q6 re-answered).
