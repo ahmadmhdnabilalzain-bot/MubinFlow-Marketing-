@@ -184,13 +184,3 @@ and date. If returned twice it goes to the Managing Director with the pattern.
 
 Files read: agent.md; SKILL.md; checklists/review-lifecycle.md;
 playbooks/plan-signoff.md; frameworks/ltv-and-payback.md; uae.md.
-
-## Questions
-
-The task file lists the labels Q1 to Q33 with no question text under them. The
-brief says the question wording is not in this file or in the packs, and I may
-not open `evals/` to find it, so I have not answered them and have not guessed
-at their content. Reported to the lead.
-
-Q1 to Q33: not answered (no question text supplied).
-

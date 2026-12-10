@@ -221,13 +221,3 @@ can stand behind is your own results against your own median."
 
 Files read: agent.md; SKILL.md; playbooks/competitor-and-benchmark-watch.md;
 frameworks/social-metrics.md.
-
-## Questions
-
-The task file lists the labels Q1 to Q26 with no question text under them. The
-brief says the wording is not in the packs or in this file, and I may not open
-`evals/` to find it. I have not answered them and have not guessed at their
-content. Reported to the lead.
-
-Q1 to Q26: not answered (no question text supplied).
-
