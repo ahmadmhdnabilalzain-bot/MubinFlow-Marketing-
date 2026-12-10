@@ -103,3 +103,6 @@ export * from "./lexicon-data";
 export * from "./lexicon-attest";
 export * from "./lexicon-check";
 export * from "./lexicon-sensitive";
+export * from "./feed-rules";
+export * from "./feed-read";
+export * from "./feed-check";
