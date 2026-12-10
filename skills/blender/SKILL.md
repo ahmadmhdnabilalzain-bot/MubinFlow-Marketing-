@@ -48,7 +48,10 @@ Pointed to, never restated: loudness targets and mixing
    never hidden under a filter (compositor-keying-masks.md).
 7. Arabic lettering is shaped and checked outside Blender's text
    object (arabic-and-uae.md).
-8. A render is judged beside its references by a viewer; the agent
+8. Test every node, property and choice on the installed version
+   before a job; the latest manual can describe a newer release
+   (python-headless.md, headless-troubleshooting.md).
+9. A render is judged beside its references by a viewer; the agent
    reports measures and says what it could not see (judging-a-finish.md).
 
 ## Definition of done
@@ -103,6 +106,29 @@ compliance owner before any render is paid for.
 - [Sound in Blender](sound-in-blender.md): read when a film has sound.
 - [Python and headless](python-headless.md): read when writing or
   debugging a job script, and for 5.3 version notes.
+- [Strip reference](strip-reference.md): read to set, read or check any
+  strip property: creators, timing, trims, blend, every strip type.
+- [Effects and modifiers](effect-and-modifier-reference.md): read for
+  effect strips, transitions and strip modifiers with every parameter.
+- [Compositor nodes: colour](compositor-nodes-color.md): read for grade
+  nodes and colour-space names.
+- [Alpha, maths, filters](compositor-nodes-alpha-math-filters.md): read
+  for alpha, maths, blurs, glare, defocus and denoise nodes.
+- [Keying and transform nodes](compositor-nodes-matte-transform.md):
+  read for keying, masks, tracking nodes, crops and transforms.
+- [Compositor nodes: input and output](compositor-nodes-io.md): read for
+  input, file output and utility nodes.
+- [Cycles settings](cycles-settings.md): read for every Cycles setting.
+- [EEVEE and view-layer settings](eevee-and-layer-settings.md): read
+  for every EEVEE and pass setting, and the headless GPU limit.
+- [Render and output settings](render-output-settings.md): read for
+  every render setting, compositor and sequencer switches, formats.
+- [Encoding and colour settings](encoding-and-colour-settings.md): read
+  for codec, container, GOP, audio and view-transform choices.
+- [Tested recipes](python-recipes.md): read for working bpy scripts and
+  measured results.
+- [Headless errors](headless-troubleshooting.md): read when a job fails
+  or returns a wrong or empty file.
 - [Delivery and export](delivery-and-export.md): read when setting
   codec, container, colour tags and checks on the file.
 - [Arabic and the UAE](arabic-and-uae.md): read when a film has

@@ -34,10 +34,14 @@ tell. [judgment]
 
 ## Grain
 
-- Blender 5.3 has a Film Grain node with presets for 8 mm to 35 mm
-  stocks, a custom mode (ISO, coarseness, sharpness), an Animated
-  toggle that changes the pattern each frame, and a mix amount
-  [S30].
+- The latest manual documents a Film Grain node with presets from 8 mm
+  to 35 mm stocks, ISO and coarseness controls and an Animated toggle
+  [S30]. It is not in the 5.3.1 module: `nodes.new` of
+  `CompositorNodeFilmGrain` fails (tested) [S40]. Do not plan on it
+  for a 5.3 job. Build grain from a White Noise texture node, animated
+  through its W input, blurred 0.3 to 0.6 pixel and mixed at 3 to 8%
+  with Overlay or Soft Light, or add grain in the delivery encode.
+  [judgment]
 - Why: grain hides banding, unifies filmed, generated and 3D
   layers, and stops compressed skies posterising. Add it last, before
   the encode, at the delivery size.

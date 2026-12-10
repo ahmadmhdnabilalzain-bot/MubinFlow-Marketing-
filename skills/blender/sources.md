@@ -268,7 +268,7 @@
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: film grain node, presets, animated grain
+- supports: Film Grain node (in the latest manual, not in 5.3.1)
 
 ## S31
 - title: Glare Node
@@ -350,3 +350,21 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: free limits 8-bit 60 fps UHD; Studio $295, 10-bit, 120 fps, NR
+
+## S40
+- title: bpy 5.3.1 (Blender as a Python module), run and introspected
+- publisher: PyPI, Blender Foundation
+- url: https://pypi.org/project/bpy/5.3.1/
+- published: 2026
+- retrieved: 2026-12-10
+- tier: P
+- supports: parameters, defaults, ranges, enums, behaviours tested headless
+
+## S41
+- title: API v2 overview and rate limits
+- publisher: Runpod Documentation
+- url: https://docs.runpod.io/api-reference-v2/overview
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: pods API, per minute, hour and day request limits

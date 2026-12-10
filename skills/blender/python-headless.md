@@ -72,7 +72,15 @@ Useful flags [S2]:
 - 5.3: the compositor uses an effects stack of node groups; the
   default tree is just Group Input to Group Output with no Render
   Layers node [S5]. A script that expects a Render Layers node in a
-  new scene breaks. Check `scene.node_tree` or the effects stack.
+  new scene breaks. In 5.3.1 `scene.node_tree` does not exist; the
+  group is `scene.compositing_node_group`, and that name and
+  `use_nodes` are marked for removal in 6.0 [S40].
+- The latest manual can describe nodes newer than the release you run:
+  the Film Grain node is in the manual but `nodes.new` of it fails in
+  5.3.1 [S30][S40]. Test every node, property and enum on the installed
+  version at the start of a job.
+- Node settings are input sockets in 5.3 (`node.inputs['Size']`), with
+  menu sockets taking string names [S40].
 - Compositor strip effects take node group inputs from 5.3 [S4].
 
 ## Script patterns that survive

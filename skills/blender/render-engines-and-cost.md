@@ -85,7 +85,10 @@ Procedure:
    samples down, EEVEE for non-hero shots, shorter shots.
 4. Pick the card by memory first, price second: a scene that does
    not fit in 24 GB needs the 48 GB card [S24].
-5. Stop the machine when the job ends. A running idle pod is the
+5. The machine is driven through Runpod's API, which limits requests
+   per minute, hour and day; read the current figures on its
+   overview page before a batch of jobs [S41].
+6. Stop the machine when the job ends. A running idle pod is the
    most expensive mistake on the page.
 
 ## Failure modes

@@ -76,8 +76,8 @@ File: `engine-support.md`
 ### Q10
 What is the rule for cutting a noisy clip when the engine cannot denoise?
 
-Expected answer: Denoise in a separate pass (compositor Denoise node) and
-feed the clean file as the source; do not cover noise with grain.
+Expected answer: Denoise in a separate pass (compositor Denoise node) and feed
+the clean file as the source; do not cover noise with grain.
 File: `engine-support.md`
 
 ### Q11
@@ -107,8 +107,8 @@ File: `colour-ocio-aces.md`
 What does 5.3 add for colour spaces in Python and why does it matter?
 
 Expected answer: `interop_id` on colour spaces (for example
-srgb_rec709_display). Compare interop IDs, not names, so scripts work with
-any modern OCIO config.
+srgb_rec709_display). Compare interop IDs, not names, so scripts work with any
+modern OCIO config.
 File: `colour-ocio-aces.md`
 
 ### Q15
@@ -121,10 +121,10 @@ File: `colour-ocio-aces.md`
 Why can Arabic not be set in Blender text objects, and what is the pipeline?
 
 Expected answer: Blender's text engine is left to right with no complex
-shaping, so Arabic is drawn as isolated letters in the wrong order in 3D
-text, text nodes and sequencer text strips. Shape the text in a tool that
-does, export as alpha picture or film, import as a layer, and have a person
-review it.
+shaping, so Arabic is drawn as isolated letters in the wrong order in 3D text,
+text nodes and sequencer text strips. Shape the text in a tool that does,
+export as alpha picture or film, import as a layer, and have a person review
+it.
 File: `arabic-and-uae.md`
 
 ### Q17
@@ -146,9 +146,9 @@ File: `tracking-and-stabilisation.md`
 What is the multicam workflow in the sequencer?
 
 Expected answer: Add the camera strips, sync by waveform or a movement, add a
-Multicam Selector strip above the camera channels, cut with keys 1 to 9
-during playback, then fine-tune handles of neighbouring selector strips; use
-proxies for playback.
+Multicam Selector strip above the camera channels, cut with keys 1 to 9 during
+playback, then fine-tune handles of neighbouring selector strips; use proxies
+for playback.
 File: `vse-cutting.md`
 
 ### Q20
@@ -202,8 +202,8 @@ File: `render-engines-and-cost.md`
 ### Q26
 Is the DLSS denoiser usable for final renders?
 
-Expected answer: No. In 5.3 it is a viewport denoiser on NVIDIA GPUs and
-needs driver 620 or newer; final renders use Open Image Denoise or OptiX.
+Expected answer: No. In 5.3 it is a viewport denoiser on NVIDIA GPUs and needs
+driver 620 or newer; final renders use Open Image Denoise or OptiX.
 File: `render-engines-and-cost.md`
 
 ### Q27
@@ -214,10 +214,11 @@ Denoising Data in the view layer); without them the result is softer.
 File: `lens-and-finish-effects.md`
 
 ### Q28
-What is new for grain and bloom in 5.3?
+Is the Film Grain node usable in a Blender 5.3 job?
 
-Expected answer: A Film Grain node with presets from 8 mm to 35 mm and an
-animated option; Bloom is a one-click built-in effect in the compositor's
+Expected answer: No. The latest manual documents it, but it is absent from the
+5.3.1 module (adding it fails). Build grain from a noise texture or add grain
+in the delivery encode. Bloom is a Glare type and a one-click effect in the
 effects stack.
 File: `lens-and-finish-effects.md`
 
@@ -232,8 +233,8 @@ File: `sound-in-blender.md`
 ### Q30
 What are the allowed bit depths and the CRF range in Blender's output?
 
-Expected answer: 8 for all, 10 for H.264, H.265 and AV1, 12 for H.265 and
-AV1; CRF 0 to 51 for H.264, H.265 and AV1 (0 is lossless).
+Expected answer: 8 for all, 10 for H.264, H.265 and AV1, 12 for H.265 and AV1;
+CRF 0 to 51 for H.264, H.265 and AV1 (0 is lossless).
 File: `delivery-and-export.md`
 
 ### Q31
@@ -250,3 +251,4 @@ Expected answer: The reviewer who did not make it; the agent reports measures
 only. Any 'below' from the five-leaders questions refuses the piece and any
 'not judged' holds it.
 File: `judging-a-finish.md`
+
