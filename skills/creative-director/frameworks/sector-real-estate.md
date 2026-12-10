@@ -34,18 +34,15 @@ turns into viewings, not by views [judgment].
   position taken against a neighbour is sharper than a features list.
   The entrant's agency entry claims it became the most-watched
   property film in the world; that is a self-reported claim
-  [unverified U1].
-- Design Quarter at D3, an off-plan launch aimed at a creative
-  audience with an artist collaboration; the entry cites a new Dubai
-  launch every 26 hours in 2023 as the clutter to beat
-  [unverified U2].
-- Read both for the idea, not for the numbers. Ask of any launch you
+  [unverified]:
+https://lovethework.com/work-awards/campaigns/this-is-living-1497921
+- Read it for the idea, not for the numbers. Ask of any launch you
   admire: what is it against, and what in it can a buyer check?
 
 ## The craft rules
 
 1. **Label every picture** with the four kinds in
-   [honest picture](../honest-picture.md): render and 3D walk-through
+   [honest picture](honest-picture.md): render and 3D walk-through
    are Simulation or Illustration; a show-home is Documentary of a
    fitted model, not of the delivered unit. Put "Artist's impression"
    (Arabic and English) on the picture, in contrast, for the whole
@@ -58,7 +55,7 @@ turns into viewings, not by views [judgment].
    teaser (no price, no unit; only if a permit covers it, see rules)
    then launch film and key visual, sales gallery, hoarding, brochure,
    show-home film, and a handover film later. Fix the assets once in
-   [campaign systems](../campaign-systems.md): the key visual, the
+   [campaign systems](campaign-systems.md): the key visual, the
    name lock-up, the one line. Hoardings carry the line and the
    permit; the brochure carries the proof.
 4. **The permit number is a layout constraint.** Reserve its space, the
@@ -86,7 +83,7 @@ turns into viewings, not by views [judgment].
   creative [judgment].
 - Arabic is a separate layout, not a mirrored render: names, the
   permit line and figures reset right to left
-  ([Arabic and Latin type](../typography-arabic-latin.md)).
+  ([Arabic and Latin type](typography-arabic-latin.md)).
 - Family housing: show a majlis, separate entrances or space for
   extended family if the plan has them; it is a selling point to
   Gulf families and a cultural check on staging.
@@ -122,9 +119,9 @@ or counsel before acting.
 
 ## Hand-offs
 
-- copywriter `frameworks/sectors/sector-real-estate.md`: brochure,
+- copywriter `frameworks/sector-real-estate.md`: brochure,
   listing and hoarding words; permit line wording.
-- graphic-designer `frameworks/sectors/sector-real-estate.md`: hoarding
+- graphic-designer `frameworks/sector-real-estate.md`: hoarding
   and brochure layouts, listing images.
 - compliance: the permit check before any file leaves the agency.
 - video-production and media-generation: show-home film and any

@@ -13,7 +13,7 @@ buying moment) and physical availability (it is on the shelf and the
 feed), then a lift in volume at an acceptable price per unit
 [judgment]. Creative is judged on whether the pack is recognised in
 two seconds, and on sales, not on awards. Build and protect
-[distinctive assets](../distinctive-assets.md) first.
+[distinctive assets](distinctive-assets.md) first.
 
 ## What great work looks like
 
@@ -24,7 +24,9 @@ two seconds, and on sales, not on awards. Build and protect
 - OREO "Lunar Treats" (2024, Saatchi & Saatchi ME): a pack whose
   crescent cream follows the moon through Ramadan; the agency entry
   reports large video views and a sales uplift, all self-reported
-  [unverified U6]. Craft lesson: the pack itself carries the season.
+  [unverified]:
+https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
+  Craft lesson: the pack itself carries the season.
 - Judge both for the asset they keep (the cookie, the pack colour,
   the twist) as much as for the season.
 
@@ -38,7 +40,7 @@ two seconds, and on sales, not on awards. Build and protect
    in a crowded fixture: one dominant colour block, one claim,
    the brand name, and the variant name big. Arabic and English
    share the front only if each stays legible. Test a mock pack on a
-   real shelf before sign-off ([production budgets](../production-budgets.md)).
+   real shelf before sign-off ([production budgets](production-budgets.md)).
 3. **Retail-media creative** (marketplace, supermarket and quick-
    commerce sponsored slots): the thumbnail is the ad. Product large,
    brand clear, one reason to buy, no clutter. Keep the same asset
@@ -48,7 +50,7 @@ two seconds, and on sales, not on awards. Build and protect
    shopper plans lists early; start building weeks ahead and lock
    the idea, pack and availability together. Tone is generous and
    family-centred, not a sale shout. Daytime eating imagery follows the
-   cultural rules ([Ramadan phases](../ramadan-phases.md)); show the
+   cultural rules ([Ramadan phases](ramadan-phases.md)); show the
    preparation, the table at dusk, the sharing.
 5. **Many languages.** Residents shop in Arabic, English, Hindi,
    Urdu, Malayalam, Tagalog and more. Pack: Arabic and English as a
@@ -74,7 +76,7 @@ two seconds, and on sales, not on awards. Build and protect
   a young adult buying in a dark store. Pick who the ad speaks to.
 - Arabic on pack is read first by many; set it by an Arabic
   typographer, with the product name and variant clear
-  ([Arabic and Latin type](../typography-arabic-latin.md)).
+  ([Arabic and Latin type](typography-arabic-latin.md)).
 - Halal status, ingredients and origin are decision information;
   state them only when held and verified.
 - Dialect: Gulf Arabic for warmth in social and radio; Modern
@@ -105,9 +107,9 @@ or counsel before acting.
 
 ## Hand-offs
 
-- copywriter `frameworks/sectors/sector-fmcg.md`: pack, shelf and
+- copywriter `frameworks/sector-fmcg.md`: pack, shelf and
   retail-media copy.
-- graphic-designer `frameworks/sectors/sector-fmcg.md`: packs,
+- graphic-designer `frameworks/sector-fmcg.md`: packs,
   shelf strips, retail banners.
 - ecommerce and platform-specs packs: marketplace tile and listing specs.
 - video-production: product, food and sampling film.

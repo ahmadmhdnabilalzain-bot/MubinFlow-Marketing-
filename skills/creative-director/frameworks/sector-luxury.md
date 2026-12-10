@@ -36,7 +36,7 @@ as a costume [S67][S68].
 2. **Pace.** Slower than the platform. A film breathes: hold the
    product two seconds longer than feels safe, cut on movement, and
    let silence and a few sounds carry it. Short-form versions are
-   separate edits, not speed-ups ([long and short](../long-and-short.md)).
+   separate edits, not speed-ups ([long and short](long-and-short.md)).
 3. **Craft and heritage stories** show the making: hands, material,
    time, place, a named maker. Heritage claims must be dated and
    documentable; "since 1920" needs the house's record. Never
@@ -67,14 +67,14 @@ as a costume [S67][S68].
    silence, because it has not earned the awareness [judgment].
 8. **Boutique and packaging** are media: the bag, the box and the
    display are the campaign in the hand. Brief them in the same
-   system ([campaign systems](../campaign-systems.md)).
+   system ([campaign systems](campaign-systems.md)).
 
 ## Arabic and audience
 
 - The Gulf luxury buyer is often bilingual and fluent in global
   luxury codes; Arabic is not decoration. Give it a proper line, set
   by an Arabic typographer, with calligraphy used only when a maker
-  and a reason exist ([Arabic and Latin type](../typography-arabic-latin.md)).
+  and a reason exist ([Arabic and Latin type](typography-arabic-latin.md)).
 - Audiences differ: Emirati and Gulf families (gifting, occasion
   dressing, modesty), expatriate professionals, tourists. Check
   dress, skin and gesture against the cultural review.
@@ -109,9 +109,9 @@ or counsel before acting.
 
 ## Hand-offs
 
-- copywriter `frameworks/sectors/sector-luxury.md`: voice, product
+- copywriter `frameworks/sector-luxury.md`: voice, product
   and boutique copy, Arabic transcreation.
-- graphic-designer `frameworks/sectors/sector-luxury.md`: print,
+- graphic-designer `frameworks/sector-luxury.md`: print,
   packaging and display.
 - video-production: pace, light and craft filming.
 - social-media-manager: creator selection and paid-partnership labels.

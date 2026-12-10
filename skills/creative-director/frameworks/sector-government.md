@@ -27,8 +27,6 @@ audiences at once: the public, and a chain of senior reviewers.
   how the state names its own programmes: the official platform uses
   the term in the policy's title [S66]. Use that wording in public
   campaigns, and see what it means for work below.
-- Second reference [unverified U3]: the Government Media Office
-  "Mars shot" case, behind a paywall, so read only for its category.
 
 ## The craft rules
 
@@ -47,7 +45,7 @@ audiences at once: the public, and a chain of senior reviewers.
    Eid. Use the entity's own greeting and the year's official
    identity under its issued rules; never alter it. Do not make a
    product promotion out of the nation (see
-   [cultural sensitivity](../cultural-sensitivity.md)).
+   [cultural sensitivity](cultural-sensitivity.md)).
 4. **Leaders and symbols.** No ruler's image, name or quote unless the
    client's protocol office provides and approves the exact official
    portrait. Flag, emblem and anthem follow the issued guidelines; if
@@ -112,9 +110,9 @@ or counsel before acting.
 
 ## Hand-offs
 
-- copywriter `frameworks/sectors/sector-government.md`: bilingual
+- copywriter `frameworks/sector-government.md`: bilingual
   service and awareness copy, official terms.
-- graphic-designer `frameworks/sectors/sector-government.md`:
+- graphic-designer `frameworks/sector-government.md`:
   identity use, forms, accessibility.
 - arabic-editor: reviews every official line before sign-off.
 - compliance: symbol, leader and likeness checks.

@@ -23,10 +23,8 @@ person want the room, and does the next click get them there?
   player taking viewers through the city's landmarks and events over
   20 November to 18 December 2022 [S69]. Craft lesson: tie the place
   to a moment the world is already watching. Reach figures in the
-  entry are self-reported [unverified U4].
-- Jumeirah Burj Al Arab's first social video, a luxury hotel moving
-  to story and people on social; read it for how a landmark sells a
-  stay, not a room tour [unverified U5].
+  entry are self-reported [unverified]:
+https://lovethework.com/work-awards/campaigns/where-the-world-celebrates-1507768
 - Read destination and hotel work for how it frames a day, not a
   facility list.
 
@@ -41,14 +39,14 @@ person want the room, and does the next click get them there?
 2. **Honest picture.** A room is shown as it is booked: the room
    type and view on sale, not the suite. Label retouched or
    composite views; use real guests only with consent
-   ([honest picture](../honest-picture.md)). Menu images show the
+   ([honest picture](honest-picture.md)). Menu images show the
    actual portion on the actual plate [judgment].
 3. **Seasons drive the idea.** Summer staycation (heat, residents,
    family offers, indoor and water); winter peak (tourists, events,
    outdoor dining, high rate: sell scarcity, not discount); Ramadan
    (iftar and suhoor: gathering, generosity, evening light; no
    daytime food hero, see
-   [Ramadan phases](../ramadan-phases.md)); Eid (family
+   [Ramadan phases](ramadan-phases.md)); Eid (family
    brunches, staycations). A hotel runs three to four systems a
    year off one identity.
 4. **Family and adult venues** are briefed apart. A family venue
@@ -111,9 +109,9 @@ or counsel before acting.
 
 ## Hand-offs
 
-- copywriter `frameworks/sectors/sector-hospitality.md`: menu, room and
+- copywriter `frameworks/sector-hospitality.md`: menu, room and
   offer copy.
-- graphic-designer `frameworks/sectors/sector-hospitality.md`: menus
+- graphic-designer `frameworks/sector-hospitality.md`: menus
   and room imagery.
 - video-production: food and room shoots; fasting-hour crew briefing.
 - compliance: alcohol, price and permit checks.

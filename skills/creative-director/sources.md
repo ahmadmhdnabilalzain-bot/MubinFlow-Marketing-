@@ -501,7 +501,7 @@
 - supports: authorisation duration options 7, 30, 60, 365 days
 
 ## S63
-- title: Suits star Gabriel Macht features in tongue-in-cheek Dubai real estate advert
+- title: Suits star Gabriel Macht features in Dubai real estate advert
 - publisher: The National
 - url: https://www.thenationalnews.com/lifestyle/suits-star-gabriel-macht-features-in-tongue-in-cheek-dubai-real-estate-advert-1.822161
 - published: 2019-02-05
@@ -564,32 +564,3 @@
 - retrieved: 2026-12-10
 - tier: X
 - supports: OREO limited-edition pistachio cookie and Burj Khalifa launch
-
-## Unverified references
-Read in a search result or listed by a page that could not be opened as
-text (script-rendered or blocked). Each is cited in the sector files as
-`[unverified Un]` and never given a source id.
-## U1
-- title: This is Living (entry page)
-- url: https://lovethework.com/work-awards/campaigns/this-is-living-1497921
-- supports: agency claim that the film was the most-watched property film
-## U2
-- title: Design Quarter at D3 x Steven Harrington (entry page)
-- url: https://www.lovethework.com/work-awards/entries/design-quarter-at-d3-x-steven-harrington-702056
-- supports: off-plan launch brief; one Dubai launch every 26 hours in 2023
-## U3
-- title: The UAE Government Media Office: Mars shot (case summary)
-- url: https://www.warc.com/content/paywall/article/the-uae-government-media-office-mars-shot/en-gb/en-GB/141585
-- supports: existence of the case; paywalled
-## U4
-- title: Where The World Celebrates (entry page)
-- url: https://lovethework.com/work-awards/campaigns/where-the-world-celebrates-1507768
-- supports: agency-reported reach of 419 million across 17 markets
-## U5
-- title: Jumeirah launches its first social media video for Burj Al Arab
-- url: https://www.hospitalitynet.org/news/4051795/jumeirah-launches-its-first-social-media-video-advertisement-for-burj-al-arab-the-worlds-most-luxurious-hotel
-- supports: the film and its social launch; blocked to scripted fetch
-## U6
-- title: Lunar Treats (entry page)
-- url: https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
-- supports: OREO Lunar Treats 2024 concept and reported results
