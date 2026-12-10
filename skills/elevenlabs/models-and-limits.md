@@ -50,8 +50,10 @@ callers to name the model [S1]. Rule: every request names its model.
 ## Where the pages disagree
 
 - Character limit of `eleven_v4`: the models table says 100,000
-  (about 100 minutes); the pricing page says 10,000 [S1][S11]. Use
-  10,000 until a live call proves more; split at sentence ends.
+  (about 100 minutes) and a changelog entry of 2026-11-23 is titled
+  "100,000 characters per Eleven v4 request"; the pricing FAQ still says
+  10,000, probably out of date [S1][S27][S11]. Plan to 10,000 anyway:
+  re-takes are cheaper and the product's adapter refuses more.
 - Music length: the compose reference accepts 3,000 to 600,000 ms; the
   music overview and the pricing page say a 5 minute maximum [S5][S4]
   [S11]. Plan to 300 seconds.
@@ -60,6 +62,18 @@ callers to name the model [S1]. Rule: every request names its model.
 - Latency figures differ by page (Flash about 75 ms on pricing, about
   100 ms on models) [S11][S1]. Latency matters only for live agents;
   batch marketing audio ignores it.
+
+## What changed recently [S27]
+
+- 2026-09-28: Eleven v4 and v4 Turbo released.
+- 2026-10-12: audio effects added to speech and dialogue.
+- 2026-10-26: Clone Strength for v4 voices.
+- 2026-11-02: SFX v3 for every workspace; professional clones on v4.
+- 2026-11-09: Scribe v3 and Scribe v3 Live.
+- 2026-11-17: speech to text prices lowered (USD 0.20 and 0.22 an hour).
+- 2026-11-23: 100,000 characters per v4 request.
+The v4 page says the model keeps evolving and its behaviour may shift;
+re-test a use case now and then [S10].
 
 ## Choosing a model (rules)
 

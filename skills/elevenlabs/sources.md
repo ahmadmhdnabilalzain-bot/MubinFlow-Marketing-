@@ -236,3 +236,12 @@ date shown.
 - retrieved: 2026-12-10
 - tier: P
 - supports: detailed music response, timestamps, waveform
+
+## S27
+- title: Changelog
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/changelog
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: release dates, v4 launch, limit change, SFX v3, pricing change
