@@ -373,6 +373,12 @@
       "minTopicFiles": 10,
       "minSources": 28,
       "minQuestions": 20
+    },
+    "gemini": {
+      "kind": "shared",
+      "minTopicFiles": 14,
+      "minSources": 17,
+      "minQuestions": 30
     }
   }
 }
