@@ -12,6 +12,7 @@
     "proof": "tsx scripts/proof.ts"
   },
   "dependencies": {
+    "@payroll/marketing-delivery-profiles": "workspace:*",
     "fontkit": "2.0.4",
     "zod": "4.6.7"
   },

@@ -9,3 +9,6 @@ export type { Check } from "./checks";
 export { shape, fontRecord, type Shaped } from "./fonts";
 export { place, type Cmd } from "./geometry";
 export { pathOps } from "./pdf";
+export { checkFrame, checkPiece, type SafeReport } from "./safe-check";
+export { zoneFor, zoneRect } from "./safe-zone";
+export type { Element, PieceInput } from "./safe-types";
