@@ -13,7 +13,9 @@ holds the build steps and the Meta set-up facts [S110]).
   the form is a single tap [judgment].
 - Click-to-WhatsApp: the ad opens a chat with a start message; the lead
   speaks first; the business answers in the thread, where it already
-  works for most UAE service buyers [S110].
+  works for most UAE service buyers [S110]. The first reply opens a free
+  entry window of up to 7 days; agent messages are still charged (see
+  crm-email-specialist frameworks/whatsapp-cost-model.md).
 
 ## Decide
 

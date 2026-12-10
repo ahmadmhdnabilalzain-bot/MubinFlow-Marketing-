@@ -50,6 +50,9 @@ be live and checked), tracking status.
 - Dynamic search ads: do not create new ones; Google ends their creation
   from September 2026 and upgrades existing ones to AI Max, fully from
   February 2027 [S115]. Use [AI Max](ai-max-and-search-automation.md).
+- Hotel campaigns move to Search campaigns for travel from Q4 2026
+  (Google Hotel Center Help 9238461); see industry-playbooks
+  lead-platforms-travel-jobs-clinics.md.
 - Language: the campaign language setting is gone from late September
   2026; ads and pages in the same language decide matching [S120].
 
