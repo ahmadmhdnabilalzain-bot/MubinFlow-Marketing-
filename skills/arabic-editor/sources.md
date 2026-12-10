@@ -288,3 +288,43 @@ Every volatile fact in this pack cites one of these.
 - tier: S
 - supports: dirham sign encoded as U+20C3 in Unicode 18.0; devices must
   adopt that version before it shows
+
+## S32
+- title: Tell Google about localized versions of your page
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hreflang annotations, x-default catchall, a language code
+  per version, alternate URLs listed on every version
+
+## S33
+- title: Managing multi-regional and multilingual sites
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hreflang does not make Google use the lang attribute, avoid
+  automatic redirects by language, offer a language switch link
+
+## S34
+- title: Find playlists and videos using hashtags
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/6390658
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hashtags are keywords after a # symbol; the three most
+  engaging show above the title; hashtags in the description still link
+
+## S35
+- title: Unicode Standard Annex #31: Unicode Identifiers and Syntax
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr31/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: default hashtag identifier syntax; vendors differ in which
+  characters a hashtag may hold; no hashtag when a letter precedes the #

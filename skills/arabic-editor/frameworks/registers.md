@@ -3,7 +3,9 @@
 Read when judging whether a piece speaks the right kind of Arabic for
 its reader and channel, or when setting the Register section of the
 Arabic brand sheet. Not for dialect vocabulary lists: no agent holds a
-reliable one, and the client's reader settles any dialect word.
+reliable one, and the client's reader settles any dialect word. For
+what each placement allows, with test lines, read gulf-dialect-by-
+placement.
 
 ## The four registers
 

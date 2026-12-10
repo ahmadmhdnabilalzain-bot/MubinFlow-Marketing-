@@ -97,6 +97,10 @@ Playbooks:
 - [Disagreement](playbooks/handle-disagreement-with-author.md):
   read when an author disputes.
 - [Assess a client](playbooks/assess-new-client.md): read on a new client.
+- [Coach authors](playbooks/coach-authors-on-recurring-faults.md):
+  read when a fault recurs.
+- [Term base](playbooks/maintain-term-base.md):
+  read when a term is settled or clashes.
 Frameworks:
 - [Registers](frameworks/registers.md): read when setting the register.
 - [Machine](frameworks/machine-and-translated-arabic.md):
@@ -117,9 +121,14 @@ Frameworks:
 - [Marks](frameworks/punctuation-and-marks.md): read when marks look wrong.
 - [Ear](frameworks/writing-for-the-ear.md): read when text will be spoken.
 - [Severity](frameworks/severity-ranking.md): read when writing a finding.
+- [Keywords, tags, handles](frameworks/arabic-keywords-hashtags-handles.md):
+  read when search words, hashtags or handles.
+- [Dialect by placement](frameworks/gulf-dialect-by-placement.md):
+  read when a Gulf word is proposed.
 Template and examples:
 - [Template](templates/arabic-brand-sheet.md): read when structuring the sheet.
 - [Assessment](templates/assessment-arabic.md): read to write it.
+- [Term base](frameworks/term-base.md): read when keeping the shared list.
 - [Rimal assessment](examples/assessment-arabic-rimal.md): read for one done.
 - [Rimal](examples/rimal-arabic-brand-sheet.md):
   read when you need a finished sheet.

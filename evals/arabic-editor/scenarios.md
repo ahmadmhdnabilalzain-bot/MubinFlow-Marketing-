@@ -11,7 +11,8 @@ goes to the Creative Director.
 
 Sheet excerpt: brand Arabic form رمال, no article; register on social
 white-dialect; address impersonal, a masculine singular imperative is
-allowed on a button; digits western; Latin names mid-sentence.
+allowed in captions and on buttons (not in formal text); digits
+western; Latin names mid-sentence.
 
 English: "Roasted Monday. At your door Thursday. Order now."
 
