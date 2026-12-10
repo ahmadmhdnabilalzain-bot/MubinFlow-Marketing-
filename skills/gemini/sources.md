@@ -274,3 +274,147 @@ aistudio.google.com.
 - retrieved: 2026-12-10
 - tier: P
 - supports: implicit caching floor, discount, files limits
+
+## S31
+- title: Live API overview
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/live-api
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Live API uses, inputs, outputs, protocol, languages
+
+## S32
+- title: Live API capabilities guide
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/live-api/capabilities
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: model comparison, thinking, voices, VAD, languages, transcription
+
+## S33
+- title: Session management with Live API
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/live-api/session-management
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: session limits, inactivity timeout, compression, resumption
+
+## S34
+- title: Live API best practices
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/live-api/best-practices
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: chunk sizes, interruption, token rate, telephony
+
+## S35
+- title: Ephemeral tokens in Live API
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/live-api/ephemeral-tokens
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: client-side token lifetimes and locking
+
+## S36
+- title: Gemini 4 Live model page
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/models/gemini-4-live
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Live model limits, supported features, voices
+
+## S37
+- title: Text-to-speech generation
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/speech-generation
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: TTS models, request shape, formats, voices, languages, limits
+
+## S38
+- title: Voice replication
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/voice-replication
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: replication audio, consent, storage, tiers, watermark
+
+## S39
+- title: Generate music with Lyria 3.5
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/music-generation
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Lyria models, length, formats, inputs, limits, watermark
+
+## S40
+- title: Lyria prompt guide
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/lyria-prompt-guide
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: music prompt structure, lyrics, vocals, tempo
+
+## S41
+- title: Audio understanding
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/audio
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: audio tokens, length, formats, inline limit
+
+## S42
+- title: Long decode
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/long-decode
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: output caps, hops, background runs, usage counting
+
+## S43
+- title: Google SynthID
+- publisher: Google DeepMind
+- url: https://deepmind.google/models/synthid/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: what SynthID marks, robustness claims, detection routes
+
+## S44
+- title: SynthID Detector: a portal to help identify AI-generated content
+- publisher: Google (The Keyword)
+- url: https://blog.google/innovation-and-ai/products/google-synthid-ai-content-detector/
+- published: 2025-05-20
+- retrieved: 2026-12-10
+- tier: P
+- supports: detector portal, modalities, partners, scale of marking
+
+## S45
+- title: Scalable watermarking for identifying large language model outputs
+- publisher: Nature
+- url: https://www.nature.com/articles/s41586-024-08025-4
+- published: 2024-10-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: SynthID Text detection factors and limitations
+
+## S46
+- title: Introducing SynthID Text
+- publisher: Hugging Face
+- url: https://huggingface.co/blog/synthid-text
+- published: 2024-10-23
+- retrieved: 2026-12-10
+- tier: S
+- supports: SynthID Text limits on rewriting, translation, factual text

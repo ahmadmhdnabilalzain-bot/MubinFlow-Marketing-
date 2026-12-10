@@ -55,6 +55,10 @@ Google are in the other files; this file is what the code does.
 
 ### Cost of defaults the viewer does not set
 
+The values the adapter should send are in `thinking-and-output.md`
+(medium by default, low for one-fact checks, never xhigh; a cap of
+16,384 output tokens; read `usage`). Code is a separate unit.
+
 No `thinking_level` is sent, so Hydrogen thinks at `high` by default
 and Carbon at `medium`; thinking tokens bill as output and can pass the
 8,192-token allowance the estimate assumes [S26]. Set the level (start

@@ -34,7 +34,10 @@ the pegged rate 3.6725 per USD [unverified].
   about 300 at high [S4]. A 60 s film is about 6,000 input tokens.
 - Cost of one 60 s film at 100 tokens a second plus 2,000 prompt tokens
   and 2,000 output tokens: Hydrogen about USD 0.027 (AED 0.10); Neon
-  0.054; Carbon 0.088 [S3][judgment, arithmetic].
+  0.054; Carbon 0.072 (8,000 input tokens at USD 4.00 and 2,000 output
+  at 20.00; an earlier draft said 0.088) [S3][judgment, arithmetic].
+  Long films, audio and thinking cost: `long-media.md`,
+  `thinking-and-output.md`.
 - Thinking tokens are output; a long thought can exceed the answer.
   Set a ceiling on output and read `usage` after the call [S3].
 - Agentic mode cuts tokens up to 88 percent on long films but adds

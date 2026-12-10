@@ -6,8 +6,10 @@ description: >-
   limit, price, fault and prompt recipe), the Gemini 4 models that watch
   and hear finished film (Carbon, Neon, Hydrogen), Nano Banana pictures,
   the Interactions and Files APIs, quotas, errors, terms on training,
-  ownership and watermarking, Arabic and Gulf limits, and what the
-  product's adapters do and do not yet support. Load before planning,
+  ownership and watermarking, the Live API, speech and Lyria music,
+  long video and audio, SynthID, thinking levels and output limits,
+  Arabic and Gulf limits, and what the product's adapters do and do not
+  yet support. Load before planning,
   prompting, calling, judging or costing anything that goes through
   Gemini.
 ---
@@ -96,6 +98,19 @@ person must release is marked as waiting.
   film, scoring answers or combining two viewers.
 - [Audio, speech and music models](audio-models.md): read when sound is
   made or transcribed through Gemini rather than ElevenLabs.
+- [Live API](live-api.md): read when a real-time voice agent, live
+  translation or live captions is planned or costed.
+- [Speech generation](speech-generation.md): read when a script is voiced
+  through Gemini TTS, with voices, formats, Arabic and cost.
+- [Music guide](music-guide.md): read when a track is made with Lyria:
+  models, limits, prompt recipe, checks before release.
+- [Long video and audio](long-media.md): read when a rush, event or
+  recording over 5 minutes is read: tokens a second, limits, modes.
+- [SynthID](synthid.md): read when asked what the watermark proves, who
+  can check it, or what it survives.
+- [Thinking and output limits](thinking-and-output.md): read before
+  setting `thinking_level` or `max_output_tokens`, and for the settings
+  the adapters should send.
 - [Prices and quotas](prices-and-quotas.md): read before any paid call,
   for cost sums, tiers, batch, rate limits and caps.
 - [Errors and recovery](errors-and-recovery.md): read on any failed,

@@ -81,7 +81,9 @@ new viewer without a measured reason [judgment].
   `lyria-3-pro-preview`; `lyria-realtime-exp` shuts down 15 December
   2026 with no automatic rerouting [S2].
 - Speech: `gemini-3.8-flash-tts`, `gemini-3.8-flash-lite-tts`;
-  transcription `gemini-3.5-transcribe` [S2].
+  transcription `gemini-transcribe-1` (recorded) and
+  `gemini-transcribe-live-1` (streaming); `gemini-3.5-transcribe` is
+  previous generation (`audio-models.md`) [S2].
 - Other: `gemini-embedding-2` (text, image, video, audio, PDF in one
   space), `gemini-decision-1` (yes/no and score answers with zero output
   tokens, Decisions API), Deep Research agents [S2].

@@ -67,8 +67,8 @@ text, with a 1,048,576-token window (`platform-map.md`) [S9][S2].
 - Loudness in LUFS and true peak; measure.
 - Whether a face or voice is a real person or synthetic; the
   documentation names SynthID detection but the pages read give no
-  detector call: not available to this pack; measure only by process
-  records [S1].
+  detector call; a person checks in Google's portal or the Gemini app
+  and process records stay the proof (`synthid.md`) [S1][S43].
 - Truth of claims in the film (a price, a regulation): the viewer reads
   what is on screen, it does not check it.
 - Arabic speech and lettering accuracy at the standard of an Arabic
@@ -85,6 +85,10 @@ text, with a 1,048,576-token window (`platform-map.md`) [S9][S2].
 - For viewing, start at `medium`, set `max_output_tokens` to at least
   16,384 and test; the platform advises evaluating at 65,536 so a
   limit never cuts answers, then lowering [S26][S29][judgment].
+
+For films over 5 minutes, audio-only jobs and cost sums per hour, read
+`long-media.md`; for the cost and limits of thinking, read
+`thinking-and-output.md`.
 
 ## Cost control
 
