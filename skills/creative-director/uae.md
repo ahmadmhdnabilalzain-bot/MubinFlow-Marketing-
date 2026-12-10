@@ -37,8 +37,10 @@ changes in the craft.
 - Press reports say AI depictions of national symbols or public
   figures need prior official approval [S30]; confirm on the
   official page.
-- Social-media promotional content has needed an advertiser permit,
-  with press-reported dates that conflict [S50]; the permits file of
+- The NMA says an advertiser permit is required for individuals who
+  advertise on social media, paid or not; it lasts one year for
+  citizens and residents, with exemptions for own-business posts
+  [S56]. Press-reported start dates conflict [S50]; the permits file of
   the [compliance](../compliance/SKILL.md) pack holds the current
   position. An older National Media Council guide also asks for
   respect for emblems and prior approval in health, education and

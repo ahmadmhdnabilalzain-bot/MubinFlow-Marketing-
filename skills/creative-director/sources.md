@@ -402,3 +402,51 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: advertiser permit for promotional content on social media
+## S51
+- title: Ramadan 2025 playbook for SMBs (PDF, 22 pages)
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/library/TikTok_Ramadan_2025_SMB_Playbook_ENG.pdf
+- published: 2025
+- retrieved: 2026-12-10
+- tier: P
+- supports: set up at least a month ahead; sound first; Ramadan shopping
+## S52
+- title: Test Your Ad: emotional ad testing and metrics
+- publisher: System1
+- url: https://system1group.com/test-your-ad
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: Star, Spike and Fluency definitions; AI screen ranges
+## S53
+- title: The Long and the Short of It (IPA publication page)
+- publisher: Institute of Practitioners in Advertising
+- url: https://ipa.co.uk/knowledge/publications-reports/the-long-and-the-short-of-it-balancing-short-and-long-term-marketing-strategies/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: report subject; page gives no 60:40 figure
+## S54
+- title: Building Distinctive Brand Assets (book page)
+- publisher: Ehrenberg-Bass Institute for Marketing Science
+- url: https://marketingscience.info/learn-with-us/books
+- published: 2018
+- retrieved: 2026-12-10
+- tier: P
+- supports: book on building and protecting distinctive assets
+## S55
+- title: Snapchat Ads for Ramadan (2026 activation guide)
+- publisher: Snap Inc.
+- url: https://forbusiness.snapchat.com/advertising/ramadan
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: start early; vendor-commissioned Ramadan shopping survey
+## S56
+- title: Advertiser Permit
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: who needs the permit; duration; exemptions; holder duties

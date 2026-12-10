@@ -67,3 +67,34 @@ a rubric) kept outside the pack.
   match. The UAE legal texts (media regulation, copyright law) returned
   access errors on re-check, so those statements rest on the first read.
 - The independent fact review and the fresh-agent eval run are due.
+
+## Mastery build (2026-12-10): part A, Ramadan and Eid
+
+Built: the Ramadan and Eid playbook, frameworks for phases, copy,
+image and sound, and a seasonal block in the creative-brief template.
+
+Coverage map:
+- Seasonal brief that locks the idea: templates/creative-brief.md
+  (seasonal variant), playbooks/ramadan-and-eid-creative.md.
+- Tone by phase: frameworks/ramadan-phases.md.
+- Iftar, suhoor, family, majlis, charity: frameworks/ramadan-image.md.
+- Copy and greetings: frameworks/ramadan-copy.md.
+- Music and sound: frameworks/ramadan-sound.md.
+- Evening posting rhythm: phases framework (slots), image framework
+  (food by clock).
+
+Verified 2026-12-10 (V-research): System1 Star, Spike and Fluency
+definitions [S52]; the IPA page states the report's subject but no
+60:40 figure, so the split and Ehrenberg-Bass fame and uniqueness
+stay [unverified] [S53][S54]; NMA permit page read [S56]; Snap
+Ramadan 2026 page read [S55]. Meta Ramadan hub: facebook.com/business
+returned 400 (bot wall); not used. Dubai Lynx winners sit on
+lovethework.com (script page); Lunar Treats not read. Season
+scenarios 21 to 24 and rubric-season.md added.
+
+To measure or finish:
+- Platform seasonal guides: only TikTok's playbook was read in full;
+  Snap's page was read for its start-early advice only.
+- Award cases (Dubai Lynx, MENA Effie) were not read case by case.
+- 60:40 and B2B 46:54, asset pass marks, sample-size rules: need the
+  Binet and Field text or a primary IPA page that states them.
