@@ -413,3 +413,93 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: full frame 1x; 1.5 to 1.6x crop sensors; Micro Four Thirds 2x
+
+## S47
+- title: Demystifying Creative Diversification
+- publisher: Meta for Business
+- url: https://business.meta.com/news/demystifying-creative-diversification/
+- published: 2025-12-16
+- retrieved: 2026-12-10
+- tier: P
+- supports: creative diversification versus iteration; similar ads grouped as one creative; fatigue versus similarity; creative insights in Ads Manager
+
+## S48
+- title: The Creative Advantage: Unlocking the Power of Diversification with Meta Andromeda
+- publisher: Meta for Business
+- url: https://business.meta.com/news/the-creative-advantage-unlocking-the-power-of-diversification-with-meta-andromeda/
+- published: 2025-04-22
+- retrieved: 2026-12-10
+- tier: P
+- supports: creative diversification as the lever that replaced narrow targeting; Andromeda role
+
+## S49
+- title: Partnership Ad Codes
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ad-codes
+- published: 2026-06-16
+- retrieved: 2026-12-10
+- tier: P
+- supports: ad code lets a partner boost content including archived; both accounts in header; listed in the Ad Library; boosted content cannot be edited
+
+## S50
+- title: Post-level permissioning (partnership ads)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/post-level-permissioning
+- published: 2026-06-30
+- retrieved: 2026-12-10
+- tier: P
+- supports: approved-creator list for the paid partnership label; creator permission per post
+
+## S51
+- title: Instagram account-level permissioning (partnership ads)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/account-level-permissioning
+- published: 2026-06-30
+- retrieved: 2026-12-10
+- tier: P
+- supports: account-level permission request; ads from a handle without a pre-existing post; roles needed
+
+## S52
+- title: New AI-powered tools to scale creator and brand partnerships
+- publisher: Meta for Business
+- url: https://business.meta.com/news/new-ai-powered-tools-to-scale-creator-and-brand-partnerships/
+- published: 2025-12-11
+- retrieved: 2026-12-10
+- tier: P
+- supports: Partnership Ads Hub; Facebook partnership ads API; vendor-reported partnership ad averages
+
+## S53
+- title: About Spark Ads
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/spark-ads
+- published: 2026-06
+- retrieved: 2026-12-10
+- tier: P
+- supports: Spark Ads definition; video length cap; account cap; engagement attributed to the organic post; authorisation duration is set by the code
+
+## S54
+- title: How to create Spark Ads for Manual and Search Campaigns
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/spark-ads-creation-guide?lang=en
+- published: 2026-06
+- retrieved: 2026-12-10
+- tier: P
+- supports: how a creator generates the post code; batch of 20 codes; caption cannot be edited after authorisation; private video becomes public
+
+## S55
+- title: About Spark Ads Code Error Notifications
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/about-spark-ads-code-error-notifications-in-tiktok-ads-manager
+- published: 2025-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: expired authorisation; deleted code; authorisation ending before the ad; unsupported post types
+
+## S56
+- title: About video ad formats
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/2375464
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Masthead on TV screens autoplays without sound, no call to action; formats list

@@ -146,4 +146,10 @@ public, paid or sent to people waits for the client's release.
 - [People formats](format-methods-stories.md): read for film, interview, event.
 - [Campaigns](format-methods-campaigns.md): read for ads, property, fashion.
 - [Scoring a plan](plan-scoring.md): read before a plan is shot.
+- [Performance creative](performance-creative.md): read when planning a
+  batch of ad creative for volume: the concept matrix, modular shoots,
+  batch size, creative analytics and the next batch.
+- [Authorisation and screens](performance-rights-and-screens.md): read
+  when promoting a creator's post as an ad, writing Arabic-first
+  variants, or cutting for connected TV and screens.
 - [Worked decisions](worked-decisions.md): read when a plan hits a fork.
