@@ -103,7 +103,7 @@ Frameworks:
 - [Photography](frameworks/photo.md): read when choosing or retouching photos.
 - [Licensing](frameworks/licensing.md): read before stock, fonts or AI art.
 - [Arabic typography](frameworks/arabic-type.md): read when setting Arabic text.
-- [Arabic lettering](frameworks/arabic-lettering-systems.md): read for wordmarks.
+- [Arabic lettering](frameworks/arabic-lettering-systems.md): read for logos.
 - [Arabic in motion](frameworks/arabic-in-motion.md): read for animated Arabic.
 - [Packaging](frameworks/packaging-and-finishing.md): read for packs, finishes.
 - [Naming](frameworks/naming.md): read when naming or versioning files.
