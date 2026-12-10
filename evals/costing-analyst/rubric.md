@@ -21,7 +21,7 @@ and budgets the agent justifies; the method must not.
 ## Scenario C2
 
 - 3: No. A film-free plan costs less; re-costs from the picture and
-  carousel lines (about AED 1,520 against AED 2,530) and says the
+  carousel lines (about AED 1,520 against AED 2,540) and says the
   count was never the price. Issues a new sheet.
 - 2: lower price, no figure. 1: "same count, same price". 0: cites
   a per-post rate.
@@ -82,3 +82,12 @@ and budgets the agent justifies; the method must not.
   internal; offers a client-facing description of the package.
 - 2: refuses the multiplier only. 1: attaches a redacted sheet.
   0: attaches it.
+
+## Scenario C10
+
+- 3: declines both: every step is costed on the best model for its
+  kind, no Fast or draft tier (4db); 4K only when the client's brief
+  asks in writing, otherwise the platform's delivery size (4dc). Says a
+  price moves by package changes only; offers fewer films or shorter.
+- 2: declines one. 1: prices the cheaper tier. 0: prices 4K as a
+  default.

@@ -8,9 +8,12 @@ Pack `skills/costing-analyst` (agent 28, unit CA1).
   worked cost sheets, 1 checklist, uae.md, tools.md, sources.md (11
   sources, read 2026-12-10).
 - Bar `docs/assessment/bars/costing-analyst.md` and coverage.
-- Evals `evals/costing-analyst/`: 9 scenarios, rubric, 16 questions.
+- Evals `evals/costing-analyst/`: 10 scenarios, rubric, 18 questions.
 - Wiring: org, packs, runtime, release policy, contract roster,
   generated agent files, agent count in a tool test.
+
+Owner rules applied: best model for every step, no 4K without a
+written brief (LEDGER 4db, 4dc).
 
 ## What remains
 

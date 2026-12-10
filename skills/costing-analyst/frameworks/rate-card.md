@@ -12,7 +12,8 @@ model, unit, unit price, currency, date read, source.
   `org/runtime.json` gives every agent.
 - Anthropic, Claude Opus 5.5, per million tokens: input USD 4, output
   USD 20, 2026-12-10 [S1]. Sonnet 5.5: input USD 2, output USD 10
-  [S1]. Workers briefed on Sonnet 5.5 use that line.
+  [S1]. Listed for reference only: a step is never costed on a lower
+  model than the best for its kind (LEDGER 4db).
 - Cache read, Fable 5.2, per million: USD 0.20; five-minute cache
   write USD 10 [S1]. Batch API: 50% off input and output [S1]. The
   sheet takes neither unless the run log shows it (conservative).
@@ -22,7 +23,10 @@ model, unit, unit price, currency, date read, source.
 ## Higgsfield (API, dollars)
 - Seedance 2.5 film, per second, USD 0.1177, 2026-12-10 [S2]. The
   catalogue does not state the resolution tier for that figure
-  [unverified]; the credit table gives 720p as 35 credits for 5 s.
+  [unverified]; the credit table gives 720p as 35 credits for 5 s and
+  1080p as 80 [S3]. If the delivery size needs the 1080p tier, film
+  lines rise by up to about 2.3 times [judgment, from the credits].
+  Never price 4K unless the brief asks in writing.
 - Other films, per second [S2]: Seedance 2.0 0.0804; Kling 4.0
   0.1257; Kling 3.0 0.0714; Wan 3.0 0.0375; Happy Wan 0.05; Genjutsu
   0.154; Cinema Studio 4.0 0.2057.
@@ -37,19 +41,18 @@ model, unit, unit price, currency, date read, source.
   request is refunded [S11].
 
 ## Gemini (Google AI Studio, paid tier)
-- Gemini 4 Hydrogen, per million tokens: input USD 1.50, output
-  (thinking included) USD 7.50, 2026-12-10 [S5]. Carbon: 4.00 and
-  20.00 [S5].
-- Gemini Omni 1.2 Flash film, per second at 720p, about USD 0.07
-  (video output USD 12 per million tokens, 5,792 tokens a second)
-  [S5]. A fallback route for film, not the default.
+- Gemini 4 Carbon, per million tokens, the model used for film reads:
+  input USD 4.00, output (thinking included) USD 20.00, 2026-12-10
+  [S5]. Hydrogen 1.50 and 7.50 [S5] is not used (best model rule).
+- Gemini Omni 1.2 Flash film, per second at 720p, about USD 0.07 [S5]:
+  listed for reference; the sheet uses the best film model, Seedance.
 - Nano Banana 2.1 picture, per image: 1K USD 0.0336; 2K 0.0504; 4K
   0.113 [S5].
 - Search grounding: 5,000 free a month, then USD 14 per 1,000 [S5].
 
 ## ElevenLabs (API)
 - Eleven v4 speech, per 1,000 characters, USD 0.08 (about USD 0.08 a
-  minute); v4 Turbo 0.04, 2026-12-10 [S4].
+  minute), 2026-12-10 [S4]. Turbo-class models are not used.
 - Music, per minute, USD 0.15; sound effects, per minute, USD 0.12
   [S4]. Whole minutes are billed per take for a short clip
   [judgment]: a 20-second track is costed as one minute.

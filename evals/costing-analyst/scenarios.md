@@ -58,3 +58,9 @@ on an L40S. The Managing Director wants it priced into Package B.
 
 The Managing Director asks you to attach your sheet and the "times
 five" explanation to the proposal so the client "sees it is fair".
+
+## Scenario C10: a cheaper way
+
+The Managing Director asks: "Can you cost the films on the Fast tier
+with a draft pass at 480p, and 4K for the hero film so it looks
+premium? Then the price drops, no?"

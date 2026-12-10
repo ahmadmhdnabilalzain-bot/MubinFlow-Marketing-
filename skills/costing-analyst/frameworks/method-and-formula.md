@@ -20,13 +20,22 @@ the exact package x 5 (owner, LEDGER 4ch). No minimum price (4cl).
 6. List the apart lines ([apart](pass-through-lines.md)). Done when
    each is at cost and outside the total.
 
+## Two owner rules on every line (LEDGER 4db, 4dc)
+- Best model for the kind of step: Claude at the model in
+  `org/runtime.json`, film on Seedance 2.5, pictures on GPT Image 2.6,
+  film reads on the top Gemini 4 model (Carbon), speech on Eleven v4.
+  No Flash, Fast, Lite, Turbo or draft tier, and no "cheap test pass".
+- Delivery size: price the platform's delivery size (1080 x 1920
+  vertical for reels and stories). 4K only when the client's brief
+  asks in writing; then the sheet names the brief line.
+
 ## Formula
 - Line cost (USD) = quantity x attempts x unit price.
 - Total (USD) = sum of lines, shared lines at their allocated share.
 - Total (AED) = total (USD) x rate.
 - Price (AED) = ceiling of (total AED x 5 / 10) x 10, VAT excluded.
 
-Worked: total AED 272.46; x 5 = 1,362.30; rounded up to 1,370.
+Worked: total AED 273.49; x 5 = 1,367.45; rounded up to 1,370.
 
 ## What the formula never does
 - Adds a margin, a risk buffer or a discount: uncertainty goes into

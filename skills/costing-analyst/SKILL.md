@@ -44,7 +44,11 @@ what leaves the agency.
    at cost, never multiplied, never inside the total.
 7. **State the mix at the top**: so it can be changed in one place;
    show how the price moves for all pictures and all films.
-8. **Re-estimate on change**: a new package, a new rate or a new mix
+8. **Best model, delivery size** (owner, LEDGER 4db, 4dc): cost every
+   step on the best model for its kind, never a cheap or draft one;
+   price at the platform's delivery size, never 4K unless the
+   client's brief asks for it in writing.
+9. **Re-estimate on change**: a new package, a new rate or a new mix
    makes a new sheet; flag a client whose monthly spend runs more than
    20% over the sheet [judgment].
 

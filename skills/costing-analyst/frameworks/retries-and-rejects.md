@@ -22,7 +22,7 @@ again; a rejected output was paid for and is discarded.
 - Voice-over (ElevenLabs): 3 takes per line, per language
   ([ElevenLabs](../../elevenlabs/SKILL.md), pricing).
 - Music and sound: 2 takes, whole minutes billed.
-- Film read (Gemini): 2 reads per film, draft and cut.
+- Film read (Gemini 4 Carbon): 2 reads per film, rough and cut.
 - Claude runs: the 1.3 multiplier in [budgets](token-budgets.md).
 
 ## Rejected outputs by cause

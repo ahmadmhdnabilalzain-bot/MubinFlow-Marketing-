@@ -39,10 +39,10 @@ Worked: Copywriter 40 / 4: (320 + 160) / 1,000 = 0.48; x 1.3 = USD
 0.624. A picture post's shared runs plus its own: about USD 4.0; a
 film post's: about USD 5.6 [judgment].
 
-## When a different model is used
-A worker briefed on Sonnet 5.5 costs about a quarter per token
-(input 2, output 10 [S1]); price that line at its own model and say
-which. Never assume a cheaper model than `org/runtime.json` gives.
+## Model for every run
+Price every run at the model `org/runtime.json` gives; never assume a
+cheaper or draft model (LEDGER 4db). A change in that file changes
+the line and the sheet.
 
 ## Failure modes
 - A budget copied for a different pack size: pack files grow; re-read

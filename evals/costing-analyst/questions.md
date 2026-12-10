@@ -73,3 +73,13 @@ frameworks/shared-and-fixed-costs.md.
 ### Q16
 What is the revision multiplier on Claude runs? 1.3 `[judgment]`.
 File: frameworks/token-budgets.md.
+
+### Q17
+Which model is used for a film read, and why not Hydrogen? Gemini 4
+Carbon; every step is costed on the best model for its kind (4db).
+File: frameworks/method-and-formula.md.
+
+### Q18
+At which size is a film priced, and when is 4K allowed? The platform's
+delivery size; 4K only when the client's brief asks in writing (4dc).
+File: frameworks/method-and-formula.md.

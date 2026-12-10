@@ -18,7 +18,7 @@ USD 1 = AED 3.6725 [unverified], 2026-12-10. Excluding VAT.
 - Claude, monthly plan and report: 4.16 (Fable 5.2)
 - Higgsfield stills 85.5 attempts at 0.0860: 7.36 (GPT Image 2.6)
 - Higgsfield film 160 s kept x 2.0 at 0.1177: 37.66 (Seedance 2.5)
-- Gemini film reads x16: 0.34 (Gemini 4 Hydrogen)
+- Gemini film reads x16: 0.90 (Gemini 4 Carbon)
 - ElevenLabs voice, 15840 chars at 0.08 per 1,000: 1.27 (Eleven v4)
 - ElevenLabs music, 16 takes at 0.15: 2.40 (whole minutes)
 - ScrapeCreators, 200 credits at 0.00188: 0.38
@@ -26,14 +26,14 @@ USD 1 = AED 3.6725 [unverified], 2026-12-10. Excluding VAT.
 - Cloudflare and hosting share (20 over 10): 2.00 ([judgment])
 - RunPod GPU time, none in this mix: 0.00
 
-Total: USD 137.64. In AED: 505.47.
-Times five: AED 2,527.36. Selling price, rounded up to AED 10:
-**AED 2,530** a month, excluding VAT.
+Total: USD 138.20. In AED: 507.53.
+Times five: AED 2,537.65. Selling price, rounded up to AED 10:
+**AED 2,540** a month, excluding VAT.
 
 ## How the price moves
 - All pictures and carousels (9 and 8): AED 1,520.
-- As assumed: AED 2,530.
-- All 17 films: AED 3,680.
+- As assumed: AED 2,540.
+- All 17 films: AED 3,700.
 
 ## Apart, at cost, not multiplied
 - Ad spend: client's own. Permits, licences, printing: none.
@@ -46,4 +46,4 @@ Times five: AED 2,527.36. Selling price, rounded up to AED 10:
 
 ## Re-estimate when
 The mix, a rate, or the client count changes; flag a month more
-than 20% over: actual above USD 165.16.
+than 20% over: actual above USD 165.84.
