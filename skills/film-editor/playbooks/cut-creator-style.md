@@ -77,6 +77,11 @@ generated (`sound-pass` when it exists).
     action, spoken and written; a creator-style film that ends on a logo
     sting reads as an advertisement at the worst moment. [judgment]
 
+TikTok itself advises a DIY, not overly polished style, people such as
+creators, employees or customers, and text of 5 to 10 words a second at
+most [S2]. Treat 10 words a second as a ceiling no caption nears: the
+holds in [reading time](../frameworks/reading-time.md) are slower.
+
 ## Steps
 
 1. Read the brief and list the style cues it asks for, in its own words.

@@ -94,9 +94,10 @@ end 40. Overruns: +12, minus 4, +18, +4.
 ## Sync of a visible mouth (case B)
 
 - Human tolerance is uneven: sound ahead of the picture is noticed more
-  easily than sound behind it. A broadcast recommendation puts the
-  detectable limits at about 45 ms for sound early and about 125 ms for
-  sound late [unverified]. Working rule at 24 fps (one frame is 41.7 ms):
+  easily than sound behind it. ITU-R BT.1359 puts the detectable limits
+  at about 45 ms for sound early and 125 ms for sound late, and the
+  acceptable limits at about 90 ms and 185 ms [S22]. Working rule at 24
+  fps (one frame is 41.7 ms):
   a voice no earlier than 1 frame and no later than 3 frames against the
   mouth's movement. [judgment]
 - Sync is made at the closures: Arabic lips close for ب (b), م (m) and و
@@ -127,10 +128,8 @@ end 40. Overruns: +12, minus 4, +18, +4.
    never less than the Arabic hold ([reading time](reading-time.md)).
 3. Use the stricter of the phone limit (about 14 characters a second,
    24 to 28 characters a line) and the television limit for subtitles:
-   Netflix's Arabic guide sets 42 characters a line [S3] and its reading
-   speed for adult programmes at 23 characters a second [unverified],
-   which differs from the 20 stated elsewhere in the pack: the phone
-   limit governs for vertical film either way.
+   Netflix's Arabic guide sets 42 characters a line and 20 characters a
+   second for adults [S3]. The phone limit governs vertical film.
 4. Text baked into generated pictures cannot be translated; if a shot has
    garbled or source-language text in frame, cover it, crop it, or return
    the shot, as in the source version.

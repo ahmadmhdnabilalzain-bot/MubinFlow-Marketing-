@@ -80,6 +80,6 @@ To measure in the first real job:
 - the share of Arabic phrases that overrun their slot, to replace the
   judgement figures with a measured one.
 
-Not sourced on a primary page: the sound-to-vision timing limits and the
-Arabic subtitle reading speed. The live web was not reachable during
-this build, so both carry `[unverified]` in the files.
+Sources read on 2026-12-10: ITU-R BT.1359 (S22), the TikTok creative
+page (S2) and Netflix's Arabic guide (S3: 20 characters a second for
+adults; a search excerpt that said 23 was not borne out).
