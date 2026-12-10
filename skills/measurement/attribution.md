@@ -134,6 +134,10 @@ budget because its platform claims a high ROAS either; run a holdout
   bookings are only attributed with call tracking, a "how did you hear
   about us" field or imported click ids.
 - Walled gardens report their own touches only.
+- Meta incremental attribution and the calibration multiplier are in
+  ppc-specialist frameworks/meta-automation-controls.md.
+- iOS installs use AdAttributionKit and SKAdNetwork postbacks: see
+  app-marketing skan-adattributionkit.md.
 - Data-driven models need volume and cannot be inspected [S70].
 - Modelled conversions are estimates [S78].
 - Last-touch and ads-platform reports reward the channel that closes,
