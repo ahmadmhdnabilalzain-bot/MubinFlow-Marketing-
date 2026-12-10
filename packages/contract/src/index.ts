@@ -154,6 +154,7 @@ export * from "./marketing-promises";
 export * from "./marketing-public-figures";
 export * from "./marketing-registry";
 export * from "./marketing-rhythm";
+export * from "./marketing-rights-record";
 export * from "./marketing-site-accounts";
 export * from "./marketing-site-address";
 export * from "./marketing-site-survey";

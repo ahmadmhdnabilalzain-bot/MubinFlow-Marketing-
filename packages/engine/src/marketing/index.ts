@@ -125,3 +125,5 @@ export * from "./taste-entries-gulf";
 export * from "./taste-lint-structure";
 export * from "./taste-lint";
 export * from "./taste-score";
+export * from "./rights-check";
+export * from "./rights-gate";
