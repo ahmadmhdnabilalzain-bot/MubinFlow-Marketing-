@@ -45,9 +45,9 @@ export function youtubeFigures(o: GoogleOptions & {
       + h.replace(/^@/, ""))}`);
   return {
     // YouTube is read where the key is stored and its header proved.
-    can: async (_c, p) => p === "youtube"
-      && (o.headerRead?.youtube ?? HEADER_READ.youtube.read) === true
-      && (await openKey(o.keys, "youtube")).ok,
+    can: async (_c, p) => p === "youtube" && (o.relay !== undefined
+      || ((o.headerRead?.youtube ?? HEADER_READ.youtube.read) === true
+        && (await openKey(o.keys, "youtube")).ok)),
     account: async (_c, a) => {
       const bad = only(a.platform, a.handle); if (bad) return bad;
       const r = await channel(reader(door), a.handle);

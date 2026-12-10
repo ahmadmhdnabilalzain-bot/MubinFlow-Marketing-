@@ -9,6 +9,7 @@ import { MAX_BYTES, makeFetchHttp, withTimeout, type Http } from
   "./http";
 import { openKey, type KeyConfig, type Service } from "./keys";
 import { HEADER_READ } from "./limits";
+import { viaRelay } from "./relay";
 
 export type GoogleOptions = {
   keys: KeyConfig;
@@ -23,6 +24,9 @@ export type GoogleOptions = {
   maxCalls?: number;
   /** Bytes of an answer that are read; 5,000,000 if unset. */
   maxBytes?: number;
+  /** The relay base (see relay.ts). Set: calls go to the relay, no key
+   * is opened or sent, and the header question is the relay's. */
+  relay?: string;
 };
 
 export type Reply = ReturnType<typeof refuse>
@@ -57,12 +61,14 @@ function scope(o: GoogleOptions, http: Http, max: number,
   const send = async (service: Service, method: "GET" | "POST",
     url: string, extra: Record<string, string>, body?: string,
     keyless = false): Promise<Reply> => {
-    const read = o.headerRead?.[service] ?? HEADER_READ[service].read;
+    const relay = o.relay;
+    const read = relay !== undefined
+      || (o.headerRead?.[service] ?? HEADER_READ[service].read);
     if (!read && !keyless) return refuse("not-offered",
       `google ${service} is refused: ${HEADER_READ[service].said}; the `
       + "key never goes in an address");
-    const k = keyless ? { ok: true as const, key: "" }
-      : await openKey(o.keys, service);
+    const k = keyless || relay !== undefined ? { ok: true as const,
+      key: "" } : await openKey(o.keys, service);
     if (!k.ok) return refuse("not-connected", k.message);
     if (k.key && url.includes(k.key)) return refuse("invalid-input",
       "an address that holds the key is not sent");
@@ -71,7 +77,8 @@ function scope(o: GoogleOptions, http: Http, max: number,
     n += 1;
     const headers = { ...extra, ...(k.key ? { "x-goog-api-key": k.key }
       : {}) };
-    return answer(service, await attempt(method, url, headers, body),
+    const to = relay === undefined ? url : viaRelay(relay, url);
+    return answer(service, await attempt(method, to, headers, body),
       k.key, o.keys.slots[service]?.name ?? service, bytes);
   };
   // A transport error's words are never passed on: they can hold a
