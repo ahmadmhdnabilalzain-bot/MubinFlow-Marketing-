@@ -3,27 +3,29 @@
 // arithmetic is not trusted; each figure that differs is named with
 // what was written and what the readings give.
 import type {
-  SocialPlatformWeek, SocialReportFigure,
+  MarketingSocialPlatformWeek, MarketingSocialReportFigure,
 } from "./social-report-types";
 
-export const SOCIAL_CLAIM_MEASURES = ["total", "perDay", "daysRead",
+export const MARKETING_SOCIAL_CLAIM_MEASURES = ["total", "perDay", "daysRead",
   "base", "changePct"] as const;
-export type SocialClaimMeasure = (typeof SOCIAL_CLAIM_MEASURES)[number];
+export type MarketingSocialClaimMeasure =
+  (typeof MARKETING_SOCIAL_CLAIM_MEASURES)[number];
 
 /** One figure as the written report states it. */
-export type SocialClaim = { platform: string; figure: SocialReportFigure;
-  measure: SocialClaimMeasure; value: number };
+export type MarketingSocialClaim = { platform: string;
+  figure: MarketingSocialReportFigure;
+  measure: MarketingSocialClaimMeasure; value: number };
 
-export type SocialDifference = { platform: string;
-  figure: SocialReportFigure; measure: SocialClaimMeasure;
+export type MarketingSocialDifference = { platform: string;
+  figure: MarketingSocialReportFigure; measure: MarketingSocialClaimMeasure;
   written: number; computed: number | null; why: string };
 
 /** Per cent and rates are written to one or two places; a count must
  * match exactly. */
-const TOLERANCE: Record<SocialClaimMeasure, number> = { total: 0,
+const TOLERANCE: Record<MarketingSocialClaimMeasure, number> = { total: 0,
   daysRead: 0, perDay: 0.05, base: 0.05, changePct: 0.1 };
 
-function computedOf(w: SocialPlatformWeek, c: SocialClaim):
+function computedOf(w: MarketingSocialPlatformWeek, c: MarketingSocialClaim):
   { value: number | null; why: string } {
   const f = w.figures[c.figure];
   if (c.measure === "daysRead") return { value: w.daysRead, why: "" };
@@ -41,10 +43,10 @@ function computedOf(w: SocialPlatformWeek, c: SocialClaim):
 
 /** Compares the written report's figures with the computed weeks.
  * `ok` is true only when every claim matches and none is unfounded. */
-export function socialReportCheck(weeks: SocialPlatformWeek[],
-  claims: SocialClaim[]): { ok: boolean; checked: number;
-  differs: SocialDifference[] } {
-  const differs: SocialDifference[] = [];
+export function marketingSocialReportCheck(weeks: MarketingSocialPlatformWeek[],
+  claims: MarketingSocialClaim[]): { ok: boolean; checked: number;
+  differs: MarketingSocialDifference[] } {
+  const differs: MarketingSocialDifference[] = [];
   for (const c of claims) {
     const w = weeks.find((x) => x.platform === c.platform);
     if (!w) {
@@ -64,8 +66,8 @@ export function socialReportCheck(weeks: SocialPlatformWeek[],
 }
 
 /** The refusal line for a check that failed, naming each figure. */
-export const socialReportCheckLine = (r: ReturnType<
-  typeof socialReportCheck>) => r.differs.map((d) =>
+export const marketingSocialReportCheckLine = (r: ReturnType<
+  typeof marketingSocialReportCheck>) => r.differs.map((d) =>
   `${d.platform} ${d.figure} ${d.measure}: written ${d.written}, `
   + `${d.computed === null ? "not given" : `readings ${d.computed}`}`
   + ` (${d.why})`).join("; ");

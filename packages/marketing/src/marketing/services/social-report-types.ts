@@ -6,24 +6,26 @@
 import type { MarketingDayFigure } from "@payroll/contract";
 
 /** Figures that add up over days. Followers is a level, treated apart. */
-export const SOCIAL_REPORT_FLOWS = ["reach", "views", "profileVisits",
+export const MARKETING_SOCIAL_REPORT_FLOWS = ["reach", "views", "profileVisits",
   "likes", "comments", "shares", "saves", "interactions",
   "linkTaps"] as const satisfies readonly MarketingDayFigure[];
-export type SocialReportFlow = (typeof SOCIAL_REPORT_FLOWS)[number];
-export type SocialReportFigure = SocialReportFlow | "followers";
+export type MarketingSocialReportFlow =
+  (typeof MARKETING_SOCIAL_REPORT_FLOWS)[number];
+export type MarketingSocialReportFigure =
+  MarketingSocialReportFlow | "followers";
 
 /** Days a week, and weeks a baseline, need before they count. */
-export const SOCIAL_REPORT_MIN_DAYS = 4;
-export const SOCIAL_REPORT_BASE_WEEKS = 4;
-export const SOCIAL_REPORT_MIN_BASE_WEEKS = 2;
+export const MARKETING_SOCIAL_REPORT_MIN_DAYS = 4;
+export const MARKETING_SOCIAL_REPORT_BASE_WEEKS = 4;
+export const MARKETING_SOCIAL_REPORT_MIN_BASE_WEEKS = 2;
 
 /** One day as the roll-up reads it. */
-export type SocialDay = { day: string; state: "read" | "failed";
+export type MarketingSocialDay = { day: string; state: "read" | "failed";
   figures?: Partial<Record<MarketingDayFigure,
     number | { notGiven: string }>> | undefined };
 
 /** The client's own earlier weeks a figure is set against. */
-export type SocialBase = {
+export type MarketingSocialBase = {
   /** The weeks used, oldest first. */
   weeks: string[];
   /** The days read in those weeks, and the total over them. */
@@ -34,25 +36,25 @@ export type SocialBase = {
   rate: number;
 };
 
-export type SocialChange = { pct: number; direction: "up" | "down"
+export type MarketingSocialChange = { pct: number; direction: "up" | "down"
   | "level" } | { pct: null; why: string };
 
-export type SocialFigure =
+export type MarketingSocialFigure =
   | { state: "not-given"; why: string }
-  | { state: "given"; figure: SocialReportFigure;
+  | { state: "given"; figure: MarketingSocialReportFigure;
     /** The week's total; for followers, the net gain of the week. */
     total: number; days: number;
     /** Total over days read; for followers, the same as total. */
-    rate: number; base?: SocialBase; change: SocialChange };
+    rate: number; base?: MarketingSocialBase; change: MarketingSocialChange };
 
-export type SocialPlatformWeek = {
+export type MarketingSocialPlatformWeek = {
   platform: string; week: string; daysRead: number;
   daysMissing: string[]; enough: boolean;
-  figures: Partial<Record<SocialReportFigure, SocialFigure>>;
+  figures: Partial<Record<MarketingSocialReportFigure, MarketingSocialFigure>>;
 };
 
 /** Monday to Sunday of an ISO week, as dates. */
-export function socialWeekDays(week: string): string[] {
+export function marketingSocialWeekDays(week: string): string[] {
   const m = /^(\d{4})-W(\d{2})$/.exec(week);
   if (!m) return [];
   const jan4 = new Date(Date.UTC(Number(m[1]), 0, 4));
@@ -63,8 +65,8 @@ export function socialWeekDays(week: string): string[] {
 }
 
 /** The ISO week a number of weeks before this one. */
-export function socialWeekBefore(week: string, n: number): string {
-  const first = socialWeekDays(week)[0];
+export function marketingSocialWeekBefore(week: string, n: number): string {
+  const first = marketingSocialWeekDays(week)[0];
   if (!first) return week;
   const d = new Date(Date.parse(`${first}T00:00:00Z`) - n * 7 * 864e5);
   const t = new Date(d);
