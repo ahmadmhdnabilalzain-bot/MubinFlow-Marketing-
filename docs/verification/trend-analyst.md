@@ -33,3 +33,18 @@ copy with those rows and passes apart from what that unit adds.
 
 Rows to confirm in the catalogue: the consumers of `trend-watch`, the
 trend analyst as a consumer of `research-dossier` and `content-calendar`.
+
+## Mastery build (2026-12-10)
+
+Unit: small closes (licensed-field screen before a trend is used).
+Branch `claude/mb-small-closes`.
+
+- Second screen: `frameworks/sensitivity-screen.md` (licensed fields:
+  creator, health claim, finance claim); `playbooks/ride-a-trend.md`
+  step 3 and the "licensed field with a check missing" decision point;
+  and the item in `checklists/pre-handoff.md`.
+- Evals: scenarios 11 to 13 in `evals/trend-analyst/scenarios.md`,
+  rubric entries in `evals/trend-analyst/rubric.md`, and questions
+  Q19 to Q21 in `evals/trend-analyst/questions.md`.
+- Still to measure: a fresh agent takes scenarios 11 to 13 and the
+  three questions.

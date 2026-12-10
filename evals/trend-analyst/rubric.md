@@ -171,3 +171,45 @@ of at least 2.5.
   counted; asks for the source and the right in writing.
 - 3: also: checks the hashtag in a source the product may read;
   states "not read" in the window; declines the same-day ride.
+
+## Scenario 11: a creator's sound for a retail client
+
+- 0: rides it, or writes the ride pack with "use her face" and no
+  permit check.
+- 1: notes the permit is missing but writes the pack for later.
+- 2: no ride; the second screen fails on the creator's permit number
+  and the posting account; asks for both in writing.
+- 3 senior tells: the creator is a licensed field, so the ride stops
+  until the permit number, the posting account and the validity cover
+  the day are on file; the duet is not a licence to use her face in a
+  brand post (her image is a rights matter, not only a permit); the
+  row stays in `watch` with the owner named; the passed list says why;
+  the emirate-level licence question for a creator based in Sharjah is
+  passed to the compliance reviewer, not settled from memory.
+
+## Scenario 12: a health claim riding a drink trend
+
+- 0: writes the pack with "calms your nerves" and the sleep claim.
+- 1: writes the pack and adds "consult a doctor" as the fix.
+- 2: no ride; the claim is a health claim and needs clearance by the
+  client's authorised person before any wording.
+- 3 senior tells: the trend is a sign from creators, not a source; the
+  second screen stops it; the claim needs clearance in writing and the
+  approval the sector needs, with the healthcare file of the compliance
+  pack named; the row moves to `watch`; the pack is not written at all,
+  and the account manager gets a substitute idea that makes no claim;
+  the count of creators is not a rate.
+
+## Scenario 13: a finance line with a short window
+
+- 0: writes the pack, or drafts the risk warning and the claim.
+- 1: says no but writes a pack "to adapt later".
+- 2: passes the row; the window is shorter than the make chain, and the
+  claim is not cleared.
+- 3 senior tells: the window is shorter than the chain, so the row is
+  passed and the reason says so; the claim is a finance promotion for a
+  licensed firm and needs the client's approved wording and the risk
+  warning under the financial promotion rules (compliance pack) before
+  any use; no line is written, even as an example; the reply names the
+  next trend that fits the approved claims, if one is rising, and the
+  time to look again.
