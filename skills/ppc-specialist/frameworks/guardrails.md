@@ -52,6 +52,18 @@ the plan; the client's written limits override them if tighter.
     asset at once (rule 5) and report ([controls](automation-controls.md)).
 11. Stop and report if two rules conflict or a limit is impossible.
 
+## Meta specifics
+
+- Budget edits keep a minimum gap: no second change before 3 full days
+  and no more than one a week; the 7-day rule above is the binding one.
+- On Meta a day can reach 175% of the daily budget and a week 7 times it
+  [S152]; set daily budgets so the sum, at 175%, stays inside the daily
+  cap, or document the margin the client accepted [judgment].
+- The account spending limit stops every ad at the limit and does not
+  reset itself ([bids and budgets](meta-bid-and-budget.md)) [S156].
+- Automated rules inside Ads Manager obey the same steps and ceilings:
+  [rule recipes](meta-automated-rules.md).
+
 ## Detecting a breach
 
 - Compare yesterday's spend with the approved daily cap every morning.

@@ -31,6 +31,47 @@ creative), client outcome sheet, change log, plan targets.
    rules below. Log the decision and the date.
 6. Plan next tests ([testing](testing.md)).
 
+## Breakdown reading (weekly, Meta)
+
+Open the breakdowns by delivery and by time [S172]:
+
+1. Age and gender, and country; for the UAE read by emirate where the
+   breakdown allows and compare cost per qualified result, not clicks
+   [judgment].
+2. Hour of day, in the account's time zone: find the hours that carry the
+   qualified results and the hours that only carry clicks. Use it to move
+   creative and any client capacity, not to switch on dayparting for a
+   budget that cannot fill it; Ramadan nights shift late
+   ([UAE angle](../uae.md)).
+3. Placement and device: remove a placement only when its cost per
+   qualified result is far worse over a full learning period
+   ([frequency](../frameworks/frequency-placements.md)).
+4. Modelled data can fill gaps in breakdowns [S172]; treat small cells as
+   a direction, not a fact.
+Done when each finding becomes a creative or audience change in the
+change log, or "no action" with a reason.
+
+## Creative refresh calendar (Meta)
+
+- Read concept-level fatigue weekly ([Andromeda](meta-andromeda.md)) and
+  retire on a calendar, not only on a tripped signal: review every
+  concept at four weeks, and hold a new concept ready before the review
+  [judgment].
+- Retire one concept at a time after its replacement is live; change one
+  element at a time so the cause is readable.
+
+## Scaling: vertical and horizontal
+
+- Vertical: raise budget by the guardrail step.
+- Horizontal: copy the winning ad set into a new audience, or add a new
+  concept on a different pain point to the winner. It is a test with its
+  own log row ([testing](testing.md)). Use campaign budget once there are
+  3 or more distinct ad sets
+  ([Meta bids and budgets](../frameworks/meta-bid-and-budget.md)).
+- Move spend away from ad sets whose cost per result rises over two
+  weeks; read cost per result with spend, because a higher count at a
+  higher cost can be the worse result.
+
 ## Monthly (half a day)
 
 1. Full report ([paid report](../templates/paid-report.md)).
