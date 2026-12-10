@@ -26,9 +26,9 @@ offers, the check, and who confirms.
    person for motion. B-roll is generated only where no true product,
    place or person is needed (`video-production`, `ai-video.md`).
 4. Voice-over and dubbing: you for the voice asset (ElevenLabs, the host's
-   dubbing for Arabic `ara`) [S31]; the Sound Designer owns the mix.
-   Check: transcript diff against the approved script; a native Gulf
-   listener for Arabic (Sound Designer's native test sheet).
+   dubbing for Arabic `ara`) [S31]; the Sound Designer owns the mix. Check:
+   transcript diff against the approved script; the attested-usage voice step
+   for Arabic (Sound Designer's attested-usage sheet).
 5. Lip sync and talking heads: you (Sync Lipsync 3, Intone) after the
    voice is accepted [S31]. Check: mouth against the audio at 3 points; no
    second face moving; mode cut_off or silence, not bounce.

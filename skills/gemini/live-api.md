@@ -88,10 +88,10 @@ setup so the system prompt stays on the server [S35].
 
 ## Arabic and Gulf use
 
-- Arabic (`ar`) is on the supported list of 99 languages; the overview
-  page says 70 [S31][S32]. Neither page names Gulf dialects: audition
-  voices with a native speaker before any client sees one
-  (`arabic-and-gulf.md`) [judgment].
+- Arabic (`ar`) is on the supported list of 99 languages; the overview page says
+  70 [S31][S32]. Neither page names Gulf dialects: pass voices through the
+  attested-usage voice step before any client sees one (`arabic-and-gulf.md`)
+  [judgment].
 - Set `language_code` (BCP-47) or the voice defaults to `en-US`
   conditioning, which can override an accent in the prompt [S32].
 - Put brand names and Arabic names in `custom_vocabulary` for input

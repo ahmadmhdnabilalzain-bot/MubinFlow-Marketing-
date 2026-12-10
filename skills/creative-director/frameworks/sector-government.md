@@ -73,11 +73,11 @@ audiences at once: the public, and a chain of senior reviewers.
 - Arabic leads: official copy is written in Modern Standard Arabic
   and reviewed by an Arabic editor; English follows. The English is
   not a literal translation; see the copywriter sector file.
-- The audience is the whole resident base: Emiratis, long-term
-  Arabic speakers, and large Asian and Western communities. Service
-  campaigns often need Urdu, Hindi, Malayalam, Tagalog or Bangla
-  versions; ask the entity for its language list and test with one
-  native speaker per language [judgment].
+- The audience is the whole resident base: Emiratis, long-term Arabic speakers,
+  and large Asian and Western communities. Service campaigns often need Urdu,
+  Hindi, Malayalam, Tagalog or Bangla versions; ask the entity for its language
+  list and test each language by the attested-usage method (two blind reads, a
+  back-translation, two dated public sources per phrase) [judgment].
 - Older and lower-literacy audiences: voice, symbols and short
   steps beat text. Test in a place they use, not a meeting room.
 - Gender and dress in imagery follow national custom; avoid

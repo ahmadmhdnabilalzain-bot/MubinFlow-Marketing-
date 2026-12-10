@@ -126,5 +126,5 @@ renders left to right as a single run.
 
 ## If results are bad, check first
 
-Ask a native Arabic reader of the target audience to read the export
-aloud; any hesitation points at joins, order or numerals.
+Take a Gemini read-back of the export (the transcript must match the approved
+text letter by letter); any mismatch points at joins, order or numerals.

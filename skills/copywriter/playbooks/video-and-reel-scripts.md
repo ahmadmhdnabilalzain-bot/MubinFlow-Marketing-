@@ -45,10 +45,10 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
 9. **Claims and policy**: demonstration scenes are claims too (a "5
    minute fix" must take five minutes on camera). Run the
    [checklist](../checklists/claims-and-policy.md).
-10. **Arabic**: write the Arabic script in Arabic; choose dialect by
-    the character: MSA for a presenter or ad voice, Khaleeji for a
-    local customer character, always read aloud by a native speaker
-    ([Arabic craft](../frameworks/arabic-craft.md)).
+10. **Arabic**: write the Arabic script in Arabic; choose dialect by the
+    character: MSA for a presenter or ad voice, Khaleeji for a local customer
+    character, always put through the attested-usage voice step ([Arabic
+    craft](../frameworks/arabic-craft.md)).
 
 ## Sound-off test
 
@@ -65,7 +65,7 @@ the voice-over.
   captions.
 - **UGC style vs polished**: UGC style for stage 1 to 2 prospecting;
   polished for brand and stage 4 to 5 [judgment].
-- **Humour**: only if the voice guide permits and a native reviewer
+- **Humour**: only if the voice guide permits and the attested-usage check
   confirms it travels across nationalities in the UAE audience.
 - **Trending audio**: leave to the Social Media Manager; licensing
   differs for ads.

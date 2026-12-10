@@ -29,9 +29,9 @@ them and what to do when an entry is missing.
 3. The article: write "Al Rashid", "Al-Rashid" or "Rashid" as the
    person does. The sound changes before sun letters (ar-Rashid) but
    the spelling does not. [judgment]
-4. Letters that vary in Latin: ق (Q, G or K), ج (J, G or Y in Gulf
-   speech), خ (Kh), غ (Gh), ع and ء (an apostrophe, A or nothing).
-   Ask the client's reader; do not guess from the Arabic. [judgment]
+4. Letters that vary in Latin: ق (Q, G or K), ج (J, G or Y in Gulf speech), خ
+   (Kh), غ (Gh), ع and ء (an apostrophe, A or nothing). Ask the client how it
+   writes the name; do not guess from the Arabic. [judgment]
 5. Places: use the form on the street and permit signs, which the
    client's own documents also use. Dubai's Jumeirah is written
    جميرا in Arabic.

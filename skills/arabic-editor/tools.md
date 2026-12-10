@@ -25,8 +25,8 @@ its limits and its pitfalls.
   Pitfall: a verdict of "agree" with level 4 findings open.
 - **signoff_decide**: not the editor's tool in practice. The creative
   director signs the brand sheet; the editor signs nothing it reviews.
-- **escalate**: raises a level 1 finding, a disputed level 2 or 3, or a
-  question only the client's reader can settle, to the creative
+- **escalate**: raises a level 1 finding, a disputed level 2 or 3, or a question
+  only the client or the attested-usage check can settle, to the creative
   director or, for the client, through the account manager.
 - **task_update** and **release_request**: record progress; the
   sheet's release is requested for a person to make.
@@ -53,8 +53,8 @@ its limits and its pitfalls.
   sounds. It reads the script, the transcript and the viewer's report.
 - Seeing the shaping of letters on a platform: a person confirms from
   the platform's preview.
-- A native reader: the client's reader, reached through the account
-  manager.
+- A native reader: none is used. The gulf-reader's attested-usage check
+  (`../gulf-reader/frameworks/attested-usage.md`) stands in.
 
 ## Pitfalls
 

@@ -22,8 +22,9 @@ cut.
    never cut inside a code-switched phrase.
 5. A bilingual film is two timings, not one: Arabic holds longer; re-time
    rather than stretch the picture.
-6. A person who reads Arabic confirms every Arabic line on screen and the
-   voice before release; you list each one.
+6. Every Arabic line on screen and the voice pass the gulf-reader's
+   attested-usage check (`../gulf-reader/frameworks/attested-usage.md`) before
+   release; you list each one.
 7. Digits: follow the client's brand sheet (Arabic-Indic or Western) and use
    one style in the whole film.
 

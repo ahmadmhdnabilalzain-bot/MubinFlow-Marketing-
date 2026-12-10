@@ -29,9 +29,9 @@ file holds only the consequences for editing Arabic.
   the dialect rule's exact scope is not on a regulator page read.
   [unverified] Ask the account manager to check the current rule before
   a client's plan uses it. See the registers framework.
-- Emirati spoken Arabic is far enough from the written standard to be a
-  barrier for young readers. [S20] A voice meant to sound local needs
-  a native reader's ear, and the editor cannot supply one.
+- Emirati spoken Arabic is far enough from the written standard to be a barrier
+  for young readers. [S20] A voice meant to sound local passes the
+  attested-usage voice step, and the editor cannot hear it.
 
 ## Digits and the calendar
 

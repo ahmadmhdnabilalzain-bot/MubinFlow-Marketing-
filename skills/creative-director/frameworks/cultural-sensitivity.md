@@ -95,8 +95,8 @@ or counsel before acting.
 
 - Show dress that fits the setting and audience; avoid imagery that
   could read as immodest in a general-audience ad.
-- The left hand, shoe soles and thumbs-up can read badly in some
-  contexts; check hand gestures with a native reviewer [judgment].
+- The left hand, shoe soles and thumbs-up can read badly in some contexts; check
+  hand gestures against attested Gulf use [judgment].
 - Mixed-gender intimacy, alcohol and pork are out for consumer
   creative unless the client's licence and audience clearly allow it,
   and alcohol advertising is barred anyway [S29].
@@ -110,16 +110,17 @@ or counsel before acting.
   nationalities across a campaign, never as props.
 - Avoid shorthand: the maid, the labourer, the sheikh. Show
   professionals, families and customers in ordinary roles.
-- Language: Modern Standard Arabic for institutional tone, Khaleeji
-  for warmth; mixed English-Arabic only if the audience speaks that
-  way. A native reviewer reads all Arabic.
+- Language: Modern Standard Arabic for institutional tone, Khaleeji for warmth;
+  mixed English-Arabic only if the audience speaks that way. All Arabic passes
+  the attested-usage check.
 - Accessibility: show disability without pity; caption video.
 
 ## Review procedure
 
 1. Run the [cultural checklist](../checklists/cultural-review.md).
-2. Ask a native reviewer from the audience to read the Arabic and
-   look for unintended meaning. Done when their note is on file.
+2. Run the gulf-reader's attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`) on the Arabic and look for
+   unintended meaning. Done when the sheet is on file.
 3. Escalate to the managing director anything that touches religion,
    a national symbol or a public figure.
 
@@ -133,6 +134,6 @@ or counsel before acting.
 
 ## Failure modes
 
-- Reviewing only the English. Detect: no Arabic reviewer named.
+- Reviewing only the English. Detect: no attested-usage sheet.
 - "Respectful" symbol use that is still unauthorised. Detect: the
   flag or emblem appears anywhere in the asset.

@@ -37,8 +37,8 @@ presenter. The review comes before any sound exists.
 
 ## Decisions
 
-- Register: write msa unless the sheet says a Gulf voice is
-  approved by the client's reader; "dialect not verified" otherwise.
+- Register: write msa unless the sheet says a Gulf voice is approved by the
+  attested-usage voice step; "dialect not verified" otherwise.
 - A name the sheet lacks: ready only after the entry is added and
   confirmed; do not guess a reading.
 - Script too long for the slot: cut, do not speed up; length numbers

@@ -21,9 +21,9 @@ and a person goes live and moderates.
    Creative Director's route)? Same-day does not skip sign-off; it shortens
    the turn. Public, paid or sent to real people is prepared for a
    person's release (SKILL.md).
-3. Is there someone who reads Arabic on call? If not, burned Arabic text
-   uses only approved lines from the `copy-deliverable`; free Arabic
-   captions wait or go English-only [judgment].
+3. Can the attested-usage check run today? If not, burned Arabic text uses only
+   approved lines from the `copy-deliverable`; free Arabic captions wait or go
+   English-only [judgment].
 4. Do permits and consent cover filming there? A mall, hotel or public
    site has its own rules and a crowd is not a release
    ([compliance](../../compliance/SKILL.md): outdoor and site permits,

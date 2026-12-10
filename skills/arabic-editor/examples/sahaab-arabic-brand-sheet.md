@@ -141,11 +141,11 @@ All names are fictional.
   (#عيادة_سحاب); no tag names a treatment outcome.
 
 ## Client confirmation
-- Reader: Faisal, operations manager, with the medical director for
+- Confirmed by: Faisal, operations manager, with the medical director for
   medical terms.
 - Method: One written review of the sheet, then the director's reply on
   the regulated terms.
-- Only their reader can settle:
+- Only the client or the check can settle:
   - The licence wording of the injectables term.
   - How the clinic's name is said in a voice-over.
 
@@ -161,4 +161,4 @@ All names are fictional.
 | `creative-director` | Hold the sheet as the Arabic rule | 2026-12-11 |
 | `crm-email-specialist` | Subject lines and address form | 2026-12-14 |
 | `ppc-specialist` | Ad text and prices as written | 2026-12-14 |
-| `account-manager` | Chase the clinic's reader | 2026-12-14 |
+| `account-manager` | Chase the clinic for the names | 2026-12-14 |

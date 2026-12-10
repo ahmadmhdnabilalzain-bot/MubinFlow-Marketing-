@@ -19,13 +19,12 @@ drafts Arabic replies to comments, messages or reviews.
    wrote and means: the language, the register, the mood. Done when
    the line is written; where a dialect word, sarcasm or a religious
    phrase makes it unclear, mark it "person to confirm".
-2. **Check the match**: the reply answers in the customer's language
-   and in the register the brand sheet gives for that channel, and
-   mirrors the customer's meaning and warmth, not their dialect words
-   (no Gulf line without a native reader, see the registers
-   framework). It offers the other language in one line. Done when
-   language and register match the sheet and the warmth matches the
-   customer.
+2. **Check the match**: the reply answers in the customer's language and in the
+   register the brand sheet gives for that channel, and mirrors the customer's
+   meaning and warmth, not their dialect words (no Gulf line that has not passed
+   the attested-usage check, see the registers framework). It offers the other
+   language in one line. Done when language and register match the sheet and the
+   warmth matches the customer.
 3. **Check the reply** as written copy (names, numbers, spelling,
    address). Done when the written-copy steps pass for it.
 4. **Check the limits**: a complaint, a medical, legal, tax or

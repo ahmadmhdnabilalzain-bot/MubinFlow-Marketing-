@@ -1,7 +1,7 @@
 # Checklist: Arabic review
 
-Run before submitting anything with Arabic, preferably with a native
-Gulf reader.
+Run before submitting anything with Arabic, with the gulf-reader's
+attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
 
 ## Language
 
@@ -42,8 +42,8 @@ Gulf reader.
 
 - [ ] Facts, prices and dates match the English version.
 - [ ] Greeting matches the occasion and the season (see `uae.md`).
-- [ ] Nothing offends religious or national sensitivities; native
-      reviewer confirmed.
+- [ ] Nothing offends religious or national sensitivities; attested-usage check
+      passed.
 - [ ] English gloss attached for each Arabic field.
 - [ ] Reviewer name, role and date recorded, or "not reviewed" with the
       risk.

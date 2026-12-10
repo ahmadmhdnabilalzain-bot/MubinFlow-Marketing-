@@ -1,4 +1,4 @@
-# Playbook: native Arabic review and the client's Arabic results log
+# Playbook: Arabic review by attested usage and the results log
 
 Trigger: any Arabic page, flow, ad landing or test variant; or a
 claim that Arabic converts better or worse. Output: a review note and
@@ -9,7 +9,7 @@ hours per page.
 Why: published evidence on Arabic web conversion is thin, so
 [the evidence file](../frameworks/arabic-rtl-evidence.md) grades most
 claims C. The way to learn what works for this client's Arabic readers
-is a native review plus the client's own results, kept in one log.
+is an attested-usage review plus the client's own results, kept in one log.
 
 ## What a senior does and refuses
 
@@ -19,7 +19,9 @@ is a native review plus the client's own results, kept in one log.
   bilingual colleague's glance.
 - Never quotes a figure for what Arabic does to conversion; quotes
   the client's own log with its limits.
-- Refuses to ship Arabic that no native speaker has read.
+- Refuses to ship Arabic that has not passed the gulf-reader's
+  attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`).
 
 ## Review route, in order
 
@@ -35,23 +37,24 @@ is a native review plus the client's own results, kept in one log.
    editor's severity ranking sets what blocks release.
 3. The copywriter checks voice and transcreation when the text was
    written, not translated.
-4. A native reader from the audience reads the live page on a phone:
-   a client staff member, a recruited reader, or the client's
-   Arabic-speaking contact. Ask them to do the task aloud, then answer
-   three questions: what is this page for, what would you do next,
-   what sounds foreign or stiff. Five to six readers from the audience
-   suit most findings [S74][S75]; fewer is a lead.
-5. Ask about cost, trust and tone in the reader's words; note
+4. The gulf-reader's attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`) runs on the live
+   page text: two blind reads, a back-translation to English, and
+   two dated public sources for every dialect word, idiom and call to
+   action. If the client puts the page before its own audience, log
+   that as research; it does not replace the check.
+5. Ask about cost, trust and tone in the audience's words; note
    dialect cues (Gulf, Levantine, Egyptian) without ranking dialects.
 6. Record: each finding with severity, owner, fix and status. Send
    defects to the web-developer, language to the arabic-editor.
-7. After the fix, a second native read of the changed lines only.
+7. After the fix, run the attested-usage check again on the changed
+   lines only.
 
-Who is a native reviewer here: a person who reads Arabic as a first
-language and belongs to the audience (country, age, gender). A
-translator who does not use the product is not one. If nobody is
-available, write "native review not done" in the audit; do not infer
-it from the editor's pass.
+No native reader is used. A phrase found in no dated Gulf source is
+replaced; where the two reads differ and attestation does not settle
+it, the plainer Modern Standard line wins. If the check has not run,
+write "attested-usage check not done" in the audit; do not infer it
+from the editor's pass.
 
 ## The client's Arabic results log
 
@@ -87,7 +90,7 @@ For each entry:
 - Segment: Arabic-browser visitors, device mix, source mix:
 - Sessions, conversions, rate (Arabic):
 - Same-period English rate, if compared, and why it differs:
-- Native review: who (role), date, readers, severity of findings:
+- Attested-usage sheet: date, links, severity of findings:
 - arabic-editor review: date, sheet version:
 - Decision (ship, test, hold, revert) and who made it:
 - Grade (A, B, C) and the limit in one line:
@@ -102,7 +105,7 @@ finding to another client as a rule.
 Randomise by visitor inside the Arabic-browser segment, not by site
 language. Test one Arabic element at a time (headline, button,
 digits, form order). At small traffic use the
-[low-traffic](low-traffic-pages.md) method with native readers.
+[low-traffic](low-traffic-pages.md) method, with the check on each variant.
 
 ## Failure modes
 

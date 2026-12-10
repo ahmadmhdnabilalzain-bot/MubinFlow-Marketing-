@@ -2,10 +2,10 @@
 
 Verified: 2026-12-06
 
-Use to write, brief or review any Arabic copy for the UAE and Gulf.
-The test: a Gulf native reads it and does not sense a translation.
-Arabic text in this pack is written for natural Gulf reading; items
-marked `[unverified]` need a native reviewer's confirmation.
+Use to write, brief or review any Arabic copy for the UAE and Gulf. The test:
+the Gulf reads it and does not sense a translation, shown by attested use.
+Arabic text in this pack is written for natural Gulf reading; items marked
+`[unverified]` need the attested-usage check.
 
 ## Register: Modern Standard Arabic or Khaleeji
 
@@ -114,9 +114,9 @@ Options, in order of preference [judgment]:
 
 ## Arabic keywords and hashtags
 
-1. Search behaviour: most Arabic queries are long-tail and keyword
-   choice depends on the dialect of the audience; build the list with a
-   native speaker [S69].
+1. Search behaviour: most Arabic queries are long-tail and keyword choice
+   depends on the dialect of the audience; build the list from attested queries
+   [S69].
 2. Spelling variants (hamza on alef, alef maqsura vs ya, ta marbuta vs
    ha) affect matching and typed queries; write the standard form and
    ask the SEO Specialist to check variants in the keyword tool
@@ -127,10 +127,11 @@ Options, in order of preference [judgment]:
 
 ## Review procedure
 
-Use the [Arabic review checklist](../checklists/arabic-review.md). Done
-when a native Gulf reviewer has read each item without the English and
-signed it off, or the deliverable says no native review took place and
-lists the risk.
+Use the [Arabic review checklist](../checklists/arabic-review.md). Done when the
+gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`) has run on each item without
+the English and its sheet is filled in, or the deliverable lists what was not
+attested and the risk.
 
 ## Failure modes
 

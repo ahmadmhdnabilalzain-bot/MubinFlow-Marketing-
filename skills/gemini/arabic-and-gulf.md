@@ -23,11 +23,12 @@ what changes for Gemini [judgment unless tagged].
 1. Write prompts in English. Describe Arabic needs in English: "a
    storefront sign in Arabic reading ..." gives the model words it
    knows; paste the exact Arabic string inside quotation marks.
-2. Do not trust Arabic lettering in a generated film or picture. Arabic
-   is right to left, joined and shaped; a generator may reverse,
-   disconnect or invent letters. Treat any Arabic in the frame as
-   unverified until an Arabic reader has approved it, and prefer adding
-   it in the edit as live text.
+2. Do not trust Arabic lettering in a generated film or picture. Arabic is right
+   to left, joined and shaped; a generator may reverse, disconnect or invent
+   letters. Treat any Arabic in the frame as unverified until it has passed the
+   attested-usage check (the gulf-reader's attested-usage check
+   (`../gulf-reader/frameworks/attested-usage.md`)), and prefer adding it in the
+   edit as live text.
 3. Do not rely on Omni for Arabic speech. Use the product's voice route
    for Arabic lines and mix them in the edit.
 4. For a viewer reading Arabic speech or text, ask for a quote and its

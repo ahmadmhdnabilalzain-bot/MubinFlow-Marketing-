@@ -116,8 +116,8 @@ Entries are samples; copy the real ones from the client's system.
   first.
 - Forgetting states and errors. Catch: the states column must be
   filled.
-- An Arabic page that is a flipped English one with the same copy
-  lengths. Catch: Arabic mirrored note and native review.
+- An Arabic page that is a flipped English one with the same copy lengths.
+  Catch: Arabic mirrored note and attested-usage check.
 
 ## Worked example (fictional)
 

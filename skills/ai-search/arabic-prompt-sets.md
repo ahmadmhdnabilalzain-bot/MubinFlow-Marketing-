@@ -23,17 +23,18 @@ pilot [judgment]), write:
 
 1. English, plain ("best laser hair removal clinic in Dubai").
 2. Modern Standard Arabic, written as a person would type.
-3. Gulf colloquial, in Arabic script (a native reviewer writes it;
-   do not machine-convert MSA).
+3. Gulf colloquial, in Arabic script (each phrase attested in Gulf use through
+   the gulf-reader's attested-usage check
+   (`../gulf-reader/frameworks/attested-usage.md`); do not machine-convert MSA).
 4. Arabizi (Arabic in Latin letters and digits: "7abibi", "3ala").
 5. Mixed: Arabic sentence with an English brand or category word,
    which is how many Gulf users type [judgment].
 
-Add three modifiers where they fit the client: emirate or
-neighbourhood (Jumeirah, Al Reem), price or "open now", and a
-female-address or male-address form where the service is gendered.
-Done when each intent has all five forms, a native reviewer has
-signed the Arabic, and the sheet records the reviewer and date.
+Add three modifiers where they fit the client: emirate or neighbourhood
+(Jumeirah, Al Reem), price or "open now", and a female-address or male-address
+form where the service is gendered. Done when each intent has all five forms,
+the Arabic has passed the attested-usage check, and the sheet records the links
+and dates.
 
 ## Running it
 

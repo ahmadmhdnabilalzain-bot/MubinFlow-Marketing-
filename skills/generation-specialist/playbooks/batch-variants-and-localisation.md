@@ -39,12 +39,11 @@ Copywriter and Arabic Editor, the reserve.
    as a field, not by cropping a face or product [S31]. Test that the key
    area still sits in each placement's safe zone (`platform-specs`).
 7. Language is a separate asset, not a swap. Arabic is right-to-left: the
-   layout, the clean area and the voice change. The model never draws the
-   Arabic lettering; the Graphic Designer or editor places it. For voice,
-   make the Arabic voice-over its own asset, paced 2.5 to 3 words a
-   second, and re-run lip sync per language (the host's dubbing lists Arabic
-   `ara`; its quality is not proven here) [S31][S23]. A native Gulf
-   listener checks the Arabic.
+   layout, the clean area and the voice change. The model never draws the Arabic
+   lettering; the Graphic Designer or editor places it. For voice, make the
+   Arabic voice-over its own asset, paced 2.5 to 3 words a second, and re-run
+   lip sync per language (the host's dubbing lists Arabic `ara`; its quality is
+   not proven here) [S31][S23]. The Arabic passes the attested-usage voice step.
 8. Run a sample check, not a skim. Check 100 per cent of anchors, and a
    named sample of the variants (at least one in five, and every one that
    carries a person, a product label or a price). Done when the sheet shows

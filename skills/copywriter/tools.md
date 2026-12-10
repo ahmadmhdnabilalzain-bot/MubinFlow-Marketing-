@@ -8,10 +8,10 @@ respect. Limits for ad fields live in
 
 ## Grammar, style and readability
 
-- **Spell and grammar checkers**: set the language to English (UK).
-  Use them for typos, not for voice; they push toward generic text.
-  For Arabic, a checker catches spelling and spacing but not
-  naturalness; a native read is the check.
+- **Spell and grammar checkers**: set the language to English (UK). Use them for
+  typos, not for voice; they push toward generic text. For Arabic, a checker
+  catches spelling and spacing but not naturalness; the attested-usage check is
+  the check.
 - **Readability scoring** (Flesch-style): a smoke alarm. The Flesch
   formula weights word and sentence length only and is built for
  English. Do not set targets on it; it is no help for Arabic [judgment].
@@ -36,8 +36,8 @@ respect. Limits for ad fields live in
  Google may rewrite titles and snippets and sets no fixed length [S4][S5].
 - **SERP preview**: paste title and description to see truncation;
   confirm in the live result.
-- **Arabic keyword tools**: check variants in the tool the SEO
-  Specialist uses; verify spellings with a native speaker [judgment].
+- **Arabic keyword tools**: check variants in the tool the SEO Specialist uses;
+  verify spellings through the attested-usage check [judgment].
 
 ## Ad platform copy fields
 

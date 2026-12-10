@@ -51,14 +51,14 @@ use with no attribution on Starter and above [S12][S13].
 
 ## Example 2: Daleel Home Care, 20-second Arabic ad read (MSA)
 
-Job: a short audio ad for Abu Dhabi and Al Ain before the summer
-peak. Arabic voice-over in Modern Standard Arabic, a calm professional
-tone. Daleel is a service business; the owner (Khalid) approves the
-final file after a native reviewer.
+Job: a short audio ad for Abu Dhabi and Al Ain before the summer peak. Arabic
+voice-over in Modern Standard Arabic, a calm professional tone. Daleel is a
+service business; the owner (Khalid) approves the final file after the
+attested-usage voice step.
 
-Request: `eleven_v4`; language `ar`; form standard (the adapter refuses
-Gulf form); mp3; a voice a native listener approved on this script's
-first line (see [arabic-and-gulf.md](arabic-and-gulf.md)).
+Request: `eleven_v4`; language `ar`; form standard (the adapter refuses Gulf
+form); mp3; a voice whose first line passed the attested-usage voice step (see
+[arabic-and-gulf.md](arabic-and-gulf.md)).
 
 Script, 147 characters, no tags:
 
@@ -82,8 +82,8 @@ the family says it and that the register suits Abu Dhabi customers.
 Cost: 3 takes x 147 = 441 characters = USD 0.035 [S11]. Marketing is
 slowed when technician capacity is full: the audio is held, not re-made.
 
-Release: native-speaker approval, then Khalid. The agent marks the file
-`passes measures, needs listener` until both sign.
+Release: the attested-usage voice step, then Khalid. The agent marks the file
+`passes measures, needs voice step` until both sign.
 
 ## Example 3: Tharwa Advisory, 12-second LinkedIn audio clip
 

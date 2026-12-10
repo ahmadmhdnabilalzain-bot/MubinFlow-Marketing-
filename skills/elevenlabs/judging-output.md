@@ -37,8 +37,9 @@ natural volume with the picture:
 2. Stress: are the key words (offer, price, name) the ones stressed?
 3. Pace: could a tired viewer follow it at normal speed?
 4. Breaths and mouth noise: natural, or sticky and loud?
-5. Accent and register: right for the audience and the brand? For Arabic
-   a native speaker decides (see [arabic-and-gulf.md](arabic-and-gulf.md)).
+5. Accent and register: right for the audience and the brand? For Arabic the
+   attested-usage voice step decides (see
+   [arabic-and-gulf.md](arabic-and-gulf.md)).
 6. Emotion: does a tag or a setting make it sound sarcastic, tired or
    too happy for the message?
 7. Anything the voice does that a human would not.

@@ -160,8 +160,9 @@
 ## Questions for you
 - What does a refused parcel cost you in goods you can resell? It
   decides how hard we steer toward paying in advance.
-- Who should see the Arabic pages before they go live? Arabic
-  readers on the team or a friend of the shop.
+- Who should see the Arabic pages before they go live? Nobody on the team reads
+  Arabic natively, so the Arabic pages go through the attested-usage check
+  before they go live.
 - Is the gift box ready for December? The gift email waits for it.
 
 ## The choice
