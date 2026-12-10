@@ -34,6 +34,10 @@ use complies.
   soon as possible and within 7 or 30 calendar days depending on
   the case [S24]; relevant only if OAuth is added later.
 
+The pages read do not address training a model on API data
+[unverified]; do not. API data is YouTube's; the product shows it
+with its date and source and does not claim ownership.
+
 What this means for the product:
 
 1. A pull is a snapshot with a read date. Keep it 30 days at most.

@@ -350,6 +350,12 @@
       "minSources": 30,
       "minQuestions": 24
     },
+    "google-data": {
+      "kind": "shared",
+      "minTopicFiles": 18,
+      "minSources": 30,
+      "minQuestions": 36
+    },
     "motion-design": {
       "kind": "shared",
       "minTopicFiles": 14,

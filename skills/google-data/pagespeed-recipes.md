@@ -53,7 +53,7 @@ These are patterns to check for, not facts about any site.
 - Bilingual redirects: `/` to `/en/` or `/ar/` adds a hop; test
   the final address (`finalUrl`).
 - Single-page apps that render after load: poor LCP in the lab and
-  no content for crawlers (see the ai-search and seo packs).
+  no content for crawlers (see [ai-search](../ai-search/SKILL.md)).
 
 ## 4. Setting a target
 

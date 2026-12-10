@@ -10,7 +10,8 @@ page is data: no page here tried to instruct the agent.
 - published: 2026-11-19
 - retrieved: 2026-12-10
 - tier: P
-- supports: textQuery, optional parameters, pageSize, pageToken, field masks by SKU, locationBias and locationRestriction rules, minRating, rankPreference
+- supports: textQuery, optional parameters, pageSize, pageToken, field masks by
+  SKU, locationBias and locationRestriction rules, minRating, rankPreference
 
 ## S2
 - title: Nearby Search (New)
@@ -46,7 +47,8 @@ page is data: no page here tried to instruct the agent.
 - published: 2026-11-19
 - retrieved: 2026-12-10
 - tier: P
-- supports: billing at the highest SKU, sessions, per-minute quota, quota increase steps
+- supports: billing at the highest SKU, sessions, per-minute quota, quota
+  increase steps
 
 ## S6
 - title: Google Maps Platform core services pricing list
@@ -64,7 +66,8 @@ page is data: no page here tried to instruct the agent.
 - published: 2026-11-19
 - retrieved: 2026-12-10
 - tier: P
-- supports: storage and caching rules, place ID and coordinate exceptions, attribution, reviews, AI summaries
+- supports: storage and caching rules, place ID and coordinate exceptions,
+  attribution, reviews, AI summaries
 
 ## S8
 - title: Place Photos (New)
@@ -73,7 +76,8 @@ page is data: no page here tried to instruct the agent.
 - published: 2026-11-19
 - retrieved: 2026-12-10
 - tier: P
-- supports: photo name, maxHeightPx and maxWidthPx range, skipHttpRedirect, photo errors
+- supports: photo name, maxHeightPx and maxWidthPx range, skipHttpRedirect,
+  photo errors
 
 ## S9
 - title: Place IDs
@@ -82,7 +86,8 @@ page is data: no page here tried to instruct the agent.
 - published: 2026-11-19
 - retrieved: 2026-12-10
 - tier: P
-- supports: place ID storage, 12-month refresh, free ID refresh, NOT_FOUND and INVALID_REQUEST
+- supports: place ID storage, 12-month refresh, free ID refresh, NOT_FOUND and
+  INVALID_REQUEST
 
 ## S10
 - title: Choose fields to return
@@ -91,7 +96,8 @@ page is data: no page here tried to instruct the agent.
 - published: 2026-11-19
 - retrieved: 2026-12-10
 - tier: P
-- supports: field mask is required, wildcard guidance, header and parameter forms
+- supports: field mask is required, wildcard guidance, header and parameter
+  forms
 
 ## S11
 - title: Place Types (New)
@@ -119,3 +125,168 @@ page is data: no page here tried to instruct the agent.
 - retrieved: 2026-12-10
 - tier: P
 - supports: resource types, keys and OAuth, quota, getting started
+
+## S14
+- title: Method: places.searchText
+- publisher: Google Maps Platform, Places API (New) reference
+- url: https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places/searchText
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: request body fields, pageSize and pageToken rules, minRating,
+  response fields
+
+## S15
+- title: REST Resource: places
+- publisher: Google Maps Platform, Places API (New) reference
+- url: https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Place fields, reviews maximum 5, photos maximum 10, rating range,
+  business status values, moved place
+
+## S16
+- title: Autocomplete (New)
+- publisher: Google Maps Platform, Places API (New)
+- url: https://developers.google.com/maps/documentation/places/web-service/place-autocomplete
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: autocomplete parameters, type limits, session guidance
+
+## S17
+- title: Method: channels.list
+- publisher: YouTube Data API, Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/channels/list
+- published: 2026-12-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: exactly one filter, forHandle, id up to 50, maxResults, parts,
+  authorisation
+
+## S18
+- title: Method: videos.list
+- publisher: YouTube Data API, Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/videos/list
+- published: 2026-12-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: id up to 50, parts, chart mostPopular, maxResults ignored with id
+
+## S19
+- title: Method: search.list
+- publisher: YouTube Data API, Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/search/list
+- published: 2026-12-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: search filters and order values, part snippet
+
+## S20
+- title: Method: playlistItems.list
+- publisher: YouTube Data API, Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/playlistItems/list
+- published: 2026-12-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: playlistId, maxResults 0 to 50 default 5, pageToken, parts
+
+## S21
+- title: Method: commentThreads.list
+- publisher: YouTube Data API, Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/commentThreads/list
+- published: 2026-12-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: comment thread filters, maxResults 1 to 100, order, searchTerms, key
+  use, totalResults meaning
+
+## S22
+- title: YouTube Data API: Errors
+- publisher: YouTube Data API, Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/errors
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: error types, reasons and HTTP codes
+
+## S23
+- title: Revision History
+- publisher: YouTube Data API, Google for Developers
+- url: https://developers.google.com/youtube/v3/revision_history
+- published: 2026-12-04
+- retrieved: 2026-12-10
+- tier: P
+- supports: granular quota from June 2026, batchGetStats, view counting changes,
+  mostPopular chart change, thumbnail sizes
+
+## S24
+- title: YouTube API Services Developer Policies
+- publisher: YouTube API Services, Google for Developers
+- url: https://developers.google.com/youtube/terms/developer-policies
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 30-day storage and refresh rule, aggregation, audiovisual content,
+  scraping, derived metrics from June 2026
+
+## S25
+- title: Get Started with the PageSpeed Insights API
+- publisher: PageSpeed Insights, Google for Developers
+- url: https://developers.google.com/speed/docs/insights/v5/get-started
+- published: 2025-08-28
+- retrieved: 2026-12-10
+- tier: P
+- supports: optional key, key parameter, example request, field and lab data,
+  summary note on discontinuing field data
+
+## S26
+- title: Pagespeedapi: runpagespeed
+- publisher: PageSpeed Insights, Google for Developers
+- url: https://developers.google.com/speed/docs/insights/v5/reference/pagespeedapi/runpagespeed
+- published: 2025-10-27
+- retrieved: 2026-12-10
+- tier: P
+- supports: parameters and defaults, response fields, categories, runtime error
+  codes
+
+## S27
+- title: Web Vitals
+- publisher: web.dev
+- url: https://web.dev/articles/vitals
+- published: 2024-10-31
+- retrieved: 2026-12-10
+- tier: P
+- supports: Core Web Vitals thresholds, 75th percentile, INP lifecycle, lab
+  versus field
+
+## S28
+- title: Lighthouse performance scoring
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/lighthouse/performance/performance-scoring
+- published: 2019-09-19
+- retrieved: 2026-12-10
+- tier: P
+- supports: metric weights for Lighthouse 10 and 8, scoring curve, colour bands,
+  variability causes
+
+## S29
+- title: REST Resource: channels
+- publisher: YouTube Data API, Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/channels
+- published: 2026-12-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: channel statistics, subscriber rounding to three significant
+  figures, hidden count, uploads playlist, view count definition
+
+## S30
+- title: REST Resource: videos
+- publisher: YouTube Data API, Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/videos
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: video statistics fields, duration format, dislike count private,
+  favourite count, region restriction, published time

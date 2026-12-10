@@ -25,7 +25,9 @@ first: search is scarce.
   [S12][S23]. Plan on a handful a day, not a library.
 - The page states no cap on pages for a query and no `maxResults`
   range; measure before promising depth [unverified].
-- Search returns ids and snippets, not statistics. Follow with
+- A search result points to a video, channel or playlist and has
+  no persistent data of its own [S13]: it returns ids and
+  snippets, not statistics. Follow with
   `videos.list` (1 unit for up to 50 ids) [S18].
 - To list a channel's own videos do not search: use the uploads
   playlist (youtube-channels-videos.md).

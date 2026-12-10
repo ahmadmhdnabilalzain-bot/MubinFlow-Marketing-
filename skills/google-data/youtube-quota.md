@@ -62,6 +62,9 @@ From the quota calculator [S12]:
 
 ## Keys and OAuth
 
+- A project must have the YouTube Data API enabled and
+  credentials; methods that need user authorisation use OAuth 2.0
+  [S13].
 - Public data (a channel by `id` or `forHandle`, videos by `id`,
   public playlists, public comment threads) works with an API key
   [S17][S18][S20][S21].
