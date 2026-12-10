@@ -2586,3 +2586,55 @@ The owner's words are in
   quality (4cm), is content for the owner's own website and brand,
   www.mubinflow.ae, once the build is done (4cg). The lead does not
   read or change the site before then.
+
+### 4co. Merge what is green without asking (owner, 2026-12-10)
+
+- **Owner's words**: "merge whatever is green and ready without asking
+  me".
+- **Meaning**: the lead merges every reviewed worker branch whose
+  checks pass into the integration branch, and the integration pull
+  request into `main` once its checks pass, without asking first.
+
+### 4cp. 25 reference accounts set the minimum standard (owner, 2026-12-10)
+
+- **Owner's words**: "these are references for the work which should
+  be the minimum standard for us" (25 Instagram accounts: sportswear,
+  tech, cars, coffee, food, real estate, law, jewellery, fitness,
+  venues, travel, designers and an agency), "they need to be checked
+  fully. not general browsing so that you understand what type of
+  capabilities i am expecting from the app".
+- **Decided by the lead**: each account is studied in full (data via
+  ScrapeCreators, pieces watched via the Gemini viewer, within stated
+  caps) in `docs/benchmarks/`. These are public reference accounts,
+  not clients, so the study names them; it links rather than copies
+  their work. The result becomes the app's minimum standard and feeds
+  the taste pack and the judges. Brief: `docs/briefs/benchmarks.md`.
+
+### 4cq. Launch gate: generate any media in the 25 accounts (owner, 2026-12-10)
+
+- **Owner's words**: "basically we wont launch until you can confirm
+  that we are able to generate any media included in these pages. and
+  of course when there is no real human in the ad, we can always
+  generate an AI character to replace that gap. clients are aware of
+  that".
+- **Meaning**: launch waits until the lead confirms the app can
+  generate every kind of media in the 4cp accounts. People in a piece
+  are judged as AI characters, which clients accept. The benchmark
+  study names the gaps; confirmation needs real test generations.
+
+### 4cr. Every piece, every aspect (owner, 2026-12-10)
+
+- **Owner's words**: "they have to check every aspect of every content
+  including the music, voice over used, captions, effects,
+  transitions. literally everything".
+- **Meaning**: the benchmark study opens every pulled post and reel
+  one by one and records each aspect per piece; nothing is sampled.
+  The units get 180 minutes in place of 90.
+
+### 4cs. Other agencies' fees are not a measure (owner, 2026-12-10)
+
+- **Owner's words**: "i dont care what these people pay for other
+  agencies. its not important info at all".
+- **Meaning**: no unit, judge or pack compares our price with what
+  brands pay other agencies, or treats a low price as a risk or a
+  weakness. Price follows 4ch and 4cl only. Judges score the work.
