@@ -52,7 +52,14 @@ the result and does not set its own margin.
   that the Managing Director attaches to the proposal. Re-estimate
   when the package or a rate changes; flag when actual monthly spend
   runs more than 20% over the estimate [judgment].
-- No figure from a real client. Worked examples use made-up packages.
+- The three packages (LEDGER 4ci): twice a week, four times a week,
+  daily; 9, 17 and 30 pieces a month. Until the owner defines a
+  piece, cost one as: Arabic and English, posted to up to three
+  platforms, half short films of 15 to 30 seconds and half pictures
+  or carousels, plus a monthly report. Write the three cost sheets
+  as the pack's worked examples, with the piece definition stated as
+  an assumption at the top so it can be changed in one place.
+- No figure from a real client.
 
 ## Goal and done when
 
@@ -61,7 +68,8 @@ the result and does not set its own margin.
    `agents/costing-analyst/agent.md`.
 2. Pack `skills/costing-analyst/` at senior depth, with the method,
    the rate card (`frameworks/rate-card.md`, dated, sourced), a
-   playbook for a package estimate, a checklist, two worked examples,
+   playbook for a package estimate, a checklist, the three package
+   cost sheets as worked examples,
    and `sources.md`.
 3. Managing Director pack: change `playbooks/ai-package-pricing.md`,
    `playbooks/pricing-and-packaging.md`,

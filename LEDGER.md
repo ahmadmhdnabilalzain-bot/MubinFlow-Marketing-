@@ -2476,3 +2476,19 @@ The owner's words are in
   API cost times five. A third-party licence line (a known song,
   stock, a paid font, creator rights) appears only when the client
   asks for something that needs one, at cost.
+
+### 4ci. Three content packages, by frequency (owner, 2026-12-10)
+
+- **Owner's words**: "in terms of the packages, there will be 3
+  always. content twice per week / 4 times per week / daily".
+- **Decided**: every client is offered the same three content
+  packages: twice a week, four times a week, daily. A month counts as
+  the calendar average: 9, 17 and 30 pieces. Each is priced by 4bh
+  and 4ch (API cost times five, in AED), and the client sees the kind
+  and count of pieces, never a model or a tool (4bh). Search and the
+  other services stay priced apart (4bi).
+- **Open, owner's**: what one "content" is. Until the owner says,
+  the Costing Analyst uses the lead's proposal: one piece in Arabic
+  and English, posted to up to three of the client's platforms, half
+  short films of 15 to 30 seconds and half pictures or carousels,
+  with a monthly report.
