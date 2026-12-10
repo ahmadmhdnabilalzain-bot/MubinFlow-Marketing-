@@ -24,6 +24,9 @@ when a trend arrives in one language and must work in another.
 - Low volumes show as 0: do not read an Arabic term at 0 as absent
   [S1].
 
+Search inside TikTok, Instagram and YouTube is read by a different
+method: see [social search](social-search.md).
+
 ## Captions and voices
 
 - A viral caption in another dialect is a translation job, not a

@@ -28,6 +28,11 @@ The five leaders and the nearest-field accounts from
 6. Write what the leaders do not do: a kind, a language, a place,
    a person on camera. Done when the difference is stated.
 
+Replies and creator posts are read as themes and counts: see
+[listen to replies](listen-to-replies.md). Ad libraries are read by a
+person: the agent writes the rival list and what to note (address,
+first seen, hook, offer) in the agency's working paper.
+
 ## Decision points
 
 - Fewer than five posts for a kind: "not enough to say".

@@ -27,6 +27,9 @@ client's own account; the planned median for that kind.
 6. Retire a trend type that missed in three tries; widen a type that
    beat in three.
 
+Watch time, drop-off, comment quality and the monthly page are in
+[read a ride's retention](review-ride-retention.md).
+
 ## Decision points
 
 - A miss on a late ride is a speed miss, not a taste miss: do not

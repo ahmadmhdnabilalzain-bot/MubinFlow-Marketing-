@@ -58,6 +58,17 @@ product's research lists what could not be confirmed.
 - Limits: [unverified] for the UAE in Meta's case; no machine
   collection. Rival names stay in the agency's working paper.
 
+## Social search bars and platform analytics
+
+- Use: a person types the client's terms into each platform's search
+  bar and records the suggestions and the rank of the post the next
+  day ([social search](frameworks/social-search.md)); the owner of the
+  account exports retention and watch time from the platform's own
+  analytics for the ride review.
+- Limits: the agent cannot open the apps; what it reads is what a
+  person records and what `public_read` returns, with `notRead`.
+- Pitfall: a suggestion is not a measured volume.
+
 ## Internal documents
 
 - `research-dossier` (set of leaders and audience), `content-calendar`
@@ -80,3 +91,13 @@ product's research lists what could not be confirmed.
   YouTube or PageSpeed figure.
 - Read [scrapecreators](../scrapecreators/SKILL.md) before any pull of
   public posts, comments or ads, and before spending its credits.
+
+## Not read, 2026-12-10
+
+Pages opened that gave no usable text, so the facts that lean on them
+are tagged `[unverified]` in the pack: the TikTok Creative Center
+(rendered by script, no text), YouTube Help on audience retention
+(text not returned), the Instagram and TikTok search-field rules (no
+official page found). The fields in
+[social search](frameworks/social-search.md) are a test to run, not a
+promise.
