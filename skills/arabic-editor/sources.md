@@ -235,3 +235,14 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-06
 - tier: P
 - supports: advert wording rules; text did not open
+
+## S27
+- title: Arabic Timed Text Style Guide
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947-Arabic-Timed-Text-Style-Guide
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Arabic subtitle limits (20 and 17 characters a second, 23 and
+  20 for SDH, 42 a line, two lines), line-break, ellipsis, italics, number
+  and kashida rules; one platform's house rule, not a law

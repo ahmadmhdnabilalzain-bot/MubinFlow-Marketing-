@@ -47,3 +47,26 @@
 - The contract's rule that written formats use one digit family does
   not allow the exception in the Sahaab example (a tappable phone
   number, a price on a button and codes in Western digits).
+
+## Mastery build (2026-12-10)
+
+Unit: Arabic lettering, on-screen type and subtitles in motion.
+
+- Playbook
+  `playbooks/review-lettering-and-subtitles-in-motion.md`:
+  reading speed, line breaks, marks, numbers, mixed direction, letters in
+  motion, broadcaster-versus-sheet decisions, a worked example. Linked from
+  the router. Source S27 added (Netflix Arabic timed-text guide, read
+  2026-12-10).
+- Evals: scenarios 20 to 22 in `evals/arabic-editor/scenarios-4.md`, with
+  `rubric-4.md`.
+
+Still to measure: only one broadcaster's guide could be read, and it is a
+streaming platform's house rule; no UAE broadcaster's or regulator's
+subtitle guidance was found or opened. Whether the stated limits count
+spaces is not confirmed. The note on how editing tools shape Arabic
+letters rests on judgement. The Netflix guide puts a kashida before a
+figure in ordinals, which the pack's marks framework does not allow in
+client copy; the playbook says which rule governs. The Arabic in the
+playbook, its example and the scenarios was written by a model and needs
+a native reader's pass.
