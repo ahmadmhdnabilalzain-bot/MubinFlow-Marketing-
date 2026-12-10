@@ -32,3 +32,11 @@ export {
 export { resolveEngine as marketingEditResolveEngine } from "./resolve";
 export { deliver as marketingEditDeliver, exportFromProfile
   as marketingEditExportFromProfile } from "./deliver";
+export {
+  plateFilter as marketingEditPlateFilter, plateLock
+  as marketingEditPlateLock, refusePlate as marketingEditRefusePlate,
+} from "./plate-lock";
+export type {
+  PlateLock as MarketingEditPlateLock, TrackPoint
+  as MarketingEditTrackPoint,
+} from "./plate-lock";
