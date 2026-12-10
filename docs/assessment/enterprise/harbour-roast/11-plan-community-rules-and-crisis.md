@@ -153,7 +153,7 @@ conversation. We take it seriously and will share facts as we confirm
 them. Questions can be sent to [partner contact]."
 
 Arabic (draft, needs the client's reader, Copenhagen's gloss check and
-Global Communications' approval; 5 hours' work; MSA register):
+Global Communications' approval; MSA register):
 "هاربر روست في الخليج تُدار محلياً من شركة داو غيت للضيافة، وهي
 شركة إماراتية، ويعمل فيها أكثر من 1,400 شخص. اطلعنا على ما يُتداول،
 ونأخذه بجدية، وسنشارككم الحقائق فور التأكد منها. للاستفسار يرجى
