@@ -51,7 +51,11 @@ Verified: 2026-12-10. Pages: [S12][S3][S6][S1][S10].
 ## Prohibited uses
 
 - No attempt to bypass safety features; Google's prohibited use policy
-  applies [S12].
+  applies [S12]. That policy bars, among others: impersonating a living
+  or dead person without disclosure in order to deceive; misleading
+  claims of expertise in health, finance or law; and misrepresenting
+  generated content as made solely by a human in order to deceive
+  [S18]. It is being updated on 5 January 2027: re-read it then [S18].
 - No use in clinical practice or to give medical advice, or where
   medical-device approval is needed [S12]. For a clinic client, film
   and pictures show a service, never a diagnosis or outcome claim

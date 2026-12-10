@@ -149,6 +149,24 @@ aistudio.google.com.
 - tier: P
 - supports: response_format JSON schema, supported subset, limits
 
+## S18
+- title: Generative AI Prohibited Use Policy
+- publisher: Google Privacy and Terms
+- url: https://policies.google.com/terms/generative-ai/use-policy
+- published: 2024-12-17
+- retrieved: 2026-12-10
+- tier: P
+- supports: prohibited uses, impersonation, provenance, update date
+
+## S19
+- title: Flex inference
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/flex-inference
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: flex tier price, latency, retries, supported models
+
 ## S17
 - title: Creating an interaction (API reference)
 - publisher: Google AI Studio (Gemini API docs)

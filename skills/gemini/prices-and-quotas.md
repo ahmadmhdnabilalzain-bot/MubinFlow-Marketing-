@@ -39,6 +39,13 @@ the pegged rate 3.6725 per USD [unverified].
   Set a ceiling on output and read `usage` after the call [S3].
 - Agentic mode cuts tokens up to 88 percent on long films but adds
   thinking and tool tokens on short ones [S4].
+- Flex tier (`service_tier: "flex"`, preview): half the standard price,
+  target latency 1 to 15 minutes, may be evicted with 503 or 429, no
+  server fallback to standard, and clients should set timeouts of 10
+  minutes or more. Carbon, Neon, Hydrogen and the 3.x text models support
+  it; Omni is not listed [S19][S3]. Priority costs 75 to 100 percent more
+  than standard for seconds-level latency [S19]. Good for overnight
+  re-reviews of finished films [judgment].
 - Implicit caching: Carbon USD 0.20, Neon 0.15, Hydrogen 0.075 per
   million cached input tokens; explicit caching is not supported [S3].
 

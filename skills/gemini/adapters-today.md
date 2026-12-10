@@ -48,8 +48,8 @@ Google are in the other files; this file is what the code does.
    part (`watch-and-hear.md`) [S4][S11].
 5. `thinking_level` and `max_output_tokens`: no output ceiling is sent,
    so the estimate's allowance is not enforced by the provider [S17].
-6. `seed`, `service_tier` (flex or priority), background or streaming
-   for long films [S17][S4].
+6. `seed`, `service_tier` (flex halves the price [S19]), background
+   or streaming for long films [S17][S4].
 7. Retry with backoff for 429 or 5xx: none; the failure is returned.
 8. Neon price row; model drift check on the answer's `model` field.
 
