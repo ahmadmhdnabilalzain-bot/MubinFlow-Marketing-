@@ -53,6 +53,13 @@ Google are in the other files; this file is what the code does.
 7. Retry with backoff for 429 or 5xx: none; the failure is returned.
 8. Neon price row; model drift check on the answer's `model` field.
 
+### Cost of defaults the viewer does not set
+
+No `thinking_level` is sent, so Hydrogen thinks at `high` by default
+and Carbon at `medium`; thinking tokens bill as output and can pass the
+8,192-token allowance the estimate assumes [S26]. Set the level (start
+at `medium`) and a `max_output_tokens`, and read `usage` [S26][S17].
+
 ## Film (`google-film.ts`)
 
 - Model `gemini-omni-1.2-flash` only; 16:9 or 9:16 within 2 percent;

@@ -19,6 +19,7 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/gemini"
   - "../../skills/measurement"
   - "../../skills/media-generation"
   - "../../skills/motion-design"

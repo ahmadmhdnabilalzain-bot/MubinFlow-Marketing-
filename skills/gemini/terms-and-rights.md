@@ -62,9 +62,8 @@ Verified: 2026-12-10. Pages: [S12][S3][S6][S1][S10].
   (fixture client Sahaab; `../compliance/SKILL.md`).
 - Minimum age 18 for API use; clients may not be directed at under-18s
   through the API [S12].
-- API clients may only be offered in available regions [S12]. Whether
-  the UAE is on the current list was not confirmed on a page read
-  [unverified]; the product's live call worked from its host.
+- API clients may only be offered in available regions [S12]. The
+  United Arab Emirates is on the list read on 2026-12-10 [S25].
 
 ## People, minors and likeness
 

@@ -46,8 +46,18 @@ the pegged rate 3.6725 per USD [unverified].
   it; Omni is not listed [S19][S3]. Priority costs 75 to 100 percent more
   than standard for seconds-level latency [S19]. Good for overnight
   re-reviews of finished films [judgment].
+- Batch: half price, target turnaround 24 hours, job expires after 48
+  hours, input file up to 2 GB, available on `generateContent` only, not
+  Interactions [S28][S6]. Nano Banana 3 supports Batch but not flex or
+  priority [S22]. Omni's support is not stated: do not plan on it
+  [S3].
+- Priority: its own limit at 0.3 times the standard limit; overflow is
+  downgraded to standard at the standard price, shown in the
+  `x-gemini-service-tier` response header [S24].
 - Implicit caching: Carbon USD 0.20, Neon 0.15, Hydrogen 0.075 per
-  million cached input tokens; explicit caching is not supported [S3].
+  million cached input tokens (95 percent off), floor 4,096 input
+  tokens, no storage fee, best-effort retention up to 24 hours; explicit
+  caching is not supported on Gemini 4 [S3][S30].
 
 ## Pictures (Nano Banana)
 

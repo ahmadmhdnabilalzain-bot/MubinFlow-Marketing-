@@ -38,6 +38,24 @@ Verified: 2026-12-10. Pages: [S2][S3][S8][S9].
   ignored on Gemini 4 and 3.6+ and will become errors; do not send
   them [S10].
 
+## Thinking levels and choosing among the three [S26][S29]
+
+- Carbon: default `medium`; levels low, medium, high. Neon and
+  Hydrogen: default `high`; low, medium, high, xhigh. `minimal` is not
+  supported on Gemini 4; Flash-Lite 3.5 defaults to minimal.
+- Google's guidance: Hydrogen for fast, cheap multimodal pipelines;
+  Neon for deeper work with fewer tokens than Carbon; Carbon for
+  long deep verification, and as the step up when Neon at high gets
+  stuck; for yes, no or score answers consider `gemini-decision-1`.
+- All three: 1,048,576-token window shared by input, thinking and
+  output; default output cap 65,536 per foreground call; long decode to
+  1,048,576 needs background or client continuation [S20][S21][S27].
+- Hydrogen and Flash-Lite are on the free and paid tiers; Neon and
+  Carbon need the paid tier [S29]. Flex, priority and batch are
+  supported on all three [S20][S21][S9].
+- Pair them: a stronger model on the first turn, then
+  `previous_interaction_id` to Hydrogen for the cheap follow-ups [S29].
+
 ## Earlier Gemini 3 text models still listed
 
 `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`,

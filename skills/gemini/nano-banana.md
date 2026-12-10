@@ -39,6 +39,20 @@ steps; several blocks can come in one answer [S13].
   `high` for dense layouts and occlusions [S13].
 - Native alpha, layers and the rest need `v1beta` and Nano Banana 3 [S13].
 
+## Nano Banana 3 facts from its model page [S22]
+
+- Inputs text, image and video; outputs image and text; input limit
+  131,072 tokens, output 65,536.
+- Thinking levels `minimal`, `medium` (default), `high`; omit
+  `max_output_tokens` on image calls: it does not cap image tokens and
+  can cause failed requests [S22][S26].
+- `generation_config.image_config.task`: `"upscale"` and `"svg_layering"`;
+  masked edits use `ImageMetadata` with `reference_type` `base_image`
+  and `mask` [S22].
+- Not supported: structured outputs, function calling, code execution,
+  context caching, URL context, Maps grounding, flex and priority.
+  Supported: Google Web and Image Search grounding, Batch [S22].
+
 ## Alpha transparency (Nano Banana 3)
 
 - `response_format.background`: `auto` (default; PNG if transparent, JPEG

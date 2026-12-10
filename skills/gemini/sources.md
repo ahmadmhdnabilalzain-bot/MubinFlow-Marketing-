@@ -175,3 +175,102 @@ aistudio.google.com.
 - retrieved: 2026-12-10
 - tier: P
 - supports: request fields, thinking_level, seed, service_tier, usage fields
+
+## S20
+- title: Gemini 4 Neon model page
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/models/gemini-4-neon
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Neon capabilities, limits, price
+
+## S21
+- title: Gemini 4 Hydrogen model page
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/models/gemini-4-hydrogen
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Hydrogen capabilities, limits, price
+
+## S22
+- title: Gemini Nano Banana 3 model page
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/models/gemini-nano-banana-3
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: NB3 features, limits, tasks, supported options
+
+## S23
+- title: Understand and count tokens
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/tokens
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: token counting, video and audio tokens, context window
+
+## S24
+- title: Priority inference
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/priority-inference
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: priority tier price, downgrade, limits
+
+## S25
+- title: Available regions
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/available-regions
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: countries where the API is available
+
+## S26
+- title: Gemini thinking
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/thinking
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: thinking levels by model, signatures, max_output_tokens
+
+## S27
+- title: Background execution
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/background-execution
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: background runs, states, async errors, cancel, delete
+
+## S28
+- title: Batch API
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/batch-api
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: batch price, turnaround, expiry, generateContent only
+
+## S29
+- title: Choosing a model
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/choosing-a-model
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: when to use Carbon, Neon, Hydrogen; upgrade paths
+
+## S30
+- title: Context caching
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/caching
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: implicit caching floor, discount, files limits

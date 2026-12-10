@@ -6,9 +6,10 @@ Verified: 2026-12-10. Pages: [S5][S4][S1].
 
 - Upload when the whole request would pass 100 MB (PDF 50 MB); for
   video the video page says use it above 20 MB total [S5][S4].
-- Per file 2 GB on the Files API page; 20 GB per project [S5]. The video
-  page lists 20 GB (paid) and 2 GB (free) per file; the two pages differ,
-  so test a file above 2 GB before relying on it [S4][S5].
+- Per file 2 GB; 20 GB per project [S5][S30]. The video page alone lists
+  20 GB (paid) and 2 GB (free) per file [S4]; the Files page and the
+  caching page, both read on the same day, say 2 GB per file. Plan on
+  2 GB; a marketing film is far below it [judgment].
 - Files are kept 48 hours, then deleted; you can delete sooner [S5].
 - You cannot download files you uploaded; you can download files the
   model made, such as films [S5].

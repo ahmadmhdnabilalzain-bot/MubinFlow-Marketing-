@@ -271,3 +271,14 @@ down?
 Expected answer: USD 0.08 a song; the realtime model shuts down 15 December
 2026 with no rerouting.
 File: `audio-models.md`
+
+
+### Q38
+What are Gemini 4 Hydrogen's default thinking level and the levels Carbon
+supports?
+
+Expected answer: Hydrogen and Neon default to `high` (low, medium, high,
+xhigh). Carbon defaults to `medium` (low, medium, high). `minimal` is not
+supported on Gemini 4.
+File: `platform-map.md`
+

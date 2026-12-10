@@ -15,11 +15,13 @@ text, with a 1,048,576-token window (`platform-map.md`) [S9][S2].
   channel, a timestamp every second [S4]. Fast action can lose detail
   at that rate [S4].
 - Tokens a second: about 100 at default (low) resolution, about 300 at
-  high. Frame cost is 66 tokens (low) or 258 tokens (otherwise) a frame
-  on the video page; the media-resolution page says 70 (low and medium
-  are treated alike) and 280 (high) per frame; audio 25 to 32 tokens a
-  second. The pages differ by a few tokens: use the `usage` of the
-  answer, not either table [S4][S11].
+  high, so about 6,000 or 18,000 for a 60 s film [S4][S23]. The per-frame
+  parts disagree: the video page says 66 (low) or 258 a frame; the
+  media-resolution page says 70 (low and medium alike) and 280 (high);
+  the tokens page also states 263 a second and audio 32 a second, the
+  media page 25 [S4][S11][S23]. The per-second totals agree on all
+  pages, so plan with 100 and 300 and bill from the answer's `usage`,
+  never from a table [judgment].
 - Length: a 1M-window model reads up to about 3 hours at low resolution
   or 1 hour at high [S4].
 - Formats: mp4, mpeg, mov, avi, x-flv, mpg, webm, wmv, 3gpp [S4].
@@ -72,11 +74,25 @@ text, with a 1,048,576-token window (`platform-map.md`) [S9][S2].
 - Arabic speech and lettering accuracy at the standard of an Arabic
   editor (`arabic-and-gulf.md`).
 
+## Thinking on Gemini 4
+
+- Default thinking level: Hydrogen and Neon `high`; Carbon `medium`.
+  Levels: Carbon low, medium, high; Neon and Hydrogen low, medium, high,
+  xhigh. `minimal` is not supported on Gemini 4 [S26][S29].
+- Thinking tokens are billed and share `max_output_tokens`. If the model
+  reaches the limit while thinking it stops with status `incomplete` and
+  an empty or cut answer, still billed [S26].
+- For viewing, start at `medium`, set `max_output_tokens` to at least
+  16,384 and test; the platform advises evaluating at 65,536 so a
+  limit never cuts answers, then lowering [S26][S29][judgment].
+
 ## Cost control
 
 - One viewing answers every question: ask them all in one call.
-- Cache is implicit; repeated identical prefixes may be cheaper
-  (`prices-and-quotas.md`).
+- Implicit caching needs a prefix of at least 4,096 tokens on Gemini 4
+  and gives 95 percent off cached input; a 60 s film is about 6,000
+  tokens, so put the film first and the questions after, and ask the
+  next questions of the same film soon after [S30][judgment].
 - Set `max_output_tokens`; thinking tokens bill as output [S3][S17].
 
 ## Pitfalls

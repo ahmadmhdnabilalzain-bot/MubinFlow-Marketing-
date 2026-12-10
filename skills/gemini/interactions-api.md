@@ -69,6 +69,24 @@ and capabilities launch on Interactions first [S6].
 - Not yet on Interactions: the Batch API, automatic function calling in
   Python, explicit caching [S6].
 
+## Background execution [S27]
+
+- `background: true` returns an id at once with `in_progress`; poll
+  `GET /interactions/{id}` every few seconds. States: `in_progress`,
+  `requires_action`, `completed`, `failed`, `cancelled`.
+- It needs `store: true`; with `store: false` the call is 400. A
+  `previous_interaction_id` onto an in-progress interaction is 400.
+- Supported for Gemini 4, Gemini 3.8 Flash and managed agents; Omni is
+  not listed, and the Omni page tells you to set `background=false`
+  [S27][S1].
+- Quota and rate errors surface late: `create` can return 200 and the
+  interaction then ends `failed` with `RESOURCE_EXHAUSTED` in `errors`.
+  Always read `status` and `errors`, not only the HTTP code.
+- `POST /interactions/{id}/cancel` stops a run; `DELETE` removes it.
+- A stream can resume with `last_event_id`.
+- Retry transient failures by starting a new interaction with backoff;
+  daily quota failures continue until midnight Pacific.
+
 ## Streaming and long calls
 
 For long or agentic calls use streaming or background execution: a
