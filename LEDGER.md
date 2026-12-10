@@ -2609,3 +2609,42 @@ The owner's words are in
   not clients, so the study names them; it links rather than copies
   their work. The result becomes the app's minimum standard and feeds
   the taste pack and the judges. Brief: `docs/briefs/benchmarks.md`.
+
+### 4cq. Launch gate: generate any media in the 25 accounts (owner, 2026-12-10)
+
+- **Owner's words**: "basically we wont launch until you can confirm
+  that we are able to generate any media included in these pages. and
+  of course when there is no real human in the ad, we can always
+  generate an AI character to replace that gap. clients are aware of
+  that".
+- **Meaning**: launch waits until the lead confirms the app can
+  generate every kind of media in the 4cp accounts. People in a piece
+  are judged as AI characters, which clients accept. The benchmark
+  study names the gaps; confirmation needs real test generations.
+
+### 4cr. Every piece, every aspect (owner, 2026-12-10)
+
+- **Owner's words**: "they have to check every aspect of every content
+  including the music, voice over used, captions, effects,
+  transitions. literally everything".
+- **Meaning**: the benchmark study opens every pulled post and reel
+  one by one and records each aspect per piece; nothing is sampled.
+  The units get 180 minutes in place of 90.
+
+### 4cs. Other agencies' fees are not a measure (owner, 2026-12-10)
+
+- **Owner's words**: "i dont care what these people pay for other
+  agencies. its not important info at all".
+- **Meaning**: no unit, judge or pack compares our price with what
+  brands pay other agencies, or treats a low price as a risk or a
+  weakness. Price follows 4ch and 4cl only. Judges score the work.
+
+### 4ct. The benchmark results are kept for good (owner, 2026-12-10)
+
+- **Owner's words**: "the report that comes back from these agents now
+  is extremely important and need to be saved permenantly. i wont pay
+  again for such thing".
+- **Meaning**: every paid result of the study (each Gemini answer in
+  full, the trimmed account data, the cost log, and the reports) is
+  committed under `docs/benchmarks/`, pushed after each account, and
+  merged into `main`. Media files are not stored; their links are.
