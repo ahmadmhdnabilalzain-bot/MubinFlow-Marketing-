@@ -2788,3 +2788,15 @@ The owner's words are in
   only what a platform forces changes (length limits, hashtags,
   links). Cost sheets count one generation per piece, plus the
   resizes at their own unit price.
+
+### 4dg. Build it in our code; a licence is no excuse (owner, 2026-12-10)
+
+- **Owner's words**: "dont give me excuses about commercial usage. if
+  someonething doesnt have it, then you check its code and build an
+  alterantive for us that can do the same exact thing. and all those
+  have to be in the code, not just a skill for you here".
+- **Meaning**: every capability the agents rely on exists in our own
+  code (packages), not only as pack text. Where a public tool does a
+  job we need, we build our own version that does the same job,
+  written by us from its documented behaviour, with no code copied.
+  Brief: `docs/briefs/build-in-code.md`.
