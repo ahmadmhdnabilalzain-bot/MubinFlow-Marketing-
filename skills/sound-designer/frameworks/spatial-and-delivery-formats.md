@@ -4,8 +4,7 @@ Verified: 2026-12-10
 
 Read when a client asks for Dolby Atmos, Apple Spatial Audio or
 "surround", or when one mix must go to several kinds of speaker. Read
-the two sources' own pages again before a real delivery: both were
-read on the day above through search excerpts only. [S20][S21]
+the two sources' own pages again before a real delivery. [S20][S21]
 
 ## When spatial is worth it, and when not
 

@@ -19,7 +19,8 @@ voice, bed, mix, one master per destination, spec line, rights line.
    destination's own page, read today.
 2. Budget the words. At a natural Gulf Arabic read, 2.3 to 2.8 words
    a second; English 2.5 to 3. A 30 s spot holds 55 to 65 words
-   with room for a pause and a sign-off. [judgment] Count the
+   with room for a pause and a sign-off; Spotify advises 65 words at
+   most for 30 s. [S17][judgment] Count the
    words, then time with the real voice; done when the read ends
    0.5 s or more before the slot.
 3. Open on the ear's first second. There is no picture to save a
@@ -65,7 +66,7 @@ voice, bed, mix, one master per destination, spec line, rights line.
 ## Decision points
 
 - A client asks for 45 or 60 s: check the platform allows it (long
-  form is limited to some markets and buys). [S17] If not, cut,
+  form is 60 s in select markets, Direct campaigns). [S17] If not, cut,
   do not speed up.
 - A client wants the film's voice-over lifted as it is: check it
   works with no picture. If a line says "as you can see", rewrite.

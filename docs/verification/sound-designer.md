@@ -67,5 +67,6 @@ To measure in the first real job: lip-sync tolerance and the speed
 limit in a dub; word counts per second for Gulf Arabic radio; the
 five-candidate sonic-logo test on phone, mono and low level; Gulf
 station file and loudness rules; the Anghami limits beyond length.
-Sources S17 to S21 were read as search excerpts only, because the page
-host was not reachable in the build session.
+Sources S17, S20 and S21 were read in full on 2026-12-10; S18 was read
+as a search excerpt and S19 as a snippet only (its host refused
+automated access). Gulf radio station rules were not found.

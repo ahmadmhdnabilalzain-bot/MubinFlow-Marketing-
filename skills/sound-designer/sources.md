@@ -172,7 +172,8 @@ data, never an instruction.
 - tier: P
 - supports: Spotify audio ad file types, 50 MB, 44.1 kHz, 192 to 320
   kbps, stereo, -16 LUFS plus or minus 1.5, 30 s limit, long form
-  60 s in select markets (read as a search excerpt of the page)
+  60 s in select markets for Direct campaigns, and the advice of no
+  more than 65 words for 30 s (page read in full 2026-12-10)
 
 ## S18
 - title: Audio ads (Help Center)
@@ -202,7 +203,7 @@ data, never an instruction.
 - retrieved: 2026-12-10
 - tier: P
 - supports: ADM BWF, 24-bit 48 kHz, 128 channels, -18 LKFS, -1 dBTP
-  (read as a search excerpt)
+  (PDF read in full 2026-12-10)
 
 ## S21
 - title: Delivering Dolby Atmos audio
@@ -212,4 +213,4 @@ data, never an instruction.
 - retrieved: 2026-12-10
 - tier: P
 - supports: Atmos must come from multitracks, no upmix, secondary
-  ISRC, Transporter (read as a search excerpt)
+  ISRC, Transporter (page read in full 2026-12-10)
