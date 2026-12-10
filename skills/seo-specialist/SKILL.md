@@ -85,14 +85,19 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Local SEO](playbooks/local-seo.md): read for profiles, reviews, pages.
 - [Multi-location](playbooks/local-seo-multi-location.md): read for 3+ sites.
 - [Multilingual SEO](playbooks/multilingual-seo.md): read for Arabic, English.
+- [Arabic and English craft](frameworks/arabic-english-search-craft.md): read
+  for research, native review.
 - [Link building](playbooks/link-building.md): read before any link work.
 - [Digital PR](playbooks/digital-pr-data-studies.md): read for data studies, PR.
 - [Store SEO](playbooks/store-seo.md): read for category, filter pages.
+- [Marketplace and feeds](playbooks/marketplace-and-feed-seo.md): read for
+  marketplaces, feeds.
 - [Monitoring and report](playbooks/monitoring-report.md): read for the report.
 - [Migration](playbooks/migration-protection.md): read before a redesign.
 - [Log-file analysis](playbooks/log-file-analysis.md): read for bot logs.
 - [JavaScript](playbooks/javascript-rendering-diagnostics.md): for rendering.
 - [Traffic drop](playbooks/traffic-drop-diagnosis.md): read when traffic falls.
+- [Update watch](playbooks/update-and-spam-watch.md): read for updates, spam.
 - [Penalty, hacks](playbooks/penalty-security-recovery.md): for manual actions.
 - [Content refresh](playbooks/content-refresh-decay.md): read for decayed pages.
 - [Competitive gap](playbooks/competitive-gap-analysis.md): read to size rivals.

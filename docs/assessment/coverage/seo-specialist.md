@@ -166,7 +166,28 @@ After: Matches. Files: playbooks/governance-and-training.md (client playbook,
 RACI, access, training by role, review method).
 Evals: scenario 36, Q34.
 
+## Added by the assessment (three bullets)
+
+### 22. Google updates and spam-policy monitoring
+Before: Partial. Files: frameworks/google-updates-december-2026.md (dated
+note), playbooks/traffic-drop-diagnosis.md. After: Matches. Files:
+playbooks/update-and-spam-watch.md. Evals: scenario 38, Q36.
+
+### 23. Arabic and English search craft
+Before: Partial. Files: playbooks/multilingual-seo.md, uae.md. After:
+Matches. Files: frameworks/arabic-english-search-craft.md. Evals:
+scenario 39, Q37.
+
+### 24. Marketplace and store SEO
+Before: Partial. Files: playbooks/store-seo.md, ecommerce pack. After:
+Matches. Files: playbooks/marketplace-and-feed-seo.md. Evals: scenario
+40, Q38.
+
 ## Totals
+
+With the three added bullets: before Matches 6, Partial 16, Missing 2;
+after Matches 23, Route 1.
+
 
 Before: Matches 6, Partial 13, Missing 2, Route 0.
 After: Matches 20, Partial 0, Missing 0, Route 1.

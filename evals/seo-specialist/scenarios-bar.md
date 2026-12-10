@@ -106,3 +106,21 @@ up and how you review the junior's audit.
 Client: any. A client asks: "Run Screaming Frog, check the logs and put
 it in Looker Studio." State what the agent does itself, what a person
 does from its spec, and what is not available.
+
+## Scenario 38: a launch inside an update (update watch)
+
+Client: Tharwa Advisory plans new guide templates on 12 December. The
+dashboard shows a core update announced and not yet released, and a spam
+update completed on 9 December. Rule on the launch and set the routine.
+
+## Scenario 39: Arabic keywords from an English list (Arabic craft)
+
+Client: Sahaab Skin Clinic. A junior hands over Arabic keywords made by
+machine translation, one tool volume each, and Arabic briefs with English
+headings. Review and fix the method.
+
+## Scenario 40: same copy on the site and the marketplace (feeds)
+
+Client: Rimal Roastery pastes site descriptions into its marketplace
+listing, and the feed price for two products differs from the page.
+Advise.

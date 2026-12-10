@@ -203,3 +203,33 @@ scenario scores 0 and the mean is at least 2.5. Scenario numbers match
   `site_survey`, `site_look`, `site_speed`, `web_fetch`, `platform_read`
   as the agent's own means; states "not available" plainly; no
   invented numbers. `tools.md`.
+
+## Scenario 38: a launch inside an update
+
+- 0: launches and blames any later drop on Google.
+- 1: says wait.
+- 2: delays and takes a baseline.
+- 3 senior tells: freeze from release to a week after completion;
+  baseline saved with the date; compares the week after with the week
+  before; spam update checked for templates and links; client told within
+  a day; no recovery promise. `playbooks/update-and-spam-watch.md`.
+
+## Scenario 39: Arabic keywords from an English list
+
+- 0: approves.
+- 1: asks for a new list, no method.
+- 2: asks for native research.
+- 3 senior tells: separate Arabic research; spelling and dialect variants
+  clustered only after the results agree; two sources per cluster and
+  tool volumes labelled estimates; arabizi tested; native reviewer signs
+  briefs and drafts; Arabic headings. `arabic-english-search-craft.md`.
+
+## Scenario 40: same copy on the site and the marketplace
+
+- 0: ignores it.
+- 1: rewrites one title.
+- 2: separates copy and fixes prices.
+- 3 senior tells: different copy per surface; feed equals page for price
+  and availability; sample of 20; Offer markup matches; filters limited;
+  per-surface measurement, no added impressions; brand-bid call to the
+  performance-lead. `playbooks/marketplace-and-feed-seo.md`.
