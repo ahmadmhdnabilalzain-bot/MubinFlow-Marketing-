@@ -10,7 +10,6 @@ name is a file in that package's `tests/`. "None" means a search of
 `packages/` found nothing.
 
 ## generation-specialist
-## generation-specialist
 
 | Capability | St | File or gap |
 |---|---|---|
