@@ -106,6 +106,10 @@ Frameworks (domain knowledge):
 - [Platform vs analytics](frameworks/platform-vs-analytics.md): read if differ.
 - [Consent and privacy](frameworks/consent-and-privacy.md): read on a drop.
 - [Data quality](frameworks/data-quality-checks.md): read before analysis.
+- [Data cleaning](frameworks/data-cleaning-decisions.md): read to fill, join.
+- [AI in analysis](frameworks/llm-assisted-analysis.md): read to use a model.
+- [Retired metrics](frameworks/retired-metrics.md): read for bounce, pods.
+- [Brand perception](frameworks/brand-perception-tracking.md): read for tone.
 - [Baselines](frameworks/baselines-seasonality.md): read for periods, Ramadan.
 - [Signal vs noise](frameworks/signal-vs-noise.md): read before a change claim.
 - [Cohort, LTV and funnel](frameworks/cohort-ltv-funnel.md): read for retention.

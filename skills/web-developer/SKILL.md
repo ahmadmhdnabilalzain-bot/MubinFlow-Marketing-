@@ -112,6 +112,10 @@ Playbooks:
 
 Frameworks:
 - [Build choice](frameworks/build-choice.md): read to choose the platform.
+- [Redesign diagnostic](playbooks/redesign-diagnostic.md): read when a client
+  asks for a new look or rebuild.
+- [Prerender and passkeys](frameworks/prerender-and-passkeys.md): read for
+  instant navigation and passwordless login.
 - [Design system](frameworks/design-system-and-tokens.md): read for
   tokens; then the no-code playbook for the platform token map.
 - [Responsive layout](frameworks/responsive-layout.md): read for breakpoints.

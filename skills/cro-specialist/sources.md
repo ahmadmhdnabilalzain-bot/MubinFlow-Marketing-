@@ -1027,3 +1027,33 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: snippets built mainly from page content; description may
   be used
+
+## S114
+- title: Consumer protection (UAE government portal)
+- publisher: UAE Government (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: summary of Federal Law 15 of 2020 as amended; consumer
+  data protected and not to be used by suppliers for marketing
+
+## S115
+- title: Marketing short message service
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/initiatives/marketing-short-message-service
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: marketing SMS regulatory policy; opt-in and opt-out;
+  action against senders without prior consent
+
+## S116
+- title: Synthetic users: if, when and how to use AI-generated research
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/synthetic-users/
+- published: 2024-06-21
+- retrieved: 2026-12-10
+- tier: S
+- supports: synthetic users suit desk research and hypotheses, not
+  decisions; they cannot replace real users
