@@ -57,6 +57,26 @@ released class, never DMs to a stranger.
 - AR: نعتذر عن ذلك. نتحقق من الأمر وسيتواصل معكم <name> بشكل خاص قبل
   الساعة <time>.
 
+### Complaint wording: sorry for the experience, not the fault
+
+A complaint line apologises that the person had a bad time and says
+a check is under way. It never accepts a fault or a claim nobody has
+checked: not the product ("stale", "wrong", "late"), not the service
+("hard to reach you", "nobody called back"). The reviewer reads every
+public complaint line for an admission.
+
+| Say | Never say |
+|---|---|
+| We are sorry about your order. | We are sorry the beans arrived stale. |
+| We are sorry you had trouble. | We are sorry we were hard to reach. |
+| We are checking; <role> will write by <time>. | We will refund you. |
+
+If the claim is a fact the client contact has already confirmed in
+the thread, the line may name it; otherwise it stays general. Name a
+role, not a person, unless the client contact gave the name. Write the
+line in the language of the comment; an English comment needs no
+Arabic line.
+
 ### Safety or health, public and private
 
 - EN: Thank you for telling us. A person will contact you by <time>.

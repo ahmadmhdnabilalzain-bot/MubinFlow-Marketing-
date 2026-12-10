@@ -67,6 +67,13 @@ the compliance pack on electronic marketing and data protection.
   [matters of law](../frameworks/matters-of-law.md).
 - A comment-to-DM flow reused for "offers" to the same people: refuse.
 - Two comments with the keyword from one person: one funnel only.
+- A comment holds the keyword and a complaint ("BEANS arrived stale,
+  where is my refund?"): stop the funnel for that thread. Complaint
+  words (refund, stale, late, wrong) are excluded from the trigger in
+  Arabic, English and transliteration; a match of both goes to a
+  person. Public line: "We are sorry about your order; <role> will
+  write by <time>", never "sorry it was stale". No refund is promised;
+  log it.
 
 ## Quality gate
 

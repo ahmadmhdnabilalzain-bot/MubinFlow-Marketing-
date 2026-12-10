@@ -55,6 +55,24 @@ claims record.
 8. Write the proposal with the "by" for the decision. Done when the
    strategist has it.
 
+## Sizing table for an owned format [judgment]
+
+Hours are the maker's time, from the make budget in
+[speed and timing](../frameworks/speed-and-timing.md); confirm with the
+client's maker. A 20-second reel:
+
+| Part | Episode 1 | Each later one |
+|---|---|---|
+| Frame, script, shot list | 3 hours | 0.5 hour |
+| Shoot | 3 hours | 2 hours |
+| Edit and captions, two languages | 4 hours | 2 hours |
+| Language and rights check | 2 hours | 1 hour |
+| Total | 12 hours | 5.5 hours |
+
+Rhythm: one a week; three episodes use 23 hours over three weeks.
+Write the rhythm and the hours in the proposal; if the maker has fewer
+hours a week than the later figure, the rhythm is fortnightly.
+
 ## Decision points
 
 - The format needs a person on camera who is not the client's own:
@@ -77,8 +95,9 @@ Rimal Roastery. The leaders post pour-over and gear reviews; none
 posts the roast-to-door five-day story or Arabic brewing in plain
 Gulf speech (counts: 0 of 40 posts read for each). Owned format:
 "Day 5", a weekly 20-second reel following one batch from roast to
-door, in Arabic and English, shot by Omar's team. Search interest in
-the Arabic for "قهوة مختصة" is read next to the English; replies ask
+door, in Arabic and English, shot by Omar's team (12 hours for
+episode 1, 5.5 after, one a week). Search interest in the Arabic
+for "قهوة مختصة" is read next to the English; replies ask
 how fresh the beans are. Test: 3 episodes, the median to beat 1.5
 times Rimal's own reel median. Collaboration: one Dubai creator with a
 permit on file brews a batch and remakes the frame; the account manager
