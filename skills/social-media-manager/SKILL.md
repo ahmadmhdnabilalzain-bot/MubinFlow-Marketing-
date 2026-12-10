@@ -149,3 +149,6 @@ Creative Director. Paid amplification: PPC Specialist.
 - [UAE](uae.md): read for what the UAE and GCC change.
 - [Tools](tools.md): read for schedulers, listening, inbox tools.
 - [Sources](sources.md): read to check where a fact came from.
+
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+clichés, benchmark and score sheet.

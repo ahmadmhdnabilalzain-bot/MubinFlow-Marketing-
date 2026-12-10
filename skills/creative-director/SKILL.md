@@ -156,3 +156,6 @@ Shared packs: [uae-market](../uae-market/SKILL.md),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
 [media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md).
 Outdoor or screen creative: read [out-of-home](../out-of-home/SKILL.md) first.
+
+Load [taste](../taste/SKILL.md) before routes, kill steps and sign-off; it
+holds the benchmark, slop lists and score sheet.

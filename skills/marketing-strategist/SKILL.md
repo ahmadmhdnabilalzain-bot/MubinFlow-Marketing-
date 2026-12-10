@@ -173,3 +173,6 @@ Checklists and reference:
 - [UAE](uae.md): read for segments, calendar, platforms, benchmarks.
 - [Tools](tools.md): read for research tools and sizing.
 - [Sources](sources.md): read to check where a fact came from.
+
+Load [taste](../taste/SKILL.md) for the category-benchmark method before
+routes.

@@ -163,3 +163,6 @@ Shared packs: [media-generation](../media-generation/SKILL.md),
 [compliance](../compliance/SKILL.md),
 [uae-market](../uae-market/SKILL.md),
 [measurement](../measurement/SKILL.md).
+
+Load [taste](../taste/SKILL.md) to score work with its score sheet; never
+score work you made.

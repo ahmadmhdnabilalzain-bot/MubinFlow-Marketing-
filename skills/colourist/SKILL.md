@@ -172,3 +172,6 @@ for culture and calendar; [compliance](../compliance/SKILL.md) for
 claims and results imagery; [out-of-home](../out-of-home/SKILL.md) for
 outdoor screens; [blender](../blender/SKILL.md) for colour
 management and ACES.
+
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+clichés, benchmark and score sheet.

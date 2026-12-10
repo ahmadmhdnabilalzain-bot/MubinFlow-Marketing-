@@ -165,3 +165,6 @@ Shared: [video-editing](../video-editing/SKILL.md) loudness;
 [platform-specs](../platform-specs/SKILL.md) platform audio;
 [uae-market](../uae-market/SKILL.md) culture;
 [compliance](../compliance/SKILL.md) likeness, music, AI labels.
+
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+clichés, benchmark and score sheet.
