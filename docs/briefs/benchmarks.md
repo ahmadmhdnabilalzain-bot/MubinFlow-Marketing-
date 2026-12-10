@@ -57,13 +57,23 @@ credits-and-costs.md, bulk-and-pagination.md) and
      generation-specialist on Higgsfield Seedance 2.5, colourist,
      sound-designer on ElevenLabs, arabic-editor), with a verdict per
      capability: Can today, Close, Gap, and what closes a gap;
-   - which pieces need real filming, real people or real products
-     that generation cannot replace, said plainly.
+   - people: where a piece shows a person, judge it as made with an
+     AI character (owner, 4cq: clients accept AI characters). Say
+     what the character must hold (face, hands, body, motion,
+     lip-sync, continuity across shots) and whether we can today;
+     list only what still needs the client's real product or venue.
 4. Quote at most one short caption line per piece; do not copy
    images, frames or full captions into the repository. Link instead.
 
 Then write `docs/benchmarks/<unit>-summary.md`: the sector's standard
 in one page and the top capability gaps for the sector.
+
+## The launch gate (owner, 4cq)
+
+The app does not launch until the lead can confirm it can generate
+every kind of media in these accounts. Your verdicts are that gate's
+input, so be strict: Can today only when a named tool and agent make
+it at that quality now.
 
 ## Rules
 

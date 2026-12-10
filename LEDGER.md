@@ -2609,3 +2609,15 @@ The owner's words are in
   not clients, so the study names them; it links rather than copies
   their work. The result becomes the app's minimum standard and feeds
   the taste pack and the judges. Brief: `docs/briefs/benchmarks.md`.
+
+### 4cq. Launch gate: generate any media in the 25 accounts (owner, 2026-12-10)
+
+- **Owner's words**: "basically we wont launch until you can confirm
+  that we are able to generate any media included in these pages. and
+  of course when there is no real human in the ad, we can always
+  generate an AI character to replace that gap. clients are aware of
+  that".
+- **Meaning**: launch waits until the lead confirms the app can
+  generate every kind of media in the 4cp accounts. People in a piece
+  are judged as AI characters, which clients accept. The benchmark
+  study names the gaps; confirmation needs real test generations.
