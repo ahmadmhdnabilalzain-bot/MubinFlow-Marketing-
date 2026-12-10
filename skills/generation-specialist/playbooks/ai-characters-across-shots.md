@@ -1,6 +1,6 @@
 # Playbook: AI characters held across shots
 
-Verified: 2026-12-10
+Verified: 2026-12-10 (film study added)
 
 ## Trigger
 
@@ -54,6 +54,47 @@ dress, setting), the Emirates frame
 9. When a character cannot be held in a shot (a crowd, a profile at
    distance), change the shot: back of head, hands, a silhouette at
    distance, a different size. Do not ship a face you cannot hold.
+
+## Film-length practice (a character in many shots)
+
+Source: `docs/research/ai-film-1.md`. For the whole film route see
+[make a full film](make-a-full-film.md).
+
+1. Sheet and turnaround: add a back view and a full-body picture to the
+   three anchors, all on a plain ground in one light; a two-character
+   scene gets one sheet each, named in the prompt, never both faces on
+   one picture. Done when each sheet reads alone.
+2. Trained identity for any character in more than one scene:
+   - Higgsfield Soul ID: about 20 to 80 pictures (20 or more is the
+     start), 960 px or more, varied angle, light and expression, no
+     sunglasses or masks, one person only; saved as an Element so the
+     id is typed, not uploaded, with each shot (our connector:
+     `soul_train_wizard`, `elements_create`, `elements_assign`).
+   - Character LoRA on RunPod: when a model on the route cannot take
+     an Element or a cost point favours it. Face-rich clips with varied
+     expression, one person throughout, no tiny or blurred faces;
+     the dataset matters more than rank or steps; identity first,
+     outfit later. Train I2V where drift under motion is the fault.
+   Done when the id is on the sheet and three test pictures agree on
+   the six markers. Training needs consent rows if the face is real,
+   and it is a paid step the plan declares.
+3. Which holds better: a reference picture anchors one angle in one
+   light and weakens as the scene changes; a trained identity holds
+   across angle and light, and neither replaces the start still. Test
+   by drift, not by the maker's claim.
+4. Shots start from the approved still of that scene; text-only
+   shots of a character are not allowed past the first test.
+5. Drift at every cut, not only at the end: first, middle and last
+   frame of each shot, and the first frame of the next. A drifted shot
+   goes back to the still; a swap of the face from reference pictures
+   is allowed on a finished clip only if the rest of the shot is
+   accepted.
+6. A character that returns after many shots or a long gap: compare
+   it with its first accepted appearance, not with the previous shot.
+7. Two characters in one shot: one sheet and one name each; watch
+   blending (one average face), swapping (dress), duplication
+   (a sheet copied as two people) and scale drift; split the shot if
+   one appears.
 
 ## Decision points
 

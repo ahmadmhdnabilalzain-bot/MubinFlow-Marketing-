@@ -108,6 +108,8 @@ Playbooks:
   when a film has a voice or a track.
 - [Words and captions](playbooks/words-and-captions.md): read for text.
 - [Versions and cover](playbooks/versions-and-cover.md): read per platform.
+- [Cut for continuity](playbooks/cut-for-continuity.md): read for a
+  film of several generated shots with returning people, products, places.
 - [Hide or expose a fault](playbooks/hide-generated-faults.md): read
   when a shot has a fault.
 - [One source, many angles](playbooks/one-source-many-angles.md): read

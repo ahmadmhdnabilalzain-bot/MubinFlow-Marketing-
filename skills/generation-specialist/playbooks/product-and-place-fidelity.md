@@ -1,6 +1,6 @@
 # Playbook: product and place fidelity
 
-Verified: 2026-12-10
+Verified: 2026-12-10 (film study added)
 
 ## Trigger
 
@@ -48,6 +48,53 @@ The client's product photographs and pack files, the venue references
 8. Record the route in the plan, one route per shot (shot, composite or
    generate), with the reference ids. Done when no row reads "shoot or
    generate".
+
+## The client's own pictures are the real product
+
+Owner (`LEDGER.md` 4da): a product on the client's website is the
+real product. Source for the film route: `docs/research/ai-film-1.md`.
+
+1. Take the pictures from the client's site or files: every side
+   available, the pack artwork if they have it. Done when each is a
+   reference with its source address and date, and the sheet lists it.
+2. Plate-lock by compositing. The generated frames carry the scene, the
+   hand, the light and the motion; the client's real picture (cut out,
+   same size and perspective) is placed over the product in every frame
+   and tracked, so label, logo and Arabic on the pack are the client's
+   pixels and never redrawn. Hand the frames and the picture to the
+   `compositor`; accept rows check the label at full size, the edge and
+   the shadow.
+3. Turning shots (a pack that rotates, a camera that orbits): a model
+   cannot be trusted to hold a label across angles. Build a 3D model
+   from the client's pictures (our connector: `generate_3d`, or the
+   `blender` pack), use it for pose, perspective and motion, and put
+   the real label pixels on it by compositing; a generated texture
+   is a drawing and fails the rule.
+4. Where only one picture exists, the turning shot waits or becomes
+   a cut between the sides the client has shown; do not invent a back.
+5. Light and grade: the composite takes the scene's hour, direction and
+   colour so the product sits in it; the `colourist` checks colour
+   against the reference value.
+6. Per-shot route in the plan: generate (product not in frame), or
+   composite (product in frame), or 3D plus composite (product turns).
+   No row may read "generate the product".
+7. Drift check at every return of the product: shape, label, count,
+   size against the hand, colour value, against the client's picture,
+   not against the previous shot.
+
+## Places across a film
+
+- One empty establishing wide per place, with the light source clear and
+  three or four spotter details; every later angle of the place is
+  checked against it, and an Element made from it holds the place
+  across shots.
+- A place is harder to hold than a face: furniture position, light
+  direction, wall colour, window view and hour all stay fixed while the
+  camera moves. Name them on the sheet.
+- A real place named in the film comes from the client's own pictures or
+  a shoot; a generated layout of a real place is not that place. Where
+  the layout must match from every angle, build it in 3D from the
+  references and render the angles.
 
 ## Decision points
 

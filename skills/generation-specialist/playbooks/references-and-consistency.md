@@ -1,6 +1,6 @@
 # Playbook: references and consistency
 
-Verified: 2026-12-06
+Verified: 2026-12-10 (film study added)
 
 ## Trigger
 
@@ -69,6 +69,76 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
 - A character whose likeness is a real person's: consent first, and a
   trained character (Soul ID) is a likeness [S23]; see [people and
   consent](people-and-consent.md).
+
+## Across a whole film
+
+Source: `docs/research/ai-film-1.md`; route in
+[make a full film](make-a-full-film.md).
+
+### The continuity sheet
+
+One sheet per film, in the `generation-plan`, before any shot. Blocks:
+
+- Characters: sheet id, six face markers, skin value, dress, hands,
+  reference ids, identity id (Soul ID or Element, or LoRA name).
+- Products: the client's own pictures (ids, source address), shape,
+  label, colour values, size against the hand.
+- Places: the establishing wide (id), light direction, hour, three or
+  four spotter details (a sign, a wall colour, a piece of furniture).
+- Wardrobe: per scene, with the colour value; changes only where the
+  story says.
+- Light: hour, direction, colour temperature, per scene.
+- Lens: focal-length family and aperture, per scene.
+- Grade: palette and contrast, per scene; the `colourist` holds it.
+
+Done when every shot row's entities are on the sheet. Each reference
+carries its role ([reference roles](../frameworks/reference-roles.md)).
+
+### Trained identity
+
+Higgsfield Soul ID and Elements, or a LoRA on RunPod, are set out in
+[AI characters](ai-characters-across-shots.md). Rule: a trained identity
+and an approved still are used together; the identity says who, the still
+says pose, light and frame. An Element can also hold a place or a prop,
+made from one image, and is added to a prompt by its tag; one
+generation may take many references, but the stable range is the cap in
+step 7 above, so use the fewest that cover the shot.
+
+### First and last frame chaining
+
+1. A shot may start from the previous shot's last frame: the character,
+   the light and the position carry over the cut. Done when the row
+   names the previous shot in `after`.
+2. Where both ends are known (the still the shot must reach), use first
+   and last frame and let the model bridge them; check the middle, which
+   is where the bridge fails.
+3. Extension continues from the previous clip's final second; use it for
+   a longer establishing shot, not for action.
+4. Chain two or three shots, then reset from a fresh approved still;
+   the small errors add up, and the last frame carries them.
+5. Start each scene from its own storyboard still, so a scene change
+   resets the chain without a visible jump.
+6. Always take the last frame at full size and check it before it
+   becomes a start: blur, a changed hand or a shifted label starts the
+   next shot wrong.
+
+### Light, lens and grade
+
+- One hour, one light direction, one lens family and one palette per
+  scene; set them as parameters where the interface offers them, and
+  in the frozen block of the prompt where it does not.
+- Change them only at a scene change, and write the change in the row.
+- A face changes with the lens and the light: a different one reads as
+  a different person.
+- Give the `colourist` the sheet; the grade is matched across the film
+  after, never used to hide a mismatch.
+
+### Limits
+
+- Longer than the controlled range of a model, quality falls: see
+  [make a full film](make-a-full-film.md) for lengths and resets.
+- The first clear appearance of an entity sets the ceiling for every
+  later one: make it the best picture, not the first.
 
 ## Quality gate
 
