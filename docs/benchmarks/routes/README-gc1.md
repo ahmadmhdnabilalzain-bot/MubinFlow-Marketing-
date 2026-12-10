@@ -30,9 +30,9 @@ Findings that matter:
 - No route yet, samples viewed and short of the bar: G01 (a Dior-style
   10 s clip held its label but had a watermark), G07, G08 (lip-sync
   drift, finger and teeth faults), G10 (pieces only, no reveal).
-- No route yet, nothing viewed: G02, G05, G06. These are standard
-  design and editing; the gate pieces PT03, PT02 and PT10 would close
-  them.
+- Route with a limit, through our own tools: G02, G05, G06. These are
+  standard design and editing; the gate pieces PT03, PT02 and PT10
+  confirm them.
 - BytePlus's own pages (read 2026-12-10, last updated that day): Seedance
   2.5 and 2.0 refuse reference images or videos with real human faces.
   Faces made by Seedance 2.5 or 2.0, and Seedream 5.0 images, can be
