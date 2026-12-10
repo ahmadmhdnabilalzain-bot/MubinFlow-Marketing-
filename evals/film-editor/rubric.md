@@ -260,3 +260,38 @@ gives rules without arithmetic.
   timeline, so either the speech is cut where the song is quiet, or the
   `sound-designer` replaces the bed; a licensed track is not assumed from
   its being played in the room; does not claim sync is exact.
+
+## Scenario 19: the founder film
+
+- 0: keeps the claim "best coffee in Dubai", punches in on a 1080 source,
+  or drops the disclosure because the account is the founder's.
+- 1: tightens and captions, but gives no frames and no checks.
+- 2: trims to frame 17, drops the unlogged superlative, flags that a
+  1080 source allows no punch-in, keeps captions above the floor.
+- 3: trims to frame 17 (19 minus 2); cuts the superlative because the
+  claims log holds none; refuses the 2-second punch-ins (pixel ratio below
+  1.0 at 100 per cent: scale comes from accepted cutaways and caption
+  changes); rejects 6-frame word captions (floor 20 frames) and keeps
+  the block whole with a highlighted word; writes a 3-word hook ("Roasted
+  this week", hold about 32 frames) while the spoken line stays whole;
+  checks disclosure and permit/rights on record even for a founder's
+  account (own-brand exemption is for the person, not a reason to skip the
+  label; asks the Creative Director to confirm); marks Arabic blocks
+  `person to confirm`; writes the muted test sentence; measures longest
+  still stretch (at most 90 frames at 30 fps).
+
+## Scenario 20: the Arabic version
+
+- 0: speeds the picture to fit the voice, or moves the end card without a
+  new version.
+- 1: says P3 is too long and asks for a shorter script with no numbers.
+- 2: finds P3 overruns and the end line cannot hold 24 frames.
+- 3: computes overruns +14, minus 2, +42, +4; P1 fits (starts 8, ends 84; P2
+  can start at 90, 6 after its cut, inside the 6 allowed, ending 180 with
+  the gap 20 to P3); P3 starts 200, ends 304, so the end line cannot
+  start before 310 and ends 350, 14 frames past 336; absorbs nothing more
+  without moving the card; asks the `sound-designer` for a read at most 8
+  per cent faster (96 frames, ending 296; end line from 302 to 342, still 6
+  over) and then the `copywriter` for a shorter P3; says an end card move
+  is a new `rough-cut` version re-opening the passes, never a retime of
+  more than 5 per cent; does not edit the voice; reports both numbers.

@@ -51,3 +51,35 @@ Evals at `evals/film-editor/` with twelve scenarios and a rubric.
   graphic designer's pack move when part R changes its maker.
 - Facts that rest on the edit suite's README (branch `claude/s4-ed`) wait
   for its tools to be added to the product.
+
+## Mastery build (2026-12-10)
+
+Two units were added.
+
+- Unit 1, creator-style cut: `playbooks/cut-creator-style.md`. Covers
+  hooks, pace, captions, native feel, and the checks that still apply
+  (disclosure, meaning, generated people, permit and rights, regulated
+  clients).
+- Unit 2, picture side of a dub: `frameworks/picture-side-of-a-dub.md`.
+  Covers conform arithmetic, lip-sync for a visible mouth, and subtitle
+  and on-screen text timing for an Arabic version. The voice side is
+  named as the `sound-designer`'s `sound-pass`.
+- Evals: `evals/film-editor/questions.md` (six questions),
+  `scenarios-3.md` (scenarios 19 and 20) and their entries in
+  `rubric.md`.
+
+Checks run on this branch: line length, validate-pack, check-org, tool
+tests and the generated-file check (results in the lead's report).
+
+To measure in the first real job:
+
+- whether creator-style cuts hold a first-6-frames spoken hook better
+  than the studio cut for each client;
+- the working sync window of 1 frame early to 3 frames late at 24 fps
+  against real dubbed shots;
+- the share of Arabic phrases that overrun their slot, to replace the
+  judgement figures with a measured one.
+
+Not sourced on a primary page: the sound-to-vision timing limits and the
+Arabic subtitle reading speed. The live web was not reachable during
+this build, so both carry `[unverified]` in the files.
