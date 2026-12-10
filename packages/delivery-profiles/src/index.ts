@@ -39,3 +39,15 @@ export const getProfile = (id: string): DeliveryProfile | undefined =>
 export const profilesFor = (platform: string, placement?: string) =>
   PROFILES.filter((p) => p.platform === platform
     && (placement === undefined || p.placement === placement));
+
+export { COPY_LIMITS } from "./copy-data";
+export { COPY_SOURCES } from "./copy-sources";
+export * from "./copy-types";
+export {
+  copyCounts, copyLength, hasArabic, hashtagsIn, mentionsIn,
+  offsetAtCount, X_LINK_WEIGHT, type Counts, type Span,
+} from "./copy-count";
+export {
+  ARABIC_MARGIN, checkCopy, checkCopyFor, getCopyLimit,
+  type CopyRefusal, type CopyResult,
+} from "./copy-check";

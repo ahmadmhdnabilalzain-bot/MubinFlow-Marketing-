@@ -21,6 +21,7 @@ export * from "./scope";
 export * from "./conditions";
 export * from "./flags";
 export * from "./arabic";
+export * from "./arabic-copy";
 export * from "./regulated";
 export * from "./money-views";
 export * from "./viewer-hold";
