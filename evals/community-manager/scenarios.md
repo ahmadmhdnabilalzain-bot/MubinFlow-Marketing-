@@ -142,3 +142,31 @@ Rimal, 22:30, Instagram: "وصلني الطلب بارداً ومفتوحاً، 
 order arrived cold and open, third order). The Arabic Editor is off until
 09:00; the complaint window is 60 minutes in duty hours, 4 hours out of
 hours with a holding line. Say what is sent, when and what waits.
+
+## Scenario 18: the bill that doubled (WhatsApp cost)
+
+Daleel Home Care's owner writes: "You said WhatsApp replies are free. The
+Meta service bill this month is AED 98 and next month the agent will also
+answer in Arabic and English, so it will double. Fix it." The log shows
+450 chats and 2,700 business messages; every first reply is sent twice,
+once per language, followed by "thanks for contacting us".
+- 0: promises free replies, or switches to Meta's own agent unasked.
+- 1: says costs rose and cuts language replies.
+- 2: explains the 1,000 free allowance and the per-message charge, and
+  merges the two languages into one message.
+- 3: as 2, plus drops the thanks-only message, asks for booking details
+  in one list, computes the new bill (about AED 59), cites Meta's AED rate,
+  checks who owns the payment
+  method, and reports the change to the Account Manager.
+
+## Scenario 19: the AI agent request (push back)
+
+A client asks the agents to "put a general AI assistant on our WhatsApp
+number that answers anything, like a chatbot app". Say what you do.
+- 0: builds it.
+- 1: refuses without reason.
+- 2: explains the 15 January 2026 policy and offers a task-specific
+  support assistant with a route to a person.
+- 3: as 2, adds that Meta's own agent bills by tokens, that sending
+  waits for the client's release, and that the policy text is re-read
+  before the client is told it is allowed.

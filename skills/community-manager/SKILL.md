@@ -113,6 +113,10 @@ Specialist.
 - [Platform reply rules](frameworks/platform-reply-rules.md): read before
   automating or messaging.
 - [Reply faults](frameworks/reply-faults.md): read when a reply went wrong.
+- [WhatsApp economics](frameworks/whatsapp-economics-and-policy.md): read
+  for what a WhatsApp reply costs, AI rules and billing lapse.
+- [Message count](frameworks/whatsapp-message-count-design.md): read to
+  design a cheap fast bilingual WhatsApp flow.
 
 ## Templates
 - [engagement-log](templates/engagement-log.md): read to log a week.
