@@ -77,9 +77,10 @@ The UAE has no postcodes; make it optional, ask emirate, area,
 building and a phone number. File: checkout.md.
 
 ### Q17 What does noon's bid model look like?
-First-price auction, cost per click; dynamic bidding can raise a bid up
-to 2 times (auto targeting only); 200 products per campaign. File:
-marketplace-advertising.md.
+First-price auction, cost per click; rank = bid x relevance score;
+dynamic bidding either up and down (up to 2 times, auto targeting only)
+or down only; 200 products per campaign. Files: marketplace-advertising.md,
+noon-ads.md.
 
 ### Q18 What Saudi customs duty exemption applies to online shipments?
 Exempt from duty when total value, including shipping, is under SAR
@@ -117,3 +118,53 @@ reviews-ugc.md.
 What are Rimal's break-even return on ad spend and contribution before ads?
 Contribution AED 53.59 per order (38.8 per cent, after the lost-stock
 cost of refusals); break-even return on ad spend 2.58. File: unit-economics.md.
+
+### Q25 What are Amazon DSP and Sponsored Display called now?
+Amazon DSP is now DVA+ inside Amazon Ads Agent (DVA+ advanced for full
+control); Sponsored Display is now "display ads". Existing campaigns
+keep running. File: amazon-ads.md.
+
+### Q26 Who can run Amazon Sponsored Brands, and what does a seller need?
+Vendors, agencies, KDP authors and professional sellers enrolled in
+Brand Registry (a registered trademark), able to ship to the whole
+marketplace. File: amazon-ads.md.
+
+### Q27 What is the attribution model of Amazon Attribution?
+Free, 14-day last-touch for non-Amazon traffic; the Brand Referral Bonus
+is described for US seller brand owners only. File: amazon-ads.md.
+
+### Q28 What are noon's attribution windows by ad type?
+Product Ads 7 days (clicks); Brand Ads 14 days (clicks); Display Ads 7
+days for views and 30 days for clicks. File: noon-ads.md.
+
+### Q29 How does a noon daily budget behave?
+It is an average: a day may spend up to twice the budget, with unused
+amounts carried forward; a fixed-duration campaign is capped at budget
+times days. File: noon-ads.md.
+
+### Q30 What does noon advise on bid size against price?
+If the bid is above 5 per cent of the product price, consider lowering
+it (AED 3.10 on a AED 62 bag). File: noon-ads.md.
+
+### Q31 What is the minimum for noon managed display?
+USD 1,500 in the UAE, KSA or Egypt; self-serve display is billed per
+thousand impressions. File: noon-ads.md.
+
+### Q32 How much of talabat's adjusted EBITDA comes from ad technology?
+More than half, per its chief executive (Q3 2025); no public price list
+was found. File: quick-commerce-retail-media.md.
+
+### Q33 What did Precision Media (Carrefour) announce in October 2026?
+Precision Insights, plus viewed-impression billing, segments from 50+
+signals and shoppable ads linked to Carrefour's catalogue. File:
+quick-commerce-retail-media.md.
+
+### Q34 Which three returns should an agent separate, and what does each steer?
+Platform return (bids), marketplace total cost of sale (listing health),
+blended return (budget between channels). File:
+retail-media-measurement.md.
+
+### Q35 How do you test whether marketplace ads add sales?
+Pause ads on one of two matched SKU groups for 14 days, compare total
+(not attributed) sales; pass line a drop of at least a third of the
+attributed sales. File: retail-media-measurement.md.
