@@ -62,6 +62,28 @@ lens, grade), the shot list by entity with each shot's start still and
 11. Write the result in each shot row's `why`: the entity, the check,
     the fix or the return. Lock only when every strip is clear.
 
+## Three scales and the worksheets
+
+Source: `docs/research/ai-film-2.md` (BKFILM master guide, pp. 34, 45, 60,
+68 to 73). Review each cut at three scales and log the scale: frame by
+frame (defects, usable edges), at scene speed (geography, timing,
+performance), and the whole film (is each scene getting the right
+attention). Then screen the actual export from the start, with the
+timecode notes kept apart.
+
+Worksheets (fields):
+- Continuity review: shot A, shot B, eyeline, screen direction, wardrobe,
+  prop state (and which hand), background, light, fix.
+- Sound spotting: timecode, sound source, on or off screen, keep, replace
+  or blend, sync cue, track, review.
+- Delivery: export version, timecode, issue, fix, recheck, caption file,
+  destination, release date.
+- Take log and scene brief come from the generation specialist.
+
+Sound: build it as dialogue, effects, music and room tone on separate
+tracks; let the next shot's sound enter early to lead the cut; keep
+stems for other languages.
+
 ## Decision points
 
 - A face is right in each shot but different across the film: the

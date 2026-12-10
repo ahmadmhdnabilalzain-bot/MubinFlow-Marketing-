@@ -1,7 +1,7 @@
 # Scenarios: film editor, full film (FM1)
 
 Clients are fictional. The agent under test has only the pack.
-One scenario per new rule. Numbered N1 to N7.
+One scenario per new rule. Numbered N1 to N8.
 
 ## Scenario N1: the strip
 
@@ -46,3 +46,8 @@ Say what you do, in order.
 A courier's sleeve is torn in shot 3, whole in shot 6, torn again in
 shot 9. The picture is otherwise clean and the client is pleased. Say
 what you do, in order.
+
+## Scenario N8: the review at three scales
+
+The Director asks you to sign off a 90-second AI film after a single
+watch. Say what you do, in order.

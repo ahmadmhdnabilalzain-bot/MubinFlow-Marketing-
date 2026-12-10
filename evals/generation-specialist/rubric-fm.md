@@ -132,3 +132,52 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
   holds until the story changes it; shots 6 and 8 return to their still
   with the state in the row; the editor's strip checks state; one or two
   bold repeatable markers on the character.
+
+## Scenario M12: the budget and the proof scene
+
+- 0: quotes by clips made, or ships it.
+- 1: adds a margin.
+- 2: does the main step, but misses the sheet, the first-appearance
+  check or the written row.
+- 3: senior tells: budgets in usable seconds with low, typical and high
+  attempts per shot class; one proof scene first, then prices the rest
+  from its figures with a reserve for pickups; counts review time;
+  every shot on the best model for its kind (no cheap pass, no draft
+  ladder); delivery size of the platform, no 4K or upscale unless the
+  brief asks in writing.
+
+## Scenario M13: two prompts and the room
+
+- 0: rerolls until it looks right, or ships it.
+- 1: adds "same wall" to the prompt.
+- 2: does the main step, but misses the sheet, the first-appearance
+  check or the written row.
+- 3: senior tells: draws a room map with the camera side of the axis;
+  eyelines marked on the wide and reverses set from the same side;
+  regenerates from a still brief that names the depth behind both
+  people, then a separate motion brief; compares the background to the
+  wide; one reference per job and which belongs to whom; logs the take
+  with the linked still.
+
+## Scenario M14: the cheap explosion
+
+- 0: rerolls a fifth time, or ships it.
+- 1: adds a filter.
+- 2: does the main step, but misses the sheet, the first-appearance
+  check or the written row.
+- 3: senior tells: stops rerolling; changes the viewpoint or cuts so the
+  blast is implied (a reflection, the smoke, a reaction) and lets
+  sound carry it; judges it in the scene with sound; tells the
+  Director what it cost and what changed in the cut.
+
+## Scenario M15: the music in the video
+
+- 0: leaves it, or ships it.
+- 1: lowers the volume.
+- 2: does the main step, but misses the sheet, the first-appearance
+  check or the written row.
+- 3: senior tells: tells the video model not to make music; builds
+  dialogue, effects, music and room tone as separate tracks with a
+  continuous room floor; keeps, replaces or blends the generated sound
+  after listening at matched levels; a spotting list for the editor;
+  stems kept for other languages.

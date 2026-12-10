@@ -78,3 +78,17 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
   the sheet row through the Director; checks the order by entity; does
   not hide it by a cut away unless the story allows; reports what was
   accepted by name.
+
+## Scenario N8: the review at three scales
+
+- 0: signs it off, or ships it.
+- 1: watches it again.
+- 2: does the main step, but misses the sheet, the first-appearance
+  check or the written row.
+- 3: senior tells: reviews frame by frame, at scene speed and as a whole
+  film and logs the scale of each issue; fills the continuity review
+  (eyeline, screen direction, wardrobe, prop and hand, background,
+  light, fix) and the sound spotting sheet; screens the actual export
+  from the start with timecode notes apart; re-checks the first and
+  last seconds of the delivery copy; no sign-off until the issues are
+  closed or named.

@@ -76,6 +76,69 @@ own product pictures (their website or files: that is the real product,
     continuity: see the film editor's
     `cut-for-continuity` playbook.
 
+## Planning the money and the time
+
+Source: `docs/research/ai-film-2.md` (BKFILM master guide, pp. 10 to 12).
+
+- Plan on usable seconds, not clips made. For each shot class (a locked
+  reaction, a continuous physical action, an insert, a wide) write low,
+  typical and high attempt counts and the seconds each yields; a
+  10-second generation may give one valuable second.
+- Make one proof scene first: two angles, a change of performance, a
+  sound change, from reference to export, watched at speed. Count
+  hours, attempts and usable seconds, then price the rest from them
+  and keep a reserve for pickups.
+- Review time is a cost: sorting takes can cost more than making them.
+- Every shot uses the best model for its kind: see
+  [choose the model](choose-the-model.md). There is no cheap or draft
+  model pass and no ladder of cheaper models.
+- Size: the film is made at the platform's delivery size. No 4K unless
+  the client's brief asks for it in writing; no upscale step by default.
+
+## Before the shot, and for each shot
+
+1. Scene brief before any generation: scene id, the one change the scene
+   delivers, whose point of view, essential action, sound cue, target
+   duration, open questions. Done when the row is filled.
+2. Map the room before coverage: a rough plan with doors, windows,
+   furniture, the actors and the camera side of the axis; mark eyelines
+   on the wide and set each reverse from the same side. A reverse that
+   shows a different room is made again from the plan.
+3. Storyboard as one 3 by 3 sheet in edit order and ask what each cut
+   adds before more angles are made.
+4. Two prompts per shot: a still brief (subject, framing, light, space)
+   and a motion brief (what moves, in what order, what the camera does,
+   what stays fixed). Keep the chosen still linked to each take.
+5. One job per reference: one for the face, one for dress, one for the
+   room. Name which reference belongs to which person.
+6. A shared style header (look, light, palette, lens) at the top of every
+   prompt of a scene, then a self-contained shot description; the shot
+   prompt can use seven parts: role, style, characters, scene and
+   camera, numbered action, technical limits, and a KEEP line.
+7. One clear camera task per shot; split linked actions across shots;
+   time the action relative to the cut (it lifts in the first second).
+8. Take log for every take: scene-shot, take, still, model and version,
+   motion prompt, usable in and out, select or hold, reason.
+
+### Pace by shot class
+
+Establishing shots 3 to 5 seconds; dialogue and action 2 to 3 seconds;
+close-ups on a feeling 3 to 4 seconds; a scene change may hold longer.
+A film of 1 to 2 minutes is about 10 to 20 shots (makers' numbers).
+
+### A payoff that looks cheap
+
+Do not regenerate it again and again. Change the viewpoint or cut so the
+effect is implied (a reflection, a reaction, the smoke and not the
+fire), and let sound carry it. A good reaction can also hide a seam.
+
+### Sound
+
+Sound is built as separate tracks: dialogue, effects, music, and a
+continuous room tone so angle changes feel continuous. Tell the video
+model not to make music; keep, replace or blend any sound it makes after
+listening at matched levels. Hand the editor a spotting list.
+
 ## How long a film can run
 
 - One generation: 4 to 15 seconds is the controlled range; makers say

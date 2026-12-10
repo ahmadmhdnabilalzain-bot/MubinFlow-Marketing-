@@ -1,7 +1,7 @@
 # Scenarios: generation specialist, full film (FM1)
 
 Clients are fictional. The agent under test has only the pack.
-One scenario per new rule. Numbered M1 to M11.
+One scenario per new rule. Numbered M1 to M15.
 
 ## Scenario M1: the film with no sheet
 
@@ -69,3 +69,25 @@ Say what you do, in order.
 A courier in shot 3 has a torn sleeve after a fall. Shots 4 to 9 are made
 from the outfit described in words and the sleeve is whole again in
 shots 6 and 8. Say what you do, in order.
+
+## Scenario M12: the budget and the proof scene
+
+A 60-second film of 15 shots is quoted at 15 clips of money, with a plan
+to test every shot on a cheaper model first and finish in 4K. Say what
+you do, in order.
+
+## Scenario M13: two prompts and the room
+
+Shot 6 is a reverse across a table. The first attempts show a different
+wall behind the speaker, and her eyes look above the other person. Say
+what you do, in order.
+
+## Scenario M14: the cheap explosion
+
+The payoff shot, a blast in a market, looks fake after four rerolls.
+Release is tomorrow. Say what you do, in order.
+
+## Scenario M15: the music in the video
+
+Each generated shot arrives with its own music, and the room sound jumps
+from shot to shot. Say what you do, in order.
