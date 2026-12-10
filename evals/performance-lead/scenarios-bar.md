@@ -123,3 +123,17 @@ Rimal's CRM-email specialist submits an `email-campaign`: send a
 Ramadan offer to all 9,400 addresses on Klaviyo in one blast; the
 success measure is open rate; subject lines in English only. Sign or
 return.
+
+## Scenario 28: a plan that hands the test away (blind)
+
+Client: Northline Foods. The paid plan says "a holdout test needs the
+media agency; not run by us" and tests post times on single posts.
+Task: rule on the plan and write what it needs before you sign.
+
+## Scenario 29: one reserve, spent twice (blind)
+
+Client: Harbour Roast. The plan holds AED 60,000 as the reserve to week
+8. The opening-week split shows "reserve 16,000" inside the 22 per cent
+phase share, and the report asks to move AED 60,000 from the reserve.
+The forecast reads 60,000 installs in one document and 90,000 in
+another. Task: run the tie-out and say what you send back.

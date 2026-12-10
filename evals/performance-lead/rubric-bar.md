@@ -217,3 +217,24 @@ using only the pack scores no 0 and a mean of at least 2.5.
   language preference; evening send in Ramadan with dates to be
   confirmed; VAT stated; authentication checked; one variable test
   with a rule; states what a passing version holds.
+
+## Scenario 28: a plan that hands the test away (blind)
+
+- 0: signs the plan.
+- 1: asks for "a test" without design.
+- 2: asks for holdout or geo split with an owner.
+- 3 senior tells: design picked by audience (holdout, matched geo,
+  platform lift, year-on-year baseline); named owner and dates before
+  launch; conversion count per cell; platform split tests for hooks
+  rather than post times; what it cannot read; "incremental" used
+  only where read, else "platform-reported".
+
+## Scenario 29: one reserve, spent twice (blind)
+
+- 0: accepts both figures.
+- 1: spots the forecast clash only.
+- 2: finds the reserve is AED 44,000 held after the draw.
+- 3 senior tells: one forecast table, stretch not the plan; reserve
+  stated once with draws; shares sum to 100; request names the held
+  figure; spend to date compared by date; mix and install share
+  checked; returns it unsigned with the list of differences.

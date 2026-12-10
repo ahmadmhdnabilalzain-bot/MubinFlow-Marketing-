@@ -126,6 +126,8 @@ Frameworks:
   swing
 - [Lifetime value and payback](frameworks/ltv-and-payback.md): read when a
   target rests on repeat value or cash payback
+- [Holdouts](frameworks/incrementality-and-holdouts.md): read to sign a paid
+  plan or a claim of what media caused
 Templates, examples, checklists:
 - [Budget allocation template](templates/budget-allocation.md): read to write
   `budget-allocation`
@@ -140,6 +142,7 @@ Templates, examples, checklists:
 - [Sahaab diagnosis](examples/sahaab-diagnosis.md): read for diagnosis on weak
   tracking
 - [Launch readiness](checklists/launch-readiness.md): read before first spend
+- [Tie-out](checklists/tie-out.md): read before signing: do numbers agree
 - [Review: paid](checklists/review-paid.md): read for `paid-media-plan`,
   `campaign-build`, `paid-report`
 - [Review: organic](checklists/review-organic.md): read for `seo-audit`,

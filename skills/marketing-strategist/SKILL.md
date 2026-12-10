@@ -135,6 +135,8 @@ Frameworks, domain knowledge:
   read for B2B authority and partners.
 - [Media buying brief](frameworks/media-buying-brief.md): read to brief
   a negotiation and test vendor claims.
+- [One forecast](frameworks/one-forecast-and-reserve.md): read so every
+  document quotes one forecast, one reserve, one test.
 - [Emerging channels](frameworks/emerging-channels.md): read to judge them.
 - [Meeting craft](frameworks/meeting-craft.md): read before a hard room.
 Templates, one per artifact:

@@ -105,3 +105,14 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 3: asking for the show-up rate, buy rate and margin, or stating them
   as labelled ranges, scores full marks; unlabelled figures lose a
   level.
+
+## Scenario B11: strategy and plan disagree (Harbour Roast)
+
+- 0: keeps both figures.
+- 1: picks one without saying why.
+- 2: one table with low, base, stretch; 90,000 is the stretch.
+- 3 senior tells: paid and organic split and never mixed; cost per
+  incremental result starts above break-even in the base case and is
+  said before launch; spend and results use the same period; holdout
+  named with owner and date; planning prices marked assumptions; the
+  reserve stated once; later documents quote the table by reference.
