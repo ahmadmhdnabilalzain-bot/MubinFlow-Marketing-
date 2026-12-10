@@ -1,5 +1,7 @@
 # Playbook: build Google Search
 
+Verified: 2026-12-10
+
 ## Trigger
 
 The plan includes Search, or a Search campaign needs rebuilding.
@@ -30,18 +32,46 @@ be live and checked), tracking status.
    to Arabic characters, double-width characters count 2 [S26].
    Check right-to-left rendering in the preview. Keep Arabic and English
    ads in separate ad groups with pages in the same language [S120].
-6. Add assets: sitelinks, callouts, call, location, price, lead form.
-   Done when each links to a real page that works.
+6. Add assets: sitelinks, callouts, call, location, price, lead form,
+   and the business name and logo, which Google's Search spec marks as
+   required [S824]. Done when each links to a real page that works and
+   the legal name is verified
+   ([verification](google-policy-and-verification-uae.md)).
 7. Choose bidding ([bidding](../frameworks/bidding.md)): with no
    history, Maximise conversions without a target, daily budget at
    least 10 times expected CPA [judgment].
 8. Set the schedule: all hours for lead forms; for calls, only hours
    when someone answers (call extension and call-only ads obey the
    schedule). Done when dispatcher hours are in the build.
-9. Upload paused; run the [tracking check](tracking-check.md) and the
+9. Conversions: the form fill is not the goal. Import qualified leads
+   or booked jobs and count calls above a set length
+   ([lead signals](../frameworks/google-lead-signals.md)). Done when
+   the bid goal is one deeper stage, not two.
+10. Upload paused; run the [tracking check](tracking-check.md) and the
    [pre-launch checklist](../checklists/pre-launch.md).
 
 ## Decision points
+
+- Search Partner Network: check the placement report each month for
+  Search, Shopping and PMax; third-party exclusion lists from
+  DoubleVerify, IAS and Zefr are available, and geo-targeting for the
+  network is tighter [S809]. On a budget under AED 3,000 a month, turn
+  partners off and test them later [judgment].
+- Smart Bidding Exploration (flexible ROAS targets to find new query
+  categories): Google reports 18% more converting query categories and
+  19% more conversions on average [S809]. That is Google's figure; run it
+  only as an experiment
+  ([scaling rules](../frameworks/google-scaling-rules.md)).
+- Ads in AI Overviews reached more countries in 2025 and ads in AI Mode
+  were still a US test [S809]. Whether either serves in the UAE was not
+  confirmed [unverified]; do not promise placement. See the
+  ai-search-ads file of the
+  [platform specs](../../platform-specs/SKILL.md).
+- Restricted sector (crypto, CFDs, health, gambling): stop and run the
+  [verification playbook](google-policy-and-verification-uae.md).
+- Weekend and Ramadan: Search demand and call answer hours shift; set
+  the schedule and the budget shape from last year's data
+  ([seasonal shape](../frameworks/seasonal-shape.md)).
 
 - Daily budget under AED 60 per campaign: use one campaign with two ad
   groups, not three campaigns [judgment].

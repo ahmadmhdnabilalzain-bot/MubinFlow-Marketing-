@@ -1,5 +1,7 @@
 # Playbook: build LinkedIn
 
+Verified: 2026-12-10
+
 ## Trigger
 
 B2B plan where buyers are identifiable by role, seniority or company.
@@ -39,8 +41,34 @@ B2B plan where buyers are identifiable by role, seniority or company.
 9. Set up 48 hours before start; four or more creatives per ad set;
    run at least 7 days [S61].
 10. Import qualified outcomes from the CRM weekly.
+11. Revenue view: connect the CRM to Business Manager if it is
+    Salesforce, Dynamics 365 or HubSpot; an admin must connect it. The
+    Revenue Attribution Report then shows revenue won, return on ad spend
+    and pipeline [S811]. Done when one closed deal can be traced from
+    the report to the ad set. For other CRMs, keep the weekly import and
+    state that LinkedIn's own report is unavailable [S811].
+12. Predictive audiences: build from one source type only (a lead form,
+    a conversion, a retargeting audience or a list). A list needs 300 to
+    300,000 rows; other sources need more than 300 members [S810].
+    Choose the source by outcome: qualified leads, not all leads
+    [judgment]. Done when the source count is noted in the build.
 
 ## Decision points
+
+- Lead quality first: LinkedIn costs more per lead than most channels;
+  the test is cost per qualified meeting, read from the CRM report in
+  step 11 [judgment]. Pause any ad set whose leads are under 30% in the
+  target company band after 30 leads [judgment].
+- Arabic and English: one profile language per ad set, so run separate
+  ad sets; most UAE B2B buyers read English on LinkedIn, so test Arabic
+  only where the buyer is a government or family-business owner
+  [judgment].
+- Company lists: a UAE list built from a trade licence database needs
+  the client's right to use it; the consent rule is in the
+  [compliance pack](../../compliance/SKILL.md).
+- Weekend: UAE B2B buyers are online Monday to Friday; set the
+  schedule for those days and do not read the Saturday and Sunday dip
+  as fatigue [judgment].
 
 - Audience under 50,000 and budget under USD 30 a day: expect slow
   delivery; widen job titles before raising budget.

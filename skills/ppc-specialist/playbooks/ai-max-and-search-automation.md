@@ -94,6 +94,18 @@ for you and says spend does not rise beyond your budget [S119].
    the forecast cost per outcome is restated, and the performance lead
    knows.
 
+## 2026 controls
+
+- AI Max experiments are live in accounts, and text guidelines were due
+  for all advertisers in Q1 2026; text customisation covers all languages
+  and verticals [S809]. Use guidelines to write the client's banned
+  claims and brand terms once, then re-read the asset report.
+- Brand exclusions moved into the AI Max panel for Search from May 2025;
+  a new Search brand list needs AI Max on for that campaign [S803].
+  Brand exclusions in Performance Max are unchanged [S803].
+- Smart Bidding Exploration is a separate option; run one change at a
+  time so the experiment stays clean [judgment].
+
 ## Quality gate
 
 Four default lines written; experiment dates fixed; negatives and brand
