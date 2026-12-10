@@ -11,7 +11,8 @@ holds the rules; this list points to them.
   an exemption, is on file (compliance pack: advertiser and creator
   permits). For Abu Dhabi, the current ADDED position is checked. [S124]
 - The disclosure plan is written: the platform's paid-partnership tool
-  [S44][S87] and a clear word first in the caption.
+  [S44][S87] and "Ad" or the Arabic word first in the caption, never
+  a hashtag alone.
 - The contract has usage rights, term, platforms, paid use, takedown.
 - Sector rules passed: clinic content has the medical director's
   approval [S120]; medical products are not promoted by influencers
