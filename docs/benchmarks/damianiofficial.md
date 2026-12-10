@@ -87,13 +87,13 @@ pieces). Reference account, not a client.
   metal finish must be exact, so the base must be the client's
   photography. Close if built from real product plates.
 - A 15-second campaign reel cut to strings: logo reveal, face,
-  macro. film-editor, compositor, sound-designer. Can today from
+  macro. film-editor, compositor, sound-designer. Close from
   supplied footage; Close if the model shot is generated.
 - Heritage film with a master craftsman. Gap: real people and a
   real workshop; only titles, grade and score are ours.
-- Event recaps from supplied footage. film-editor. Can today.
+- Event recaps from supplied footage. film-editor. Close.
 - Restrained serif titles and logo animation. compositor, graphic
-  designer. Can today.
+  designer. Close.
 - Orchestral and string score. sound-designer. Close: licensed or
   generated music must be cleared and recorded.
 - English captions with a campaign tag system. copywriter. Can
@@ -105,7 +105,10 @@ pieces). Reference account, not a client.
 - Ambassador-led campaigns. Gap: no generated person replaces a
   signed ambassador, and a synthetic ambassador needs disclosure.
 
-## Real filming, people and products generation cannot replace
+## Real products and venues generation cannot replace
+
+People are judged as AI characters in the section after this one;
+older lines here that call for real people are superseded by it.
 
 - The ambassador, the actress, the celebrities and the master
   jeweller. Real people with contracts.
@@ -115,3 +118,16 @@ pieces). Reference account, not a client.
   and winter dressing, title cards and music beds.
 
 No compliance claim is made here.
+
+## People, judged as AI characters (owner, 4cq)
+
+The campaign is one global ambassador, repeated in many reels, plus a
+screen actress and a master jeweller, and celebrities at events. As AI
+characters they must hold: one face and one styling across the whole
+campaign so viewers read it as the same person; hands and neck at
+macro range, with chain, ring and earring sitting right; skin finish
+that survives close-ups; motion in a locked 15-second reel; lip-sync
+is not needed on the campaign reels. Verdict: Close for a single
+ambassador character in short locked reels; Gap for the heritage film
+and event crowds, no proof run. Still needing the client's real
+product: every jewel, plus the boutique and venue.

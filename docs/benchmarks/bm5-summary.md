@@ -45,13 +45,13 @@ week.
 
 ## What the sector needs the app to make
 
-1. Daily legal explainer cards in a locked template. Can today.
+1. Daily legal explainer cards in a locked template. Close.
 2. Macro jewellery stills and reels in an earthy or burgundy
    campaign grade. Close; real product plates are the base.
-3. Room-reveal reels with a smooth camera. Can today for renders,
-   Close for photoreal.
+3. Room-reveal reels with a smooth camera. Close for renders,
+   Gap for photoreal.
 4. Podcast, factory and event clips cut, captioned and branded
-   from supplied footage. Can today.
+   from supplied footage. Close.
 5. Arabic type, subtitles and colloquial captions at the same
    restraint as the English houses. Close.
 
@@ -63,11 +63,13 @@ week.
    refuses to redraw the piece and a check that the output matches
    the plate. Closes with: reference-image conditioning plus a
    quality-reviewer comparison against the supplied photo.
-2. Real people. Lawyers, ambassadors, presenters and artisans have
-   to be real, filmed or photographed with consent. No generated
-   person should stand in for a signed ambassador or a named
-   lawyer. Closes with: consent capture and a label on any
-   synthetic person; the app plans the shoot, it cannot replace it.
+2. AI characters that hold. Every person here (lawyers, a global
+   ambassador, hosts, a room guide) must be an AI character that
+   keeps one face, hands, body, motion, lip-sync and continuity
+   across shots and weeks. The easiest case is a static lawyer
+   portrait; the hardest is an ambassador across a whole campaign or
+   an Arabic-speaking host. Closes with: a character sheet per
+   person, a continuity check by quality-reviewer, and a proof run.
 3. Same-room consistency. A four-angle carousel or a reel series of
    one room needs the same layout every time. Closes with: a 3D
    scene (Blender on RunPod) or a locked reference per room, then
@@ -86,9 +88,18 @@ Also worth stating: legal advertising by firms is regulated; the
 app can draft and design, but counsel must approve every claim. No
 compliance claim is made.
 
-## Cost of the study
+## Coverage and cost of the study
 
 - ScrapeCreators: 24 calls, 97 credits; 103 credits left.
-- Gemini viewer (Hydrogen via the project relay): 72 calls on 72
-  distinct pieces, about USD 1.02 in total; cap was USD 5.
+- Gemini pass 1 (72 pieces, 16 per account, 8 for the picture-only
+  firm): about USD 1.02. Pass 2 (every pulled piece, full record):
+  57 of 163 done, about USD 0.86, then the prepaid Gemini credit
+  ran out ("payment required"). Pass 2 is complete for the
+  albanna_advocates firm and for advocatesabdullaalawadi (32 of 33);
+  the other three accounts have pass-1 records only for their 16
+  chosen pieces. Remaining pieces are marked "not viewed".
+- Owner decision needed: top up the Gemini credit to finish pass 2
+  (about USD 2.5 for the 106 pieces left).
+- Records are in `<handle>-pieces-N.md`; raw answers, trimmed data
+  and cost logs are in `raw/<handle>/`.
 - No generation, no contact with any account.

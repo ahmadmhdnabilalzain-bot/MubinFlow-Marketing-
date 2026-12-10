@@ -76,7 +76,7 @@ on 8 pictures). Reference account, not a client.
 
 - Daily legal explainer cards in a fixed grid, 1:1, headline,
   icons, contact line. graphic-designer with copywriter and
-  creative-director for the grid. Can today.
+  creative-director for the grid. Close: grid and type unproven.
 - A quarterly calendar of topics tied to service lines.
   social-media-manager, marketing-strategist. Can today.
 - Long, structured captions with consistent hashtags.
@@ -85,7 +85,7 @@ on 8 pictures). Reference account, not a client.
   arabic-editor; a Russian check is not in the roster. Close:
   Arabic is covered, Cyrillic needs a named editor or review.
 - Skyline and courtroom composites. generation-specialist (image)
-  and compositor. Can today.
+  and compositor. Close.
 - Portraits of the partners. Gap if generated: they must be real
   photographs; generation could only retouch or relight them.
 - Reels for this account type. None exist here; the app should
@@ -94,7 +94,10 @@ on 8 pictures). Reference account, not a client.
 - Volume: four posts a week for months. social-media-manager,
   with approvals. Close: depends on the client's approval speed.
 
-## Real filming, people and products generation cannot replace
+## Real products and venues generation cannot replace
+
+People are judged as AI characters in the section after this one;
+older lines here that call for real people are superseded by it.
 
 - The lawyers' portraits and any video of them.
 - The firm's logo, licence details and contact lines, which must
@@ -104,3 +107,14 @@ on 8 pictures). Reference account, not a client.
 
 Legal advertising rules apply; counsel must clear every claim. No
 compliance claim is made here.
+
+## People, judged as AI characters (owner, 4cq)
+
+Every portrait is a still, half-length, eyes to camera or looking
+aside, in a blazer or traditional dress. As AI characters they must
+hold: one face per named lawyer across weeks of cards, correct hands
+when clasped, fabric and logo-free clothing. No motion or lip-sync is
+needed on this account. Verdict: Close for stills, no proof run on
+face continuity across 30 cards. Still needing real material: the
+firm logo and contact details, and consent where a character
+resembles a real partner.

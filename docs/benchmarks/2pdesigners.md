@@ -84,24 +84,27 @@ pieces, 8 of them reels). Reference account, not a client.
 - 8 to 12 second room-reveal reels with smooth orbit or push-in.
   generation-specialist on Seedance 2.5 from a still render or
   photo, or Blender on RunPod for a true 3D scene.
-  Can today for render-style reveals; Close for photoreal
-  continuity across shots.
+  Close for render-style reveals; Gap for photoreal
+  continuity across shots until a proof run shows it.
 - Stills of rooms in the warm-neutral palette. generation-
-  specialist (image models) with colourist. Can today.
+  specialist (image models) with colourist. Close.
 - Four-angle portfolio carousels of one room. graphic-designer,
   generation-specialist. Close: the four views must show the
   same room, so a 3D scene or reference lock is needed.
 - Trending-audio matching. trend-analyst picks, sound-designer
   prepares. Close: rights to a commercial track must be cleared.
 - Text carousels with educational headlines. graphic-designer,
-  copywriter. Can today.
+  copywriter. Close.
 - Presenter reel with synced captions. film-editor with the real
-  presenter. Can today from supplied footage.
+  presenter. Close.
 - Arabic version for a Gulf studio: the same room reels with
   Arabic captions and a Gulf-led palette. arabic-editor. Close.
 - Daily or near-daily posting. social-media-manager. Close.
 
-## Real filming, people and products generation cannot replace
+## Real products and venues generation cannot replace
+
+People are judged as AI characters in the section after this one;
+older lines here that call for real people are superseded by it.
 
 - Real completed projects, if the studio sells delivery. A render
   that is presented as a built home misleads buyers; label it
@@ -112,3 +115,14 @@ pieces, 8 of them reels). Reference account, not a client.
   stills, the lighting, the transitions and the music bed.
 
 No compliance claim is made here.
+
+## People, judged as AI characters (owner, 4cq)
+
+Most reels have no person. Recent ones add a woman in a white top who
+walks through the room, and a woman speaking to camera behind wood
+samples. As AI characters they must hold: the same face and outfit
+from room to room, a natural walk toward camera, hands opening a
+cabinet, and lip-sync for the spoken reel. Verdict: Close for a
+walking guide in a rendered room; Gap for lip-synced speech at this
+quality, no proof run. Still needing real material: samples, finishes
+and completed projects, if the work is sold as built.

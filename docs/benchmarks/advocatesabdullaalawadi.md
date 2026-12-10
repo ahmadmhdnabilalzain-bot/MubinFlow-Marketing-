@@ -85,12 +85,15 @@ account, not a client. Counts are what a logged-out stranger sees.
 
 ## What the app must make to match this account
 
-Verdicts: Can today, Close, Gap. Agents are the roster ids.
+Verdicts follow the launch gate: Can today only when a named tool and
+agent make it at this quality now, shown by a proof run. No proof run
+exists for visual output, so visual items are Close at best.
+Agents are the roster ids.
 
 - Branded legal carousel, headline plus swipe and contact slide,
-  4:5. graphic-designer with copywriter. Can today.
+  4:5. graphic-designer with copywriter. Close.
 - Bilingual logo lockup and end card. graphic-designer with
-  arabic-editor. Can today.
+  arabic-editor. Close.
 - Eid and national-day greeting cards with Arabic calligraphy.
   graphic-designer, arabic-editor. Close: calligraphy quality
   needs an arabic-editor check on every card.
@@ -105,13 +108,16 @@ Verdicts: Can today, Close, Gap. Agents are the roster ids.
   would not be the firm's real office; use only as an illustrated
   scene, labelled, never as proof of the premises.
 - Courtroom or skyline composite backgrounds for carousels.
-  generation-specialist or stock; compositor. Can today.
+  generation-specialist or stock; compositor. Close.
 - Explainer scripts in plain English and Arabic. copywriter,
   arabic-editor. Can today. Legal accuracy needs a lawyer.
 - Regular posting rhythm of three a week. social-media-manager.
   Can today as a calendar; the firm must supply approvals.
 
-## Real filming, people and products generation cannot replace
+## Real products and venues generation cannot replace
+
+People are judged as AI characters in the section after this one;
+older lines here that call for real people are superseded by it.
 
 - The founder and partners speaking to camera: their faces and
   voices must be real, filmed or recorded with consent.
@@ -123,3 +129,15 @@ Verdicts: Can today, Close, Gap. Agents are the roster ids.
 
 Advertising by law firms is regulated in the UAE; counsel must
 approve claims and wording. No compliance claim is made here.
+
+## People, judged as AI characters (owner, 4cq)
+
+The founder, partners and staff would be AI characters. The character
+must hold: one stable face and Emirati dress across clips; hands
+still on a desk; a static medium talking-head with natural blinks;
+Arabic and English lip-sync, since the founder story is in Arabic;
+the same office behind them in every clip. Static framing and slow
+pace make this the easiest case in the set. Verdict: Close, no proof
+run. Still needing the client's real material: the logo, the office
+if it is to be shown as real, and consent for any likeness of a real
+partner.

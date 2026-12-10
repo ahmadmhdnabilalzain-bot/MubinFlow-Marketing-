@@ -92,9 +92,9 @@ golden hour, or a model entering a boutique.
   background; the exact piece must come from the client's real
   photographs, because texture, stone count and proportion matter.
 - Desert and golden-hour scenes behind real product.
-  generation-specialist with compositor. Can today.
+  generation-specialist with compositor. Close.
 - Moodboard flat-lays and carousel layouts. graphic-designer.
-  Can today.
+  Close.
 - Collection copy in Gulf Arabic and English, hook captions.
   copywriter with arabic-editor. Can today; dialect needs the
   arabic-editor's pass.
@@ -102,7 +102,7 @@ golden hour, or a model entering a boutique.
   film-editor, compositor, arabic-editor. Close: timing and
   right-to-left shaping need review on every film.
 - Podcast clips from a long interview: cut, caption, title,
-  end card. film-editor. Can today from supplied footage.
+  end card. film-editor. Close: no proof run on supplied footage.
 - Voice-over in calm Arabic for boutique films. sound-designer on
   ElevenLabs. Close: a licensed voice and a pronunciation check.
 - Music bed and holiday jazz. sound-designer with the music
@@ -113,7 +113,10 @@ golden hour, or a model entering a boutique.
 - Daily posting plus a reel-led mix. social-media-manager.
   Close.
 
-## Real filming, people and products generation cannot replace
+## Real products and venues generation cannot replace
+
+People are judged as AI characters in the section after this one;
+older lines here that call for real people are superseded by it.
 
 - The jewellery itself: every product shot must start from the
   client's real pieces. Generated jewellery misstates the design
@@ -124,3 +127,15 @@ golden hour, or a model entering a boutique.
   stills, transitions, titles, music beds, captions.
 
 No compliance claim is made here.
+
+## People, judged as AI characters (owner, 4cq)
+
+Models wear the jewellery in the desert, the boutique and the dressing
+room; hosts talk in the podcast films. As AI characters they must
+hold: hands and wrists at macro range with rings and bracelets
+sitting correctly on the skin; face continuity across a four-collection
+boutique walk; a modest abaya and hijab drape in motion; Arabic
+lip-sync for the host and guests; the same presenter across shots.
+Verdict: Close for stills; Gap for macro hands with real pieces and for
+a conversational podcast pair, no proof run. Still needing the
+client's real product: every piece, the boutique and the factory.

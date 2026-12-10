@@ -24,3 +24,11 @@ ScrapeCreators: see summary file for the unit total.
 | DgxU2eLBW0F | video | gemini-4-hydrogen | 2712 | 1449 | 0.0149 |
 
 Pass 1 total: USD 0.2457
+
+## Gemini pass 2 (every piece, full record)
+
+| piece | kind | model | in tok | out tok | USD |
+|---|---|---|---|---|---|
+| Dgr6L1INipZ | video | gemini-4-hydrogen | 2953 | 1048 | 0.0123 |
+
+Pass 2 total: USD 0.0123
