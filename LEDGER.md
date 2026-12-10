@@ -2575,3 +2575,14 @@ The owner's words are in
 - **Limit stated to the owner**: pictures and films are judged as
   specs until real generation is run on the owner's website (4cg);
   their finished quality is not yet proved.
+
+### 4cn. The first real test is on www.mubinflow.ae (owner, 2026-12-10)
+
+- **Owner's words**: "no we wont generate content for sports wear. we
+  will test on my website www.mubinflow.ae".
+- **Meaning**: no paid generation for fictional brands. The paid
+  footage test planned in `docs/assessment/production/test-plan.md`
+  is not run; the first real generation, and the proof of production
+  quality (4cm), is content for the owner's own website and brand,
+  www.mubinflow.ae, once the build is done (4cg). The lead does not
+  read or change the site before then.
