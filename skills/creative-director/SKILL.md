@@ -122,6 +122,12 @@ Frameworks:
 - [Vendors and talent](frameworks/freelancers-studios-talent.md): read to
   choose and manage freelancers, studios, directors and talent; hiring
   staff belongs to the managing director.
+- [Ad formats](frameworks/ad-format-library.md): read to pick paid-social
+  formats 1 to 11.
+- [Ad formats 2](frameworks/ad-format-library-2.md): read for formats 12 to
+  21, the funnel map and the risk screen.
+- [Refusals](frameworks/ad-rejections.md): read when a tactic looks like a
+  trick (pods, fake scarcity, fake screenshots).
 - [Craft standards](frameworks/craft-standards-awards.md): read to hold
   work to D&AD, Cannes Lions and Effie yardsticks and keep a credit log.
 - Sector craft, load the client's sector (a second if it straddles two):

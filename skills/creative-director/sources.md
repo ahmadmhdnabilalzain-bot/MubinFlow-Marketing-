@@ -608,3 +608,114 @@
 - tier: P
 - supports: IPA Effectiveness Awards and Accreditation exist; entry
   rules not read
+
+## S76
+- title: About the Meta Ad Library
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: active ads of any Page shown; paid-partnership branded content
+  included; no results or spend for commercial ads; Report and API for
+  political and EU ads
+
+## S77
+- title: Expand your ad creative strategy
+- publisher: Meta for Business
+- url: https://www.facebook.com/business/ads/ad-creative
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: mixed-format strategy; video: key message in the first three
+  seconds; six or more placements advised
+
+## S78
+- title: Testimonials and endorsements
+- publisher: ASA and CAP (UK)
+- url: https://www.asa.org.uk/advice-online/testimonials-and-endorsements.html
+- published: 2026-09-21
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK yardstick: proof a testimonial is genuine, contact details,
+  permission, no posing as a consumer, disclose commercial interests
+
+## S79
+- title: Availability
+- publisher: ASA and CAP (UK)
+- url: https://www.asa.org.uk/advice-online/availability.html
+- published: 2026-10-14
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK yardstick: estimate demand, false limited-time and low-stock
+  claims ruled misleading
+
+## S80
+- title: ASA Ruling on Glow Up LLC t/a Maxxing
+- publisher: ASA (UK)
+- url: https://www.asa.org.uk/rulings/glow-up-llc.html
+- published: 2026-09-02
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK ruling: before-and-after ads with no proof the images were
+  genuine or typical were misleading
+
+## S81
+- title: Recognising ads: Native advertising
+- publisher: ASA and CAP (UK)
+- url: https://www.asa.org.uk/advice-online/recognising-ads-native-advertising.html
+- published: 2026-10-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK yardstick: ads that resemble editorial or reviews must stay
+  recognisable as ads
+
+## S82
+- title: The final countdown
+- publisher: CAP News (UK)
+- url: https://www.asa.org.uk/news/the-final-countdown.html
+- published: 2019-04-16
+- retrieved: 2026-12-10
+- tier: P
+- supports: countdown clocks must not restart; price must revert when a timed
+  offer ends
+
+## S83
+- title: Understanding SC 1.2.2: Captions (Prerecorded)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: captions for prerecorded audio in video, Level A
+
+## S84
+- title: ICC Advertising and Marketing Communications Code
+- publisher: International Chamber of Commerce
+- url: https://iccwbo.org/news-publications/policies-reports/icc-advertising-and-marketing-communications-code/
+- published: 2024
+- retrieved: 2026-12-10
+- tier: P
+- supports: 2024 code covers influencer marketing, AI, environmental claims
+  and marketing to children
+
+## S85
+- title: Health and wellness (Meta ad standards)
+- publisher: Meta Transparency Centre
+- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 18+ targeting for cosmetic, weight-loss and supplement ads;
+  clickbait with timeframe promises; before-and-after of general cosmetic
+  procedures listed as allowed
+
+## S86
+- title: Standard Enhancements for Advantage+ Creative
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/standard-enhancements/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: from Marketing API v22.0 enhancements are opted in or out by sub-
+  feature; image and video variants shown per account
