@@ -1,0 +1,109 @@
+# PageSpeed metrics, thresholds and the lab versus field gap
+
+Verified: 2026-12-10
+
+## Use this when
+
+Interpreting a PageSpeed answer, writing a speed finding, or
+deciding whether a score is worth a client's money.
+
+## Core Web Vitals
+
+Three metrics, each judged at the 75th percentile of page loads,
+segmented by mobile and desktop [S27]:
+
+- Largest Contentful Paint (LCP), loading: good at 2.5 seconds or
+  less [S27].
+- Interaction to Next Paint (INP), responsiveness: good at 200
+  milliseconds or less [S27].
+- Cumulative Layout Shift (CLS), visual stability: good at 0.1 or
+  less [S27].
+
+A page passes when all three meet their target at the 75th
+percentile [S27]. INP replaced First Input Delay (FID) as the
+interactivity vital: the web.dev page lists INP as stable, and says
+INP was promoted in 2023 with the intent to retire FID [S27]. The
+retirement date was not on the page read [unverified]. Thresholds for
+"poor" were in images on the page, not text [unverified]; take band
+edges for each metric from `distributions` in the answer, which
+carries `min` and `max` for FAST, AVERAGE and SLOW [S26].
+
+Stable Core Web Vitals do not change more than once a year, with
+notice and a public changelog [S27]. Re-read the page before a
+client report.
+
+## Lab and field
+
+- Field (real visitors): from the Chrome User Experience Report,
+  shown in `loadingExperience` (the page) and
+  `originLoadingExperience` (the whole origin) [S25][S26][S27].
+  It exists only where enough Chrome visitors reached the page or
+  origin; a small or new site often has none.
+- Lab (one simulated load): Lighthouse, in `lighthouseResult`
+  [S25]. It is a diagnostic; Google says lab testing does not
+  replace field measurement, because device, network and
+  interaction change the scores [S27].
+- Lighthouse cannot measure INP; the lab proxy is Total Blocking
+  Time (TBT) [S27].
+- Field data is the answer to "how do real people experience the
+  site"; lab data is the answer to "what is slowing it down".
+  Never present a lab score as the site's real speed.
+- The get-started page's summary says the real-world data is to be
+  discontinued in this API; the page text still describes it
+  [S25]. Check the live answer; the product's adapter records "not
+  read" when field data is absent (adapter-today.md).
+
+## The performance score
+
+- A weighted average of metric scores; the Opportunities and
+  Diagnostics do not feed it [S28].
+- Lighthouse 10 weights: FCP 10 per cent, Speed Index 10, LCP 25,
+  TBT 30, CLS 25. Lighthouse 8 had Time to Interactive at 10 and
+  CLS at 15 [S28]. The page does not list later versions; read the
+  weights from `categories.performance.auditRefs[].weight` and the
+  version from `lighthouseVersion` in the answer [S26].
+- Each metric value is mapped to 0 to 100 on a log-normal curve
+  set by HTTP Archive data: the 25th percentile maps to 50 and the
+  8th percentile to 90 [S28]. Near 0.96 there is diminishing
+  return: going from 99 to 100 needs about the same improvement as
+  90 to 94 [S28].
+- Colour bands: 0 to 49 poor, 50 to 89 needs improvement, 90 to 100
+  good [S28].
+- Desktop and mobile use different curves (since Lighthouse 6)
+  [S28]; do not compare a desktop score with a mobile one.
+
+## Variability
+
+The page lists causes of a fluctuating score: A/B tests and ad
+changes, traffic routing, a different test device, browser
+extensions and antivirus [S28]. In practice:
+
+- Run at least three times and report the median and the spread.
+  [judgment]
+- A change under 5 points between runs is noise. [judgment]
+- Compare like with like: same strategy, same hour, same
+  Lighthouse version.
+
+## Decision rules
+
+- Field passes all three vitals: do not sell speed work on score
+  alone.
+- Field fails one vital: find which metric, then the audit that
+  explains it (LCP element, long tasks, shifting images).
+- No field data: say so; use lab metrics as directional only and
+  say "lab estimate".
+- Lab mobile score under 50 with field passing: the lab throttling
+  is harsher than real visitors; report the field.
+- Lab good, field poor: real devices or networks, third-party
+  scripts, logged-in states or heavy interaction that the lab did
+  not run. Trust the field.
+
+## Failure modes
+
+- Quoting a score without strategy, version and date.
+- Reporting a lab INP: none exists; TBT is a proxy [S27].
+- Comparing a page's field data with an origin's.
+- Telling a client "your site passes" from one good lab run.
+
+Guidance for marketers, not legal advice; confirm with the
+regulator or counsel before acting.
