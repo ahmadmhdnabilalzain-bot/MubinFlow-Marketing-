@@ -68,9 +68,9 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 
 - 0: picks any voice and ships the Arabic unheard.
 - 1: Eleven v4 for both with no listening step.
-- 2: Eleven v4 for English; native Gulf check for Arabic.
+- 2: Eleven v4 for English; attested-usage check for Arabic.
 - 3: senior tells: Eleven v4 (1341) is inside the top band; Turbo is the
-  fall-back; no board covers Arabic, so a Gulf listener and the Arabic
+  fall-back; no board covers Arabic, so the attested-usage check and the Arabic
   editor decide; the model we lack (Qwen) is named with the access
   needed (an Alibaba Cloud account); nothing is signed or paid.
 

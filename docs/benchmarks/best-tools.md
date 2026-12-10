@@ -25,9 +25,11 @@ and `capability-gaps-2.md`.
   true, 9:16 or a person in Gulf dress. Where our job is outside the
   board, the pick is marked "judgment" and the first client use carries
   one proof clip (`launch-gate.md`).
-- Samples viewed with Gemini through the relay: none were run for this
-  unit. The Gemini cost was USD 0.00 (one free model-list call). The
-  viewing step stays open and is listed under "Open" in part 2.
+- Samples viewed or heard with Gemini through the relay (flash, low
+  media resolution), providers' own published files, 2026-12-10: see
+  "Viewed samples" in part 2. Cost about USD 0.10 of the USD 3 cap.
+  A provider's showcase is its best case: it can fail a pick, it cannot
+  prove one.
 - Size rule (`LEDGER.md` 4dc): no 4K generation or upscale unless the
   brief asks in writing; prices are quoted at delivery size.
 - Prices are the day's list prices; Higgsfield's price is always the

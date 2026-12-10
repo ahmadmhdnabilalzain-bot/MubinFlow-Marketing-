@@ -81,7 +81,7 @@ differs, say so in `why`.
 - A look, not a fact (CGI or stylised film): Cinema Studio Video 3.0;
   exact CGI, towers and walk-throughs: Blender.
 - A sound-critical brief: compare HappyHorse [S23].
-- Voice-over: Eleven v4 (English; Gulf Arabic after a native listen);
+- Voice-over: Eleven v4 (English; Gulf Arabic after the attested-usage check);
   fall-back Eleven v4 Turbo. Music: Lyria 3 Pro for instrumental,
   ElevenLabs Music v2.5 for cleared lyrics. Effects: ElevenLabs.
 - 3D from pictures: Rodin Gen-2.5 at High or above; fall-back

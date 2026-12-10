@@ -28,7 +28,9 @@ The top four overlap: a tie.
 ### 4b. Gulf Arabic
 
 - Best: Eleven v4 with a chosen Gulf voice, read by the `arabic-editor`
-  and a native Gulf listener before any client use. Judgment: no board
+  and the gulf-reader's attested-usage check before any client use
+  (transcript word for word, accent rated per country, two blind reads;
+  no native listener exists, `LEDGER.md` 4cx). Judgment: no board
   tests Arabic, and the search of 2026-12-10 found no Gulf test of any
   model. Listed Arabic voices on other routes: Seed Audio 1.5 (`ar`,
   Higgsfield), Inworld Nour and Omar (`ar`, game pipeline only).
@@ -86,7 +88,7 @@ upscale is never a default. Picks below apply once it is asked.
 
 ### 8a. Image
 
-- Best: native 4k from GPT Image 2.6 Sunburst for a generated still; for
+- Best: GPT Image 2.6 Sunburst at the size asked for a generated still; for
   a supplied photograph, the Higgsfield image upscaler. Nano Banana 3
   also lists 8k. Fall-back: Nano Banana 3 at 4k or 8k.
 - Limit: no public blind board for image upscalers was found; judgment.
@@ -96,15 +98,18 @@ upscale is never a default. Picks below apply once it is asked.
 ### 8b. Video
 
 - Best: Topaz upscale (Astra-class) through Higgsfield for generated
-  film; vendor and Comfy tests call it strongest on AI-generated video.
+  film. Viewed: fal's four-way comparison of one fox clip put Topaz
+  first, SeedVR second, Simalabs third, Bytedance last (heavy sharpening
+  and haloing). Vendors and Comfy also rate it strongest here.
   Topaz said the Astra interface closes after 2026-09-30 and moves to
   its web product; the Higgsfield route is read live, not assumed.
-- Fall-back: Higgsfield's Bytedance upscale with the `aigc` preset. Do
-  not use SeedVR2 on clean generated clips (a vendor roundup says it
-  over-sharpens them); it suits old camera footage and needs a data
-  centre GPU (RunPod H100), not our default.
-- Judgment: vendors wrote nearly all comparisons. Proof: one clip,
-  before and after at 100 per cent, hands and type checked.
+- Fall-back: SeedVR2 on a RunPod GPU (viewed second; natural softness,
+  low artefacts). Not Bytedance's upscaler: viewed last, over-sharp.
+  A vendor roundup says SeedVR2 can over-sharpen clean generated clips;
+  the viewed clip did not show it. One clip only.
+- Judgment remains for faces and type: the viewed clip had no original
+  beside it. Proof: one of our clips, before and after at 100 per
+  cent, hands and type checked.
 
 ## 9. 3D from pictures
 
@@ -160,8 +165,8 @@ PBR, 4K pack), Hunyuan3D v3, Tripo H3.1 (also multiview), Meshy.
 
 ## Open (not done in this unit)
 
-- Samples viewed through Gemini: none yet. Run one viewing pass per kind
-  inside the USD 3 cap and log the cost.
+- Viewing done for seven kinds (see "Viewed samples"); not done for the
+  kinds listed there as not viewable.
 - Generation tests that would settle the judgment rows: Wan 3.0 text to
   video; Rodin against the plate; Sync Lipsync 3 in Arabic; Lyria 3 Pro
   against ElevenLabs Music v2.5 on the same brief; Gulf voices.
@@ -179,6 +184,42 @@ PBR, 4K pack), Hunyuan3D v3, Tripo H3.1 (also multiview), Meshy.
 - https://elevenlabs.io/blog/eleven-v4 (launch; price from a summary)
 - Higgsfield catalogue, read-only list of image, video, audio, 3D models
 - Vendor roundups on upscaling, lip-sync, 3D, music: opinion only
+
+## Viewed samples (2026-12-10)
+
+Providers' own published files, cut to 360p and 30 s, judged by Gemini
+(flash, low media resolution). Cost about USD 0.10, six to seven calls,
+cap USD 3. A viewer's praise is evidence of the showcase, not of our
+jobs.
+
+- Seedance 2.5 (six ByteDance showcase clips): identity held across cuts
+  and across 18 reference photos in the concert clip; hands and faces
+  steady; sound matched hits and an Italian vocal lip-sync; small
+  on-screen text legible; no collapse seen. Pick stands. Not shown: a
+  real product held to a packshot, Arabic, 9:16.
+- Sync lip-sync 3 (six sync.so demos): mouths followed fast dialogue,
+  Hindi and French audio, an occluding microphone and low light with no
+  teeth or tongue faults noticed. No Arabic clip exists on the page;
+  pharyngeal consonants (ayn, ha) are not settled by any of them. Pick
+  stands; Arabic stays judgment.
+- Eleven v4 (five ElevenLabs samples: Catalan, Spanish, three English):
+  natural, wide emotion, clean. No Arabic sample exists, so Gulf Arabic
+  stays judgment. Proof: one script of our own through the gulf-reader
+  attested-usage check.
+- ElevenLabs Music (six showcase tracks) and Lyria 3 family (five
+  tracks, one from the Lyria 3 Pro post): both heard as broadcast-ready
+  with realistic vocals; Lyria's vocals and arrangements sounded the
+  stronger. Consistent with the board (Lyria 3 Pro above Eleven Music
+  v2). Pick stands; a same-brief test settles the order for our beds.
+- Rodin (Hyper3D's own showcase, labelled Gen-2, 200k faces): hard-
+  surface detail and PBR looked sound, no stray geometry noticed;
+  usable as a base mesh. Not shown: Gen-2.5, a real product, Hunyuan3D
+  (no demo file found). Proof: our tin against its plate.
+- Video upscalers: see 8b.
+- Not viewable (no provider file found): crowds, aerial, macro, sound
+  effects, Wan 3.0, Intone, Cinema Studio Video 3.0, image upscalers.
+  These stay judgment; the proof clip for each is the gate test named in
+  `launch-gate.md` or the line in its section above.
 
 ## Owner's guide candidates, tested on evidence (2026-12-10)
 
@@ -214,7 +255,9 @@ research. Each is set against the boards and the catalogue, not accepted.
 - Pick for BG3: Sync Lipsync 3 on cut footage; Intone from a still;
   voice from Eleven v4. Fall-back: Seedance 2.5 audio reference. All
   judgment until the proof: one 15 s Arabic clip, mouths read on ayn,
-  ha, qaf and the emphatic consonants by a native listener.
+  ha, qaf and the emphatic consonants, judged by the gulf-reader's
+  attested-usage check. Viewed sync.so demos covered Hindi and French,
+  not Arabic.
 - Not reached: OmniHuman 1.5, VEED Fabric, HeyGen Video 1. A vendor
   roundup says ElevenLabs can apply Sync 3 or OmniHuman 1.5 itself;
   not confirmed on our key.
