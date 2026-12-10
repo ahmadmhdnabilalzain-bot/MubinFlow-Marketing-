@@ -402,3 +402,11 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: advertiser permit for promotional content on social media
+## S51
+- title: Ramadan 2025 playbook for SMBs (PDF, 22 pages)
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/library/TikTok_Ramadan_2025_SMB_Playbook_ENG.pdf
+- published: 2025
+- retrieved: 2026-12-10
+- tier: P
+- supports: set up at least a month ahead; sound first; Ramadan shopping

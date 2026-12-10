@@ -45,3 +45,55 @@ Awareness stage, supporting messages with proof, viewer action, platform
 and duration range, required people, products, locations and footage,
 claim sources and legal limits, business owner and approver. File:
 playbooks/creative-brief.md.
+
+## Mastery build: Ramadan and Eid craft
+
+### Q10: by when is the Ramadan idea locked, and why?
+By the end of November for a February Ramadan: production, Arabic
+review and client rounds need December and January. A judgment.
+File: playbooks/ramadan-and-eid-creative.md.
+
+### Q11: what is the remove-the-month test?
+Delete every Ramadan word and symbol; if the idea has no point left
+for the brand, it is a greeting, not an idea. File:
+playbooks/ramadan-and-eid-creative.md.
+
+### Q12: name the five phases and the tone shift at each.
+Before (anticipation), first ten days (resolve, main launch), middle
+(steadiness, cheap native assets), last ten nights (reflection and
+giving), Eid (joy, after the announcement). File:
+frameworks/ramadan-phases.md.
+
+### Q13: when does the Eid creative go live?
+On the authorities' announcement evening, from a staged version with
+a named owner, never on a forecast. File: frameworks/ramadan-phases.md.
+
+### Q14: how is food shown in a daytime slot?
+The table laid, dates and water waiting, the gathering; no bite or
+pour as hero. Food hero is for evening slots. File:
+frameworks/ramadan-image.md.
+
+### Q15: three rules for charity imagery.
+No hardship as the hook; the charity is credited and licensed, the
+brand is not the hero; faces only with written consent. File:
+frameworks/ramadan-image.md.
+
+### Q16: what does the copy brief avoid in the month?
+Teasing a fasting reader, "Ramadan madness", health claims linking
+product to fasting, religious text, translated Arabic. File:
+frameworks/ramadan-copy.md.
+
+### Q17: what is the default for music in the first ten days and the
+last ten nights?
+Voice, acoustic or light percussion, or none; celebratory music only
+for Eid; no adhan or recitation as a sound effect. File:
+frameworks/ramadan-sound.md.
+
+### Q18: what does TikTok's playbook say to do about sound?
+Start with sound and ask what it adds [S51]. File:
+frameworks/ramadan-sound.md.
+
+### Q19: which block does a seasonal brief add?
+Role of the month, locked date, phase plan, Eid switch owner, sound
+plan, food rule, giving, offer rules, Arabic check, dates, last
+year's lessons. File: templates/creative-brief.md.

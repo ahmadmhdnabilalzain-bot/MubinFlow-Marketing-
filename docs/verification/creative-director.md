@@ -67,3 +67,26 @@ a rubric) kept outside the pack.
   match. The UAE legal texts (media regulation, copyright law) returned
   access errors on re-check, so those statements rest on the first read.
 - The independent fact review and the fresh-agent eval run are due.
+
+## Mastery build (2026-12-10): part A, Ramadan and Eid
+
+Built: the Ramadan and Eid playbook, frameworks for phases, copy,
+image and sound, and a seasonal block in the creative-brief template.
+
+Coverage map:
+- Seasonal brief that locks the idea: templates/creative-brief.md
+  (seasonal variant), playbooks/ramadan-and-eid-creative.md.
+- Tone by phase: frameworks/ramadan-phases.md.
+- Iftar, suhoor, family, majlis, charity: frameworks/ramadan-image.md.
+- Copy and greetings: frameworks/ramadan-copy.md.
+- Music and sound: frameworks/ramadan-sound.md.
+- Evening posting rhythm: phases framework (slots), image framework
+  (food by clock).
+
+To measure or finish:
+- Platform seasonal guides: only TikTok's playbook was read in full.
+  Meta's and Snap's guides were not opened; their figures are not used.
+- Award cases (Dubai Lynx, MENA Effie) were not read case by case.
+- Pre-testing and long-and-short units are not started.
+- Evals: ten questions added; scenarios and rubric for the season not
+  yet written.
