@@ -2313,3 +2313,14 @@ The owner's words are in
   (`docs/briefs/platform-packs.md`). Each new interface gets its
   pack before it is used for a client. RunPod is run by the engine,
   not by an agent, and needs none.
+
+### 4by. Every agent masters its job at the top of the field (owner, 2026-12-10)
+
+- **The direction** (owner): check every agent of the app for what
+  it must know to do its job as the best agency in Dubai would, and
+  add all that it lacks.
+- **The lead's reading**: three audits (leadership and accounts,
+  creative, performance and shared packs) rank each agent's gaps
+  against the strongest agencies in Dubai and the world in 2026
+  (`docs/briefs/mastery-audit.md`); each gap becomes a build unit,
+  built and reviewed to the pack standard, then merged.
