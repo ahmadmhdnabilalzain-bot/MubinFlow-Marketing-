@@ -1026,3 +1026,122 @@ practitioner or vendor.
 - retrieved: 2026-12-10
 - tier: X
 - supports: job board for UAE and Gulf; recruitment solutions link
+
+## S186
+- title: Digital Procurement Platform
+- publisher: Ministry of Finance, UAE
+- url: https://mof.gov.ae/en/public-finance/government-procurement/digital-procurement-platform/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: federal e-procurement platform: tenders, bids, awards, UAE PASS
+  signing; launched 2021
+
+## S187
+- title: Government tendering and awarding
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/business/Managing-and-growing-your-business/ppp/government-tendering-and-awarding
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Federal Decree-Law 11 of 2023; supplier register, 30 working days,
+  yearly renewal; framework catalogue; emirate systems listed
+
+## S188
+- title: Digital Accessibility Policy
+- publisher: Ministry of Finance, UAE
+- url: https://mof.gov.ae/digital-accessibility-policy
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: ministry commits to WCAG and the national digital accessibility
+  policy; TDRA reviews
+
+## S189
+- title: Global luxury stays resilient despite economic headwinds
+- publisher: Bain & Company and Altagamma
+- url: https://www.bain.com/about/media-center/press-releases/20252/global-luxury-stays-resilient-despite-economic-headwinds-and-shifting-consumer-trends-that-reshape-marketbain--company-and-altagamma/
+- published: 2025-11-20
+- retrieved: 2026-12-10
+- tier: S
+- supports: global luxury EUR 1.44 trillion in 2025; shift to experiences;
+  Middle East 4 to 6 per cent
+
+## S190
+- title: Luxury appetite in the Middle East runs 6 points above the world
+- publisher: Gulf News
+- url: https://gulfnews.com/business/luxury-appetite-in-the-middle-east-runs-6-points-above-the-world-1.500749184
+- published: 2026-11-16
+- retrieved: 2026-12-10
+- tier: S
+- supports: BCG-Altagamma 2026 study: Middle East appetite 6 points above
+  global; categories; 93 per cent use AI; HUGO BOSS recall figure (Meta
+  interview)
+
+## S191
+- title: UAE's luxury retail shifts to experiences
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/business/uaes-luxury-retail-shifts-to-experiences-as-brands-chase-wealthy-travellers-residents
+- published: 2026-06-24
+- retrieved: 2026-12-10
+- tier: S
+- supports: Savills outlook: retail tied to hospitality and wealth inflows;
+  openings lowest since 2020
+
+## S192
+- title: UAE residents' Eid Al Fitr spending stays resilient
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/business/uae-residents-eid-al-fitr-spending-stays-resilient-but-high-value-gifts-fall-out-of-favour
+- published: 2026-03-16
+- retrieved: 2026-12-10
+- tier: S
+- supports: Toluna: 84 per cent plan Eid gifts, down from 90; gift types
+
+## S193
+- title: Ramadan fuels double-digit FMCG growth across MENA
+- publisher: Communicate Online (NielsenIQ data)
+- url: https://communicateonline.me/news/ramadan-fuels-double-digit-fmcg-growth-boosts-tech-sales-across-mena/
+- published: 2026-02-23
+- retrieved: 2026-12-10
+- tier: S
+- supports: Ramadan about 19 per cent of annual FMCG sales; 2025 growth by
+  channel; category share
+
+## S194
+- title: UAE FMCG grows during Ramadan amid conflict pressures
+- publisher: Worldpanel by Numerator
+- url: https://worldpanelbynumerator.com/insights/uae-fmcg-demand-q1-2026-ramadan-consumption-trends
+- published: 2026-06-19
+- retrieved: 2026-12-10
+- tier: S
+- supports: UAE Q1 2026: Ramadan spend +6.4 per cent, volume +4.1; categories;
+  channel shift
+
+## S195
+- title: Ramadan 2027 in UAE: shoppers set to plan earlier
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/ramadan-2027-uae-shoppers-set-to-plan-earlier-and-celebrate-more-at-home
+- published: 2026-11-10
+- retrieved: 2026-12-10
+- tier: S
+- supports: Worldpanel UAE figures: e-commerce 8.7 per cent, modern trade 71.5
+  per cent, spend +5.3; Ramadan 2027 dates
+
+## S196
+- title: UAE Flag Day 2026: is it a holiday
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/uae-flag-day-2026-school-celebrations-date
+- published: 2026-10-28
+- retrieved: 2026-12-10
+- tier: S
+- supports: Flag Day 3 November 2026; flag raised at 11am; not a day off
+
+## S197
+- title: Abu Dhabi Government Procurement Gate
+- publisher: Abu Dhabi Government
+- url: https://www.adgpg.gov.ae/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: home page: for government and for suppliers sign-up; tender rules
+  not read
