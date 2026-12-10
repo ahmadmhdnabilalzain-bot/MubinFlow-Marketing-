@@ -108,11 +108,12 @@ function legs(b: BounceParams): { fall: number; legs: Leg[] } {
 export function bounceHeight(b: BounceParams, p: number): number {
   const x = clamp(p, 0, 1);
   const { fall, legs: ls } = legs(b);
-  if (x < fall) return 1 - (x / fall) ** 2;
+  if (x < fall) return Math.max(0, 1 - (x / fall) ** 2);
   for (const l of ls) {
     if (x <= l.end) {
-      const u = (x - l.start) / (l.end - l.start);
-      return l.height * (1 - (2 * u - 1) ** 2);
+      if (!(l.end > l.start)) return 0;
+      const u = clamp((x - l.start) / (l.end - l.start), 0, 1);
+      return Math.max(0, l.height * (1 - (2 * u - 1) ** 2));
     }
   }
   return 0;

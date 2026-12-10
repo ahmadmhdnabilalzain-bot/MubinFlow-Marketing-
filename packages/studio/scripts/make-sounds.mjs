@@ -3,11 +3,18 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
+const FORMAT = { '.wav': 'wav', '.jpg': 'image2', '.webm': 'webm' };
+
 function ff(dir, name, args) {
   const out = path.join(dir, name);
   if (fs.existsSync(out)) return;
-  execFileSync('ffmpeg', ['-v', 'error', '-y', ...args, '-ar', '48000',
-    '-ac', '2', out]);
+  // Written under a temporary name, so a run that is stopped half way
+  // never leaves a broken file that the next run would trust.
+  const part = path.join(dir, `.part-${name}`);
+  const tail = name.endsWith('.wav') ? ['-ar', '48000', '-ac', '2'] : [];
+  execFileSync('ffmpeg', ['-v', 'error', '-y', ...args, ...tail,
+    '-f', FORMAT[path.extname(name)], part]);
+  fs.renameSync(part, out);
 }
 
 export function makeSounds(dir) {
@@ -37,9 +44,12 @@ export function makeStandIns(dir) {
     + 'c0=0x1d2b4a:c1=0xd98c4a:c2=0x3a6f8f:c3=0xf2d9b0'];
   ff(dir, 'scene.jpg', [...grad(1, '2400x1600'), '-vf', 'noise=alls=6,'
     + 'gblur=sigma=2,vignette=PI/5', '-frames:v', '1', '-q:v', '2']);
-  ff(dir, 'scene.webm', [...grad(8, '1920x1080'), '-vf', 'noise=alls=6:'
-    + 'allf=t,vignette=PI/5', '-c:v', 'libvpx-vp9', '-b:v', '2M',
-  '-r', '30', '-an']);
+  // The gradient is drawn small and scaled up (drawing it at 1080p
+  // takes minutes), and encoded in real-time mode.
+  ff(dir, 'scene.webm', [...grad(8, '480x270'), '-vf', 'scale=1920:1080:'
+    + 'flags=bicubic,noise=alls=6:allf=t,vignette=PI/5', '-c:v',
+  'libvpx-vp9', '-deadline', 'realtime', '-cpu-used', '8', '-row-mt', '1',
+  '-b:v', '2M', '-r', '30', '-an']);
   ff(dir, 'skyline.jpg', [...grad(1, '2400x1600'), '-vf', 'hue=h=-30,'
     + 'eq=brightness=-0.18,noise=alls=6,'
     + 'vignette=PI/5', '-frames:v', '1', '-q:v', '2']);

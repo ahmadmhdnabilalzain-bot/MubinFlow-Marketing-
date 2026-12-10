@@ -33,7 +33,8 @@ const MEDIA = [
 const sh = (cmd, args) => execFileSync(cmd, args, { stdio: 'pipe' });
 
 function fetchTo(url, file) {
-  sh('curl', ['-sSfL', '--retry', '3', '-A', 'studio-asset-fetch/1.0',
+  sh('curl', ['-sSfL', '--connect-timeout', '8', '-m', '120', '--retry', '2',
+    '-A', 'studio-asset-fetch/1.0',
     '-o', file, url]);
 }
 
@@ -60,29 +61,43 @@ function fonts() {
   }
 }
 
+/** True when FFmpeg can read the file as a picture or film. */
+function decodes(file) {
+  try {
+    sh('ffprobe', ['-v', 'error', '-show_entries', 'stream=width',
+      '-of', 'csv=p=0', file]);
+    return true;
+  } catch { return false; }
+}
+
 // One polite attempt per file, with an honest agent name. A host that
 // refuses (rate limit, no route) is not argued with: stand-ins follow.
 function media() {
   const dir = path.join(assets, 'media');
   fs.mkdirSync(dir, { recursive: true });
   const real = [];
+  let offline = Boolean(process.env.STUDIO_ASSETS_OFFLINE);
   for (const [out, name, query] of MEDIA) {
     const file = path.join(dir, out);
     if (fs.existsSync(file)) { real.push(out); continue; }
     try {
-      if (process.env.STUDIO_ASSETS_OFFLINE) throw new Error('offline');
-      sh('curl', ['-sSfL', '-m', '120', '-A', 'studio-asset-fetch/1.0',
-        '-o', file, `${COMMONS}${encodeURIComponent(name)}${query}`]);
+      if (offline) throw new Error('offline');
+      sh('curl', ['-sSfL', '--connect-timeout', '8', '-m', '120', '-A',
+        'studio-asset-fetch/1.0', '-o', file,
+        `${COMMONS}${encodeURIComponent(name)}${query}`]);
+      if (!decodes(file)) throw new Error('not a picture or film');
       real.push(out);
     } catch {
+      // One refusal means the host is out of reach: no more waiting.
+      offline = true;
       fs.rmSync(file, { force: true });
       console.warn(`${out}: not fetched; a neutral stand-in is made`);
     }
   }
   const standin = path.join(assets, 'standin');
   fs.mkdirSync(standin, { recursive: true });
-  makeStandIns(standin);
   makeSounds(standin);
+  makeStandIns(standin);
   for (const f of fs.readdirSync(standin)) {
     const to = path.join(dir, f);
     if (!fs.existsSync(to)) fs.copyFileSync(path.join(standin, f), to);
