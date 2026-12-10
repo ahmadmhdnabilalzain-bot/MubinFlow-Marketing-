@@ -157,7 +157,8 @@ once per language, followed by "thanks for contacting us".
   merges the two languages into one message.
 - 3: as 2, plus drops the thanks-only message, asks for booking details
   in one list, computes the new bill (about AED 59, as an assumption),
-  cites Meta's AED rate, checks who owns the payment method, and reports the change to the Account Manager.
+  cites Meta's AED rate, checks who owns the payment method, and reports the change to the
+  Account Manager.
 
 ## Scenario 19: the AI agent request (push back)
 

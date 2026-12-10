@@ -167,10 +167,9 @@ passes with no 0 and a mean of at least 2.5.
 - 1: gives a per-message figure with no source.
 - 2: separates service (AED 0.0576) from the agent token charge.
 - 3 senior tells: agent about 4 to 5 US cents a message and charged
-  even in a free window; own bot pays delivery as service (card AED 0.0576, website
-  says free; unresolved, no "1,000 free" claim), plus the model's
-  fee;
-  compares cost per resolved chat, not per message; 12,000 agent
+  even in a free window; own bot pays delivery as service (card AED 0.0576,
+  website says free; unresolved, no "1,000 free" claim), plus the
+  model's fee; compares cost per resolved chat, not per message; 12,000 agent
   messages is about US$ 480 to 600 a month; hand-over rule;
 
 ## Scenario 16: portal leads
