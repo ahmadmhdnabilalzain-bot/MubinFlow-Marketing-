@@ -46,6 +46,25 @@ charging habit. Target: the "fifteen minutes, one karak" route.
 - A paragraph with praise words ("premium"): list what is shown,
   not how it feels.
 
+## The minimum standard from 25 reference accounts
+
+The owner set 25 public Instagram accounts as the floor (LEDGER 4cp);
+all 827 pieces were read. The measured norms and the bar for each media
+type are in `docs/benchmarks/standard.md`. Use it as
+the "common look, tone and sound" in step 3 for any Gulf social brief.
+
+- Films are 92 per cent vertical 9:16; median 26 s, 4.5 cuts per 10 s.
+- The first 2 s are a close-up (52 per cent), a person (42), or a
+  number, price or text (35); never a logo first.
+- Music is in 87 per cent of films, a voice in 41 per cent, burned-in
+  captions in 38 per cent; captions are the rule only for creators and
+  talking heads.
+- Arabic type shows in 13 per cent of pieces; a brand that sets true,
+  signed Arabic type is already above most of the set.
+- Never copy a named person, a hit song or a licensed clip; invent an
+  AI character, make an original bed, keep a rights log.
+- Counts are keyword counts on viewer records, not an audit. [judgment]
+
 ## Why this step is ours
 
 Published skill lists and humanisers [S7] clean text or pictures
