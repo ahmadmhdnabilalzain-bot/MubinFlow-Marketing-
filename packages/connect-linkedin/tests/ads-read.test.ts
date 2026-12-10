@@ -49,7 +49,7 @@ describe("linkedin ad spend", () => {
       expect(q).toContain("timeGranularity=DAILY");
       expect(q).toContain("urn:li:sponsoredAccount:502840441");
       expect(q).toContain("start:(year:2026,month:12,day:1)");
-      expect(seen[0].headers["linkedin-version"]).toBeTruthy();
+      expect(seen[0]!.headers["linkedin-version"]).toBeTruthy();
       expect(JSON.stringify(a)).not.toContain(r.token);
     });
   it("a field not given is null, never 0; no cost drops the row",

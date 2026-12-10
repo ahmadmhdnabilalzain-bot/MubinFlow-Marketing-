@@ -40,11 +40,11 @@ describe("tiktok ad spend", () => {
       platform: "tiktok", campaignId: "7001", campaignName: "Eid Sale",
       spend: 12.5, currency: "AED", impressions: 1000, clicks: 40,
       conversions: 3 });
-    const q = new URL(seen[0].url).searchParams;
+    const q = new URL(seen[0]!.url).searchParams;
     expect(JSON.parse(q.get("dimensions")!)).toEqual(["campaign_id",
       "stat_time_day"]);
-    expect(seen[0].headers["access-token"]).toMatch(/^act-/);
-    expect(seen[0].url).not.toContain("act-");
+    expect(seen[0]!.headers["access-token"]).toMatch(/^act-/);
+    expect(seen[0]!.url).not.toContain("act-");
   });
   it("a figure TikTok did not give is null, never 0", async () => {
     const { reader } = await build(() => ok([item("2026-12-01",
