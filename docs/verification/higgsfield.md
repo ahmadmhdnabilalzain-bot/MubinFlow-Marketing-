@@ -5,7 +5,7 @@ Shared pack `skills/higgsfield`, questions in
 
 ## What was built
 
-- 30 topic files, `SKILL.md` router and `sources.md` (35 sources, all
+- 31 topic files, `SKILL.md` router and `sources.md` (62 sources, all
   primary: the platform's developer pages, its Terms of Use, its help
   centre, its pricing page and its read-only connector tool).
 - 41 factual questions with expected answers and the file that holds
