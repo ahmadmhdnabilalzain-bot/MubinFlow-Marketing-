@@ -2380,3 +2380,18 @@ The owner's words are in
     in the room, such as being on camera or hosting a live, is met
     by a named route (a creator, a client face or a generated
     presenter) and the knowledge to direct it, and says so.
+
+### 4cd. The lead writes to Higgsfield itself (owner, 2026-12-10)
+
+- **Owner's words**: "yea reply to higgsfield yourself", answering
+  the lead's question whether to ask Higgsfield to confirm its
+  training and commercial-use terms in writing.
+- **Done**: on 2026-12-10 the lead emailed Higgsfield support (privacy
+  in copy) from the owner's mailbox, signed "MubinFlow Marketing". It
+  asks two things: whether the API's "Exclude data from training"
+  switch covers a non-Enterprise API account (including third-party
+  models and earlier content), and whether outputs bought on a paid
+  balance may be used in paid client advertising. It names no client.
+- **Until they answer**: the opt-out stays on, client material is
+  treated as possibly used for training, and free-plan outputs stay
+  out of client ads (`skills/higgsfield/terms-and-ownership.md`).
