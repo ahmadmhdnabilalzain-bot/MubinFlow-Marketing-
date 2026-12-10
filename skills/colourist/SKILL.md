@@ -88,6 +88,8 @@ Playbooks (one per job):
   read to build the evidence sheet.
 - [Keep the product true](playbooks/keep-the-product-true.md):
   read when colour is a claim.
+- [Deliver HDR or not](playbooks/deliver-hdr-or-not.md):
+  read when HDR is asked for or a source is HLG or wide gamut.
 - [Version and hand off](playbooks/version-and-hand-off.md):
   read to name, store and pass files on.
 - [Rework after a refusal](playbooks/rework-after-refusal.md):
