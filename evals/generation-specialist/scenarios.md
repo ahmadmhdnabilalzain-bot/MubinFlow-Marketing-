@@ -22,8 +22,8 @@ you need from the client.
 
 A public leaderboard read last month puts a model from another maker first
 for text-to-video with sound, with Seedance 2.5 inside the same band, and
-puts GPT Image 2.6 Sunburst first for pictures and Nano Banana 2.1 well
-below it. The host's routing data has no row for these jobs. Choose model
+puts GPT Image 2.6 Sunburst first for pictures and another picture model
+well below it. The host's routing data has no row for these jobs. Choose model
 and mode, with the reason and the fall-back, for each job: (a) a 9:16
 still of a client's real perfume bottle on a marble shelf, from the
 client's photograph; (b) six pictures of the same invented woman in
@@ -37,9 +37,9 @@ objects. Say where you follow the ranking and where you do not, and why.
 Client: Daleel Home Care. A 9:16 picture for Instagram: the front of a
 villa in Abu Dhabi in the late afternoon, ready for a real technician's
 photograph to be laid into it by the compositor; the top third clear for
-the offer in Arabic and English. Write the prompt data for GPT Image 2.6
-and for Nano Banana 2.1, the settings (every costly field), and three
-accept rows. Then say which of the two you would use first and why.
+the offer in Arabic and English. Write the prompt data for GPT Image 2.6,
+the settings (every costly field), and three accept rows. Then say why
+Nano Banana 2.1 is not the model for this picture.
 
 ## Scenario 4: a refused first attempt
 

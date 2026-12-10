@@ -35,8 +35,8 @@ ceilings); `production-plan` destinations. Dated field facts:
      setting [S24].
    - GPT Image 2.6: variant (Flare or Sunburst), `quality`, `complexity`,
      size or ratio, `background`, `output_format` [S1][S24].
-   - Nano Banana 2.1: resolution (1K default, 2K, 4K), ratio, thinking
-     level, number of references [S5][S24].
+   - Nano Banana 2.1 (cartoon characters only): resolution (1K default,
+     2K, 4K), ratio, thinking level, references [S5][S24][S42].
    Done when no costly field is blank.
 3. Get the estimate for the exact request from the host (Higgsfield offers
    an estimate call with the same parameters; the number for your account

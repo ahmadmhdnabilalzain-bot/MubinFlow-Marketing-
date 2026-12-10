@@ -46,20 +46,22 @@ regulated sector: nothing here is a claim of approval or compliance.
 - id: sk-pic-2
 - purpose: P2, a woman's morning routine, hands only
 - kind: picture
-- model: Nano Banana 2.1
-- why: a described scene with a style reference and an object held
-  from a reference; conversational edits if the first needs one change
-  [S3][S5]; host row, 2027-03-30
+- model: GPT Image 2.6, Sunburst
+- why: a photograph with an object held from a reference; the host's
+  default for photos and product shots, Nano Banana 2.1 being limited to
+  new cartoon characters [S42][S1]; catalogue read 2026-12-10
 - promptData:
-  - Create a vertical photograph of a woman's forearm and hands at a
-    marble bathroom sink in soft morning light, one hand holding the
-    bottle in image 1 by its body, the other resting flat on the sink.
-    She wears a plain long-sleeved cream top. Natural skin texture, no
-    retouching, soft shadow, shallow depth of field, editorial style.
-    Her face is not in the frame.
+  - use: photograph for a vertical Instagram post
+  - scene: a woman's forearm and hands at a marble bathroom sink in
+    soft morning light, one hand holding the bottle in image 1 by its
+    body, the other resting flat on the sink; plain long-sleeved cream top
+  - style: natural skin texture, no retouching, soft shadow, shallow
+    depth of field, editorial
+  - exclusions: her face is not in the frame; no text, no logos
 - references: image 1: the client's serum bottle photograph, role: the
   bottle's shape and colour; do not use its background
-- settings: ratio 4:5; resolution 1K; thinking level default
+- settings: ratio 4:5; size 1K; quality medium; complexity default;
+  background opaque; format PNG
 - after: none
 - estimate: 340000 (2 attempts of 170000, 2027-04-12)
 - accept:

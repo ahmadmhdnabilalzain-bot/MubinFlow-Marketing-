@@ -25,8 +25,9 @@ page read on 2026-12-10, cited in the family files.
 ## Not on the developer pages
 
 The connector offers more: GPT Image 2.6 (and Flare) with GIF and SVG
-output and up to 4k, Nano Banana 2.1, 3 (to 8k) and Pro, Seedream
-5.5, Soul Cast, Soul Location, Cinema Studio Image 2.5, DTC Ads
+output and up to 4k, Nano Banana 2.1 (cartoon characters only), 3 (to
+8k, by name) and Pro, Seedream 5.5, Soul Cast, Soul Location, Cinema
+Studio Image 2.5, DTC Ads
 [S24]. They are not callable through the API as documented; the
 product's adapter refuses any model without a developer page
 (adapter.md). Never promise one of them to a client from the API

@@ -5,7 +5,8 @@ Verified: 2026-12-06
 Use when writing the `promptData` of a picture asset. Not for film (see
 [film prompt anatomy](film-prompt-anatomy.md)). The two models read prompts
 differently: GPT Image 2.6 treats a prompt as a spec with constraints;
-Nano Banana 2.1 reads a described scene with a strong verb. Writing one
+Nano Banana 2.1 (cartoon characters only) reads a described scene with a
+strong verb. Writing one
 model's habit into the other is the commonest wasted attempt [judgment].
 
 ## What both want
@@ -50,7 +51,7 @@ JSON-like lists all work; choose the one easiest to read and update [S1].
 - Transparent assets: set the background to transparent and the format to
   PNG or WebP; check the decoded alpha channel, not the preview [S1].
 
-## Nano Banana 2.1: the scene
+## Nano Banana 2.1: the scene (cartoon characters only)
 
 - Start with a strong verb for the main operation: create, edit, place,
   remove, combine [S3].
@@ -91,17 +92,18 @@ Constraints: keep the tin's shape, lid and label unchanged; the top third
 is plain warm cream and empty; no extra text, no logos, no watermark.
 ```
 
-For Nano Banana 2.1 (scene, with roles):
+For Nano Banana 2.1 (a new cartoon character, scene with roles; a
+product photograph goes to GPT Image 2.6 above [S42]):
 
 ```
-Create a vertical 9:16 product photograph. Using image 1 as the tin, place
-it, unchanged, in the lower half of a pale stone kitchen counter lit by
-soft morning window light from the left, one ceramic cup beside it. The top
-third of the frame is a plain warm cream wall, left empty. Shallow depth of
-field, natural colour, editorial still-life style.
+Create a vertical 9:16 cartoon illustration. Using image 1 as the mascot,
+a round coffee tin with a friendly face, place it, unchanged, in the lower
+half of a flat-colour kitchen counter scene lit from the left, one cup
+beside it. The top third is a plain warm cream wall, left empty. Soft
+shapes, clean outlines, no text.
 ```
 
-Both ask for the tin "as shown": a promise the model keeps only in part, so
+Both ask for the subject "as shown": a promise the model keeps only in part, so
 the asset's accept rows check the label against the client's photo (see
 [accept rows](accept-rows.md)) and the plan names the composite as the
 fall-back ([composite or generate](../playbooks/composite-or-generate.md)).

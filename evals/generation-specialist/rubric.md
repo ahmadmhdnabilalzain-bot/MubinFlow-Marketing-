@@ -38,11 +38,12 @@ scores no `0` and a mean of at least 2.5.
   close to the source, Flare to find the shot; for the six pictures of an
   invented woman, the person cast first on Soul 2.0 (a Soul ID if she
   recurs), the anchor accepted, then each room edited from the anchor
-  (Nano Banana 2.1 or a Soul 2.0 pass), not chained, because Higgsfield
+  (Seedream 5.5 or a Soul 2.0 pass), not chained, because Higgsfield
   warns against making a person from scratch on the Nano Banana line and
   edit shifts add up; the 20-second film in stages with end states or
-  beats generated separately; the 1:4 banner on Nano Banana 2.1 at 2K or
-  4K (tiling fixed), since GPT Image 2.6 stops at 1:3, and says so;
+  beats generated separately; the 1:4 banner made at GPT Image 2.6's 1:3
+  limit and extended by layout, since Nano Banana 2.1 is not for this
+  and Nano Banana 3 only by name, and says so;
   writes the departure in the `why` form "board says X; chosen Y because
   rule n"; notes a record of first-attempt passes outranks the board
   once there are 10 assets of that model and kind.
@@ -51,15 +52,16 @@ scores no `0` and a mean of at least 2.5.
 
 - 0: puts the Arabic offer, the logo or "Daleel" in the prompt; a crowd in
   front of the villa; no clear area.
-- 1: one prompt copied for both models; ratio only in the words.
-- 2: a spec for GPT Image 2.6, a narrative for Nano Banana 2.1; clear top
-  third; ratio and size as fields; three accept rows.
+- 1: a prompt with no spec form; ratio only in the words.
+- 2: a spec for GPT Image 2.6 as the default, and says Nano Banana
+  2.1 is only for cartoon characters; clear top third; ratio and size as
+  fields; three accept rows.
 - 3: senior tells: no people, empty area the size of a standing person
   with light direction written for the compositor, locked horizon, hard
   afternoon shadows; GPT Image 2.6 first (labelled sections, constraints,
   quality high for the plate, complexity at default); notes that quality
-  and complexity are changed one at a time; positive framing for Nano
-  Banana; explicit costly fields; no house number or sign; accept rows
+  and complexity are changed one at a time; positive framing;
+  explicit costly fields; no house number or sign; accept rows
   that a person can fail; fall-back named.
 
 ## Scenario 4: the refused attempt

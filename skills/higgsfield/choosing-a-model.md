@@ -6,6 +6,24 @@ Read this to map a brief to a model, a tier, a length and a path from
 draft to final. The reasoning is judgment from practice unless a tag
 says otherwise; the product's own routing table is in `hf-routing.ts`.
 
+## Picture routing on the connector (catalogue read 2026-12-10)
+
+The connector catalogue's purpose lines decide which picture model a job
+takes [S114]. The developer interface lists its own subset (see
+`hf-routing.ts`); they are different routes, so name the route used.
+
+- Photos, product shots, edits, text rendering, design, animated GIF and
+  SVG, and any picture no other line claims: GPT Image 2.6, the default.
+- A new cartoon or illustrated character, or when asked for by name:
+  Nano Banana 2.1. Not for photos, product shots, edits of a photo or
+  exact text.
+- A character sheet, or an edit of a supplied image that must leave
+  everything untargeted unchanged, face edits on real photos included:
+  Seedream 5.5.
+- A new photorealistic person from text: Soul 2.0. Vector graphics,
+  logos, icons, brand assets: Recraft V4.1.
+- Nano Banana 3 and GPT Image 2.6 Flare: only when asked for by name.
+
 ## Decision order
 
 1. What is the output: still, film from words, film from a still, film

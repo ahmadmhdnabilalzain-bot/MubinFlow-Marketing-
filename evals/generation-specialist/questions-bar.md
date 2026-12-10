@@ -1,13 +1,13 @@
 # Questions (senior bar): generation-specialist
 
 ### QB1
-What does the host's catalogue say about Nano Banana 2.1's use, and what
-does a plan do until the pack's table agrees?
+What does the host's catalogue say about Nano Banana 2.1's use, and where
+do photos, product shots, photo edits and exact text go?
 
 Expected answer: its purpose line limits it to a new cartoon or
 illustrated character or when asked for by name, not photos, product
-shots, photo edits or exact text; the plan follows the host's routing row
-and says so in `why` [S31].
+shots, photo edits or exact text; those go to GPT Image 2.6, the default,
+and a strict edit or character sheet to Seedream 5.5 [S31][S42].
 File: `model-facts.md`
 
 ### QB2

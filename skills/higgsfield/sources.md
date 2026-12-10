@@ -973,3 +973,15 @@ Every source below was opened and read on 2026-12-10.
 - retrieved: 2026-12-10
 - tier: P
 - supports: public origin check, markers may be lost on edit
+
+## S114
+- title: Higgsfield model catalogue, read through the read-only connector
+- publisher: Higgsfield
+- url: https://higgsfield.ai
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: picture purpose lines: GPT Image 2.6 the default; Nano Banana
+  2.1 only a new cartoon or illustrated character; Seedream 5.5 character
+  sheets and strict edits; Soul 2.0 a new photorealistic person from text;
+  Recraft V4.1 vector, logos, icons; Nano Banana 3 and Flare by name only
