@@ -2730,3 +2730,12 @@ The owner's words are in
   pipeline must carry them. Product fidelity starts from the client's
   own pictures (owner: "if a client has his product on his website
   then thats the real product"). Brief: `docs/briefs/ai-film.md`.
+
+### 4db. Only the best model for each kind of media (owner, 2026-12-10)
+
+- **Owner's words**: "we dont use cheap models. and accordingly you
+  need to know the best model / tool for every type of media".
+- **Meaning**: no cheap-model drafts or ladders. For every kind of
+  media the agents name the single best model or tool today, on
+  viewed evidence and public comparisons, and use it. The choice is
+  dated and re-checked. Brief: `docs/briefs/best-tools.md`.
