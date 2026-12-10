@@ -1,0 +1,70 @@
+# Masters and deliverables to spec
+
+Read when someone asks "what do I hand over": a social master, a
+broadcast or cinema file, an outdoor screen file, an archive. The
+bytes are the Film Editor's; the colour is yours. Sizes and codecs
+for each destination are in platform-specs; read them before you
+write a number here.
+
+## Levels and range (all masters)
+
+- Legal-range peaks at or under 94 per cent with the floor at 2 to 5
+  per cent; out-of-gamut counted above 1 per cent [S2]. Full-range
+  data tagged limited, or the reverse, is a fault to probe first.
+- SDR tags: BT.709 primaries, transfer and matrix, limited range
+  [S3].
+
+## Bit depth and codec of the grade master
+
+- A 10-bit 4:2:2 intermediate keeps gradients (sky, wall) that an
+  8-bit one bands. Apple ProRes 422 is a 10-bit 4:2:2 intermediate
+  codec; ProRes 4444 supports up to 12 bits per channel [S28]. Ask
+  the Film Editor for a ProRes 422 HQ or equivalent master when the
+  film has gradients or generated shots, and an H.264 or H.265 file
+  only as the platform upload copy [judgment].
+- Generated footage is usually 8-bit: a 10-bit master of it does not
+  add detail; it only stops new banding from the grade (generated-
+  footage-faults).
+- A mezzanine master is made once, from the grade, and every
+  upload copy comes from it.
+
+## By destination (check the specs before you promise)
+
+- Phone and social: BT.709 SDR, limited; ask for the upload copy and
+  probe it.
+- Web hero: BT.709 SDR, tagged; poster still in sRGB; two browsers.
+- Broadcast TV: BT.709, legal range; ask for the channel's spec
+  sheet; loudness is not yours.
+- Cinema: a DCP is a Studio output in Resolve [S23]; the colour space
+  is P3 [unverified]; ask for the cinema's spec and a person's
+  screening.
+- Outdoor screen: the screen's own gamut and brightness; ask the
+  media owner's spec; a person tests on site.
+- Archive: the 10-bit master plus CDL, LUT and project
+  (version-and-hand-off).
+
+For TV, cinema and outdoor, this pack holds no verified spec: the
+destination's own sheet rules (platform-specs and out-of-home name
+what they hold). Never claim a master "passes" a broadcaster's or a
+cinema's check; say "to the spec supplied, probed".
+
+## Probe before it leaves
+
+Run the probe (tools.md): `color_primaries`, `color_transfer`,
+`color_space`, `color_range`, and `signalstats` for floor and peak.
+Compare with the stored copy of the grade. Done when the master names
+BT.709 for the three, range `tv`, peak at or under 94 per cent, and
+the numbers are in the pass.
+
+## Failure modes
+
+- An 8-bit master for a gradient-heavy generated film.
+- A broadcast file made from a platform copy.
+- A cinema or outdoor master with no spec in hand.
+
+## Worked example (fixture)
+
+Tharwa Advisory brand film with a smooth studio gradient: ask for a
+ProRes 422 HQ master (10-bit) and an H.264 upload copy; probe shows
+BT.709 on three tags, range `tv`, peak 93 per cent. A cinema file is
+not requested, so none is promised.

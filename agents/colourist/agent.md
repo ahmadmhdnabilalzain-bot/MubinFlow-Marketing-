@@ -18,6 +18,7 @@ skills:
   - "../../skills/ecommerce"
   - "../../skills/measurement"
   - "../../skills/media-generation"
+  - "../../skills/out-of-home"
   - "../../skills/platform-specs"
   - "../../skills/uae-market"
   - "../../skills/video-editing"

@@ -89,9 +89,10 @@ Instagram (Meta's engineering posts, opened 2026-12-10) [S21][S22]:
   itself; early Android HDR Reels came out washed out until it did [S21].
 - Instagram for iOS keeps Dolby Vision and ambient viewing metadata from
   iPhone HDR clips; iPhone HDR is HEVC Main 10 [S22].
-- These posts describe phone uploads. No Instagram help page with HDR
-  upload specs for an edited master was found [unverified]. Deliver SDR
-  for an edited master until a person has tested privately.
+- The Instagram row is verified for phone uploads and unverified for
+  an edited master: no Instagram help page with HDR upload specs for
+  an edited master was found [unverified]. Deliver SDR for an edited
+  master until a person has tested privately.
 
 TikTok [unverified]: no official TikTok page on HDR was found on
 2026-12-10; support.tiktok.com did not load for a search. A secondary

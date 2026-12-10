@@ -27,6 +27,14 @@ you rely on one [unverified].
   tagged differently from the timeline; a LUT applied on top of a
   conversion that already did its job.
 
+## Which engine does what here
+
+`film_finish` runs a Blender engine by default; Resolve runs only
+where the host passes it (a GPU and a Studio licence have been asked
+for, not given). That engine refuses a grade inside a mask and skin
+protection in a look (secondary-grading). Node-tree work is specified
+in resolve-node-finishing; other tools in tool-fluency.
+
 ## Blender (second engine)
 
 - Use: a second engine for colour checks and for graded render

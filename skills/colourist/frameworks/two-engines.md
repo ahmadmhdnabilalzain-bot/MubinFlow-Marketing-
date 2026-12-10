@@ -7,6 +7,14 @@ working space as the vendor describes it [S16]. Blender is the second
 engine and its colour management is OpenColorIO with ACES available
 [S7]. A draft engine (FFmpeg) exists for checking only.
 
+## What the default engine refuses
+
+A grade inside a mask (`local`) and skin protection in a look are
+refused by name on the default engine (blender/engine-support.md).
+The "mask for skin or a product" row below is therefore Resolve work
+or a separate pass by a person; see secondary-grading for the order
+of workarounds.
+
 ## What must hold in both
 
 - The same working space and delivery space are named in the pass.

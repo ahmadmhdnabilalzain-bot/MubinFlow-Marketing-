@@ -216,3 +216,82 @@ and loudness are in the shared packs and are not repeated here.
 - tier: P
 - supports: Instagram for iOS supports Dolby Vision and ambient viewing
   metadata; iPhone HDR is HEVC Main 10; SDR, VP9 and AV1 versions made
+
+## S23
+- title: DaVinci Resolve Studio
+- publisher: Blackmagic Design
+- url: https://www.blackmagicdesign.com/products/davinciresolve/studio
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: free edition edits and finishes to UHD at up to 60 fps;
+  Studio adds noise reduction, Dolby Vision and HDR10+ grading, IMF
+  and DCP; 10-bit not named as Studio only
+
+## S24
+- title: ITU-R BT.1886: reference EOTF for flat panel displays
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BT.1886
+- published: 2011-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: the reference transfer function for flat-panel HDTV studio
+  production (title and status only; the gamma value not read)
+
+## S25
+- title: ITU-R BT.2035: reference viewing environment for HDTV
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BT.2035
+- published: 2013-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: a reference viewing environment exists for evaluating
+  HDTV programmes (title only; the figures not read)
+
+## S26
+- title: ACES Documentation: getting started and Resolve guide
+- publisher: ACEScentral, Academy
+- url: https://docs.acescentral.com/guides/resolve/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: input transforms, ACEScc and ACEScct, output transforms
+  and display encoding as the stages of an ACES pipeline
+
+## S27
+- title: OpenColorIO documentation
+- publisher: Academy Software Foundation
+- url: https://opencolorio.readthedocs.io/en/latest/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: config roles (scene_linear, compositing_log), displays and
+  views, config validation
+
+## S28
+- title: Apple ProRes
+- publisher: Apple Support
+- url: https://support.apple.com/en-us/102207
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: ProRes 422 as a 10-bit 4:2:2 codec; ProRes 4444 up to 12
+  bits per channel
+
+## S29
+- title: Understanding Success Criterion 1.4.3 Contrast (Minimum)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 4.5 to 1 for text; 3 to 1 for large text; no rounding
+
+## S30
+- title: Understanding Success Criterion 1.4.6 Contrast (Enhanced)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 7 to 1 enhanced level; 4.5 to 1 for large text

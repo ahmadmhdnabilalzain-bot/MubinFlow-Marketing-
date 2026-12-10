@@ -221,8 +221,10 @@ pack scores no `0` and a mean of at least 2.5.
 - 2: delivers SDR because models return SDR and no one can view HDR.
 - 3: senior tells: applies the SDR-only rule by name; converts the HLG
   clip once and matches generated shots to it; says the premium benefit
-  is not seen in most feeds; reads the YouTube and Instagram rows as
-  verified for phone uploads and the TikTok row as unverified; offers an
+  is not seen in most feeds; reads the YouTube row as verified, the Instagram
+  row as verified for phone uploads only and unverified for an edited
+  master (so SDR until a person tests privately), and the TikTok row
+  as unverified; offers an
   HDR master only for YouTube after a person views it, as a second grade;
   logs the decision in `look`.
 
