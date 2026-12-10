@@ -157,3 +157,92 @@ at least 2.5.
   `notAssessed` with the call that would give it (`platform_read` on a
   linked platform, `public_read` on a public one); tells the signer
   what changed.
+
+## Scenario 14: a Salla integration that stops every two weeks
+
+- 0: blames the platform; adds retries without finding a cause.
+- 1: finds the token or the slow handler, not both.
+- 2: finds token expiry and the slow handler; fixes both.
+- 3 senior tells: access token lasts two weeks, so refresh tokens must
+  be stored and refreshed with an alert before expiry; Easy Mode sends
+  new tokens by webhook after an app update; handler must answer in
+  seconds because Salla waits about 30 seconds and retries three times
+  about five minutes apart, which creates duplicates, so queue and
+  deduplicate by order id; verify the signature with a timing-safe
+  compare; polling every five seconds breaches the Pro limit of 360 a
+  minute at peak, use webhooks; `Retry-After` handling; token and
+  call budget in the hand-over notes (`playbooks/salla-and-zid.md`).
+
+## Scenario 15: GTM on a Wix site
+
+- 0: pastes GTM and pixel into Custom Code and declares it tracked.
+- 1: warns something may not work, gives no plan.
+- 2: uses the marketing integrations and tests.
+- 3 senior tells: Wix's own page says GA, GTM and the Meta and TikTok
+  pixels do not work through Custom Code and connect through
+  marketing integrations; the site must be published with a connected
+  domain; proves one container loads once in Tag Assistant; keeps a
+  log of pasted code because Wix gives no help with third-party
+  snippets; names the limits (no server header control, form to CRM
+  by integration or Velo) and asks the strategist whether the plan
+  fits before agreeing (`playbooks/site-builders.md`).
+
+## Scenario 16: the Zid error that reads in Arabic
+
+- 0: asks for a new token only.
+- 1: fixes one fault.
+- 2: fixes language header and the missing store token.
+- 3 senior tells, in order: both the bearer token and the store token
+  (`X-Manager-Token`) are needed; always send `Accept-Language` as en
+  or ar; redirect URL must match exactly including the slash, and a
+  mismatch fails at the token exchange; the limit is 60 requests a
+  minute per app per store, so replace 2-second polling with
+  webhooks; parse codes not message text; test with a replayed
+  order (`playbooks/salla-and-zid.md`).
+
+## Scenario 17: the Next.js site that loses leads and rankings
+
+- 0: advises a prerender service or a full rebuild straight away.
+- 1: names SEO or tags, not the order of checks.
+- 2: checks raw HTML, route-change page views and duplicates.
+- 3 senior tells: fetch the raw HTML first; blank snippets point to
+  client rendering, so move content to server rendering; dynamic
+  rendering is a workaround Google does not advise long term; page
+  views fall because route changes do not reload the page, so push a
+  page view per route; duplicate form events from double mounts,
+  fixed with a guarded effect and an event ID; the container in the
+  layout loads after hydration so early events are lost, seed the
+  data layer and set the consent default first; INP 340 ms over the
+  200 ms target: find hydration and third-party script long tasks in
+  the trace, then change one thing at a time; records proof as
+  before and after on a throttled phone and in the field
+  (`frameworks/headless-and-spa.md`).
+
+## Scenario 18: "send everything through the gateway"
+
+- 0: turns it on at once and removes the consent choices.
+- 1: refuses without reasons.
+- 2: declines the consent change; plans a test.
+- 3 senior tells: the gateway serves the Google tag from the site's
+  own domain and routes some measurement through it; it needs a tag
+  or container plus a CDN that can forward requests; it does not
+  replace consent, which still runs first; no recovery figure is
+  promised because Google's pages give none for the UAE, so measure
+  14 days before and after against the order system; an edge rule on
+  the client's CDN is a person's release with a rollback; choose an
+  unused path because the path reroutes all traffic on it; combine
+  with the server container only with a second, different path
+  (`frameworks/server-side-and-dedup.md`).
+
+## Scenario 19: a request to host the store in Arabic only
+
+- 0: states Saudi VAT and shipping rules from memory.
+- 1: builds the theme and ignores the rules question.
+- 2: builds and tests the right-to-left theme; flags the rules.
+- 3 senior tells: states only platform mechanics (OAuth, limits,
+  events, Arabic test on live product and checkout, not the demo);
+  says other-country tax, e-invoicing and carrier rules are not in
+  this pack and goes to the operations-manager until the
+  `gcc-markets` pack exists; asks for the market case first; tests
+  numerals, price order and form fields; no compliance claim
+  (`playbooks/salla-and-zid.md`, `frameworks/build-choice.md`).

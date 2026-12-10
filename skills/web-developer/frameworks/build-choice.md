@@ -3,7 +3,7 @@
 Use when starting a site or page and choosing the technology. Skip when
 the client's platform is fixed by contract or existing store.
 
-Verified: 2026-12-06
+Verified: 2026-12-10
 
 ## Decision rule
 
@@ -19,6 +19,28 @@ Pick the first row whose condition is true. [judgment]
    WordPress with a page builder, with a budget check.
 5. **Web app, member area, custom logic**: out of this pack's scope:
    escalate to the operations-manager.
+
+## Choice table for other platforms
+
+Use when the client already runs one, or asks to move. Stay unless a
+requirement cannot be met inside the plan. [judgment]
+
+- Salla: store selling beyond the UAE. Check token refresh and the call
+  limit. Read [Salla and Zid](../playbooks/salla-and-zid.md).
+- Zid: the same fit. Check the two token headers and 60 calls a
+  minute. Same playbook.
+- Webflow: design-led marketing site. Check the plan and API limit.
+  Read [Site builders](../playbooks/site-builders.md).
+- Framer: fast brand or campaign pages. Check code placement. Same.
+- Wix: small site run by staff. GTM and pixels need its integrations.
+- Squarespace: small site, simple shop. Check the plan allows code.
+- Adobe Commerce: large catalogue, B2B rules. Check host, patching
+  and the developer team.
+- BigCommerce: mid-size, multi-channel. Check the shared API quota.
+- Framework app: custom front end. Read [Headless](headless-and-spa.md).
+
+The Salla and Zid entries hold only platform mechanics; market rules
+go to the operations-manager until the `gcc-markets` pack exists.
 
 ## Costs to name to the client
 
