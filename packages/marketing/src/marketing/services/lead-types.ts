@@ -3,12 +3,12 @@
 // CRM connector writes it, idempotent by `key`. Nothing here sends.
 import { z } from "zod";
 
-export const LEAD_CONSENT_BASES = [
+export const MARKETING_LEAD_CONSENT_BASES = [
   "contact-request", "consent-given", "existing-customer",
   "legitimate-interest-reviewed",
 ] as const;
 
-export const LeadRecord = z.object({
+export const MarketingLeadRecord = z.object({
   /** Idempotency key: the same message always gives the same key. */
   key: z.string().min(8),
   client: z.string().min(1),
@@ -27,23 +27,23 @@ export const LeadRecord = z.object({
   note: z.string().max(500),
   interest: z.string().min(1).max(200).optional(),
   consent: z.object({
-    basis: z.enum(LEAD_CONSENT_BASES),
+    basis: z.enum(MARKETING_LEAD_CONSENT_BASES),
     at: z.string().min(10),
   }).strict(),
 }).strict();
-export type LeadRecord = z.infer<typeof LeadRecord>;
+export type MarketingLeadRecord = z.infer<typeof MarketingLeadRecord>;
 
-export type LeadInput = {
+export type MarketingLeadInput = {
   client: string;
-  channel: LeadRecord["source"]["channel"];
+  channel: MarketingLeadRecord["source"]["channel"];
   kind: "message" | "comment";
   ref: string; at: string; text: string;
   name?: string; handle?: string;
   /** The basis the host has on record; omitted means none. */
-  basis?: LeadRecord["consent"]["basis"];
+  basis?: MarketingLeadRecord["consent"]["basis"];
 };
 
-export type LeadAnswer =
-  | { ok: true; lead: LeadRecord }
+export type MarketingLeadAnswer =
+  | { ok: true; lead: MarketingLeadRecord }
   | { ok: false; code: "no-contact" | "no-consent-basis" | "bad-lead";
     message: string };

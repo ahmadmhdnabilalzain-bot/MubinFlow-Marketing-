@@ -3,14 +3,15 @@
 // not guessed. A comment alone is never a consent to be contacted.
 import { createHash } from "node:crypto";
 import {
-  LeadRecord, type LeadAnswer, type LeadInput,
+  MarketingLeadRecord, type MarketingLeadAnswer, type MarketingLeadInput,
 } from "./lead-types";
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 const PHONE = /\+?\d[\d ()-]{6,18}\d/;
 
 /** The key: the same client, channel and reference, the same key. */
-export function leadKey(i: Pick<LeadInput, "client" | "channel" | "ref">):
+export function marketingLeadKey(
+  i: Pick<MarketingLeadInput, "client" | "channel" | "ref">):
   string {
   return createHash("sha256")
     .update([i.client, i.channel, i.ref].join("\u0000"))
@@ -18,10 +19,10 @@ export function leadKey(i: Pick<LeadInput, "client" | "channel" | "ref">):
 }
 
 const no = (code: "no-contact" | "no-consent-basis" | "bad-lead",
-  message: string): LeadAnswer => ({ ok: false, code, message });
+  message: string): MarketingLeadAnswer => ({ ok: false, code, message });
 
 /** The lead a message or comment makes, or the reason it makes none. */
-export function makeLead(i: LeadInput): LeadAnswer {
+export function marketingMakeLead(i: MarketingLeadInput): MarketingLeadAnswer {
   const email = EMAIL.exec(i.text)?.[0];
   const phone = PHONE.exec(i.text.replace(EMAIL, ""))?.[0]?.trim();
   if (!email && !phone && !i.handle) {
@@ -35,8 +36,8 @@ export function makeLead(i: LeadInput): LeadAnswer {
     return no("no-consent-basis",
       "a comment alone is not consent to be contacted");
   }
-  const lead = LeadRecord.safeParse({
-    key: leadKey(i), client: i.client,
+  const lead = MarketingLeadRecord.safeParse({
+    key: marketingLeadKey(i), client: i.client,
     source: { channel: i.channel, kind: i.kind, ref: i.ref, at: i.at },
     ...(i.name ? { name: i.name } : {}),
     ...(email ? { email } : {}),
