@@ -13,9 +13,11 @@ description: "Sound Designer and Mixer. Senior sound design and mixing for UAE \
 model: claude-fable-5-2
 skills:
   - "../../skills/sound-designer"
+  - "../../skills/blender"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/elevenlabs"
   - "../../skills/measurement"
   - "../../skills/media-generation"
   - "../../skills/platform-specs"

@@ -12,6 +12,7 @@ description: "Colourist. Senior colour practice for UAE marketing film: \
 model: claude-fable-5-2
 skills:
   - "../../skills/colourist"
+  - "../../skills/blender"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"

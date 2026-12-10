@@ -45,11 +45,13 @@ voice, bed, mix, one master per destination, spec line, rights line.
 8. Master per destination from the stems, never one file for all:
    - Spotify, Ad Studio or Direct IO: MP3, WAV or OGG, 44.1 kHz,
      stereo, 192 to 320 kbps, 50 MB or less, integrated loudness
-     -16 LUFS plus or minus 1.5 and true peak at or under -2 dBTP.
-     [S17][S18]
+     -16 LUFS plus or minus 1.5 and true peak at or under -2.0 dBTP
+     (platform-specs ads/audio-ads.md, S112). [S17][S18]
    - Anghami: WAV, MP3 or OGG; 15 s recommended, up to 30 s; a
      small file limit and a bit-depth rule are on its page and must
-     be read at the time. [S19][unverified for limits beyond length]
+     be read at the time. A third party gives 20 s, so the length
+     is also open (platform-specs ads/audio-ads.md).
+     [S19][unverified for limits beyond length]
    - Gulf radio: the station's traffic desk names the file (often a
      WAV at 48 kHz or 44.1 kHz) and the loudness; take it in
      writing, never assume. [unverified]

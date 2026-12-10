@@ -68,6 +68,11 @@ title in front of it (if the title is also meant to be there); a
 J-cut that moves the eye to sound; a scale change; a speed-up. Say in the
 `rough-cut` what each choice hides.
 
+## Real or synthetic
+
+A Gemini viewer reading a cut cannot judge whether footage is real or
+synthetic; see gemini synthid.md. Take the origin from the asset record.
+
 ## Return it or cut it
 
 Return the shot (ask for it again) when: the fault is in the first 36

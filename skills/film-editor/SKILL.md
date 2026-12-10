@@ -127,10 +127,8 @@ Templates, checklists, examples:
   when taking in the passes.
 - [Final film audit](checklists/final-film-audit.md): read before
   submitting a film and when auditing one.
-- [Roastery rough cut](examples/rimal-rough-cut.md): read for a
-  film of seven generated shots.
-- [Home care rough cut](examples/daleel-rough-cut.md): read for a film
-  from one long clip and a voice.
+- [Roastery rough cut](examples/rimal-rough-cut.md): seven generated shots.
+- [Home care rough cut](examples/daleel-rough-cut.md): one clip, a voice.
 - [Roastery video](examples/rimal-video-deliverable.md): read for a
   film with versions.
 - [Clinic video](examples/sahaab-video-deliverable.md): read for a
@@ -144,7 +142,9 @@ Role files:
 
 Shared packs, by entry only: [video-editing](../video-editing/SKILL.md),
 [video-production](../video-production/SKILL.md),
-[motion-design](../motion-design/SKILL.md),
-[platform-specs](../platform-specs/SKILL.md),
+[motion-design](../motion-design/SKILL.md), [blender](../blender/SKILL.md),
+[gemini](../gemini/SKILL.md), [platform-specs](../platform-specs/SKILL.md),
 [uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
-[media-generation](../media-generation/SKILL.md).
+[media-generation](../media-generation/SKILL.md). For films for outdoor
+screens, follow the [out-of-home](../out-of-home/SKILL.md) pack's
+loops-and-motion and film-delivery-playbook files.

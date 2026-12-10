@@ -119,11 +119,9 @@ Frameworks:
 - [Film prompts](frameworks/film-prompt-anatomy.md): read to structure a clip.
 - [Camera words](frameworks/camera-and-motion-words.md): read to write a move.
 - [Reference roles](frameworks/reference-roles.md): read before attaching one.
-- [Fault catalogue](frameworks/fault-catalogue.md):
-  read to prevent or name a fault.
+- [Fault catalogue](frameworks/fault-catalogue.md): read to name a fault.
 - [Accept rows](frameworks/accept-rows.md): read to write the checks.
-- [Food and interiors](frameworks/recipes-food-and-interiors.md):
-  read for those subjects.
+- [Food, interiors](frameworks/recipes-food-and-interiors.md): read for them.
 - [Cars, fashion, property](frameworks/recipes-cars-fashion-property.md):
   read for those.
 - [Dress and settings](frameworks/emirates-dress-settings.md):
@@ -145,6 +143,8 @@ Role files:
 
 Shared: [media-generation](../media-generation/SKILL.md),
 [video-production](../video-production/SKILL.md),
-[motion-design](../motion-design/SKILL.md),
+[motion-design](../motion-design/SKILL.md), [blender](../blender/SKILL.md),
+[higgsfield](../higgsfield/SKILL.md), [gemini](../gemini/SKILL.md),
+[elevenlabs](../elevenlabs/SKILL.md), [compliance](../compliance/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md),
-[compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md).
+[uae-market](../uae-market/SKILL.md).

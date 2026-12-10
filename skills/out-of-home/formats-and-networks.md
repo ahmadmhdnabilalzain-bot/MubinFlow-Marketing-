@@ -24,6 +24,9 @@ advertising in Dubai is permitted through Mada Media's platform [S3].
   taxi tops and transit [S14][S12].
 - IAB's primer lists the same HD pair, 1280 x 720, UHD 3840 x 2160 and
   16:10 at 1920 x 1200 [S11].
+- These specs agree with the IAB primer sheet in platform-specs
+  ads/dooh.md: the same HD pair, silent by default, H.264 MP4 or MOV.
+  Where figures differ (30 fps here, 29.97 there), the owner's sheet wins.
 - Vertical 720 x 1280 and horizontal 1280 x 720 also appear on place-based
   lists [S27]. A Dubai seller lists roads, airports, metro stations and
   malls among its screen sites [S22].
