@@ -70,3 +70,23 @@ a cut.
 
 - Cut-on-action pairs: two 5 s shots at USD 1.72 each. The proof plan for a
   full test is USD 24.70.
+
+## Built (BG4, 2026-12-10)
+
+The route is now a playbook: `skills/generation-specialist/playbooks/
+crowd-people-and-contact.md`, with evals C1 and C2 in
+`evals/generation-specialist/scenarios-bg4.md`. Contact is a cut on
+action between single-character shots from two sheets; groups are split
+or shot far; crowds come from the client or a licence first, far
+generated crowds second, Blender figures third. The verdict stays "Route
+with a limit": nothing was generated.
+
+## Proof still needed
+
+- Test PT17: 3 clips of 8 s, 720p, 16:9 and 9:16, Seedance 2.5 (Kling
+  as the comparison if reachable): a handshake as cut-on-action, a group
+  of 5 walking, a crowd of 20 cheering seen from far.
+- Pass: no merged limbs, hands exact on contact, faces distinct in 2 of 3
+  clips. Expected to fail at first on the one-take versions; the cut
+  version is the one sold.
+- Cost: USD 24.70 (launch gate estimate, dated 2026-12-10).

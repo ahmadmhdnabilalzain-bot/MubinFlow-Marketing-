@@ -66,3 +66,22 @@ a normal clip, which is unproven here. Closes with PT16.
 
 - Seedance 2.5 8 s at 720p: about USD 2.74 a clip; 3 clips with one retry
   each: about USD 16.50 (PT16 estimate USD 16.46).
+
+## Built (BG4, 2026-12-10)
+
+The route is now a playbook: `skills/generation-specialist/playbooks/
+aerial-drone-and-time-lapse.md`, with evals A1 and A2 in
+`evals/generation-specialist/scenarios-bg4.md`. Source order: client
+drone footage, licensed footage, a generated shot from a still made of
+the client plates, an invented place not named. Time-lapse is a normal
+static clip sped 8 to 20 times in the edit. The verdict stays "Route
+with a limit": nothing was generated.
+
+## Proof still needed
+
+- Test PT16: 3 clips of 8 s, 9:16, 720p, Seedance 2.5 (Veo 3.1 as the
+  second model on a failed move): a drone push over a skyline made from
+  stand-in plates, a sunset time-lapse made by speed-up of a static clip,
+  a pull-back from a facade.
+- Pass: 2 of 3 pass the reviewer; horizon steady; no warped buildings.
+- Cost: USD 16.46 (launch gate estimate, dated 2026-12-10).
