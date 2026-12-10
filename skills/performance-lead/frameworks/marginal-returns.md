@@ -83,3 +83,71 @@ creative, not a need for more money. Fix creative or audience first
   value is negative regardless of CPA.
 - New channels need a learning budget; judge them on the step method
   after the learning period, not on week one.
+
+## Response curves by channel
+
+Verified: 2026-12-10. Shapes are practice [judgment]; the evidence
+column is what each channel can give you. Roles are in
+[channel roles](channel-roles.md).
+
+- **Search:** steep, then flat. A ceiling at query volume; the last
+  dirham buys broad, low-intent queries. Evidence: lost share to
+  budget, step method, holdout on brand terms. Read in 2 to 4 weeks.
+- **Social prospecting:** gentle decline; saturation shows as rising
+  frequency and falling new-customer share. Evidence: step method,
+  platform lift study if the minimums are met. Read in 4 weeks.
+- **Marketplace and retail media:** steep near the top of the results
+  page; spend beyond the relevant queries buys the shopper who would
+  have bought anyway. Evidence: paused-SKU test, total cost of sale
+  ([retail media](../../ecommerce/SKILL.md)).
+  Read in 14 days against the 14 before.
+- **Quick commerce and grocer media:** unknown until the network shows
+  sales for exposed against unexposed shoppers; assume a step cost
+  (minimum commitment) and no curve [judgment]. Evidence: network
+  report, if any, plus the five questions in
+  [quick commerce](../../ecommerce/SKILL.md).
+- **Out-of-home and screens:** near-linear in faces and plays, with
+  diminishing reach after the first weeks of a flight. No click, so
+  evidence is a geo or time-based test and the play log
+  ([measurement](../../uae-media-buying/SKILL.md)).
+- **Connected TV:** reach grows fast, then repeats to the same
+  households; frequency is the curve. Evidence: brand lift, with the
+  minimum budget in the UAE media pack, and search volume in the
+  weeks after.
+- **Audio:** reach by station and daypart; below three spots a week
+  per listener the plan buys presence only [judgment]. Evidence: call
+  or code counts and a time-based test.
+- **Creators:** each creator is a fixed fee with a variable result;
+  the curve is across creators, not within one. Evidence: codes and
+  links as a floor, plus search volume on the brand name.
+
+Two rules follow. A channel with no click-based evidence is funded in
+a step the client can wait for and read; it is not tuned weekly. A
+channel whose evidence is only the seller's report is capped at the
+test share ([allocation and pacing](allocation-and-pacing.md)).
+
+## Is a mix model ready?
+
+A mix model fits curves like these from history. Run the test before
+anyone promises one. Done when every line below passes; one failure
+means do not build one.
+
+1. **Data length:** at least two years of weekly data at geo level, or
+   three years if national or monthly; Meta's Robyn asks for two years
+   weekly, four to five if monthly. Rules and sources are in
+   [incrementality](../../measurement/SKILL.md) (method 6).
+2. **Spend variation:** every channel in the model has weeks of clearly
+   different spend, not a flat line. Check: the spread between a
+   channel's lowest and highest quartile of weekly spend is at least
+   a factor of two [judgment]. A channel that never moved cannot be
+   separated from the baseline.
+3. **Moving channels:** no more than about one variable per ten
+   observations [judgment, matching Robyn's rule in the same file].
+4. **Clean outcome:** one series of orders or qualified leads, with
+   tracking breaks and stock-outs marked.
+5. **Calibration:** at least one holdout or geo test per big channel
+   to anchor the model
+   ([measurement governance](../playbooks/measurement-governance.md)).
+
+If it fails, the plan is the step method and the holdouts above. Name
+the tool in incrementality (Meridian, Robyn) only after the test passes.

@@ -106,6 +106,7 @@ Frameworks:
 - [Allocation and pacing](frameworks/allocation-and-pacing.md): read to pace
 - [Demand creation and capture](frameworks/demand-creation-capture.md): read for
   channel roles, brand cannibalising
+- [Channel roles](frameworks/channel-roles.md): read to label every channel
 - [Creative lever](frameworks/creative-lever.md): read when results stall under
   automation
 - [Testing roadmap](frameworks/testing-roadmap.md): read to choose tests

@@ -58,6 +58,61 @@ treat their advice as a hypothesis to test.
 - **"Join the beta."** Fine for a small test; do not put a client
   critical campaign on it.
 
+## Programmes offered to agencies: dated notes
+
+Refreshed 2026-12-10. Refresh each quarter; the next refresh is due
+2027-03-10. A note older than 100 days is read as a question to ask,
+not a fact. Reps offer beta access, credits and partner status;
+the way to weigh any of them is below the notes.
+
+- **Google (Ads, AI Max, Performance Max):** Google documents AI Max
+  for Search campaigns on its help pages, and an earlier version
+  of the page labelled it beta and sent readers to a Google Ads
+  representative; the current label and availability are
+  `[unverified]` (https://support.google.com/google-ads/answer/15910366).
+  Optimisation score is a score of account set-up, not a programme
+  [S25]. Credits or partner-status benefits: none confirmed on a page
+  we could open (https://partners.google.com/about) [unverified].
+- **Meta (Advantage+, creative tools):** Meta's own calls show the
+  push to end-to-end automation and generative creative tools
+  [S26][S27]. Beta lists, credits and partner benefits sit behind the
+  business help centre and a rep; none was confirmed on an open page
+  [unverified]. Ask in writing which controls (placements, audience
+  limits, creative edits) stay available under the offered setting.
+- **TikTok:** the new-advertiser incentive page, last updated November
+  2026, says incentives are for new advertisers, are not guaranteed
+  and vary by region and availability; the UAE is among the regions
+  it lists [S28]. A separate rebate gives ad credits when a trial
+  campaign misses its target results, using a formula on the
+  shortfall and the lower of actual cost and the minimum spend; the
+  terms were updated December 2026 and allow TikTok to change or
+  cancel the offer at any time [S29]. Credits are not profit: the
+  client still pays the media that earns them.
+- **Amazon Ads and noon:** credits, managed-service minimums and
+  early-access programmes are described on the sellers' pages as
+  changing with the account; the UAE figures were not confirmed
+  ([Amazon Ads](../../ecommerce/SKILL.md),
+  [noon ads](../../ecommerce/SKILL.md)) [unverified].
+- **Microsoft, Snap, LinkedIn:** no offer was checked this quarter;
+  ask the rep and record the answer here at the next refresh.
+
+### How to weigh an offer
+
+1. **Name the price of the credit.** A credit is a discount on
+   the media you spend to earn it. Count the minimum spend, the
+   trial period and the target the credit depends on. A 'free' credit
+   that needs AED 10,000 of media is worth the extra learning, not
+   AED 10,000 [judgment].
+2. **Check what it changes.** Does the beta bring a control or take
+   one away (placements, audience, creative)? Apply the limits in
+   [automation governance](automation-governance.md).
+3. **Ask for the term in writing**: end date, region, new-advertiser
+   status, what happens to credits unspent.
+4. **Test at test size.** A beta takes no more than the test share and
+   never a critical campaign; a credit funds a test, not the base plan.
+5. **Record it** in the learning log with the rep's name and the date.
+   Done when the offer, price, test and read date are written.
+
 ## When the standard move is wrong
 
 Reject nothing by reflex. When the claimed lever lines up with your

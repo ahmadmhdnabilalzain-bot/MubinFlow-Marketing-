@@ -38,6 +38,33 @@ For a month with D days, a media budget B and a pacing target by day t:
 - Pacing check = actual spend to date / planned spend to date. Act at
   below 0.85 or above 1.10 [judgment].
 
+## Allocation across every channel
+
+Verified: 2026-12-10. When the plan goes beyond search and social, split
+by role first ([channel roles](channel-roles.md)), then by curve
+([response curves](marginal-returns.md)).
+
+1. Fund capture lines up to their ceiling, strongest marginal return
+   first. Marketplace and retail-media search is capture at the shelf.
+2. Fund creation (social, connected TV, audio, out-of-home, creators)
+   as a block: the 20 to 35 per cent range above, inside which no
+   single route takes more than half unless a lift or geo test backs it
+   [judgment].
+3. Treat each route with no click evidence (out-of-home, audio, grocer
+   and delivery-app media, creators) as a test line of 10 to 15 per cent
+   of its block, with a pass line written before the flight
+   ([marketplace test rules](../../ecommerce/SKILL.md)).
+4. Flights are lumpy: out-of-home, radio and television are bought by
+   the flight, not the day. Pace them by flight dates, and read the
+   pacing ratio on delivery (plays or spots) as well as spend
+   ([screens and proof of play](../../uae-media-buying/SKILL.md)).
+5. Done when every route has a role, a share, a test or ceiling note,
+   and the date its evidence is read.
+
+Minimum commitments set the smallest step: a network with a fixed
+fee cannot be trimmed by 15 per cent, so decide in or out
+[judgment].
+
 ## Platform behaviour that changes the sums
 
 - Google Ads: on a given day a campaign can spend up to twice its
