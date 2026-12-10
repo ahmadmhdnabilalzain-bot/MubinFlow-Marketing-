@@ -107,5 +107,8 @@ advertiser licence and content law sit in
 - A permit expires mid-campaign: the sign may be removed; ask for
   the expiry date in the order.
 
+Site permits and the Dubai content guidelines are in compliance
+outdoor-and-site-permits.md.
+
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.
