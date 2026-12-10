@@ -1,0 +1,802 @@
+{
+ "handle": "nike",
+ "read": "2026-12-10",
+ "profile": {
+  "followers": 289560310,
+  "following": 270,
+  "posts": 1680,
+  "verified": true,
+  "bio": [
+   "Just Do It."
+  ]
+ },
+ "pieces": [
+  {
+   "id": "DgB1IxoOO14",
+   "link": "https://www.instagram.com/p/DgB1IxoOO14/",
+   "date": "2026-11-22",
+   "source": "post",
+   "media_type": 1,
+   "slides": 1,
+   "duration_s": null,
+   "likes": 58338,
+   "comments": 717,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "K.C. Baby. Making Ourselves at",
+    " Home."
+   ]
+  },
+  {
+   "id": "Df8Tj7uNwUe",
+   "link": "https://www.instagram.com/reel/Df8Tj7uNwUe/",
+   "date": "2026-11-19",
+   "source": "post+reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 15.0,
+   "likes": 544296,
+   "comments": 2505,
+   "plays": 11648411,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "2027. Formula 1 x Nike.\n\nThere",
+    "’s more fast out there."
+   ]
+  },
+  {
+   "id": "Df7rLfhmWLN",
+   "link": "https://www.instagram.com/p/Df7rLfhmWLN/",
+   "date": "2026-11-19",
+   "source": "post",
+   "media_type": 8,
+   "slides": 3,
+   "duration_s": null,
+   "likes": 284520,
+   "comments": 1561,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "We usually sample size 9…"
+   ]
+  },
+  {
+   "id": "Df4ywsum3SV",
+   "link": "https://www.instagram.com/p/Df4ywsum3SV/",
+   "date": "2026-11-18",
+   "source": "post",
+   "media_type": 8,
+   "slides": 20,
+   "duration_s": null,
+   "likes": 1615530,
+   "comments": 3753,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "Cactus Jack, Grand Theft Auto ",
+    "VI, Nike. On the most recogniz",
+    "able silhouette of all time, t",
+    "he Air Force 1."
+   ]
+  },
+  {
+   "id": "Df0U_JQP8Y3",
+   "link": "https://www.instagram.com/reel/Df0U_JQP8Y3/",
+   "date": "2026-11-16",
+   "source": "post+reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 157.5,
+   "likes": 50095,
+   "comments": 771,
+   "plays": 13309470,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "The last great idea is just th",
+    "e start of what’s next."
+   ]
+  },
+  {
+   "id": "Dfz16cXJVbj",
+   "link": "https://www.instagram.com/p/Dfz16cXJVbj/",
+   "date": "2026-11-16",
+   "source": "post",
+   "media_type": 8,
+   "slides": 3,
+   "duration_s": null,
+   "likes": 53715,
+   "comments": 450,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "Nike Air is not a shoe.\n\nFor n",
+    "early 50 years, it’s been a ph",
+    "ilosophy. A provocation. A ral",
+    "lying cry for creativity.\n\nNow"
+   ]
+  },
+  {
+   "id": "DfzvBbKJaxF",
+   "link": "https://www.instagram.com/p/DfzvBbKJaxF/",
+   "date": "2026-11-16",
+   "source": "post",
+   "media_type": 8,
+   "slides": 6,
+   "duration_s": null,
+   "likes": 117455,
+   "comments": 382,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "Introducing the World of Mind.",
+    "\n\nWith Nike Mind’s sensory-bas",
+    "ed innovation expanding to a r",
+    "ange of 5 silhouettes, there’s"
+   ]
+  },
+  {
+   "id": "DfznoVTm6dH",
+   "link": "https://www.instagram.com/p/DfznoVTm6dH/",
+   "date": "2026-11-16",
+   "source": "post",
+   "media_type": 8,
+   "slides": 7,
+   "duration_s": null,
+   "likes": 64884,
+   "comments": 420,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "It all starts with a question.",
+    " \nWhat if we can make it just ",
+    "a little lighter?\nGo a little ",
+    "further? \nA little faster?\nWha"
+   ]
+  },
+  {
+   "id": "DfpU4xcsnw8",
+   "link": "https://www.instagram.com/reel/DfpU4xcsnw8/",
+   "date": "2026-11-12",
+   "source": "post+reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 16.5,
+   "likes": 93760,
+   "comments": 531,
+   "plays": 5829138,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "Faster times are in the air.\n\n",
+    "Engineered for enhanced energy",
+    " return to unlock your next pe",
+    "rsonal best. The Nike Alphafly"
+   ]
+  },
+  {
+   "id": "DfkZJHZFu17",
+   "link": "https://www.instagram.com/p/DfkZJHZFu17/",
+   "date": "2026-11-10",
+   "source": "post",
+   "media_type": 8,
+   "slides": 4,
+   "duration_s": null,
+   "likes": 61838,
+   "comments": 396,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "Designed for the King. Enginee",
+    "red for the future of the game",
+    ". \n\nLeBron XXIV\nNovember 17"
+   ]
+  },
+  {
+   "id": "DfZ4N5cls24",
+   "link": "https://www.instagram.com/p/DfZ4N5cls24/",
+   "date": "2026-11-06",
+   "source": "post",
+   "media_type": 8,
+   "slides": 5,
+   "duration_s": null,
+   "likes": 60408,
+   "comments": 460,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "Nike and Carhartt WIP reunite ",
+    "for Fall/Winter 26. Purpose-bu",
+    "ilt design, made for everyday ",
+    "life. \n\nLaunching exclusively "
+   ]
+  },
+  {
+   "id": "DfLpjWZm1h0",
+   "link": "https://www.instagram.com/p/DfLpjWZm1h0/",
+   "date": "2026-11-01",
+   "source": "post",
+   "media_type": 8,
+   "slides": 3,
+   "duration_s": null,
+   "likes": 92311,
+   "comments": 621,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "Some rings happen fast.\n\nOnly ",
+    "two years into their existence",
+    " as a franchise, the Golden St",
+    "ate Valkyries are the 2026 WNB"
+   ]
+  },
+  {
+   "id": "DfEAmf9P2yM",
+   "link": "https://www.instagram.com/reel/DfEAmf9P2yM/",
+   "date": "2026-10-29",
+   "source": "post+reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 28.0,
+   "likes": 27809,
+   "comments": 264,
+   "plays": 2116922,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "How refreshing. A 57-year thir",
+    "st has been quenched."
+   ]
+  },
+  {
+   "id": "De-XRdaPg2A",
+   "link": "https://www.instagram.com/reel/De-XRdaPg2A/",
+   "date": "2026-10-26",
+   "source": "post+reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 13.1,
+   "likes": 110078,
+   "comments": 667,
+   "plays": 12011254,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "Queen for a third time, @alexi",
+    "aputellas."
+   ]
+  },
+  {
+   "id": "De1uJmpqUcb",
+   "link": "https://www.instagram.com/reel/De1uJmpqUcb/",
+   "date": "2026-10-23",
+   "source": "post+reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 46.4,
+   "likes": 16248,
+   "comments": 198,
+   "plays": 2492762,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nsw"
+   },
+   "caption_120": [
+    "The jacket does work, at least",
+    " that much is clear.\n\nNike Tec",
+    "h SF3 is a waterproof rain jac",
+    "ket. And actually, it gets sof"
+   ]
+  },
+  {
+   "id": "De0HqGihUYv",
+   "link": "https://www.instagram.com/reel/De0HqGihUYv/",
+   "date": "2026-10-22",
+   "source": "post+reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 64.1,
+   "likes": 169460,
+   "comments": 4775,
+   "plays": 3875241,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "Nothing is given in the City o",
+    "f Brotherly Love. A new chapte",
+    "r begins in Philly with a simp",
+    "le declaration."
+   ]
+  },
+  {
+   "id": "DeySgo5Bn_M",
+   "link": "https://www.instagram.com/p/DeySgo5Bn_M/",
+   "date": "2026-10-22",
+   "source": "post",
+   "media_type": 1,
+   "slides": 1,
+   "duration_s": null,
+   "likes": 294624,
+   "comments": 1287,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "Nike x @mumbaiindians. The sta",
+    "ge is set 🏏"
+   ]
+  },
+  {
+   "id": "Dek_RAKjMDJ",
+   "link": "https://www.instagram.com/p/Dek_RAKjMDJ/",
+   "date": "2026-10-17",
+   "source": "post",
+   "media_type": 8,
+   "slides": 8,
+   "duration_s": null,
+   "likes": 45486,
+   "comments": 392,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "Since 2004, the Doernbecher Fr",
+    "eestyle initiative has worked ",
+    "with hundreds of kids to bring",
+    " their stories to life through"
+   ]
+  },
+  {
+   "id": "Dehl7Xohfah",
+   "link": "https://www.instagram.com/reel/Dehl7Xohfah/",
+   "date": "2026-10-15",
+   "source": "post+reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 40.6,
+   "likes": 199380,
+   "comments": 956,
+   "plays": 11347385,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "lilyachty"
+   },
+   "caption_120": [
+    "Not everyone fits in.\n\nRaffle ",
+    "opens tomorrow at 7AM PST.\n\nht",
+    "tps://yachty.shop\n\ndir. by me ",
+    "and @camhicks_"
+   ]
+  },
+  {
+   "id": "DeXh9YDSac8",
+   "link": "https://www.instagram.com/p/DeXh9YDSac8/",
+   "date": "2026-10-11",
+   "source": "post",
+   "media_type": 1,
+   "slides": 1,
+   "duration_s": null,
+   "likes": 49268,
+   "comments": 596,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "@zhengqinwen_tennis claims her",
+    " first WTA 1000 title in Beiji",
+    "ng. A winner’s name, etched on",
+    " home soil."
+   ]
+  },
+  {
+   "id": "DePzV26vLFB",
+   "link": "https://www.instagram.com/reel/DePzV26vLFB/",
+   "date": "2026-10-08",
+   "source": "post+reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 30.0,
+   "likes": 78895,
+   "comments": 1800,
+   "plays": 2301295,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "Five MVPs.\nAt some point, it s",
+    "tops being a debate and starts",
+    " being a pattern.\nCongrats, @a",
+    "ja22wilson"
+   ]
+  },
+  {
+   "id": "DePopGlnxXJ",
+   "link": "https://www.instagram.com/p/DePopGlnxXJ/",
+   "date": "2026-10-08",
+   "source": "post",
+   "media_type": 8,
+   "slides": 6,
+   "duration_s": null,
+   "likes": 2273022,
+   "comments": 6531,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "Two worlds. One force.\n\nNike N",
+    "igo x J-Hope Air Force 1 launc",
+    "hes 10.17 on humanmade.jp, and",
+    " 10.22 globally."
+   ]
+  },
+  {
+   "id": "Dd9Etk7R91I",
+   "link": "https://www.instagram.com/reel/Dd9Etk7R91I/",
+   "date": "2026-10-01",
+   "source": "post+reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 30.0,
+   "likes": 51977,
+   "comments": 1466,
+   "plays": 2330693,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "*Just @caitlinclark22 making i",
+    "t look easy. It’s really that ",
+    "simple."
+   ]
+  },
+  {
+   "id": "Dd7YYNtn-9H",
+   "link": "https://www.instagram.com/p/Dd7YYNtn-9H/",
+   "date": "2026-09-30",
+   "source": "post",
+   "media_type": 8,
+   "slides": 4,
+   "duration_s": null,
+   "likes": 1613921,
+   "comments": 10294,
+   "plays": null,
+   "audio": {},
+   "caption_120": [
+    "@lalalalisa_m has landed. And ",
+    "she’s wearing the newest Moon ",
+    "Shoe.\n\nFirst prototyped in 197",
+    "1 for speed on the track, now "
+   ]
+  },
+  {
+   "id": "Ddl5eH-u4le",
+   "link": "https://www.instagram.com/reel/Ddl5eH-u4le/",
+   "date": "2026-09-22",
+   "source": "reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 30.0,
+   "likes": 73866,
+   "comments": 1188,
+   "plays": 2653180,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "*Just a normal day for @caitli",
+    "nclark22.\n\nWake up. Eat cereal",
+    ". Lace up the Caitlin 1. Sell ",
+    "out arenas. Repeat."
+   ]
+  },
+  {
+   "id": "DdlXX5sIZSO",
+   "link": "https://www.instagram.com/reel/DdlXX5sIZSO/",
+   "date": "2026-09-22",
+   "source": "reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 34.3,
+   "likes": 7734,
+   "comments": 118,
+   "plays": 531732,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "A cut above the rest.\n\n@shafal",
+    "isverma17 and @radhay21 are th",
+    "e Asian Women’s Cricket Champi",
+    "ons"
+   ]
+  },
+  {
+   "id": "DctPchKOVcw",
+   "link": "https://www.instagram.com/reel/DctPchKOVcw/",
+   "date": "2026-08-31",
+   "source": "reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 37.2,
+   "likes": 394115,
+   "comments": 6122,
+   "plays": 10801300,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "If you’re going to play, play ",
+    "with fire.\n\n@carlitosalcarazz ",
+    "is back and coming in hot."
+   ]
+  },
+  {
+   "id": "Dcjh2FFx9VX",
+   "link": "https://www.instagram.com/reel/Dcjh2FFx9VX/",
+   "date": "2026-08-27",
+   "source": "reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 38.7,
+   "likes": 28537,
+   "comments": 686,
+   "plays": 2344079,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "New record just dropped.\n\nThe ",
+    "100M hurdles World Record belo",
+    "ngs to @masai_russell. And it’",
+    "s flying off the shelves."
+   ]
+  },
+  {
+   "id": "DcG26tpx7WA",
+   "link": "https://www.instagram.com/reel/DcG26tpx7WA/",
+   "date": "2026-08-16",
+   "source": "reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 34.9,
+   "likes": 76730,
+   "comments": 1046,
+   "plays": 3607727,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "Just look up. \n\nThe All-Time L",
+    "eading Scorer’s number 3 is he",
+    "aded to the rafters. Diana Tau",
+    "rasi, forever part of Phoenix "
+   ]
+  },
+  {
+   "id": "Db6EzJxRewC",
+   "link": "https://www.instagram.com/reel/Db6EzJxRewC/",
+   "date": "2026-08-11",
+   "source": "reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 34.3,
+   "likes": 56929,
+   "comments": 711,
+   "plays": 3342248,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "Don’t Sleep on Ja. This is you",
+    "r wakeup call.\n\nJa 4 ‘Nightmar",
+    "e’ arrives on 8.13."
+   ]
+  },
+  {
+   "id": "Dbdo4gTupuE",
+   "link": "https://www.instagram.com/reel/Dbdo4gTupuE/",
+   "date": "2026-07-31",
+   "source": "reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 22.0,
+   "likes": 206853,
+   "comments": 1708,
+   "plays": 5165869,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "The game looks different from ",
+    "here."
+   ]
+  },
+  {
+   "id": "DbJCoXguNF5",
+   "link": "https://www.instagram.com/reel/DbJCoXguNF5/",
+   "date": "2026-07-23",
+   "source": "reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 30.1,
+   "likes": 19474,
+   "comments": 476,
+   "plays": 2734790,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "Beat the heat.\n\nIntroducing Ae",
+    "ro-FIT, air conditioning for a",
+    "thletes. With extraordinary ai",
+    "rflow and breathability, not e"
+   ]
+  },
+  {
+   "id": "Da_ZgEaPvCN",
+   "link": "https://www.instagram.com/reel/Da_ZgEaPvCN/",
+   "date": "2026-07-19",
+   "source": "reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 32,
+   "likes": 134065,
+   "comments": 985,
+   "plays": 43638736,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "Donde Rodri va, la gloria lleg",
+    "a.\n\nWhere Rodri goes, glory fo",
+    "llows.\n\n🎙️ @carles5puyol"
+   ]
+  },
+  {
+   "id": "Da9yH96NB_n",
+   "link": "https://www.instagram.com/reel/Da9yH96NB_n/",
+   "date": "2026-07-19",
+   "source": "reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 30.0,
+   "likes": 61777,
+   "comments": 524,
+   "plays": 3791343,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nikefootball"
+   },
+   "caption_120": [
+    "Football is a simple game @eri",
+    "ccantona"
+   ]
+  },
+  {
+   "id": "DZ7mOgExGs3",
+   "link": "https://www.instagram.com/reel/DZ7mOgExGs3/",
+   "date": "2026-06-23",
+   "source": "reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 30.0,
+   "likes": 116006,
+   "comments": 1966,
+   "plays": 5390037,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "Oh Captain, My Captain @ericca",
+    "ntona @brunofernandes8"
+   ]
+  },
+  {
+   "id": "DZ5AciixUMQ",
+   "link": "https://www.instagram.com/reel/DZ5AciixUMQ/",
+   "date": "2026-06-22",
+   "source": "reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 44.8,
+   "likes": 134854,
+   "comments": 418,
+   "plays": 4207678,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "Time for liftoff @erling and @",
+    "channingtatum"
+   ]
+  },
+  {
+   "id": "DZsIbPVReM7",
+   "link": "https://www.instagram.com/reel/DZsIbPVReM7/",
+   "date": "2026-06-17",
+   "source": "reel",
+   "media_type": 2,
+   "slides": 1,
+   "duration_s": 70.8,
+   "likes": 257184,
+   "comments": 2782,
+   "plays": 3833778,
+   "audio": {
+    "audio_type": "original_sounds",
+    "has_audio": true,
+    "original_sound_title": "Original audio",
+    "original_sound_by": "nike"
+   },
+   "caption_120": [
+    "Still explosive. @cristiano"
+   ]
+  }
+ ]
+}
