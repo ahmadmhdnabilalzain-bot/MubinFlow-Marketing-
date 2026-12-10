@@ -13,8 +13,9 @@ off-platform, and exclusivity (category, length). File:
 playbooks/brief-a-creator.md.
 
 ### Q3: how long can a TikTok Spark Ads authorisation run?
-The advertiser picks 7, 30, 60 or 365 days; the brief names the period
-and end date. File: playbooks/brief-a-creator.md (S208, S209).
+The creator generates the video code and picks 7, 30, 60 or 365 days;
+the brief agrees the period and end date. File:
+playbooks/brief-a-creator.md (S208, S209).
 
 ### Q4: may a synthetic person give a customer testimonial?
 No: an invented customer saying it worked is an invented endorsement;

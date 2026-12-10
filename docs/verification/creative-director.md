@@ -70,7 +70,7 @@ a rubric) kept outside the pack.
 
 ## Mastery build, part B (2026-12-10)
 
-Built: four new files, router lines, eight sources (S201 to S209),
+Built: four new files, router lines, seven sources (S201 to S204, S208, S209),
 evals.
 
 - Creator brief and delivery review: `playbooks/brief-a-creator.md`.
@@ -84,7 +84,7 @@ evals.
 
 Still to measure: the effect of each Advantage+ enhancement on a test
 cell; the live-variant cap against real spend; creator usage-period
-choices against fatigue. Read the Meta partnership permission and
-TikTok authorisation pages again on a first real job (read from search
-excerpts, not opened in full). No market rate for creative pricing was
-sourced.
+choices against fatigue. TikTok Spark Ads pages were read in full on
+2026-12-10. The Meta partnership-ad permission claim could not be opened
+(login wall) and is tagged unverified; read it on a first real job. No
+market rate for creative pricing was sourced.

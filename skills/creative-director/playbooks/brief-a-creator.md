@@ -74,8 +74,8 @@ counsel before acting.
    - Organic use: the creator posts on their account.
    - Paid use of their post: Meta partnership ads need the creator's
      permission to boost, content-level or account-level
-     [S206][S207]; TikTok Spark Ads run on an authorisation the creator
-     issues for a period the advertiser selects (7, 30, 60 or 365 days)
+     [unverified]; TikTok Spark Ads run on a video code the creator
+     issues, and the creator selects the period (7, 30, 60 or 365 days)
      [S208][S209]. Name the period, platforms and end date.
    - Reuse off-platform (website, email, out-of-home, retail screens):
      only if written; priced separately. [judgment]
