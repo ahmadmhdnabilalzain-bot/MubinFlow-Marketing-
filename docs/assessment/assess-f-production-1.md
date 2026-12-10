@@ -4,7 +4,7 @@ Group F: film-editor, colourist, compositor, sound-designer,
 generation-specialist. Assessed on branch claude/assess-f, cut from the
 integration branch at 9d618053 (2026-12-10). Part 2 holds compositor
 and sound-designer; part 3 holds generation-specialist. The
-bullet-by-bullet ratings are in `assess-f-ratings-<agent>.md`; each
+bullet-by-bullet ratings are in `rating-<agent>.md`; each
 senior bar is in `bars/<agent>.md`.
 
 ## Read this first
@@ -119,7 +119,7 @@ Creative Director, who signs the `rough-cut` (the lock) and the film
   cuts come from professional software behind the finishing engine).
 
 ### Senior benchmark and side by side
-Bar: `bars/film-editor.md`. Ratings and gaps: `assess-f-ratings-film-
+Bar: `bars/film-editor.md`. Ratings and gaps: `rating-film-
 editor.md`. Sources used: Kayali senior video editor, Lunasol senior
 video editor and creative lead, Blue Ocean video editor, Fujairah
 National Group video editor and AI creator (LinkedIn public pages,
@@ -239,7 +239,7 @@ master to the film-editor. Reports to the Creative Director.
   own; it reasons from readings it is given. Blender part 2 (arriving).
 
 ### Senior benchmark and side by side
-Bar: `bars/colourist.md`. Ratings and gaps: `assess-f-ratings-
+Bar: `bars/colourist.md`. Ratings and gaps: `rating-
 colourist.md`. No genuine UAE senior colourist posting was found. The
 bar uses the Colorist Society role page, ACES, ITU BT.2020 (metadata
 only), the Blackmagic training page, adjacent postings (Kayali, Huda

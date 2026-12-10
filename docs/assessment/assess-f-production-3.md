@@ -54,7 +54,7 @@ Creative Director.
 
 ### Senior benchmark and side by side
 Bar: `bars/generation-specialist.md`. Ratings and gaps:
-`assess-f-ratings-generation-specialist.md`. Sources: four UAE AI video
+`rating-generation-specialist.md`. Sources: four UAE AI video
 postings (Binghatti, Zand, Fujairah National Group, Wafi Group), none
 with a lead title; C2PA, the Content Authenticity Initiative and the
 Partnership on AI synthetic media framework. The UAE government AI page

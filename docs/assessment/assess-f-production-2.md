@@ -54,7 +54,7 @@ hands to the film-editor.
 
 ### Senior benchmark and side by side
 Bar: `bars/compositor.md`. Ratings and gaps:
-`assess-f-ratings-compositor.md`. No genuine UAE senior compositor
+`rating-compositor.md`. No genuine UAE senior compositor
 posting was found. The bar uses adjacent postings (Piomotion, Emperor,
 Kayali, Huda Beauty), ACES, Foundry Learn (compositing path; VES refused
 the page) and the owner's floor.
@@ -183,7 +183,7 @@ marks the rest "not heard". Reports to the Creative Director.
 
 ### Senior benchmark and side by side
 Bar: `bars/sound-designer.md`. Ratings and gaps:
-`assess-f-ratings-sound-designer.md`. No genuine UAE senior audio-post
+`rating-sound-designer.md`. No genuine UAE senior audio-post
 posting was found: live-event and broadcast engineer postings only. The
 bar uses EBU R 128, ITU-R BS.1770 (metadata only), adjacent postings
 (Coca-Cola Arena, Visioneers, AIQU, BeWunder), the Resolve sound-editor
