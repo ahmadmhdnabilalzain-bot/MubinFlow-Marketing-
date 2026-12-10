@@ -578,3 +578,66 @@
 - tier: P
 - supports: first description lines seen first, main words in title
   and description, unique description, chapters
+## S84
+- title: Radio Script Guidelines and Sample
+- publisher: National RTAP (rural transit assistance programme, US)
+- url: http://cloud.nationalrtap.org/Portals/9/Images/other_tools/Radio_Script_Guidelines_and_Sample.pdf
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: 30-second spot is about 75 words; first words heard less
+  clearly; messages need repeating; announcer script layout
+## S85
+- title: Radio Advertising in the UAE
+- publisher: Empire (media agency)
+- url: https://theempire.com/radio-advertising/uae/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: list of UAE stations offered for advertising
+## S86
+- title: Advertise on UAE Radio Stations
+- publisher: Airtime Arabia
+- url: https://www.airtimearabia.ae/radio-stations
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: Virgin Radio Dubai 104.4 FM described as an English-language
+  hit music station
+
+## S87
+- title: TikTok creative terms (creative best practices glossary)
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/en-US/blog/creative-best-practices-top-performing-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: native content: natural to TikTok, using its styles and features
+
+## S88
+- title: About text generation in Meta Ads Manager
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/180641596861873
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: up to five variations of primary text and headline; English,
+  Portuguese and Spanish inputs
+
+## S89
+- title: A cross-language perspective on speech information rate
+- publisher: Language 87(3), Linguistic Society of America (Cambridge Core)
+- url: https://doi.org/10.1353/lan.2011.0057
+- published: 2011-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: seven languages; density and rate correlate negatively
+
+## S90
+- title: Clearance Services
+- publisher: Radiocentre
+- url: https://www.radiocentre.org/clearance/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK radio script clearance against the BCAP Code within 24 hours

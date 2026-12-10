@@ -37,7 +37,7 @@ respect. Limits for ad fields live in
 - **SERP preview**: paste title and description to see truncation;
   confirm in the live result.
 - **Arabic keyword tools**: check variants in the tool the SEO
-  Specialist uses; verify spellings with a native speaker [unverified].
+  Specialist uses; verify spellings with a native speaker [judgment].
 
 ## Ad platform copy fields
 
