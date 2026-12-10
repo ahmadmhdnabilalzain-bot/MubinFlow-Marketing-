@@ -59,13 +59,12 @@ the rows for your unit first (`CC1*.md`, `cc2*.md`, `cc3*.md`, `cc4*.md`).
   politics, tragedy, other brands' crises) in English and Arabic.
   Read `skills/trend-analyst` first.
 - **CB16 Gulf Arabic lexicon.** New files
-  `packages/engine/src/arabic/lexicon-*.ts` (or the engine's Arabic
-  folder as it stands) with tests: Gulf and Saudi usage by country,
+  `packages/engine/src/marketing/lexicon-*.ts` with tests: Gulf and Saudi usage by country,
   every entry with an attested public source and date read (owner
   4cx: no native speaker, so the attested-usage check stands in);
   religious and royal terms list; a check that flags a word whose
   usage in the target country has no attestation. Read
-  `skills/arabic-copy`, `skills/uae-market`, `skills/gcc-markets`.
+  `skills/arabic-editor`, `skills/gulf-reader`, `skills/gcc-markets`.
 - **CB17 Intake safeguards.** New files in `packages/marketing`
   services named `intake-guard-*.ts` with tests: scan intake notes and
   uploads' text for passwords, keys, card and bank numbers, and hold
