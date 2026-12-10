@@ -1,8 +1,0 @@
-{
-  "id": "evt-sample-1",
-  "client": "sample-cafe",
-  "order": "sample-cafe-2026-12",
-  "kind": "paid",
-  "amountFils": 52118,
-  "at": "2026-12-07T09:05:00Z"
-}

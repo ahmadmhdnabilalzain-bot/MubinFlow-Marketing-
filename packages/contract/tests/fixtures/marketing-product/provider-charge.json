@@ -1,9 +1,0 @@
-{
-  "providerRef": "pay_0001",
-  "client": "sample-cafe",
-  "amount": "1500.00",
-  "state": "succeeded",
-  "refundedAmount": "0.00",
-  "idempotencyKey": "charge-2026-12-a1",
-  "at": "2026-12-06T09:00:00Z"
-}

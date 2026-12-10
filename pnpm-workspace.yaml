@@ -1,4 +1,0 @@
-packages:
-  - "packages/*"
-  - "packages/studio/three-d"
-  - "apps/*"

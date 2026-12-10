@@ -1,4 +1,0 @@
-{ "cues": [
-  { "id": "t1", "file": "tick.wav", "at": 0.15, "gainDb": -10 },
-  { "id": "t2", "file": "tick.wav", "at": 2.4, "gainDb": -8 }
-] }

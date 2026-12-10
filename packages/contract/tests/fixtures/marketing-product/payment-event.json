@@ -1,7 +1,0 @@
-{
-  "id": "evt_0001",
-  "kind": "charge.succeeded",
-  "providerRef": "pay_0001",
-  "at": "2026-12-06T09:00:00Z",
-  "verified": true
-}

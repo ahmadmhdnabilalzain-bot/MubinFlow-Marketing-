@@ -1,8 +1,0 @@
-{
-  "issuer": "operator-own",
-  "year": 2026,
-  "number": 42,
-  "charge": "00000000-0000-4000-8000-000000000002",
-  "client": "sample-cafe",
-  "issuedAt": "2026-12-06T09:00:00Z"
-}

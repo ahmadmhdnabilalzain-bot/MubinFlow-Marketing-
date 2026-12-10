@@ -1,9 +1,0 @@
-{
-  "client": "sample-cafe",
-  "period": "2026-12",
-  "budgets": {
-    "contentCreating": "1500.00",
-    "boostingAndOthers": "800.00"
-  },
-  "enteredAt": "2026-12-06T09:00:00Z"
-}

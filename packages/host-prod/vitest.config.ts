@@ -1,8 +1,0 @@
-import { defineConfig } from "vitest/config";
-
-// Starting the in-process PostgreSQL takes a few seconds on a busy
-// machine, and the first test of a file pays for it.
-export default defineConfig({
-  test: { testTimeout: 60_000, hookTimeout: 60_000,
-    setupFiles: ["./tests/setup.ts"] },
-});

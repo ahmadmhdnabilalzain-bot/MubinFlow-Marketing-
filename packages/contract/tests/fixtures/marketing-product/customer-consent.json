@@ -1,7 +1,0 @@
-{
-  "client": "sample-cafe",
-  "customer": "cust-0001",
-  "consent": "marketing-email",
-  "givenAt": "2026-12-06T09:00:00Z",
-  "how": "double-opt-in"
-}
