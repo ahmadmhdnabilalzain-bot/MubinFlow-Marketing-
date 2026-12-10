@@ -402,3 +402,88 @@ automated reading and are not sources.
   2.1 only a new cartoon or illustrated character; Seedream 5.5 character
   sheets and strict edits; Soul 2.0 a new photorealistic person from text;
   Recraft V4.1 vector, logos, icons; Nano Banana 3 and Flare by name only
+
+## S80
+- title: Higgsfield skills: COOKBOOK and the higgsfield-generate references
+- publisher: Higgsfield AI (github.com/higgsfield-ai/skills, MIT)
+- url: https://github.com/higgsfield-ai/skills
+- published: 2026-11-05
+- retrieved: 2026-12-10
+- tier: P
+- supports: model catalogue and auto-pick rules, media roles by model,
+  Marketing Studio modes, hooks, settings, avatars, products, brand kits,
+  ad references, DTC ads, workflows draw_to_video and reframe, errors
+
+## S81
+- title: Higgsfield skills: the product, soul, faceless-video, thumbnail,
+  brandkit, marketplace and website skills
+- publisher: Higgsfield AI (github.com/higgsfield-ai/skills, MIT)
+- url: https://github.com/higgsfield-ai/skills/tree/main
+- published: 2026-11-05
+- retrieved: 2026-12-10
+- tier: P
+- supports: product-photoshoot modes, marketplace-cards scopes, Soul
+  training photo rules, faceless-video modes and gates, thumbnail prompt
+  contract, brandkit order, scroll-scrub website rules
+
+## S82
+- title: Higgsfield Python client (higgsfield-client)
+- publisher: Higgsfield AI (github.com/higgsfield-ai/higgsfield-client)
+- url: https://github.com/higgsfield-ai/higgsfield-client
+- published: 2026-09-17
+- retrieved: 2026-12-10
+- tier: P
+- supports: request status values, retry set, cancel rule, webhook
+  argument, Agent API sessions and its error classes
+
+## S83
+- title: Higgsfield AI Prompt Skill v3.42.0 (archived November 2026)
+- publisher: O-Side Media (github.com/OSideMedia/higgsfield-ai-prompt-skill)
+- url: https://github.com/OSideMedia/higgsfield-ai-prompt-skill
+- published: 2026-11-18
+- retrieved: 2026-12-10
+- tier: X
+- supports: model comparison to the 2026-09-26 snapshot, Seedance 2.5
+  modes and limits, failure-mode catalogue, retry and stop rules, audio
+  and lip-sync rules, Soul sheet laws, 3D catalogue, edit-lane chooser
+
+## S84
+- title: OrkasVideoStudio
+- publisher: Orkas (github.com/Orkas-AI/Orkas-VideoStudio, MIT)
+- url: https://github.com/Orkas-AI/Orkas-VideoStudio
+- published: 2026-12-10
+- retrieved: 2026-12-10
+- tier: X
+- supports: presenter and ad craft rules, script timing estimate, one
+  look line per subject, provider list for bring-your-own keys
+
+## S85
+- title: ai-video-generator-claude (ten Seedance 2.0 prompt skills)
+- publisher: R. Knox (github.com/rediumvex/ai-video-generator-claude, MIT)
+- url: https://github.com/rediumvex/ai-video-generator-claude
+- published: 2026-08-11
+- retrieved: 2026-12-10
+- tier: X
+- supports: hook patterns by format, platform timing notes, material
+  limits quoted for Seedance 2.0
+
+## S86
+- title: genmedia-mcp (typed model registry and reliability layer)
+- publisher: Hikhakk (github.com/Hikhakk/genmedia-mcp, MIT)
+- url: https://github.com/Hikhakk/genmedia-mcp
+- published: 2026-12-06
+- retrieved: 2026-12-10
+- tier: X
+- supports: API base and key header, webhook and retention behaviour,
+  error classes, idempotency and retry design, endpoint id shapes
+
+## S87
+- title: Film Studio Skills (seven gated skills for AI film production)
+- publisher: Machina (github.com/machina-exm/film-studio-skills; no
+  licence file)
+- url: https://github.com/machina-exm/film-studio-skills
+- published: 2026-08-14
+- retrieved: 2026-12-10
+- tier: X
+- supports: asset passport and registry, ten-of-ten static stress test,
+  fifteen-block shot prompt, generation log and surgical iteration
