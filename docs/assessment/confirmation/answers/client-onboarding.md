@@ -249,11 +249,7 @@ baseline exports within three working days of read access; welcome the
 day terms are accepted; reply to a client message by the next working
 day. Times are Gulf time. The 14 days run from verified access.
 
-## Questions
-
-Q1 to Q12: the task file gives only the labels "Q1" to "Q12", with no
-question text. I could not answer them and invented nothing. This
-needs correcting in the task file.
+The questions and their files are in `client-onboarding-2.md`.
 
 ## Files read, by item
 
@@ -274,4 +270,3 @@ section; the tool schema block in the front matter only skimmed),
   `frameworks/expectations-14-days.md`,
   `playbooks/collect-access-assets.md`.
 - B8: `checklists/onboarding-metrics.md`.
-- Q1 to Q12: none.
