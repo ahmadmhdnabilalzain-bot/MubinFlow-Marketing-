@@ -39,6 +39,10 @@ the voice lines, the reply history of this person.
 
 ## Decision points
 
+- Write the public line from the table in
+  [holding lines](../frameworks/holding-lines.md): sorry for the
+  experience, never the unchecked fault ("sorry it was stale").
+
 - The complaint is wrong or the person is mistaken: one calm factual
   line with evidence the client contact approved; then stop.
 - The same person complains twice in a week: level 2 and a call.

@@ -103,7 +103,8 @@ Playbooks (one per recurring job):
 - [When not to follow](playbooks/when-not-to-follow.md): a row fails.
 - [Review rides](playbooks/review-rides.md): a week after a ride.
 - [Ride retention](playbooks/review-ride-retention.md): watch time,
-  drop-off, comments, the one-page month.
+  drop-off, comments, the one-page month; classes beat 1.5, met 0.8
+  to 1.5, missed under 0.8; fewer than five posts: no median.
 - [Listen to replies](playbooks/listen-to-replies.md): comments and
   creator posts as themes.
 - [Set a trend](playbooks/set-a-trend.md): owned formats, creator

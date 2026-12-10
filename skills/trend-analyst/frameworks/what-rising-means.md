@@ -77,6 +77,34 @@ the prior 28 days; four did in the last 14, and their reels' median
 views over followers is 1.9 times their own median. Two rules, two
 kinds of source: rising. The note gives both ratios and the sets.
 
+## Worked near-floor example (two rules, thin, or watch)
+
+Read each rule by its own text, not by the headline ratio.
+
+Rimal, Wed 2026-12-16. A pour-over reel format. Posts rule: 4 of 9
+named accounts posted it in 14 days, none the client; earlier 28 days
+had 1 post. Counts 11 over 6 give 1.83: that is the ratio, but the
+rule is a count (3 accounts, at most 1 earlier post), so it is met,
+thin by one post. Search rule: 7-day mean over 28-day mean is 1.6,
+under the 2.0 floor, and four days above the earlier mean (floor
+three). The ratio is not met, so only one rule is met: a sign.
+
+Call: `watch`, stage rise. Say "one rule met, search 0.4 short". Write
+the figure that would move it: the search ratio at 2.0 or more on the
+re-read, with three days above. Re-read `Fri 2026-12-18 10:00 Gulf`
+(3 days for a rise). Had both met, the call is ride, thin: say "met
+by one post and by days, not by margin", and `by Thu 2026-12-17 15:00
+Gulf` (built in [speed and timing](speed-and-timing.md)). Never round
+1.6 up to 2.0; never call a met rule "missed" for being close.
+
+## A watch row names its one figure
+
+A sign alone (one source kind) is written as a sign: the count, the
+span, the one figure that would make it rising and the re-read. Seen
+on 3 accounts in 6 days: it moves to rising only when the search ratio
+reaches 2.0 with three days above, or the posts rule holds across 14
+days. Write one of the two, not "keep watching".
+
 ## When the standard move is wrong
 
 - A seasonal return is not rising: hot-weather iced drinks rise every

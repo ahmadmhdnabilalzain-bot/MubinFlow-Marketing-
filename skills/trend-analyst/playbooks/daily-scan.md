@@ -45,6 +45,14 @@ cannot read (TikTok Creative Center, platform trending lists, ad
 libraries) are read by a person; the agent writes the list to read and
 the day, and records "read by <role> on <day>" or "not read".
 
+Default readers [judgment; the account manager confirms in the
+dossier]: the Social Media Manager reads the TikTok and Instagram
+lists by 08:30 Gulf; the Marketing Analyst reads the ad libraries by
+12:00 Gulf; the Account Manager reads the news-alert accounts. If a
+role is absent, the Account Manager names another by 08:00. News that
+breaks at 07:40 for a 09:00 note: ask for the lists by 08:30, record
+what came back, and mark the rest "not read" in the note, never zero.
+
 ## Alert
 
 One short message to the account manager: the thing; the figures;

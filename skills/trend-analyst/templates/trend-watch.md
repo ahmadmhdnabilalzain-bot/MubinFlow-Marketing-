@@ -39,7 +39,8 @@ structure sits in the block below.
   call: the release hour for a ride, the brief hour for adapt, the
   approval hour for calendar); Re-read (for a watch call: date and hour
   in Gulf time, never "soon", at most 7 days ahead for a seed and 3 for
-  a rise, with who reads it; when it comes the row moves to a ride, to
+  a rise, with who reads it, and the one figure (ratio or count) that
+  moves it to a ride; when it comes the row moves to a ride, to
   `passed` or to a new re-read, and says so).
 
 ## Passed

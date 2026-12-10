@@ -117,6 +117,23 @@ the day.
 - Limit: LinkedIn has no phone support; do not tell a client there is
   one. [S34]
 
+### Card: a complaint under a LinkedIn page post
+
+1. Read it against the Professional Community Policies. Criticism
+   that breaks none of them (a wrong invoice, "nobody calls back") is
+   not reported and not deleted: a report would fail and a removal
+   reads as silencing. Delete or report only for a rule it breaks.
+2. No hide step was read: never offer "hide" to the client. Before
+   any menu step is promised, re-read the live help page that day.
+3. Hand up to the Account Manager (level 2 if money is claimed) with
+   the alternatives: a factual line, a private fix. Phone LinkedIn:
+   there is none.
+4. One public line: sorry about the experience, a role and a time
+   (see [holding lines](holding-lines.md)); no "sorry we were hard to
+   reach" and no argument. Invoice facts go to the partner, not the
+   thread.
+5. Log the item, the decision and the time.
+
 ## Google Business Profile and YouTube
 
 - Reviews: reply, edit or delete your reply, report a review once,

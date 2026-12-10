@@ -28,10 +28,14 @@ which are working.
 - Hour 12 to 24: the account manager sends both; each site confirms
   with one word: `yes`, `no` or `changes`, with a reason.
 - Hour 24 to 60: sites make; the language check and the rights check
-  run per site.
-- Hour 60 to 72: release, by the person named for each site.
-  A site that has not confirmed by hour 24 is dropped for this ride
-  and logged; do not chase.
+  run per site. The lead site may release as soon as it is checked.
+- Hour 60 to 72: the other sites release, by the person named for
+  each. A site that has not confirmed by hour 24 is dropped for this
+  ride and logged with the reason; do not chase.
+- Hour 72 is the pack's "by": the last release. Every site's own "by"
+  (made and ready for its check) is the pack's by less the check
+  hours, counted in working hours; the lead site's release comes
+  before the others' made-by, so they see it working.
 
 ## The site sheet
 
@@ -76,11 +80,25 @@ part changes. Keep names of staff out; use the role.
 
 Daleel Home Care has two sites, Abu Dhabi and Al Ain, with one
 dispatcher each. A format "summer-ready AC check" is seen on Mon
-2026-12-14 at 09:00 and rises in Arabic and English. Lead site: Abu
-Dhabi (more reviews), `by Tue 2026-12-15 16:00 Gulf`. Al Ain, `by Wed
-2026-12-16 12:00 Gulf`, with a local part (the Al Ain street name in
-the caption). Al Ain confirms `yes` at hour 20. If Al Ain had stayed
-silent past Tue 09:00 (hour 24), it is dropped and logged.
+2026-12-14 at 09:00 (hour 0) and rises in Arabic and English. Check
+first that "summer" is true for the month; if not, the caption says
+"before the heat". Timetable, Gulf time:
+
+- Hour 4, Mon 13:00: screen clean for both sites, both languages.
+- Hour 12, Mon 21:00 at the latest: pack and site sheet sent by the
+  account manager (aim for Mon 18:00).
+- Hour 24, Tue 09:00: the sheet is read; Al Ain silent is dropped.
+- Lead site, Abu Dhabi (more reviews): makes Tue, checked Wed
+  morning, `by Wed 2026-12-16 12:00 Gulf` (hour 51), released.
+- Al Ain made and ready for check `by Wed 2026-12-16 14:00 Gulf`
+  (hour 53), with a local part (the Al Ain street name in the
+  caption); check Wed 14:00 to 18:00; Arabic read by the Arabic
+  editor; released Thu.
+- Pack's "by", last release: `by Thu 2026-12-17 09:00 Gulf` (hour 72).
+
+Al Ain confirms `yes` at hour 20. Had it stayed silent past Tue
+09:00 (hour 24), it is dropped and logged "no confirmation at hour
+24"; nobody chases; the ride goes on at Abu Dhabi alone.
 
 ## Effort
 
