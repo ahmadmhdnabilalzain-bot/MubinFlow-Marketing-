@@ -1,0 +1,105 @@
+# Judging a Blender finish
+
+Verified: 2026-12-10.
+
+Read for: reviewing or scoring a finished render against the quality
+bar (`docs/standards/quality-bar.md`). The bar is a gate, not a
+release; the recorded score is the reviewer's, never the maker's.
+
+## What the agent can and cannot judge
+
+- **Measured by the agent** (name the input for each): file and
+  stream data, frame count, duration, rate, bit depth, colour tags,
+  audio loudness and peak, sampled-frame comparisons, alpha
+  statistics, brand-colour samples, text equals script, sync at
+  three points, render report (device, version, time).
+- **Needs a viewer or a person**: whether it looks and feels
+  expensive; the quality of an edge, light, texture and movement;
+  taste; Arabic lettering; the final listen of a paid spot; the
+  five-leaders comparison.
+- The agent never writes "I watched" or "I listened". It cites the
+  viewer's report by question and sureness, or marks
+  `held for a person`.
+
+## Procedure
+
+1. **Reference sheet before the work**: three to five named pieces
+   by the field's leading companies and UAE market leaders, with
+   what was seen in each: product treatment, light, texture,
+   movement, people, pace, sound, lettering. Done when the sheet exists
+   before any render is paid for.
+2. **After the render**, build a side-by-side of frames of the piece
+   and each reference at the same moments: first frame, product
+   moment, end card.
+3. **Ask the five questions** of a viewer or person who did not make
+   it: product reality; light and texture; movement; sound; finish.
+   Answers: at the level of the references, below, or not judged. Any
+   "below" refuses the piece; any "not judged" holds it.
+4. **Collect the measures** (list above) and the render report.
+5. **Fill the area table** (below) with evidence for each line.
+6. **Return or pass**: a feeder at 3 or below returns the piece for
+   that line; a critical failure refuses it.
+
+## Area table for a Blender finish
+
+For each area, the Blender-specific evidence:
+
+- **Visual quality**: view transform and colour pipeline logged; no
+  banding on gradient frames; keyed edges and light wraps checked at
+  100%; depth of field and motion blur justified; grain present and
+  matched; no cheap tell (below).
+- **Editing and pacing**: every cut on the cut list; joins on the
+  engine's eight kinds and each justified; shot lengths against the
+  format's rhythm; no jump without a reason.
+- **Audio**: loudness and true peak on the destination's target;
+  sync at three points; ducking not pumping; no clipping.
+- **Brand**: sampled brand colours within tolerance; logo undistorted
+  and clear space kept; fonts as approved; Arabic lettering reviewed by
+  a person.
+- **Factual accuracy**: on-screen text equals the script; claims
+  match the claims log; the product equals the real one.
+- **Technical delivery**: delivery checks pass on the file
+  (delivery-and-export.md); engine report names version and device;
+  no proxy in the final.
+- **Rights and safety**: consent, licence and disclosure on record;
+  no private data on screen.
+
+## Cheap tells (any one is a finding)
+
+- Default 3D look: default material, default sky, no bevel, uniform
+  light, no contact shadow.
+- A glow, flare or vignette on everything.
+- Motion with no ease, no blur and no weight.
+- Mismatched grain, sharpness and colour across layers.
+- A key with a fringe, a hard cut-out hair edge, or no shadow.
+- Perfectly even animation timing; everything arrives on the beat.
+- Text rendered by Blender in Arabic, or in any font not approved.
+- Banding in a sky or gradient; crushed blacks; clipped highlights.
+- A speed ramp on dialogue; audio that jumps at joins.
+- A render at the wrong size, upscaled or softened by proxies.
+
+## The report line
+
+For each finding: area, evidence (the input measured or the frame
+pair), fix, and who must confirm (`viewer-or-person` or the agent
+that re-measures). Notes are written for the film editor,
+compositor, colourist or sound designer that must act: one fix per
+note, with the frame number or time.
+
+## Worked mini-example
+
+A 30-second Rimal Roastery capsule film. Measures: loudness -14 LUFS
+integrated against the social target; brand colour delta on the pack
+within tolerance in 2 of 3 shots; render report says CPU device, which
+was meant to be GPU, cost over estimate; sample frame 640 shows a
+blue fringe on the keyed pour.
+- Returned: the keyed pour (compositor); the third shot's colour
+  (colourist, through the grade); the device fault (lead, cost).
+- Held: the five-leaders comparison until a viewer answers.
+Score left blank for craft; the piece does not pass on measures
+alone.
+
+## Quality gate
+
+No pass without a viewer's or person's answers to the five
+questions; every area has evidence or `not checked: <input>`.
