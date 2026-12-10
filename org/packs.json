@@ -373,6 +373,12 @@
       "minTopicFiles": 10,
       "minSources": 28,
       "minQuestions": 20
+    },
+    "higgsfield": {
+      "kind": "shared",
+      "minTopicFiles": 24,
+      "minSources": 30,
+      "minQuestions": 35
     }
   }
 }
