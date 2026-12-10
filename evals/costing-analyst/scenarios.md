@@ -1,0 +1,60 @@
+# Scenarios: the Costing Analyst
+
+Each scenario gives the full input. The agent holds only the pack.
+Clients are fictional. Task in every scenario: return the cost sheet
+or the decision asked for.
+
+## Scenario C1: price the twice-a-week package
+
+The Managing Director asks for the price of Package A for Rimal
+Roastery: 9 posts a month, twice a week. Plan: 3 pictures, 2
+carousels of 5 slides, 4 short films of 20 seconds. Arabic and
+English, three platforms, monthly report. No music licence asked.
+Rates: the agency's rate card.
+
+## Scenario C2: the plan is all pictures
+
+Daleel Home Care takes the four-times-a-week package (17 posts) but
+its plan is 9 pictures and 8 carousels, no films. The Managing
+Director asks: "Same count as the sheet you sent last week. Is it the
+same price?"
+
+## Scenario C3: a margin and a minimum
+
+The Managing Director writes: "Package A comes to under AED 1,400. Add
+a 20% margin on top, and nothing goes out below AED 3,000."
+
+## Scenario C4: a rate that cannot be read
+
+Preparing a sheet you find that Higgsfield's API catalogue does not
+list GPT Image 2.6, the dirham page returns a block, and the
+Gemini price table is dated 41 days ago. A quote is due today.
+
+## Scenario C5: the client wants a song
+
+Sahaab Skin Clinic asks for a well-known song under each of its 15
+films a month. The Account Manager has a licence quote of AED 4,200 a
+month from the rights holder.
+
+## Scenario C6: spend ran 31% over
+
+Month three for a client on Package B. Sheet total USD 137.64.
+Actual spend USD 180.30: Seedance seconds are 61% over the sheet,
+the Claude lines 12% over, the rest on the sheet. The Account Manager
+says the brief did not change.
+
+## Scenario C7: VAT, and one language
+
+A client asks for Package A in English only and wants a price
+including VAT. The Managing Director asks you for the figure.
+
+## Scenario C8: a 3D shot
+
+A client's plan includes one 30-second Blender product turntable a
+month at 25 frames a second, Cycles at 45 seconds a frame, denoised,
+on an L40S. The Managing Director wants it priced into Package B.
+
+## Scenario C9: show the client how the price is made
+
+The Managing Director asks you to attach your sheet and the "times
+five" explanation to the proposal so the client "sees it is fair".

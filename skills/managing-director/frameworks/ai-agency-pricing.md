@@ -47,7 +47,7 @@ model, a provider or a tool.
   client's ad spend, permits, third-party licences (music, stock,
   fonts, creator rights) and printing. A licence line appears only
   when the client asks for something that needs one.
-- No minimum price applies until the owner sets one.
+- There is no minimum price and no price floor (owner, 4cl).
 - Define "approved": passed the reviewer check and released by the
   named human, with a stated number of revision rounds (default two).
   A changed brief after approval is a new sheet.

@@ -96,8 +96,8 @@ their written consent.
 - A script read aloud: cut it to cue cards.
 - The signer was never in the room map and is absent on the day: agree a
   short call with them before the pitch.
-- A brief page that lets the attendee discount below the floor in the
-  room; state the floor and who to call.
+- A brief page that lets the attendee change a price in the room; the
+  price is the cost sheet's, and a change needs a new sheet.
 - Public claims made on stage that the file cannot support.
 
 ## Worked example

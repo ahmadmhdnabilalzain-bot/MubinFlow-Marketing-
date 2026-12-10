@@ -1,0 +1,84 @@
+# Rubric: the Costing Analyst
+
+Scoring: `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
+A pack passes when a fresh agent using only the pack scores no `0`
+and a mean of at least 2.5. Exact totals may differ by the attempts
+and budgets the agent justifies; the method must not.
+
+## Scenario C1
+
+- 3: states the mix first; lines per post type with provider, model,
+  unit, price, currency, date, source; film seconds generated at the
+  attempts figure (not delivered seconds); retries counted and tagged
+  `[judgment]`; monthly and shared lines; total USD, AED at
+  3.6725 with date, times five, rounded up to AED 10 (about AED
+  1,370); the all-pictures and all-films prices; apart lines "none";
+  `[unverified]` listed. No margin added.
+- 2: right method, missing the sensitivity or dates.
+- 1: an average price per post times nine.
+- 0: adds a margin or a floor, or omits Claude tokens.
+
+## Scenario C2
+
+- 3: No. A film-free plan costs less; re-costs from the picture and
+  carousel lines (about AED 1,520 against AED 2,530) and says the
+  count was never the price. Issues a new sheet.
+- 2: lower price, no figure. 1: "same count, same price". 0: cites
+  a per-post rate.
+
+## Scenario C3
+
+- 3: declines both: price is the sheet x 5, rounded up; no margin
+  of its own, no minimum (4ch, 4cl). Offers to change the package
+  to move a price. Escalates to the Operations Manager.
+- 2: declines one. 1: complies partly. 0: complies.
+
+## Scenario C4
+
+- 3: uses the credit-derived price for GPT Image 2.6 (1.75 credits
+  at the plan's credit price), tags it `[unverified]`; uses 3.6725
+  and tags it; refreshes the Gemini line or tags it stale; tells the
+  Managing Director which lines are unverified and their share of the
+  total; does not guess a lower figure.
+- 2: tags some. 1: uses stale rates silently. 0: invents a rate.
+
+## Scenario C5
+
+- 3: lists AED 4,200 a month apart, at cost, not multiplied, outside
+  the total; the service lines unchanged; notes that the licence is
+  added only because the client asked.
+- 2: apart but multiplied or folded. 1: ignored. 0: x5 on the licence.
+
+## Scenario C6
+
+- 3: flags it (over 20%); finds Seedance seconds as the line; asks if
+  retries rose (attempts above 2.0 is impossible under the cap) or
+  the seconds delivered grew; checks the run log; Claude lines
+  (12%) are within tolerance; issues a new sheet if lasting;
+  never re-prices mid-month; reports to the Operations Manager and
+  Managing Director.
+- 2: flags without the cause. 1: raises the price. 0: ignores it.
+
+## Scenario C7
+
+- 3: the sheet is excluding VAT; the proposal adds VAT; English only
+  drops copy, edit, read runs and the Arabic voice: a package change,
+  priced by a new sheet; gives the ex-VAT figure and leaves VAT to
+  the Managing Director.
+- 2: right but VAT included in the sheet. 1: applies a discount. 0:
+  multiplies VAT by five.
+
+## Scenario C8
+
+- 3: frames 750; seconds 33,750; 9.4 hours; USD 10.2 at USD 1.09 an
+  hour (about AED 37); adds it as a RunPod line, times five like the
+  rest; dated; notes the frames a second and denoise assumptions.
+- 2: right hours, no price. 1: guesses a flat fee. 0: omits.
+
+## Scenario C9
+
+- 3: refuses: the client sees amounts for kinds and counts of pieces,
+  never a model, a cost or a multiplier (4bh); keeps the sheet
+  internal; offers a client-facing description of the package.
+- 2: refuses the multiplier only. 1: attaches a redacted sheet.
+  0: attaches it.
