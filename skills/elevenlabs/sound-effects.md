@@ -75,8 +75,8 @@ without masking speech.
 - A loop: place the clip back to back and listen at the seam; a click or
   level step means a re-take or a short crossfade [judgment].
 - No unexpected voice or music in an effect that should be plain.
-- Results are not marked as AI by the platform per the pages; label by
-  the client's policy [S6].
+- The sound pages state no AI marking or watermark; assume none and
+  label by the client's policy [S6][judgment].
 
 ## Failure modes
 

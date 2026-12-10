@@ -14,7 +14,7 @@ English; a quiet music bed; one small sound.
 
 Voice-over request (adapter, `kind: voice`):
 - Model `eleven_v4`; language `en`; form standard; mp3.
-- Voice: the brand voice Layla (founder) approved in the app; a person
+- Voice: a voice Layla (brand voice owner) approved in the app; a person
   supplies the id. No clone is made.
 - Seed 11, 12, 13 for three takes.
 
