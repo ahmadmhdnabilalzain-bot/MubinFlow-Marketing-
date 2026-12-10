@@ -1,0 +1,70 @@
+// The offers gate: an offer shows its price, its terms and its end
+// date, and an earlier price is backed by a record. Sources: S12
+// Cabinet Decision 66 of 2023 (price display, retrieved 6 Dec 2026);
+// skills/compliance/free-delivery-and-dated-claims.md (period, stock).
+import { z } from "zod";
+import {
+  marketingPreflightBad, marketingPreflightDate,
+  marketingPreflightFinding, marketingPreflightResult,
+  marketingPreflightScan, marketingPreflightText,
+} from "./preflight-common";
+import type {
+  MarketingGateResult, MarketingPreflightFinding,
+  MarketingPreflightRefusal,
+} from "./preflight-common";
+import { MARKETING_OFFER_WORDS, MARKETING_WAS_WORDS } from
+  "./preflight-words-more";
+
+const SRC = "S12 Cabinet Decision 66 of 2023 (price display)";
+const PERIOD = "skills/compliance/free-delivery-and-dated-claims.md";
+const Offer = z.strictObject({
+  price: z.string().min(1).max(40).optional(),
+  termsShown: z.boolean().optional(),
+  endsOn: marketingPreflightDate.optional(),
+  stockCount: z.number().int().positive().optional(),
+  /** The earlier price and the date it was last charged. */
+  earlierPrice: z.strictObject({ price: z.string().min(1).max(40),
+    lastChargedOn: marketingPreflightDate }).optional(),
+});
+const Input = z.strictObject({
+  text: z.string().max(20000),
+  today: marketingPreflightDate,
+  offer: Offer.optional(),
+});
+const CUR = "(?:aed|dhs?|dirhams?|درهم|د ا)";
+const PRICE_RE = new RegExp(`${CUR}\\s*\\d|\\d[\\d.,]*\\s*${CUR}`);
+
+/** Checks an offer: a piece with offer words and no record of the
+ * offer holds; a missing price, terms or end date holds. */
+export function marketingPreflightOffers(input: unknown):
+  MarketingGateResult | MarketingPreflightRefusal {
+  const p = Input.safeParse(input);
+  if (!p.success) return marketingPreflightBad();
+  const { today, offer } = p.data;
+  const text = marketingPreflightText(p.data.text);
+  const words = marketingPreflightScan(text, MARKETING_OFFER_WORDS);
+  const first = words[0];
+  if (first === undefined) return marketingPreflightResult("offers", []);
+  const holds: MarketingPreflightFinding[] = [];
+  const add = (rule: string, reason: string, source = SRC) =>
+    holds.push({ rule, reason, source, place: first.place });
+  if (offer === undefined) {
+    add("offer-without-record", "The piece reads as an offer and no "
+      + "offer record (price, terms, end date) is attached.");
+    return marketingPreflightResult("offers", holds);
+  }
+  if (!PRICE_RE.test(text) && offer.price === undefined) add(
+    "offer-price-not-shown", "No price is shown with the offer.");
+  if (offer.termsShown !== true) add("offer-terms-not-shown",
+    "The terms of the offer are not shown or linked.");
+  const stock = words.some((w) => w.entry.topic === "stock");
+  if (offer.endsOn === undefined && !(stock && offer.stockCount)) add(
+    "offer-end-date-missing", "The offer has no end date.", PERIOD);
+  else if (offer.endsOn !== undefined && offer.endsOn < today) add(
+    "offer-ended", `The offer ended on ${offer.endsOn}.`, PERIOD);
+  const was = marketingPreflightScan(text, MARKETING_WAS_WORDS);
+  if (was.length > 0 && offer.earlierPrice === undefined) add(
+    "earlier-price-not-recorded", "An earlier price is named and no "
+    + "record of when it was charged is attached.");
+  return marketingPreflightResult("offers", holds);
+}

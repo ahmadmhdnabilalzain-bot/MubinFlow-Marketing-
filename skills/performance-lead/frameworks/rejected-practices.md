@@ -26,7 +26,9 @@ courses still teach these; the platform rules and UAE law do not.
 4. **Fake screenshots, fake news mock-ups and fake chat or message
    screens.** An ad that imitates a news page, a platform
    notification or a private chat to pull a click is deceptive; Meta
-   lists deceptive practices as unacceptable business practices [S43].
+   bars deceptive pricing, unauthorised endorsements and guaranteed
+   investment returns in its "Prohibited commercial practices" page
+   (read 11 Dec 2026) [S43].
    A real screenshot of a real review is allowed with consent; a
    staged one is not.
 5. **Invented apologies, "we got it wrong" founder notes and made-up
@@ -42,8 +44,10 @@ courses still teach these; the platform rules and UAE law do not.
    ad runs. A discount shown against a reference price nobody paid
    is a misleading discount [S47].
 7. **Outcome promises.** Guaranteed results, "lose weight in days",
-   "double your sales", income claims. Meta treats unrealistic or
-   unsupported outcomes as prohibited [S44]. Show the process and a
+   "double your sales", income claims. Meta's health and wellness page
+   (read 11 Dec 2026) bars promising a result in a set time without
+   qualifiers [S44]; its old "Unrealistic outcomes" page is gone. Show
+   the process and a
    real, dated, consented example with a fair qualifier.
 8. **Before and after images that exaggerate**, and health or
    financial claims outside the sector rules: the compliance pack
@@ -62,12 +66,13 @@ courses still teach these; the platform rules and UAE law do not.
 ## Creators and consent
 
 12. **A creator posting an ad with no advertiser permit and no clear
-    advertising label.** The UAE Media Council's Advertiser Permit
-    covers individuals who publish promotional content, paid or
-    unpaid [S45]. Reports differ on the enforcement date and the
-    grace period [S46]; confirm with the Council before a paid
-    flight [unverified]. Ask each creator for the permit number and
-    the label wording; log both.
+    advertising label.** The National Media Authority's Advertiser
+    Permit covers individuals who advertise on social media, paid or
+    unpaid (NMA pages, read 11 Dec 2026) [S45]. No enforcement date
+    was found on an official page; press reports differ [S46] and the
+    1 Feb 2026 date is unverified. Ask each creator for the permit
+    number before a paid post, and for the label; Article 33(7)
+    requires clear disclosure of any financial return. Log both.
 13. **Emailing, texting or WhatsApping a list with no recorded consent,
     or uploading customer data to a platform without it.** The
     personal data law rests direct marketing on consent and gives

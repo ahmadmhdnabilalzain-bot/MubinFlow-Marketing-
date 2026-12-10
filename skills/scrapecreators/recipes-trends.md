@@ -7,9 +7,6 @@ accounts, not one big post (reading-the-data.md).
 
 ## Sources by cost
 
-- Free: Virlo's datasets on Firecrawl (top and viral videos,
-  trending hashtags, emerging formats, creator leaderboards). [S22]
-  Free does not mean verified; read the post before using the claim.
 - 1 credit a page: TikTok trending feed and hashtag or keyword
   search; TikTok search suggestions; Instagram `search/popular` and
   trending reels (up to 12, under seven days old); YouTube trending
@@ -31,8 +28,8 @@ accounts, not one big post (reading-the-data.md).
    "falling" otherwise.
 
 Caution: TikTok search `date_posted` and `sort_by` are "not reliably
-enforced"; sort locally by `create_time`. [S14] Search results repeat;
-dedupe.
+enforced"; sort locally by `create_time`. [S3][unverified] Search
+results repeat; dedupe.
 
 ## Recipe 2: a sound
 
@@ -61,9 +58,7 @@ Hook patterns, formats and overlays are the point, not the topic.
 2. Views per day since posting; compare with the account's median.
 3. Rank outliers (above 3 times the median) and read the first line
    of the transcript. [S3]
-4. Output: breakouts and what they share. Firecrawl's library holds
-   a skill on creator outlier research; read it before building a
-   new flow. [S14]
+4. Output: breakouts and what they share.
 
 ## Recipe 5: search intent
 

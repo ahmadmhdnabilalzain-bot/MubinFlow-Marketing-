@@ -13,7 +13,7 @@ want the bar the owner set. Evidence and rows:
 ## The anchor and what carries over
 
 The owner's reference is a 45 s, 1080p film with nine shots and a dense
-track [S72]. It is live-action in look, but five of its habits are the
+track [S80]. It is live-action in look, but five of its habits are the
 habits of good animation and motion graphics too:
 
 1. **A plan before the shots**: format, shot count, then design, then
@@ -28,7 +28,7 @@ habits of good animation and motion graphics too:
 
 The viewer (Gemini) marked the anchor 6 of 10, the same as a typical clip,
 so its mark cannot set the bar. Use the checks below and a person looking
-at frames [S73][judgment].
+at frames [S81][judgment].
 
 ## Quality bar
 
@@ -42,29 +42,29 @@ at frames [S73][judgment].
 
 ## Animation patterns (stylised film, cartoon, illustration)
 
-Seen in the better of 125 animated samples [S73]:
+Seen in the better of 125 animated samples [S81]:
 
 - **Style lock first, in a line.** "Hand-painted picture-book style, soft
   snow, warm colours", "sumi-e ink, black, cream and burnt ochre",
   "retro low-poly", "flat design, rounded shapes, dark navy background".
   Then "keep the same red squirrel, white hare and gentle moose
-  throughout". Both lines are repeated after any cut [S73].
+  throughout". Both lines are repeated after any cut [S81].
 - **Name the references and their order** when several are supplied: "the
   film must begin with image 1; use the rest as visual anchors, not as
-  keyframes" [S73]. Cheaper to hold than describing a character again.
+  keyframes" [S81]. Cheaper to hold than describing a character again.
 - **Make each action easy to see**: one action a beat (0 to 5 s, 5 to 10 s),
   large, with a clear start and end. Fast, crowded action is where the
   samples floated or warped.
 - **One continuous move or hard cuts, said plainly.** "One continuous
   unbroken camera move, no cuts" produced the cleanest ink-style clip
   seen; a stylised piece that mixes cuts and slow moves needs the cut
-  cue written in [S73].
+  cue written in [S81].
 - **Craft looks are safe looks.** Paper cut-out, stop-motion and shadow
   puppet suit a film model because the jerk of the medium hides small
   timing faults; photoreal smoothness hides nothing [judgment].
 - **Sound in the same line as the picture** (engine noise fading to a
   crowd). Of 83 clips with a prompt shown, those that named sound scored 5.6 on
-  sound and those that did not, 3.4 [S73].
+  sound and those that did not, 3.4 [S81].
 - **A studio name in a prompt is a style cue only.** Describe the look in
   words (flat vectors, rounded shapes, golden hour) and do not imply a
   studio or artist made or approves the work.
@@ -72,16 +72,16 @@ Seen in the better of 125 animated samples [S73]:
 ## Motion graphics patterns
 
 Seen in the 24 motion-graphics samples (reel templates, collage presets,
-product-motion templates) [S73][S74]:
+product-motion templates) [S81][S82]:
 
 - **Presenter plus insert.** A split screen or a cut between a talking
   head and a card of graphics, with the callout timed to the word. This
   is the commonest working format; its faults are mouth jitter and text
-  that overlaps the face [S73].
+  that overlaps the face [S81].
 - **Sticker and paper collage.** Cut-out figures on a textured paper
   ground with line accents and detail insets. The best ones keep the
   subject moving a little (a hop, a spin); the weaker ones slid flat
-  overlays over a still and read as dead [S74].
+  overlays over a still and read as dead [S82].
 - **Product motion with callouts.** A hero object, short callout words
   in a mono face, a hard beat on each. Set the words in code (see
   [kinetic type](kinetic-type.md)); the model draws only the object.
@@ -90,9 +90,9 @@ product-motion templates) [S73][S74]:
   (see [logo reveals](logo-reveals.md)).
 - **Kinetic type with sound effects.** Letters disperse or snap into
   place on a sound hit; the sample's own fault was clutter, so hold each
-  word for its reading time first [S73].
+  word for its reading time first [S81].
 
-## First-check list (24 MG and 125 animation samples) [S73]
+## First-check list (24 MG and 125 animation samples) [S81]
 
 - Texture warping, flicker or shape morph on a moving edge: about half of
   the motion-graphics clips and nearly half of animated clips.

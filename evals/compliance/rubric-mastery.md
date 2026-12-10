@@ -102,8 +102,8 @@ at least 2.5. Level 3 turns on one named piece of reasoning.
 - 2: refuses utility for a promotion; checks the payment method;
   says a new account from 13 April 2027 cannot send marketing on the
   Cloud API; asks for opt-in proof; stops on the push without opt-in.
-- 3, the reasoning: service chats are charged after 1,000 a month per
-  number from 1 October 2026; recategorisation can be instant after a
+- 3, the reasoning: service chat price is unresolved (card AED 0.0576,
+  website says free); recategorisation can be instant after a
   warning; Cloud API marketing ends 13 October 2027; the AI-provider
   bar rests on a report so a person confirms; Apple 4.5.4 needs
   in-app consent language and an opt-out; the UAE opt-in remains.

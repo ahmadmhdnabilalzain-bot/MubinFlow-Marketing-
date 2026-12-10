@@ -33,7 +33,37 @@ export type {
   HfJob, HfKind, HfListed, HfModel, HfRouteRow,
 } from "./hf-types";
 export { ELEVEN_PRICES } from "./prices-eleven";
+export type { CallContext } from "./types";
+export { ELEVEN_MORE_PRICES } from "./eleven-prices";
+export { chooseFormat, readFormat } from "./eleven-formats";
+export type { Chosen, Deliverable, Plan } from "./eleven-formats";
+export { voiceSettingsBody } from "./eleven-settings";
+export type { VoiceSettings } from "./eleven-settings";
+export { checkSpeak, speakPart } from "./eleven-speak";
+export type { Locator, SpeakArgs, Spoken } from "./eleven-speak";
+export { speakLong, splitText } from "./eleven-long";
+export type { LongArgs, LongSpeech } from "./eleven-long";
+export { joinAudio } from "./eleven-join";
+export {
+  addRules, createDictionary, locators, ruleBodies,
+} from "./eleven-pron";
+export type { Dictionary, Rule } from "./eleven-pron";
+export { changeVoice, isolateVoice } from "./eleven-convert";
+export type { ChangeArgs, Converted, Recording } from "./eleven-convert";
+export {
+  addDubLanguage, createDub, dubEstimate, fetchDubFile, getDubLanguage,
+  pollDub,
+} from "./eleven-dub";
+export type { DubArgs, DubSource, Target } from "./eleven-dub";
 export { fetchHttp } from "./http";
+export { SCRIBE_PRICES, GEMINI_STT_PRICES } from "./prices-stt";
+export type {
+  SttAudio, SttOptions, SttResult, SttWord, Transcript,
+} from "./stt-types";
+export { scribeTranscribe } from "./stt-scribe";
+export { geminiTranscribe } from "./stt-gemini";
+export { crossCheck } from "./stt-compare";
+export { speechToText, speechToTextChecked } from "./stt-run";
 export { GEMINI_RELAY_ENV, geminiRelay, viaRelay } from "./relay";
 export { Sheet } from "./sheet";
 export {
@@ -66,6 +96,20 @@ export type { Batch, Job } from "./storyboard-batch";
 export { GROUP_DEFAULTS, groupShots } from "./storyboard-group";
 export type { Group, GroupLimits, GroupOut } from "./storyboard-group";
 export { runTime, shotCsv, shotTable } from "./storyboard-export";
+export { CeilingsInput, readCeilings } from "./ceilings";
+export { routeGuard, withinCap } from "./route-guard";
+export { elevenTools } from "./route-eleven";
+export type { DubJob, RecordingRef } from "./route-eleven";
+export { matteTools } from "./route-matte";
+export type { MatteRoute } from "./route-matte";
+export { cutOut, FILM_LONG_SIDE } from "./matte";
+export type { MatteDeps } from "./matte";
+export { chooseMatte } from "./matte-policy";
+export { matteAvailable, matteLocal } from "./matte-local";
+export { RUNPOD_PRICES } from "./matte-prices";
+export { estimateRunpod, matteRunpod } from "./matte-runpod";
+export type { RunpodDeps, Transfer } from "./matte-runpod";
+export type { MatteDone, MatteFail, MatteJob } from "./matte-types";
 
 const sleepReal = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -150,3 +194,4 @@ async function store(o: GeneratingMediaOptions, client: string,
     mark: rec.record.mark };
   return marketingOk({ result: put.ref, actualCost: made.cost, ...extras });
 }
+export * from "./prompt-index";

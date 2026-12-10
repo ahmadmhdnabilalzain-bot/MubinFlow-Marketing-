@@ -159,6 +159,12 @@ Frameworks:
   read for those.
 - [Dress and settings](frameworks/emirates-dress-settings.md):
   read before any person.
+- [Higgsfield cookbook](frameworks/higgsfield-cookbook.md): read for one
+  entry per model and tool: [part 1](frameworks/higgsfield-cookbook.md)
+  surfaces, routing, pictures; [part 2](frameworks/higgsfield-cookbook-2.md)
+  film models and edit lanes; [part 3](frameworks/higgsfield-cookbook-3.md)
+  audio, 3D, ads and tools; [part 4](frameworks/higgsfield-cookbook-4.md)
+  named faults, retries, cost and checks.
 Templates, checklists, examples:
 
 - [generation-plan](templates/generation-plan.md): read to assemble the plan.

@@ -6,7 +6,8 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
 
 ## Currency and time
 - Report in AED. The dirham is pegged to the US dollar at 3.6725
-  [S201]; convert dollar-billed ad spend at that rate and say so.
+  [S201] (Central Bank of the UAE, updated 10 Dec 2026); convert
+  dollar-billed ad spend at that rate and say so.
   Check whether each platform bills in AED or USD and whether the
   figure shown includes VAT (5% in the UAE [S200]); state "ex VAT" or
   "inc VAT" beside spend `[judgment]`.

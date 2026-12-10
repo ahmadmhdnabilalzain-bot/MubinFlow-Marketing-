@@ -11,9 +11,13 @@ UAE law or mislead. Platform wording is in
 in [consumer protection](consumer-protection.md); reviews and
 testimonials in [endorsements](comparative-and-endorsements.md).
 
-Source note. Meta's policy pages open in a browser; the pages for
-misleading claims and unrealistic outcomes did not load on 2026-12-10,
-so statements on them are tagged [unverified]. UK advertising
+Source note. Meta's "Misleading or false claims" and "Unrealistic
+outcomes" pages no longer exist (404 on 11 Dec 2026; the current index
+has no page of either name). The nearest current pages are "Prohibited
+commercial practices" [S174] (deceptive pricing, unauthorised
+endorsements, guaranteed investment returns; no further detail) and
+"Health and wellness" [S175] (no set-time result promises, no cure
+claims). Do not cite the old pages. UK advertising
 regulator pages (ASA and CAP) are used as a yardstick for good
 practice, not as UAE law. Meta's Ad Library shows ads that were
 running, not ads that were approved by a regulator or that worked

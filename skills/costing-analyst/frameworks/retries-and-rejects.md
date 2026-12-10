@@ -1,0 +1,35 @@
+# Generation pass rate and revisions
+
+Use to set the allowance on every generation line. Owner rule (LEDGER
+4de): the plan assumes 90% of generations pass first time, so a
+generation line is its published unit cost x 1 / 0.9 (about 1.11).
+
+## What counts as a generation
+Higgsfield stills and film seconds, ElevenLabs speech and music.
+Claude and Gemini text runs are counted once from their steps
+([counts](token-budgets.md)) and carry no allowance.
+
+## Rule
+- Line cost = quantity x published unit price x 1.11 (1 / 0.9).
+- No other retry factor and no revision multiplier on generation.
+- A failed or moderated request is not charged
+  ([rate card](rate-card.md), [S11]); do not plan on it either.
+- A generation step is still capped at two attempts by the engine
+  ([media generation](../../media-generation/SKILL.md)); the 90% plan
+  sits inside that cap.
+
+## Client revision rounds
+If the package includes revision rounds, add a line per round type
+with its own count: rounds x the runs and generations a round
+repeats, priced like the original. Default sheets show "none". The
+default of two rounds in a proposal is a package term; when it is
+sold, the sheet carries it as its own line.
+
+## When the standard move is wrong
+- A hard subject (food, hands, crowds) with a measured pass rate under
+  90% on the account: the sheet may show the measured rate as a named
+  change from the owner's plan; the Managing Director is told.
+
+## Failure modes
+- Applying 1.11 to text runs, which double counts.
+- Folding revision rounds into the allowance.

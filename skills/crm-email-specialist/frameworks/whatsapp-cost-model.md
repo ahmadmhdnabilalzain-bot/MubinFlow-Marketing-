@@ -33,7 +33,9 @@ shows the same UAE rates [S80].
 - Marketing: AED 0.2115
 - Utility: AED 0.0576
 - Authentication: AED 0.0576
-- Service: AED 0.0576
+- Service: AED 0.0576 (unresolved: the website says service messages
+  are not charged; read 11 Dec 2026, `docs/research/local-reads.md`
+  section 7; check before relying on either)
 - Authentication-international: AED 0.1872, which applies only to
   businesses based outside the UAE that send over 750,000 messages in
   30 days to such markets; a UAE SME never meets it [S79][S81].

@@ -1,0 +1,76 @@
+// The pre-flight run: every gate that applies to a piece, before it is
+// published or sent. The run holds if any gate holds, goes to a person
+// if none holds and one does, and passes only when all pass. Facts a
+// kind of piece needs and the caller left out hold it: unread counts
+// as not shown. A pass is "within the rules we hold", never "legal".
+import { z } from "zod";
+import {
+  MARKETING_PREFLIGHT_NOTE, marketingPreflightBad,
+  marketingPreflightDate,
+} from "./preflight-common";
+import type {
+  MarketingGateResult, MarketingPreflightRefusal,
+  MarketingPreflightTopic,
+} from "./preflight-common";
+import { marketingPreflightClaims } from "./preflight-claims";
+import { marketingPreflightOffers } from "./preflight-offers";
+import { marketingPreflightEndorsement } from "./preflight-endorsement";
+import { marketingPreflightConsent } from "./preflight-consent";
+import { marketingPreflightPolicy } from "./preflight-policy";
+
+const Input = z.strictObject({
+  kind: z.enum(["post", "ad", "creator-post", "message"]),
+  text: z.string().max(20000),
+  today: marketingPreflightDate,
+  claims: z.unknown().optional(),
+  offer: z.unknown().optional(),
+  endorsement: z.unknown().optional(),
+  consent: z.unknown().optional(),
+  policy: z.unknown().optional(),
+});
+
+/** What the run came to. */
+export type MarketingPreflightRun = {
+  ok: true;
+  outcome: "pass" | "hold" | "person";
+  gates: MarketingGateResult[];
+  note: string;
+};
+
+const obj = (x: unknown): Record<string, unknown> =>
+  typeof x === "object" && x !== null && !Array.isArray(x)
+    ? x as Record<string, unknown> : {};
+
+function missing(gate: MarketingPreflightTopic, what: string):
+  MarketingGateResult {
+  return { ok: true, gate, outcome: "hold", note: MARKETING_PREFLIGHT_NOTE,
+    findings: [{ rule: "facts-missing", source: "pre-flight rule",
+      reason: `${what} are not given, so the gate cannot be run.` }] };
+}
+
+/** Runs the gates a piece needs and joins their answers. */
+export function marketingPreflightRun(input: unknown):
+  MarketingPreflightRun | MarketingPreflightRefusal {
+  const p = Input.safeParse(input);
+  if (!p.success) return marketingPreflightBad();
+  const f = p.data;
+  const base = { text: f.text, today: f.today };
+  const gates: (MarketingGateResult | MarketingPreflightRefusal)[] = [
+    marketingPreflightClaims({ ...base, ...obj(f.claims) }),
+    marketingPreflightOffers({ ...base, ...(f.offer === undefined ? {}
+      : { offer: f.offer }) }),
+    marketingPreflightPolicy({ ...base, ...obj(f.policy) }),
+  ];
+  if (f.kind === "creator-post") gates.push(f.endorsement === undefined
+    ? missing("endorsement", "The creator's return and permit")
+    : marketingPreflightEndorsement({ ...base, ...obj(f.endorsement) }));
+  if (f.kind === "message") gates.push(f.consent === undefined
+    ? missing("consent", "The list's basis and record")
+    : marketingPreflightConsent({ today: f.today, ...obj(f.consent) }));
+  const done = gates;
+  if (done.some((g) => !g.ok)) return marketingPreflightBad();
+  const ok = done as MarketingGateResult[];
+  const outcome = ok.some((g) => g.outcome === "hold") ? "hold"
+    : ok.some((g) => g.outcome === "person") ? "person" : "pass";
+  return { ok: true, outcome, gates: ok, note: MARKETING_PREFLIGHT_NOTE };
+}

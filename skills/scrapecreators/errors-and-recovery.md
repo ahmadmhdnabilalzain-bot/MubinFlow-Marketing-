@@ -24,8 +24,8 @@ Verified: 2026-12-10
 - 422: Instagram post-count when only an estimate exists and
   `allow_estimated` is not true; uncharged. [S3]
 - 429 and timeouts: not documented as a vendor limit (none is
-  enforced); a 429 may come from the Firecrawl layer or a network
-  edge. Wait 90 seconds, retry once. [S1][judgment]
+  enforced); a 429 may come from a network edge. Wait 90 seconds, retry
+  once. [S1][judgment]
 - 500 and 503: server or upstream failure; try later; usually
   uncharged. `require_play_counts` turns a missing counter into an
   uncharged 503. [S1][S3]
@@ -35,8 +35,7 @@ Verified: 2026-12-10
 - Many failures cost 0 credits, but not all: the Instagram HTTP 200
   placeholders cost 1; an empty profile-videos page costs 1; a
   timed-out call that the provider finished may have charged. [S1][S3]
-- Read `credits_charged`; where the route omits it (Firecrawl), read
-  the Firecrawl meter before and after.
+- Read `credits_charged` on every call.
 
 ## Decision table
 
@@ -57,16 +56,13 @@ Verified: 2026-12-10
   exist.
 - A cursor from one response rejected on another: restart from
   page one with fixed filters. [S8]
-- A route returns fewer options than the vendor's page: use the
-  options in the contract and report the gap (firecrawl-route.md).
 
 ## Retrying safely
 
 1. Retry only network errors, 500, 503 and documented transient
    restrictions; once, after a pause; at most twice per call.
-2. Use the same `requestId` on the Firecrawl route for the same call.
-3. Never loop on a charged empty result.
-4. Save the failing request (without the key) in the run record, so
+2. Never loop on a charged empty result.
+3. Save the failing request (without the key) in the run record, so
    a person or the vendor can reproduce it.
 
 ## What to send the vendor

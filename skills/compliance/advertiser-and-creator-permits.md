@@ -1,6 +1,6 @@
 # Permits for advertisers, creators and influencers
 
-Verified: 2026-12-06
+Verified: 2026-12-11
 
 Use before briefing, paying or gifting a creator, before an employee or
 founder posts for the brand, and when a client asks "do we need a
@@ -29,8 +29,8 @@ licence to post?". Rules here changed in 2025 and 2026; check dates.
 - The issuing body is the NMA, which took over the Media Council's
   functions from 1 January 2026 [S10][S5]. The press and many guides
   still say "UAE Media Council".
-- The decision basis cited in commentary is Chairman's Decision No. 3
-  of 2025 [unverified].
+- Per the NMA guide, the legal basis is Decision No. 3 of 2025 and
+  Federal Decree-Law No. 55 of 2023 on Media Regulation [S172].
 
 ## Who needs the permit
 
@@ -55,48 +55,68 @@ licence to post?". Rules here changed in 2025 and 2026; check dates.
 
 ## Conditions, fees and timing
 
-The two sources conflict. The regulator's own page [S4] is first and
-governs; the law-firm note [S7] is secondary. Confirm before quoting.
+Read on the NMA pages and guide on 11 Dec 2026 [S171][S172][S184].
+The law-firm note [S7] is secondary; where it differs, the NMA text
+governs.
 
-- NMA page [S4], re-read 2026-12-06: the permit lasts one year for
-  citizens and residents, renewable, and three months for visitors,
-  renewable [S4].
-- Requirements on that page [S4]: the applicant is at least 18, and
-  the Authority may exempt certain age groups; good conduct and no
-  past media-content violation; citizens and residents hold a trade
-  licence to practise electronic media from the relevant authority.
-- Visitors [S4]: a visiting advertiser registers through a licensed
-  advertising or talent-management agency approved by the NMA. The
-  visitor permit is valid for up to three months and may be extended
-  for a similar period [S4].
-- Law-firm note [S7], which adds items the page does not show: a
-  police-cleared certificate of good conduct [unverified].
-- Apply on the NMA online portal; usually issued within a few working
-  days once documents are in order [S7].
-- Fee: free for three years for citizens and residents who registered
-  before the deadline; AED 1,000 annual renewal from year four. This
-  conflicts with the one-year term on the NMA page [unverified].
-- Visitors: AED 500 for three months [unverified].
-- Holders must display the permit number clearly on their accounts,
-  publish ads only through accounts registered and linked to the
-  permit, not let anyone else advertise through the account, comply
-  with media content standards, and get any sector approval the law
-  requires before publishing [S4]. Page re-read 2026-12-10; it matches
-  this file.
-- Holders must also make sure the advertiser is not a fake company or
-  a person using a pseudonym, and that the deal does not run through a
-  bank account with a fictitious or fraudulent identity [S4]. Ask the
-  advertiser for its trade licence before the creator signs.
+- Term: one year for citizens and residents, renewable. Visitors three
+  months, extendable to a maximum of six. A permit lapses if not
+  renewed within 30 days after expiry [S171][S172].
+- Eligibility: age 18 or over, with some age exceptions; good conduct;
+  no earlier media-standards breach; citizens and residents hold a
+  trade licence for electronic media; the applicant completes the
+  Authority's training programme and owes it no money [S171][S172].
+- Visitors register through a licensed, approved advertising or talent
+  agency, which takes legal responsibility under the contract [S171].
+- Fee: free for the first three years for individuals, then AED 1,000
+  (service page [S171]); the three-year exemption is in Article 5 of
+  Cabinet Resolution 41 of 2025 [S178]. The visitor permit is AED 500
+  on a search listing only; that page was not opened [unverified]. The
+  guide's fee table did not extract as text [S184].
+- Decision time: 3 working days [S171]. The guide treats an application
+  with no decision after 15 working days as rejected [S172].
+- Holder duties [S171][S172]: follow the content standards; show the
+  permit number on the account; advertise only from the registered
+  account; let nobody else use it; check that advertisers are real, not
+  a fake company or a pseudonym, and that the deal does not run through
+  an account with a fictitious identity. The guide adds an annual
+  report of published ads at renewal and a tax registration [S172].
+  Ask the advertiser for its trade licence before the creator signs.
+- Sector approval: real estate, health, finance, education and food ads
+  need prior approval from the relevant authority [S172][S177].
+- Brands hiring a person must use a permit holder from the Council's
+  public list and sign a written agreement; agencies keep records for
+  three years [S172]. The list's address and format were not read.
+- Cancel or suspend: the Council may cancel or suspend a permit for
+  breach of conditions, content that breaks the standards or false
+  application information [S171].
 - The exemption for posts about your own business covers only
   individuals advertising their own products or services, or those of a
   company they own, on personal accounts [S4]. A brand account or a
   post for another brand is outside it.
-- Deadline history: announced mid-2025 with an October 2025 deadline,
-  later moved to 31 January 2026 [S7]. Press says 1 February 2026
-  was the first day of enforcement [unverified].
-- Fees for licences and permits are set by Cabinet resolution under
-  Article 26 [S1]; Resolution 41 of 2025 updated them [S8]. Its text
-  was not opened.
+- Official dates found: Executive Regulation in effect 31 Oct 2024;
+  penalty resolution 42 of 2025 in effect 29 May 2025 [S177][S176].
+  A permit-specific enforcement date was not found on an official
+  page. Press reports give 1 February 2026; that is a press date, not
+  an official one, and it is unverified [S7][S184]. Do not state it as
+  official.
+- Deadline history from the law-firm note: an October 2025 deadline,
+  later moved to 31 January 2026 [S7]. Not found on an official page.
+
+## Disclosure duty and label
+
+- Article 33(7) of the Executive Regulation: the advertiser "shall
+  clearly disclose any financial return he receives" where an advert
+  promotes or endorses a product or service, directly or indirectly.
+  The Arabic text (المادة 33، البند 7) prevails over the English
+  [S177][S184].
+- Article 33(6): ads must be clearly identified and kept distinct from
+  editorial content [S177].
+- Fixed label wording (a mandatory tag or hashtag): not found on an
+  official page. The guide asks for the permit number to be shown and
+  says no more about wording [S172][S184]. Use a clear "Ad" or
+  "إعلان" as good practice [judgment], and say it is not a prescribed
+  wording.
 
 ## Who can hold it, and how an agency checks
 
@@ -118,8 +138,8 @@ governs; the law-firm note [S7] is secondary. Confirm before quoting.
   trade licence has media activities [S160]. This answers the agency
   question: a talent agency's own licence does not become the creator's
   permit, and a visitor route needs an agency the Council approved.
-- No public look-up where a brand can type a permit number and see a
-  result was found [unverified]. The checks open to an agency are:
+- A type-a-number look-up was not found [unverified]; the guide
+  names a public list of holders [S172]. The checks open to an agency:
   1. the permit number is shown on the profile the campaign will use
      [S4]; done when a dated screenshot is on file;
   2. the creator's trade or freelancer licence shows a sole
@@ -131,25 +151,37 @@ governs; the law-firm note [S7] is secondary. Confirm before quoting.
      approval; done when both are written in the brief;
   5. where doubt remains, ask the NMA by its official channel and keep
      the reply. [judgment]
-- Re-check at renewal: the term on the NMA page is one year for
-  residents [S4]; law-firm notes say otherwise [S7], so diarise the
-  earlier date. [judgment]
+- Re-check at renewal: the term is one year for residents [S171];
+  a permit lapses 30 days after expiry [S172]. Diarise the expiry.
+  [judgment]
 
-## Penalties: say little
+## Penalties
 
-- Cabinet Decision 42 of 2025 has Table 1 for licensing breaches, with
-  administrative fines for unauthorised media activity starting at AED
-  5,000 and rising for repeats, and Table 2 for content standards. A
-  grievance against a penalty is filed within 15 days [S161]. The row
-  for posting without a permit was not read; quote no figure.
+Cabinet Resolution 42 of 2025, Table 1, fines in AED. Source: the
+portal's English table [S176], checked against the Arabic table in the
+Council's PDF [S184]. Fines double on a repeat within one year
+(Article 3). A grievance is filed within 15 days [S161].
 
-- Law: Article 23 sanctions run from a warning to a fine of AED 1,000
-  to 1,000,000, doubled for repetition up to AED 2,000,000, plus
-  closure and cancellation [S1].
-- For posting without a permit, sources disagree: one reports fines up
-  to AED 10,000 [S7]. The relevant row of Resolution 42 of 2025 was not
-  opened. Quote no figure for this offence to clients; say that fines
-  exist and that the regulator can also suspend or cancel permits.
+| Row | Violation (summary) | 1st | 2nd | 3rd |
+|---|---|---|---|---|
+| 1 | Media activity without licence or permit | 10,000 | 40,000 | |
+| 11 | Social media ad content, no permit | Warning | 20,000 | 50,000 |
+| 12 | Continuing after permit expires | 10,000 | 20,000 | |
+| 13 | Breaching Chairman Decision 9/2024 | Warning | 10,000 | |
+| 14 | Advert shown without body's approval | 10,000 | | |
+| 15 | Breaching Article 33 ad conditions | 20,000 | 50,000 | |
+
+- Row 1: if not fixed within 30 days of notice, closure applies.
+- Rows 14 and 15 second-offence cells were read from a text extract
+  only; check the PDF before quoting them [S184].
+- Content-standard fines are in Table 2, not read here.
+- Decision No. 9 of 2024 sets the permit conditions; its text was not
+  found on nma.gov.ae, u.ae or uaelegislation.gov.ae [S184].
+- The law itself (Article 23) runs from a warning to AED 1,000 to
+  1,000,000, doubled for repetition up to AED 2,000,000, plus closure
+  and cancellation [S1].
+- Say to clients that fines exist and the regulator can suspend or
+  cancel a permit. Quote a figure only with this table and its date.
 
 ## Emirate and free zone level
 

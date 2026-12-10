@@ -1,0 +1,35 @@
+# Lines kept apart
+
+Use for what is listed beside the sheet total, at what it costs the
+agency, never multiplied by five (owner, LEDGER 4ch).
+
+## The four
+- The client's ad spend, paid by the client direct to the platform.
+- Permits and licences from authorities (a filming permit, a media
+  permit).
+- Third-party licences: music, stock, fonts, creator rights.
+- Printing.
+
+## Rules
+- At cost and outside the total: the price is cost x 5 plus these at
+  cost, shown separately in the proposal.
+- By default a package uses the agency's own services (Higgsfield,
+  ElevenLabs and the like), so it has no licence line. Add one only
+  when the client asks for something that needs a licence. Done when
+  the sheet says "none" or names the request that needs it.
+- A quote from the supplier or authority is the cost; no estimate
+  without one. If none exists, write the line `[unverified]` and ask
+  the Account Manager to obtain it.
+- Never fold a licence into a service line to avoid a second line.
+
+## Worked
+A client asks for a licensed song in a film: Account Manager gets the
+licence quote, AED 1,800; the sheet lists it at AED 1,800 apart. The
+Seedance and voice lines are unchanged.
+
+## When the standard move is wrong
+Ad spend in the package fee (a managed-spend retainer): still listed
+apart; the fee is not on the sheet.
+
+Guidance for marketers, not legal advice; confirm with the regulator
+or counsel before acting.

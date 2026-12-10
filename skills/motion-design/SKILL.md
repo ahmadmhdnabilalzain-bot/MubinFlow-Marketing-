@@ -147,4 +147,6 @@ only a person can confirm is marked. A reviewed render has a fault list
   calls seven to twelve.
 - [Feedback notes](feedback-notes.md): read when writing review
   notes on a motion piece.
+- [Repository patterns](repo-patterns.md): read for a generated motion
+  film from a look, a scroll-driven page, or a gated multi-shot film.
 - [Sources](sources.md): read when a claim needs checking.

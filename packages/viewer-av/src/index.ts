@@ -9,3 +9,18 @@ export { fetchHttp, type Http, type HttpReply, type HttpRequest }
 export { GEMINI_RELAY_ENV, geminiRelay, viaRelay } from "./relay";
 export { estimateMicros } from "./cost";
 export * from "./source";
+export {
+  askBody, depth, responseFormat, type AskOptions,
+} from "./schema-ask";
+export {
+  check, parseAnswer, readAs, type Read, type Schema,
+} from "./schema-check";
+export {
+  MAX_SCHEMA_DEPTH, structured, type Seams, type Structured,
+} from "./schema-call";
+export {
+  DEFAULT_RETRY, retryable, tryHard, waitMs, type RetryPolicy,
+} from "./retry-policy";
+export {
+  MORE_PRICES, priceRecord, rowFor, stale, type PriceRecord,
+} from "./retry-price";

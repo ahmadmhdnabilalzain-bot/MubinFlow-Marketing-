@@ -20,5 +20,6 @@
 ### Q4. How many hashtags does the agency use on Instagram, and what
   is the ceiling?
 - answer: Working rule 3 to 5 relevant hashtags [judgment], from
-  secondary guides; the ceiling is 30 [S38]. Never fill the ceiling.
+  secondary guides; Instagram's limit is 5 a post [S126]. Never
+  go above 5.
 - file: skills/platform-specs/organic/instagram.md

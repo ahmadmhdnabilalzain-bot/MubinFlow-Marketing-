@@ -16,7 +16,8 @@ compression framework.
 
 1. Freeze the source: version it, flatten nothing, save to
    `02-source`.
-2. Build the export matrix: one row per placement and language with
+2. Build the export matrix: one row per placement and language, every
+   row from the same signed-off piece, with
    pixel size, format, profile, weight cap. Done when every row has a
    target from `platform-specs` or the print spec.
 3. Export from source with a script where more than ten files are

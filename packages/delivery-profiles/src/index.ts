@@ -39,3 +39,35 @@ export const getProfile = (id: string): DeliveryProfile | undefined =>
 export const profilesFor = (platform: string, placement?: string) =>
   PROFILES.filter((p) => p.platform === platform
     && (placement === undefined || p.placement === placement));
+
+export { COPY_LIMITS } from "./copy-data";
+export { COPY_SOURCES } from "./copy-sources";
+export * from "./copy-types";
+export {
+  copyCounts, copyLength, hasArabic, hashtagsIn, mentionsIn,
+  offsetAtCount, X_LINK_WEIGHT, type Counts, type Span,
+} from "./copy-count";
+export {
+  ARABIC_MARGIN, checkCopy, checkCopyFor, getCopyLimit,
+  type CopyRefusal, type CopyResult,
+} from "./copy-check";
+export * from "./captions-types";
+export { captionLimits, LIMITS_TALL, LIMITS_WIDE } from "./captions-limits";
+export { directionOf, readLength, splitLines } from "./captions-text";
+export { buildCues, groupWords } from "./captions-build";
+export { assertCaptions, checkCues } from "./captions-check";
+export { stamp, toSrt, toVtt } from "./captions-write";
+export { burnInPlan, type BurnPlan, type PlanItem } from "./captions-plan";
+
+export * from "./dooh-types";
+export { DOOH_SOURCES } from "./dooh-sources";
+export { DOOH_PROFILES, getDoohProfile } from "./dooh-data";
+export {
+  checkDoohFile, checkDoohMeasured, type DoohCheck,
+} from "./dooh-check";
+export {
+  ARABIC_LETTER_MARGIN, capHeightPx, checkLegibility, CONTRAST_FLOOR,
+  CONTRAST_OUTDOOR, contrastRatio, LETTER_BANDS, letterNeed,
+  physicalCm, pixelsPerMetre, resolutionFor,
+  type LetterNeed, type TextInput, type TextVerdict,
+} from "./dooh-legibility";

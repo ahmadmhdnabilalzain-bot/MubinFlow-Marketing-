@@ -65,8 +65,8 @@ start of the month plan. Diagnose and act.
 
 Launch gate for a new Meta account for Daleel: the business sits
 under the freelancer's personal profile, one admin logs in with a
-shared password, nine conversion events are configured, and the
-match-quality score reads 4.1.
+shared password, nine conversion events are configured (the team
+wants them ranked), and the match-quality score reads 4.1.
 
 ## Scenario CU11: guaranteed buy behind
 

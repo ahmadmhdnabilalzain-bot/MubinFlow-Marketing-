@@ -70,6 +70,8 @@ Status and Channels have no developer spec; see the end.
   Utility, authentication and service stay on Cloud API [S87].
 - Service messages (after 1,000 a month per number) and utility
   messages inside the window are charged from 1 October 2026 [S86].
+  Unresolved (pricing page read 11 Dec 2026): the site says service
+  messages are not charged, yet the card lists AED 0.0576.
 - Meta changes prices only on 1 January, 1 April, 1 July and
   1 October [S86].
 Rates and the cost model sit in the CRM and email pack's WhatsApp

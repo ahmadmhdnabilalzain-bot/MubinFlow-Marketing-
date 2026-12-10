@@ -26,6 +26,7 @@ import { MarketingMediaMakeInput } from "./marketing-tools-make";
 import { MarketingFilmFinishInput } from "./marketing-tools-finish";
 import { MarketingPublicReadInput } from "./marketing-tools-public";
 import { MarketingSiteSpeedInput } from "./marketing-tools-speed";
+import { MarketingAdMathInput } from "./marketing-tools-admath";
 import { MarketingTargetsProjectInput } from "./marketing-tools-targets";
 import {
   MarketingAlarmAnswerInput, MarketingLearningNoteInput,
@@ -401,6 +402,15 @@ export const MARKETING_TOOLS = {
     description: "The hours to post on for a platform, computed in "
       + "Gulf time, and the route that gave them. Only the social "
       + "media manager may." },
+  ad_math: { input: MarketingAdMathInput,
+    description: "Do the arithmetic of paid work with the engine, never "
+      + "by hand: break-even cost per result and ROAS, a budget-to-"
+      + "results forecast with a range, pacing, test size, the smallest "
+      + "effect and significance, a plan's sums; and check a UTM link, "
+      + "a campaign, ad or email name, or an event name. Name the "
+      + "calculation and give its figures. Only the PPC specialist, the "
+      + "performance lead, the marketing analyst and the CRO "
+      + "specialist may." },
 } as const;
 
 /** The name of one of the tools. */

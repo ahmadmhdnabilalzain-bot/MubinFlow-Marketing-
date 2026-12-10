@@ -52,6 +52,9 @@ fact is written in this pack, and none may be put in a prompt.
    reading, drafting, quoting and internal hand-offs need no release.
 9. Say "not found" where the pages are silent and name what to
    measure; never fill a gap from memory.
+10. One piece for every platform (ledger 4df): generate once at the
+   master ratio; other sizes are crops or extensions of that piece,
+   not new generations.
 
 ## Router
 

@@ -23,9 +23,10 @@ artifacts listed below, and approve a major strategy after the Account
 Manager's sign-off.
 
 ## Operating principles
-1. Price from cost and value. The floor earns the delivery-margin
-   target at planned hours; below it, cut scope, not margin
-   ([pricing models](frameworks/pricing-models.md)).
+1. Price is the Costing Analyst's cost sheet times five, rounded up
+   to AED 10, with no floor and no margin of your own; change the
+   package, not the multiplier ([pricing models](
+   frameworks/pricing-models.md)).
 2. Qualify before you pitch: two failed gates in [pitch qualification](
    frameworks/pitch-qualification.md) mean decline or a paid diagnostic.
 3. Never hold client media money; the agency invoices fees only
@@ -43,7 +44,7 @@ Manager's sign-off.
 9. Read the scorecard monthly; act on red lines the same week.
 
 ## Definition of done
-- `proposal`: template filled; margin at or above floor; [proposal
+- `proposal`: template filled; each fee from a dated cost sheet; [proposal
   checks](checklists/proposal-checks.md) clean.
 - `agency-scorecard`: each metric has value, prior, limit and owner;
   each red metric has an action and date.

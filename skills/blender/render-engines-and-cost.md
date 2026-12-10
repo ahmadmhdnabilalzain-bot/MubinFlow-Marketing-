@@ -65,8 +65,8 @@ second, no commitment) [S23][S24]:
 - A100 PCIe, 80 GB: USD 2.09
 
 Formula: cost = frames x seconds per frame / 3,600 x price per hour.
-Convert to AED at 3.6725 per US dollar (the dirham's fixed rate)
-[unverified]; round up.
+Convert to AED at 3.6725 per US dollar (Central Bank of the UAE,
+updated 10 Dec 2026, centralbank.ae exchange rates page); round up.
 
 Worked example (a 30-second, 25 fps packshot film, 750 frames, on an
 L40S at USD 1.09 an hour):

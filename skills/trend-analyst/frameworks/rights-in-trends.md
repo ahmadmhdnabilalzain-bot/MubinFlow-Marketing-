@@ -53,10 +53,10 @@ brand's material as part of a ride.
   advertiser permit, and the permit number shows on the account
   before advertising [S12][S14]. The permit was set under Federal
   Decree-Law 55 of 2023 [S13].
-- Sources differ on which authority issues it now: the Media Council
-  was named first; one law firm names the National Media Authority
-  as the regulator that took over [S13]. Check the official portal
-  and say which in the note.
+- The issuer is the National Media Authority, which took over from the
+  Media Council (NMA pages, read 11 Dec 2026, `docs/research/
+  local-reads.md` section 1). Older sources say "Media Council"; read
+  that as the NMA.
 - Exemptions reported: people promoting their own business, and
   under-18s in approved educational, cultural, sports or awareness
   activities [S14]. The client's own staff on the client's account is

@@ -107,7 +107,8 @@ Playbooks:
 - [Cut to voice and music](playbooks/cut-to-voice-and-music.md): read
   when a film has a voice or a track.
 - [Words and captions](playbooks/words-and-captions.md): read for text.
-- [Versions and cover](playbooks/versions-and-cover.md): read per platform.
+- [Versions and cover](playbooks/versions-and-cover.md): read for each
+  size, length and language.
 - [Cut for continuity](playbooks/cut-for-continuity.md): read for a
   film of several generated shots with returning people, products, places.
 - [Hide or expose a fault](playbooks/hide-generated-faults.md): read

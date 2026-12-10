@@ -3,8 +3,8 @@ name: scrapecreators
 description: >-
   Shared mastery pack for ScrapeCreators, the paid API that reads public
   posts, reels, comments, profiles, transcripts and ads from Instagram,
-  TikTok, Facebook, X, YouTube, LinkedIn and more, reached through
-  Firecrawl, plus the ad-library sources beside it. Covers every
+  TikTok, Facebook, X, YouTube, LinkedIn and more, reached through the
+  vendor's own API, plus the ad-library sources beside it. Covers every
   endpoint family, parameters, credit cost, caching, pagination, error
   codes, failure modes, data-reading traps, terms and privacy limits,
   the product's adapter and its gaps, and recipes for competitor, trend
@@ -75,11 +75,9 @@ is marked a single read.
 - [How the API works](how-the-api-works.md): read first: base address,
   auth, envelope, cache, status codes, concurrency, storage.
 - [Credits and costs](credits-and-costs.md): read before any paid
-  call or batch: pack prices, cost per endpoint, the Firecrawl rate.
-- [Routes by need](routes.md): read to choose Firecrawl or the
-  vendor's own API for followers, posts, comments, ads, transcripts.
-- [The Firecrawl route](firecrawl-route.md): read when calling through
-  Firecrawl: capability names, options, discovery, pricing, limits.
+  call or batch: pack prices, cost per endpoint.
+- [Routes by need](routes.md): read to match a need (followers,
+  posts, comments, ads, transcripts) to the endpoint that serves it.
 - [The product's adapter](adapter.md): read when changing or using the
   public-figures port: the direct-API build and what is not served yet.
 - [Instagram](instagram.md): read for profiles, posts, reels, comments.

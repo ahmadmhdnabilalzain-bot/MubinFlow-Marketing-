@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 Where the code lives: `packages/public-provider`. It serves the port
 `MarketingPublicFigures` for `tiktok`, `instagram` and `facebook`
-through the vendor's own API (route D), off unless a key is stored.
+through the vendor's own API, off unless a key is stored.
 The owner dropped Apify (`LEDGER.md` 4bu); the Apify build is
 removed. The direct key is not yet released, so no live call has
 been made.
@@ -50,7 +50,6 @@ field names where cited):
 
 - `followers`, `following`, `verified`, `nameData` (Instagram):
   `/v1/instagram/profile` or `/v1/instagram/basic-profile`. [S3]
-  Not in the Firecrawl catalogue (firecrawl-route.md).
 - `postCount` (Instagram): `/v1/instagram/profile/post-count`, exact
   unless Instagram abbreviates over 10,000 posts; an estimate needs
   `allow_estimated=true` and is flagged `is_estimated`. [S3]
@@ -73,20 +72,16 @@ field names where cited):
 
 ## Gaps and decisions
 
-- No profile on the Firecrawl route: either the adapter reads
-  posts only and names every account figure in `notRead`, or a
-  person approves a second route for profiles (an index provider or
-  a direct vendor key). Do not invent a follower count from a post
-  `user` object without measuring it.
+- Profiles: read them through the profile endpoints above. A
+  figure that was not read goes in `notRead`; do not invent a
+  follower count from a post `user` object without measuring it.
 - Platforms: the port serves three. X, YouTube and LinkedIn are
   not in `SERVED` and the contract's platform list must grow before
   they are returned.
-- Price table: done for the direct route (credits per endpoint at
-  USD 0.00188, read day, freshness guard). A Firecrawl route would
-  double the credits and is not built.
-- Spend: on the direct route `credits_charged` is read per call and
-  settles `spentMicros()`; on a Firecrawl route it is omitted and the
-  product's meter must read Firecrawl's usage.
+- Price table: done (credits per endpoint at USD 0.00188, read day,
+  freshness guard).
+- Spend: `credits_charged` is read per call and settles
+  `spentMicros()`.
 - Pagination: posts come in pages of different sizes (Instagram 12 or
   more, Facebook 3, TikTok about 30); `complete` is true only when
   the cursor says no more and the since-date was reached

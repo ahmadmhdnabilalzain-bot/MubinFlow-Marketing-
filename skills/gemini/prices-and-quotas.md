@@ -2,7 +2,8 @@
 
 Verified: 2026-12-10. Pages: [S3][S7][S8][S13]. Prices are USD, paid
 tier, standard rate, per million tokens unless stated. AED figures use
-the pegged rate 3.6725 per USD [unverified].
+the pegged rate 3.6725 per USD (Central Bank of the UAE, updated 10
+Dec 2026).
 
 ## Omni 1.2 Flash
 

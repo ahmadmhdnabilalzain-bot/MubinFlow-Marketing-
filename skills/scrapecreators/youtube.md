@@ -14,7 +14,7 @@ Public, logged-out YouTube. Age-restricted videos return 403
 - Channel videos `GET /v1/youtube/channel-videos`: `channelId` or
   `handle`, `sort` latest or popular, `continuationToken`,
   `includeExtras` (like and comment counts and description; the
-  vendor says the error rate is higher with it). [S14]
+  vendor says the error rate is higher with it). [S3]
 - Shorts, playlists, lives, community posts and channel search have
   their own endpoints. [S2]
 - Video or short `GET /v1/youtube/video`: `url`, `language`.
@@ -28,7 +28,7 @@ Public, logged-out YouTube. Age-restricted videos return 403
 - Search `GET /v1/youtube/search`: `query`, `uploadDate`, `sortBy`
   (relevance or popular only; other values give 400), `type`
   (plural: videos, shorts, channels, playlists), `duration`,
-  `region`, `continuationToken`, `includeExtras`. [S14]
+  `region`, `continuationToken`, `includeExtras`. [S3]
 - Hashtag search, typeahead, trending shorts, video sponsors. [S2]
 - Comments `GET /v1/youtube/video/comments`: `url`, `order` top or
   newest, `continuationToken`. "Limited to approximately 1,000 top

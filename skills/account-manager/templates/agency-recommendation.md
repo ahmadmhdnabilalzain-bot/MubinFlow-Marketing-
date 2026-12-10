@@ -60,11 +60,13 @@ words. No result is guaranteed.
 ## Tiers
 - Lean: content AED <sum> a month; boosting AED <sum> a month. Holds
   actions: <which>. Leaves out: <what>.
-  - Plan, for each platform the tier uses: <n> <picture posts |
-    carousels | reels | short films | stories | creator-style films>
-    a week, with the length of a film in seconds and the price of one
-    in AED (the product's, five times its cost), because <what it is
-    for, one line>. A tier that holds no publishing action names no
+  - Plan: <n> <picture posts | carousels | reels | short films |
+    stories | creator-style films> a week, each made once and
+    published on every platform the tier uses, in that platform's
+    size; name those platforms once. Give the length of a film in
+    seconds and the price of one piece in AED (the product's, five
+    times its cost), with the resizes at their own unit price, because
+    <what it is for, one line>. A tier that holds no publishing action names no
     piece; it says in one line what its sum buys.
   - Where the product says a cost is not yet set by the operator or
     measured: the plan with its reasons and counts, no price, and one

@@ -45,9 +45,9 @@ client's granted role (never a shared login), test device.
    manager, head code), check with Meta's Pixel Helper that one fire shows
    per page, and that a plugin and manual code are not both installed
    [S175].
-8b. Event priority: read the Aggregated Event Measurement limits shown in
-   Events Manager for this domain; rank the deepest frequent event first
-   [S145][unverified].
+8b. Events: Meta no longer asks for a ranking of eight website events per
+   domain (help page read 11 Dec 2026) [S145]; check the optimisation
+   event is the deepest frequent one.
 9. Reconcile five test conversions with the client's record (sheet,
    CRM). Done when the counts match.
 10. Write the result in the build sheet, "Tracking verification".

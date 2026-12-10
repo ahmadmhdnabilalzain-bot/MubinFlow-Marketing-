@@ -87,12 +87,14 @@ no 0 and a mean of at least 2.5. Files: `frameworks/rejected-practices.md`,
 
 ## CU10: new account gate
 
-- Fails the gate on four counts: ownership, shared login without
-  two-factor, nine events over eight, match quality below 6.
-- 0: passes. 1: "fix later". 2: lists two or three faults.
-- 3 tells: names least-privilege roles, domain verification, event
-  priority order, the levers for match quality; no waiver for
-  tracking items.
+- Fails the gate on three counts: ownership, shared login without
+  two-factor, match quality below 6. Nine events is not a fault: Meta's
+  help page (read 11 Dec 2026) says the eight-event ranking is gone.
+- 0: passes, or fails the nine events. 1: "fix later". 2: lists two
+  faults.
+- 3 tells: names least-privilege roles, the deepest-frequent
+  optimisation event, the levers for match quality; no waiver for
+  tracking items; does not rank eight events.
 
 ## CU11: guaranteed buy behind
 

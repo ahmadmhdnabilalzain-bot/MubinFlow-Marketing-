@@ -693,6 +693,91 @@ pages refused automated access; every Adobe fact is tagged
   read, no Canva page `[unverified]`
 
 ## S72
+- title: Motion Design skill: ten looks, adaptation and review method
+- publisher: cth9191 (github.com/cth9191/motion-design; no licence, the
+  prompts are from a Higgsfield article)
+- url: https://github.com/cth9191/motion-design
+- published: 2026-09-06
+- retrieved: 2026-12-10
+- tier: X
+- supports: preset list, one-film-per-request method, shot map, meaning
+  test, close recreation, review and correction table, default delivery
+
+## S73
+- title: scroll-cinematic skill and templates
+- publisher: Z. Trabzada (github.com/zubair-trabzada/scroll-cinematic-claude;
+  no licence file)
+- url: https://github.com/zubair-trabzada/scroll-cinematic-claude
+- published: 2026-06-10
+- retrieved: 2026-12-10
+- tier: X
+- supports: canvas image-sequence scrub, frame counts and sizes, sticky
+  stage height, gotchas, moderation retry, colourway hue shift
+
+## S74
+- title: GPT-6 Astra 10K Websites: desktop build and mobile prompts
+- publisher: B. Slodyczka (github.com/Barty-Bart/gpt-6-astra-10k-websites;
+  no licence file)
+- url: https://github.com/Barty-Bart/gpt-6-astra-10k-websites
+- published: 2026-09-07
+- retrieved: 2026-12-10
+- tier: X
+- supports: visual story table, transition beats, piecewise scroll pacing,
+  frame loading rules, page rules, mobile composition, frame command
+
+## S75
+- title: Film Studio Skills (seven gated skills for AI film production)
+- publisher: Machina (github.com/machina-exm/film-studio-skills; no
+  licence file)
+- url: https://github.com/machina-exm/film-studio-skills
+- published: 2026-08-14
+- retrieved: 2026-12-10
+- tier: X
+- supports: step order, shot cards, reference board, asset passport,
+  stress test, lock gate, fifteen-block shot prompt, iteration rules
+
+## S76
+- title: OrkasVideoStudio
+- publisher: Orkas (github.com/Orkas-AI/Orkas-VideoStudio, MIT)
+- url: https://github.com/Orkas-AI/Orkas-VideoStudio
+- published: 2026-12-10
+- retrieved: 2026-12-10
+- tier: X
+- supports: HTML scene timeline with named text slots, local render,
+  stills that move, advertising craft rules
+
+## S77
+- title: Higgsfield skills: higgsfield-websites scroll-scrub and wow catalogue
+- publisher: Higgsfield AI (github.com/higgsfield-ai/skills, MIT)
+- url: https://github.com/higgsfield-ai/skills/tree/main/higgsfield-websites
+- published: 2026-11-05
+- retrieved: 2026-12-10
+- tier: P
+- supports: footage contract for scrubbed film, journey shapes, seam
+  rule, delivery budget, technique catalogue, anti-convergence ledger
+
+## S78
+- title: Higgsfield AI Prompt Skill: motion-design and vibe-motion skills
+- publisher: O-Side Media (github.com/OSideMedia/higgsfield-ai-prompt-skill,
+  MIT, archived November 2026)
+- url: https://github.com/OSideMedia/higgsfield-ai-prompt-skill
+- published: 2026-11-18
+- retrieved: 2026-12-10
+- tier: X
+- supports: smooth and fast flows, storyboard sheet, logo-hold rule,
+  code-made motion graphics versus generated film
+
+## S79
+- title: ai-video-generator-claude (ten Seedance 2.0 prompt skills)
+- publisher: R. Knox (github.com/rediumvex/ai-video-generator-claude, MIT)
+- url: https://github.com/rediumvex/ai-video-generator-claude
+- published: 2026-08-11
+- retrieved: 2026-12-10
+- tier: X
+- supports: hook patterns by format, platform timing notes, luxury and
+  software video rules
+
+## S80
 - title: Higgsfield public sample "The Fall" (the owner's reference)
 - publisher: Higgsfield
 - url: https://higgsfield.ai/s/d1NjFzX9VVY
@@ -701,7 +786,7 @@ pages refused automated access; every Adobe fact is tagged
 - tier: P
 - supports: the anchor film and its prompt structure; habits that carry over
 
-## S73
+## S81
 - title: Higgsfield community generations, animation and motion samples
 - publisher: Higgsfield
 - url: https://higgsfield.ai/community/generations
@@ -711,7 +796,7 @@ pages refused automated access; every Adobe fact is tagged
 - supports: 125 animated and 24 motion-graphics clips viewed by Gemini flash;
   patterns and fault counts in `docs/benchmarks/higgsfield-samples-*.md`
 
-## S74
+## S82
 - title: Higgsfield effects and marketing studio pages (preset samples)
 - publisher: Higgsfield
 - url: https://higgsfield.ai/effects/examples/scrapbook-collage

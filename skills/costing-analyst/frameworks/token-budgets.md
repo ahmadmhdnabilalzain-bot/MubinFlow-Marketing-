@@ -1,0 +1,75 @@
+# Token counts
+
+Use to size Claude cost for each agent run. Tokens are counted from
+the playbook the agent runs, never guessed, and priced at the
+published rate ([rate card](rate-card.md)). Model: the one in
+`org/runtime.json`, Fable 5.2, USD 8 in and 40 out per million [S1].
+
+## Counting method
+1. Take the playbook the post type runs (the table names the task).
+   Steps = its numbered steps; each step is one model turn.
+2. Input of each turn = the pack's SKILL.md + the playbook + the
+   client brief + everything the run has written so far; the
+   frameworks and checklists the playbook links are added from the
+   second turn. No cache credit is taken (the published cache rates
+   [S1] are not assumed).
+3. Output of the run = the size of the output template the playbook
+   names (its artifact), spread evenly over the steps.
+4. Characters become tokens at 3 characters a token: prose in the
+   newer tokenizer yields about 30% more tokens than older ones [S1],
+   which puts English at about 3 characters. This conversion is the
+   one assumption; the counts are of characters in the real files on
+   the sheet date.
+5. Brief = the fixture client's section (667 tokens).
+6. Cost = (input x 8 + output x 40) / 1,000,000. One run is counted
+   once: the 90% first-time rate applies to generations, not to these
+   text runs ([retries](retries-and-rejects.md)).
+
+## Runs counted (sheet date 2026-12-10)
+- Copywriter, social captions: 10 steps, in 96,962, out 2,192, USD 0.863
+- Copywriter, reel scripts: 10 steps, in 122,436, out 2,192, USD 1.067
+- Arabic Editor, written copy: 9 steps, in 42,258, out 578, USD 0.361
+- Arabic Editor, voice script: 7 steps, in 31,375, out 578, USD 0.274
+- Gulf Arabic Reader, read a piece: 9 steps, in 53,145, out 578, USD 0.448
+- Creative Director, review decision: 9 steps, in 66,080, out 1,280, USD 0.580
+- Quality Reviewer, accept a picture: 7 steps, in 58,494, out 741, USD 0.498
+- Quality Reviewer, audit a film: 11 steps, in 125,566, out 988, USD 1.044
+- Social Media Manager, schedule: 8 steps, in 52,920, out 753, USD 0.453
+- Graphic Designer, plan a piece: 9 steps, in 65,175, out 1,714, USD 0.590
+- Graphic Designer, carousel: 10 steps, in 56,901, out 1,714, USD 0.524
+- Generation Specialist, picture: 7 steps, in 75,238, out 1,219, USD 0.651
+- Generation Specialist, full film: 11 steps, in 93,065, out 1,219, USD 0.793
+- Film Editor, rough cut: 12 steps, in 134,784, out 1,195, USD 1.126
+- Sound Designer, sound pass: 10 steps, in 76,101, out 1,275, USD 0.660
+- Colourist, grade generated: 8 steps, in 37,902, out 1,054, USD 0.345
+- Compositor, graphics over film: 7 steps, in 33,780, out 886, USD 0.306
+- Strategist, content pillars: 8 steps, in 84,085, out 771, USD 0.704
+- Analyst, monthly report: 10 steps, in 72,544, out 944, USD 0.618
+- Account Manager, monthly report: 8 steps, in 48,878, out 822, USD 0.424
+- Creative Director, direction: 10 steps, in 157,682, out 1,066, USD 1.304
+- Social Media Manager, calendar: 10 steps, in 97,763, out 1,626, USD 0.847
+- Operations Manager, cost control: 7 steps, in 75,767, out 1,265, USD 0.657
+
+## Posts and months built from the runs
+- Picture: Copywriter captions, Arabic Editor, Gulf Reader, Creative
+  Director, Quality Reviewer (picture), Social Media Manager, Graphic
+  Designer, Generation Specialist: USD 4.44.
+- Carousel: the same with the carousel Graphic Designer run: USD
+  4.38.
+- Film: Copywriter scripts, Editor (copy and voice), Reader, Creative
+  Director, Quality Reviewer (film), Social Media Manager, Generation
+  Specialist, Film Editor, Sound Designer, Colourist, Compositor: USD
+  7.46.
+- Month: Strategist, Analyst, Account Manager, Creative Director,
+  calendar, Operations Manager: USD 4.55.
+
+## Gemini film read (Gemini 4 Carbon, USD 4 in, 20 out per million)
+Input = the film at 100 tokens a second (20 s = 2,000) [S5] + the
+read method file; output = the film-review template. One read a film:
+3,115 in, 988 out = USD 0.032.
+
+## Failure modes
+- A playbook changes size: re-count on the sheet date.
+- Revision rounds the client asks for are a separate line with their
+  own count, never folded into these runs.
+- A new model in `org/runtime.json`: re-price every run.
