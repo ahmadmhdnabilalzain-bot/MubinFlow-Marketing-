@@ -195,3 +195,11 @@ async function store(o: GeneratingMediaOptions, client: string,
   return marketingOk({ result: put.ref, actualCost: made.cost, ...extras });
 }
 export * from "./prompt-index";
+export { HOOK_TOLERANCE_SECONDS, signHook, verifyHook } from "./hook-verify";
+export type { HookHeaders, Verdict } from "./hook-verify";
+export { parseHook } from "./hook-parse";
+export type { Finished } from "./hook-parse";
+export { memoryHookStore, receiveHook, settleOnce } from "./hook-receive";
+export type {
+  HookConfig, HookReply, HookStore, Settle, Settled,
+} from "./hook-receive";
