@@ -74,9 +74,10 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - id: rr-still-2
 - purpose: S2 start frame, a woman at a window at dusk, seen from behind
 - kind: picture
-- model: Nano Banana 2.1, text with one style reference
-- why: a character to be kept across edits and a scene described as a
-  narrative [S3][S5]; invented person, cleared; host row, 2027-02-20
+- model: Soul 2.0, text with one style reference
+- why: a new photorealistic person from text, the one job the host's
+  catalogue gives Soul 2.0 [S42]; invented person, cleared; host row,
+  2027-02-20
 - promptData:
   - Create a vertical photograph of a woman seen from behind, standing at
     a tall window at dusk, holding a small finjan cup in both hands.
@@ -86,7 +87,7 @@ the example, in USD micros, and stand for the host's own estimate calls.
     natural colour, editorial style. Her face is not visible.
 - references: image 1: the style board, role: palette and light only; do
   not use its subjects
-- settings: ratio 9:16; resolution 1K; thinking level default
+- settings: ratio 9:16; size 1.5k; style id none; Soul ID none
 - after: none
 - estimate: 340000 (2 attempts of 170000, 2027-03-02)
 - accept:

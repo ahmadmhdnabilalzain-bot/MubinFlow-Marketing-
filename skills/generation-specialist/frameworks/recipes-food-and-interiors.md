@@ -70,9 +70,9 @@ will be served, since a picture that misleads is a claim for `compliance`
    [S11].
 2. A detail pair: a material close-up, a window light patch, a threshold.
 3. Virtual staging by edit: "change only the furniture; keep walls, windows,
-   floor, ceiling, geometry and light unchanged" on GPT Image 2.6 [S1] or a
-   conversational edit on Nano Banana 2.1 [S3]. Say in the piece that it is
-   a visualisation (see `compliance`).
+   floor, ceiling, geometry and light unchanged" on GPT Image 2.6 [S1] or,
+   for an edit that must keep all else unchanged, Seedream 5.5 [S42].
+   Say in the piece that it is a visualisation (see `compliance`).
 4. A concept room that is not a real property: acceptable as a mood
    picture, marked as illustrative.
 

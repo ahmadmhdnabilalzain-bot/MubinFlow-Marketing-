@@ -41,9 +41,10 @@ Other connector-only features seen in its list [S23][S24]:
 - FLUX 3 Video, MAGI-2, Grok Video 1.5 and Lite, MiniMax H3 and Max.
 - Video tools: upscale (Topaz, ByteDance), HDR conversion, deflicker,
   reframe, background removal, dubbing, lipsync, voice change.
-- Pictures: GPT Image 2.6 (with GIF and SVG output), Nano Banana 2.1,
-  3 and Pro, Seedream 5.5, Recraft V4.1, Soul 2.0, Soul Cinema,
-  Marketing Studio Image, DTC Ads (`ms_image`, needs a `style_id`).
+- Pictures: GPT Image 2.6 (the default; GIF and SVG output), Nano
+  Banana 2.1 (new cartoon characters only), 3 (by name) and Pro,
+  Seedream 5.5, Recraft V4.1, Soul 2.0, Soul Cinema, Marketing Studio
+  Image, DTC Ads (`ms_image`, needs a `style_id`).
 The API pages for developers document a smaller set (catalogue-
 video.md, catalogue-picture.md); those extras are not callable by the
 product's adapter.

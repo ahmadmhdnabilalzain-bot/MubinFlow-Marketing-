@@ -69,8 +69,9 @@ Features that matter to this role, from Higgsfield's own notes [S24][S23]:
 - Lipsync Studio, Relight, Color Palette, Inpaint, Layers, upscale,
   reframe, Object Swap: finishing operations on approved media; each is a
   paid step the plan must declare.
-- Nano Banana 2.1 and GPT Image 2.6 in the model selector, with quality,
-  resolution, background and format settings [S24].
+- GPT Image 2.6 (the default) and Nano Banana 2.1 (new cartoon or
+  illustrated characters only) in the model selector, with quality,
+  resolution, background and format settings [S24][S42].
 
 - Finishing order: content, then identity, then audio (re-voice, lip
   sync), then format (reframe), then upscale, always last: an upscale

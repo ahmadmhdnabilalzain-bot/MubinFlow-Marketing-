@@ -16,9 +16,11 @@ none is the answer to every job.
 
 - Pictures where the layout, the real product or an edit must hold:
   GPT Image 2.6.
-- Pictures where many references, an edit of an accepted picture or a
-  real place matter: Nano Banana 2.1. The first face of an invented
-  person is not its job (see "The rest of the catalogue").
+- Pictures of a new cartoon or illustrated character: Nano Banana 2.1,
+  by the host's purpose line of 2026-12-10 [S42]. Photos, product shots,
+  edits of a photograph and exact text go to GPT Image 2.6, the default;
+  a character sheet or an edit that must leave all else unchanged goes
+  to Seedream 5.5.
 - Film, from a still, from references or from words, with sound:
   Seedance 2.5.
 
@@ -66,11 +68,15 @@ none is the answer to every job.
   fetch a person.
 - Every output carries C2PA Content Credentials and a SynthID mark [S3].
   Never strip either (SKILL.md, Never).
-- Strengths: many references with roles, conversational edits ("change
+- Strengths (maker's): many references with roles, conversational edits ("change
   only the shirt"), wide and tall formats [S3][S4]. Google says 2.1 keeps
   a character across multi-turn edits [S5]; the first face is still made
   elsewhere (below). The smallest size listed for 2.1 is 1K [S5]; the
   512 px draft belongs to Nano Banana 2 [S4] and is not confirmed for 2.1.
+- Host routing, 2026-12-10: "Only for a new cartoon or illustrated
+  character, or when the user asks for Nano Banana 2.1. Not for photos,
+  product shots, edits of a photo, or exact text" [S42]. The strengths
+  above are the maker's, not a reason to route a photo here.
 - Limits: on the board read it ranks below GPT Image 2.6 and several others
   (`docs/research/s4-sb-leaders.md`) [judgment]; Higgsfield's guide advises
   against generating a person from scratch with the Pro model because

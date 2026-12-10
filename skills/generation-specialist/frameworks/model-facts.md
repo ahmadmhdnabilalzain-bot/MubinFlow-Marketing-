@@ -82,11 +82,13 @@ the estimate comes from the host per exact request.
 
 ## Conflicts between this table and other pack files
 
-- `choose-the-model.md` sends product angles and edits of accepted
-  pictures to Nano Banana 2.1; the host's purpose line now limits 2.1 to
-  cartoon characters and names GPT Image 2.6 the default for photos,
-  products, edits and text. Until the pack's table is re-read against the
-  host, a plan follows the host's routing row and says so in `why`.
+- Resolved 2026-12-10: `choose-the-model.md` and the examples now route
+  photos, product shots, edits and text to GPT Image 2.6, character
+  sheets and strict edits to Seedream 5.5, and only new cartoon
+  characters to Nano Banana 2.1, as the host's purpose lines say [S42].
+- The developer interface (`packages/media-gen`) lists its own subset and
+  may differ from this catalogue: they are different routes. A plan names
+  the route it uses.
 - Nano Banana 3 (8k, masks, video references) is not in
   `model-families.md`. A plan may use it only after its page is read
   ([S3][S30] name it the maker's latest); until then it is "not read".
@@ -96,5 +98,7 @@ the estimate comes from the host per exact request.
 
 ## Change log
 
+- 2026-12-10: picture routing re-read against the purpose lines; the
+  Nano Banana 2.1 conflict closed [S42].
 - 2026-12-10: first table, from the host catalogue [S31]. Not read: the
   maker pages for Kling 4.0, Veo 3.1, Gemini Omni, Wan 3.0, Nano Banana 3.

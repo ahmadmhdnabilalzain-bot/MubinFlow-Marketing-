@@ -43,22 +43,31 @@ the share accepted at the first attempt, with dates). Template:
 
 ## The table when the host has no row [judgment unless tagged]
 
+Picture rows follow the host catalogue's purpose lines of 2026-12-10
+[S42]. Where it differs, the host's live list for the account wins.
+
 - A designed image, a layout in zones, a series of variants, an edit that
   must change one thing: GPT Image 2.6, Flare to find the shot, Sunburst
   when detail, faces, products or edit accuracy must hold [S1][S24].
-- A product from several angles, up to 14 references with roles, a
-  landmark's real look, a very tall or wide format, a conversational edit
-  of an accepted picture: Nano Banana 2.1 [S5][S4].
+- A product from several angles, a product shot, a photograph, an edit
+  of an accepted picture, text on a picture: GPT Image 2.6, the host's
+  default; Sunburst for detail, Flare for drafts [S42][S1]. An edit of a
+  supplied image that must leave everything untargeted unchanged,
+  face edits on real photos included, and a character sheet: Seedream
+  5.5 [S42]. A new cartoon or illustrated character: Nano Banana 2.1
+  [S42]. Nano Banana 3 and GPT Image 2.6 Flare: only when asked for by
+  name [S42].
 - An invented person who must be the same in several pictures: Higgsfield
   routes a new person to Soul 2.0 and a recurring one to a Soul ID into
   Soul 2.0, and warns against making a person from scratch on the Nano
   Banana line [S23]. Cast first on Soul 2.0 (6 to 8 variants, pick one),
-  accept the anchor, then vary the rooms from it; Nano Banana 2.1 edits
-  the anchor's surroundings, not the face [S23][judgment]. Seedream 5.0
-  Pro is the lane for editing a real photograph so the person stays the
-  same [S23] (consent first). A Soul ID is a likeness and a paid step.
+  accept the anchor, then vary the rooms from it with Seedream 5.5, which
+  keeps everything untargeted unchanged [S42][judgment]. Seedream 5.5 is
+  also the lane for editing a real photograph so the person stays the
+  same [S42] (consent first). A Soul ID is a likeness and a paid step.
 - A transparent mark or sticker, an SVG: GPT Image 2.6 with transparent
-  background and the format set [S1].
+  background and the format set [S1]; a logo or icon as vector art:
+  Recraft V4.1 [S42].
 - A vector brand mark, or packshots of an invented product: Recraft
   [S23]; a trained character: Soul ID [S23].
 - A clip that begins from an accepted still: Seedance 2.5 image to video,

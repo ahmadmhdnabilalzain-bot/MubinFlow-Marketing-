@@ -40,9 +40,10 @@ checked. Pages were read on 2026-12-06 and again on 2026-12-10.
   claim. The maker's guide, read again on 2026-12-10, says to put wanted
   text in quotes and check its spelling [S1]; it names no Arabic claim.
 - Nano Banana 2.1: the maker claims better text rendering [S5][S6]; the
-  pages read name no language. Nano Banana 3 arrived on Higgsfield on
-  2026-12-08 [S24]. Google's pages for it describe legible, stylised text
-  and name no language [S28][S29].
+  pages read name no language. The host's purpose line bars it from exact
+  text, so it is not a candidate for this test [S42]. Nano Banana 3 arrived
+  on Higgsfield on 2026-12-08 [S24]. Google's pages for it describe
+  legible, stylised text and name no language [S28][S29].
 - Soul: Higgsfield's page says no text on the image, ever [S23].
 - Film models: the Seedance guide says signs, subtitles and exact figures
   need prepared material and post-production [S7]. No film model's Arabic

@@ -65,8 +65,9 @@ carry it.
     detail is soft. Prevent: bitrate high where compression is the visible
     problem, slower motion, a higher tier for the final only [S23][S24].
 16. **Tiling and seams.** Repeating pattern or seams in very wide or tall
-    pictures. Prevent: Nano Banana 2.1 fixed it at 2K and 4K for 1:4 to 1:8
-    [S5]; check anyway.
+    pictures. Prevent: stay within GPT Image 2.6's 1:3 to 3:1 [S1]; Nano Banana
+    2.1 fixed it at 2K and 4K for 1:4 to 1:8 [S5] but is not for photos
+    [S42]; check anyway.
 17. **Colour shift after an edit.** A picture edit drifts the whole frame
     (magenta, sharper) [S23]. Prevent: edit with a narrow scope and, for an
     approved still, composite the edited part onto the original [S1][S23].

@@ -27,10 +27,12 @@ and series; Sunburst is the base model for detail and precise edits, slower
 File: `model-families.md`
 
 ### Q4
-How many references does Nano Banana 2.1 hold, and what are its resolutions?
+How many references does Nano Banana 2.1 hold, what are its resolutions,
+and which job is it for on Higgsfield?
 
 Expected answer: Up to 14 images, with up to 4 characters and 10 objects held;
-1K default, 2K and 4K [S5][S24].
+1K default, 2K and 4K [S5][S24]. On Higgsfield only a new cartoon or
+illustrated character, not photos or product shots [S42].
 File: `model-families.md`
 
 ### Q5
