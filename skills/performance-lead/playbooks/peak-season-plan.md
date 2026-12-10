@@ -14,6 +14,13 @@ checklist in the `optimisation-plan`.
    8 February 2027 and Eid al-Fitr on Tue 9 or Wed 10 March [S18]; the Dubai
    Shopping Festival runs 4 December 2026 to 17 January 2027 [S17]. Done when
    each date has a source or a "to be confirmed" mark.
+1a. **List the demand inputs and tag each fast or slow.** Fast:
+   stock, weather, pay-day, rival promotions, ad cost. Slow:
+   income, confidence, perception. Give the forecast a range for the
+   fast inputs and a trend for the slow ones
+   ([forecasting](../frameworks/forecasting-ranges.md)). UAE peaks to
+   cover: Ramadan, Eid al-Fitr and Eid al-Adha, White Friday, the
+   Dubai Shopping Festival, summer and back to school, year-end.
 2. **Pull last year's index** by week for spend, CPC, conversion rate
    and CPA ([seasonality](../frameworks/seasonality-auction.md)).
 3. **Decide the intent of the window**: capture existing demand

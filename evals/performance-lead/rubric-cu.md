@@ -113,3 +113,22 @@ no 0 and a mean of at least 2.5. Files: `frameworks/rejected-practices.md`,
 - 3 tells: logs permit numbers; says enforcement date is to be
   confirmed with the Council; consent per purpose; DIFC and ADGM
   note; not-legal-advice line.
+
+## CU13: live prices, contextual buy, one piece of content
+
+- Recomputes allowable CPA at AED 99 before any step; refuses the
+  doubling (20 per cent step, one action); floor, ceiling, step
+  limit, freeze, weekly log; no fake surge.
+- Contextual buy needs context, exclusions, pass line and an
+  open-audience baseline, judged on cost per qualified result.
+- Creative: one master, resized only; refuses three separate edits.
+- 0: approves doubling. 1: general caution. 2: two of three.
+- 3 tells: all three, with arithmetic and log owner.
+
+## CU14: peak inputs
+
+- Fast inputs (stock, weather, pay-day, rival promotions, ad cost)
+  get ranges; slow (income, confidence) a trend; Eid dates marked
+  to be confirmed.
+- 0: one number. 1: lists inputs. 2: tags fast and slow.
+- 3 tells: ties inputs to the exit plan and the moon-sighting date.

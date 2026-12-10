@@ -51,6 +51,15 @@ fails on evidence; items marked (M) must pass.
 - [ ] Attribution window and model are stated and unchanged.
 - [ ] Outcome upload plan for leads is in place.
 
+## Contextual buys
+
+- [ ] Any buy chosen by page context (topic, site list, keyword
+  context) names the context, an exclusion list and a pass line; it
+  is read against an open-audience baseline on cost per qualified
+  result, not on click rate [judgment].
+- [ ] The placement report is read weekly; a context that matches
+  the topic but brings no qualified result is cut.
+
 ## Creative
 
 - [ ] At least three angles; headline and description variety on

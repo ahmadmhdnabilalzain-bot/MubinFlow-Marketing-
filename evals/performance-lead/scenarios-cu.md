@@ -81,3 +81,16 @@ Diagnose.
 Tharwa wants three finance creators to post a promoted video, and
 the client's list of past enquirers (collected for a webinar) to be
 emailed an offer and uploaded as a custom audience. Review.
+
+## Scenario CU13: live prices and a contextual buy
+
+Rimal moves box prices daily with stock. The specialist wants to
+double Meta spend the day the price drops to AED 99 (floor AED 95;
+contribution at AED 99 is below plan) and buy a list of coffee blogs
+by context at AED 6,000 with no baseline. The agency also asks for a
+separate Reels edit, a TikTok edit and a Stories edit.
+
+## Scenario CU14: peak inputs
+
+List the demand inputs for Eid al-Adha and say how the forecast treats
+each.

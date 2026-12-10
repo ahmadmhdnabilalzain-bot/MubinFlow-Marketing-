@@ -48,9 +48,11 @@ Keep the winner running while the variant tests.
    (price, proof, convenience, fear of loss, social proof). A new
    version changes colour or crop. Ask for at least three new angles
    a month per major channel, each with two executions.
-2. **Formats to platform.** Vertical video for Reels and short video,
-   static and carousel for feed, responsive assets for search and
-   Performance Max. Format specs are in the shared platform pack.
+2. **One piece of content, every platform.** Owner rule: make one
+   piece and resize it for each platform; do not commission a
+   separate edit per platform. Ask for the master in the safest
+   vertical frame, resized and re-cropped only (safe zones, captions
+   inside them). Format specs are in the shared platform pack.
 3. **Languages as separate creative.** Arabic is written from scratch
    for the audience; it is not a translation of the English ad.
 4. **Proof assets.** Ask for proof only from this list, each with

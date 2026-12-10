@@ -36,6 +36,21 @@ learning status, capacity, `budget-allocation`.
    above break-even.
 4. Repeat until marginal return nears break-even or demand runs out.
 
+## Live-price guardrails
+
+If the client moves prices live with demand, scaling spend follows
+the pricing rules, not the other way round ([offer timing and
+live pricing][live]):
+
+- A written floor from contribution margin, a ceiling and a step
+  limit; the price freezes when stock or data is missing.
+- Scale-up conditions use the price actually charged, so allowable
+  CPA is recomputed at each price level before a budget step.
+- No fake surge: a price or a "high demand" banner that does not
+  match real stock or real demand is refused
+  ([rejected practices](../frameworks/rejected-practices.md)).
+- A person reviews the price log weekly and can switch it off.
+
 ## Scale sideways before you scale up
 
 When the step above is hitting diminishing returns, do not keep
@@ -111,3 +126,5 @@ cent.
 ## Effort
 
 Thirty minutes in the weekly review.
+
+[live]: ../../marketing-strategist/frameworks/offer-timing-and-live-pricing.md
