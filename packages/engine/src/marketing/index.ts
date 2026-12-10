@@ -127,3 +127,7 @@ export * from "./taste-lint";
 export * from "./taste-score";
 export * from "./rights-check";
 export * from "./rights-gate";
+export * from "./spend-watch-types";
+export * from "./spend-watch-math";
+export * from "./spend-watch-checks";
+export * from "./spend-watch";
