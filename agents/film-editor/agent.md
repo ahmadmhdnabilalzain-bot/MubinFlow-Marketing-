@@ -1877,7 +1877,9 @@ tools:
           pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
         kind:
           type: string
-          enum: [post-behind, week-behind, days-not-read, grant-lapse]
+          enum: [post-behind, week-behind, days-not-read, grant-lapse,
+            spend-pace, spend-daily-cap, spend-lifetime-cap, spend-cost-rise,
+            spend-no-conversions]
         subject:
           type: string
           minLength: 1

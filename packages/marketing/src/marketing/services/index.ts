@@ -66,3 +66,23 @@ export * from "./social-report-types";
 export * from "./social-report-roll";
 export * from "./social-report-check";
 export * from "./social-report-read";
+export {
+  SAMPLING_DEFAULT as MARKETING_SAMPLING_DEFAULT,
+  samplingPick as marketingSamplingPick,
+  samplingRandom as marketingSamplingRandom,
+  samplingRisk as marketingSamplingRisk,
+} from "./sampling-pick";
+export type {
+  SamplingChoice as MarketingSamplingChoice,
+  SamplingLevel as MarketingSamplingLevel,
+  SamplingPiece as MarketingSamplingPiece,
+  SamplingPlan as MarketingSamplingPlan,
+} from "./sampling-pick";
+export {
+  SAMPLING_FIRST_ATTEMPT_AIM as MARKETING_FIRST_ATTEMPT_AIM,
+  samplingFirstAttempts as marketingFirstAttempts,
+} from "./sampling-report";
+export type {
+  FirstAttemptReport as MarketingFirstAttemptReport,
+  FirstAttemptRow as MarketingFirstAttemptRow,
+} from "./sampling-report";

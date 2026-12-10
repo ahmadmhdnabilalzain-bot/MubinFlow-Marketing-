@@ -225,7 +225,9 @@ export type {
 } from "./rules-types";
 export * from "./retain-index";
 export { gateNarration } from "./narration-gate";
-export type { GateOptions, GateOut } from "./narration-gate";
+export type {
+  GateOptions as NarrationGateOptions, GateOut as NarrationGateOut,
+} from "./narration-gate";
 export { judgeTake, lineStatus } from "./narration-measure";
 export {
   GOOD_WINDOW, MAX_TRIES, SOFT_WINDOW, TAIL_SECONDS,
@@ -235,3 +237,12 @@ export type {
   LineReceipt, LineStatus, Receipt as NarrationReceipt, TakeJudgement,
   Verdict as NarrationVerdict,
 } from "./narration-types";
+export * from "./lint-film-index";
+export * from "./catalogue-index";
+export {
+  Move as TakeMove, Take, Verdict as TakeVerdict,
+} from "./takes-types";
+export type { Refused as TakeRefused, TakeIn } from "./takes-types";
+export * from "./takes-log";
+export * from "./takes-ladder";
+export * from "./takes-rate";

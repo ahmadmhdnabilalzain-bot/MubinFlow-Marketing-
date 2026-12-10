@@ -18,6 +18,16 @@ export function marketingAlarmWords(kind: MarketingAlarmKind,
       + "link to your account.";
     case "grant-lapse": return `The access you gave us for ${what} is `
       + "about to end. Please renew it so we can keep reading your figures.";
+    case "spend-pace": return `Ad spend is off the planned pace (${what}). `
+      + "Your account manager is checking the budget settings.";
+    case "spend-daily-cap": return `A day's ad spend passed its cap `
+      + `(${what}). Your account manager is checking why.`;
+    case "spend-lifetime-cap": return `Ad spend is near or past the `
+      + `campaign's total budget (${what}). We will confirm before more runs.`;
+    case "spend-cost-rise": return `The cost of each result rose against `
+      + `the usual level (${what}). Your account manager is reviewing it.`;
+    case "spend-no-conversions": return `Ads spent money with no `
+      + `conversions recorded (${what}). We are checking the ads and tracking.`;
   }
 }
 
