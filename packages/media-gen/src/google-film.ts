@@ -43,6 +43,8 @@ function plan(r: MarketingMediaRequest, delivery: string): Plan | Failure {
   const res: Res | null = s <= 360 ? "360p" : s <= 720 ? "720p"
     : s <= 1080 ? "1080p" : s <= 2160 ? "4k" : null;
   if (!res) return refuse("google offers no film above 4k");
+  if (res === "4k" && !r.fourK) return refuse(
+    "4K is made only when the client's brief asks for it in writing");
   const seconds = Math.ceil(len - 1e-9);
   if (seconds < 3 || seconds > 15) return refuse(
     "google makes film of 3 to 15 whole seconds");

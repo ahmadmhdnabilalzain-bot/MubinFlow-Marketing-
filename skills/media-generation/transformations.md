@@ -116,7 +116,8 @@ Providers: ElevenCreative's image and video guide names Topaz
 Upscale, up to 4x, as an app tool [S48]. Whether it is callable by
 API was not confirmed: [unverified]. No upscale endpoint appeared on
 the Higgsfield pages read. Seedance and Kling offer resolution tiers
-up to 4k at generation [S15][S18].
+up to 4k at generation [S15][S18]; unused unless the client's brief
+asks for 4K in writing.
 
 Sheet fields: `source_file` and its measured size, `target_size` from
 the ceilings file, `factor`, `reason_no_tier_reaches_it`. Usual

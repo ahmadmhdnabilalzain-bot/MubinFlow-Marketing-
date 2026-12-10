@@ -57,9 +57,9 @@ Reference-driven product film: Seedance 2.5 reference-to-video.
 Photo to motion with the picture kept: Seedance 2.5 image-to-video.
 Long take or sequence up to 30 s: Seedance 2.5, Wan 3.0, Cinema
 Studio. Camera-language look: Cinema Studio 4.0. Existing footage:
-Seedance 2.5 edit or extend, Genjutsu. 4K delivery: Seedance 2.0 4k
-or Kling 3.0 4K or LTX; or upscale afterwards. Fuller rules and the
-product's ranked routes: choosing-a-model.md.
+Seedance 2.5 edit or extend, Genjutsu. 4K, only when the client's
+brief asks for it in writing: Seedance 2.0 4k or Kling 3.0 4K or LTX.
+Fuller rules and the product's ranked routes: choosing-a-model.md.
 
 ## What the pages do not give
 

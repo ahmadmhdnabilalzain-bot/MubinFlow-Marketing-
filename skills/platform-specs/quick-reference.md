@@ -15,7 +15,8 @@ the file that holds the source.
 - Wide 1.91:1: 1200 x 628 for Google assets and LinkedIn single image
   ads [S16][S5]; 1200 x 627 for a LinkedIn Page link preview [S23].
 - Pin: 1000 x 1500, 2:3 [S34].
-- Thumbnail: 3840 x 2160 (16:9); Short 2160 x 3840 [S2].
+- Thumbnail: 1920 x 1080 (16:9); Short 1080 x 1920 (YouTube lists
+  3840 x 2160 and 2160 x 3840; 4K only on a written brief) [S2].
 
 ## Choosing the output
 - Take the smallest master that meets the highest ceiling among the

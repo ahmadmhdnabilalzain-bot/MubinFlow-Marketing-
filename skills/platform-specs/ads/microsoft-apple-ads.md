@@ -33,7 +33,8 @@ what the service accepts. The Ads Editor and web app can be stricter.
 ## Apple Ads: creative assets [S104]
 
 - Images for search results and Today tab ads: 3:2, 1920 x 1280 to
-  3840 x 2560 px; JPEG, JPG or PNG.
+  3840 x 2560 px; JPEG, JPG or PNG. Make 1920 x 1280; the top of the
+  range only when the client's brief asks for 4K in writing.
 - Video (search results only): 3:2, same pixel range; 5 to 30
   seconds; 30 or 60 fps; MP4, M4V or MOV. Audio may be included but
   does not play.

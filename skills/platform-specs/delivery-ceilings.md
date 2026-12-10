@@ -28,6 +28,10 @@ platform files; this file links to them and does not repeat them.
 5. Never upscale to reach a ceiling. A source smaller than the
    ceiling stays at its own size: the platform enlarges it or shows
    it small, and a larger file adds weight, not detail [S74].
+6. Never generate, render or upscale to 4K unless the client's brief
+   asks for it in writing. The default is the delivery size: 1080 x 1920
+   for Reels and Stories, 1080 x 1350 for feed portrait, 1080 x 1080
+   square, 1920 x 1080 landscape.
 6. When two destinations need different shapes, reframe each from the
    master with a crop or a new layout; do not enlarge the master to
    hold both shapes. Done when each shape has its own cut.
@@ -107,8 +111,8 @@ tags come from the ceilings files; sources are cited there.
 ### 3. Landscape video: YouTube and LinkedIn
 - Master: 1920 x 1080, 16:9, H.264 MP4, recorded frame rate, 8 Mbps
   at 30 fps, AAC-LC stereo 48 kHz [S44][S82].
-- YouTube file: the master. Use 3840 x 2160 only when the source was
-  shot in 4K and the audience watches on TVs [S75][judgment].
+- YouTube file: the master. Use 3840 x 2160 only when the client's
+  brief asks for 4K in writing and the source was shot in 4K [S75].
 - LinkedIn file: the master; its limits sit above this [S82].
 
 ### 4. Carousel: Instagram and LinkedIn
@@ -130,5 +134,5 @@ tags come from the ceilings files; sources are cited there.
   the screen, not the feed; size to that use.
 - A destination re-uses the asset in an ad: paid ceilings apply; read
   the paid file before you cut down.
-- A source shot in 4K for a 4K destination: keep it; downscaling then
-  upscaling later loses the detail [judgment].
+- A source shot in 4K: keep it as the source; deliver at the destination
+  size, and at 4K only when the client's brief asks in writing.

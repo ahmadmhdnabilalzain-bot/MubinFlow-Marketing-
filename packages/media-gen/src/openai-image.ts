@@ -46,6 +46,9 @@ function plan(r: MarketingMediaRequest, prompt: string) {
   if (prompt.length > 32_000) return refuse(
     "openai takes a prompt of 32,000 characters");
   const s = openaiSize(a.width, a.height, r.model);
+  if (typeof s !== "string" && Math.min(s.w, s.h) >= 2160 && !r.fourK)
+    return refuse("4K is made only when the client's brief asks for it "
+      + "in writing");
   return typeof s === "string" ? refuse(`openai offers no size: ${s}`) : s;
 }
 

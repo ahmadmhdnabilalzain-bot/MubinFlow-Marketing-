@@ -226,7 +226,8 @@ Measured on the rig of [tool-hyperframes.md](tool-hyperframes.md)
   `Config.setScale(2)`) renders at 2160 x 3840; downscaled with lanczos
   a 2 px line kept 152 intermediate levels (152 at 1x) and text went from
   191 to 199: no visible gain for DOM shapes, as in HyperFrames. Use it
-  for WebGL and canvas content.
+  for WebGL and canvas content, then downscale to the delivery size:
+  4K only when the client's brief asks for it in writing.
 - **Colour management.** `Config.setColorSpace('bt709')` (above): the
   default untagged or full-range output is the cheap look on a phone.
 - **Frame pacing.** `durationInFrames` is the frame count (180 out, 180
