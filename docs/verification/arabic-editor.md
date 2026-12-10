@@ -34,11 +34,15 @@
 - All Arabic in the pack, the examples and the evals was written and
   checked by a model. A native reader's pass is still needed before it
   is relied on.
-- Items tagged `[unverified]` need a primary source or a native
-  reader: the personal-attributes advert rule on Meta, the TikTok
-  advert wording (neither page opened), the new dirham symbol, the
-  status of the Emirati dialect plan and the official wording of
-  National Day greetings.
+- Checked on 2026-12-10: Meta's personal-attributes rule (read), the
+  dirham symbol (Central Bank release and Unicode 18.0), the Netflix
+  general requirements page (does not say whether spaces count), and
+  the kashida clash (settled in the marks framework, rule 5). The
+  National Day wording is now a procedural instruction, tagged
+  `[judgment]`.
+- Still `[unverified]`: TikTok's advert wording (the page returned 200
+  with no readable text) and the scope of the Emirati dialect rule (a
+  2026 press report only; no regulator page read).
 - Grammar rules rest on the editor's own knowledge, tagged
   `[judgment]`; Arabic-Arabic dictionaries are listed in `tools.md` for
   checking a word.

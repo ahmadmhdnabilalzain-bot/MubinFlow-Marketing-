@@ -80,6 +80,26 @@ none is the answer to every job.
 - Shared family names do not guarantee the same reading of a prompt: a
   prompt written for Pro or 2 is re-tested on 2.1 [S23].
 
+## Nano Banana 3 (Google)
+
+Read on 2026-12-10.
+
+- Model code `gemini-nano-banana-3`; Google calls it its best and most
+  precise image model yet [S28][S30]. It arrived on Higgsfield on
+  2026-12-08 [S24].
+- Output 1K (default), 2K, 4K and 8K; thinking levels minimal, medium
+  (default) and high; Google Web and Image Search grounding [S28].
+- New in this model: native alpha transparency (RGBA PNG), layer
+  decomposition into 3 to 6 layers, object cut-outs, hard mask edits,
+  upscaling and layered SVG with live text [S28]. On Higgsfield the
+  background can be Auto, Opaque or Transparent, and output may be PNG,
+  JPG, WEBP or SVG [S24].
+- Text: Google describes legible, stylised text for the Nano Banana models
+  and names no language [S29]. No Arabic claim was found on the pages
+  read, so run the Arabic text test before relying on it
+  ([the test](../playbooks/arabic-text-model-test.md)).
+- The 512 px size is not supported on 3 [S29].
+
 ## Seedance 2.5 (ByteDance)
 
 - Five workflows on Higgsfield's API: text to video, image to video,

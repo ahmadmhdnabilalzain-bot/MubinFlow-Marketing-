@@ -221,11 +221,12 @@ Every volatile fact in this pack cites one of these.
 ## S25
 - title: Advertising Standards: personal attributes
 - publisher: Meta Transparency Centre
-- url: https://transparency.meta.com/policies/ad-standards/
+- url: https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
-- supports: advert wording on personal attributes; text did not open
+- supports: ads must not assert or imply a person's personal attributes,
+  health among them, including by "you/your" wording
 
 ## S26
 - title: TikTok advertising policies
@@ -234,7 +235,8 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: advert wording rules; text did not open
+- supports: advert wording rules; text did not open on 2026-12-06, and on
+  2026-12-10 the page returned status 200 with no readable text
 
 ## S27
 - title: Arabic Timed Text Style Guide
@@ -246,3 +248,43 @@ Every volatile fact in this pack cites one of these.
 - supports: Arabic subtitle limits (20 and 17 characters a second, 23 and
   20 for SDH, 42 a line, two lines), line-break, ellipsis, italics, number
   and kashida rules; one platform's house rule, not a law
+
+## S28
+- title: Timed Text Style Guide: General Requirements
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: two lines at most; event duration 5/6 s to 7 s; the language
+  guide governs; no statement on whether spaces count
+
+## S29
+- title: Kanduras for Emiratis only on social media
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/uae-kanduras-emiratis-only-social-media-content-reasoning-explained
+- published: 2026
+- retrieved: 2026-12-10
+- tier: S
+- supports: National Media Authority secretary-general on the rule for
+  national dress in adverts; the dialect policy as reported
+
+## S30
+- title: CBUAE unveils new Dirham symbol
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/media/ckkp3s3f/cbuae-unveils-new-dirham-symbol-en.pdf
+- published: 2025-03-27
+- retrieved: 2026-12-10
+- tier: P
+- supports: the central bank unveiled a new symbol for the dirham on
+  27 March 2025
+
+## S31
+- title: UAE dirham symbol makes debut in Unicode 18.0
+- publisher: The National
+- url: https://www.thenationalnews.com/future/technology/2026/09/22/uae-dirham-symbol-keyboard-unicode/
+- published: 2026-09-22
+- retrieved: 2026-12-10
+- tier: S
+- supports: dirham sign encoded as U+20C3 in Unicode 18.0; devices must
+  adopt that version before it shows

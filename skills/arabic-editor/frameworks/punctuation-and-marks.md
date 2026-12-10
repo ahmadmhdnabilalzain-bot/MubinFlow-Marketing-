@@ -31,7 +31,9 @@ direction problems in mixed lines: see the mixed-direction framework.
    stretches a line. [S2] Elongated letters (جداااا) belong to casual
    dialect posts, not to a brand voice. [judgment]
 5. Do not type "الـ" before digits ("الـ10"); write the ordinal in
-   words or reword.
+   words or reword. Exception: a subtitle file for Netflix follows
+   Netflix's own rule, which asks for the kashida there ("القرن الـ15")
+   [S27]; say which rule you applied.
 6. The slash in "و/أو" is fine; in "احجز/ي" it is not (gender
    framework).
 7. Hashtags: words joined by an underscore, no punctuation inside.

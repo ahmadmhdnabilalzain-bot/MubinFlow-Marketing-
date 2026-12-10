@@ -225,4 +225,6 @@ Expected answer: Kling Image 4.0 claims text in 7 languages without naming
 them; the routing page sends exact text to GPT Image and says to verify it at
 full zoom, and says no text on the image for Soul; the earlier Seedream 5.0
 Pro Arabic claim was no longer on the changelog [S23][S24][unverified].
+Re-read on 2026-12-10, the OpenAI guide and Google's Nano Banana 3 pages
+named no Arabic claim [S1][S28][S29].
 File: `arabic-text-model-test.md`

@@ -26,22 +26,23 @@ model, one version and one setting.
 ## What the makers say, as read
 
 Read a claim as a lead, not as a result. Dates are the day this file was
-checked; no maker page was reachable that day except Higgsfield's.
+checked. Pages were read on 2026-12-06 and again on 2026-12-10.
 
 - Seedream 5.0 Pro: the changelog read on 2026-12-06 carried a ByteDance
   claim of native Arabic text rendering [S24]. That entry was not on the
-  page when read again on 2026-12-10, so the claim is unconfirmed now
-  [unverified].
+  page when read again on 2026-12-10, and no maker page was found that
+  states it, so the claim is unconfirmed now [unverified].
 - Kling Image 4.0 (entry dated 2026-11-17): "up to 2,000 characters per
   image in 7 languages", with 70+ fonts [S24]. The entry does not name the
   languages, so Arabic is not claimed on the page read.
 - GPT Image 2.x: Higgsfield's routing page sends exact text and layout to
   it and says to verify exact text at full zoom [S23]. It names no Arabic
-  claim. The maker's guide read on 2026-12-06 says quoted text renders [S1];
-  no Arabic claim was found there [unverified].
+  claim. The maker's guide, read again on 2026-12-10, says to put wanted
+  text in quotes and check its spelling [S1]; it names no Arabic claim.
 - Nano Banana 2.1: the maker claims better text rendering [S5][S6]; the
   pages read name no language. Nano Banana 3 arrived on Higgsfield on
-  2026-12-08 [S24]; its text and language claims were not read.
+  2026-12-08 [S24]. Google's pages for it describe legible, stylised text
+  and name no language [S28][S29].
 - Soul: Higgsfield's page says no text on the image, ever [S23].
 - Film models: the Seedance guide says signs, subtitles and exact figures
   need prepared material and post-production [S7]. No film model's Arabic

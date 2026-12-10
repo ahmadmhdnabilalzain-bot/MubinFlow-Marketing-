@@ -30,8 +30,8 @@ limit for Arabic read for this pack. Netflix's Arabic guide sets: up to 20
 characters per second for adult programmes and 17 for children's; for
 subtitles for the deaf and hard of hearing up to 23 and 20; 42 characters
 a line; at most two lines [S27]. It is one platform's rule for its own
-catalogue, not a law, and it does not say whether spaces count; its general
-requirements page was not opened [unverified]. Count spaces, which is the
+catalogue, not a law, and it does not say whether spaces count, and its general
+requirements page does not either [S28]. Count spaces, which is the
 stricter reading [judgment].
 
 Use the numbers like this:
