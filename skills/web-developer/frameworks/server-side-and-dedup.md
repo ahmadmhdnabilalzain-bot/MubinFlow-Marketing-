@@ -5,7 +5,7 @@ tracking loses data, or when platforms report more conversions than the
 CRM holds. Skip server-side for a small campaign where the browser
 events already match the CRM inside the measurement pack's tolerance.
 
-Verified: 2026-12-06
+Verified: 2026-12-10
 
 ## What server-side is
 
@@ -18,6 +18,48 @@ to a custom domain so the endpoint is first party. [S60]
 Costs and duties: a hosting bill, a person who watches it, and the
 data it handles. Raise the cost with the operations-manager before
 building. [judgment]
+
+## Google tag gateway
+
+What it is: the Google tag loads from your own domain instead of a
+Google domain, and some measurement requests go to Google through
+that domain. It sits between the site and Google's services and can
+be set up on an existing CDN, load balancer or web server. [S154]
+[S155] Google recommends it as the most durable tag configuration.
+[S155]
+
+Needs: a Google tag or Tag Manager container already on the site,
+and a CDN or load balancer that can forward requests to external
+endpoints. There are an in-UI setup and a self-service setup. [S155]
+
+How it relates to a server container: three options exist, a CDN
+alone, server-side Tag Manager alone, or both. Google names the
+combination as recommended: the CDN serves the scripts, a server
+container handles data collection. The two use different paths on
+the same domain, for example `/scripts` and `/metrics`. [S156]
+
+Rules for the agent: [judgment unless tagged]
+1. Choose a path nothing else uses; the path you choose reroutes all
+   traffic on it. [S157]
+2. The gateway changes where scripts and requests travel. It does
+   not change consent: the consent default and update still run
+   first, and a denied visitor still sends nothing the choice
+   forbids ([consent](consent-and-data-layer.md)).
+3. Do not promise a recovery figure. Google's pages read on the
+   check date state no UAE figure; measure it: send test
+   conversions for 14 days before and after, compare counts against
+   the CRM, and record the result in the `qa-report`. To measure in
+   the first real job.
+4. Ownership: the edge rule lives in the client's CDN account, so it
+   is a Tier 2 change ([auto-fix limits](auto-fix-limits.md)); keep a
+   rollback (disable the rule) in the hand-over notes.
+5. Check after setup: the tag loads from the first-party path in the
+   network panel, preview mode still works, and the platform's
+   debug view shows each event once.
+
+Pitfall: a legacy Cloudflare Enterprise setup (CNAME, origin rule
+and geolocation header) is documented for existing installs; new
+Cloudflare setups use the current guide. [S157]
 
 ## Two sources, one event
 

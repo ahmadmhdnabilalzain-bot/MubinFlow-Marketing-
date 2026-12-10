@@ -1224,3 +1224,235 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-06
 - tier: S
 - supports: features such as geolocation can be restricted
+## S154
+- title: Google tag gateway for advertisers: overview
+- publisher: Google for Developers
+- url: https://developers.google.com/tag-platform/tag-manager/gateway
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: gateway serves the Google tag from the site's own domain
+## S155
+- title: Set up Google tag gateway for advertisers
+- publisher: Google for Developers
+- url: https://developers.google.com/tag-platform/tag-manager/gateway/setup-guide
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: gateway needs tag plus CDN or load balancer; in-UI and self setups
+## S156
+- title: Google tag gateway with CDN and server-side Tag Manager
+- publisher: Google for Developers
+- url: https://developers.google.com/tag-platform/tag-manager/gateway/sgtm-and-cdn
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: recommended CDN plus server-side setup, two different paths
+## S157
+- title: Google tag gateway legacy setups
+- publisher: Google for Developers
+- url: https://developers.google.com/tag-platform/tag-manager/gateway/legacy-setups
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Cloudflare Enterprise legacy setup; chosen path reroutes traffic
+## S158
+- title: Salla rate limiting
+- publisher: Salla Docs
+- url: https://docs.salla.dev/rate-limiting
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Salla API limits by store plan, leaky bucket, customers limit
+## S159
+- title: Salla authorization
+- publisher: Salla Docs
+- url: https://docs.salla.dev/authorization
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Salla OAuth 2.0, Easy and Custom Mode, two-week access token
+## S160
+- title: Salla webhooks
+- publisher: Salla Docs
+- url: https://docs.salla.dev/webhooks
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Salla webhook signature, timeout, retries, event names
+## S161
+- title: Salla versioning
+- publisher: Salla Docs
+- url: https://docs.salla.dev/versioning
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Salla Merchant API URI versioning
+## S162
+- title: Salla e-commerce events overview
+- publisher: Salla Docs
+- url: https://docs.salla.dev/ecommerc-events/overview
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Salla device mode and cloud mode event delivery
+## S163
+- title: Salla checkout APIs overview
+- publisher: Salla Docs
+- url: https://docs.salla.dev/checkout-apis/overview
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Salla cart APIs for headless storefronts; no payment step
+## S164
+- title: Salla Twilight web components overview
+- publisher: Salla Docs
+- url: https://docs.salla.dev/twilight-js-components/overview
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Twilight web components; older engine shown as deprecated
+## S165
+- title: Zid rate limiting
+- publisher: Zid Docs
+- url: https://docs.zid.sa/rate-limiting-644369m0
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Zid 60 requests a minute per app per store; leaky bucket
+## S166
+- title: Zid authorization
+- publisher: Zid Docs
+- url: https://docs.zid.sa/authorization
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Zid OAuth, store token, Accept-Language rule, base URLs
+## S167
+- title: Zid storefront events
+- publisher: Zid Docs
+- url: https://docs.zid.sa/storefront-events-649611m0
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Zid injected scripts, customer globals, storefront events
+## S168
+- title: Webflow Data API rate limits
+- publisher: Webflow Developer Documentation
+- url: https://developers.webflow.com/data/reference/rate-limits
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Webflow API requests per minute by site plan; publish limit
+## S169
+- title: Embedding custom code on your site
+- publisher: Wix Help Center
+- url: https://support.wix.com/en/article/embedding-custom-code-on-your-site
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Wix custom code placement; GA, GTM, pixels via integrations
+## S170
+- title: Customize parts of your site with code injection
+- publisher: Squarespace Help Center
+- url: https://support.squarespace.com/hc/en-us/articles/205815908-Using-code-injection
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Squarespace code injection plans and fields
+## S171
+- title: Getting started with Adobe Commerce web APIs
+- publisher: Adobe Developer
+- url: https://developer.adobe.com/commerce/webapi/get-started/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Adobe Commerce REST, GraphQL, SOAP; authentication types
+## S172
+- title: BigCommerce REST API rate limits and best practices
+- publisher: BigCommerce Developer Docs
+- url: https://developer.bigcommerce.com/docs/start/best-practices/api-rate-limits
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: BigCommerce API quota refreshed every 30 seconds, shared
+## S173
+- title: Understand JavaScript SEO basics
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Google rendering queue, status codes, soft 404 in SPAs
+## S174
+- title: Dynamic rendering as a workaround
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/dynamic-rendering
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: dynamic rendering is a workaround, not advised long term
+## S175
+- title: Optimize Interaction to Next Paint
+- publisher: web.dev
+- url: https://web.dev/articles/optimize-inp
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: INP parts; script evaluation and long tasks
+## S176
+- title: Server and Client Components
+- publisher: Next.js Documentation
+- url: https://nextjs.org/docs/app/getting-started/server-and-client-components
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Next.js server components by default; client for interactivity
+## S177
+- title: Text content does not match server-rendered HTML
+- publisher: Next.js Documentation
+- url: https://nextjs.org/docs/messages/react-hydration-error
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Next.js hydration mismatch causes
+## S178
+- title: Third party libraries
+- publisher: Next.js Documentation
+- url: https://nextjs.org/docs/app/guides/third-party-libraries
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Next.js GTM component loads after hydration; dataLayer option
+## S179
+- title: Template directives reference: client directives
+- publisher: Astro Docs
+- url: https://docs.astro.build/en/reference/directives-reference/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Astro client directives
+## S180
+- title: Direction Provider
+- publisher: Radix Primitives
+- url: https://www.radix-ui.com/primitives/docs/utilities/direction-provider
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Radix needs a direction provider for right-to-left
+## S181
+- title: Hover, focus, and other states: RTL support
+- publisher: Tailwind CSS Documentation
+- url: https://tailwindcss.com/docs/hover-focus-and-other-states
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Tailwind rtl and ltr variants
+## S182
+- title: CSS logical properties and values
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: flow-relative CSS properties replace physical left and right

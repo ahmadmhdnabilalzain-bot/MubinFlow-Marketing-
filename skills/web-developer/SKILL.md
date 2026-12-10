@@ -79,22 +79,18 @@ Level 1 is the default: a person makes every release.
 ## Router
 
 Playbooks, one per job:
-- [Landing page build](playbooks/landing-page-build.md):
-  read when a spec arrives.
-- [Tracking](playbooks/tracking-implementation.md):
-  read when tags, pixels, events, consent.
+- [Landing page build](playbooks/landing-page-build.md): read when a spec comes.
+- [Tracking](playbooks/tracking-implementation.md): read for tags, events.
 - [Forms, CRM, WhatsApp](playbooks/forms-crm-whatsapp.md):
   read when a form or chat button.
-- [Pre-launch QA](playbooks/pre-launch-qa.md):
-  read when before anything goes live.
+- [Pre-launch QA](playbooks/pre-launch-qa.md): read before anything goes live.
 - [Automated UX checks](playbooks/automated-ux-checks.md):
   read when running scans and crawls.
 - [WordPress](playbooks/wordpress-build-maintain.md):
   read when any WordPress site.
 - [Shopify](playbooks/shopify-store-setup.md): read when a Shopify store.
 - [WooCommerce](playbooks/woocommerce-setup.md): read when a WooCommerce shop.
-- [Technical SEO](playbooks/technical-seo-changes.md):
-  read when a seo-change-set comes.
+- [Technical SEO](playbooks/technical-seo-changes.md): read for a change set.
 - [Core Web Vitals](playbooks/core-web-vitals.md): read when a page is slow.
 - [Bilingual RTL](playbooks/bilingual-rtl-pages.md):
   read when Arabic is added or broken.
@@ -104,7 +100,10 @@ Playbooks, one per job:
   read when DNS, certificates, mail.
 - [Vet a plugin](playbooks/vet-app-or-plugin.md):
   read when installing any add-on.
-- [Hand-over notes](playbooks/handover-notes.md): read when a build is finished.
+- [Hand-over notes](playbooks/handover-notes.md): read when a build is done.
+- [Salla and Zid](playbooks/salla-and-zid.md): read when a store runs on either.
+- [Site builders](playbooks/site-builders.md): read for Webflow, Framer, Wix,
+  Squarespace, Adobe Commerce or BigCommerce.
 - [Assess a site](playbooks/assess-client-site.md): read for a new client.
 
 Frameworks:
@@ -121,7 +120,9 @@ Frameworks:
 - [Consent and data layer](frameworks/consent-and-data-layer.md):
   read when deciding what fires.
 - [Server-side and dedup](frameworks/server-side-and-dedup.md):
-  read when server events, double counts.
+  read for server events, double counts, the Google tag gateway.
+- [Headless and SPA](frameworks/headless-and-spa.md): read when the site is a
+  framework app (Next.js, Astro) or rendered by script.
 - [Form spam](frameworks/form-spam-controls.md): read when a form gets junk.
 - [A/B hooks](frameworks/ab-test-hooks.md): read when a page needs experiments.
 - [Staging and rollback](frameworks/staging-and-rollback.md):
