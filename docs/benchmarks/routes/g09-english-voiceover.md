@@ -25,11 +25,21 @@ Dated 2026-12-10. Free reads only; nothing was generated.
 - Price page and model docs: https://elevenlabs.io/docs
 - A voice-library list call is free; no sample was generated.
 
-## Verdict: Route found
+## Verdict: No route yet
+
+The candidate route above stands, but no sample of English voice-over that
+sounds natural was viewed, so the evidence rule (amended brief) gives "No route
+yet". Earlier reading from documents alone was "Route found"; its notes:
 
 The same step is the proof in PT05. Tone is a judgment, so the
 reviewer scores it against the brief; no native-speaker claim is
 made for English either.
+
+What would close it: A heard ElevenLabs sample at the tone the brief names,
+scored against the script by Gemini; then the gate piece PT05.
+
+Viewing pass: not done. The Gemini relay refused the call ("host not allowed");
+cost spent: USD 0.00.
 
 ## Cost per piece (2026-12-10)
 

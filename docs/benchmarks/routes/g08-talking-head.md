@@ -35,11 +35,23 @@ The speaker is an invented AI character, never a real person.
   is why a separate lip-sync step is in the route.
 - No dated public sample at client quality was reviewed here.
 
-## Verdict: Route with a limit
+## Verdict: No route yet
+
+The candidate route above stands, but no sample of an AI character speaking 40
+words with mouth, jaw and teeth matching was viewed, so the evidence rule
+(amended brief) gives "No route yet". Earlier reading from documents alone was
+"Route with a limit"; its notes:
 
 A route exists with two fallbacks. The limit: teeth and lip
 artefacts and drift over chains are unproven, and a clip that fails
 twice is cut away to a voice-over. Confirm at the gate (PT08).
+
+What would close it: A viewed lip-sync sample on an AI-generated face (Sync
+lists none for AI characters; their support page says it works best on photoreal
+humans), then the gate piece PT08.
+
+Viewing pass: not done. The Gemini relay refused the call ("host not allowed");
+cost spent: USD 0.00.
 
 ## Cost per piece (2026-12-10)
 

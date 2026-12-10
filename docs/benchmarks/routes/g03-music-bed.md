@@ -34,11 +34,23 @@ Dated 2026-12-10. Free reads only; nothing was generated.
 - No public sample was found proving cuts land within 40 ms; that
   is measured by us in step 2 and is why the verdict is limited.
 
-## Verdict: Route with a limit
+## Verdict: No route yet
+
+The candidate route above stands, but no sample of a generated bed cut on the
+beat within 40 ms was viewed, so the evidence rule (amended brief) gives "No
+route yet". Earlier reading from documents alone was "Route with a limit"; its
+notes:
 
 Tempo is requested by text, so the generated bed may drift from
 120 BPM; the grid is built from measurement and cuts are placed on
 it. Closes fully when one bed is measured at the gate (PT05).
+
+What would close it: A viewed and heard Eleven Music sample of 30 s with a
+measured tempo (candidate, not viewed:
+https://www.youtube.com/watch?v=0voxGmEzUio), then the gate piece PT05.
+
+Viewing pass: not done. The Gemini relay refused the call ("host not allowed");
+cost spent: USD 0.00.
 
 ## Cost per piece (2026-12-10)
 

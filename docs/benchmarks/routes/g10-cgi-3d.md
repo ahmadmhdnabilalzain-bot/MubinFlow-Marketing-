@@ -32,11 +32,26 @@ Dated 2026-12-10. Free reads only; nothing was generated.
 - No dated public sample of a client-quality tower reveal from our
   stack was reviewed here.
 
-## Verdict: Route with a limit
+## Verdict: No route yet
+
+The candidate route above stands, but no sample of a 1080p tower reveal with
+wireframe, glow and particles was viewed, so the evidence rule (amended brief)
+gives "No route yet". Earlier reading from documents alone was "Route with a
+limit"; its notes:
 
 Rendering is deterministic and priced. The limit: quality rests on
 the model supplied; a photo-derived model is a stand-in and will not
 hold exact architecture. Confirm at the gate (PT13).
+
+What would close it: A viewed dated Blender example of that reveal (candidates,
+not viewed:
+https://www.youtube.com/watch?v=NrSOR-t7O00
+and
+https://www.youtube.com/watch?v=gGfoRxpiGzY),
+then the gate piece PT13.
+
+Viewing pass: not done. The Gemini relay refused the call ("host not allowed");
+cost spent: USD 0.00.
 
 ## Cost per piece (2026-12-10)
 

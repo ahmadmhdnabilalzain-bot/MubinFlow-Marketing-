@@ -40,13 +40,26 @@ Dated 2026-12-10. Free reads only; nothing was generated.
   reliable logos was found.
 - No dated public sample at client-grade fidelity was found.
 
-## Verdict: Route with a limit
+## Verdict: No route yet
+
+The candidate route above stands, but no sample of Seedance 2.5 or 2.0 product
+ad on a real packshot where logo and shape stay exact across shots was viewed,
+so the evidence rule (amended brief) gives "No route yet". Earlier reading from
+documents alone was "Route with a limit"; its notes:
 
 The scene is made by the model; the thing sold is not trusted to it.
 The limit: any frame where the label or logo is legible must carry
 the composited real plate, and a client without usable photographs
 cannot be served. Fidelity of the model alone stays unproven until
 the gate clip (PT06).
+
+What would close it: A public or provider video (candidates found, not viewed:
+https://www.youtube.com/watch?v=VC0aLZZ6B-k,
+vendor video) viewed and the logo checked frame by frame. The ModelArk guide
+also says these models refuse reference images with real human faces.
+
+Viewing pass: not done. The Gemini relay refused the call ("host not allowed");
+cost spent: USD 0.00.
 
 ## Cost per piece (2026-12-10)
 

@@ -27,10 +27,21 @@ Dated 2026-12-10. Free reads only; nothing was generated.
 - Arabic text in 3D and titles: `skills/blender/three-d-arabic-text.md`.
 - No new public sample needed: caption burning is mature.
 
-## Verdict: Route found
+## Verdict: No route yet
+
+The candidate route above stands, but no sample of word-timed Arabic and English
+captions burned on a clip was viewed, so the evidence rule (amended brief) gives
+"No route yet". Earlier reading from documents alone was "Route found"; its
+notes:
 
 The only uncertainty is Arabic quality, handled by the arabic-editor
 and the attested-usage check, not by a native reader (LEDGER 4cx).
+
+What would close it: A viewed dated example of Scribe-timed captions in both
+scripts, or the gate piece PT02.
+
+Viewing pass: not done. The Gemini relay refused the call ("host not allowed");
+cost spent: USD 0.00.
 
 ## Cost per piece (2026-12-10)
 
