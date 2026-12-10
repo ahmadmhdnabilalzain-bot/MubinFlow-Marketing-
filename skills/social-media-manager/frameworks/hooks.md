@@ -97,6 +97,12 @@ insights, and treat a difference under 20% between two single posts as
 noise [judgment]. Detail on reading results is in
 [social metrics](social-metrics.md).
 
+## Carousel order
+
+Slide 1 holds the whole promise; slide 2 holds a second, different
+hook in case the carousel is shown again from a later slide. See
+[format by KPI](format-by-kpi.md) for the unverified claim.
+
 ## Worked mini-example
 
 Sahaab Skin Clinic, a reel about sunscreen in Dubai summer. Weak hook:

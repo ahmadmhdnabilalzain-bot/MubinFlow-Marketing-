@@ -333,3 +333,62 @@ bot wall), so the law's articles were not read there.
 - tier: S
 - supports: Media Council advertiser permit announced July 2025;
   anyone posting promotional content; standard and visitor types
+
+## S36
+- title: Spam (Community Standards)
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/community-standards/spam/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: bans buying, selling or exchanging engagement; very high
+  frequency activity by hand or automation; like and share gating
+
+## S37
+- title: Hide comments or message requests you do not want to see
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/700284123459336
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Hidden Words, hide unwanted comments, who can comment;
+  hidden comments still count; sender not told
+
+## S38
+- title: View, delete or report spam on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/194599462478093
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: spam folder for message requests; no notification;
+  reports are anonymous
+
+## S39
+- title: About Instagram Teen Accounts
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/995996839195964
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: teens 13 to 17 default to protective settings; messages
+  only from accounts they follow or have connected with
+
+## S40
+- title: Terms of Use
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/581066165581870
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: bars collecting or using other users' login credentials
+
+## S41
+- title: Instagram Engagement Report 2026
+- publisher: HubSpot (owner-supplied copy; url is the publisher home)
+- url: https://www.hubspot.com/
+- published: 2026
+- retrieved: 2026-12-10
+- tier: X
+- supports: survey outside the Gulf; about a third of followers
+  engaging weekly typical; vendor report, not platform data
