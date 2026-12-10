@@ -2699,3 +2699,9 @@ The owner's words are in
 - **Meaning**: the 19-test plan is replaced. The launch gate is two
   or three posts chosen to cover the most gaps at once; the lead
   picks them and caps the spend near USD 50 in all.
+- **Owner's words, after**: "and still not now. you didnt give me any
+  confirmation till now".
+- **Meaning**: no test generation now. First the lead confirms, on
+  paper and with free reads only, how each kind of media in the study
+  will be made (`docs/briefs/gap-routes.md`); the owner then says
+  when the two or three posts are made.
