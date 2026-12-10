@@ -157,7 +157,67 @@ as seen; judged as AI characters in the account file. Newest first.
 - Numbers: likes 2779471, comments 11613, plays 24840819
 - Caption: 155 chars, English, 1 tags, 0 emoji
 - Caption line: You gotta make a choice. Or the choice makes you.
-- Viewing: not completed (no media or call failed)
+- Format, length: 16:9 widescreen trailer, 2 minutes 43 seconds.
+- Hook (first 2 s): Close-up of a newborn's hospital wristband reading 'S,
+  MILES' and a mother's finger touching the baby's hand, paired with a warm
+  fatherly voice-over.
+- Shots: (1) CU: Baby's hospital wristband, static (2) MS: Mother and father
+  holding newborn Miles, slow pull-back (3) MS: Father holding teen Miles on
+  car hood, golden hour (4) MS: Young Miles laughing, father chasing him,
+  handheld (5) WS: Family on Brooklyn stoop, static (6) ECU: Father and teen
+  Miles's eyes, warm lens flare (7) Logos: Sony, Columbia, Sony Pictures
+  Animation, Marvel (8) WS/MS: Miguel O'Hara, The Spot, and multiverse
+  collapse montage, dynamic camera (9) MS: Miles flying through neon city,
+  tracking (10) MS: Gwen Stacy hanging upside down, static (11) MS/CU: Miles
+  chained to punching bag, confronting Earth-42 Prowler Miles,
+  shot-reverse-shot (12) WS/MS: Miles using venom-blast to break chains, fast
+  zoom (13) Montage: Gwen, Miles, and Spider-People swinging and fighting,
+  rapid whip pans (14) MS: Two Mileses talking on rooftop at sunset,
+  shot-reverse-shot (15) WS: Prowler Miles on motorcycle, tracking (16) Title
+  cards and comedic beat with both Mileses upside down
+- Light: Warm, nostalgic golden-hour lighting in family flashbacks;
+  high-contrast, neon-lit cyberpunk lighting in multiverse and Earth-42 action
+  scenes.
+- Grade: Vibrant, saturated comic-book palette. Warm oranges and pinks for
+  emotional beats; deep purples, cyans, and magentas for action.
+- Texture: Halftone dots, Ben-Day dots, 35mm film frame borders in flashbacks,
+  painterly brushstrokes, chromatic aberration, and digital glitch textures.
+- People: Animated characters: Miles Morales (baby, kid, teen, Earth-42
+  Prowler), Jefferson Davis, Rio Morales, Gwen Stacy, Miguel O'Hara, Peter B.
+  Parker, The Spot, Aaron Davis. Expressive faces, dynamic motion, accurate
+  lip-sync.
+- Product: Animated feature film 'Spider-Man: Beyond the Spider-Verse' (Sony
+  Pictures Animation / Marvel).
+- Set, place: Hospital room, Brooklyn apartment and stoop, neon-lit futuristic
+  cities (Earth-42, Nueva York), rooftops, bridges, and abstract multiverse
+  voids.
+- Transitions: Hard cuts, glitch wipes, whip pans, flash frames, and
+  dimensional portal transitions.
+- Effects: Comic-book halftone overlays, RGB split, character glitching, blue
+  electric venom-blasts, and multiverse portals.
+- Motion graphics, type: Latin sans-serif and graffiti-style display fonts;
+  'NEXT SUMMER', 'SPIDER-MAN: BEYOND THE SPIDER-VERSE', 'JUNE 18 2027', 'THE
+  EPIC TRILOGY COMES TO AN END', 'FILMED FOR IMAX' with neon-outlined glitch
+  animations.
+- On-screen captions: No burned-in subtitles; occasional stylized comic-book
+  text boxes (e.g., 'HE'S IN THE WRONG UNIVERSE') in English.
+- Music: Emotional orchestral/synth underscore building into driving hip-hop
+  and electronic beats with heavy bass; cuts frequently align with beat drops.
+- Voice-over: Multiple human voice actors (Jefferson, Miles, Miguel, Gwen,
+  Rio), American/New York accents, shifting from warm and emotional to urgent;
+  discusses family love, choices, and saving Miles's dad.
+- Sound, mix: Crisp dialogue mixed over cinematic whooshes, electric zaps,
+  web-thwips, heavy punches, and bass-heavy glitch impacts.
+- Edit pace: Starts slow (2-3 cuts per 10s) in the emotional intro,
+  accelerating to fast-paced trailer cutting (10-15+ cuts per 10s) during
+  action montages.
+- Ending, CTA: Title card 'SPIDER-MAN: BEYOND THE SPIDER-VERSE', a brief
+  comedic exchange between both Mileses, followed by 'JUNE 18 2027 EXCLUSIVELY
+  IN THEATRES', 'THE EPIC TRILOGY COMES TO AN END', and 'FILMED FOR IMAX'.
+- Generation notes: AI would struggle to match the multi-layered, hand-crafted
+  comic textures (halftones, painterly strokes, varying frame rates per
+  character), consistent character models across styles, and precise comedic
+  lip-sync. Requires the real Sony/Marvel animation pipeline.
 
 ### Dgp6tMahaUJ (video, 2026-12-07)
 
@@ -205,12 +265,3 @@ as seen; judged as AI characters in the account file. Newest first.
 - Generation notes: Hard to match: consistent geometry of the giant sword,
   realistic masking during the vacuum reveal, and seamless tracking of the CGI
   muscular arm.
-
-### DglV5wuAW-H (video, 2026-12-05)
-
-- Link: https://www.instagram.com/reel/DglV5wuAW-H/
-- Numbers: likes 232233, comments 1374, plays 5051373
-- Caption: 136 chars, English, 0 tags, 0 emoji
-- Caption line: March 3, it’s the dawn of superheroes. Watch the official
-  trailer for
-- Viewing: not completed (no media or call failed)

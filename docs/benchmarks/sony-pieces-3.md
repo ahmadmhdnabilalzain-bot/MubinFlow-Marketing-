@@ -4,6 +4,62 @@ Each piece was watched or looked at one by one (Gemini Hydrogen, low media
 resolution). "not visible" means it could not be told. People are noted
 as seen; judged as AI characters in the account file. Newest first.
 
+### DggJSTaiuxE (carousel, 2026-12-03)
+
+- Link: https://www.instagram.com/p/DggJSTaiuxE/
+- Numbers: likes 5045, comments 26, plays None
+- Caption: 78 chars, English, 0 tags, 1 emoji
+- Caption line: Cozy up this winter with these new releases ❄️ Which are you
+  most exci
+- Format, length: Vertical 9:16 video compilation, approximately 20 seconds
+  total, featuring two back-to-back promotional clips.
+- Hook (first 2 s): Wide shot of a glowing green volcano behind trees with a
+  motorcyclist in the foreground, cutting quickly to characters indoors.
+- Shots: (1) Wide, static, motorcyclist before glowing green volcano. (2)
+  Medium, static, four characters standing indoors. (3) Close-up, static,
+  glowing green computer hardware. (4) Close-up, static, woman's face lit by
+  green glow. (5) Close-up, static, bright green energy burst. (6) Close-up,
+  tilt up, man in jungle. (7) Medium close-up, static, bald man in jungle. (8)
+  Medium, static, red-haired woman in jungle. (9) Medium, static, bald man
+  turning in jungle. (10) Medium, static, woman dancing before fireworks. (11)
+  Medium, static, woman in feathered bikini in doorway. (12) Medium close-up,
+  static, woman with headphones by red pole. (13) Medium, tracking, bearded
+  man and blindfolded woman on motorcycle.
+- Light: Mixed lighting: eerie green glow indoors, dappled natural sunlight in
+  jungle, night fireworks, and warm golden hour sunset.
+- Grade: Cinematic teal-and-green tint in sci-fi scenes, natural warm tones in
+  jungle, high-contrast golden tones in second clip.
+- Texture: Clean digital cinema texture in first clip; slightly grainy,
+  sun-flared filmic texture in second clip.
+- People: First clip: Dwayne Johnson, Karen Gillan, and other actors speaking
+  and reacting. Second clip: Slayyyter dancing, posing with headphones, and
+  riding behind a bearded man.
+- Product: Promotes two December releases: the film 'Jumanji: Open World' and
+  Slayyyter's 'Wor$t Man in America'.
+- Set, place: Volcano forest, indoor tech room, lush jungle, night sky with
+  fireworks, desert doorway, outdoor pole, desert road.
+- Transitions: Hard cuts throughout, with a brief green energy burst
+  transitioning into the jungle scene.
+- Effects: Green CGI energy beams and glowing volcano in first clip; fireworks
+  and natural lens flare in second clip.
+- Motion graphics, type: Bold, clean white sans-serif Latin text centered in
+  lower third: 'JUMANJI: OPEN WORLD / DECEMBER 25' and 'SLAYYYTER / "WOR$T MAN
+  IN AMERICA" / DECEMBER 4'.
+- On-screen captions: No spoken-word subtitles; only static promotional title
+  cards in English.
+- Music: First clip: dramatic orchestral action score. Second clip: upbeat
+  synth-pop track with female vocals, cuts loosely on beat.
+- Voice-over: Male and female actors speaking dialogue in American English
+  with urgent and comedic tones; no separate narrator.
+- Sound, mix: Sci-fi energy hums, whooshes, jungle ambience, and dialogue
+  mixed cleanly; second clip dominated by music.
+- Edit pace: Approximately 6.5 cuts per 10 seconds.
+- Ending, CTA: Ends on sunset motorcycle shot with 'SLAYYYTER "WOR$T MAN IN
+  AMERICA" DECEMBER 4' text; no explicit verbal CTA.
+- Generation notes: AI would struggle with consistent celebrity likenesses,
+  exact lip-syncing, and matching specific licensed film and music-video
+  footage.
+
 ### DggF-Rtq_pn (video, 2026-12-03)
 
 - Link: https://www.instagram.com/reel/DggF-Rtq_pn/
@@ -187,85 +243,3 @@ as seen; judged as AI characters in the account file. Newest first.
 - Generation notes: Hard to match exact celebrity likenesses, precise
   lip-sync, and official Marvel/Sony 3D logo typography; requires real studio
   footage and licensed assets.
-
-### DgapD3MoBsa (image, 2026-12-01)
-
-- Link: https://www.instagram.com/p/DgapD3MoBsa/
-- Numbers: likes 7133, comments 93, plays None
-- Caption: 35 chars, English, 0 tags, 1 emoji
-- Caption line: Matching Astro’s energy all month 🎄
-- Format, length: still image, single slide
-- Hook (first 2 s): Two-panel vertical meme on white background comparing
-  Astro Bot in regular form and Santa outfit.
-- Shots: Single static graphic composition; two centered 3D character renders
-  stacked vertically, no camera move.
-- Light: Bright, even studio-style 3D render lighting with soft highlights and
-  subtle shading on the characters.
-- Grade: Clean, high-key white background; vibrant PlayStation blue, crisp
-  whites, and festive Santa red.
-- Texture: Smooth glossy 3D plastic and metal on Astro Bot; soft fuzzy fabric
-  texture on the Santa suit and beard.
-- People: None; features two 3D renders of the video game character Astro Bot.
-- Product: Astro Bot character (PlayStation IP), shown in standard outfit and
-  Santa Claus costume.
-- Set, place: Plain solid white background.
-- Transitions: not applicable
-- Effects: None visible; clean 3D character cutouts.
-- Motion graphics, type: Bold sans-serif Latin font in black, centered below
-  each character; static, no animation.
-- On-screen captions: Static English text: 'Me on November 30th' (middle) and
-  'Me on December 1st' (bottom).
-- Music: not applicable
-- Voice-over: not applicable
-- Sound, mix: not applicable
-- Edit pace: not applicable
-- Ending, CTA: No explicit CTA; relies on relatable holiday meme format.
-- Generation notes: Exact 3D model fidelity of Astro Bot's visor, proportions,
-  and PlayStation branding requires official assets; AI may struggle with
-  consistent character geometry across both outfits.
-
-### DgQU8poBMBY (video, 2026-11-27)
-
-- Link: https://www.instagram.com/reel/DgQU8poBMBY/
-- Numbers: likes 196276, comments 512, plays 1640752
-- Caption: 51 chars, English, 0 tags, 1 emoji
-- Caption line: All is forgiven when there's a Black Friday sale 🛍️
-- Format, length: 16:9 horizontal video, 40 seconds.
-- Hook (first 2 s): Two men in black suits approach three women in white
-  dresses, greeting them with 'Hey girls'.
-- Shots: 1. 0:00-0:01: Medium two-shot, eye-level, static, two men. 2.
-  0:01-0:09: Medium three-shot, eye-level, static, three women. 3. 0:09-0:15:
-  Medium two-shot, eye-level, static, men talking. 4. 0:15-0:17: Close-up,
-  eye-level, static, blonde woman. 5. 0:17-0:18: Medium two-shot, eye-level,
-  static, men reacting. 6. 0:18-0:24: Close-up, eye-level, static, blonde
-  woman. 7. 0:24-0:26: Medium two-shot, eye-level, static, men laughing. 8.
-  0:26-0:29: Medium three-shot, eye-level, static, women laughing. 9.
-  0:29-0:31: Close-up, eye-level, static, brunette woman. 10. 0:31-0:35:
-  Close-up, eye-level, static, man talking. 11. 0:35-0:37: Medium two-shot,
-  eye-level, static, men talking. 12. 0:37-0:38: Medium three-shot, eye-level,
-  static, women screaming. 13. 0:38-0:40: Medium two-shot, eye-level, static,
-  men posing and screaming.
-- Light: Bright, even, soft event lighting from overhead tent fixtures and
-  string lights.
-- Grade: Naturalistic, slightly warm tones with balanced contrast.
-- Texture: Clean digital cinema look, sharp focus on subjects, shallow depth
-  of field.
-- People: Two Black men in black suits and ties; three white women in white
-  dresses. Expressive faces, natural hand gestures, accurate lip-sync,
-  consistent continuity.
-- Product: not visible
-- Set, place: Event tent with white tables, string lights, greenery, yellow
-  tape, and FBI agents in the background.
-- Transitions: Straight cuts throughout.
-- Effects: None visible.
-- Motion graphics, type: None visible.
-- On-screen captions: White sans-serif subtitles, centered at the bottom,
-  synced phrase-by-phrase, English.
-- Music: None audible.
-- Voice-over: not applicable
-- Sound, mix: Clear dialogue mix with subtle ambient crowd chatter, laughter,
-  and excited screaming at the end.
-- Edit pace: 3.25 cuts per 10 s.
-- Ending, CTA: Men and women scream 'Shopping!' excitedly; no explicit CTA.
-- Generation notes: Hard to match exact comedic timing, lip-sync, and
-  consistent background extras across 13 cuts.

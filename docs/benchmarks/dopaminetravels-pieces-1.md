@@ -1,4 +1,4 @@
-# dopaminetravels: piece records, part 1 of 5
+# dopaminetravels: piece records, part 1 of 9
 
 Each piece was watched or looked at one by one (Gemini Hydrogen, low media
 resolution). "not visible" means it could not be told. People are noted
@@ -219,57 +219,3 @@ as seen; judged as AI characters in the account file. Newest first.
 - Generation notes: Authentic Iraqi/Gulf Arabic voice-over cadence and
   specific real-world Maldives resort architecture and water clarity require
   the real venue and human talent.
-
-### DgkpQNGylMB (video, 2026-12-05)
-
-- Link: https://www.instagram.com/reel/DgkpQNGylMB/
-- Numbers: likes 159, comments 1, plays 43578
-- Caption: 616 chars, Arabic + English, 10 tags, 13 emoji
-- Caption line: ثلج وأضواء الكريسماس وأسواق الشتا… وكل شي مرتب لك من دوبامين ✨
-- Viewing: not completed (no media or call failed)
-
-### DgknrSuCAuC (carousel, 2026-12-05)
-
-- Link: https://www.instagram.com/p/DgknrSuCAuC/
-- Numbers: likes 13, comments 0, plays None
-- Caption: 263 chars, Arabic, 4 tags, 7 emoji
-- Caption line: إنتوا من فريق 'تصوير أبوي' ولا فريق 'تصويري'؟ 😂📸
-- Format, length: 6-slide Instagram carousel, 4:5 vertical still images.
-- Hook (first 2 s): Slide 1 introduces 'سفرة وحدة وألبومين' with two
-  contrasting Polaroid-style photos of Red Square, Moscow.
-- Shots: (1) Slide 1: Top wide shot of Red Square; bottom medium shot of man
-  reaching into snow. (2) Slide 2: Top close-up of cafe breakfast; bottom
-  medium close-up of man with cream mustache. (3) Slide 3: Top wide shot of
-  ice rink; bottom high-angle POV of man holding viewer's hand. (4) Slide 4:
-  Top medium shot of husky with sled; bottom close-up of husky licking man's
-  cheek. (5) Slide 5: Top medium shot of red snowmobile; bottom close-up of
-  man in helmet on snowmobile. (6) Slide 6: Single medium close-up selfie of
-  man and young boy in Red Square.
-- Light: Bright, crisp winter sunlight and golden hour glow in outdoor scenes;
-  warm interior tungsten lighting in the cafe slide.
-- Grade: Clean, high-contrast winter palette with cool light-blue backgrounds,
-  bright whites, and warm red-orange accents.
-- Texture: Matte light-blue paper background, white Polaroid borders with
-  subtle curl shadows, red masking tape, and crisp snow details.
-- People: An adult Arab man in white ghutra/agal and dark winter parka appears
-  in slides 1-6; a young boy in a blue beanie joins in slide 6.
-- Product: Dopamine Travel agency branding (top-left logo on all slides).
-- Set, place: Moscow, Russia (Red Square, St. Basil's Cathedral, Kremlin,
-  outdoor ice rink, cafe overlooking Red Square, snowy forest).
-- Transitions: not applicable
-- Effects: Photo-album collage layout with drop shadows, curled photo corners,
-  and red tape graphics.
-- Motion graphics, type: Static bold Arabic sans-serif headlines in dark navy
-  and red-orange; handwritten-style Arabic labels on photo borders; Latin
-  'DOPAMINE TRAVEL' logo.
-- On-screen captions: Arabic headlines and photo captions ('تصوير أبوي',
-  'تصويري', 'موسكو') present on all 6 slides.
-- Music: not applicable
-- Voice-over: not applicable
-- Sound, mix: not applicable
-- Edit pace: not applicable
-- Ending, CTA: Slide 6 shows father-and-son selfie with 'موسكو' label; post
-  caption includes booking CTA for Dopamine Travel.
-- Generation notes: Maintaining consistent facial identity of the father
-  across varied poses and lighting is challenging; real Moscow landmarks and
-  Dopamine Travel logo require authentic assets.

@@ -1,8 +1,8 @@
 # Benchmark: bmwmiddleeast
 
 Unit BM2, read 2026-12-10. Data: ScrapeCreators, public. Viewing:
-Gemini Hydrogen, low media resolution. 40 of 41 pieces viewed (one
-over 14 MB). Records in `bmwmiddleeast-pieces-1.md` to `-9.md`.
+Gemini Hydrogen, low media resolution. All 41 pieces viewed.
+Records in `bmwmiddleeast-pieces-1.md` to `-9.md`.
 
 ## Account facts
 

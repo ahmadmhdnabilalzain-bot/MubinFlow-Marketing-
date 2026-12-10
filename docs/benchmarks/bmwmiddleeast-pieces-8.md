@@ -125,7 +125,58 @@ as seen; judged as AI characters in the account file. Newest first.
 - Numbers: likes 445, comments 49, plays 19602
 - Caption: 323 chars, Arabic + English, 4 tags, 2 emoji
 - Caption line: Long drive season is back.
-- Viewing: not completed (no media or call failed)
+- Format, length: Vertical 9:16 Instagram Reel, 1 minute 51 seconds (111s).
+- Hook (first 2 s): BMW parked at a gas station at dawn with headlights on,
+  overlaid with 'DRIVE 01 SEASON OPENER' title, cutting to a hand fueling the
+  car.
+- Shots: (1) WS static: BMW at gas station at dawn (2) CU static: hand
+  inserting fuel nozzle (3) MS pan: lineup of colorful BMWs (4) OTS static:
+  driver looking at woman in red car (5) WS static: BMWs parked in row (6) WS
+  static: BMW SUV headlights at pump (7) CU handheld: steering wheel and
+  digital cluster (8) MS tracking: blue BMWs driving (9) CU static: BMW wheel
+  and brake caliper (10) CU static: BMW 50th anniversary emblem (11) MS
+  static: interior infotainment screen (12) WS high-angle: mountain parking
+  lot full of cars (13) MS/CU handheld: members speaking, greeting, hugging,
+  and posing by cars (14) WS/MS tracking: convoy driving on highway, through
+  tunnels, and up mountain roads (15) MS handheld: members at buffet and
+  dining table (16) WS static: black BMW front-end fading to logo
+- Light: Transitions from blue-hour/pre-dawn artificial gas station lighting
+  to warm golden sunrise, then bright, harsh natural daylight in the
+  mountains.
+- Grade: Filmic grade with cool teal shadows at dawn, warm golden-hour
+  highlights, and crisp, slightly desaturated natural tones in bright
+  daylight.
+- Texture: Clean digital HD/4K look with occasional subtle film-grain and
+  vintage frame overlays on select driving clips.
+- People: Diverse group of BMW Club UAE members (men, women, a child) speaking
+  to camera, hugging, driving, posing by cars, and dining. Natural lip-sync
+  during interviews.
+- Product: Multiple BMW and BMW M models (M2, M3, M4, M5, M6, X5, Z1) in
+  various colors, featuring UAE license plates.
+- Set, place: ENOC gas station in the UAE, highways with Khorfakkan signage,
+  mountain roads, tunnels, and a scenic mountain-top parking lot and
+  restaurant.
+- Transitions: Predominantly hard cuts on beat, mixed with whip-pans,
+  speed-ramps, and brief zoom/flash transitions.
+- Effects: Speed-ramps, slow-motion on driving and posing shots, and
+  occasional vintage film-frame overlays.
+- Motion graphics, type: Clean white sans-serif Latin text ('BMW CLUB UAE',
+  'DRIVE 01', 'SEASON OPENER', '26-09-2026') at the start; BMW and M logos at
+  the end.
+- On-screen captions: Not visible (no burnt-in subtitles for spoken interviews).
+- Music: Upbeat R&B/hip-hop remix of 'Lovely Day', mid-tempo (~95-105 BPM),
+  licensed track, with many edits cut on the beat.
+- Voice-over: Multiple human speakers (male and female, Middle Eastern and
+  international English accents), casual and enthusiastic tone, discussing the
+  season opener and community.
+- Sound, mix: Engine revs, fuel nozzle clicks, and transition whooshes layered
+  cleanly beneath the music and interview dialogue.
+- Edit pace: Fast-paced, averaging approximately 10 to 15 cuts per 10 seconds.
+- Ending, CTA: Front-end shot of a black BMW fading to black with BMW and M
+  logos; implicit community/club-joining CTA.
+- Generation notes: Hard to match exact BMW M trim details, specific UAE
+  license plates, consistent real-world member faces/lip-sync, and authentic
+  ENOC/Khorfakkan signage; requires real vehicles and venue.
 
 ### Ddyxi-Hjqyy (video, 2026-09-27)
 
@@ -171,57 +222,3 @@ as seen; judged as AI characters in the account file. Newest first.
 - Generation notes: AI would struggle to keep exact continuity of the specific
   BMW E36 Touring, M-contour wheels, interior dash, and Dubai plate 'DD 20146'
   across angles; requires the real vehicle.
-
-### DdoXlrjFGNI (video, 2026-09-23)
-
-- Link: https://www.instagram.com/reel/DdoXlrjFGNI/
-- Numbers: likes 83, comments 6, plays 4736
-- Caption: 232 chars, Arabic + English, 3 tags, 0 emoji
-- Caption line: Different arenas, same pursuit of what's next. Carlos Alcaraz
-  and the
-- Format, length: Vertical 9:16 video, 18 seconds.
-- Hook (first 2 s): Low-angle close-up of Carlos Alcaraz looking up, cutting
-  to an extreme close-up of his eye, a BMW-branded tennis ball rising, and his
-  serve.
-- Shots: (1) 00:00-00:01: Low-angle close-up of man's face, slight camera
-  movement. (2) 00:01: Extreme close-up of eye blinking, static. (3)
-  00:01-00:02: Close-up of tennis ball rising against pale sky, tracking. (4)
-  00:02-00:03: Medium shot from behind/side of man serving, upward pan. (5)
-  00:03-00:05: Wide tracking shot on clay court of man returning a shot, fast
-  pan. (6) 00:05-00:07: Close-up of tennis balls falling into a car trunk full
-  of balls, static. (7) 00:07-00:09: Medium-wide rear shot of grey BMW with
-  open trunk full of tennis balls, static. (8) 00:09-00:10: Close-up tracking
-  shot of front-left headlight and wheel driving on asphalt. (9) 00:10-00:11:
-  Rear tracking shot of grey BMW driving on a desert/mountain road. (10)
-  00:11-00:13: Side tracking shot of car driving fast with motion blur. (11)
-  00:13-00:15: Front three-quarter tracking shot of BMW driving on road with
-  sun flare. (12) 00:16-00:17: Black screen with centered BMW logo.
-- Light: Natural daylight; bright overcast sky on the tennis court, warm
-  golden-hour sunlight with lens flare on the desert road.
-- Grade: High-contrast; cool, slightly desaturated sky at the start, warm
-  terracotta and earthy tones on the clay court and desert road.
-- Texture: Crisp digital video; visible skin pores in close-up, fuzzy tennis
-  ball felt, clay court dust, smooth metallic car paint.
-- People: Carlos Alcaraz in white tennis polo and shorts; face, eyes, hands,
-  and full body visible playing tennis; no lip-sync; continuous outfit.
-- Product: Grey BMW 3 Series sedan (license plate M PH 3537) and BMW-branded
-  yellow tennis balls.
-- Set, place: Outdoor clay tennis court with green backdrop, and a paved
-  two-lane desert/mountain road.
-- Transitions: Hard cuts, fast whip-pan/motion-blur transitions, and fade to
-  black at the end.
-- Effects: Motion blur, speed ramping, and natural lens flare.
-- Motion graphics, type: Centered BMW roundel logo on black background at
-  00:16-00:17; no other text or graphics.
-- On-screen captions: None.
-- Music: Upbeat electronic/percussive beat, medium-fast tempo, cuts align with
-  the beat.
-- Voice-over: None.
-- Sound, mix: Tennis ball bounces, racket hits, balls dropping into trunk, and
-  car/whoosh sounds mixed with the music.
-- Edit pace: Fast, approximately 7 cuts per 10 seconds.
-- Ending, CTA: Fades to black with centered BMW logo; no explicit text or
-  verbal CTA.
-- Generation notes: Hard to match Carlos Alcaraz's exact likeness, accurate
-  BMW 3 Series grille/badges/plate, and realistic physics of hundreds of
-  branded tennis balls in the trunk; requires real car, player, and venue.

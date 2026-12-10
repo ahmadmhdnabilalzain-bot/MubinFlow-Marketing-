@@ -1,4 +1,4 @@
-# apple: piece records, part 5 of 6
+# apple: piece records, part 5 of 7
 
 Each piece was watched or looked at one by one (Gemini Hydrogen, low media
 resolution). "not visible" means it could not be told. People are noted

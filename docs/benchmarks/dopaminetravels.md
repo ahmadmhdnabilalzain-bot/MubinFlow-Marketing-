@@ -1,8 +1,7 @@
 # Benchmark: dopaminetravels
 
 Unit BM2, read 2026-12-10. Data: ScrapeCreators, public. Viewing:
-Gemini Hydrogen, low media resolution. 22 of 39 pieces viewed; 17
-not viewed (9 hit a Gemini billing stop, 8 are over 14 MB). Records
+Gemini Hydrogen, low media resolution. All 39 pieces viewed. Records
 in `dopaminetravels-pieces-1.md` to `-5.md`.
 
 ## Account facts
@@ -33,10 +32,12 @@ in `dopaminetravels-pieces-1.md` to `-5.md`.
   national day), a persistent "DOPAMINE TRAVEL" logo, Latin for
   prices and country names, red bold outlined Arabic on a game
   reel. Arabic spelling not checked.
-- Sound: festive and uplifting instrumentals, a holiday remix, a
-  piano ballad; a Gulf male voice-over on a resort reel and on a
-  brand story reel (a man in a kandura); most travel reels have
-  no voice-over.
+- Sound: festive and uplifting instrumentals, a carol mash-up, a
+  holiday remix, a piano ballad. Voice-over on several reels: a
+  Gulf male on the Armenia, resort and brand-story reels, and an
+  Egyptian-dialect woman on the 100k thank-you; the top Moscow
+  reel has none. Captions in bold Arabic with red pills are burnt
+  on screen on the voiced reels.
 - People: distant tourists, a man in kandura, staff at a branch,
   Emirati families on carousels. Faces rarely close.
 
@@ -52,10 +53,10 @@ in `dopaminetravels-pieces-1.md` to `-5.md`.
 1. https://www.instagram.com/reel/DfyzIisyMLn/ - Moscow in winter
    with a price, 793k plays; festive orchestral music, landmark
    b-roll, an Arabic headline.
-2. https://www.instagram.com/reel/DbWbGcRo-qF/ - 100k thank-you
-   (not viewed: billing stop).
-3. https://www.instagram.com/reel/DgkpQNGylMB/ - Christmas
-   markets package (not viewed: over 14 MB).
+2. https://www.instagram.com/reel/DbWbGcRo-qF/ - 100k thank-you,
+   a woman speaking to camera, confetti graphic, 48k plays.
+3. https://www.instagram.com/reel/DgkpQNGylMB/ - Moscow Christmas
+   market package, carol mash-up, Arabic and Latin title.
 4. https://www.instagram.com/reel/DfsFW0fovxX/ - brand story with a
    Gulf voice-over, Dubai and Istanbul scenes.
 5. https://www.instagram.com/reel/DdbUR4FIkiY/ - drone push into a

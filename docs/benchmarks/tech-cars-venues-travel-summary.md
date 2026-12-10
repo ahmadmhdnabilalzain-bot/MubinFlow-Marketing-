@@ -2,10 +2,9 @@
 
 Accounts: apple, sony, bmwmiddleeast, etihadarena.ae,
 dopaminetravels. Read 2026-12-10: 169 pieces pulled (24 to 41 per
-account), 147 watched or looked at one by one with Gemini Hydrogen
-(cost USD 2.40). 22 are not yet viewed: 13 are over 14 MB (long
-trailers and reels), 9 hit a Gemini billing stop (402, prepayment
-credits depleted). Per-piece records: `<handle>-pieces-N.md`.
+account), all 169 watched or looked at one by one with Gemini Hydrogen
+(cost USD 2.97; files over 14 MB went through the Files API).
+Per-piece records: `<handle>-pieces-N.md`; raw answers in `raw/`.
 
 ## The sector's standard in one page
 

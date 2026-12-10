@@ -1,8 +1,8 @@
 # Benchmark: sony
 
 Unit BM2, read 2026-12-10. Data: ScrapeCreators, public. Viewing:
-Gemini Hydrogen, low media resolution. 21 of 24 pieces viewed (3
-long trailers over 14 MB not yet viewed). Records in
+Gemini Hydrogen, low media resolution. All 24 pieces viewed (long
+trailers through the Files API). Records in
 `sony-pieces-1.md` to `sony-pieces-5.md`.
 
 ## Account facts

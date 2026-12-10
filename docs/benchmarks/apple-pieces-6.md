@@ -1,4 +1,4 @@
-# apple: piece records, part 6 of 6
+# apple: piece records, part 6 of 7
 
 Each piece was watched or looked at one by one (Gemini Hydrogen, low media
 resolution). "not visible" means it could not be told. People are noted
@@ -219,12 +219,3 @@ as seen; judged as AI characters in the account file. Newest first.
 - Generation notes: AI would struggle with exact iPhone 18 Pro camera bump
   geometry, authentic long-exposure drone light-painting physics, and
   consistent rock monolith topology.
-
-### Ddt0zGgsis6 (video, 2026-09-25)
-
-- Link: https://www.instagram.com/reel/Ddt0zGgsis6/
-- Numbers: likes 70528, comments 1087, plays 2932529
-- Caption: 147 chars, English, 1 tags, 0 emoji
-- Caption line: A one-of-a-kind look at the world’s most iconic structure.
-  #ShotoniPho
-- Viewing: not completed (no media or call failed)

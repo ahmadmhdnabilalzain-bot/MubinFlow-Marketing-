@@ -1,8 +1,8 @@
 # Benchmark: apple
 
 Unit BM2, read 2026-12-10. Data: ScrapeCreators, public. Viewing:
-Gemini Hydrogen at low media resolution. 29 of 30 pieces viewed one
-by one (one over 14 MB, not yet viewed). Every piece has its record
+Gemini Hydrogen at low media resolution. All 30 pieces viewed one
+by one. Every piece has its record
 in `apple-pieces-1.md` to `apple-pieces-6.md`.
 
 ## Account facts

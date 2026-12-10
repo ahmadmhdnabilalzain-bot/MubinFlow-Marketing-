@@ -4,6 +4,88 @@ Each piece was watched or looked at one by one (Gemini Hydrogen, low media
 resolution). "not visible" means it could not be told. People are noted
 as seen; judged as AI characters in the account file. Newest first.
 
+### DgapD3MoBsa (image, 2026-12-01)
+
+- Link: https://www.instagram.com/p/DgapD3MoBsa/
+- Numbers: likes 7133, comments 93, plays None
+- Caption: 35 chars, English, 0 tags, 1 emoji
+- Caption line: Matching Astro’s energy all month 🎄
+- Format, length: still image, single slide
+- Hook (first 2 s): Two-panel vertical meme on white background comparing
+  Astro Bot in regular form and Santa outfit.
+- Shots: Single static graphic composition; two centered 3D character renders
+  stacked vertically, no camera move.
+- Light: Bright, even studio-style 3D render lighting with soft highlights and
+  subtle shading on the characters.
+- Grade: Clean, high-key white background; vibrant PlayStation blue, crisp
+  whites, and festive Santa red.
+- Texture: Smooth glossy 3D plastic and metal on Astro Bot; soft fuzzy fabric
+  texture on the Santa suit and beard.
+- People: None; features two 3D renders of the video game character Astro Bot.
+- Product: Astro Bot character (PlayStation IP), shown in standard outfit and
+  Santa Claus costume.
+- Set, place: Plain solid white background.
+- Transitions: not applicable
+- Effects: None visible; clean 3D character cutouts.
+- Motion graphics, type: Bold sans-serif Latin font in black, centered below
+  each character; static, no animation.
+- On-screen captions: Static English text: 'Me on November 30th' (middle) and
+  'Me on December 1st' (bottom).
+- Music: not applicable
+- Voice-over: not applicable
+- Sound, mix: not applicable
+- Edit pace: not applicable
+- Ending, CTA: No explicit CTA; relies on relatable holiday meme format.
+- Generation notes: Exact 3D model fidelity of Astro Bot's visor, proportions,
+  and PlayStation branding requires official assets; AI may struggle with
+  consistent character geometry across both outfits.
+
+### DgQU8poBMBY (video, 2026-11-27)
+
+- Link: https://www.instagram.com/reel/DgQU8poBMBY/
+- Numbers: likes 196276, comments 512, plays 1640752
+- Caption: 51 chars, English, 0 tags, 1 emoji
+- Caption line: All is forgiven when there's a Black Friday sale 🛍️
+- Format, length: 16:9 horizontal video, 40 seconds.
+- Hook (first 2 s): Two men in black suits approach three women in white
+  dresses, greeting them with 'Hey girls'.
+- Shots: 1. 0:00-0:01: Medium two-shot, eye-level, static, two men. 2.
+  0:01-0:09: Medium three-shot, eye-level, static, three women. 3. 0:09-0:15:
+  Medium two-shot, eye-level, static, men talking. 4. 0:15-0:17: Close-up,
+  eye-level, static, blonde woman. 5. 0:17-0:18: Medium two-shot, eye-level,
+  static, men reacting. 6. 0:18-0:24: Close-up, eye-level, static, blonde
+  woman. 7. 0:24-0:26: Medium two-shot, eye-level, static, men laughing. 8.
+  0:26-0:29: Medium three-shot, eye-level, static, women laughing. 9.
+  0:29-0:31: Close-up, eye-level, static, brunette woman. 10. 0:31-0:35:
+  Close-up, eye-level, static, man talking. 11. 0:35-0:37: Medium two-shot,
+  eye-level, static, men talking. 12. 0:37-0:38: Medium three-shot, eye-level,
+  static, women screaming. 13. 0:38-0:40: Medium two-shot, eye-level, static,
+  men posing and screaming.
+- Light: Bright, even, soft event lighting from overhead tent fixtures and
+  string lights.
+- Grade: Naturalistic, slightly warm tones with balanced contrast.
+- Texture: Clean digital cinema look, sharp focus on subjects, shallow depth
+  of field.
+- People: Two Black men in black suits and ties; three white women in white
+  dresses. Expressive faces, natural hand gestures, accurate lip-sync,
+  consistent continuity.
+- Product: not visible
+- Set, place: Event tent with white tables, string lights, greenery, yellow
+  tape, and FBI agents in the background.
+- Transitions: Straight cuts throughout.
+- Effects: None visible.
+- Motion graphics, type: None visible.
+- On-screen captions: White sans-serif subtitles, centered at the bottom,
+  synced phrase-by-phrase, English.
+- Music: None audible.
+- Voice-over: not applicable
+- Sound, mix: Clear dialogue mix with subtle ambient crowd chatter, laughter,
+  and excited screaming at the end.
+- Edit pace: 3.25 cuts per 10 s.
+- Ending, CTA: Men and women scream 'Shopping!' excitedly; no explicit CTA.
+- Generation notes: Hard to match exact comedic timing, lip-sync, and
+  consistent background extras across 13 cuts.
+
 ### DgQMT3QklIU (carousel, 2026-11-27)
 
 - Link: https://www.instagram.com/p/DgQMT3QklIU/
@@ -175,93 +257,3 @@ as seen; judged as AI characters in the account file. Newest first.
 - Ending, CTA: Ends mid-sentence with no call to action.
 - Generation notes: Hard to match exact multi-person lip-sync, overlapping
   dialogue, and consistent facial/clothing continuity across cuts.
-
-### Df-KWJmBJy9 (video, 2026-11-20)
-
-- Link: https://www.instagram.com/reel/Df-KWJmBJy9/
-- Numbers: likes 5115, comments 138, plays 137800
-- Caption: 107 chars, English, 0 tags, 2 emoji
-- Caption line: Creator of the Week @bxnmxclean has us seeing Miami through a
-  whole ne
-- Format, length: 16:9 horizontal video, 10 seconds.
-- Hook (first 2 s): Sunset timelapse over the Miami skyline with 'A NIGHT IN
-  MIAMI' title, transitioning to 'Shot with α7S III'.
-- Shots: (1) 00:00-00:01: Wide establishing timelapse, Miami skyline at
-  sunset, static. (2) 00:01-00:02: Wide establishing timelapse, Miami skyline
-  at dusk, static. (3) 00:02-00:04: Wide interior shot, man on couch by
-  oceanfront balcony, static. (4) 00:04-00:05: Low-angle medium-wide shot,
-  orange-lit art deco building and palms, static. (5) 00:05-00:07: Wide
-  street-level shot, neon-lit Ocean Drive with cyclist and cars, static. (6)
-  00:07-00:08: Low-angle medium-wide shot, orange-lit art deco facade, static.
-  (7) 00:08-00:10: Wide street-level shot, blue neon Colony Hotel with passing
-  truck, static.
-- Light: Golden hour sunset transitioning to blue hour dusk and artificial
-  neon/tungsten street lighting.
-- Grade: Warm golden-orange highlights, deep blue shadows, vibrant neon pinks,
-  greens, and blues.
-- Texture: Clean, crisp digital video with smooth low-light gradients and
-  minimal grain.
-- People: One man on a couch looking out at the ocean (face/hands mostly in
-  silhouette); distant pedestrians and a cyclist passing by.
-- Product: Sony Alpha 7S III camera (referenced via on-screen logo 'α7S III',
-  not physically shown).
-- Set, place: Miami, Florida: skyline, oceanfront hotel/apartment interior,
-  and Ocean Drive art deco district (including Colony Hotel).
-- Transitions: Hard cuts throughout, with a quick time-lapse transition
-  between the first two skyline shots.
-- Effects: Timelapse speed-up on the opening skyline shots.
-- Motion graphics, type: Clean white Latin sans-serif ('A NIGHT IN MIAMI',
-  'Shot with') and Sony 'α7S III' logo, static centered overlay.
-- On-screen captions: None.
-- Music: Upbeat electronic/hip-hop track with rhythmic vocal chops and bass;
-  licensed/unknown; cuts align with the beat.
-- Voice-over: None (only rhythmic vocal samples in the music).
-- Sound, mix: Music-only mix; no diegetic street or ambient sound effects
-  audible.
-- Edit pace: 7 cuts in 10 seconds.
-- Ending, CTA: Ends on a wide shot of the Colony Hotel with a passing truck;
-  no on-screen CTA.
-- Generation notes: AI would struggle to match exact Miami landmarks (Colony
-  Hotel, Ocean Drive), consistent neon signage text, and authentic Sony α7S
-  III low-light dynamic range.
-
-### Df-DLRXBTTC (video, 2026-11-20)
-
-- Link: https://www.instagram.com/reel/Df-DLRXBTTC/
-- Numbers: likes 19385, comments 207, plays 335222
-- Caption: 131 chars, English, 0 tags, 0 emoji
-- Caption line: The Grand Theft Auto VI Limited-Edition DualSense Wireless
-  Controllers
-- Format, length: 4-second looping 3D product animation, 1:1 square aspect
-  ratio.
-- Hook (first 2 s): Two floating PS5 DualSense controllers (one black, one
-  white) rotate against a vibrant purple-to-orange gradient background.
-- Shots: Shot 1 (00:00-00:04): Medium full shot, eye-level, static camera
-  while two 3D-rendered controllers continuously orbit and rotate in place.
-- Light: Soft, even studio-style 3D lighting with subtle specular highlights
-  on the glossy central trim and matte grips.
-- Grade: Vibrant, saturated gradient background (purple, pink, orange) with
-  cool purple and blue reflections on the controllers.
-- Texture: Smooth matte plastic on controller bodies, glossy metallic-sheen
-  central trim, subtle line patterns on grips.
-- People: not visible
-- Product: Two Grand Theft Auto VI Limited-Edition PS5 DualSense Wireless
-  Controllers (one black, one white) featuring 'VI' touchpad graphics and
-  purple/blue accents.
-- Set, place: Abstract digital studio void with a smooth purple, pink, and
-  orange gradient backdrop.
-- Transitions: None; continuous seamless rotation.
-- Effects: 3D CGI rendering, smooth orbital rotation, subtle iridescent
-  reflections on the controller faceplates.
-- Motion graphics, type: Latin 'VI' logo printed on the controller touchpads;
-  no separate overlay typography.
-- On-screen captions: not visible
-- Music: not visible
-- Voice-over: not visible
-- Sound, mix: not visible
-- Edit pace: 0 cuts per 10 seconds (single continuous 4-second shot).
-- Ending, CTA: Controllers complete a rotation back to the starting angle; no
-  on-screen CTA.
-- Generation notes: Exact PlayStation DualSense button geometry, 'VI' touchpad
-  logo, and Sony back-plate engravings require the real 3D product model to
-  avoid distortion.

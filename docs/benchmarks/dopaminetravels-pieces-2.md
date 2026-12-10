@@ -1,8 +1,123 @@
-# dopaminetravels: piece records, part 2 of 5
+# dopaminetravels: piece records, part 2 of 9
 
 Each piece was watched or looked at one by one (Gemini Hydrogen, low media
 resolution). "not visible" means it could not be told. People are noted
 as seen; judged as AI characters in the account file. Newest first.
+
+### DgkpQNGylMB (video, 2026-12-05)
+
+- Link: https://www.instagram.com/reel/DgkpQNGylMB/
+- Numbers: likes 159, comments 1, plays 43578
+- Caption: 616 chars, Arabic + English, 10 tags, 13 emoji
+- Caption line: ثلج وأضواء الكريسماس وأسواق الشتا… وكل شي مرتب لك من دوبامين ✨
+- Format, length: Vertical 9:16 Instagram Reel, 49 seconds.
+- Hook (first 2 s): High-angle shot of a brightly lit Moscow Christmas market
+  with a carousel, snow, and bold 'MOSCOW Russia' text, followed by 'رحلة
+  خاصة' (Private trip).
+- Shots: (1) High-angle wide, slow pan, Christmas market and carousel (2)
+  Medium-wide, static, giant red knitted mittens and lights (3) POV wide,
+  moving forward, dog sledding in snow (4) High-angle wide, static, river
+  cruise ship on icy river (5) Wide, pan right, carousel and St. Basil's
+  Cathedral (6) Medium, static, Ded Moroz and Snegurochka high-fiving (7)
+  Wide, slow pan, outdoor ice skating rink (8) Wide, pan, GUM department store
+  interior (9) Medium, static, woman posing by topiary goats (10) Medium,
+  static, Christmas tree with ornaments (11) Wide, static, night market with
+  costumed characters (12) Medium, static, indoor tree with pink flowers (13)
+  Wide, handheld, outdoor market street (14) High-angle wide, static,
+  illuminated square and traffic (15) Medium, static, giant teddy bear on skis
+  (16) Low-angle wide, static, illuminated GUM facade at night (17) Wide,
+  static, ice rink at night (18) Wide, static, people dancing in a circle
+  indoors (19) Medium, static, people taking selfies with Ded Moroz (20) Wide,
+  static, swing ride at night (21) POV wide, swinging, looking down at snowy
+  ground (22) Wide, static, giant indoor Christmas tree (23) Wide, pan, ice
+  skaters with Kremlin tower (24) Medium, static, cat mascot by Christmas tree
+  (25) Wide, static, snowy square with illuminated building (26) POV wide,
+  moving, dog sledding (27) Medium, static, white Christmas tree indoors (28)
+  Wide, handheld, outdoor market with flags (29) Medium, static, indoor tree
+  with giant gems (30) Wide, handheld, night market with flags (31) Wide,
+  static, people walking past light wall (32) Wide, static, carousel in snow
+  (33) Low-angle wide, static, hot air balloon ride (34) Wide, static, GUM
+  interior (35) Medium, static, people under street lights (36) High-angle
+  wide, static, Moscow river and bridge at night
+- Light: Mix of warm, festive artificial lighting (string lights, illuminated
+  facades, indoor mall lights) and overcast, snowy winter daylight.
+- Grade: Vibrant, saturated festive tones featuring warm golds, deep reds, and
+  cool snowy whites and blues.
+- Texture: Crisp snow, soft fur and knits, glossy Christmas ornaments, and
+  glowing LED lights.
+- People: Tourists, skaters, market-goers, and costumed Ded Moroz and
+  Snegurochka. Faces are brief or distant; no lip-sync; no single recurring
+  character.
+- Product: 6-day/5-night Moscow winter travel package (7,220 AED) by Dopamine
+  Travel, including flights, 5-star St. Regis hotel, VIP transfers, and tours.
+- Set, place: Moscow, Russia (Red Square, GUM department store, St. Basil's
+  Cathedral, Moscow River, husky sledding park).
+- Transitions: Straight cuts synced to the music, with occasional subtle zoom
+  and slide-in text transitions.
+- Effects: None visible on the footage itself; clean digital text overlays.
+- Motion graphics, type: Bold Arabic and Latin sans-serif/script ('MOSCOW
+  Russia') in white, red, and yellow, often inside blue or red rounded pill
+  boxes with slide-in animations.
+- On-screen captions: Arabic promotional text detailing flights, hotel, tours,
+  price (7,220 AED), dates (Dec 16–30), and CTA, timed sequentially
+  throughout.
+- Music: Upbeat choral/orchestral Christmas carol mashup, fast tempo,
+  licensed/stock, cuts mostly on beat.
+- Voice-over: None.
+- Sound, mix: Music-only mix; no audible sound effects or ambient audio.
+- Edit pace: Very fast, approximately 7 to 8 cuts per 10 seconds.
+- Ending, CTA: High-angle night shot of Moscow river and bridge with 'دوبامين
+  للسياحة...' and 'احجز، وخلّ السعادة علينا' (Book, and leave the happiness to
+  us).
+- Generation notes: AI would struggle with accurate Cyrillic signage, specific
+  Moscow landmarks (St. Basil's, GUM), and consistent Arabic typography. Real
+  venue footage is needed for authenticity.
+
+### DgknrSuCAuC (carousel, 2026-12-05)
+
+- Link: https://www.instagram.com/p/DgknrSuCAuC/
+- Numbers: likes 13, comments 0, plays None
+- Caption: 263 chars, Arabic, 4 tags, 7 emoji
+- Caption line: إنتوا من فريق 'تصوير أبوي' ولا فريق 'تصويري'؟ 😂📸
+- Format, length: 6-slide Instagram carousel, 4:5 vertical still images.
+- Hook (first 2 s): Slide 1 introduces 'سفرة وحدة وألبومين' with two
+  contrasting Polaroid-style photos of Red Square, Moscow.
+- Shots: (1) Slide 1: Top wide shot of Red Square; bottom medium shot of man
+  reaching into snow. (2) Slide 2: Top close-up of cafe breakfast; bottom
+  medium close-up of man with cream mustache. (3) Slide 3: Top wide shot of
+  ice rink; bottom high-angle POV of man holding viewer's hand. (4) Slide 4:
+  Top medium shot of husky with sled; bottom close-up of husky licking man's
+  cheek. (5) Slide 5: Top medium shot of red snowmobile; bottom close-up of
+  man in helmet on snowmobile. (6) Slide 6: Single medium close-up selfie of
+  man and young boy in Red Square.
+- Light: Bright, crisp winter sunlight and golden hour glow in outdoor scenes;
+  warm interior tungsten lighting in the cafe slide.
+- Grade: Clean, high-contrast winter palette with cool light-blue backgrounds,
+  bright whites, and warm red-orange accents.
+- Texture: Matte light-blue paper background, white Polaroid borders with
+  subtle curl shadows, red masking tape, and crisp snow details.
+- People: An adult Arab man in white ghutra/agal and dark winter parka appears
+  in slides 1-6; a young boy in a blue beanie joins in slide 6.
+- Product: Dopamine Travel agency branding (top-left logo on all slides).
+- Set, place: Moscow, Russia (Red Square, St. Basil's Cathedral, Kremlin,
+  outdoor ice rink, cafe overlooking Red Square, snowy forest).
+- Transitions: not applicable
+- Effects: Photo-album collage layout with drop shadows, curled photo corners,
+  and red tape graphics.
+- Motion graphics, type: Static bold Arabic sans-serif headlines in dark navy
+  and red-orange; handwritten-style Arabic labels on photo borders; Latin
+  'DOPAMINE TRAVEL' logo.
+- On-screen captions: Arabic headlines and photo captions ('تصوير أبوي',
+  'تصويري', 'موسكو') present on all 6 slides.
+- Music: not applicable
+- Voice-over: not applicable
+- Sound, mix: not applicable
+- Edit pace: not applicable
+- Ending, CTA: Slide 6 shows father-and-son selfie with 'موسكو' label; post
+  caption includes booking CTA for Dopamine Travel.
+- Generation notes: Maintaining consistent facial identity of the father
+  across varied poses and lighting is challenging; real Moscow landmarks and
+  Dopamine Travel logo require authentic assets.
 
 ### DgfDx1ESxqC (video, 2026-12-03)
 
@@ -10,7 +125,57 @@ as seen; judged as AI characters in the account file. Newest first.
 - Numbers: likes 34, comments 2, plays 2125
 - Caption: 337 chars, Arabic + English, 10 tags, 3 emoji
 - Caption line: نسافر ونشوف العالم… بس ما شي مثل دارنا 🇦🇪❤️
-- Viewing: not completed (no media or call failed)
+- Format, length: Vertical 9:16 video, approximately 65 seconds long.
+- Hook (first 2 s): Aerial shot of Dubai skyline with fighter jets trailing
+  UAE flag-colored smoke.
+- Shots: (1) Aerial wide, slow pan, Dubai skyline with jets trailing colored
+  smoke (2) Wide, tracking, jets flying in formation with red, green, black,
+  white smoke (3) Street-level wide, moving car, Burj Khalifa at sunset with
+  jet smoke trails (4) Close-up, static, elderly hands sewing a UAE flag (5)
+  Low-angle medium, static, UAE flag waving on a pole (6) Low-angle wide,
+  static, UAE flag in front of Burj Khalifa at night (7) Street-level wide,
+  moving car, illuminated '55' and 'Eid Al Etihad' street decorations (8)
+  Wide, static, Burj Khalifa lit up with '55' and Arabic text at night (9)
+  Crowd wide, static, people filming a lit tower with confetti bursting (10)
+  Crowd medium-wide, static, men in traditional dress watching fireworks over
+  water (11) Medium, static, young girls in traditional colorful dresses
+  dancing on stage (12) Wide, static, fireworks over city skyline viewed from
+  street/car (13) Crowd wide, static, pink and red confetti showering over
+  crowd and lit tower (14) Wide, static, fireworks behind illuminated '55'
+  street arch (15) Medium, tracking, decorated pickup truck with UAE text
+  driving at night (16) Wide, moving car, illuminated street decorations and
+  fireworks in background
+- Light: Mix of natural daylight, golden hour sunset, and artificial night
+  lighting from streetlights, LEDs, and fireworks.
+- Grade: Warm tones in sunset shots; vibrant, saturated colors at night for
+  fireworks and UAE flag LEDs.
+- Texture: Clean digital video with slight motion blur in moving night shots.
+- People: Elderly hands sewing; crowds filming with phones; men in traditional
+  kanduras; young girls dancing in traditional dresses; people in cars. No
+  lip-sync.
+- Product: Dopamine Travel & Tourism (دوبامين للسفر والسياحة) brand logo in
+  top-left corner; no physical product shown.
+- Set, place: Dubai and UAE landmarks including Burj Khalifa, Sheikh Zayed
+  Road, waterfronts, decorated streets, and an outdoor stage.
+- Transitions: Hard cuts throughout.
+- Effects: No digital VFX; real fireworks, confetti, and jet smoke trails.
+- Motion graphics, type: Top-left 'DOPAMINE TRAVEL' logo; top-right 'عيد
+  الاتحاد الـ55' with UAE flag; center-top red-outlined Arabic text;
+  bottom-center white '2 ديسمبر 2026'.
+- On-screen captions: Arabic celebratory phrases fading in and out at
+  center-top every few seconds.
+- Music: Patriotic Emirati song with rhythmic percussion and male chorus,
+  mid-tempo, cuts not strictly on beat.
+- Voice-over: Male, Gulf/Emirati Arabic dialect, proud and poetic tone, human,
+  reciting patriotic poetry in the first half.
+- Sound, mix: Voice-over prominent initially, blending into patriotic music;
+  subtle ambient firework and crowd sounds.
+- Edit pace: Approximately 2.5 to 3 cuts per 10 seconds.
+- Ending, CTA: Ends on night street traffic with fireworks and celebratory
+  Arabic text; no explicit call to action.
+- Generation notes: Real Dubai landmarks like Burj Khalifa, authentic Emirati
+  attire and dances, and legible Arabic LED street displays would be hard for
+  AI to match accurately.
 
 ### DgcaPgNCAVE (carousel, 2026-12-02)
 
@@ -57,193 +222,3 @@ as seen; judged as AI characters in the account file. Newest first.
 - Generation notes: AI would struggle to render the exact Dopamine Travel
   Instagram profile UI, accurate Arabic typography, and consistent landmark
   icons; requires real brand logo and verified tour details.
-
-### DgcYn8LiNZf (carousel, 2026-12-02)
-
-- Link: https://www.instagram.com/p/DgcYn8LiNZf/
-- Numbers: likes 7, comments 0, plays None
-- Caption: 453 chars, Arabic + English, 9 tags, 9 emoji
-- Caption line: أول مرة بتزور موسكو؟ ❄️🇷🇺
-- Format, length: 10-slide static Instagram carousel (numbered 01, 03–09, plus
-  cover and ending slide; slide 02 absent).
-- Hook (first 2 s): Cover slide shows a smartphone with an orange lanyard
-  displaying Red Square over tilted polaroids, paired with bold Arabic text
-  asking 'First time in Moscow?'
-- Shots: 1. Cover: flat-lay smartphone mockup over 3 polaroids; 2. Slide 01:
-  wide rear view, two people walking in snowy Red Square; 3. Slide 03: medium
-  shot, two men holding a shooting target; 4. Slide 04: wide shot, man in tank
-  turret in snowy forest; 5. Slide 05: wide action shot, person on snowmobile;
-  6. Slide 06: medium shot, man ice skating at GUM rink; 7. Slide 07: wide
-  shot, trapeze artist mid-air; 8. Slide 08: over-the-shoulder/POV from river
-  cruise; 9. Slide 09: medium shot, man and brown bear with red ball in snow;
-  10. Ending: top-down open photo album held by a hand.
-- Light: Bright natural winter daylight in outdoor slides (01, 04, 05, 08,
-  09); warm artificial indoor/evening lighting in slides 03, 06, 07; soft
-  studio lighting on the beige carousel background.
-- Grade: Warm peach/beige template background with dark navy and vibrant
-  orange accents; photos feature crisp, high-contrast winter whites, blues,
-  and warm indoor tones.
-- Texture: Torn-paper white borders around each photo, subtle drop shadows,
-  and soft diagonal leaf shadows cast across the top-right of the beige
-  background.
-- People: Tourists and locals: two walkers from behind (01), two smiling men
-  with ear protection (03), man in tank (04), snowmobiler (05), smiling skater
-  (06), trapeze artist (07), seated boat passenger's hand/back (08), smiling
-  man with bear (09), hand holding album (10).
-- Product: Dopamine Travel agency services for winter trips to Moscow, Russia.
-- Set, place: Moscow, Russia: Red Square, indoor shooting range, Moscow
-  suburbs (snowy forests), GUM skating rink, Nikulin Circus, Moskva River.
-- Transitions: Static swipeable carousel slides; no animated transitions.
-- Effects: Drop shadows under torn-paper photo frames, smartphone mockup with
-  lanyard, and photo album layout.
-- Motion graphics, type: Static bold Arabic sans-serif typography in dark navy
-  and orange, orange location pin icons, and 'DOPAMINE TRAVEL' logo in
-  top-left of every slide.
-- On-screen captions: Static Arabic titles and location tags below each photo,
-  plus slide numbers (01, 03–09) in the bottom-right corner.
-- Music: not applicable
-- Voice-over: not applicable
-- Sound, mix: not applicable
-- Edit pace: not applicable
-- Ending, CTA: Final slide shows an open photo album with Arabic text 'Which
-  experience will you start with?', 'Save the guide for your next trip', and
-  an orange button 'Plan your trip with Dopamine'.
-- Generation notes: AI tools struggle with consistent Arabic typography, exact
-  Moscow landmarks (St. Basil's, Kremlin, GUM), realistic human-bear
-  interaction without anatomical errors, and matching the exact Dopamine
-  Travel logo.
-
-### DgaNQUroFHJ (image, 2026-12-01)
-
-- Link: https://www.instagram.com/p/DgaNQUroFHJ/
-- Numbers: likes 16, comments 0, plays None
-- Caption: 261 chars, Arabic + English, 3 tags, 2 emoji
-- Caption line: 55 عاماً من العز والفخر، وحكاية اتحاد صنعت وطناً لا يعرف
-  المستحيل 🇦🇪
-- Format, length: Single still graphic image.
-- Hook (first 2 s): Large olive-green '55' and UAE-flagged airplane.
-- Shots: 1. Static full graphic composition, eye-level, no camera move.
-- Light: Soft directional light from top-left, casting palm leaf shadows on
-  the left and airplane/number shadows to the right.
-- Grade: Warm, muted earth tones: beige background, olive-green '55', dark
-  brown/black text, and UAE flag accents.
-- Texture: Subtle matte paper grain across the beige background.
-- People: Two small illustrated figures at bottom-left: a man in white kandura
-  and a woman in black abaya, pulling rolling suitcases. Simplified faces,
-  static.
-- Product: Dopamine Travel brand logo at bottom-center; travel service implied.
-- Set, place: Minimalist illustrated beige background with palm shadow; no
-  real-world location.
-- Transitions: not applicable
-- Effects: Drop shadows under '55' and airplane; palm-frond shadow overlay.
-- Motion graphics, type: Static typography: Arabic calligraphy ('عيد
-  الاتحاد'), bold Arabic sans-serif ('من الاتحاد نحلّق للعالم'), Latin
-  sans-serif ('EID AL ETIHAD', 'DEC.02'), and Dopamine Travel logo.
-- On-screen captions: not applicable
-- Music: not applicable
-- Voice-over: not applicable
-- Sound, mix: not applicable
-- Edit pace: not applicable
-- Ending, CTA: Dopamine Travel logo at bottom-center; no explicit CTA.
-- Generation notes: AI may struggle with exact Arabic calligraphy, accurate
-  UAE flag placement on the airplane tail, and the specific Dopamine Travel
-  logo.
-
-### DgZgqDroFTR (image, 2026-12-01)
-
-- Link: https://www.instagram.com/p/DgZgqDroFTR/
-- Numbers: likes 14, comments 0, plays None
-- Caption: 468 chars, Arabic + English, 4 tags, 4 emoji
-- Caption line: 🇬🇪❄️ جورجيا في الشتاء لها سحر خاص، من أجواء تبليسي الدافئة إلى
-  المناظر
-- Format, length: Single still image, vertical 4:5 aspect ratio.
-- Hook (first 2 s): Bold 'GEORGIA' title with '1,500 AED discount' badge over
-  a snowy mountain church.
-- Shots: 1. Wide still shot of a stone church on a snowy hill with pine trees
-  and sunset sky.
-- Light: Soft, warm golden-hour sunset light on the horizon, cool ambient
-  light on the snow.
-- Grade: Warm orange and cool blue contrast; deep navy and orange graphic
-  overlays.
-- Texture: Smooth digital graphics over natural stone, snow, and evergreen
-  tree textures.
-- People: None visible.
-- Product: 5-day, 4-night winter travel package to Georgia (Tbilisi) by
-  Dopamine Travel.
-- Set, place: Snow-covered mountainous landscape with a historic stone church
-  and pine trees.
-- Transitions: not applicable
-- Effects: Semi-transparent dark blue rounded rectangles behind pricing and
-  inclusions text.
-- Motion graphics, type: Static sans-serif Arabic and Latin typography;
-  'GEORGIA' in tall condensed dark blue/orange letters; no animation.
-- On-screen captions: Static Arabic and Latin text: 'Dopamine Travel', '55th
-  National Day Offers', 'Georgia - Tbilisi', '1,500 AED discount', dates '2 to
-  6 Dec | 4 nights | 5 days', pricing tiers, and 5 inclusion icons.
-- Music: not applicable
-- Voice-over: not applicable
-- Sound, mix: not applicable
-- Edit pace: not applicable
-- Ending, CTA: Implicit CTA via pricing tiers and 'Customer Service Team'
-  icon; no explicit 'Book Now' button.
-- Generation notes: Exact Arabic/Latin typography alignment, specific
-  'Dopamine Travel' and '55th National Day' logos, and accurate pricing/icon
-  layout would be hard for AI to match.
-
-### DgXL17tIKlA (image, 2026-11-30)
-
-- Link: https://www.instagram.com/p/DgXL17tIKlA/
-- Numbers: likes 14, comments 0, plays None
-- Caption: 213 chars, Arabic, 3 tags, 0 emoji
-- Caption line: في يوم الشهيد، نقف بكل فخر واعتزاز إجلالاً لتضحيات أبطال الوطن
-  الذين ق
-- Format, length: Single still image, vertical 4:5 aspect ratio.
-- Hook (first 2 s): not applicable (still image)
-- Shots: 1. Wide low-angle shot of angled concrete monument slabs against a
-  clear blue sky, with white mosque minarets visible in the background.
-- Light: Bright, direct natural sunlight from the side, casting long, sharp
-  shadows across the paved plaza and monument surfaces.
-- Grade: Clean, natural daylight tones with a rich blue sky, neutral grey
-  stone, and crisp white text.
-- Texture: Smooth-cast concrete slabs, polished stone plaza tiles with subtle
-  reflections, and distant foliage.
-- People: not visible
-- Product: Dopamine Travel brand logo at top center.
-- Set, place: Outdoor paved plaza with tall leaning concrete monument slabs
-  (Wahat Al Karama), trees, and distant white mosque minarets under a clear
-  sky.
-- Transitions: not applicable
-- Effects: Subtle drop shadow or clean cutout integration of the waving UAE
-  flag illustration with the Arabic calligraphy.
-- Motion graphics, type: Static white sans-serif Latin text ('DOPAMINE
-  TRAVEL', 'UAE COMMEMORATION DAY', '30 NOVEMBER') and white Arabic
-  calligraphy ('يوم الشهيد') with a UAE flag graphic; no animation.
-- On-screen captions: Static English title 'UAE COMMEMORATION DAY / 30
-  NOVEMBER' at bottom; Arabic calligraphy 'يوم الشهيد' at upper center.
-- Music: not applicable
-- Voice-over: not applicable
-- Sound, mix: not applicable
-- Edit pace: not applicable
-- Ending, CTA: No explicit call to action; displays brand logo and
-  commemoration date.
-- Generation notes: Exact architectural geometry of the monument slabs and
-  distant mosque minarets, plus accurate Arabic calligraphy ('يوم الشهيد') and
-  brand logo, require real venue photography and vector graphic overlays.
-
-### DgUvPrlo885 (video, 2026-11-29)
-
-- Link: https://www.instagram.com/reel/DgUvPrlo885/
-- Numbers: likes 148, comments 1, plays 37438
-- Caption: 344 chars, Arabic + English, 3 tags, 4 emoji
-- Caption line: 🇦🇲 أرمينيا… وين تلتقي الجبال بالطبيعة، وكل منظر فيها يخليك
-  تتمنى تطوّل
-- Viewing: not completed (no media or call failed)
-
-### DgQOtGxI3xX (video, 2026-11-27)
-
-- Link: https://www.instagram.com/reel/DgQOtGxI3xX/
-- Numbers: likes 12, comments 0, plays 2586
-- Caption: 331 chars, Arabic + English, 3 tags, 4 emoji
-- Caption line: 🇦🇲 أرمينيا… وجهة تجمع بين سحر الطبيعة، جمال الجبال، والأجواء
-  اللي تردّ
-- Viewing: not completed (no media or call failed)

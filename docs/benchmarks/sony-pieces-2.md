@@ -4,6 +4,71 @@ Each piece was watched or looked at one by one (Gemini Hydrogen, low media
 resolution). "not visible" means it could not be told. People are noted
 as seen; judged as AI characters in the account file. Newest first.
 
+### DglV5wuAW-H (video, 2026-12-05)
+
+- Link: https://www.instagram.com/reel/DglV5wuAW-H/
+- Numbers: likes 232233, comments 1374, plays 5051373
+- Caption: 136 chars, English, 0 tags, 0 emoji
+- Caption line: March 3, it’s the dawn of superheroes. Watch the official
+  trailer for
+- Format, length: 16:9 widescreen video, 2 minutes 9 seconds (129 seconds).
+- Hook (first 2 s): A superhero in green armor speaks on stage to a cheering
+  crowd in a patriotic hall.
+- Shots: (1) 1. Wide rear-angle, stage and crowd, static. (2) 2. Medium
+  close-up, man in green armor speaking, static. (3) 3. Flash-frame montage:
+  wide hall, dancing, applause, blonde hero in white uniform. (4) 4. Wide
+  outdoor camp, blonde hero tending wounded soldiers. (5) 5. Close-up, man in
+  armor speaking, static. (6) 6. Medium shots, naval officer saluting, man
+  jumping from plane. (7) 7. Wide rear-angle, crowd cheering, camera flashes.
+  (8) 8. Close-up, armored man's hands, then title card. (9) 9. Medium shots,
+  man removing mask in bedroom. (10) 10. Medium/close-up, woman in dark bob
+  talking to man; flashback to lab injection and glowing green eyes. (11) 11.
+  High-angle/medium, man climbing rope at military camp. (12) 12. Medium
+  shots, men unveiling poster, family watching TV. (13) 13. Close-up dialogue
+  between man in suit and woman. (14) 14. Medium/close-up, lab test subject
+  injected, strapped to chair. (15) 15. Tracking/medium shots, male
+  investigator in suit, two colleagues in lab and car. (16) 16. Aerial shot,
+  large estate in woods. (17) 17. Action montage: alley fight, man drinking in
+  car, explosion in village, man bursting through barn door. (18) 18. Rapid
+  cuts: body bag, bloody officer, screaming blonde hero, flying hero, massive
+  explosion. (19) 19. Close-up, woman smiling, man saluting American flag.
+  (20) 20. Title cards: Vought Rising, March 3, Prime logo.
+- Light: High-contrast cinematic lighting; warm tungsten indoors, cool
+  daylight outdoors, harsh overhead lab lights, and bright firelight.
+- Grade: Desaturated, gritty vintage palette with deep shadows, muted greens,
+  warm skin tones, and pops of red, white, and blue.
+- Texture: Film-like grain, clean digital sharpness, distressed metallic
+  armor, blood splatters, and period-accurate fabrics.
+- People: Man in green armor, woman with dark bob and red lipstick, blonde
+  woman in white uniform, male investigators in suits, soldiers, and test
+  subjects. Natural lip-sync and expressive action.
+- Product: Prime Video streaming series 'Vought Rising' (from the world of The
+  Boys).
+- Set, place: Patriotic banquet hall, military camp, dark laboratory,
+  1950s-style offices, suburban street, barn, and war-torn village.
+- Transitions: Hard cuts, white flash frames, dip-to-black, and whip-pan
+  motion cuts.
+- Effects: Glowing green eyes, blue serum syringe, explosions,
+  flying/super-strength impacts, blood splatters, and smoke.
+- Motion graphics, type: Distressed white/grey Latin sans-serif ('FROM THE
+  WORLD OF THE BOYS', 'VOUGHT RISING'), bold white sans-serif ('NEW SERIES
+  MARCH 3'), and blue Prime logo.
+- On-screen captions: White sans-serif English subtitles centered at the
+  bottom, synced to dialogue throughout.
+- Music: Dramatic orchestral score mixed with a slow, moody vintage vocal
+  track; builds with percussive hits and cuts on beat.
+- Voice-over: Male (deep, American, authoritative/conflicted) and female
+  (smooth, American, manipulative) dialogue; human actors.
+- Sound, mix: Crowd cheers, camera flashes, explosions, punches, screams, lab
+  hums, and heavy bass impacts.
+- Edit pace: Fast-paced trailer; approximately 12 to 18 cuts per 10 seconds,
+  accelerating during action montages.
+- Ending, CTA: Title card 'VOUGHT RISING', 'NEW SERIES MARCH 3', followed by
+  the 'prime' logo.
+- Generation notes: Consistent actor likenesses, period-accurate 1950s
+  costumes and props, lip-synced dialogue, and official Prime/The Boys
+  branding require real production assets.
+
 ### Dginvx2S9ag (video, 2026-12-04)
 
 - Link: https://www.instagram.com/reel/Dginvx2S9ag/
@@ -197,59 +262,3 @@ as seen; judged as AI characters in the account file. Newest first.
 - Generation notes: Hard to match exact likenesses of Tom Holland/Zendaya,
   consistent facial wounds, and intricate Spider-Man suit webbing; requires
   real film footage.
-
-### DggJSTaiuxE (carousel, 2026-12-03)
-
-- Link: https://www.instagram.com/p/DggJSTaiuxE/
-- Numbers: likes 5045, comments 26, plays None
-- Caption: 78 chars, English, 0 tags, 1 emoji
-- Caption line: Cozy up this winter with these new releases ❄️ Which are you
-  most exci
-- Format, length: Vertical 9:16 video compilation, approximately 20 seconds
-  total, featuring two back-to-back promotional clips.
-- Hook (first 2 s): Wide shot of a glowing green volcano behind trees with a
-  motorcyclist in the foreground, cutting quickly to characters indoors.
-- Shots: (1) Wide, static, motorcyclist before glowing green volcano. (2)
-  Medium, static, four characters standing indoors. (3) Close-up, static,
-  glowing green computer hardware. (4) Close-up, static, woman's face lit by
-  green glow. (5) Close-up, static, bright green energy burst. (6) Close-up,
-  tilt up, man in jungle. (7) Medium close-up, static, bald man in jungle. (8)
-  Medium, static, red-haired woman in jungle. (9) Medium, static, bald man
-  turning in jungle. (10) Medium, static, woman dancing before fireworks. (11)
-  Medium, static, woman in feathered bikini in doorway. (12) Medium close-up,
-  static, woman with headphones by red pole. (13) Medium, tracking, bearded
-  man and blindfolded woman on motorcycle.
-- Light: Mixed lighting: eerie green glow indoors, dappled natural sunlight in
-  jungle, night fireworks, and warm golden hour sunset.
-- Grade: Cinematic teal-and-green tint in sci-fi scenes, natural warm tones in
-  jungle, high-contrast golden tones in second clip.
-- Texture: Clean digital cinema texture in first clip; slightly grainy,
-  sun-flared filmic texture in second clip.
-- People: First clip: Dwayne Johnson, Karen Gillan, and other actors speaking
-  and reacting. Second clip: Slayyyter dancing, posing with headphones, and
-  riding behind a bearded man.
-- Product: Promotes two December releases: the film 'Jumanji: Open World' and
-  Slayyyter's 'Wor$t Man in America'.
-- Set, place: Volcano forest, indoor tech room, lush jungle, night sky with
-  fireworks, desert doorway, outdoor pole, desert road.
-- Transitions: Hard cuts throughout, with a brief green energy burst
-  transitioning into the jungle scene.
-- Effects: Green CGI energy beams and glowing volcano in first clip; fireworks
-  and natural lens flare in second clip.
-- Motion graphics, type: Bold, clean white sans-serif Latin text centered in
-  lower third: 'JUMANJI: OPEN WORLD / DECEMBER 25' and 'SLAYYYTER / "WOR$T MAN
-  IN AMERICA" / DECEMBER 4'.
-- On-screen captions: No spoken-word subtitles; only static promotional title
-  cards in English.
-- Music: First clip: dramatic orchestral action score. Second clip: upbeat
-  synth-pop track with female vocals, cuts loosely on beat.
-- Voice-over: Male and female actors speaking dialogue in American English
-  with urgent and comedic tones; no separate narrator.
-- Sound, mix: Sci-fi energy hums, whooshes, jungle ambience, and dialogue
-  mixed cleanly; second clip dominated by music.
-- Edit pace: Approximately 6.5 cuts per 10 seconds.
-- Ending, CTA: Ends on sunset motorcycle shot with 'SLAYYYTER "WOR$T MAN IN
-  AMERICA" DECEMBER 4' text; no explicit verbal CTA.
-- Generation notes: AI would struggle with consistent celebrity likenesses,
-  exact lip-syncing, and matching specific licensed film and music-video
-  footage.

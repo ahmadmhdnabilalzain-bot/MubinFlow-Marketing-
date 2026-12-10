@@ -3,7 +3,7 @@
 ScrapeCreators: profile, posts and reels pages (about 1 credit per call
 for the first pages; later pages 1 to 9).
 
-Gemini total USD 0.5087 for 29 calls.
+Gemini total USD 0.5333 for 30 calls.
 
 | piece | model | in | out | USD |
 |---|---|---|---|---|
@@ -36,3 +36,4 @@ Gemini total USD 0.5087 for 29 calls.
 | DeHloqOsy1Y | gemini-4-hydrogen | 1837 | 1045 | 0.0106 |
 | Dd_28J4si0B | gemini-4-hydrogen | 2121 | 1849 | 0.0170 |
 | Dd6tzlSs75M | gemini-4-hydrogen | 2765 | 2227 | 0.0209 |
+| Ddt0zGgsis6 | gemini-4-hydrogen | 5754 | 2136 | 0.0247 |
