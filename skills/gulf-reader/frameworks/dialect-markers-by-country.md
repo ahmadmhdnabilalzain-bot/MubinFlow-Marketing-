@@ -79,14 +79,22 @@ client's reader before you say it to the author as fact.
   Emirati National Day line using the Emirati negator) and a finding
   in a GCC reach campaign.
 
+## A Gulf word is not a typo
+
+A Gulf word that looks like an error to a spelling eye (`خلّ`, `وش`)
+is a dialect word to test against the countries in the buy and the
+sheet. Never mark it as a misspelling; mark the test, and the fix
+only if the test fails.
+
 ## Worked mini-example
 
 Line on a reel for a GCC-wide launch: `وش رايك؟ مب عاجبك؟`
 ("What do you think? Don't you like it?"). `وش` reads Saudi (Najdi),
 `مب` reads Emirati: two countries in four words. Finding level 4.
-Fix: the white-dialect `ما رأيك؟ ما أعجبك؟`, glossed "what do you
+Fix: the white-dialect `ما رأيك؟ ألم يعجبك؟`, glossed "what do you
 think? Did you not like it?"; a Gulf form only if the sheet lists it.
-Result: failed until the author picks one voice.
+Result: passed with fixes (one level 4, the voice mix) until the
+author picks one voice.
 
 Guidance for marketers, not a linguistic authority; confirm dialect
 words with the client's own Gulf reader.

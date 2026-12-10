@@ -65,6 +65,15 @@ Sahaab, a women's skin programme, caption: `احجز موعدك الآن`
 24 to 45. Finding level 2: wrong group of address. Fix `احجزي
 موعدك الآن`, glossed "book your appointment now" to a woman. The
 spelling differs, so no reader has to guess the vowel. Result: failed
-until the editor applies it; the fix is a letter-level change.
+until the editor applies it; a different reader reads the fixed line.
+Level 2 in both packs: the line speaks to the wrong readers, more than
+a slip of agreement (level 4).
+
+Same caption, longer: `احجز استشارتك اليوم، وخلّ بشرتك تتكلم`. The
+gender fault is `احجز`; `خلّ` is a separate question. It is a Gulf
+word, not a typo: test it against the countries in the buy and the
+sheet. If the sheet lists it, fix only the gender (`احجزي`, `خلّي`);
+if not, offer a neutral `دعي بشرتك تتكلم`. Unreviewed by a native
+reader.
 
 Guidance for marketers; the client's own reader has the last word.

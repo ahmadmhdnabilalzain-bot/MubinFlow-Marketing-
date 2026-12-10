@@ -105,8 +105,8 @@ frameworks/sensitivities.md.
 
 ### Q19
 May the reader review a line it suggested as a fix?
-No; once taken it is the editor's text and a new reader reads it if
-the gate asks. File: playbooks/work-with-the-editor.md.
+No, not even a closing check: the Creative Director routes it to a
+different reader. File: playbooks/work-with-the-editor.md.
 
 ### Q20
 What does the reader never claim?
