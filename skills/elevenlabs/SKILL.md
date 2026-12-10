@@ -64,6 +64,9 @@ release.
    approve before release.
 8. Report what the platform does not say as unknown and name what
    to measure, never as a fact.
+9. One voice track per piece (ledger 4df): record or generate the
+   voice once; every platform gets that track at its size and length;
+   only a language version is a second track.
 
 ## Router
 

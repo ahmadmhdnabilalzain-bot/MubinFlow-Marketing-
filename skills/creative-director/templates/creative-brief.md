@@ -100,8 +100,10 @@ Each asset is one row of two tables that share the asset id.
 | Asset id | Language | Count | Owner | Due |
 |---|---|---|---|---|
 Asset id: the creative id from the measurement naming rule. Type: one
-of img, vid, car, doc. Platform and placement: where it runs, sizes from
-`platform-specs`. Ratio: 1x1, 4x5, 9x16 or 16x9. Seconds: the shortest
+of img, vid, car, doc. Platform and placement: every place it runs, sizes
+from `platform-specs`; one asset id covers all of them, never one id
+per platform. Ratio: every ratio it must survive, from 1x1, 4x5, 9x16
+and 16x9, separated by commas. Seconds: the shortest
 and longest length, as "15 to 30"; a still has "none". Count: a number.
 Owner: an agent id. Due: YYYY-MM-DD.
 

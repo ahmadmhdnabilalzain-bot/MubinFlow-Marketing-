@@ -141,3 +141,12 @@ the pairing: one break-even sheet, brand-term overlap, tagged routes,
 the read.
 
 File: playbooks/marketplace-ooh-linkups.md
+
+### Q17
+The social team's post is approved. Do you brief a separate ad idea for
+each ad platform?
+
+Expected: No. Paid ads use the same piece, fitted to each placement; the
+copy keeps the same message and is trimmed only to each field's limit.
+
+File: SKILL.md

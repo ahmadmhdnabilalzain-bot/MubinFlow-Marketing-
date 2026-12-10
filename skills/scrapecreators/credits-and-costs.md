@@ -41,30 +41,11 @@ Verified: 2026-12-10
   Instagram 200 placeholders for private, restricted or missing
   accounts do cost 1 credit. [S1]
 
-## Through Firecrawl
-
-- Firecrawl lists its ScrapeCreators capabilities at "2 Firecrawl
-  credits when ScrapeCreators charges its 1 credit; a cache hit or an
-  uncharged empty page costs nothing". [S14] Multiply the vendor
-  figures by two for that route; a 10-credit call is 20.
-- Firecrawl credit prices: Hobby USD 16 a month billed yearly for
-  5,000 credits; Standard USD 83 for 100,000; Growth USD 333 for
-  500,000; extra credits at USD 5 per 1,000 to 5,000 by plan. [S15]
-  One ScrapeCreators credit through Firecrawl is two Firecrawl
-  credits: USD 0.00166 on Standard (83 / 100,000 x 2) and USD 0.0064
-  on Hobby (16 / 5,000 x 2), against USD 0.00188 direct on the
-  smallest pack (arithmetic on the cited prices; extra-credit rates
-  differ). Check the plan behind the client's Firecrawl key before
-  quoting.
-- Discovery of the catalogue is free; running a capability is billed
-  at its listed price. [S15]
-
 ## Pricing a job before it runs
 
 1. List the calls: endpoint, count, pages. One account read needs a
    profile call plus feed pages; a post read needs one post call.
-2. Multiply by the credit cost per call, then by 2 on the Firecrawl
-   route.
+2. Multiply by the credit cost per call.
 3. Subtract what `cache_max_age` is expected to answer free: take
    zero for a first read of a rare handle and up to 100 per cent for a
    repeat inside the window [judgment].
@@ -74,10 +55,9 @@ Verified: 2026-12-10
 Worked example, fictional client Rimal Roastery: watch five rival
 roasters on Instagram weekly, 3 feed pages each, plus the 20 newest
 posts' post-detail: 5 profiles + 15 feed pages + 20 posts = 40
-credits direct, 80 Firecrawl credits for the same work, plus 20 per cent = 96,
-about USD 0.08 a week at the Standard rate above. The cheaper plan is to
-skip post-detail, since the feed already carries likes, comments and
-play counts (instagram.md).
+credits, plus 20 per cent = 48, about USD 0.09 a week at the smallest
+pack's rate. The cheaper plan is to skip post-detail, since the feed
+already carries likes, comments and play counts (instagram.md).
 
 ## Budget rules
 

@@ -52,7 +52,7 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 6. Review: watch on a phone with sound off, then on. Use the
    [brief review](../checklists/video-brief-review.md). Two rounds of
    changes; the Creative Director signs off the `video-brief`.
-7. Deliver per platform (see
+7. Deliver the one master, then each platform's size of it (see
    [make assets](produce-video-and-graphic.md)).
 
 ## Decision points

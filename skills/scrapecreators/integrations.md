@@ -2,8 +2,9 @@
 
 Verified: 2026-12-10
 
-The product reaches the vendor through Firecrawl (firecrawl-route.md).
-These are the other doors; know them so a person can choose one.
+The product reaches the vendor through its own API
+(how-the-api-works.md). These are the other doors; know them so a
+person can choose one.
 
 ## MCP server
 

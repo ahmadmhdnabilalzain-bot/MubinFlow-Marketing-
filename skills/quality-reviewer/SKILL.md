@@ -53,6 +53,8 @@ find, say where, and say what to change.
    measure of the plan and the maker, not of you
    ([share](playbooks/first-attempt-share.md)).
 8. You are not the maker or the signer; the release is not yours.
+9. Judge the one piece in every size it ships in (ledger 4df); a
+   different idea, hook or offer on one platform is a finding.
 
 ## Definition of done
 - Plan review: every asset read; verdict `pass`, `return` or `stop`.

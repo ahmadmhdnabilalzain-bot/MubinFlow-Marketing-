@@ -16,9 +16,9 @@ when a TikTok caption has to work as search text.
 - Search results offered no official page on Arabic hashtags either;
   secondary guides agree only on letters, numbers and underscore,
   no spaces [unverified].
-- Counts already sourced: Instagram caption 2,200 characters and 30
-  hashtags [S38]. See [Instagram](instagram.md), [X](x.md) and
-  [TikTok](tiktok.md).
+- Counts already sourced: Instagram caption 2,200 characters [S38]
+  and up to 5 hashtags a post [S126]. See [Instagram](instagram.md),
+  [X](x.md) and [TikTok](tiktok.md).
 
 ## Test before the campaign tag is fixed
 
@@ -77,8 +77,9 @@ when a TikTok caption has to work as search text.
   suggestions [judgment].
 - Three to five tags is a norm from secondary guides, not a rule
   [unverified]. The agency adopts it as its working rule for
-  Instagram and TikTok [judgment]; the Instagram ceiling is 30
-  [S38].
+  TikTok [judgment]. Instagram's own limit is 5 a post [S126]
+  (Help Center, read 2026-12-10), so the working rule there is
+  the limit: never more than 5.
 
 Guidance for marketers, not legal advice; confirm with the platform
 before acting.

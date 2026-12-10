@@ -24,10 +24,6 @@ Text platforms. X and Threads give a window, not a history.
   empty included. [S3]
 - Communities: `community` (member count, rules) and
   `community/tweets`. [S3]
-- Through Firecrawl only `x/user-posts`, `x/post` and
-  `x/community-posts` exist (firecrawl-route.md). A sibling provider
-  `x-com` answers by inference over public X, "not a complete
-  paginated timeline"; treat its numbers as leads, not counts. [S23]
 
 Rules for X work:
 1. For "what does this account say", read `user-tweets` and say it

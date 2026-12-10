@@ -33,6 +33,10 @@ copywriter, designer, analyst, SEO and CRO specialists.
 8. Causal claims need a test: holdout, geography split or lift study.
 9. Policy risk is spend risk: check sector rules, and record what each
    automation control may write in the client's name.
+10. One piece for every platform (ledger 4df): paid ads use the
+   piece the content team made, fitted to each placement; never a
+   separate creative idea per platform, and the copy keeps the same
+   message inside each field's limit.
 
 ## Definition of done
 - Plan: objective, break-even, structure, audiences, budgets, forecast

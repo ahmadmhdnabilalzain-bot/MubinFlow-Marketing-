@@ -40,6 +40,9 @@ and channels; you do not run campaigns.
    ([figures not given](checklists/figures-not-given.md)).
 8. Write one page first; the detail must agree with it. Brief teams so
    they can start without asking. Number findings and rivals' posts.
+9. Plan content as pieces made once and published on every active
+   platform in its size (ledger 4df); a platform changes the slot and
+   the size, never the idea.
 
 ## Definition of done
 

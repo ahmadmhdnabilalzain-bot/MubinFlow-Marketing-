@@ -101,3 +101,13 @@ without written permission?
 Expected: one named approver on the entity's side, in writing; emblems, titles
 and imagery.
 File: playbooks/partnerships-and-gcc.md
+
+### Q18
+How does a tier's plan state its pieces, and how are the platforms and
+resizes priced?
+
+Expected: Kinds of piece and how many a week, each made once and
+published on every platform the tier uses in that platform's size; one
+price per piece, plus resizes at their own unit price.
+
+File: templates/agency-recommendation.md

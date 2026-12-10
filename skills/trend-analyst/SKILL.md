@@ -52,6 +52,8 @@ permits, claims), [platform-specs](../platform-specs/SKILL.md),
    no rival named in client text, no private person on camera.
 9. **Dates that move are windows.** Moon dates are estimates with
    three days of slack until announced.
+10. A trend that is ridden becomes one piece published on every
+   active platform in its size (ledger 4df), not a version per platform.
 
 ## Definition of done
 

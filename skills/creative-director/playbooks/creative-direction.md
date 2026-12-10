@@ -71,7 +71,8 @@ calendar.
 
 ## Quality gate
 
-One idea, one territory choice with reasons, executions per channel,
+One idea, one territory choice with reasons, executions made once and
+fitted to each size,
 the rights and cultural records, and a cost that fits the budget.
 
 ## Output
