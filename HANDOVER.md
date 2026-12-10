@@ -2,7 +2,7 @@
 
 ## START HERE
 
-- This repository holds an AI marketing agency for UAE businesses: 18
+- This repository holds an AI marketing agency for UAE businesses: 27
   agents, each with a senior-level knowledge pack, an org chart, a
   client workflow, and the core of a self-serve product. It will link
   into the MubinFlow platform as the "Social media and digital
@@ -12,13 +12,13 @@
   `docs/handover/2026-12-06-session-summary.md` (the conversation so
   far, the owner's turn on media, what is in flight);
   `LEDGER.md` (every owner decision; later sections override
-  earlier ones; 4ao to 4bc are the newest);
+  earlier ones; 4ce to 4cw are the newest);
   `docs/briefs/s3-media-in-flight.md`.
-- The integration branch is `claude/zen-fermi-i987q2`. `main` holds
+- The integration branch is `claude/gallant-ptolemy-ow2xx9`. `main` holds
   the work: the lead opens a pull request from the integration
   branch and merges it once its own checks and the pull request's
-  quick check pass (`LEDGER.md` 4bb). Pull request 1 was merged on
-  2026-12-06; after a merge the integration branch is moved forward
+  quick check pass (`LEDGER.md` 4bb, 4co). Pull request 6 is the
+  current one; after a merge the integration branch is moved forward
   to `main`.
 - The way of working is in `CLAUDE.md`: a lead session plans, briefs,
   monitors, reviews and merges; Sonnet 5.5 sub-sessions build.
@@ -165,6 +165,34 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
   to limit the sites.
 
 ## Next step
+
+**STATE AT 2026-12-10, LATE. This block overrides the items below
+where they differ.**
+
+- Agents: 27. The gulf-reader (agent 27) is merged; a costing
+  analyst is being built on `claude/costing-analyst`.
+- Production quality: the taste pack (`skills/taste/`) holds slop
+  lists, Gulf clichés, a benchmark and a score sheet. Two enterprise
+  rehearsals (Northline, Harbour) were judged by eight judges; their
+  findings are fixed in the packs (`docs/briefs/judge-fixes.md`,
+  FX1 to FX4, one eval per fix) and shared packs (SP1). A re-run of
+  the judges is due.
+- Benchmark study (`LEDGER.md` 4cp to 4cv): 25 Instagram reference
+  accounts, 827 pieces, every piece viewed by Gemini and judged on
+  every aspect (music, voice, captions, effects, transitions).
+  Everything is kept in `docs/benchmarks/` (`raw/<handle>/`, the
+  per-piece records, cost files). About USD 15 of Gemini.
+- In flight: BM6 (`claude/bm6-standard`) turns the study into
+  `docs/benchmarks/standard.md`, `capability-gaps.md` and
+  `launch-gate.md`; GQ-A then GQ-G confirm the gulf-reader
+  (`docs/briefs/gulf-reader-confirm.md`); the owner's local session
+  adds more business fields on `claude/bm-local`.
+- Launch gate (4cq): no launch until every kind of media in the
+  reference pages can be generated; people without a real human are
+  AI characters. The proof generation spend is the owner's call.
+- Rules from this stretch: no comparison with other agencies' fees
+  (4cs); paid reports are kept for good (4ct); merge green work
+  without asking (4co).
 
 **KEYS (2026-12-10).** Google (Places, YouTube, PageSpeed),
 Gemini (paid tier), Higgsfield, ElevenLabs and RunPod (4bv) are
