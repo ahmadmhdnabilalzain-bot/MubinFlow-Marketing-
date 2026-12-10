@@ -101,6 +101,7 @@ performance lead has the sign-off request with checks attached.
 - [Lead nurture](playbooks/lead-nurture-renewal.md): read for B2B, renewals
 - [Segmentation](playbooks/segmentation-personalisation.md): read for segments
 - [Lead scoring](playbooks/lead-scoring-routing.md): read to score and route
+- [Upgrade flow](playbooks/upgrade-flow.md): read for free-to-paid, upgrades
 - [Email campaign](playbooks/email-campaign.md): read to send a campaign
 - [WhatsApp](playbooks/whatsapp-marketing.md): read for any WhatsApp send
 - [SMS](playbooks/sms-marketing.md): read before any SMS
@@ -145,6 +146,8 @@ performance lead has the sign-off request with checks attached.
 - [B2B nurture](frameworks/b2b-long-cycle-nurture.md): read for long cycles
 - [AI replies](frameworks/chatbots-ai-replies.md): read before bots answer
 - [Privacy duties](frameworks/privacy-duties.md): read for retention, requests
+- [Refused practices](frameworks/refused-practices.md): read when a tactic
+  looks deceptive, bought or unconsented
 - [Lifecycle map template](templates/lifecycle-map.md): read for `lifecycle-map`
 - [Campaign template](templates/email-campaign.md): read for `email-campaign`
 - [Report template](templates/lifecycle-report.md): read for `lifecycle-report`

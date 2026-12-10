@@ -440,3 +440,114 @@
 - tier: P
 - supports: IPA frames effectiveness as success measured by results
   that activity achieved; Effectiveness Awards and accreditation exist
+
+## S61
+- title: Data protection laws
+- publisher: UAE Government portal (u.ae), UAE Data Office
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Decree-Law 45 of 2021: processing personal data needs the owner's
+  consent except set cases; UAE Data Office is federal regulator
+
+## S62
+- title: Consumer protection
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Federal Law 15 of 2020 as amended 2023: right to declared price;
+  misleading prices and false data are offences; supplier data not for
+  marketing; price control
+
+## S63
+- title: Engagement rate and bounce rate
+- publisher: Analytics Help (Google)
+- url: https://support.google.com/analytics/answer/12195621
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: engaged session is over 10 seconds, has a key event or 2 or more
+  views; bounce rate is the share not engaged
+
+## S64
+- title: Creating helpful, reliable, people-first content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: people-first versus search-engine-first content; page last updated
+  2026-10-05
+
+## S65
+- title: Spam policies for Google web search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: link spam, scaled content abuse, expired domain abuse, site
+  reputation abuse; last updated 2026-11-23
+
+## S66
+- title: AI features and your website
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/ai-features
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: no special markup or llms.txt needed; structured data not required
+  for AI features; last updated 2026-12-02
+
+## S67
+- title: Top ways to ensure your content performs well in Google's AI
+  experiences
+- publisher: Google Search Central Blog
+- url: https://developers.google.com/search/blog/2025/05/succeeding-in-ai-search
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: page must be indexed and snippet-eligible to appear in AI features
+
+## S68
+- title: Deceptive behaviours and fake engagement (Integrity and Authenticity)
+- publisher: TikTok Community Guidelines
+- url: https://www.tiktok.com/community-guidelines/en/integrity-authenticity
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: trade of services that boost engagement artificially is not allowed;
+  fake likes and followers removed
+
+## S69
+- title: Preventing inauthentic behaviour on Instagram
+- publisher: Meta Newsroom
+- url: https://about.fb.com/news/2019/04/preventing-inauthentic-behavior-on-instagram/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Meta action against sale of fake likes, views and followers;
+  inauthentic activity has no place on the platform; 2019
+
+## S70
+- title: ICC Advertising and Marketing Communications Code
+- publisher: International Chamber of Commerce
+- url: https://iccwbo.org/news-publications/policies-reports/icc-advertising-and-marketing-communications-code/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: code updated 2024 covers influencer marketing, AI and environmental
+  claims
+
+## S71
+- title: Misrepresentation (advertising policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6020955
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: dishonest pricing practices, unavailable offers, clickbait and
+  manipulated media are not allowed

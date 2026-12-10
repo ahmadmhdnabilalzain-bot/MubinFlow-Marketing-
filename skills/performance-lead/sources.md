@@ -362,3 +362,144 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: maximum delivery (automated, charged per thousand
   impressions, no bid), cost cap and manual bidding; learning phase on
   a new maximum delivery ad set
+
+## S38
+- title: Aggregated Event Measurement and limitations of SKAdNetwork
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/app-ads/SKAdNetwork-aem-and-limitations/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: (read as a search summary; page not opened) eight
+  conversion events per domain, ranked by priority; only the top-
+  ranked event a person triggered is reported when they opt out of
+  tracking
+
+## S39
+- title: Best practices: Conversions API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/best-practices
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: (read as a search summary; page not opened) sending
+  more customer information parameters and an event ID can raise
+  match quality; recommended score 6 or higher
+
+## S40
+- title: Dataset Quality API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/dataset-quality-api
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: (read as a search summary; page not opened) event
+  match quality is available in the dataset overview and by API
+
+## S41
+- title: Lift Study
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/guides/lift-studies
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: (read as a search summary; page not opened) conversion
+  lift randomises test and control groups; access via the Meta
+  representative; objectives fixed once running
+
+## S42
+- title: Advantage+ campaign experience for sales, app and leads
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/advantage-campaigns
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: (read as a search summary; page not opened) campaign-
+  level budget spreads spend across ad sets by the system and may
+  not spend equally
+
+## S43
+- title: Unacceptable business practices
+- publisher: Meta Transparency Centre
+- url: https://transparency.meta.com/policies/ad-standards/fraud-scams/unacceptable-business-practices/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: (read as a search summary; page not opened) ads must
+  not use deceptive or misleading practices
+
+## S44
+- title: Unrealistic outcomes
+- publisher: Meta Transparency Centre
+- url: https://transparency.meta.com/policies/ad-standards/deceptive-content/unrealistic-outcomes
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: (read as a search summary; page not opened)
+  unrealistic or unsupported outcome claims are prohibited
+
+## S45
+- title: UAE Media Council launches Advertiser Permit
+- publisher: WAM (Emirates News Agency)
+- url: https://www.wam.ae/en/article/bkxzoe1-uae-media-council-launches-advertiser-permit
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: (read as a search summary; page not opened) permit for
+  individuals publishing promotional content, paid or unpaid;
+  launched 30 July 2025
+
+## S46
+- title: UAE introduces mandatory Advertiser Permit for content creators
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/law-update/technology-edition/articles/uae-introduces-mandatory-advertiser-permit-for-content-creators/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: (read as a search summary; page not opened) grace
+  period reported; other reports give a later enforcement date
+
+## S47
+- title: Ministry of Economy reviews the new Consumer Protection Law
+  and its implementing regulation
+- publisher: UAE Ministry of Economy
+- url: https://www.moet.gov.ae/en/-/ministry-of-economy-reviews-the-new-consumer-protection-law-and-its-implementing-regulation
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: (read as a search summary; page not opened) Federal
+  Law 15 of 2020 and Cabinet Resolution 66 of 2023; false prizes
+  or discounts are misleading advertising
+
+## S48
+- title: Federal Decree-Law 45 of 2021 on personal data protection
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/en/legislations/1972/download
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: (read as a search summary; text not opened; commentary
+  read) direct marketing rests on consent, with a right to object;
+  DIFC and ADGM have separate regimes
+
+## S49
+- title: MRC viewable ad impression measurement guideline
+- publisher: IAB and Media Rating Council
+- url: https://www.iab.com/wp-content/uploads/2015/06/MRC-Viewable-Ad-Impression-Measurement-Guideline.pdf
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: (read as a search summary; page not opened) viewable
+  means half the pixels in view for a set time, which differs for
+  video
+
+## S50
+- title: Bid transparency with the SupplyChain object
+- publisher: Google Ad Manager Help
+- url: https://support.google.com/admanager/answer/10368261
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: (read as a search summary; page not opened) a buyer
+  may treat a node not listed in the publisher's ads.txt as
+  unauthorised

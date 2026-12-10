@@ -16,6 +16,22 @@ policy and follow-up items cannot be waived.
 - [ ] Outcome upload path (offline import, messaging events or CRM)
   is ready or scheduled with a date.
 
+## Account and signal hygiene (must pass for Meta)
+
+- [ ] Business portfolio, ad account, Page and dataset sit under the
+  client's own business; billing is the client's; partner access is
+  shared, not password-sharing.
+- [ ] Two-factor sign-in is on for every admin; roles are least
+  privilege; the domain is verified.
+- [ ] The conversion events are ranked in priority order, and the
+  count is inside the platform's current limit (eight per domain,
+  per Meta's developer page) [S38].
+- [ ] Server events carry the customer parameters the platform asks
+  for and an event ID for de-duplication; the match-quality score is
+  read from the dataset overview and sits at or above 6 [S39][S40].
+- [ ] Ads are uploaded early enough for review (allow a day or more)
+  and the start is scheduled after approval.
+
 ## Budgets and limits
 
 - [ ] Daily budgets, monthly caps and payment method match the

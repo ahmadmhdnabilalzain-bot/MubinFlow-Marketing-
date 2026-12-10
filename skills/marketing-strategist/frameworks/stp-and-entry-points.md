@@ -21,6 +21,31 @@ Do not segment finer than the budget can serve.
   local budgets the arithmetic still favours a tight geography and segment.
   [judgment]
 
+## Segment acceptance tests and building them
+
+A segment is usable only when it passes five tests: measurable (we can
+count it in our data), big enough to repay the effort, reachable by a
+channel we buy, deliverable (the team can write for it and serve it)
+and clearly different from the others in need or behaviour. Fewer
+segments when the budget is thin. [judgment]
+
+Build in this order:
+1. Cut the existing base by behaviour (recency, frequency, value;
+   cluster on a joined data set) to find the few variables that drive
+   purchase.
+2. For new targets use need or idea based segments from interviews.
+3. Pull occasions, time of day, life pressures and daily tasks from
+   reviews, chat and call notes (a model may tag them; sample and
+   check, see [AI in strategy](ai-in-strategy-work.md)). Combine into a
+   one-line hypothesis such as "a busy parent buying a fast family
+   meal on weeknights".
+4. Fuse the views: the behavioural cut for the base, the idea-based
+   cuts for new customers; give each segment its own offer, wording
+   and service.
+5. A model's weighted blend of traits is not a segment until a person
+   names it and decides the action. Do not infer religion, health or
+   personality from purchases ([named rejections](named-rejections.md)).
+
 ## Mental availability and category entry points
 
 - Mental availability is the chance that a buyer notices, recognises or

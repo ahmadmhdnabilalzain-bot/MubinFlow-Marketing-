@@ -1417,3 +1417,185 @@ page was opened.
 - tier: P
 - supports: 16:9 thumbnails for videos, 9:16 for Shorts, 1:1 for
   podcast playlists
+
+## S156
+- title: Use hashtags on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/351460621611097
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: up to 5 tags a post; more than 5 and the comment will not post;
+  tags in caption or comment; public accounts only
+
+## S157
+- title: About Instagram insights
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/788388387972460
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: views, viewers definitions; insights window within past 90 days;
+  viewers differs from views; audience demographics need reach over 100
+
+## S158
+- title: View insights on your Instagram reels
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/323823612324730
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: video plays count excludes replays on the reel page
+
+## S159
+- title: How to understand what is working in the Edits app
+- publisher: Instagram for Creators
+- url: https://creators.instagram.com/blog/video-insights/
+- published: 2026-08-19
+- retrieved: 2026-12-10
+- tier: P
+- supports: compare up to 3 reels; views, watch time, follows, interactions;
+  audience tab; PDF export of video insights
+
+## S160
+- title: Spam (Community Standards)
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/community-standards/spam/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: bans buying, selling, exchanging engagement; very high frequency
+  activity by hand or automation; like and share gating; misleading links;
+  allows cross promotion not paid to a third party and clearly identified
+  branded content
+
+## S161
+- title: What is considered branded content
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/616901995832907
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: paid partnership label for paid, gifted or loaned products and
+  affiliate links; own products need no label
+
+## S162
+- title: Use the paid partnership label for organic branded content
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1109894795810258
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: label on feed, stories, live, reels; brand must have a
+  professional account; brand approval request; label removed if denied
+
+## S163
+- title: Using stickers on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/151273688993748
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: sticker list; not all stickers on reels or for everyone
+
+## S164
+- title: Hide comments or message requests you do not want to see
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/700284123459336
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hidden words, hide unwanted comments, who can comment; hidden
+  comments still count; sender is not told; teen defaults
+
+## S165
+- title: View, delete or report spam on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/194599462478093
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: spam folder for message requests; no notifications; reports
+  anonymous
+
+## S166
+- title: View insights on your Instagram stories
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/383939598845756
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: story insights: views, viewers, interactions, accounts engaged,
+  profile activity; insights for up to two years
+
+## S167
+- title: About Instagram Teen Accounts
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/995996839195964
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: accounts for 13 to 17 default to protective settings; private by
+  default; messages from followed or connected accounts; supervision
+
+## S168
+- title: Add a website to your Instagram profile
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/362497417173378
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: up to five links on a profile
+
+## S169
+- title: Add a story to your Story Highlights
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/813938898787367
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: highlights stay until removed; those who see your story see
+  highlights
+
+## S170
+- title: Terms of Use
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/581066165581870
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: bars soliciting, collecting or using other users' login
+  credentials or access tokens; bars buying or selling accounts
+
+## S171
+- title: Federal Decree Law 45 of 2021, Personal Data Protection Law (summary
+  page)
+- publisher: UAE Government portal
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: processing personal data needs the owner's consent except listed
+  cases; rights to correct, restrict, stop
+
+## S172
+- title: Boost an Instagram story
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/2281642782069520
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: boosted story must be a single card; no polls, quizzes, music or
+  link stickers; allowed elements list
+
+## S173
+- title: Instagram Engagement Report 2026
+- publisher: HubSpot (owner-supplied copy; the url is the publisher's home
+  page, not the report)
+- url: https://www.hubspot.com/
+- published: 2026
+- retrieved: 2026-12-10
+- tier: X
+- supports: survey of 600 plus marketers outside the Gulf, run August 2025;
+  format by KPI ranking; weekly active share; growth stage tactics; promotion
+  and follower loss; vendor report, not platform data

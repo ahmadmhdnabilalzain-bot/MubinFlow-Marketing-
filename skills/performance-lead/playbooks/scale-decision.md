@@ -36,6 +36,40 @@ learning status, capacity, `budget-allocation`.
    above break-even.
 4. Repeat until marginal return nears break-even or demand runs out.
 
+## Live-price guardrails
+
+If the client moves prices live with demand, scaling spend follows
+the pricing rules, not the other way round ([offer timing and
+live pricing][live]):
+
+- A written floor from contribution margin, a ceiling and a step
+  limit; the price freezes when stock or data is missing.
+- Scale-up conditions use the price actually charged, so allowable
+  CPA is recomputed at each price level before a budget step.
+- No fake surge: a price or a "high demand" banner that does not
+  match real stock or real demand is refused
+  ([rejected practices](../frameworks/rejected-practices.md)).
+- A person reviews the price log weekly and can switch it off.
+
+## Scale sideways before you scale up
+
+When the step above is hitting diminishing returns, do not keep
+raising the same budget. Scale horizontally:
+
+1. **New audience, same winner.** Duplicate the winning ad set's
+   creative into a new, clearly different audience, so the two do not
+   bid against each other. Where the platform's campaign budget
+   spreads spend by itself, confirm the audiences are distinct, or
+   the system will favour one and starve the other [S42].
+2. **New angle, same audience.** Brief a new pain point or proof in
+   a new format ([creative lever](../frameworks/creative-lever.md)).
+3. **New market or language** only when the channel's landing page,
+   follow-up and WhatsApp desk can serve it.
+
+Give each branch its own read date and stop-loss. Never judge a
+branch on the parent's numbers, and never edit the winner to make
+room for the branch.
+
 ## Signs you are at diminishing returns
 
 Cost per result rising faster than spend, frequency climbing on a
@@ -81,6 +115,10 @@ cent.
 ## Failure modes
 
 - Doubling a budget after one good day.
+- Raising a budget twice inside a 3-day window [judgment].
+- Hitting the account spending limit mid-month and reading the
+  stalled delivery as a creative problem
+  ([risk controls](../frameworks/risk-controls.md)).
 - Scaling a channel on its platform ROAS alone.
 - Cutting a channel in learning because of a bad first week.
 - Forgetting to tell the client that a cut for capacity is good news.
@@ -88,3 +126,5 @@ cent.
 ## Effort
 
 Thirty minutes in the weekly review.
+
+[live]: ../../marketing-strategist/frameworks/offer-timing-and-live-pricing.md

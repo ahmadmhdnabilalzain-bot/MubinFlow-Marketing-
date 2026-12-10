@@ -42,7 +42,8 @@ network punishes silence.
 
 ## Failure modes
 
-- Pasting Instagram captions; write native short text.
+- A caption over the platform's length: shorten the same message; do
+  not write a new post; see [fit one post](../frameworks/repurposing.md).
 - Treating tags as hashtags; use one topic tag only. [S70]
 
 ## Effort

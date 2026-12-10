@@ -129,6 +129,14 @@ regulator governs [S67].
 5. **Price and discount**: see [UAE](../uae.md); show the real "was"
    price, dates and conditions.
 
+## Format-level screen
+
+Some ad formats need extra checks even when the words are clean:
+before and after, native look-alikes, news mock-ups, apology letters,
+AI-generated people. The screen is in the compliance pack file
+`platform-ad-policies-meta-formats.md`; run it with the creative
+director before the ad goes to the client.
+
 ## Procedure
 
 1. Mark each risky phrase against the three layers.

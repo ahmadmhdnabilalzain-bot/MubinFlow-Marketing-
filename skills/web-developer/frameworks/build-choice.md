@@ -50,6 +50,21 @@ requirement cannot be met inside the plan. [judgment]
 The Salla and Zid entries hold only platform mechanics; market rules
 go to the operations-manager until the `gcc-markets` pack exists.
 
+## Acceptance test for a platform the client already owns
+
+Run before a rebuild or a move. Four yes or no questions; any "no"
+names the work, not automatically a new platform. [judgment]
+1. Can staff edit pages without a developer?
+2. Does one change update everywhere it should (menu, footer, shared
+   blocks, language versions)?
+3. Does it serve a mobile layout that passes the speed and layout
+   checks ([Core Web Vitals](../playbooks/core-web-vitals.md))?
+4. Are its pages indexed (robots, sitemap, canonical OK)?
+Done when each answer has a check behind it and the failing item has
+a repair estimate. Two or more "no" with no repair: a move is
+justified; ask the SEO specialist for the migration plan first. See
+[redesign diagnostic](../playbooks/redesign-diagnostic.md).
+
 ## Costs to name to the client
 
 | Option | Build | Yearly upkeep | Main risk |

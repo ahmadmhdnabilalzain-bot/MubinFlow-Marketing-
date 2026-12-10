@@ -39,6 +39,11 @@ in one line is not a pillar).
 - Action: offer post with an expiry, booking walkthrough, proof plus
   link, story with link sticker, broadcast message.
 
+## Format by KPI
+
+Format choice by job and the promotion ceiling are in
+[format by KPI](format-by-kpi.md); read it before locking formats.
+
 ## Worked mini-example
 
 Rimal Roastery, 22,400 Instagram followers, goal AED 400,000 a month.

@@ -4,6 +4,9 @@ Use when setting field count, steps, validation and error handling for
 any lead, booking or checkout form. Companion to the
 [forms playbook](../playbooks/forms-and-lead-flows.md).
 
+Whether to gate the asset at all comes first:
+[gated or open](gated-content-decisions.md).
+
 ## What is known
 
 - Average checkout has 11.3 form fields, down from 12.7 in 2019; most

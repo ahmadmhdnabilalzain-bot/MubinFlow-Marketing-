@@ -15,6 +15,11 @@ stops, export access to platform reports.
    (at level 2, the released paid plan names it), unpause at the
    agreed time, on a working weekday morning so problems show in
    daytime. Done when each campaign shows eligible.
+1a. Meta: upload at least a working day earlier. Review usually takes up
+   to 24 hours and can take longer; an ad set scheduled to start waits
+   for review; edits to targeting, creative, optimisation or billing event
+   send it back to review [S158][S160]. Done when every ad shows approved
+   or a reason is logged.
 2. Hour 1: check that ads are approved, not "limited", and that spend
    has started. Pending review can take 1 to 2 days on new Google
    Shopping and similar campaigns [S22].
@@ -34,6 +39,11 @@ stops, export access to platform reports.
 
 - Spend above 130% of the daily cap, or any spend on a paused item:
   pause and escalate.
+- Meta daily spend can reach 175% of the daily budget on a good day by
+  design [S152]: do not call 130% an emergency on Meta; escalate when the
+  week passes 7 times the daily budget or the account approaches its
+  spending limit ([bids and budgets](../frameworks/meta-bid-and-budget.md))
+  [judgment].
 - Zero conversions after spend of 3 times target CPA with tracking
   confirmed firing: do not panic; check the funnel (page, form, reply)
   before touching bids [judgment].

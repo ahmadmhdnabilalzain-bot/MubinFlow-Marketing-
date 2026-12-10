@@ -65,6 +65,14 @@ March for annual contracts (revenue that smooths the troughs); throttle
 paid search by capacity from June; shift July spend to contract
 renewals, not new one-off jobs.
 
+## Cause-linked offers
+
+A charity tie-in during Ramadan or Eid is allowed only with a licensed
+charity, a written agreement, wording on the share given reviewed by the
+compliance owner, and owner approval, since it changes public output.
+No appeal is launched on the strength of a trend. See
+[named rejections](named-rejections.md).
+
 ## Failure modes
 
 - Applying last year's dates. Re-check every year.

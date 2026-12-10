@@ -14,6 +14,12 @@ more than one day of a stated limit.
    [S2]. Set daily budgets with that overshoot in mind, and keep the
    account-level payment threshold or prepaid balance at or below the
    monthly cap.
+   An account spending limit is a lifetime cap, not a monthly one:
+   when it is reached, delivery stops and does not restart until a
+   person edits it, removes it or resets the amount spent [judgment,
+   from help summaries; confirm in the account]. Set it at the plan
+   plus a margin, diarise a date to raise it, and read a sudden
+   zero-spend alert as a possible cap first.
 2. **Anomaly alerts.** Alert the Performance Lead when any of these
    happen (limits are starting points [judgment]):
    - spend for the day above 150 per cent of the daily plan, or

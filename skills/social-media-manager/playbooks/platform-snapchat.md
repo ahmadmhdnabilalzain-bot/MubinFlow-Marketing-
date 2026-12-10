@@ -37,8 +37,9 @@ audience data first.
 
 1. Create the Public Profile; add the logo, bio, location. Done when
    the profile verifies as a business.
-2. Post two to three Spotlights a week from the TikTok masters,
-   re-hooked. Done when the calendar shows them.
+2. Post two to three Spotlights a week from the same 9:16 masters,
+   fitted to Snapchat's size and safe zones, same message.
+   Done when the calendar shows them.
 3. Use Stories for local, perishable information (today's slot, a
    crew in your area).
 4. Read Insights weekly; keep only formats with repeat reach.
@@ -47,7 +48,7 @@ audience data first.
 ## Failure modes
 
 - Treating Snapchat as an extra place to paste TikTok: audiences
-  overlap; re-hook or skip.
+  overlap; post the same piece at a different time, or skip.
 - Reading the revenue programme as a goal.
 
 ## Effort

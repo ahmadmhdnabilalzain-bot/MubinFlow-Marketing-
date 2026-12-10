@@ -34,6 +34,10 @@ filters, the log's hide history for the account.
    client never asks for payment by message and that they should tell
    their bank and the police route the client names; no refund or blame
    in public. A person releases any public notice.
+6a. Named cases to hide and report, never join: DMs or comments selling
+   followers or likes, "engagement group" invitations, follow-for-follow
+   chains, and bots that reply with links. Log the rule and the account.
+   [S36]
 7. For a pattern (three hides from one account in 30 days), block per
    the rules and log the three rows. Done when the block is logged
    with the earlier hides.

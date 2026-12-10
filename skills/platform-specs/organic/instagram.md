@@ -12,13 +12,11 @@ does the posting.
   1440 px (scaled to fit), sRGB.
 - Practical master: 1080 x 1350 (4:5) [judgment]. Square 1:1 and 4:5
   both sit in the allowed range.
-- Caption: 2,200 characters, 30 hashtags (the platform ceiling), 20
-  @ tags [S38].
-- Working rule the agency uses: 3 to 5 relevant hashtags per post,
-  never the ceiling [judgment]; the 3 to 5 norm comes from secondary
-  guides, see [hashtags](hashtags-and-handles.md).
-- A cut to five hashtags in captions is reported in the press, not on
-  the platform's page as of 2026-12-06; test before relying on 30.
+- Caption: 2,200 characters, 20 @ tags [S38].
+- Hashtags: the Help Center now says up to 5 tags on a post; a caption
+  or comment with more will not post [S126]. This replaces the older
+  API ceiling of 30 in [S38]; use 3 to 5, see
+  [hashtags](hashtags-and-handles.md).
 - Alt text: up to 1,000 characters, on image posts only [S38].
 - Up to 3 collaborators on a feed image, Reel or carousel [S38].
 
@@ -47,6 +45,18 @@ does the posting.
 - API cannot publish link, poll or location stickers; mentions work
   without a sticker.
 - Stories expire after 24 hours.
+
+## Insights, links and Highlights
+- Insights lead with views (plays or displays) and viewers (unique
+  accounts); the app keeps a window within the past 90 days [S127].
+  Story insights stay for two years and list views, viewers,
+  interactions, accounts engaged and profile activity [S129].
+- A profile can hold up to five links [S128].
+- Highlights stay until removed; anyone who can see your Stories sees
+  them [S130].
+- Stickers (poll, slider, questions, quiz, countdown, link, product,
+  Add Yours and more) are not all available on reels or to everyone
+  [S131].
 
 ## Safe zones for organic 9:16
 - Meta publishes the safe zone for ads only [S12][S15]. For organic

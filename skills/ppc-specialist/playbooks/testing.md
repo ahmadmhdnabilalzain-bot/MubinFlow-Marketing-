@@ -36,7 +36,41 @@ current baseline, budget reserve.
    a pre-set rule: winner if cost per qualified result is lower by 15%
    or more and holds for the second week [judgment].
 7. Log the result and the decision; share with the designer and
-   copywriter.
+   copywriter. Add a reflection line: what surprised us, what worked,
+   what we change next. Done when the next test follows from it.
+
+## Meta creative test ladder
+
+Test in this order, one stage at a time ([formats](meta-creative-formats.md)):
+
+1. Format: cheap statics, a meme and a creator clip, to find the shape
+   that stops the thumb.
+2. Angle: the buyer problem, proof or offer inside the winning format.
+3. Execution: hook line, first seconds, cut, thumbnail, crop.
+Offer and seasonal variants run on warm and ready audiences only. Judge
+by cost per qualified result, not click rate; the "CTR above 1%" and
+"ROAS above 2" lines in some courses are not rules: targets come from
+break-even ([break-even](../frameworks/break-even.md)).
+
+## Test design: Advantage+ audience against manual
+
+Meta recommends A/B testing Advantage+ audience for almost all campaign
+types except retargeting [S168]. Design [judgment]:
+
+1. One campaign split in Meta's A/B test tool, or two matched ad sets
+   with equal budgets, the same creative, event, bid strategy and start.
+2. Arm A: Advantage+ audience with the customer list and site visitors as
+   suggestions. Arm B: the manual interests and lookalikes the plan would
+   otherwise use. No overlap with other live ad sets.
+3. Size each arm to the learning sum in
+   [bidding](../frameworks/bidding.md); if the budget cannot fund two
+   arms, run them one after the other for a full cycle each and say so.
+4. Run at least 14 days; read cost per qualified result, not clicks.
+5. Rule set before launch: Arm A wins if its cost per qualified result is
+   at least 15% lower and holds in week two; Arm B wins on the reverse;
+   anything between is a tie and the simpler build (A) stays.
+6. Neither wins by assumption. Log the result per client; do not carry it
+   to another client.
 
 ## Decision points
 
@@ -45,6 +79,11 @@ current baseline, budget reserve.
 - Inconclusive: say so; do not call it a winner.
 - Testing Smart+ or Advantage+ against manual: run as a split with the
   same budget and event; do not judge in learning.
+- Test budgets of a few dirhams a day cannot leave learning: a "5-day
+  read" on small ad sets is noise. Use the learning sum, not a day count.
+- Scaling a winner by horizontal copy (the winner into a new audience or
+  a new pain-point concept) is a new test with its own log row, not a
+  bigger version of the old one.
 
 ## Quality gate
 

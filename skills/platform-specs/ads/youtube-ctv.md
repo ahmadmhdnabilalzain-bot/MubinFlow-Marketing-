@@ -1,6 +1,6 @@
 # YouTube and connected TV
 
-Verified: 2026-12-10
+Verified: 2026-12-10 (video spec page re-read)
 
 For Google Ads text and image limits see [Google ads](google-ads.md).
 For Amazon streaming TV see [Amazon ads](amazon-ads.md).
@@ -31,6 +31,15 @@ For Amazon streaming TV see [Amazon ads](amazon-ads.md).
 - Masthead: headline 40, description 60, call to action 15
   characters; video 16:9, 1920 x 1080, any length [S108].
 - Recommended length for video action and reach: 15 seconds [S108].
+
+- Companion banner: 5:1, 300 x 60, JPG, GIF or PNG under 150 KB;
+  desktop only. Thumbnails under 2 MB for video [S822].
+- Video reach campaigns: Efficient Reach composition takes horizontal
+  15 s, bumper 6 s, vertical 6 to 60 s for Shorts, square 6 to 60 s;
+  Target Frequency composition takes horizontal 16:9 only [S822].
+- Shoppable connected TV and the immersive Masthead were announced in
+  2025; check availability in the UAE before quoting [S809]
+  [unverified].
 
 ## Connected TV (programmatic, Display and Video 360) [S110]
 

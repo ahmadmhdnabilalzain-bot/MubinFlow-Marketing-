@@ -51,6 +51,18 @@ approved offers and events, `copy-deliverable` and
 10. After sign-off, brief the Copywriter, Graphic Designer and
     video work from the calendar rows.
 
+## Goal-backward planning
+
+When the client has a dated outcome (a launch, Ramadan, National Day,
+a season peak), set it as the objective about three months out and
+work back: the last four weeks carry action posts, the middle weeks
+trust, the first weeks reach; derive the posts per week from the
+[matrix](../frameworks/content-matrix.md) mix. Leave two slots a month
+open for live trends and news; plan in sprints of two to three weeks.
+For analysis and drafting prompts see
+[prompt cards](../frameworks/ai-prompt-cards-social.md). For client
+staff who write, see [staff authors](../frameworks/staff-authored-content.md).
+
 ## The first month
 
 A new client's first calendar is not empty while foundations are

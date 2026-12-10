@@ -79,6 +79,22 @@ that feels natural to TikTok, using its styles and features. [S87]
     cannot go. Done when the 15-second cut keeps the hook, the proof and
     the call to action.
 
+## Paid creator-to-camera scripts
+
+When the film will run as a paid ad, write for three to five creators
+on one angle, each in their own words [judgment]:
+
+1. Open on the problem in the first line, not the brand.
+2. One moment of use; one benefit; one call to action.
+3. Burn in captions; many watch muted, and captions serve deaf and
+   hard-of-hearing viewers [S108].
+4. Write a comment-reply version and a short clip version of the same
+   take.
+5. The creator says only logged claims; the partnership label is
+   spoken or shown as the platform requires.
+6. No script line asks viewers to join a pod or trade likes; the ICC
+   code treats influencer marketing as a core area [S109].
+
 ## Hook types
 
 | Type | Shape | Fits |
