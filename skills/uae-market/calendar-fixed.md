@@ -70,7 +70,12 @@ Art Dubai Fair 2027 is 7 to 11 Apr [S73]. GITEX 2027 dates were not
 confirmed (its site shows only 7 to 11 Dec 2026) [unverified]; do not
 quote them.
 
-Not confirmed: White Friday, 11.11, Valentine's, Mother's Day 21 Mar
+White Friday 2026: offers began 27 Nov 2026 beside Dubai's 3 Day Super
+Sale, 27 to 29 Nov [S93]. 2027 dates are not announced; retailers set
+them each year, so do not plan a date. Whether a sale needs a permit is
+a compliance question: see the promotions file there.
+
+Not confirmed: 11.11, Valentine's, Mother's Day 21 Mar
 timing [unverified]. Retail experience says Mother's Day is observed on
 21 Mar, but confirm before building a campaign on it.
 

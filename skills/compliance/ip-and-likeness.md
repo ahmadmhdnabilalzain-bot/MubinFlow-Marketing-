@@ -143,8 +143,9 @@ Licensing bodies, as of this check:
   and Music Nation [S89].
 - A Ministry guide sets music-use fees for restaurants and cafes,
   malls, fitness centres, hotels, airlines, radio, TV and concerts.
-  The page says fees are collected from December 2026, and
-  licences run for one year [S89].
+  Licences run for one year [S89]. Collection due from December 2026
+  was postponed on 30 Nov 2026 with no new date [S156]; the full
+  picture is in [music and broadcast rights](music-and-broadcast-rights.md).
 - Exempt: educational bodies, government entities, national
   occasions and non-commercial personal events [S89].
 - The page does not mention social media or creators [S89]. It does

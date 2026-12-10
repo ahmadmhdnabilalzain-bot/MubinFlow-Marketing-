@@ -137,7 +137,21 @@ Media, privacy and rights:
 - [Sponsored, opinion, demonstration, factual](content-types-and-disclosure.md):
   read to sort a piece and set its disclosure.
 
-Evidence: [sources](sources.md). Tax facts (VAT) are out of scope.
+More shared topics:
+
+- [Music rights bodies and platform libraries](music-and-broadcast-rights.md):
+  read for EMRA, Music Nation, venue music, broadcast and reel tracks.
+- [Digital accessibility](digital-accessibility.md): read when building
+  or reviewing a site, video or ad for access, or when asked "is it law".
+- [E-invoicing](e-invoicing-agency-invoices.md): read when the agency's
+  or a client's invoices, credit notes or supplier bills are in question.
+- [Labour and admin dates](labour-and-admin-dates.md): read for staff
+  law and corporate filing dates; it points to the operations pack.
+- [After a leak: communications](data-breach-communications.md): read
+  when customer data is exposed and a statement must be drafted.
+
+Evidence: [sources](sources.md). VAT treatment is out of scope; the
+e-invoicing process file above is the one tax-related exception.
 
 ## Escalation
 

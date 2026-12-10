@@ -98,7 +98,50 @@ governs; the law-firm note [S7] is secondary. Confirm before quoting.
   Article 26 [S1]; Resolution 41 of 2025 updated them [S8]. Its text
   was not opened.
 
+## Who can hold it, and how an agency checks
+
+- Eligibility is narrow. The NMA has said the permit is available only
+  where the trade licence is held by one individual in their own right,
+  as a sole establishment or an equivalent single-shareholder licence.
+  A licence held by a company, or by more than one shareholder, does not
+  qualify [S160]. The permit applies to the person, not the agency.
+- Two routes [S160]: a UAE citizen or resident holds a qualifying trade
+  or freelancer licence whose activities include the media activity the
+  emirate's economic department lists for it (for example, in Dubai,
+  blogging, advertising, marketing management or content creator); or a
+  visitor registers through an advertising or talent agency that the
+  Media Council has licensed and approved, with no own trade licence.
+  The licence activity per emirate changes; read the current list on the
+  NMA page before telling a creator what to add [S160][S4].
+- A company cannot apply for the permit for its creators. Each
+  individual applies; the company may itself need a media licence if its
+  trade licence has media activities [S160]. This answers the agency
+  question: a talent agency's own licence does not become the creator's
+  permit, and a visitor route needs an agency the Council approved.
+- No public look-up where a brand can type a permit number and see a
+  result was found [unverified]. The checks open to an agency are:
+  1. the permit number is shown on the profile the campaign will use
+     [S4]; done when a dated screenshot is on file;
+  2. the creator's trade or freelancer licence shows a sole
+     establishment and a matching media activity; done when a copy is
+     on file;
+  3. the permit's validity covers the whole campaign and any paid
+     whitelisting period; done when the end date is in the contract;
+  4. for a visitor, the approved agency's name and its Council
+     approval; done when both are written in the brief;
+  5. where doubt remains, ask the NMA by its official channel and keep
+     the reply. [judgment]
+- Re-check at renewal: the term on the NMA page is one year for
+  residents [S4]; law-firm notes say otherwise [S7], so diarise the
+  earlier date. [judgment]
+
 ## Penalties: say little
+
+- Cabinet Decision 42 of 2025 has Table 1 for licensing breaches, with
+  administrative fines for unauthorised media activity starting at AED
+  5,000 and rising for repeats, and Table 2 for content standards. A
+  grievance against a penalty is filed within 15 days [S161]. The row
+  for posting without a permit was not read; quote no figure.
 
 - Law: Article 23 sanctions run from a warning to a fine of AED 1,000
   to 1,000,000, doubled for repetition up to AED 2,000,000, plus
