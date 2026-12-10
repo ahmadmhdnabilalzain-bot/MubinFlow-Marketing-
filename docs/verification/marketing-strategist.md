@@ -119,3 +119,9 @@ To measure or confirm:
 - Survey and research cost ranges against real quotes.
 - Whitelisting pass line, offline lift lines and event break-evens in
   the first real jobs.
+
+Update 2026-12-10 (network opened): three primary pages were read and
+added as S54 to S56 (visitor permit fee and time, Meta partnership ad
+code and media ID, TikTok 365-day default). Still unverified: the
+resident permit page and start date, the RTA outdoor manual (the file
+downloaded corrupt), population shares and radio audience measures.

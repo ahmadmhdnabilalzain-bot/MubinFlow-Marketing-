@@ -1,8 +1,8 @@
 # Creator programme: tiers, budget, contract, measures
 
-Verified: 2026-12-10. Platform and regulator pages could not be opened
-in this build; facts below carry `[unverified]` until a person or a
-later session confirms them on the primary page.
+Verified: 2026-12-10. The Meta, TikTok and visitor-permit pages were
+read; the resident permit page and start date could not be opened and
+stay `[unverified]`.
 
 ## When to use
 
@@ -74,7 +74,9 @@ agency; the strategist lists what the programme needs and why.
 
 1. Permit: the creator's advertiser permit number and validity on
    file, matched to the posting account. Rules, who is exempt and how
-   to check: [compliance](../../compliance/SKILL.md), permits file. The
+   to check: [compliance](../../compliance/SKILL.md), permits file.
+   A visiting creator's permit costs AED 500 and is stated to take 3
+   working days [S54]. The
    regulator's start date was reported as 1 February 2026 by
    secondary sources; read it on the issuing authority's own page,
    because those sources disagree on dates and fees. [unverified]
@@ -89,10 +91,11 @@ agency; the strategist lists what the programme needs and why.
    only. Price extra uses; do not accept "perpetual".
 5. Paid amplification rights: the creator grants platform access to
    run the post as an ad from their handle for a stated period.
-   Meta's partnership ads use a per-post ad code or account-level
-   access that either side can revoke; TikTok's authorisation codes
-   run for a chosen period. Put the period in days in the contract and
-   diarise the expiry. [unverified]
+   Meta's partnership ads boost a creator's post by media ID or ad
+   code [S55]; TikTok's Content Suite requests default to 365 days
+   [S56]. Revocation and shorter periods are the creator's to
+   choose [unverified]. Put the period in days in the contract and
+   diarise the expiry.
 6. Exclusivity: category and period only (for example the same
    category for 30 days around the campaign). Wide exclusivity costs
    more; price it. Competitors named, not "similar brands".
