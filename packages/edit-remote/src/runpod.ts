@@ -22,7 +22,7 @@ export type PodSpec = { image: string; env: Record<string, string>;
 type Made = { id: string; cost?: number; gpu?: { id?: string } };
 
 /** Starts a pod on the cheapest card that has room: each card in
- * turn, until one is given. A refused request (4xx) stops at once. */
+ * turn, until one is given. A refused request stops at once. */
 export async function startPod(s: PodSpec): Promise<Pod> {
   const gpus = s.gpus ?? cheapest();
   const http = s.http ?? fetch;
@@ -40,8 +40,9 @@ export async function startPod(s: PodSpec): Promise<Pod> {
         usdPerHour: p.cost ?? g.usdPerHour };
     }
     const why = (await r.text()).slice(0, 200);
-    if (r.status === 400 || r.status === 401 || r.status === 422)
-      throw new Error(`start pod: ${r.status} ${why}`);
+    const room = /available|instances|capacity|no room/i.test(why);
+    if ((r.status === 400 && !room) || r.status === 401
+      || r.status === 422) throw new Error(`start pod: ${r.status} ${why}`);
     tried.push(`${g.id}: ${r.status}`);
   }
   throw new Error(`no card had room (${tried.join("; ")})`);
