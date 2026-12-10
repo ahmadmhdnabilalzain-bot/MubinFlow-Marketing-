@@ -14,8 +14,9 @@ const LI = "https://www.linkedin.com/help/";
 const TTD = "https://developers.tiktok.com/doc/";
 const SN = "https://forbusiness.snapchat.com/en-US/";
 
-const row = (title: string, url: string, by = "platform"): Source =>
-  ({ title, url, readOn: D, by: by as Source["by"] });
+const row = (title: string, url: string, by = "platform",
+  day = D): Source =>
+  ({ title, url, readOn: day, by: by as Source["by"] });
 
 export const SOURCES: Record<string, Source> = {
   "ig-photo": row("Image resolution of photos on Instagram",
@@ -93,6 +94,15 @@ export const SOURCES: Record<string, Source> = {
   "g-dg": row("Demand Gen specs and format requirements",
     GA + "17091672"),
   "g-yt-ads": row("About YouTube video ad formats", GA + "2375464"),
+  "threads-posts": row("Threads posts: media specifications",
+    "https://developers.facebook.com/documentation/threads/posts",
+    "platform", "2026-12-10"),
+  "pin-specs": row("Review Pin specs",
+    "https://help.pinterest.com/en/article/review-pin-specs",
+    "platform", "2026-12-10"),
+  "pin-ad-specs": row("Review ad specs, Pinterest Business help",
+    "https://help.pinterest.com/en/business/article/"
+    + "pinterest-product-specs", "platform", "2026-12-10"),
   "ebu-r128": row("EBU R 128 loudness recommendation (not a platform)",
     "https://tech.ebu.ch/docs/r/r128.pdf", "third-party"),
 };

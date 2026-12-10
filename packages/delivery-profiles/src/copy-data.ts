@@ -104,4 +104,21 @@ export const COPY_LIMITS: readonly CopyLimit[] = [
     counting: "codepoints", max: 300, recommendedMax: 100,
     cutsByWidth: true,
     facts: { max: pub("li-single"), recommendedMax: pub("li-single") } }),
+  L({ id: "threads.post", platform: "threads", placement: "post",
+    field: "post", paid: false, counting: "codepoints", max: 500,
+    hashtagsMax: 1,
+    notes: ["emoji count as their UTF-8 bytes, so a post with emoji "
+      + "may reach 500 sooner than this count shows; one topic tag, "
+      + "1 to 50 characters; at most 5 links"],
+    facts: { max: pub("threads-posts"), hashtagsMax: pub("threads-posts") } }),
+  L({ id: "pinterest.title", platform: "pinterest", placement: "pin",
+    field: "title", paid: false, counting: "codepoints", max: 100,
+    recommendedMax: 40,
+    notes: ["the first 40 characters are the most likely to show "
+      + "(ad page)"],
+    facts: { max: pub("pin-specs"), recommendedMax: pub("pin-ad-specs") } }),
+  L({ id: "pinterest.description", platform: "pinterest",
+    placement: "pin", field: "description", paid: false,
+    counting: "codepoints", max: 800,
+    facts: { max: pub("pin-specs") } }),
 ];
