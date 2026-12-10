@@ -67,6 +67,14 @@ client asks (`allow4k`).
 6. **Hand the frames or mp4 on** to the film editor; colour stays
    Khronos PBR Neutral for products (brand colour), AgX for the sky shot.
 
+## Neighbouring jobs
+
+Many-view product and place plates, dimension-driven product geometry,
+real terrain and map data, AI textures and procedural scenes are built in
+code in `packages/scene-kit` (units BC-A, BC-B, BC-C). Use those jobs for
+them; this playbook covers only the three templates above. No outside
+Blender add-on is installed or depended on (`LEDGER.md` 4dg).
+
 ## Decision points
 
 - **Model or picture**: a client model always wins. The picture route is
