@@ -89,6 +89,25 @@ daily subset every day (marked D).
 27. The measurement plan is current: events, parameters and owners match
     what is live.
 
+## G. Publisher and ad-server counts (direct and display buys)
+
+28. Both counters are compared on one basis: same dates, Gulf
+    Standard Time, same placements, same metric (served, rendered,
+    viewable). Compare generated reports, not the live screen; a
+    platform screen can move for 48 to 72 hours [S301].
+29. The count that bills is named on the order, with a tolerance and
+    a tie-break. Without it, no dispute is settled.
+30. Each tag has a cache-buster and a test impression and click logged
+    on both counters before launch [S305].
+31. The gap between the publisher's count and the third-party count is
+    recorded each week, with direction and size. Clicks with few
+    impressions point to a click tracker used as an impression
+    tracker [S303].
+32. Verification vendor invalid-traffic and viewable rates are in the
+    report with the vendor's definition; a viewable impression is at
+    least half of the pixels for one second (display) or two seconds
+    (video) [S309].
+
 ## Tolerances (the one reference for all packs)
 
 Each line: the two figures compared; the tolerance; when a wider gap is
@@ -170,12 +189,26 @@ a single day.
   duplicate firing ([KPIs: traffic and conversion](kpi-traffic-conversion.md)).
   Basis: agency working rule.
 
+- **Publisher or ad-server count against the agency's third-party
+  count (display and video buys)**: 10 percent on billed units as a
+  starting rule written on the order. One major ad platform treats
+  up to 20 percent as normal between its own server and a third-party
+  count, and under 2 percent where its own tag type coordinates counts
+  [S300][S302]. Wider: chained servers, a missing cache-buster, a
+  different counting point (request, download or begin to render),
+  low volume (under 1,000 units), different invalid-traffic filters,
+  time-zone cut-off. Above it: follow the ladder in the paid-media
+  pack's discrepancy framework: same basis, tag check, then evidence
+  pack to the publisher while the campaign is live. Basis: platform
+  help pages for the 20 and 2 percent figures; the 10 percent starting
+  rule is agency working rule [judgment].
+
 ## Result
 
 Mark each item pass, fail or not applicable. Any fail on items 1 to 6
 or 17: stop, fix tracking, and do not make a budget decision from
 that data. Any fail in 7 to 15: report with the caveat stated. Fails in
-16 to 27: fix at the next sprint and record the risk.
+16 to 32: fix at the next sprint and record the risk.
 
 ## Failure modes
 
