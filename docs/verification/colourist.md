@@ -38,3 +38,21 @@ template, which waits for the artifact in `org/artifacts.json`.
 Part R merged: the `colourist` row in `org/packs.json` and the
 `grade-pass` artifact. Facts marked `[unverified]` need a person to
 confirm against the installed engines.
+
+## Mastery build (2026-12-10)
+
+Unit: HDR delivery.
+- Playbook `playbooks/deliver-hdr-or-not.md`: probe, platform
+  lookup, the SDR-only rule, tone-mapping failures, two masters.
+- Table "What each platform accepts" in
+  `frameworks/hdr-and-wide-gamut.md`, with HLG phone footage and
+  generated SDR shots.
+- Evals: scenarios 16 to 18 and their rubric entries.
+
+Verified today: the YouTube HDR page (S4). Not reachable in this
+build: BT.2100 (S17), Instagram and TikTok help pages, FFmpeg and
+Wikipedia. Those rows keep `[unverified]` or an existing source id.
+
+To measure: Instagram and TikTok HDR behaviour on a private upload;
+BT.2100 PQ and HLG wording; HLG default on current phones; a
+phone-clip convert in the installed engine.

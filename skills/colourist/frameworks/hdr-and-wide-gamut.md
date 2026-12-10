@@ -1,5 +1,7 @@
 # HDR and wide gamut
 
+Verified: 2026-12-10 (YouTube row only; other rows marked).
+
 Read when a source is tagged HDR, a phone clip is wide-gamut, or a
 client asks for HDR. The default for the agency's short films is SDR
 BT.709; this file says when that is not enough.
@@ -7,7 +9,7 @@ BT.709; this file says when that is not enough.
 ## Terms
 
 - SDR HD video is defined in BT.709 [S1]. HDR television is defined in
-  BT.2100 [S17], with PQ or HLG as its transfer curves [unverified];
+  BT.2100 [S17], with PQ or HLG as its transfer curves [S4];
   wide colour for UHD is defined in BT.2020 [S18].
 - A phone can record HLG or wide-gamut clips by default. In an SDR
   timeline they look flat or neon unless converted.
@@ -61,3 +63,48 @@ screen type (`viewer-or-person`).
 - A tone map applied twice.
 - A BT.2020 clip read as BT.709: reds oversaturated.
 - HDR tags on an SDR master.
+
+## What each platform accepts
+
+YouTube (opened 2026-12-10) [S4]:
+- Needs HDR metadata in the codec or container; tags must be PQ or
+  HLG transfer, BT.2020 primaries, BT.2020 non-constant-luminance
+  matrix.
+- Colour depth 10 or 12 bits; MP4, MOV and MKV tested; HEVC, VP9
+  Profile 2 and AV1 recommended.
+- PQ files should carry mastering and light-level data; if missing
+  YouTube assumes a Sony BVM-X300 mastering display.
+- Graded in P3 but tagged BT.2020: oversaturated, hue shift.
+- YouTube makes the SDR version itself; a .cube LUT can hint it,
+  with no per-shot control.
+- Non-HDR viewers get SDR.
+
+Instagram [unverified]: a Meta engineering post titled "Bringing HDR
+video to Reels" exists (2023); its text was not reachable in this
+build. Open the Meta
+engineering post "Bringing HDR video to Reels" and the Instagram help
+page, then fill the row.
+
+TikTok [unverified]: no official help page was read. Practitioner
+reports say HDR uploads can look washed or green on some phones. Treat
+as SDR only until the TikTok help page is read.
+
+## HLG phone footage
+
+A phone clip tagged HLG plays acceptably on SDR screens by design, but
+an SDR timeline that ignores the tag shows it flat. Probe it, convert
+once (see above), and say so in the pass. Whether a given phone writes
+HLG by default is not confirmed here [unverified].
+
+## What HDR does to a generated SDR shot
+
+Nothing good. The shot sits at SDR white; "inverse tone mapping" only
+stretches 8-bit values and shows banding and noise in the lifted
+highlights. In a mixed film the generated shots look dim beside real
+HDR. Rule: any model-made shot means an SDR master (playbook:
+[deliver HDR or not](../playbooks/deliver-hdr-or-not.md)).
+
+## Rule
+
+Deliver SDR when any SDR trigger in the playbook rule holds; build
+HDR only when none holds and the HDR conditions there are met.

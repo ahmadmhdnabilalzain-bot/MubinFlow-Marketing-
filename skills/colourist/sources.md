@@ -37,9 +37,10 @@ and loudness are in the shared packs and are not repeated here.
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/7126552
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
-- supports: HDR needs metadata; non-HDR devices show SDR
+- supports: HDR needs metadata; non-HDR devices show SDR; HDR
+  tags, bit depth, codecs, P3-tagged-as-BT.2020 fault, SDR LUT hint
 
 ## S5
 - title: ACES Documentation: Getting started
