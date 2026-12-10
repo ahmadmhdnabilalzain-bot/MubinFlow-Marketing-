@@ -36,7 +36,7 @@ Inputs: the enquiry, any brief, catalogue and rate card, capacity view,
 
 ## Decision points
 
-- A tender: bid if you can win at or above floor, the scoring rewards
+- A tender: bid if the cost sheet times five can win, the scoring rewards
   quality, and registration is in place (see [UAE angle](../uae.md)).
 - Government-linked clients: expect longer cycles and payment terms
   than private clients; price the financing cost.

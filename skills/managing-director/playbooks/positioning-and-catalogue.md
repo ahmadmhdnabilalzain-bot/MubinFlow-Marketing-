@@ -46,7 +46,7 @@ Operations Manager.
 
 ## Quality gate
 
-The catalogue passes when: every price clears the floor margin; every
+The catalogue passes when: every price is a cost sheet times five; every
 deliverable is countable; capacity covers twice the current volume of
 the core retainer; and the Account Manager can explain each item to a
 client in two sentences.

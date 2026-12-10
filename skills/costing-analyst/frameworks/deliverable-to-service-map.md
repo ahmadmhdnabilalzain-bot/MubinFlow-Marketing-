@@ -1,0 +1,54 @@
+# Deliverable to services
+
+Use to turn a post type into calls. A post is one piece of content
+whatever it is (owner, LEDGER 4cl); the post type decides the calls.
+Models and limits come from the generation packs; this file only maps.
+
+## Every post, any type
+Claude runs by the post's agents: Copywriter (Arabic and English),
+Arabic Language Editor, Gulf Arabic Reader, Creative Director review,
+Quality Reviewer, Social Media Manager (scheduling to up to three
+platforms). Done when each run has a token budget
+([budgets](token-budgets.md)).
+
+## By post type
+- **Picture**: Graphic Designer and Generation Specialist runs; one
+  still on GPT Image 2.6 (Higgsfield).
+- **Carousel**: the same agents; five stills, one per slide.
+- **Story**: the picture route, one still, or the short-film route
+  for a moving story; cost it as what it is.
+- **Short film, 15 to 30 seconds**: Generation Specialist, Film
+  Editor, Sound Designer and Compositor runs; start stills (one per
+  shot of 5 seconds, so four for 20 seconds); Seedance 2.5 seconds at
+  1080p; one Gemini 4 Carbon read of the cut; ElevenLabs voice in each
+  language at a minute per 1,000 characters; one music track.
+- **Long film**, over 30 seconds: as a short film at its seconds, plus
+  a Colourist run; the generated seconds scale with length.
+- **3D or rendered shot**: add RunPod GPU time at the frames and
+  seconds a frame ([rate card](rate-card.md)).
+
+## Every month, any package
+Strategy and calendar run, Marketing Analyst report run, Account
+Manager and Creative Director direction runs; ScrapeCreators (called
+directly) for trend and competitor reading, other pages read with the
+agency's own browser at no cost; the client's share of
+shared infrastructure ([shared](shared-and-fixed-costs.md)).
+
+## Languages and platforms
+Arabic and English each need copy, edit and read runs, and a voice
+track per film. One piece serves every platform (owner, LEDGER 4df):
+each post is generated once, and the other platforms get the same
+piece resized.
+- Plain crop or re-trim by the agency's own tools: zero cost, one
+  line on the sheet saying "resizes: none paid".
+- Reframe, extend or outpaint by a model: one line per resize at the
+  host's published unit price for that tool (read its page or
+  estimate, dated), times the number of pieces resized; the 90%
+  allowance applies to it as a generation.
+- Never a second generation of the same piece for another platform.
+
+## When the standard move is wrong
+- A client who wants a character kept across posts: add reference
+  stills and a longer Generation Specialist run per post.
+- A client who wants a licensed track: the licence is an apart line,
+  not a service line ([apart](pass-through-lines.md)).
