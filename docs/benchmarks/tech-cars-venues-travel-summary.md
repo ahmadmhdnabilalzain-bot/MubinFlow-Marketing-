@@ -1,75 +1,70 @@
 # BM2 summary: tech, cars, venues, travel
 
 Accounts: apple, sony, bmwmiddleeast, etihadarena.ae,
-dopaminetravels. Public data read 2026-12-10 (ScrapeCreators, 16
-calls). No Gemini viewing was possible, so this is a study of
-numbers, formats and copy; the look and sound of the work is not
-yet studied.
+dopaminetravels. Read 2026-12-10: 169 pieces pulled (24 to 41 per
+account), 147 watched or looked at one by one with Gemini Hydrogen
+(cost USD 2.40). 22 are not yet viewed: 13 are over 14 MB (long
+trailers and reels), 9 hit a Gemini billing stop (402, prepayment
+credits depleted). Per-piece records: `<handle>-pieces-N.md`.
 
 ## The sector's standard in one page
 
-- Reels are the engine. Top pieces by plays are all 9:16 reels of
-  14 to 60 s; the one exception is a 164 s film trailer that still
-  won. Carousels carry the car brand and the recap posts.
-- Reach is owned by the thing, not the feed: Apple's top reel had
-  515 million plays, Sony's 61 million, from a festival and a film.
-  The two regional accounts that win do it with one hard hook: a
-  named artist and a date (venue), a season and a price (travel).
-- Captions are short for global brands (109 and 137 characters) and
-  long and operational for regional ones (302 and 442): date,
-  price, link, partners. Regional accounts always include a call to
-  action; global tech brands almost never.
-- Language splits by owner. Apple and Sony: English only. BMW
-  Middle East: every caption English then a modern standard Arabic
-  translation. Etihad Arena: by act (English for global, Arabic for
-  regional). Dopamine: Gulf dialect, Arabic only.
-- Hashtags: one signature tag for global brands (Apple 1.7,
-  Sony 0.5), 3.6 to 5.8 for regional ones.
-- Cadence: Apple about 3 feed items a week; Sony bursts around a
-  film release; BMW about 4; the venue pushes to about 9 reels a
-  week in a concert season; Dopamine about 1.
-- Engagement is not tied to size: BMW (345k) median 240 likes;
-  Dopamine (106k) median 19; Etihad Arena (118k) median 219.
-  The regional standard is a few hundred likes; the reel outlier
-  matters more (793k plays for one travel price reel).
-- Rights and real footage sit under every top piece: owned film,
-  creator footage with credit, artist messages, the real car.
+- Reels carry reach; carousels carry the car and recap posts.
+  Top pieces are 9:16, 14 to 60 s, with one strong first frame.
+  Plays are an outlier game: Apple 515 m, Sony 61 m, the venue
+  287k, the travel agent 793k, BMW 43k.
+- Global brands (Apple, Sony) post rarely-worded, high-polish
+  work from studios or named creators. Regional brands (BMW,
+  venue, travel) write long captions with date, price, link.
+- Language: Apple and Sony English only. BMW English plus a
+  translated modern standard Arabic line. The venue chooses by
+  act. The travel agent writes Gulf dialect only.
+- Sound is a hit track or an original bed; voice-over is rare
+  (Apple none, BMW owner stories, travel brand story). Music
+  is credited in Apple's captions. Cuts sit loosely on the beat.
+- On-screen type is minimal and consistent: Apple a plain end
+  card, BMW a red-and-white title and the roundel, the venue
+  serif names and dates, the travel agent bold Arabic headlines.
+- People appear mostly as real creators, stars or owners. About
+  half of all pieces have no person on screen.
+- The best regional pieces tie to a moment (design week, a
+  national day, a star's own message, a winter price).
 
 ## Top capability gaps for the sector
 
-1. Real product and place footage. Cars, devices, venues and
-   destinations must be real; the app can edit, grade and cut
-   supplied footage but cannot stand in for it. Gap. Closes with
-   an intake step for client footage, a stock and licence step
-   (generation-specialist, film-editor, colourist).
-2. Gulf dialect Arabic, in captions and on screen. Close, not
-   solved: no dialect check, Arabic type on video unchecked.
-   Closes with an arabic-editor pass and a dialect check for
-   on-screen Arabic.
-3. Creator and artist programmes with rights. Apple's, the
-   venue's best reels come from real people. Gap. Closes with a
-   brief, credit, permission and approvals workflow in
-   social-media-manager and compliance.
-4. Offer and price claims. Dopamine's and the venue's posts carry
-   prices, dates and giveaways. Close. Closes with a claim check on
-   every figure and giveaway rule in compliance.
-5. Studio-grade finish and sound (trailer, concert, car film).
-   Close for editing, Gap for original film. Closes with
-   colourist and sound-designer on supplied footage; original
-   film still needs a shoot.
+Verdicts are strict; nothing was generated in this study, so any
+generated item is Close at best until the lead tests it.
 
-## What we could not study yet
+1. Exact real product and place design (a car's grille and badge,
+   a phone's optics, a hotel room, the arena sign). Gap. Closes
+   with the client's photos or 3D as references in Seedance 2.5
+   reference-to-video, plus frame-by-frame review; the camera-proof
+   pieces (Apple) stay real footage.
+2. Gulf-dialect Arabic voice-over and lip-sync. Gap: the
+   ElevenLabs pack names no tested Gulf voice. Closes with a
+   native-listener test and an arabic-editor sign-off.
+3. Named stars, athletes and designers on screen. Gap by rule:
+   an invented likeness is not allowed. Closes with supplied
+   footage, or a generic AI host, fan or owner character.
+4. Multi-person scenes with continuity (dance, crowd, wrestling,
+   dialogue cast, sitcom). Gap: untested beyond one or two
+   characters. Closes with short AI-character cutaways and a
+   character-continuity test (face, hands, motion, lip-sync).
+5. Studio-grade finish: trailer score and mix, feature-grade
+   animation. Close for editing and grading supplied footage;
+   Gap for original animated or live film. Closes with a
+   colourist and sound-designer pass on supplied footage.
 
-Shot types, camera moves, light, grade, motion graphics, type
-choices, music and voice, edit pace and the first two seconds.
-The Gemini relay (mf-gemini-relay, mf-google-relay) answered 403
-"host not allowed" on every path, so no film was watched. The 8
-reels and 8 posts per account remain to be watched once a working
-Gemini route exists. Per-account files mark each such row "not
-viewed".
+What the app can already do for this sector: bilingual and Gulf
+captions, Arabic headline carousels, poster and promo stills,
+credited end cards, cuts and resizes of supplied footage, date
+and price lines. Claims on prices, dates and giveaways need the
+compliance check.
 
-## Limits of this data
+## Limits of this study
 
-Each list returned 12 items, not 30 and 20, and the feed list holds
-the reels too. Medians come from 12 items. Plays are public
-Instagram plays. Likes can be hidden on some posts.
+Hydrogen at low resolution misses fine print and brief cuts; use
+`high` resolution for prices and legal text. Plays are public
+Instagram plays. Arabic spelling on screen was not checked by an
+Arabic reader. No generation was run, so Close and Gap are
+judged from the skill pages, not from test output.

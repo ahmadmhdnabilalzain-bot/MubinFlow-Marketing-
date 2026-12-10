@@ -1,86 +1,94 @@
 # Benchmark: bmwmiddleeast
 
-Unit BM2. Data read 2026-12-10 through ScrapeCreators (public data).
-Gemini viewing was not done (relay refused every call): every
-production finding is "not viewed".
+Unit BM2, read 2026-12-10. Data: ScrapeCreators, public. Viewing:
+Gemini Hydrogen, low media resolution. 40 of 41 pieces viewed (one
+over 14 MB). Records in `bmwmiddleeast-pieces-1.md` to `-9.md`.
 
 ## Account facts
 
 - Followers 344,985; follows 28; verified; 2,501 posts.
-- Sample: 12 feed items, 12 reels.
-- Format mix of the feed sample: 9 carousels, 2 reels, 1 single
-  picture. This account is carousel-first.
-- Posting rate: about 4.4 feed items a week; reels about 2.5 a week.
-- Language: both, every caption. English line first, then an Arabic
-  line that is a translation in modern standard Arabic (for example
-  هكذا يبدو المستقبل for the "what's next" line), then tags.
-  Arabic share 100 per cent of captions sampled.
-- Engagement, feed sample: median 240 likes, 4.5 comments; top 610
-  likes, 11 comments. Low for a 345,000 account.
-- Reels: median 9,500 plays; top 43,000. Lengths 11 to 74 s, median
-  19 s. Dimensions mixed (1080 x 1920, 720 x 1280, 1440 x 2560,
-  16:9), so some reels are not clean 9:16.
-- Carousels run 4 to 10 slides.
+- Sample: 41 pieces over 80 days: 24 reels, 16 carousels, 1 single
+  picture. About 3.6 a week.
+- Language: both. 40 of 41 captions carry Arabic: an English line,
+  then a modern standard Arabic translation, then tags. One piece
+  has Arabic on-screen text with Latin.
+- Engagement: median 262 likes, top 2,104 likes (a carousel). Reels
+  median 6,700 plays, top 43,000. Low for the follower count.
+- Reels run 11 to 112 s, median 22 s.
 
-## Production
+## Production (viewed)
 
-All "not viewed". From data only: reels use a mix of brand film,
-event films (a design-week piece) and re-shared guest video with
-credit; a gaming-themed reel ("Free roam") and a Halloween pun reel
-show seasonal and culture pieces.
+- Carousels (16, 4 to 10 slides): static car stills, low-angle
+  front three-quarter, macro of badge, grille, door handle, cabin
+  screens; clean neutral commercial grade; white uppercase sans
+  Latin captions on some slides. No people or only faint drivers.
+- Reels: fast car-detail cutting (6 to 11 cuts per 10 s), whip
+  pans, synthwave and gaming "LOADING..." counters, desert and
+  coastal driving, event films (a couture collaboration), reshared
+  guest video, owner stories (a named customer, a driver).
+- Type: red and white Latin title for owner stories ("NAME'S X5"),
+  white Arabic and Latin text on a guest reel, the BMW roundel on a
+  black end frame. Arabic on screen is rare.
+- Sound: electronic and synth-pop beds, house, hip-hop beats,
+  atmospheric cinematic scores, one licensed disco track; voice-over
+  in owner stories is male or female English with a Middle Eastern
+  accent, human; no Arabic voice-over seen.
+- People: owner-customers, a designer, a tennis player, a woman
+  in hijab. Else cars only.
 
 ## Copy
 
-- Median 184 characters. English line, Arabic line, hashtags.
-- Voice: short statement lines ("Pure presence."), brand model name
-  in the line. Arabic is a faithful translation, not a separate
-  local voice; no Gulf dialect.
-- Hashtags: about 3.9, always #BMWMiddleEast #BMW and the model tag.
-- Calls to action: rare. One comment prompt ("Drop your guesses").
-- The invisible-character spacing in captions (zero-width marks)
-  shows line breaks are managed by tooling.
+- Median 192 characters. English headline, Arabic translation,
+  then #BMWMiddleEast #BMW and the model tag.
+- Voice: short statement lines; Arabic is modern standard, a
+  translation, not a Gulf voice. One comment prompt in a carousel.
+- Hashtags about 3.8. Calls to action: rare.
 
 ## The 5 best pieces
 
-1. https://www.instagram.com/reel/DfRcQQWgo8M/ - design-week couture
-   collaboration, 43k plays, 1,006 likes. Local cultural tie-in.
-2. https://www.instagram.com/reel/Df6tdmFFcgz/ - "Free roam,
-   unlocked." 31k plays, 2,071 likes, the highest likes on a reel.
-3. https://www.instagram.com/reel/Df40lwvgtf7/ - 74 s interview
-   quote, 23.6k plays.
-4. https://www.instagram.com/reel/DfIZCT9pif1/ - Halloween
-   M pun, 12.7k plays, 1,046 likes, bilingual.
-5. https://www.instagram.com/p/DgsHW9Uj9ed/ - new 7 series
-   carousel, 610 likes, best feed item.
-Why they work: local and cultural ties beat plain launch posts;
-judged from numbers only, not viewed.
+1. https://www.instagram.com/reel/DfRcQQWgo8M/ - couture design
+   collaboration, 43k plays; covered car reveal, ambient score.
+2. https://www.instagram.com/reel/Df6tdmFFcgz/ - gaming-themed
+   X7, synthwave, 31k plays, 2,071 likes.
+3. https://www.instagram.com/reel/Df40lwvgtf7/ - 74 s designer
+   interview, 23.6k plays, male voice-over.
+4. https://www.instagram.com/p/Dfg8qCviG5d/ - carousel, 2,104
+   likes, the top feed item.
+5. https://www.instagram.com/reel/DfIZCT9pif1/ - Halloween M pun,
+   dark synth drone, 12.7k plays, bilingual.
+Why they work: a cultural tie (design week, gaming, a season)
+beats a plain model post; the car alone gets about 250 likes.
 
 ## What the app must make to match this account
 
-| Capability | Agent and tool | Verdict |
-|---|---|---|
-| Bilingual captions, EN and AR | copywriter, arabic-editor | Can today |
-| 4 to 10 slide carousels, car imagery | graphic-designer | Close |
-| Short reels with local culture hook | creative-director | Can today |
-| Premium car exterior film | generation-specialist | Gap |
-| Real brand type and brand rules | graphic-designer | Close |
-| Arabic type on slides and reels | arabic-editor | Close |
-| Re-share with credit workflow | social-media-manager | Can today |
+- English and Arabic caption pairs - copywriter, arabic-editor: Can today
+- Carousel layouts with slide text - graphic-designer: Can today
+- Gaming "LOADING" and synthwave reel - motion-design, sound-designer: Close
+- Car stills from client photos or 3D - generation-specialist, blender: Close
+- Car driving film from stills (desert, coast) - generation-specialist: Close
+- Exact model badge, grille, lamp shapes - generation-specialist: Gap
+- Arabic on-screen text in reels - arabic-editor: Close
+- English voice-over, Middle East accent - sound-designer, ElevenLabs: Close
+- Re-share and credit workflow - social-media-manager: Can today
 
 What closes the gaps:
-- Car film: a generated car will not match a real model's exact
-  lines or badge; the client's real footage and stills are edited
-  and graded instead (colourist, compositor).
-- Arabic type: needs an Arabic reviewer pass on every slide; a
-  checker for letter joins is not yet in the tool set.
+- Exact car design: Seedance 2.5 reference-to-video from the
+  client's photos or 3D should hold a model; the badge and grille
+  must be checked frame by frame by the quality-reviewer.
+- Arabic on screen: an arabic-editor reads every frame; letter
+  joins are not machine-checked yet.
 
-## Needs real filming, people or products
+## People as AI characters
 
-- Every car shot: the real vehicle must be filmed or photographed;
-  a regulated brand will not accept generated cars.
-- Event and designer collaborations need real people on a real day.
+People are secondary: an owner telling a story, a designer
+speaking, a woman beside the car. As AI characters they must hold:
+face and clothing, hands on the wheel, speech with lip-sync and a
+Middle Eastern accent, continuity in a 50 s story. Gap for a
+named designer or an athlete (a real person's likeness, not to be
+invented); Close for a generic owner character.
 
-## Sources
+## Still needs the client's real product or venue
 
-Profile, 12 feed items and 12 reels, ScrapeCreators, 2026-12-10
-(3 calls). Links only; no frames or full captions copied.
+- The exact vehicle: model photos, 3D or CAD from the maker.
+- A real designer or athlete cannot be replaced by an invented
+  face without disclosure and rights.

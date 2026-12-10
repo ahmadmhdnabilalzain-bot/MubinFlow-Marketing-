@@ -1,85 +1,104 @@
 # Benchmark: sony
 
-Unit BM2. Data read 2026-12-10 through ScrapeCreators (public data).
-Gemini viewing was not done (relay refused every call): every
-production finding is "not viewed".
+Unit BM2, read 2026-12-10. Data: ScrapeCreators, public. Viewing:
+Gemini Hydrogen, low media resolution. 21 of 24 pieces viewed (3
+long trailers over 14 MB not yet viewed). Records in
+`sony-pieces-1.md` to `sony-pieces-5.md`.
 
 ## Account facts
 
-- Followers 4.49 million; follows 840; verified; category Brand;
-  2,257 posts. Bio is one seasonal line plus a link page.
-- Sample: 12 feed items, 12 reels (heavy overlap).
-- Format mix of the feed sample: 8 reels, 4 carousels, 0 single
-  pictures.
-- Posting rate: very high in the sample window, 12 items in 7 days
-  (about 12 a week), reels about 5.6 a week over 15 days. This is a
-  film-launch burst, not a steady rate.
-- Language: English only.
-- Engagement, feed sample: median 54,400 likes, 255 comments; top
-  5.11 million likes and 18,200 comments (61 m plays).
-- Reels: median 1.95 m plays; top 61 m. Lengths 15 to 164 s, median
-  41 s. Mixed shapes: 1080 x 1920 plus 16:9 and 4:3 uploads.
-- Most of the top pieces are studio film marketing (Sony Pictures
-  titles), not electronics. The account is a media-house feed.
-- Spread is huge: the lowest recent reel got 30,000 plays and 714
-  likes (a music list post).
+- Followers 4.49 million; follows 840; verified; Brand; 2,257 posts.
+- Sample: 24 pieces over 21 days: 17 reels, 6 carousels, 1 single
+  picture. About 8 a week, bursty around film releases.
+- Language: English only. About 0.3 hashtags a post.
+- Engagement: median 26,000 likes, median 1.2 m plays; top piece
+  61 m plays and 5.1 m likes ("Location found.").
+- Reels run 5 to 164 s, median 37 s; mixed 9:16, 16:9 and 4:3.
+- The feed is a media-house feed: Spider-Verse and Spider-Man
+  clips, streaming trailers, sitcom and film clips, memes, music
+  lists. Consumer electronics are almost absent (one PlayStation
+  controller render).
 
-## Production
+## Production (viewed)
 
-All "not viewed". From data only: film trailers and clips are cut to
-15 to 27 s for the top pieces; long form (130 to 164 s) exists for
-trailers; some uploads are not 9:16, so they play letterboxed.
+- Hook: a strong character or joke in frame one: a pixel-art map
+  zooming out, a crowd cheering, a bold word ("GRAMMY"), a
+  panicking driver, an on-screen meme line.
+- Shots: animated feature footage (3D cel look, neon palette), live
+  action film clips, sitcom coverage, trailers, CG renders of
+  consoles, timelapse. Cuts per 10 s from 1 to 10.
+- Light and grade: each clip keeps the film's own grade (neon
+  cyberpunk, warm cinematic, cool desaturated); sitcom clips are
+  warm and flat.
+- Type: bold condensed or distressed Latin sans, franchise logos
+  (3D metallic), white meme text at top, yellow lyric subtitles.
+  No Arabic.
+- Captions on screen: lyric or joke subtitles on some.
+- Sound: dark synth-bass score for the top teaser, orchestral
+  trailer scores, an indie ballad over a character close-up, pop and
+  dance for a music montage; a synthetic voice (tracker voice) in
+  the top piece; actor dialogue and an announcer in trailers.
+- People: studio films and sitcom casts, real actors and animated
+  characters.
 
 ## Copy
 
-- Median 137 characters. Hook line first ("Location found.",
-  "My emotions...", "Big potato stuff."), then release line and
-  "Get tickets" or "in theatres".
-- Voice: playful, quotes the film's own joke. Emoji sparingly.
-- Hashtags: about 0.5 a post; one franchise tag (#SpiderVerse).
-- Calls to action: tickets, "now playing", "watch now".
+- Median 93 characters. Hook line, then release line, then "Get
+  tickets", "in theatres", "watch now".
+- Voice: plays the film's own joke; sparing emoji.
+- Hashtags: one franchise tag (#SpiderVerse) when any.
 
 ## The 5 best pieces
 
-1. https://www.instagram.com/reel/Dginvx2S9ag/ - "Location found."
-   61 m plays, 5.1 m likes. 27 s teaser, one-line caption.
-2. https://www.instagram.com/reel/Dgo8-gOB4Xi/ - 164 s trailer,
-   24.8 m plays. Long form that still wins.
-3. https://www.instagram.com/reel/DgiMPVkM7Vz/ - "My emotions..."
-   17.8 m plays, 25 s, quotes a character.
-4. https://www.instagram.com/reel/DgdHh0aBuPQ/ - "Big potato
-   stuff." 13.6 m plays, 15 s.
-5. https://www.instagram.com/reel/DglV5wuAW-H/ - streaming trailer
-   with date, 5 m plays.
-All four top ones are owned film footage; why they work is judged
-from numbers and captions only.
+1. https://www.instagram.com/reel/Dginvx2S9ag/ - pixel-art city
+   map and tracker voice, 61 m plays, 27 s, dark synth score.
+2. https://www.instagram.com/reel/DgiMPVkM7Vz/ - bruised hero close
+   up, indie ballad, 17.8 m plays, about 8 cuts per 10 s.
+3. https://www.instagram.com/reel/DgdHh0aBuPQ/ - crowd cheering then
+   trailer cuts, 13.6 m plays, 15 s.
+4. https://www.instagram.com/p/Dgin3K4ksjG/ - hero versus rival
+   carousel, 3.5 m likes.
+5. https://www.instagram.com/reel/DgdKBJ3hYqy/ - 90 s character
+   compilation, 2.2 m plays, 233k likes.
+Why they work: the studio's own characters, a one-line joke, and
+a tight 15 to 27 s cut with a score that builds.
 
 ## What the app must make to match this account
 
-| Capability | Agent and tool | Verdict |
-|---|---|---|
-| 15 to 30 s cut-downs of owned footage | film-editor | Can today |
-| One-line quote hooks | copywriter | Can today |
-| Release date and ticket call to action | social-media-manager | Can today |
-| Trailer-grade grade and finish | colourist, compositor | Close |
-| Sound design and mix for trailers | sound-designer | Close |
-| Multi-aspect delivery (9:16, 16:9) | film-editor, platform-specs | Can today |
-| Animated feature-grade film | generation-specialist | Gap |
-| Licensed film and music rights | compliance | Close |
+Strict verdicts: nothing was generated in this study.
+
+- 15 to 40 s cut-downs of owned footage - film-editor: Can today
+- One-line joke captions, release lines - copywriter: Can today
+- Meme-text and lyric subtitles on video - motion-design, arabic-editor: Can
+  today
+- Multi-aspect versions 9:16, 16:9 - film-editor, platform-specs: Can today
+- Trailer grade and finish - colourist, compositor: Close
+- Trailer score and mix - sound-designer, ElevenLabs music: Close
+- Synthetic announcer voice - sound-designer, ElevenLabs: Close
+- 3D console renders - generation-specialist, blender: Close
+- Animated feature-grade footage - generation-specialist: Gap
+- Live-action sitcom or film scenes with cast - generation-specialist: Gap
+- Licensed film and song rights - compliance: Close
 
 What closes the gaps:
-- Feature-grade animation is studio work; the app can only generate
-  short stylised pieces on Higgsfield, nowhere near this level.
-- Trailer mix needs a real mixer's ears for loudness checks; the
-  sound-designer can measure, not judge taste.
+- Feature-grade animation and live film scenes: a studio does
+  that; short stylised clips on Seedance 2.5 are the ceiling, with
+  character continuity and lip-sync across a scene untested.
+- Rights: the app edits owned footage only; compliance flags
+  licensed songs and likenesses (guidance, not clearance).
 
-## Needs real filming, people or products
+## People as AI characters
 
-- Everything in the top five is studio footage the client owns.
-  The app can cut, caption, grade and resize it; it cannot make it.
-- Product films for cameras and audio need real product shots.
+Films show named actors and sitcom casts. Generated, each would be
+an invented character, not the actor. It must hold: a stable face
+and hair across shots, hands, full-body motion, lip-sync with
+dialogue, wardrobe continuity, and a two-person scene without
+drift. Today: Close for one character in a few shots; Gap for
+dialogue scenes with several characters.
 
-## Sources
+## Still needs the client's real product or venue
 
-Profile, 12 feed items and 12 reels, ScrapeCreators, 2026-12-10
-(3 calls). Links only; no frames or full captions copied.
+- Real console and device shots (the controller, the camera): from
+  the client's photos or 3D, Close; exact industrial design must be
+  supplied as 3D or photos.
+- Studio footage and music rights stay with the owner.

@@ -1,92 +1,101 @@
 # Benchmark: dopaminetravels
 
-Unit BM2. Data read 2026-12-10 through ScrapeCreators (public data).
-Gemini viewing was not done (relay refused every call): every
-production finding is "not viewed".
+Unit BM2, read 2026-12-10. Data: ScrapeCreators, public. Viewing:
+Gemini Hydrogen, low media resolution. 22 of 39 pieces viewed; 17
+not viewed (9 hit a Gemini billing stop, 8 are over 14 MB). Records
+in `dopaminetravels-pieces-1.md` to `-5.md`.
 
 ## Account facts
 
-- Followers 105,801; follows 57; verified; category Travel agency;
-  1,736 posts. Bio bilingual, claims Google reviews and customer
-  numbers (the account's own claims, not checked).
-- Sample: 12 feed items, 12 reels.
-- Format mix of the feed sample: 6 reels, 4 carousels, 2 single
-  pictures.
-- Posting rate: feed about 1 a week over 83 days (12 items); reels
-  about 0.6 a week over 134 days. The lowest rate of the five, and
-  uneven: three posts landed on 10 Dec.
-- Language: Arabic, Gulf dialect, in every caption sampled ("وعسب",
-  "تبا", "ودك", "هالشتاء"). English only inside names and numbers.
-- Engagement, feed sample: median 18.5 likes, 1 comment; top 159
-  likes. Weak for a 106,000 account.
-- Reels: median 2,356 plays; top 792,976 plays (a Moscow winter
-  price reel, 16 Nov, 3,351 likes) about 17 times the next
-  best reel. Lengths 14 to 65 s, median 40 s. Mixed 9:16 sizes.
-- A branch-opening post and a milestone thank-you (100k) show
-  community pieces.
+- Followers 105,801; follows 57; verified; Travel agency; 1,736
+  posts. Bio gives the account's own claims (not checked).
+- Sample: 39 pieces over 135 days: 24 reels, 9 carousels, 6 single
+  pictures. About 2 a week, uneven (three posts on one day).
+- Language: Arabic, Gulf dialect, in all but a few captions; 23
+  also carry English words (place names, prices, logo).
+- Engagement: median 22 likes, top 3,351 (a Moscow reel); reels
+  median 7,000 plays, top 793,000. Very low for the follower count.
+- Reels run 14 to 97 s, median 44 s.
 
-## Production
+## Production (viewed)
 
-All "not viewed". From data only: reels are 30 to 60 s destination
-films, with a package price and a route (direct flight from
-Sharjah) in the caption; long captions carry the whole offer.
+- Hook: a landmark in the first frame (a snowy cathedral with
+  festive lights), a loading bar, a hand clicking a wheel, a
+  dog-sled POV, a drone push into a mall (branch opening).
+- Shots: tourist-style b-roll, landmarks, city markets, snow,
+  resorts, lagoons, drone moves; cuts about 5 to 9 per 10 s on
+  winter reels, very slow on a resort reel.
+- Light and grade: natural, cool blue on snow, warm tropical on
+  resort pieces; carousels use flat templates (navy, cream,
+  peach, olive).
+- Type: bold Arabic sans headlines on every still and carousel
+  (orange on navy, rounded display font, calligraphy for the
+  national day), a persistent "DOPAMINE TRAVEL" logo, Latin for
+  prices and country names, red bold outlined Arabic on a game
+  reel. Arabic spelling not checked.
+- Sound: festive and uplifting instrumentals, a holiday remix, a
+  piano ballad; a Gulf male voice-over on a resort reel and on a
+  brand story reel (a man in a kandura); most travel reels have
+  no voice-over.
+- People: distant tourists, a man in kandura, staff at a branch,
+  Emirati families on carousels. Faces rarely close.
 
 ## Copy
 
-- Median 302 characters; the offer is in the caption: nights,
-  flights, hotel, price per person in dirhams (for example
-  4,270 per person, 3,499 per person).
-- Voice: chatty Gulf Arabic, "mention five friends", jokes about
-  office life. Emoji bullets for flight, hotel, meals.
-- Hashtags: about 5.8 a post.
-- Calls to action: WhatsApp, "mention your group", giveaway of
-  tickets for the 100k milestone.
-- Prices and flight claims need the compliance pack's check before
-  any client post.
+- Median 268 characters. The whole offer is in the caption:
+  nights, flights, hotel, price per person in dirhams, a WhatsApp
+  call to action, five to six hashtags.
+- Voice: chatty Gulf Arabic ("mention your friends"), office jokes.
 
 ## The 5 best pieces
 
 1. https://www.instagram.com/reel/DfyzIisyMLn/ - Moscow in winter
-   from 3,499 per person, 793k plays. Season plus price.
+   with a price, 793k plays; festive orchestral music, landmark
+   b-roll, an Arabic headline.
 2. https://www.instagram.com/reel/DbWbGcRo-qF/ - 100k thank-you
-   and giveaway, 47.8k plays, 1,120 likes, 84 comments.
-3. https://www.instagram.com/reel/DgkpQNGylMB/ - Christmas markets
-   package with flight detail, 43.6k plays.
-4. https://www.instagram.com/reel/DgUvPrlo885/ - Armenia
-   landscape, 37k plays, 60 s.
-5. https://www.instagram.com/p/DgrdwBeCAWm/ - 13-slide halal food
-   guide for Moscow, a utility post, 46 likes.
+   (not viewed: billing stop).
+3. https://www.instagram.com/reel/DgkpQNGylMB/ - Christmas
+   markets package (not viewed: over 14 MB).
+4. https://www.instagram.com/reel/DfsFW0fovxX/ - brand story with a
+   Gulf voice-over, Dubai and Istanbul scenes.
+5. https://www.instagram.com/reel/DdbUR4FIkiY/ - drone push into a
+   mall, new branch, 3D logo, 11.5k plays.
 Why they work: a season, a place and a price in the first line;
-judged from numbers and captions, not viewed.
+the winning piece uses real place b-roll.
 
 ## What the app must make to match this account
 
-| Capability | Agent and tool | Verdict |
-|---|---|---|
-| Gulf-dialect Arabic captions | copywriter, arabic-editor | Close |
-| Price and itinerary carousels | graphic-designer | Can today |
-| 30 to 60 s destination reels | film-editor, generation-specialist | Close |
-| Real destination footage | generation-specialist | Gap |
-| Arabic text on screen and in slides | arabic-editor | Close |
-| WhatsApp call to action and tracking | crm-email-specialist | Close |
-| Offer and price claim check | compliance | Close |
-| Branch and milestone community posts | community-manager | Can today |
+- Gulf Arabic captions with price and route - copywriter, arabic-editor: Close
+- Arabic headline carousels and stills - graphic-designer, arabic-editor: Can
+  today
+- Price and offer claim checks - compliance: Close
+- WhatsApp call to action and tracking - crm-email-specialist: Close
+- Landmark b-roll (cathedral, markets, snow) - generation-specialist: Close
+- Real hotel and resort rooms - generation-specialist: Gap
+- Gulf Arabic voice-over, kandura speaker - sound-designer, ElevenLabs: Gap
+- Drone push into a real mall - generation-specialist: Close
+- Staff and customer branch story - generation-specialist: Gap
 
 What closes the gaps:
-- Destination footage: generated Moscow or Maldives scenes would
-  mislead a buyer who then travels; use stock with licence,
-  supplier footage or client footage, and mark any generated
-  clip as illustration. Needs a stock and licence step.
-- Gulf dialect: the Arabic editor must judge dialect; there is no
-  automatic dialect check.
+- Landmarks: Seedance 2.5 image-to-video from licensed stock or
+  the supplier's photos; generated places must be labelled as
+  illustration so no buyer is misled.
+- Hotels and resorts: only the supplier's real photos or stock
+  with licence may be shown as the product.
+- Gulf voice: native-listener test of ElevenLabs Gulf output
+  before use.
 
-## Needs real filming, people or products
+## People as AI characters
 
-- Hotels, flights and landmarks shown as the product must be real
-  and current. Generation may only build mood backgrounds and
-  titles. Staff and customers on camera need real people.
+People are small: tourists far off, a man in a kandura, branch
+staff. An AI character must hold: a Gulf national dress with
+correct detail, a face across shots, speech with Gulf lip-sync,
+walking in snow. A staff and customer branch story as AI
+characters would misrepresent real staff: Gap. Distant tourist
+silhouettes and a "local host" voice are Close.
 
-## Sources
+## Still needs the client's real product or venue
 
-Profile, 12 feed items and 12 reels, ScrapeCreators, 2026-12-10
-(3 calls). Links only; no frames or full captions copied.
+- Real hotels, flights and prices; the real branch; real
+  testimonials. Generation may supply mood, silhouettes and
+  graphics only.

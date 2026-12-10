@@ -1,95 +1,112 @@
 # Benchmark: apple
 
-Unit BM2. Data read 2026-12-10 through ScrapeCreators (public data).
-Gemini viewing was not done (relay refused every call), so every
-production finding below is marked "not viewed". Nothing here was
-guessed from pictures.
+Unit BM2, read 2026-12-10. Data: ScrapeCreators, public. Viewing:
+Gemini Hydrogen at low media resolution. 29 of 30 pieces viewed one
+by one (one over 14 MB, not yet viewed). Every piece has its record
+in `apple-pieces-1.md` to `apple-pieces-6.md`.
 
 ## Account facts
 
 - Followers 38.24 million; follows 9; verified; 1,427 posts.
-- Sample: the latest 12 feed items and 12 reels (the two lists
-  overlap: 9 of the 12 feed items are the same reels).
-- Format mix of the feed sample: 9 reels, 3 carousels, 0 single
-  pictures. Highlights not read (one more call; not needed).
-- Posting rate: about 3.2 feed items a week (12 items in 26 days);
-  reels about 2.5 a week.
-- Language: English only. No Arabic in any caption sampled.
-- Engagement, feed sample: median 33,900 likes, 417 comments; top
-  127,500 likes (a reel with 6.5 million plays).
-- Reels: median 2.79 million plays; top 515 million plays and 3.2
-  million likes (the Diwali piece, 5 Nov).
-- Length: reels median 18.8 s, range 13.9 to 56.4 s. All 1080 x 1920.
-- The account is mostly user-made work re-shared with credit: the
-  caption names the photographer or filmmaker and the music.
+- Sample: 30 pieces over 74 days: 24 reels, 6 carousels, 0 single
+  pictures (highlights not read). About 2.8 pieces a week.
+- Language: English only, every caption.
+- Engagement: median 38,800 likes; median 2.97 m plays; top piece
+  515 m plays and 3.2 m likes (a Diwali film).
+- Reels run 9 to 58 s, median 20 s; all 9:16.
+- Almost all work is made by named outside creators and credited
+  ("by Name, @handle"); a few are brand-partner concert and skate
+  films; one is a studio campaign (Diwali).
 
-## Production
+## Production (viewed)
 
-All "not viewed": shot types, camera moves, light, grade, texture,
-product shots, people, motion graphics, type, sound, voice, edit
-pace, hook, on-screen captions.
-Known from data only: vertical 9:16 on every reel; short (14 to 21 s
-for most); music is credited in the caption ("Music: ..."), so
-licensed or commissioned tracks are used; one piece (3 Dec) runs 56 s
-as a brand-partnered concert film.
+- Hook: a strong first frame, often a wide shot then an instant
+  telephoto or macro move (a street then a mountain summit); or a
+  title card in the first second; or a dramatic still.
+- Shots: wide establishing, extreme telephoto, macro, POV (horse,
+  FPV drone, selfie), low-angle fisheye for skate, top-down hands.
+  Cuts per 10 s range from 0.6 (one slow take) to 12 (dance edit);
+  most 3 to 6. A single locked or slow take is common.
+- Light and grade: natural light, grade left clean; golden hour,
+  night blues for beach or sky, warm brown for interiors; the
+  Diwali piece is warm, high contrast, saturated.
+- Texture: sharp digital phone footage, no film grain.
+- Type: one fixed style. Black or white clean sans-serif Latin on a
+  plain end card ("by Name" then "@handle"); stacked bullet titles
+  for partner films; a few custom titles (a condensed serif, a
+  pixel type, a distressed horror serif). No Arabic anywhere.
+- Captions on screen: none, except small disclaimer text.
+- Sound: mostly credited music tracks (electronic, indie-pop,
+  orchestral, a retro Bollywood song, a Eurodance track played on a
+  hall organ); cuts sit loosely on the beat. No voice-over in
+  almost all; a few diegetic voices; one male British voice in a
+  music-artist film. Often no sound effects, music only.
+- People: real creators and artists, often seen in selfie shots,
+  silhouettes, or not at all. Many pieces have no person.
 
 ## Copy
 
-- Caption length median 109 characters. Often one line plus credit.
-- Voice: two-word declarative lines ("Crystal clear.", "Take a closer
-  look.", "Telephoto teleportation."). Bullet-stacked titles for
-  partner films ("PALACE / PLAYING / AT THE / ROYAL ALBERT HALL").
-- Hashtags: about 1.7 a post; the same one each time, #ShotoniPhone.
-- Calls to action: none to buy. Credit to a person with an @ tag.
-- Dialect: not applicable (English).
+- Median 152 characters. One line, then credit, then music credit.
+- Voice: two or three declarative words ("Crystal clear.",
+  "Telephoto teleportation."). Partner films: stacked bullet words.
+- Hashtags about 1.3, always the one signature tag.
+- Call to action: none.
 
 ## The 5 best pieces
 
-1. https://www.instagram.com/reel/DfXhEy8ssE9/ - Diwali piece, 515 m
-   plays. Seasonal moment, colour as the idea, product named only in
-   the hashtag. Why it works: a festival the audience already feels.
-2. https://www.instagram.com/reel/Df7kLZ-MfJG/ - "Crystal clear."
-   6.5 m plays, 127k likes. A creator's film, credited with music.
-3. https://www.instagram.com/reel/DfpiprEsWRs/ - "Take a closer
-   look." 5.7 m plays. Creator's own words in the caption.
-4. https://www.instagram.com/reel/DgepsPgs_E-/ - partner concert
-   film, 56 s, 3.8 m plays. Longest piece in the sample.
-5. https://www.instagram.com/reel/DgsfUtOMO1J/ - "Telephoto
-   teleportation." 3 m plays, 14 s, the shortest.
-Why they work is judged from the caption and the numbers only; not
-viewed.
+1. https://www.instagram.com/reel/DfXhEy8ssE9/ - Diwali film,
+   515 m plays. Festival, warm colour, a Bollywood song, women in
+   saris; disclaimer text only. A studio shoot.
+2. https://www.instagram.com/reel/Df7kLZ-MfJG/ - lake ice macro,
+   6.5 m plays, 127k likes. One calm creator shot, ambient music.
+3. https://www.instagram.com/reel/DfpiprEsWRs/ - top-down hand in
+   sand, 5.7 m plays, one cut in 15 s, slow synth.
+4. https://www.instagram.com/reel/DgepsPgs_E-/ - skate film in a
+   concert hall, 56 s, 3.8 m plays, music from the hall organ.
+5. https://www.instagram.com/reel/Dd_28J4si0B/ - stop-motion horse
+   of rice grains, 3.8 m plays, western-style score.
+Why they work: one clear visual idea in the first second, no
+words, music carrying the mood, a named creator behind it.
 
 ## What the app must make to match this account
 
-| Capability | Agent and tool | Verdict |
-|---|---|---|
-| 9:16 reels, 14 to 56 s | film-editor, generation-specialist | Close |
-| One-line, two-word English captions | copywriter | Can today |
-| Credit line and music credit in caption | social-media-manager | Can today |
-| Stacked-bullet title cards | motion-design, graphic-designer | Close |
-| Seasonal pieces (Diwali, Eid style) | creative-director, uae-market | Close |
-| Product-faithful device footage | generation-specialist | Gap |
-| Creator-led programme (brief, credit, rights) | social-media-manager | Gap |
-| Licensed music, credited | sound-designer, compliance | Close |
+Verdicts are strict: Can today only where a named tool and agent
+make it at that quality now. No generation was run in this study,
+so every generated item is Close at best until the lead tests it.
+
+- English one-line captions, credit lines - copywriter: Can today
+- End card with name and handle - graphic-designer, motion-design: Can today
+- Cut, grade and score supplied footage - film-editor, colourist: Can today
+- Stop-motion, macro and nature shots - generation-specialist, Seedance 2.5:
+  Close
+- Telephoto or POV shot of a real place - generation-specialist, Seedance 2.5:
+  Close
+- Credited music, beat-matched cuts - sound-designer, ElevenLabs music: Close
+- Real-phone footage look (the point of the account) - generation-specialist:
+  Gap
+- Festival film with choreography, saris, crowd - generation-specialist: Gap
+- Creator-credit and rights programme - social-media-manager, compliance: Close
 
 What closes the gaps:
-- Device footage: generation cannot reproduce a real phone's
-  optics; the client supplies real captured footage and the app
-  edits, grades and cuts it (colourist, film-editor).
-- Creator programme: needs a rights and credit workflow, an
-  approvals step and real people; the app can brief, track and
-  caption, not film.
+- Phone footage look: the account sells a camera; generated video
+  will not carry that proof. The client's own device footage is
+  edited and graded instead.
+- Festival film: many people, costume and dance with continuity is
+  beyond one generation; plan as several short AI-character shots
+  cut together and test lip-less movement, hands and cloth first.
 
-## Needs real filming, people or products
+## People as AI characters
 
-- Every piece that proves the product (a camera test) needs real
-  footage from the real device. Generation may only stand in for
-  mood, backgrounds or titles.
-- The creator pieces need real creators and written permission.
-- Concert and event films need a real shoot.
+Most pieces have no person or only a back, a silhouette or a
+selfie. Where a person appears (creator selfie, skaters, dancers,
+saris), an AI character must hold: a steady face across shots,
+hands holding a phone or tweezers, body motion (skate, ride,
+dance), no lip-sync needed (almost no speech), clothing continuity.
+Close today for one character in two or three shots; Gap for a
+dancing group or a crowd.
 
-## Sources
+## Still needs the client's real product or venue
 
-Public profile, 12 feed items and 12 reels read through
-ScrapeCreators on 2026-12-10 (3 calls). Links above are the public
-pages; no frames or full captions are copied.
+- The proof of the camera: real device footage.
+- Real named places (mountain, hall) cannot be matched exactly;
+  generate a plausible place only if the brief allows it.
