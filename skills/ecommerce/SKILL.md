@@ -80,6 +80,7 @@ terms and returns decisions are never automatic.
 - [Quick commerce and retailer media](quick-commerce-retail-media.md):
   read when asked about talabat, talabat mart, Careem, Carrefour or
   Lulu advertising, or how to buy a network with no public console.
+  Retail-media buying is in [uae-media-buying](../uae-media-buying/SKILL.md).
 - [Measuring marketplace and retail media](retail-media-measurement.md):
   read when comparing platform, marketplace and blended return, setting
   up an incrementality check, or judging off-site retail media.

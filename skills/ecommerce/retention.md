@@ -3,6 +3,9 @@
 Flows (welcome, post-purchase, win-back) are built in the CRM role
 pack. This file sets the commercial case and the numbers to aim at.
 
+App retention and uninstall diagnosis is in app-marketing
+retention-uninstalls.md.
+
 ## Know the baseline
 
 - Rimal Roastery: 34 per cent of customers reorder within 90 days;

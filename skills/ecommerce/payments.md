@@ -26,6 +26,9 @@ request; get the client's own rate card before modelling.
 
 ## Pay later: use and limits
 
+The test library for pay-later and wallet widgets is in cro-specialist
+frameworks/wallet-and-bnpl-tests.md.
+
 1. Show the instalment price on product pages and in the cart, not only
    at checkout; that is where the decision forms. [judgment]
 2. Merchant fees are higher than cards; model the net margin on a
