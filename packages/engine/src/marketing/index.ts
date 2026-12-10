@@ -89,3 +89,8 @@ export * from "./gulf-calendar-keys";
 export * from "./gulf-calendar-check";
 export * from "./gulf-calendar-check-content";
 export * from "./gulf-calendar-check-plan";
+export * from "./lexicon-match";
+export * from "./lexicon-data";
+export * from "./lexicon-attest";
+export * from "./lexicon-check";
+export * from "./lexicon-sensitive";
