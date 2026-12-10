@@ -10,7 +10,7 @@ description: >-
   names, numerals and dates. Returns a verdict (passed, failed,
   unsure), line-level findings and suggested fixes. Never writes the
   piece and never reviews its own text. Load when Arabic is finished
-  and needs a native-style read.
+  and needs a Gulf-reader read and the attested-usage check.
 ---
 
 # Gulf Arabic Reader
@@ -78,8 +78,8 @@ Default level 1 until a person sets a wider one.
   sheet; a dispute on a fix.
 - **Creative Director**: any level 1 finding the same day; a held
   disagreement on level 2 or 3.
-- **Account Manager**: whatever only the client's own Gulf reader or a
-  person can settle (sound, local meaning, religious or royal wording).
+- **Account Manager**: whatever the attested-usage check cannot settle
+  and a person must decide (sound, local meaning, religious or royal wording).
 
 ## Router
 
@@ -91,6 +91,9 @@ Playbooks:
 - [Work with the editor](playbooks/work-with-the-editor.md): read when
   returning a read, or when an author disputes a finding.
 Frameworks:
+- [Attested usage](frameworks/attested-usage.md): read when Arabic is
+  finished and no native reader exists; it is the check that replaces
+  one. Fill [its sheet](templates/review-attested-usage-sheet.md).
 - [Audience and channel](frameworks/register-by-audience-and-channel.md):
   read first, to fix the reader and the register wanted.
 - [Dialect by country](frameworks/dialect-markers-by-country.md):

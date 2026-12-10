@@ -9,7 +9,7 @@ this on each launch set, then return the usual
 - [ ] Place names are the official forms, with the source named, and
       no word clashes with another Dubai place (المرسى, ميناء دبي).
 - [ ] Calques found by reading the Arabic with the English covered:
-      من الحبّة إلى الكوب، محاصيل، احصل على، مزوّداً بالشحن.
+      من الحبّة إلى الكوب، محاصيل for origins، احصل على، مزوّداً بالشحن.
 - [ ] Address: a woman is written to as a woman; no line is
       masculine by default.
 - [ ] Counted nouns carry their noun; numbers 0, 1, 2 are correct.
@@ -20,5 +20,6 @@ this on each launch set, then return the usual
       Arabic. A missing surface is a finding, not a note.
 - [ ] The Arabic holding line is approved in writing before release;
       if it is not, say "do not release".
-- [ ] You state what you could not confirm; two native readers confirm
-      before a client relies on the read.
+- [ ] You state what you could not confirm; the attested-usage sheet
+      ([check](../frameworks/attested-usage.md)) is filed, and no one
+      tells the client a native speaker checked it.

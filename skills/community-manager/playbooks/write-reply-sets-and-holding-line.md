@@ -17,16 +17,19 @@ post goes live.
    spelling. A greeting carries no offer and no slogan.
 
 Write them in white dialect for the market, with address stated
-(feminine, masculine or plural) and the Arabic Editor's read on file.
+(feminine, masculine or plural), the Arabic Editor's read and the
+check's sheet on file.
 
 ## The Arabic holding line
 
 For a crisis, write the holding line first in Arabic and then in
-English, and have the client's reader approve the Arabic in writing.
+English, and run the gulf-reader's attested-usage check
+(`../gulf-reader/frameworks/attested-usage.md`) on the Arabic.
 Name the weekday and time it posts, not "T+60" alone.
 
-Gate: the launch is not released until the approved Arabic line is
-on the record. If it is not, say so and hold the release.
+Gate: the launch is not released until the Arabic line and its
+attested-usage sheet are on the record. If not, say so and hold the
+release.
 
 ## Record
 
