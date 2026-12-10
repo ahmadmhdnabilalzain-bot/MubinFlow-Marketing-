@@ -1,0 +1,91 @@
+# Automation: what the role may automate, and the release gate
+
+Verified: 2026-12-10
+
+A senior builds a repeatable pipeline and knows where it stops. This agent
+writes the pipeline as a specification; the host runs paid requests; a
+person builds anything outside the host and releases anything public.
+
+## What the role may automate, and what it may not
+
+- May, alone: reading the plan; building the request body for each asset;
+  ordering by `after`; polling or receiving the result; naming and storing
+  the outputs; filling the log; drafting the accept-row sheet for the
+  reviewer [judgment].
+- May, inside a signed plan only: the paid submission itself, within each
+  asset's estimate, when the host allows (SKILL.md, "Acting alone").
+- Never automated: a likeness or voice of a real person; an asset marked
+  high risk; a third attempt; moderation refusals (no loop that rewords
+  until it passes); the release of anything public, paid or sent to real
+  people; stripping or re-writing a provenance mark.
+
+## The pipeline: plan, queue, accept, store, release
+
+1. Plan: the signed `generation-plan` is the only input. A change to a
+   model, a field or a total is a new plan version, signed again.
+2. Queue: one request per asset, submitted in `after` order, in a pool no
+   bigger than the account's concurrency, so the queue limit is never hit
+   [S32][S33]. Every request carries an idempotency key built from the plan
+   id, asset id and attempt number, so a retry makes no second charge
+   [S16]. Rate-limited (429) requests wait `Retry-After` and resubmit with
+   the same key [S32].
+3. Receive: by polling the status address, or a webhook set at submit with
+   `hf_webhook`. A webhook endpoint must be public HTTPS, answer within ten
+   seconds and be verified: check the `webhook-signature` against the raw
+   body, reject a `webhook-timestamp` more than five minutes old, and
+   de-duplicate by `webhook-id` [S34][S35]. Terminal states: completed,
+   failed, nsfw, canceled [S15].
+4. Store: copy accepted outputs to the client's storage inside seven days,
+   because the host deletes them after retention [S19]; keep the request id
+   and the correlation id with the file.
+5. Accept: the reviewer's rows are checked per asset; an automated check
+   (size, ratio, duration, a still frame sampled) may refuse, never accept
+   [judgment]. Only the Quality Reviewer accepts.
+6. Release: the gate below.
+
+## The release gate
+
+Nothing leaves the pipeline to a public place, a paid placement or a real
+person until all are true, each with a named person:
+
+- accepted by the Quality Reviewer, row by row;
+- consent ids on file for any face or voice; compliance cleared where the
+  plan says (`compliance`);
+- the disclosure line written and the credential check done;
+- the Creative Director signed the plan, and a person (the client or the
+  account manager) approved the post.
+The pipeline stops at "ready for release". A scheduler that publishes is
+the client's or a person's tool, not this agent's [judgment].
+
+## Tools for building it, and how this agent uses them
+
+- The host's own submission: the agent uses it directly. Nothing else is
+  needed for a signed plan.
+- n8n or a similar workflow tool: draws the same chain with a trigger,
+  an HTTP step for the submit, a wait or webhook step, and a storage step
+  [S41]. The agent writes the workflow as a numbered spec with each step's
+  fields; a person builds and runs it in the client's account [S31].
+- Remotion and FFmpeg: programmatic video (`video-production`,
+  `programmatic-video.md`); the agent specifies, a person runs.
+- The Higgsfield API itself: the agent writes the request body (see
+  [tools](../tools.md)); keys are held by the host's secrets, never in the
+  plan [S21].
+- ComfyUI's server API has a `/prompt` route that takes a workflow and
+  returns a `prompt_id` [S38]; see [tools outside the route](
+  tools-outside-the-route.md).
+
+## Failure modes
+
+- A retry loop with a fresh key each time (double spend).
+- An unverified webhook endpoint accepting any caller.
+- Auto-accept on a technical check.
+- A pipeline that posts to the client's account.
+- A plan edited in the queue.
+
+## Worked example: Sahaab Skin Clinic, six pictures
+
+Six accepted-style pictures, clinic holds. Pipeline spec: six requests, a
+pool of two, keys `sahaab-p1-a1` to `sahaab-p6-a1`, webhook verified,
+storage within seven days, a stop at "ready for release": the clinic's
+Dr Reem and compliance clear every image first, and the regulator's
+advertising approval is the client's (`compliance`, `healthcare`).

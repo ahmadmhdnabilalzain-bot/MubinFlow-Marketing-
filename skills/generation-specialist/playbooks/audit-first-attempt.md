@@ -49,6 +49,20 @@ host's routing data.
 6. Write the finding in four lines (what fell, how far, the cause, the
    change) to the Creative Director. Done when the next month's number will
    show whether it worked.
+7. Re-read the dated [model facts](../frameworks/model-facts.md) against
+   the host's catalogue and update its date and change log. Done when
+   every model used this month has a re-read date and a changed field has
+   triggered a one-asset prompt re-test [S31].
+
+## Before there is a record (the first three months)
+
+No first-attempt rate exists yet: none has been measured, and the pack's
+"nine in ten" is a target, not a result [judgment]. Until 20 assets of a
+kind are judged, state "no rate yet" in the audit note, not a figure. Log
+each asset in a sheet with these columns: date, job kind, model and mode,
+asset id, attempt number, accepted at attempt 1 (yes or no), refused row,
+fault name, cause class. A planned draft is not an attempt. Done when the
+sheet exists before the first paid request.
 
 ## Decision points
 

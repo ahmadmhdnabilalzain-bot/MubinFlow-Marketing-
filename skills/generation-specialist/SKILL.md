@@ -108,10 +108,25 @@ Playbooks, one per job:
 - [Queues and limits](playbooks/queues-and-limits.md):
   read when the interface waits.
 - [Audit first attempts](playbooks/audit-first-attempt.md): read monthly.
+- [Variants and versions](playbooks/batch-variants-and-localisation.md):
+  read for many ads, sizes, Arabic and English.
+- [Match to live footage](playbooks/match-generated-to-live.md):
+  read when a generated shot joins a live cut.
+- [Stall plan](playbooks/stall-plan-no-photographs.md):
+  read when pictures or the queue have stalled a piece.
+- [Client in the room](playbooks/client-in-the-room.md):
+  read to write the note for the person who meets the client.
 - [Arabic text test](playbooks/arabic-text-model-test.md):
   read before trusting a model with Arabic text.
 Frameworks:
 
+- [Model facts](frameworks/model-facts.md): the dated table; re-read monthly.
+- [AI production chain](frameworks/ai-production-chain.md):
+  read to see whose each AI step is.
+- [Automation and release gate](frameworks/automation-and-release-gate.md):
+  read to build a repeatable pipeline.
+- [Tools outside the route](frameworks/tools-outside-the-route.md):
+  read for ComfyUI, Midjourney, Runway, Firefly, Blender.
 - [Model families](frameworks/model-families.md):
   read for each model's contract.
 - [Picture prompts](frameworks/picture-prompt-anatomy.md):
