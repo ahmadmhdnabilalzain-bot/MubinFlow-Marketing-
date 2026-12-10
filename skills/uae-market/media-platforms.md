@@ -1,6 +1,6 @@
 # Media and platforms
 
-Verified: 2026-12-06
+Verified: 2026-12-06. Reach figures re-read 2026-12-10, unchanged [S22].
 
 Read when choosing channels or judging a Western playbook against UAE
 use. Figures are platform-reported advertising reach, not monthly

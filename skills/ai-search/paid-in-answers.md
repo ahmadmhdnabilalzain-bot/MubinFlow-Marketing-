@@ -104,8 +104,9 @@ trade reports describe ads beside AI answers on Bing and in Copilot.
 I could not open a Microsoft page that lists markets for these
 placements, so the UAE status is unconfirmed [unverified]. Bing is
 a small share of UAE search page views (see [media and
-platforms](../uae-market/media-platforms.md)), so it is a footnote: ask the Microsoft account contact in writing before any
-budget is planned [judgment].
+platforms](../uae-market/media-platforms.md)), so it is a footnote:
+ask the Microsoft account contact in writing before any budget is
+planned [judgment].
 
 ## Decision rules [judgment]
 

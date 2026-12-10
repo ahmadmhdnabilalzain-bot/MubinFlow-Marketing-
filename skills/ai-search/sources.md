@@ -379,7 +379,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: ChatGPT ad plans, under-18 and sensitive-topic rules, ranking, reporting, controls, 9 Feb 2026 test start
+- supports: ChatGPT ad plans, under-18 and sensitive-topic rules, ranking
 
 ## S43
 - title: Ads Manager availability by country
@@ -406,7 +406,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: beta status; CPC and conversion measurement; no benchmarks; delivery swings
+- supports: beta status; CPC and conversion measurement; no benchmarks;
 
 ## S46
 - title: Creating campaigns for ChatGPT Ads
@@ -415,7 +415,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: objectives, billing methods, AED minimum daily budget, home-country limit, location targeting
+- supports: objectives, billing methods, AED minimum daily budget
 
 ## S47
 - title: Ad policies
@@ -424,7 +424,7 @@ S reputable secondary, X practitioner or vendor.
 - published: 2026-12-09
 - retrieved: 2026-12-10
 - tier: P
-- supports: allowed and disallowed ad categories; non-US finance, legal and health limits; housing and jobs
+- supports: allowed and disallowed ad categories; non-US finance
 
 ## S48
 - title: Targeting (Ads documentation)
@@ -433,7 +433,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: geographic, platform and audience targeting; product-feed country-level targeting
+- supports: geographic
 
 ## S49
 - title: About ads in AI-powered experiences in Google Search
@@ -442,7 +442,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: eligible campaign types; country and language list; no opt-out; reporting
+- supports: eligible campaign types; country and language list; no opt-out;
 
 ## S50
 - title: Ads in AI Mode expand to new markets
