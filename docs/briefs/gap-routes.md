@@ -12,7 +12,18 @@ Allowed: provider documentation and model pages; the Higgsfield
 catalogue (free read: list and describe models, `/estimate`); the
 ElevenLabs voice library and model docs (free list calls); RunPod and
 open-model pages; web search. Not allowed: any call that generates or
-costs money. People are AI characters (4cq). No named real person.
+costs money, except this one (amended by the lead): up to USD 2 of
+Gemini per unit to VIEW public samples (flash model, low resolution,
+through the Gemini relay; log each cost). People are AI characters
+(4cq). No named real person.
+
+Evidence rule (amended): "Route found" or "Route with a limit" needs a
+viewed sample: the provider's own published example or a dated public
+sample showing the specific thing at the bar in
+`docs/benchmarks/standard.md`. For each sample write the link, date,
+what it shows, whether it meets the bar and why. Catalogue listings
+and documentation alone give "No route yet", with what would close
+it.
 
 For each item write, in `docs/benchmarks/routes/<item>.md`:
 - the route: tool, model, settings, inputs we need from the client
