@@ -253,7 +253,7 @@ test('the files in the repository are up to date with the data', () => {
 test('the real files carry the tools and no shell', () => {
   const dir = path.join(ROOT, 'agents');
   const ids = fs.readdirSync(dir);
-  assert.equal(ids.length, 26);
+  assert.equal(ids.length, 27);
   for (const id of ids) {
     const text = fs.readFileSync(path.join(dir, id, 'agent.md'), 'utf8');
     const names = [...text.matchAll(/^ {4}name: (\w+)$/gm)].map((m) => m[1]);
