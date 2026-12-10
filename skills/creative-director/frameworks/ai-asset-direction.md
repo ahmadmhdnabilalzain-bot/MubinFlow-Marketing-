@@ -16,6 +16,27 @@ director. You own the idea, the references and the sign-off. Every
 AI asset passes the same [critique](critique-method.md) and
 [rights](../playbooks/rights-clearance.md) checks as any other.
 
+## Which generator for which job
+
+You do not run a generator; the generation specialist does, and you
+brief and judge. Know what each service gives so the brief asks for
+the right thing ([media](../../media-generation/SKILL.md) holds the
+request craft; a tool the app gives the agent is listed in `tools.md`).
+
+- **Higgsfield:** picture and video generation, with models for cinema
+  style, motion and character consistency. Ask for a rough, a mood
+  frame or a short animatic; judge it frame by frame.
+- **Google (Gemini family):** picture and video generation and
+  editing, and models that watch and listen to a finished film. Use
+  the watching model to check a cut for Arabic text errors and sound
+  faults when a person cannot view it.
+- **ElevenLabs:** voice, music and sound effects, with Arabic and Gulf
+  delivery and pronunciation controls. Brief the voice by dialect and
+  give a pronunciation list; the Arabic editor listens before you
+  sign.
+- The one-line rule: label, licence and record each (tool, version,
+  date, prompt, edits, signer) before the client sees it.
+
 ## Decide before generating
 
 1. **Is AI right for this asset?** Use it for backgrounds, mood

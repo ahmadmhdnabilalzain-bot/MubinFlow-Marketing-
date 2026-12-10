@@ -564,3 +564,47 @@
 - retrieved: 2026-12-10
 - tier: X
 - supports: OREO limited-edition pistachio cookie and Burj Khalifa launch
+## S71
+- title: Judging (process, principles, evaluation and scoring criteria)
+- publisher: Effie Worldwide
+- url: https://effie.org/awards/judging
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: three judging rounds; four pillars weighted to results;
+  a category can have zero winners
+## S72
+- title: The Cannes Lions Awards
+- publisher: Cannes Lions
+- url: https://www.canneslions.com/awards
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: entry kit; Integrity Standards; 2027 entries open
+  14 January 2027
+## S73
+- title: D&AD home and Pencils pages
+- publisher: D&AD
+- url: https://www.dandad.org
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Pencils exist; judging page not readable (criteria not
+  read)
+## S74
+- title: Dubai Lynx, home of MENA's creative marketing community
+- publisher: Dubai Lynx
+- url: https://www.dubailynx.com
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: regional awards since 2007; 2026 ceremony 8 October 2026
+## S75
+- title: Effectiveness Awards and Effectiveness pages
+- publisher: Institute of Practitioners in Advertising (IPA)
+- url: https://ipa.co.uk/awards-events/effectiveness-awards/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: IPA Effectiveness Awards and Accreditation exist; entry
+  rules not read

@@ -115,6 +115,13 @@ Frameworks:
 - [AI assets](frameworks/ai-asset-direction.md): read to direct AI imagery.
 - [Campaign systems](frameworks/campaign-systems.md): read to build a kit.
 - [Client notes](frameworks/handling-client-notes.md): read to answer notes.
+- [Coaching makers](frameworks/coaching-makers.md): read to coach makers
+  and set the team's standard.
+- [Vendors and talent](frameworks/freelancers-studios-talent.md): read to
+  choose and manage freelancers, studios, directors and talent; hiring
+  staff belongs to the managing director.
+- [Craft standards](frameworks/craft-standards-awards.md): read to hold
+  work to D&AD, Cannes Lions and Effie yardsticks and keep a credit log.
 - Sector craft, load the client's sector (a second if it straddles two):
   [real estate](frameworks/sector-real-estate.md),
   [government](frameworks/sector-government.md),
@@ -139,6 +146,8 @@ Templates, examples, checklists:
   review the agency's recommendation.
 - [Cultural review](checklists/cultural-review.md): read before a
   concept reaches the client.
+- [Vendor and craft checks](checklists/vendor-and-craft-checks.md): read
+  before a vendor starts, at each gate and before a case is written.
 Pack files:
 - [UAE angle](uae.md): read for how the UAE and GCC change the craft.
 - [Tools](tools.md): read to operate design tools; [sources](sources.md): tags.
