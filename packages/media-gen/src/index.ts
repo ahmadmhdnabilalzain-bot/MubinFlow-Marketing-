@@ -66,6 +66,14 @@ export type { Batch, Job } from "./storyboard-batch";
 export { GROUP_DEFAULTS, groupShots } from "./storyboard-group";
 export type { Group, GroupLimits, GroupOut } from "./storyboard-group";
 export { runTime, shotCsv, shotTable } from "./storyboard-export";
+export { cutOut, FILM_LONG_SIDE } from "./matte";
+export type { MatteDeps } from "./matte";
+export { chooseMatte } from "./matte-policy";
+export { matteAvailable, matteLocal } from "./matte-local";
+export { RUNPOD_PRICES } from "./matte-prices";
+export { estimateRunpod, matteRunpod } from "./matte-runpod";
+export type { RunpodDeps, Transfer } from "./matte-runpod";
+export type { MatteDone, MatteFail, MatteJob } from "./matte-types";
 
 const sleepReal = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 

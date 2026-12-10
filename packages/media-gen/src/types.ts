@@ -8,7 +8,7 @@ import type {
 
 /** The providers this package has an adapter for. */
 export type ProviderId = "google" | "elevenlabs" | "openai" | "fal"
-  | "higgsfield";
+  | "higgsfield" | "runpod";
 
 /** What a piece is for: a draft is cheap, a finished one is the best. */
 export type Purpose = "draft" | "finished";
@@ -28,6 +28,12 @@ export type ModelSettings =
 export type Ceilings = {
   /** Most image output tokens one OpenAI picture may use. */
   openaiImageOutputTokens?: number;
+  /** Most image input tokens the reference pictures of one OpenAI
+   * edit may use; the pages give none per picture. */
+  openaiImageInputTokens?: number;
+  /** Seconds one film frame takes to cut out on the RunPod GPU, from
+   * a measured run; without it a film cut-out is not estimated. */
+  runpodMatteSecondsPerFrame?: number;
   /** How many times a Higgsfield "from" rate an estimate may be: the
    * highest ratio of a quote to the rate, from a measured run. Without
    * it a "from" row is not estimated. */
@@ -114,7 +120,9 @@ export type CallContext = {
    * page allows) if unset or lower. */
   keepSeconds?: number;
   /** The reference pictures the sheet lists, read from Files. */
-  references: { mime: string; data: string }[];
+  references: { mime: string; data: string;
+    /** "mask" marks the edit mask; any other value is a picture. */
+    role?: string }[];
 };
 
 /** How the cost of a call was found. */

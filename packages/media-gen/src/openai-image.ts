@@ -10,17 +10,26 @@
 // verifying. They do not say: output tokens per size and quality
 // (the host sets a ceiling), a model version in the answer, a mark
 // (C2PA or other) in the picture, or Arabic lettering. Reference
-// pictures go by the edits endpoint, which this adapter does not make.
+// pictures go by the edits endpoint (`openai-edit.ts` says what that
+// page says), so a real product photograph stays true in the new
+// still; a mask, when given, marks where it may change.
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { providerWords, refuse } from "./answer";
 import { errorWords, keyRefused, unknownCharge } from "./answer";
 import { priceOf } from "./prices";
 import { OPENAI_PRICES } from "./prices-openai";
-import type { Failure, MediaAdapter, Made } from "./types";
+import {
+  EDIT_URL, editBody, editRefusal, type Pic,
+} from "./openai-edit";
+import type {
+  CallContext, Failure, MediaAdapter, Made,
+} from "./types";
 
 const MODELS = ["gpt-image-2.6-sunburst", "gpt-image-2.6-flare",
   "gpt-image-2.5-sunburst", "gpt-image-2.5-flare"];
 const URL = "https://api.openai.com/v1/images/generations";
+const NO_IN_CEILING = "not found: openai's pages give no input tokens "
+  + "for a reference picture; the host sets a ceiling from a measured run";
 const NO_CEILING = "not found: openai's pages give no output tokens for "
   + "a size and quality; the host sets a ceiling from a measured run";
 const up16 = (n: number) => Math.ceil(n / 16) * 16;
@@ -58,28 +67,32 @@ export const openaiImage: MediaAdapter = {
   estimate(r, sheet, refs, env) {
     const p = plan(r, sheet.prompt);
     if ("ok" in p) return p;
-    if (refs > 0) return refuse("reference pictures go by openai's edits "
-      + "endpoint, which is not made here");
     const cap = env.ceilings.openaiImageOutputTokens;
     if (!cap) return refuse(NO_CEILING);
+    const inCap = env.ceilings.openaiImageInputTokens;
+    if (refs > 0 && !inCap) return refuse(NO_IN_CEILING);
     return { ok: true, estimate: priceOf(OPENAI_PRICES, "image:out", cap)
-      + priceOf(OPENAI_PRICES, "image:in-text", sheet.prompt.length) };
+      + priceOf(OPENAI_PRICES, "image:in-text", sheet.prompt.length)
+      + (refs > 0 ? priceOf(OPENAI_PRICES, "image:in-image", inCap!) : 0) };
   },
   async generate(c, r, sheet) {
     const p = plan(r, sheet.prompt);
     if ("ok" in p) return p;
-    if (c.references.length > 0) return refuse("reference pictures go by "
-      + "openai's edits endpoint, which is not made here");
     const cap = c.ceilings.openaiImageOutputTokens;
     if (!cap) return refuse(NO_CEILING);
+    const e = editOf(c);
+    if (!("edit" in e)) return e;
     let res;
     try {
-      res = await c.http({ method: "POST", url: URL, headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${c.key}` }, body: JSON.stringify({
-        model: r.model, prompt: sheet.prompt, n: 1, size: p.size,
-        quality: sheet.purpose === "draft" ? "low" : "high",
-        output_format: r.asked.format === "jpg" ? "jpeg" : "png" }) });
+      res = await c.http({ method: "POST", url: e.edit ? EDIT_URL : URL,
+        headers: { "content-type": "application/json",
+          authorization: `Bearer ${c.key}` },
+        body: e.edit ? editBody({ model: r.model, prompt: sheet.prompt,
+          size: p.size, quality: quality(sheet), format: format(r),
+          pics: e.pics, ...(e.mask ? { mask: e.mask } : {}) })
+          : JSON.stringify({ model: r.model, prompt: sheet.prompt, n: 1,
+            size: p.size, quality: quality(sheet),
+            output_format: format(r) }) });
     } catch {
       return unknownCharge("openai: the call went out and no answer "
         + "came; whether money was taken is not known");
@@ -88,9 +101,30 @@ export const openaiImage: MediaAdapter = {
     if (res.status < 200 || res.status > 299) return providerWords(
       `openai ${errorWords(res, c.key)}`);
     return read(res, r, priceOf(OPENAI_PRICES, "image:out", cap)
-      + priceOf(OPENAI_PRICES, "image:in-text", sheet.prompt.length));
+      + priceOf(OPENAI_PRICES, "image:in-text", sheet.prompt.length)
+      + (e.edit ? priceOf(OPENAI_PRICES, "image:in-image", e.inCap) : 0));
   },
 };
+
+const quality = (s: { purpose?: string | undefined }) =>
+  s.purpose === "draft" ? "low" : "high";
+const format = (r: MarketingMediaRequest) =>
+  r.asked.format === "jpg" ? "jpeg" : "png";
+
+type Edit = { edit: false; pics: []; mask?: undefined; inCap: 0 }
+  | { edit: true; pics: Pic[]; mask: Pic | undefined; inCap: number };
+
+/** Whether this call is an edit (the sheet listed pictures), with its
+ * pictures, mask and input ceiling, or a refusal. */
+function editOf(c: CallContext): Failure | Edit {
+  if (c.references.length === 0) return { edit: false, pics: [],
+    inCap: 0 };
+  const inCap = c.ceilings.openaiImageInputTokens;
+  if (!inCap) return refuse(NO_IN_CEILING);
+  const pics = c.references.filter((x) => x.role !== "mask");
+  const mask = c.references.find((x) => x.role === "mask");
+  return editRefusal(pics, mask) ?? { edit: true, pics, mask, inCap };
+}
 
 type Answer = { data?: { b64_json?: string }[]; output_format?: string;
   usage?: { input_tokens_details?: { image_tokens?: number;
