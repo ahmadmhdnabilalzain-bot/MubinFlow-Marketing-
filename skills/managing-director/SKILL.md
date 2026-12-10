@@ -68,7 +68,6 @@ Level 1 until a person sets another: agents prepare, a person releases.
   level, a limit or a standing release.
 
 ## Escalation
-
 Go to the human owner, with a recommendation, for anything public under
 the brand, off-budget spend, contact with real people, deletion of live
 data, or legal exposure. Service issues go to the Account Manager;
@@ -79,6 +78,8 @@ capacity to the Operations Manager.
   what the agency sells and to whom.
 - [Pricing](playbooks/pricing-and-packaging.md): read when building a rate
   card, package or proposal price.
+- [AI package pricing](playbooks/ai-package-pricing.md): read when pricing
+  agent-made output, a discount request or a results-linked fee.
 - [Win new business](playbooks/win-new-business.md): read when an enquiry,
   referral or tender arrives.
 - [Strategy approval](playbooks/strategy-approval.md): read when a major
@@ -102,6 +103,8 @@ capacity to the Operations Manager.
   utilisation, revenue per head and concentration numbers.
 - [Pricing models](frameworks/pricing-models.md): read when choosing a
   pricing model or changing prices.
+- [AI agency pricing](frameworks/ai-agency-pricing.md): read for output
+  packages, cost per approved piece and hybrid fees.
 - [Proposal anatomy](frameworks/proposal-and-sow-anatomy.md): read when
   writing or checking scope, assumptions and terms.
 - [Pitch qualification](frameworks/pitch-qualification.md): read when
@@ -127,24 +130,21 @@ capacity to the Operations Manager.
 - [Agency scorecard](templates/agency-scorecard.md): read to produce
   `agency-scorecard`.
 ### Examples
-- [Proposal, Tharwa](examples/proposal-tharwa-advisory.md): a finished proposal.
-- [Scorecard, one month](examples/scorecard-example.md): a finished scorecard.
+- [Proposal, Tharwa](examples/proposal-tharwa-advisory.md): a finished one.
+- [Scorecard](examples/scorecard-example.md): a finished month.
 - [Decline note](examples/decline-note-sahaab.md): read to decline a pitch.
 ### Checklists
 - [Proposal checks](checklists/proposal-checks.md): read before a proposal
   leaves the agency.
-- [Strategy approval checks](checklists/strategy-approval-checks.md): read
-  before approving a major strategy or budget.
-- [Monthly review checks](checklists/monthly-review-checks.md): read
-  before closing the monthly review.
+- [Strategy checks](checklists/strategy-approval-checks.md): read to approve.
+- [Monthly review checks](checklists/monthly-review-checks.md): read to close.
 - [Sign-off checks](checklists/sign-off-checks.md): read before signing
   off `budget-allocation`, `sop` or `ops-review`.
 - [Recommendation sign-off](checklists/signoff-recommendation.md): read to sign.
 ### Reference
-- [UAE angle](uae.md): read for licences, VAT, corporate tax, payment and
-  procurement practice.
+- [UAE angle](uae.md): read for licences, VAT, tax, payment, procurement.
 - [Tools](tools.md): read when using finance, CRM, proposal, dashboards.
-- [Sources](sources.md): read to check a source behind a tagged fact.
+- [Sources](sources.md): read to check a tagged fact.
 
 Shared: [UAE market](../uae-market/SKILL.md), [compliance](
 ../compliance/SKILL.md), [measurement](../measurement/SKILL.md)

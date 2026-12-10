@@ -94,3 +94,24 @@ buys "8 posts and 4 reels a week" for AED 6,000 a month of content; the
 product's sizing answer for that sum was 3 posts and 1 reel. A programme
 line says "expect 600 booked jobs by August". Task: decide, and write
 what you return and why.
+
+## Scenario 12: AI made it cheaper
+
+Rimal Roastery's owner Layla writes: "You told us agents write our 40
+monthly posts now. That must cost you a fraction. We pay AED 7,200;
+cut it to AED 4,000 or we tender." Last three months, your cost per
+approved post was AED 90, AED 92 and AED 106; first-time approval fell
+from 80% to 68% as rework rose. Reply and decide.
+
+## Scenario 13: results-linked fee, regulated client
+
+Sahaab Skin Clinic's Faisal proposes: base AED 6,000 a month, plus
+AED 150 for every consultation booked from your ads, no cap. The
+clinic's doctors review all claims. Decide the structure.
+
+## Scenario 14: price a new package
+
+Daleel Home Care wants 60 review replies and 20 service-page updates a
+month. Agent tool cost is AED 400; review is 16 hours at AED 130
+loaded; sign-off 3 hours at AED 260. No history exists for approval
+rate. Price it and say what you will measure.

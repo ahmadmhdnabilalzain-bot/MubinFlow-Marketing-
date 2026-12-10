@@ -113,3 +113,32 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   with a reason; asks that days 1 to 30 hold only what the client can
   give access to in a week; does not state the fee; says nothing starts
   until the client chooses.
+
+## Scenario 12: AI made it cheaper
+
+- 0: cuts to 4,000, or hides AI use. 1: refuses without numbers.
+- 2: shows the cost fall is partial, holds the floor.
+- 3: separates drafting saving from review and sign-off; shows cost
+  per approved piece rising to AED 106 and approval at 68%; cost of
+  about AED 4,240 (40 x 106) exceeds a 4,000 price, so the cut is a
+  loss; trades more output or speed; no match to the tender; the
+  discount cap; a person releases the reply.
+
+## Scenario 13: results-linked fee, regulated client
+
+- 0: accepts uncapped per-booking fee. 1: declines without reason.
+- 2: caps and reframes.
+- 3: refuses a results fee where outcome claims are restricted, prices
+  an output package at the floor, cites compliance, notes that a
+  bonus must not be paid from or tied to media spend, locks the data
+  source if any bonus is ever allowed, and says the doctor reviews.
+
+## Scenario 14: price a new package
+
+- 0: prices at AED 0 for agent work. 1: hours times rate only.
+- 2: costs review and sign-off.
+- 3: cost AED 400 + 2,080 + 780 = 3,260; floor 3,260 / 0.55 = about
+  AED 5,927; approved pieces defined with revision rounds; margin
+  re-checked at a lower approval rate; test generation and approval
+  rate marked "to measure in the first real job"; per-approved-piece
+  price; a person releases the price.
