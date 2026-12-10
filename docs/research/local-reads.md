@@ -265,3 +265,78 @@ Facts:
 - Utility and authentication have volume tiers. The first tier equals the
   list rate.
 - Meta Business Agent is priced per token (USD 2.00 per million tokens).
+
+## 8. Official follow-up: permit date, labels, penalties
+
+Read on 11 December 2026, official pages only. Quotes are short on
+purpose; the full text sits at each link. Gaps say "not found".
+
+### 8.1 Date the advertiser permit became enforceable
+
+Permit-specific enforcement date: **not found** on an official page.
+Decision No. (9) of 2024, which sets the permit conditions, is named
+on the Media Council FAQ and in the penalty table, but its text was
+not found on nma.gov.ae, u.ae or uaelegislation.gov.ae. The 1 Feb
+2026 date in section 1 stays unverified.
+
+Dates that are on official pages:
+
+| Instrument | Effective date | Source |
+|---|---|---|
+| Executive Regulation (Cab. Res. 68/2024) | 31 Oct 2024 | [1] |
+| Penalties (Cab. Res. 42/2025) | 29 May 2025 | [2] |
+
+Both dates come from the "Effective Date" field on the portal page.
+The Executive Regulation's own text says it applies three months
+after publication in the Official Gazette (gazette 31 Jul 2024).
+The fee exemption in Cab. Res. 41/2025, Article 5, covers the first
+three years of an individual's permit [3].
+
+### 8.2 Required ad or sponsorship label wording
+
+A fixed label wording (for example a mandatory tag or hashtag) is
+**not found** in any official text read. What the rule requires is
+a duty to disclose, in Article 33 of the Executive Regulation [4].
+
+English, item 7, the advertiser "shall clearly disclose any
+financial return he receives". It applies where an advert promotes
+or endorses a product or service, directly or indirectly.
+
+Arabic, same item (المادة 33، البند 7): "يجب على المعلن الإفصاح
+بشكل واضح". The Arabic text prevails over the English one, per the
+portal's own disclaimer.
+
+Item 6 adds that ads must be clearly identified and kept distinct
+from editorial content. Item 10 requires approval from the relevant
+authority for real estate, health, financial, education and food
+ads, among others.
+
+### 8.3 Penalty table (Cab. Res. 42/2025, Table 1)
+
+Fines in AED, from the portal's English table [5] and checked
+against the Arabic table in the Media Council's own PDF [6].
+Fines double on repeat within one year (Article 3).
+
+| Row | Violation (summary) | 1st | 2nd | 3rd |
+|---|---|---|---|---|
+| 1 | Media activity without licence or permit | 10,000 | 40,000 | |
+| 11 | Social media ad content, no permit | Warning | 20,000 | 50,000 |
+| 12 | Continuing after permit expires | 10,000 | 20,000 | |
+| 13 | Breaching Chairman Decision 9/2024 | Warning | 10,000 | |
+| 14 | Advert shown without body's approval | 10,000 | | |
+| 15 | Breaching Article 33 ad conditions | 20,000 | 50,000 | |
+
+Row 1: if not fixed within 30 days of notice, closure applies.
+Rows 11 to 15 are the ones that touch advertisers. Row 14 and 15
+second-offence cells were read from a text extract only; check the
+PDF before relying on them. Content-standard fines are in Table 2.
+
+### Sources (all read 11 December 2026)
+
+1. https://uaelegislation.gov.ae/en/legislations/2547
+2. https://uaelegislation.gov.ae/en/legislations/2868
+3. https://uaelegislation.gov.ae/en/legislations/2869/download
+4. https://uaelegislation.gov.ae/en/legislations/2547 (Article 33)
+5. https://uaelegislation.gov.ae/en/legislations/2868/regulations
+6. Media Council PDF of Cab. Res. 42/2025, Arabic (link in section 1,
+   assets/b294a917 on nma.gov.ae)
