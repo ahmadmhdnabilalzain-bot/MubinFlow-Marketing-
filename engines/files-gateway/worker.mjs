@@ -48,7 +48,9 @@ async function handleSign(req, env, now) {
     return json(
     { error: "unauthorised" }, 401);
   let b;
-  try { b = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  try { b = await req.json(); } catch {
+    return json({ error: "bad json" }, 400);
+  }
   const ttl = b?.ttlSeconds ?? 3600;
   if (!keyOk(b?.key)) return json({ error: "bad key" }, 400);
   if (b.method !== "GET" && b.method !== "PUT") return json(
