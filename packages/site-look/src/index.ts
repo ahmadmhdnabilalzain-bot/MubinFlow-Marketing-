@@ -1,3 +1,11 @@
 export { createSiteLook } from "./look";
 export { type SiteLookOptions } from "./session";
 export { findChromium } from "./chromium";
+export { inspectTags, type TagOptions } from "./tags-inspect";
+export { type TagReport } from "./tags-report";
+export { auditSite, type AuditOptions, type AuditReport } from "./audit-run";
+export { parseRobots, allowed as robotsAllowed } from "./audit-robots";
+export { parseSitemap } from "./audit-sitemap";
+export { parseLlms } from "./audit-llms";
+export { checkJsonLd } from "./audit-jsonld";
+export { checkHreflang } from "./audit-hreflang";
