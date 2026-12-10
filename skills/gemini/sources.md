@@ -39,7 +39,7 @@ aistudio.google.com.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: input methods and sizes, static and agentic processing, fps, tokens, clipping, formats, timestamps
+- supports: input methods and sizes, static and agentic processing, fps
 
 ## S5
 - title: Files API
@@ -48,7 +48,7 @@ aistudio.google.com.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: file size, 48 hour storage, 20 GB per project, upload and delete, prompting media
+- supports: file size, 48 hour storage, 20 GB per project, upload and delete
 
 ## S6
 - title: Interactions API
@@ -57,7 +57,7 @@ aistudio.google.com.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: Interaction resource, previous_interaction_id, store, retention, supported models, SDKs, limits
+- supports: Interaction resource, previous_interaction_id, store, retention
 
 ## S7
 - title: Rate limits
@@ -66,7 +66,7 @@ aistudio.google.com.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: tiers, requests per minute and day, spend limits, batch limits, tier qualification
+- supports: tiers, requests per minute and day, spend limits, batch limits
 
 ## S8
 - title: Gemini Omni Flash model page
@@ -93,7 +93,7 @@ aistudio.google.com.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: retry strategy, parameter ranges, safety blocks, 403 causes, leaked keys, thinking latency
+- supports: retry strategy, parameter ranges, safety blocks, 403 causes
 
 ## S11
 - title: Media resolution
@@ -111,7 +111,7 @@ aistudio.google.com.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: paid and unpaid data use, generated content ownership, age, regions, prohibited use
+- supports: paid and unpaid data use, generated content ownership, age
 
 ## S13
 - title: Nano Banana image generation
@@ -120,4 +120,40 @@ aistudio.google.com.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: image models, alpha, layers, sizes and tokens, SynthID, reference images
+- supports: image models, alpha, layers, sizes and tokens, SynthID
+
+## S14
+- title: API errors
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/api-errors
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: error codes, HTTP statuses, blocked and generation codes, SSE errors
+
+## S15
+- title: Gemini deprecations
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/deprecations
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: shutdown and routing dates, release dates, replacements
+
+## S16
+- title: Structured outputs
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/docs/structured-output
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: response_format JSON schema, supported subset, limits
+
+## S17
+- title: Creating an interaction (API reference)
+- publisher: Google AI Studio (Gemini API docs)
+- url: https://aistudio.google.com/api-reference/interactions-api/create-interaction
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: request fields, thinking_level, seed, service_tier, usage fields
