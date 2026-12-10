@@ -17,8 +17,11 @@ import { DEFAULT_MODEL, INLINE_MAX_BYTES, MAX_FILM_MS } from "./source";
 export type AvConfig = {
   files: MarketingFiles; secrets: MarketingSecrets;
   cap: MarketingAdapterCapability;
-  /** The client and the secret reference of the provider's key. */
-  keyClient: string; keyRef: string; clock: MarketingClock;
+  /** The client and the secret reference of the provider's key; not
+   * needed when `relay` is set. */
+  keyClient?: string; keyRef?: string; clock: MarketingClock;
+  /** The relay base (see relay.ts): calls go to it, no key is read. */
+  relay?: string;
   /** The host attests the key is the provider's paid tier, whose
    * content is not used to improve its products. Required. */
   paidTier: boolean;
@@ -45,9 +48,10 @@ export const PROVIDER = "google-gemini";
 export function sender(c: AvConfig) {
   const model = c.model ?? DEFAULT_MODEL;
   const g = gemini(c.http ?? fetchHttp, async () => {
+    if (c.keyClient === undefined || c.keyRef === undefined) return null;
     const o = await c.secrets.open(c.keyClient, c.keyRef, c.cap);
     return o.ok ? o.value : null;
-  }, c.sleep, c.inlineMaxBytes);
+  }, c.sleep, c.inlineMaxBytes, c.relay);
 
   async function gates(client: string): Promise<Refusal | null> {
     if (!MarketingClientId.safeParse(client).success) {

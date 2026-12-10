@@ -77,6 +77,9 @@ export type GeneratingMediaOptions = {
   keys: KeyConfig;
   /** The HTTP seam; the platform's `fetch` if unset. */
   http?: Http;
+  /** The Gemini relay base (MARKETING_GEMINI_RELAY, see relay.ts): the
+   * Google adapters call it and read no key. Unset: as before. */
+  geminiRelay?: string;
   /** Whether a client's material may leave for a provider. Off for
    * every client and provider if unset; the setting is the host's. */
   mayLeave?: (client: string, provider: ProviderId) => Promise<boolean>;
@@ -99,6 +102,9 @@ export type GeneratingMediaOptions = {
 /** What an adapter is given for one call. */
 export type CallContext = {
   client: string; key: string; http: Http; timeoutMs: number;
+  /** The Gemini relay base, when set: addresses go to it, no key is
+   * sent by us (see relay.ts). */
+  relay?: string;
   filmDelivery: "inline" | "uri"; sleep: (ms: number) => Promise<void>;
   ceilings: Ceilings;
   /** The reference pictures the sheet lists, read from Files. */

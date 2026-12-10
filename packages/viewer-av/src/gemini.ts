@@ -5,6 +5,7 @@ import {
   API_BASE, FILE_MAX_BYTES, INLINE_MAX_BYTES,
 } from "./source";
 import type { Http } from "./http";
+import { viaRelay } from "./relay";
 
 export type Film =
   | { kind: "bytes"; bytes: Uint8Array; mime: string }
@@ -43,11 +44,15 @@ export type Gemini = {
 
 /** The adapter over an HTTP seam and a key opener (the key is read
  * for each call, never kept). */
-export function gemini(h: Http, key: () => Promise<string | null>,
+export function gemini(h0: Http, key: () => Promise<string | null>,
   sleep: (ms: number) => Promise<void> =
   (ms) => new Promise((r) => setTimeout(r, ms)),
-  inlineMax: number = INLINE_MAX_BYTES): Gemini {
-  const head = (k: string) => ({ "x-goog-api-key": k });
+  inlineMax: number = INLINE_MAX_BYTES, relay?: string): Gemini {
+  // With a relay every address goes to it, and no key is read or sent
+  // here: the relay supplies the key header.
+  const h: Http = relay === undefined ? h0
+    : (r) => h0({ ...r, url: viaRelay(relay, r.url) });
+  const head = (k: string) => (k ? { "x-goog-api-key": k } : {});
 
   async function upload(k: string, f: Film & { kind: "bytes" },
     signal?: AbortSignal): Promise<{ uri: string; name: string } | string> {
@@ -103,8 +108,8 @@ export function gemini(h: Http, key: () => Promise<string | null>,
 
   async function say(film: Film, model: string, prompt: string,
     signal?: AbortSignal): Promise<Said> {
-    const k = await key();
-    if (!k) return { ok: false, why: "no key for the provider" };
+    const k = relay === undefined ? await key() : "";
+    if (k === null) return { ok: false, why: "no key for the provider" };
     if (film.kind === "youtube") return ask(k,
       { type: "video", uri: film.url }, model, prompt, signal);
     const n = film.bytes.length;

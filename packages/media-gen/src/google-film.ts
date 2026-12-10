@@ -12,7 +12,8 @@
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { providerWords, refuse, charged, scrub } from "./answer";
 import {
-  createInteraction, failedWords, findContent, GOOGLE_BASE, usageCost,
+  createInteraction, failedWords, findContent, GOOGLE_BASE, googleUrl,
+  keyHeader, usageCost,
   type Content, type Rates,
 } from "./google-common";
 import { FILM_TOKENS_PER_SECOND, GOOGLE_PRICES } from "./prices-google";
@@ -69,16 +70,16 @@ async function fetchFile(c: CallContext, uri: string):
 Promise<Uint8Array | Failure> {
   const id = /files\/([A-Za-z0-9_-]+)/.exec(uri)?.[1];
   if (!id) return providerWords("google: the film's address has no file");
-  const head = { "x-goog-api-key": c.key };
+  const head = keyHeader(c);
   const tries = Math.ceil(c.timeoutMs / 5000);
   for (let i = 0; i < tries; i++) {
     const s = await c.http({ method: "GET", headers: head,
-      url: `${GOOGLE_BASE}/files/${id}` });
+      url: googleUrl(c, `${GOOGLE_BASE}/files/${id}`) });
     const state = (JSON.parse(new TextDecoder().decode(s.body)) as
       { state?: string }).state;
     if (state === "ACTIVE") return (await c.http({ method: "GET",
-      headers: head, url: `${GOOGLE_BASE}/files/${id}:download?alt=media`,
-    })).body;
+      headers: head, url: googleUrl(c,
+        `${GOOGLE_BASE}/files/${id}:download?alt=media`) })).body;
     if (state === "FAILED") return providerWords("google: the film failed");
     await c.sleep(5000);
   }

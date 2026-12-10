@@ -138,3 +138,13 @@ list (open.higgsfield.ai/explore) and the terms
   HIGGSFIELD_LIVE_OUT=<folder outside the repo> pnpm exec vitest run
   tests/higgsfield-live.test.ts`: two pictures, then five seconds of
   film from the first.
+
+## Gemini relay
+
+The two Google adapters (`google-image.ts`, `google-film.ts`) accept
+the Gemini relay base as `geminiRelay` in the options (the value of
+`MARKETING_GEMINI_RELAY`, read by the host; see `src/relay.ts`). With it
+set, every Google address goes to `<relay>/<google-host>/<path>`, no key
+is opened and no key header is sent; the relay supplies the key. Unset,
+calls go to Google with the key in its header, as before. The address
+is configuration only and is never written into the repository.
