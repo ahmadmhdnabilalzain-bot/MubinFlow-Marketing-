@@ -402,3 +402,42 @@ automated reading and are not sources.
   2.1 only a new cartoon or illustrated character; Seedream 5.5 character
   sheets and strict edits; Soul 2.0 a new photorealistic person from text;
   Recraft V4.1 vector, logos, icons; Nano Banana 3 and Flare by name only
+
+## S43
+- title: Higgsfield public sample "The Fall" (the owner's reference)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/s/d1NjFzX9VVY
+- published: 2026-12-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: the anchor film: Happy Wan, 1080p, 45 s, nine shots, prompt as
+  shown on the page; frames and track checked by a person and by Gemini
+
+## S44
+- title: Higgsfield community generations, shots viewed with prompts
+- publisher: Higgsfield
+- url: https://higgsfield.ai/community/generations
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 355 clips and 53 stills viewed by Gemini flash; prompts where
+  the page shows them; fault counts and the sound-named comparison
+
+## S45
+- title: Higgsfield effects, apps and studio pages (samples)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/effects
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: preset and template sample films (collage, comic, product motion)
+
+## S46
+- title: Higgsfield API explore and pricing pages
+- publisher: Higgsfield
+- url: https://open.higgsfield.ai/explore
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: model list with per-second and per-image prices; Happy Wan up
+  to 45 s from USD 0.050 a second; Seedance 2.5 4 to 30 s from 0.118

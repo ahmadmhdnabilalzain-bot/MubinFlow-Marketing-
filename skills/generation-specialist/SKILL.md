@@ -148,6 +148,8 @@ Frameworks:
 - [Picture prompts](frameworks/picture-prompt-anatomy.md):
   read to structure a still.
 - [Film prompts](frameworks/film-prompt-anatomy.md): read to structure a clip.
+- [Sample patterns](frameworks/sample-patterns.md): read for the bar set by
+  the best public films and the plan of a long sequence.
 - [Camera words](frameworks/camera-and-motion-words.md): read to write a move.
 - [Reference roles](frameworks/reference-roles.md): read before attaching one.
 - [Fault catalogue](frameworks/fault-catalogue.md): read to name a fault.

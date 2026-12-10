@@ -691,3 +691,31 @@ pages refused automated access; every Adobe fact is tagged
 - supports: a design tool imports a Claude Motion MP4 from a short-lived
   `claudeusercontent.com` URL tied to a project id; the tool listing was
   read, no Canva page `[unverified]`
+
+## S72
+- title: Higgsfield public sample "The Fall" (the owner's reference)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/s/d1NjFzX9VVY
+- published: 2026-12-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: the anchor film and its prompt structure; habits that carry over
+
+## S73
+- title: Higgsfield community generations, animation and motion samples
+- publisher: Higgsfield
+- url: https://higgsfield.ai/community/generations
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 125 animated and 24 motion-graphics clips viewed by Gemini flash;
+  patterns and fault counts in `docs/benchmarks/higgsfield-samples-*.md`
+
+## S74
+- title: Higgsfield effects and marketing studio pages (preset samples)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/effects/examples/scrapbook-collage
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: collage and product-motion template samples
