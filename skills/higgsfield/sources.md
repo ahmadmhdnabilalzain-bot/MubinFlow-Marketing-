@@ -307,3 +307,12 @@ Every source below was opened and read on 2026-12-10.
 - retrieved: 2026-12-10
 - tier: P
 - supports: custom-references endpoint, 1 to 100 images, statuses
+
+## S35
+- title: Higgsfield pricing: plans and credit costs (MCP plan set)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/pricing
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Plus and Ultra plans, credits per generation, concurrency

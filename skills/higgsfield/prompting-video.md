@@ -1,0 +1,82 @@
+# Prompting film
+
+Verified: 2026-12-10
+
+Read this to write or repair a film prompt. The pages give no prompt
+guide; everything here is practice from video models in general,
+marked [judgment], plus field limits from the schemas.
+
+## Hard limits from the schemas
+
+- Seedance 2.5 prompt: at least one character, no stated maximum;
+  prompt optional on image-to-video and reference-to-video, required
+  on text, edit and extend [S14][S15][S16][S17][S18].
+- Genjutsu prompt up to 10,000 characters [S28]; Ads Studio brief up
+  to 8,000 [S29]; Marketing Studio 5,000 [S33].
+- No model here documents a negative prompt: say what you want
+  instead of what you do not [unverified].
+
+## Shape of a good prompt [judgment]
+
+Order: subject and action, setting, camera, light, mood, sound.
+1. Subject: one main subject, concrete nouns, count stated ("one tin
+   of coffee", not "some coffee").
+2. Action: one verb per shot, with a start and an end state ("the lid
+   lifts and steam rises").
+3. Camera: one move ("slow dolly in", "static", "orbit left 90
+   degrees"), lens words ("85 mm", "macro").
+4. Light: source and quality ("low window light, warm, long soft
+   shadows").
+5. Setting and props: only what is visible.
+6. Sound (when `generate_audio` is on): name it ("quiet cafe room
+   tone, a spoon on porcelain"); silence if none is wanted: set audio
+   false rather than asking.
+7. Length of prompt: 40 to 120 words; past that, later clauses lose.
+
+## Timing language
+
+Use time stamps for multi-beat shots: "0 to 3 s: ...; 3 to 6 s: ...".
+Keep beats to one per 2 to 3 seconds; four beats in 5 s turn to mush
+[judgment].
+
+## Edit and extend prompts
+
+- Edit: write the whole intended result, then "keep the camera move,
+  the framing and everything not mentioned unchanged". Change one
+  thing per pass.
+- Extend: describe what happens next, continue the same light and
+  camera; state "continue from the last frame".
+- Seedance 2.5 edit follows the source framing and takes no duration
+  [S17].
+
+## References in prompts
+
+Name the role of each reference in words ("the tin from the first
+picture, the kitchen from the second"). Cinema Studio uses explicit
+one-based tokens that must match media type [S27].
+
+## Product shots, specifically
+
+- "Hero shot of <product>, label facing camera, centred" and nothing
+  that moves the label.
+- Rotations: 90 degrees max per 5 s; a full turn in 5 s smears labels.
+- Liquids: pour from a stated height into a stated vessel.
+- Hands: avoid close hands holding small items; use a stand or
+  surface.
+
+## Text in the frame
+
+Never ask a film model for readable text, a logo or Arabic script as
+the final: it garbles letters mid-motion. Leave negative space and add
+text in the template stage (uae-use.md).
+
+## Diagnosing a bad result
+
+1. Wrong subject: nouns too vague; add a count and an adjective.
+2. Wrong camera: move named twice or not at all.
+3. Warped product: reference weak or the move too big; shorten the
+   move.
+4. Flat look: no light source named.
+5. Jitter at the cut: asked for two shots in 4 s.
+6. Weird audio: set audio false or re-describe sound.
+Change one thing per re-run, and log which.
