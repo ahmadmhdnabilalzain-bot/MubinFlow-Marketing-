@@ -171,11 +171,12 @@ describe("the walk fails when one step is altered", () => {
     }
     throw new Error("the walk passed");
   };
-  const signed = pick((id) => MARKETING_ARTIFACTS.find((a) => a.id === id)
-    ?.signOff != null);
+  const live = (id: Id) => MARKETING_ARTIFACTS.find((a) => a.id === id);
+  const signed = pick((id) => live(id)?.inProduct === true
+    && live(id)?.signOff != null);
   const needing = pick((id) => row(id)?.clientApproval === "always"
-    && row(id)?.release === true
-    && MARKETING_ARTIFACTS.find((a) => a.id === id)?.signOff != null);
+    && row(id)?.release === true && live(id)?.inProduct === true
+    && live(id)?.signOff != null);
   const reviewed = pick((id) => (MARKETING_ARTIFACTS.find((a) => a.id === id)
     ?.reviewers.length ?? 0) > 0);
   const gated = pick((id) => MARKETING_ARTIFACTS.some((a) =>

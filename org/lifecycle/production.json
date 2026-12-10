@@ -31,7 +31,8 @@
     "sound-pass",
     "composite-pass",
     "video-deliverable",
-    "review-decision"
+    "review-decision",
+    "disclosure-record"
   ],
   "artifacts": {
     "brand-guidelines": {
@@ -329,6 +330,12 @@
       "feeds": ["social-report"]
     },
     "review-decision": {
+      "needs": [],
+      "cadence": "on-event",
+      "clientApproval": "none",
+      "release": false
+    },
+    "disclosure-record": {
       "needs": [],
       "cadence": "on-event",
       "clientApproval": "none",

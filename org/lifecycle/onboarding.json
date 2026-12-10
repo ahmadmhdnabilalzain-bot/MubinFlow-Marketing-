@@ -3,6 +3,7 @@
   "stage": "onboarding",
   "order": [
     "proposal",
+    "security-questionnaire-answers",
     "client-brief",
     "access-checklist",
     "onboarding-pack",
@@ -22,6 +23,13 @@
   ],
   "artifacts": {
     "proposal": {
+      "needs": [],
+      "cadence": "once",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
+    },
+    "security-questionnaire-answers": {
       "needs": [],
       "cadence": "once",
       "clientApproval": "always",
