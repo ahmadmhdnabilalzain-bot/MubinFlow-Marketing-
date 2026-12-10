@@ -2269,3 +2269,14 @@ The owner's words are in
   Google project is on the paid tier (owner, confirmed).
 - **No test spend.** The first paid generation is a real brief
   for the example client, not a sample.
+
+### 4bu. Apify is dropped; rivals are read through Firecrawl (owner, 2026-12-10)
+
+- **Apify is cancelled entirely**, not kept as a fallback. The
+  public figures port gets a ScrapeCreators adapter reached
+  through Firecrawl (paid per call; Instagram, TikTok, Facebook,
+  and X, YouTube, LinkedIn); the Apify adapter is removed when
+  it lands. The app takes its own Firecrawl key by paste.
+- **The Claude key waits** (owner): until the build ends, the
+  agents run on the session's own access; the app's own key is
+  given at launch, in the production host's secrets.

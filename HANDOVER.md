@@ -172,7 +172,9 @@ passed a free live call (`LEDGER.md` 4bt). They live in the
 personal environment named after this repository; Google's two go
 through relays on the owner's Cloudflare account, so the Google
 adapters must take a base address (not yet done). Not given:
-Apify, the model provider, the platforms' apps, payment, email.
+the model provider (the session's own access is used until the
+build ends), Firecrawl for the app (replaces Apify, 4bu), OpenAI,
+the platforms' apps, payment, email.
 
 **FINAL STATE AT THE MOVE (2026-12-07, 11:00 UTC). This block
 overrides the items below where they differ.** Every sub-session

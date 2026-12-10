@@ -23,7 +23,7 @@ figure is written anywhere in the repository.
 | Meta token, own account | Your own Instagram figures | 1 | - | None |
 | Google key | Places, YouTube, speed | 1 | See 2 | None |
 | Gemini key | Watching and hearing films | 1 | - | None |
-| Apify token | Rivals' public figures | 1 | US$19 a month | None |
+| Firecrawl key | Rivals' public figures | 1 | Per call | None |
 | Meta app, verified | Posting, ads, comments | 5 | n/s | Yes, n/s |
 | TikTok app | Posting, reading | 5 | n/s | Days to 2 weeks |
 | YouTube consent | Films, Shorts, comments | 5 | n/s | Audit for more |
@@ -46,7 +46,8 @@ Notes on the table, each from its own source:
 - Google: Places US$35 for a thousand searches after the first
   thousand each month, which are free (read 2026-12-06). YouTube:
   no charge found. PageSpeed: price not found.
-- Apify: the free plan gives US$5 of use. Mailgun, monthly, read
+- Firecrawl (ScrapeCreators): 2 credits a call; Apify is dropped
+  (`LEDGER.md` 4bu). Mailgun, monthly, read
   2026-12-07: Free 0; Basic 15; Foundation 35; Scale 90; recheck.
 - TikTok: the audit's time and fee were not found. WhatsApp: cost is
   per delivered message by category and country; figures not found.
