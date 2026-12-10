@@ -2,8 +2,9 @@
 
 Producer: `operations-manager`. Sign-off: a person at the agency (the
 Managing Director signs; the account manager sends). Nothing is sent
-until signed. Not yet a catalogued artifact id, so this sits with the frameworks
-until the lead adds the id.
+until signed. The artifact is `security-questionnaire-answers`; its
+[template](../templates/security-questionnaire-answers.md) is the
+contract, and this page keeps the reasons for the layout.
 
 ```
 # Security questionnaire answers

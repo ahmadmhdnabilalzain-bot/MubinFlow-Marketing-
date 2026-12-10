@@ -251,9 +251,9 @@ assessment-website, agency-recommendation, win-plan, research-dossier,
 competitor-watch, marketing-strategy, roadmap-90d, content-pillars,
 measurement-plan, budget-allocation, project-plan, status-report, task-log,
 work-request, change-order, brand-guidelines, creative-direction,
-creative-brief, review-decision, copy-deliverable, design-deliverable,
-production-plan, generation-plan, rough-cut, grade-pass, sound-pass,
-composite-pass, video-deliverable, optimisation-plan, learning-log,
+creative-brief, review-decision, disclosure-record, copy-deliverable,
+design-deliverable, production-plan, generation-plan, rough-cut, grade-pass,
+sound-pass, composite-pass, video-deliverable, optimisation-plan, learning-log,
 performance-dashboard, performance-report, client-report, client-update,
 escalation, sop.
 

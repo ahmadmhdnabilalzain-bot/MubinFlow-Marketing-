@@ -120,13 +120,13 @@ client assurance.
 - [Client assurance](frameworks/client-assurance.md): read for buyer
   security questionnaires and data processing agreements.
 - [Improvement](frameworks/continuous-improvement.md): read for PDCA, log.
-- [Questionnaire layout](frameworks/questionnaire-answers-structure.md):
-  read to lay out answers.
+- [Layout](frameworks/questionnaire-answers-structure.md): read to lay out.
 - [Cost per piece](playbooks/cost-per-piece-and-messages.md): read for
   piece and WhatsApp cost.
-- [ops-review](templates/ops-review.md): read to build the artifact.
-- [sop](templates/sop.md): read to build the artifact.
+- [ops-review](templates/ops-review.md), [sop](templates/sop.md): read to build.
 - [resource-confirmation](templates/resource-confirmation.md): read to build it.
+- [security-questionnaire-answers](templates/security-questionnaire-answers.md)
+- [Daleel answers](examples/answers-daleel.md)
 - [Rimal ops-review](examples/ops-review-rimal.md): read for computed metrics.
 - [Daleel SOP](examples/sop-daleel.md): read for a finished SOP.
 - [Sahaab resources](examples/resource-confirmation-sahaab.md): read for one.

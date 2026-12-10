@@ -71,6 +71,11 @@ import {
   MarketingSoundPass,
 } from "./marketing-art-sound-pass";
 import {
+  MARKETING_DISCLOSURE_RECORD_HEADER,
+  MARKETING_DISCLOSURE_RECORD_SECTIONS,
+  MarketingDisclosureRecord,
+} from "./marketing-art-disclosure-record";
+import {
   MARKETING_COMPOSITE_PASS_HEADER,
   MARKETING_COMPOSITE_PASS_SECTIONS,
   MarketingCompositePass,
@@ -78,9 +83,9 @@ import {
 
 // Artifact ids that belong in this map:
 // brand-guidelines, creative-direction, creative-brief, review-decision,
-// copy-deliverable, design-deliverable, content-calendar, video-brief,
-// production-plan, generation-plan, rough-cut, grade-pass, sound-pass,
-// composite-pass, video-deliverable.
+// disclosure-record, copy-deliverable, design-deliverable,
+// content-calendar, video-brief, production-plan, generation-plan,
+// rough-cut, grade-pass, sound-pass, composite-pass, video-deliverable.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_PRODUCTION = {
   "brand-guidelines": {
@@ -102,6 +107,11 @@ export const MARKETING_STAGE_PRODUCTION = {
     schema: MarketingReviewDecision,
     sections: MARKETING_REVIEW_DECISION_SECTIONS,
     header: MARKETING_REVIEW_DECISION_HEADER,
+  },
+  "disclosure-record": {
+    schema: MarketingDisclosureRecord,
+    sections: MARKETING_DISCLOSURE_RECORD_SECTIONS,
+    header: MARKETING_DISCLOSURE_RECORD_HEADER,
   },
   "copy-deliverable": {
     schema: MarketingCopyDeliverable,

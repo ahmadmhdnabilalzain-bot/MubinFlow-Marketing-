@@ -2,6 +2,12 @@
 
 Part 7 of 7.
 
+#### `engagement-log`
+Service: organic-social. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: community-rules.
+
 #### `social-report`
 Service: organic-social. Cadence: weekly.
 Client approval: none. Release: no.
@@ -107,6 +113,12 @@ Screen: none.
 Needs: landing-page-build, landing-page-spec, measurement-plan.
 
 #### `proposal`
+Service: agency-only. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: not in the product.
+Needs: none.
+
+#### `security-questionnaire-answers`
 Service: agency-only. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: not in the product.
