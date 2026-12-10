@@ -1,0 +1,60 @@
+# Playbook: a content system that runs without burnout
+
+## Trigger
+
+A client's output is uneven, the team misses slots, or a month needs
+more pieces than the days allow. This sets the pipeline, the batch
+schedule and the review rhythm. The monthly plan itself is in
+[monthly calendar](monthly-calendar.md).
+
+## Tools
+
+- Calendar and approvals: the agency's own `content-calendar` and
+  sign-off flow in the app. Notion, Asana, Trello or similar are the
+  client's or the agency's tools; the agent cannot open them unless an
+  app tool lists them; it writes the board spec (columns, fields,
+  owners) and a person sets it up. Say "not available" where so.
+
+## Steps
+
+1. Size the month from the intake: pieces the budget and days hold
+   (see `intake_read`, part `sizing`, in [tools](../tools.md)); never
+   plan more than the sizing allows.
+2. Set the pipeline as columns: idea, brief, in production, in review,
+   signed off, scheduled, published, reported. Each card has an owner,
+   a due date, an asset status and the pillar.
+3. Batch by activity, not by post [judgment]:
+   - Planning: one session a month for the calendar and briefs.
+   - Shoot: one or two days a month, 6 to 12 videos each, with outfit
+     changes, three hooks per idea and extra B-roll.
+   - Edit: grouped by series, so templates and captions are reused.
+   - Design: all carousels in one run.
+   - Schedule: weekly check; the queue never holds fewer than 7 days.
+4. Reserve slack: two reserve posts per month (evergreen, signed off)
+   and one reactive slot a week (see
+   [trend forecasting](../frameworks/trend-forecasting.md)).
+5. Series over singles: three or four repeatable series per account;
+   each has a template, a day and an owner. This cuts decision time.
+6. Review rhythm: weekly 20-minute stand-up (what is late, what is
+   blocked), monthly retro on the report, quarterly refresh of series.
+7. Burnout guard: cap weekly outputs by what the client can feed; ask
+   for more budget or fewer slots rather than lowering quality;
+   the Account Manager owns that conversation.
+
+## Quality gate
+
+[Calendar review](../checklists/calendar-review.md) passes; every slot
+has owner, asset status and time; the queue holds at least a week.
+
+## Failure modes
+
+- Planning on the day: weak hooks and rushed approvals.
+- A shoot with no shot list: most footage unusable.
+- One person as a single point of failure.
+- Reserve posts used up and never refilled.
+
+## Worked mini-example
+
+Rimal Roastery: 16 posts a month. One shoot day (8 reels), one
+design run (4 carousels), 2 text posts, 2 reserve posts. Cards move
+across the board weekly; the roaster is on camera for the day only.
