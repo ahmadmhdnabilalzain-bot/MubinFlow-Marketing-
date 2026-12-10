@@ -35,25 +35,25 @@ The person is an invented AI character, never a named real person
 - No dated public sample holding one face over many shots at client
   quality was reviewed here.
 
+## Viewed samples
+
+Viewed 2026-12-10 through the Gemini relay (flash model, low resolution); the
+viewer did not show upload dates.
+
+- Link:
+  https://www.youtube.com/watch?v=zEtv1hx7nn4
+  What it shows: 14 min third-party tutorial: Seedance 2.0 with iClone 3D guides
+  and reference images for multi-shot consistency.
+  Meets the bar: Not shown. It explains method and says faces and voice hold
+  across camera switches, but I did not score drift, hands or outfit, so it does
+  not prove the bar.
+
 ## Verdict: No route yet
 
-The candidate route above stands, but no sample of one AI face, hands and outfit
-held over 3 shots was viewed, so the evidence rule (amended brief) gives "No
-route yet". Earlier reading from documents alone was "Route with a limit"; its
-notes:
-
-Holds for one subject over a few shots. Long chains drift (the
-study's own limit); the route avoids chains by restarting from the
-sheet. Confirm at the gate (PT07).
-
-What would close it: A viewed provider or public sample of one reference-built
-character over several shots (candidate, not viewed:
-https://www.youtube.com/watch?v=zEtv1hx7nn4).
-BytePlus discourages multi-view character sheets, so the sheet method needs
-checking.
-
-Viewing pass: not done. The Gemini relay refused the call ("host not allowed");
-cost spent: USD 0.00.
+What would close it, or the limit: A viewed sample of one AI face, hands and
+outfit over three shots. BytePlus says reference images with real human faces
+are refused; faces made by Seedance or Seedream within 30 days, or preset
+digital characters, are accepted. Whether a Soul-made face passes is unproven.
 
 ## Cost per piece (2026-12-10)
 

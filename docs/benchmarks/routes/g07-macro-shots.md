@@ -30,22 +30,23 @@ Dated 2026-12-10. Free reads only; nothing was generated.
   `skills/blender/render-engines-and-cost.md`.
 - No dated sample of jewellery with exact stone count held was found.
 
+## Viewed samples
+
+Viewed 2026-12-10 through the Gemini relay (flash model, low resolution); the
+viewer did not show upload dates.
+
+- Link:
+  https://www.youtube.com/watch?v=sMADC2DYY_E
+  What it shows: 12 min comparison of Seedance 2.5 and Kling 4.0 on the same
+  prompts.
+  Meets the bar: No. It holds no macro food or jewellery shot. Both models show
+  geometry morphing, clipping and duplicated objects; Seedance 2.5 was near
+  client quality only on basic product shots (09:44 to 10:01).
+
 ## Verdict: No route yet
 
-The candidate route above stands, but no sample of macro pour, pull, steam or
-exact-stone jewellery clips was viewed, so the evidence rule (amended brief)
-gives "No route yet". Earlier reading from documents alone was "Route with a
-limit"; its notes:
-
-Food and liquid: model route is plausible, unconfirmed. Jewellery:
-exactness is the limit, so the 3D render is the dependable route and
-costs more attention. Confirm at the gate (PT11).
-
-What would close it: A viewed provider sample of macro food or jewellery at the
-bar with stone count held; failing that, a viewed 3D-render sample of a gem.
-
-Viewing pass: not done. The Gemini relay refused the call ("host not allowed");
-cost spent: USD 0.00.
+What would close it, or the limit: A viewed sample of a macro pour, cheese pull
+or gem close-up with the stone count held; failing that, a viewed 3D gem render.
 
 ## Cost per piece (2026-12-10)
 

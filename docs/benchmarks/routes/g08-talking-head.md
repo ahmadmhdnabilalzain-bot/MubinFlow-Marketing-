@@ -35,23 +35,28 @@ The speaker is an invented AI character, never a real person.
   is why a separate lip-sync step is in the route.
 - No dated public sample at client quality was reviewed here.
 
+## Viewed samples
+
+Viewed 2026-12-10 through the Gemini relay (flash model, low resolution); the
+viewer did not show upload dates.
+
+- Link:
+  https://www.youtube.com/watch?v=S6wUBByjbUs
+  What it shows: 3 min 25 s French compilation of AI dialogue and lip-sync
+  clips.
+  Meets the bar: No. Lip-sync drift, mouth stretching and facial morphing in
+  several scenes. Scored 4 of 10.
+- Link:
+  https://www.youtube.com/watch?v=EvjY-9pmNZE
+  What it shows: 9 min Flashboards tutorial on Seedance 2 lip-sync.
+  Meets the bar: No. Finger warping and melting, mouth clipping and drifting
+  teeth in the singing scene. Scored 3 of 5.
+
 ## Verdict: No route yet
 
-The candidate route above stands, but no sample of an AI character speaking 40
-words with mouth, jaw and teeth matching was viewed, so the evidence rule
-(amended brief) gives "No route yet". Earlier reading from documents alone was
-"Route with a limit"; its notes:
-
-A route exists with two fallbacks. The limit: teeth and lip
-artefacts and drift over chains are unproven, and a clip that fails
-twice is cut away to a voice-over. Confirm at the gate (PT08).
-
-What would close it: A viewed lip-sync sample on an AI-generated face (Sync
-lists none for AI characters; their support page says it works best on photoreal
-humans), then the gate piece PT08.
-
-Viewing pass: not done. The Gemini relay refused the call ("host not allowed");
-cost spent: USD 0.00.
+What would close it, or the limit: A viewed lip-sync clip on an AI face with
+clean teeth and hands, from Seedance or a separate Sync step. Sync's own pages
+show no AI-character example.
 
 ## Cost per piece (2026-12-10)
 

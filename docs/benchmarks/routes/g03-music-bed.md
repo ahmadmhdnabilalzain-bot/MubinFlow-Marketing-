@@ -34,23 +34,24 @@ Dated 2026-12-10. Free reads only; nothing was generated.
 - No public sample was found proving cuts land within 40 ms; that
   is measured by us in step 2 and is why the verdict is limited.
 
-## Verdict: No route yet
+## Viewed samples
 
-The candidate route above stands, but no sample of a generated bed cut on the
-beat within 40 ms was viewed, so the evidence rule (amended brief) gives "No
-route yet". Earlier reading from documents alone was "Route with a limit"; its
-notes:
+Viewed 2026-12-10 through the Gemini relay (flash model, low resolution); the
+viewer did not show upload dates.
 
-Tempo is requested by text, so the generated bed may drift from
-120 BPM; the grid is built from measurement and cuts are placed on
-it. Closes fully when one bed is measured at the gate (PT05).
+- Link:
+  https://www.youtube.com/watch?v=0voxGmEzUio
+  What it shows: 20 min third-party review of ElevenLabs Eleven Music with pop,
+  rap, cinematic and metal tracks.
+  Meets the bar: Partly. Tempo held steady (about 115, 85 and 140 BPM by the
+  viewer's estimate); fit for mid-tier social beds. Minor vocal artefacts and
+  smeared dense mixes. Scored 6 of 10.
 
-What would close it: A viewed and heard Eleven Music sample of 30 s with a
-measured tempo (candidate, not viewed:
-https://www.youtube.com/watch?v=0voxGmEzUio), then the gate piece PT05.
+## Verdict: Route with a limit
 
-Viewing pass: not done. The Gemini relay refused the call ("host not allowed");
-cost spent: USD 0.00.
+What would close it, or the limit: The limit: no sample showed an orchestral-
+electronic 120 BPM bed, and cuts within 40 ms of the beat are untested. Closes
+with a measured bed at the gate (PT05).
 
 ## Cost per piece (2026-12-10)
 

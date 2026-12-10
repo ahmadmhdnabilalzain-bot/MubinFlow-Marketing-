@@ -25,22 +25,18 @@ Dated 2026-12-10. Free reads only; nothing was generated.
   `skills/film-editor/`. None has been run on a clip in this study.
 - Blender's sequencer is documented at https://docs.blender.org.
 
+## Viewed samples
+
+Viewed 2026-12-10 through the Gemini relay (flash model, low resolution); the
+viewer did not show upload dates.
+
+None viewed for this item.
+
+
 ## Verdict: No route yet
 
-The candidate route above stands, but no sample of whip, speed ramp, split
-screen, light leak and match cut on the beat was viewed, so the evidence rule
-(amended brief) gives "No route yet". Earlier reading from documents alone was
-"Route with a limit"; its notes:
-
-Every effect is standard editing and has a recipe; the limit is that
-none has been rendered here, so taste (pace and polish) rests on the
-reviewer's score at the gate (PT10).
-
-What would close it: A viewed dated example of those effects made with the
-Blender sequencer, or the gate piece PT10.
-
-Viewing pass: not done. The Gemini relay refused the call ("host not allowed");
-cost spent: USD 0.00.
+What would close it, or the limit: A viewed dated sample of whip, ramp, split
+screen, light leak and match cut on a beat. No sample was viewed.
 
 ## Cost per piece (2026-12-10)
 

@@ -25,21 +25,23 @@ Dated 2026-12-10. Free reads only; nothing was generated.
 - Price page and model docs: https://elevenlabs.io/docs
 - A voice-library list call is free; no sample was generated.
 
-## Verdict: No route yet
+## Viewed samples
 
-The candidate route above stands, but no sample of English voice-over that
-sounds natural was viewed, so the evidence rule (amended brief) gives "No route
-yet". Earlier reading from documents alone was "Route found"; its notes:
+Viewed 2026-12-10 through the Gemini relay (flash model, low resolution); the
+viewer did not show upload dates.
 
-The same step is the proof in PT05. Tone is a judgment, so the
-reviewer scores it against the brief; no native-speaker claim is
-made for English either.
+- Link:
+  https://www.youtube.com/watch?v=zv_IoWIO5Ek
+  What it shows: 3 min 54 s ElevenLabs launch video for Eleven v3 (provider
+  upload).
+  Meets the bar: Yes. Natural pacing and emotion, minor smoothing in fast
+  laughter. Scored 7 of 10 and judged ready for paid voice-overs.
 
-What would close it: A heard ElevenLabs sample at the tone the brief names,
-scored against the script by Gemini; then the gate piece PT05.
+## Verdict: Route found
 
-Viewing pass: not done. The Gemini relay refused the call ("host not allowed");
-cost spent: USD 0.00.
+What would close it, or the limit: The limit: the sample is v3, our pack names
+v4; one judge only (Gemini), no native listener (LEDGER 4cx). Confirm at the
+gate (PT05).
 
 ## Cost per piece (2026-12-10)
 

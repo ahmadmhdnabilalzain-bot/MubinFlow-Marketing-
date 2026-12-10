@@ -32,21 +32,18 @@ Dated 2026-12-10. Free reads only; nothing was generated.
 - No new public sample is needed: templated layout is ordinary
   design practice and the pack standard already covers it.
 
+## Viewed samples
+
+Viewed 2026-12-10 through the Gemini relay (flash model, low resolution); the
+viewer did not show upload dates.
+
+None viewed for this item.
+
+
 ## Verdict: No route yet
 
-The candidate route above stands, but no sample of a template-set card or
-carousel in two languages at the bar was viewed, so the evidence rule (amended
-brief) gives "No route yet". Earlier reading from documents alone was "Route
-found"; its notes:
-
-Nothing in this item depends on a model drawing exact text. The one
-open point is Arabic wording, handled by the attested-usage check.
-
-What would close it: A dated public example of templated bilingual cards made by
-our stack, or the gate piece PT03, viewed.
-
-Viewing pass: not done. The Gemini relay refused the call ("host not allowed");
-cost spent: USD 0.00.
+What would close it, or the limit: A viewed dated bilingual card or carousel set
+made from a locked template at the bar. No sample was viewed.
 
 ## Cost per piece (2026-12-10)
 
