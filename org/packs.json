@@ -326,6 +326,12 @@
       "minSources": 35,
       "minQuestions": 25
     },
+    "social-listening": {
+      "kind": "shared",
+      "minTopicFiles": 10,
+      "minSources": 30,
+      "minQuestions": 30
+    },
     "measurement": {
       "kind": "shared",
       "minTopicFiles": 11,
