@@ -104,7 +104,7 @@ Frameworks (domain knowledge):
 - [Dashboard tool](frameworks/dashboard-tool.md): read for Looker Studio.
 - [Spreadsheets](frameworks/spreadsheet-methods.md): read for Sheets.
 - [Platform vs analytics](frameworks/platform-vs-analytics.md): read if differ.
-- [Consent and privacy](frameworks/consent-and-privacy.md): read after consent change.
+- [Consent and privacy](frameworks/consent-and-privacy.md): read on a drop.
 - [Data quality](frameworks/data-quality-checks.md): read before analysis.
 - [Baselines](frameworks/baselines-seasonality.md): read for periods, Ramadan.
 - [Signal vs noise](frameworks/signal-vs-noise.md): read before a change claim.

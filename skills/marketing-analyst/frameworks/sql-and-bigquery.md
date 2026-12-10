@@ -48,6 +48,9 @@ coverage file; until it exists, never imply a query was run.
   [unverified].
 
 ## Patterns (write these, adapt names)
+The wildcard table filter on `_TABLE_SUFFIX` is [unverified] against the
+docs; ask for a dry run first.
+
 Orders per Gulf day, deduplicated on the transaction id:
 
 ```sql
