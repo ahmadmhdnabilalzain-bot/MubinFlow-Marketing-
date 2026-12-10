@@ -61,3 +61,4 @@ export function createTikTokConnector(o: TikTokOptions): {
         : s;
     } };
 }
+export { createTikTokAdSpend, type AdSpendInput } from "./ads-read";
