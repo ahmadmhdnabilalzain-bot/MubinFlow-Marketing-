@@ -2492,3 +2492,25 @@ The owner's words are in
   and English, posted to up to three of the client's platforms, half
   short films of 15 to 30 seconds and half pictures or carousels,
   with a monthly report.
+
+### 4cj. Paid services and commercial use (owner, 2026-12-10)
+
+- **Owner's words**: "we dont do plans. its api usage so how come its
+  not commercial usage" (ElevenLabs), then "draft whatever email you
+  need to and send it".
+- **Found**: ElevenLabs lists "Free / Pay as you go" as one tier and
+  its terms make Free non-commercial; whether paid usage on that tier
+  carries commercial rights is not stated. The Higgsfield workspace is
+  on the free plan (5.5 credits on 2026-12-10); its terms give
+  commercial use on Plus and Ultra only.
+- **Done**: on 2026-12-10 the lead emailed ElevenLabs (the address
+  its terms give for questions) from the owner's mailbox, signed
+  "MubinFlow Marketing", naming no client. It asks whether
+  pay-as-you-go API audio may be used commercially, including in paid
+  client ads; if not, the lowest plan that allows it; and which plan
+  a company under 10 people needs for Eleven Music in clients' paid
+  online ads.
+- **Until answered**: ElevenLabs and Higgsfield output is treated as
+  not cleared for client work. No client work runs before the build
+  ends (4cg), so nothing waits on it now. Upgrading a plan spends
+  money and stays the owner's decision.
