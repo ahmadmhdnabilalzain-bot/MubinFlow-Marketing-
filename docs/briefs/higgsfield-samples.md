@@ -22,6 +22,18 @@ Done when:
   faults), and a score against our own bar;
 - the patterns are written into the packs as below, with evals.
 
+## The owner's reference
+
+The owner named this sample as the standard we must reach:
+https://higgsfield.ai/s/d1NjFzX9VVY
+
+View it first and in full detail (Gemini at high media resolution for
+this one). Write down exactly what makes it good: shots, camera moves,
+pacing and cuts, light and colour, how the subject is held from shot
+to shot, sound if any, finish. Make it the top anchor of the bar in
+every file you write: each other sample is scored against it, and the
+patterns must say how to reach it.
+
 ## How
 
 - Read the pages with the pre-installed Chromium through Playwright
