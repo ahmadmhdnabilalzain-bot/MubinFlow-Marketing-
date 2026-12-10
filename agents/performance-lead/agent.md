@@ -2381,6 +2381,34 @@ tools:
             tag-manager]
       required: [client, platform]
       additionalProperties: false
+  - type: custom
+    name: ad_math
+    description: "Do the arithmetic of paid work with the engine, never by \
+      hand: break-even cost per result and ROAS, a budget-to-results forecast \
+      with a range, pacing, test size, the smallest effect and significance, a \
+      plan's sums; and check a UTM link, a campaign, ad or email name, or an \
+      event name. Name the calculation and give its figures. Only the PPC \
+      specialist, the performance lead, the marketing analyst and the CRO \
+      specialist may."
+    input_schema:
+      type: object
+      properties:
+        client:
+          type: string
+          pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+        calc:
+          type: string
+          enum: [break_even, ad_profit, forecast, pacing, pacing_days,
+            sample_size, mde, significance, plan_check, utm_build, utm_check,
+            name_check, name_clashes, event_check, primary_check]
+        figures:
+          type: object
+          propertyNames:
+            type: string
+            maxLength: 60
+          additionalProperties: {}
+      required: [client, calc, figures]
+      additionalProperties: false
 ---
 
 # Operating protocol
