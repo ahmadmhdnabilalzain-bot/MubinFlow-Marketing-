@@ -195,3 +195,4 @@ async function store(o: GeneratingMediaOptions, client: string,
   return marketingOk({ result: put.ref, actualCost: made.cost, ...extras });
 }
 export * from "./prompt-index";
+export * from "./retain-index";
