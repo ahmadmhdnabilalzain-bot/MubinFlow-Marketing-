@@ -2655,3 +2655,17 @@ The owner's words are in
   to finish viewing the benchmark pieces when the prepaid balance ran
   out.
 - **Use**: finish the 4cr viewing pass; each unit keeps its USD 5 cap.
+
+### 4cv. The 25 accounts do not cover every field (owner, 2026-12-10)
+
+- **Owner's words**: "i havent included all types of business for the
+  instagram links cause its extremely tiring. but that doesnt mean
+  that these are covering all fields we need".
+- **Decided by the lead**: the lead picks further public reference
+  accounts for the fields the 25 miss and studies them the same way
+  (4cp, 4cr, 4ct). Fields: clinics and aesthetics, beauty and
+  perfume, fashion retail, hotels and hospitality, fine dining and
+  cafés, schools and training, banks and fintech, telecom, e-commerce
+  and supermarkets, home and interiors, events, B2B and industry,
+  government and semi-government services. Needs more ScrapeCreators
+  credits: the owner's decision.
