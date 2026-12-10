@@ -62,9 +62,10 @@ Options, in order of preference [judgment]:
    ("موعدك مع الاستشارة" instead of "احجزي"; "الحجز متاح على واتساب").
 2. Use the plural: "احجزوا" is less personal; fine for community
    posts.
-3. Target a gender knowingly: for a campaign aimed at women (Sahaab
-   skin programmes), use the feminine and say so in the brief; check
-   that targeting matches.
+3. Target a gender knowingly: a service or campaign for women is
+   written in the feminine and the deliverable states it; the rule,
+   the hidden-form trap and a worked case are in
+   [address and gender](arabic-address-gender.md).
 4. Do not show slashes like "احجز/ي" in headlines; reserve them for
    forms.
 

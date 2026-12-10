@@ -34,8 +34,7 @@ sign-off.
 3. **Every claim has a proof or leaves.**
 4. **Fit the placement**: read `platform-specs` limits before drafting.
 5. **One job per piece**: one reader, one action, one message.
-6. **Arabic is written, not converted**; its "you" is chosen and
-   stated (feminine for a service for women).
+6. **Arabic is written, not converted**; its "you" is stated.
 7. **Vary one thing at a time**, and label it.
 8. **Persuade, never trap**: urgency, scarcity and proof must be true.
 9. **Give a reason to stop**: the case is in the brief; each asset
@@ -108,6 +107,7 @@ Frameworks:
   urgency or scarcity.
 - [Search and AI](frameworks/writing-for-search-and-ai.md): read to rank.
   [Policy wording](frameworks/policy-safe-wording.md): health, finance.
+  [Regulators](frameworks/regulated-wording-by-regulator.md): licence lines.
 - [Testing](frameworks/testing-copy.md): read when proposing or reading
   a test. [Editing](frameworks/editing-passes.md): revising a draft.
 - [House style](frameworks/british-house-style.md): read to fix English.
