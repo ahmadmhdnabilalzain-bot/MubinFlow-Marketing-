@@ -5,12 +5,13 @@ Shared pack `skills/higgsfield`, questions in
 
 ## What was built
 
-- 29 topic files, `SKILL.md` router and `sources.md` (35 sources, all
+- 30 topic files, `SKILL.md` router and `sources.md` (35 sources, all
   primary: the platform's developer pages, its Terms of Use, its help
   centre, its pricing page and its read-only connector tool).
 - 41 factual questions with expected answers and the file that holds
   each.
-- A pack entry in `org/packs.json`.
+- A pack entry in `org/packs.json`, and one line linking the pack in
+  each of generation-specialist, graphic-designer and quality-reviewer.
 
 ## Coverage map
 
@@ -46,12 +47,27 @@ Shared pack `skills/higgsfield`, questions in
 ## What remains
 
 - Model pages read live on 2026-12-10: Seedance 2.5 (five), Seedance
-  2.0 text, Cinema Studio 4.0, Genjutsu motion transfer, Ads Studio,
-  Soul V2, Marketing Studio Flare, Soul ID. Limits for the other
-  families come from the product's catalogue table of 2026-12-06 and
-  are marked `[table]` or `[unverified]`; they should be re-read.
-- No paid call was made; no price was measured. The `/estimate`
-  endpoint was not called.
-- Not read: the FAQ, support, capacity and SDK pages, the changelog,
-  and the Sunburst and Alpha Marketing Studio pages.
-- Role `SKILL.md` links to this pack (holders) are not added here.
+  2.0 text, Cinema Studio 4.0, Genjutsu (three), Ads Studio, Soul V2,
+  Soul Cinema, Marketing Studio Flare and Sunburst, Soul ID, Kling 3.0
+  (Pro text, 4K image, Turbo text), Kling O3 first-last-frame, Wan 3.0
+  reference, Wan 2.7 text, HappyHorse 1.1 reference, LTX-2.5 text
+  fast, MiniMax H3 reference, Hailuo 2.3 text, PixVerse V6 text, Grok
+  Imagine Video 1.5 reference, Recraft V4.1, Qwen Image 3 edit,
+  Ideogram 4.0, Z-Image Turbo; and the FAQ, capacity, usage, support,
+  organisation, client library and changelog pages.
+- Not re-read, still `[table]` or `[unverified]`: Seedance 2.0 image
+  and reference, Kling 2.5, 2.6, motion control and Omni, Wan 3.0
+  text, image and Prime, Wan 2.6, Happy Horse 1.0 and text and image
+  of 1.1, LTX Pro and image, MiniMax H3 text and image, Hailuo and
+  PixVerse image, SOUL standard, Marketing Studio 2.0 Alpha, Grok
+  Image, the other Recraft forms and Qwen text-to-image; also the
+  access-control, webhook-security and managing-members pages.
+- No paid call was made; the `/estimate` endpoint was not called and
+  no dollar price per second per tier was measured.
+- `npm run gen` writes the org and policy files but its agent step
+  cannot load in this container (a module is missing), so the
+  generated agent files were not rebuilt. Four tool tests fail with
+  or without this pack: the files in the repository are up to date
+  with the data; the catalogue on disk is what the components
+  generate; gen:check fails when the catalogue is stale, and gen
+  repairs it; a stray file in the skill is stale, and gen removes it.

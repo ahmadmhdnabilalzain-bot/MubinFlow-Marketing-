@@ -72,6 +72,9 @@ Platform and API
   asks about training, ownership, commercial use or content marks.
 - [Console, MCP and API](mcp-and-console.md): read when deciding
   which door to use or when the connector's tools are offered.
+- [Operations and changes](operations-and-changes.md): read when
+  monitoring usage, escalating a fault, setting up an organisation or
+  checking what changed lately.
 - [The product's adapter](adapter.md): read when a request sheet is
   refused, a field is missing or a price looks stale.
 

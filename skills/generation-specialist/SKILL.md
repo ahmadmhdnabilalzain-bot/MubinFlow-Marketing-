@@ -146,4 +146,5 @@ Shared: [media-generation](../media-generation/SKILL.md),
 [video-production](../video-production/SKILL.md),
 [motion-design](../motion-design/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md),
-[compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md).
+[compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md),
+[higgsfield](../higgsfield/SKILL.md).

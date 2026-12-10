@@ -496,3 +496,66 @@ Every source below was opened and read on 2026-12-10.
 - retrieved: 2026-12-10
 - tier: P
 - supports: restyle presets endpoint, limits, per-second prices
+
+## S56
+- title: FAQ
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/help/faq.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: pay-as-you-go, timeouts, retention minimum, nsfw
+
+## S57
+- title: Capacity and concurrency
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/enterprise/capacity.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: account and model concurrency, queue, dedicated capacity
+
+## S58
+- title: Usage and billing
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/enterprise/usage-and-billing.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: GET /models/usage parameters, not a billing record
+
+## S59
+- title: Reliability and support
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/enterprise/reliability-and-support.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: status page, support channels, SLAs, what to include
+
+## S60
+- title: Organizations and roles
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/enterprise/organizations.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: shared resources, admin and member permissions
+
+## S61
+- title: Client libraries
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/how-to/sdk.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Python and TypeScript clients, env names, methods
+
+## S62
+- title: Higgsfield changelog (Creator Hub)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/creator-hub/changelog
+- published: 2026-12-10
+- retrieved: 2026-12-10
+- tier: P
+- supports: recent releases, Happy Wan, FLUX 3.1, Nano Banana 3, Arena

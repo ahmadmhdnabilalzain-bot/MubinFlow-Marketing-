@@ -80,6 +80,36 @@ file carries a mark. Source terms: last updated 2026-10-23 [S25].
 - Reselling or hosting the service itself is barred; selling the
   outputs is not [S30].
 
+## Finding, 2026-12-10: two readings to put to the owner
+
+Higgsfield's own pages differ on two points. Each quote is under 25
+words and cites its page.
+
+1. Training on API data.
+   - API docs [S21], https://docs.higgsfield.ai/docs/enterprise/
+     model-training.md: an account may "exclude the inputs it submits
+     and the outputs it generates through the API from the data used
+     to train Higgsfield models".
+   - Help article [S30], https://higgsfield.ai/creator-hub/help-center/
+     account/who-owns-my-generations-and-can-i-use-them-commercially:
+     "Yes, per Section 4.4, unless you're on an Enterprise agreement,
+     where customer content isn't used for training." The way out
+     there is to delete the content or the account.
+   - Reading: the console switch is documented for the API; the
+     Terms (4.4) and the article describe training use with an
+     Enterprise exception. Which governs a non-Enterprise API client
+     is not stated. Ask Higgsfield in writing; until then switch the
+     opt-out on and treat client material as possibly used.
+2. Commercial use by plan.
+   - Pricing page [S35], https://higgsfield.ai/pricing: the feature
+     "Commercial use" is included for Plus and Ultra and not for Free.
+   - Help article [S30]: "The Terms of Use do not tie commercial use
+     rights to a specific plan."
+   - Reading: the Terms permit commercial use of outputs for all, and
+     the pricing table lists it as a paid-plan feature; the API runs
+     on a paid balance, so the API client is on the safe side. A
+     free-plan output should not go into a client ad until confirmed.
+
 ## What to do for a client
 
 1. State in the brief: AI-generated, Higgsfield, model name, date.

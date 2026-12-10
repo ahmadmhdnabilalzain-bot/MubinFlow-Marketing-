@@ -61,6 +61,27 @@ the real product before promising [judgment].
 - Generate artwork with clear space only; lay Arabic text with a real
   font in the template stage (uae-use.md).
 
+## First test: what each recipe must measure
+
+1. Packshot on colour: swatch of the background against the brand
+   value (sample the pixels); edge cleanliness; shape.
+2. Lifestyle scene: label and shape against the references at 100
+   per cent; the 16-reference limit not exceeded.
+3. Ad concepts: count of returned images against `batch_size`; the
+   `errors` list; headline text correctness.
+4. Portrait: hands, teeth, skin texture at 100 per cent; face match
+   across the four.
+5. Cinematic still: aspect and light direction; usable as a first
+   frame (subject placement for the move).
+6. Edit: pixels outside the change region unchanged.
+7. Headline art: letter-by-letter accuracy, spacing.
+8. Moodboard: diversity of the twelve; seed recorded.
+9. Storyboard: palette consistency across frames.
+10. Arabic background: clear space present, no stray glyphs.
+Reasoning: pick the model whose schema carries the control the piece
+needs (references, palette, batch, text). Two failures on the same
+measure mean change model.
+
 ## Checks for every recipe
 
 Ratio and size as ordered; hands, faces and text inspected at 100 per

@@ -146,5 +146,5 @@ attempt budget, judging and the scoring sheet),
 [video-editing](../video-editing/SKILL.md) (the final check),
 [platform-specs](../platform-specs/SKILL.md),
 [video-production](../video-production/SKILL.md),
-[compliance](../compliance/SKILL.md),
-[uae-market](../uae-market/SKILL.md).
+[compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md),
+[higgsfield](../higgsfield/SKILL.md) (what the platform returns).

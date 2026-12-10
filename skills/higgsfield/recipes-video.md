@@ -72,6 +72,31 @@ before selling it [judgment]. Clients are fictional (fixture clients).
   dates and coffee, no people", 8 s. Add Arabic greeting as overlay.
   Check the calendar and the client's tone first (uae-use.md).
 
+## First test: what each recipe must measure
+
+Never bench with a paid call without a release; when released, run
+one 480p or 720p pass of 4 to 5 s and record, per recipe:
+1. Hero loop: label legibility in 5 sampled frames; seam at the loop
+   point; cost of the quote against the ask.
+2. Pour and steam: liquid direction; glass shape stable; sound match.
+3. Reveal: both frames matched to the references; the in-between
+   move is smooth (no cut); lighting change monotonic.
+4. Multi-shot story: same character at the four stills' likeness;
+   cut points; total cost of four shots against one long prompt.
+5. Cinematic film: which enums changed the look at all (change one
+   at a time); text on screen absent.
+6. Edit: pixels outside the edit unchanged (difference score on a
+   masked area); source audio kept or not.
+7. Extend: join frame continuity (frame difference at the seam).
+8. Motion transfer: hand and foot artefacts; face match to the still.
+9. Vertical ad: safe-zone crop at 9:16; audio level; label at 1080p.
+10. Ramadan mood: no people, no daytime eating, no text; reviewer
+    from the client confirms tone.
+The reasoning behind each recipe is in its Route line: use the model
+whose schema carries the control the recipe depends on (last frame,
+references, camera enums, source video). If the first test fails the
+measure twice, change route, not wording.
+
 ## Delivery checks for every recipe
 
 Resolution and ratio as ordered; no garbled text; no extra fingers;
