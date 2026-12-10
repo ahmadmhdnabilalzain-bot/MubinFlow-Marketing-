@@ -2420,3 +2420,13 @@ The owner's words are in
   `x-api-key`. A free balance check answered: 200 credits.
 - **Still the owner's**: buying credits. Agents spend the free
   credits only on real work, never on trial runs.
+
+### 4cg. The trial runs on the owner's own website, later (owner, 2026-12-10)
+
+- **Owner's words**: "we will test on my own website later when the
+  build is fully done", answering the lead's proposal of a trial
+  month to get a real score per agent.
+- **Decided**: no trial now. When the build is complete, the agents'
+  first real work is the owner's own website, each output checked by
+  a person and every correction logged per agent, which gives the
+  first performance score. No client is used for it.
