@@ -722,3 +722,21 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: Arabic gathering-led line written for the moment
+
+## S100
+- title: Video SEO Best Practices
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/video
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: unique title and description per watch page; stable thumbnail
+
+## S101
+- title: UX Writing: Study Guide
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/ux-writing-study-guide/
+- published: 2024-05-08
+- retrieved: 2026-12-10
+- tier: P
+- supports: definition of UX writing; content design often skipped

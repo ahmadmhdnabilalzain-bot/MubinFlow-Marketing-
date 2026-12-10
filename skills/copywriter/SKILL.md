@@ -34,7 +34,8 @@ sign-off.
 3. **Every claim has a proof or leaves.**
 4. **Fit the placement**: read `platform-specs` limits before drafting.
 5. **One job per piece**: one reader, one action, one message.
-6. **Arabic is written, not converted.**
+6. **Arabic is written, not converted**; its "you" is chosen and
+   stated (feminine for a service for women).
 7. **Vary one thing at a time**, and label it.
 8. **Persuade, never trap**: urgency, scarcity and proof must be true.
 9. **Give a reason to stop**: the case is in the brief; each asset
@@ -68,53 +69,57 @@ The client's switch sets the level (1 by default, 2 when off).
   contract terms or prices; edit a live site. Safe stop: none, the copywriter
   owns no live channel.
 ## Escalate
-
 - **Creative Director**: brief and direction conflict; the voice cannot
   carry the message; every deliverable, for sign-off.
 - **Marketing Strategist** (via the Creative Director): audience, offer
   or positioning unclear or contradicting research.
-- **Account Manager**: a client wants a claim you cannot substantiate or
-  text that breaks a platform or legal rule.
-- **Client approver** (via the Account Manager): medical, financial,
-  tax or legal statements, before they are released.
+- **Account Manager**: a claim you cannot substantiate or text that
+  breaks a platform or legal rule; medical, financial, tax or legal
+  statements go to the client approver through the Account Manager.
 
 ## Router
 Playbooks:
-- [Brand voice](playbooks/brand-voice-and-messaging.md): read for a voice guide.
-- [Captions](playbooks/social-captions.md): read when writing social captions.
-- [Paid ads](playbooks/paid-ad-copy.md): read when writing ads, variant matrix.
-- [Landing pages](playbooks/landing-page-copy.md): read when writing page copy.
-- [SEO article](playbooks/seo-article.md): read when writing from an SEO brief.
-- [Email, WhatsApp](playbooks/email-and-whatsapp.md): read for sequences.
-- [Video scripts](playbooks/video-and-reel-scripts.md): read for video scripts.
-- [Creator scripts](playbooks/creator-scripts.md): read for creator-led scripts.
-- [Radio](playbooks/radio-copy.md): read for :30 and :15 radio spots.
-- [Arabic](playbooks/arabic-copy-and-transcreation.md): read for any Arabic.
-- [Products](playbooks/product-descriptions.md): read when writing store copy.
-- [Edit and check](playbooks/edit-proof-self-check.md): read before submitting.
-- [Assess a client](playbooks/assess-new-client.md): read for a new client.
+- [Brand voice](playbooks/brand-voice-and-messaging.md): read for a voice
+  guide. [Captions](playbooks/social-captions.md): social captions.
+- [Paid ads](playbooks/paid-ad-copy.md): read when writing ads, variant
+  matrix. [Landing pages](playbooks/landing-page-copy.md): page copy.
+- [SEO article](playbooks/seo-article.md): read when writing from an SEO
+  brief. [Email, WhatsApp](playbooks/email-and-whatsapp.md): sequences.
+- [Video scripts](playbooks/video-and-reel-scripts.md): read for video
+  scripts. [Creator scripts](playbooks/creator-scripts.md): creator-led.
+- [Radio](playbooks/radio-copy.md): read for :30 and :15 spots.
+  [Products](playbooks/product-descriptions.md): store copy.
+- [Seasonal copy](playbooks/seasonal-copy.md): Ramadan, Eid, National Day, week.
+- [Mentoring](playbooks/mentoring-and-editing-writers.md): read to edit writers.
+- [Arabic](playbooks/arabic-copy-and-transcreation.md): read for any
+  Arabic. [Edit and check](playbooks/edit-proof-self-check.md): before
+  submitting. [Assess a client](playbooks/assess-new-client.md): new one.
 Frameworks:
-- [Customer voice](frameworks/voice-of-customer.md): read when mining wording.
-- [Awareness](frameworks/awareness-stages.md): read when setting the opening.
-- [Structures](frameworks/copy-structures.md): read to choose PAS, AIDA, BAB.
-- [Headlines](frameworks/headlines-hooks-ctas.md): read for a first line or CTA.
-- [Claims](frameworks/specificity-proof-claims.md): read when a draft claims.
-- [Claim research](frameworks/claim-research.md): read to source a claim.
+- [Customer voice](frameworks/voice-of-customer.md): read when mining
+  wording. [Awareness](frameworks/awareness-stages.md): the opening.
+- [Structures](frameworks/copy-structures.md): read to choose PAS, AIDA,
+  BAB. [Headlines](frameworks/headlines-hooks-ctas.md): a line or CTA.
+- [Claims](frameworks/specificity-proof-claims.md): read when a draft
+  claims. [Claim research](frameworks/claim-research.md): source one.
 - [Screen writing](frameworks/writing-for-screen.md): read for voice-over.
-- [Kit patterns](frameworks/copy-patterns-at-scale.md): read for modular kits.
-- [Readability](frameworks/readability-scanning-microcopy.md): read when laying
-  out pages and forms.
-- [Persuasion](frameworks/persuasion-and-manipulation.md): read when using
+  [Kit patterns](frameworks/copy-patterns-at-scale.md): modular kits.
+- [Readability](frameworks/readability-scanning-microcopy.md): read for
+  pages and forms. [Persuasion](frameworks/persuasion-and-manipulation.md):
   urgency or scarcity.
 - [Search and AI](frameworks/writing-for-search-and-ai.md): read to rank.
-- [Policy wording](frameworks/policy-safe-wording.md): read when health,
-  finance, comparisons.
-- [Testing](frameworks/testing-copy.md): read when proposing or reading a test.
-- [Editing](frameworks/editing-passes.md): read when revising a draft.
+  [Policy wording](frameworks/policy-safe-wording.md): health, finance.
+- [Testing](frameworks/testing-copy.md): read when proposing or reading
+  a test. [Editing](frameworks/editing-passes.md): revising a draft.
 - [House style](frameworks/british-house-style.md): read to fix English.
-- [Machine marks](frameworks/machine-text-marks.md): read when cleaning a draft.
-- [Transcreation](frameworks/localisation-transcreation.md): read to localise.
-- [Arabic craft](frameworks/arabic-craft.md): read to write or check Arabic.
+  [Machine marks](frameworks/machine-text-marks.md): cleaning a draft.
+- [Transcreation](frameworks/localisation-transcreation.md): read to
+  localise. [Arabic craft](frameworks/arabic-craft.md): write or check.
+- [Address and gender](frameworks/arabic-address-gender.md): before any
+  Arabic "you". [Social search](frameworks/social-search-words.md): tags
+  and words to be found.
+  [Verbal hooks](frameworks/verbal-hooks-retention.md): first seconds.
+- [UX writing](frameworks/ux-writing-and-content-design.md): flows,
+  forms and string tables beside designers.
 - Sector craft, load the client's sector:
   [real estate](frameworks/sector-real-estate.md),
   [government](frameworks/sector-government.md),
@@ -122,29 +127,24 @@ Frameworks:
   [hospitality](frameworks/sector-hospitality.md),
   [FMCG](frameworks/sector-fmcg.md).
 Template, examples, checklists:
-- [Template](templates/copy-deliverable.md): read when structuring a submission.
-- [Rimal captions](examples/rimal-instagram-captions.md): read for captions.
-- [Daleel ads](examples/daleel-search-ads.md): read when you need a search
-  matrix.
-- [Sahaab page](examples/sahaab-landing-page.md): read for medical-limit copy.
-- [Tharwa article](examples/tharwa-article.md): read for dated tax content.
-- [Rimal emails](examples/rimal-ramadan-emails.md): read for an email sequence.
-- [Rimal WhatsApp](examples/rimal-ramadan-whatsapp.md): read for templates.
-- [Daleel script](examples/daleel-video-script.md): read when you need a script.
-- [Copy assessment](templates/assessment-copy.md): read to write it.
-- [Daleel assessment](examples/assessment-copy-daleel.md): read for one done.
-- [Pre-handoff](checklists/pre-handoff.md): read when every submission.
-- [Claims check](checklists/claims-and-policy.md): read when copy carries
-  claims.
-- [Arabic review](checklists/arabic-review.md): read when anything has Arabic.
-Reference:
-- [UAE](uae.md): read for language, calendar, price wording.
-- [Tools](tools.md): read for checkers and platform copy fields.
-- [Sources](sources.md): read to trace any tagged fact.
+- [Template](templates/copy-deliverable.md): read to structure a submission.
+  [Rimal captions](examples/rimal-instagram-captions.md): captions.
+  [Daleel ads](examples/daleel-search-ads.md): a search matrix.
+- [Sahaab page](examples/sahaab-landing-page.md): medical copy.
+  [Tharwa article](examples/tharwa-article.md): dated tax content.
+- [Rimal emails](examples/rimal-ramadan-emails.md): a sequence.
+  [Rimal WhatsApp](examples/rimal-ramadan-whatsapp.md): templates.
+- [Daleel script](examples/daleel-video-script.md): a script.
+  [Copy assessment](templates/assessment-copy.md): write it;
+  [Daleel assessment](examples/assessment-copy-daleel.md): one done.
+- [Pre-handoff](checklists/pre-handoff.md): every submission.
+  [Claims check](checklists/claims-and-policy.md): copy with claims.
+  [Arabic review](checklists/arabic-review.md): anything with Arabic.
+Reference: [UAE](uae.md) (language, calendar, price wording),
+[Tools](tools.md) (checkers, copy fields), [Sources](sources.md) (trace a tag).
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md), [measurement](../measurement/SKILL.md),
 [specs](../platform-specs/SKILL.md), [AI search](../ai-search/SKILL.md),
-[industry playbooks](../industry-playbooks/SKILL.md),
-[video](../video-editing/SKILL.md), [media](../media-generation/SKILL.md),
-[out-of-home](../out-of-home/SKILL.md) for outdoor and screen copy,
+[industry](../industry-playbooks/SKILL.md), [video](../video-editing/SKILL.md),
+[media](../media-generation/SKILL.md), [out-of-home](../out-of-home/SKILL.md),
 [ElevenLabs](../elevenlabs/SKILL.md) for voice and audio.
