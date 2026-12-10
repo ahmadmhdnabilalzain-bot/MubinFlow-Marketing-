@@ -10,9 +10,11 @@ own the background's colour and the one look across versions.
 - Text must reach a contrast ratio of at least 4.5 to 1 against its
   background (normal size) or 3 to 1 for large text [S29]. The
   stricter level is 7 to 1 [S30].
-- Arabic strokes thin at the joins and dots. Use 7 to 1 for Arabic
-  body-size captions and 4.5 to 1 for large Arabic titles
-  [judgment]; this is stricter than the standard asks for large text.
+- One rule for Arabic [judgment]: body-size captions need 7 to 1;
+  large Arabic titles need 4.5 to 1 (the standard asks 3 to 1 for
+  large text, so this is stricter). Arabic strokes thin at the joins
+  and dots. English text keeps 4.5 to 1 (body) and 3 to 1 (large).
+  Name the size class of every line before you read its ratio.
 - A coloured background behind coloured text fails fastest: warm
   look on warm text, teal on green. Test the pair after the grade.
 
@@ -46,6 +48,8 @@ own the background's colour and the one look across versions.
 ## Worked example (fixture)
 
 Sahaab Skin Clinic Arabic title in cream on a warm-graded wall. The
-graded wall samples at luminance giving 3.9 to 1 for large text, below
-the 7 to 1 working level for Arabic. A soft window darkens the wall by
-5 points, giving 7.4 to 1 [S30]. Skin and the cream do not move.
+title is large text, so the rule is 4.5 to 1. The graded wall gives
+3.9 to 1: it fails. A soft window darkens the wall by 5 points,
+giving 5.1 to 1: it passes. Had the line been body-size Arabic, the
+bar would be 7 to 1 and 5.1 would fail. Skin and the cream do not
+move. Re-measure at three moments and keep the worst.

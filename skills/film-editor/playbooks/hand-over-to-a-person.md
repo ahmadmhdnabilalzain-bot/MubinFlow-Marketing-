@@ -88,6 +88,13 @@ in a render. The return has 431 frames: s05's out is one frame short, and
 the sound would drift from frame 240 on. You return it with the frame
 numbers; the person fixes the out point.
 
+Return check, always with the frame total: the returned timeline is
+the film's total in frames at its rate (the fixture: 432 at 24 fps),
+and each row's in and out equals the lock list. A total one frame
+short is found by listing the rows whose out is early. You need no
+Premiere version for a file nobody opens as a project; ask the
+person's version only for a project file they will build.
+
 ## Failure modes
 
 - No loss list: the person finds the missing titles at the deadline.

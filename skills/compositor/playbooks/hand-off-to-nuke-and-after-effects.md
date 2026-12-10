@@ -23,6 +23,11 @@ what comes back so the work is repeatable and checkable.
   Content-Aware Fill modes: Object (moving objects), Surface, Edge
   blend; Lighting Correction strengths Subtle, Moderate, Strong [S38];
   its result is a fill layer to be checked, never a finished patch.
+  Brief the mode, do not leave it to the freelancer: a pole, wire or
+  person crossing the shot is a moving object, so brief Object with
+  Lighting Correction on (Subtle first, Moderate if the light drifts);
+  Surface only for a still area such as a blank wall or floor patch
+  [judgment from S38]. Ask for the fill layer to be returned.
 - **Mocha Pro**: planar tracking, roto, removal and PowerMesh warp
   tracking; works as a plug-in in After Effects, Nuke (OFX), Fusion
   (OFX) and others, or standalone [S34]. Choose when the track is the

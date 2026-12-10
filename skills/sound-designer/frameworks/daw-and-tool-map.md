@@ -64,6 +64,21 @@ Hand-over line (copy to the pass):
 > one-line note of what changed. Check on return: loudness,
 > true peak, transcript, hand-over names.
 
+Filled example (fixture), sonic logo plus a batch of 24 versions:
+
+> Hand-over: Logic session for the Rimal logo sting; Reaper batch for
+> 24 language versions. Source: stems `voice_ar`, `music`, `sfx`,
+> 48 kHz 24-bit, start at 0, named per the stems list. Task: finish
+> the 3-second logo in Logic; render the 24 versions in Reaper from
+> the one mix. Target: -16 LUFS plus or minus 1.5, -2 dBTP, 30 s.
+> Do not change: voice level, cue frames 0, 72, 690. Return: WAV
+> stems plus the mixdown and a one-line note of what changed. Check
+> on return: loudness, true peak, transcript, hand-over names.
+
+For a picture-locked mix of foley and dialogue, name Fairlight or
+Pro Tools in the first line instead. Say in the pass: "I open no
+DAW; a person runs this session."
+
 ## Checking the returned session
 
 1. Stems arrive named, at the right rate and depth, aligned at 0.

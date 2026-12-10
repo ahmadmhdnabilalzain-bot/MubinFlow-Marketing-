@@ -38,8 +38,11 @@ an application you cannot open. Control names per application are in the
   client's team already knows.
 - How you get the same: a locked cut in the suite is a stack of tracks of
   clips with source ranges, the model OTIO shares [S7][S8]. Write it as
-  OTIO, CMX3600 EDL or FCPXML [S19]; a Premiere user imports an EDL or
-  FCPXML. Sequence-per-version becomes one timeline file per version,
+  OTIO, CMX3600 EDL or FCPXML [S19]. Which of these Premiere imports,
+  and in which version, is [unverified] (S27 was not read): ask the
+  person with the seat to confirm the form before sending, and offer
+  more than one (EDL for cuts, FCPXML or OTIO if their import takes
+  it). Sequence-per-version becomes one timeline file per version,
   named by the version rule (`..._v2`).
 - What does not come: a native Premiere project file; Essential Graphics
   templates; Dynamic Link; markers beyond the lock list. Say so in the

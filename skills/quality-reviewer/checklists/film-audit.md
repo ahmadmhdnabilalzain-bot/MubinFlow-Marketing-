@@ -18,7 +18,10 @@ input. An item with no input is never `pass`.
 - [ ] Captions exist for every spoken piece; a sidecar file where the
   sheet names one.
 - [ ] No flash frames, no undeclared black or frozen frames.
-- [ ] Nothing flashes more than three times in any second.
+- [ ] Nothing flashes more than three times in any second: read on
+  the source or a frame-by-frame export; on a flattened export or a
+  stills viewer write `not checked: flash limit` with the owner (film
+  editor), never `pass`.
 
 ## Viewer
 - [ ] Every question is cited with sureness and times, or held.

@@ -26,6 +26,24 @@ settle; or the pass says `viewer-or-person`.
   date and white level. A screen not calibrated within 6 months, or
   with no report, cannot settle a close call [judgment].
 
+## Calibration request (paste to the person)
+
+> We need your help to check one thing on screen. Please use a
+> monitor set to D65 white and BT.1886 (about gamma 2.4 [unverified]),
+> calibrated within six months, with its report to hand (model, date,
+> white level). Sit in a dim room with neutral grey walls and no
+> window glare on the screen; turn off eco, night and true-tone modes.
+> Play the file we sent (not a screen recording). Then tell us, per
+> line: device, brightness, place, timecode, what you see. The room
+> follows BT.2035 [S25]; its figures are [unverified].
+
+## Claims seen on screen
+
+A skin result, a clearer-skin look or any medical claim is not a
+colour call. Send it to the client's named claims signer (in the
+fixture, Dr Reem) through the Creative Director, with `compliance`
+copied; never settle it in the grade.
+
 ## The phone check (always)
 
 1. Play the master (not a screen recording) on one iPhone and one

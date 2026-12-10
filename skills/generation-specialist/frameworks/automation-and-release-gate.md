@@ -23,8 +23,15 @@ person builds anything outside the host and releases anything public.
 
 1. Plan: the signed `generation-plan` is the only input. A change to a
    model, a field or a total is a new plan version, signed again.
-2. Queue: one request per asset, submitted in `after` order, in a pool no
-   bigger than the account's concurrency, so the queue limit is never hit
+2. Price the batch before the first request: total the estimate of
+   every asset in the run (attempts included), compare with the money
+   reserved for the piece, then queue. Over the reserve: queue none,
+   cut the batch or ask the Creative Director for the difference. A
+   40-picture batch is priced as 40 estimates, not asked of the host
+   one at a time.
+   Queue: one request per asset, submitted in `after` order, in a
+   pool no bigger than the account's concurrency, so the queue limit
+   is never hit
    [S32][S33]. Every request carries an idempotency key built from the plan
    id, asset id and attempt number, so a retry makes no second charge
    [S16]. Rate-limited (429) requests wait `Retry-After` and resubmit with
