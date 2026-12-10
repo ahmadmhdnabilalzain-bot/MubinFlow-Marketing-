@@ -115,8 +115,9 @@ viewers are. Viewer geography is not in the public API.
   [measured].
 - `videos:batchGetStats?id=...&part=statistics` answered 200 with
   `viewCount`, `likeCount`, `commentCount` per id [measured]; no
-  `favoriteCount`. Its reference page was not read; confirm
-  parameters before building on it [S23].
+  `favoriteCount`. Its reference page was read on 2026-12-10: up to
+  50 ids and its own quota bucket (see
+  [YouTube quota](youtube-quota.md)) [S23].
 - A channel with an empty uploads playlist: no public films, or
   an invalid channel. Say "no public uploads read".
 - Reporting an engagement rate with a rounded subscriber figure
