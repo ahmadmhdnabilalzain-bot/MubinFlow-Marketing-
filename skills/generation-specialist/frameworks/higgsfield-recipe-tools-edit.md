@@ -1,0 +1,75 @@
+# Recipe: Higgsfield editing tools, motion transfer, finishing, audio
+
+Verified: 2026-12-10
+
+Use when a shot is nearly right (edit it), a performance must move a
+character (transfer), a file must be bigger or reframed, or a voice must
+be changed. Facts: `docs/benchmarks/higgsfield/video-tools-and-editing.md`,
+`image-tools-and-studios.md`, `audio-models.md` [S92]; samples:
+`samples-video-tools*.md` [S89]; our comparisons:
+`docs/benchmarks/higgsfield-tools.md`.
+
+## Motion transfer and replacement (Genjutsu, Isekai, Restyle)
+
+- Inputs: one source video (4 to 30 s) and images of what goes in (up to
+  49 for motion control, 30 for replace, 10 people for Isekai); 480p to
+  1080p. Consent: photos of people only with their agreement, on file.
+- Prompt moves in the best clips: "Replace ONLY the main character in the
+  original video with the character in @Image 1" (reference tag);
+  full replacement of face, hair, body, clothing and accessories
+  ("leave none of the original"); preserve choreography, camera motion
+  and props; lock the background actors and lighting; "keep identity
+  across wide and close angles"; frame-by-frame sync of motion; retain
+  the art style when the source is 3D or 2D (do not make it
+  photoreal) [S89].
+- Filled example: "Replace only the barista in the video with the woman
+  in @Image 1: face, hair, body proportions, apron. Keep the other
+  customer, the counter, the light and the camera move exactly. Keep her
+  identity in every cut. Keep the original sound."
+- Faults: finger warping on fast hands; a black frame at a transition;
+  hand and prop clipping; light shifts between shots (shader look in
+  stylised clips). Fix: shorter clips, fewer fast hand moves, one
+  replacement at a time.
+- Pick when: a performance we hold moves our character; a product swap
+  in a locked shot. Never for: people without consent.
+
+## Editing Room (clips 0.5 to 30 s)
+
+- Edit: say what changes and what stays; draw a box (fractions of the
+  frame) round the sign you want gone. Relight: place 1 to 4 lights or
+  give an image; nudge brighter, darker, warmer, cooler. Camera move: a
+  move preset or an angle (azimuth, elevation, shot size); `edit` render
+  stays closer to the clip.
+- Order: try the edit before a redo; keep the original and the edit as
+  proof. If the edit changes the face or the hands, redo the shot.
+
+## Enlarge, frame rate, HDR, reframe
+
+- Topaz video (1080p or 2160p) after acceptance; FPS Boost (ByteDance or
+  Topaz) for smoother motion; Hyperion SDR to HDR; Reframe to 9:16 with
+  an anchor frame. Check each shot for flicker (two of three viewed Topaz
+  films flickered). Topaz image: Standard V2 or High Fidelity V2, creativity
+  low, face enhancement off unless a person checks the face.
+
+## Cut-out and relight of stills
+
+- Image Background Remover and the transparent-background options of
+  GPT Image 2.6, Seedream and Nano Banana 3: test on the real product
+  (edge, shadow, glass); no public proof exists [S92][judgment].
+- Outpaint to a new ratio; FLUX.2 Pro Outpaint to widen by pixels.
+
+## Voice and sound
+
+- ElevenLabs direct for brand voice-over and Arabic; Eleven v4 dialogue
+  for several speakers; Seed Audio 1.5 for stems, translation and
+  dubbing (Arabic listed, untested); Music v2.5 with `force_instrumental`
+  for a bed. Listen to every Arabic output with a native speaker.
+- Name sound in the video prompt (5.6 against 3.4 on sound where named) and
+  add the bed after the picture is accepted.
+
+## Lip-sync and talking heads
+
+- Intone (one or two characters, voices 2 to 30 s, up to five shots) and
+  Sync Lipsync 3 (segments, speaker detection). Arabic mouth shapes have
+  no public sample: run one proof clip and check mouth, teeth and the
+  throat sounds before a plan relies on it.

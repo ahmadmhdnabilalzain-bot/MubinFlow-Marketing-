@@ -1,0 +1,77 @@
+# Recipe: MAGI-2, MiniMax H3, Kling Turbo, Veo, FLUX, Grok, Wan
+
+Verified: 2026-12-10
+
+Use when the job is not the Seedance or Happy Wan kind: a stylised
+piece (shadow, paper, ink), a drone walk-through, a short sound-led
+shot, a storyboard. Facts: `docs/benchmarks/higgsfield/video-other-models.md`
+[S92]; samples: `samples-other-video.md` [S89]. Where a model has one
+or two public samples the entry says so: treat those as hints and prove
+with a test clip.
+
+## MAGI-2 (10 samples viewed)
+
+- Settings: 1080p only, 4 to 30 s, sound on, `seed` for a repeat,
+  `enhance_prompt` off for exact wording; references up to 10 images.
+- Moves seen: background shadow silhouettes for combat (hides body
+  deformation); static calm close-ups against wide action; one
+  accent colour on one prop (a red yarn linking beats); references for
+  faces; "snappy held poses on twos, quick transitions on ones" for 3D
+  animation pacing; clear limb roles so the silhouette reads [S89].
+- Fault: mild clipping of legs and thin props; slides on soft ground.
+- Pick when: a repeatable seed at 1080p. Never for: a draft.
+
+## MiniMax H3 (10 samples viewed)
+
+- Settings: 2K, 4 to 15 s, batch 1 to 4; first and last frame.
+- Moves seen: a palette lock ("sepia monochrome with one deep crimson
+  accent"); material rules for 2D-in-3D paper cut-outs ("flat cut-out
+  figures, no 3D rendering"); shot windows (SHOT 1, 0 to 2 s) with hard
+  cuts; tactile materials (torn layered paper, letterpress) [S89].
+- Filled example (10 s, fictional): "Palette lock: cream paper, charcoal
+  line, one copper accent. All figures are flat paper cut-outs with
+  torn edges; nothing is rendered in 3D. SHOT 1, 0 to 3 s: a cut-out
+  barista slides a cut-out cup across a cut-out counter; hard cut.
+  SHOT 2, 3 to 6 s: close, the cup steams as three paper wisps.
+  SHOT 3, 6 to 10 s: wide, the counter fills with cut-out cups, one
+  copper. Sound: paper rustle, a soft bell. No words."
+- Faults: warping where tiles multiply; feet clipping planks; a box
+  floating on landing. Keep multiplication small and slow.
+
+## Kling 3.0 Turbo and Hailuo (drone and tour shots)
+
+- Turbo (6 samples): 720p or 1080p, 3 to 15 s, one start frame. The
+  strong property-style prompts described an FPV flight step by step:
+  "descends along the facade, levels at head height, glides over the
+  pavement past guests, flies through the glass entrance", a 14 mm
+  lens, a steady horizon, warm interior light against cool blue-hour
+  exterior [S89].
+- Use for: walk-throughs of a real place only when the start frame is
+  the real photograph; label the clip as an illustration.
+- Fault: flicker on candle highlights; a stray artefact in a corner.
+
+## Veo 3.1 (1 sample)
+
+- 4, 6 or 8 s, 16:9 or 9:16, one start image. The one viewed prompt began
+  "No subtitles. No captions. No music.", held a steady eye-level
+  medium-wide shot, named the golden-hour light and a natural soundscape
+  (water on the hull, fabric in a breeze) [S89].
+- Pick when: a short shot whose sound matters. Fault: stiff arm.
+
+## FLUX 3 Video (2 samples)
+
+- A trailer prompt named place and time ("Long Beach, pre-dawn"), a
+  teal and steel grade, 35 mm grain, an anamorphic feel, and paired each
+  camera move with a sound cue per time segment [S89].
+- Fault: morphing on car door geometry. Pick when: ordered storyboard
+  frames or a continuation.
+
+## Grok Video 1.5 Lite (2 samples), Wan 3.0 (1), Gemini Omni (0)
+
+- Grok Lite: a start frame plus a named retro look (90s cel animation,
+  VHS grain), motion isolated to small parts (pupil reflection, hair
+  strands), two-tone light. Fault: micro-zoom barely visible.
+- Wan 3.0: the one sample named stadium floodlights with mist, a
+  character's proportions and "low-angle action tracking, quick cuts".
+- Gemini Omni Flash: no public sample found; use the facts file and a
+  proof clip before a plan names it.

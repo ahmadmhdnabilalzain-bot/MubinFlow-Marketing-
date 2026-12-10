@@ -150,6 +150,15 @@ Frameworks:
 - [Film prompts](frameworks/film-prompt-anatomy.md): read to structure a clip.
 - [Sample patterns](frameworks/sample-patterns.md): read for the bar set by
   the best public films and the plan of a long sequence.
+- [Higgsfield index](frameworks/higgsfield-index.md): read to pick a model
+  or tool; then its recipe:
+  [Seedance](frameworks/higgsfield-recipe-seedance.md),
+  [Happy Wan](frameworks/higgsfield-recipe-happy-wan.md),
+  [Cinema and Kling](frameworks/higgsfield-recipe-cinema-kling.md),
+  [other video](frameworks/higgsfield-recipe-other-video.md),
+  [pictures](frameworks/higgsfield-recipe-pictures.md),
+  [tools](frameworks/higgsfield-recipe-tools-edit.md),
+  [piece types](frameworks/higgsfield-recipe-piece-types.md).
 - [Camera words](frameworks/camera-and-motion-words.md): read to write a move.
 - [Reference roles](frameworks/reference-roles.md): read before attaching one.
 - [Fault catalogue](frameworks/fault-catalogue.md): read to name a fault.

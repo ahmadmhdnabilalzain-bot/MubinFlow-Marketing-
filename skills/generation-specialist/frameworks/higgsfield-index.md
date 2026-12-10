@@ -1,0 +1,50 @@
+# Higgsfield: pick the model, then the recipe
+
+Verified: 2026-12-10
+
+Read this first when a plan row names a Higgsfield model or tool. It
+routes to one recipe per family. Facts for each model (modes, inputs,
+ranges, price, "pick when", "never for") live in
+`docs/benchmarks/higgsfield/` [S92]; samples with shot lists are beside
+them [S89]. The bar is the owner's reference film
+(https://higgsfield.ai/s/d1NjFzX9VVY) and
+[sample patterns](sample-patterns.md).
+The vendor's own repository recipes are in the
+[cookbook](higgsfield-cookbook.md) (parts 1 to 4); this folder adds
+only what the live catalogue and the public samples show and flags where
+they differ.
+
+## Pick the model
+
+- Real product or person held true, up to 30 s, with sound, edit or
+  extend: Seedance 2.5 ([recipe](higgsfield-recipe-seedance.md)).
+- 30 to 45 s, six to nine shots, one cast, one pass: Happy Wan
+  ([recipe](higgsfield-recipe-happy-wan.md)).
+- Camera body, lens, era, light and grade by menu: Cinema Studio 4.0 or
+  3.5; keyframes in order or held elements: Kling 4.0; motion transfer:
+  Kling 3.0 Motion Control or Genjutsu
+  ([recipe](higgsfield-recipe-cinema-kling.md)).
+- A seed that repeats at 1080p, shadow or paper looks, drone tours,
+  short sound-led clips: MAGI-2, MiniMax H3, Kling Turbo, Veo 3.1
+  ([recipe](higgsfield-recipe-other-video.md)).
+- Any still: GPT Image 2.6 by default; Soul 2.0 only for a new
+  photoreal person; Seedream 5.5 for sheets and strict edits; Recraft
+  only for vectors ([recipe](higgsfield-recipe-pictures.md)).
+- Fix, move, relight, enlarge, reframe, swap, voice, lip-sync:
+  [tools recipe](higgsfield-recipe-tools-edit.md).
+- By piece type: [piece types](higgsfield-recipe-piece-types.md).
+
+## Rules that hold for every model
+
+1. Mode first, then settings, then the prompt; settings are fields, not
+   words (ratio, resolution, duration, sound).
+2. Draft cheap, finish once: 480p drafts where offered; one proof shot
+   before a long sequence.
+3. Name the sound; name what must not appear; no words, logos or Arabic
+   from a model.
+4. Write the design as visible parts and repeat it; reference roles
+   named; compare first and last frame to the reference.
+5. Never use Flash, Lite, Mini, Draft or Auto on a client shot.
+6. Say "not proven" where the pages disagree (Seedance 2.5 and 4K) and
+   test before promising.
+7. A model with one or two public samples is a hint, not a ranking.
