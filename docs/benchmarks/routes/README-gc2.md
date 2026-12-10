@@ -19,7 +19,10 @@ a native speaker (LEDGER 4cx).
 | G17 | Route with a limit | `g17-two-to-five-people-contact-crowds.md` |
 | G18 | No route yet | `g18-mascot-across-clips.md` |
 | G19 | Route with a limit | `g19-long-films-60s-or-more.md` |
-| G20 | Limit (voice); none (lip-sync) | `g20-arabic-gulf-voice-and-lipsync.md` |
+| G20 | Split, see file | `g20-arabic-gulf-voice-and-lipsync.md` |
+
+G20 is split: Gulf voice is a route with a limit; Arabic lip-sync is no
+route yet.
 
 ## How the verdicts were set
 
