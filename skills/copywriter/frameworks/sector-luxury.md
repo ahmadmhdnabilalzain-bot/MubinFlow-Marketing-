@@ -77,7 +77,7 @@ and values it done with taste.
   (Ramadan, Eid, gifting); English leads for international tourist
   and travel-retail copy. Decide from the client's customer mix.
 - **Register:** elevated MSA with a warm, formal Gulf note; no
-  slang; no translation-smell ([Arabic craft](../arabic-craft.md)).
+  slang; no translation-smell ([Arabic craft](arabic-craft.md)).
 - **Transcreate the idea:** the English line "Time, kept well" is not
   translated word for word; write what the Arabic reader would call
   it, for example الوقت حين يُصنع بإتقان (time, made with mastery)

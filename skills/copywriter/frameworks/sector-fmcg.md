@@ -48,7 +48,7 @@ Arabic written for the moment [judgment].
 3. **Nutrition and health words.** "No added sugar", "high in
    protein", "natural" are claims that need the formula, test or
    standard behind them (see
-   [policy-safe wording](../policy-safe-wording.md) and compliance
+   [policy-safe wording](policy-safe-wording.md) and compliance
    `food-supplements-cosmetics.md`). Never write cures, treats or
    prevents.
 4. **Taste and quality words** (fresh, creamy) are fine when the
@@ -82,7 +82,7 @@ more; the mix differs by supermarket and emirate [judgment].
   protection for the Arabic requirement. For campaign lines, lead in
   the language of the main shopper group.
 - **Register:** simple Gulf-friendly MSA on pack; Khaleeji only in
-  campaign lines the brand sheet allows ([Arabic craft](../arabic-craft.md)).
+  campaign lines the brand sheet allows ([Arabic craft](arabic-craft.md)).
 - **Transcreate for the moment:** the English "Milk every day" becomes a
   line about the daily family habit in Arabic, not a literal line.
 - **Other languages:** ask the strategist for the language plan; this

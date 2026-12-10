@@ -92,8 +92,7 @@ Playbooks:
 - [Arabic](playbooks/arabic-copy-and-transcreation.md): read for any Arabic.
 - [Products](playbooks/product-descriptions.md): read when writing store copy.
 - [Edit and check](playbooks/edit-proof-self-check.md): read before submitting.
-- [Assess a client](playbooks/assess-new-client.md): read when the brief is
-  signed and the agency assesses a new client.
+- [Assess a client](playbooks/assess-new-client.md): read for a new client.
 Frameworks:
 - [Customer voice](frameworks/voice-of-customer.md): read when mining wording.
 - [Awareness](frameworks/awareness-stages.md): read when setting the opening.
@@ -112,24 +111,24 @@ Frameworks:
   finance, comparisons.
 - [Testing](frameworks/testing-copy.md): read when proposing or reading a test.
 - [Editing](frameworks/editing-passes.md): read when revising a draft.
-- [House style](frameworks/british-house-style.md): read when fixing English
-  style.
+- [House style](frameworks/british-house-style.md): read to fix English.
 - [Machine marks](frameworks/machine-text-marks.md): read when cleaning a draft.
 - [Transcreation](frameworks/localisation-transcreation.md): read to localise.
 - [Arabic craft](frameworks/arabic-craft.md): read to write or check Arabic.
-- [Sectors](frameworks/sectors/README.md): read when the client's sector is
-  real estate, government, luxury, hospitality or FMCG.
+- Sector craft, load the client's sector:
+  [real estate](frameworks/sector-real-estate.md),
+  [government](frameworks/sector-government.md),
+  [luxury](frameworks/sector-luxury.md),
+  [hospitality](frameworks/sector-hospitality.md),
+  [FMCG](frameworks/sector-fmcg.md).
 Template, examples, checklists:
 - [Template](templates/copy-deliverable.md): read when structuring a submission.
 - [Rimal captions](examples/rimal-instagram-captions.md): read for captions.
 - [Daleel ads](examples/daleel-search-ads.md): read when you need a search
   matrix.
-- [Sahaab page](examples/sahaab-landing-page.md): read when you need medical-
-  limit page copy.
-- [Tharwa article](examples/tharwa-article.md): read when you need dated tax
-  content.
-- [Rimal emails](examples/rimal-ramadan-emails.md): read when you need an
-  email sequence.
+- [Sahaab page](examples/sahaab-landing-page.md): read for medical-limit copy.
+- [Tharwa article](examples/tharwa-article.md): read for dated tax content.
+- [Rimal emails](examples/rimal-ramadan-emails.md): read for an email sequence.
 - [Rimal WhatsApp](examples/rimal-ramadan-whatsapp.md): read for templates.
 - [Daleel script](examples/daleel-video-script.md): read when you need a script.
 - [Copy assessment](templates/assessment-copy.md): read to write it.

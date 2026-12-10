@@ -5,7 +5,7 @@ Verified: 2026-12-10
 Use for service copy, awareness campaigns, occasion messages and
 entity social copy for a federal, local or semi-government client.
 Skip for a private firm that merely sells to government (see
-[claims](../specificity-proof-claims.md) and its own sector). The
+[claims](specificity-proof-claims.md) and its own sector). The
 example entity is fictional: Madar Municipal Services.
 
 ## What the client buys
@@ -78,7 +78,7 @@ entity's audience data.
   English into Arabic for official lines.
 - **Register:** formal MSA for notices, forms, laws and fees; a
   softer MSA with Gulf warmth for awareness social posts; dialect only
-  where the entity's brand sheet allows it ([Arabic craft](../arabic-craft.md)).
+  where the entity's brand sheet allows it ([Arabic craft](arabic-craft.md)).
 - **Terms of art:** use the entity's established Arabic names for
   services and bodies; ask the Arabic Language Editor to confirm each.
   Example: خدمة تجديد تسجيل المركبة (vehicle registration renewal)

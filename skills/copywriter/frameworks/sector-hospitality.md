@@ -71,7 +71,7 @@ iftar and suhoor buyers are largely resident and local.
   campaigns; English leads for international travel and OTA-adjacent
   copy. Write both as full pieces.
 - **Register:** welcoming MSA with Gulf warmth for social; plain MSA
-  for terms and rules ([Arabic craft](../arabic-craft.md)).
+  for terms and rules ([Arabic craft](arabic-craft.md)).
 - **Ramadan wording:** greet from the announcement; phrase iftar and
   suhoor with the term the market uses, for example إفطار رمضاني
   (Ramadan iftar) and سحور (suhoor) [unverified]. No daytime food

@@ -57,7 +57,7 @@ can check, and one emotional line, in that order [judgment].
    "risk-free" about rent, yield or capital gain. Use "indicative" and
    name the basis ("based on 2025 rents in the building, per the
    developer's sheet"). See
-   [policy-safe wording](../policy-safe-wording.md).
+   [policy-safe wording](policy-safe-wording.md).
 6. **The permit line is part of the copy.** The permit number, the QR
    code and the company name occupy space; plan the layout and word
    count around them, not after (compliance
@@ -88,7 +88,7 @@ mix in the brief, then write each as its own piece.
   copywriter's taste.
 - **Register:** light MSA for brochures and legal lines; Gulf warmth
   only in social and WhatsApp copy, per the `arabic-brand-sheet`
-  ([Arabic craft](../arabic-craft.md)).
+  ([Arabic craft](arabic-craft.md)).
 - **Transcreate, do not convert:** "Live by the water" becomes an
   Arabic line about the view and the family, not a word-for-word:
   عيشوا على الواجهة المائية (live on the waterfront) [unverified].
