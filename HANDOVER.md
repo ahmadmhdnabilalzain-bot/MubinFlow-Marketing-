@@ -189,7 +189,10 @@ five new shared packs are briefed in `new-packs.md`. Later, in
 order: performance-lead, platform-specs, sector creative craft,
 compliance (collects every worker's rule findings), then one links
 unit. The environment's network is open to the public web (owner
-approved, 2026-12-10). With dependencies
+approved, 2026-12-10). Facts the first workers could not open go to
+three verify units (`mastery-verify.md`) on the same `mb-*` branches.
+About 36 sessions can run at once; finished ones are archived to make
+room. With dependencies
 installed (`pnpm install`), all 445 tool tests pass here.
 
 **FINAL STATE AT THE MOVE (2026-12-07, 11:00 UTC). This block
