@@ -68,6 +68,9 @@ general facts and keep only their role-specific consequences.
   launches, shoots or deliveries, or when Ramadan hours matter.
 - [Media and platforms](media-platforms.md): read when choosing
   channels or judging a Western playbook against UAE use.
+- [Retail and delivery platforms](retail-and-delivery-platforms.md):
+  read when a client sells through food, grocery or marketplace apps,
+  or a plan must say who owns the shopper relationship.
 - [Buying behaviour](buying-behaviour.md): read when designing an offer,
   checkout, payment option, delivery promise or review strategy.
 - [Business landscape](business-landscape.md): read when the client is
@@ -75,6 +78,12 @@ general facts and keep only their role-specific consequences.
 - [Geography](geography.md): read when targeting locations, writing
   place names in Arabic or English, or handling addresses.
 - [Money](money.md): read when showing prices, VAT or currency.
+- [Arabic address forms](arabic-address-forms.md): read when writing
+  Arabic "you", titles, names or CRM greetings for a Gulf audience.
+- [Arabic web typography](arabic-web-typography.md): read when choosing
+  or setting an Arabic font, or checking a font licence.
+- [Phone numbers](phone-numbers.md): read when a form, list or import
+  holds UAE phone numbers.
 - [Tone and imagery](tone-imagery.md): read when writing or reviewing
   copy, visuals, video or influencer briefs, with right and wrong
   examples.

@@ -1093,3 +1093,356 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: paid promotion box; creator and brand answer for local
   disclosure law
+
+## S127
+- title: OpenAI Ad policies (v1.8)
+- publisher: OpenAI
+- url: https://openai.com/policies/ad-policies/
+- published: 2026-12-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: barred and gated ad categories, US-only health, finance and legal,
+  housing and jobs, destination rules, placement
+
+## S128
+- title: Microsoft Advertising: what's new, November 2026
+- publisher: Microsoft Advertising
+- url: https://about.ads.microsoft.com/en/blog/post/november-2026/put-ai-to-work-engaging-customers-in-more-places-whats-new-in-microsoft-advertising-this-november
+- published: 2026-11-19
+- retrieved: 2026-12-10
+- tier: P
+- supports: ads in Bing AI Overviews in all markets except China, Discover
+  markets, AI content label controls
+
+## S129
+- title: AI Content Labels (Campaign Management API)
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/advertising/guides/ai-transparency?view=bingads-13
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AdvertiserAILabel values, label cannot be cleared, detection signal
+
+## S130
+- title: Google Marketing Live 2025
+- publisher: Google (The Keyword)
+- url: https://blog.google/products/ads-commerce/google-marketing-live-2025/
+- published: 2025-05
+- retrieved: 2026-12-10
+- tier: P
+- supports: ads in AI Overviews expanding to desktop, ads coming to AI Mode
+
+## S131
+- title: Image link [image_link] (Merchant Center Help)
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/6324350?hl=en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI-generated images must keep IPTC DigitalSourceType metadata
+
+## S132
+- title: Product data specification (Merchant Center Help)
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/7052112?hl=en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: trained_algorithmic_media flag for AI titles and descriptions, AI
+  label note
+
+## S133
+- title: C2PA Technical Specification 2.5
+- publisher: Coalition for Content Provenance and Authenticity
+- url: https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html
+- published: 2026-10
+- retrieved: 2026-12-10
+- tier: P
+- supports: version 2.5 of October 2026, version history, c2pa.created
+  digitalSourceType rule
+
+## S134
+- title: Created using Generative AI (IPTC digital source type)
+- publisher: IPTC NewsCodes
+- url: http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia
+- published: 2024-10-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: trainedAlgorithmicMedia term, definition and modified date
+
+## S135
+- title: Advertising content guidelines launched
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/advertising-content-guidelines-launched/
+- published: 2026-10-17
+- retrieved: 2026-12-10
+- tier: P
+- supports: launch of the Advertising Content Regulation Guidelines, scope, call
+  centre 800900
+
+## S136
+- title: Mohammed bin Rashid issues Decree on regulation of advertisements in
+  Dubai
+- publisher: Dubai Media Office
+- url: https://www.mediaoffice.ae/en/news/2020/feb/25-02/mohammed-bin-rashid-issues-decree-on-regulation-of-advertisements-in-dubai
+- published: 2020-02-25
+- retrieved: 2026-12-10
+- tier: P
+- supports: Decree 6 of 2020: prior permission, authorities, banned locations,
+  removal, 30-day appeal
+
+## S137
+- title: Mada Media tops AED1.5bn in H1 2026 contracts
+- publisher: Dubai Media Office
+- url: https://mediaoffice.ae/en/news/2026/august/23-08/mada-media-tops-aed1billion-in-h1-2026-contracts
+- published: 2026-08-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: Mada Media role, contract value and asset count
+
+## S138
+- title: DMT tour for advertising companies of billboard sites
+- publisher: Department of Municipalities and Transport, Abu Dhabi
+- url: https://dmt.gov.ae/en/adm/Media-Centre/News/24May2024
+- published: 2024-05-24
+- retrieved: 2026-12-10
+- tier: P
+- supports: DMT organises billboard sites for advertising companies
+
+## S139
+- title: ZA06 Advertisement Permit (Road Ads)
+- publisher: Ras Al Khaimah Municipality
+- url: https://sanad.mun.rak.ae/docs/en/services-card-english-temp-30
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 16 working days, annual renewal, 15-day removal, fees
+
+## S140
+- title: Data protection laws (Digital UAE)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: PDPL summary: no processing without consent save listed cases
+
+## S141
+- title: What are the regulations for practising media activities in Oman
+- publisher: Oman Observer
+- url: https://www.omanobserver.om/article/1176517/oman/community/what-are-the-regulations-for-practising-media-activities-in-oman
+- published: 2025-09-14
+- retrieved: 2026-12-10
+- tier: S
+- supports: Gazette issue 1132, Articles 89 and 90, 144 articles
+
+## S142
+- title: Kuwait's new media law: a comprehensive overhaul
+- publisher: Al Tamimi and Co
+- url: https://www.tamimi.com/law-update/the-technology-issue-2026/articles/kuwaits-new-media-law-a-comprehensive-overhaul-of-the-media-regulatory-framework/
+- published: 2026
+- retrieved: 2026-12-10
+- tier: S
+- supports: Decree-Law 102 of 2026, Gazette 1811, entry into force, licensing,
+  disclosure, sanctions
+
+## S143
+- title: Licensing for providing advertising content through social media
+  platforms (Mawthooq)
+- publisher: General Authority for Media Regulation (Saudi Arabia)
+- url: https://gmedia.gov.sa/en/services/licensing-for-providing-advertising-content-through-social-media-platforms-trusted
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: service name and purpose; terms not visible to a plain fetch
+
+## S144
+- title: App Store Review Guidelines, 4.5.4
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/review/guidelines/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: push not for promotion without opt-in consent language and opt-out
+
+## S145
+- title: Notification runtime permission
+- publisher: Android Developers
+- url: https://developer.android.com/develop/ui/views/notifications/notification-permission
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: POST_NOTIFICATIONS permission on Android 13 and later
+
+## S146
+- title: Consent Mode (Clarity)
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-mode
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: consent enforcement for EEA, UK and CH from 31 Oct 2025
+
+## S147
+- title: WhatsApp Business Platform pricing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: service charge from 1 Oct 2026, 1,000 free, payment method, Business
+  Agent, AI providers policy
+
+## S148
+- title: Marketing messages overview (WhatsApp)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Cloud API marketing ends 13 Oct 2027, new accounts 13 Apr 2027
+
+## S149
+- title: Template categorization (WhatsApp)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: recategorisation without notice since 16 Apr 2025, rejection from 1
+  Dec 2026
+
+## S150
+- title: Ministerial Decision No. 243 of 2025 on the Electronic Invoicing System
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-no.-243-of-2025-on-the-Electronic-Invoicing-System.pdf
+- published: 2025-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: scope, exclusions, accredited service provider, credit notes,
+  agent and self-billing, record access
+
+## S151
+- title: Ministerial Decision No. 244 of 2025 on the Implementation of the
+  Electronic Invoicing System
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-No.-244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf
+- published: 2025-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: pilot 1 Jul 2026, phases by revenue, AED 50 million line, B2C
+  carve-out
+
+## S152
+- title: Ministerial Decision No. 197 of 2026 amending Decision No. 243 of 2025
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/wp-content/uploads/2026/10/Ministerial-Decision-No.-197-of-2026-–-Amending-Certain-Provisions-of-Ministerial-Decision-No.-243-of-2025-on-the-Electronic-Invoicing-System_En.pdf
+- published: 2026-10
+- retrieved: 2026-12-10
+- tier: P
+- supports: tax-group exclusion 24 months from 1 Jan 2027, 14 business days,
+  force 1 Oct 2026
+
+## S153
+- title: Ministry of Finance announces targeted amendments to eInvoicing
+  system decisions
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/
+- published: 2026-05-10
+- retrieved: 2026-12-10
+- tier: P
+- supports: provider appointment deadline moved to 30 Oct 2026, 1 Jan 2027 go-
+  live unchanged
+
+## S154
+- title: UAE Design System: accessibility guidelines
+- publisher: UAE Government (designsystem.gov.ae)
+- url: https://designsystem.gov.ae/guidelines/accessibility
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: National Policy for Digital Accessibility (TDRA, March 2024), who
+  it binds, WCAG 2.1 AA minimum, WCAG 2.2 note
+
+## S155
+- title: Digital Accessibility Statement
+- publisher: u.ae, the UAE Government portal
+- url: https://u.ae/en/Footer/Accessibility
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: government portal targets WCAG 2.1 and 2.2 level AA as a minimum
+
+## S156
+- title: UAE delays plan to charge businesses fees for playing copyrighted music
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2026/11/30/uae-delays-plans-to-charge-businesses-fees-for-playing-copyrighted-music/
+- published: 2026-11-30
+- retrieved: 2026-12-10
+- tier: S
+- supports: postponement of music fees, no new date, Ministerial Resolution
+  136 of 2026
+
+## S157
+- title: UAE introduces new music licensing regime
+- publisher: DLA Piper
+- url: https://www.dlapiper.com/en-gb/insights/publications/2026/07/uae-introduces-new-music-licensing-regime
+- published: 2026-07-20
+- retrieved: 2026-12-10
+- tier: S
+- supports: one licence is enough, sectors, exemptions, AI-only music not
+  licensable, 10 per cent cultural fund
+
+## S158
+- title: Collective Rights Management in the UAE: a new era for music right
+  protection
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/our-knowledge/publications/eyes-on-2026/articles/collective-rights-management-in-the-uae-a-new-era-for-music-right-protection/
+- published: 2026-01-23
+- retrieved: 2026-12-10
+- tier: S
+- supports: EMRA April 2025 and Music Nation June 2025 permits, Copyright Law
+  Arts 32 and 34, blanket licences
+
+## S159
+- title: About the Commercial Music Library
+- publisher: TikTok For Business
+- url: https://ads.tiktok.com/help/article?aid=10005905
+- published: 2025-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: businesses must use the Commercial Music Library for organic, ads
+  and branded content
+
+## S160
+- title: UAE Advertiser Permit: applicability for sole establishments only
+  (Part 2)
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/law-update/the-technology-issue-2026/articles/uae-advertiser-permit-applicability-for-sole-establishments-only-part-2/
+- published: 2026
+- retrieved: 2026-12-10
+- tier: S
+- supports: permit only for sole establishments, licence activities by
+  emirate, companies cannot apply
+
+## S161
+- title: A comprehensive regulatory framework for media content violations:
+  Cabinet Decision No. 42 of 2025
+- publisher: Clyde and Co
+- url: https://www.clydeco.com/en/insights/2025/05/uae-media-regulations-framework
+- published: 2025-05-29
+- retrieved: 2026-12-10
+- tier: S
+- supports: Table 1 licensing fines from AED 5,000, Table 2 content scale,
+  15-day grievance
+
+## S162
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2023-10-05
+- retrieved: 2026-12-10
+- tier: P
+- supports: contrast 4.5:1 (1.4.3), captions (1.2.2), audio description
+  (1.2.5), pause or stop (2.2.2), target size 24 px (2.5.8), images of text
+  (1.4.5), language (3.1.1, 3.1.2), animation from interactions AAA (2.3.3)

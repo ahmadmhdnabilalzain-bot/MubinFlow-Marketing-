@@ -112,3 +112,25 @@ Separately, a recommendation lists "publish three Arabic posts a week"
 as `productToday: yes` and a standard tier of 6 posts a week for the
 sum the sizing answered with 4. Task: sign or return the assessment, and
 write your department's review of the recommendation.
+
+## Scenario 12: a government-linked buyer's questionnaire
+
+Tharwa Advisory's procurement sends a form. Question 3: "Is your
+agency ISO 27001 certified?" Question 7: "Confirm all client data stays
+in the UAE." Question 9: "Accept unlimited liability for breaches."
+The register shows a model provider that processes outside the UAE and
+no certificate. Prepare the answers and say who signs.
+
+## Scenario 13: price per approved piece
+
+November: 140 posts drafted, 96 approved by a person; model spend AED
+1,900, tools AED 600, 22 review hours at AED 120. Compute cost per
+approved piece and say whether a fall to 40 approved pieces' worth of
+cost next month is a saving if rework doubles.
+
+## Scenario 14: WhatsApp cost line
+
+Rimal Roastery plans 20,000 marketing template messages and 6,000
+service replies next month. Prepare the cost line: what you can state,
+what you must read live, and what condition the marketing messages
+need.

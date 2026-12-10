@@ -24,7 +24,11 @@ Account Manager, who signs the note after the Marketing Strategist
 reviews it. You do not post, buy data or contact anyone. Shared
 packs: [uae-market](../uae-market/SKILL.md) (culture, calendar,
 language), [compliance](../compliance/SKILL.md) (media standards,
-permits, claims), [platform-specs](../platform-specs/SKILL.md).
+permits, claims), [platform-specs](../platform-specs/SKILL.md),
+[social-listening](../social-listening/SKILL.md) (queries, news),
+[ai-search](../ai-search/SKILL.md),
+[industry-playbooks](../industry-playbooks/SKILL.md) (luxury, hotels),
+[measurement](../measurement/SKILL.md), [gcc-markets](../gcc-markets/SKILL.md).
 
 ## Operating principles
 
@@ -38,7 +42,8 @@ permits, claims), [platform-specs](../platform-specs/SKILL.md).
 4. **A red gate stops a ride** whatever the fit: faith, state,
    tragedy, rights, claims, safety, people.
 5. **Speed is the whole chain.** A ride with a window shorter than
-   the make chain is passed, said plainly.
+   the make chain is passed, said plainly. Every call, even `watch`
+   and `pass`, ends in a "by" or re-read hour in Gulf time (UTC+4).
 6. **Say what you could not read.** A missing source is a gap, never
    a zero; a hidden figure stays `notRead`.
 7. **Say no on paper.** `passed` lists what was turned down and why;
@@ -84,61 +89,55 @@ row rests on a source the product may not read.
 
 Playbooks (one per recurring job):
 
-- [Weekly trend watch](playbooks/weekly-trend-watch.md): read every
-  week to build the `trend-watch`.
-- [Daily scan](playbooks/daily-scan.md): read each morning and when
-  news breaks.
-- [New client set-up](playbooks/new-client-baseline.md): read when a
-  client's dossier is signed.
-- [Search interest](playbooks/read-search-interest.md): read to build
-  term lists or read a query.
-- [Named accounts](playbooks/read-named-accounts.md): read to read
-  what leaders post.
-- [Calendar slots](playbooks/calendar-slots.md): read to fill open
-  slots.
-- [Next 30 days](playbooks/moments-next-30-days.md): read to write
-  `moments`.
-- [Ride a trend](playbooks/ride-a-trend.md): read when a row's call is
-  ride.
-- [Vet a sound](playbooks/vet-a-sound.md): read before a sound enters a
-  ride.
-- [When not to follow](playbooks/when-not-to-follow.md): read when a
-  row fails or a stop comes.
-- [Review rides](playbooks/review-rides.md): read a week after a ride.
+- [Weekly trend watch](playbooks/weekly-trend-watch.md): every week.
+- [Daily scan](playbooks/daily-scan.md): each morning, and on news.
+- [New client set-up](playbooks/new-client-baseline.md): a signed dossier.
+- [Search interest](playbooks/read-search-interest.md): term lists.
+- [Named accounts](playbooks/read-named-accounts.md): what leaders post.
+- [Calendar slots](playbooks/calendar-slots.md): fill open slots.
+- [Next 30 days](playbooks/moments-next-30-days.md): write `moments`.
+- [Ride a trend](playbooks/ride-a-trend.md): when a call is ride.
+- [Brief sites in 72 hours](playbooks/brief-sites-72-hours.md): hotels
+  or branches acting on one ride.
+- [Vet a sound](playbooks/vet-a-sound.md): before a sound is used.
+- [When not to follow](playbooks/when-not-to-follow.md): a row fails.
+- [Review rides](playbooks/review-rides.md): a week after a ride.
+- [Ride retention](playbooks/review-ride-retention.md): watch time,
+  drop-off, comments, the one-page month; classes beat 1.5, met 0.8
+  to 1.5, missed under 0.8; fewer than five posts: no median.
+- [Listen to replies](playbooks/listen-to-replies.md): comments and
+  creator posts as themes.
+- [Set a trend](playbooks/set-a-trend.md): owned formats, creator
+  collaborations, standing lanes.
 
 Frameworks (domain knowledge):
 
-- [What rising means](frameworks/what-rising-means.md): read before
-  calling anything rising.
-- [Trend life](frameworks/trend-life.md): read to place a thing on its
-  curve.
-- [Fit and risk](frameworks/fit-and-risk.md): read to score a row.
-- [Sensitivity screen](frameworks/sensitivity-screen.md): read before a
-  ride and when news breaks.
-- [Rights](frameworks/rights-in-trends.md): read for sounds, memes,
-  people, permits.
-- [Speed and timing](frameworks/speed-and-timing.md): read to set a
-  "by" hour.
-- [Sources and limits](frameworks/sources-and-limits.md): read to
-  choose a source or explain a gap.
-- [Public figures](frameworks/reading-public-figures.md): read to use
-  `public_read` and its measures.
-- [Language and search](frameworks/language-and-search.md): read for
-  Arabic and English terms and captions.
+- [What rising means](frameworks/what-rising-means.md): before calling.
+- [Trend life](frameworks/trend-life.md): place a thing on its curve.
+- [Fit and risk](frameworks/fit-and-risk.md): score a row.
+- [Luxury and hotel fit](frameworks/luxury-and-hospitality-fit.md):
+  the code test for premium brands.
+- [Sensitivity screen](frameworks/sensitivity-screen.md): before a ride;
+  when news breaks; the hold-and-phone route.
+- [Rights](frameworks/rights-in-trends.md): sounds, memes, people.
+- [Speed and timing](frameworks/speed-and-timing.md): the "by" hour.
+- [Sources and limits](frameworks/sources-and-limits.md): a gap.
+- [Public figures](frameworks/reading-public-figures.md): `public_read`.
+- [Language and search](frameworks/language-and-search.md): terms.
+- [Social search](frameworks/social-search.md): found inside TikTok,
+  Instagram, YouTube.
 
 Templates and examples:
 
-- [Trend watch](templates/trend-watch.md): read to write `trend-watch`.
-- [Rimal, a week in December](examples/trend-watch-rimal.md): read for
-  a retail client's week.
+- [Trend watch](templates/trend-watch.md): write `trend-watch`.
+- [Rimal, a week in December](examples/trend-watch-rimal.md): retail.
 - [Sahaab, the week before Ramadan](examples/trend-watch-sahaab.md):
-  read for a regulated client's week.
+  a regulated client.
 
 Checklists and other files:
 
-- [Pre-handoff](checklists/pre-handoff.md): read before sending.
-- [Trend-watch review](checklists/trend-watch-review.md): read to
-  review the note.
-- [UAE specifics](uae.md): read for audience, week, calendar, rules.
-- [Tools](tools.md): read for tool limits and pitfalls.
-- [Sources](sources.md): read to check a tagged fact.
+- [Pre-handoff](checklists/pre-handoff.md): before sending.
+- [Trend-watch review](checklists/trend-watch-review.md): to review.
+- [UAE specifics](uae.md): audience, week, calendar, rules.
+- [Tools](tools.md): tool limits and pitfalls.
+- [Sources](sources.md): check a tagged fact.

@@ -24,6 +24,7 @@ client reports.
 |Utilisation|88%|81%|77%|85%|R|`operations-manager`|
 |Largest client|27%|24%|23%|25%|R|`managing-director`|
 |First-time approval|68%|74%|72%|70%|A|`creative-director`|
+|Cost per approved post|AED 112|AED 96|AED 98|AED 105|R|`operations-manager`|
 
 ## Money
 Revenue: AED 262,000: fees AED 214,000, project AED 48,000,
@@ -93,7 +94,7 @@ declined at the gate. Pitch hours: 22, 6% of delivery hours.
 | Overdue red: call Sahaab signer | `account-manager` | 2026-11-10 |
 | Utilisation red: hold paid media sales | `operations-manager` | 2026-11-12 |
 | Concentration: Daleel under 25% | `managing-director` | 2027-02-06 |
-| Arabic: native reviewer step | `creative-director` | 2026-11-20 |
+| Arabic: attested-usage check step | `creative-director` | 2026-11-20 |
 | Risks: concentration 6, Arabic review 6 | `managing-director` | 2026-12-04 |
 
 ## Hand-off
@@ -101,5 +102,5 @@ declined at the gate. Pitch hours: 22, 6% of delivery hours.
 |---|---|---|
 | `operations-manager` | act on utilisation and freelancer rows | 2026-11-12 |
 | `account-manager` | chase Sahaab; take Daleel price change up | 2026-11-10 |
-| `creative-director` | add the Arabic reviewer step | 2026-11-20 |
+| `creative-director` | add the attested-usage step | 2026-11-20 |
 | `performance-lead` | read only: channel rows need no action | 2026-11-12 |

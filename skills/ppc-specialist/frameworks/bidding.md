@@ -51,6 +51,18 @@ below); platforms revise them, so re-check before quoting a client.
 - Evaluate after two conversion cycles or two weeks, whichever is
   longer; avoid several target changes inside one cycle [S20].
 
+## Budget-limited campaigns since 17 August 2026
+
+- Target CPA and Target ROAS campaigns limited by budget now bid toward
+  the stated target, not past it; the rollout finished 27 August 2026
+  [S118][S119]. Where a target sat above actual cost, delivery moves up to
+  it; spend still obeys the budget [S119].
+- Do this each month for such campaigns: compare target with the last 28
+  days' actual, and choose one of: keep the target and raise the budget;
+  lower the target to actual; or move to Maximise conversions [S118].
+  Set the target from [break-even](break-even.md) [judgment].
+- Google does not edit targets or budgets for you [S119].
+
 ## Meta
 
 - Significant edits (reset learning): any targeting or creative

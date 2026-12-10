@@ -34,6 +34,7 @@ export type {
 } from "./hf-types";
 export { ELEVEN_PRICES } from "./prices-eleven";
 export { fetchHttp } from "./http";
+export { GEMINI_RELAY_ENV, geminiRelay, viaRelay } from "./relay";
 export { Sheet } from "./sheet";
 
 const sleepReal = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -71,15 +72,22 @@ type Ready = Extract<Awaited<ReturnType<typeof prepare>>,
 async function make(o: GeneratingMediaOptions, client: string,
   p: Ready) {
   const r = p.request;
-  const k = await openKey(o.keys, p.adapter.provider);
+  // The Gemini relay holds the key for the Google adapters: none is
+  // opened here when it is set.
+  const relay = p.adapter.provider === "google" ? o.geminiRelay
+    : undefined;
+  const k = relay !== undefined ? { ok: true as const, key: "" }
+    : await openKey(o.keys, p.adapter.provider);
   if (!k.ok) return marketingRefuse("not-connected" as const, k.message);
   const refs = await readReferences(o.files, client, p.sheet);
   if (!refs.ok) return refs;
   const timeoutMs = o.timeoutMs ?? 600_000;
   const out = await p.adapter.generate({ client, key: k.key, timeoutMs,
     http: withTimeout(o.http ?? fetchHttp, timeoutMs),
+    ...(relay === undefined ? {} : { relay }),
     filmDelivery: o.filmDelivery ?? "inline", sleep: o.sleep ?? sleepReal,
     ceilings: o.ceilings ?? {},
+    ...(o.keepSeconds === undefined ? {} : { keepSeconds: o.keepSeconds }),
     references: refs.references }, r, p.sheet);
   if (!out.ok && out.code === "not-connected") {
     return marketingRefuse("not-connected" as const,

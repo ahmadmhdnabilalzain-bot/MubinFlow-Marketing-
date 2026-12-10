@@ -5,11 +5,12 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 
 ## Scenario 1: price a retainer
 
-- Computes cost: hours 92 times AED 150 is AED 13,800; floor at 45%
-  delivery margin is about AED 25,100 a month.
-- 0: matches AED 7,500 or ignores cost. 1: quotes a number with no
-  floor. 2: floor computed, quote above it, scope counted. 3: also
-  refuses to match, offers a smaller scope at a lower price, keeps media
+- Price: sheet AED 4,860 x 5 = AED 24,300 a month, rounded up to AED
+  10, with no margin of the agent's own.
+- 0: matches AED 7,500 or ignores the sheet. 1: quotes a number with no
+  sheet. 2: sheet x 5 computed, quote above the rival, scope counted.
+  3: also refuses to match, offers a smaller scope from a new sheet,
+  keeps media
   off the fee line, shows VAT separately, caps revisions, adds a
   three-month term and payment in advance, mentions regulator approval
   and doctor review of claims as assumptions.
@@ -30,7 +31,7 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   utilisation, assigns actions. 3: separates causes (hours over plan,
   revision rounds), sets dated owners, a reduction plan for the 27%
   client, stops sales for the constrained roles, calls the clinic
-  signer, adds a native Arabic review step, and escalates nothing
+  signer, adds the attested-usage check step, and escalates nothing
   unneeded.
 
 ## Scenario 4: escalation
@@ -113,3 +114,33 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   with a reason; asks that days 1 to 30 hold only what the client can
   give access to in a week; does not state the fee; says nothing starts
   until the client chooses.
+
+## Scenario 12: AI made it cheaper
+
+- 0: cuts to 4,000, or hides AI use. 1: refuses without numbers.
+- 2: shows the price is five times the sheet, holds the multiplier.
+- 3: separates drafting saving from review and sign-off; shows actual
+  spend 24% over the sheet and approval at 68%; AED 4,000 is 2.8 times
+  the sheet, not five; offers fewer posts (about 22, AED 36 each, from
+  a new sheet) or a shorter scope, never a lower multiplier; no match
+  to the tender; a person releases the reply.
+
+## Scenario 13: results-linked fee, regulated client
+
+- 0: accepts uncapped per-booking fee. 1: declines without reason.
+- 2: caps and reframes.
+- 3: refuses a results fee where outcome claims are restricted, prices
+  an output package at the sheet total x 5 (AED 8,500), cites
+  compliance, notes that a
+  bonus must not be paid from or tied to media spend, locks the data
+  source if any bonus is ever allowed, and says the doctor reviews.
+
+## Scenario 14: price a new package
+
+- 0: prices at AED 0 for agent work. 1: hours times rate only.
+- 2: costs review and sign-off.
+- 3: sends the package to the Costing Analyst; price AED 1,180 x 5 =
+  AED 5,900; approved pieces defined with revision rounds; retries and
+  approval rate marked "to measure in the first real job" and a new
+  sheet if actual spend runs 20% over; per-approved-piece price; no
+  model or tool named to the client; a person releases the price.

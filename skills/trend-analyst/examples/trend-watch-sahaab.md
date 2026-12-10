@@ -48,7 +48,8 @@ saying no. All figures are invented. Follows the
    - Risk: small. Claims: the doctor reviews every line.
    - Rights: cleared (no sound).
    - Call: calendar. Moves to the Ramadan plan: posts in weeks 2027-W03
-     to W05, ahead of the moon window.
+     to W05, ahead of the moon window. By Mon 2027-01-04 12:00 Gulf
+     time for the slot idea to be approved.
 2. What: a "doctor explains" reel format with a sketch of the skin on
    a whiteboard and no result shown.
    - Kind: format.

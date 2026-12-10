@@ -25,7 +25,8 @@ Table, one row per metric: metric | now | prior month | 12-month
 average | limit | status (G | A | R) | owner (agent id). Rows: revenue
 in AED thousand, delivery margin %, net margin %, cash in months of
 fixed cost, overdue above 45 days in AED thousand, utilisation %,
-largest client share %, first-time approval %.
+largest client share %, first-time approval %, cost per approved
+piece in AED (by output type, with its prior month).
 
 ## Money
 Revenue in AED: fees, project, pass-through, each shown apart.

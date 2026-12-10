@@ -72,8 +72,8 @@ Default level 1 until a person sets a wider one.
 ## Escalate
 - **Creative Director**: a level 1 finding the same day; a disputed
   level 2 or 3; the sheet for sign-off.
-- **Account Manager**: whatever only the client's reader can settle; a
-  missing sheet entry; a doubtful rule on dialect or claims.
+- **Account Manager**: whatever only the client can settle (its own names,
+  claims); a missing sheet entry; a doubtful rule on dialect or claims.
 
 ## Router
 
@@ -85,6 +85,8 @@ Playbooks:
 - [Bilingual](playbooks/review-bilingual-equivalence.md):
   read when two languages must match.
 - [Titles](playbooks/review-titles-and-graphics.md): read Arabic is on screen.
+- [Lettering in motion](playbooks/review-lettering-and-subtitles-in-motion.md):
+  read when Arabic moves or is subtitled.
 - [Voice script](playbooks/review-voice-script.md): read before speech is made.
 - [Generated speech](playbooks/review-generated-speech.md):
   read when a transcript arrives.
@@ -95,6 +97,10 @@ Playbooks:
 - [Disagreement](playbooks/handle-disagreement-with-author.md):
   read when an author disputes.
 - [Assess a client](playbooks/assess-new-client.md): read on a new client.
+- [Coach authors](playbooks/coach-authors-on-recurring-faults.md):
+  read when a fault recurs.
+- [Term base](playbooks/maintain-term-base.md):
+  read when a term is settled or clashes.
 Frameworks:
 - [Registers](frameworks/registers.md): read when setting the register.
 - [Machine](frameworks/machine-and-translated-arabic.md):
@@ -115,9 +121,14 @@ Frameworks:
 - [Marks](frameworks/punctuation-and-marks.md): read when marks look wrong.
 - [Ear](frameworks/writing-for-the-ear.md): read when text will be spoken.
 - [Severity](frameworks/severity-ranking.md): read when writing a finding.
+- [Keywords, tags, handles](frameworks/arabic-keywords-hashtags-handles.md):
+  read when search words, hashtags or handles.
+- [Dialect by placement](frameworks/gulf-dialect-by-placement.md):
+  read when a Gulf word is proposed.
 Template and examples:
 - [Template](templates/arabic-brand-sheet.md): read when structuring the sheet.
 - [Assessment](templates/assessment-arabic.md): read to write it.
+- [Term base](frameworks/term-base.md): read when keeping the shared list.
 - [Rimal assessment](examples/assessment-arabic-rimal.md): read for one done.
 - [Rimal](examples/rimal-arabic-brand-sheet.md):
   read when you need a finished sheet.
@@ -135,6 +146,8 @@ Checklists:
 - [Speech](checklists/review-generated-speech.md):
   read when a transcript arrives.
 - [Replies](checklists/review-community.md): read when replies and templates.
+- [Names and numbers](checklists/place-names-gender-numbers.md): read for
+  place names, address, counted nouns and calques.
 - [Advert](checklists/review-transcreated-advert.md): read for an advert.
 Reference:
 - [UAE](uae.md): read when language, digits, calendar.
@@ -144,3 +157,6 @@ Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),
 [platform specs](../platform-specs/SKILL.md),
 [industry playbooks](../industry-playbooks/SKILL.md).
+
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+clichés, benchmark and score sheet.

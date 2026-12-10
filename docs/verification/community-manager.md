@@ -47,3 +47,23 @@ See the report to the lead for the run of `validate-pack` and
 - Third-party inbox tools were not read.
 - The templates assume the data of part R: the producer of
   `engagement-log` and `community-rules` is `community-manager`.
+
+## Mastery build (2026-12-10)
+
+Unit: WhatsApp economics, policy and message count.
+
+- `frameworks/whatsapp-economics-and-policy.md`: service price, rules, AI
+  policy of 15 January 2026, Meta's business agent, billing lapse.
+- `frameworks/whatsapp-message-count-design.md`: six moves and a worked
+  month in AED for a fictional client.
+- Linked from `SKILL.md` and `frameworks/platform-reply-rules.md`.
+- Evals: questions Q21 to Q26, scenarios 18 and 19 with rubric.
+
+Read on 2026-12-10 (S18 to S23): the 1,000 allowance, the AED service
+rate (0.0576), the free entry window (up to 7 days, not 72 hours), the
+billing lapse, the AI Providers clause and the opt-in rules. Not
+reached: uaelegislation.gov.ae (403, bot wall); the PDPL line rests on
+the u.ae portal. The first worker's AED 0.0577 was a conversion; the
+rate card says 0.0576.
+The test flow (two languages, at most two business messages to book) is
+to measure in the first real job.

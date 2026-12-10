@@ -1,0 +1,67 @@
+# Query testing
+
+Read before a query is used for a report, a benchmark or an alert.
+
+## Two numbers, two samples
+
+Precision: of the posts the query returns, the share that are about
+the client. Recall: of the posts about the client that exist, the share
+the query returns. Definitions follow the standard classification
+metrics [S21].
+
+## Step 1: precision on 100 hits
+
+1. Pull the most recent 100 hits, then 100 random hits from the full
+   period if volume allows. Done when you hold both lists.
+2. Mark each hit relevant or not. One reader, one pass.
+3. Precision = relevant / 100. At 80 percent or better the query
+   passes [judgment]. Below that, find the top three noise patterns,
+   add them to the noise block and repeat once.
+4. Report the interval, not the point: at 100 hits a 80 percent
+   result is roughly 71 to 87 percent (Wilson interval) [S22]. State it
+   when the result sits near the line.
+
+## Step 2: recall against a known set
+
+1. Build a gold set of 50 or more posts you know exist: the client's
+   own tagged posts, replies to its channels, posts found by hand on
+   each platform's own search in Arabic and English. Done when each
+   has a link and a date.
+2. Check how many the query returns. Recall = found / gold set.
+3. Pass line 70 percent or better [judgment]. A tool cannot return a
+   post its sources never collected, so list each miss with the reason:
+   not collected, language filter, spelling not in the query, hidden
+   account.
+4. Add the spelling variants the misses show, then re-test. Stop when
+   two rounds add no new variants.
+
+## Step 3: balance across languages
+
+Split the 100 hits by language of the post. If one language holds
+under 10 percent of hits but the audience is split evenly, the query
+is leaning on one script: add variants and re-test recall for that
+language alone [judgment].
+
+## Step 4: freeze and log
+
+Freeze the query version, write the result into the query log
+([query basics](query-basics.md)) and re-test every quarter and after
+any tool or platform change.
+
+## When the standard move is wrong
+
+- Tiny brands: under 100 hits a month, read every hit; sampling is
+  pointless.
+- Event hashtags: precision is high by construction; test recall
+  instead, since people misspell or drop the tag.
+
+## Failure modes
+
+- Testing precision on the newest hits only: one viral post can fill
+  the sample. Mix newest and random.
+- Treating a 100 percent recall on the client's own tagged posts as
+  proof: tagged posts are the easy ones. Include untagged mentions.
+- Fixing recall by widening the query without re-testing precision.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

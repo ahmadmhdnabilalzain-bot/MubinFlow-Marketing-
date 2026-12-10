@@ -30,7 +30,20 @@ consent data, `measurement-plan` events.
    service by behaviour; dynamic blocks only where data is fresh. A wrong
    token ("Hi ,") is worse than no token. Done when every token has a
    fallback and a test with an empty value.
-7. Document each segment on the map: rule, size, refresh, owner.
+7. Check the merge fields for Arabic. Done when all four pass:
+   - Latin names: a name field in Latin script (for example "Sara")
+     inside an Arabic sentence is shown as the member gave it, never
+     transliterated by a rule; the sentence reads right with it, and a
+     test row holds one Latin and one Arabic name.
+   - Gender: use the member's gender field for imperatives and
+     adjectives (feminine "اطلبي", masculine "اطلب"); where the field is
+     empty, use the plural or neutral form the style sheet allows,
+     never masculine by default.
+   - Counted nouns: build the number rule into the token: 0 "صفر
+     نقاط", 1 "نقطة واحدة", 2 "نقطتان", 3 to 10 plural, 11 and above
+     singular. A test row exists for 0, 1, 2, 3, 11.
+   - Every token has a fallback (see step 6) and passes the empty test.
+8. Document each segment on the map: rule, size, refresh, owner.
 
 ## Decision points
 

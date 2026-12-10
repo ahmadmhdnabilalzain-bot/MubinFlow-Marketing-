@@ -35,7 +35,13 @@ structure sits in the block below.
   First seen (YYYY-MM-DD); Stage (seed, rise, peak, fade); Fit (yes,
   partly, no, and the tests passed and failed); Risk (the gates and the
   size); Rights (cleared, not cleared, not known); Call (ride,
-  adapt, calendar, watch); By (date and time in Gulf time when a ride).
+  adapt, calendar, watch, pass); By (date and hour in Gulf time on every
+  call: the release hour for a ride, the brief hour for adapt, the
+  approval hour for calendar); Re-read (for a watch call: date and hour
+  in Gulf time, never "soon", at most 7 days ahead for a seed and 3 for
+  a rise, with who reads it, and the one figure (ratio or count) that
+  moves it to a ride; when it comes the row moves to a ride, to
+  `passed` or to a new re-read, and says so).
 
 ## Passed
 - Things that were fashionable and are not for this client, one entry
@@ -67,5 +73,5 @@ structure sits in the block below.
 ```
 
 Fill every field; write "Not known:" and how it will be found where a
-value does not exist yet. An entry of Rising always has a Call and,
-for a ride, a By.
+value does not exist yet. An entry of Rising always has a Call and a By. Every
+row with the call watch has a Re-read.

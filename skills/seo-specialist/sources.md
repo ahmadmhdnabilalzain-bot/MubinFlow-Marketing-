@@ -806,3 +806,285 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Search Console keeps the last 16 months of data
+## S110
+- title: Optimize your crawl budget
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget
+- published: 2026-07-22
+- retrieved: 2026-12-10
+- tier: P
+- supports: crawl budget audience and levers, 404 and 410, 304, noindex
+## S111
+- title: Spam policies for Google web search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: 2026-11-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: scaled content abuse, doorway abuse, site reputation abuse, scraping
+## S112
+- title: Video SEO best practices
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/video
+- published: 2025-12-18
+- retrieved: 2026-12-10
+- tier: P
+- supports: watch page, thumbnail, file fetch, key moments, removal
+## S113
+- title: Video (VideoObject, Clip, BroadcastEvent) structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/video
+- published: 2026-09-24
+- retrieved: 2026-12-10
+- tier: P
+- supports: Clip and SeekToAction language support, VideoObject properties
+## S114
+- title: Googlebot
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/googlebot
+- published: 2026-02-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: crawl rate, 2 MB fetch limit, mobile crawler majority
+## S115
+- title: Verify requests from Google crawlers and fetchers
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot
+- published: 2026-11-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: reverse and forward DNS check, published IP range files
+## S116
+- title: Crawl Stats report
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9679690
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: report fields, host status, robots.txt fetch rules, scope limits
+## S117
+- title: Google's common crawlers
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Googlebot variants and other Google crawler tokens
+## S118
+- title: Guidance on using generative AI content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
+- published: 2026-12-01
+- retrieved: 2026-12-10
+- tier: P
+- supports: generative AI at scale and the scaled content abuse policy
+## S119
+- title: Video Chapters
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9884579
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: chapter timestamp rules, automatic chapters
+## S120
+- title: Add subtitles and captions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/2734796
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: caption upload methods, automatic captions in default language
+## S121
+- title: Thumbnail and title tips
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/12340300
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: title and thumbnail guidance, first-24-hour click-through reading
+## S122
+- title: Tips for video descriptions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/12948449
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: description length limit, keyword guidance
+## S123
+- title: Google Search Status Dashboard: incident history
+- publisher: Google
+- url: https://status.search.google.com/summary
+- published: 2026-12-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: December 2026 core and spam update entries
+## S124
+- title: Manual actions report
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9044175
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: manual action types, fix and reconsideration steps, disavow use
+
+## S125
+- title: Security issues report
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9044101
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hacked content, malware, review steps, safe inspection
+
+## S126
+- title: Fix Search-related JavaScript problems
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/fix-search-javascript
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: renderer limits, soft 404 in single-page apps, state, caching
+
+## S127
+- title: Rendering on the Web
+- publisher: web.dev
+- url: https://web.dev/articles/rendering-on-the-web
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: server, static and client rendering and hydration trade-offs
+
+## S128
+- title: Publication dates in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/publication-dates
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: byline dates, datePublished and dateModified rules
+
+## S129
+- title: Debug Google Search traffic drops
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: drop shapes and causes, security and manual action checks
+
+## S130
+- title: Spam policies for Google web search (hacked content)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hacked content types: code, page, content injection, redirects
+
+## S131
+- title: Custom product pages
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/custom-product-pages/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: custom page count limit, unique URLs, analytics
+
+## S132
+- title: Product page optimization
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/product-page-optimization/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: treatment limit, traffic share, tested elements
+
+## S133
+- title: Run store listing experiments
+- publisher: Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/6227309
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: experiment types and limits, target metrics
+
+## S134
+- title: Connect to Search Console (Looker Studio connector)
+- publisher: Google Cloud Documentation
+- url: https://support.google.com/looker-studio/answer/7314895
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: site and URL impression tables, query privacy
+
+## S135
+- title: About key events
+- publisher: Analytics Help
+- url: https://support.google.com/analytics/answer/9267568
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: marking an event as a key event, reporting
+
+## S136
+- title: Import events
+- publisher: Analytics Help
+- url: https://support.google.com/analytics/answer/10325025
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: offline event import, unattributed events, 24 hour lag
+
+## S137
+- title: Measurement Protocol (GA4)
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: server and offline events, required identifiers
+
+## S138
+- title: JSON-LD 1.1
+- publisher: W3C
+- url: https://www.w3.org/TR/json-ld11/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: @id node identifiers and @graph for linked entities
+
+## S139
+- title: Getting started with schema.org
+- publisher: schema.org
+- url: https://schema.org/docs/gs.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: types, properties, markup formats
+
+## S140
+- title: Screaming Frog SEO Spider user guide
+- publisher: Screaming Frog
+- url: https://www.screamingfrog.co.uk/seo-spider/user-guide/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: crawler features (page blocked this fetch, HTTP 403: unverified)
+
+## S141
+- title: Fix suspended or disabled profiles
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/4569145
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: appeals tool, evidence documents, bulk appeal route
+
+## S142
+- title: Minimize A/B testing impact in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/website-testing
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: cloaking in tests, redirect and canonical use, test duration

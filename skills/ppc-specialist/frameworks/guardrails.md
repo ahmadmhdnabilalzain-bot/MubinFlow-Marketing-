@@ -45,7 +45,12 @@ the plan; the client's written limits override them if tighter.
    (auto-apply). Read each; act only inside rules 3 and 4.
 9. Never ask for, store or paste a client login, token or card number.
    Work from exports and from access granted through the platform.
-10. Stop and report if two rules conflict or a limit is impossible.
+10. Automation that writes ads or widens targeting (AI Max, text
+    customisation, final URL expansion, Meta creative enhancements) is
+    switched on only with its state recorded in the `campaign-build` and a
+    person's release; if a generated ad breaches a client line, pause that
+    asset at once (rule 5) and report ([controls](automation-controls.md)).
+11. Stop and report if two rules conflict or a limit is impossible.
 
 ## Detecting a breach
 

@@ -4,11 +4,11 @@ Verified: 2026-12-06
 
 ## Trigger
 
-Any deliverable that needs Arabic, or an English text going into
-Arabic (or Arabic into English). Inputs: `creative-brief`, `creative-direction`,
+Any deliverable that needs Arabic, or an English text going into Arabic (or
+Arabic into English). Inputs: `creative-brief`, `creative-direction`,
 `brand-guidelines` (voice and Arabic register), the English source if one
-exists, placement limits, and a native Gulf reviewer (the client's, or the
-agency's).
+exists, placement limits, and the gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`).
 
 ## Steps
 
@@ -41,19 +41,20 @@ agency's).
    wording; confirm variants with the SEO Specialist.
 9. **Seasonal wording**: use greetings from [UAE](../uae.md); never
    reuse last year's Eid text without checking dates.
-10. **Native review**: run the
-    [Arabic review checklist](../checklists/arabic-review.md) with a
-    native Gulf reader. Done when each item is signed or marked "not
-    reviewed", with the risk stated.
+10. **Attested-usage check**: run the [Arabic review
+    checklist](../checklists/arabic-review.md) with the gulf-reader's
+    attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
+    Done when each item is signed or marked "not reviewed", with the risk
+    stated.
 11. **Re-sync**: if English changes after the Arabic is done, update the
     Arabic and re-review. Done when both versions carry the same
     version number.
 
 ## Decision points
 
-- **No native reviewer available**: ship nothing paid in Arabic
-  without one; for organic posts the Creative Director decides, and the
-  deliverable states the risk.
+- **A phrase fails attestation**: replace it with one that is attested, or the
+  plainer Modern Standard line; ship nothing paid in Arabic with an unattested
+  phrase.
 - **Client supplies Arabic**: edit lightly for typography and
   consistency; do not rewrite their register without asking.
 - **Machine translation as a draft**: allowed as a first pass only
@@ -63,8 +64,8 @@ agency's).
 
 ## Quality gate
 
-Route labelled; register matches the guide; glosses attached; digits
-and names consistent; fits the placement; native review recorded.
+Route labelled; register matches the guide; glosses attached; digits and names
+consistent; fits the placement; attested-usage sheet recorded.
 
 ## Output
 

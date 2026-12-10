@@ -24,8 +24,8 @@ anatomy](../frameworks/picture-prompt-anatomy.md).
    now ([references and consistency](references-and-consistency.md)). Done
    when each real element has a reference or a composite row.
 3. Write the prompt in the model's own order: the spec for GPT Image 2.6,
-   the narrative for Nano Banana 2.1. Done when it names use, subject,
-   setting, light, framing, style, what stays clean and what must not
+   the narrative for a cartoon on Nano Banana 2.1. Done when it names use,
+   subject, setting, light, framing, style, what stays clean and what must not
    appear.
 4. Remove everything a model cannot hold: words, logos, small figures, a
    count above three, fine hands (see the [fault
@@ -52,8 +52,9 @@ anatomy](../frameworks/picture-prompt-anatomy.md).
 - A series (six variants of one scene): fix every constant in one block of
   the prompt and change one variable per variant, so differences can be
   read ([references and consistency](references-and-consistency.md)).
-- Wide or tall assets (1:4 to 1:8): Nano Banana 2.1 fixed tiling at 2K and
-  4K on these ratios [S5]; GPT Image 2.6 allows 1:3 to 3:1 [S1].
+- Wide or tall assets (1:4 to 1:8): GPT Image 2.6 allows 1:3 to 3:1 [S1];
+  beyond that, Nano Banana 3 only when the client or the plan asks for it
+  by name [S42]; otherwise make 1:3 and extend by layout.
 
 ## Quality gate
 

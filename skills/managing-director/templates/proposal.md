@@ -6,8 +6,9 @@ and their reasons are in [anatomy](
 ../frameworks/proposal-and-sow-anatomy.md). Short form (fee under AED
 5,000 or one project): fill Situation, Scope of work, Exclusions, Fees
 and billing and Terms, and write "Not applicable:" and why elsewhere.
-The internal margin working is kept in a separate note, never in this
-document ([pricing playbook](../playbooks/pricing-and-packaging.md)).
+The Costing Analyst's cost sheet is attached for the owner and kept
+internal, never in this document; the client sees kinds and counts of
+pieces only ([pricing playbook](../playbooks/pricing-and-packaging.md)).
 
 ```
 # Proposal (`proposal`)
@@ -61,7 +62,10 @@ Decision at the review point: what is decided then, on which measure.
 
 ## Fees and billing
 Fee model: retainer | project | performance | hybrid.
-Fees: amounts in AED excluding VAT.
+Fees: amounts in AED excluding VAT; each = cost sheet total x 5,
+rounded up to AED 10 (sheet date: <YYYY-MM-DD>).
+At cost, not multiplied: ad spend, permits, third-party licences,
+printing, or Not applicable.
 VAT: rate and amount in AED on its own line.
 Deposit: set-up or advance in AED, invoiced when.
 Billing date, payment term in days, method.

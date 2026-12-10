@@ -18,8 +18,17 @@ fails on evidence.
       the screen's answers are in the working file.
 - [ ] Every sound says cleared, not cleared or not known; no ride rests
       on the last two.
+- [ ] Every ride touching a creator, a health claim or a finance claim
+      has its second-screen check recorded; a missing check means no
+      ride, not a note.
 - [ ] Every ride has a "by" date and hour in Gulf time and a window
       longer than the make chain.
+- [ ] Every call, whatever it is (ride, adapt, calendar, watch, pass),
+      has a "by" in Gulf time (UTC+4); every watch row has a re-read
+      date and hour, an owner and the one figure that would move it.
+- [ ] Every premium or hospitality row passed the code test (see
+      [luxury and hotel fit](../frameworks/luxury-and-hospitality-fit.md)).
+- [ ] A site-wide ride has a site sheet with each site's own "by".
 - [ ] Old rows are kept, moved to `passed` or marked ridden.
 - [ ] `slots` ideas name their thing, pillar, language, make time and
       difference from the leaders.

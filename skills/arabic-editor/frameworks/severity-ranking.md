@@ -24,15 +24,36 @@ levels.
 5. **Style**: a better word, rhythm, order. Never blocks; the author
    may decline with a reason (disagreement playbook).
 
+Two placements that are often argued [judgment]:
+- Address that breaks the sheet's address rule (a feminine possessive
+  to a mixed audience, a masculine imperative to a women's
+  programme) is level 2, as in the Gulf reader's pack: the line
+  speaks to the wrong readers. A gender slip that still matches the
+  sheet's address is level 4 agreement.
+- A calque that is correct Arabic and understood, only stiff
+  ("قم بطلب"), is level 5. A calque that changes the meaning or reads
+  as translated is level 2 or 4 by the machine-and-translated
+  framework.
+
+Keep the levels the brief or the review record already gives; never
+re-level a finding silently. If you think a level is wrong, say so in
+one line and keep the recorded level until the creative director
+agrees.
+
 ## The result of a review
 
 - **Pass**: no finding above level 5.
 - **Pass with fixes**: no level 1 to 3, and at most two level 4. The
-  author fixes and the editor checks the changed lines only.
+  author fixes and the editor checks the changed lines only. One
+  exception: a level 3 that only a person can confirm (a handle's
+  spelling) does not stop the set if nothing has run yet.
 - **Return**: any level 2 or 3, or three or more level 4, or a piece
   that reads as translated (see that framework). Re-review in full.
+  If any part has already run (a title tag, a live ad), the call is
+  "return" and the live line is fixed first.
 - **Escalate**: any level 1; a level 2 or 3 the author disputes (see the
-  disagreement playbook); a matter only the client's reader can settle.
+  disagreement playbook); a matter only the client or the attested-usage check
+  can settle.
 
 A piece that is correct passes as it is: write "pass, no changes" and
 nothing else. Inventing level 5 findings to look thorough is itself a
@@ -46,8 +67,14 @@ One finding per issue, in this shape:
 - What is wrong: one sentence, with the rule or sheet entry.
 - Fix: the corrected Arabic, with a gloss.
 - Evidence: the sheet entry, the English line, or the reference.
-- Who settles it, if not the author: "client's reader" or "person to
+- Who settles it, if not the author: "attested-usage check" or "person to
   confirm".
+
+## Unsourced figures
+
+A figure in a brief with no source (search volumes, counts, rates) is
+never repeated in your note as if it held. Strike it, or ask the
+sender for the export. Write "volume not sourced; export asked".
 
 ## Ranking ties
 

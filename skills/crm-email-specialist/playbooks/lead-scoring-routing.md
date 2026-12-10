@@ -36,7 +36,9 @@ form fields, CRM, `lifecycle-map`.
    hours for high intent, within 30 for others; outside hours, an
    automatic reply that states the next working-hour contact time.
    [judgment; the research behind it shows steep decay inside an hour
-   [S24]]. Done when response time is on a weekly dashboard.
+   [S24]]. Done when response time is on a weekly dashboard. The
+   portal-lead speed rule and routing are in industry-playbooks
+   lead-platforms.md ([industry-playbooks](../../industry-playbooks/SKILL.md)).
 8. Feed back: monthly, compare score bands to outcomes; move weights.
 
 ## Decision points

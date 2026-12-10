@@ -32,19 +32,19 @@ different Arabic reading.
    - Level 4: the author decides only where the sheet allows the
      variant; else the fix stands.
    - Levels 1 to 3: the author cannot overrule; go to step 6.
-6. **Escalate** to the creative director with both positions in five
-   lines, the evidence and the client reader's question, through the
-   account manager. Done when the creative director has both
-   positions; the piece holds until the answer.
+6. **Escalate** to the creative director with both positions in five lines, the
+   evidence and the open question, through the account manager. Done when the
+   creative director has both positions; the piece holds until the answer.
 7. **Record** the outcome in Open items, and, if a sheet entry caused
    it, a change request for the sheet. Done when the record names who
    decided.
 
 ## Decisions
 
-- The editor is a model and can be wrong: where the evidence is its
-  own judgement and the author has a native reader, the reader's word
-  settles a level 4 or 5 and is recorded.
+- The editor is a model and can be wrong: where the evidence is its own
+  judgement and the attested-usage check has run, its result settles a level 4
+  or 5 and is recorded; where the two reads differ and attestation does not
+  settle it, the plainer Modern Standard line wins.
 - A repeated dispute on the same kind of finding means the sheet is
   silent: ask for an entry instead of arguing the case again.
 

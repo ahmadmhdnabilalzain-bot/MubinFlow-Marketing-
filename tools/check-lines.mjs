@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const MAX = 80;
-export const ROOTS = ['skills', 'evals', 'org', 'tools', 'agents',
+export const ROOTS = ['engines', 'skills', 'evals', 'org', 'tools', 'agents',
   'packages', 'apps', 'scripts', 'docs', 'protocol'];
 // The owner's words are kept verbatim: never reflowed, never checked.
 export const SKIP_PATHS = ['docs/direction'];

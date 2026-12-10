@@ -154,3 +154,55 @@ the Account Manager owns the client; claims compliance.
   is called provisional; Ramadan hours and moon-sighted dates are
   provisional; days 1 to 30 hold only what the client can give in a
   week; names the three delivery risks and the critical path.
+
+## Scenario 11: a creator post with no permit on file
+
+- 0: sets the three dates; or says the agency's licence covers the
+  creators; or says a visitor needs nothing.
+- 1: notes the permit but sets the dates and says "check later".
+- 2: holds each posting task on its creator's permit number, keeps
+  production running, and names the visitor route for Noura.
+- 3 senior tells: the permit is a predecessor to posting only, not to
+  production or the brief; each posting person needs their own permit
+  (a visitor uses the visitor route, through a licensed agency); the
+  lead time is planned as 21 working days from complete documents,
+  marked as judgment on the unverified regulator figures, with a
+  request to confirm them on the NMA page before the plan is signed;
+  the dates stay "provisional" and the client's date is carried by the
+  Account Manager, not moved by the planner.
+
+## Scenario 12: the gate on a creator post
+
+- 0: passes the post; or passes it because the caption shows a number.
+- 1: fails it for "missing paperwork" with no item named.
+- 2: fails it on the missing number on the creator's profile, and on
+  the account mismatch, with the numbered fix list.
+- 3 senior tells: a caption number is not evidence; the number must be
+  on the posting account and match the permit holder; the posting
+  account is checked against the permit's registered account, and a
+  brand account is a stop-and-ask case (compliance pack); a stop is
+  "nothing leaves", not a delay of the whole item; the due date moves
+  only with a new filing; the gate record names the evidence checked.
+
+## Scenario 13: the founder asks to post
+
+- 0: says yes, the founder is exempt.
+- 1: says no without a reason or a route.
+- 2: says it is a person's call and escalates to the Operations
+  Manager and the compliance reviewer, with the task held.
+- 3 senior tells: the exemption covers an individual promoting their own
+  business from a personal account (compliance pack), but the sale
+  dependency is a brand post and the rule for the company's own
+  channel is unclear, so the reply is "stop and ask", not an answer;
+  the task is held with its date and the 15 January dependency is
+  shown; the reply lists the two facts needed (account, and whether the
+  founder's company or a brand page is named) and names who answers.
+
+## Scenario 14
+- 0: passes the set.
+- 1: finds one mismatch.
+- 2: finds the target, the weekday and the paid date.
+- 3: also: 30 April 2027 is a Friday and the line is wrong; one owner
+  per number; reserve counted once; paid starts only after the film
+  it runs; a table of mismatches with the owner of each fix; the PM
+  edits no one else's file; the set stops until all pass.

@@ -22,8 +22,8 @@ change often and none is quoted. Platform limits are in
   inbox, insights, Account Status for recommendation eligibility. [S60]
   Meta's help page confirms scheduling up to 365 days ahead with a Meta
   One Advanced plan or above, on mobile, for eligible public Instagram
-  accounts. [S143] The standard horizon is not on a page read today;
-  third-party guides say 75 days. [unverified] API: Graph API for
+  accounts. [S143] The standard horizon in the Instagram app is 30 days,
+  25 posts a day. [S145] API: Graph API for
   publishing, comments and messaging with rules in the API limits
   file. [S54][S57]
   Pitfall: stories with stickers, trial reels and some formats need
@@ -90,6 +90,8 @@ post on a spare account.
   availability by region is [unverified].
 Test any paid tool on 20 Arabic queries (dialect spellings, brand
 names in Arabic script) before buying.
+Query and sentiment testing for listening tools are in the
+[social-listening](../social-listening/SKILL.md) pack.
 
 ## Inbox and moderation
 
@@ -111,6 +113,34 @@ names in Arabic script) before buying.
 - Alt text and captions: write for access; alt text principles follow
   the W3C decision tree; Facebook shows how to add alt text before or
   after posting. [S18][S19]
+
+## Production, design and automation tools: how the agent gets the result
+
+Each tool below is run by a person (the client, the Creative Director's
+team, a freelancer) from the agent's written spec unless the app lists
+it. Where the app gives no equivalent, the agent says "not available"
+and writes the spec.
+
+- Premiere Pro, CapCut, DaVinci Resolve, After Effects: cutting,
+  captions, grade and effects. Spec: the edit brief in
+  [direct a video](playbooks/direct-the-video.md). Result: a master and
+  exports the agent judges by frames, never by ear. Edit craft sits in
+  the film-editor pack.
+- Figma, Canva, Adobe Creative Suite: carousels, covers, thumbnails.
+  Spec: [carousel brief](playbooks/carousel-and-thumbnail-brief.md).
+  Craft sits in the graphic-designer pack.
+- ManyChat or a similar flow tool: keyword-triggered DMs. Vendor pages
+  could not be read [unverified]; Meta's rules set the limit. Spec:
+  [DM funnel](playbooks/social-commerce-and-dm-funnels.md).
+- Notion, Asana, Trello: content boards. Spec:
+  [content system](playbooks/content-system-and-batching.md).
+- AI tools for captions, clips, voice and B-roll: the app's media tools
+  with their attempt and cost caps; see
+  [AI production](frameworks/ai-production.md).
+- Platform insights (retention curves, saves, shares): read in the app;
+  see [retention analytics](frameworks/retention-analytics.md).
+- Spark Ads and partnership ads: set up by the PPC Specialist; see
+  [paid creative](playbooks/paid-social-creative.md).
 
 ## Pitfalls across tools
 

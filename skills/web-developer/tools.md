@@ -118,3 +118,57 @@ program can do, pitfalls.
   sign-in is refused: write "not seen: behind a sign-in".
 - Pitfall: a load time is one lab reading from one machine; a fact
   that could not be measured says so, and is never filled in.
+
+## Design and research tools (added 2026-12-10)
+
+The agent has no editor for any tool below. For each: what a senior
+gets from it, and how this agent gets the same result. The tools it
+does have are `site_look`, `site_survey`, `site_speed`, linked-platform
+reads, web search and fetch, and artifacts.
+
+### Figma, FigJam and Dev Mode
+- Use: design files, variables as tokens, components, prototypes; Dev
+  Mode gives developers measurements, code and ready statuses. [S196]
+  [S197][S198] Figma also lists Make (prompt to code) and Sites.
+- Agent: the client's or agency designer works the file from the
+  agent's token table, wireframe outline and component specs; the
+  agent reviews exported screens. See
+  [design system](frameworks/design-system-and-tokens.md).
+
+### Webflow, Framer, WordPress, Shopify, Salla, Zid
+- Use: build and edit the site; plan limits and theme systems differ.
+  [S199][S200][S201][S202][S203]
+- Agent: a person builds from the agent's spec; the agent reads the
+  result live. See
+  [no-code and CMS builds](playbooks/no-code-and-cms-builds.md).
+
+### Lottie, dotLottie, Rive, CSS and View Transitions
+- Use: motion at small weight; Rive adds a runtime to weigh. [S204]
+  [S205][S193]
+- Agent: writes the motion spec and weight cap; a motion designer
+  makes the file; the agent checks load effect with `site_speed`.
+
+### Heatmaps and session recordings (Microsoft Clarity and similar)
+- Use: where clicks, scrolls and rage clicks fall; recordings of
+  sessions; consent mode exists. [S207]
+- Agent: reads exports and notes a person supplies; never installs one
+  on a live site alone. What may be recorded at all is the recording
+  rule in [iterate from data](playbooks/iterate-from-data.md).
+
+### Usability testing and card sorting tools
+- Use: moderated or unmoderated tests, card sorts, tree tests. [S183]
+  [S186]
+- Agent: writes the plan, tasks, script, screener and analysis
+  template; a person recruits and moderates. See
+  [user research](playbooks/user-research-and-usability.md).
+
+### Accessibility tools
+- axe, WAVE, Lighthouse, contrast checkers, screen readers: a person
+  runs them and sends the reports; the agent reads and records them
+  in the `qa-report`. Automated tools find only part of the faults.
+  [S11] See [accessible design](frameworks/accessible-design.md).
+
+### Not available to the agent
+Opening Figma, building in a no-code editor, playing an animation,
+running a screen reader, moderating a test, recruiting participants,
+attending a meeting. Each is met by a named person and a written spec.

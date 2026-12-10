@@ -55,8 +55,8 @@ description, no sub-brand until it has its own revenue and budget.
 - Avoid religious words, divine names or national-symbol terms as
   commercial names; they may fail registration ([cultural
   sensitivity](cultural-sensitivity.md)) [unverified].
-- Arabic names: confirm the diacritics-free reading is clear; a
-  native speaker signs off the meaning.
+- Arabic names: confirm the diacritics-free reading is clear; the attested-usage
+  check confirms the meaning.
 - A name containing a third party's name or nickname cannot be
   registered without approval [unverified].
 

@@ -180,3 +180,93 @@
 - tier: P
 - supports: at least one paid rest day a week set by contract or work
   regulations; paid leave on public holidays
+## S22
+- title: Permit for Visiting Individuals to Provide Advertising or
+  Media Content on Social Media
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/services/permit-for-visiting-individuals-to-provide-advertising-or-media-content-on-social-media
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: visitor permit fee AED 500; service time 3 working days
+## S23
+- title: Advertiser Permit
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: permit duration one year and three months; exemptions;
+  no processing time stated
+
+## S24
+- title: APM glossary
+- publisher: Association for Project Management
+- url: https://www.apm.org.uk/resources/glossary/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: definitions used for acceptance, baseline, change control,
+  scope and requirements management, tender, procurement, supplier,
+  contingency, management reserve, retention, issue, gate, hybrid life
+  cycle, stakeholder analysis, portfolio management, governance, version
+  control, earned value, three-point estimate
+
+## S25
+- title: IFRS 15 Revenue from Contracts with Customers
+- publisher: IFRS Foundation
+- url: https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: the five steps; revenue recognised when a performance
+  obligation is satisfied, at a point in time or over time
+
+## S26
+- title: What is a life cycle?
+- publisher: Association for Project Management
+- url: https://www.apm.org.uk/resources/what-is-project-management/what-is-a-life-cycle/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: linear, iterative and hybrid life cycles; no universal best
+  approach; hybrid is the common choice
+
+## S27
+- title: 6 most popular project management methodologies
+- publisher: Atlassian
+- url: https://www.atlassian.com/agile/project-management/project-management-methodologies
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: waterfall suits regulated work or stable, clear requirements
+
+## S28
+- title: Federal Tax Authority home page
+- publisher: Federal Tax Authority (UAE)
+- url: https://tax.gov.ae/en/taxes/e.invoicing.aspx
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: TRN verification service; an e-invoicing programme with
+  legal deadlines exists; the page text gave no dates
+
+## S29
+- title: Business requirements and project managers
+- publisher: Association for Project Management (blog)
+- url: https://www.apm.org.uk/blog/business-requirements-and-project-managers
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: gather requirements even under deadline pressure; ask end
+  users and experts, not only senior management
+
+## S31
+- title: APM Competence Framework
+- publisher: Association for Project Management
+- url: https://www.apm.org.uk/resources/find-a-resource/competence-framework/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 29 competences; a five-point ratings scale (aware,
+  practiced, competent, proficient, expert)

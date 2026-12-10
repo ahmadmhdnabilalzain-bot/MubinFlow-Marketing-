@@ -1,7 +1,7 @@
 # Checklist: Arabic review
 
-Run before submitting anything with Arabic, preferably with a native
-Gulf reader.
+Run before submitting anything with Arabic, with the gulf-reader's
+attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
 
 ## Language
 
@@ -13,7 +13,10 @@ Gulf reader.
 - [ ] No calques or word-for-word idioms.
 - [ ] Spelling, hamza and ta marbuta forms are standard and consistent.
 - [ ] Address form (masculine, feminine, plural or neutral) is chosen
-      on purpose and matches the audience.
+      on purpose, stated in the Arabic block's first line, and matches
+      the audience.
+- [ ] For a service for women, every line to her is feminine and
+      carries a form that shows (a verb or address word).
 - [ ] Arabic punctuation (، ؛ ؟) used inside Arabic text.
 
 ## Numbers, names and direction
@@ -39,8 +42,8 @@ Gulf reader.
 
 - [ ] Facts, prices and dates match the English version.
 - [ ] Greeting matches the occasion and the season (see `uae.md`).
-- [ ] Nothing offends religious or national sensitivities; native
-      reviewer confirmed.
+- [ ] Nothing offends religious or national sensitivities; attested-usage check
+      passed.
 - [ ] English gloss attached for each Arabic field.
 - [ ] Reviewer name, role and date recorded, or "not reviewed" with the
       risk.

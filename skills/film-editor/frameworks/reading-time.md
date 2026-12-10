@@ -77,10 +77,11 @@ loudness and silence. So:
 
 ## WCAG and captions
 
-Captions are needed for prerecorded video with sound [S5]. A burned-in
-caption does not let the viewer resize or switch it off; deliver a
-caption file too where the platform takes one. The Arabic must be read
-by a person who reads Arabic before release.
+Captions are needed for prerecorded video with sound [S5]. A burned-in caption
+does not let the viewer resize or switch it off; deliver a caption file too
+where the platform takes one. The Arabic must pass the gulf-reader's
+attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`) before
+release.
 
 ## Failure modes
 

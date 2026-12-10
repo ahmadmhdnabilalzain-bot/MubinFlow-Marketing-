@@ -1,7 +1,8 @@
 # Product listings on marketplaces
 
 Verified: 2026-12-06. Covers Amazon.ae and noon. Fees change; the
-fee pages are the authority.
+fee pages are the authority. Who owns the delivery apps is in uae-market
+retail-and-delivery-platforms.md.
 
 ## Cost model first
 

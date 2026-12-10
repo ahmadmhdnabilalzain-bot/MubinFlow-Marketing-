@@ -2,6 +2,12 @@
 
 Part 7 of 7.
 
+#### `engagement-log`
+Service: organic-social. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: community-rules.
+
 #### `social-report`
 Service: organic-social. Cadence: weekly.
 Client approval: none. Release: no.
@@ -112,6 +118,12 @@ Client approval: always. Release: yes, by person.
 Screen: not in the product.
 Needs: none.
 
+#### `security-questionnaire-answers`
+Service: agency-only. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: not in the product.
+Needs: none.
+
 #### `resource-confirmation`
 Service: agency-only. Cadence: once.
 Client approval: none. Release: no.
@@ -135,3 +147,9 @@ Service: agency-only. Cadence: quarterly.
 Client approval: none. Release: no.
 Screen: not in the product.
 Needs: client-report, engagement-log, agency-scorecard.
+
+#### `effectiveness-case`
+Service: agency-only. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: not in the product.
+Needs: measurement-plan, client-report.

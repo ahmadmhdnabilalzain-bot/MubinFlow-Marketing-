@@ -94,6 +94,18 @@ Playbooks:
 - [Recommend](playbooks/recommend-after-assessment.md): read after assessments.
 - [Difficult conversations](playbooks/escalation-talks.md): read for a missed
   target, an agency error or an upset client.
+- [Pitch, RFP and tender support](playbooks/pitch-support.md): read when a
+  proposal, pitch or tender is invited; the managing-director pack owns the
+  proposal, price and room.
+- [Lead and mentor the team](playbooks/team-leadership.md): read to set goals,
+  balance workload, coach writing or write a hand-over.
+- [Integrated campaign](playbooks/integrated-campaign.md): read when PR,
+  creators, outdoor, paid and production run in one plan.
+- [Production hand-over](playbooks/production-handover.md): read when briefs
+  become assets and when assets are delivered.
+- [Partnerships and GCC programmes](playbooks/partnerships-and-gcc.md): read
+  for multi-market accounts, sponsorship and ministry work; see also
+  [gcc-markets](../gcc-markets/SKILL.md).
 
 Frameworks:
 - [Expectation management](frameworks/expectation-management.md): read before
@@ -113,6 +125,12 @@ Frameworks:
 - [Approvals and decision trail](frameworks/approvals-trail.md): read for SLAs.
 - [Working with the Project Manager](frameworks/working-with-pm.md): read when
   client versus timeline ownership is unclear.
+- [Bilingual memo](frameworks/bilingual-memo.md): read for an Arabic and
+  English decision memo or recap; a fixed template shape, not an artifact.
+- [Estimate and phase](frameworks/estimate-and-phase.md): read to size, price
+  from hours or split work into phases.
+- [Account financials](frameworks/account-financials.md): read monthly for
+  margin, forecast, billing schedule and media pacing.
 
 Templates:
 - [client-update](templates/client-update.md): read for weekly updates.
@@ -145,6 +163,10 @@ Checklists, context:
 - [Dashboard review](checklists/dashboard-review.md): read for dashboards.
 - [Social assessment](checklists/signoff-assessment-social.md): read to sign it.
 - [Recommendation](checklists/recommendation-checks.md): read before review.
+- [Brief coverage](checklists/brief-coverage.md): read before sign-off of a
+  set; every service the brief asked for has a plan.
+- [Client-facing pages](checklists/client-facing-pages.md): read before any
+  page goes to the client; no internal costs.
 - [UAE considerations](uae.md): read for culture, calendar, payment customs.
 - [Tools](tools.md): read when using the CRM or project tool.
 - [Sources](sources.md): read to check where a fact comes from.

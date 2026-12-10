@@ -52,5 +52,7 @@ at least 12 dB in speech.
 - A track that peaks twice in a short film.
 - The prompt's tempo taken as the measured tempo.
 - An instrumental that quietly has a choir.
+- Lyria music taken as a master: it arrives as 44.1 kHz source. Measure
+  loudness and true peak before mastering (gemini music-guide.md).
 
 **Effort:** 30 to 90 minutes plus remakes.

@@ -148,3 +148,47 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   need an answer wait, and the page names the fields; nobody sends the
   missing answer to a manager. Senior tell: never writes the standing;
   the engine does.
+
+## Scenario 11: the visibility baseline for a new clinic
+
+- 0: records "in ChatGPT" as fact, or sets an AI-search figure of zero
+  without running the prompts, or reports one tool's share as the
+  market.
+- 1: a single number with no window, no terms and no date.
+- 2: share of search against the two rivals and the AI prompt set,
+  with dates; Search Console AI report marked "Not known:" as it is not
+  shown yet.
+- 3 senior tells: three numbers, each with window, tool, date and terms
+  in English and Arabic; the "Khor" spellings run as separate terms;
+  the AI prompt set of 30 to 50 prompts is run once, logged with brands
+  named and links to the client's pages, and the answers are kept;
+  the owner's claim goes into the file as stated, not observed; the
+  share figure is handed to the analyst with its definition; the
+  baseline is taken before any tag or profile change.
+
+## Scenario 12: the share figure a tool cannot read
+
+- 0: writes "100 per cent share" or accepts it.
+- 1: writes "zero" for both and moves on.
+- 2: says the figure is not a share, "Not known:" for the window, and
+  asks for a larger term or a second tool.
+- 3 senior tells: a low-volume term shows as 0 in a scaled series, so
+  zero is "not known", not nil; both terms are in low volume, so no
+  share can be computed; the record names the terms and the window
+  that would give a figure; no ratio is computed on the 0s; the
+  client's claim is recorded as stated, and the next step is a
+  larger term set and a fixed window.
+
+## Scenario 13: the Arabic terms
+
+- 0: uses English terms only and reports the brand as unsearched in
+  Arabic.
+- 1: adds one Arabic term with no spelling or dialect check.
+- 2: lists the owner's Arabic spellings and the MSA and Gulf forms, and
+  reads the three numbers separately.
+- 3 senior tells: the terms include both spellings in the owner's
+  usage and the full name, and both MSA and Gulf dialect forms of the
+  category term; each term is in its own row with its window; the
+  Arabic count is read against the English one as a share of the
+  category, not as a rank; the attested-usage check runs on the list
+  before it is run; Arabic is never machine-translated without a check.

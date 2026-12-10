@@ -3,6 +3,7 @@
 // run only when MARKETING_GOOGLE_LIVE=1. They are not run in the
 // build. Keys come from the environment (GOOGLE_API_KEY), never a
 // file; output goes outside the repository (MARKETING_GOOGLE_OUT).
+// With MARKETING_GOOGLE_RELAY set, the calls go through the relay.
 import { writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { cityById, leafById } from "@payroll/marketing-field-library";
@@ -10,7 +11,7 @@ import { marketingMemoryHost } from "@payroll/marketing/marketing";
 import {
   marketingMintCapabilities,
 } from "../../marketing/src/marketing/ports/capability";
-import { pageSpeed, placesSource, youtubeFigures } from "../src";
+import { pageSpeed, placesSource, relayBase, youtubeFigures } from "../src";
 import type { GoogleOptions, Service } from "../src";
 
 const live = process.env.MARKETING_GOOGLE_LIVE === "1";
@@ -30,9 +31,13 @@ async function wired(): Promise<GoogleOptions> {
     slots[s] = { name: `google-${s}-key`, ...(r ? { ref: r.ref } : {}) };
   }
   const on = process.env.MARKETING_GOOGLE_HEADER === "1";
+  // With MARKETING_GOOGLE_RELAY set, the calls go to the relay, which
+  // holds the key; no key is read here.
+  const relay = relayBase();
   return { keys: { secrets: host.ports.secrets, cap: cap.capabilities
     .adapter, holder: "operator", slots },
-  headerRead: { youtube: on, pagespeed: on } };
+  headerRead: { youtube: on, pagespeed: on },
+  ...(relay ? { relay } : {}) };
 }
 
 d("live: one call for each adapter", () => {

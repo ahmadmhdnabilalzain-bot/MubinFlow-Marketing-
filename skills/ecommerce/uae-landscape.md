@@ -35,7 +35,8 @@ Verified: 2026-12-06. Read before choosing channels for a seller.
 - **Social commerce**: Instagram, TikTok and WhatsApp drive demand and
   often close the sale by direct message. Treat them as traffic and
   conversation channels feeding the store, and track the order to its
-  source. See [customer service](customer-service.md).
+  source. See [customer service](customer-service.md). TikTok Shop has no
+  UAE or Saudi seller portal (see social-media-manager sources, S151).
 
 ## Choosing the mix
 

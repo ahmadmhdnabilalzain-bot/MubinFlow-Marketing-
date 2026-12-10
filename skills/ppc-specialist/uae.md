@@ -22,7 +22,7 @@ in paid campaigns.
   and by city when capacity differs (Abu Dhabi and Al Ain for Daleel).
 - Google is removing the campaign language setting for Search from
   September 2026; ads match on the ad's language, so make sure each ad
-  is in one language [S49]. Check live status in the account.
+  is in one language [S49][S120]. Check live status in the account.
 - Reaching expatriate segments: nationality and ethnicity are not
   allowed targeting attributes. Use language, interest in content
   (cricket, regional news), and creative in the community's language,

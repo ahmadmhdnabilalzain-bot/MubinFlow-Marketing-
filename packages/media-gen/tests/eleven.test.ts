@@ -25,6 +25,18 @@ describe("a spoken line from Eleven v4", () => {
       expect(g).toMatchObject({ ok: true, actualCost: 9 * 80,
         costBasis: "by table" });
     });
+  it("sends Hindi and Urdu, which the v4 page lists", async () => {
+    for (const language of ["hi", "ur"]) {
+      const s = scripted(() => audio(MP3));
+      const r = await rig({ http: s.http });
+      const ref = await sheet(r, { kind: "voice", prompt: "hello",
+        voice: { ...voice, language } });
+      const g: any = await r.media.generate(CLIENT,
+        request("voice", { requestSheet: ref }));
+      expect(g.ok).toBe(true);
+      expect(body(s.seen[0]!).language_code).toBe(language);
+    }
+  });
   it("estimates from the character count at the table's price",
     async () => {
       const r = await rig();

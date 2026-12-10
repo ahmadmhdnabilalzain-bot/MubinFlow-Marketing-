@@ -4,11 +4,14 @@ description: >-
   Sector playbooks for UAE marketing: real estate, healthcare and
   aesthetics, food and delivery, beauty and fitness, retail and online
   stores, education, home services, automotive, hospitality and
-  tourism, B2B professional services, financial services and events.
+  tourism, B2B professional services, financial services, events,
+  government, luxury and FMCG.
   Each file covers buyer, journey, channels, offers, proof, funnel
   KPIs, seasonality, regulatory flags, budgets, the first 90 days and
-  failure modes. Load it when planning, buying or judging marketing
-  for a client in one of these sectors, or when a client fits none.
+  failure modes. Also covers lead platforms (property and car portals,
+  hotel booking links, job boards, clinic booking) and CRM routing.
+  Load it when planning, buying or judging marketing for a client in
+  one of these sectors, or when a client fits none.
 ---
 
 # Industry playbooks
@@ -61,6 +64,20 @@ the client's numbers always win over a range printed here.
   insurers, brokers, lenders and fintech apps.
 - [Events and entertainment](events-entertainment.md): read for
   ticketed events, venues, promoters and nightlife.
+- [Government](government.md): read for ministries, authorities,
+  semi-government bodies, tenders and public campaigns.
+- [Luxury](luxury.md): read for maisons, boutiques, jewellers and
+  premium retail where price signals status.
+- [FMCG](fmcg.md): read for packaged food, drink, household and
+  personal-care brands sold through shelves and apps.
+- [Lead platforms](lead-platforms.md): read before buying or judging any
+  portal, listing, booking-link or job-board spend, and for the
+  speed-to-lead rule and CRM routing of portal leads.
+- [Property and car portals](lead-platforms-property-auto.md): read for
+  Property Finder, Bayut, dubizzle, DubiCars and YallaMotor spend.
+- [Hotels, jobs and clinic booking](lead-platforms-travel-jobs-clinics.md):
+  read for Google hotel booking links, OTAs, metasearch, job boards and
+  clinic booking platforms.
 - [Sector benchmarks](sector-benchmarks.md): read before quoting any
   CPC, CTR, conversion or cost-per-lead range to a client.
 - [Sources](sources.md): read to check where a tagged fact came from.

@@ -42,6 +42,28 @@ Each test: what to check, pass rule, what a fail means.
 14. **Change log reviewed.** Any tag, site, consent or budget change in
     the window noted.
 
+### CRM and email list hygiene (run weekly on any list)
+15. **Duplicate contacts.** Same normalised email or phone twice. Pass:
+    under 1% of rows `[judgment]`. Normalise first: lower-case emails,
+    phones to +971 form without spaces, Arabic names never used as a
+    key. Merge, never delete, and keep the older consent record. A
+    merge where two records disagree on consent (one opted in, one
+    out) is held: the compliance owner decides, reading the
+    compliance pack's electronic-marketing and data-protection
+    files; the analyst never resolves it. Set a dated retest of the list.
+16. **Invalid and risky addresses.** Hard bounces suppressed after the
+    first; role addresses (info@, sales@) and typos in domains listed.
+    Pass: zero hard-bounced addresses still mailable.
+17. **Suppression and consent.** Every unsubscribe, complaint and
+    opt-out is on the suppression list across tools. Pass: zero
+    suppressed contacts in any send file; each row has a source and
+    date of consent (compliance pack, electronic-marketing.md).
+18. **Staleness and source.** Share of rows with no engagement or order
+    in 180 days; rows with no lead source. Pass: unknown source under
+    5% `[judgment]`; stale share reported with the sunset action
+    ([list health](list-health-and-deliverability.md)). Name a date
+    for the sunset action, not "soon".
+
 ## Reading results
 - Any fail in tests 1, 3, 5, 8 or 11 blocks outcome-based claims.
   Report the fault, the affected metric and the repair owner.

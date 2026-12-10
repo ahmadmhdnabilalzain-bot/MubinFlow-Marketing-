@@ -1,6 +1,11 @@
 import type { MarketingEntry } from "./marketing-entry";
 import type { MarketingArtifactId } from "./marketing-org";
 import {
+  MARKETING_EFFECTIVENESS_CASE_HEADER,
+  MARKETING_EFFECTIVENESS_CASE_SECTIONS,
+  MarketingEffectivenessCase,
+} from "./marketing-art-effectiveness-case";
+import {
   MARKETING_CLIENT_REPORT_HEADER,
   MARKETING_CLIENT_REPORT_SECTIONS,
   MarketingClientReport,
@@ -79,14 +84,19 @@ import {
 // Artifact ids that belong in this map:
 // optimisation-plan, performance-dashboard, performance-report,
 // social-report, ranking-report, paid-report, lifecycle-report,
-// client-report, client-update, account-plan, escalation, ops-review,
-// sop, agency-scorecard, learning-log.
+// client-report, effectiveness-case, client-update, account-plan,
+// escalation, ops-review, sop, agency-scorecard, learning-log.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_RESULTS = {
   "client-report": {
     schema: MarketingClientReport,
     sections: MARKETING_CLIENT_REPORT_SECTIONS,
     header: MARKETING_CLIENT_REPORT_HEADER,
+  },
+  "effectiveness-case": {
+    schema: MarketingEffectivenessCase,
+    sections: MARKETING_EFFECTIVENESS_CASE_SECTIONS,
+    header: MARKETING_EFFECTIVENESS_CASE_HEADER,
   },
   "client-update": {
     schema: MarketingClientUpdate,

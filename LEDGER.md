@@ -2302,3 +2302,431 @@ The owner's words are in
   sub-session on Sonnet or Haiku, never in the lead's session. The
   lead plans, briefs, monitors, reviews and merges. Haiku takes
   small, closed units; Sonnet the rest.
+
+### 4bx. Each agent masters the platforms of its step (owner, 2026-12-10)
+
+- **The rule** (owner): for every interface the product uses, the
+  agent responsible for that step masters its platform fully.
+- **The lead's reading**: one shared pack per platform, held by the
+  agents of that step: `blender`, `higgsfield`, `elevenlabs`,
+  `gemini`, `google-data`, `scrapecreators`
+  (`docs/briefs/platform-packs.md`). Each new interface gets its
+  pack before it is used for a client. RunPod is run by the engine,
+  not by an agent, and needs none.
+
+### 4by. Every agent masters its job at the top of the field (owner, 2026-12-10)
+
+- **The direction** (owner): check every agent of the app for what
+  it must know to do its job as the best agency in Dubai would, and
+  add all that it lacks.
+- **The lead's reading**: three audits (leadership and accounts,
+  creative, performance and shared packs) rank each agent's gaps
+  against the strongest agencies in Dubai and the world in 2026
+  (`docs/briefs/mastery-audit.md`); each gap becomes a build unit,
+  built and reviewed to the pack standard, then merged.
+
+### 4bz. Up to 15 sub-sessions, checked every 5 minutes (owner, 2026-12-10)
+
+- **The rule** (owner): open as many sub-sessions as the work needs,
+  up to 15 in parallel, and check them every 5 minutes; finish
+  quickly.
+- **The lead's reading**: the cloud scheduler allows nothing more
+  often than hourly, so the 5-minute check runs as a timer inside the
+  lead's session. It ends with that session; the next lead sets it
+  again.
+
+### 4ca. Each agent compared with a 20-year senior (owner, 2026-12-10)
+
+- **The direction** (owner): a breakdown of every agent, its updated
+  knowledge and capabilities, compared with a senior person with 20
+  years in that field, so the owner can judge whether it is good
+  enough.
+- **The lead's reading**: workers measure, not describe: a sourced
+  senior profile per role, a side-by-side table, and test cases from
+  the pack's own evals answered by a fresh agent and scored against
+  the rubric (`docs/briefs/assess-agents.md`). Results go to
+  `docs/assessment/` (see 4cb) and to the owner.
+
+### 4cb. The assessment may sit in the public repository (owner, 2026-12-10)
+
+- **The rule** (owner): the agent assessment may be pushed even
+  though the repository is public.
+- **The lead's reading**: this covers the assessment and its
+  weaknesses (`docs/assessment/`). Client names, figures and secrets
+  stay out as before; other review notes keep the old rule until the
+  owner widens it.
+
+### 4cc. The minimum bar is a senior capability list (owner, 2026-12-10)
+
+- **The direction** (owner): three files, a senior social media
+  content creator, a senior SEO expert and a senior website designer,
+  sent as "examples for the minimum standard required. i cant create
+  for each agent but i am showing you an example". Kept as
+  `docs/direction/2026-12-10-owner-direction-58.md`.
+- **The lead's reading**:
+  - Every agent gets a senior bar in the same shape: one line on what
+    a senior owns, four headed groups, about 20 to 25 bullets, each a
+    named capability with the platforms, tools or rules it uses.
+  - The three files are the floor for social-media-manager,
+    seo-specialist and web-developer (graphic-designer and
+    cro-specialist share the website designer's design and
+    conversion bullets). A bar may add bullets, never drop one.
+  - The assessors write the bars as `docs/assessment/bars/<agent>.md`
+    and rate each agent against every bullet. A build wave then
+    closes each gap in the owning agent's pack, with an eval that
+    proves it.
+  - A bullet the agency's team splits across roles has one owner
+    pack; the others carry a pointer. A bullet that needs a person
+    in the room, such as being on camera or hosting a live, is met
+    by a named route (a creator, a client face or a generated
+    presenter) and the knowledge to direct it, and says so.
+
+### 4cd. The lead writes to Higgsfield itself (owner, 2026-12-10)
+
+- **Owner's words**: "yea reply to higgsfield yourself", answering
+  the lead's question whether to ask Higgsfield to confirm its
+  training and commercial-use terms in writing.
+- **Done**: on 2026-12-10 the lead emailed Higgsfield support (privacy
+  in copy) from the owner's mailbox, signed "MubinFlow Marketing". It
+  asks two things: whether the API's "Exclude data from training"
+  switch covers a non-Enterprise API account (including third-party
+  models and earlier content), and whether outputs bought on a paid
+  balance may be used in paid client advertising. It names no client.
+- **Until they answer**: the opt-out stays on, client material is
+  treated as possibly used for training, and free-plan outputs stay
+  out of client ads (`skills/higgsfield/terms-and-ownership.md`).
+
+### 4ce. Build the Gulf Arabic reader as an agent (owner, 2026-12-10)
+
+- **Owner's words**: "for the native gulf arabic reader you have to
+  build him", answering the lead's question who checks Arabic by ear.
+- **Decided**: a 27th agent, the Gulf Arabic Reader (`gulf-reader`),
+  in the creative group under the Creative Director. It is a second,
+  separate reader of finished Arabic, never of its own text, and is
+  added to those who may review Arabic in the gate. Brief:
+  `docs/briefs/gulf-reader.md` (unit GR1).
+- **Limit kept**: it is a model, not a native person. Launch lines and
+  anything legal, religious or royal still wait for a person's release
+  under the existing release rules.
+
+### 4cf. ScrapeCreators key on the free tier (owner, 2026-12-10)
+
+- **Owner's words**: "for the scrapecreaters give me a prompt for the
+  local session to create an api key", then "i have the key for
+  scrape".
+- **Done**: the owner signed up on the free tier (no payment details)
+  and entered the key in the secure form; it is a network secret on
+  the marketing environment for `api.scrapecreators.com`, header
+  `x-api-key`. A free balance check answered: 200 credits.
+- **Still the owner's**: buying credits. Agents spend the free
+  credits only on real work, never on trial runs.
+
+### 4cg. The trial runs on the owner's own website, later (owner, 2026-12-10)
+
+- **Owner's words**: "we will test on my own website later when the
+  build is fully done", answering the lead's proposal of a trial
+  month to get a real score per agent.
+- **Decided**: no trial now. When the build is complete, the agents'
+  first real work is the owner's own website, each output checked by
+  a person and every correction logged per agent, which gives the
+  first performance score. No client is used for it.
+
+### 4ch. A costing agent; price is five times API cost (owner, 2026-12-10)
+
+- **Owner's words**: "for pricing, their should be an agent
+  responsible for costing, where he we will estimate the total api
+  cost needed to generate the exact package offered for the client
+  then multiply the price by 5 and that would be the selling price".
+- **Decided**: a 28th agent, the Costing Analyst (`costing-analyst`),
+  under the Operations Manager. For each package offered it lists
+  every API call the package needs (models, providers, counts, sizes,
+  lengths, expected retries) and prices it from the providers' stated
+  rates on a dated rate card, in AED at a stated exchange rate. The
+  selling price is that total times five. The Managing Director
+  quotes that figure; it does not set its own margin. The standing
+  price band (`standing-price-band.md`) is withdrawn.
+- **Open, owner's**: whether costs that are not API calls (ad spend,
+  permits, music or stock licences, printing, a person's review time)
+  are billed on top at cost, and whether a package has a minimum
+  price. Until answered, the quote lists them as separate lines
+  marked "to be confirmed", and no minimum is applied.
+- Brief: `docs/briefs/costing-analyst.md` (unit CA1), started after
+  GR1 merges, because both units add an agent to the same files.
+- **Owner, same day**: "so anthropic api / gemini / higgsfield /
+  elevenlabs / scrapecreator / run / and any other cost should be
+  included". Every paid service the agents use goes into the cost
+  that is multiplied by five: Claude (Anthropic API) tokens for every
+  agent's work, Gemini, Higgsfield, ElevenLabs, ScrapeCreators,
+  RunPod GPU time, Firecrawl, Google APIs, the Cloudflare relays and
+  hosting, and any service added later. Still open: the client's own
+  ad spend and third-party licences or printing (on top at cost, or
+  not), and a minimum package price.
+- **Owner, same day**: "of course those need to be included",
+  answering whether third-party licences and printing are added to
+  the quote on top at cost. Decided: the client's ad spend, permits,
+  third-party licences (music, stock, fonts, creator rights) and
+  printing are separate quote lines at what they cost the agency, not
+  multiplied by five. Still open: a minimum package price (none until
+  the owner sets one).
+- **Owner, same day**: "we use the standard services from higgsfield
+  and eleven labs and such stuff. unless the client strictly request
+  something that requires a license then we wont include that".
+  Decided: a package is made with the agency's own services
+  (Higgsfield, ElevenLabs and the like), whose cost is already in the
+  API cost times five. A third-party licence line (a known song,
+  stock, a paid font, creator rights) appears only when the client
+  asks for something that needs one, at cost.
+
+### 4ci. Three content packages, by frequency (owner, 2026-12-10)
+
+- **Owner's words**: "in terms of the packages, there will be 3
+  always. content twice per week / 4 times per week / daily".
+- **Decided**: every client is offered the same three content
+  packages: twice a week, four times a week, daily. A month counts as
+  the calendar average: 9, 17 and 30 pieces. Each is priced by 4bh
+  and 4ch (API cost times five, in AED), and the client sees the kind
+  and count of pieces, never a model or a tool (4bh). Search and the
+  other services stay priced apart (4bi).
+- **Open, owner's**: what one "content" is. Until the owner says,
+  the Costing Analyst uses the lead's proposal: one piece in Arabic
+  and English, posted to up to three of the client's platforms, half
+  short films of 15 to 30 seconds and half pictures or carousels,
+  with a monthly report.
+
+### 4cj. Paid services and commercial use (owner, 2026-12-10)
+
+- **Owner's words**: "we dont do plans. its api usage so how come its
+  not commercial usage" (ElevenLabs), then "draft whatever email you
+  need to and send it".
+- **Found**: ElevenLabs lists "Free / Pay as you go" as one tier and
+  its terms make Free non-commercial; whether paid usage on that tier
+  carries commercial rights is not stated. The Higgsfield workspace is
+  on the free plan (5.5 credits on 2026-12-10); its terms give
+  commercial use on Plus and Ultra only.
+- **Done**: on 2026-12-10 the lead emailed ElevenLabs (the address
+  its terms give for questions) from the owner's mailbox, signed
+  "MubinFlow Marketing", naming no client. It asks whether
+  pay-as-you-go API audio may be used commercially, including in paid
+  client ads; if not, the lowest plan that allows it; and which plan
+  a company under 10 people needs for Eleven Music in clients' paid
+  online ads.
+- **Until answered**: ElevenLabs and Higgsfield output is treated as
+  not cleared for client work. No client work runs before the build
+  ends (4cg), so nothing waits on it now. Upgrading a plan spends
+  money and stays the owner's decision.
+
+### 4ck. Confirm the app can serve a global brand (owner, 2026-12-10)
+
+- **Owner's words**: "i need a confirmation that this app will be
+  able to hand a client like "nike" and "starbucks" for example. this
+  is the type of confirmation i need", then "cause we have added all
+  the tools you asked me about earlier. so there is no reason not
+  to."
+- **Decided by the lead**: an enterprise readiness audit (what a
+  global brand's marketing, procurement, legal, security and media
+  teams require, each item Ready, Partly or Not yet) and two full
+  rehearsals of the client journey on fictional global brands (a
+  sportswear brand and a coffee chain), judged blind afterwards.
+  Real brand names stay out of the repository. Brief:
+  `docs/briefs/enterprise-readiness.md`.
+- **Correction, owner, same day**: "nothing is on free plan. we are
+  using api and we pay for that". The lead's "free plan" reading came
+  from the website workspace seen through the read-only Higgsfield
+  connector, not from the paid API account the app uses
+  (api.higgsfield.ai, paid balance). The Higgsfield pack already reads
+  the Terms as allowing commercial use of outputs for all users, with
+  the paid API on the safe side. So Higgsfield API output is cleared
+  for client work; the training opt-out question to Higgsfield stays
+  open. ElevenLabs is paid pay-as-you-go API use; its written answer
+  on commercial rights is awaited (4cj) and is not expected to block.
+
+### 4cl. No minimum price; one content piece is one post (owner, 2026-12-10)
+
+- **Owner's words**: "no minimum package price. content is any post
+  no matter what it is."
+- **Meaning**: the selling price is the cost sheet x 5 (4ch) with no
+  floor. A package of 9, 17 or 30 pieces (4ci) is 9, 17 or 30
+  posts; a picture, a carousel, a story or a film each counts as one
+  post. The Costing Analyst costs each client's actual mix of post
+  types, so a film-heavy plan prices higher than a picture-heavy
+  one. Brief: `docs/briefs/costing-analyst.md`.
+
+### 4cm. "Big clients" means quality of work (owner, 2026-12-10)
+
+- **Owner's words**: "when i am saying we should be able to handle
+  big clients. my main concern is the quality of work."
+- **Meaning**: the test for 4ck is whether the work reaches the
+  level a global brand accepts from its lead agency. Contracts,
+  insurance and the like stay listed in the readiness audit but are
+  not the measure. The judges of the two rehearsals score the work
+  only (brief: `docs/briefs/enterprise-readiness.md`, units EJ1 to
+  EJ4), and the per-agent confirmation round continues.
+- **Then, same day**: "so we should be able to generate content
+  better than what they have now". The bar is the work a global
+  brand in the category publishes in the Gulf today: ours must be
+  better, not level. The judges score against that benchmark.
+- **Then, same day**: "and i am not talking about the influencers
+  used in their content. i am talking about the production quality.
+  so lets say we generated the footage with AI, we should be able to
+  easily match their quality". The measure is production quality of
+  AI-generated footage against what the category ships. Brief:
+  `docs/briefs/production-quality.md` (PQ1, no spend; it ends with a
+  paid test plan for the owner to approve).
+- **Limit stated to the owner**: pictures and films are judged as
+  specs until real generation is run on the owner's website (4cg);
+  their finished quality is not yet proved.
+
+### 4cn. The first real test is on www.mubinflow.ae (owner, 2026-12-10)
+
+- **Owner's words**: "no we wont generate content for sports wear. we
+  will test on my website www.mubinflow.ae".
+- **Meaning**: no paid generation for fictional brands. The paid
+  footage test planned in `docs/assessment/production/test-plan.md`
+  is not run; the first real generation, and the proof of production
+  quality (4cm), is content for the owner's own website and brand,
+  www.mubinflow.ae, once the build is done (4cg). The lead does not
+  read or change the site before then.
+
+### 4co. Merge what is green without asking (owner, 2026-12-10)
+
+- **Owner's words**: "merge whatever is green and ready without asking
+  me".
+- **Meaning**: the lead merges every reviewed worker branch whose
+  checks pass into the integration branch, and the integration pull
+  request into `main` once its checks pass, without asking first.
+
+### 4cp. 25 reference accounts set the minimum standard (owner, 2026-12-10)
+
+- **Owner's words**: "these are references for the work which should
+  be the minimum standard for us" (25 Instagram accounts: sportswear,
+  tech, cars, coffee, food, real estate, law, jewellery, fitness,
+  venues, travel, designers and an agency), "they need to be checked
+  fully. not general browsing so that you understand what type of
+  capabilities i am expecting from the app".
+- **Decided by the lead**: each account is studied in full (data via
+  ScrapeCreators, pieces watched via the Gemini viewer, within stated
+  caps) in `docs/benchmarks/`. These are public reference accounts,
+  not clients, so the study names them; it links rather than copies
+  their work. The result becomes the app's minimum standard and feeds
+  the taste pack and the judges. Brief: `docs/briefs/benchmarks.md`.
+
+### 4cq. Launch gate: generate any media in the 25 accounts (owner, 2026-12-10)
+
+- **Owner's words**: "basically we wont launch until you can confirm
+  that we are able to generate any media included in these pages. and
+  of course when there is no real human in the ad, we can always
+  generate an AI character to replace that gap. clients are aware of
+  that".
+- **Meaning**: launch waits until the lead confirms the app can
+  generate every kind of media in the 4cp accounts. People in a piece
+  are judged as AI characters, which clients accept. The benchmark
+  study names the gaps; confirmation needs real test generations.
+
+### 4cr. Every piece, every aspect (owner, 2026-12-10)
+
+- **Owner's words**: "they have to check every aspect of every content
+  including the music, voice over used, captions, effects,
+  transitions. literally everything".
+- **Meaning**: the benchmark study opens every pulled post and reel
+  one by one and records each aspect per piece; nothing is sampled.
+  The units get 180 minutes in place of 90.
+
+### 4cs. Other agencies' fees are not a measure (owner, 2026-12-10)
+
+- **Owner's words**: "i dont care what these people pay for other
+  agencies. its not important info at all".
+- **Meaning**: no unit, judge or pack compares our price with what
+  brands pay other agencies, or treats a low price as a risk or a
+  weakness. Price follows 4ch and 4cl only. Judges score the work.
+
+### 4ct. The benchmark results are kept for good (owner, 2026-12-10)
+
+- **Owner's words**: "the report that comes back from these agents now
+  is extremely important and need to be saved permenantly. i wont pay
+  again for such thing".
+- **Meaning**: every paid result of the study (each Gemini answer in
+  full, the trimmed account data, the cost log, and the reports) is
+  committed under `docs/benchmarks/`, pushed after each account, and
+  merged into `main`. Media files are not stored; their links are.
+
+### 4cu. Gemini prepay topped up USD 20 (owner, 2026-12-10)
+
+- **Owner's words**: "added 20 usd", after the lead recommended USD 20
+  to finish viewing the benchmark pieces when the prepaid balance ran
+  out.
+- **Use**: finish the 4cr viewing pass; each unit keeps its USD 5 cap.
+
+### 4cv. The 25 accounts do not cover every field (owner, 2026-12-10)
+
+- **Owner's words**: "i havent included all types of business for the
+  instagram links cause its extremely tiring. but that doesnt mean
+  that these are covering all fields we need".
+- **Decided by the lead**: the lead picks further public reference
+  accounts for the fields the 25 miss and studies them the same way
+  (4cp, 4cr, 4ct). Fields: clinics and aesthetics, beauty and
+  perfume, fashion retail, hotels and hospitality, fine dining and
+  cafés, schools and training, banks and fintech, telecom, e-commerce
+  and supermarkets, home and interiors, events, B2B and industry,
+  government and semi-government services. Needs more ScrapeCreators
+  credits: the owner's decision.
+
+### 4cw. No credit pack; a local session gathers more (owner, 2026-12-10)
+
+- **Owner's words**: "no thats a lot. give me a prompt for the local
+  session to help you with that" (on the USD 47 ScrapeCreators pack).
+- **Meaning**: no ScrapeCreators purchase. The owner runs a session on
+  their own computer that studies the 4cv fields the same way and
+  pushes its results to `claude/bm-local`; the lead reviews and merges.
+
+### 4cx. No native Arabic speaker (owner, 2026-12-10)
+
+- **Owner's words**: "there wont be a native speaker. fine a
+  solution".
+- **Meaning**: no step may wait for a native reader or listener. The
+  lead's solution, the attested-usage check
+  (`docs/briefs/arabic-proof.md`): two blind reads by different model
+  families (the gulf-reader and Gemini), a back-translation, and every
+  dialect word, idiom, slogan and call to action found in real Gulf
+  use (two dated public sources) or replaced by one that is. When the
+  reads disagree, the plainer Modern Standard line wins. Voice is
+  transcribed and judged by Gemini against the script. Nothing tells
+  a client a native speaker checked the work.
+
+### 4cy. Proof by two or three posts (owner, 2026-12-10)
+
+- **Owner's words**: "360 USD for testing??? why, we will create only
+  2-3 posts to test".
+- **Meaning**: the 19-test plan is replaced. The launch gate is two
+  or three posts chosen to cover the most gaps at once; the lead
+  picks them and caps the spend near USD 50 in all.
+- **Owner's words, after**: "and still not now. you didnt give me any
+  confirmation till now".
+- **Meaning**: no test generation now. First the lead confirms, on
+  paper and with free reads only, how each kind of media in the study
+  will be made (`docs/briefs/gap-routes.md`); the owner then says
+  when the two or three posts are made.
+
+### 4cz. Build what is missing (owner, 2026-12-10)
+
+- **Owner's words**: "i need the confirmation first that the app is
+  capable of generating any type of media from all those pages we
+  checled" and "if you cant confirm we simply cant launch. you need
+  to build whatever is missing".
+- **Meaning**: launch waits on a confirmation for every kind of media
+  in the study. Where no route exists (`docs/benchmarks/routes/`),
+  the lead briefs units that build one (pipelines, compositing,
+  trained references, tools), not a narrower promise. Paid proof
+  runs still need the owner's word (4cy).
+
+### 4da. Master AI film, as the best do (owner, 2026-12-10)
+
+- **Owner's words**: "and for consistency. i asked you to make sure
+  the agent is mastering the generations skills needed. if there are
+  people who are doing full movies with AI. then our agent should be
+  able to do so".
+- **Meaning**: the generation-specialist and the film chain must know
+  and use the methods today's best AI filmmakers use to hold
+  characters, products and places across a whole film, and the
+  pipeline must carry them. Product fidelity starts from the client's
+  own pictures (owner: "if a client has his product on his website
+  then thats the real product"). Brief: `docs/briefs/ai-film.md`.

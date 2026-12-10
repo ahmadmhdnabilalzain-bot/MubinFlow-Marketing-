@@ -3,13 +3,16 @@
 Every source below was opened and read on 2026-12-06. S1, S3 to S5, S7 to
 S26 were opened again on 2026-12-07 and the statements the pack takes from
 them were compared with the pages; S2, S6 and S27 were not opened again.
+S1, S24 and S28 to S41 were opened on 2026-12-10 (S39, S40 index
+pages only). Midjourney, Runway and Firefly help pages refused
+automated reading and are not sources.
 
 ## S1
 - title: OpenAI image prompting guide, GPT-Image-2.6
 - publisher: OpenAI Developers
 - url: https://developers.openai.com/api/docs/guides/image-prompting
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
 - supports: GPT-Image-2.6 variants, parameters, prompting rules, edits
 
@@ -219,10 +222,12 @@ them were compared with the pages; S2, S6 and S27 were not opened again.
 - publisher: Higgsfield Creator Hub changelog
 - url: https://higgsfield.ai/creator-hub/changelog
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
 - supports: launch notes: Nano Banana 2.1, GPT Image 2.6, Seedance 2.5;
   regions (Seedance not offered in the US); Seedream 5.0 Pro Arabic claim
+  (on the 2026-12-06 read only); Nano Banana 3 entry of 2026-12-08;
+  Kling Image 4.0 text entry
 
 ## S25
 - title: Seedance 2.5 on Higgsfield
@@ -250,3 +255,150 @@ them were compared with the pages; S2, S6 and S27 were not opened again.
 - retrieved: 2026-12-06
 - tier: P
 - supports: source priority: absence from the API docs proves nothing
+
+## S28
+- title: Gemini Nano Banana 3
+- publisher: Google AI for Developers, Gemini API
+- url: https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: model code, 1K to 8K output, thinking levels, alpha
+  transparency, layers, layered SVG; no language claim for text
+
+## S29
+- title: Image generation with Gemini
+- publisher: Google AI for Developers, Gemini API
+- url: https://ai.google.dev/gemini-api/docs/image-generation
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Nano Banana 3 listed as the latest model; text rendering
+  described as legible stylised text, with no language named
+
+## S30
+- title: Nano Banana
+- publisher: Google DeepMind
+- url: https://deepmind.google/models/nano-banana/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Nano Banana 3 named the maker's best and most precise image
+  model; model family list
+
+## S31
+- title: Higgsfield model catalogue (models and parameters)
+- publisher: Higgsfield, read through the host's read-only catalogue
+- url: https://console.higgsfield.ai
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: host catalogue: image, film and finishing models, fields, caps,
+  purpose lines on 2026-12-10
+
+## S32
+- title: Rate limits
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/concepts/rate-limits.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: concurrency, queue limit, 429 account_queue_full, Retry-After, same
+  idempotency key
+
+## S33
+- title: Capacity and concurrency
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/enterprise/capacity.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: account and model concurrency; worker pool sized to concurrency
+
+## S34
+- title: Webhooks
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/how-to/webhooks.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hf_webhook parameter, HTTPS endpoint, ten-second reply, payload
+  envelope
+
+## S35
+- title: Webhook security
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/enterprise/webhook-security.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Standard Webhooks headers, five-minute tolerance, dedupe by webhook-
+  id, 24-hour secret rotation
+
+## S36
+- title: Higgsfield API documentation index
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/llms.txt
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: model discovery in the console; absence from the OpenAPI file proves
+  nothing
+
+## S37
+- title: ComfyUI official documentation
+- publisher: Comfy Org
+- url: https://docs.comfy.org/index.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: open-source node-based application; desktop, Comfy Cloud, server
+
+## S38
+- title: ComfyUI server routes
+- publisher: Comfy Org
+- url: https://docs.comfy.org/development/comfyui-server/comms_routes.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: workflow posted to /prompt; prompt_id and queue number returned
+
+## S39
+- title: C2PA guidance for AI and ML
+- publisher: C2PA
+- url: https://c2pa.org/specifications/specifications/2.2/ai-ml/ai_ml.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI-ML model, training data and output content credentials; index
+  read only
+
+## S40
+- title: C2PA specifications index
+- publisher: C2PA
+- url: https://c2pa.org/specifications/specifications/2.2/index.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: specification versions 2.2 to 2.5 listed; Content Credentials
+
+## S41
+- title: n8n documentation
+- publisher: n8n
+- url: https://docs.n8n.io/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: fair-code licensed workflow automation tool with AI features
+
+## S42
+- title: Higgsfield model catalogue, read through the read-only connector
+- publisher: Higgsfield
+- url: https://higgsfield.ai
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: picture purpose lines: GPT Image 2.6 the default; Nano Banana
+  2.1 only a new cartoon or illustrated character; Seedream 5.5 character
+  sheets and strict edits; Soul 2.0 a new photorealistic person from text;
+  Recraft V4.1 vector, logos, icons; Nano Banana 3 and Flare by name only

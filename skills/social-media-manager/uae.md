@@ -191,7 +191,13 @@ counsel before acting.
 - Friday midday prayer time: avoid scheduling promotional posts in the
   hour around it [judgment]; the audience is moving.
 - Name days and religious greetings: use the greeting the audience
-  uses, in Arabic, set by the Copywriter and checked by a native
-  speaker.
+  uses, in Arabic, set by the Copywriter and attested by the gulf-reader's
+  attested-usage check (`../gulf-reader/frameworks/attested-usage.md`).
 - Alcohol, gambling, pork, astrology and unlicensed finance content
   must not appear in client posts. [S108]
+
+## Another Gulf market
+
+When a post or creator runs in another Gulf market, load
+[gcc-markets](../gcc-markets/SKILL.md) for that market's platform mix and
+creator-permit rules.

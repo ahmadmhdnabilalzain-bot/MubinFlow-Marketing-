@@ -78,9 +78,9 @@
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing
 - published: 2026-12-02
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
-- supports: per-message pricing, categories, free windows, billing currency
+- supports: per-message pricing, categories, free windows, 2026 changes
 ## S11
 - title: Template categorization
 - publisher: Meta for Developers
@@ -570,3 +570,349 @@
 - retrieved: 2026-12-06
 - tier: X
 - supports: allowed member statuses including pending
+## S74
+- title: Non-template messages: pricing updates
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages
+- published: 2026-09-28
+- retrieved: 2026-12-10
+- tier: P
+- supports: service and Meta Business Agent charging dates; payment method rule
+## S75
+- title: Pricing for AI Providers
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers
+- published: 2026-10-15
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI provider service-message policy; general-purpose AI ban in terms
+## S76
+- title: Template categorization
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization
+- published: 2026-12-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: category definitions, recategorisation, notice periods, reviews
+## S77
+- title: Marketing Messages API for WhatsApp: overview
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview
+- published: 2026-10-13
+- retrieved: 2026-12-10
+- tier: P
+- supports: Cloud API marketing sunset dates
+## S78
+- title: Max price: Marketing Messages API for WhatsApp
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing
+- published: 2026-11-24
+- retrieved: 2026-12-10
+- tier: P
+- supports: max price bid cap, phases, A/B test design
+## S79
+- title: AED rate card effective 1 October 2026 (list rates and tiers)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rate-cards-and-volume-tiers
+- published: 2026-10-01
+- retrieved: 2026-12-10
+- tier: P
+- supports: UAE per-message rates in AED; one UAE volume band
+## S80
+- title: AED rate card effective 1 January 2027
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rate-cards-and-volume-tiers
+- published: 2026-12-02
+- retrieved: 2026-12-10
+- tier: P
+- supports: UAE rates unchanged on the January 2027 card
+## S81
+- title: Authentication-international rates
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/authentication-international-rates
+- published: 2026-05-21
+- retrieved: 2026-12-10
+- tier: P
+- supports: 750,000-message eligibility threshold
+## S82
+- title: Strengthening our commitment to the UAE with new data centres
+- publisher: Zoho Blog
+- url: https://www.zoho.com/blog/index.php/general/uae-data-centres-abu-dhabi-dubai-launch.html
+- published: 2026-01-20
+- retrieved: 2026-12-10
+- tier: P
+- supports: Zoho data centres in Abu Dhabi and Dubai
+## S83
+- title: HubSpot data centers
+- publisher: HubSpot
+- url: https://www.hubspot.com/data-centers
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: HubSpot hosting regions: EU, Canada, Australia, US
+## S84
+- title: Hyperforce in the UAE
+- publisher: Salesforce
+- url: https://www.salesforce.com/eu/products/hyperforce-uae/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Salesforce UAE data residency on Hyperforce
+## S85
+- title: Infrastructure and sub-processors for Bitrix24
+- publisher: Bitrix24
+- url: https://www.bitrix24.id/upload/DPA/Bitrix24_Infrastructure_and_Sub.pdf
+- published: 2026-11-16
+- retrieved: 2026-12-10
+- tier: P
+- supports: Bitrix24 data regions; bitrix24.ae stored in Europe
+## S86
+- title: PropBridge: Property Finder, Bayut and Dubizzle leads to CRM
+- publisher: Bitrix24 Marketplace
+- url: https://www.bitrix24.com/apps/app/vortexweb.property_leads/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: portal lead connector for Bitrix24
+## S87
+- title: Bitrix24 pricing
+- publisher: Bitrix24
+- url: https://www.bitrix24.com/prices/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: flat organisation pricing model
+## S88
+- title: Zoho CRM pricing and editions
+- publisher: Zoho
+- url: https://www.zoho.com/crm/pricing/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: per-user editions; AED among billing currencies
+## S89
+- title: Connect a WhatsApp channel to the conversations inbox
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/inbox/connect-whatsapp-to-the-conversations-inbox
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: HubSpot WhatsApp requirements and limits
+## S90
+- title: Instagram API with Instagram Login: messaging API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Instagram standard messaging window, Click-to-Direct window, Human
+  Agent window, automated-experience disclosure, escalation path, inbox limits
+## S91
+- title: Send a private reply to a commenter
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api/private-replies/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: one private reply per comment, seven-day limit, Live rule, follow-
+  up only after a reply
+## S92
+- title: Messenger Platform policy overview
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/messenger-platform/policy/policy-overview
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: standard messaging window, message tags, sponsored messages,
+  30-second bot responsiveness rule, disclosure
+## S93
+- title: Graph API rate limiting
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/graph-api/overview/rate-limiting/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Instagram messaging call limits per account: private replies, Send
+  API, Conversations API
+## S94
+- title: Understanding how contacts move through a flow
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360017706091
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: flow scheduling, four-hour sync window, draft and manual messages,
+  edits to live flows
+## S95
+- title: How to create a segment- or list-triggered flow
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360003040052
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: re-entry criteria settings and defaults
+## S96
+- title: How to add past profiles to a flow
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360049924272
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: back-population limits: two-year look-back, 30-minute lag, coupon
+  and MMS restrictions
+## S97
+- title: How to create a sunset flow
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360017518492
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: sunset segment definition (180 days), suppression after the final
+  attempt
+## S98
+- title: How to import subscribers to a list
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115005251128
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: CSV import: 50 MB limit, consent columns, timestamps, no double
+  opt-in on upload, bulk-consent screen
+## S99
+- title: Understanding consent in profiles
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360037101072
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: subscribed, unsubscribed and never-subscribed statuses; open and
+  click tracking consent
+## S100
+- title: Understanding what a branded sending subdomain is
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360055457791
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: sending subdomain choice, one per send type, avoid mail as a
+  prefix
+## S101
+- title: Understanding message conversion tracking
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115005248128
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: default attribution windows and touchpoints, editable in settings
+## S102
+- title: About double opt-in
+- publisher: Mailchimp Help Center
+- url: https://mailchimp.com/help/about-double-opt-in/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: double opt-in works on Mailchimp signup forms only; SMS abandoned-
+  cart needs it
+## S103
+- title: Mailchimp marketing automation flows: triggers, rules, limits
+- publisher: Mailchimp Help Center
+- url: https://mailchimp.com/help/about-customer-journeys/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: trigger, filter, step and wait-rule limits by plan; pause to edit
+## S104
+- title: Set up email domain authentication
+- publisher: Mailchimp Help Center
+- url: https://mailchimp.com/help/set-up-email-domain-authentication/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: two CNAME records for DKIM and one TXT record for DMARC; Gmail and
+  Yahoo requirement
+## S105
+- title: Rate limiting and frequency capping
+- publisher: Braze Docs
+- url: https://www.braze.com/docs/user_guide/engagement_tools/campaigns/building_campaigns/rate-limiting/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: user-centric and delivery-speed rate limits, send-volume limits,
+  order of rate limit then cap, 20, 40 and 72-hour send-time rules
+## S106
+- title: API limits
+- publisher: Braze Docs
+- url: https://www.braze.com/docs/api/api_limits/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: data-point burst limit, 75-object batches, hourly shared limits,
+  clock-hour reset
+## S107
+- title: Braze instances
+- publisher: Braze Docs
+- url: https://www.braze.com/docs/user_guide/administrative/access_braze/braze_instances/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: list of clusters: US, EU, AU, ID; none in the UAE
+## S108
+- title: Data centers in MoEngage
+- publisher: MoEngage Docs
+- url: https://www.moengage.com/docs/user-guide/data/key-concepts/data-centers-in-moengage
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: DC-01 to DC-06, regions by data centre, data cannot move across
+  workspaces
+## S109
+- title: Rate limits
+- publisher: MoEngage Docs
+- url: https://moengage.com/docs/api/rate-limits.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: per-workspace API limits: users, events, bulk import, file imports
+## S110
+- title: Opt-in management
+- publisher: MoEngage Docs
+- url: https://moengage.com/docs/user-guide/campaigns-and-channels/email/getting-started-with-email/opt-in-management.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: single opt-in is the default and assumes consent; double opt-in
+  available
+## S111
+- title: Configure WhatsApp
+- publisher: MoEngage Docs
+- url: https://moengage.com/docs/user-guide/campaigns-and-channels/whatsapp/getting-started-with-whatsapp/configure-whatsapp.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: a WhatsApp provider is mandatory; number and opt-in attributes;
+  number format
+## S112
+- title: Why is there a maximum limit of 7 days for setting FC values
+- publisher: MoEngage Docs
+- url: https://moengage.com/docs/user-guide/campaigns-and-channels/sms-mms-and-rcs/faqs/why-is-there-a-maximum-limit-of-7-days-for-setting-fc-values.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: SMS frequency cap window is at most seven days
+## S113
+- title: Set up Postmaster Tools
+- publisher: Gmail Help
+- url: https://support.google.com/a/answer/9981691
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Postmaster dashboards: spam rate, reputation, authentication,
+  delivery errors; setup by DKIM or SPF domain; Gmail traffic only
+## S114
+- title: Outlook.com Smart Network Data Services
+- publisher: Microsoft
+- url: https://sendersupport.olc.protection.outlook.com/snds/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: SNDS IP data and the Junk Email Reporting Program

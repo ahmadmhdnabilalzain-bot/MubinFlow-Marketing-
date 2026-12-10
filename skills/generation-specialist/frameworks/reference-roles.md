@@ -20,8 +20,9 @@ prompt: labels inside the images are not enough [S7].
 - GPT Image 2.6: "image 1 is the product; image 2 is the palette; place the
   product in a room in the style of image 2". Identify each input by number
   and purpose and say how they combine [S1].
-- Nano Banana 2.1: reference images + relationship instruction + new
-  scenario. Up to 14 images, holding up to 4 characters and 10 objects [S3][S5].
+- Nano Banana 2.1 (cartoon characters only [S42]): reference images +
+  relationship instruction + new scenario. Up to 14 images, holding up to
+  4 characters and 10 objects [S3][S5].
   Several product angles beat one perfect packshot; keep a style board as a
   constant input across a campaign [S23].
 

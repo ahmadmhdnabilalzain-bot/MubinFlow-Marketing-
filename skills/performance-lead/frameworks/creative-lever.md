@@ -39,7 +39,11 @@ Director and specialists.
      selected or edited.
    - Guarantee wording (delivery time, refund, freshness): the owner
      confirms the exact words; the compliance pack decides if it is
-     allowed.
+     allowed. Test the claim against operations before praising the
+     angle: Rimal's roast-to-door promise is five days, so "delivered
+     within 24 hours of roasting" is false and is not run; "roasted
+     four days ago" is allowed only while the five-day promise holds.
+     Ask operations for the dispatch record.
    - Client logos and testimonials: written consent from that
      client; Tharwa's case studies stay anonymous.
    - Certifications or awards: only if held and checkable; the

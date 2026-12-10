@@ -74,7 +74,8 @@
       "templates": [
         "ops-review",
         "sop",
-        "resource-confirmation"
+        "resource-confirmation",
+        "security-questionnaire-answers"
       ]
     },
     "creative-director": {
@@ -123,6 +124,14 @@
         "arabic-brand-sheet",
         "assessment-arabic"
       ]
+    },
+    "gulf-reader": {
+      "kind": "role",
+      "minPlaybooks": 3,
+      "minFrameworks": 8,
+      "minExamples": 2,
+      "minSources": 16,
+      "templates": []
     },
     "social-media-manager": {
       "kind": "role",
@@ -225,7 +234,8 @@
         "performance-dashboard",
         "performance-report",
         "client-report",
-        "learning-log"
+        "learning-log",
+        "effectiveness-case"
       ]
     },
     "generation-specialist": {
@@ -285,7 +295,9 @@
       "minFrameworks": 6,
       "minExamples": 2,
       "minSources": 15,
-      "templates": []
+      "templates": [
+        "disclosure-record"
+      ]
     },
     "trend-analyst": {
       "kind": "role",
@@ -314,6 +326,12 @@
       "minSources": 30,
       "minQuestions": 20
     },
+    "uae-media-buying": {
+      "kind": "shared",
+      "minTopicFiles": 10,
+      "minSources": 30,
+      "minQuestions": 30
+    },
     "compliance": {
       "kind": "shared",
       "minTopicFiles": 16,
@@ -325,6 +343,12 @@
       "minTopicFiles": 14,
       "minSources": 35,
       "minQuestions": 25
+    },
+    "social-listening": {
+      "kind": "shared",
+      "minTopicFiles": 10,
+      "minSources": 30,
+      "minQuestions": 30
     },
     "measurement": {
       "kind": "shared",
@@ -350,6 +374,12 @@
       "minSources": 30,
       "minQuestions": 24
     },
+    "google-data": {
+      "kind": "shared",
+      "minTopicFiles": 18,
+      "minSources": 30,
+      "minQuestions": 36
+    },
     "motion-design": {
       "kind": "shared",
       "minTopicFiles": 14,
@@ -372,6 +402,60 @@
       "kind": "shared",
       "minTopicFiles": 10,
       "minSources": 28,
+      "minQuestions": 20
+    },
+    "higgsfield": {
+      "kind": "shared",
+      "minTopicFiles": 24,
+      "minSources": 30,
+      "minQuestions": 35
+    },
+    "elevenlabs": {
+      "kind": "shared",
+      "minTopicFiles": 16,
+      "minSources": 30,
+      "minQuestions": 30
+    },
+    "gemini": {
+      "kind": "shared",
+      "minTopicFiles": 14,
+      "minSources": 30,
+      "minQuestions": 30
+    },
+    "scrapecreators": {
+      "kind": "shared",
+      "minTopicFiles": 14,
+      "minSources": 30,
+      "minQuestions": 30
+    },
+    "blender": {
+      "kind": "shared",
+      "minTopicFiles": 30,
+      "minSources": 35,
+      "minQuestions": 32
+    },
+    "app-marketing": {
+      "kind": "shared",
+      "minTopicFiles": 14,
+      "minSources": 30,
+      "minQuestions": 30
+    },
+    "out-of-home": {
+      "kind": "shared",
+      "minTopicFiles": 14,
+      "minSources": 30,
+      "minQuestions": 30
+    },
+    "gcc-markets": {
+      "kind": "shared",
+      "minTopicFiles": 10,
+      "minSources": 30,
+      "minQuestions": 30
+    },
+    "taste": {
+      "kind": "shared",
+      "minTopicFiles": 9,
+      "minSources": 11,
       "minQuestions": 20
     }
   }

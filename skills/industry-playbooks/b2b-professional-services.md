@@ -249,3 +249,7 @@ close.
 - A public-sector route is promised before registration is held.
   Signal: a tender closes before the supplier registration is approved.
 
+## Lead platforms
+
+Platforms that sell leads, the speed-to-lead rule and CRM routing: see
+[lead platforms](lead-platforms.md).

@@ -31,11 +31,12 @@ stills or a final. The tools and their bounds are in [tools](../tools.md).
    enlargement and added frames return `not-connected` [S19]. Do not
    work round them with a filter that tears; write the need in the
    `rough-cut`'s `openIssues` with its frames and who it goes to.
-7. When a person or the `colourist` works in professional software
-   (DaVinci Resolve Studio's Python scripting is a Studio feature
-   [S12]), hand the timeline in an interchange form (OTIO, FCPXML,
-   EDL) and read the view that a round trip must keep: each clip's
-   source, in and out, speed, join and grade [S19][S7][S8].
+7. When a person or the `colourist` works in professional software,
+   hand the timeline in an interchange form (OTIO, FCPXML, EDL) and
+   read the view that a round trip must keep: each clip's source, in
+   and out, speed, join and grade [S19][S7][S8]. The agency owns no
+   Resolve Studio or Adobe seat (LEDGER 4bv); the person brings their
+   own. Follow [hand over to a person](hand-over-to-a-person.md).
 
 ## Decision points
 

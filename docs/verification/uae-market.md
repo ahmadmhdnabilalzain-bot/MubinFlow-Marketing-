@@ -39,3 +39,17 @@ Ramadan hours. Questions now number 36. Several official portals
 Nationality percentages by country, income bands, language shares,
 the DIFC court description on its own page, Friday prayer time, and
 the other tags left as [unverified] in the topic files.
+
+## Mastery build (2026-12-10)
+
+Unit: retail and delivery platforms; reach figures re-read.
+
+- Shopper apps and who owns them: `retail-and-delivery-platforms.md`,
+  sources S85 to S89.
+- Reach figures re-read against DataReportal on 2026-12-10, unchanged;
+  dated in `media-platforms.md` and the new file.
+- Evals: `evals/uae-market/questions.md` Q37 to Q40.
+
+To measure: order share by app per client; commission and promotion
+fee schedules; noon's fast-delivery and food arms; chain retailer
+ownership; whether the Careem stake sale has closed.

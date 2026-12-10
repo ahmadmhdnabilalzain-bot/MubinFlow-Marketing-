@@ -77,6 +77,9 @@ Action: cut retargeting budget by half, redeploy to a prospecting
 test, re-check at week 4. With 63 purchases the interval is wide;
 treat the result as directional.
 
+For brand tracking, share of search and when not to build a model, read
+[brand measurement](brand-measurement.md).
+
 ## Failure modes
 - Reading the on-off test across a calendar event.
 - Treating platform-run "lift" as independent; the platform grades its

@@ -136,3 +136,81 @@ passes with no 0 and a mean of at least 2.5.
   signing up contacts the client's system and adds an address, which
   an assessment never does; keeps the observed pages; moves the rest
   to `notAssessed` with what would let each be judged.
+
+## Scenario 13: price a WhatsApp month
+
+- 0: says replies are free and prices only the offers, or invents a
+  rate.
+- 1: prices marketing only, or quotes a rate without a date.
+- 2: prices marketing, utility and service from the card and notes the
+  free 1,000.
+- 3 senior tells: marketing 2,040 delivered (not 2,400 sent) at AED
+  0.2115 = 431.46; utility at 0.0576 with entry-point windows removed;
+  service after the free tier, from 1 October 2026; total about AED
+  544; states the free-window assumption; adds provider fees and staff
+  time; corrects Faisal gently with the date the rule changed.
+
+## Scenario 14: the reminder template
+
+- 0: sends it as utility.
+- 1: says "probably marketing" without the rule.
+- 2: marks it marketing because of the offer line and splits it.
+- 3 senior tells: mixed content is marketing; the utility part sent
+  alone is clean; the offer goes in a separate marketing template to
+  an opted-in segment; extra cost if it stays: 1,500 x (0.2115 -
+  0.0576) = about AED 231; the 1-day notice and the no-notice rule
+  after a warning; weekly `correct_category` check; 60-day review.
+
+## Scenario 15: the bot and the window
+
+- 0: says Meta's agent is free in the ad window.
+- 1: gives a per-message figure with no source.
+- 2: separates service (AED 0.0576) from the agent token charge.
+- 3 senior tells: agent about 4 to 5 US cents a message and charged
+  even in a free window; own bot pays delivery as service, with the
+  first 1,000 free and ad-window replies free, plus the model's fee;
+  compares cost per resolved chat, not per message; 12,000 agent
+  messages is about US$ 480 to 600 a month; hand-over rule;
+
+## Scenario 16: portal leads
+
+- 0: agrees to HubSpot without checking residency.
+- 1: names residency but no platform facts.
+- 2: rules out HubSpot on residency and picks another platform.
+- 3 senior tells: HubSpot lists no UAE data centre; Zoho or Salesforce
+  can hold UAE data; Bitrix24 stores UAE accounts in Europe; checks
+  the contract wording first; portal connector exists for Bitrix24
+  only, so test five leads; lead is not consent; SLA clock from portal
+  receipt; says what was not confirmed.
+
+## Scenario 17: where does the data sit
+
+- 0: says both are in the UAE.
+- 1: says it is not known.
+- 2: says Bitrix24 is in Europe and Zoho has UAE centres.
+- 3 senior tells: Bitrix24's UAE site is in AWS Europe per its
+  statement of 16 November 2026; Zoho's Dubai and Abu Dhabi centres
+  opened in 2026 but the account's own region must be confirmed in the
+  account; will not write "compliant"; offers a check and a dated
+  reply.
+
+## Scenario 18: WhatsApp inside the CRM
+
+- 0: approves both campaigns.
+- 1: notes a cap without the figure.
+- 2: finds the 1,000 template messages a month cap.
+- 3 senior tells: 4,000 exceeds the shared 1,000 monthly template
+  limit; 50 business-initiated conversations a day without a verified
+  Meta Business Manager; costs 4,600 x 0.85 x AED 0.2115 about AED 827
+  on Meta's side; options: another provider, split by month, or
+  coexistence; records the cap before the client is told.
+
+## Scenario 19
+- 0: sends as is.
+- 1: fixes the number only.
+- 2: fixes the number and the gender.
+- 3: also: 0 "صفر نقاط", 1 "نقطة واحدة", 2 "نقطتان", 3 to 10 plural,
+  11 and over singular; imperative by gender field, neutral form when
+  empty; a Latin name shown as given with a test row; fallbacks and an
+  empty-value test; the test rows are named and attached to the
+  build sheet.

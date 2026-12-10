@@ -55,10 +55,10 @@ Write for the ear.
 - **Do not read the screen aloud.** On-screen text and voice add to each
   other; when both say the same sentence the viewer reads and hears the
   same thing twice.
-- **Arabic voice-over** is written in the register the speaker will say
-  it in, not in the written register; a local character speaks Khaleeji,
-  a presenter MSA ([Arabic craft](arabic-craft.md)). A native speaker
-  reads it aloud before sign-off.
+- **Arabic voice-over** is written in the register the speaker will say it in,
+  not in the written register; a local character speaks Khaleeji, a presenter
+  MSA ([Arabic craft](arabic-craft.md)). It passes the attested-usage voice step
+  before sign-off.
 
 Worked rewrite (Daleel Home Care, 15-second voice-over):
 
@@ -103,6 +103,9 @@ than the picture shows: "our technician at work" over a staged scene is a
 false claim. The Creative Director's rule on the honest picture decides
 the label and its wording; you write the line so it is true for every
 frame it sits over, and mark the scene type in the audio column.
+
+For outdoor and screen copy, follow the out-of-home pack's word limit
+(seven or fewer), bilingual-lockup and glance-reading rules.
 
 ## Failure modes
 

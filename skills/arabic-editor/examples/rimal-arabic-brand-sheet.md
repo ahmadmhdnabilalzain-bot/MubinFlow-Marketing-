@@ -40,17 +40,19 @@ All names are fictional.
 
 - Channel: Reel voice-over.
 - Register: msa.
-- Where and why: The Arabic voice is chosen from a library and the
-  agency cannot hear it; standard Arabic stays safe until Layla's
-  reader has heard a Gulf voice and agreed to it in writing.
+- Where and why: The Arabic voice is chosen from a library and the agency cannot
+  hear it; standard Arabic stays safe until a Gulf voice has passed the voice
+  step of the gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`).
 - Sample line: من الحبة إلى الفنجان، كل شيء طازج (From the bean to the
   cup, everything is fresh).
 
 - Address: impersonal.
 - Address rule: Use nouns and possessives that carry no gender
-  (فنجانك، طلبك، اشتراكك). Where a button needs a verb, use the
-  masculine singular imperative, as Gulf retail sites do; community
-  replies use the plural. Never write the slash form (احجز/ي).
+  (فنجانك، طلبك، اشتراكك). Where a caption or a button needs a verb,
+  use the masculine singular imperative, as Gulf retail sites and
+  captions do; community replies use the plural. Not used in formal
+  text or in copy aimed at women only. Never write the slash form (احجز/ي).
 - Greetings and occasions: رمضان كريم in Ramadan, عيدكم مبارك at Eid
   and كل عام وأنتم بخير for both. No national-day or other occasion
   greeting unless Layla names the occasion.
@@ -88,8 +90,8 @@ All names are fictional.
 - Said as: ak-YAAS et-taq-TEER.
 - In an Arabic line: Keep the construct as written; do not insert the
   Latin words "drip bag" beside it.
-- Confirmation: Not known: Layla's reader confirms the word against
-  what the supplier prints on the box by 2026-12-14.
+- Confirmation: Not known: Layla confirms the word against what the supplier
+  prints on the box by 2026-12-14.
 
 - Kind: product.
 - Latin form: Subscription.
@@ -171,10 +173,10 @@ All names are fictional.
   with one Latin brand tag.
 
 ## Client confirmation
-- Reader: Layla Al Rashid, founder, reads Arabic natively.
+- Confirmed by: Layla Al Rashid, founder, for the names.
 - Method: One call on 2026-12-10, entry by entry, then her written
   agreement by email.
-- Only their reader can settle:
+- Only the client or the check can settle:
   - How the brand name is said in a Gulf voice-over.
   - Whether the box prints أكياس التقطير or another word.
   - A Gulf voice reading of the first reel script.
@@ -182,7 +184,7 @@ All names are fictional.
 ## Open items
 | Item | Owner | Due |
 | Drip bags word against the box print | `account-manager` | 2026-12-14 |
-| Gulf voice-over: her reader hears a sample | `account-manager` | 2026-12-18 |
+| Gulf voice-over: attested-usage voice step | `account-manager` | 2026-12-18 |
 
 ## Hand-off
 | To | What they do next | By |
@@ -192,4 +194,4 @@ All names are fictional.
 | `creative-director` | Hold the sheet as the Arabic rule | 2026-12-11 |
 | `crm-email-specialist` | Subject lines and address form | 2026-12-14 |
 | `ppc-specialist` | Ad text and prices as written | 2026-12-14 |
-| `account-manager` | Chase the client's reader | 2026-12-14 |
+| `account-manager` | Chase the founder for the names | 2026-12-14 |

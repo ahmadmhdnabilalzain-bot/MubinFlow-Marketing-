@@ -72,7 +72,8 @@ function check(address: string, view: string) {
  * never a name taken from the answer. */
 export const FIELD_NAMES = ["FIRST_CONTENTFUL_PAINT_MS",
   "LARGEST_CONTENTFUL_PAINT_MS", "INTERACTION_TO_NEXT_PAINT",
-  "CUMULATIVE_LAYOUT_SHIFT_SCORE", "FIRST_INPUT_DELAY_MS"] as const;
+  "CUMULATIVE_LAYOUT_SHIFT_SCORE", "FIRST_INPUT_DELAY_MS",
+  "EXPERIMENTAL_TIME_TO_FIRST_BYTE"] as const;
 const CATEGORY = ["FAST", "AVERAGE", "SLOW"];
 const num = (v: unknown) => typeof v === "number" && Number.isFinite(v);
 

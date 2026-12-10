@@ -296,3 +296,219 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: non-resident VAT registration, place of supply for imports, 15% rate
+
+## S34
+- title: Sponsored Brands
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/solutions/products/sponsored-brands
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Sponsored Brands formats, placements, destinations
+
+## S35
+- title: Sponsored Display is now display ads
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/solutions/products/sponsored-display
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: rename of Sponsored Display, Amazon Ads Agent
+
+## S36
+- title: Amazon DSP is now part of Amazon Ads Agent (DVA+)
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/solutions/products/amazon-dsp
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: DSP rename to DVA+, pricing, sponsored ads CPC with no minimum
+
+## S37
+- title: Your complete guide to Amazon Attribution
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/library/guides/basics-of-amazon-attribution
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 14-day last-touch window, US-only referral bonus
+
+## S38
+- title: Amazon Marketing Cloud
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/solutions/products/amazon-marketing-cloud
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: clean room, custom audiences, contact-only access
+
+## S39
+- title: Sponsored Brands reserve share of voice
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/library/guides/sponsored-brands-reserve-share-of-voice
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: reserved top-of-search, marketplaces including UAE, beta figures
+
+## S40
+- title: General FAQs
+- publisher: noon ads support
+- url: https://adsupport.noon.com/en/articles/10713709-general-faqs
+- published: 2025-06
+- retrieved: 2026-12-10
+- tier: P
+- supports: ad types, eligibility, managed display minimum, offsite solutions
+
+## S41
+- title: What are self-serve ad campaigns
+- publisher: noon ads support
+- url: https://intercom.help/noon-adsupport/en/articles/10681916-understanding-self-serve-ads
+- published: 2025-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: ad rank = bid x relevance, ad type comparison
+
+## S42
+- title: How to create a Brand Ads campaign
+- publisher: noon ads support
+- url: https://intercom.help/noon-adsupport/en/articles/10696604-create-a-brand-ads-campaign
+- published: 2026-06
+- retrieved: 2026-12-10
+- tier: P
+- supports: brand access proof, formats, 20 products, Arabic fields
+
+## S43
+- title: What is ad campaign attribution
+- publisher: noon ads support
+- url: https://adsupport.noon.com/en/articles/10717381-what-is-ad-campaign-attribution
+- published: 2025-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: lookback windows by ad type, direct and indirect attribution
+
+## S44
+- title: Billing frequently asked questions
+- publisher: noon ads support
+- url: https://adsupport.noon.com/en/articles/10717994-billing-frequently-asked-questions
+- published: 2026-05
+- retrieved: 2026-12-10
+- tier: P
+- supports: CPC and CPM charging, weekly statements, spend limit, overcharges
+
+## S45
+- title: What is a daily budget
+- publisher: noon ads support
+- url: https://adsupport.noon.com/en/articles/10899592-what-is-a-daily-budget
+- published: 2025-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: daily budget average, twice-daily cap
+
+## S46
+- title: Dynamic Bidding (Down Only) FAQs
+- publisher: noon ads support
+- url: https://adsupport.noon.com/en/articles/13530771-dynamic-bidding-down-only-faqs
+- published: 2026-01
+- retrieved: 2026-12-10
+- tier: P
+- supports: down-only bidding, auto targeting Product Ads only
+
+## S47
+- title: Campaign optimization FAQs
+- publisher: noon ads support
+- url: https://adsupport.noon.com/en/articles/10767309-campaign-optimization-faqs
+- published: 2026-01
+- retrieved: 2026-12-10
+- tier: P
+- supports: visibility causes, 5 per cent bid rule, test durations
+
+## S48
+- title: Advertising compliance policies
+- publisher: noon ads support
+- url: https://adsupport.noon.com/en/articles/11095322-advertising-compliance-policies
+- published: 2025-04
+- retrieved: 2026-12-10
+- tier: P
+- supports: reasons a SKU is banned from advertising
+
+## S49
+- title: Seller Accelerator Program FAQs
+- publisher: noon ads support
+- url: https://adsupport.noon.com/en/articles/15028569-seller-accelerator-program-faqs
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: starter credits, cashback, expiry
+
+## S50
+- title: Sale Event Optimizer
+- publisher: noon ads support
+- url: https://adsupport.noon.com/en/articles/16390770-sale-event-optimizer
+- published: 2026-08
+- retrieved: 2026-12-10
+- tier: P
+- supports: temporary budget and bid rules with ROAS condition
+
+## S51
+- title: Expand your Product Ads reach across Bahrain, Kuwait, Qatar and Oman
+- publisher: noon ads support
+- url: https://adsupport.noon.com/en/articles/15848143-expand-your-product-ads-reach-across-bahrain-kuwait-qatar-and-oman
+- published: 2026-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: Product Ads serving in other GCC markets
+
+## S52
+- title: Precision Media launches Precision Insights
+- publisher: Entrepreneur Middle East
+- url: https://mena.entrepreneur.com/business-news/precision-media-by-majid-al-futtaim-launches-ai-powered-platform-at-retail-media-summit
+- published: 2026-10-19
+- retrieved: 2026-12-10
+- tier: S
+- supports: Carrefour retail media scale, viewed-impression billing
+
+## S53
+- title: Careem and Flyby take advertising from the everything app to the street
+- publisher: Zawya (press release)
+- url: https://www.zawya.com/en/press-release/companies-news/careem-and-flyby-take-advertising-from-the-everything-app-to-the-street-497340
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: Careem in-app advertising scope, delivery-bike screens
+
+## S54
+- title: LuLu Retail launches UAE's first in-store robotic advertising network
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/kt-network/lulu-retail-launches-uaes-first-in-store-robotic-advertising-network
+- published: 2026-10-16
+- retrieved: 2026-12-10
+- tier: S
+- supports: Lulu robot advertising MoU, 62 robots in 30 stores
+
+## S55
+- title: Talabat delivers strong Q3 performance, reaffirms full-year outlook
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/business/talabat-delivers-strong-q3-performance-reaffirms-full-year-outlook
+- published: 2025
+- retrieved: 2026-12-10
+- tier: S
+- supports: advertising technology share of adjusted EBITDA
+
+## S56
+- title: Quick commerce advertising in MENA
+- publisher: Ritelo
+- url: https://ritelo.io/blog/quick-commerce-advertising-in-mena-how-retailers-are-monetizing-speed/
+- published: 2026-05-16
+- retrieved: 2026-12-10
+- tier: X
+- supports: vendor claims on talabat sponsored products; unverified
+
+## S57
+- title: Amazon Ads FAQs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/faq
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: eligibility for Sponsored Products and Brands, managed minimum

@@ -12,9 +12,9 @@ evidence; a fail blocks sending.
 
 ## Economics
 
-- [ ] Hours by role listed; loaded cost computed.
-- [ ] Delivery margin at or above the 45% floor, or an exception note
-      signed by you.
+- [ ] Costing Analyst's dated sheet attached; fee = sheet total x 5,
+      rounded up to AED 10, no margin of your own.
+- [ ] Ad spend, permits, licences and printing listed apart, at cost.
 - [ ] Concentration after win under 25%; top three under 55%.
 - [ ] Capacity check by the Operations Manager: no role above 85%.
 - [ ] Discounts, if any, traded for something named.
@@ -45,8 +45,8 @@ evidence; a fail blocks sending.
       agency cannot show today.
 - [ ] Regulated-sector claims have a named reviewer.
 - [ ] AI-use statement and release level agreed.
-- [ ] Spelling British; Arabic text, if any, checked by a native
-      reviewer.
+- [ ] Spelling British; Arabic text, if any, passes the gulf-reader's
+      attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
 
 ## Send
 

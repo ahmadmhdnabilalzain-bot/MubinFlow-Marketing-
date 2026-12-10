@@ -18,7 +18,10 @@ input. An item with no input is never `pass`.
 - [ ] Captions exist for every spoken piece; a sidecar file where the
   sheet names one.
 - [ ] No flash frames, no undeclared black or frozen frames.
-- [ ] Nothing flashes more than three times in any second.
+- [ ] Nothing flashes more than three times in any second: read on
+  the source or a frame-by-frame export; on a flattened export or a
+  stills viewer write `not checked: flash limit` with the owner (film
+  editor), never `pass`.
 
 ## Viewer
 - [ ] Every question is cited with sureness and times, or held.
@@ -40,6 +43,40 @@ input. An item with no input is never `pass`.
 - [ ] Words are legible, inside the safe zone and long enough on
   screen.
 - [ ] Arabic lettering: `person to confirm` recorded.
+
+## Hook and journey
+- [ ] The film's stage in the journey is written from the brief; the
+  opening, the middle's promise and the end are judged against it
+  ([hook and journey](../playbooks/hook-and-journey.md)).
+- [ ] The call to action is one action and matches the destination
+  page, number or booking path; results are cited with threshold and
+  length band, or `results: none yet`.
+
+## Access and motion
+- [ ] Meaning does not rest on sound alone (captions and titles carry
+  it) or on colour alone; any on-screen image that carries meaning is
+  also in the caption or alt text of the post
+  ([rows](../frameworks/accessibility-rows.md)).
+- [ ] Motion on text is not so fast it hides the offer; a web or HTML
+  placement has a reduced-motion variant or a held item.
+
+## Regulator and contact points
+- [ ] Approval ref, licence or permit number, and any required line
+  equal the record and the approved template, readable for as long as
+  the offer ([regulator rows](regulator-rows.md)).
+- [ ] Every phone number, URL, handle and QR code on the end card
+  equals the approved sheet; the live test has a name and a date, or
+  the item is held
+  ([contact points](../playbooks/check-contact-points.md)).
+
+## Brand
+- [ ] Logo, colour, type and tone each checked against a cited rule
+  ([brand](../frameworks/brand-conformance.md)).
+
+## Final listen
+- [ ] A paid or broadcast spot has a named listener and a result on
+  record, or the film is `held: final listen`
+  ([final listen](final-listen.md)).
 
 ## Shots and sources
 - [ ] Each generated shot in the cut has an accepted attempt, and its

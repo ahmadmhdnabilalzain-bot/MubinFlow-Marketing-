@@ -113,3 +113,9 @@ permission [S46].
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
+
+## Work outside the UAE
+
+Before pricing or scoping work outside the UAE, load
+[gcc-markets](../gcc-markets/SKILL.md) for the permits, review steps and
+lead times that change the cost.

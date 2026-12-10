@@ -43,14 +43,32 @@ nothing can be proven later without a starting number.
    - Cross-check platform conversions against the client's own
      record of enquiries for the last 30 days. Done when each
      difference above 20 per cent has a named cause [judgment].
-5. Classify tracking: trusted, partial, broken. Done when each number
+5. Take the search-visibility baseline before any content, tag or
+   profile change; the
+   [worked example](../examples/visibility-baseline-worked.md) shows
+   which pulls need a tool or a person. Record three numbers, each
+   with window, tool, date
+   and the terms used in English and Arabic [judgment]:
+   - Share of search: the brand's search interest against each named
+     competitor, same window and UAE region, from one tool only. Done
+     when the analyst can re-pull the figure.
+   - AI-search visibility: run the fixed prompt set of the
+     [AI search pack](../../ai-search/SKILL.md) (file `measurement`)
+     once, logging brands named, sources cited and whether the client's
+     own pages are linked. Done when the prompt set and answers are in
+     the export folder.
+   - Owned signals: the Search Console generative AI report and the
+     Bing AI performance report, where the property shows them. Done
+     when each is dated or marked "Not known:" with the reason.
+6. Classify tracking: trusted, partial, broken. Done when each number
    has a class and the repair owner.
-6. Record the traffic channel mapping used, with GA4's default channel
+7. Record the traffic channel mapping used, with GA4's default channel
    group definitions as the reference [S30].
-7. Save screenshots of the current state of key assets (profile,
+8. Save screenshots of the current state of key assets (profile,
    top pages, current ads). Done when the folder has dated images.
-8. Hand the tracking findings to the marketing-analyst with a repair
-   list. Done when the analyst acknowledges.
+9. Hand the tracking findings to the marketing-analyst with a repair
+   list. Done when the analyst acknowledges. Name the share-of-search
+   figure in the same hand-off, with its definition of share.
 
 ## Decision points
 
@@ -66,11 +84,32 @@ nothing can be proven later without a starting number.
   mislead [judgment].
 - No history at all: baseline is zero or the first two weeks of
   clean data; say so and defer targets until week 3.
+- Brand new or not named in any answer: an AI-search mention count of
+  zero is valid only after the full prompt set ran; before that, write
+  "Not known:". Share of search with no searches in the window is
+  "Not known:", not zero [judgment].
+- Share tools differ in scale: never compare one tool's index with
+  another's; use one tool per client for the whole series [judgment].
+
+## The Not known: register (one row per item)
+
+Columns: item; why not pulled; who is asked; asked on; chase on;
+meanwhile.
+
+- Search Console clicks: agency not yet added; Faisal; 2026-12-14;
+  2026-12-17; public pulls only.
+- "Always in ChatGPT": client belief; a person runs the prompt set;
+  2026-12-14; 2026-12-18; logged "stated", untested.
+
+Every Not known: row has a person and two dates. A row with no date
+is not finished.
 
 ## Quality gate
 
 Every number has value, window, source and date; every tracking claim was
 tested, not assumed; exports exist for every retention-limited source.
+Share of search and AI-search visibility carry their terms, prompt set
+and tool, and the analyst can re-run them.
 
 ## Failure modes
 

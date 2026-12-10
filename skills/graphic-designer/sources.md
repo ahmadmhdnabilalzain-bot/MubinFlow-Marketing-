@@ -88,7 +88,7 @@ Every source used in this pack. Tags in the pack are source ids.
 - publisher: W3C Internationalization Working Group
 - url: https://www.w3.org/TR/alreq/
 - published: 2025-10-02
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
 - supports: kashida and tatweel, numeral sets, justification
 ## S21
@@ -368,7 +368,7 @@ Every source used in this pack. Tags in the pack are source ids.
 - publisher: Microsoft Learn
 - url: https://learn.microsoft.com/en-us/typography/script-development/arabic
 - published: 2022-06-09
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
 - supports: Arabic OpenType feature order
 ## S31
@@ -513,9 +513,11 @@ Every source used in this pack. Tags in the pack are source ids.
 - publisher: Apple Developer
 - url: https://developer.apple.com/design/resources/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
-- supports: Apple publishes product bezels with its design resources
+- supports: Apple publishes product bezels with its design resources;
+  its page tells marketers to review its Marketing Resources and
+  Identity Guidelines before using them
 ## S66
 - title: Add preview assets to showcase your app
 - publisher: Google Play Console Help
@@ -559,3 +561,337 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: S
 - supports: include a generic family in every font stack
+## S71
+- title: fvar: Font Variations Table
+- publisher: Microsoft Learn, OpenType specification
+- url: https://learn.microsoft.com/en-us/typography/opentype/spec/fvar
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: variable font axes, registered wght tag, named instances,
+  out-of-range axis values clamped to the font's minimum or maximum
+## S72
+- title: OpenType Font Variations Overview
+- publisher: Microsoft Learn, OpenType specification
+- url: https://learn.microsoft.com/en-us/typography/opentype/spec/otvaroverview
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: variable fonts hold several faces in one font resource
+  with continuous variation along design axes
+## S73
+- title: The design brief (Typographic Matchmaking)
+- publisher: Khatt Foundation
+- url: https://www.khtt.net/page/1714/the-design-brief
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: Arabic fonts paired with Latin to share look and feel:
+  stem weight, colour, letter contrast, stroke endings
+## S74
+- title: Printing and finishes guide
+- publisher: UAE Label Printing
+- url: https://uaelabelprinting.com/?uelp_guide=printing-finishes
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: foil and emboss need separate effect artwork and an approved
+  sample; stock, motif and tooling limit relief
+
+## S75
+- title: SVGO: introduction
+- publisher: SVGO project
+- url: https://svgo.dev/docs/introduction/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: SVGO removes editor metadata, comments, hidden elements and
+  default values from SVG without changing the rendering
+
+## S76
+- title: FFmpeg filters: palettegen and paletteuse
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: palettegen makes one palette for a stream; paletteuse applies
+  a palette and can encode a GIF; reserve_transparent for GIF
+
+## S77
+- title: Dubai Land Department provides 'Madmoun' service to verify validity of
+  real estate ads via QR codes
+- publisher: Government of Dubai Media Office
+- url: https://mediaoffice.ae/en/news/2023/april/18-04/dubai-land-department-barcode-check
+- published: 2023-04-18
+- retrieved: 2026-12-10
+- tier: P
+- supports: QR code on real estate permits expected on print and audiovisual
+  adverts from 24 April 2023; code lets the public verify the advert
+
+## S79
+- title: UAE announces Eid Al Etihad 2025 logo guidelines: dos and don'ts
+- publisher: Gulf News
+- url: https://gulfnews.com/uae/uae-announces-54th-eid-al-etihad-brand-guidelines-what-you-can-and-cant-do-for-celebrations-in-2025-1.500296976
+- published: 2025-10-07
+- retrieved: 2026-12-10
+- tier: S
+- supports: three logo variants, three palettes, Vinyl and Athelas Arabic
+  Variable faces, minimum sizes, forbidden logo uses
+
+## S80
+- title: Resources: Government of Abu Dhabi brand guidelines
+- publisher: Government of Abu Dhabi
+- url: https://abudhabi.gov.ae/en/brand-resources
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: one brand guideline covers stationery, environmental branding and
+  design templates for Abu Dhabi Government communications
+
+## S81
+- title: Visual Identity Guidelines for UAE Federal Government Entities
+- publisher: Ministry of Economy and Tourism, UAE
+- url: https://www.moet.gov.ae/en/-/visual-identity-guidelines-for-uae-federal-government-entities
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: the federal visual identity guidelines exist as a download on the
+  ministry site
+
+## S82
+- title: Dior launches exclusive Ramadan capsule collection for the Middle East
+- publisher: The National
+- url: https://www.thenationalnews.com/lifestyle/luxury/dior-launches-exclusive-ramadan-capsule-collection-for-the-middle-east-1.1195122
+- published: 2021-04-01
+- retrieved: 2026-12-10
+- tier: S
+- supports: Dior Gold capsule for the Middle East built on the house's gold code
+
+## S83
+- title: Loro Piana collaborates with Mattar Bin Lahej
+- publisher: Gulf News
+- url: https://gulfnews.com/the-kurator/flair/loro-piana-collaborates-with-mattar-bin-lahej-1.1646996221037
+- published: 2022-03-11
+- retrieved: 2026-12-10
+- tier: S
+- supports: Ramadan capsule with Emirati artist's Arabic calligraphy on kaftans,
+  abayas, shaylas and pant suits in linen and silk cady
+
+## S84
+- title: SLOW DOWN (Cadillac, Saatchi & Saatchi ME, Dubai)
+- publisher: LIONS (Dubai Lynx entry)
+- url: https://www.lovethework.com/work-awards/entries/slow-down-703759
+- published: 2024
+- retrieved: 2026-12-10
+- tier: S
+- supports: entry credited to Saatchi & Saatchi ME, Dubai for Cadillac, 2024,
+  Bronze Dubai Lynx, Film Culture and Context
+
+## S85
+- title: Amaseena by DZ Design, The Ritz-Carlton, Dubai
+- publisher: The Design Awards
+- url: https://thedesignawards.co.uk/hotel-property-entrants-2025/amaseena-by-dz-design
+- published: 2025
+- retrieved: 2026-12-10
+- tier: S
+- supports: night-only Arabic restaurant honouring Bedouin hospitality;
+  terracotta, brass, rugs, mosaic; lighting at 2700K
+
+## S86
+- title: Grand Hyatt, Dubai: Panini packaging
+- publisher: Communication Arts
+- url: https://www.commarts.com/project/15679/grand-hyatt-dubai-panini-packaging
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: Lewis Moberly venue identities for Grand Hyatt Dubai outlets;
+  spontaneous logotype and free-style illustration on packaging
+
+## S87
+- title: Masafi
+- publisher: Packaging of the World
+- url: https://packagingoftheworld.com/2024/10/masafi.html
+- published: 2024-10
+- retrieved: 2026-12-10
+- tier: X
+- supports: Masafi described as a well-known market leader; packaging project
+  entry
+
+## S88
+- title: Talabat, a fast delivery brand
+- publisher: Packaging of the World
+- url: https://packagingoftheworld.com/2025/05/talabat-a-fast-delivery-brand.html
+- published: 2025-05
+- retrieved: 2026-12-10
+- tier: X
+- supports: Talabat relaunch of its private brand; quick commerce platform
+
+## S89
+- title: DESIGN QUARTER AT D3 X STEVEN HARRINGTON (RE Worldwide, Dubai, Meraas)
+- publisher: LIONS (Dubai Lynx entry)
+- url: https://www.lovethework.com/work-awards/entries/design-quarter-at-d3-x-steven-harrington-702056
+- published: 2024
+- retrieved: 2026-12-10
+- tier: S
+- supports: entry credited to RE Worldwide, Dubai for Meraas, 2024, shortlisted
+  Dubai Lynx, Industry Craft Illustration
+
+## S90
+- title: Packaging is more than a pretty face, it's the product's first promise
+- publisher: Khaleej Times (KT Engage)
+- url: https://www.khaleejtimes.com/kt-engage/packaging-is-more-than-a-pretty-face-its-the-products-first-promise
+- published: 2026-11-12
+- retrieved: 2026-12-10
+- tier: X
+- supports: sponsored practitioner view that packaging must say what the product
+  is and why it matters; constant redesign can weaken recognition
+
+## S91
+- title: 10 Usability Heuristics for User Interface Design
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/ten-usability-heuristics/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: the ten heuristics used for the heuristic review
+
+## S92
+- title: Why You Only Need to Test with 5 Users
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: five users find about 85 per cent of problems; test again after a
+  redesign
+
+## S93
+- title: Usability Testing 101
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/usability-testing-101/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: facilitator, tasks, participants and moderated or unmoderated tests
+
+## S94
+- title: Understanding SC 2.5.5: Target Size (Enhanced)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 44 by 44 CSS pixel target size, level AAA
+
+## S95
+- title: Understanding SC 2.5.8: Target Size (Minimum)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 24 by 24 CSS pixel target and the spacing exception, level AA
+
+## S96
+- title: Understanding SC 2.3.3: Animation from Interactions
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: motion and parallax can trigger vestibular disorders; motion can
+  be disabled
+
+## S97
+- title: prefers-reduced-motion
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: media feature that detects a reduce-motion setting
+
+## S98
+- title: CSS logical properties and values
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: inline and block properties that follow writing direction
+
+## S99
+- title: CSS container queries
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: container-type and queries on a container rather than the page
+
+## S100
+- title: Cumulative Layout Shift (CLS)
+- publisher: web.dev
+- url: https://web.dev/articles/cls
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: a CLS of 0.1 or less at the 75th percentile is good
+
+## S101
+- title: Guide to variables in Figma
+- publisher: Figma
+- url: https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: variables and modes for tokens; publishing to team libraries needs
+  Professional or above
+
+## S102
+- title: clamp()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/clamp
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: minimum, preferred and maximum values for fluid sizes
+
+## S103
+- title: Guide to Dev Mode in Figma
+- publisher: Figma
+- url: https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: inspection, version comparison, annotations and Code Connect;
+  Professional and above
+
+## S104
+- title: Scrolling and Attention
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/scrolling-and-attention/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: attention is highest above the fold and falls further down the page
+
+## S105
+- title: Lottie Documentation
+- publisher: LottieFiles community
+- url: https://lottiefiles.github.io/lottie-docs/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: the Lottie JSON animation format and its documentation
+
+## S106
+- title: Easing and duration
+- publisher: Material Design 3
+- url: https://m3.material.io/styles/motion/easing-and-duration/tokens-specs
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: publishes duration and easing tokens; the page needs a script,
+  figures not read

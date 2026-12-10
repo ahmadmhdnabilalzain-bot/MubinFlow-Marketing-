@@ -157,13 +157,14 @@ Section 7: Booking.
   the same place.
 
 ## Bilingual and RTL
-- Languages shipped: Arabic and English as separate pages; the Arabic
-  page is built, not translated by a widget: `dir="rtl"` `lang="ar"`,
-  logical spacing, icons mirrored with direction, numbers and Latin
-  terms isolated [S52]. Switch: top corner, labelled `العربية` and
-  `English`, keeping the visitor on the equivalent page. Numerals:
-  Western digits on both pages. Arabic copy: Modern Standard Arabic,
-  feminine address for the main audience, reviewed by a native reader.
+- Languages shipped: Arabic and English as separate pages; the Arabic page is
+  built, not translated by a widget: `dir="rtl"` `lang="ar"`, logical spacing,
+  icons mirrored with direction, numbers and Latin terms isolated [S52]. Switch:
+  top corner, labelled `العربية` and `English`, keeping the visitor on the
+  equivalent page. Numerals: Western digits on both pages. Arabic copy: Modern
+  Standard Arabic, feminine address for the main audience, put through the
+  gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`).
 - Fonts: one Arabic and one Latin family, two weights each, 60 KB in
   total (the budget below); system fallbacks.
 - Input handling: fields accept Arabic and Latin text; Arabic-Indic and

@@ -471,3 +471,60 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: annual renewal of federal supplier registration
+## S62
+- title: Cannes Lions 2026 WPP Investor Session transcript
+- publisher: WPP plc
+- url: https://cdn.wpp.com/image/upload/v1782827937/WPP-Cannes-Investor-Session-Transcript-FINAL.pdf
+- published: 2026-06-25
+- retrieved: 2026-12-10
+- tier: P
+- supports: WPP chief executive on tying remuneration to client outcomes
+## S63
+- title: WPP Media Webinar transcript, 15 June 2026
+- publisher: WPP plc
+- url: https://cdn.wpp.com/image/upload/v1781797322/WPP-Media-Webinar-Transcript-June%202026-FINAL.pdf
+- published: 2026-06-15
+- retrieved: 2026-12-10
+- tier: P
+- supports: outcome and output pricing where creative, production and
+  media are consolidated; incentive pricing not new
+## S64
+- title: Federal Decree-Law 33 of 2021 on employment relations, with
+  amendments (English text)
+- publisher: UAE Ministry of Human Resources and Emiratisation
+- url: https://www.mohre.gov.ae/assets/download/3bde4984/Federal%20Decree-Law%20No.%2033%20of%202021%20Regarding%20the%20Regulation%20of%20Employment%20Relationship%20and%20its%20amendments_638990571068264034.pdf.aspx
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: notice 30 to 90 days (Art 43); gratuity 21 and 30 days of
+  basic wage, cap two years (Art 51); hours 8 a day, 48 a week
+  (Art 17); non-compete clause (Art 10)
+## S65
+- title: Employment contracts, duration and models in the private sector
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/employment-contracts-duration-and-models-in-the-private-sector
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: fixed-term contracts; probation up to six months with 14
+  days' written notice; non-compete up to two years; work models
+## S66
+- title: Saudi Arabia's Regional Headquarters programme: insights for
+  multinationals
+- publisher: DLA Piper
+- url: https://www.dlapiper.com/en/insights/publications/middle-east-initiative-series/2024/saudi-arabias-regional-headquarters-program-insights-for-multinationals
+- published: 2024-05-07
+- retrieved: 2026-12-10
+- tier: X
+- supports: RHQ licence fee, 15 full-time staff in year one, three
+  executives, government-contract preference; the official MISA text
+  was not read
+## S67
+- title: Working for two employers at one time
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Workplace-regulations/working-for-two-employers-at-one-time
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: part-time work permit for a second job; the page cites an
+  older law, so confirm the current rule before using it

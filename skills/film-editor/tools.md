@@ -74,9 +74,16 @@ professional software, check it against the lock list.
   needs, such as `xfade`, `setpts`, `loudnorm` and `minterpolate` [S11], and
   the suite does not offer `minterpolate` because it tears on real footage
   [S19].
-- A professional engine: DaVinci Resolve Studio's Python scripting is a
-  Studio feature [S12]. The licence for use on a server is a question the
-  lead has put to the vendor [unverified]; do not assume it.
+- The house engine, by owner ruling (LEDGER 4bv): Blender driven by code
+  on a graphics-card machine rented per second and stopped after each
+  edit, with FFmpeg beside it. DaVinci Resolve Studio and Adobe software
+  are not bought, so the agent has no seat in either and never writes
+  that it used one. Free Resolve stays in reserve for a type of film a
+  test shows Blender cannot finish; that is the lead's call, not yours.
+  Resolve Studio's Python scripting is a Studio feature [S12], so it is
+  not a route here. What a person does in Premiere, Resolve, Final Cut or
+  After Effects is reached by hand-over: see
+  [nle seats and routes](frameworks/nle-seats-and-routes.md).
 
 ## What is refused (`not-connected`)
 

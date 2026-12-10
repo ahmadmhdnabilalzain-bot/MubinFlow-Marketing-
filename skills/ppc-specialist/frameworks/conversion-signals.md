@@ -37,7 +37,9 @@ deepest event that still happens often enough for the volumes in
 
 - Enhanced conversions send hashed (SHA-256) first-party data with the
   conversion; for leads they also need an upload of the same hashed
-  data matched by click ID [S33][S34].
+  data matched by click ID [S33][S34]. Customer Match eligibility,
+  formatting and the Data Manager API are in measurement
+  first-party-data-stack.md.
 - Offline import needs auto-tagging; the click ID is kept 90 days;
   conversions with personal data must be under 63 days old; upload at
   least daily; wait 4 to 6 hours after creating the action

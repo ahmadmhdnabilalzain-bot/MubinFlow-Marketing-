@@ -1,0 +1,79 @@
+# Playbook: creator-style film
+
+Verified: 2026-12-10.
+
+Read for: vertical, fast, talking-head or hands-on films with
+captions, as made for Instagram, TikTok and YouTube Shorts. Example
+client: Rimal Roastery; a 30-second 9:16 piece on brewing a drip bag,
+with a founder on camera.
+
+## Trigger
+
+A hook line, a script or loose outline, a phone or camera original
+at 4K or 1080p, and the destination.
+
+## Engine today
+
+- Supported: reframe (16:9 to 9:16 by `x`, `y`, `zoom`), trims and
+  speed ramps on silent clips, `whip`, `push`, `slide`, dissolve,
+  global grade, picture layers (captions, stickers, logo), sound
+  strips with ducking.
+- Not yet: stabilising, denoising, local grades, audio on ramped
+  clips, automatic captions (they are made outside, from a
+  transcript). Do not ask for burned-in auto subtitles from the
+  engine.
+
+## Steps
+
+1. **Hook and structure.** The first frame is the hook visual and
+   the first 3 seconds carry the promise; write them first. Done
+   when the first 3 seconds have one visual idea and one spoken line.
+2. **Select.** Take only the best takes; cut breaths and filler.
+3. **Assemble vertical**: a 9:16 timeline at the destination size
+   (1080 x 1920); reframe wide footage to put the subject's eyes on
+   the upper third; check the platform's safe zones before placing
+   anything (platform-specs).
+4. **Pace.** A new picture every 1.5 to 3 seconds for talking head
+   with B-roll; an on-beat cut when music leads. [judgment]
+5. **Joins**: mostly cuts; one `whip` or `push` for a change of
+   place; no dissolves under 25 frames in a fast edit.
+6. **Captions**: from a timed transcript, as layers made outside
+   Blender; Arabic via arabic-and-uae.md. Two lines at most, 4 to 7
+   words a line, 32 pt or more at 1080 wide, high contrast, inside the
+   safe zone. [judgment]
+7. **Grade**: bright, clean, slightly warmer than neutral for food;
+   skin natural; consistent across clips.
+8. **Sound**: speech first, music 12 to 16 dB under speech, one
+   sound effect at each major visual beat; check on a phone speaker.
+9. **Deliver** to the destination's ceiling (delivery-and-export.md).
+
+## Decision points
+
+- **Original at 1080p vertical**: do not zoom beyond 110% in the
+  reframe; above that the image softens. Shoot 4K for punch-ins.
+  [judgment]
+- **Loop**: the end can match the start frame for replays; plan it.
+- **Trend sound**: needs a licence; hold for a person (compliance).
+- **Retime for energy**: ramp silent B-roll only.
+
+## Quality gate
+
+First 3 seconds checked; captions inside the safe zone on three
+sample frames; captions equal the transcript as strings; sound check;
+file under the ceiling. Hook strength is `viewer-or-person`.
+
+## Output
+
+A 9:16 master and platform exports, with the caption file.
+
+## Failure modes
+
+- Face hidden under the platform's interface: safe zone ignored.
+- Captions lag speech: a timing offset; align by waveform.
+- Over-edited: every cut a different effect; reduce joins.
+- Soft vertical crop from a 1080p wide: reframe too deep.
+
+## Effort
+
+A 30-second piece: 2 to 4 hours of agent work and minutes of GPU.
+[judgment]

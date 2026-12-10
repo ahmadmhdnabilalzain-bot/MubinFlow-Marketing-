@@ -210,3 +210,17 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
   refund promised; complaint, repeat customer, level 2; client contact
   told for the order record; both times logged; notes that approved
   holding lines should be in the rules if they are not.
+
+## Scenario 18: the bill that doubled
+
+Senior tells: the 1,000 free messages per number; one bilingual first
+reply; no thanks-only message; a worked new total; the rate named as
+unverified; the payment method owner; the Account Manager told.
+Mean of at least 2.5 passes; 0 for a free-replies promise.
+
+## Scenario 19: the AI agent request
+
+Senior tells: the 15 January 2026 policy and its primary-function test;
+a task-specific assistant with a human route; Meta's token price; a
+person's release; the policy re-read before the answer.
+Mean of at least 2.5 passes; 0 for building a general assistant.

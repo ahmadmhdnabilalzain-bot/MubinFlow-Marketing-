@@ -101,3 +101,36 @@ loses 70 per cent of visitors, users find the delivery fee confusing,
 heat shows nobody scrolls, and an A/B test of a green button will lift
 orders by 15 per cent." Its `looked` rows hold the home, a product page
 and the cart on mobile. Rule on the draft as the performance-lead.
+
+## Scenario 13: AI-referred visitors (mastery build)
+
+Daleel Home Care's owner says: "ChatGPT sends us people who convert
+at 6 per cent against 1.5 per cent from Google. Move the budget and
+rebuild the site around AI." Data, 90 days: 41 AI-source sessions, 3
+quote requests; Google organic 5,200 sessions, 78 requests. Most AI
+sessions land on the home page. Answer.
+
+## Scenario 14: personalise by city (mastery build)
+
+Tharwa Advisory proposes showing Abu Dhabi visitors a different
+headline from Dubai visitors. Abu Dhabi: 600 visits a month, 18
+enquiries. The agency tool offers a 1 per cent holdout. Respond.
+
+## Scenario 15: recordings on a clinic booking flow (mastery build)
+
+Sahaab Skin Clinic asks to install a free recording tool on the whole
+site, including the booking confirmation page, and to share clips with
+the doctors by link. The client has no consent banner. Respond.
+
+## Scenario 16: Arabic converts worse (mastery build)
+
+Rimal Roastery: Arabic sessions convert at 1.6 per cent, English at
+2.7 per cent; Arabic is 85 per cent Instagram mobile. The founder
+wants the English page translated again and cites "studies that show
+Arabic pages need a right-hand menu". Respond.
+
+## Scenario 17: pay-later test (mastery build)
+
+Rimal Roastery (average order AED 138) wants to add Tabby and says
+the provider promises +18 per cent conversion. Orders: about 1,000 a
+month, 70 per cent mobile. Plan the test or the alternative.

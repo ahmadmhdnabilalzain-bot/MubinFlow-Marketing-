@@ -102,6 +102,37 @@ describe("estimate", () => {
     });
 });
 
+describe("what is kept and for how long", () => {
+  it("keeps the first image that has an address", async () => {
+    const s = provider("0.03", 0, { images: [{ error: "x" },
+      { url: `${CDN}/p.png` }] }, PNG);
+    const r = await rig({ http: s.http, mayLeave: async () => true });
+    const ref = await sheet(r, { kind: "image", prompt: "a jar" });
+    const g: any = await r.media.generate(CLIENT, req("image", ref));
+    expect(g.ok).toBe(true);
+  });
+  it("asks for a longer keep only when the host sets one", async () => {
+    const s = provider("0.03", 0, { images: [{ url: `${CDN}/p.png` }] },
+      PNG);
+    const r = await rig({ http: s.http, mayLeave: async () => true,
+      keepSeconds: 7200 });
+    const ref = await sheet(r, { kind: "image", prompt: "a jar" });
+    await r.media.generate(CLIENT, req("image", ref));
+    const post = s.seen.find((x) => x.headers["hf-expires-after"])!;
+    expect(post.headers["hf-expires-after"]).toBe("7200");
+  });
+  it("never goes below the page's floor of 3600", async () => {
+    const s = provider("0.03", 0, { images: [{ url: `${CDN}/p.png` }] },
+      PNG);
+    const r = await rig({ http: s.http, mayLeave: async () => true,
+      keepSeconds: 60 });
+    const ref = await sheet(r, { kind: "image", prompt: "a jar" });
+    await r.media.generate(CLIENT, req("image", ref));
+    const post = s.seen.find((x) => x.headers["hf-expires-after"])!;
+    expect(post.headers["hf-expires-after"]).toBe("3600");
+  });
+});
+
 describe("a film from an approved still", () => {
   it("uploads the still, quotes, submits once, waits and stores",
     async () => {

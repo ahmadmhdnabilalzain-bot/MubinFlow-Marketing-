@@ -1,12 +1,12 @@
-// Each actor's items, mapped to the two records. A figure the item
-// does not give (absent, null, negative) is left out and, for an
-// account, named in `notRead`; it is never 0.
+// Each answer's fields, mapped to the two records. A figure the
+// answer does not give (absent, null, negative) is left out and, for
+// an account, named in `notRead`; it is never 0.
 import type {
   MarketingNotRead as NotRead, MarketingPlatform, MarketingPublicAccount,
   MarketingPublicPost, MarketingPublicPostKind as PostKind,
 } from "@payroll/contract";
 import { compact, isoOf, link, num, words } from "./clean";
-import { ACTORS, type Served } from "./actors";
+import { ENDPOINTS, type Served } from "./endpoints";
 
 type Item = Record<string, any>;
 export type Ctx = { platform: Served; handle: string; readAt: string };
@@ -18,73 +18,95 @@ const ADDRESS: Record<Served, (h: string) => string> = {
 };
 export const addressOf = (p: Served, h: string) => ADDRESS[p](h);
 
-/** The provider and the actor, named beside the source. */
+/** The vendor and the endpoint, named beside the source. */
 const source = (p: Served, role: "account" | "posts") =>
-  ({ kind: "provider" as const, providerData:
-    `Apify: ${ACTORS[p][role].id.replace("~", "/")}`.slice(0, 100) });
+  ({ kind: "provider" as const, providerData: `ScrapeCreators: ${
+    role === "posts" ? ENDPOINTS[p].posts.path
+      : ENDPOINTS[p].account[0]!.path}`.slice(0, 100) });
 
-/** An item the actor sent in place of data: its own words. */
-export function itemError(p: Served, items: Item[]):
-{ code: "not-found" | "provider-error"; message: string } | undefined {
-  const e = items.find((i) => i && typeof i.errorCode === "string");
-  if (!e || items.some((i) => i && !i.errorCode)) return undefined;
-  const text = words(e.error, 300) ?? words(e.errorCode, 80) ?? "error";
-  const code = /NOT_FOUND/.test(String(e.errorCode))
-    ? "not-found" : "provider-error";
-  return { code, message: `${p} actor: ${text}` };
+const at = (o: unknown, ...path: string[]): unknown =>
+  path.reduce<any>((v, k) => v?.[k], o);
+const first = (...vs: unknown[]) => vs.find((v) => v !== undefined
+  && v !== null);
+const bool = (v: unknown) => typeof v === "boolean" ? v : undefined;
+
+type Fig = [string, unknown];
+/** The figures of one account answer, by platform. */
+function raw(p: Served, b: Item, count: unknown): Fig[] {
+  if (p === "tiktok") return [
+    ["nameData", words(at(b, "user", "nickname"), 200)],
+    ["followers", num(at(b, "stats", "followerCount"))],
+    ["following", num(at(b, "stats", "followingCount"))],
+    ["postCount", num(at(b, "stats", "videoCount"))],
+    ["verified", bool(at(b, "user", "verified"))]];
+  if (p === "facebook") return [
+    ["nameData", words(first(b.name, b.title), 200)],
+    ["followers", num(b.followerCount)]];
+  const u = at(b, "data", "user");
+  return [["nameData", words(at(u, "full_name"), 200)],
+    ["followers", num(first(at(u, "edge_followed_by", "count"),
+      at(u, "follower_count")))],
+    ["following", num(first(at(u, "edge_follow", "count"),
+      at(u, "following_count")))],
+    ["postCount", num(count ?? at(u, "edge_owner_to_timeline_media",
+      "count"))],
+    ["verified", bool(at(u, "is_verified"))]];
 }
 
-type Fig = [string, unknown, (v: unknown) => unknown];
-function figures(ctx: Ctx, fs: Fig[], lacks: string[]) {
+/** Instagram's post count, from its own endpoint when that gave one
+ * and said it was exact. */
+export function exactCount(b: Item | undefined): number | undefined {
+  if (!b || b.is_estimated === true) return undefined;
+  return num(first(b.post_count, b.count));
+}
+
+export function mapAccount(ctx: Ctx, b: Item, count?: unknown):
+MarketingPublicAccount | undefined {
+  if (!b || typeof b !== "object") return undefined;
+  const fs = raw(ctx.platform, b, count);
+  const lacks = ENDPOINTS[ctx.platform].lacks;
+  if (fs.every(([, v]) => v === undefined)) return undefined;
   const notRead: NotRead[] = [];
   const out: Record<string, unknown> = {};
-  for (const [name, raw, f] of fs) {
-    const v = f(raw);
-    if (v === undefined) {
-      notRead.push({ what: name, why: "the source did not give it" });
-    } else out[name] = v;
+  for (const [name, v] of fs) {
+    if (v === undefined) notRead.push({ what: name,
+      why: "the source did not give it" });
+    else out[name] = v;
   }
   for (const l of lacks) notRead.push({ what: l,
-    why: `the ${ctx.platform} actor does not return it` });
-  return { out, notRead };
-}
-
-const bool = (v: unknown) => typeof v === "boolean" ? v : undefined;
-const name = (v: unknown) => words(v, 200);
-// Per platform: the item's key for each figure, where it gives one.
-const KEYS: Record<Served, Record<string, string | undefined>> = {
-  tiktok: { nameData: "nickName", followers: "fans",
-    following: "following", postCount: "video", verified: "verified" },
-  instagram: { nameData: "fullName", followers: "followersCount",
-    following: "followsCount", postCount: "postsCount",
-    verified: "verified" },
-  facebook: { nameData: "title", followers: "followers" },
-};
-const KIND: [string, (v: unknown) => unknown][] = [["nameData", name],
-  ["followers", num], ["following", num], ["postCount", num],
-  ["verified", bool]];
-
-export function mapAccount(ctx: Ctx, items: Item[]):
-MarketingPublicAccount | undefined {
-  const it = items.find((i) => i && typeof i === "object");
-  if (!it) return undefined;
-  const a: Item = ctx.platform === "tiktok" ? (it.authorMeta ?? {}) : it;
-  const fs: Fig[] = KIND.filter(([n]) => !ACTORS[ctx.platform].account
-    .lacks.includes(n)).map(([n, f]) => {
-    const k = KEYS[ctx.platform][n];
-    return [n, k ? a[k] : undefined, f];
-  });
-  const { out, notRead } = figures(ctx, fs,
-    ACTORS[ctx.platform].account.lacks);
+    why: `the ${ctx.platform} endpoint does not return it` });
   return { platform: ctx.platform as MarketingPlatform,
     handle: ctx.handle, address: addressOf(ctx.platform, ctx.handle),
     ...out, readAt: ctx.readAt, source: source(ctx.platform, "account"),
     notRead } as MarketingPublicAccount;
 }
 
-const kindIg = (i: Item): PostKind => i.type === "Sidecar" ? "carousel"
-  : i.type === "Video" ? (i.productType === "clips" ? "reel" : "video")
-    : i.type === "Image" ? "image" : "other";
+/** The feed's list, whatever the platform names it. */
+export function listOf(p: Served, b: Item): Item[] {
+  const l = p === "tiktok" ? b.aweme_list
+    : p === "instagram" ? b.items : first(b.posts, b.items);
+  return Array.isArray(l) ? l : [];
+}
+
+/** The cursor to the next page, or none when the source says so. */
+export function nextOf(p: Served, b: Item): string | undefined {
+  const c = p === "tiktok" ? (b.has_more ? b.max_cursor : undefined)
+    : p === "instagram" ? (b.more_available === false ? undefined
+      : b.next_max_id) : b.cursor;
+  return (typeof c === "string" && c !== "") || typeof c === "number"
+    ? String(c) : undefined;
+}
+
+/** When a post was made, as the feed gives it. */
+export const postTime = (p: Served, i: Item): string | undefined =>
+  isoOf(p === "tiktok" ? i?.create_time : p === "instagram"
+    ? first(i?.created_at, i?.taken_at) : i?.publishTime);
+
+function kindIg(i: Item): PostKind {
+  if (i.product_type === "clips") return "reel";
+  return i.media_type === 8 ? "carousel" : i.media_type === 2 ? "video"
+    : i.media_type === 1 ? "image" : "other";
+}
 
 function post(ctx: Ctx, f: {
   id: unknown; at: unknown; address: unknown; kind: PostKind;
@@ -102,24 +124,26 @@ function post(ctx: Ctx, f: {
 
 export function mapPost(ctx: Ctx, i: Item): MarketingPublicPost | undefined {
   if (!i || typeof i !== "object") return undefined;
-  if (ctx.platform === "tiktok") return post(ctx, { id: i.id,
-    at: i.createTimeISO ?? i.createTime, address: i.webVideoUrl,
-    kind: i.isSlideshow === true ? "carousel" : "video", rest: {
-      likes: num(i.diggCount), comments: num(i.commentCount),
-      views: num(i.playCount), shares: num(i.shareCount),
-      saves: num(i.collectCount), seconds: num(i.videoMeta?.duration),
-      captionData: words(i.text, 2200),
-      mediaAddress: link(Array.isArray(i.mediaUrls) ? i.mediaUrls[0]
-        : undefined) } });
-  if (ctx.platform === "instagram") return post(ctx, { id: i.id ?? i.shortCode,
-    at: i.timestamp, address: i.url, kind: kindIg(i), rest: {
-      likes: num(i.likesCount), comments: num(i.commentsCount),
-      views: num(i.videoPlayCount ?? i.videoViewCount),
-      seconds: num(i.videoDuration), captionData: words(i.caption, 2200),
-      mediaAddress: link(i.videoUrl ?? i.displayUrl) } });
-  return post(ctx, { id: i.postId, at: i.time ?? i.timestamp,
+  if (ctx.platform === "tiktok") {
+    const s = i.statistics ?? {};
+    return post(ctx, { id: i.aweme_id, at: i.create_time,
+      address: i.share_url ?? `${addressOf("tiktok", ctx.handle)}/video/${
+        i.aweme_id}`, kind: i.image_post_info ? "carousel" : "video",
+      rest: { likes: num(s.digg_count), comments: num(s.comment_count),
+        views: num(s.play_count), shares: num(s.share_count),
+        saves: num(s.collect_count), captionData: words(i.desc, 2200) } });
+  }
+  if (ctx.platform === "instagram") return post(ctx, { id: i.code ?? i.id,
+    at: first(i.created_at, i.taken_at), kind: kindIg(i),
+    address: `https://www.instagram.com/${i.product_type === "clips"
+      ? "reel" : "p"}/${i.code}/`, rest: {
+      likes: num(i.like_count), comments: num(i.comment_count),
+      views: num(i.play_count), seconds: num(i.video_duration),
+      captionData: words(first(i.caption?.text, i.caption), 2200),
+      mediaAddress: link(first(at(i, "video_versions", "0", "url"),
+        at(i, "image_versions2", "candidates", "0", "url"))) } });
+  return post(ctx, { id: first(i.id, i.post_id), at: i.publishTime,
     address: i.url, kind: "other", rest: {
-      likes: num(i.likes), comments: num(i.comments),
-      shares: num(i.shares), views: num(i.viewsCount),
+      likes: num(i.reactionCount), comments: num(i.commentCount),
       captionData: words(i.text, 2200) } });
 }

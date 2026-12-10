@@ -52,6 +52,9 @@ regulated sector in the pack: read the flags before the channels.
 - Carry: Google Search on product terms; comparison and affiliate
   partners; app-store optimisation; email and in-app messages to
   customers; LinkedIn for business products; referral programmes.
+- AI Max text customisation and final URL expansion stay off for
+  regulated lines unless the disclaimers are confirmed; see
+  ppc-specialist frameworks/automation-controls.md.
 - Waste: broad social campaigns for regulated products without
   approved copy; paying creators without permit and disclosures;
   remarketing to people who declined for eligibility reasons.
@@ -199,3 +202,8 @@ cost per activated card rises past the AED 450 ceiling when spend grows.
   Early signal: CPC up 15 per cent while approval rate is flat.
 - A creator is unregistered or unpermitted: the firm is exposed [S38].
   Early signal: no registration or permit number in the brief.
+
+## Lead platforms
+
+Platforms that sell leads, the speed-to-lead rule and CRM routing: see
+[lead platforms](lead-platforms.md).

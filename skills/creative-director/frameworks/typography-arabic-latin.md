@@ -69,8 +69,8 @@ Read the full licence before client use; default to open fonts.
 - Arabic text in the Gulf may use Western (0 to 9) or Eastern Arabic
   numerals; usage varies by country and even within one [S5]. Keep one
   system per asset and follow the client's existing material.
-- Never reverse the digits inside a number such as a phone number
-  [S5]. Phone numbers, prices and dates need a native-reader check.
+- Never reverse the digits inside a number such as a phone number [S5]. Phone
+  numbers, prices and dates need the attested-usage check.
 - Default to Western numerals in prices and phone numbers for a
   mixed-audience UAE brand [judgment].
 
@@ -102,7 +102,7 @@ Read the full licence before client use; default to open fonts.
 ## Review checklist for Arabic text
 
 - Joins unbroken; no letter-spacing; no mixed fonts inside a word.
-- Diacritics only when needed for meaning (a native check).
+- Diacritics only when needed for meaning (the attested-usage check).
 - Line breaks do not split a word group awkwardly.
 - Numbers, punctuation and brackets display in the right order.
 - Copy was written in Arabic, not machine-translated.

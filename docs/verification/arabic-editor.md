@@ -34,11 +34,15 @@
 - All Arabic in the pack, the examples and the evals was written and
   checked by a model. A native reader's pass is still needed before it
   is relied on.
-- Items tagged `[unverified]` need a primary source or a native
-  reader: the personal-attributes advert rule on Meta, the TikTok
-  advert wording (neither page opened), the new dirham symbol, the
-  status of the Emirati dialect plan and the official wording of
-  National Day greetings.
+- Checked on 2026-12-10: Meta's personal-attributes rule (read), the
+  dirham symbol (Central Bank release and Unicode 18.0), the Netflix
+  general requirements page (does not say whether spaces count), and
+  the kashida clash (settled in the marks framework, rule 5). The
+  National Day wording is now a procedural instruction, tagged
+  `[judgment]`.
+- Still `[unverified]`: TikTok's advert wording (the page returned 200
+  with no readable text) and the scope of the Emirati dialect rule (a
+  2026 press report only; no regulator page read).
 - Grammar rules rest on the editor's own knowledge, tagged
   `[judgment]`; Arabic-Arabic dictionaries are listed in `tools.md` for
   checking a word.
@@ -47,3 +51,26 @@
 - The contract's rule that written formats use one digit family does
   not allow the exception in the Sahaab example (a tappable phone
   number, a price on a button and codes in Western digits).
+
+## Mastery build (2026-12-10)
+
+Unit: Arabic lettering, on-screen type and subtitles in motion.
+
+- Playbook
+  `playbooks/review-lettering-and-subtitles-in-motion.md`:
+  reading speed, line breaks, marks, numbers, mixed direction, letters in
+  motion, broadcaster-versus-sheet decisions, a worked example. Linked from
+  the router. Source S27 added (Netflix Arabic timed-text guide, read
+  2026-12-10).
+- Evals: scenarios 20 to 22 in `evals/arabic-editor/scenarios-4.md`, with
+  `rubric-4.md`.
+
+Still to measure: only one broadcaster's guide could be read, and it is a
+streaming platform's house rule; no UAE broadcaster's or regulator's
+subtitle guidance was found or opened. Whether the stated limits count
+spaces is not confirmed. The note on how editing tools shape Arabic
+letters rests on judgement. The Netflix guide puts a kashida before a
+figure in ordinals, which the pack's marks framework does not allow in
+client copy; the playbook says which rule governs. The Arabic in the
+playbook, its example and the scenarios was written by a model and needs
+a native reader's pass.

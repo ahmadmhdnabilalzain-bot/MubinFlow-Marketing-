@@ -34,7 +34,9 @@ when); the brief draft; the budgets set at set-up.
    account. Done when they match, or the account manager has accepted
    the difference.
 3. Confirm the scope in the brief: services, channels, platforms the
-   client ticked, term, start date. Done when each service line in the
+   client ticked, term, start date, deliverable counts and revision
+   rounds ([scope grid](../frameworks/scope-and-rounds.md)). Done
+   when each service line in the
    brief appears in the terms and the plan's scope, or the gap goes to
    the account manager.
 4. Confirm the budgets set at set-up: the content creating budget and
@@ -58,6 +60,23 @@ when); the brief draft; the budgets set at set-up.
    and the first four decision-point dates. Done when the project
    manager acknowledges.
 
+## Side-by-side grid for documents that disagree
+
+Quote each line exactly and show only what each document says. A cell
+the document does not state reads "not stated"; never fill a gap with
+"per brief" or a guess.
+
+| Row | Proposal | Brief | Accepted terms |
+|---|---|---|---|
+| Service | "social media support" | not stated | not stated |
+| Posts a month | not stated | 8 | 12 |
+| Languages | not stated | not stated | English only |
+| Rounds | not stated | not stated | not stated |
+
+A verbal promise (such as Arabic) is "not on record" until the account
+manager confirms it in writing. Hold work on the disputed rows and
+send the grid to the account manager.
+
 ## Decision points
 
 - The client says by message that the terms are "agreed" but the
@@ -67,7 +86,10 @@ when); the brief draft; the budgets set at set-up.
 - Budget unset or card not linked: hold work that spends; allow the
   baseline reading only.
 - Scope in the plan differs from the terms: stop, send to the account
-  manager. Never settle by agreeing in a message.
+  manager. Never settle by agreeing in a message. A client request
+  beyond the scope grid is a change: log it and route it as
+  [scope and rounds](../frameworks/scope-and-rounds.md) says; the
+  account manager's change-order method prices it.
 - Client asks for a legal change or a discount: refer, do not answer.
 
 ## Quality gate

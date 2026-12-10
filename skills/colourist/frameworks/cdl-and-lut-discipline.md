@@ -71,8 +71,11 @@ space, where corrections are applied [S6]. In the pass write
 5. Check the table at the ends: no value outside 0 to 1, no clipped
    blues or reds at the corners. Done when a ramp and a colour chart
    pass through without a hard edge.
-6. Skin protection is a setting of the look, not baked into the table
-   (the suite exposes `protectSkin`); record it.
+6. Skin protection is not available on the default engine: the host
+   refuses it by name (blender/engine-support.md). Protect skin by
+   measure instead: keep the look's strength low enough that skin
+   stays in its band, or use a skin window where Resolve is passed
+   (secondary-grading). Record which you used.
 7. The LUT is data you made: keep it in the project folder, reference
    it by path and version, and never paste its values into a note.
 

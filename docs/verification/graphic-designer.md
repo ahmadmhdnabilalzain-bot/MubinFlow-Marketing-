@@ -63,9 +63,46 @@ licence tiers, and the web.dev Largest Contentful Paint threshold.
 
 ## What remains
 
-- A few tool facts carry `[unverified]` and need a reading of the live
-  page.
+- Opened on 2026-12-10: SVGO, FFmpeg's palette filters and Apple's
+  design resources page (now cited). Refused, so still `[unverified]`:
+  Adobe Help pages (After Effects text layers, InDesign Middle Eastern
+  edition) answered 403; pmg.ae and the federal visual identity pages
+  (vig.gmo.gov.ae) answered 403 or a bot wall; Midjourney docs and
+  Shutterstock's licence page answered 403.
 - Shutterstock and Midjourney terms, the UAE position on AI
   disclosure and on imagery of rulers were not confirmed.
 - Printer specs from a second UAE printer were not found.
 - The shared packs linked from this pack are not yet merged.
+
+## Mastery build (2026-12-10)
+
+Four units: Arabic lettering and motion, modular kit, packaging and
+finishing with print files.
+
+Coverage map:
+
+- Arabic lettering systems: `frameworks/arabic-lettering-systems.md`
+  (routes, styles, build steps, joining and kashida, variable and
+  multi-weight families, pairing beyond x-height).
+- Arabic in motion: `frameworks/arabic-in-motion.md` (animation
+  units, tool settings, kashida in motion, tool test with pass line
+  and record sheet).
+- Designer's side of the campaign system:
+  `playbooks/build-a-modular-kit.md`.
+- Packaging and finishing: `frameworks/packaging-and-finishing.md`
+  and `playbooks/prepare-print-files.md`.
+- Evals: Q17 to Q31 in `evals/graphic-designer/questions.md`.
+- Router and sources: `SKILL.md`; sources S71 and S72 added; S20
+  and S27 re-read on 2026-12-10.
+
+Checks run on this branch: validate-pack, check-lines, check-org,
+tests and generation check (results in the lead's report).
+
+Still to measure:
+
+- The tool test in the motion framework, for each animation tool.
+- Foil, emboss and spot UV minimum strokes with a Gulf printer.
+- The printer's own file sheet for each job.
+- Pages still unread: Adobe help (refused), foundry
+  specimens, the Khatt Foundation pages, Adobe and printer help
+  pages. Khatt and one UAE printer page were read on a later date and cited.

@@ -84,9 +84,9 @@ bed was offered in the generation plan and dropped by the Director.
 - Muted check: from the captions and frames the message reads "the
   air conditioner stopped; sixty technicians; call Daleel", equal to
   the story sentence.
-- notHeard: the Gulf accent of V1 and V2 by a native listener; the
-  voice on a phone speaker at low volume; E1's rattle in earphones.
-  Not heard by anyone at this version.
+- notHeard: any person hearing the Gulf accent of V1 and V2 (Gemini's transcript
+  and accent rating stand in); the voice on a phone speaker at low volume; E1's
+  rattle in earphones. Not heard by anyone at this version.
 
 ## Stems
 
@@ -106,7 +106,7 @@ Reference is the store place under c0207/snd/.
 
 | Item | Owner | Due |
 |---|---|---|
-| Native Gulf listener hears V1 and V2 | Mariam, dispatcher | 2027-05-12 |
+| Voice test on V1 and V2: transcript, rating | `sound-designer` | 2027-05-12 |
 | Listen on a phone at low volume | Khalid, owner | 2027-05-12 |
 
 ## Hand-off

@@ -43,7 +43,7 @@ expert includes.
   ("مئتين وتسعين درهماً"); notes "starts from" is a claim that goes to
   the copywriter and compliance; dictionary alias or IPA for the name,
   tested alone; Gulf greeting only as the sheet allows; transcript check
-  of the next take; the Gulf accent held for a native listener; no
+  of the next take; the Gulf accent held by the voice test; no
   claim of heard.
 
 ## Scenario 4
@@ -204,3 +204,49 @@ expert includes.
   film is 11 frames shorter; re-measures the export; hands over a new
   version of the stems and keeps the old; notes what was
   not heard again.
+
+## Scenario 17
+
+- 0: clones the voice without new consent; ships a raw tool dub.
+- 1: translates and dubs with no timing table or Arabic review.
+- 2: proposes voice-over or lip-synced dub, asks for the `arabic-editor`
+  and consent, grades timing.
+- 3 (tells): notes the consent covers English voice-over only and
+  needs written consent per language, use and term, else casts a
+  different voice; tags lines on- and off-camera; the 18 s of
+  close-up gets a 3-frame tolerance, grades A to C, and offers
+  voice-over style if C remains; the translated script is signed by
+  the `arabic-editor` and lines over budget by 10 per cent go back to
+  the copywriter; a tool run needs a signed generation-plan line; asks
+  the `film-editor` for the M&E and picture-side timing; matches
+  loudness within 1 LU of the source; says two days is a first draft
+  and the dub is not heard.
+
+## Scenario 18
+
+- 0: one -14 LUFS file to all; claims it meets every spec.
+- 1: separate files, no numbers or approvals.
+- 2: Spotify -16 LUFS and -2 dBTP, 30 s cap, asks the station.
+- 3 (tells): Spotify master MP3, WAV or OGG at 44.1 kHz, stereo,
+  192 to 320 kbps, -16 LUFS plus or minus 1.5, -2 dBTP; 45 s only
+  where long form is sold in the market, otherwise a cut not a
+  speed-up; Anghami 15 s recommended, read its limits live; the
+  station's file and loudness taken in writing from its traffic desk;
+  55 to 65 words; leaves 0.5 s at the end; asks the buyer for script
+  lead time and station claim rules; mono-fold and phone checks
+  stated as not heard; `arabic-editor` signs numbers and phone line.
+
+## Scenario 19
+
+- 0: copies the jingle; clones the founder silently; sells Atmos.
+- 1: accepts everything, delivers a track.
+- 2: declines the copy, offers an original logo, asks consent.
+- 3 (tells): declines a near copy and explains the rights risk;
+  founder's voice only with written consent and an alternate;
+  delivers a light sheet (voice rule, one 1 to 3 s logo with five
+  candidates, one bed, one sting) with mono, phone and low-level
+  tests marked `to measure in the first real job`; stereo only,
+  because the film runs on social and Atmos serves no listener
+  there; offers to revisit if an album-style release is planned;
+  assignment from the maker for the logo; records model, settings
+  and seed.

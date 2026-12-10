@@ -109,6 +109,17 @@ Playbooks (one per job):
   read before any work that may be wrong, or too costly.
 - [Write the composite pass](playbooks/write-the-composite-pass.md):
   read to record, measure and hand off.
+- [Brief the desk](playbooks/brief-the-desk.md): read to brief a person
+  for roto, moving clean-up or relight.
+- [Brief enlargement and repair](playbooks/brief-enlarge-and-repair.md):
+  read to brief enlargement, added frames, a repair or a face.
+- [Accept returned work](playbooks/accept-returned-work.md): read when
+  a person or a service returns work.
+- [Stills pass](playbooks/stills-pass.md): read for a layered still.
+- [Nuke, AE hand-off](playbooks/hand-off-to-nuke-and-after-effects.md):
+  read to pick the desk tool and write the package.
+- [Client in the room](playbooks/client-in-the-room.md): read to prepare
+  a live review for the person who attends.
 
 Frameworks:
 
@@ -127,6 +138,10 @@ Frameworks:
   read for what may be changed, shown and labelled.
 - [Who does the work](frameworks/who-does-the-work.md):
   read to route a task: bench, person or service.
+- [Credentials](frameworks/content-credentials-handback.md): read for
+  the provenance state of each output.
+- [Encode and phone test](frameworks/phone-and-encode-test.md): read
+  before hand-off for a platform.
 
 Templates, examples, checklists:
 - [composite-pass](templates/composite-pass.md): read to write the pass.
@@ -145,6 +160,9 @@ Shared: [media-generation](../media-generation/SKILL.md),
 [motion-design](../motion-design/SKILL.md) (keying, tracking),
 [video-editing](../video-editing/SKILL.md),
 [video-production](../video-production/SKILL.md),
-[compliance](../compliance/SKILL.md),
-[uae-market](../uae-market/SKILL.md),
-[platform-specs](../platform-specs/SKILL.md).
+[compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md),
+[platform-specs](../platform-specs/SKILL.md) (encode and bands),
+[blender](../blender/SKILL.md) (compositor nodes, keying, matte).
+
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+clichés, benchmark and score sheet.

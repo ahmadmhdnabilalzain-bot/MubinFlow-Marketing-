@@ -24,6 +24,17 @@ Verified: 2026-12-06. Prices change: re-check the pricing pages.
   developer retainer; a cheap host is the usual cause of slow pages.
   [judgment]
 
+## Salla and Zid
+
+- Salla: OAuth, an access token that lasts two weeks, call limits by
+  plan, signed webhooks. See web-developer playbooks/salla-and-zid.md.
+- Zid: 60 calls a minute, two token headers (bearer and store token).
+  See web-developer playbooks/salla-and-zid.md.
+
+## Webflow, Framer, Wix, Squarespace, Adobe Commerce, BigCommerce
+
+For these builders see web-developer playbooks/site-builders.md.
+
 ## Decision rule
 
 1. Choose Shopify when the team is small, the catalogue is under a few

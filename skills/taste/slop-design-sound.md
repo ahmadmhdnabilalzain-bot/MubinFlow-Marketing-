@@ -1,0 +1,59 @@
+# Design and sound slop
+
+## Design
+
+- Tell: default purple, blue-cyan or rainbow gradients on buttons
+  or backdrops. Fix: pick the brand colour; a gradient is allowed
+  only where it separates one level from another. [S5][S6]
+- Tell: glass cards with blur and no visible edge. Fix: solid fill
+  or a clear border; blur only for a reason. [S6]
+- Tell: everything centred, one rounded card repeated three times,
+  the same soft shadow on each. Fix: choose a left edge, vary card
+  size by importance. [S4]
+- Tell: stock icons and emoji icons as decoration. Fix: real
+  photography, a drawn mark or no icon. [S5]
+- Tell: a small tracked-out all-caps label above every heading;
+  numbered 01 / 02 / 03 markers for a list that is not a sequence.
+  Fix: remove, or number only true steps. [S4]
+- Tell: one word accented in a headline by colour or italic.
+  Fix: let the whole line work. [S4]
+- Tell: cream and terracotta, or black and one acid accent, chosen
+  because everyone does. Fix: choose from the brand's subject and
+  say why. [S4]
+- Tell: fade-and-slide entrance on every section. Fix: one
+  orchestrated moment. [S4]
+- Tell: Arabic set as a flipped English layout: wrong weight, tight
+  line height, broken joins. Fix: design the Arabic first-class;
+  test line height and weight in the script.
+- Tell: gold on black for anything premium. Fix: see
+  [Gulf clichés](gulf-cliches.md).
+- Remove ornament, never structure: a stripped table that loses its
+  rows has failed. [S6]
+- The swap test: put a rival's logo on it. If nothing breaks, it
+  is generic. [S5]
+
+## Sound, music and voice
+
+- Tell: stock "epic" risers and a whoosh on every cut. Fix: one
+  sonic idea; silence as a tool.
+- Tell: music mixed over dialogue. Fix: duck music under speech;
+  check on a phone speaker.
+- Tell: synthetic voice with flat pace, even stress and no breath.
+  Fix: rewrite the script for speech; set pace and pauses by hand.
+- Tell: Arabic voice with misplaced stress, English name said with an Arabic
+  stress or the reverse. Fix: the voice check in the gulf-reader's
+  attested-usage check (`../gulf-reader/frameworks/attested-usage.md`).
+- Tell: the same cheerful voice for every brand. Fix: cast by
+  character: age, accent, warmth.
+- Tell: loudness jumps between spots and platforms. Fix: normalise
+  to the platform spec ([platform-specs](../platform-specs/SKILL.md)).
+- Tell: cloned or lookalike voice of a real person. Fix: only with
+  licence and consent; label where required
+  ([compliance](../compliance/SKILL.md)).
+
+## Failure modes
+
+- Replacing a tell with the current trend: next year's slop. [S4]
+- Deleting decoration and leaving a page with no hierarchy.
+- Accepting the first generation of music or voice. Make three,
+  keep one, say why.

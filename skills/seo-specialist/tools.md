@@ -139,3 +139,47 @@ is their home, with the sources:
   sign-in is refused: write "not seen: behind a sign-in".
 - Pitfall: a load time is one lab reading from one machine; a fact
   that could not be measured says so, and is never filled in.
+
+## How this agent gets each senior tool's result
+
+A senior SEO uses desktop and cloud tools the agent cannot open. For
+each, the route is one of: a tool the app gives the agent; a person
+(the client or the agency side) working from the agent's written spec;
+or "not available". Say which in the work, never imply the agent ran a
+tool it cannot run.
+
+- Crawler (Screaming Frog, Sitebulb): not available to the agent. A
+  person runs it, in the raw and JavaScript-rendered modes, from the
+  agent's spec (user agent, rendering, depth, sitemap and analytics
+  connections, custom extraction) and sends the exports; the agent
+  reads them. Screaming Frog's own guide could not be read from this
+  network, so the settings above are general practice [unverified].
+  [S84][S140] The agent's own substitutes: `site_survey` (pages, text,
+  headings, links, metadata of the client's site, read once at intake),
+  `site_look` (one page, with measured facts), `web_fetch` (raw
+  response), `site_speed` (lab and field figures for one page).
+- Server logs and log analysers: not available. The host or CDN holds
+  them; a person exports; the agent reads with the
+  [log playbook](playbooks/log-file-analysis.md).
+- Search Console: read through `platform_read` where the client linked
+  it; otherwise a person exports. Reconsideration requests, sitemap
+  submissions and settings are changes a person makes.
+- GA4 and tag manager: `platform_read` where linked; the agent writes
+  event specs; a person configures. [S135]
+- Looker Studio: not available; the agent writes the dashboard spec and
+  can give the same tables in a sheet. Its Search Console connector
+  offers Site Impression and URL Impression tables. [S134]
+- Keyword, rank and backlink suites (Semrush, Ahrefs, Sistrix, a rank
+  tracker): the client's or the agency's licence; a person exports; not
+  available to the agent. The agent labels every volume as an estimate.
+- CRM and call tracking: a person exports; the agent writes the source
+  fields spec ([revenue
+  attribution](playbooks/revenue-attribution-forecast.md)).
+- Figma, Miro, Jira, Notion: not available. Designers and developers
+  share exports or text; the agent writes annotated specs and tickets
+  to paste ([cross-functional](playbooks/cross-functional-alignment.md)).
+- Schema and rich result testers: a person runs them on the live or
+  staging page; the agent reads the output.
+- Prompt-tracking tools for AI answers: the client's licence; or a
+  person runs the prompt set by hand
+  ([GEO and AEO](frameworks/geo-aeo-strategy.md)).

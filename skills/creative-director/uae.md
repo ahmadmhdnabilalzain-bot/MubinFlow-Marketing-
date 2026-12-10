@@ -37,8 +37,10 @@ changes in the craft.
 - Press reports say AI depictions of national symbols or public
   figures need prior official approval [S30]; confirm on the
   official page.
-- Social-media promotional content has needed an advertiser permit,
-  with press-reported dates that conflict [S50]; the permits file of
+- The NMA says an advertiser permit is required for individuals who
+  advertise on social media, paid or not; it lasts one year for
+  citizens and residents, with exemptions for own-business posts
+  [S56]. Press-reported start dates conflict [S50]; the permits file of
   the [compliance](../compliance/SKILL.md) pack holds the current
   position. An older National Media Council guide also asks for
   respect for emblems and prior approval in health, education and
@@ -82,12 +84,12 @@ or counsel before acting.
   expatriate professionals; Urdu or Hindi where the client's customers
   use them (Daleel's customers write in Arabic, English and Urdu or
   Hindi).
-- Urdu is written in Nastaliq-style Arabic script and read right to
-  left; Hindi is written in Devanagari and read left to right. Never
-  machine-translate into either; a native reader of the same script
-  reviews every line and signs it before the client sees it. Hindi and
-  Urdu are close in speech but not in script; do not mix them in one
-  asset. Check the typeface covers the script [judgment].
+- Urdu is written in Nastaliq-style Arabic script and read right to left; Hindi
+  is written in Devanagari and read left to right. Never machine-translate into
+  either; every line passes the attested-usage method for that script (two blind
+  reads, a back-translation, two dated public sources per phrase) before the
+  client sees it. Hindi and Urdu are close in speech but not in script; do not
+  mix them in one asset. Check the typeface covers the script [judgment].
 - The Emirati kandura is reported to be reserved for Emirati citizens
   in promotional content [S30]; do not cast non-Emiratis in it.
 

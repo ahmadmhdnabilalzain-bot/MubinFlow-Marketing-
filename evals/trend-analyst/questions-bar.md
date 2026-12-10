@@ -1,0 +1,69 @@
+# Questions (bar): trend-analyst
+
+### QB1
+What must every call end in, even watch and pass? A "by" or re-read
+date and hour in Gulf time (UTC+4). File:
+`frameworks/speed-and-timing.md`.
+
+### QB2
+How is the "by" built? Backwards from the window end: release, check
+(4 hours), make, screen (1 hour), counting working hours only. File:
+`frameworks/speed-and-timing.md`.
+
+### QB3
+How long is the brief window for several sites and when is a silent site
+dropped? 72 hours from first seen; a site that has not confirmed by hour
+24 is dropped and logged. File: `playbooks/brief-sites-72-hours.md`.
+
+### QB4
+What are the five places social search reads, and how is a field
+tested? Caption, spoken words, on-screen text, hashtags and sound or
+title; a person searches the next day on a clean account and records
+rank. File: `frameworks/social-search.md`.
+
+### QB5
+What sixth test does a premium brand add to the five fit tests? The
+code test: restraint, scarcity and service, proof by craft, voice,
+people and company kept. File:
+`frameworks/luxury-and-hospitality-fit.md`.
+
+### QB6
+Name the first steps of the hold-and-phone route. Alert headed HOLD at
+minute 0 to the Account Manager and Social Media Manager; list every
+scheduled post, ad and auto-reply for 48 hours; confirm the hold in the
+hour; Managing Director at 60 minutes. File:
+`frameworks/sensitivity-screen.md`.
+
+### QB7
+What is the test for an owned format? Three episodes, 1.5 times the
+account's median, retire after three misses, widen after three beats.
+File: `playbooks/set-a-trend.md`.
+
+### QB8
+How many replies make a theme read, and what is stored? At least 20
+replies; counts and themes, never names. File:
+`playbooks/listen-to-replies.md`.
+
+### QB9
+Where does a drop in the first three seconds point? To the hook. File:
+`playbooks/review-ride-retention.md`.
+
+### QB10
+How is a ride classed against the median? Beat at least 1.5 times, met
+0.8 to 1.5, missed under 0.8, with a median of 5 or more posts. File:
+`playbooks/review-ride-retention.md`.
+
+### QB11
+Who reads the live trending lists and ad libraries the product cannot
+read? A person, recorded as "read by <role> on <day>" or "not read";
+never a zero. File: `playbooks/daily-scan.md`.
+
+### QB12
+How many days ahead is a watch row's re-read at most? 7 for a seed, 3
+for a rise. File: `templates/trend-watch.md`.
+
+### QB13
+Search ratio 1.6 with four days above the earlier mean, and the posts
+rule met by 4 accounts: rising? No: one rule met (search 0.4 short),
+so `watch`, a sign; the figure to move it is search at 2.0 or more
+with three days above. File: `frameworks/what-rising-means.md`.

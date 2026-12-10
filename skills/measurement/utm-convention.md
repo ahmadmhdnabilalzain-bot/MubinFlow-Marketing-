@@ -101,7 +101,8 @@ source values you see in the realtime and source reports. Known source
 values: `chatgpt.com` is reported by trade press as set by one
 assistant itself; treat it as reported, not confirmed, and check your
 own source report before building a rule on it [unverified]. Never tag
-your own links with these values.
+your own links with these values. Tag paid ChatGPT visits apart from
+organic AI referrals, as in ai-search paid-in-answers.md.
 
 `utm_campaign`: the campaign name from the naming convention, for
 example `rim_uae_sal_meta_eid-gifting_202703`.

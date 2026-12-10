@@ -74,9 +74,12 @@ This file keeps the consequences for answering an audience there.
 ## 5. Law, referred and never judged
 
 - Personal data: Decree-Law 45 of 2021 came into force on 2 January
-  2022. [S12] What rights a person has to correct data or to stop
-  processing, and when consent is needed, was not read on a page for this
-  pack [unverified]. Honour "stop messaging" at once and hand the rest up.
+  2022. [S12] The government portal says the law bars processing
+  personal data without the owner's consent, with exceptions for a public
+  interest or legal procedures, and gives the owner a right to correct
+  data and to restrict or stop its processing. [S12] Which exception
+  applies is for counsel, not you. Honour "stop messaging" at once and
+  hand the rest up.
 - Online content: Decree-Law 34 of 2021 on combatting rumours and
   cybercrimes exists [S12]; do not repeat
   an accusation about a person or company as fact, and do not reply to a

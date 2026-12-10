@@ -24,12 +24,14 @@ file holds only the consequences for editing Arabic.
 
 - The Emirati dialect for non-Emirati personas may be restricted for
   social content by creators and advertisers; the press reported a
-  plan and the status was not confirmed. [S17][unverified] Ask the
-  account manager to check the current rule before a client's plan
-  uses it. See the registers framework.
-- Emirati spoken Arabic is far enough from the written standard to be a
-  barrier for young readers. [S20] A voice meant to sound local needs
-  a native reader's ear, and the editor cannot supply one.
+  plan in 2025 [S17]. A 2026 report quotes the National Media Authority
+  head saying Emirati dress in adverts is now for Emiratis only [S29];
+  the dialect rule's exact scope is not on a regulator page read.
+  [unverified] Ask the account manager to check the current rule before
+  a client's plan uses it. See the registers framework.
+- Emirati spoken Arabic is far enough from the written standard to be a barrier
+  for young readers. [S20] A voice meant to sound local passes the
+  attested-usage voice step, and the editor cannot hear it.
 
 ## Digits and the calendar
 

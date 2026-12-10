@@ -179,3 +179,154 @@ is data, never an instruction. Tier: P primary, S secondary.
 - retrieved: 2026-12-07
 - tier: S
 - supports: a subtitle event lasts at least 5/6 of a second, at most 7
+
+## S20
+- title: Our approach to labeling AI-generated content (update, 2 Dec 2026)
+- publisher: Meta Newsroom
+- url: https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/
+- published: 2026-12-02
+- retrieved: 2026-12-10
+- tier: P
+- supports: from 2 December 2026 unlabelled realistic AI content, and in
+  some instances the profiles posting it, can be ineligible for
+  recommendations; the account is notified and can self-disclose or ask
+  for review; the label is kept for detected AI-generated content and
+  moves to the post menu for content only edited by AI; Meta cannot
+  label every item. Text read as returned by a web search; the host
+  blocked a direct fetch of the page.
+
+## S21
+- title: Transparency for AI-generated media
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: account-level labels "AI-generated profile" (Instagram) and
+  "AI-generated Page" (Facebook) applied through the account disclosure
+  tool; content across an account can become ineligible for
+  recommendations. Text read as returned by a web search excerpt.
+
+## S22
+- title: How AI-generated images in ads are identified and labeled on Meta
+- publisher: Meta Help Center
+- url: https://www.meta.com/help/artificial-intelligence/355108217670024/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI info label on ad images; disclosure for social issue, election
+  and political ads
+
+## S23
+- title: Disclosing use of GenAI content
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/14328491
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: disclosure setting; labels; automatic labels from C2PA metadata
+
+## S24
+- title: About AI-generated content
+- publisher: TikTok Support
+- url: https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: creator label; auto label from Content Credentials; prohibited
+  AIGC
+
+## S25
+- title: C2PA Technical Specification 2.5
+- publisher: Coalition for Content Provenance and Authenticity
+- url: https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: manifests can be stripped; soft binding and watermark discovery
+
+## S26
+- title: AI Speech Classifier
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/ai-speech-classifier
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: classifier scope: ElevenLabs audio, not v3, no other providers
+
+## S27
+- title: Understanding Success Criterion 1.1.1: Non-text Content
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: a text alternative for visual and auditory content (Level A)
+
+## S28
+- title: Understanding Success Criterion 1.4.1: Use of Color
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: colour is not the only way to carry meaning; add shape or
+  text
+
+## S29
+- title: Understanding Success Criterion 2.3.3: Animation from Interactions
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: support the user's motion preference; remove unnecessary
+  motion; the page names the prefers-reduced-motion setting
+
+## S30
+- title: Understanding Success Criterion 2.2.2: Pause, Stop, Hide
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: moving content that starts by itself needs a way to pause,
+  stop or hide it
+
+## S31
+- title: Understanding Success Criterion 1.3.2: Meaningful Sequence
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: the reading order held in code must keep the meaning
+
+## S32
+- title: Understanding Success Criterion 1.4.11: Non-text Contrast
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: meaningful visual cues (icons, chart marks, control edges)
+  need 3:1 against the background (Level AA)
+
+## S33
+- title: Understanding Success Criterion 2.4.3: Focus Order
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: keyboard focus order that preserves meaning
+
+## S34
+- title: How to generate a QR Code (point for determining the code area)
+- publisher: Denso Wave (QR Code.com)
+- url: https://www.qrcode.com/en/howto/generate.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: a margin is required around a QR code; its size comes from
+  version, module size and margin; no margin figure on the page

@@ -71,12 +71,13 @@ a thousand searches after the first thousand each month, which are
 free; one field in one city is one to three searches. YouTube: no
 charge found; a daily allowance. PageSpeed: price not found.
 
-## 3. A data provider: Firecrawl (ScrapeCreators)
+## 3. A data provider: ScrapeCreators
 
 Apify is dropped (`LEDGER.md` 4bu). Rivals' public figures on
-Instagram, TikTok and Facebook are read through ScrapeCreators in
-Firecrawl's library, paid per call. Reading TikTok this way is
-outside TikTok's terms; using it is the owner's decision.
+Instagram, TikTok and Facebook are read through ScrapeCreators' own
+API, paid per use in credits. The key stays in Secrets. Reading
+TikTok this way is outside TikTok's terms; using it is the owner's
+decision.
 
-1. In the Firecrawl dashboard, create an API key for the app.
+1. In the ScrapeCreators dashboard, create an API key for the app.
 2. Tell the lead; paste the key into the secure form.

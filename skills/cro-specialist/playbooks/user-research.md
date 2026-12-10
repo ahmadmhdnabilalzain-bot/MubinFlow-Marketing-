@@ -51,6 +51,26 @@ audience, `qa-report` for tool installation checks.
 6. Output hypotheses with grade B, route to
    [hypotheses and backlog](hypotheses-and-backlog.md).
 
+## Complete method: which playbook for which question
+
+- Heuristic evaluation (no traffic, before launch):
+  [heuristic evaluation](heuristic-evaluation.md).
+- Moderated tests, interviews, exit and post-action surveys: full
+  plan, screener, script, recruiting route in the UAE, consent,
+  analysis and note: [usability tests](usability-tests-and-interviews.md).
+- Arabic readers: [attested-usage review](arabic-native-review.md).
+- Accessibility: [accessibility](../frameworks/accessibility-for-conversion.md).
+
+Who does what: the agent writes the plan, screener, script and note;
+a person recruits, hosts, records and obtains consent; the client
+approves wording and incentives. The agent contacts no one. Say so in
+the research note and name the person.
+
+Research cadence for a client with traffic: one round of five
+tests and one set of 15 interviews per quarter, a standing exit
+question on the one costly step, and recordings reviewed monthly
+[judgment].
+
 ## Decision points
 
 - Few visitors: use user tests and transcripts, not heatmaps.

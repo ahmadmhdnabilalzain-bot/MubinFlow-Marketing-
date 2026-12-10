@@ -372,3 +372,71 @@
 - tier: P
 - supports: one asset at a time recommended; minimum detectable effect and
   draw result; up to five localised experiments
+
+## S54
+- title: Permit for Visiting Individuals to Provide Advertising or Media
+  Content on Social Media
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/services/permit-for-visiting-individuals-to-provide-advertising-or-media-content-on-social-media
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: visitor permit covers paid or free advertising content; fee AED
+  500; service delivery time 3 working days; applied for through the portal
+
+## S55
+- title: Partnership Ads Creation
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: partnership ads boost existing media with a media ID or an ad
+  code; brand or creator can be the primary identity
+
+## S56
+- title: How to use Content Suite to create and launch Spark Ads
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/how-to-use-content-suite-to-create-and-launch-spark-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Spark authorisation requests default to 365 days
+## S57
+- title: Advertiser Permit
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: who needs the permit; one-year and three-month validity;
+  exemptions; holder duties; no start date or lead time stated
+
+## S58
+- title: Web Vitals
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: largest contentful paint within 2.5 seconds; layout shift
+  of 0.1 or less; 75th percentile of visits is the measure
+
+## S59
+- title: Interaction to Next Paint (INP)
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/inp
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: INP at or under 200 ms is good; over 500 ms is poor
+
+## S60
+- title: Effectiveness
+- publisher: Institute of Practitioners in Advertising (IPA)
+- url: https://ipa.co.uk/effectiveness/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: IPA frames effectiveness as success measured by results
+  that activity achieved; Effectiveness Awards and accreditation exist

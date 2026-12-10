@@ -163,14 +163,13 @@ The case is in the `creative-brief`; each row adds the hook as written.
   The `ppc-specialist` reads asset ratings as hints only.
 
 ## Self-check
-- Pre-handoff checklist: passed except the native Arabic review and the
-  three claims marked needs document. Do not load until they
-  arrive.
+- Pre-handoff checklist: passed except the attested-usage check and the three
+  claims marked needs document. Do not load until they arrive.
 
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Native Arabic review of the six headlines | `account-manager` | - |
+| Attested-usage check of the six headlines | `account-manager` | - |
 | Confirm call-first, window, shoe covers | Khalid, owner | 2026-12-13 |
 | Supply the 8-week same-day slot log | Mariam, dispatcher | 2026-12-13 |
 | Choose the challenger test | `creative-director` | - |

@@ -22,7 +22,27 @@ item is a `return`; an item only a person can answer is `hold`.
   real.
 - [ ] A scene a viewer could take for a record is labelled as its
   kind.
-- [ ] Brand assets are used as the guidelines say.
+- [ ] Brand conformance: logo, colour, type and tone each checked
+  against a cited guideline rule, with the page and the value seen
+  ([brand](../frameworks/brand-conformance.md)).
+- [ ] Alt text is written for every image that carries meaning, in
+  each language, and equals the claims-log strings where it states a
+  price or date ([rows](../frameworks/accessibility-rows.md)).
+- [ ] No meaning rests on colour alone: the greyscale test reads, and
+  icons and chart marks reach 3 to 1.
+- [ ] Reduced motion: any moving or HTML placement is safe with
+  motion reduced, or `not checked: reduced-motion variant` with an
+  owner; nothing flashes above three a second, or `not checked: flash
+  limit` on a flattened export.
+- [ ] Reading order: the order a screen reader gets equals the visual
+  order, right to left for Arabic, or `not checked: layer order`.
+- [ ] Regulator rows answered for a regulated client
+  ([regulator rows](regulator-rows.md)): approval ref, licence or
+  permit number equal to the record, required line equal to the
+  approved template.
+- [ ] Every phone number, URL, handle and QR code equals the approved
+  sheet and has a live test or a held item
+  ([contact points](../playbooks/check-contact-points.md)).
 
 ## Held for a person
 - [ ] Arabic lettering confirmed by a person (role named).

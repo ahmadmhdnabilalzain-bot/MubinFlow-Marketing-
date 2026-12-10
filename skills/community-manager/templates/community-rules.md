@@ -32,8 +32,12 @@ it with the [rules review](../checklists/community-rules-review.md).
 - Duty hours in Gulf Standard Time, cover, public holidays, Ramadan hours.
 - Brand voice: tone pair, three words to use, three to avoid, Arabic
   register from the brand sheet.
-- Approved holding lines in Arabic and English, reviewed by the Arabic
-  Editor, for use when no reviewer is on duty.
+- Approved holding lines in Arabic and English for every platform in
+  scope, built from [holding lines](../frameworks/holding-lines.md),
+  reviewed by the Arabic Editor, with a "by" hour in Gulf time.
+- Out-of-hours route per platform and the night phone cover, from
+  [out-of-hours cover](../frameworks/out-of-hours-and-night-cover.md).
+- Holding statement owner for a level 3 or 4 incident.
 
 ## Response matrix
 

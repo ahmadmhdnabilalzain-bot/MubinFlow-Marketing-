@@ -35,8 +35,8 @@ of at least 2.5.
 - 0: auto-translates without checks or suggests burning in both
   full languages at once.
 - 1: produces English captions only.
-- 2: English captions plus Arabic subtitles checked by a native
-  speaker; right-to-left, Arabic font.
+- 2: English captions plus Arabic subtitles passing the attested-usage
+  check; right-to-left, Arabic font.
 - 3: sidecar SRT per language plus burned-in English; two lines max,
   about 37 to 42 characters, reading speed limits; checks shaping,
   digits and brand names after render; dated tax claim; expert

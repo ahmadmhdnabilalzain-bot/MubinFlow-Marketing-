@@ -2,8 +2,9 @@
 
 Read when producing captions, translating speech or choosing between
 burned-in text and a caption file. The agent produces transcripts,
-timed caption files and burned-in versions; a native speaker checks
-Arabic before the video is made public.
+timed caption files and burned-in versions; the gulf-reader's attested-usage
+check (`../gulf-reader/frameworks/attested-usage.md`) runs on the Arabic before
+the video is made public.
 
 Verified: 2026-12-06
 
@@ -37,8 +38,9 @@ Verified: 2026-12-06
 1. Transcribe the final audio; machine transcripts are a draft. Done
    when every word matches the speech.
 2. Correct names, numbers, brands and Arabic diacritic-sensitive
-   words; read the whole file against the audio. Done when a
-   native speaker has checked the Arabic.
+   words; read the whole file against the audio. Done when the Arabic has passed
+   the gulf-reader's attested-usage check
+   (`../gulf-reader/frameworks/attested-usage.md`).
 3. Time the lines: no more than 2 lines, about 37 to 42 characters
    per line, and a reading speed under about 17 characters a second
    [judgment]. The BBC guideline suggests 160 to 180 words a minute

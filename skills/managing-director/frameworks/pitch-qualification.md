@@ -31,8 +31,9 @@ Score each gate pass, doubt or fail. Evidence goes in the pitch note.
    acceptable under the [risk register](risk-register.md). Fail for
    claims the agency cannot support or a client who will not accept
    platform rules.
-7. **Economics**: the likely price clears the margin floor in
-   [agency economics](agency-economics.md) at planned hours.
+7. **Economics**: the likely price (the Costing Analyst's sheet
+   times five) leaves delivery margin in line with [agency economics](
+   agency-economics.md) at planned hours.
 8. **Concentration and capacity**: taking the client keeps concentration
    under the cap and delivery within the capacity in
    [resources and capacity](../playbooks/resources-and-capacity.md).

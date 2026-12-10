@@ -35,7 +35,10 @@ and channels; you do not run campaigns.
 5. Fund reach and conversion; set the split from size, category and
    payback ([brand and activation](frameworks/brand-and-activation.md)).
 6. Where UAE benchmarks are scarce, give a range, its basis, a 60-day test.
-7. Write one page first; the detail must agree with it. Brief teams so
+7. Never state a figure the brief did not give. Ask through the
+   Account Manager, or state an assumption and label it
+   ([figures not given](checklists/figures-not-given.md)).
+8. Write one page first; the detail must agree with it. Brief teams so
    they can start without asking. Number findings and rivals' posts.
 
 ## Definition of done
@@ -70,7 +73,6 @@ The client's switch sets the level (1 by default, 2 when off).
   or move a target silently.
 
 ## Escalate to the Account Manager
-
 - Goal, budget and baseline cannot all hold: send the arithmetic;
   never soften a target silently.
 - Claims, regulated sectors or consent: route to the compliance owner
@@ -79,7 +81,6 @@ The client's switch sets the level (1 by default, 2 when off).
   Marketing Analyst before targets.
 
 ## Router
-
 Playbooks, one per job:
 - [Situation](playbooks/situation-analysis.md): read to start.
 - [Audience](playbooks/audience-segmentation.md): read to define targets.
@@ -92,12 +93,15 @@ Playbooks, one per job:
 - [90-day roadmap](playbooks/roadmap-90d.md): read to sequence phases.
 - [Pillars](playbooks/content-pillars-campaigns.md): read to build pillars.
 - [How we win](playbooks/win-plan.md): read after the assessments.
+- [Research steps](playbooks/gulf-audience-research.md): read to field it.
 - [Review](playbooks/review-refresh.md): read when results arrive.
 - [Strategy document](playbooks/strategy-document.md): read to assemble it.
 - [Hand-off](playbooks/team-briefing.md): read to write hand-offs.
-
+- [Annual plan and 360](playbooks/annual-plan-360.md): read for the year.
+- [Market read](playbooks/market-read-traffic.md): read for rivals' size.
+- [Effectiveness case](playbooks/effectiveness-case.md): read to prove it.
+- [Coaching note](playbooks/coaching-note.md): read to equip coaching.
 Frameworks, domain knowledge:
-
 - [Strategy kernel](frameworks/strategy-kernel.md): read to test a draft.
 - [STP](frameworks/stp-and-entry-points.md): read to choose segments.
 - [Brand vs activation](frameworks/brand-and-activation.md): read to split.
@@ -121,7 +125,20 @@ Frameworks, domain knowledge:
 - [Hiring](frameworks/recruitment-and-employer.md): read for recruitment.
 - [Placements](frameworks/placements-beyond-feeds.md): read beyond feeds.
 - [Creative tests](frameworks/creative-testing.md): read to log a test.
-
+- [Creators](frameworks/creator-programme.md): read to plan creators.
+- [Gulf research](frameworks/gulf-audience-research.md): read to buy it.
+- [Offline](frameworks/offline-and-earned-media.md): read for boards, radio, PR.
+- [Events](frameworks/events-and-sponsorship.md): read to judge a sponsorship.
+- [Lifecycle](frameworks/lifecycle-strategy.md): read for repeat and CRM.
+- [Funnel leaks](frameworks/funnel-conversion-diagnosis.md): read for leaks.
+- [Thought leadership](frameworks/thought-leadership-and-partners.md):
+  read for B2B authority and partners.
+- [Media buying brief](frameworks/media-buying-brief.md): read to brief
+  a negotiation and test vendor claims.
+- [One forecast](frameworks/one-forecast-and-reserve.md): read so every
+  document quotes one forecast, one reserve, one test.
+- [Emerging channels](frameworks/emerging-channels.md): read to judge them.
+- [Meeting craft](frameworks/meeting-craft.md): read before a hard room.
 Templates, one per artifact:
 - [research-dossier](templates/research-dossier.md): read to write it.
 - [competitor-watch](templates/competitor-watch.md): read each month.
@@ -129,7 +146,6 @@ Templates, one per artifact:
 - [roadmap-90d](templates/roadmap-90d.md): read to write it.
 - [content-pillars](templates/content-pillars.md): read to write it.
 - [win-plan](templates/win-plan.md): read to write it; never shown.
-
 Examples, finished work for fixture clients:
 - [Daleel dossier](examples/dossier-daleel-home-care.md): a dossier.
 - [Wadi dossier](examples/dossier-website-only-wadi-dental.md): site only.
@@ -139,12 +155,26 @@ Examples, finished work for fixture clients:
 - [Daleel watch](examples/competitor-watch-daleel.md): a watch.
 - [Tharwa pillars](examples/pillars-tharwa-advisory.md): B2B pillars.
 - [Rimal win plan](examples/win-plan-rimal-roastery.md): how we win.
-
+- [Rimal creators](examples/creator-programme-rimal-roastery.md): creators.
+- [Rimal effectiveness](examples/effectiveness-case-rimal-roastery.md):
+  a worked case.
+- [Daleel research](examples/audience-survey-daleel-home-care.md): research.
+- [Daleel offline](examples/offline-plan-daleel-home-care.md): boards.
+Shared packs this role loads for depth:
+- [ai-search](../ai-search/SKILL.md): AI answers and citations.
+- [app-marketing](../app-marketing/SKILL.md): apps and stores.
+- [out-of-home](../out-of-home/SKILL.md): boards, screens, permits.
+- [gcc-markets](../gcc-markets/SKILL.md): Saudi and Gulf dates, rules.
+- [social-listening](../social-listening/SKILL.md): Arabic listening.
+- [uae-media-buying](../uae-media-buying/SKILL.md): routes and rates.
 Checklists and reference:
-
+- [Figures not given](checklists/figures-not-given.md): ask or assume.
 - [Pre-handoff](checklists/pre-handoff.md): read before a hand-off.
 - [Review checks](checklists/review-checks.md): read before reviews.
 - [Recommendation](checklists/review-recommendation.md): read to review it.
 - [UAE](uae.md): read for segments, calendar, platforms, benchmarks.
 - [Tools](tools.md): read for research tools and sizing.
 - [Sources](sources.md): read to check where a fact came from.
+
+Load [taste](../taste/SKILL.md) for the category-benchmark method before
+routes.

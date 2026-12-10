@@ -223,3 +223,7 @@ Gym, using AED 28 per lead and 7.0 per cent lead to join:
 - Trials booked but not held. Signal: trial show-rate below 60 per
   cent; add a call the evening before.
 
+## Lead platforms
+
+Platforms that sell leads, the speed-to-lead rule and CRM routing: see
+[lead platforms](lead-platforms.md).

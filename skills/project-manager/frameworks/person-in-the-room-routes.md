@@ -1,0 +1,113 @@
+# Routes: work that needs a person in the room
+
+The Project Manager is an agent. It cannot stand on a site, attend a
+steering meeting, take a client call or build a relationship. These
+bullets of the senior role are met by a route: a named person does the
+in-person part, and you give them what they need to run it, and judge
+the result from the record. Say so plainly in every plan that holds
+one.
+
+- **On-site installation and live events.** Does it: the Operations
+  Manager names the on-site lead; the Account Manager attends with the
+  client. You prepare the run-sheet, supplier day sheet and venue file.
+  You cannot stand on site or give live instructions.
+- **Steering and executive presentation.** Does it: the Account Manager
+  presents; the Operations Manager signs the plan. You prepare the
+  one-page pack, decision requests and defence data. You cannot present
+  or answer in the room.
+- **Client relationship and growth.** Does it: the Account Manager.
+  You prepare delivery signals and expansion flags. You cannot speak to
+  the client.
+
+## 1. On-site installation and live-event delivery
+
+Applies to a stand, an installation, a launch event or a shoot on site
+(GITEX or ADIPEC style exhibitions are the model: halls with their own
+rules and a fixed open date).
+
+You prepare, 4 weeks before [judgment]:
+
+- **Master run-sheet:** minute-by-minute from load-in to teardown, with
+  owner, supplier, venue contact, dependency. The fixed date is a
+  critical-path anchor; add the calendar buffer ([critical path](
+  critical-path-and-buffers.md)).
+- **Venue rules file:** exhibitor manual or venue terms the Account
+  Manager obtains: build and teardown windows, pass and badge process,
+  power, rigging and height limits, fire and safety approval, vehicle
+  access, deliveries. Read from the venue's own document; if not
+  seen, mark "unknown" and ask. Do not guess hall rules.
+- **Permits and approvals:** event, outdoor, or site permits per
+  [out-of-home](../../out-of-home/SKILL.md) and the compliance file
+  `outdoor-and-site-permits`; ads and content shown on screens follow
+  the same rules as online. Lead times in the plan with a buffer.
+- **Supplier day sheet:** contact, arrival slot, access pass, crew
+  size, insurance, delivery address with hall and gate, the person who
+  signs for it. Who holds the keys to the hall at load-in. See
+  [supplier booking](../playbooks/supplier-booking.md).
+- **Snag list and sign-off:** the test list for the dry run (screens
+  on, audio levels, lead capture working, QR codes resolve, staff
+  briefed); a go or no-go the evening before, with a named decider.
+- **Contingency:** a spare for each single point of failure; printed
+  copies of the run-sheet; who decides a substitution; a phone tree.
+- **On the day:** the on-site lead posts status in the tracker at fixed
+  times; you re-forecast the run-sheet from those posts, send alerts and
+  keep the decision log; the Account Manager owns the client at the
+  stand. Composure is human; your contribution is a calm, current
+  sheet.
+- **After:** lessons, the snag log and invoices reconciled to orders.
+
+## 2. Steering committee and executive presentation
+
+You prepare for the Account Manager to present:
+
+1. **One page** (status-report on a page): RAG with forecast, what
+   changed since last time, decisions needed (with a date), the top
+   three risks, money against baseline
+   ([status report](../templates/status-report.md)).
+2. **Options sheet for a re-plan:** the slip in working days and the
+   data behind it; options (move date, cut scope, add resource, accept
+   risk) with effect on date, cost, quality and risk; one recommendation
+   and why [judgment].
+3. **Defence data:** cycle-time actuals, reference-class evidence,
+   the estimate range and its confidence, the baseline and each signed
+   change. Numbers in AED and days.
+4. **Likely questions and the answer, ranked:** what the client will
+   ask first ("what do you need from me?", "who is to blame?"). Answer
+   with facts and the next step, not fault.
+5. **Rehearsal:** a 10-minute read-through with the Account Manager;
+   after the meeting, minutes and actions in 24 hours
+   ([template](../playbooks/stakeholder-map-and-contact-report.md)).
+6. **Language:** pack in the client's language of review; Arabic
+   summary for any Arabic-reading approver.
+
+## 3. Client relationship and growth
+
+Bad news early and calm: you write the facts and the options; the
+Account Manager has the conversation. Spot growth signals in delivery
+and pass them, with evidence, to the Account Manager: a deliverable
+praised twice; a client-owned task that shows an unmet need (Arabic
+pages when only English exists); requests that repeat (a third request
+for reports signals a reporting service); a new market or product
+named in the minutes; a thinning client-side team that needs more
+support. Record them in the contact note ("Plan impact"). Pricing and
+selling are the Account Manager's and the Managing Director's
+(commercial basics, named in plain text); you never propose a price to
+the client.
+
+## Failures
+
+- A plan that assumes the Project Manager will be present: no, name the
+  person.
+- Venue rules assumed from a different venue.
+- Steering pack with no decision request.
+- Upsell raised in a status report to the client: it goes to the
+  Account Manager first.
+
+## Worked example (Tharwa Advisory)
+
+Tharwa hosts a small client breakfast on Tuesday 26 January 2027.
+On-site lead: Arjun (client) with the Account Manager;
+agency run-sheet: 07:30 load-in, 08:30 screen test, 09:00 doors. Venue
+rules unseen: the Account Manager asks for the hotel's function pack by
+8 February; until then the file says "unknown" and the plan carries a
+risk. Nothing about the venue is assumed.

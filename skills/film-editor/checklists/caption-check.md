@@ -1,0 +1,65 @@
+# Checklist: caption and title files, Arabic and English
+
+Verified: 2026-12-10
+
+Use before a caption layer or a sidecar file is signed. Each item: pass,
+fail or not checked, with its input. A caption you did not look at in a
+render is `not checked`.
+
+## Timing
+
+1. Each line's hold is at least the longest of the word hold, the
+   character hold (14 characters a second) and the 20-frame floor at 24
+   fps ([reading time](../frameworks/reading-time.md)).
+2. Each line starts 0 to 3 frames before its first word and ends 6 to 12
+   frames after its last, or later for reading.
+3. No title crosses a cut mid-hold; a word appears on a cut where it can.
+4. Every line is rebuilt from the locked cut: first and last caption
+   frames match the lock list's version.
+5. Two languages on screen at once: the longer reading time plus 0.5 s.
+
+## Text
+
+6. Strings equal the approved copy; claims, prices and calls to action are
+   not reworded.
+7. Names and numbers equal the brief and the brand sheet; digit style is
+   one throughout.
+8. Spoken code-switching is captioned as spoken; no cut inside it.
+9. Line length: Arabic 24 to 28 characters on a short vertical film (28 to
+   36 for longer holds), English 28 to 32; two lines at most.
+10. Breaks at phrases; never between a word and its particle or a name
+    and its title.
+
+## Right to left and shaping
+
+11. Each Arabic line is drawn in a render and looked at: letters joined,
+    right to left, no spaced letters [S17].
+12. A Latin word, a number or a percent sign inside an Arabic line keeps
+    its direction; where it flips, the run is one isolate [S18].
+13. Punctuation sits on the correct side: the Arabic comma and question
+    mark at the line's left end as read; a full stop does not jump to the
+    wrong edge [judgment]. Look at each in the render.
+14. The font has every glyph used (shadda and other marks included) and
+    is licensed for the use; no fallback font in the render.
+15. No letter animated alone; a word or line moves as a unit.
+
+## Sidecar files
+
+16. One file per language; UTF-8; the file's lines equal the burned
+    captions (compare the strings, not the look).
+17. The format the platform takes (SRT or WebVTT are the common ones
+    [judgment]); a platform with no sidecar gets burned captions only.
+18. Names carry language and version: `rim_c0171_cap_ar_v2.srt` [judgment]
+    from the pack's naming rule.
+19. The sidecar opens in a plain viewer with the Arabic in order.
+
+## Safety and sign-off
+
+20. Inside the platform's safe zone, clear of interface buttons.
+21. Contrast of text on picture is readable at phone size; checked on the
+    brightest and darkest frame under the line.
+22. Every Arabic line has passed the gulf-reader's attested-usage check
+    (`../../gulf-reader/frameworks/attested-usage.md`), and a Gemini read-back
+    of the render matches it.
+23. The audio-less test: muted, the captions carry the message
+    ([sound off](../frameworks/sound-off.md)).

@@ -215,6 +215,46 @@ The Resolution treats social-app marketing messages as telemarketing
 [S31]. So a WhatsApp promotion needs the platform opt-in and the
 UAE-law basis, and Meta's rules do not replace either.
 
+## 6b. WhatsApp platform changes (read 2026-12-10)
+
+These are Meta's platform rules, not UAE law. The rate card and cost
+model are in crm-email-specialist `frameworks/whatsapp-cost-model.md`;
+cite it for each change below.
+Meta's developer pricing and template pages were opened [S147][S149].
+- Service messages are charged again from 1 October 2026, after 1,000
+  free a month per business phone number. With no payment method on
+  file, delivery stops after the free tier [S147]. Check the payment
+  method on every client number.
+- Meta Business Agent (from 1 July 2026) is its own category, and its
+  messages stay charged inside free windows [S147].
+- The Cloud API stops carrying marketing messages on 13 October 2027;
+  accounts created on or after 13 April 2027 cannot send marketing on
+  it and use the Marketing Messages API instead [S148]. Do not build a
+  new client's marketing flow on the Cloud API after April 2027.
+- Template categories: after a warning, a utility template that is
+  really marketing is recategorised with no 24-hour notice (since 16
+  April 2025); from 1 December 2026 a template detected as
+  authentication content is rejected 1 day after notice [S149]. Write
+  each template for what it does; a promotion is never utility.
+- Pricing for AI providers has its own policy, effective 16 February
+  2026 and updated 12 May 2026 [S147]. A bar on general-purpose AI
+  assistants from 15 January 2026 was reported to the unit; Meta's
+  terms page refused the fetch. [unverified] The cost model, section 6,
+  reports the same bar on AI providers offering a general-purpose
+  assistant, and allows a client's own support bot. Do not put a
+  general chat assistant behind a client's WhatsApp number; ask a
+  person.
+- None of this replaces the UAE opt-in rules above.
+
+App push
+- Apple guideline 4.5.4: push must not be used for promotion or direct
+  marketing unless the customer has opted in through consent language
+  in the app's interface, and the app gives a way to opt out [S144].
+- Android 13 and later: an app sending notifications asks for the
+  POST_NOTIFICATIONS runtime permission [S145].
+- Detail and build steps: app-marketing `push-and-in-app-messages.md`.
+  A UAE push promotion still needs the consent record in section 7.
+
 ## 7. Evidence to keep (opt-in file)
 
 Keep per contact [S34][S40]: date and time; the exact words or form

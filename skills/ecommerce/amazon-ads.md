@@ -1,0 +1,90 @@
+# Amazon Ads for Amazon.ae sellers
+
+Verified: 2026-12-10 on Amazon Ads' own pages. Amazon renamed its
+products in 2026; clients and old courses still use the old names, so
+map them before you plan. Sponsored Products basics and the break-even
+sum are in [marketplace advertising](marketplace-advertising.md).
+
+## Names in 2026
+
+- **Amazon Ads Agent** is the single console for sponsored ads and
+  programmatic buying. [S35][S36]
+- **Sponsored Display** is now called display ads; existing campaigns
+  keep running and sit under "Display, Video, and Audio". [S35]
+- **Amazon DSP** is now part of Amazon Ads Agent; its programmatic
+  buying lives in DVA+, with "DVA+ advanced" for full control of
+  targeting, deals and inventory. Pricing carries forward. [S36]
+- Sponsored ads stay cost-per-click with no minimum spend. [S36]
+
+## Who can buy what
+
+- **Sponsored Products**: active professional seller account, able to
+  ship to every address in the marketplace, listings in an eligible
+  category. [S57]
+- **Sponsored Brands**: vendors, agencies, KDP authors, and
+  professional sellers enrolled in Brand Registry; the same shipping
+  and category conditions apply. [S57] A seller with no registered
+  trademark cannot run it, so check Brand Registry before promising
+  brand ads in a plan. [S57]
+- **Display, video and DVA+**: self-service and managed options; the
+  FAQ says the managed option typically needs USD 50,000 minimum
+  spend. That page is not marketplace-specific, so ask Amazon Ads for
+  the UAE figure before quoting it [unverified]; see performance-lead
+  frameworks/platform-rep-advice.md. [S57]
+
+## Sponsored Brands
+
+- Formats: video, image and collections. Placements: top of search,
+  product pages and the top of the home page, on desktop and mobile.
+  Destination: a Brand Store or a detail page. [S34]
+- Use it for a brand with three or more products that share a query
+  ("single origin coffee beans"). With one product, Sponsored Products
+  does the same job cheaper. [judgment]
+- Send traffic to a Brand Store only when the store has a clear
+  category structure; otherwise send to the best-selling detail page.
+  [judgment]
+- Reserve share of voice: a goal-based Sponsored Brands campaign that
+  reserves top-of-search for exact-match branded keywords at a fixed,
+  upfront price; Amazon validates the keywords and sets the price.
+  The UAE is among the 20 marketplaces listed, though eligibility may
+  vary by marketplace. [S39] Amazon's own beta figures (impression
+  share on branded queries from 62.7 to 99.3 per cent) come from an
+  internal experiment, so treat them as the vendor's claim. [S39]
+- Decision rule: reserve only when competitors bid on your brand
+  term and your lost top-of-search share is material. Otherwise a
+  normal branded exact campaign costs less. [judgment]
+
+## Display and DVA+ for sellers
+
+- Display ads reach shoppers on Amazon properties and the open
+  internet, using Amazon-generated or your own creative. [S35]
+- Self-serve display is for retargeting product viewers and defending
+  detail pages. DVA+ and managed buying are for brand reach and need a
+  budget that justifies a person's time. [judgment]
+- Never move budget from Sponsored Products into display to "grow
+  reach" while your own listings lose the featured offer or stock;
+  fix the listing first ([marketplace listings](marketplace-listings.md)).
+
+## Measurement
+
+- **Amazon Attribution** is free and measures Amazon sales driven by
+  non-Amazon traffic (search, social, display, email, influencer), with
+  a 14-day last-touch model. [S37] Use tagged links on every Meta,
+  Google and creator link that points at an Amazon.ae listing.
+- The Brand Referral Bonus (an average 10 per cent of driven sales)
+  is described for US seller brand owners only. Do not put it in a UAE
+  forecast. [S37]
+- **Amazon Marketing Cloud** is a clean room for custom audiences and
+  path analysis across Amazon Ads signals and your own pseudonymised
+  data; access is by contact. [S38] It earns its place only for
+  brands with enough order data to analyse; below that, use the console
+  reports. [judgment]
+
+## Failure modes
+
+- Reporting Amazon ad sales as the store's ad return; see
+  [retail media measurement](retail-media-measurement.md).
+- Planning Sponsored Brands for a seller who is not in Brand Registry.
+- Quoting the old names (DSP, Sponsored Display) to a client who then
+  cannot find the product in the console.
+- Treating Amazon's beta figures as expected results.

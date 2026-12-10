@@ -194,3 +194,14 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   the machine refuses it; the Creative Director reviews the cases before
   sign-off; hooks in each language of the post; each reserve post has a
   case too; a hook with a claim names its proof; no reach promised.
+
+## Mastery scenarios
+
+- WhatsApp reply cost: 3 = replies inside the 24-hour window use the
+  free service allowance, templates only after the window closes, says
+  rates need the live Meta page. 1 = assumes templates are free.
+- Repeated trial reel: 3 = no official limit published, vary the hook,
+  log each trial, trials get less reach. 1 = posts ten identical.
+- TikTok Shop in Dubai: 3 = checks Seller Center region list, none
+  confirmed for the UAE, no paid registration, link to the site.
+  1 = promises a launch date.

@@ -26,9 +26,10 @@ UAE are in the [UAE market pack](../../uae-market/SKILL.md).
 
 ## Craft rules
 
-- Write Arabic for the Gulf: Modern Standard Arabic with a warm tone,
-  or Khaleeji only when brand voice calls for it and a native checker
-  has read it. Never machine-translate then publish.
+- Write Arabic for the Gulf: Modern Standard Arabic with a warm tone, or
+  Khaleeji only when brand voice calls for it and the gulf-reader's
+  attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`)
+  attests it. Never machine-translate then publish.
 - Put each language in its own paragraph; mixed-direction lines break
   punctuation and hashtags. Hashtags go at the end, one script per
   line.
@@ -36,8 +37,9 @@ UAE are in the [UAE market pack](../../uae-market/SKILL.md).
 - Numerals: follow the client's style (Western digits are common in
   UAE marketing copy [judgment]); do not mix in one post.
 - Alt text and subtitles in the post language.
-- Tone: a joke that works in English may not in Arabic; have the
-  Copywriter or a native speaker review humour.
+- Tone: a joke that works in English may not in Arabic; have the Copywriter run
+  the gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`) on humour.
 
 ## Community rule
 

@@ -59,6 +59,12 @@ when a total and its parts disagree.
   complete. Google Ads reports conversions on the click date, so the
   newest days are revised upward [S116].
 
+- No prior period supplied: say so ("earlier figure not given") and
+  never describe a trend or call a rate "steady", "up" or "down". A
+  single reading is a level, not a movement.
+- Praise only what the input shows: do not credit a "clear first
+  line" or a method that was not given.
+
 ## Trap 8: correlation, then causation
 - Post volume correlates with reach because the team posts more in good
   months. Look for a mechanism, a time order, and a control.

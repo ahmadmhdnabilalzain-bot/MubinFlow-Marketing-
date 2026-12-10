@@ -61,6 +61,8 @@ Organic formats
   photo mode or profile assets.
 - [LinkedIn](organic/linkedin.md): read when preparing a LinkedIn
   post, document, video, article or company page.
+- [Hashtags and handles](organic/hashtags-and-handles.md): read when a
+  hashtag, handle or caption carries Arabic or must work as search text.
 - [X](organic/x.md): read when preparing an X post, media or profile.
 - [YouTube](organic/youtube.md): read when preparing a YouTube video,
   Short, thumbnail or channel art.
@@ -84,6 +86,24 @@ Paid formats
   building paid creative on either platform.
 - [Display banners](ads/display-banners.md): read when building
   standard banner sizes or HTML5 ads.
+- [Amazon ads](ads/amazon-ads.md): read when building Amazon sponsored,
+  display, video, streaming TV or audio creative.
+- [noon, talabat and Careem](ads/noon-talabat-careem.md): read when
+  building marketplace or delivery-app brand ads in the UAE.
+- [Microsoft and Apple ads](ads/microsoft-apple-ads.md): read when
+  building Microsoft search or audience ads, or App Store ads.
+- [YouTube and connected TV](ads/youtube-ctv.md): read when exporting
+  video for YouTube formats or programmatic connected TV.
+- [Audio ads](ads/audio-ads.md): read when mastering a spot for
+  Spotify, Anghami or Amazon; holds loudness and true-peak rows.
+- [AI answer-surface ads](ads/ai-search-ads.md): read when planning
+  ChatGPT ads or Google ads in AI Overviews and AI Mode.
+- [Meta Advantage+ creative](ads/meta-advantage-creative.md): read
+  when a client asks what Meta may change in a finished ad.
+- [TV, cinema and Anghami masters](ads/broadcast-cinema-and-anghami.md):
+  read when mastering a spot for a Gulf channel, cinema or Anghami.
+- [DOOH](ads/dooh.md): read when sizing or exporting a digital
+  out-of-home file, with the out-of-home pack for the owner's sheet.
 
 Delivery ceilings
 - [Delivery ceilings](delivery-ceilings.md): read first when choosing

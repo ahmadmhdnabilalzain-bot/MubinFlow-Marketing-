@@ -158,3 +158,24 @@ Questions, dependencies and risks; owner an agent id; due YYYY-MM-DD.
 `copywriter`, `graphic-designer`, `generation-specialist`,
 `film-editor`, `sound-designer`: what each does next; YYYY-MM-DD.
 ```
+
+## Seasonal variant (Ramadan and Eid)
+
+For a season brief add this block to the brief and name it
+"Ramadan 20XX" in the Reference field. Same artifact id. A blank
+field means the brief is not ready to send.
+
+Season block:
+
+- Role of the month: gather | give | reflect | prepare, one word.
+- Idea locked on: YYYY-MM-DD, by the end of November.
+- Proposition: under 20 words; passes remove-the-month test, yes/no.
+- Phase plan: for each of the five phases, tone, hero asset, slot time.
+- Eid switch: owner (a named person), staged versions, release rule.
+- Sound plan: music yes/no per phase, licence status per track.
+- Food and drink rule: slot times, what may be shown by day.
+- Giving: charity name and licence, consent record, credit line.
+- Offer rules: price, end date, any price-cap check.
+- Arabic: written by copywriter, checked by arabic-editor, date.
+- Dates used: estimates quoted from calendar-moving, retrieved date.
+- Last year's lessons: keep, change, drop, with the reason.

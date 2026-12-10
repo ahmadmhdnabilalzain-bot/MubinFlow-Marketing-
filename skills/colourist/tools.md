@@ -10,8 +10,9 @@ you rely on one [unverified].
   Resolve Studio is the paid edition (listed at $295 on the vendor
   page, 2026-12-07); the vendor describes 32-bit float processing, its
   own colour science and a wide-gamut space [S16]. Which of its
-  features (temporal noise reduction, deflicker) are Studio only is not
-  confirmed here [unverified]; check the edition before promising one.
+  features are Studio only: the vendor page lists temporal noise
+  reduction as Studio [S16]; deflicker is not named there [unverified].
+  Check the edition before promising one.
 - Settings that matter: project colour management (set the input
   interpretation per clip, the timeline working space, the output
   space); render tags; bit depth of the render.
@@ -25,6 +26,14 @@ you rely on one [unverified].
 - Pitfalls: a viewer gamma that differs from the platform; a render
   tagged differently from the timeline; a LUT applied on top of a
   conversion that already did its job.
+
+## Which engine does what here
+
+`film_finish` runs a Blender engine by default; Resolve runs only
+where the host passes it (a GPU and a Studio licence have been asked
+for, not given). That engine refuses a grade inside a mask and skin
+protection in a look (secondary-grading). Node-tree work is specified
+in resolve-node-finishing; other tools in tool-fluency.
 
 ## Blender (second engine)
 

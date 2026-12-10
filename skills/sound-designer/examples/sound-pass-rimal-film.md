@@ -94,9 +94,9 @@ Proof: LIC-music-a-2027.
 - Transcript check of the whole mix: equal to the script.
 - Muted check: from the captions and frames the message reads "one
   batch, roasted today, try the first bag", equal to the story sentence.
-- notHeard: the voice on a phone speaker and in earphones; the Arabic
-  reading by a native listener; the cup contact E3 on a phone; the music
-  against the brief. Not heard by anyone at this version.
+- notHeard: the voice on a phone speaker and in earphones; the Arabic reading
+  beyond Gemini's transcript and the attested-usage sheet; the cup contact E3 on
+  a phone; the music against the brief. Not heard by anyone at this version.
 
 ## Stems
 
@@ -119,7 +119,7 @@ file pattern.
 | Item | Owner | Due |
 |---|---|---|
 | Listen on a phone and in earphones | Layla, founder | 2027-02-17 |
-| Native Arabic listener hears L1 to L3 | Layla, founder | 2027-02-17 |
+| Voice test on L1 to L3: transcript, rating | `sound-designer` | 2027-02-17 |
 | Reveal cut sits 2 frames early | `film-editor` | 2027-02-17 |
 
 ## Hand-off

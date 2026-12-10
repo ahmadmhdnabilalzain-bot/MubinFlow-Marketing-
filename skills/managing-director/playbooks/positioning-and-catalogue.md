@@ -66,6 +66,9 @@ under Open items of the next
 - Positioning that the agents cannot deliver: test with one real brief
   per service before publishing.
 
+A worked case is in [positioning case](
+../examples/positioning-and-catalogue-case.md).
+
 ## Effort
 
 Half a day each quarter; two days for a first catalogue.

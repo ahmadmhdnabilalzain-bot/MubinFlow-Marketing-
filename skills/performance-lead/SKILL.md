@@ -7,7 +7,10 @@ description: >-
   blended against platform return, marginal returns, launch gates, the
   weekly review, diagnosis, scaling rules, measurement governance,
   automation governance, lead quality from WhatsApp and phone, SEO and
-  paid search together, and sign-off checklists. Load it to allocate
+  paid search together, lifetime value and payback, platform structure
+  challenge, lead-to-revenue reconciliation, board reporting,
+  negotiation briefs, review notes, contract checklists, and sign-off
+  checklists. Load it to allocate
   budget, set targets, sign off a plan or run the weekly review.
 ---
 
@@ -75,28 +78,31 @@ and Managing Director ([risk controls](frameworks/risk-controls.md)).
 
 ## Router
 Playbooks (one per job):
-- [Strategy review](playbooks/strategy-review.md): read on a new
-  `marketing-strategy`
-- [Budget allocation](playbooks/budget-allocation.md): read to produce `budget-
-  allocation`
+- [Strategy review](playbooks/strategy-review.md): read on a new strategy
+- [Budget allocation](playbooks/budget-allocation.md): read to split budget
 - [KPIs and guardrails](playbooks/kpis-and-guardrails.md): read to set targets
   and stop-losses
-- [Plan sign-off](playbooks/plan-signoff.md): read when a specialist submits an
-  artifact
+- [Plan sign-off](playbooks/plan-signoff.md): read on a specialist's artifact
 - [Weekly review](playbooks/weekly-review.md): read weekly to produce
   `optimisation-plan`
-- [Diagnosis](playbooks/underperformance-diagnosis.md): read when results miss,
-  cause unknown
+- [Diagnosis](playbooks/underperformance-diagnosis.md): read when results miss
 - [Launch gate](playbooks/launch-readiness-gate.md): read before first spend
 - [Scale decision](playbooks/scale-decision.md): read to raise or cut spend
 - [Measurement governance](playbooks/measurement-governance.md): read for
   attribution and lift tests
-- [Performance story](playbooks/performance-story.md): read when briefing the AM
-  or MD
+- [Performance story](playbooks/performance-story.md): read to brief the AM, MD
 - [Lead quality loop](playbooks/lead-quality-loop.md): read for WhatsApp and
   phone leads
 - [Peak-season plan](playbooks/peak-season-plan.md): read before a peak
 - [SEO and paid](playbooks/seo-paid-programme.md): read to run them together
+- [Lead to revenue](playbooks/lead-to-revenue-reconciliation.md): read to
+  reconcile leads, the CRM sheet and revenue
+- [Board and CMO pack](playbooks/board-and-cmo-reporting.md): read to prepare
+  a board or CMO review and its questions
+- [Platform and vendor meetings](playbooks/platform-negotiation-brief.md):
+  read to brief the person who negotiates
+- [Review notes](playbooks/specialist-review-notes.md): read to write notes
+  that coach and the monthly pattern sheet
 Frameworks:
 - [Unit economics](frameworks/unit-economics.md): read for break-even and
   allowable cost
@@ -106,6 +112,7 @@ Frameworks:
 - [Allocation and pacing](frameworks/allocation-and-pacing.md): read to pace
 - [Demand creation and capture](frameworks/demand-creation-capture.md): read for
   channel roles, brand cannibalising
+- [Channel roles](frameworks/channel-roles.md): read to label every channel
 - [Creative lever](frameworks/creative-lever.md): read when results stall under
   automation
 - [Testing roadmap](frameworks/testing-roadmap.md): read to choose tests
@@ -117,6 +124,10 @@ Frameworks:
   high cases
 - [Seasonality and auctions](frameworks/seasonality-auction.md): read when costs
   swing
+- [Lifetime value and payback](frameworks/ltv-and-payback.md): read when a
+  target rests on repeat value or cash payback
+- [Holdouts](frameworks/incrementality-and-holdouts.md): read to sign a paid
+  plan or a claim of what media caused
 Templates, examples, checklists:
 - [Budget allocation template](templates/budget-allocation.md): read to write
   `budget-allocation`
@@ -131,6 +142,7 @@ Templates, examples, checklists:
 - [Sahaab diagnosis](examples/sahaab-diagnosis.md): read for diagnosis on weak
   tracking
 - [Launch readiness](checklists/launch-readiness.md): read before first spend
+- [Tie-out](checklists/tie-out.md): read before signing: do numbers agree
 - [Review: paid](checklists/review-paid.md): read for `paid-media-plan`,
   `campaign-build`, `paid-report`
 - [Review: organic](checklists/review-organic.md): read for `seo-audit`,
@@ -141,9 +153,17 @@ Templates, examples, checklists:
   `email-campaign`, `lifecycle-report`
 - [Sign assessments](checklists/sign-assessments.md): read to sign the four
   outside assessments (search, paid, conversion, lifecycle)
+- [Challenge a platform structure](checklists/challenge-platform-structure.md):
+  read to question a bid, structure or audience
+- [Agency and vendor contracts](checklists/agency-vendor-contract.md): read
+  before a contract or renewal is signed
 - [Review the recommendation](checklists/review-recommendation.md): read to
   give the department's position on `agency-recommendation`
 Reference:
+- For any outdoor, screen, CTV, radio, retail-media or press buy, load
+  [uae-media-buying](../uae-media-buying/SKILL.md) for routes, dated
+  rates, proof of play and the measurement design; a person places every
+  order.
 - [UAE angle](uae.md): read for WhatsApp leads, spam, COD, time zone
 - [Tools](tools.md): read for platform reports, sheet, alerting
 - [Sources](sources.md): read to check a cited source

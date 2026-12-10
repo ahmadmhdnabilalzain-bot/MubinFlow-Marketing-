@@ -81,7 +81,16 @@ governs; the law-firm note [S7] is secondary. Confirm before quoting.
   publish ads only through accounts registered and linked to the
   permit, not let anyone else advertise through the account, comply
   with media content standards, and get any sector approval the law
-  requires before publishing [S4].
+  requires before publishing [S4]. Page re-read 2026-12-10; it matches
+  this file.
+- Holders must also make sure the advertiser is not a fake company or
+  a person using a pseudonym, and that the deal does not run through a
+  bank account with a fictitious or fraudulent identity [S4]. Ask the
+  advertiser for its trade licence before the creator signs.
+- The exemption for posts about your own business covers only
+  individuals advertising their own products or services, or those of a
+  company they own, on personal accounts [S4]. A brand account or a
+  post for another brand is outside it.
 - Deadline history: announced mid-2025 with an October 2025 deadline,
   later moved to 31 January 2026 [S7]. Press says 1 February 2026
   was the first day of enforcement [unverified].
@@ -89,7 +98,50 @@ governs; the law-firm note [S7] is secondary. Confirm before quoting.
   Article 26 [S1]; Resolution 41 of 2025 updated them [S8]. Its text
   was not opened.
 
+## Who can hold it, and how an agency checks
+
+- Eligibility is narrow. The NMA has said the permit is available only
+  where the trade licence is held by one individual in their own right,
+  as a sole establishment or an equivalent single-shareholder licence.
+  A licence held by a company, or by more than one shareholder, does not
+  qualify [S160]. The permit applies to the person, not the agency.
+- Two routes [S160]: a UAE citizen or resident holds a qualifying trade
+  or freelancer licence whose activities include the media activity the
+  emirate's economic department lists for it (for example, in Dubai,
+  blogging, advertising, marketing management or content creator); or a
+  visitor registers through an advertising or talent agency that the
+  Media Council has licensed and approved, with no own trade licence.
+  The licence activity per emirate changes; read the current list on the
+  NMA page before telling a creator what to add [S160][S4].
+- A company cannot apply for the permit for its creators. Each
+  individual applies; the company may itself need a media licence if its
+  trade licence has media activities [S160]. This answers the agency
+  question: a talent agency's own licence does not become the creator's
+  permit, and a visitor route needs an agency the Council approved.
+- No public look-up where a brand can type a permit number and see a
+  result was found [unverified]. The checks open to an agency are:
+  1. the permit number is shown on the profile the campaign will use
+     [S4]; done when a dated screenshot is on file;
+  2. the creator's trade or freelancer licence shows a sole
+     establishment and a matching media activity; done when a copy is
+     on file;
+  3. the permit's validity covers the whole campaign and any paid
+     whitelisting period; done when the end date is in the contract;
+  4. for a visitor, the approved agency's name and its Council
+     approval; done when both are written in the brief;
+  5. where doubt remains, ask the NMA by its official channel and keep
+     the reply. [judgment]
+- Re-check at renewal: the term on the NMA page is one year for
+  residents [S4]; law-firm notes say otherwise [S7], so diarise the
+  earlier date. [judgment]
+
 ## Penalties: say little
+
+- Cabinet Decision 42 of 2025 has Table 1 for licensing breaches, with
+  administrative fines for unauthorised media activity starting at AED
+  5,000 and rising for repeats, and Table 2 for content standards. A
+  grievance against a penalty is filed within 15 days [S161]. The row
+  for posting without a permit was not read; quote no figure.
 
 - Law: Article 23 sanctions run from a warning to a fine of AED 1,000
   to 1,000,000, doubled for repetition up to AED 2,000,000, plus
@@ -123,6 +175,15 @@ governs; the law-firm note [S7] is secondary. Confirm before quoting.
   aerial or marine photography, with approval of texts and content
   [S1]. Drones, public sites and crowd shots need a person to check the
   location permit before the shoot day.
+
+## Other Gulf markets
+
+This file covers the UAE only. Saudi creator permits (Mawthooq, issued
+by GAMR) are in the gcc-markets pack, `saudi-creator-licence.md`. The
+Saudi, Kuwaiti and Omani creator rules are in
+[gulf-markets.md](gulf-markets.md), which points to that pack.
+Run [permit-chain-check.md](permit-chain-check.md)
+for every creator, in every market.
 
 ## Operating procedure before any creator work
 

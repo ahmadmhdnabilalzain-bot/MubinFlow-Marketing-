@@ -96,6 +96,8 @@ if the client is both broker and developer: the two buy differently.
 - Carry: portal listings; Google search on project names and area
   terms; Meta lead and click-to-WhatsApp campaigns; a broker's own
   contact database; developer co-op budgets [judgment].
+- App-first notes for property are in app-marketing uae-app-sectors.md,
+  through the [app-marketing](../app-marketing/SKILL.md) pack.
 - Waste: broad brand awareness video with no lead path; Meta lead forms
   with no phone verification (junk numbers inflate volume); boosting
   posts to a general audience; influencer posts with no permit. A
@@ -255,3 +257,9 @@ break-even rule, not forecasts; cost per lead rises as spend scales.
   no escrow number in the brief on launch day minus ten.
 - Permit costs swallow the budget in Abu Dhabi off-plan [S33]. Early
   signal: permit invoices above 40 per cent of the quarter's media.
+
+## Lead platforms
+
+Portal spend, listing scorecard and lead routing: see
+[property and car portals](lead-platforms-property-auto.md) and
+[lead platforms](lead-platforms.md).

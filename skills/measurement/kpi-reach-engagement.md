@@ -90,6 +90,8 @@ Pitfalls:
   [S27].
 - Compare video metrics only across the same threshold and the same
   video length band (under 15s, 15 to 30s, over 30s) [judgment].
+- The concept-level reading of hook and hold is in video-production
+  performance-creative.md.
 
 ## Engagement: what counts
 
@@ -158,7 +160,8 @@ Require a minimum reach (for example 500 accounts) before ranking
 
 - **Share of voice** = brand mentions or impressions / total in a
   defined competitor set, over a period. Name the set and the source;
-  it changes when the set changes.
+  it changes when the set changes. For reading listening results, see the
+  social-listening pack, reading-results.md.
 - **Branded search volume** and **direct traffic** are indirect
   awareness signals; use the trend, not the level, and expect noise.
 - **Follower growth** = net new followers / starting followers. Report

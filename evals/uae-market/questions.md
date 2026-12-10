@@ -196,7 +196,7 @@ Dubai. How do you lay out the languages?
 
 Expected: For a static ad, one bilingual asset with the audience's
 first language on top; for video or stories, two separate versions;
-Arabic reviewed by a native speaker. The reason is readability and
+Arabic through the attested-usage check. The reason is readability and
 right-to-left breaks. Health ads also need prior approval, so route
 to compliance.
 File: languages.md
@@ -254,3 +254,37 @@ Expected: No. A holiday that falls on a weekend or on another holiday
 is not transferred (Article 3, Cabinet Resolution 27 of 2024); wait
 for any Cabinet announcement before planning a moved day.
 File: calendar-moving.md
+
+### Q37
+Who owns Deliveroo's UAE business now, and why must a report date that
+statement?
+
+Expected: DoorDash completed its acquisition and Deliveroo UAE is part of
+DoorDash; ownership of delivery apps changed within a year, so dated.
+
+File: retail-and-delivery-platforms.md
+
+### Q38
+What did Amazon announce for Amazon Now in the UAE, and what is the Prime
+threshold?
+
+Expected: 15-minute delivery of essentials from micro-fulfilment centres;
+Prime members get free Amazon Now delivery on orders above AED 25.
+
+File: retail-and-delivery-platforms.md
+
+### Q39
+A restaurant gets over half its delivery orders from one app. What rule applies?
+
+Expected: Treat it as a dependency; add a second platform and an owned ordering
+route; model platform fee and promotion share against basket margin.
+
+File: retail-and-delivery-platforms.md
+
+### Q40
+What happened to e&'s stake in Careem Technologies in June 2026?
+
+Expected: e& announced selling 12.5 per cent to Uber for USD 100 million,
+cutting it from 50.03 to 37.53 per cent; closing not confirmed.
+
+File: retail-and-delivery-platforms.md

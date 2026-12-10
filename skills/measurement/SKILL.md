@@ -115,6 +115,10 @@ partial period). Estimates carry a range. Modelled values are labelled.
   or offline import.
 - [Server-side events and de-duplication](server-side-and-dedup.md): read
   when adding server events, or when browser and server counts disagree.
+- [First-party data stack](first-party-data-stack.md): read when
+  building a warehouse, sending CRM data to an ad platform, using
+  Customer Match, custom audiences, a clean room, the Google tag gateway
+  or the Data Manager API.
 - [Attribution](attribution.md): read when platform and analytics numbers
   disagree, or choosing a model or window.
 - [Incrementality](incrementality.md): read when asked whether a channel
@@ -129,8 +133,19 @@ partial period). Estimates carry a range. Modelled values are labelled.
   tracking, consent banners, hashing or messaging consent are in play.
 - [Reporting cadence](reporting-cadence.md): read when planning what is
   reviewed daily, weekly, monthly or quarterly, and by whom.
+- [Offline events to GA4](offline-events-to-ga4.md): read when a CRM
+  sale or call must appear in GA4.
+- [Heatmap and recording consent](replay-and-heatmap-consent.md): read
+  when installing a replay or heatmap tool.
+- [Panel traffic estimates](panel-traffic-estimates.md): read when a
+  tool's competitor traffic number is quoted or used.
 - [Sources](sources.md): read when you need the origin or retrieval date
   of a cited fact.
+
+Brand-lift budgets, geo tests and DOOH proof of play are in
+[uae-media-buying](../uae-media-buying/SKILL.md) measurement.md. AI-crawler
+hits in logs are crawl, not citation or referral; see seo-specialist
+playbooks/log-file-analysis.md.
 
 Cross-pack facts (UAE law, platform ad policy) live in the compliance
 pack: [compliance](../compliance/SKILL.md). Format limits live in

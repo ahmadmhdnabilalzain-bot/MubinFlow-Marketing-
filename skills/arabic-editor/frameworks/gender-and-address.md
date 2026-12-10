@@ -18,7 +18,10 @@ form or avoid the verb. [judgment]
 2. **The plural**: "احجزوا" for community posts. Less personal; read as
    addressing a group.
 3. **The masculine singular**: the conventional default for a mixed
-   audience on a button or a headline when no noun form fits.
+   audience on a button, a headline or a Gulf caption when no noun
+   form fits (اطلب، احجز، جرّب). It is normal there and a correct
+   imperative is never a finding. Not used: formal or government
+   register, a letter, a notice, and a woman-only audience (see 4).
    [judgment]
 4. **The feminine**: only when the brief names a female audience and
    the targeting matches (a skin programme for women). Say so in the
@@ -35,9 +38,10 @@ the person's own preference governs. Titles in the sheet are fixed.
 ## Platform rules to check
 
 A gendered verb that states a condition ("هل تعانين من حب الشباب؟")
-tells the reader the ad knows her sex and her health. Platforms
-restrict ads that assert personal attributes; the wording of that
-rule was not confirmed, as the page did not open. [S25][unverified]
+tells the reader the ad knows her sex and her health. Meta's standards
+bar ads that assert or imply personal attributes, health included, and
+name "you/your" wording as a way to do it. [S25] TikTok's wording was
+not read: its page did not render on 2026-12-10. [S26][unverified]
 Check the platform's current personal attributes rule before approving
 any ad that names a reader's body or condition in the second person,
 and prefer a form that carries no

@@ -6,9 +6,11 @@ description: >-
   bottleneck diagnosis, workload and capacity, SOPs, tool and access
   governance, automation guardrails, quality gates, vendor and
   freelancer management, incident handling, cost control and AI-agent
-  operations. Load it when reviewing operations, fixing a stuck
-  workflow, writing an SOP, signing off a project plan, landing page
-  build or QA report, or handling an outage, suspension or wrong post.
+  operations, agency margin and forecast, change orders, client
+  service levels, offboarding, team leadership and UAE administration
+  dates. Load it when reviewing operations, fixing a stuck workflow,
+  writing an SOP, signing off a project plan, landing page build or QA
+  report, or handling an outage, suspension or wrong post.
 ---
 
 # Operations Manager
@@ -89,11 +91,12 @@ sign-off says accepted or declined, with the failed check named.
 
 ## Router
 
-Route by task first:
-- New client or scope change: read confirm-resources, then
-  capacity-planning step 7 (shock test); recompute load with new hours.
-- Data, contract, freelancer or tool: read uae.md first (data regime,
-  DIFC or ADGM question, permits), then vendors or tool governance.
+Route by task first: new client, read confirm-resources then
+capacity-planning step 7; scope change, read scope-and-change-orders;
+client leaving, read client-offboarding; money, read agency-financials;
+filing dates, read corporate-admin-calendar. Data, contract, freelancer
+or tool: read uae.md first, then vendors or tool governance. Buyer
+security form: read client assurance.
 
 - [Operations review](playbooks/ops-review.md): read to build the review.
 - [Bottleneck](playbooks/bottleneck.md): read when work is late.
@@ -107,7 +110,22 @@ Route by task first:
 - [Incident response](playbooks/incident-response.md): read in an incident.
 - [Cost control](playbooks/cost-control.md): read when spend rises.
 - [Sign-off gates](playbooks/sign-off-gates.md): read on any sign-off.
-- [Hiring](playbooks/hiring-onboarding.md): read on joiners, leavers.
+- [Hiring](playbooks/hiring-onboarding.md): read on joiners, leavers,
+  probation, notice, gratuity, wages and visas.
+- [Scope and change orders](playbooks/scope-and-change-orders.md): read
+  when hours pass hours sold or a request is outside scope.
+- [Client service levels](playbooks/client-service-levels.md): read to
+  set response times, triage tiers, escalation and breach reports.
+- [Client offboarding](playbooks/client-offboarding.md): read when a
+  client leaves: handback, access removal, deletion list.
+- [Team leadership](playbooks/team-leadership.md): read for objectives,
+  coaching, underperformance and cover.
+- [Reviews in the room](playbooks/reviews-in-the-room.md): read to
+  prepare a person for a quarterly or client review.
+- [Agency financials](frameworks/agency-financials.md): read for margin,
+  realisation, forecast and the board page.
+- [Admin calendar](frameworks/corporate-admin-calendar.md): read for
+  VAT, corporate tax, licence, wages and staff document dates.
 - [Flow metrics](frameworks/flow-metrics.md): read to compute lead time, yield.
 - [Utilisation](frameworks/utilisation-queues.md): read for spare capacity.
 - [Constraints](frameworks/theory-of-constraints.md): read to pick a fix.
@@ -116,24 +134,30 @@ Route by task first:
 - [Continuity](frameworks/business-continuity.md): read for backups, recovery.
 - [Ad account risk](frameworks/ad-account-risk.md): read to prevent a ban.
 - [Resource models](frameworks/resource-models.md): read to place work.
-- [AI agent operations](frameworks/ai-agent-operations.md): read for run
-  logs, budgets, release queue.
-- [Auto-adjust ladder](frameworks/auto-adjust-ladder.md): read before
-  changing a workflow without a person's release.
+- [AI agent operations](frameworks/ai-agent-operations.md): read for runs.
+- [Auto-adjust](frameworks/auto-adjust-ladder.md): read before auto-edits.
+- [Client assurance](frameworks/client-assurance.md): read for buyer
+  security questionnaires and data processing agreements.
 - [Improvement](frameworks/continuous-improvement.md): read for PDCA, log.
-- [ops-review](templates/ops-review.md): read to build the artifact.
-- [sop](templates/sop.md): read to build the artifact.
+- [Layout](frameworks/questionnaire-answers-structure.md): read to lay out.
+- [Cost per piece](playbooks/cost-per-piece-and-messages.md): read for
+  piece and WhatsApp cost.
+- [ops-review](templates/ops-review.md), [sop](templates/sop.md): read to build.
 - [resource-confirmation](templates/resource-confirmation.md): read to build it.
+- [security-questionnaire-answers](templates/security-questionnaire-answers.md)
+- [Daleel answers](examples/answers-daleel.md)
 - [Rimal ops-review](examples/ops-review-rimal.md): read for computed metrics.
 - [Daleel SOP](examples/sop-daleel.md): read for a finished SOP.
 - [Sahaab resources](examples/resource-confirmation-sahaab.md): read for one.
 - [Tharwa bottleneck](examples/bottleneck-tharwa.md): read for the method.
+- [Tharwa questionnaire](examples/questionnaire-tharwa.md): read for one.
+- [Assurance review](checklists/client-assurance-review.md): read to sign.
 - [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
 - [Sign-off: project-plan](checklists/signoff-project-plan.md): read to sign.
 - [Sign-off: landing page](checklists/signoff-landing-page.md): read to sign.
 - [Sign-off: qa-report](checklists/signoff-qa-report.md): read to sign.
 - [Sign-off: assessment-website](checklists/signoff-assessment-website.md):
-  read to sign the web developer's assessment of a new client's site.
+  read to sign the web developer's assessment.
 - [Review: agency-recommendation](checklists/review-recommendation.md): read
   to give the operations position on the agency's recommendation.
 - [Access review](checklists/access-review.md): read monthly.

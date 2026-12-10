@@ -49,3 +49,17 @@ recomputed with a script.
   flux at the time of writing; the compliance pack owns the current
   position.
 - Ramadan and Eid dates are astronomical estimates until announced.
+
+## Mastery build (2026-12-10)
+
+Unit: first-party data stack.
+
+- Built: `first-party-data-stack.md` (warehouse decision, UAE hosting,
+  CRM routes, Customer Match, Data Manager API, Meta custom audiences,
+  list hygiene, clean rooms, Google tag gateway, two worked examples).
+- Sources S128 to S154, read on the publishers' pages on 2026-12-10.
+- Questions Q42 to Q51 added in `evals/measurement/questions-2.md`.
+- Router entry added in `SKILL.md`.
+
+Still to measure: match rate of a first real upload, gateway effect on
+counted conversions, and the GA4 behaviour above the export cap.

@@ -61,8 +61,8 @@ an icon, label or pattern.
   the Gulf; the national flag colours are red, green, white and black,
   so a palette using all four in flag order reads as a flag
   ([cultural sensitivity](cultural-sensitivity.md)).
-- Do not assign meaning from a colour-symbolism listicle. Test with
-  native reviewers.
+- Do not assign meaning from a colour-symbolism listicle. Test with the
+  attested-usage check on the audience wording.
 
 ## Worked mini-example (Sahaab Skin Clinic)
 

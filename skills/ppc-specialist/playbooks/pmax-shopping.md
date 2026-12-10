@@ -35,7 +35,8 @@ automated cross-channel campaign.
 7. Brand control: add brand exclusions at account level to keep the
    campaign off brand terms; remember exclusions reduce reach
    [S27]. Add account-level negatives (up to 1,000) which also
-   apply here [S25].
+   apply here [S25]. Negatives reach Search and Shopping inventory only,
+   not YouTube or display [S124].
 8. Search themes: add as hints; exact-match Search campaigns take
    priority over this campaign [S27].
 9. Final URL expansion: turn off for regulated or price-sensitive
@@ -48,11 +49,25 @@ automated cross-channel campaign.
 
 ## Decision points
 
+- Regulated or restricted audiences: PMax can exclude age and gender, and
+  household income in beta for some advertisers [unverified]; for a
+  strict requirement also exclude the "Unknown" group [S125]. A sector
+  rule that needs more than that means a different campaign type
+  [judgment].
+- Language: PMax language no longer applies on Google Search, so Arabic and
+  English assets need separate asset groups with matching final URLs
+  [S120] [judgment].
+- Targets: a budget-limited PMax campaign now bids toward its target, and
+  traffic can shift between channels [S118]. Re-read
+  [AI Max playbook](ai-max-and-search-automation.md) for the review.
+
 - Below the volume in [bidding](../frameworks/bidding.md): keep
   Shopping (standard) or Search, not this, unless Google's panel Low budget is
   affordable [judgment].
 - Read channel performance to see where money went; availability
   differs by account [S28][S29].
+
+- Amazon and noon ads are in ecommerce amazon-ads.md and noon-ads.md.
 
 ## Quality gate
 

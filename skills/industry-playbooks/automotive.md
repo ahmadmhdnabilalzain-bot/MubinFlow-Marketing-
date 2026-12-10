@@ -216,3 +216,9 @@ action when ads fail [S26].
   still available?" is the most common first message.
 - Rental discount codes leak to coupon sites. Signal: bookings with
   codes jump in peak weeks while average daily rate falls.
+
+## Lead platforms
+
+Car portal spend, stock feed checks and the reply-time rule: see
+[property and car portals](lead-platforms-property-auto.md) and
+[lead platforms](lead-platforms.md).

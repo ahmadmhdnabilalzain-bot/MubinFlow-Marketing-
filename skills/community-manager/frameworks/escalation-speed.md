@@ -32,6 +32,23 @@ this file gives the rule for choosing the level.
   it moves to the 15-minute clock when others repost it, press asks
   or a regulator is named.
 
+## Press watch: hostile post that tags the news
+
+A hostile or abusive post that tags news accounts, or is quoted by
+them, is a press watch even when no journalist has written. Rules:
+
+- No public reply from the account, and no public holding line until
+  press asks; the line would feed the thread.
+- Evidence is saved first; the platform's own tool is used by rule (on
+  X, hide is the only comment tool; the account cannot delete another
+  person's reply; a person reports it).
+- The Account Manager is told inside 60 minutes in duty hours, at the
+  next duty start at night. The clock is 15 minutes, any hour, once
+  press asks, reposts spread or a regulator is named.
+- Abuse of a group by nationality is law-adjacent (online content):
+  hand it up for a person to read; do not judge the law
+  ([matters of law](matters-of-law.md)).
+
 ## Rule for choosing the level
 
 Take the highest level any one fact supports. Re-rate every 30 minutes

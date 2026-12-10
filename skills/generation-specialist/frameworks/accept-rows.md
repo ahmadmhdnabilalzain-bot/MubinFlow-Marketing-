@@ -63,6 +63,15 @@ Speech to camera:
 - The face at the first and last second is the same person.
 - Dress as specified; no second voice; no on-screen text.
 
+## Standing rows for a shot that goes into a live cut
+
+Add to every generated shot placed beside live footage:
+- A person looks at the shot in the cut at full speed, beside its
+  neighbours (the agent cannot watch motion): same light direction,
+  grain and speed; owner the Film Editor.
+- Audio-off test: the shot still reads with the sound muted; and its
+  sound, if any, is replaced by the Sound Designer's ambience.
+
 ## Mistakes
 
 - Taste rows ("elegant"): turn into a visible cause: "one light source, no
@@ -73,6 +82,12 @@ Speech to camera:
 - Rows that the maker can pass by luck on a draft but not on the final: test
   rows on the final tier.
 - No row for sound on a film with audio on.
+
+## Platform edits after generation
+
+Meta Advantage+ translation and uncrop change a finished picture. Each
+needs an Arabic review gate (platform-specs ads/meta-advantage-
+creative.md).
 
 ## Worked mini-example
 

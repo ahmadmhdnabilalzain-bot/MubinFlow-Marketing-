@@ -8,10 +8,10 @@ respect. Limits for ad fields live in
 
 ## Grammar, style and readability
 
-- **Spell and grammar checkers**: set the language to English (UK).
-  Use them for typos, not for voice; they push toward generic text.
-  For Arabic, a checker catches spelling and spacing but not
-  naturalness; a native read is the check.
+- **Spell and grammar checkers**: set the language to English (UK). Use them for
+  typos, not for voice; they push toward generic text. For Arabic, a checker
+  catches spelling and spacing but not naturalness; the attested-usage check is
+  the check.
 - **Readability scoring** (Flesch-style): a smoke alarm. The Flesch
   formula weights word and sentence length only and is built for
  English. Do not set targets on it; it is no help for Arabic [judgment].
@@ -36,8 +36,8 @@ respect. Limits for ad fields live in
  Google may rewrite titles and snippets and sets no fixed length [S4][S5].
 - **SERP preview**: paste title and description to see truncation;
   confirm in the live result.
-- **Arabic keyword tools**: check variants in the tool the SEO
-  Specialist uses; verify spellings with a native speaker [unverified].
+- **Arabic keyword tools**: check variants in the tool the SEO Specialist uses;
+  verify spellings through the attested-usage check [judgment].
 
 ## Ad platform copy fields
 
@@ -114,3 +114,37 @@ field list; this pack does not restate limits.
   sign-in is refused: write "not seen: behind a sign-in".
 - Pitfall: a load time is one lab reading from one machine; a fact
   that could not be measured says so, and is never filled in.
+
+## What a senior opens, and how this agent gets the same result
+
+The agent's own tools are `site_look`, `web_search`, `web_fetch`,
+`platform_read` and the artifact tools; it runs no commands and opens
+no logged-in app. For each tool a human senior uses, the route:
+
+- **Figma or another design file**: not available. Work from the
+  exported frame list or wireframe spec; return a string table keyed
+  to frame names; the designer places it
+  ([UX writing](frameworks/ux-writing-and-content-design.md)).
+- **Platform search boxes and autocomplete** (Instagram, TikTok,
+  YouTube): a person types the seed phrases and sends the completions
+  with the date; the agent can read public pages with `web_search`
+  and `web_fetch`, which are not the app's own search
+  ([social search](frameworks/social-search-words.md)).
+- **TikTok Creative Center, YouTube Studio, Instagram insights**: the
+  first is a public page the agent may try to read; the others are
+  account-holder views, so ask for an export.
+- **Google Docs suggestions and comments, tracked changes**: not
+  available; show changes as a before-and-after table with a reason
+  per row ([mentoring](playbooks/mentoring-and-editing-writers.md)).
+- **Term bases and translation memory** (CAT tools): not available;
+  keep the client's term list as a table in the deliverable and apply
+  it by hand.
+- **Subtitle files** (SRT, VTT): the agent writes the text and the
+  breaks; the editor or a person loads and times the file.
+- **Calendar and scheduling tools**: not available to the copywriter;
+  the date status line per asset is the hand-off
+  ([seasonal copy](playbooks/seasonal-copy.md)).
+- **Speaking the line**: the agent cannot voice or time a read; a
+  creator, the client's own face, a generated presenter (the
+  ElevenLabs pack) or an agency person does, and the agent judges the
+  take from a transcript.

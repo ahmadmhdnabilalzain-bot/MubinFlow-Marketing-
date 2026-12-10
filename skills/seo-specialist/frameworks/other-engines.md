@@ -28,7 +28,8 @@ Treat Google as the default and make other surfaces an explicit decision.
 A video search engine and a source for Google results. Worth the effort
 where the buyer wants to see the thing done (Daleel: AC cleaning how-to;
 Rimal: brewing guides). Titles, descriptions, chapters and a transcript
-matter; produce with the social team, not the SEO team. [judgment]
+matter; produce with the social team, not the SEO team. [judgment] The
+method is in [YouTube and video SEO](youtube-and-video-seo.md).
 
 ## Marketplaces
 

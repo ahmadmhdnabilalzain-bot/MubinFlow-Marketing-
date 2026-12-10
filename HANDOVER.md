@@ -2,7 +2,7 @@
 
 ## START HERE
 
-- This repository holds an AI marketing agency for UAE businesses: 18
+- This repository holds an AI marketing agency for UAE businesses: 27
   agents, each with a senior-level knowledge pack, an org chart, a
   client workflow, and the core of a self-serve product. It will link
   into the MubinFlow platform as the "Social media and digital
@@ -12,13 +12,13 @@
   `docs/handover/2026-12-06-session-summary.md` (the conversation so
   far, the owner's turn on media, what is in flight);
   `LEDGER.md` (every owner decision; later sections override
-  earlier ones; 4ao to 4bc are the newest);
+  earlier ones; 4ce to 4cw are the newest);
   `docs/briefs/s3-media-in-flight.md`.
-- The integration branch is `claude/zen-fermi-i987q2`. `main` holds
+- The integration branch is `claude/gallant-ptolemy-ow2xx9`. `main` holds
   the work: the lead opens a pull request from the integration
   branch and merges it once its own checks and the pull request's
-  quick check pass (`LEDGER.md` 4bb). Pull request 1 was merged on
-  2026-12-06; after a merge the integration branch is moved forward
+  quick check pass (`LEDGER.md` 4bb, 4co). Pull request 6 is the
+  current one; after a merge the integration branch is moved forward
   to `main`.
 - The way of working is in `CLAUDE.md`: a lead session plans, briefs,
   monitors, reviews and merges; Sonnet 5.5 sub-sessions build.
@@ -166,6 +166,34 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
+**STATE AT 2026-12-10, LATE. This block overrides the items below
+where they differ.**
+
+- Agents: 27. The gulf-reader (agent 27) is merged; a costing
+  analyst is being built on `claude/costing-analyst`.
+- Production quality: the taste pack (`skills/taste/`) holds slop
+  lists, Gulf clichés, a benchmark and a score sheet. Two enterprise
+  rehearsals (Northline, Harbour) were judged by eight judges; their
+  findings are fixed in the packs (`docs/briefs/judge-fixes.md`,
+  FX1 to FX4, one eval per fix) and shared packs (SP1). A re-run of
+  the judges is due.
+- Benchmark study (`LEDGER.md` 4cp to 4cv): 25 Instagram reference
+  accounts, 827 pieces, every piece viewed by Gemini and judged on
+  every aspect (music, voice, captions, effects, transitions).
+  Everything is kept in `docs/benchmarks/` (`raw/<handle>/`, the
+  per-piece records, cost files). About USD 15 of Gemini.
+- In flight: BM6 (`claude/bm6-standard`) turns the study into
+  `docs/benchmarks/standard.md`, `capability-gaps.md` and
+  `launch-gate.md`; GQ-A then GQ-G confirm the gulf-reader
+  (`docs/briefs/gulf-reader-confirm.md`); the owner's local session
+  adds more business fields on `claude/bm-local`.
+- Launch gate (4cq): no launch until every kind of media in the
+  reference pages can be generated; people without a real human are
+  AI characters. The proof generation spend is the owner's call.
+- Rules from this stretch: no comparison with other agencies' fees
+  (4cs); paid reports are kept for good (4ct); merge green work
+  without asking (4co).
+
 **KEYS (2026-12-10).** Google (Places, YouTube, PageSpeed),
 Gemini (paid tier), Higgsfield, ElevenLabs and RunPod (4bv) are
 given and each
@@ -176,6 +204,50 @@ adapters must take a base address (not yet done). Not given:
 the model provider (the session's own access is used until the
 build ends), Firecrawl for the app (replaces Apify, 4bu), OpenAI,
 the platforms' apps, payment, email.
+
+**BUILD STATE (2026-12-10, 18:52 UTC).** The lead builds nothing
+(4bw); up to 15 workers run at once, checked every 5 minutes by a
+timer in the lead session (4bz). Merged into the integration branch:
+the six platform packs; every `mb-*` mastery unit and verify pass;
+the new shared packs (ai-search, app-marketing, social-listening,
+out-of-home, uae-media-buying, gcc-markets); wave 3 (performance-lead,
+platform-specs, blender part 2, gemini part 2, Google and media
+adapter gaps, ScrapeCreators adapter); sector craft for
+creative-director, copywriter and graphic-designer; compliance
+mastery; industry-playbooks government, luxury and FMCG; the studio
+test fix; the effectiveness-case and the J3 artifacts
+(disclosure-record, security-questionnaire-answers); the links units
+L1 to L4 (blender's holder links still to add); and the SKILL.md
+limit raised to 250 lines. `validate-pack --all` passes 48 of 48, 446
+tool tests, 3,075 contract and 1,911 engine tests pass.
+
+Assessment (4ca, 4cc): complete. Every agent is "ready with a senior
+reviewer" except the compositor ("not ready": the desk work is a
+person's). Reports, all 26 bars and bullet ratings are in
+`docs/assessment/`. The assessors' sessions may not push, so they sent
+their files to the lead, who committed them.
+
+Senior-bar units (`senior-bar-build.md`, `senior-bar-build-2.md`), one
+per agent: each wrote `docs/assessment/coverage/<agent>.md`, closed the
+gaps in its own pack and added `evals/<agent>/*-bar.md`. All 26 are
+merged (18:41 UTC). Bullets left open need a person, a connector or a
+key, and each coverage file names the blocker. The bar evals are
+written, not yet run. HR1 (`hf-route-refresh.md`) re-routed picture
+jobs to the live Higgsfield connector catalogue; the developer route in
+`packages/media-gen/src/hf-routing.ts` lists a smaller set and is left
+as is. SU1 wrote the owner's agent-by-agent comparison with a 20-year senior
+(`docs/assessment/breakdown/`): 568 of 633 bar bullets match on paper,
+12 open, 53 route to a person; 9 agents ready under review, 16 with
+named gaps, the compositor needs a person. SG1 and SG2
+(`shared-gaps.md`) closed most shared-pack gaps; pages that could not
+be read are tagged `[unverified]` in the packs. No worker is running.
+
+Open: the Blender gateway token lived only in an archived worker's
+container; rotate it and store it as a network secret for
+mf-files before the first real render. Old git-ignored studio
+stand-ins need deleting to refresh; the real-photo fetch still needs
+a better user agent. A full `npm run check` on the integration tip
+is due before the pull request to `main`.
 
 **FINAL STATE AT THE MOVE (2026-12-07, 11:00 UTC). This block
 overrides the items below where they differ.** Every sub-session

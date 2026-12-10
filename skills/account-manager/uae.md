@@ -39,8 +39,9 @@ move decisions to email or the project tool the same day.
 - Offer Arabic and English for anything the approver reads. Do not assume
   English preference from a name or a title.
 - Decision memos and key slides exist in both languages; numbers, dates and
-  prices must match across them. A native Arabic reader reviews the Arabic; do
-  not rely on machine translation for client documents.
+  prices must match across them. The Arabic goes through the gulf-reader's
+  attested-usage check (`../gulf-reader/frameworks/attested-usage.md`); do not
+  rely on machine translation for client documents.
 - Arabic is right to left; check that tables, charts and numerals render
   properly in the layout.
 - Match the register: Modern Standard Arabic for formal documents; keep the
@@ -129,3 +130,9 @@ with their own lead times; see
 regulator reference and the approval lead time; do not guess either. Build those
 days into the plan and the approval SLA. The medical director, not the
 day-to-day contact, approves medical claims.
+
+## Another Gulf market
+
+When a client asks to extend to another Gulf market, load
+[gcc-markets](../gcc-markets/SKILL.md) and name the permits and language
+review that market needs before agreeing a date.

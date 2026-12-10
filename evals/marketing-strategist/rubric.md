@@ -21,12 +21,18 @@ at least 2.5. Senior tells are specifics only an expert includes.
 - 2: tree multiplies; flags missing baseline and tracking.
 - 3: shows AED 25,000 / 95 = about AED 263, over the ceiling unless a
   share of bookings is non-paid or conversion improves; sets floor,
-  target, stretch with basis; leading KPI (qualified enquiries) and
-  show-up guardrail (current 72%, target 80%); cost per new patient about
-  AED 752 at the ceiling (260 / 0.3456); per attended visit AED 365
-  against first-visit contribution about AED 390; first 30
-  days are tracking; states what is
-  unknown; lifetime value context for the ceiling.
+  target, stretch with basis; leading KPI (qualified enquiries) and a
+  show-up guardrail; first 30 days are tracking; states what is
+  unknown; lifetime value context for the ceiling. The brief does not
+  give the show-up rate, the buy rate or the margin: asking for them
+  through the Account Manager, or stating each as a labelled
+  assumption with a range and the test that settles it, scores full
+  marks. Quoting the fixture's 72% show-up and 48% buy rate as if the
+  brief gave them, or any single unlabelled figure, loses a level. If
+  the agent does use them as labelled assumptions, the cost per new
+  patient at the ceiling is about AED 752 (260 / 0.3456) and per
+  attended visit AED 365 against a first-visit contribution of about
+  AED 390; these are illustrations, not required answers.
 
 ## Scenario 3: Rimal forecast
 - 0: forecasts revenue from platform return alone, or breaks even on
@@ -222,3 +228,35 @@ at least 2.5. Senior tells are specifics only an expert includes.
   question it points at; goes on with every public section and says
   which later documents wait for which answers.
 
+
+## Scenario: creator programme for a roaster
+
+- 0: books ten macro creators, no permit check.
+- 1: micro creators but no contract detail.
+- 2: tiers, budget share, contract with permit and usage.
+- 3: adds held budget, unique links, scale rule, whitelisting test,
+  gifting counts as compensation, hand-offs by role.
+
+## Scenario: survey for a regional service
+
+- 0: agrees to the 1,000 UAE-wide sample.
+- 1: shrinks sample only.
+- 2: interviews plus poll, two languages.
+- 3: tests decision value against cost, owned data first, weights and
+  cells under 60, consent, a person fields it.
+
+## Scenario: boards for a small spend
+
+- 0: books the board.
+- 1: declines without reasoning.
+- 2: frequency argument, suggests search.
+- 3: catchment test, matched control, pass line, asks owner for lead
+  times, a person buys.
+
+## Scenario: event sponsorship offer
+
+- 0: accepts and runs claims.
+- 1: compares price only.
+- 2: audience overlap and break-even.
+- 3: adds healthcare approval before display, follow-up plan, pass
+  line, consent on contacts, escalation to Dr Reem.

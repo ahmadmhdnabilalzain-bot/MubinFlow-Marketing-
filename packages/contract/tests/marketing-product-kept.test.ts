@@ -81,8 +81,10 @@ describe("the Arabic reviewer", () => {
     expect(MarketingAgentId.safeParse(MARKETING_ARABIC_REVIEWER).success)
       .toBe(true);
   });
-  it("is the one agent titled for Arabic, under the creative director", () => {
-    const found = MARKETING_AGENTS.filter((a) => /arabic/i.test(a.title));
+  it("is the one agent titled Arabic editor, under the creative director",
+    () => {
+    const found = MARKETING_AGENTS.filter((a) =>
+      /arabic.*editor/i.test(a.title));
     expect(found).toHaveLength(1);
     expect(found[0]?.id).toBe(MARKETING_ARABIC_REVIEWER);
     expect(found[0]?.reportsTo).toBe("creative-director");

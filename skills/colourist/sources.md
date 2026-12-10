@@ -37,9 +37,10 @@ and loudness are in the shared packs and are not repeated here.
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/7126552
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
-- supports: HDR needs metadata; non-HDR devices show SDR
+- supports: HDR needs metadata; non-HDR devices show SDR; HDR
+  tags, bit depth, codecs, P3-tagged-as-BT.2020 fault, SDR LUT hint
 
 ## S5
 - title: ACES Documentation: Getting started
@@ -149,20 +150,22 @@ and loudness are in the shared packs and are not repeated here.
 - publisher: Blackmagic Design
 - url: https://www.blackmagicdesign.com/products/davinciresolve
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
-- supports: Resolve Studio is paid ($295 on the page, 2026-12-07);
-  vendor claims 32-bit float, wide gamut for Resolve; free edition exists
+- supports: Resolve Studio is paid ($295 on the page, 2026-12-10);
+  vendor claims 32-bit float, wide gamut for Resolve; free edition
+  exists; temporal noise reduction listed as Studio only
 
 ## S17
 - title: ITU-R BT.2100: Image parameter values for HDR television
 - publisher: ITU-R
 - url: https://www.itu.int/rec/R-REC-BT.2100
 - published: 2025-02
-- retrieved: 2026-12-07
+- retrieved: 2026-12-10
 - tier: P
-- supports: BT.2100-3 is the HDR television recommendation; the page
-  does not name PQ or HLG
+- supports: BT.2100-3 (02/2025) is the HDR television recommendation,
+  shown as in force; BT.2100-2 (07/2018) superseded; the page does not
+  name PQ or HLG
 
 ## S18
 - title: ITU-R BT.2020: Parameter values for UHDTV systems
@@ -192,3 +195,103 @@ and loudness are in the shared packs and are not repeated here.
 - tier: P
 - supports: ffprobe reports stream properties; field names color_range,
   color_space, color_transfer, color_primaries not confirmed on the page
+
+## S21
+- title: Bringing HDR video to Reels
+- publisher: Engineering at Meta
+- url: https://engineering.fb.com/2023/07/17/video-engineering/hdr-video-reels-meta/
+- published: 2023-07-17
+- retrieved: 2026-12-10
+- tier: P
+- supports: HDR upload from the camera roll to Reels on Facebook and
+  Instagram; HLG and PQ named; SDR version made server side; early
+  Android HDR Reels washed out
+
+## S22
+- title: Enhancing HDR on Instagram for iOS With Dolby Vision
+- publisher: Engineering at Meta
+- url: https://engineering.fb.com/2025/11/17/ios/enhancing-hdr-on-instagram-for-ios-with-dolby-vision/
+- published: 2025-11-17
+- retrieved: 2026-12-10
+- tier: P
+- supports: Instagram for iOS supports Dolby Vision and ambient viewing
+  metadata; iPhone HDR is HEVC Main 10; SDR, VP9 and AV1 versions made
+
+## S23
+- title: DaVinci Resolve Studio
+- publisher: Blackmagic Design
+- url: https://www.blackmagicdesign.com/products/davinciresolve/studio
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: free edition edits and finishes to UHD at up to 60 fps;
+  Studio adds noise reduction, Dolby Vision and HDR10+ grading, IMF
+  and DCP; 10-bit not named as Studio only
+
+## S24
+- title: ITU-R BT.1886: reference EOTF for flat panel displays
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BT.1886
+- published: 2011-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: the reference transfer function for flat-panel HDTV studio
+  production (title and status only; the gamma value not read)
+
+## S25
+- title: ITU-R BT.2035: reference viewing environment for HDTV
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BT.2035
+- published: 2013-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: a reference viewing environment exists for evaluating
+  HDTV programmes (title only; the figures not read)
+
+## S26
+- title: ACES Documentation: getting started and Resolve guide
+- publisher: ACEScentral, Academy
+- url: https://docs.acescentral.com/guides/resolve/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: input transforms, ACEScc and ACEScct, output transforms
+  and display encoding as the stages of an ACES pipeline
+
+## S27
+- title: OpenColorIO documentation
+- publisher: Academy Software Foundation
+- url: https://opencolorio.readthedocs.io/en/latest/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: config roles (scene_linear, compositing_log), displays and
+  views, config validation
+
+## S28
+- title: Apple ProRes
+- publisher: Apple Support
+- url: https://support.apple.com/en-us/102207
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: ProRes 422 as a 10-bit 4:2:2 codec; ProRes 4444 up to 12
+  bits per channel
+
+## S29
+- title: Understanding Success Criterion 1.4.3 Contrast (Minimum)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 4.5 to 1 for text; 3 to 1 for large text; no rounding
+
+## S30
+- title: Understanding Success Criterion 1.4.6 Contrast (Enhanced)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 7 to 1 enhanced level; 4.5 to 1 for large text

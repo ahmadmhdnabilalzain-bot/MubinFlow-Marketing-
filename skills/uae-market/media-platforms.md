@@ -1,6 +1,6 @@
 # Media and platforms
 
-Verified: 2026-12-06
+Verified: 2026-12-06. Reach figures re-read 2026-12-10, unchanged [S22].
 
 Read when choosing channels or judging a Western playbook against UAE
 use. Figures are platform-reported advertising reach, not monthly
@@ -88,6 +88,10 @@ number [judgment].
   [S37].
 - Ramadan ad spend for UAE is estimated near US$240m for 2026, from one
   economist's estimate [unverified].
+
+Buying routes outside social and search (outdoor, screens, connected TV,
+radio, retail media, press) are in the
+[uae-media-buying](../uae-media-buying/SKILL.md) pack.
 
 ## Influencers
 

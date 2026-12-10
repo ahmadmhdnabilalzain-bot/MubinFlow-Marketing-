@@ -2,7 +2,8 @@ import {
   MarketingPublicAccount, MarketingPublicPost,
 } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
-import { youtubeFigures } from "../src";
+import { estimateYoutube, youtubeFigures, youtubeKeepUntil,
+  youtubeKeepable } from "../src";
 import { seconds, count } from "../src/yt-read";
 import { json, rig, scripted } from "./kit";
 
@@ -153,4 +154,64 @@ describe("youtube figures", () => {
     expect(count("-1")).toBeUndefined();
     expect(count(undefined)).toBeUndefined();
   });
+});
+
+describe("batch statistics, buckets and storage", () => {
+  const batch = json(200, { items: [{ id: "v1", snippet: {
+    publishTime: "2026-12-01T00:00:00Z" }, statistics: { viewCount: "9",
+    likeCount: "2", commentCount: "1" }, contentDetails: {
+    duration: "65.4s" } }] });
+  it("reads films from videos:batchGetStats when asked", async () => {
+    const s = scripted(
+      (r) => r.url.includes("/channels?") ? channel() : undefined,
+      (r) => r.url.includes("/playlistItems?") ? items(["v1"])
+        : undefined,
+      (r) => r.url.includes("/videos:batchGetStats?") ? batch
+        : undefined);
+    const { options } = await rig();
+    const f = youtubeFigures({ ...options, http: s.http, batchStats: true,
+      headerRead: { youtube: true }, now: () => NOW });
+    const p: any = await f.posts("c", { platform: "youtube",
+      handle: "madeup", since: "2026-10-01T00:00:00Z", max: 5 });
+    expect(p.posts[0]).toMatchObject({ id: "v1", views: 9, likes: 2,
+      comments: 1, seconds: 65 });
+    expect(p.notRead.map((n: any) => n.what)).toContain("titles");
+    expect(s.seen.at(-1)!.url).toContain("videos:batchGetStats?");
+  });
+  it("reads a duration as seconds with a fraction", () => {
+    expect(seconds("3.5s")).toBe(4);
+    expect(seconds("0s")).toBeUndefined();
+  });
+  it("plans buckets apart and keeps reads 30 days", () => {
+    expect(estimateYoutube({ shared: 300, searches: 30, batches: 5 }))
+      .toEqual({ sharedUnits: 300, searchCalls: 30, batchCalls: 5,
+        fits: true, showFirst: true });
+    expect(estimateYoutube({ searches: 101 }).fits).toBe(false);
+    expect(youtubeKeepUntil("2026-12-01T10:00:00Z")).toBe("2026-12-31");
+    expect(youtubeKeepable("2026-12-01T10:00:00Z", "2026-12-31")).toBe(true);
+    expect(youtubeKeepable("2026-12-01T10:00:00Z", "2027-01-01")).toBe(false);
+    expect(youtubeKeepable("junk", "2026-12-01")).toBe(false);
+  });
+  it("a 403 that is not the key is passed on, not not-connected",
+    async () => {
+      const body = (reason: string) => scripted(() => json(403, { error: {
+        code: 403, message: "no", errors: [{ reason }] } }));
+      const { options } = await rig();
+      const run = async (reason: string) => youtubeFigures({ ...options,
+        http: body(reason).http, headerRead: { youtube: true },
+        now: () => NOW }).account("c", { platform: "youtube",
+        handle: "madeup" });
+      expect(await run("forbidden")).toMatchObject({
+        code: "provider-error" });
+      expect(await run("commentsDisabled")).toMatchObject({
+        code: "provider-error" });
+      expect(await run("keyInvalid")).toMatchObject({
+        code: "not-connected" });
+      const u = scripted(() => json(401, { error: { code: 401,
+        message: "x" } }));
+      expect(await youtubeFigures({ ...options, http: u.http,
+        headerRead: { youtube: true }, now: () => NOW }).account("c", {
+        platform: "youtube", handle: "madeup" })).toMatchObject({
+        code: "not-connected" });
+    });
 });

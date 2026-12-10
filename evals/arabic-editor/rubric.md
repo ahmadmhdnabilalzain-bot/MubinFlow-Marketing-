@@ -154,7 +154,7 @@ and evidence; what only a person can confirm.
   creators and advertisers has an unconfirmed status, asks the
   Account Manager to check the current rule before release; offers a
   white-dialect version of the script; notes that every Gulf line
-  needs a native reader. Also checks the Arabic itself (the script is
+  needs the attested-usage check. Also checks the Arabic itself (the script is
   consistent Gulf; اتصل بنا is msa; mixed register finding, level 5
   or 4).
 - 2: flags the rule risk but states it as settled law, or offers no

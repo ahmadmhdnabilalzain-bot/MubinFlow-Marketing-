@@ -1,10 +1,11 @@
 # Religious and cultural phrases
 
-Read when a piece carries a greeting, a blessing, a sacred phrase, an
-occasion or a cultural reference. The brand's own choices sit in the
-Greetings and occasions line of the Arabic brand sheet. The client's
-own Arabic reader confirms any phrase of this kind; the agent never
-settles one alone.
+Read when a piece carries a greeting, a blessing, a sacred phrase, an occasion
+or a cultural reference. The brand's own choices sit in the Greetings and
+occasions line of the Arabic brand sheet. Any phrase of this kind passes the
+gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`); the agent never settles one
+alone.
 
 ## Phrases that fit a brand, and when
 
@@ -19,7 +20,7 @@ settles one alone.
   the name used for the day; both fit a brand that marks it. Whether a
   brand may mark it, and with what imagery, is the sheet's and the
   client's call, and the official wording for the year is read from
-  the client or the government's announcement. [unverified]
+  the client or the government's announcement. [judgment]
 - **Everyday blessings** inside a line (إن شاء الله, ما شاء الله) fit
   customer-facing voices that speak Gulf, such as a WhatsApp reply
   about delivery; they do not fit a price, a claim or a terms line.

@@ -71,6 +71,8 @@ automated tasks fall into four columns.
    template category, the service window and a human hand-over.
 8. Write down what you did not verify. Rules that change are dated and
    cited; unverified items stay marked.
+9. A mistake is contained before it is explained. Pause, save the
+   evidence, tell the client, then find the cause; never edit first.
 
 ## Definition of done
 
@@ -109,6 +111,14 @@ performance lead has the sign-off request with checks attached.
 - [Reporting](playbooks/reporting-optimisation.md): read to diagnose results
 - [Retention](playbooks/retention-loyalty.md): read for loyalty design
 - [Lifecycle report](playbooks/lifecycle-report.md): read for monthly report
+- [DM funnels](playbooks/dm-funnels.md): read for comment, keyword and
+  link-in-DM funnels, social commerce
+- [Build hand-off](playbooks/platform-build-handoff.md): read to get a
+  sheet built in the client's platform by a person
+- [Incidents](playbooks/incident-misend-deliverability.md): read at a
+  mis-send, a complaint or a deliverability drop
+- [Mentoring](playbooks/mentoring-governance.md): read to train a junior
+  or client staff and set governance
 - [Lifecycle models](frameworks/lifecycle-models.md): read to pick a model
 - [Flow timing](frameworks/flow-timing.md): read for delays and flow length
 - [Subject lines](frameworks/subject-lines.md): read to write subjects
@@ -120,6 +130,16 @@ performance lead has the sign-off request with checks attached.
 - [Testing](frameworks/testing-small-lists.md): read before any A/B test
 - [CRM data model](frameworks/crm-data-model.md): read for objects, fields
 - [Lead sources](frameworks/lead-source-taxonomy.md): read for UTM to CRM
+- [WhatsApp cost model](frameworks/whatsapp-cost-model.md): read to price
+  a month, check an invoice or audit template categories
+- [DM platform limits](frameworks/dm-platform-limits.md): read for
+  Instagram windows, private replies, call limits, disclosure
+- [Klaviyo and Mailchimp](frameworks/platform-klaviyo-mailchimp.md):
+  read to spec an account, import, flow or automation
+- [Braze and MoEngage](frameworks/platform-braze-moengage.md): read to
+  spec an enterprise platform, data centres, caps, API limits
+- [CRM platforms, Gulf](frameworks/crm-platforms-gulf.md): read to pick
+  or audit Bitrix24, Zoho, HubSpot or Salesforce, data region, portals
 - [Ad feedback](frameworks/conversions-to-ad-platforms.md): read for CRM to ads
 - [Sales SLA](frameworks/sales-marketing-sla.md): read to agree hand-over
 - [B2B nurture](frameworks/b2b-long-cycle-nurture.md): read for long cycles
@@ -138,6 +158,10 @@ performance lead has the sign-off request with checks attached.
 - [Pre-send](checklists/pre-send.md): read before a send goes for release
 - [Flow go-live](checklists/flow-go-live.md): read before switching on
 - [Sign-off review](checklists/signoff-review.md): read when reviewing
+- [Incident containment](checklists/incident-containment.md): read from
+  the first minute of an incident
+- [Governance review](checklists/governance-review.md): read each
+  quarter for a client account
 
 ### Reference
 

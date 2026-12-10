@@ -115,6 +115,9 @@ Browser purchase events 640; server purchase events 905; order system
   less control.
 - **From a tagging server**: one browser event feeds several vendors
   through a server container on a first-party domain [S80][S81].
+- **Google tag gateway**: serves the Google tag from the site's own
+  domain; set-up and test are in web-developer
+  frameworks/server-side-and-dedup.md.
 - **From the back end or CRM**: the right place for qualified, won and
   refunded stages; send with the stored click id and hashed data.
 - Whatever the route: log what you send (event, id, time, status) so a

@@ -32,6 +32,8 @@ covers it. Check the page again on the day; platforms change these rules.
   and resets with each message; outside it only approved templates. [S5]
 - Opt-in is required before contacting; honour any request to stop;
   automation is allowed in the window with a clear route to a person. [S4]
+- Replies are charged past 1,000 a month per number; see
+  [WhatsApp economics](whatsapp-economics-and-policy.md).
 
 ## YouTube
 
@@ -51,11 +53,13 @@ covers it. Check the page again on the day; platforms change these rules.
   show; the reviewer is notified. [S7] See
   [reviews](../playbooks/reply-to-reviews.md).
 
-## Not read today
+## Facebook, TikTok, X and LinkedIn
 
-Facebook Pages moderation limits, TikTok comment and message rules and
-Snapchat were not read on a page this session. Do not automate there
-until a lead has read the page; reply by hand in the app.
+Private reply and window rules for Facebook, and comment controls for
+TikTok, X and LinkedIn, are in
+[platform steps](platform-report-steps.md) [S24][S25][S29]. TikTok
+business DM rules and Snapchat were not read; reply by hand there and do
+not automate until a lead has read the live page.
 
 ## Decision rules
 

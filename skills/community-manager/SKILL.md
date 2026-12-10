@@ -96,8 +96,16 @@ Specialist.
 - [Comment crisis](playbooks/run-a-comment-crisis.md): read when volume or
   anger spikes.
 - [Comments to ideas](playbooks/turn-comments-into-ideas.md): read weekly.
+- [Advocate programme](playbooks/run-an-advocate-programme.md): read to
+  build a relationship with repeat fans.
+- [UGC and creators](playbooks/source-and-brief-ugc-creators.md): read to
+  source, brief and manage customer or creator content.
+- [DM funnels](playbooks/run-dm-funnels-and-shop-questions.md): read
+  for a keyword trigger, a link in a DM or a shop question.
 - [Write the rules](playbooks/write-community-rules.md): read to build or
   revise `community-rules`.
+- [Reply sets](playbooks/write-reply-sets-and-holding-line.md): read
+  before launch to write every reply set, greeting and holding line.
 - [Log and measure](playbooks/log-and-measure.md): read to close the week.
 
 ## Frameworks
@@ -112,7 +120,19 @@ Specialist.
 - [Measuring answers](frameworks/measuring-answers.md): read to report.
 - [Platform reply rules](frameworks/platform-reply-rules.md): read before
   automating or messaging.
+- [Platform steps](frameworks/platform-report-steps.md): read to reply,
+  hide, delete or report on Facebook, TikTok, X, LinkedIn and the rest.
+- [Out-of-hours cover](frameworks/out-of-hours-and-night-cover.md): read
+  to set the night route for each platform.
+- [Holding lines](frameworks/holding-lines.md): read for approved Arabic
+  and English holding lines per platform.
+- [Holding statement](frameworks/holding-statement.md): read when a
+  level 3 or 4 incident needs a public statement.
 - [Reply faults](frameworks/reply-faults.md): read when a reply went wrong.
+- [WhatsApp economics](frameworks/whatsapp-economics-and-policy.md): read
+  for what a WhatsApp reply costs, AI rules and billing lapse.
+- [Message count](frameworks/whatsapp-message-count-design.md): read to
+  design a cheap fast bilingual WhatsApp flow.
 
 ## Templates
 - [engagement-log](templates/engagement-log.md): read to log a week.

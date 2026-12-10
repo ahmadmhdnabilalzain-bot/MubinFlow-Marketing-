@@ -1,0 +1,71 @@
+# Playbook: look review with the client (a person runs the room)
+
+Read when a client wants to see looks, give notes or approve. The
+agent has no room. The Account Manager (`account-manager`) or the
+Creative Director (`creative-director`) runs any live session; you
+prepare it, and you handle the notes after. The app's release and
+sign-off steps (`release_request`, `signoff_decide`, `escalate`) carry
+a person's decision; use them, and never write that a client approved
+unless that record exists.
+
+## Trigger
+
+A look is ready for the client, or notes come back.
+
+## Inputs
+
+Two or three looks as stills and a short clip each, the reference
+frames, the measures, the brief, the brand palette.
+
+## Steps (prepare)
+
+1. Show options that differ in one thing: A is the base look, B is
+   warmer by a stated amount, C is lower contrast. Done when the
+   difference between any two is a number and a sentence.
+2. Make a before-and-after pair at the same crop and the same grade,
+   with an unlabelled flip (the client sees B then A).
+3. Write the person's script: what each look says in one line, what
+   it does to skin and product, the one you recommend and why.
+4. Put the viewing method in the invite: on a phone at full
+   brightness first (that is where it will be seen), then a larger
+   screen (calibration-and-viewing).
+5. Ask for the decision in a form: pick one, with a sign-off recorded
+   in the app. Done when the pass shows who, when and which version.
+
+## Steps (after)
+
+1. Sort every note: fault (a measure is off: fix), taste (the client
+   prefers warmer: the Director decides), or claim (a product or
+   result looks different: compliance route).
+2. Apply a fault note at once, and a taste note as a new version of
+   the look (`look-v3`), never as a patch on one shot.
+3. Say what the note cannot do: "a warmer look moves skin 6 degrees;
+   it stays inside the 10-degree line up to this amount".
+4. Send the revised stills with the versions named.
+
+## Decision points
+
+- Client picks a look that breaks skin: escalate to the Director with
+  numbers; do not ship it.
+- Two stakeholders disagree: the Account Manager gets one approver
+  (stakeholder map, client-onboarding).
+- Approval by chat: record it in the app; a chat line is a note.
+
+## Quality gate
+
+Each look differs by one stated thing; the recommendation has reasons;
+approval has a record or the status stays "in review".
+
+## Failure modes
+
+- Showing six looks and no recommendation.
+- Taking a taste note as a fault.
+- Calling a chat "yes" an approval.
+
+## Worked example (fixture)
+
+Sahaab Skin Clinic: look A neutral at 5,600 K, B warmer by 150 K, C
+lower contrast. Dr Reem (who signs off claims) and Faisal see stills
+on phone. Dr Reem picks A: B warms skin 5 degrees and the clinic
+cannot imply a result with colour (keep-the-product-true). The
+Account Manager records the choice; the version is `look-v1`.

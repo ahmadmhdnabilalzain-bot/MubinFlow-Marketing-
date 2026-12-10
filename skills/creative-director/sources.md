@@ -402,3 +402,209 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: advertiser permit for promotional content on social media
+## S51
+- title: Ramadan 2025 playbook for SMBs (PDF, 22 pages)
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/library/TikTok_Ramadan_2025_SMB_Playbook_ENG.pdf
+- published: 2025
+- retrieved: 2026-12-10
+- tier: P
+- supports: set up at least a month ahead; sound first; Ramadan shopping
+## S52
+- title: Test Your Ad: emotional ad testing and metrics
+- publisher: System1
+- url: https://system1group.com/test-your-ad
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: Star, Spike and Fluency definitions; AI screen ranges
+## S53
+- title: The Long and the Short of It (IPA publication page)
+- publisher: Institute of Practitioners in Advertising
+- url: https://ipa.co.uk/knowledge/publications-reports/the-long-and-the-short-of-it-balancing-short-and-long-term-marketing-strategies/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: report subject; page gives no 60:40 figure
+## S54
+- title: Building Distinctive Brand Assets (book page)
+- publisher: Ehrenberg-Bass Institute for Marketing Science
+- url: https://marketingscience.info/learn-with-us/books
+- published: 2018
+- retrieved: 2026-12-10
+- tier: P
+- supports: book on building and protecting distinctive assets
+## S55
+- title: Snapchat Ads for Ramadan (2026 activation guide)
+- publisher: Snap Inc.
+- url: https://forbusiness.snapchat.com/advertising/ramadan
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: start early; vendor-commissioned Ramadan shopping survey
+## S56
+- title: Advertiser Permit
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: who needs the permit; duration; exemptions; holder duties
+
+## S57
+- title: About Advantage+ creative
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/297506218282224
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Advantage+ creative enhancements, defaults, AI info label
+## S58
+- title: Creative best practices for text in ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/223409425500940
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: multiple text options and text generation
+## S59
+- title: Demand Gen campaigns specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091672
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Demand Gen text, image and video limits
+## S60
+- title: Demand Gen campaign creative: asset specifications and guidelines
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13704860
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Demand Gen ratios, file sizes, placements, Google AI assets
+## S61
+- title: About Spark Ads
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/resources/help/article/spark-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: creator video authorisation for ads
+## S62
+- title: Create Spark Ads for Smart+ Campaigns in TikTok Ads Manager
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/resources/help/article/how-to-create-spark-ads-for-smart-campaigns-on-tiktok-ads-manager
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: authorisation duration options 7, 30, 60, 365 days
+
+## S63
+- title: Suits star Gabriel Macht features in Dubai real estate advert
+- publisher: The National
+- url: https://www.thenationalnews.com/lifestyle/suits-star-gabriel-macht-features-in-tongue-in-cheek-dubai-real-estate-advert-1.822161
+- published: 2019-02-05
+- retrieved: 2026-12-10
+- tier: S
+- supports: Madinat Jumeirah Living advert positioned against Downtown
+## S64
+- title: MENA Effie Awards announces 2022 winners
+- publisher: Arab News
+- url: https://www.arabnews.com/node/2203876
+- published: 2022-11
+- retrieved: 2026-12-10
+- tier: S
+- supports: UAE Government Media Office Warm Winter grand prix, 2022
+## S65
+- title: UAE's Warm Winter charity drive raises 11 million dollars
+- publisher: Gulf News
+- url: https://gulfnews.com/uae/watch-uaes-warm-winter-charity-drive-raises-11-million-for-families-1.85067706
+- published: 2022-01-19
+- retrieved: 2026-12-10
+- tier: S
+- supports: organiser-reported total, families reached, livestream
+## S66
+- title: The National Policy for Empowering People of Determination
+- publisher: The UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/policies/social-affairs/the-national-policy-for-empowering-people-with-special-needs
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: official term People of Determination in the policy title
+## S67
+- title: Ramadan 2026: capsule collections from Dior, Ferragamo, Ounass and more
+- publisher: The National
+- url: https://www.thenationalnews.com/lifestyle/fashion-beauty/2026/02/12/ramadan-collections-2026-louis-vuitton-celine-burberry/
+- published: 2026-02-12
+- retrieved: 2026-12-10
+- tier: S
+- supports: Louis Vuitton Mirage capsule, bakhoor set with Nada Debs
+## S68
+- title: Elyanna, Sarah Taibah and Marwa Alhashmi: the regional faces
+- publisher: The National
+- url: https://thenationalnews.com/lifestyle/luxury/2025/02/28/elyanna-sarah-taibah-and-marwa-al-hashmi-the-regional-faces-fronting-ramadan-campaigns
+- published: 2025-02-28
+- retrieved: 2026-12-10
+- tier: S
+- supports: Loewe first Ramadan campaign with regional figures; Coach
+## S69
+- title: Dubai celebrates football with its latest global campaign
+- publisher: Adgully
+- url: https://archive.adgully.com/dubai-celebrates-football-with-its-latest-global-campaign-124864.html
+- published: 2022
+- retrieved: 2026-12-10
+- tier: S
+- supports: DET Where the World Celebrates, dates 20 Nov to 18 Dec 2022
+## S70
+- title: OREO goes nuts as its Pistach-YO lights up Burj Khalifa
+- publisher: Gulf News (partner content)
+- url: https://gulfnews.com/uae/oreo-goes-nuts-as-its-pistash-yo-lights-up-burj-khalifa-1.500674160
+- published: 2026-09-15
+- retrieved: 2026-12-10
+- tier: X
+- supports: OREO limited-edition pistachio cookie and Burj Khalifa launch
+## S71
+- title: Judging (process, principles, evaluation and scoring criteria)
+- publisher: Effie Worldwide
+- url: https://effie.org/awards/judging
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: three judging rounds; four pillars weighted to results;
+  a category can have zero winners
+## S72
+- title: The Cannes Lions Awards
+- publisher: Cannes Lions
+- url: https://www.canneslions.com/awards
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: entry kit; Integrity Standards; 2027 entries open
+  14 January 2027
+## S73
+- title: D&AD home and Pencils pages
+- publisher: D&AD
+- url: https://www.dandad.org
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Pencils exist; judging page not readable (criteria not
+  read)
+## S74
+- title: Dubai Lynx, home of MENA's creative marketing community
+- publisher: Dubai Lynx
+- url: https://www.dubailynx.com
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: regional awards since 2007; 2026 ceremony 8 October 2026
+## S75
+- title: Effectiveness Awards and Effectiveness pages
+- publisher: Institute of Practitioners in Advertising (IPA)
+- url: https://ipa.co.uk/awards-events/effectiveness-awards/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: IPA Effectiveness Awards and Accreditation exist; entry
+  rules not read

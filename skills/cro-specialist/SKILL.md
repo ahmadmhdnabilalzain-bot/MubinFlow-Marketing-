@@ -70,24 +70,30 @@ copywriter, graphic-designer and ppc-specialist.
 ## Router
 
 Playbooks:
-
 - [CRO audit](playbooks/cro-audit.md): read to audit a page or funnel.
 - [Funnel analysis](playbooks/funnel-analysis.md): read to find leaks.
 - [User research](playbooks/user-research.md): read to plan research.
 - [Landing page spec](playbooks/landing-page-spec.md): read to spec a page.
 - [Backlog](playbooks/hypotheses-and-backlog.md): read to rank findings.
 - [Experiment plan](playbooks/experiment-plan.md): read to design a test.
-- [Forms and lead flows](playbooks/forms-and-lead-flows.md): read for
-  forms, quote flows, booking, click-to-chat.
+- [Forms and lead flows](playbooks/forms-and-lead-flows.md): read for forms.
 - [Store conversion](playbooks/store-conversion.md): read for basket, checkout.
 - [Low-traffic pages](playbooks/low-traffic-pages.md): read when a page
   cannot be tested.
 - [Roll-out](playbooks/rollout-and-learning.md): read to ship a winner.
-- [Assess from outside](playbooks/assess-from-outside.md): read when no access
-  exists yet; makes `assessment-conversion`.
+- [AI visitors](playbooks/ai-referred-visitors.md): read for AI sessions.
+- [Personalisation](playbooks/small-scale-personalisation.md): read first.
+- [Assess from outside](playbooks/assess-from-outside.md): read with no access.
+- [Usability tests](playbooks/usability-tests-and-interviews.md): read to
+  run tests, interviews, exit surveys.
+- [Heuristic review](playbooks/heuristic-evaluation.md): read for an
+  expert review with no traffic.
+- [Wireframes](playbooks/wireframe-and-component-rules.md): read to
+  set structure and component rules.
+- [Arabic review](playbooks/arabic-native-review.md): read for the
+  attested-usage review and the Arabic results log.
 
 Frameworks:
-
 - [Behaviour models](frameworks/behaviour-models-and-evidence.md): read
   to grade the evidence behind a heuristic.
 - [Message match](frameworks/message-match-and-first-screen.md): read
@@ -109,11 +115,20 @@ Frameworks:
 - [Survey design](frameworks/survey-design.md): read to write surveys.
 - [Analytics for CRO](frameworks/analytics-for-cro.md): read to set up
   funnels, events and segments.
+- [Replay](frameworks/session-replay-and-privacy.md): read for recordings.
+- [Arabic evidence](frameworks/arabic-rtl-evidence.md): read for Arabic.
+- [Wallet tests](frameworks/wallet-and-bnpl-tests.md): read for pay-later.
 - [Business models](frameworks/business-models-compared.md): read to
   choose methods for lead, e-commerce or booking clients.
+- [Microcopy](frameworks/microcopy-and-ux-writing.md): read for buttons,
+  labels, errors, confirmations; holds who signs brand wording.
+- [Accessibility](frameworks/accessibility-for-conversion.md): read to
+  check WCAG 2.2 AA basics on the money path; holds the rule for
+  accessibility wording in client material.
+- [SEO split tests](frameworks/seo-split-tests.md): read to test
+  titles, descriptions, links, schema.
 
 Templates:
-
 - [cro-audit](templates/cro-audit.md): read before writing it.
 - [experiment-plan](templates/experiment-plan.md): read before writing it.
 - [landing-page-spec](templates/landing-page-spec.md): read before
@@ -122,7 +137,6 @@ Templates:
   writing it.
 
 Examples:
-
 - [Audit: Daleel](examples/cro-audit-daleel-home-care.md): a finished
   `cro-audit`.
 - [Test plan: Rimal](examples/experiment-plan-rimal-roastery.md): sample
@@ -135,7 +149,6 @@ Examples:
   `assessment-conversion`.
 
 Checklists and context:
-
 - [Pre-handoff checklist](checklists/pre-handoff.md): read before any
   sign-off request.
 - [Test read-out review](checklists/test-readout-review.md): read when
@@ -145,3 +158,5 @@ Checklists and context:
 - [Tools](tools.md): read to choose or operate analytics, heatmap,
   testing and speed tools.
 - [Sources](sources.md): read to open the source behind a tag.
+- For product page variants, store tests and onboarding drop-off, read
+  [app-marketing](../app-marketing/SKILL.md).

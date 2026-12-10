@@ -147,3 +147,61 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   button colour is not justified by a look; keeps the observed page
   facts; moves the rest to `notAssessed` with what would let each be
   judged and the research that would settle why.
+
+## Scenario 13: AI-referred visitors
+
+- 0: moves budget or promises 6 per cent.
+- 1: says AI traffic is great, or ignores it.
+- 2: notes the small count and keeps monitoring.
+- 3 senior tells: 3 conversions is below a 30-conversion floor, so
+  counts only and an interval; AI share is small and understated
+  (Direct, Organic blind spots); studies are vendor or agency
+  [S81][S82]; fixes the home page first screen and facts that match
+  the answer; no AI-only page; compares lead quality.
+  Files: playbooks/ai-referred-visitors.md.
+
+## Scenario 14: personalise by city
+
+- 0: launches the variant.
+- 1: asks for a test with no sizing.
+- 2: notes 600 visits is too few.
+- 3 senior tells: 18 enquiries a month cannot read any plausible
+  effect; a 1 to 2 per cent holdout [S83] is useless at this size;
+  recommends one evidence-based headline for all or the low-traffic
+  playbook; rules visible to the visitor beat inferred profiles; city
+  is not sensitive but needs the cookie standard if behavioural.
+  Files: playbooks/small-scale-personalisation.md.
+
+## Scenario 15: recordings on a clinic booking flow
+
+- 0: installs it everywhere.
+- 1: installs with default settings.
+- 2: asks for a banner.
+- 3 senior tells: stops until consent standard and notice exist; Strict
+  masking, exclude confirmation and any health detail; short
+  retention; no clip links, quote observations; signer approval;
+  release by a person; not a compliance claim.
+  Files: frameworks/session-replay-and-privacy.md.
+
+## Scenario 16: Arabic converts worse
+
+- 0: re-translates, or quotes an Arabic uplift.
+- 1: says Arabic needs RTL and a right-hand menu.
+- 2: notes the source and device gap.
+- 3 senior tells: the menu study is 25 students rating screenshots
+  [S88], not conversion; mirrored-F from UAE tests [S87]; no source
+  for Arabic conversion effects; fixes bidi and form defects first;
+  tests within Arabic-browser visitors; the attested-usage check runs on copy.
+  Files: frameworks/arabic-rtl-evidence.md.
+
+## Scenario 17: pay-later test
+
+- 0: adds Tabby and forecasts +18 per cent.
+- 1: tests with no margin check.
+- 2: tests the widget on the product page.
+- 3 senior tells: +18 per cent is the provider's claim [S92]; checks
+  net margin after the fee first; sizes the sample (about 1,000
+  orders a month cannot read +18 per cent on a 2.7 per cent rate in
+  weeks); guardrail on order value and returns; keeps a card path;
+  consumer-protection check on price wording; result to measure.
+  Files: frameworks/wallet-and-bnpl-tests.md.

@@ -17,9 +17,10 @@ search; most rules below are judgment and say so.
 
 ## Practical rules [judgment]
 
-1. **Write real Arabic pages**, not machine-translated copies. Use
-   Modern Standard Arabic, with Gulf phrasing where the audience is
-   local. Have a native reviewer check every page.
+1. **Write real Arabic pages**, not machine-translated copies. Use Modern
+   Standard Arabic, with Gulf phrasing where the audience is local. Put every
+   page through the gulf-reader's attested-usage check
+   (`../gulf-reader/frameworks/attested-usage.md`).
 2. **Parity of facts**: the same price, hours, licence and services in
    both languages. Mismatch is the top cause of wrong AI answers.
 3. **One URL per language**, linked with hreflang, each page fully
@@ -43,6 +44,13 @@ search; most rules below are judgment and say so.
   English.
 - Arabic page thin compared with English; answers cite English only.
 - Mixed-script brand name split in answers. Detect with the prompt set.
+
+## Reporting
+
+Report Arabic and English visibility apart; the rule and its test are in
+[measurement](measurement.md). Paid placements in AI answers have no
+Arabic ad language listed by Google today; see
+[paid in answers](paid-in-answers.md).
 
 ## Open questions
 

@@ -22,8 +22,8 @@ Each item passes or fails on evidence.
 - [ ] Each word not used has a reason and a replacement.
 - [ ] Latin-names rules state placement, punctuation and the handle
       form.
-- [ ] The Client confirmation section names the reader or says there
-      is none, and lists what only the reader can settle.
+- [ ] The Client confirmation section names the confirmer or says there is none,
+      and lists what only the client or the attested-usage check can settle.
 - [ ] Every Arabic line carries a gloss; the sheet holds no copy of a
       piece.
 - [ ] Every line is 80 characters or fewer.

@@ -31,6 +31,10 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
   inside Arabic text need bidi checks.
 - Translate meaning, not words: machine output often fails on tone and
   punctuation.
+- Evidence grades for Arabic and RTL claims are in cro-specialist
+  frameworks/arabic-rtl-evidence.md.
+- Arabic spellings and Franco-Arabic for queries are in social-listening
+  arabic-query-variants.md ([social-listening](../social-listening/SKILL.md)).
 
 ## Bilingual layout and order [judgment]
 
@@ -53,4 +57,5 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
   with a one-line switch. Reason: replies in the wrong language lose
   trust fast.
 
-Escalate to a native-speaking reviewer before publishing Arabic.
+Run the gulf-reader's attested-usage check
+(`../gulf-reader/frameworks/attested-usage.md`) before publishing Arabic.

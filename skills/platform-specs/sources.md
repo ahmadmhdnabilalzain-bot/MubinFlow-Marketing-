@@ -755,3 +755,363 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: PAL 625 lines, 50 fields; UAE with DVB-T and DVB-T2
+
+## S86
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing
+- published: 2026-12-02
+- retrieved: 2026-12-10
+- tier: P
+- supports: WhatsApp pricing, free windows, pricing calendar
+
+## S87
+- title: Marketing Messages API for WhatsApp: overview
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview
+- published: 2026-10-13
+- retrieved: 2026-12-10
+- tier: P
+- supports: Cloud API marketing sunset dates
+
+## S88
+- title: Per-user marketing template message limits
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits
+- published: 2026-06-17
+- retrieved: 2026-12-10
+- tier: P
+- supports: per-user cap, error 131049, US numbers
+
+## S89
+- title: Responsive eCommerce creatives ad specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/ecommerce
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: REC sizes, logo, headline, custom image limits
+
+## S90
+- title: Online video (OLV) ad specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/dsp/video/online-video-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: OLV length, bit rate, tags
+
+## S91
+- title: Streaming TV and Prime Video ad specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/dsp/video/streaming-tv-prime-video-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: STV bit rate, lengths
+
+## S92
+- title: Audio ads specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/audio-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: audio file, RMS and peak, companion image
+
+## S93
+- title: Sponsored Brands video creative
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/sponsored-brands-video
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: SB video specs; UAE locale listed
+
+## S94
+- title: Desktop display ad specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/dsp/desktop
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: DSP desktop sizes and weights
+
+## S95
+- title: Mobile banner ad specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/dsp/mobile-banners
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: DSP mobile sizes and weights
+
+## S96
+- title: noon Ads creative guidelines (PDF)
+- publisher: noon
+- url: https://drive.google.com/file/d/16GKVd5BdME7BXs9Z6xvY0VVwDyV8sGyS/view
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: logo, headline, banner, carousel, video rules
+
+## S97
+- title: How to create a Brand Ads campaign
+- publisher: noon Ads Support
+- url: https://adsupport.noon.com/en/articles/10696604-how-to-create-a-brand-ads-campaign
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: brand ad formats, product counts
+
+## S98
+- title: How to create Brand Carousel ads
+- publisher: noon Ads Support
+- url: https://adsupport.noon.com/en/articles/14333605-how-to-create-brand-carousel-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: carousel 3 to 20 SKUs, placement
+
+## S99
+- title: How to create a Product Ads campaign
+- publisher: noon Ads Support
+- url: https://adsupport.noon.com/en/articles/10682293-how-to-create-a-product-ads-campaign
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 200 products per campaign
+
+## S100
+- title: Careem Ads
+- publisher: Careem
+- url: https://www.careem.com/ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: placement names; creative specs behind a form
+
+## S101
+- title: ResponsiveSearchAd data object
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/advertising/campaign-management-service/responsivesearchad
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: RSA counts, path limit
+
+## S102
+- title: ImageAdExtension data object
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/advertising/campaign-management-service/imageadextension
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: image ratios, alt text
+
+## S103
+- title: Audience ads
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/advertising/guides/audience-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: audience campaign set-up
+
+## S104
+- title: Design your own ads with creative assets
+- publisher: Apple Ads Help
+- url: https://ads.apple.com/app-store/h/help/design-your-own-ads-with-creative-assets
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Apple image and video asset specs
+
+## S105
+- title: Ad placement options
+- publisher: Apple Ads Help
+- url: https://ads.apple.com/app-store/help/ad-placements/0081-ad-placement-options
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: four placements, country count
+
+## S106
+- title: Create ad variations
+- publisher: Apple Ads Help
+- url: https://ads.apple.com/app-store/help/ads/0077-create-ad-variations
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: custom product page variations
+
+## S107
+- title: About video ad specs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13547298
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: YouTube resolution, format, thumbnails
+
+## S108
+- title: Video ads specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091270
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: YouTube text limits, masthead, lengths
+
+## S109
+- title: Video resolution and aspect ratios
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/6375112
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: playback resolutions
+
+## S110
+- title: Connected TV creative specifications
+- publisher: Display and Video 360 Help
+- url: https://support.google.com/displayvideo/answer/14175098
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: CTV tag, bit rate, audio
+
+## S111
+- title: Audio ad specs
+- publisher: Spotify Advertising
+- url: https://ads.spotify.com/en-US/ad-specs/audio-ad-specs/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: audio file, loudness, companion, canvas
+
+## S112
+- title: Podcast and audio minimum requirements
+- publisher: Spotify Advertising
+- url: https://ads.spotify.com/guide-to-creating-audio-ads/podcast-ads-minimum-requirements/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: -16 LUFS and -2.0 dBTP true peak
+
+## S113
+- title: Ads in ChatGPT: the basics
+- publisher: OpenAI Help
+- url: https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: ChatGPT ad formats, limits, billing
+
+## S114
+- title: Create ads for ChatGPT
+- publisher: OpenAI Help
+- url: https://help.openai.com/en/articles/20001212-create-ads-for-chatgpt
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: multi-image beta, copy practice
+
+## S115
+- title: About ads in AI-powered experiences in Google Search
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/18826097
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI Overviews and AI Mode ads
+
+## S116
+- title: Get started with Advantage+ creative
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/advantage-creative/get-started
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: creative features list
+
+## S117
+- title: Digital Out of Home: A Primer, Section 4
+- publisher: IAB with DPAA, DSF, Geopath, OAAA
+- url: https://www.iab.com/wp-content/uploads/2019/03/DOOHSection4.pdf
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: DOOH image and video file specs
+
+## S118
+- title: X Help hashtag and username rules (read refused, HTTP 403)
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/how-to-use-hashtags
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: none read; Arabic hashtag and handle rules stay unverified
+
+## S119
+- title: Instagram username help (script shell only)
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/370054663112398
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: none read; handle character rules stay unverified
+
+## S120
+- title: TikTok username help (script shell only)
+- publisher: TikTok Support
+- url: https://support.tiktok.com/en/account-and-privacy/account-information/username
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: none read; handle character rules stay unverified
+
+## S121
+- title: 2023 MVM On Screen Advertising Rate Card UAE
+- publisher: Motivate Val Morgan (UAE cinema sales house)
+- url: https://motivatevalmorgan.com/wp-content/uploads/2023/08/2023-MVM-On-Screen-Advertising-Rate-Card-UAE.pdf
+- published: 2023
+- retrieved: 2026-12-10
+- tier: S
+- supports: UAE cinema material: one DCP per location, 1998 x 1080, 82 dB
+
+## S122
+- title: AdMatx audio guide, Anghami row (host unreachable from here)
+- publisher: AdMatx support
+- url: https://support.admatx.com/198814-Audio-Guide
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: third-party note that Anghami is 20 seconds or under, no companion
+
+## S123
+- title: EBU R 128 loudness normalisation and permitted maximum level
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: -23 LUFS, -1 dBTP; short-form advert rule
+
+## S124
+- title: ITU-R BS.1770 loudness and true-peak meters
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BS.1770
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: meter basis for LUFS and dBTP
+
+## S125
+- title: DCM Cinema Production Requirements 2026 (UK)
+- publisher: DCM
+- url: https://www.dcm.co.uk/uploads/files/Production/DCM-Cinema-Production-Requirements-2026.pdf
+- published: 2026
+- retrieved: 2026-12-10
+- tier: S
+- supports: Leq(m) 82 dB check to ISO 21727 (UK, not UAE)

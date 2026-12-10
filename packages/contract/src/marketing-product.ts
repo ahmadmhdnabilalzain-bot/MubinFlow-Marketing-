@@ -57,6 +57,7 @@ export const MARKETING_SERVICES = [
       "creative-direction",
       "creative-brief",
       "review-decision",
+      "disclosure-record",
       "copy-deliverable",
       "design-deliverable",
       "production-plan",
@@ -147,10 +148,12 @@ export const MARKETING_SERVICES = [
     available: false,
     artifacts: [
       "proposal",
+      "security-questionnaire-answers",
       "resource-confirmation",
       "ops-review",
       "agency-scorecard",
       "account-plan",
+      "effectiveness-case",
     ],
   },
 ] as const;

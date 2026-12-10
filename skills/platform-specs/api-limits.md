@@ -35,6 +35,13 @@ own page. Limits not found are listed at the end so they are tagged
 - Product feed description up to 5,000 characters; put the key details
   in the first 160 to 500 [S66].
 
+## WhatsApp account limits
+- Unique people a portfolio may message outside a window in 24 hours:
+  250 at start, then 2,000, 10,000, 100,000, unlimited [S58].
+- Per-user marketing cap with error 131049: wait 24 hours [S88].
+- Cloud API marketing messages end 13 October 2027 [S87].
+- Details: the WhatsApp file in the organic folder.
+
 ## Account and search limits
 - Google Ads: 3 enabled responsive search ads per ad group; 10,000
   campaigns per account (active and paused); 100 Performance Max

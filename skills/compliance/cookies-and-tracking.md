@@ -127,6 +127,15 @@ person submitted knowingly [judgment].
 - Form fields: do not pass free-text form content to any tag.
   Strip query strings that carry names or emails before they reach the
   tag manager. [judgment]
+- Session replay and heatmaps (Microsoft Clarity, read 2026-12-10):
+  Clarity enforces consent signals for visits from the EEA, UK and
+  Switzerland from 31 October 2025, and its Consent Mode is on by
+  default for them; it sets cookies only after valid consent [S146].
+  The page names no UAE rule. For a UAE client apply the UAE consent
+  test above and the masking and retention rules in cro-specialist
+  `frameworks/session-replay-and-privacy.md` (and its source S85 for
+  the Clarity signal). Never record form fields
+  on a health, finance or children's page. [judgment]
 
 ## 4. Consent Mode v2 and the EU user consent policy
 

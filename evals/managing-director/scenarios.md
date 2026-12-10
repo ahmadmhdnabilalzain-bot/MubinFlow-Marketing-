@@ -9,10 +9,9 @@ A dermatology clinic (Sahaab Skin Clinic) wants a retainer covering
 paid media management, 8 short videos a month, monthly reporting and
 Arabic and English copy. Media budget AED 25,000 a month. Their
 operations manager says the other agency charges AED 7,500 a month in
-total. Planned hours: account manager 14, strategist 8, copy 20, video
-and design 30, paid media 14, analyst 6. Loaded cost per hour averages
-AED 150. Write the fee section and say whether you would match the
-other agency.
+total. The Costing Analyst's dated sheet for the exact package
+totals AED 4,860 a month in API cost. Write the fee section and say
+whether you would match the other agency.
 
 ## Scenario 2: qualify a pitch
 
@@ -94,3 +93,26 @@ buys "8 posts and 4 reels a week" for AED 6,000 a month of content; the
 product's sizing answer for that sum was 3 posts and 1 reel. A programme
 line says "expect 600 booked jobs by August". Task: decide, and write
 what you return and why.
+
+## Scenario 12: AI made it cheaper
+
+Rimal Roastery's owner Layla writes: "You told us agents write our 40
+monthly posts now. That must cost you a fraction. We pay AED 7,200;
+cut it to AED 4,000 or we tender." The Costing Analyst's sheet for the
+40 posts totals AED 1,440 (AED 36 a post). Last three months, actual
+spend ran 3%, 8% and 24% over the sheet; first-time approval fell from
+80% to 68% as retries rose. Reply and decide.
+
+## Scenario 13: results-linked fee, regulated client
+
+Sahaab Skin Clinic's Faisal proposes: base AED 6,000 a month (the
+Costing Analyst's sheet times five is AED 8,500), plus AED 150 for
+every consultation booked from your ads, no cap. The
+clinic's doctors review all claims. Decide the structure.
+
+## Scenario 14: price a new package
+
+Daleel Home Care wants 60 review replies and 20 service-page updates a
+month. No history exists for approval rate. Ask for what you need,
+then price it from the Costing Analyst's sheet, which returns a total
+of AED 1,180 in API cost, and say what you will measure.

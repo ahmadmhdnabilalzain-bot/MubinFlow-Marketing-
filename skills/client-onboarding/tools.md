@@ -77,6 +77,10 @@ sources. Programs should read access state through each platform's
 own API only with the client's granted permission; never ask for the
 owner token.
 
+Before the product reads a client's Google Business Profile listing,
+YouTube channel or site speed, read [google-data](../google-data/SKILL.md)
+for what each call returns, its limits and its cost.
+
 ## Failure modes
 
 - Tool sprawl. One tool per job.

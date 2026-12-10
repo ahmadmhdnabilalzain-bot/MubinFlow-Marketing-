@@ -11,7 +11,9 @@ sign-off note.
        exception has a decision and a name.
 6. [ ] The constraint stage has the lowest planned load.
 7. [ ] Client approval tasks exist with a stated service level (two
-       working days) and a fallback.
+       working days; see
+       [service levels](../playbooks/client-service-levels.md)) and a
+       fallback.
 8. [ ] Review gates and sign-offs are tasks with owners and time.
 9. [ ] The calendar reflects Ramadan hours, Eid and the client's own
        working days; no launch on a holiday.

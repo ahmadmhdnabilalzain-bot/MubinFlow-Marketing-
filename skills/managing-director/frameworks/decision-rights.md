@@ -48,6 +48,12 @@ delegation safe.
   finance and religious content also pass the compliance check in
   [compliance](../../compliance/SKILL.md) before publication.
 
+## Price moves
+
+The price is the Costing Analyst's total API cost times five; you do
+not set a margin. Every price move waits for a person's release. A
+change of package or rate means a new sheet, not a negotiated figure.
+
 ## Time to decide
 
 Answer a sign-off within one working day for a client waiting on a

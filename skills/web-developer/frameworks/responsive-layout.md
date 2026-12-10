@@ -1,0 +1,95 @@
+# Responsive and adaptive layout
+
+Use when designing or reviewing layouts across phone, tablet and
+desktop, in both directions of text. The markup and CSS rules live in
+[HTML and CSS](html-css-foundations.md); this file decides the layout.
+
+Verified: 2026-12-10
+
+## What a senior decides, in order
+
+1. **Design the phone first.** Most UAE paid traffic arrives on phones
+   [judgment]; read the client's own split in analytics before the
+   first wireframe. Done when the share by device is written down.
+2. **Choose fluid or adaptive per element.** Fluid (percent, `fr`,
+   `clamp()`) for text, grids, images. Adaptive (a different layout
+   at a breakpoint) only where one arrangement cannot serve both.
+3. **Set breakpoints where content breaks.** Widen the window until a
+   line is too long (over about 75 characters) or a column too narrow;
+   that is the breakpoint. Expect two or three: about 768 and 1200 px.
+   [judgment] Never one per device model.
+4. **Use container queries for components.** A card or a form block
+   that lives in a sidebar and a main column responds to its own
+   container, set with `container-type: inline-size`. [S206]
+5. **Design touch, not hover.** Targets at least 24 by 24 CSS px at AA,
+   44 px for the main action; 8 px between neighbours [S10][judgment].
+   Nothing essential waits behind hover.
+6. **Plan the thumb zone.** Primary action in the lower half of a
+   phone screen, as a fixed bar only if it never covers the form or
+   the consent banner. [judgment]
+7. **Test at the extremes.** 320 px wide, 200% text, landscape, a 1440
+   desktop, and a foldable-width 700 px.
+
+## Numbers that decide pass or fail
+
+- Reflow: content works at 320 CSS px wide without two-direction
+  scrolling (WCAG 1.4.10), except data tables and maps. [S10]
+- Orientation: no lock to portrait or landscape (1.3.4). [S10]
+- Text spacing: no loss of content when line height is 1.5 times,
+  paragraph spacing 2 times, letter spacing 0.12 times the size
+  (1.4.12). Test with a bookmarklet or a user style. [S10]
+- Resize: text scales to 200% without loss (1.4.4). [S10]
+- Layout shift 0.1 or less: reserve image and banner space. [S1]
+- Line length 60 to 75 characters; Arabic reads best near the shorter
+  end [judgment].
+
+## Layout patterns that work
+
+- Stack, then split: single column on phone, two columns at 768 for
+  content and proof, three only for cards.
+- Tables: on phone, turn rows into labelled cards or scroll the table
+  inside its own region with a visible hint.
+- Navigation: a visible primary action and a menu button on phone; a
+  full bar from 1200. Keep the logo and the action on a paid landing
+  page. [judgment]
+- Images: art-directed crops with `srcset` and `sizes`; focal point set
+  so a face survives the 4:5 phone crop. See
+  [media and fonts](media-and-fonts.md).
+- Direction: write layouts with logical properties and test the
+  mirrored version; only directional icons mirror. See
+  [bilingual RTL](../playbooks/bilingual-rtl-pages.md).
+
+## When the standard move is wrong
+
+- A fixed "sticky everything" mobile page: header, banner and action
+  bar can take a third of a 640 px viewport. Cap fixed UI at 20% of
+  the viewport height. [judgment]
+- Hiding content on mobile to save space: mobile-first indexing reads
+  the mobile page, so hidden primary content hurts ranking. [S142]
+- Hamburger menu on desktop: hides the navigation that converts.
+
+## How this agent gets the result
+
+- Screens: `site_look` with `view` set to `desktop` and `mobile`
+  gives pictures and measured facts for one page each.
+- Responsive previews in Figma, Webflow, Framer: a person with the
+  tool runs them from the agent's width list and checks.
+- Real devices: not available to the agent; ask for a client or agency
+  device check on one iPhone, one mid-range Android.
+
+## Failure modes
+
+- Desktop layout shrunk, not rebuilt, so the primary action sits
+  below three screens on phone. Catch: first screen at 390 by 844.
+- Hero `100vh` cut by the browser toolbar; use `100svh`.
+- Horizontal scroll at 320 px caused by one wide element. Catch: the
+  320 px test.
+- Arabic layout that mirrors a carousel's controls but not its order.
+
+## Worked example: Sahaab Skin Clinic
+
+Booking page, phone first: offer and WhatsApp button on screen one at
+390 by 844; form of 3 fields below; doctors as a swipe row with the
+first card half visible; two breakpoints, 768 and 1200. The 1.9 MB
+hero is replaced by a 90 KB AVIF crop per breakpoint; the layout
+shift of 0.18 falls because every image has a reserved ratio.

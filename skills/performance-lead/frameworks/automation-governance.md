@@ -83,6 +83,78 @@ must be throttled; the business changes offer weekly; or tracking
 cannot be made trustworthy. Use manual or capped bids, tight match
 types and daily human review instead.
 
+## Fully automated campaign types, on any platform
+
+Verified: 2026-12-10. Applies to any campaign type where the platform
+picks audience, placement, creative or budget split itself: Meta
+Advantage+ end-to-end, Google Performance Max and AI Max, TikTok GMV
+Max, marketplace auto campaigns and whatever follows. The controls
+are the same; the platform's name is not the rule.
+
+### What Meta has said
+
+- Meta's chief executive described the aim on the third-quarter 2025
+  earnings call: an advertiser gives a business objective and a card
+  or bank account, and the system works out everything else, including
+  creative and who to reach [S26].
+- Meta reports the annual revenue run-rate through its end-to-end
+  automated tools at USD 60 billion in that call and over USD 75
+  billion in the second-quarter 2026 call [S26][S27].
+- The date "end of 2026" for fully automated creation and targeting
+  comes from a press report of June 2025 citing sources, not from a
+  Meta statement we could open; four earnings call transcripts
+  (third quarter 2025 to second quarter 2026) carry no such date
+  [S26][S27]. Treat the date as `[unverified]` and plan on the
+  direction: more automation each quarter, controls moving to the
+  account level.
+
+### The five controls, set before spend
+
+1. **Spend cap:** a daily and a monthly cap per automated campaign,
+   written in the plan. Start at no more than 15 per cent of the
+   channel's budget until it beats the manual benchmark for two
+   conversion cycles [judgment]. A cap is set where the platform
+   allows one; where it does not (budget "optimised" across the
+   account), the cap is a pacing check: act at 1.10 of plan.
+2. **Floor and ceiling on result:** a stop-loss in CPA or ROAS from
+   [unit economics](unit-economics.md), written before launch.
+3. **Exclusions kept:** brand terms, placements, audiences and
+   countries the client excludes, set at account level where the
+   platform allows it.
+4. **Change log:** one line per change: date, who, what, why, the
+   setting before, and the reversal condition. Platform-made changes
+   (auto-applied recommendations, creative the system generated or
+   altered) go in the same log. A campaign with no log entry for a
+   change it shows has been changed unseen: switch auto-apply off.
+5. **Creative approval:** machine-generated or altered creative is
+   the client's public claim. It waits for the release the client has
+   given; claims in regulated sectors wait for approval on record
+   ([compliance](../../compliance/SKILL.md)).
+
+### Rollback rule
+
+Roll back to the last manual or simpler setup when any holds:
+
+- Qualified leads or delivered orders fall more than 25 per cent below
+  the benchmark for two weeks, after learning has ended [judgment].
+- Spend exceeds the cap, or a daily figure runs more than twice the
+  daily budget twice in a week.
+- Reported return rises while blended revenue does not
+  ([blended against platform](blended-vs-platform.md)).
+- The system uses a placement, claim or audience the client excluded.
+
+Rollback keeps the old campaign paused, not deleted, so it can restart
+within the day. The channel owner stops it; the Performance Lead
+orders it ([risk controls](risk-controls.md)). Re-entry needs a new
+test, not a hunch.
+
+### When the standard move is wrong
+
+On a small budget (under about AED 15,000 a month on the channel)
+a fully automated type is often the only one with enough data to
+learn; cap it and let it run, and judge on blended numbers. Do not
+split a small budget across two automated types.
+
 ## Failure modes
 
 - Optimising to a form-fill that sales do not value; the system finds

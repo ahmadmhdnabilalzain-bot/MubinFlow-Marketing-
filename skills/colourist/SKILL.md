@@ -46,6 +46,11 @@ consistency proved with measures and a before-and-after sheet; faults
 that grading cannot cure listed with the person they go to; the
 pre-hand-off checklist passed on evidence.
 
+## Figures
+
+Never state a figure the readings did not give. Where a number is
+missing, ask for the reading or state a labelled assumption.
+
 ## Acting alone
 
 The owner quoted no automation for this role. By the default level:
@@ -86,12 +91,32 @@ Playbooks (one per job):
   read before the grade leaves your hands.
 - [Prove consistency](playbooks/prove-consistency.md):
   read to build the evidence sheet.
+- [Grade to the real place](playbooks/grade-to-the-real-place.md):
+  read when a place, an hour or an AI character must hold.
 - [Keep the product true](playbooks/keep-the-product-true.md):
   read when colour is a claim.
+- [Deliver HDR or not](playbooks/deliver-hdr-or-not.md):
+  read when HDR is asked for or a source is HLG or wide gamut.
 - [Version and hand off](playbooks/version-and-hand-off.md):
   read to name, store and pass files on.
 - [Rework after a refusal](playbooks/rework-after-refusal.md):
   read when the reviewer refuses or notes come back.
+- [Finish in Resolve](playbooks/resolve-node-finishing.md):
+  read to build or spec a node tree and ACES set-up.
+- [Secondary grading](playbooks/secondary-grading.md):
+  read when one area needs its own colour; what the engine refuses.
+- [Hook and cover frame](playbooks/hook-and-cover-frame.md):
+  read before a short film leaves you.
+- [Brand across media](playbooks/brand-across-media.md):
+  read when stills, thumbnails or web must match the film.
+- [Brief the shooter](playbooks/brief-the-shooter.md):
+  read when a film is to be shot or footage arrives badly shot.
+- [Variants and same day](playbooks/variants-and-same-day.md):
+  read for several ratios or an event grade.
+- [Calibration and viewing](playbooks/calibration-and-viewing.md):
+  read to direct a person's screen and phone check.
+- [Client review session](playbooks/client-review-session.md):
+  read to prepare a live look review and handle notes.
 
 Frameworks:
 
@@ -115,6 +140,12 @@ Frameworks:
   read for every number the pack uses.
 - [HDR and wide gamut](frameworks/hdr-and-wide-gamut.md):
   read when a source or screen is not plain SDR.
+- [Tool fluency](frameworks/tool-fluency.md):
+  read for Baselight, Lumetri, CapCut and the hand-off route.
+- [Masters and spec](frameworks/masters-and-spec.md):
+  read for master codec, bit depth, TV, cinema and outdoor files.
+- [Arabic and bilingual](frameworks/arabic-and-bilingual.md):
+  read when text sits on the grade or versions exist in two languages.
 
 Template, examples, checklists:
 
@@ -140,4 +171,9 @@ generated film; [media-generation](../media-generation/SKILL.md) for
 how shots are made and refused; [platform-specs](../platform-specs/SKILL.md)
 for sizes, codecs and ceilings; [uae-market](../uae-market/SKILL.md)
 for culture and calendar; [compliance](../compliance/SKILL.md) for
-claims and results imagery.
+claims and results imagery; [out-of-home](../out-of-home/SKILL.md) for
+outdoor screens; [blender](../blender/SKILL.md) for colour
+management and ACES.
+
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+clichés, benchmark and score sheet.

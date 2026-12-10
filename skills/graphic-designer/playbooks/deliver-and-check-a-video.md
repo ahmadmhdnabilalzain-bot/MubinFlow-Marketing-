@@ -38,9 +38,9 @@ report among them; the claims log of the `copy-deliverable`. Template:
    [licensing](../frameworks/licensing.md) and the compliance pack).
 6. Point to the piece's record for the cost against the estimate. A
    cost past twice the estimate needs the operator's release.
-7. List what a person still has to confirm: Arabic lettering on screen
-   and a paid broadcast spot's final listen always; the rest by the
-   rule in the inputs file.
+7. List what still has to pass: Arabic lettering on screen (the attested-usage
+   check) and a paid broadcast spot's final listen always; the rest by the rule
+   in the inputs file.
 8. Send to the `social-media-manager` and the `arabic-editor` for
    review, then to the `creative-director`, who scores the piece and
    records it in a `review-decision`.

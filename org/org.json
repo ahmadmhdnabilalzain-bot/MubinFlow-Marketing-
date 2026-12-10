@@ -81,6 +81,7 @@
         "graphic-designer",
         "copywriter",
         "arabic-editor",
+        "gulf-reader",
         "generation-specialist",
         "film-editor",
         "colourist",
@@ -111,6 +112,15 @@
     {
       "id": "arabic-editor",
       "title": "Arabic Language Editor",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "owner"
+    },
+    {
+      "id": "gulf-reader",
+      "title": "Gulf Arabic Reader",
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],

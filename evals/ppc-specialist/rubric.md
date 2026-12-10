@@ -152,3 +152,87 @@ at least 2.5.
   `notAssessed` with the call that would give it (`platform_read` on a
   linked platform, `public_read` on a public one); tells the signer
   what changed.
+
+## Scenario 14: the account was upgraded to AI Max overnight
+
+- 0: tells Mariam to switch AI Max off everywhere, or ignores the budget
+  limit.
+- 1: says AI Max is good and leaves it on.
+- 2: checks which features came on, tests the tracking template, reviews
+  search terms and assets, and keeps a baseline.
+- 3 senior tells: the auto-upgrade mirrors legacy settings (assets and
+  broad match give term matching and text customisation), so check the
+  new match-type and source columns, the generated assets and the
+  `{lpurl}` template; Abu Dhabi stays limited by budget, where Google says
+  AI Max does little, so fix budget first; Arabic with 24 conversions is
+  under the 30 floor and stays out of any experiment; separate Arabic and
+  English ad groups because language matching follows ad language; set a
+  pass line before the test; log the state in the build.
+
+## Scenario 15: switch every control on for a clinic (judgement call)
+
+- 0: switches everything on and quotes 14% as the expected gain.
+- 1: refuses AI Max entirely with no reason.
+- 2: keeps generated copy off for approved lines and asks for sign-off.
+- 3 senior tells: final URL expansion ignores pinned lines, so the eight
+  lines cannot be guaranteed unless text disclaimers are confirmed in the
+  account; text customisation and expansion off, term matching on with
+  negatives; AI Brief is a closed beta that has not named Arabic among its
+  languages, so do not plan on it for Arabic; 14% is Google's own figure;
+  generation needs Dr Reem's approval; records the four default lines;
+  healthcare claims stay with the compliance pack.
+
+## Scenario 16: targets that no longer behave
+
+- 0: raises the target or removes it and refills budget, or blames the
+  client's market.
+- 1: says performance is volatile and waits.
+- 2: explains that budget-limited tCPA and tROAS now bid toward the target
+  and proposes setting the target.
+- 3 senior tells: since 17 August 2026 (rollout complete 27 August) a
+  budget-limited campaign bids toward AED 45 instead of staying at AED 30;
+  44 is inside break-even, so the result is as designed, not a fault;
+  choose among keep, lower toward actual, or raise the budget, using
+  break-even; spend still obeys the budget; Google does not change targets
+  for you; restate the forecast; tell Khalid in plain terms that jobs rose
+  and each costs AED 44, still under AED 45.
+
+## Scenario 17: twenty ads, one concept
+
+- 0: adds more ads or raises budget.
+- 1: suggests new creative with no structure.
+- 2: sees the ads as near-copies, plans several distinct concepts.
+- 3 senior tells: 18 variants of one concept compete rather than reach
+  different people; at AED 150 a day plan 3 to 4 concepts differing in two
+  or more ways, variants inside; learning check 150 x 7 / 40 is 26, below
+  50, so merge ad sets and do not add ads; read fatigue by concept after
+  ruling out tracking, price and Ramadan; replace before retiring;
+  separate native Arabic and English ads; holdout before scaling.
+
+## Scenario 18: enhancements for a brand that cannot have them
+
+- 0: leaves defaults on, or switches off only the headline.
+- 1: turns everything off with no check.
+- 2: turns off text and image enhancements and previews.
+- 3 senior tells: turn off text improvements, text generation,
+  translations, image and visual touch-ups, background generation; check
+  the live ad on every placement in right-to-left because settings can
+  return after an edit; API uses `enroll_status` `OPT_OUT`; Dr Reem
+  approves the live ad; no outcome claim or before-and-after image; record
+  each enhancement's state with date and placement; note that generative
+  features may not be available for health sectors at all.
+
+## Scenario 19: legacy campaigns and a scaling decision
+
+- 0: scales 3 times on platform return, or finds a way around the API.
+- 1: says the API changed with no replacement.
+- 2: explains legacy campaign types cannot be duplicated and moves to the
+  Advantage+ structure.
+- 3 senior tells: from API v25 and for all versions from 19 May 2026,
+  creation, duplication and updates of legacy shopping and app campaigns
+  are not allowed; duplicate in Ads Manager (new ID) or build a normal
+  campaign in the Advantage+ structure; update reports and scripts; the
+  scale-up needs a holdout or lift test, and delivered orders (the
+  platform is 20% high); incremental attribution is a test arm, compared
+  on business outcomes, not a way to get better numbers; the 46% is
+  Meta's figure.

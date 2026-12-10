@@ -57,6 +57,8 @@ and labelled fictional.
 - Waste: broad paid reach with no order link; paying aggregator
   commission on every repeat customer without a push to direct.
 - Search benchmark: see Benchmarks below.
+- App-first notes for delivery are in app-marketing uae-app-sectors.md,
+  through the [app-marketing](../app-marketing/SKILL.md) pack.
 - VAT: the AED figures in the worked case are before VAT [judgment].
 
 ## Offers that work and the usual mistakes
@@ -221,3 +223,8 @@ One Dubai kitchen, no dine-in. All figures are assumptions [judgment].
   use the range as a check, not a target.
 - Money in the worked case is before VAT [judgment].
 - UAE: delivery share and Ramadan hours above [S18][S81].
+
+## Lead platforms
+
+Platforms that sell leads, the speed-to-lead rule and CRM routing: see
+[lead platforms](lead-platforms.md).

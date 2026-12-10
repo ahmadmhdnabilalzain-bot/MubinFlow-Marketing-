@@ -94,7 +94,7 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - publisher: DataReportal (Kepios)
 - url: https://datareportal.com/reports/digital-2027-united-arab-emirates
 - published: 2026-11-04
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: S
 - supports: UAE internet, social and ad reach, Oct 2026
 ## S23
@@ -716,3 +716,89 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: P
 - supports: page showed only the 2026 Dubai World Cup, Sat 28 March 2026
+
+## S85
+- title: Amazon now delivering across the UAE in 15 minutes with Amazon Now
+- publisher: Amazon (About Amazon)
+- url: https://www.aboutamazon.com/news/innovation/amazon-now-delivery-uae
+- published: 2025-10-20
+- retrieved: 2026-12-10
+- tier: P
+- supports: Amazon Now 15-minute delivery; Prime threshold
+
+## S86
+- title: Investor relations: our business
+- publisher: talabat
+- url: https://ir.talabat.com/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: talabat markets; customers, partners, riders
+
+## S87
+- title: Uber acquires controlling stake in Careem from e&
+- publisher: The National
+- url: https://www.thenationalnews.com/business/markets/2026/06/01/uber-acquires-controlling-stake-in-uaes-careem-for-100-million/
+- published: 2026-06-01
+- retrieved: 2026-12-10
+- tier: S
+- supports: Careem Technologies stake sale
+
+## S88
+- title: Deliveroo UAE joins DoorDash following deal completion
+- publisher: QSR Media
+- url: https://qsrmedia.com/food-services/news/deliveroo-uae-joins-doordash-following-deal-completion
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: DoorDash completes Deliveroo takeover
+
+## S89
+- title: Keeta marks first anniversary in the UAE (advertorial)
+- publisher: The National
+- url: https://www.thenationalnews.com/advertorial/2026/09/28/keeta-marks-first-anniversary-in-the-uae-by-celebrating-nationwide-growth-and-local-impact/
+- published: 2026-09-28
+- retrieved: 2026-12-10
+- tier: X
+- supports: Keeta UAE launch and spread across emirates
+
+## S90
+- title: SIL Open Font License 1.1, official text
+- publisher: SIL International (openfontlicense.org)
+- url: https://openfontlicense.org/open-font-license-official-text/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: free use, embedding, redistribution and sale with a copy of the
+  licence; the font may not be sold by itself
+
+## S91
+- title: Google Fonts family metadata (cairo, tajawal, almarai,
+  notosansarabic, ibmplexsansarabic, readexpro)
+- publisher: Google Fonts repository on GitHub
+- url: https://github.com/google/fonts/tree/main/ofl
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: each listed Arabic family carries the license value OFL
+
+## S92
+- title: United Arab Emirates (country code +971), National Numbering Plan
+  communication
+- publisher: Telecommunications Regulatory Authority via ITU
+- url: https://www.itu.int/itudoc/itu-t/number/u/are/74497_ww9.doc
+- published: 2006-09-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: number length 8 to 9 digits, area codes 2, 3, 4, 6, 7, 9,
+  mobile range 05X, full dialling of mobile numbers
+
+## S93
+- title: White Friday 2026 in the UAE: discounts of 20 to 75 per cent
+- publisher: Emirates 24|7
+- url: https://www.emirates247.com/uae/white-friday-2026-in-the-uae-discounts-of-20-to-75-as-stores-and-online-platforms-compete/8233
+- published: 2026-11-28
+- retrieved: 2026-12-10
+- tier: S
+- supports: White Friday offers from 27 Nov 2026 alongside Dubai 3 Day Super
+  Sale, 27 to 29 Nov

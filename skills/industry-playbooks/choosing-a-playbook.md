@@ -18,7 +18,12 @@ sector playbook contradicts the client's own data.
 
 - One base playbook for the funnel and KPIs; one overlay for the
   regulatory flags and proof rules; seasonality from both.
-- Examples [judgment]: a dental clinic that sells a membership uses
+- Examples [judgment]: a luxury jeweller with an online shop uses
+  luxury as base and retail as overlay for feeds and delivery; a food
+  brand sold in supermarkets and through its own app uses FMCG as base
+  and food and delivery as overlay; a state-owned airline or utility
+  uses government for approvals and the sector file for the product; a
+  dental clinic that sells a membership uses
   healthcare as base and beauty-fitness as overlay for retention; a
   broker with a mortgage arm uses real estate plus financial services
   for flags; a hotel with a restaurant uses hospitality, with food and
@@ -111,10 +116,12 @@ cent of booked consultations attend; spend 15 per cent.
 
 ## Step 4: when no sector fits
 
-- Examples: a non-profit, a government entity, a franchise, a marketplace
-  that serves both sides, a new category. Build a funnel from first
-  principles: who pays, who decides, the trigger, the journey, the
-  regulator, the proof, the capacity.
+- Examples: a non-profit, a franchise, a marketplace that serves both
+  sides, a new category. Government, luxury and FMCG have their own
+  files: [government](government.md), [luxury](luxury.md),
+  [FMCG](fmcg.md). Otherwise build a funnel from first principles:
+  who pays, who decides, the trigger, the journey, the regulator, the
+  proof, the capacity.
 - Use [sector benchmarks](sector-benchmarks.md) only as a floor for
   sanity checks and mark every range [judgment].
 - Marketplaces: run two playbooks, one for supply and one for demand,

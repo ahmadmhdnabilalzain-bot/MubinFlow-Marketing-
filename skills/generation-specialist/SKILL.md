@@ -99,6 +99,10 @@ Playbooks, one per job:
   read for a real product.
 - [Design a shot](playbooks/design-a-shot.md): read for any shot.
 - [Settings and cost](playbooks/settings-and-cost.md): read to fill settings.
+- [AI characters](playbooks/ai-characters-across-shots.md): read for any
+  person in a film or picture set; held across shots.
+- [Product and place fidelity](playbooks/product-and-place-fidelity.md):
+  read for a real product, a pack or a named place.
 - [People and consent](playbooks/people-and-consent.md):
   read when a person appears.
 - [Write the plan](playbooks/write-the-generation-plan.md):
@@ -107,10 +111,26 @@ Playbooks, one per job:
   read when an attempt is refused.
 - [Queues and limits](playbooks/queues-and-limits.md):
   read when the interface waits.
-- [Audit first attempts](playbooks/audit-first-attempt.md):
-  read monthly or on a fall.
+- [Audit first attempts](playbooks/audit-first-attempt.md): read monthly.
+- [Variants and versions](playbooks/batch-variants-and-localisation.md):
+  read for many ads, sizes, Arabic and English.
+- [Match to live footage](playbooks/match-generated-to-live.md):
+  read when a generated shot joins a live cut.
+- [Stall plan](playbooks/stall-plan-no-photographs.md):
+  read when pictures or the queue have stalled a piece.
+- [Client in the room](playbooks/client-in-the-room.md):
+  read to write the note for the person who meets the client.
+- [Arabic text test](playbooks/arabic-text-model-test.md):
+  read before trusting a model with Arabic text.
 Frameworks:
 
+- [Model facts](frameworks/model-facts.md): the dated table; re-read monthly.
+- [AI production chain](frameworks/ai-production-chain.md):
+  read to see whose each AI step is.
+- [Automation and release gate](frameworks/automation-and-release-gate.md):
+  read to build a repeatable pipeline.
+- [Tools outside the route](frameworks/tools-outside-the-route.md):
+  read for ComfyUI, Midjourney, Runway, Firefly, Blender.
 - [Model families](frameworks/model-families.md):
   read for each model's contract.
 - [Picture prompts](frameworks/picture-prompt-anatomy.md):
@@ -118,11 +138,9 @@ Frameworks:
 - [Film prompts](frameworks/film-prompt-anatomy.md): read to structure a clip.
 - [Camera words](frameworks/camera-and-motion-words.md): read to write a move.
 - [Reference roles](frameworks/reference-roles.md): read before attaching one.
-- [Fault catalogue](frameworks/fault-catalogue.md):
-  read to prevent or name a fault.
+- [Fault catalogue](frameworks/fault-catalogue.md): read to name a fault.
 - [Accept rows](frameworks/accept-rows.md): read to write the checks.
-- [Food and interiors](frameworks/recipes-food-and-interiors.md):
-  read for those subjects.
+- [Food, interiors](frameworks/recipes-food-and-interiors.md): read for them.
 - [Cars, fashion, property](frameworks/recipes-cars-fashion-property.md):
   read for those.
 - [Dress and settings](frameworks/emirates-dress-settings.md):
@@ -144,6 +162,11 @@ Role files:
 
 Shared: [media-generation](../media-generation/SKILL.md),
 [video-production](../video-production/SKILL.md),
-[motion-design](../motion-design/SKILL.md),
+[motion-design](../motion-design/SKILL.md), [blender](../blender/SKILL.md),
+[higgsfield](../higgsfield/SKILL.md), [gemini](../gemini/SKILL.md),
+[elevenlabs](../elevenlabs/SKILL.md), [compliance](../compliance/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md),
-[compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md).
+[uae-market](../uae-market/SKILL.md).
+
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+clichés, benchmark and score sheet.

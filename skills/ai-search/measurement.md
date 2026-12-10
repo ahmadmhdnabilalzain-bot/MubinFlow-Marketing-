@@ -40,6 +40,8 @@ reports, analytics and a fixed prompt set, and say what each cannot see.
   Expect fewer clicks and judge by conversions and brand demand.
 - Cloudflare reports AI Search referrals convert at three to five times
   traditional search; vendor claim, unreplicated here [S23].
+- What to do with AI-referred visits on the page is in cro-specialist
+  playbooks/ai-referred-visitors.md.
 
 ## The prompt set
 
@@ -54,6 +56,20 @@ reports, analytics and a fixed prompt set, and say what each cannot see.
 4. Done when you have 4 weeks of runs: then report ranges, not single
    numbers. Answers vary run to run [judgment].
 
+## Arabic and English are reported apart
+
+Run and score the prompt set per language: English, Arabic and mixed
+queries each get their own mention, citation and accuracy rates
+[judgment]. A blended score hides the common case, an English page
+cited while the Arabic page is thin or absent, and it lets a strong
+English result cover an Arabic gap. Split Search Console and Bing data
+by language version of the page and by query language where the report
+allows it. The test of the split: the client can see, for each
+language, which pages were cited and which facts were wrong. No AI
+company publishes citation rates by language, so every figure is the
+client's own and is shown as a range [judgment]. Fixes go to
+[Arabic and bilingual](arabic-and-bilingual.md).
+
 ## What tools can and cannot show
 
 - Third-party trackers sample prompts from their own lists, and sell
@@ -66,8 +82,9 @@ reports, analytics and a fixed prompt set, and say what each cannot see.
 
 Per month: Search Console AI impressions and clicks; Bing citations;
 AI referral sessions and conversions; prompt-set mention, citation and
-accuracy rates; actions taken; next test date. Add a line on what was
-not measurable.
+accuracy rates; actions taken; next test date. Show each rate by
+language. Add a line on what was not measurable. Paid-answer tests are
+logged apart, see [paid in answers](paid-in-answers.md).
 
 ## Failure modes
 

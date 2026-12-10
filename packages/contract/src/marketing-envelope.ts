@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import { MarketingOwner, MarketingRef } from "./marketing-fields";
-import { MARKETING_ARABIC_REVIEWER } from "./marketing-product-review";
+import { MARKETING_ARABIC_REVIEWERS } from "./marketing-product-review";
 import {
   MarketingLedgerPoint, MarketingPoint, MarketingPointAnswer,
   MarketingPointClose, MarketingPointId, MarketingSection,
@@ -136,9 +136,9 @@ function checkRest(env: MarketingEnvelope, e: Entry, ctx: Ctx) {
   }
   const reviewers: readonly string[] = e.reviewers;
   env.reviews.forEach((r, i) => {
-    if (r.by === MARKETING_ARABIC_REVIEWER) {
-      // The schema accepts an editor review of any row; the engine asks it
-      // only where the row lists the editor.
+    if (MARKETING_ARABIC_REVIEWERS.includes(r.by)) {
+      // The schema accepts an editor or reader review of any row; the
+      // engine asks one only where the row lists it.
       if (env.author === r.by) {
         fail(ctx, ["reviews", i, "by"],
           `${r.by} does not review a document it wrote`);

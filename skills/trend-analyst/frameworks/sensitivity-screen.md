@@ -46,6 +46,17 @@ or knows that field clears it; never count it as "no".
   alert. Silence is the default; a condolence is the client's
   decision, drafted on the plain wording of the official
   announcement, with no offer, and released by a person [judgment].
+- The hold-and-phone route [judgment]: (1) at minute 0 send the
+  alert, headed `HOLD`, to the Account Manager, the Social Media Manager
+  and, for each client, the person on the client's side who can stop a
+  post; (2) list every scheduled post, paid advert and auto-reply for
+  the next 48 hours by client and hour in Gulf time; (3) ask the Social
+  Media Manager to confirm the hold in the same hour; (4) if neither
+  confirms in 60 minutes, send the same to the Managing Director; (5)
+  check again at hour 6 and each morning; (6) lift the hold only on a
+  named person's word and say so in the notes. The agent sends alerts
+  and reads; it cannot stop a post or phone anyone: a person does that,
+  and the alert says who.
 - During a crisis, do not use the trend that grew around it, even
   for a charity client, without a named person's decision.
 - A war or conflict nearby: no riding of the subject; no
@@ -67,6 +78,28 @@ A phrase that is warm in Egyptian or Levantine may read oddly or
 rude in Gulf Arabic. Do not copy a viral Arabic caption without
 an Arabic editor's read. Transliterated Arabic in Latin letters
 ("Arabizi") carries its own meaning: check it as Arabic.
+
+## The second screen: licensed fields
+
+Run after the seven questions pass and before a ride pack is written,
+whenever the row touches a licensed field. Each field stops the ride
+until its check is recorded.
+
+1. Creator: the named creator has an advertiser permit number on file,
+   the number matches the account that will post, and its validity
+   covers the post date. A visitor has the visitor route. The rules
+   are in the [compliance pack](../../compliance/SKILL.md), file
+   `advertiser-and-creator-permits`; [rights](rights-in-trends.md)
+   gives the analyst's checks.
+2. Health claim: the claim is the client's own, cleared in writing by
+   its authorised person, and the approval the sector needs is named.
+   The rules are in the compliance pack's healthcare file.
+3. Finance claim: the claim is the client's own, with its risk warning
+   and the approval the regime needs. The rules are in the compliance
+   pack's financial promotion files.
+
+A missing check is "not known", and a "not known" stops the ride. Do
+not write a licensed field's details from a feed or a post.
 
 ## Decision rules
 

@@ -186,5 +186,14 @@ Proceed only on written yes to both, then add permit number, QR code,
 company name, developer, project number and escrow number to the
 copy [S52][S53].
 
+Outdoor and screen placements: the site permit, the owner's approval
+route and Dubai's content guidelines are in
+[outdoor-and-site-permits.md](outdoor-and-site-permits.md). Out-of-home
+craft, content flags and approvals are in the out-of-home pack,
+`restricted-content-flags.md` and `approvals-and-permits.md`. The
+property permit number still goes on the artwork. AI answers do not
+carry individual property listings on OpenAI [S127]; see
+[ads-in-ai-answers.md](ads-in-ai-answers.md).
+
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

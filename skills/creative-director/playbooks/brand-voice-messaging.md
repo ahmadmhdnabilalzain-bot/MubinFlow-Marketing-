@@ -62,8 +62,8 @@ messaging hierarchy used in each `creative-brief`.
 ## Failure modes
 
 - Adjectives without examples. Detect: no sample lines.
-- Voice that cannot be written in Arabic. Detect: the samples fail a
-  native read.
+- Voice that cannot be written in Arabic. Detect: the samples fail the
+  attested-usage check.
 - Claims with no proof. Detect: proof bank empty.
 
 ## Effort

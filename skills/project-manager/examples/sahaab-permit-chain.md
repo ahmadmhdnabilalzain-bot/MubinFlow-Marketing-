@@ -87,7 +87,8 @@ days on batch 1, 0 on batch 2".
 
 - Licence number on every ad in batch 1, and its dates cover the run.
 - Phone number and WhatsApp link are the clinic's; booking tag fires.
-- Arabic text read by an Arabic reviewer; prices match the clinic's
+- Arabic text passes the gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`); prices match the clinic's
   list.
 - Nothing about results promised; before-and-after imagery absent.
 

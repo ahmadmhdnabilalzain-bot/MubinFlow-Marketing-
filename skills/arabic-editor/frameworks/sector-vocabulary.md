@@ -1,11 +1,11 @@
 # Sector vocabulary where a wrong word is costly
 
-Read when a piece belongs to health, finance and tax, property or
-food. In these sectors a near-synonym can change a legal meaning,
-promise a result or mislead; the compliance pack says what the rules
-are ([compliance](../../compliance/SKILL.md)); this framework lists the
-Arabic words that fail. All entries are professional judgement unless
-tagged; the client's reader and the sector's approver settle them.
+Read when a piece belongs to health, finance and tax, property or food. In these
+sectors a near-synonym can change a legal meaning, promise a result or mislead;
+the compliance pack says what the rules are
+([compliance](../../compliance/SKILL.md)); this framework lists the Arabic words
+that fail. All entries are professional judgement unless tagged; the
+attested-usage check and the sector's approver settle them.
 
 ## Health
 
@@ -72,6 +72,12 @@ tagged; the client's reader and the sector's approver settle them.
 
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.
+
+## Government lines and luxury wordmarks
+
+Official government lines and luxury house wordmarks need your review
+before they run (creative-director frameworks/sector-government.md and
+sector-luxury.md).
 
 ## Worked mini-example
 

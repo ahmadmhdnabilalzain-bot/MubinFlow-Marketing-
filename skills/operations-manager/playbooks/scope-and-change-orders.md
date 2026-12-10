@@ -1,0 +1,130 @@
+# Scope control and change orders (the operations side)
+
+Verified: 2026-12-10
+
+**Trigger:** logged hours pass hours sold; a request arrives outside the
+signed scope; revision rounds pass the count; a client asks for a date
+earlier than planned; margin on a client falls under the floor.
+
+**Who owns what.** The account manager owns the client conversation and
+the `change-order` artifact (method: the account-manager pack's
+scope-change playbook and negotiation-scope framework; the Managing
+Director signs). Operations owns the evidence: hours, approvals, load
+and the cost of the change. This playbook is that evidence and the
+rule that work does not start before the signature.
+
+**Inputs:** `proposal` (scope, exclusions, rounds, change control),
+`resource-confirmation`, `task-log`, time entries, approvals trail,
+`project-plan`, rate card, capacity table.
+
+**Output:** a creep finding with numbers, a priced change, and a hold
+or release for the work. Never contact the client; hand to the account
+manager.
+
+## What a senior does, in order
+
+1. Reads the scope line first, then the hours. The signed words decide
+   whether something is creep; the hours show it early.
+2. Detects creep from the log, not from feeling (below).
+3. Prices the change in hours, money, calendar and load.
+4. Holds the out-of-scope work until the change order is signed, and says
+   so to the project manager in writing the same day.
+5. Reports the leak to the Managing Director with its cost, not as a
+   complaint about the client.
+
+## Detect from hours and approvals
+
+Weekly, per client, from the log and time entries:
+
+- **Burn**: hours logged to date / hours sold to date (pro rata by
+  working days). Amber at 1.10, red at 1.20 [judgment].
+- **Rounds**: count review-to-rework returns per deliverable from the
+  approvals trail. Over the proposal's round count is a change, whatever
+  the reason; under it with rising hours is a quality problem, not
+  scope (see [quality system](quality-system.md)).
+- **Request type**: tag each new task as in scope, in scope but over
+  volume, or out of scope, quoting the scope line [S82]. Log every
+  request the day it lands, including the ones declined [S82].
+- **Unplanned channel**: a task for a channel, market or language not in
+  the proposal is out of scope on sight.
+- **Date pressure**: an earlier date than the plan is a change if it
+  needs overtime, a freelancer or a skipped gate. Overtime is a cost
+  (see [uae](../uae.md)); a skipped gate is refused.
+
+On a fixed fee the extra hours come straight out of margin and nothing
+forces the decision, so fixed-fee creep is the costliest [S82]. A
+change at any of the moments (kick-off, a request, a round, a date)
+would have stopped it [S82].
+
+## Price the change
+
+1. Hours by role from the specialist and the project manager. Done
+   when each role has hours, with the measured overrun ratio from
+   [capacity planning](capacity-planning.md), not the optimistic
+   estimate.
+2. Cost = hours x loaded rate (see
+   [agency financials](../frameworks/agency-financials.md)) plus tools,
+   model spend and freelancers. Price is the rate-card figure; the
+   account manager sets the commercial position.
+3. Capacity: does the added load keep every person, agent and
+   releaser at or under 80 per cent in each affected week? If not,
+   state the fix (later start, freelancer, agent) and its approver.
+4. Calendar: new dates with Ramadan, Eid and client approval windows
+   (see [uae-market](../../uae-market/SKILL.md)); never promise a date
+   operations has not placed in the plan.
+5. Margin: client delivery margin with and without the change. A change
+   priced below the floor goes to the Managing Director with the
+   number.
+
+## Hold and release
+
+- No signature, no start. The only exceptions are a goodwill cap named
+  in the `proposal` or a one-off the Managing Director has approved in
+  writing with its hours; log both.
+- Emergency (a wrong claim live, a legal request): protect first, price
+  after; log the hours and send the change order within two working
+  days [judgment].
+- On signature: project manager updates the plan; operations updates
+  the capacity table and the resource confirmation (see
+  [confirm resources](confirm-resources.md)); the change is added to the
+  change log.
+- A change order that the client will not sign: the work stays out;
+  the account manager owns the talk (see the account-manager pack).
+
+## Report to the Managing Director
+
+One block in the `ops-review`: hours sold, logged, ratio, changes
+priced and signed, changes declined, hours worked unsigned (must be
+zero), margin effect. Repeat clients with creep two months in a row are
+named, with a recommendation (price at renewal, a volume cap, a rounds
+cap, a different delivery model).
+
+## Worked example (Daleel Home Care, one month)
+
+- Scope: 8 blog articles, 2 review rounds each, 30 hours, fee AED 7,500.
+- By day 15 of 20: logged 21 hours against 22.5 pro rata (0.93, fine).
+  By day 20: 41 hours; ratio 41 / 30 = 1.37.
+- Approvals trail: 5 of 8 articles had 3 or 4 rounds; the client's
+  dispatcher and the owner reviewed in turn. Rounds, not volume, caused
+  the leak: 9 extra rounds at about 1.2 hours = 10.8 of the 11 hours.
+- Price: 11 hours at AED 130 loaded = AED 1,430 cost; at the rate card
+  AED 250 = AED 2,750. Margin on the line fell from 48.0 to 28.9 per
+  cent (cost 3,900 then 5,330 against AED 7,500).
+- Action: a request for Urdu versions arrived in week 4; operations
+  tells the project manager to hold it. The account manager gets the
+  rounds table and a draft `change-order` for the Urdu versions and a
+  rounds cap (one consolidated review from one named approver). The
+  Managing Director signs. Owner and date go in the change log; review
+  next month's rounds.
+
+## Failure modes
+
+- Apology after the work: the hours are sunk and the client now expects
+  them free. Catch with the weekly burn.
+- Counting hours without rounds: the cause is lost. Always split.
+- A change priced at cost: the margin on the extra work is zero. Price
+  at the rate card, then discount as a visible decision.
+- Starting work "to keep the client happy" on a verbal yes: a verbal yes
+  is not a signature (see the account-manager pack on approvals).
+
+**Effort:** one hour a week across all clients; two hours per change.

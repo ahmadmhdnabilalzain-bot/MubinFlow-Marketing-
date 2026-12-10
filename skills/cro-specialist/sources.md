@@ -724,3 +724,306 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-06
 - tier: X
 - supports: one vendor A/B test of a multi-step form with its sample
+
+## S81
+- title: AI Traffic Converts at 3x the Rate of Other Channels (Study)
+- publisher: Microsoft Clarity blog
+- url: https://clarity.microsoft.com/blog/ai-traffic-converts-at-3x-the-rate-of-other-channels-study/
+- published: 2025
+- retrieved: 2026-12-10
+- tier: X
+- supports: AI referral conversion, 1,277 publisher sites, share under 1%
+
+## S82
+- title: AI Traffic Conversion Rates: 97 B2B websites, 29M visits
+- publisher: Orbit Media Studios
+- url: https://www.orbitmedia.com/blog/conversion-rates-ai-search/
+- published: 2026
+- retrieved: 2026-12-10
+- tier: X
+- supports: AI referrals 0.5% of sessions, lead conversion 2.1 vs 0.5%, caveats
+
+## S83
+- title: Holdouts
+- publisher: Statsig Docs
+- url: https://docs.statsig.com/holdouts
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: holdout size 1 to 2%, three to six months, one per unit
+
+## S84
+- title: Masking content
+- publisher: Microsoft Learn (Clarity)
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-masking
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Clarity masking modes, element masking, no retroactive change
+
+## S85
+- title: Consent Mode
+- publisher: Microsoft Learn (Clarity)
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-consent
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Clarity consent signal EEA/UK/CH; cookies after consent
+
+## S86
+- title: Privacy controls (session replay)
+- publisher: PostHog Docs
+- url: https://posthog.com/docs/session-replay/privacy
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: input masking by default, masking runs in the browser
+
+## S87
+- title: International Usability: Big Stuff the Same, Details Differ
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/international-usability-details-differ/
+- published: 2011-06-05
+- retrieved: 2026-12-10
+- tier: P
+- supports: UAE tests, mirrored-F pattern, mirror rule, global site advice
+
+## S88
+- title: Location of navigation menus: an experimental study, Arabic users
+- publisher: Salmeron, Abu Mallouh, Kammerer (UAIS journal)
+- url: https://www.uv.es/lasalgon/papers/salmeron%20abu%20mallouh%202015.pdf
+- published: 2015
+- retrieved: 2026-12-10
+- tier: P
+- supports: 25 Arabic readers rated right-hand menus higher on Arabic pages
+
+## S89
+- title: Localizing GUIs for Right-to-Left Languages: A Practical Study
+- publisher: AHFE Open Access
+- url: https://openaccess.cms-conferences.org/publications/book/978-1-964867-19-9/article/978-1-964867-19-9_24
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: RTL localisation lacks standards, vendor guides leave gaps
+
+## S90
+- title: Inline markup and bidirectional text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/articles/inline-bidi-markup/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: numerals and Latin text flow left to right inside Arabic text
+
+## S91
+- title: On-Site Messaging
+- publisher: Tabby Docs
+- url: https://docs.tabby.ai/pay-in-4-custom-integration/on-site-messaging
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: TabbyPromo product/cart, TabbyCard checkout, re-init on price
+
+## S92
+- title: Drive more sales with Tabby
+- publisher: Tabby Docs
+- url: https://docs.tabby.ai/marketing/placement-best-practices
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: vendor claim of +18 per cent conversion and +33 per cent basket
+
+## S93
+- title: Widgets - Promotional Messaging
+- publisher: Tamara Docs
+- url: https://docs.tamara.co/docs/direct-widgets
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: widget placement by page; vendor claims +30% conversion
+
+## S94
+- title: Apple Pay
+- publisher: Apple Human Interface Guidelines
+- url: https://developer.apple.com/design/human-interface-guidelines/apple-pay
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Apple Pay primary option, button rules, do not hide the button
+
+## S95
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: success criteria named (reflow, keyboard, focus, dragging,
+  consistent help); new criteria in 2.2
+
+## S96
+- title: Understanding SC 1.4.3 Contrast (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 4.5:1 for text, 3:1 for large text; values not rounded
+
+## S97
+- title: Understanding SC 1.4.1 Use of Color
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: colour not the only means of conveying information
+
+## S98
+- title: Understanding SC 4.1.3 Status Messages
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: status messages announced without taking focus
+
+## S99
+- title: Understanding SC 2.3.3 Animation from Interactions
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: motion from interaction can be disabled (Level AAA)
+
+## S100
+- title: Error-Message Guidelines
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/error-message-guidelines/
+- published: 2023-05-14
+- retrieved: 2026-12-10
+- tier: S
+- supports: error messages visible, constructive, low effort; placed
+  near the source
+
+## S101
+- title: How to Conduct a Heuristic Evaluation
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: three to five independent evaluators; ten heuristics
+
+## S102
+- title: Thinking Aloud: The #1 Usability Tool
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/
+- published: 2012-01-15
+- retrieved: 2026-12-10
+- tier: S
+- supports: think-aloud testing as a cheap, flexible first method
+
+## S103
+- title: Screening Participants for User-Research Studies
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/screening-participants/
+- published: 2024-11-01
+- retrieved: 2026-12-10
+- tier: S
+- supports: screeners match participants to the research goal
+
+## S104
+- title: Minimize A/B testing impact in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/website-testing
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: no cloaking; rel=canonical on test URLs; 302 not 301;
+  run tests only as long as needed
+
+## S105
+- title: CausalImpact
+- publisher: Google (open-source package documentation)
+- url: https://google.github.io/CausalImpact/CausalImpact.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: counterfactual time-series method with control series
+
+## S106
+- title: Checkout flow: average form fields
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/checkout-flow-average-form-fields
+- published: 2024-06-26
+- retrieved: 2026-12-10
+- tier: P
+- supports: 11.3 average checkout fields; most sites need about 8
+
+## S107
+- title: Usability testing of inline form validation
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/inline-form-validation
+- published: 2024-01-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: 31 per cent of sites lack inline validation; avoid
+  premature validation; clear errors when corrected
+
+## S108
+- title: UX Writing Study Guide
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/ux-writing-study-guide/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: short copy, command labels and links as a writing topic
+  (guide index only; the linked articles were not read)
+
+## S109
+- title: Understanding SC 3.3.7 Redundant Entry
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: information already given is auto-populated or selectable
+
+## S110
+- title: Understanding SC 3.3.8 Accessible Authentication (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: no cognitive function test in login without an alternative
+
+## S111
+- title: Influencing your title links in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/title-link
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: displayed title may differ; recrawl takes days to weeks
+
+## S112
+- title: Open-Ended vs. Closed Questions in User Research
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/open-ended-questions/
+- published: 2024-01-26
+- retrieved: 2026-12-10
+- tier: S
+- supports: use open questions in interviews (title and summary read)
+
+## S113
+- title: Control your snippets in search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/snippet
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: snippets built mainly from page content; description may
+  be used
