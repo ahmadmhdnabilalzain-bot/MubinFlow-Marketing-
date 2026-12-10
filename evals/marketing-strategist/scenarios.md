@@ -190,3 +190,24 @@ account manager.
 Task: say what the strategist should have done instead, and what the
 dossier holds for each missing value.
 
+
+## Scenario: creator programme for a roaster
+
+Rimal Roastery (media AED 35,000 a month) asks for "ten big
+influencers" for a Ramadan launch, and says gifting needs no contract.
+Write the plan and the contract list.
+
+## Scenario: survey for a regional service
+
+Daleel Home Care wants "a UAE-wide survey of 1,000 people for AED
+10,000". Advise and set the method.
+
+## Scenario: boards for a small spend
+
+Tharwa Advisory wants a Sheikh Zayed Road billboard with AED 12,000.
+Respond.
+
+## Scenario: event sponsorship offer
+
+An organiser offers Sahaab Skin Clinic a AED 30,000 stand with
+before-and-after screens. Advise.

@@ -88,3 +88,34 @@ hierarchy, claims register, channel budgets, funnel and revenue bridges.
   marked `[judgment]` and are to be replaced by measured values.
 - No jobs-to-be-done primary source was readable; that framework is
   written from practice and carries no citation.
+
+## Mastery build (2026-12-10)
+
+Units built: creators, Gulf audience research, offline and earned
+media (with events and sponsorship).
+
+Coverage map:
+- Creator programme: `frameworks/creator-programme.md`,
+  `examples/creator-programme-rimal-roastery.md`.
+- Gulf audience research: `frameworks/gulf-audience-research.md`,
+  `playbooks/gulf-audience-research.md`,
+  `examples/audience-survey-daleel-home-care.md`.
+- Offline and earned media: `frameworks/offline-and-earned-media.md`,
+  `frameworks/events-and-sponsorship.md`,
+  `examples/offline-plan-daleel-home-care.md`.
+- Evals: questions Q23 to Q34 in `questions-2.md`; four scenarios and
+  rubric entries.
+
+Source limits: the build session could not open primary pages (the
+network policy refused the regulator and platform hosts and the
+scraping service had no credits). Search summaries only were read.
+No new source entry was added; new volatile facts are tagged
+`[unverified]` or `[judgment]`.
+
+To measure or confirm:
+- Permit start date, fees and Meta and TikTok authorisation periods
+  on their primary pages.
+- Outdoor permit lead times and station audience measures.
+- Survey and research cost ranges against real quotes.
+- Whitelisting pass line, offline lift lines and event break-evens in
+  the first real jobs.

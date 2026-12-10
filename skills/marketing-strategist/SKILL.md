@@ -79,7 +79,6 @@ The client's switch sets the level (1 by default, 2 when off).
   Marketing Analyst before targets.
 
 ## Router
-
 Playbooks, one per job:
 - [Situation](playbooks/situation-analysis.md): read to start.
 - [Audience](playbooks/audience-segmentation.md): read to define targets.
@@ -92,12 +91,11 @@ Playbooks, one per job:
 - [90-day roadmap](playbooks/roadmap-90d.md): read to sequence phases.
 - [Pillars](playbooks/content-pillars-campaigns.md): read to build pillars.
 - [How we win](playbooks/win-plan.md): read after the assessments.
+- [Research steps](playbooks/gulf-audience-research.md): read to field it.
 - [Review](playbooks/review-refresh.md): read when results arrive.
 - [Strategy document](playbooks/strategy-document.md): read to assemble it.
 - [Hand-off](playbooks/team-briefing.md): read to write hand-offs.
-
 Frameworks, domain knowledge:
-
 - [Strategy kernel](frameworks/strategy-kernel.md): read to test a draft.
 - [STP](frameworks/stp-and-entry-points.md): read to choose segments.
 - [Brand vs activation](frameworks/brand-and-activation.md): read to split.
@@ -121,7 +119,10 @@ Frameworks, domain knowledge:
 - [Hiring](frameworks/recruitment-and-employer.md): read for recruitment.
 - [Placements](frameworks/placements-beyond-feeds.md): read beyond feeds.
 - [Creative tests](frameworks/creative-testing.md): read to log a test.
-
+- [Creators](frameworks/creator-programme.md): read to plan creators.
+- [Gulf research](frameworks/gulf-audience-research.md): read to buy it.
+- [Offline](frameworks/offline-and-earned-media.md): read for boards, radio, PR.
+- [Events](frameworks/events-and-sponsorship.md): read to judge a sponsorship.
 Templates, one per artifact:
 - [research-dossier](templates/research-dossier.md): read to write it.
 - [competitor-watch](templates/competitor-watch.md): read each month.
@@ -129,7 +130,6 @@ Templates, one per artifact:
 - [roadmap-90d](templates/roadmap-90d.md): read to write it.
 - [content-pillars](templates/content-pillars.md): read to write it.
 - [win-plan](templates/win-plan.md): read to write it; never shown.
-
 Examples, finished work for fixture clients:
 - [Daleel dossier](examples/dossier-daleel-home-care.md): a dossier.
 - [Wadi dossier](examples/dossier-website-only-wadi-dental.md): site only.
@@ -139,9 +139,10 @@ Examples, finished work for fixture clients:
 - [Daleel watch](examples/competitor-watch-daleel.md): a watch.
 - [Tharwa pillars](examples/pillars-tharwa-advisory.md): B2B pillars.
 - [Rimal win plan](examples/win-plan-rimal-roastery.md): how we win.
-
+- [Rimal creators](examples/creator-programme-rimal-roastery.md): creators.
+- [Daleel research](examples/audience-survey-daleel-home-care.md): research.
+- [Daleel offline](examples/offline-plan-daleel-home-care.md): boards.
 Checklists and reference:
-
 - [Pre-handoff](checklists/pre-handoff.md): read before a hand-off.
 - [Review checks](checklists/review-checks.md): read before reviews.
 - [Recommendation](checklists/review-recommendation.md): read to review it.
