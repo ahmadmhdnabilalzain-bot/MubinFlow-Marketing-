@@ -26,6 +26,8 @@ export const COPY_SOURCES: Record<string, Source> = {
     + "single-image-ads/specs"),
   "x-count": row("Counting Characters",
     "https://docs.x.com/fundamentals/counting-characters"),
+  "yt-upload": row("Upload videos: title and description limits",
+    "https://support.google.com/youtube/answer/57404"),
   "ig-hashtags": row("Instagram 5-hashtag limit in 2026",
     "https://creatorlanehq.com/blog/instagram-5-hashtag-limit-2026",
     "third-party"),
