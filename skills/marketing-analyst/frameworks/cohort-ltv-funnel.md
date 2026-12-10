@@ -61,6 +61,20 @@ diagnosis, comparing audiences.
 - RFM (recency, frequency, monetary) works for Rimal-type stores;
   contract renewals for Daleel; stage and size band for Tharwa.
 
+## Leading economic metrics by business type
+Report these beside the outcome; each predicts it and is not vanity
+`[judgment]`. Sources and definitions follow the measurement pack
+(funnel-metrics.md).
+- Clinic or service with bookings (Sahaab): qualified-lead rate,
+  attended rate of booked, cost per attended visit, 90-day return.
+- Home services (Daleel): lead-to-booked rate, answered-in-minutes
+  rate, repeat booking at 60 to 90 days, contract take-up.
+- Subscription retail (Rimal): early 60 to 90 day repeat, contribution
+  per order, subscription share of new customers, refused cash orders.
+- B2B advisory (Tharwa): qualified lead rate by band, discovery calls
+  held, pipeline stage speed.
+Drop: followers, impressions, platform ROAS and likes as headlines.
+
 ## Worked mini-example
 Rimal January cohort: 410 new customers; month-3 repeat 34%, month-6
 repeat 46%; but those acquired through a 20% discount repeat 22% at

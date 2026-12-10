@@ -12,6 +12,7 @@ description: Marketing Analyst. Role pack for the Marketing Analyst (the
 model: claude-fable-5-2
 skills:
   - "../../skills/marketing-analyst"
+  - "../../skills/ai-search"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
@@ -21,6 +22,7 @@ skills:
   - "../../skills/scrapecreators"
   - "../../skills/social-listening"
   - "../../skills/uae-market"
+  - "../../skills/uae-media-buying"
 tools:
   - type: agent_toolset_20260401
     default_config:

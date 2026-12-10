@@ -741,3 +741,63 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: three judging rounds; four-pillar framework; scores
   weighted in favour of results; percentages not stated on the page
+
+## S98
+- title: Controlled experiments on the web: survey and practical guide
+- publisher: Kohavi, Longbotham, Sommerfield and Henne (Data Mining and
+  Knowledge Discovery)
+- url: https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf
+- published: 2009
+- retrieved: 2026-12-06
+- tier: P
+- supports: 16 sigma squared over delta squared sample-size rule
+
+## S215
+- title: Email sender guidelines
+- publisher: Gmail Help (Google)
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: keep Postmaster spam rate below 0.10 per cent, never reach
+  0.30 per cent; one-click unsubscribe for senders over 5,000 a day
+
+## S216
+- title: Sender best practices
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: spam rate below 0.3 per cent; honour unsubscribes within
+  2 days; complaint feedback loop needs DKIM-signed mail
+
+## S217
+- title: BigQuery Export schema (Google Analytics 4)
+- publisher: Analytics Help (Google)
+- url: https://support.google.com/analytics/answer/7029846
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: events_YYYYMMDD and events_intraday_YYYYMMDD tables;
+  event_date as a string in the property time zone; event_timestamp in
+  microseconds UTC; user_pseudo_id
+
+## S218
+- title: Timestamp functions
+- publisher: BigQuery documentation (Google Cloud)
+- url: https://cloud.google.com/bigquery/docs/reference/standard-sql/timestamp_functions
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: time-zone argument on timestamp functions; default time
+  zone is UTC
+
+## S219
+- title: Introduction to partitioned tables
+- publisher: BigQuery documentation (Google Cloud)
+- url: https://cloud.google.com/bigquery/docs/partitioned-tables
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: partitioning limits the data a query scans
