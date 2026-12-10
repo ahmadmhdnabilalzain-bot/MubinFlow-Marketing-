@@ -49,14 +49,15 @@ function arrive(ctx: Ctx, start: number): { opacity: number; y: number } {
 
 function block(
   ctx: Ctx, key: string, tvs: TextValue[], px: number, start: number,
-  color: string, weight = 700,
+  color: string, weight = 700, gap = LANG_GAP,
 ): StudioNode {
   const a = arrive(ctx, start);
   const kids = tvs.map((tv, i) => {
     const size = fitPx(ctx, tv, px, safeWidth(ctx), weight);
     return { key: `${key}${i}`, tag: 'div', ink: true, text: tv.text,
       lang: tv.lang, dir: tv.lang === 'ar' ? 'rtl' : 'ltr',
-      style: textStyle(ctx, tv.lang, size, { color, weight }) } as StudioNode;
+      style: { ...textStyle(ctx, tv.lang, size, { color, weight }),
+        marginTop: i > 0 ? size * gap : 0 } } as StudioNode;
   });
   return { key, tag: 'div', children: kids,
     style: { textAlign: 'center', opacity: a.opacity,
@@ -65,15 +66,22 @@ function block(
 }
 
 const LH = { en: 1.08, ar: 1.3 };
+/** Space between the English and Arabic lines of one block, in em of
+ * the Latin size: the Arabic words' boxes are taller than their line. */
+export const LANG_GAP = 0.24;
+/** The small terms line needs less: its boxes overlap far less. */
+const TERMS_GAP = 0.1;
 const GAP = 0.03;
 const PAD = 0.08;
 
 /** Height of a stack of lines at a Latin size, with script scales. */
 function stackHeight(
   tvs: TextValue[], px: number, scale: (l: 'en' | 'ar') => number,
+  gap = LANG_GAP,
 ): number {
-  return tvs.reduce((h, t) => h + t.text.split('\n').length * px
+  const lines = tvs.reduce((h, t) => h + t.text.split('\n').length * px
     * scale(t.lang) * LH[t.lang], 0);
+  return lines + Math.max(0, tvs.length - 1) * px * LANG_GAP;
 }
 
 /** Sizes of mark and action: the rule's sizes, shrunk together (never
@@ -83,16 +91,16 @@ export function planSizes(
 ): { mark: number; action: number; fits: boolean } {
   const bi = pr.action.length > 1;
   const base = { mark: 200 * u, action: (bi ? 96 : 112) * u };
-  const fixed = 120 * u + stackHeight(pr.terms, 44 * u, scale)
+  const fixed = 120 * u + stackHeight(pr.terms, 44 * u, scale, TERMS_GAP)
     + safeH * (GAP * 3 + PAD);
-  for (let k = 1; k >= 0.55; k -= 0.05) {
+  for (let k = 1; k >= 0.44; k -= 0.05) {
     const mark = base.mark * k;
     const action = Math.max(base.action * k, 87 * u);
     const h = fixed + stackHeight(pr.mark, mark, scale)
       + stackHeight(pr.action, action, scale);
     if (h * INK_SLACK <= safeH) return { mark, action, fits: true };
   }
-  return { mark: base.mark * 0.55, action: 87 * u, fits: false };
+  return { mark: base.mark * 0.44, action: 87 * u, fits: false };
 }
 
 function render(pr: Props, ctx: Ctx): StudioNode[] {
@@ -110,7 +118,8 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
     block(ctx, 'mark', pr.mark, sizes.mark, 0, pr.color),
     block(ctx, 'act', pr.action, sizes.action, 4, pr.color),
     pill,
-    block(ctx, 'terms', pr.terms, 44 * u, 12, pr.color, 400),
+    block(ctx, 'terms', pr.terms, 44 * u, 12, pr.color, 400,
+      TERMS_GAP),
   ], style: { position: 'absolute', left: ctx.safe.left,
     width: safeWidth(ctx), top: ctx.safe.top,
     height: safeHeight(ctx), boxSizing: 'border-box',

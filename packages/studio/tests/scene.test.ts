@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { sceneAt } from '../src/scene';
+import { clipLive, sceneAt } from '../src/scene';
 import { walk, type StudioNode } from '../src/node';
-import { readingFrames, neededFrames } from '../src/components/endcard';
+import {
+  LANG_GAP, readingFrames, neededFrames,
+} from '../src/components/endcard';
 import { formatNumber } from '../src/components/counter';
 import { validateComposition } from '../src/validate';
 import type { TextValue } from '../src/props';
@@ -445,5 +447,41 @@ describe('kinetic line, highlight, pair, lower third, text mask', () => {
     expect(letters?.style?.backgroundClip).toBe('text');
     expect(String(letters?.style?.backgroundImage)).toContain('media/scene');
     expect(letters?.style?.color).toBe('transparent');
+  });
+});
+
+describe('a shutter sample stays inside its own whole frame', () => {
+  it('keeps a clip on for samples that round to its last frame', () => {
+    expect(clipLive(360, 479, 359.4)).toBe(false);
+    expect(clipLive(360, 479, 359.81)).toBe(true);
+    expect(clipLive(360, 479, 360)).toBe(true);
+    expect(clipLive(360, 479, 479.19)).toBe(true);
+    expect(clipLive(360, 479, 479.6)).toBe(false);
+  });
+
+  it('keeps the clip time inside the clip at a boundary sample', () => {
+    const raw = composition([{ id: 'k', component: 'kinetic-line', from: 10,
+      to: 60, props: { text: EN('Hi'), size: 120, y: 0.5 } }]);
+    expect(frames(raw, 9.7).length).toBe(1);
+    expect(frames(raw, 60.3).length).toBe(1);
+    expect(frames(raw, 60.7).length).toBe(0);
+  });
+});
+
+describe('end card with two languages', () => {
+  it('spaces the Arabic line from the English line above it', () => {
+    const raw = composition([{ id: 'e', component: 'end-card', from: 0,
+      to: 119, props: { mark: [EN('Sample')],
+        action: [EN('Book now'), AR('احجز الآن')], address: EN('x.example'),
+        terms: [EN('Terms apply.')] } }]);
+    const out: StudioNode[] = [];
+    for (const l of frames(raw, 60)) walk(l.nodes, (n) => out.push(n));
+    const second = out.find((n) => n.key === 'act1') as StudioNode;
+    const first = out.find((n) => n.key === 'act0') as StudioNode;
+    expect(first.style?.marginTop).toBe(0);
+    const px = Number(first.style?.fontSize) / 1;
+    expect(Number(second.style?.marginTop)).toBeGreaterThan(0);
+    expect(Number(second.style?.marginTop) / (px || 1)).toBeCloseTo(
+      LANG_GAP, 1);
   });
 });

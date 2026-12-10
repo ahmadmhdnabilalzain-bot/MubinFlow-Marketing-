@@ -37,6 +37,14 @@ export function orderedClips(c: Composition) {
   return all.sort((a, b) => a.key - b.key).map((x) => x.clip);
 }
 
+/** Whether a clip is on screen at a (possibly fractional) frame. A
+ * shutter sample belongs to the whole frame it rounds to, so a hard cut
+ * stays a cut and is never averaged with the empty frame beside it. */
+export function clipLive(from: number, to: number, frame: number): boolean {
+  const f = Math.round(frame);
+  return f >= from && f <= to;
+}
+
 export function sceneAt(
   pre: Prepared, frame: number, measure: Measure,
 ): Layer[] {
@@ -45,11 +53,12 @@ export function sceneAt(
   const out: Layer[] = [];
   const boxes = boxesAt(c, frame);
   orderedClips(c).forEach((clip, z) => {
-    if (frame < clip.from || frame > clip.to) return;
+    if (!clipLive(clip.from, clip.to, frame)) return;
+    const own = Math.min(Math.max(frame, clip.from), clip.to);
     const def = componentOf(clip.component);
     if (!def) throw new Error(`unknown component "${clip.component}"`);
     const ctx: Ctx = { clipId: clip.id,
-      frame: frame - clip.from + clip.preroll,
+      frame: own - clip.from + clip.preroll,
       length: clip.to - clip.from + 1 + clip.preroll, fps: c.canvas.fps,
       canvas: c.canvas, safe: c.safe, fonts, sources: pre.sources,
       derived: pre.derived, measure };

@@ -32,3 +32,8 @@ export {
 export { resolveEngine as marketingEditResolveEngine } from "./resolve";
 export { deliver as marketingEditDeliver, exportFromProfile
   as marketingEditExportFromProfile } from "./deliver";
+export { captionClips as marketingEditCaptionClips, checkCaptions
+  as marketingEditCheckCaptions } from "./captions";
+export type { TimedWord as MarketingEditTimedWord } from "./captions";
+export { beatReport as marketingEditBeatReport, cutFrames
+  as marketingEditCutFrames } from "./beat-check";
