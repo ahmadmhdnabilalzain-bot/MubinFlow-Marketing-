@@ -1,6 +1,6 @@
 # Arabic and Gulf voice-over and lip-sync
 
-Verdict: **Voice: with a limit. Lip-sync: no route yet**
+Verdict: **Limit (voice); none (lip-sync)**
 
 Gap code: G20 (`capability-gaps-2.md`). No media was generated for this note:
 every fact comes from free reads, dated 2026-12-10. People in a piece are AI
