@@ -16,4 +16,184 @@
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: background mode, argument order, Cycles device flag, audio off in background, python exit code
+- supports: background mode, argument order, Cycles device, audio off
+
+## S3
+- title: Blender 5.3 Release Notes
+- publisher: Blender Developer Documentation
+- url: https://developer.blender.org/docs/release_notes/5.3/
+- published: 2026-11-10
+- retrieved: 2026-12-10
+- tier: P
+- supports: 5.3 release date 10 Nov 2026; section list
+
+## S4
+- title: Blender 5.3: Sequencer
+- publisher: Blender Developer Documentation
+- url: https://developer.blender.org/docs/release_notes/5.3/sequencer/
+- published: 2026-11
+- retrieved: 2026-12-10
+- tier: P
+- supports: ripple editing, OpenTimelineIO, hardware decoding off, compositor strips
+
+## S5
+- title: Blender 5.3: Compositor
+- publisher: Blender Developer Documentation
+- url: https://developer.blender.org/docs/release_notes/5.3/compositor/
+- published: 2026-11
+- retrieved: 2026-12-10
+- tier: P
+- supports: effects stack, built-in Bloom, playback caching, Kuwahara speed
+
+## S6
+- title: Blender 5.3: Python API
+- publisher: Blender Developer Documentation
+- url: https://developer.blender.org/docs/release_notes/5.3/python_api/
+- published: 2026-11
+- retrieved: 2026-12-10
+- tier: P
+- supports: interop_id, OpenEXR and opentimelineio built-in modules
+
+## S7
+- title: Blender 5.3: Cycles
+- publisher: Blender Developer Documentation
+- url: https://developer.blender.org/docs/release_notes/5.3/cycles/
+- published: 2026-11
+- retrieved: 2026-12-10
+- tier: P
+- supports: dispersion, DLSS viewport denoiser needs driver 620
+
+## S8
+- title: Blender 5.3: Rendering
+- publisher: Blender Developer Documentation
+- url: https://developer.blender.org/docs/release_notes/5.3/rendering/
+- published: 2026-11
+- retrieved: 2026-12-10
+- tier: P
+- supports: Gaussian splats, per-project OCIO configuration
+
+## S9
+- title: OpenColorIO
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/color_management/opencolorio.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: ACES support in bundled config, roles, config search order
+
+## S10
+- title: Displays and Views
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/color_management/displays_views.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: views, PBR Neutral, AgX, HDR video requirements, white levels
+
+## S11
+- title: Output properties
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/output/properties/output.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: codecs, ProRes profiles, CRF ranges, bit depth, render frames first
+
+## S12
+- title: Blender 5.0: Sequencer
+- publisher: Blender Developer Documentation
+- url: https://developer.blender.org/docs/release_notes/5.0/sequencer/
+- published: 2025-11
+- retrieved: 2026-12-10
+- tier: P
+- supports: sequencer scene, compositor modifier on CPU, pitch-kept retime
+
+## S13
+- title: Blender 4.4: Python API
+- publisher: Blender Developer Documentation
+- url: https://developer.blender.org/docs/release_notes/4.4/python_api/
+- published: 2025
+- retrieved: 2026-12-10
+- tier: P
+- supports: sequences renamed strips in the API
+
+## S14
+- title: Blender 5.1: Sequencer
+- publisher: Blender Developer Documentation
+- url: https://developer.blender.org/docs/release_notes/5.1/sequencer/
+- published: 2026
+- retrieved: 2026-12-10
+- tier: P
+- supports: strip time properties renamed, old ones removed in 6.0
+
+## S15
+- title: Multicam Selector Strip
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/video_editing/edit/montage/strips/effects/multicam.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: multicam workflow, keys 1 to 9, sync by waveform
+
+## S16
+- title: Keying Node
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/compositing/types/keying/keying.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: keying node parameters, edges not clipped
+
+## S17
+- title: 2D Stabilization introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/movie_clip/tracking/clip/sidebar/stabilization/introduction.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: location, rotation and scale tracks, autoscale, dancing borders
+
+## S18
+- title: Sound Strip
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/video_editing/edit/montage/strips/sound.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: sound strips keep source timing, overlaps mix down at render
+
+## S19
+- title: Speed Control Strip
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/video_editing/edit/montage/strips/effects/speed_control.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: speed effect multiply factor, keyframing speed
+
+## S20
+- title: Editing Strips (retiming keys)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/video_editing/edit/montage/editing.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: retiming keys, set speed
+
+## S21
+- title: Why doesn't Blender support writing in Arabic
+- publisher: Blender Forum
+- url: https://forum.blender.org/t/why-doesnt-blender-support-writing-in-arabic/45704
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: Arabic not shaped in 3D text, text nodes, sequencer text strips
+
+## S22
+- title: BLF Bidirectional Text and Complex Shaping (#100207)
+- publisher: Blender Projects
+- url: https://projects.blender.org/blender/blender/issues/100207
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: Blender displays text left to right only; shaping not built
