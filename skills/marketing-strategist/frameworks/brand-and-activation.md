@@ -68,6 +68,17 @@ registration" terms), 10% to tests. The skew toward reach follows the
 B2B finding and the sales cycle of 30 to 60 days; it is a judgment
 because the sample behind it is small [S31].
 
+## Tracking how the brand is perceived [judgment]
+
+Choose up to five two-ended scales that matter to the category (for
+example expert to friendly, traditional to modern). Write five end
+words or behaviours for each end, in Arabic and English. Each quarter
+read a sample of brand mentions, reviews and replies (100 or more, a
+model may score, a person checks 50) and place the brand on each
+scale; compare with two rivals. Relate the movement to results only
+across several quarters; mapping a brand type to an offer is unproven
+and must not be sold as a rule. Store themes, not people.
+
 ## Failure modes
 
 - Quoting 60/40 as if it applied to any campaign anywhere.

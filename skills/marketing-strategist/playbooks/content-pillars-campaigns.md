@@ -78,6 +78,9 @@ Each pillar answers a customer question and links to an offer. Ideas
 name an entry point and a KPI. A rival's feed could not use these
 pillars unchanged.
 
+Before commissioning, run the inventory and the backward calendar in
+[inventory and authorship](../frameworks/content-inventory-and-authorship.md).
+
 ## Failure modes
 
 - Pillars named after the client's departments. Fix: name them after

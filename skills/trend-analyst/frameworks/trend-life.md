@@ -61,6 +61,9 @@ Observable stages for a feed trend [judgment]:
   `passed`.
 - Fade: `passed`, with the reason.
 
+For a second axis (consumption against talk, four classes), see
+[consumption and talk](consumption-and-talk.md).
+
 ## Failure modes
 
 - Judging by one platform: a sound at Peak on TikTok can be at Seed on
