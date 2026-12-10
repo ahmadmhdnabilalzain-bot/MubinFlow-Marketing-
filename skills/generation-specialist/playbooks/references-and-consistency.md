@@ -122,6 +122,16 @@ step 7 above, so use the fewest that cover the shot.
    becomes a start: blur, a changed hand or a shifted label starts the
    next shot wrong.
 
+### Canonical references and accepted continuity
+
+Two kinds, never mixed up: canonical references (the sheet, the identity
+id, the client's picture) hold what never changes; the accepted last
+frame of the previous shot holds only where the next shot opens (pose,
+light, position). A chained shot is written from what the accepted shot
+really ended on, not from what the plan expected; record the observed
+ending in the row. For a hard change, name one carrier that stays fixed
+(a logo, a light source) and bridge it in two steps cut together.
+
 ### Light, lens and grade
 
 - One hour, one light direction, one lens family and one palette per

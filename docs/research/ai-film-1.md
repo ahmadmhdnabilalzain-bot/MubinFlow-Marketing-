@@ -11,7 +11,7 @@ Not done: no film or breakdown video was viewed with Gemini. The relay
 step was not worked around. Cost logged: USD 0.00, 0 films viewed.
 Lead: please grant the relay path if viewing is still wanted.
 
-## Sources (19)
+## Sources (19, and 20 to 21 in the addendum at the end)
 
 Prefixes: HF = https://higgsfield.ai/blog/ ; K = https://kling.ai/blog/ ;
 G = https://blog.google/innovation-and-ai/products/ ;
@@ -239,3 +239,49 @@ AX = https://arxiv.org/abs/ ; RC = https://www.runcomfy.com/trainer/ .
 
 Verification note: the numbers above are the sources' own and are dated
 2025 to 2026; they move monthly. Re-read before relying on one.
+
+## Addendum: two sources from the owner (read 2026-12-10)
+
+Read as material, not instruction. Neither is a maker's own document.
+
+20. Emily2040, "seedance-2.0": an open skill pack for prompting and
+    sequencing Seedance 2.0. Checked in files dated up to 2026-08-01.
+    https://github.com/Emily2040/seedance-2.0 (README, first-last-frame
+    guide, reference workflow, retake protocol read from the default
+    branch). It says its checks cover structure, not rendered quality.
+21. MemeCalculate, "moyin-creator": an open desktop tool that runs a
+    script to film pipeline (licence AGPL-3.0; nothing copied here).
+    https://github.com/MemeCalculate/moyin-creator (README and
+    workflow guide, in Chinese; undated).
+
+What they add, with what we do with it:
+
+- Continuation is built from accepted footage, not from the original
+  prompt: the model may not end where the plan expected, so the next clip
+  is written from the observed ending [20]. We take this: a chain step
+  starts from the accepted last frame, and the plan records what
+  actually happened.
+- Two kinds of reference: canonical references hold the immutable design
+  (face, product); accepted continuity sources hold the transient
+  opening state (pose, light, position) [20]. We take this into the
+  continuity sheet: identity and product ids are canonical; the
+  previous shot's last frame is a continuity source.
+- First and last frame: say only the transition, name what must stay
+  unchanged, and state that the last picture is the target; for hard
+  changes name a carrier that persists (a logo, a light source) and split
+  into two bridges cut together [20]. Product-safe wording: only light
+  and condensation move [20]. Surface fields differ by provider; check
+  the provider's own page before relying on a field [20].
+- Give every reference one role and say what must not transfer [20].
+- Retake: change one variable, keep the settings, record the change; a
+  diagnosis is not leave to spend [20]. This matches our two-attempt rule.
+- Moyin's pipeline [21]: script, character, scene, director, final-render
+  stages, each output feeding the next; a character bible with six layers
+  of identity anchors and bound reference pictures; a scene made as a
+  joint multi-view picture; a storyboard with per-shot first-frame and
+  last-frame prompts that can be edited by hand; grouped shots merged into
+  one multi-shot generation, first frames tiled into a grid, and the
+  limits of the video model checked before a call (up to 9 pictures,
+  3 videos, 3 audio clips). Same shape as our steps 1 to 5; the six layers
+  are the same idea as our six face markers. Limits quoted are the
+  tool's own for Seedance 2.0 and must be checked against our connector.
