@@ -2586,3 +2586,26 @@ The owner's words are in
   quality (4cm), is content for the owner's own website and brand,
   www.mubinflow.ae, once the build is done (4cg). The lead does not
   read or change the site before then.
+
+### 4co. Merge what is green without asking (owner, 2026-12-10)
+
+- **Owner's words**: "merge whatever is green and ready without asking
+  me".
+- **Meaning**: the lead merges every reviewed worker branch whose
+  checks pass into the integration branch, and the integration pull
+  request into `main` once its checks pass, without asking first.
+
+### 4cp. 25 reference accounts set the minimum standard (owner, 2026-12-10)
+
+- **Owner's words**: "these are references for the work which should
+  be the minimum standard for us" (25 Instagram accounts: sportswear,
+  tech, cars, coffee, food, real estate, law, jewellery, fitness,
+  venues, travel, designers and an agency), "they need to be checked
+  fully. not general browsing so that you understand what type of
+  capabilities i am expecting from the app".
+- **Decided by the lead**: each account is studied in full (data via
+  ScrapeCreators, pieces watched via the Gemini viewer, within stated
+  caps) in `docs/benchmarks/`. These are public reference accounts,
+  not clients, so the study names them; it links rather than copies
+  their work. The result becomes the app's minimum standard and feeds
+  the taste pack and the judges. Brief: `docs/briefs/benchmarks.md`.
