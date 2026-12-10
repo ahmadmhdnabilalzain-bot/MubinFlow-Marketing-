@@ -1,5 +1,5 @@
 {
- "note": "NVIDIA, 16 GB or more, cheapest first; US$ an hour, Secure Cloud (RunPod catalogue, 2026-12-10).",
+ "note": "NVIDIA, 16 GB or more, cheapest first; US$/h, Secure Cloud.",
  "gpus": [
   {
    "id": "NVIDIA RTX 2000 Ada Generation",
