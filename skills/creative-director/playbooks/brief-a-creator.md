@@ -102,6 +102,32 @@ counsel before acting.
    time; the agency does not post for them. Done when
    `review-decision` is dated and the permit record is attached.
 
+## Paid creator-to-camera brief
+
+Use when the creator's film will run as a paid ad (a partnership ad
+or the client's own account). It adds to the steps above.
+
+1. **Brief three to five creators on one angle.** Several voices give
+   the system distinct concepts, and one miss does not sink the test
+   [judgment]. Done when each creator has the same problem line.
+2. **Open on the problem** in the first three seconds [S77]; one
+   moment of use; the benefit in the creator's words, not the brand's.
+3. **Shoot vertical, burn in captions**, and keep the face and key
+   words clear of the platform interface zones (sizes and safe zones
+   in `platform-specs`). Captions help viewers who watch muted and
+   viewers who are deaf or hard of hearing [S83].
+4. **Offer variants:** comment-reply, podcast-clip and skit cuts of
+   the same take.
+5. **Claims.** The creator says only claims on the log; no result
+   promise they cannot show. The label and the paid-partnership tag go
+   in before the post ([disclosure](../../compliance/SKILL.md)).
+6. **No fake engagement.** The brief states no pods, no bought views
+   or comments, no follow and unfollow (see
+   [rejections](../frameworks/ad-rejections.md)). Done when the
+   contract says so.
+7. **Keep the raw files** and the consent, so the ad can be cut again
+   without a new shoot.
+
 ## Synthetic "creator" film
 
 A film where an AI-made person plays the creator, a spokesperson or a

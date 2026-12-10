@@ -29,14 +29,16 @@ calendar.
 4. **Find the idea** in the chosen territory. Write it as a headline
    and a device that repeats. Done when it passes the swap test and
    can run in a 6-second vertical, a static and a line of copy.
-5. **Build the executions by channel** ([platform-native
-   creative](../frameworks/platform-native-creative.md)): three
-   hero executions, a content system for ten more. Done when each
-   execution names format, language, hook and call to action.
+5. **Build the executions once** ([one piece, every
+   ratio](../frameworks/platform-native-creative.md)): three hero
+   executions, a content system for ten more. Each piece is made once
+   and published in every platform's size. Done when each execution
+   names format, language, hook, call to action and the ratios it
+   must survive.
 6. **Shape the story** for the lead film or series
    ([story structures](../frameworks/story-structures.md)).
 7. **Set the creative rules:** what is fixed (assets, voice, device)
-   and what flexes by channel and language. Done when a maker can
+   and what flexes by language. Done when a maker can
    tell which side a choice falls on.
 8. **Check the honest picture, rights and culture**
    ([honest picture](../frameworks/honest-picture.md),

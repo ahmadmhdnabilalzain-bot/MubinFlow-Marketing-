@@ -179,6 +179,8 @@ or older [S91]. Escalate (stop rules).
   and limits on outcome imagery apply (see the healthcare file).
   Meta allowing an image does not make it lawful. Apply the stricter.
 - Rule: pass the stricter of Meta, regulator and doctor sign-off.
+- Other risky formats (mock-ups, fake chats, review cards, timers, AI
+  people): [format screen](platform-ad-policies-meta-formats.md).
 
 ## 7. Under-18s
 

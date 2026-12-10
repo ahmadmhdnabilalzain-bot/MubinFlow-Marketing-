@@ -120,6 +120,8 @@ Rights, platforms and technology:
 - [Meta and Google ad policies](platform-ad-policies-meta-google.md) and
   [Google Ads and YouTube](platform-ad-policies-meta-google-more.md):
   read before building Meta, Google, Merchant Center or YouTube ads.
+- [Meta ad formats screen](platform-ad-policies-meta-formats.md): read
+  before a before-and-after, mock-up, review card, timer or AI-person ad.
 - [TikTok, Snapchat and LinkedIn ad policies](platform-ad-policies-other.md):
   read before building ads on those platforms.
 - [AI-generated content](ai-generated-content.md): read when any

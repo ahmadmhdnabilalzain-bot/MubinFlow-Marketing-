@@ -100,6 +100,10 @@ Frameworks:
   BAB. [Headlines](frameworks/headlines-hooks-ctas.md): a line or CTA.
 - [Claims](frameworks/specificity-proof-claims.md): read when a draft
   claims. [Claim research](frameworks/claim-research.md): source one.
+- [Static ad copy](frameworks/static-ad-copy-formats.md): read to write
+  statics, offers, review cards and founder notes.
+- [Copy refusals](frameworks/copy-rejections.md): read when a brief asks
+  for fake scarcity, fake reviews or invented reasons.
 - [Screen writing](frameworks/writing-for-screen.md): read for voice-over.
   [Kit patterns](frameworks/copy-patterns-at-scale.md): modular kits.
 - [Readability](frameworks/readability-scanning-microcopy.md): read for
