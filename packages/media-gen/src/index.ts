@@ -36,6 +36,15 @@ export { ELEVEN_PRICES } from "./prices-eleven";
 export { fetchHttp } from "./http";
 export { GEMINI_RELAY_ENV, geminiRelay, viaRelay } from "./relay";
 export { Sheet } from "./sheet";
+export {
+  ContinuitySheet, emptyContinuity, readContinuity,
+} from "./continuity";
+export type { Identity, Look, Subject } from "./continuity";
+export { planFilm } from "./film-plan";
+export type {
+  PlanOut, PlannedRef, PlannedShot, ShotIn,
+} from "./film-plan";
+export { splitTakes, toSheet } from "./film-chain";
 
 const sleepReal = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
