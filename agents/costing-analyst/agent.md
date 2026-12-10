@@ -1790,9 +1790,9 @@ tools:
         platform:
           type: string
           enum: [instagram, facebook, tiktok, x, youtube, linkedin, snapchat,
-            google-business-profile, meta-ads, tiktok-ads, google-ads,
-            linkedin-ads, snapchat-ads, x-ads, google-analytics, search-console,
-            tag-manager]
+            google-business-profile, threads, pinterest, meta-ads, tiktok-ads,
+            google-ads, linkedin-ads, snapchat-ads, x-ads, google-analytics,
+            search-console, tag-manager]
         tier:
           type: string
           enum: [lean, standard, ambitious]
@@ -2386,9 +2386,9 @@ tools:
         platform:
           type: string
           enum: [instagram, facebook, tiktok, x, youtube, linkedin, snapchat,
-            google-business-profile, meta-ads, tiktok-ads, google-ads,
-            linkedin-ads, snapchat-ads, x-ads, google-analytics, search-console,
-            tag-manager]
+            google-business-profile, threads, pinterest, meta-ads, tiktok-ads,
+            google-ads, linkedin-ads, snapchat-ads, x-ads, google-analytics,
+            search-console, tag-manager]
       required: [client, platform]
       additionalProperties: false
   - type: custom
