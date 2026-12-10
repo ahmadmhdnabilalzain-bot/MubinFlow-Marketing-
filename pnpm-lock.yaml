@@ -336,6 +336,19 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/edit-remote:
+    dependencies:
+      '@payroll/marketing-edit':
+        specifier: workspace:*
+        version: link:../edit
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/engine:
     dependencies:
       '@payroll/contract':
