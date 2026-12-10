@@ -2281,7 +2281,7 @@ The owner's words are in
   agents run on the session's own access; the app's own key is
   given at launch, in the production host's secrets.
 
-### 4bv. Editing: Blender on rented machines, paid by the hour (owner, 2026-12-10)
+### 4bv. Editing: Blender on rented machines, by the hour (owner, 2026-12-10)
 
 - **Pay per use, no licence** (owner). The editor is Blender,
   driven by code, on a graphics-card machine rented from RunPod
