@@ -80,6 +80,20 @@ class Steps(unittest.TestCase):
             self.assertFalse(st["ok"])
 
 
+class Agent(unittest.TestCase):
+    def test_requests_carry_a_named_agent(self):
+        seen = []
+        import urllib.request as u
+        orig = u.urlopen
+        u.urlopen = lambda req, timeout=0: seen.append(req) or R(
+            read=lambda: b"", __enter__=lambda s: s, __exit__=lambda *a: 0)
+        try:
+            runner.put("https://x/y", b"1")
+        finally:
+            u.urlopen = orig
+        self.assertEqual(seen[0].get_header("User-agent"), runner.UA)
+
+
 class SelfStop(unittest.TestCase):
     def test_deletes_the_pod_with_its_own_key(self):
         seen = []

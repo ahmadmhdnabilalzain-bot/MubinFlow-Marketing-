@@ -18,14 +18,20 @@ FINISH = "/app/blender/finish.py"
 GPU_FAIL = re.compile(r"Unable to initialize|libEGL|No GPU|GPU context", re.I)
 
 
+UA = "mf-runner/1"
+
+
 def get(url):
-    with urllib.request.urlopen(url, timeout=600) as r:
+    # Cloudflare refuses Python's default agent name (error 1010).
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=600) as r:
         return r.read()
 
 
 def put(url, data):
     req = urllib.request.Request(url, data=data, method="PUT")
     req.add_header("content-length", str(len(data)))
+    req.add_header("User-Agent", UA)
     urllib.request.urlopen(req, timeout=900).read()
 
 
@@ -90,6 +96,7 @@ def self_stop(env=os.environ, delete=None):
     base = env.get("RUNPOD_API_BASE", "https://api.runpod.io/v2")
     req = urllib.request.Request(f"{base}/pods/{pod}", method="DELETE")
     req.add_header("Authorization", f"Bearer {key}")
+    req.add_header("User-Agent", UA)
     try:
         (delete or urllib.request.urlopen)(req, timeout=60)
         return True
