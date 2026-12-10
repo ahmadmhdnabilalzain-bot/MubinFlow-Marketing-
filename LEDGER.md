@@ -2514,3 +2514,18 @@ The owner's words are in
   not cleared for client work. No client work runs before the build
   ends (4cg), so nothing waits on it now. Upgrading a plan spends
   money and stays the owner's decision.
+
+### 4ck. Confirm the app can serve a global brand (owner, 2026-12-10)
+
+- **Owner's words**: "i need a confirmation that this app will be
+  able to hand a client like "nike" and "starbucks" for example. this
+  is the type of confirmation i need", then "cause we have added all
+  the tools you asked me about earlier. so there is no reason not
+  to."
+- **Decided by the lead**: an enterprise readiness audit (what a
+  global brand's marketing, procurement, legal, security and media
+  teams require, each item Ready, Partly or Not yet) and two full
+  rehearsals of the client journey on fictional global brands (a
+  sportswear brand and a coffee chain), judged blind afterwards.
+  Real brand names stay out of the repository. Brief:
+  `docs/briefs/enterprise-readiness.md`.
