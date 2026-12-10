@@ -57,3 +57,6 @@ export * from "./figures-learning";
 export { marketingExpectedForPost } from "./toolhost-calendar";
 export { marketingFigureSteps } from "./orchestrator-figures";
 export * from "./compose";
+export * from "./intake-guard-secrets";
+export * from "./intake-guard-hold";
+export * from "./intake-guard-cost";
