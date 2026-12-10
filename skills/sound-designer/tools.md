@@ -66,8 +66,8 @@ brief; read the result.
   [sound rights](frameworks/sound-rights-and-consent.md)).
 - The adapter calls none of these yet (shared-pack gap); a person
   runs them in the app, or a signed plan line adds them. Judge the
-  output, never ship it raw: transcript check, fault table, a native
-  listener ([sheet](playbooks/native-listener-test.md)).
+  output, never ship it raw: transcript check, fault table, the attested-usage
+  voice test ([sheet](playbooks/native-listener-test.md)).
 - Other tools and hand-over lines: [tool map](frameworks/daw-and-tool-map.md).
 - EBU R 128 is read from the standard, not a summary. [S26]
 

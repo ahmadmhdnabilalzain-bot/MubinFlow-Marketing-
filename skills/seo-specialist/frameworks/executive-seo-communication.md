@@ -91,7 +91,8 @@ Silence reads as unawareness; panic reads as unprofessional. [judgment]
   report; keep it in plain language, in the client's language, and
   prepared for a person's release when it goes out under the agency's
   name.
-- Arabic reports need native review for tone and numerals.
+- Arabic reports pass the gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`) for tone and numerals.
 - Regulated clients (medical, tax): never promise outcomes; the
   headline avoids claims the regulator or the client's expert would
   not accept.

@@ -12,8 +12,9 @@ planning judgements, not benchmarks. [judgment]
   person); lighting assistant.
 - Talent (founder, staff, customers, creators); make-up and styling
   for people and food.
-- Editor and colourist; captioner (and a native Arabic checker);
-  sound mixer.
+- Editor and colourist; captioner (Arabic through the gulf-reader's
+  attested-usage check (`../gulf-reader/frameworks/attested-usage.md`)); sound
+  mixer.
 - Drone pilot with registration (see
   [permits-and-consent.md](permits-and-consent.md)).
 - The agent covers: concept, scripts, shot lists, call sheets,

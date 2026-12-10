@@ -9,10 +9,10 @@ answer is on record. You never write "listened" or "sounds fine".
 
 ## Who listens
 - A named person on the agency side who did not mix the spot: the
-  account lead or a producer; for a
-  broadcast spot also an Arabic speaker if the voice is Arabic (the
-  Arabic editor, or a native speaker the creative director names).
-- The client's approver listens too where the contract says so.
+  account lead or a producer; for a broadcast spot also the Arabic editor if the
+  voice is Arabic, with the voice test in the gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`) (Gemini transcript and
+  accent rating).
 - Name the person and the role in the review. "Someone" is not a
   route.
 

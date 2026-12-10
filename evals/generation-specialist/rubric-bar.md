@@ -12,7 +12,7 @@ competent, `3` senior.
   designer, Arabic editor named.
 - 3: senior tells: upscale last and lip sync before it; auto-captions a
   first pass with an Arabic person fixing them; AI rough cut proposed, the
-  editor decides; a native Gulf listener for the voice; disclosure line
+  editor decides; the attested-usage voice test for the voice; disclosure line
   and C2PA check as a step; a person releases; says it cannot watch motion
   or listen; plan holds only its own rows but names the others.
 

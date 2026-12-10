@@ -12,8 +12,9 @@ Run before every post. Each item passes or fails on evidence.
 
 ## Content
 
-- [ ] Caption in each language read by a native checker; no machine
-      translation left unreviewed.
+- [ ] Caption in each language passes the gulf-reader's attested-usage check
+      (`../../gulf-reader/frameworks/attested-usage.md`); no machine translation
+      left unreviewed.
 - [ ] First line or first second matches the approved hook, and the
       post keeps the promise of the hook; the approved case for
       attention is linked for this version.

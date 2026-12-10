@@ -114,7 +114,8 @@ next action. Keep surfaces apart; do not add impressions across them.
 - A deep link that fails when the app is not installed. Detect: manual
   test on a clean device.
 - Copying web copy into store keywords field in the wrong script.
-  Detect: Arabic listing keywords checked by a native reader.
+  Detect: Arabic listing keywords pass the gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`).
 
 ## Tools and how this agent gets the result
 
@@ -129,7 +130,9 @@ next action. Keep surfaces apart; do not add impressions across them.
 
 Cluster "cold brew bags Dubai": primary surface web results and
 marketplace; secondary TikTok search. Term sheet fixes "drip bags" vs
-"pour-over bags" in English and the Arabic equivalent checked by a
-native reader. Product page and video how-to share the term; TikTok
+"pour-over bags" in English and the Arabic equivalent attested by the
+gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`). Product page and video
+how-to share the term; TikTok
 captions use it; the marketplace title uses it; one report line per
 surface; no app is involved, so Step 3 is skipped.

@@ -26,8 +26,9 @@ the Gulf reader and [uae-market](../uae-market/SKILL.md).
   proves the claim.
 - Generic expatriate model casting. Does: cast faces from the
   audience; vary nationality and age with care.
-- Formal Arabic voice-over on a youth product. Does: the dialect the
-  brief names, checked by a native reader.
+- Formal Arabic voice-over on a youth product. Does: the dialect the brief
+  names, passing the gulf-reader's attested-usage check
+  (`../gulf-reader/frameworks/attested-usage.md`).
 
 ## When a cliché is right
 

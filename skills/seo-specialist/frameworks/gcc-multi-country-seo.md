@@ -56,7 +56,9 @@ recommended. [S41]
   Gulf Arabic differs by country in words for the same service, and
   search habits differ by platform and device [judgment]. Use
   Search Console by country, the keyword tool with the country set,
-  and native review ([keyword research](../playbooks/keyword-research.md)).
+  and the gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`) ([keyword
+  research](../playbooks/keyword-research.md)).
 - Check Arabizi and English terms per country.
 - Prices, currency (AED, SAR, KWD, QAR), units, date and phone
   formats per version; markup (`priceCurrency`) matches the page.
@@ -102,6 +104,7 @@ line per market. Do not blend markets. [S41]
 The founder wants Saudi sales. The UAE site has partial Arabic. Rule:
 finish Arabic first, then one `/sa/` folder only after Omar confirms
 delivery times and prices in SAR; hreflang `ar`/`en` stay region-free
-until the Saudi pages differ; keyword research done by country; a
-named native reviewer for Arabic copy; legal review of promotions
-by the client's counsel before launch.
+until the Saudi pages differ; keyword research done by country; the
+gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`) for Arabic copy; legal review
+of promotions by the client's counsel before launch.

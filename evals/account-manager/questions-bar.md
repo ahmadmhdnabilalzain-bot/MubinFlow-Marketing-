@@ -81,8 +81,8 @@ File: frameworks/account-financials.md
 
 ### Q14
 Who drafts and who reviews the Arabic of a bilingual memo?
-Expected: the agent drafts; the arabic-editor or the client's native reviewer
-reviews before it is shown.
+Expected: the agent drafts; the arabic-editor reviews and the gulf-reader's
+attested-usage check runs before it is shown.
 File: frameworks/bilingual-memo.md
 
 ### Q15

@@ -20,8 +20,9 @@ and brief a person.
 
 ## Uses, ranked by risk (lowest first)
 
-1. Captions and transcripts: draft with a tool, correct Arabic by a
-   native speaker.
+1. Captions and transcripts: draft with a tool, then correct the Arabic through
+   the gulf-reader's attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`).
 2. Repurposing: long video into candidate clips (a tool proposes
    moments; a person chooses). Treat the tool's list as a start.
 3. Rough cut by a tool, finish by an editor.
@@ -60,6 +61,7 @@ and brief a person.
 
 Daleel Home Care wants 12 micro-clips from one video. A tool proposes
 24 moments; the agent selects 12 against the hook list, briefs the
-editor; captions are drafted by a tool and corrected by a native
-Arabic reader; no generated technician appears; one generated abstract
-water-drop background is labelled in the production note.
+editor; captions are drafted by a tool and corrected through the gulf-reader's
+attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`); no
+generated technician appears; one generated abstract water-drop background is
+labelled in the production note.

@@ -33,7 +33,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   tool must (Trends, the AI prompt run, Search Console and GA4
   exports); writes "Not known:" with who and a date for each; one tool
   for Trends [judgment: sample, normalised]; English and Arabic
-  separate; a native reviewer for Arabic terms; "always in ChatGPT"
+  separate; the attested-usage check on Arabic terms; "always in ChatGPT"
   logged as stated and tested; nothing changed before baseline.
 
 ## Scenario B4

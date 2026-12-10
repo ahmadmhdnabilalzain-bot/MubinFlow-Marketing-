@@ -58,7 +58,7 @@ was changed**.
   duration ladder rather than defaults.
 * **Arabic and bilingual titles:** Live right-to-left text set by a
   proper type engine, tracked Arabic logo lockups, numerals per the
-  client sheet, and an Arabic reader's check, never model-drawn letters.
+  client sheet, and the attested-usage check, never model-drawn letters.
 * **Nuke and Fusion/Resolve node work:** Building node graphs with
   clean plates, deep or multi-pass inputs and reusable gizmos or
   macros, handing off to Resolve for grade and delivery.

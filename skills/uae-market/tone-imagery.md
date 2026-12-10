@@ -15,8 +15,10 @@ briefs. The reasons are in [culture and values](culture.md).
   colours; mention "National Day offers" in text. Reason: the flag
   rule sits in [compliance](../compliance/SKILL.md) [judgment].
 - Wrong: machine-translated Arabic with reversed punctuation. Right:
-  Arabic written for the Gulf reader, set right-to-left, checked by a
-  native speaker [judgment]. See [languages](languages.md).
+  Arabic written for the Gulf reader, set right-to-left, passing the
+  gulf-reader's attested-usage check
+  (`../gulf-reader/frameworks/attested-usage.md`) [judgment]. See
+  [languages](languages.md).
 - Wrong: ruler portrait as a sales hook. Right: a generic skyline.
   Reason: official portraits carry guidelines on use [S52]; the rule
   is in [compliance](../compliance/SKILL.md).
@@ -34,4 +36,5 @@ briefs. The reasons are in [culture and values](culture.md).
 ## Done when
 
 Every asset passes: no flag, no portrait, no alcohol, modest dress,
-date status stated, Arabic checked by a native reader.
+date status stated, Arabic through the gulf-reader's attested-usage check
+(`../gulf-reader/frameworks/attested-usage.md`).

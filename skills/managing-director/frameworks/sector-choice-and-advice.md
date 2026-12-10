@@ -68,9 +68,10 @@ What the Managing Director leads on, with the playbook for the craft:
 4. **Clienteling.** The advisor's list is the highest-value channel;
    the agency supplies content, consent rules and measurement, not the
    relationship.
-5. **Arabic quality.** Luxury Arabic is written, not translated; use
-   the native review step ([Arabic and GCC leadership](
-   arabic-and-gcc-leadership.md)).
+5. **Arabic quality.** Luxury Arabic is written, not translated; run the
+   gulf-reader's attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`) ([Arabic and GCC
+   leadership](arabic-and-gcc-leadership.md)).
 6. **Fee shape.** Retainer with a production budget; avoid volume-based
    fees; margin 55% or more is realistic because senior time is
    heavy; price it that way. [judgment]

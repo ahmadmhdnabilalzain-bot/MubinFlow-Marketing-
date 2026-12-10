@@ -56,9 +56,11 @@ terms and the production steps.
 
 - Record in a quiet, soft room (a wardrobe or a car works); mic 15
   to 20 cm from the mouth with a pop filter. [judgment]
-- Script in the language of the viewer; for Arabic voice-over use a
-  native speaker; MSA suits formal and explainer work, Khaleeji
-  suits retail and local services; check by audience. [judgment]
+- Script in the language of the viewer; for Arabic voice-over run the
+  gulf-reader's attested-usage check
+  (`../gulf-reader/frameworks/attested-usage.md`) on the script and the take;
+  MSA suits formal and explainer work, Khaleeji suits retail and local services;
+  check by audience. [judgment]
 - Always get a signed voice consent form and fee terms; a recording of a
   person's voice is personal data.
 

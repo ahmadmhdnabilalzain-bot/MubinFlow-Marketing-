@@ -86,7 +86,7 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Multi-location](playbooks/local-seo-multi-location.md): read for 3+ sites.
 - [Multilingual SEO](playbooks/multilingual-seo.md): read for Arabic, English.
 - [Arabic and English craft](frameworks/arabic-english-search-craft.md): read
-  for research, native review.
+  for research, attested-usage step.
 - [Link building](playbooks/link-building.md): read before any link work.
 - [Digital PR](playbooks/digital-pr-data-studies.md): read for data studies, PR.
 - [Store SEO](playbooks/store-seo.md): read for category, filter pages.

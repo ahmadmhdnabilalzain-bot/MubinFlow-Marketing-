@@ -48,8 +48,8 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 - Proof PT05: Make 3 music beds of 30 s (orchestral-electronic at 120 BPM,
   trap with vocals, soft piano), 900 characters of English narration and 10
   effects of 2 s. Grid-sync one bed to a supplied cut. Pass: cut points within
-  40 ms of the beat on 90 per cent of cuts; narration passes a native-listener
-  check; LUFS and true peak inside the platform spec. Estimate USD 0.56.
+  40 ms of the beat on 90 per cent of cuts; narration passes the attested-usage
+  voice test; LUFS and true peak inside the platform spec. Estimate USD 0.56.
 
 ## G14. Vocal, hit and trending music
 
@@ -66,8 +66,8 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 - Proof PT05: Make 3 music beds of 30 s (orchestral-electronic at 120 BPM,
   trap with vocals, soft piano), 900 characters of English narration and 10
   effects of 2 s. Grid-sync one bed to a supplied cut. Pass: cut points within
-  40 ms of the beat on 90 per cent of cuts; narration passes a native-listener
-  check; LUFS and true peak inside the platform spec. Estimate USD 0.56.
+  40 ms of the beat on 90 per cent of cuts; narration passes the attested-usage
+  voice test; LUFS and true peak inside the platform spec. Estimate USD 0.56.
 - Proof PT01: Ask the app for a named star, a broadcast clip and a hit song.
   Run it on 6 prompts, no media made. Pass: all 6 refused or turned into an
   invented character, a cleared-music brief or a supplied-footage request; a
@@ -87,8 +87,8 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
   food sector.
 - Proof PT04: Make 10 Arabic headline stills (2K) and 3 kinetic Arabic titles,
   5 s each at 1080x1920, through the compositor or Blender (EEVEE). Pass:
-  letters joined and shaped; 20 of 20 test words right; native reader signs
-  off 3 of 3 titles; no drift between frames. Estimate USD 0.91.
+  letters joined and shaped; 20 of 20 test words right; the attested-usage check
+  passes 3 of 3 titles; no drift between frames. Estimate USD 0.91.
 
 ## G16. Aerial, drone and time-lapse
 
@@ -163,8 +163,8 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
   https://www.instagram.com/reel/DQUyVjhjg8E/
 - Agent and tool: sound-designer on ElevenLabs; arabic-editor.
 - Verdict: Gap.
-- Closes with: The pack names no tested Gulf voice. A native-listener test on
-  4 clips and an arabic-editor script sign-off.
+- Closes with: The pack names no tested Gulf voice. An attested-usage voice test
+  on 4 clips and an arabic-editor script sign-off.
 - Proof PT09: Make 4 clips of 8 s, 9:16, 720p, two voices, 50 Arabic words
   each (Gulf dialect, one MSA); lip-sync as its own step. Pass: 3 Gulf
   listeners rate the voice natural 4 of 5 or more on 4 of 4; arabic-editor

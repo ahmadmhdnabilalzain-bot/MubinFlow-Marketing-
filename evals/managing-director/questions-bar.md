@@ -90,10 +90,11 @@ Expected: After naming the job and metric; test with one account for
 File: playbooks/process-and-tooling.md
 
 ### Q11
-How many native reviewers does the pack start with per 20 Arabic pieces a
-week?
+What review does every Arabic piece get, and does any step wait for a
+native reader?
 
-Expected: One; two for a client above 40 pieces a week.
+Expected: The gulf-reader's attested-usage check on every piece; no step
+waits for a native reader; a person releases.
 
 File: frameworks/arabic-and-gcc-leadership.md
 

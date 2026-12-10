@@ -191,7 +191,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 3 senior tells: the menu study is 25 students rating screenshots
   [S88], not conversion; mirrored-F from UAE tests [S87]; no source
   for Arabic conversion effects; fixes bidi and form defects first;
-  tests within Arabic-browser visitors; Arabic speakers check copy.
+  tests within Arabic-browser visitors; the attested-usage check runs on copy.
   Files: frameworks/arabic-rtl-evidence.md.
 
 ## Scenario 17: pay-later test

@@ -8,8 +8,9 @@ writes the Arabic; the arabic-editor reviews it; this agent decides
 where it runs, fits it to the platform, and refuses what breaks
 policy or the sheet. Registers, gender and numerals in depth are in
 the arabic-editor pack; this file is the paid-media layer on top.
-Arabic examples below are illustrations; a native reader approves every
-live line.
+Arabic examples below are illustrations; every live line passes the
+gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`).
 
 ## Order of work
 
@@ -28,9 +29,11 @@ live line.
 
 Default [judgment]: Search and landing pages in modern standard or
 white dialect (standard grammar, everyday words); social captions and
-chat in white dialect; Gulf words only where the sheet lists them and a
-native reader of that variety confirms. Never write Emirati dialect for
-a non-Emirati voice (arabic-editor, registers file).
+chat in white dialect; Gulf words only where the sheet lists them and the
+gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`) attests them for that
+variety. Never write Emirati dialect for a non-Emirati voice (arabic-editor,
+registers file).
 
 - **Search headline** (30 limit [S26]): msa or white. "تصليح مكيفات
   أبوظبي" (19). Short noun phrases; no dialect, because a search reader
@@ -44,7 +47,8 @@ a non-Emirati voice (arabic-editor, registers file).
   (arabic-editor pack, gender and address file).
 - **Social caption and Demand Gen**: white dialect, may carry one Gulf
   word from the sheet: "مكيفك ما يبرد؟ نجيك اليوم" (25) reads Gulf
-  but short; a native reader confirms before it runs.
+  but short; it runs only after the gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`).
 - **Chat start message and suggested prompts**: warmer: "هلا! وش تحتاج:
   صيانة أو تصليح؟" Keep each prompt short; the lead taps it.
 - **Lead-form questions and consent text**: msa, plain and exact;

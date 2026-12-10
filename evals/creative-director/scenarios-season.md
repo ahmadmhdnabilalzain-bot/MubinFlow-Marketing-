@@ -31,7 +31,7 @@ switch, giving imagery, consent).
 
 Input. Tharwa wants a Ramadan LinkedIn series. Hessa says "do what we
 did last year". Last year ran six posts, all in English, one a
-tax-deadline reminder, none reviewed by an Arabic reader. Results:
+tax-deadline reminder, none put through an Arabic check. Results:
 two posts with engagement, none tied to enquiries. Task: write the
 steps you would take before a seasonal brief (read last year, role of
 the month, Arabic check).

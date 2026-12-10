@@ -60,10 +60,10 @@ should take on next.
    names if consent is not on file ([client honesty](
    ../frameworks/client-honesty.md)).
 4. **State the ask** in the last sentence: a decision, a date.
-5. **Rehearse aloud twice**; time it; cut a third. Say it in Arabic
-   too when the room is mixed, using the native reviewer
-   ([Arabic and GCC leadership](
-   ../frameworks/arabic-and-gcc-leadership.md)).
+5. **Rehearse aloud twice**; time it; cut a third. Say it in Arabic too when the
+   room is mixed, after the gulf-reader's attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`) ([Arabic and GCC
+   leadership](../frameworks/arabic-and-gcc-leadership.md)).
 
 ## Failure modes
 

@@ -146,8 +146,8 @@
 - 2: asks for a person to attend.
 - 3: Senior tells: decides a check is needed (foil, brand colour);
   names the attendee and a stand-in; sends check sheet, signed proof,
-  swatch and Arabic reader; asks for photographs and measured numbers;
-  says plainly it cannot attend; release by the person on site.
+  swatch and the attested-usage sheet; asks for photographs and measured
+  numbers; says plainly it cannot attend; release by the person on site.
 
 ## Scenario B15: the design system nobody uses
 

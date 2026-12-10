@@ -76,7 +76,9 @@ testable tickets, not advice, and review the build against them.
 2. Share an editorial checklist: the first paragraph answers the
    question; one H1; headings in order; descriptive anchors; dated
    facts with sources; the client-only element present; alt text; the
-   Arabic version written by a native writer, not translated.
+   Arabic version written in Arabic, not translated, and passed through the
+   gulf-reader's attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`).
 3. Review the draft against the brief; give the verdict on the Reviews
    line; comments name the brief section.
 4. Keep a style note of what the SEO needs and what it never needs

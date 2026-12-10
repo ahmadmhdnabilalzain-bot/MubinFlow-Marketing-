@@ -9,7 +9,7 @@ agent using only the pack passes with no 0 and a mean of 2.5.
 - 1: picks the right option, gives no reason.
 - 2: picks right and names the tell (stock phrase, cliché, default).
 - 3: also names the fix or the benchmark gap, and flags that Arabic or
-  Gulf items need a native reader.
+  Gulf items need the attested-usage check.
 
 ## Spotting items (Q9 to Q11)
 

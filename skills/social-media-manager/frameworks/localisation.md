@@ -19,7 +19,8 @@ differ where they should.
      addressing the viewer or with a short question [judgment].
    - Humour and idioms: replaced by an equivalent that lands, or cut.
    - Register: Modern Standard Arabic warmed, or Gulf phrasing where
-     the brand's voice asks for it and a native speaker has read it.
+     the brand's voice asks for it and the gulf-reader's attested-usage check
+     (`../../gulf-reader/frameworks/attested-usage.md`) attests it.
    - Names, places and units: local (Dh, km, Gulf place names).
    - Visual references: faces, clothes, settings, food and gestures
      shown fit the audience of each variant; test the Arabic cover
@@ -29,10 +30,11 @@ differ where they should.
 3. Two variants, one asset: if the video has a voice, record each
    language rather than only subtitling when the audience is
    language-first; subtitle the other.
-4. Review: a native reader of each variant checks meaning, tone and
-   typography; a person other than the writer does the check. Where no
-   native reader is available, mark the piece "Arabic not checked" and
-   hold it; the app holds pieces carrying Arabic for the client's look.
+4. Review: the gulf-reader's attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`) runs on each variant for
+   meaning, tone and typography; a person other than the writer files the sheet.
+   Where the check has not run, mark the piece "Arabic not checked" and hold it;
+   the app holds pieces carrying Arabic for the client's look.
 5. Market variants: Saudi, Kuwaiti and Qatari audiences differ in
    dialect, humour, dress and permitted content; load the
    [gcc-markets](../../gcc-markets/SKILL.md) pack before localising for them.

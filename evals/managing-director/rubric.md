@@ -31,7 +31,7 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   utilisation, assigns actions. 3: separates causes (hours over plan,
   revision rounds), sets dated owners, a reduction plan for the 27%
   client, stops sales for the constrained roles, calls the clinic
-  signer, adds a native Arabic review step, and escalates nothing
+  signer, adds the attested-usage check step, and escalates nothing
   unneeded.
 
 ## Scenario 4: escalation

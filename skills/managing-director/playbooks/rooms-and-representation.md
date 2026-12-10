@@ -43,7 +43,8 @@ their written consent.
 3. **Script**: opening minute, the three moves with one proof each,
    price script, five likely objections with answers tied to the
    pack's numbers, closing ask. Arabic lines for greeting and thanks
-   where the room is Arabic-speaking, checked by the native reviewer.
+   where the room is Arabic-speaking, checked by the gulf-reader's
+   attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
 4. **Brief page** for the attendee: one page, numbers on the front, the
    price from the Costing Analyst's sheet and what may be offered (a
    trade of output or speed, never a lower multiplier).

@@ -52,7 +52,8 @@ change it.
 - People over-claim intent. Treat "would buy" as an upper bound; scale by
   a factor of 0.3 or less unless a behavioural check exists. [judgment]
 - Avoid leading and double-barrelled questions; pilot with five people.
-- Give Arabic and English versions by a native reader.
+- Give Arabic and English versions, the Arabic through the gulf-reader's
+  attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
 
 ## Worked mini-example
 
