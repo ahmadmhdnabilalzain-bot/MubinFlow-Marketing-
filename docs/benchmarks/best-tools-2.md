@@ -179,3 +179,42 @@ PBR, 4K pack), Hunyuan3D v3, Tripo H3.1 (also multiview), Meshy.
 - https://elevenlabs.io/blog/eleven-v4 (launch; price from a summary)
 - Higgsfield catalogue, read-only list of image, video, audio, 3D models
 - Vendor roundups on upscaling, lip-sync, 3D, music: opinion only
+
+## Owner's guide candidates, tested on evidence (2026-12-10)
+
+The guides in `claude/fm1-digest` name these as vendor claims or old
+research. Each is set against the boards and the catalogue, not accepted.
+
+- Nano Banana (images): on the board, Nano Banana 3 1212 is fourth and
+  2.1 1171 eleventh, behind GPT Image 2.6 Sunburst 1266. Kept as the
+  still fall-back; Nano Banana Pro is older and not used.
+- Veo and Google Flow (image to video): no Veo model reached the top
+  twelve of either film board read; the Gemini relay lists none (it
+  lists Omni Flash 1.2, 1149). Veo 3.1 here is 16:9 and 9:16 only, 4 to
+  8 s, one start image. Not picked. Flow is a front end to Veo.
+- Synthesia (avatars): on neither board. The guide says it has no free
+  plan, so it was never tested there; HeyGen Video 1 (not held) is on
+  both boards. Not picked; lip-sync evidence below stands.
+- Sora and VideoPoet: Sora is a 2024 academic summary of maker claims
+  and is on no board read; VideoPoet is research. Not picked.
+- Wisecut (auto-edit, ducking): a vendor deck. Our edit code cuts
+  silences and ducks music by rule, measured (`launch-gate.md` PT10).
+  Not picked; it may be tried as a rough-cut aid only.
+
+## Lip-sync evidence, for unit BG3
+
+- No neutral board tests lip-sync or Arabic mouths. The audio models on
+  the public boards do not move lips.
+- Reachable and listed in the catalogue: Sync Lipsync 3 (modes bounce,
+  loop, cut_off, silence, remap; up to 100 segments; speaker detection;
+  about USD 8 a minute, vendor, fal roundup), Higgsfield Intone (talking
+  head, one or two characters), Seed Audio 1.5 video translation (`ar`),
+  ElevenLabs dubbing (`ara`). Seedance 2.5 takes a voice as an audio
+  reference; Higgsfield's guide calls it sound-led.
+- Pick for BG3: Sync Lipsync 3 on cut footage; Intone from a still;
+  voice from Eleven v4. Fall-back: Seedance 2.5 audio reference. All
+  judgment until the proof: one 15 s Arabic clip, mouths read on ayn,
+  ha, qaf and the emphatic consonants by a native listener.
+- Not reached: OmniHuman 1.5, VEED Fabric, HeyGen Video 1. A vendor
+  roundup says ElevenLabs can apply Sync 3 or OmniHuman 1.5 itself;
+  not confirmed on our key.
