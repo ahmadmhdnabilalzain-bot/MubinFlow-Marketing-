@@ -31,7 +31,9 @@ the estimate comes from the host per exact request.
   default image model. Quality auto to max (default low); 1k, 2k, 4k;
   background auto, opaque, transparent; batch 1 to 4; output png, jpeg,
   webp, gif, svg; up to 16 references; 15 ratios incl. 4:5, 9:16, 21:9.
-- GPT Image 2.6 Flare: same fields; only when asked for by name.
+- GPT Image 2.6 Flare: same fields; by the host only when asked for by
+  name. This pack does not use it: it ranks below Sunburst (1227 against
+  1266 on the text to image board).
 - Nano Banana 3: 1k to 8k; png, jpg, webp, svg; transparent background;
   up to 14 images with a mask (white edits, black keeps), or up to 10
   reference videos with no mask; batch 1 to 4; ratios to 4:1 and 1:8.
@@ -52,12 +54,13 @@ the estimate comes from the host per exact request.
 
 - Seedance 2.5: modes t2v, omni_reference, video_edit, video_extension; 4
   to 30 s (default 5); 480p to 4k (default 720p); audio on by default;
-  draft flag (480p, finalised within seven days, billed full length);
+  a draft flag exists; this pack does not use it (4db);
   start and end images in omni_reference only; up to 30 images, 10 videos,
   10 audio files; ratios 21:9 to 9:16 and auto.
-- Seedance 2.5 Flash: same modes; 480p, 720p only; 10 images, 5 videos, 5
-  audio. Seedance 2.0 (4 to 15 s, 9 images, 3 videos, 3 audio; std and
-  fast modes) and 2.0 Mini (480p, 720p) are also listed.
+- Seedance 2.5 Flash (not used, 4db): same modes; 480p, 720p only;
+  10 images, 5 videos, 5 audio. Seedance 2.0 (4 to 15 s, 9 images,
+  3 videos, 3 audio; std and fast modes) and 2.0 Mini (480p, 720p) are
+  also listed.
 - Kling 4.0: text, image, reference, edit modes; 3 to 30 s; 720p to 4k;
   HDR option at 1080p or 4k; up to seven element ids; up to 10 images.
   Kling 4.0 Flash: 720p, 3 to 20 s. Kling 3.0 and Omni variants, Kling 3.0
@@ -80,6 +83,18 @@ the estimate comes from the host per exact request.
   with the people in photos; consent first), Ad Multiplier (hook or CTA
   only, or whole recreate, 4 to 30 s source) [S31].
 
+## Where each model stands (boards, 2026-12-10, 4db)
+
+From `docs/benchmarks/best-tools.md`. Elo from Artificial Analysis.
+- Pictures: GPT Image 2.6 Sunburst 1266; Nano Banana 3 1212; Nano
+  Banana 2.1 1171. Editing: GPT Image 2.6 Sunburst 1211; Seedream 5.5
+  1157.
+- Film, image to video: MAGI-2 1162, Seedance 2.5 1160 (tied); Kling 4.0
+  1140. Text to video: Wan 3.0 1171, Seedance 2.5 1150, Kling 4.0 1144.
+- Speech: Eleven v4 1341 and Turbo 1347, tied with the top (1355).
+- The catalogue calls MAGI-2 "lower-cost": judged here on its board row.
+- Not in the catalogue read: Agnes, Utopai X, Boreal-H3, HeyGen Video 1.
+
 ## Conflicts between this table and other pack files
 
 - Resolved 2026-12-10: `choose-the-model.md` and the examples now route
@@ -98,6 +113,8 @@ the estimate comes from the host per exact request.
 
 ## Change log
 
+- 2026-12-10: best-model pass (4db); draft and Flash rows marked not
+  used; board standing added.
 - 2026-12-10: picture routing re-read against the purpose lines; the
   Nano Banana 2.1 conflict closed [S42].
 - 2026-12-10: first table, from the host catalogue [S31]. Not read: the
