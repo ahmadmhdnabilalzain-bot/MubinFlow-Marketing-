@@ -1,0 +1,48 @@
+# Creator-style handheld, selfie and POV footage
+
+Verdict: **Route with a limit**
+
+Gap code: G11 (`capability-gaps-2.md`). No media was generated for this note:
+every fact comes from free reads, dated 2026-12-10. People in a piece are AI
+characters, never a named real person (LEDGER 4cq).
+
+## Route
+
+- Tool and model: Higgsfield, Seedance 2.5 in `omni_reference` mode, 9:16,
+  720p, 8 s, `generate_audio` on. Draft at 480p first (`draft` true, finalise
+  within seven days).
+- Inputs from the client: the product or shop front photographs (3 angles) and
+  the logo. The character is ours: one invented character sheet (see G18/G04
+  route in GC1).
+1. Make the character sheet and put it, with the product photographs, in
+   `image_references`; the first frame is `start_image`.
+2. Prompt in phone language: "handheld phone footage, slight shake, front
+camera, natural window light, no stabilisation", one action per 8 s.
+3. Make 3 attempts at 480p draft, finalise the best at 720p; deflicker with
+the catalogue tool `video_deflicker` if the grain pulses.
+4. Add phone grain and a light shake in the compositor, not in the prompt, so
+every clip matches.
+- Limit, said plainly: hands holding a phone, and the phone screen itself, are
+  the weak point. Keep the phone out of shot (the camera is the phone), show
+  hands only on the product, and cut away when a hand warps. The look will
+  read as "AI creator video", not as a shot on a real phone.
+- If a client needs real phone footage, they film it; we edit it. That is
+  always available.
+
+## Evidence
+
+- Higgsfield catalogue, Seedance 2.5 entry, read 2026-12-10 (listing above):
+  reference, start-image and draft modes exist with the audio option.
+- The Marketing Studio model in the same catalogue is built for UGC, unboxing
+  and product-review ads from an avatar, 12 to 15 s, 9:16. It is a second
+  route for creator-style ads with one product.
+- A dated public sample at the needed quality has not been viewed. The proof
+  test PT15 is the first look.
+
+## Cost per piece
+
+- Seedance 2.5 8 s at 720p: about USD 2.74 a clip; with 2 extra attempts about
+  USD 8 a keeper at the draft-then-final pattern (drafts at 480p are cheaper;
+  quote with `/estimate` before the run).
+- Marketing Studio route: credits quoted by `estimate_video_cost`, not read
+  here.

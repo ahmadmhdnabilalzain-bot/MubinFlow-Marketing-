@@ -1,0 +1,35 @@
+# Long films of 60 s or more
+
+Verdict: **Route with a limit**
+
+Gap code: G19 (`capability-gaps-2.md`). No media was generated for this note:
+every fact comes from free reads, dated 2026-12-10. People in a piece are AI
+characters, never a named real person (LEDGER 4cq).
+
+## Route
+
+- Tool: Seedance 2.5 makes up to 30 s in one call and has `video_extension`
+  (forward or backward) and 4 to 30 s durations. Edit 2 to 4 pieces to reach
+  60 s in the film-editor.
+- Inputs from the client: a script, the character or product photographs, and
+  approval of a storyboard of 8 shots.
+1. Write the storyboard and make a still for each shot.
+2. Make each shot of 8 to 15 s from its still and the character sheet.
+3. Add narration (ElevenLabs) and a bed (G14); cut on the beat.
+4. Upscale from 720p to 1080p in the edit with the catalogue upscale tools
+(Topaz, Bytedance upscale).
+- Limit: one character holds across 8 shots, not across a long single take.
+  Cost grows in a straight line with length; we offer 30 to 60 s as the
+  standard and 60 s or more as a quoted extra.
+
+## Evidence
+
+- Higgsfield catalogue: Seedance 2.5 durations 4 to 30 s and the extension
+  mode; Topaz and Bytedance upscalers are listed (read 2026-12-10).
+- No public 60 s sample at this quality was viewed. PT18 is the first look.
+
+## Cost per piece
+
+- 60 s of Seedance 2.5 at 720p: about USD 20.60 for one pass; with 1.5
+  attempts per keeper about USD 31; plus upscale. The plan estimate is USD
+  36.35.
