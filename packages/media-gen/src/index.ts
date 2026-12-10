@@ -217,3 +217,9 @@ export type { Registry } from "./lock-registry";
 export { judgeStress, stressPlan } from "./lock-stress";
 export { lockGate } from "./lock-gate";
 export type { GateOut } from "./lock-gate";
+export { checkRules } from "./rules-check";
+export { RULES_TABLE } from "./rules-data";
+export type {
+  ModeRule, ModelRules, RuleBreak, RulesFields, RulesMedia,
+  RulesRequest, RulesVerdict,
+} from "./rules-types";
