@@ -32,6 +32,14 @@ the brief: no known person.
   test. UAE rules on use of likeness are in `skills/compliance`.
 - Nothing to generate; no route depends on a model.
 
+## Samples viewed (2026-12-10)
+
+None viewed.
+
+Result: Nothing is generated on this route: it is a rule and a process
+(invented character, or supplied and signed footage, or text quotation). No
+sample applies. Evidence is the rules page and PT01.
+
 ## Cost per piece
 
 - Route A: character sheet about USD 0.30. Route B: edit time only. Route C:

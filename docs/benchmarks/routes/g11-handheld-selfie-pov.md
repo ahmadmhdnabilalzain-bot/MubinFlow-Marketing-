@@ -39,6 +39,32 @@ every clip matches.
 - A dated public sample at the needed quality has not been viewed. The proof
   test PT15 is the first look.
 
+## Samples viewed (2026-12-10)
+
+- Each sample was watched or heard by Gemini 3.8 Flash at low resolution
+  through the relay (viewing only); the lead reads Gemini as a second pair of
+  eyes, not a native judge. Faults are Gemini timestamps.
+
+- Link:
+  https://cdn.higgsfield.ai/marketing-studio-v2-ugc/
+  5a9ba7c1-144b-4158-8582-47548837dd85.mp4
+  Shows: Higgsfield Marketing Studio UGC preview, handheld retail shot, spoken
+  line.
+  Meets the bar: Yes, partly (4 of 5). Read as real handheld phone footage;
+  hands and product stable; mouth matched. This is the only sample that clears
+  the bar.
+- Link:
+  https://cdn.higgsfield.ai/marketing-studio-v2-ugc/
+  0307d62d-efd8-4906-9162-be99158d25fb.mp4
+  Shows: Same product, kitchen selfie with a protein bag.
+  Meets the bar: No (2 of 5). Product label text came out garbled (00:00 to
+  00:06) and the resting hand deformed on the pack (00:02 to 00:05). So
+  packaging text must be composited from the client plate.
+
+Result: One of two official UGC samples clears the bar. Verdict stays Route
+with a limit; the limit is packaging text and hands on the product, so labels
+are always composited from the plate.
+
 ## Cost per piece
 
 - Seedance 2.5 8 s at 720p: about USD 2.74 a clip; with 2 extra attempts about

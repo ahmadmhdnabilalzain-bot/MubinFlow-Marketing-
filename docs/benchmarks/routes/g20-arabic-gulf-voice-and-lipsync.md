@@ -1,6 +1,6 @@
 # Arabic and Gulf voice-over and lip-sync
 
-Verdict: **Route with a limit**
+Verdict: **Voice: with a limit. Lip-sync: no route yet**
 
 Gap code: G20 (`capability-gaps-2.md`). No media was generated for this note:
 every fact comes from free reads, dated 2026-12-10. People in a piece are AI
@@ -48,6 +48,48 @@ with the audio; check mouth shape on the transcript beats.
   It names Arabic among less common languages; sync-3 launch material claims
 95+ languages. No official Arabic quality figure was found.
 - No dated Gulf sample was heard by us. The first test is PT09.
+
+## Samples viewed (2026-12-10)
+
+- Each sample was watched or heard by Gemini 3.8 Flash at low resolution
+  through the relay (viewing only); the lead reads Gemini as a second pair of
+  eyes, not a native judge. Faults are Gemini timestamps.
+
+- Link:
+  ElevenLabs preview, Hamad - Natural Gulf (voice id E00MM01nXHc0GotrlbTi),
+  via the shared-voices list.
+  Shows: Short Gulf line, "I am Hamad, my voice talks like your friend".
+  Meets the bar: Yes (5 of 5). Gemini transcribed it in Gulf script and placed
+  the accent as Kuwaiti. Natural.
+- Link:
+  ElevenLabs preview, Dana - Modern Gulf (pOXs6KAN1CzLNjepoMnn).
+  Shows: Female, Gulf greeting.
+  Meets the bar: Yes (5 of 5). Gemini: Khaleeji, Saudi or Kuwaiti, not
+  synthetic.
+- Link:
+  ElevenLabs preview, Yousuf - Cinematic Emirati Narrator
+  (WcswLmU3iGeMrhxfWXKN).
+  Shows: A documentary line on the UAE.
+  Meets the bar: Yes (4.8 of 5). Gemini: Modern Standard with an Emirati tone;
+  professional narrator; fits brand-film voice-over.
+- Link:
+  ElevenLabs preview, Mohammed - Emirati (cWKuRwIA5GW57OPMLC3A).
+  Shows: A proverb line.
+  Meets the bar: Yes for MSA (5 of 5). Gemini: Modern Standard with a Gulf
+  inflection; not dialect.
+- Link:
+  ElevenLabs preview, Khalifa Emirati (pu898dCezKb5nwKM5RJV).
+  Shows: "Peace be upon you, I am Khalifa from the Emirates".
+  Meets the bar: No (3 of 5). Gemini: clearly an Emirati accent but a robotic
+  rhythm. Do not use.
+
+Result: The voice route is evidenced for Gulf-tinted and Modern Standard
+reads, with two voices that sounded natural to Gemini. Gemini is not a native
+listener; the check is the attested-usage one. We did not find a pure
+Emirati-dialect voice that cleared the bar. Lip-sync: no Arabic sample exists.
+sync.so pages list Arabic and claim 95+ languages, and the two public demo
+loops (2 s each) show no speech. It stays No route yet until one Arabic clip
+is run (PT09). Voice cost is pennies, so that test is cheap.
 
 ## Cost per piece
 

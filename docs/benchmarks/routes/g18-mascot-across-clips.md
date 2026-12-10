@@ -1,6 +1,6 @@
 # Mascot that stays the same across clips
 
-Verdict: **Route with a limit**
+Verdict: **No route yet**
 
 Gap code: G18 (`capability-gaps-2.md`). No media was generated for this note:
 every fact comes from free reads, dated 2026-12-10. People in a piece are AI
@@ -32,6 +32,29 @@ reused; lip movement from Sync Lipsync 3 where the mouth shows.
 - The catalogue lists Sync Lipsync 3, taking an input video and an input
   audio, so the voice and mouth are separate steps.
 - No public sample of a client-style mascot at the needed quality was found.
+
+## Samples viewed (2026-12-10)
+
+- Each sample was watched or heard by Gemini 3.8 Flash at low resolution
+  through the relay (viewing only); the lead reads Gemini as a second pair of
+  eyes, not a native judge. Faults are Gemini timestamps.
+
+- Link:
+  https://seed.bytedance.com/en/blog/
+  one-take-creation-flexible-referencing-introducing-seedance-2-5
+  file:
+  https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/
+  ljhwZthlaukjlkulzlp/user-upload/4xfa4ms8au6q0.mp4
+  Shows: Seedance 2.5 official sample: a 41 s orchestra film made from several
+  reference images; Gemini viewed the first 30 s.
+  Meets the bar: Partly for people (3.5 of 5). Soprano, flutist and pianist
+  stayed consistent with the references; finger warping at 00:16 to 00:17 and
+  bowing contact at 00:21 to 00:23. These are people, not a mascot.
+
+Result: No mascot sample was found. Reference consistency is shown for human
+characters at 3.5 of 5, which is not the bar for a brand mascot. Closes with
+PT14 on a client-style mascot sheet, or a Blender rig, which would need its
+own test render.
 
 ## Cost per piece
 

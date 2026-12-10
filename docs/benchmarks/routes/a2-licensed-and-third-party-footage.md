@@ -29,6 +29,13 @@ to the export.
   generated footage terms are in the packs (`terms-and-rights.md`); we claim
   no clearance beyond what the provider states.
 
+## Samples viewed (2026-12-10)
+
+None viewed.
+
+Result: Nothing is generated: it is a licence and rights-log process. No
+sample applies.
+
 ## Cost per piece
 
 - Edit time only. Licence fees are the client own.

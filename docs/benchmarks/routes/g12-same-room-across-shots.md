@@ -1,6 +1,6 @@
 # Same room or property across shots and angles
 
-Verdict: **Route with a limit**
+Verdict: **No route yet**
 
 Gap code: G12 (`capability-gaps-2.md`). No media was generated for this note:
 every fact comes from free reads, dated 2026-12-10. People in a piece are AI
@@ -37,6 +37,15 @@ count, finishes. Anything the photographs lack is removed or marked.
   here.
 - No dated public sample at the needed quality was viewed. PT12 is the first
   look.
+
+## Samples viewed (2026-12-10)
+
+None viewed.
+
+Result: No official sample of one room or property held across angles was
+found or viewed. The route text above is a plan, not a proven route. Closes
+with: one test, PT12, on 8 photographs of a stand-in property, 4 shots and 3
+stills, judged by layout match.
 
 ## Cost per piece
 

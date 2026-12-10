@@ -31,6 +31,27 @@ must match the script exactly (back-read by a second model family).
 - Free route, no model price. The back-read uses Gemini (see the Gemini pack
   prices).
 
+## Samples viewed (2026-12-10)
+
+- Each sample was watched or heard by Gemini 3.8 Flash at low resolution
+  through the relay (viewing only); the lead reads Gemini as a second pair of
+  eyes, not a native judge. Faults are Gemini timestamps.
+
+- Link:
+  Own test, no link: a Chromium page set right to left in DejaVu Sans, 1080 px
+  wide, with a headline, a price line with Arabic-Indic digits, and a
+  bilingual line (file not stored).
+  Shows: Arabic headline, price and bilingual line rendered by a layout
+  engine, then read back by Gemini from a JPEG.
+  Meets the bar: Yes on letters, digits and joining. Gemini transcribed all
+  text exactly: joined cursive letters, right to left, digits 30, 15 and 499
+  right. The two faults it named were mine (the word for dirhams wrapped to
+  its own line; the bilingual line ran left to right). Both are layout choices
+  the compositor fixes.
+
+Result: This is our own dated test, not a provider sample, which is right here
+because the route avoids a model for the type. Route found stands.
+
 ## Cost per piece
 
 - Stills: about USD 0.05 for the plate; type is free. 10 headline stills and 3

@@ -32,6 +32,28 @@ and let the client add the platform sound at upload.
   `skills/elevenlabs/terms-and-rights.md`; read it before a client sale. We
   give no claim of clearance.
 
+## Samples viewed (2026-12-10)
+
+- Each sample was watched or heard by Gemini 3.8 Flash at low resolution
+  through the relay (viewing only); the lead reads Gemini as a second pair of
+  eyes, not a native judge. Faults are Gemini timestamps.
+
+- Link:
+  https://elevenlabs.io/music (ElevenLabs demo songs, files sibznlb97fj,
+  h9ffa5kk6m9, 589dsqpzfiu, eywyfyyjqev)
+  Shows: Original vocal songs: Eurodance in Italian and English (127 BPM),
+  Latin dance-pop (130 BPM), bilingual Latin pop (97 BPM), melodic house with
+  chopped vocals (122 BPM).
+  Meets the bar: Partly: 3.5, 2.5, 3.5 and 4.5 of 5. Beats are very steady, so
+  cutting to the beat is easy. Gemini heard phase smear and vocal warble on
+  two tracks, which may fail broadcast checks. The 122 BPM house bed was
+  clean. Full vocals compete with voice-over, so the beds need an instrumental
+  version.
+
+Result: Original music with a steady grid is shown; quality varies by track,
+so we audition three and keep the clean one. A hit or trending sound is still
+not made (limit unchanged).
+
 ## Cost per piece
 
 - 3 beds of 30 s: USD 0.23. A vocal bed with lyrics: the same price.

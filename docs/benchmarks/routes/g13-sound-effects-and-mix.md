@@ -29,6 +29,24 @@ dBTP; fix with `loudnorm` two-pass and re-measure.
   free list of models was read on 2026-12-10 and shows the Eleven v4 family
   and voice changer.
 
+## Samples viewed (2026-12-10)
+
+- Each sample was watched or heard by Gemini 3.8 Flash at low resolution
+  through the relay (viewing only); the lead reads Gemini as a second pair of
+  eyes, not a native judge. Faults are Gemini timestamps.
+
+- Link:
+  https://elevenlabs.io/sound-effects (files 5fdit9rm77y... isi7zxyqe1o,
+  gj5zs6o2cnf, 769tmet148j under eleven-public-cdn.elevenlabs.io/payloadcms/)
+  Shows: ElevenLabs own demo effects: sci-fi riser (6.7 s), cinematic
+  explosion (5.6 s), footsteps on leaves (6 s).
+  Meets the bar: Yes (4.5, 4.5 and 5 of 5). Clean, no clipping or hiss, usable
+  in a commercial edit. The explosion would want extra debris layers.
+
+Result: Three official effects heard and clean. The mix itself is ffmpeg
+loudness work, which needs no model. Route found stands for effects; the first
+mixed cut is still to be made (PT05).
+
 ## Cost per piece
 
 - 10 effects of 2 s: about USD 0.04. The mix runs on our own machine at no

@@ -1,6 +1,6 @@
 # Aerial, drone and time-lapse
 
-Verdict: **Route found**
+Verdict: **Route with a limit**
 
 Gap code: G16 (`capability-gaps-2.md`). No media was generated for this note:
 every fact comes from free reads, dated 2026-12-10. People in a piece are AI
@@ -37,6 +37,30 @@ crane.
   https://ai.google.dev/gemini-api/docs/veo
 - No official time-lapse recipe was found; the speed-up edit is our own
   method.
+
+## Samples viewed (2026-12-10)
+
+- Each sample was watched or heard by Gemini 3.8 Flash at low resolution
+  through the relay (viewing only); the lead reads Gemini as a second pair of
+  eyes, not a native judge. Faults are Gemini timestamps.
+
+- Link:
+  https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/media/
+  veo__controls__camera-controls__move-up.mp4
+  Shows: Google DeepMind Veo page, camera control "move up": a smooth rising
+  overhead move over a wildflower field.
+  Meets the bar: Partly (3 of 5). Smooth rise, no limb warping; shimmer and
+  foliage morphing from 00:03 to 00:07. A rising move is shown; a city skyline
+  is not.
+- Link:
+  https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/media/
+  veo__controls__camera-controls__move-back.mp4
+  Shows: Same page, "move back": ascending pull-back, top-down.
+  Meets the bar: Partly (3 of 5). Same shimmer in the sunflower canopy.
+
+Result: No official skyline push or sunset time-lapse sample was found. A rise
+over natural ground is shown at 3 of 5. Time-lapse stays our speed-up edit of
+a normal clip, which is unproven here. Closes with PT16.
 
 ## Cost per piece
 

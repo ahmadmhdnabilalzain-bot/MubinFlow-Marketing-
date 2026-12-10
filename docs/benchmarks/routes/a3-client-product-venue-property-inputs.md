@@ -30,6 +30,13 @@ one-page shot list.
   photographs is available in the Higgsfield catalogue (Seedance 2.5, up to 30
   images); fidelity is confirmed in test PT06.
 
+## Samples viewed (2026-12-10)
+
+None viewed.
+
+Result: The inputs list is a process, not a model. Whether a model keeps a
+product true to the photographs is judged under G01 in unit GC1, not here.
+
 ## Cost per piece
 
 - Our cost: none for inputs. Client cost: a phone set of photographs at their

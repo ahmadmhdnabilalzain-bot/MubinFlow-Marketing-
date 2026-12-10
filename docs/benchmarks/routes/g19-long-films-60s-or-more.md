@@ -28,6 +28,36 @@ characters, never a named real person (LEDGER 4cq).
   mode; Topaz and Bytedance upscalers are listed (read 2026-12-10).
 - No public 60 s sample at this quality was viewed. PT18 is the first look.
 
+## Samples viewed (2026-12-10)
+
+- Each sample was watched or heard by Gemini 3.8 Flash at low resolution
+  through the relay (viewing only); the lead reads Gemini as a second pair of
+  eyes, not a native judge. Faults are Gemini timestamps.
+
+- Link:
+  https://seed.bytedance.com/en/blog/
+  one-take-creation-flexible-referencing-introducing-seedance-2-5
+  file:
+  https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/
+  ljhwZthlaukjlkulzlp/user-upload/4xfa4ms8egv8p.mp4
+  Shows: The 30 s single-take Seedance 2.5 sample above.
+  Meets the bar: Yes for 30 s (4 of 5). One take of 30 s held faces, setting
+  and lip-sync.
+- Link:
+  https://seed.bytedance.com/en/blog/
+  one-take-creation-flexible-referencing-introducing-seedance-2-5
+  file:
+  https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/
+  ljhwZthlaukjlkulzlp/user-upload/4xfa4ms8au6q0.mp4
+  Shows: The 41 s orchestra film.
+  Meets the bar: Partly (3.5 of 5). Cast held across cuts, with the faults
+  listed under G18.
+
+Result: A 30 s take and a 41 s cut film are shown; 60 s is not. The route is
+two to four pieces joined in the edit. A 1.3 GB official short film exists on
+the same page but could not be viewed here (the file index sits at its end, so
+a partial download cannot be read). Closes with PT18.
+
 ## Cost per piece
 
 - 60 s of Seedance 2.5 at 720p: about USD 20.60 for one pass; with 1.5
