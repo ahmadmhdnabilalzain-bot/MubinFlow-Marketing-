@@ -124,3 +124,28 @@ services, and that 2.2 AA also meets it. [S12] Build to 2.2 AA:
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
+
+## Design, research and trust in the Gulf (added 2026-12-10)
+
+- Arabic type: pick a family with real Arabic glyphs and test weight
+  and line height (1.7 to 1.9) against the Latin; mixed numbers and
+  brand names need `dir` care. See
+  [brand and art direction](frameworks/brand-and-art-direction.md).
+- Digits and currency: one numeral set per page; AED shown plainly.
+- Cookie banners and data capture: the federal personal data law
+  requires consent for processing unless an exception applies. [S208]
+  Equal accept and reject, Arabic and English text; see
+  [consent and trust design](frameworks/consent-and-trust-design.md)
+  and the [compliance](../compliance/SKILL.md) pack.
+- Accessibility: build to WCAG 2.2 AA; UAE policy and design system
+  [S47][S12] set the direction. See
+  [accessible design](frameworks/accessible-design.md).
+- Research: moderate in the visitor's language; test on mid-range
+  Android and iPhone; WhatsApp is an expected contact route; test
+  people imagery with the real audience.
+- Store platforms: Salla and Zid merchants work in Arabic first; check
+  the theme's RTL support before design. See
+  [Salla and Zid](playbooks/salla-and-zid.md).
+- Calendar: plan content freezes and launches around Ramadan, Eid and
+  the summer peak; approvals slow down in those weeks. [judgment]
+  See [scope and estimate](playbooks/scope-and-estimate.md).
