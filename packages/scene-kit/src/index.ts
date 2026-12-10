@@ -3,3 +3,4 @@
 // lives in its own folder and is exported here.
 export * as textures from "./textures/index";
 export * from "./render/index";
+export * as terrain from "./terrain/index";
