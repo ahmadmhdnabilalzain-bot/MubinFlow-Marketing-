@@ -122,5 +122,6 @@ Pass 30, Partial 2, Fail 0. Pass rate 93.75 per cent.
 
 ## Verdict
 
-Ready for most work, named gaps (cost-sheet spend check routing; the
-disciplinary limits in the slipping-report case; the price rule in Q10).
+Ready for most work, named gaps (the disciplinary limits in the
+slipping-report case; the price rule in Q10). The cost-sheet spend check
+now works when the answerer reads the current pack.
