@@ -79,15 +79,16 @@ YouTube (opened 2026-12-10) [S4]:
   with no per-shot control.
 - Non-HDR viewers get SDR.
 
-Instagram [unverified]: a Meta engineering post titled "Bringing HDR
-video to Reels" exists (2023); its text was not reachable in this
-build. Open the Meta
-engineering post "Bringing HDR video to Reels" and the Instagram help
-page, then fill the row.
+Instagram [unverified]: Meta's engineering post (2023) reportedly says
+phone-camera-roll HDR uploads to Reels play back in HDR, and names HLG
+and PQ as the formats. Read from a search summary, not the page. No
+Instagram help page with HDR upload specs was found. Forum reports of
+washed-out HDR Reels are anecdote. Deliver SDR until a person has
+opened the Meta post and tested privately.
 
-TikTok [unverified]: no official help page was read. Practitioner
-reports say HDR uploads can look washed or green on some phones. Treat
-as SDR only until the TikTok help page is read.
+TikTok [unverified]: no official TikTok page on HDR was found. A
+secondary site claims uploads are re-encoded to 8-bit 4:2:0 and HDR
+metadata is dropped. Treat as SDR only.
 
 ## HLG phone footage
 

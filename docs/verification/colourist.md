@@ -56,3 +56,8 @@ Wikipedia. Those rows keep `[unverified]` or an existing source id.
 To measure: Instagram and TikTok HDR behaviour on a private upload;
 BT.2100 PQ and HLG wording; HLG default on current phones; a
 phone-clip convert in the installed engine.
+
+Pages still to open when the network allows (read from search
+summaries only): the Meta engineering post "Bringing HDR video to
+Reels"; ITU-R BT.2100-3 PDF on itu.int; the TikTok Help Centre HDR
+page, if one exists; Instagram help on upload quality.
