@@ -91,7 +91,8 @@ than the category today" until fixes 1 to 3 are made.
    return. Performance-lead, marketing-analyst. A KPI-by-KPI table
    in the brief's terms, a market split, blended return on all
    media, spend drift against plan with the approval, and a rule
-   that a learning needs a stated sample. Pack: performance-lead, measurement (add
+   that a learning needs a stated sample.
+   Pack: performance-lead, measurement (add
    "brief KPIs all present" and platform-counting-rule checks).
 
 ## Gaps for the lead (not edited here)
