@@ -186,3 +186,6 @@ Shared packs, by entry only: [video-editing](../video-editing/SKILL.md),
 For films for outdoor
 screens, follow the [out-of-home](../out-of-home/SKILL.md) pack's
 loops-and-motion and film-delivery-playbook files.
+
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+clichés, benchmark and score sheet.

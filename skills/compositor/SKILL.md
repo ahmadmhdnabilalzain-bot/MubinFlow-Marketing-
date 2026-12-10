@@ -163,3 +163,6 @@ Shared: [media-generation](../media-generation/SKILL.md),
 [compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md) (encode and bands),
 [blender](../blender/SKILL.md) (compositor nodes, keying, matte).
+
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+clichés, benchmark and score sheet.

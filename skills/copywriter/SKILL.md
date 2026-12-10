@@ -148,3 +148,6 @@ Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [industry](../industry-playbooks/SKILL.md), [video](../video-editing/SKILL.md),
 [media](../media-generation/SKILL.md), [out-of-home](../out-of-home/SKILL.md),
 [ElevenLabs](../elevenlabs/SKILL.md) for voice and audio.
+
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+clichés, benchmark and score sheet.

@@ -1,0 +1,53 @@
+# The category-benchmark method
+
+The bar is work better than what a global brand in the category
+ships in the Gulf today. You cannot beat what you have not written
+down. Do this before any route.
+
+## Steps
+
+1. **Name the category and market.** Example: EV charging, UAE.
+   Done when it fits in six words.
+2. **Collect five to eight recent pieces** from leading brands in
+   the category in this market: film, post, poster, page, reply.
+   Use platform ad libraries and public feeds. Done when each piece
+   has a date and a link on file; no screenshot of a private asset.
+3. **Write the benchmark paragraph.** Four lines: the common idea,
+   the common tone, the common look, the common sound. Done when
+   a reader could predict the next piece in the category.
+4. **Score the benchmark** on [the score sheet](score-sheet.md).
+   Done when you know its weakest line; that is where you can win.
+5. **Pick the gap.** One line the category scores low on: ownable
+   idea, real voice, craft, a true Gulf detail. Done when the gap is
+   a sentence a client would agree is open.
+6. **Set the target.** "Beat the benchmark by at least one point on
+   the gap line and match it elsewhere." Done when it is written in
+   the route sheet. [judgment]
+
+## Worked mini-example (Wadi Charge, fictional)
+
+Benchmark: skyline at dusk, a smiling driver, a green leaf, "the
+future is charged". Tone: confident, generic. Look: teal and white.
+Sound: rising synth. Weakest line: ownable idea. Gap: a real Gulf
+charging habit. Target: the "fifteen minutes, one karak" route.
+
+## Rules
+
+- Use public work only; name patterns, not brands, in client files.
+- Do not copy a competitor's idea; the benchmark is a floor to beat.
+- A benchmark older than 90 days is re-done. [judgment]
+- If the category has no Gulf work, use the nearest category and
+  say so.
+
+## Failure modes
+
+- Benchmark of only global ads: it hides the local competitor.
+- Benchmark of only your client's own past work: too small.
+- A paragraph with praise words ("premium"): list what is shown,
+  not how it feels.
+
+## Why this step is ours
+
+Published skill lists and humanisers [S7] clean text or pictures
+after the fact; none asks what the category already ships. This
+step is written for this agency and is judgement. [judgment]

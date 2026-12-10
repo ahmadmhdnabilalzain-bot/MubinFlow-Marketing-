@@ -451,6 +451,12 @@
       "minTopicFiles": 10,
       "minSources": 30,
       "minQuestions": 30
+    },
+    "taste": {
+      "kind": "shared",
+      "minTopicFiles": 9,
+      "minSources": 11,
+      "minQuestions": 20
     }
   }
 }
