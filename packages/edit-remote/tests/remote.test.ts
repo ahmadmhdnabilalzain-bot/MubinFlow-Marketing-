@@ -39,8 +39,8 @@ function rig(env: Env, works: boolean) {
     if (r.method === "POST") {
       seen.body = await r.json();
       if (works) await finishPod(env, seen.body.env.JOB_URL);
-      return Response.json({ id: "pod1", costPerHr: 0.36,
-        machine: { gpuTypeId: "NVIDIA RTX A4000" } });
+      return Response.json({ id: "pod1", cost: 0.36,
+        gpu: { id: seen.body.gpu.id } });
     }
     return Response.json({});
   };
@@ -80,13 +80,13 @@ describe("the remote Blender engine", () => {
     expect(fs.existsSync(r.file as string)).toBe(true);
     expect(r.measures.sha256).toMatch(/^[0-9a-f]{64}$/);
     const remote = (r.report as any).remote;
-    expect(remote.gpu).toBe("NVIDIA RTX A4000");
+    expect(remote.gpu).toBe("NVIDIA RTX 2000 Ada Generation");
+    expect(remote.usdPerHour).toBe(0.36);
     expect(remote.costUsd).toBeGreaterThanOrEqual(0);
     expect(seen.calls).toEqual(["POST /v2/pods", "DELETE /v2/pods/pod1"]);
-    expect(seen.body).toMatchObject({ cloudType: "SECURE",
-      gpuTypePriority: "custom", imageName: expect.stringContaining(
-        "mf-blender") });
-    expect(seen.body.gpuTypeIds[0]).toBe("NVIDIA RTX 2000 Ada Generation");
+    expect(seen.body).toMatchObject({ cloud: "SECURE", image:
+      expect.stringContaining("mf-blender"), restarts: {
+        terminateOnExit: true } });
     expect(seen.headers.every((h) => !h.includes("authorization")))
       .toBe(true);
   });
@@ -126,6 +126,24 @@ describe("the remote Blender engine", () => {
     expect(r.ok).toBe(false);
     expect(JSON.stringify(r)).toContain("time limit");
     expect(seen.calls.at(-1)).toBe("DELETE /v2/pods/pod1");
+  });
+
+  it("tries the next card when one has no room", async () => {
+    const env = await fakeEnv();
+    const asked: string[] = [];
+    const http = seam(env, async (r) => {
+      if (r.method !== "POST") return Response.json({});
+      const b = await r.json();
+      asked.push(b.gpu.id);
+      if (asked.length < 3) return new Response("no room", { status: 500 });
+      await finishPod(env, b.env.JOB_URL);
+      return Response.json({ id: "pod1", cost: 0.3, gpu: b.gpu });
+    });
+    const e = await engine(env, http);
+    const r = await e.render(timeline(), { base: "/", work:
+      path.join(dir, "w6"), mode: "final" });
+    expect(r.ok).toBe(true);
+    expect(asked.length).toBe(3);
   });
 
   it("refuses a missing source before any pod starts", async () => {

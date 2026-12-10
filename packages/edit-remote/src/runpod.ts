@@ -19,24 +19,32 @@ export type Pod = { id: string; gpu: string; usdPerHour: number };
 export type PodSpec = { image: string; env: Record<string, string>;
   name: string; gpus?: Gpu[]; base?: string; http?: Http };
 
+type Made = { id: string; cost?: number; gpu?: { id?: string } };
+
+/** Starts a pod on the cheapest card that has room: each card in
+ * turn, until one is given. A refused request (4xx) stops at once. */
 export async function startPod(s: PodSpec): Promise<Pod> {
   const gpus = s.gpus ?? cheapest();
   const http = s.http ?? fetch;
-  const r = await http(`${s.base ?? RUNPOD}/pods`, { method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ name: s.name, imageName: s.image,
-      cloudType: "SECURE", gpuCount: 1,
-      gpuTypeIds: gpus.map((g) => g.id), gpuTypePriority: "custom",
-      containerDiskInGb: 30, volumeInGb: 0, interruptible: false,
-      env: s.env }) });
-  if (!r.ok) throw new Error(`start pod: ${r.status} ${
-    (await r.text()).slice(0, 300)}`);
-  const p = (await r.json()) as { id: string; costPerHr?: number;
-    machine?: { gpuTypeId?: string }; gpu?: { id?: string } };
-  const id = p.machine?.gpuTypeId ?? p.gpu?.id ?? "";
-  const rate = p.costPerHr ?? gpus.find((g) => g.id === id)?.usdPerHour
-    ?? gpus[0]?.usdPerHour ?? 0;
-  return { id: p.id, gpu: id, usdPerHour: rate };
+  const tried: string[] = [];
+  for (const g of gpus) {
+    const r = await http(`${s.base ?? RUNPOD}/pods`, { method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: s.name, image: s.image,
+        cloud: "SECURE", gpu: { id: g.id, count: 1 }, disk: 30,
+        env: s.env, restarts: { policy: "NEVER",
+          terminateOnExit: true } }) });
+    if (r.ok) {
+      const p = (await r.json()) as Made;
+      return { id: p.id, gpu: p.gpu?.id ?? g.id,
+        usdPerHour: p.cost ?? g.usdPerHour };
+    }
+    const why = (await r.text()).slice(0, 200);
+    if (r.status === 400 || r.status === 401 || r.status === 422)
+      throw new Error(`start pod: ${r.status} ${why}`);
+    tried.push(`${g.id}: ${r.status}`);
+  }
+  throw new Error(`no card had room (${tried.join("; ")})`);
 }
 
 /** Ends the pod; a pod already gone is a success. */
