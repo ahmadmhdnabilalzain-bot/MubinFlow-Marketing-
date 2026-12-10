@@ -92,6 +92,12 @@ release.
   read when cleaning audio, changing a voice or adding room.
 - [Transcription and alignment](transcription-and-alignment.md): read
   when captions, a transcript or timings are needed.
+- [Dubbing](dubbing.md): read when a finished piece must exist in other
+  languages with the same voices.
+- [Voice design and remix](voice-design.md): read when a voice must be
+  made from a description or an existing voice altered.
+- [Studio, projects and agents](studio-and-agents.md): read when a brief
+  mentions long projects, phone assistants or live voice.
 - [Pricing and quotas](pricing-and-quotas.md): read before any spend,
   or when a quota, concurrency or rate limit bites.
 - [Errors and recovery](errors-and-recovery.md): read when a call

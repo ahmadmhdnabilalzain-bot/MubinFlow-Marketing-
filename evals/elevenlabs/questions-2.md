@@ -78,3 +78,48 @@ When did Eleven v4 and SFX v3 become available?
 Expected answer: Eleven v4 and v4 Turbo on 2026-09-28; SFX v3 on
 2026-11-02.
 File: `models-and-limits.md`
+
+### Q41
+How does a pronunciation rule behave when the same `string_to_replace`
+is added again, and what are the rule defaults?
+
+Expected answer: the existing rule is replaced and a new `version_id` is
+made; `case_sensitive` and `word_boundaries` both default to true.
+File: `normalisation-and-pronunciation.md`
+
+### Q42
+What does creating a dubbing project charge, and what is the dubbing v2
+price?
+
+Expected answer: at least one language is charged at creation and
+prepays the first target; USD 2.20 a minute per target language.
+File: `dubbing.md`
+
+### Q43
+Which dubbing features are Enterprise only, and what is the Arabic
+dialect tag?
+
+Expected answer: transcript editing, regeneration, own transcript and
+own translations via the API; the only Arabic dialect tag is `ar-EG`.
+File: `dubbing.md`
+
+### Q44
+What are the Voice Changer v2 controls and their ranges?
+
+Expected answer: mode speech or singing; `pitch_shift_semitones` -24 to
+24 (singing); `accent_strength` 0 to 1 with `target_accent`;
+`melody_strength` 0 to 1 and `cadence_strength` 0 to 1 (speech only).
+File: `audio-isolation-and-effects.md`
+
+### Q45
+What are the limits of video-to-music?
+
+Expected answer: up to 10 videos, 200 MB combined, 600 seconds in total;
+description 4,100 characters; 10 tags.
+File: `music-api.md`
+
+### Q46
+What are the default `guidance_scale` values for voice design and remix?
+
+Expected answer: 5 for design, 2 for remix.
+File: `voice-design.md`

@@ -272,3 +272,165 @@ date shown.
 - retrieved: 2026-12-10
 - tier: P
 - supports: plan structure, limits, lyrics format, plan endpoint
+
+## S31
+- title: Create a pronunciation dictionary from rules (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/create-from-rules
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: dictionary rule types, defaults, workspace access
+
+## S32
+- title: Add pronunciation dictionary rules (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/rules/add
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: adding rules, replacement, new versions
+
+## S33
+- title: Create composition plan (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/music/create-composition-plan
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: plan endpoint fields, no credit cost
+
+## S34
+- title: Video to music (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/music/video-to-music
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: video-to-music fields and limits
+
+## S35
+- title: Upload music (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/music/upload
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: music upload for inpainting, copyright charge
+
+## S36
+- title: Stem separation (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/music/separate-stems
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: stem separation fields
+
+## S37
+- title: Create music finetune (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/music/finetunes/create
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: finetune creation fields
+
+## S38
+- title: Create dubbing project (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/dubbing/create-project
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: dubbing project fields, charges, webhooks
+
+## S39
+- title: Create language target (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/dubbing/language-targets/create-language-target
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: dubbing language target, billing
+
+## S40
+- title: Regenerate target (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/dubbing/target-transcript/regenerate-target
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: dub regeneration, enterprise only
+
+## S41
+- title: Design a voice (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/text-to-voice/design
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: voice design fields and defaults
+
+## S42
+- title: Remix a voice (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/text-to-voice/remix
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: voice remix fields and defaults
+
+## S43
+- title: Voice changer (overview)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/overview/capabilities/voice-changer
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: voice changer models, v2 controls, limits
+
+## S44
+- title: Dubbing (overview)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/overview/capabilities/dubbing
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: dubbing models, languages, limits, watermark
+
+## S45
+- title: Pronunciation Dictionaries (endpoint index)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/llms.txt
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: list of dictionary endpoints
+
+## S46
+- title: Music (endpoint index)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/music/llms.txt
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: list of music endpoints
+
+## S47
+- title: Dubbing (endpoint index)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/dubbing/llms.txt
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: list of dubbing endpoints
+
+## S48
+- title: Voice Design (endpoint index)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/text-to-voice/llms.txt
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: list of voice design endpoints

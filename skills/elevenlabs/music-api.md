@@ -86,14 +86,40 @@ with the plan endpoint (`POST /v1/music/plan`), edit it, then compose
 A `music_v1` plan is a different shape (global positive and negative
 styles and sections) and errors on other models [S5]. Never mix shapes.
 
-## Other music endpoints
+## Other music endpoints [S46]
 
-The retention page lists: `POST /v1/music/stream`, `/v1/music/detailed`
-and its stream, `/v1/music/plan`, `/v1/music/stem-separation`,
-`/v1/music/video-to-music`, `/v1/music/upload` and the finetunes
-endpoints [S29]. Their parameters were not read for this pack
-[unverified]. In zero-retention mode, `store_for_inpainting=true` is
-rejected, and upload and finetunes are not eligible [S29].
+- Stream: `POST /v1/music/stream` and `/v1/music/detailed/stream` take
+  the compose bodies and stream the audio [S46].
+- Plan: `POST /v1/music/plan` makes a composition plan from a `prompt`
+  (required), optional `music_length_ms` (3,000 to 600,000),
+  `source_composition_plan` and `model_id`. It costs no credits but is
+  rate limited by tier [S33].
+- Video to music: `POST /v1/music/video-to-music`, multipart. `videos`
+  (required): up to 10 files, 200 MB combined, 600 seconds in total,
+  joined in order. Optional `description` (4,100 characters), `tags`
+  (10), `model_id`, `add_sfx` (use effect cues from the video),
+  `separate_tracks` (a ZIP with music and effects apart),
+  `use_audio_as_reference`, `sign_with_c2pa` [S34].
+- Upload: `POST /v1/music/upload` stores a file for inpainting. It costs
+  the same as generating a song; uploads are checked for copyright and,
+  if matched, half the cost is still charged. Optional
+  `extract_composition_plan` (name the model whose plan shape you want),
+  `with_timestamps`, `with_waveform_visual` [S35].
+- Stems: `POST /v1/music/stem-separation` takes `file`, a
+  `stem_variation_id` and `sign_with_c2pa`; latency can be high. The list
+  of stem variations was not on the page [S36][unverified].
+- Finetunes: `POST /v1/music/finetunes` (multipart) takes `name` (5 to
+  200 characters), `primary_genre`, `files`, `tags`, `visibility`
+  (`private` or `workspace`) and `model_id`; also list, get, update and
+  delete [S37][S46]. Training data is kept 30 days and the trained model
+  is kept [S29].
+- Zero retention: rejects `store_for_inpainting=true`, and does not cover
+  upload or finetunes [S29].
+
+Rule for a marketer: video-to-music is the fast route for a cut that is
+already locked; set `separate_tracks` so the editor can lower the music
+under a voice-over, and check the result against the music terms [S12]
+[judgment]. The adapter supports none of these endpoints.
 
 ## Audio reference, finetunes, inpainting
 

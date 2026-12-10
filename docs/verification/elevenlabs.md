@@ -5,9 +5,9 @@ A neutral record of what was built and checked. Pack version: 2026-12-10.
 ## What was built
 
 A shared knowledge pack `skills/elevenlabs/`: a router (`SKILL.md`),
-20 topic files and `sources.md` (30 sources, retrieved 2026-12-10, 29
+23 topic files and `sources.md` (48 sources, retrieved 2026-12-10, 29
 primary and 1 practitioner or vendor marketing page). Exam questions in
-`evals/elevenlabs/questions.md` and `questions-2.md` (40 questions). The
+`evals/elevenlabs/questions.md` and `questions-2.md` (46 questions). The
 pack's entry is in `org/packs.json`.
 
 ## Coverage map
@@ -53,9 +53,10 @@ sound effect length, and latency figures.
 
 ## What remains
 
-- Parameters of the music stem, upload, video-to-music and stream
-  endpoints, dubbing, voice design and pronunciation dictionary
-  endpoints were not read; each is marked in the text.
+- Not read: the list of stem variations, rule-count limits of
+  pronunciation dictionaries, the create-voice-from-preview call, Arabic
+  handling in Scribe, and the Studio and agents endpoints beyond their
+  index (covered only to the depth of what the product would use).
 - No audio was generated, so Arabic and Gulf quality, the effect of
   `speed` or `style` on v4, rounding of part minutes, the v4 Turbo
   request limit and the v4 concurrency limit are named as things to
@@ -71,3 +72,9 @@ sound effect length, and latency figures.
 `node tools/validate-pack.mjs skills/elevenlabs` and
 `node tools/check-lines.mjs` are run at the end of the unit; results are
 in the report.
+
+## Second pass
+
+Added `dubbing.md`, `voice-design.md`, `studio-and-agents.md`, the
+pronunciation dictionary API, the music endpoints beyond compose, and
+the full voice changer controls.

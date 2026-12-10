@@ -30,22 +30,41 @@ audible. Keep the original and cut between them; do not process twice
 
 ## Voice changer
 
-`POST /v1/voice-changer/{voice_id}`, multipart [S17]. It turns a
-recording into another voice while keeping timing and emotion [S1].
+`POST /v1/voice-changer/{voice_id}`, multipart [S17]. It turns a spoken
+or sung recording into another voice, keeping the performance: whispers,
+laughs, accents and emotion [S43].
 
-- Model `eleven_voice_changer_v2` (default); v1 models are deprecated
-  [S1].
-- Fields: `audio` (required), `model_id`, `voice_settings` (a JSON
-  string), `seed` (0 to 4,294,967,295), `remove_background_noise` (runs
-  the isolation model on the input), `file_format` [S17].
-- Price USD 0.12 a minute [S11]; concurrency not listed separately
-  (check the response headers) [S1].
-- Use it to put a real person's performance into a library or
-  consented voice. It needs both the performer's and the target
-  voice's consent (see [terms-and-rights.md](terms-and-rights.md)) [S14].
-- Best input: a clean take with the intended pacing and emotion; the
-  output follows the performance, so a flat read stays flat [S1]
-  [judgment].
+- Models: `eleven_voice_changer_v2` (default, speech and singing, 48 kHz
+  render); v1 `eleven_multilingual_sts_v2` and `eleven_english_sts_v2`
+  are deprecated [S43][S1].
+- Fields: `audio` (required), `model_id`, `voice_settings` (JSON
+  string), `seed` (0 to 4,294,967,295), `remove_background_noise`,
+  `file_format` [S17]. For 48 kHz output ask for a 48 kHz format such as
+  `wav_48000`; the default mp3 is 44.1 kHz [S43].
+- v2 controls, v2 model only [S43]:
+  - `voice_changer_mode`: `speech` (default) or `singing`.
+  - `pitch_shift_semitones`: -24 to 24, singing only.
+  - `accent_strength` 0 to 1 with `target_accent` (american, british,
+    australian, canadian, indian, nigerian, scottish, south_african);
+    no effect in singing. Best between similar accents. No Arabic or
+    Gulf accent is on the list [S43].
+  - `melody_strength` 0 to 1 (unset keeps the speaker's contour), speech
+    only.
+  - `cadence_strength` 0 to 1, default 0; it changes the output length;
+    speech only.
+  - A control in the wrong mode, or on a v1 model, returns an error.
+- Limits: 5 minutes a segment; billing at 1,000 credit characters per
+  minute of audio; USD 0.12 a minute [S43][S11]. Uploads are checked for
+  copyrighted music; a match gives a 400 with status
+  `copyrighted_material_detected` [S43].
+- Any cloned or designed voice in the library can be the output [S43].
+- For singing, upload clean vocals without accompaniment; falsetto and
+  some dynamics are not captured, so take several takes [S43].
+- Use it to put a real person's performance into a consented voice, or
+  to fix words in a recording. It needs both the performer's and the
+  voice owner's consent (see
+  [terms-and-rights.md](terms-and-rights.md)) [S14]. A flat input stays
+  flat [judgment]. It is for finished audio, not live conversation [S43].
 
 ## Audio effects on speech
 
@@ -72,7 +91,4 @@ Rules [judgment]:
 
 ## Dubbing
 
-Dubbing exists as a separate product (Dubbing v2 USD 2.20 a minute per
-target language) [S11]. Its parameters were not read for this pack;
-treat any dubbing job as unsupported until a person scopes it
-[unverified].
+See [dubbing.md](dubbing.md).

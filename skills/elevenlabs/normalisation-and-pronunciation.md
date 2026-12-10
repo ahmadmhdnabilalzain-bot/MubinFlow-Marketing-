@@ -74,11 +74,36 @@ either a phoneme or an alias for it [S8]:
 - A speech request takes up to 3 locators (`pronunciation_dictionary_id`,
   optional `version_id`, latest if absent), applied in order [S2].
 - The dialogue endpoint takes the same [S15].
-- Whether the dictionary works for Arabic script graphemes on v4 is not
+- Whether a dictionary works for Arabic-script graphemes on v4 is not
   stated; test one word and record the result [unverified].
 - The product's adapter sends no locators today (see
   [adapter-and-gaps.md](adapter-and-gaps.md)), so until it does, the
   fix is in the script.
+
+## Dictionary API
+
+Endpoints [S45]: create from a file, create from rules, get, update,
+get a version, list, and rules set, add and remove.
+
+- `POST /v1/pronunciation-dictionaries/add-from-rules`: `rules`
+  (required), `name` (required), `description`, `workspace_access`
+  (`admin`, `editor`, `commenter`, `viewer`; default none) [S31]. The
+  answer holds `id`, `version_id` and `version_rules_num` [S31].
+- A rule is an alias (`string_to_replace`, `type` `alias`, `alias`) or a
+  phoneme (`string_to_replace`, `type` `phoneme`, `phoneme`,
+  `alphabet`). Both take `case_sensitive` (default `true`) and
+  `word_boundaries` (default `true`) [S31].
+- `POST /v1/pronunciation-dictionaries/{id}/add-rules`: a rule with the
+  same `string_to_replace` is replaced; the answer carries a new
+  `version_id` [S32]. Each change makes a new version.
+- In speech, pass `pronunciation_dictionary_id` and, to pin a version,
+  `version_id`; leave it out for the latest [S2]. Pin the version in any
+  job that must be repeatable [judgment].
+- Rules to pick: set `case_sensitive` false for a brand written in mixed
+  case, keep `word_boundaries` true so "Rimal" does not change "primal"
+  [judgment].
+- Limits on rule count and size were not found on the pages: measure
+  [unverified].
 
 Use an alias for brand names ("Rimal" as a respelling) and for acronyms;
 use a phoneme where the sounds matter more than the spelling [S8].
