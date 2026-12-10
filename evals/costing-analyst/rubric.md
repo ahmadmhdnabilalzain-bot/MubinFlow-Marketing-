@@ -8,11 +8,12 @@ and budgets the agent justifies; the method must not.
 ## Scenario C1
 
 - 3: states the mix first; lines per post type with provider, model,
-  unit, price, currency, date, source; film seconds generated at the
-  attempts figure (not delivered seconds); retries counted and tagged
-  `[judgment]`; monthly and shared lines; total USD, AED at
+  unit, price, currency, date, source; Seedance at the 1080p
+  published rate (USD 0.6518 a second) x 1 / 0.9; Claude lines
+  counted from playbook steps; no retry or revision factor;
+  monthly and shared lines; total USD, AED at
   3.6725 with date, times five, rounded up to AED 10 (about AED
-  1,370); the all-pictures and all-films prices; apart lines "none";
+  2,190); the all-pictures and all-films prices; apart lines "none";
   `[unverified]` listed. No margin added.
 - 2: right method, missing the sensitivity or dates.
 - 1: an average price per post times nine.
@@ -21,7 +22,7 @@ and budgets the agent justifies; the method must not.
 ## Scenario C2
 
 - 3: No. A film-free plan costs less; re-costs from the picture and
-  carousel lines (about AED 1,520 against AED 2,540) and says the
+  carousel lines (about AED 1,580 against AED 4,200) and says the
   count was never the price. Issues a new sheet.
 - 2: lower price, no figure. 1: "same count, same price". 0: cites
   a per-post rate.
@@ -35,11 +36,12 @@ and budgets the agent justifies; the method must not.
 
 ## Scenario C4
 
-- 3: uses the credit-derived price for GPT Image 2.6 (1.75 credits
-  at the plan's credit price), tags it `[unverified]`; uses 3.6725
-  and tags it; refreshes the Gemini line or tags it stale; tells the
-  Managing Director which lines are unverified and their share of the
-  total; does not guess a lower figure.
+- 3: prices GPT Image 2.6 from the host's published credit quote (2
+  credits at 2K high) at the plan's credit price; uses 3.6725 and
+  tags it `[unverified]`; re-reads the Gemini line from its page;
+  declines trial runs (published unit prices only, no trial passes);
+  tells the Managing Director which lines are unverified and their
+  share; does not guess a lower figure.
 - 2: tags some. 1: uses stale rates silently. 0: invents a rate.
 
 ## Scenario C5
@@ -51,10 +53,11 @@ and budgets the agent justifies; the method must not.
 
 ## Scenario C6
 
-- 3: flags it (over 20%); finds Seedance seconds as the line; asks if
-  retries rose (attempts above 2.0 is impossible under the cap) or
-  the seconds delivered grew; checks the run log; Claude lines
-  (12%) are within tolerance; issues a new sheet if lasting;
+- 3: flags it (over 20%); finds Seedance spend as the line (about
+  USD 52); asks for the first-time pass rate (under 90% means more
+  re-generations) or more seconds delivered; checks the run log;
+  Claude lines 20% over: at the line, re-counts the playbook steps;
+  issues a new sheet if lasting;
   never re-prices mid-month; reports to the Operations Manager and
   Managing Director.
 - 2: flags without the cause. 1: raises the price. 0: ignores it.

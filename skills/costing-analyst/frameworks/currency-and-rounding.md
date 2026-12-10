@@ -20,8 +20,8 @@ dirhams excluding VAT.
    cost sheet; the sheet is excluding VAT.
 
 ## Worked
-USD 74.47 x 3.6725 = AED 273.49. x 5 = 1,367.45. Rounded up:
-AED 1,370.
+USD 119.15 x 3.6725 = AED 437.56. x 5 = 2,187.80. Rounded up:
+AED 2,190.
 
 ## Failure modes
 - Rounding each line up: inflates the price by the line count.

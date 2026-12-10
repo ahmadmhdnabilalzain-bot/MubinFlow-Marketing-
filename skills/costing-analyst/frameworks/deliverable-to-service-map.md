@@ -19,8 +19,9 @@ platforms). Done when each run has a token budget
   for a moving story; cost it as what it is.
 - **Short film, 15 to 30 seconds**: Generation Specialist, Film
   Editor, Sound Designer and Compositor runs; start stills (one per
-  shot, about four); Seedance 2.5 seconds; a Gemini 4 Carbon read of the cut;
-  ElevenLabs voice in each language; ElevenLabs music [judgment].
+  shot of 5 seconds, so four for 20 seconds); Seedance 2.5 seconds at
+  1080p; one Gemini 4 Carbon read of the cut; ElevenLabs voice in each
+  language at a minute per 1,000 characters; one music track.
 - **Long film**, over 30 seconds: as a short film at its seconds, plus
   a Colourist run; the generated seconds scale with length.
 - **3D or rendered shot**: add RunPod GPU time at the frames and

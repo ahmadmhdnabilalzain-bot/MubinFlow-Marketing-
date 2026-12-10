@@ -36,8 +36,10 @@ what leaves the agency.
 3. **Unreadable means unverified**: a rate you cannot read is tagged
    `[unverified]`, used at its best-known figure, and the sheet says
    so to the Managing Director.
-4. **Count the waste**: retries and rejected outputs are cost; use the
-   packs' figures, tag the rest `[judgment]`.
+4. **Count, do not guess**: text runs from their playbook steps at
+   the published price; generations at the published unit price x
+   1 / 0.9 (90% pass first time, owner 4de); revision rounds only as
+   their own line.
 5. **Price is cost x 5, rounded up to AED 10**: nothing is added,
    discounted or floored; to change a price, change the package.
 6. **Apart means apart**: ad spend, permits, licences and printing are
@@ -97,10 +99,10 @@ Frameworks:
   date and its source.
 - [Deliverable to services](frameworks/deliverable-to-service-map.md):
   read to map a post type to agents and paid calls.
-- [Token budgets](frameworks/token-budgets.md): read to size Claude
-  tokens for each agent run.
-- [Retries and rejects](frameworks/retries-and-rejects.md): read to
-  set attempts per step.
+- [Token counts](frameworks/token-budgets.md): read to count Claude
+  and Gemini tokens for each run from its playbook steps.
+- [Pass rate](frameworks/retries-and-rejects.md): read to set the
+  90% allowance on generations and to line out revision rounds.
 - [Currency and rounding](frameworks/currency-and-rounding.md): read
   for the dirham rate and what the sheet states.
 - [Shared and fixed costs](frameworks/shared-and-fixed-costs.md): read

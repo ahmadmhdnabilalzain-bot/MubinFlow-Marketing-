@@ -9,11 +9,13 @@ the exact package x 5 (owner, LEDGER 4ch). No minimum price (4cl).
 2. Map each deliverable to the agents and paid services that make it
    ([map](deliverable-to-service-map.md)). Done when every post type
    has a call list.
-3. Count attempts and rejected outputs
-   ([retries](retries-and-rejects.md)). Done when each paid step has
-   an attempts figure with its source or `[judgment]`.
-4. Price every line from the [rate card](rate-card.md). Done when each
-   line shows provider, model, unit, price, currency, date, source.
+3. Count: text runs from their playbook steps
+   ([counts](token-budgets.md)); generations at the 90% first-time
+   rate ([pass rate](retries-and-rejects.md)). Done when each paid
+   step has a quantity and a unit.
+4. Price every line at the published unit price on the
+   [rate card](rate-card.md): provider, model, unit, price, currency,
+   date, source. Done when no line lacks one.
 5. Total in USD, convert to AED at the stated rate and date
    ([currency](currency-and-rounding.md)), multiply by five, round up
    to the next AED 10. Done when the sheet shows each stage.
@@ -23,27 +25,30 @@ the exact package x 5 (owner, LEDGER 4ch). No minimum price (4cl).
 ## Two owner rules on every line (LEDGER 4db, 4dc)
 - Best model for the kind of step: Claude at the model in
   `org/runtime.json`, film on Seedance 2.5, pictures on GPT Image 2.6,
-  film reads on the top Gemini 4 model (Carbon), speech on Eleven v4.
-  No Flash, Fast, Lite, Turbo or draft tier, and no "cheap test pass".
-- Delivery size: price the platform's delivery size (1080 x 1920
-  vertical for reels and stories). 4K only when the client's brief
-  asks in writing; then the sheet names the brief line.
+  film reads on Gemini 4 Carbon, speech on Eleven v4. No Flash, Fast,
+  Lite, Turbo or draft tier, and no trial pass.
+- Delivery size: 1080p film and 2K pictures for vertical social. 4K
+  only when the client's brief asks in writing; the sheet then names
+  the brief line.
 
 ## Formula
-- Line cost (USD) = quantity x attempts x unit price.
-- Total (USD) = sum of lines, shared lines at their allocated share.
+- Text line (USD) = counted input tokens x input price + counted
+  output tokens x output price.
+- Generation line (USD) = quantity x published unit price x 1 / 0.9.
+- Total (USD) = sum of lines, shared lines at their share.
 - Total (AED) = total (USD) x rate.
 - Price (AED) = ceiling of (total AED x 5 / 10) x 10, VAT excluded.
 
-Worked: total AED 273.49; x 5 = 1,367.45; rounded up to 1,370.
+Worked: a 20-second film at 1080p = 20 x 0.6518 / 0.9 = USD 14.48.
+Total AED 437.56; x 5 = 2,187.80; rounded up to 2,190.
 
 ## What the formula never does
 - Adds a margin, a risk buffer or a discount: uncertainty goes into
-  an attempts figure or a stated assumption, so the client's price
+  a stated assumption (the 90% pass rate), so the client's price
   moves only when the package does.
 - Floors a small package: a small mix prices small.
-- Prices on a stated average post: a film and a picture differ by
-  about three times [judgment from the worked sheets]; use the mix.
+- Prices on a stated average post: a film costs about five times a
+  picture on the worked sheets; use the mix.
 
 ## When the standard move is wrong
 - A package that is mostly human work (live shoot, studio): the sheet
@@ -56,7 +61,7 @@ Worked: total AED 273.49; x 5 = 1,367.45; rounded up to 1,370.
 
 ## Check first when a sheet looks wrong
 Mix typed wrongly (films counted as pictures); Claude tokens at the
-wrong model's rate; seconds generated confused with seconds delivered;
+wrong model's rate; a resolution tier below delivery size;
 a shared line charged in full to one client.
 
 Guidance for the agency's pricing, not legal or tax advice.

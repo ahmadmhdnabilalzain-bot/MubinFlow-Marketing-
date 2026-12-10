@@ -9,8 +9,13 @@ Each item passes or fails on evidence in the sheet.
       date read and source.
 - [ ] No line is dated more than 30 days before the sheet.
 - [ ] Claude lines use the model in `org/runtime.json` or say which.
-- [ ] Attempts are stated per paid step; film is at most two.
-- [ ] Every `[unverified]` and `[judgment]` is listed at the end.
+- [ ] Generations are at 1 / 0.9 of the published unit price; text
+      runs are counted from playbook steps; no retry factor or
+      revision multiplier; revision rounds, if sold, are own lines.
+- [ ] Film is at the delivery tier (1080p); no 4K without a brief line.
+- [ ] No cheap, fast or draft model on any line.
+- [ ] Every `[unverified]` rate and every assumption is listed at the
+      end.
 - [ ] The sheet's total equals the sum of its lines.
 - [ ] AED = USD x the stated rate, with the rate's date.
 - [ ] Price = AED x 5, rounded up to the next AED 10; no floor, no

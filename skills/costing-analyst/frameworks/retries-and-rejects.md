@@ -1,44 +1,35 @@
-# Retries and rejected outputs
+# Generation pass rate and revisions
 
-Use to set the attempts figure on every paid step. A retry is paid
-again; a rejected output was paid for and is discarded.
+Use to set the allowance on every generation line. Owner rule (LEDGER
+4de): the plan assumes 90% of generations pass first time, so a
+generation line is its published unit cost x 1 / 0.9 (about 1.11).
 
-## What the packs fix
-- A generation step may be attempted twice at most; the engine refuses
-  a third, and only the operator may allow one
-  ([media generation](../../media-generation/SKILL.md), attempt
-  budget).
+## What counts as a generation
+Higgsfield stills and film seconds, ElevenLabs speech and music.
+Claude and Gemini text runs are counted once from their steps
+([counts](token-budgets.md)) and carry no allowance.
+
+## Rule
+- Line cost = quantity x published unit price x 1.11 (1 / 0.9).
+- No other retry factor and no revision multiplier on generation.
 - A failed or moderated request is not charged
-  ([rate card](rate-card.md), [S11]); do not count it as spent, and do
-  not plan on it either.
-- Higgsfield's own budgeting note: about 1.5 attempts per keeper for
-  stills, 2 to 3 for film [judgment]
-  ([Higgsfield](../../higgsfield/SKILL.md), pricing). Film is held
-  to the attempt cap of two.
+  ([rate card](rate-card.md), [S11]); do not plan on it either.
+- A generation step is still capped at two attempts by the engine
+  ([media generation](../../media-generation/SKILL.md)); the 90% plan
+  sits inside that cap.
 
-## Attempts figures used on sheets [judgment]
-- Still pictures (GPT Image 2.6): 1.5 per kept still.
-- Film clips (Seedance 2.5): 2.0 per kept second, the cap.
-- Voice-over (ElevenLabs): 3 takes per line, per language
-  ([ElevenLabs](../../elevenlabs/SKILL.md), pricing).
-- Music and sound: 2 takes, whole minutes billed.
-- Film read (Gemini 4 Carbon): 2 reads per film, rough and cut.
-- Claude runs: the 1.3 multiplier in [budgets](token-budgets.md).
+## Client revision rounds
+If the package includes revision rounds, add a line per round type
+with its own count: rounds x the runs and generations a round
+repeats, priced like the original. Default sheets show "none". The
+default of two rounds in a proposal is a package term; when it is
+sold, the sheet carries it as its own line.
 
-## Rejected outputs by cause
-Count where each falls: a face or hands fault (still, attempt 2);
-a motion fault (film, attempt 2); Arabic text on screen (never asked
-of a model; no retry cost); a brand colour miss (compositor, not a
-re-generation). A rejection after the second attempt is not paid for
-again: the step fails and the piece is escalated.
-
-## Decision rules
-- No figure in the packs: tag the rate `[judgment]` and say so.
-- A client's package with known hard subjects (food, hands, cars,
-  crowds): raise stills to 2.0 and say why on the sheet.
-- After the first month, replace each figure with the logged mean
-  attempts per kept output.
+## When the standard move is wrong
+- A hard subject (food, hands, crowds) with a measured pass rate under
+  90% on the account: the sheet may show the measured rate as a named
+  change from the owner's plan; the Managing Director is told.
 
 ## Failure modes
-- Planning a third attempt that the engine refuses.
-- Counting refunded failed requests as spend, which overstates cost.
+- Applying 1.11 to text runs, which double counts.
+- Folding revision rounds into the allowance.

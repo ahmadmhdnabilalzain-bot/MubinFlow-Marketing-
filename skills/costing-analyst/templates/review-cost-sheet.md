@@ -16,9 +16,11 @@ moves the price sits in this block.
 Rate-card date; USD to AED rate and its date and source.
 
 ## Lines
-One line per call group: what, quantity x attempts x unit price,
+One line per call group: what, quantity x unit price (x 1 / 0.9 on
+generations),
 USD, provider and model, date read, source id, tags. Claude lines
-state agent, runs and tokens. Shared lines state their basis.
+state the run, its steps, input and output tokens. Shared lines
+state their basis.
 
 ## Totals
 Total USD; total AED; times five; selling price rounded up to AED 10,
@@ -31,9 +33,9 @@ Price if every post is a picture; as assumed; if every post is a film.
 Ad spend; permits; third-party licences; printing: each a figure with
 its quote or "none". Never inside the total.
 
-## Unverified and judgment
-Every `[unverified]` rate and `[judgment]` figure, with what would
-settle it.
+## Unverified and assumptions
+Every `[unverified]` rate and each assumption (90% pass rate, mix,
+research calls, client count), with what would settle it.
 
 ## Re-estimate when
 The triggers, and the monthly flag level (USD, 20% over the total).

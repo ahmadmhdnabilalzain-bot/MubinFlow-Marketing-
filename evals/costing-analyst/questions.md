@@ -26,18 +26,18 @@ What does Claude Fable 5.2 cost per million tokens? Input USD 8,
 output USD 40. File: frameworks/rate-card.md.
 
 ### Q6
-What is Seedance 2.5 on the Higgsfield API per second? USD 0.1177
-(resolution tier not stated, `[unverified]`). File:
-frameworks/rate-card.md.
+What is Seedance 2.5 on the Higgsfield API per second, and which
+tier do sheets use? 480p 0.1177, 720p 0.2647, 1080p 0.6518; 1080p, the
+delivery size. File: frameworks/rate-card.md.
 
 ### Q7
-How is GPT Image 2.6 priced and why tagged? 1.75 credits at the plan's
-credit price, about USD 0.0860; not in the API catalogue. File:
-frameworks/rate-card.md.
+How is GPT Image 2.6 priced? Credits from the host's quote (2 at 2K
+high) at the plan's credit price, USD 0.0492; not in the API
+catalogue. File: frameworks/rate-card.md.
 
 ### Q8
-What is the maximum attempts on a generation step, and the film
-figure on a sheet? Two; film uses 2.0. File:
+What allowance is on a generation line? 90% pass first time, so unit
+cost x 1 / 0.9; no revision multiplier. File:
 frameworks/retries-and-rejects.md.
 
 ### Q9
@@ -66,13 +66,15 @@ What does the client see? Amounts and the kinds and counts of pieces,
 never a cost, a model or the multiplier. File: SKILL.md.
 
 ### Q15
-What is the shared Cloudflare allocation on a sheet? USD 20 a month
-across 10 active clients, USD 2 each `[judgment]`. File:
+What is the shared Cloudflare allocation on a sheet? The USD 5 Workers
+Paid plan over the active clients, USD 0.50 each at ten. File:
 frameworks/shared-and-fixed-costs.md.
 
 ### Q16
-What is the revision multiplier on Claude runs? 1.3 `[judgment]`.
-File: frameworks/token-budgets.md.
+How are Claude tokens counted? From the playbook's steps: each step a
+turn with SKILL.md, the playbook, the brief and prior output as input;
+output is the template's size; 3 characters a token. File:
+frameworks/token-budgets.md.
 
 ### Q17
 Which model is used for a film read, and why not Hydrogen? Gemini 4
@@ -83,3 +85,8 @@ File: frameworks/method-and-formula.md.
 At which size is a film priced, and when is 4K allowed? The platform's
 delivery size; 4K only when the client's brief asks in writing (4dc).
 File: frameworks/method-and-formula.md.
+
+### Q19
+How do client revision rounds enter a sheet? As their own line with
+their own count, never inside the 90% allowance. File:
+frameworks/retries-and-rejects.md.

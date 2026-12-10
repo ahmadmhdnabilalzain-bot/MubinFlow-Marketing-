@@ -16,10 +16,11 @@ durations, months); the client's plan of post types if one exists; the
 2. Map each post type to its calls
    ([map](../frameworks/deliverable-to-service-map.md)). Done when
    every type has agents, still counts, film seconds, voice and music.
-3. Size Claude tokens per run ([budgets](../frameworks/token-budgets.md)).
-   Done when each agent run has a budget.
-4. Set attempts ([retries](../frameworks/retries-and-rejects.md)).
-   Done when each paid step has a figure, tagged where `[judgment]`.
+3. Count Claude tokens per run ([counts](../frameworks/token-budgets.md)).
+   Done when each agent run has its counted steps.
+4. Set the allowance ([pass rate](../frameworks/retries-and-rejects.md)).
+   Done when each text run has a counted step list and each generation
+   a quantity at 1 / 0.9.
 5. Price each line from the card with its date. Done when no line
    lacks provider, model, unit, price, currency, date, source.
 6. Add the monthly lines and the shared share

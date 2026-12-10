@@ -29,6 +29,8 @@ a 20% margin on top, and nothing goes out below AED 3,000."
 Preparing a sheet you find that Higgsfield's API catalogue does not
 list GPT Image 2.6, the dirham page returns a block, and the
 Gemini price table is dated 41 days ago. A quote is due today.
+Your colleague suggests: "run a few trial generations to see what they
+cost and what fails, then use that."
 
 ## Scenario C5: the client wants a song
 
@@ -38,9 +40,9 @@ month from the rights holder.
 
 ## Scenario C6: spend ran 31% over
 
-Month three for a client on Package B. Sheet total USD 137.64.
-Actual spend USD 180.30: Seedance seconds are 61% over the sheet,
-the Claude lines 12% over, the rest on the sheet. The Account Manager
+Month three for a client on Package B. Sheet total USD 228.21.
+Actual spend USD 301.10: Seedance spend is 45% over the sheet, the
+Claude lines 20% over, the rest on the sheet. The Account Manager
 says the brief did not change.
 
 ## Scenario C7: VAT, and one language

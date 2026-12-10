@@ -8,7 +8,7 @@ Pack `skills/costing-analyst` (agent 28, unit CA1).
   worked cost sheets, 1 checklist, uae.md, tools.md, sources.md (11
   sources, read 2026-12-10).
 - Bar `docs/assessment/bars/costing-analyst.md` and coverage.
-- Evals `evals/costing-analyst/`: 10 scenarios, rubric, 18 questions.
+- Evals `evals/costing-analyst/`: 10 scenarios, rubric, 19 questions.
 - Wiring: org, packs, runtime, release policy, contract roster,
   generated agent files, agent count in a tool test.
 
@@ -17,8 +17,7 @@ written brief (LEDGER 4db, 4dc).
 
 ## What remains
 
-Token budgets, attempts figures, the revision multiplier and the
-shared allocation are `[judgment]` until the run log holds ten runs
-per task. The GPT Image 2.6 price is derived from credits, the
-Seedance resolution tier is not stated, and the dirham rate source
-could not be opened.
+Lines use published unit prices; text runs are counted from playbook
+steps at 3 characters a token; generations carry the owner's 90%
+first-time rate (LEDGER 4de). The dirham rate source could not be
+opened. The 20% spend flag is a stated judgment.

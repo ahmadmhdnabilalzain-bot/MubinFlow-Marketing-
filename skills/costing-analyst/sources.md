@@ -100,3 +100,12 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-10
 - tier: P
 - supports: estimate endpoint, failed requests not charged, refunds
+
+## S12
+- title: Higgsfield estimate endpoint, Seedance 2.5 pricing description
+- publisher: Higgsfield
+- url: https://api.higgsfield.ai/estimate/bytedance/seedance-2.5/text-to-video
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Seedance 2.5 rates per second at 480p, 720p and 1080p

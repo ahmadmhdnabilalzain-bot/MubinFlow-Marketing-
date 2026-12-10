@@ -14,18 +14,19 @@ owns the check ([financials](
 4. Flag the client when total actual is more than 20% over the sheet
    [judgment]; name the line that moved and why (retries, a rate, a
    changed brief, extra posts).
-5. Replace each `[judgment]` figure with the logged mean when ten runs
-   exist.
+5. Update the counts if a playbook changed size, and read any
+   rate that moved ([refresh](refresh-rate-card.md)).
 6. If the cause is lasting, issue a new sheet. A price changes only by
    a new sheet and the Managing Director's quote.
 
 ## Decision points
 - Over 20% from a changed brief: the Account Manager raises a change
   order; the new sheet prices the change.
-- Over 20% from retries: a retries finding to the Generation
-  Specialist; the attempts figure may be too low.
-- Under by more than 20% for three months: lower the attempts or
-  budgets; the next sheet for that client is then smaller.
+- Over 20% from generation: ask the Generation Specialist for the
+  month's first-time pass rate; if it is under 90%, report it to the
+  Operations Manager; the owner's plan stays 90% (4de).
+- Under by more than 20% for three months: re-count the runs; the next
+  sheet for that client may be smaller.
 
 ## Quality gate
 Each flag names a line, a cause and an owner.

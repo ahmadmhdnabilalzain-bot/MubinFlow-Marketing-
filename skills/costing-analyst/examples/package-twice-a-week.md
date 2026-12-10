@@ -5,45 +5,45 @@ USD 1 = AED 3.6725 [unverified], 2026-12-10. Excluding VAT.
 
 ## Assumed mix (change here only)
 - 9 posts a month: 3 pictures, 2 carousels (5 slides),
-  4 short films of 20 seconds.
+  4 short films of 20 seconds, 1080p.
 - Arabic and English; up to three platforms; monthly report.
-- Films: 4 start stills each; voice-over in both languages;
-  one music track; no Blender, no licence.
+- Pictures 2K high. Films: 4 start stills each, voice in both
+  languages, one music track. No Blender, no licence, no client
+  revision rounds sold. 90% of generations pass first time.
 
 ## Lines (USD, one month)
-- Claude, shared post agents x9: 23.63 (Fable 5.2)
-- Claude, picture agents x3: 4.06 (Fable 5.2)
-- Claude, carousel agents x2: 3.22 (Fable 5.2)
-- Claude, film agents x4: 12.06 (Fable 5.2)
-- Claude, monthly plan and report: 4.16 (Fable 5.2)
-- Higgsfield stills 43.5 attempts at 0.0860: 3.74 (GPT Image 2.6)
-- Higgsfield film 80 s kept x 2.0 at 0.1177: 18.83 (Seedance 2.5)
-- Gemini film reads x8: 0.45 (Gemini 4 Carbon)
-- ElevenLabs voice, 7920 chars at 0.08 per 1,000: 0.63 (Eleven v4)
-- ElevenLabs music, 8 takes at 0.15: 1.20 (whole minutes)
-- ScrapeCreators, 200 credits at 0.00188: 0.38
-- Firecrawl, 100 credits at 0.00099: 0.10
-- Cloudflare and hosting share (20 over 10): 2.00 ([judgment])
-- RunPod GPU time, none in this mix: 0.00
+- Claude pictures x3: 13.33 (counted runs)
+- Claude carousels x2: 8.76 (counted runs)
+- Claude films x4: 29.83 (counted runs)
+- Claude month: plan, report, direction: 4.55 (counted runs)
+- Higgsfield stills x29, 2 credits, x1/0.9: 3.17 (GPT Image 2.6)
+- Higgsfield film 80 s at 0.6518, x1/0.9: 57.94 (Seedance 2.5 1080p)
+- Gemini film reads x4: 0.13 (Gemini 4 Carbon)
+- ElevenLabs voice 2668 chars at 0.08/1,000, x1/0.9: 0.24 (Eleven v4)
+- ElevenLabs music 80 s at 0.15/min, x1/0.9: 0.22
+- ScrapeCreators 200 credits at 0.00188: 0.38
+- Firecrawl 100 credits at 0.00099: 0.10
+- Cloudflare share, USD 5 over 10 clients: 0.50
+- RunPod GPU time: none in this mix
 
-Total: USD 74.47. In AED: 273.49.
-Times five: AED 1,367.45. Selling price, rounded up to AED 10:
-**AED 1,370** a month, excluding VAT.
+Total: USD 119.15. In AED: 437.56.
+Times five: AED 2,187.80. Selling price, rounded up to AED 10:
+**AED 2,190** a month, excluding VAT.
 
 ## How the price moves
-- All pictures and carousels (5 and 4): AED 860.
-- As assumed: AED 1,370.
-- All 9 films: AED 2,020.
+- All pictures and carousels (5 and 4): AED 890.
+- As assumed: AED 2,190.
+- All 9 films: AED 3,830.
 
 ## Apart, at cost, not multiplied
 - Ad spend: client's own. Permits, licences, printing: none.
 
-## Unverified and judgment
-- [unverified]: GPT Image 2.6 price derived from credits;
-  Seedance 2.5 tier not stated; dirham rate source blocked.
-- Token budgets, attempts 1.5 and 2.0, revision 1.3, shared share:
-  [judgment]; replace with logged means after ten runs.
+## Unverified and assumptions
+- [unverified]: the dirham rate (source page blocked).
+- Assumptions: 90% first-time pass rate (owner); the mix; 200
+  research requests and 100 pages; 10 active clients; 3 characters
+  a token; a 20-second film is 4 shots of 5 seconds.
 
 ## Re-estimate when
-The mix, a rate, or the client count changes; flag a month more
-than 20% over: actual above USD 89.36.
+The mix, a rate, a playbook or the client count changes. Flag a
+month more than 20% over [judgment]: actual above USD 142.97.

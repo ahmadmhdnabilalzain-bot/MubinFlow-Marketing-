@@ -15,9 +15,9 @@ the card shows each at its monthly figure.
   30 million CPU ms [S9]. The Gemini and Google relays run on it.
 - Hosting for the client's reports and pages: at the account's
   monthly cost, from the invoice.
-- Shared monthly allowance used on sheets: USD 20 across 10 active
-  clients, USD 2 each [judgment]. Re-derive when the invoice and the
-  client count are known.
+- Allocation on sheets: the Workers Paid plan, USD 5 a month [S9],
+  shared equally by the active clients; with 10 active clients, USD
+  0.50 each. Hosting is added from the invoice when it exists.
 
 ## Steps
 1. Read the last full month's invoices for the shared services.

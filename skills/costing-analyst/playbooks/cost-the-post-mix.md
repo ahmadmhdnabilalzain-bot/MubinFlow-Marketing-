@@ -6,7 +6,7 @@ two packages of the same count price differently.
 
 ## Why
 One piece of content is one post whatever it is (owner, LEDGER 4cl),
-yet a film costs about three times a picture
+yet a film costs about five times a picture
 ([examples](../examples/package-daily.md)). A fixed price per post
 would make picture-heavy clients subsidise film-heavy ones.
 
@@ -22,9 +22,10 @@ would make picture-heavy clients subsidise film-heavy ones.
 5. If the plan changes (a film swapped for a carousel), re-run steps
    2 to 4 and issue a new sheet.
 
-## Per-post costs from the assumed mix, USD [judgment]
-- Picture about 4.1; carousel about 4.9; 20-second film about 11.4.
-- Monthly lines (plan, report, research, share) about 6.6.
+## Per-post costs from the assumed mix, USD
+- Picture about 4.55; carousel about 4.93; 20-second film about 22.52
+  (1080p Seedance is 14.48 of it).
+- Monthly lines (plan, report, research, share) about 5.53.
 
 ## Decision points
 - A film over 30 seconds: scale generated seconds and add the
