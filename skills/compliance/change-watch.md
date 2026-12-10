@@ -11,6 +11,19 @@ source, not a promise the rule is unchanged.
 ## 1. Rule changes found by the mastery build
 
 UAE, federal and emirate
+- E-invoicing: pilot and voluntary use from 1 Jul 2026; AED 50 million
+  or more implements by 1 Jan 2027 (provider deadline moved 31 Jul to 30
+  Oct 2026); under that, 1 Jul 2027; Decision 197 of 2026 in force 1 Oct
+  2026. Issuer: Ministry of Finance [S151][S152][S153]. Files:
+  e-invoicing-agency-invoices. Next: 2027-01-10.
+- Music licensing fees: due 1 Dec 2026, postponed 30 Nov 2026, no new
+  date [S156]. Issuer: Ministry of Economy and Tourism. Files:
+  music-and-broadcast-rights, ip-and-likeness. Next: 2027-01-10.
+- Advertiser Permit eligibility: sole establishments only [S160]. Files:
+  advertiser-and-creator-permits. Next: 2027-01-10.
+- National Policy for Digital Accessibility (TDRA, March 2024): WCAG 2.1
+  AA for public service sites [S154]. Files: digital-accessibility.
+  Next: 2027-03-10.
 - NMA Advertiser Permit page: one year for citizens and residents,
   three months for visitors; exemptions; holder duties incl. a real
   advertiser, no fake or pseudonymous account. Issuer: National Media

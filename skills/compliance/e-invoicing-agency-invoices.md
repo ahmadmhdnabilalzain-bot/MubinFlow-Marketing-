@@ -1,0 +1,131 @@
+# E-invoicing: what changes for an agency's invoices
+
+Verified: 2026-12-10
+
+Use when the agency or a client asks when electronic invoicing starts,
+who must comply, or what it changes for retainers, media pass-through,
+credit notes and supplier invoices. This is an invoicing-process rule
+from the Ministry of Finance, not VAT advice: VAT treatment stays out
+of scope for this pack. Dates below are from the decisions themselves
+and the Ministry's own news page; the dates have moved once already.
+
+## What the system is
+
+- Under Ministerial Decision 243 of 2025, a person doing business in
+  the UAE issues and receives invoices and credit notes through the
+  Electronic Invoicing System, using an Accredited Service Provider
+  (ASP). Both issuer and recipient appoint one [S150].
+- The ASP list is published by the Ministry [S150]. On 10 May 2026 the
+  Ministry said 32 providers were approved and more were in the final
+  stage [S153]. Re-read the list before recommending one.
+- Invoices and credit notes are also reported to the Federal Tax
+  Authority within a timeline the Minister sets [S150]; that timeline
+  was not read. Do not quote it.
+- The system is separate from the invoice's VAT content. Data fields
+  are prescribed by the Ministry [S150]; the field list was not read
+  [unverified]. The accountant confirms the fields.
+
+## Dates that bind
+
+- Pilot from 1 July 2026, only for businesses the Ministry notifies
+  and that agree in writing. Voluntary use is open to anyone from 1
+  July 2026 and brings all the technical rules [S151].
+- Revenue of AED 50 million or more: implement by 1 January 2027
+  [S151][S153]. The deadline to appoint an ASP was 31 July 2026 and the
+  Ministry moved it to 30 October 2026 [S153]. That date has passed.
+  The amended decision text was not opened; the news page is the
+  source [unverified].
+- Revenue under AED 50 million: appoint an ASP by 31 March 2027 and
+  implement by 1 July 2027 [S151].
+- Government entities: appoint by 31 March 2027, implement by 1 October
+  2027 [S151].
+- After those phases, every person subject to the system must appoint
+  and implement [S151].
+- "Revenue" is gross income in the most recent accounting period from
+  the financial statements, or other documents the Authority accepts
+  [S151]. An agency that books media as principal has far higher gross
+  revenue than one that books it as agent. Which band applies is for the
+  accountant to state in writing before any date is planned. [judgment]
+
+## Who is out
+
+- Business-to-consumer transactions are not covered, and a person who
+  trades only with consumers is not covered, until the Minister decides
+  otherwise [S151]. An agency selling to businesses is not in this
+  group; a client such as a clinic selling to patients still invoices
+  the agency's media and production as a business.
+- Excluded transactions include sovereign government acts, international
+  air passenger tickets, exempt or zero-rated financial services and
+  transactions between members of one VAT tax group for 24 months from
+  1 January 2027 [S150][S152]. Excluded persons are set by a separate
+  ministerial decision; none was read [S150].
+- A person outside the rules may still join voluntarily; the decisions
+  then apply, except the penalty provisions [S150].
+
+## What changes for an agency's invoices
+
+1. Issue through the ASP, not from a PDF template. Send within 14
+   business days of the date of the transaction (changed from 14 days
+   by Decision 197 of 2026, in force 1 October 2026) [S152]. Where the
+   agency is VAT registered, the VAT law timeline is the earlier of the
+   two to meet [S150].
+2. Corrections are credit notes. The decisions require a credit note
+   when the transaction is cancelled, the price falls, the money is
+   returned, or there is an administrative or numerical error [S150].
+   For an agency: make-goods, kill fees, under-delivered media, a wrong
+   PO number or a wrong client name each need a credit note and a new
+   invoice. Do not overwrite or re-send a changed PDF. [judgment]
+3. Supplier invoices arrive the same way. The agency is the recipient of
+   media owner, production house, freelancer and platform invoices and
+   must process them through the system [S150]. Whether invoices from
+   foreign platforms with no UAE presence fall inside is not stated in
+   the text read [unverified]. Ask the accountant.
+4. Client records must match the Authority's registered data. Tell the
+   ASP in writing within five business days of the Authority confirming
+   a change to registered data [S150]. A change of trade name or tax
+   registration number on a client file breaks matching otherwise.
+5. Agent and self-billing rules exist. An agent may issue on the
+   principal's behalf [S150]. A recipient may issue on the issuer's
+   behalf when both are VAT registrants and the VAT regulation's
+   conditions are met [S150]. A client that offers to self-bill the
+   agency's invoices needs a written agreement first. [judgment]
+6. Records must be kept for the period in the Tax Procedures Law and be
+   producible to the Authority on request [S152]. The period was not
+   read here. The Authority may share the data with other government
+   or foreign bodies under treaties [S150].
+
+## Contract and workflow changes a senior makes
+
+- Add to the master service agreement: invoices travel through the
+  ASP; disputes use credit notes; the client names its ASP and
+  contact for invoice rejection. [judgment]
+- Put the purchase-order number, the campaign code and the right legal
+  entity on every media order, so the invoice data matches before it is
+  issued. [judgment]
+- Run a month of parallel invoices before go-live: the old and the new
+  route side by side, checking totals and dates. [judgment]
+- Stop rule: nobody in the agency chooses the provider, sets the
+  revenue band, registers on the portal or files anything. A person
+  does, with the accountant. The Operations Agent keeps the calendar
+  only; it lives in the operations pack
+  (`skills/operations-manager/SKILL.md`, its admin calendar entry).
+
+## When the standard move is wrong
+
+- "We are under AED 50 million, so nothing until mid-2027": a client
+  above the line needs its suppliers ready from January 2027 and will
+  ask for compliant invoices first [S151]. Build the supplier side
+  early. [judgment]
+- "Our ERP exports a PDF invoice, so we are covered": the system needs
+  the ASP route and the Ministry's data fields [S150].
+- "The date is fixed": it moved once, from 31 July to 30 October 2026,
+  for the provider deadline only [S153]. Watch the Ministry page; see
+  [change watch](change-watch.md).
+
+## Penalties
+
+Penalty provisions exist for people who must comply; no figure was read
+[S150]. Quote none.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

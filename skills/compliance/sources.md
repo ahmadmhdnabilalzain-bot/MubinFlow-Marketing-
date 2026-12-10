@@ -1311,3 +1311,138 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: recategorisation without notice since 16 Apr 2025, rejection from 1
   Dec 2026
+
+## S150
+- title: Ministerial Decision No. 243 of 2025 on the Electronic Invoicing System
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-no.-243-of-2025-on-the-Electronic-Invoicing-System.pdf
+- published: 2025-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: scope, exclusions, accredited service provider, credit notes,
+  agent and self-billing, record access
+
+## S151
+- title: Ministerial Decision No. 244 of 2025 on the Implementation of the
+  Electronic Invoicing System
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-No.-244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf
+- published: 2025-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: pilot 1 Jul 2026, phases by revenue, AED 50 million line, B2C
+  carve-out
+
+## S152
+- title: Ministerial Decision No. 197 of 2026 amending Decision No. 243 of 2025
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/wp-content/uploads/2026/10/Ministerial-Decision-No.-197-of-2026-–-Amending-Certain-Provisions-of-Ministerial-Decision-No.-243-of-2025-on-the-Electronic-Invoicing-System_En.pdf
+- published: 2026-10
+- retrieved: 2026-12-10
+- tier: P
+- supports: tax-group exclusion 24 months from 1 Jan 2027, 14 business days,
+  force 1 Oct 2026
+
+## S153
+- title: Ministry of Finance announces targeted amendments to eInvoicing
+  system decisions
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/
+- published: 2026-05-10
+- retrieved: 2026-12-10
+- tier: P
+- supports: provider appointment deadline moved to 30 Oct 2026, 1 Jan 2027 go-
+  live unchanged
+
+## S154
+- title: UAE Design System: accessibility guidelines
+- publisher: UAE Government (designsystem.gov.ae)
+- url: https://designsystem.gov.ae/guidelines/accessibility
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: National Policy for Digital Accessibility (TDRA, March 2024), who
+  it binds, WCAG 2.1 AA minimum, WCAG 2.2 note
+
+## S155
+- title: Digital Accessibility Statement
+- publisher: u.ae, the UAE Government portal
+- url: https://u.ae/en/Footer/Accessibility
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: government portal targets WCAG 2.1 and 2.2 level AA as a minimum
+
+## S156
+- title: UAE delays plan to charge businesses fees for playing copyrighted music
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2026/11/30/uae-delays-plans-to-charge-businesses-fees-for-playing-copyrighted-music/
+- published: 2026-11-30
+- retrieved: 2026-12-10
+- tier: S
+- supports: postponement of music fees, no new date, Ministerial Resolution
+  136 of 2026
+
+## S157
+- title: UAE introduces new music licensing regime
+- publisher: DLA Piper
+- url: https://www.dlapiper.com/en-gb/insights/publications/2026/07/uae-introduces-new-music-licensing-regime
+- published: 2026-07-20
+- retrieved: 2026-12-10
+- tier: S
+- supports: one licence is enough, sectors, exemptions, AI-only music not
+  licensable, 10 per cent cultural fund
+
+## S158
+- title: Collective Rights Management in the UAE: a new era for music right
+  protection
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/our-knowledge/publications/eyes-on-2026/articles/collective-rights-management-in-the-uae-a-new-era-for-music-right-protection/
+- published: 2026-01-23
+- retrieved: 2026-12-10
+- tier: S
+- supports: EMRA April 2025 and Music Nation June 2025 permits, Copyright Law
+  Arts 32 and 34, blanket licences
+
+## S159
+- title: About the Commercial Music Library
+- publisher: TikTok For Business
+- url: https://ads.tiktok.com/help/article?aid=10005905
+- published: 2025-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: businesses must use the Commercial Music Library for organic, ads
+  and branded content
+
+## S160
+- title: UAE Advertiser Permit: applicability for sole establishments only
+  (Part 2)
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/law-update/the-technology-issue-2026/articles/uae-advertiser-permit-applicability-for-sole-establishments-only-part-2/
+- published: 2026
+- retrieved: 2026-12-10
+- tier: S
+- supports: permit only for sole establishments, licence activities by
+  emirate, companies cannot apply
+
+## S161
+- title: A comprehensive regulatory framework for media content violations:
+  Cabinet Decision No. 42 of 2025
+- publisher: Clyde and Co
+- url: https://www.clydeco.com/en/insights/2025/05/uae-media-regulations-framework
+- published: 2025-05-29
+- retrieved: 2026-12-10
+- tier: S
+- supports: Table 1 licensing fines from AED 5,000, Table 2 content scale,
+  15-day grievance
+
+## S162
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2023-10-05
+- retrieved: 2026-12-10
+- tier: P
+- supports: contrast 4.5:1 (1.4.3), captions (1.2.2), audio description
+  (1.2.5), pause or stop (2.2.2), target size 24 px (2.5.8), images of text
+  (1.4.5), language (3.1.1, 3.1.2), animation from interactions AAA (2.3.3)
