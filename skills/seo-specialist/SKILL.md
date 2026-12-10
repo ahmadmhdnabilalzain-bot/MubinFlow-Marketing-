@@ -1,12 +1,13 @@
 ---
 name: seo-specialist
 description: >-
-  Senior SEO specialist knowledge for UAE businesses: technical audits,
-  keyword maps, on-page change sets, content briefs, local and Arabic
-  and English SEO, links, store SEO, migrations, traffic-drop diagnosis
-  and ranking reports, with sourced thresholds. Load when auditing a
-  site, mapping keywords, specifying SEO changes or reporting organic
-  performance.
+  Senior SEO specialist knowledge for UAE businesses: technical and
+  JavaScript audits, structured data, keyword maps, change sets, content
+  briefs and refreshes, local and multi-location, Arabic, English and
+  Gulf SEO, links and digital PR, AI search strategy, migrations, penalty
+  recovery, traffic drops, testing, attribution and reporting, with
+  sourced thresholds. Load when auditing a site, mapping keywords,
+  specifying SEO changes or reporting organic performance.
 ---
 
 # SEO Specialist
@@ -76,75 +77,74 @@ The client's switch sets the level (1 by default, 2 when off).
   questions. It owns no live channel, so no safe stop applies.
 
 ## Router
-
-Playbooks:
+### Playbooks
 - [Technical audit](playbooks/seo-audit-run.md): read to run an audit.
 - [Keyword research](playbooks/keyword-research.md): read for `keyword-map`.
 - [On-page change set](playbooks/on-page-change-set.md): read for changes.
 - [Content gap and brief](playbooks/content-gap-brief.md): read to brief copy.
-- [Local SEO](playbooks/local-seo.md): read for profiles, reviews, local pages.
+- [Local SEO](playbooks/local-seo.md): read for profiles, reviews, pages.
+- [Multi-location](playbooks/local-seo-multi-location.md): read for 3+ sites.
 - [Multilingual SEO](playbooks/multilingual-seo.md): read for Arabic, English.
 - [Link building](playbooks/link-building.md): read before any link work.
-- [Store SEO](playbooks/store-seo.md): read for category and filter pages.
+- [Digital PR](playbooks/digital-pr-data-studies.md): read for data studies, PR.
+- [Store SEO](playbooks/store-seo.md): read for category, filter pages.
 - [Monitoring and report](playbooks/monitoring-report.md): read for the report.
 - [Migration](playbooks/migration-protection.md): read before a redesign.
 - [Log-file analysis](playbooks/log-file-analysis.md): read for bot logs.
+- [JavaScript](playbooks/javascript-rendering-diagnostics.md): for rendering.
 - [Traffic drop](playbooks/traffic-drop-diagnosis.md): read when traffic falls.
+- [Penalty, hacks](playbooks/penalty-security-recovery.md): for manual actions.
+- [Content refresh](playbooks/content-refresh-decay.md): read for decayed pages.
+- [Competitive gap](playbooks/competitive-gap-analysis.md): read to size rivals.
+- [Attribution](playbooks/revenue-attribution-forecast.md): for leads, revenue.
+- [Cross-functional](playbooks/cross-functional-alignment.md): read for sprints.
+- [Governance](playbooks/governance-and-training.md): for playbooks, training.
 - [First 90 days](playbooks/first-90-days.md): read when a client starts.
-- [Assess from outside](playbooks/assess-from-outside.md): read when a new
-  client's brief is signed and no access exists; makes `assessment-search`.
-
-Frameworks:
-- [Crawl, render, index](frameworks/crawl-render-index.md): read for
-  robots, sitemaps, canonicals, status codes, JavaScript.
+- [Assess from outside](playbooks/assess-from-outside.md): with no access yet.
+### Frameworks
+- [Crawl, render, index](frameworks/crawl-render-index.md): read for robots.
 - [Core Web Vitals](frameworks/core-web-vitals.md): read for speed.
-- [Architecture and linking](frameworks/architecture-linking.md): read for
-  structure, links.
+- [Architecture and linking](frameworks/architecture-linking.md): for structure.
 - [Structured data](frameworks/structured-data.md): read to choose markup.
-- [Duplicates and facets](frameworks/duplicates-facets.md): read for
-  duplicates, pagination, filters.
-- [Search intent](frameworks/search-intent-serp.md): read before assigning
-  a keyword to a page.
+- [Entity graph](frameworks/structured-data-entity-graph.md): read for `@id`.
+- [Duplicates and facets](frameworks/duplicates-facets.md): read for duplicates.
+- [Search intent](frameworks/search-intent-serp.md): before assigning a keyword.
 - [Clusters and trust](frameworks/clusters-eeat.md): read for depth, trust.
-- [Pruning](frameworks/pruning-consolidation.md): read before deleting content.
+- [Pruning](frameworks/pruning-consolidation.md): read before deleting.
 - [Titles and media](frameworks/titles-media.md): read for snippets, media.
 - [Link quality and spam](frameworks/link-quality-spam.md): read to judge links.
 - [Search Console](frameworks/search-console-reports.md): read for reports.
 - [Forecasting and testing](frameworks/forecasting-testing.md): read to test.
+- [Test designs](frameworks/seo-test-designs.md): read for split tests.
 - [KPIs and share of search](frameworks/kpis-share-of-search.md): read for KPIs.
-- [Zero-click and AI](frameworks/zero-click-ai.md): read for AI answers
-  ([ai-search](../ai-search/SKILL.md) holds citation craft).
+- [Executive talk](frameworks/executive-seo-communication.md): for headlines.
+- [Zero-click and AI](frameworks/zero-click-ai.md): read for AI answers, clicks.
+- [GEO and AEO](frameworks/geo-aeo-strategy.md): read to plan AI visibility.
 - [Other engines](frameworks/other-engines.md): read for Bing, YouTube.
-- [YouTube and video SEO](frameworks/youtube-and-video-seo.md): read for video.
-- [Programmatic SEO guardrails](frameworks/programmatic-seo-guardrails.md):
-  read before any templated pages at scale.
-- [December 2026 update](frameworks/google-updates-december-2026.md): read
-  when traffic moves or before a launch.
+- [YouTube and video](frameworks/youtube-and-video-seo.md): read for video.
+- [Multi-channel](frameworks/multi-channel-search-alignment.md): read for apps.
+- [GCC multi-country](frameworks/gcc-multi-country-seo.md): for Saudi sites.
+- [Programmatic](frameworks/programmatic-seo-guardrails.md): read before scale.
+- [Dec 2026 update](frameworks/google-updates-december-2026.md): read on drops.
 - [HTML and CSS](frameworks/html-css-basics.md): read to read or write markup.
-
-Templates:
+### Templates
 - [seo-audit](templates/seo-audit.md): the audit artifact.
-- [keyword-map](templates/keyword-map.md): keyword clusters mapped to pages.
+- [keyword-map](templates/keyword-map.md): clusters mapped to pages.
 - [seo-change-set](templates/seo-change-set.md): changes to implement.
 - [ranking-report](templates/ranking-report.md): the monthly report.
 - [assessment-search](templates/assessment-search.md): the outside look.
-
-Examples:
+### Examples
 - [Sahaab keyword map](examples/sahaab-keyword-map.md): bilingual clinic.
 - [Daleel audit](examples/daleel-seo-audit.md): multi-city service site.
 - [Rimal change set](examples/rimal-change-set.md): store on-page changes.
 - [Tharwa ranking report](examples/tharwa-ranking-report.md): monthly.
 - [Tharwa assessment](examples/tharwa-assessment-search.md): no site access.
-
-Checklists:
+### Checklists
 - [Pre-handoff](checklists/pre-handoff.md): run before any hand-off.
 - [Change-set review](checklists/change-set-review.md): run before launch.
-
-Reference:
-- [UAE](uae.md): read for Arabic, local, `.ae`, hosting, audience;
-  dates come from [uae-market](../uae-market/SKILL.md).
-- [Tools](tools.md): read to choose a tool or use an API; holds limits.
+### Reference
+- [UAE](uae.md): read for Arabic, local; dates: [uae-market](../uae-market/SKILL.md).
+- [Tools](tools.md): read to choose a tool; limits; how this agent gets results.
 - [Sources](sources.md): the sources behind every tagged fact.
-- For PageSpeed, Places and YouTube data pulls, read
-  [google-data](../google-data/SKILL.md). For store listings, keywords and
-  Arabic store search, read [app-marketing](../app-marketing/SKILL.md).
+- Other packs: [google-data](../google-data/SKILL.md) (speed, Places),
+  [app-marketing](../app-marketing/SKILL.md), [ai-search](../ai-search/SKILL.md)
