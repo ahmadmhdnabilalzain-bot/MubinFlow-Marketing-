@@ -2775,3 +2775,16 @@ The owner's words are in
   cost, not 1.5 or 2.0. First-time pass is a quality target the
   agents must be built to meet; nothing is generated until the
   agents are confirmed ready for the task (with 4cy and 4cz).
+
+### 4df. One piece of content for every platform (owner, 2026-12-10)
+
+- **Owner's words**: "we wont generate separate content for the
+  client on different platforms. the size could be different yea but
+  the content is the same".
+- **Meaning**: a post is made once and published on each platform in
+  that platform's size (for example 9:16, 4:5, 1:1, 16:9). Resizing is
+  reframing, cropping or extending the same piece, not a new
+  generation or a new idea per platform. Copy stays the same message;
+  only what a platform forces changes (length limits, hashtags,
+  links). Cost sheets count one generation per piece, plus the
+  resizes at their own unit price.
