@@ -116,9 +116,9 @@ Frameworks:
 - [Big screens](frameworks/screens-at-distance.md): read for slides and signage.
 - [Cut-outs](frameworks/cutouts-and-masters.md): read for alpha, TIFF, crops.
 - [Brand presence](frameworks/brand-presence.md): read for logo intensity.
+- [Sector craft](frameworks/sectors/README.md): read when the sector is known.
 
 Templates, checklists, examples:
-
 - [design-deliverable](templates/design-deliverable.md):
   read when assembling any output.
 - [production-plan](templates/production-plan.md): read to plan a media piece.
