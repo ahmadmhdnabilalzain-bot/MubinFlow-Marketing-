@@ -9,9 +9,10 @@ Measure; do not describe. Where nothing was measured, say "untested".
 
 ## Rules
 
-- **Push nothing.** The results name weaknesses, and this repository
-  is public. Work in your scratchpad, open no branch, commit nothing,
-  and send the result to the lead with send_message.
+- **Where results go** (owner, LEDGER 4cb): commit the report to
+  `docs/assessment/assess-<letter>-<group>.md` on branch
+  `claude/assess-<letter>`, in the repository's line rules, and send
+  it to the lead. No real client names, figures or secrets.
 - Assess the integration branch as checked out. Work still arriving
   today (sector craft for creative-director, copywriter and
   graphic-designer; compliance; blender part 2) is named as arriving,

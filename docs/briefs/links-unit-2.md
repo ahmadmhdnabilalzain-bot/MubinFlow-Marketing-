@@ -91,4 +91,25 @@ Pointers:
 - out-of-home: DOOH file specs agree with the IAB primer in
   platform-specs ads/dooh.md.
 
+## Eighth batch (sector craft, compliance)
+
+- out-of-home restricted-content-flags.md and approvals-and-permits.md,
+  and uae-media-buying public-space-rules.md: site permits and the
+  Dubai content guidelines are in compliance
+  outdoor-and-site-permits.md.
+- ai-search paid-in-answers.md: rules for ads inside AI answers are in
+  compliance ads-in-ai-answers.md.
+- gcc-markets saudi-creator-licence.md, kuwait.md and oman.md: compliance
+  gulf-markets.md and permit-chain-check.md.
+- crm-email-specialist whatsapp-cost-model.md and app-marketing
+  push-and-in-app-messages.md: compliance electronic-marketing.md,
+  section 6b.
+- arabic-editor: official government lines and luxury house wordmarks
+  need its review (creative-director frameworks/sector-government.md
+  and sector-luxury.md).
+- account-manager: permit numbers and expiry dates (real estate) and
+  approval-chain dates (government) belong in its licence record
+  (creative-director frameworks/sector-real-estate.md and
+  sector-government.md).
+
 Compliance findings are collected in `compliance-findings.md`.

@@ -2344,6 +2344,14 @@ The owner's words are in
 - **The lead's reading**: workers measure, not describe: a sourced
   senior profile per role, a side-by-side table, and test cases from
   the pack's own evals answered by a fresh agent and scored against
-  the rubric (`docs/briefs/assess-agents.md`). The results name
-  weaknesses, so they go to the owner privately and are not pushed to
-  this public repository.
+  the rubric (`docs/briefs/assess-agents.md`). Results go to
+  `docs/assessment/` (see 4cb) and to the owner.
+
+### 4cb. The assessment may sit in the public repository (owner, 2026-12-10)
+
+- **The rule** (owner): the agent assessment may be pushed even
+  though the repository is public.
+- **The lead's reading**: this covers the assessment and its
+  weaknesses (`docs/assessment/`). Client names, figures and secrets
+  stay out as before; other review notes keep the old rule until the
+  owner widens it.
