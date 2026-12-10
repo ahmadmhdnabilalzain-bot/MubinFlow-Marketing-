@@ -82,8 +82,11 @@ other pack.
   lines; `SKILL.md` at most 250 lines once `claude/w-router-limit` has
   merged (the lead tells you; until then keep it at 150 by tightening
   router wording, never by dropping a link); every `S<n>` in
-  `sources.md` cited; links to another pack only to `../<pack>/SKILL.md`
-  and only for a pack this agent holds.
+  `sources.md` cited. Links to another pack go only to a shared pack's
+  `../<pack>/SKILL.md`; such a link also routes that shared pack to the
+  agent (`npm run gen` adds it to `agents/<agent>/agent.md`), so add
+  one where the agent needs a shared pack it does not hold yet. Name a
+  role pack in plain text; the validator rejects links to role packs.
 - Every line at most 80 characters. British spelling. No client names,
   figures or secrets. No claim of compliance, certification or
   regulator acceptance.
@@ -156,3 +159,71 @@ shared-pack gaps; sources you could not read.
   usability testing, CRO, scoping and estimation. Brand assets and
   iconography are produced by `graphic-designer`; this agent briefs and
   judges them.
+
+## Units from the assessors' bars
+
+For these units the bar is `docs/assessment/bars/<agent>.md`, every
+bullet. The assessor's rating and "Gaps to close" are a starting point,
+not the answer: `docs/assessment/rating-<agent>.md` where it exists,
+otherwise the group file (`assess-<letter>-*.md`). Do your own coverage.
+Branch for each: `claude/bar-<agent>`.
+
+### BB4 graphic-designer
+
+- The web-developer owns site architecture, CMS and no-code builds and
+  user research on sites; the cro-specialist owns test analysis. The
+  graphic-designer owns the design-level work: flows and wireframes for
+  what it designs, responsive layout systems (breakpoints, fluid grids,
+  touch targets), design systems, usability checks of its own designs,
+  CRO-aware layout, consent and disclosure design, art direction and
+  review of junior work, scoping and estimating design work. Name the
+  owning packs in plain text where the full method lives elsewhere.
+
+### BB5 copywriter
+
+- Add the rule that Arabic address for a woman-facing service is
+  feminine and stated, with an eval. Seasonal copy (Ramadan, Eid,
+  National Day) is written here as a copywriter's playbook; the
+  creative-director's Ramadan files are named in plain text. Social
+  search for captions and on-screen text is owned here at the word
+  level. Mentoring and editing other writers is a playbook here.
+
+### BB6 trend-analyst
+
+- Add the "by" hour in Gulf time to every call and a re-read date for
+  every watch row (template and checklist), owned formats and creator
+  collaborations (setting trends), social search, luxury and
+  hospitality fit codes, retention analytics for rides, and a 72-hour
+  multi-site brief. Route `ai-search` and `industry-playbooks` by link
+  if the agent needs them.
+
+### BB7 marketing-analyst
+
+- Add top-down opportunity sizing, SQL and BigQuery methods (the agent
+  writes the query and a person or a connector runs it; say so), email
+  and CRM list-health reading, a review-and-coaching checklist, and a
+  persuasion scenario. Route `ai-search` and `uae-media-buying` by link.
+  A GA4 or Search Console reader is a code gap: list it, do not build.
+
+### BB8 quality-reviewer
+
+- Add a brand-guideline conformance step, the missing accessibility
+  rows (alt text, colour-only meaning, reduced motion, reading order),
+  a hook-and-journey step in the film audit, regulator approval and
+  licence-number rows, a check that phone numbers, URLs and QR codes on
+  a piece resolve, and a final-listen checklist for a person.
+
+### BB9 arabic-editor
+
+- Add Arabic keyword, hashtag and handle review, Gulf dialect examples
+  by placement, a cross-client term base template, and a playbook for
+  coaching authors on recurring faults. Leave the S1 rubric as it is;
+  the lead settles that disagreement.
+
+### BB10 creative-director
+
+- Add coaching makers and setting the standard, freelancer, studio and
+  talent management (with the managing-director named in plain text
+  for hiring), and a craft-standards framework (D&AD, Cannes Lions,
+  Effie: what each judges and how a piece is held to it). No claim of
+  any award.
