@@ -48,7 +48,7 @@ export const reviewed = () =>
 export const withApprover = () =>
   find((e) => e.signOff !== null && e.approval !== null && releasable(e));
 export const clientOwned = () =>
-  find((e) => e.signOff !== null && e.approval === null
+  find((e) => e.inProduct && e.signOff !== null && e.approval === null
     && approvalOf(e.id) === "always" && releasable(e));
 export const unlessStanding = () =>
   find((e) => e.signOff !== null && approvalOf(e.id) === "unless-standing"

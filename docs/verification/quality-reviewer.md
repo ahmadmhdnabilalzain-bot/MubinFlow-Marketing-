@@ -46,7 +46,7 @@ template to be a catalogued document.
 
 ### Units and files
 - Disclosure record and labelling: template
-  `templates/review-disclosure-record.md`; playbook
+  `templates/disclosure-record.md`; playbook
   `playbooks/label-the-piece.md`; framework
   `frameworks/marks-through-the-chain.md`; examples
   `examples/disclosure-record-picture.md`, `-film.md` and `-voice.md`.
@@ -69,6 +69,5 @@ other repository checks.
   `compliance` pack, not re-read in this session.
 - The label size and duration figures are judgement; test them in the
   first real job.
-- The file name `review-disclosure-record.md` replaces the briefed
-  `disclosure-record.md`, because the checker expects a catalogued
-  artifact of that name.
+- The template is `templates/disclosure-record.md`, named for the
+  catalogued artifact `disclosure-record`, as the checker expects.

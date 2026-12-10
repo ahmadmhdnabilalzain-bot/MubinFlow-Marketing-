@@ -24,7 +24,7 @@ is one worker on its own branch. Shared rules first.
 - **Every file is linked from `SKILL.md`.** The validator checks that
   each `.md` file in a pack is linked directly from `SKILL.md`, and
   allows one folder level below the pack root. A sub-router does not
-  satisfy it. Near 150 lines, tighten router wording or let several
+  satisfy it. Near 250 lines, tighten router wording or let several
   links share one compact entry; drop no target.
 - Every line is at most 80 characters, and a file stays under about
   300 lines. Use British spelling. Make no compliance, certification
