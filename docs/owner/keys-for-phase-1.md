@@ -71,21 +71,12 @@ a thousand searches after the first thousand each month, which are
 free; one field in one city is one to three searches. YouTube: no
 charge found; a daily allowance. PageSpeed: price not found.
 
-## 3. A data provider: Apify
+## 3. A data provider: Firecrawl (ScrapeCreators)
 
-For rivals' public figures on TikTok and Facebook, and on
-Instagram when your own token is not yet in. Reading TikTok this
-way is outside TikTok's terms; providing the token is your
-decision to use it.
+Apify is dropped (`LEDGER.md` 4bu). Rivals' public figures on
+Instagram, TikTok and Facebook are read through ScrapeCreators in
+Firecrawl's library, paid per call. Reading TikTok this way is
+outside TikTok's terms; using it is the owner's decision.
 
-1. At apify.com choose Start for free and sign up.
-2. In the console open Settings, then API and Integrations, then
-   Personal API tokens, and create a new token.
-3. Copy it at once (it is shown once), tell the lead, and paste it
-   into the secure form.
-4. Set a monthly spending limit in the console (the screen: not
-   found).
-
-Cost: the Starter plan is 19 US dollars a month and covers light
-use (about thirty accounts and three thousand posts read). The
-free plan gives 5 dollars of use.
+1. In the Firecrawl dashboard, create an API key for the app.
+2. Tell the lead; paste the key into the secure form.

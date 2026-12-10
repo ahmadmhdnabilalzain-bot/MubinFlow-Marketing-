@@ -2248,3 +2248,35 @@ The owner's words are in
   interface, taken from that repository.
 - **The owner is shown the interface**: screens are sent to him,
   not described.
+
+### 4bt. Keys for the media providers, and no test spend (owner, 2026-12-10)
+
+- **The providers** (the lead's call on the owner's four needs):
+  video, Higgsfield (Seedance 2.5 first, for stills put in
+  motion), with Google's Gemini Omni Flash 1.2 for a client's own
+  footage; sound, ElevenLabs (voice, music, effects); the viewer
+  that watches and hears, Gemini 4 Carbon; editing, DaVinci
+  Resolve Studio, deferred by the owner. Alibaba's newest video
+  model is tested blind against Seedance once it is released and
+  its terms are read.
+- **Keys** are given by paste only, never in chat. They live in
+  the personal cloud environment named after this repository.
+  Google reads its key from a header the session's form cannot
+  set, so two relays on the owner's Cloudflare account carry it
+  (one for Places, YouTube and PageSpeed, one for Gemini); they
+  store and log nothing. Each key passed one free live call.
+- **Training is off** at Higgsfield and ElevenLabs, and the
+  Google project is on the paid tier (owner, confirmed).
+- **No test spend.** The first paid generation is a real brief
+  for the example client, not a sample.
+
+### 4bu. Apify is dropped; rivals are read through Firecrawl (owner, 2026-12-10)
+
+- **Apify is cancelled entirely**, not kept as a fallback. The
+  public figures port gets a ScrapeCreators adapter reached
+  through Firecrawl (paid per call; Instagram, TikTok, Facebook,
+  and X, YouTube, LinkedIn); the Apify adapter is removed when
+  it lands. The app takes its own Firecrawl key by paste.
+- **The Claude key waits** (owner): until the build ends, the
+  agents run on the session's own access; the app's own key is
+  given at launch, in the production host's secrets.
