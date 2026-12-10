@@ -90,6 +90,8 @@ post on a spare account.
   availability by region is [unverified].
 Test any paid tool on 20 Arabic queries (dialect spellings, brand
 names in Arabic script) before buying.
+Query and sentiment testing for listening tools are in the
+[social-listening](../social-listening/SKILL.md) pack.
 
 ## Inbox and moderation
 

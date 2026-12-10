@@ -12,9 +12,11 @@ description: Email, CRM and Automation Specialist. Senior knowledge for the
 model: claude-fable-5-2
 skills:
   - "../../skills/crm-email-specialist"
+  - "../../skills/app-marketing"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/industry-playbooks"
   - "../../skills/measurement"
   - "../../skills/platform-specs"
   - "../../skills/uae-market"

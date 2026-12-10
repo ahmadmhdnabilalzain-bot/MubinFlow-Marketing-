@@ -53,6 +53,8 @@ not quoted. Windows and limits are in
 - Pitfall: the Basic and Strict hold settings, and close matches to a
   blocked word, can catch a real question; review the Held tab daily.
   [S6]
+- Titles, chapters and captions for findability are in seo-specialist
+  YouTube and video SEO (youtube-and-video-seo.md).
 
 ## X and LinkedIn
 
@@ -73,6 +75,11 @@ not quoted. Windows and limits are in
 - Shared inbox and social listening tools from third parties exist;
   what each does and costs is not covered here; check the vendor's
   own page first. [judgment]
+  Set crisis alerts and judge spikes with the thresholds in the
+  [social-listening](../social-listening/SKILL.md) pack (see
+  crisis-thresholds.md).
+- To read public posts, comments or ads of other accounts, load
+  [scrapecreators](../scrapecreators/SKILL.md) first.
   Use only a tool the host has connected; never paste a customer's data
   into an outside service.
 - A translator is for reading a comment you cannot read, never for

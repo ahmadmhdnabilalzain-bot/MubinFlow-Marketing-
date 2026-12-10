@@ -52,6 +52,9 @@ regulated sector in the pack: read the flags before the channels.
 - Carry: Google Search on product terms; comparison and affiliate
   partners; app-store optimisation; email and in-app messages to
   customers; LinkedIn for business products; referral programmes.
+- AI Max text customisation and final URL expansion stay off for
+  regulated lines unless the disclaimers are confirmed; see
+  ppc-specialist frameworks/automation-controls.md.
 - Waste: broad social campaigns for regulated products without
   approved copy; paying creators without permit and disclosures;
   remarketing to people who declined for eligibility reasons.

@@ -127,3 +127,8 @@ Choose the tool the client will keep using after the engagement.
   or reach a customer the plan does not name.
 - Pitfall: an unknown outcome is never sent again; read the sender's
   record before a new key.
+
+## Shared packs
+
+For push, in-app messages, deep links and retention, read
+[app-marketing](../app-marketing/SKILL.md).

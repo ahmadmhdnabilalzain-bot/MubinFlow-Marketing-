@@ -195,3 +195,9 @@ counsel before acting.
   speaker.
 - Alcohol, gambling, pork, astrology and unlicensed finance content
   must not appear in client posts. [S108]
+
+## Another Gulf market
+
+When a post or creator runs in another Gulf market, load
+[gcc-markets](../gcc-markets/SKILL.md) for that market's platform mix and
+creator-permit rules.

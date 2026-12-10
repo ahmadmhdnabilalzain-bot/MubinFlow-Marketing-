@@ -77,6 +77,10 @@ chain ownership was not researched here [unverified].
 5. Re-read ownership and launch dates every quarter: three of the five
    moved in the last twelve months [S87][S88][S89].
 
+Lead and listing platforms that rent a client's demand (portals, travel,
+jobs, clinics) are in industry-playbooks lead-platforms.md, through the
+[industry-playbooks](../industry-playbooks/SKILL.md) pack.
+
 ## What to check when orders from an app fall
 
 Check the listing is open and in range, the ratings and delivery time,

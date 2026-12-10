@@ -15,6 +15,7 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/google-data"
   - "../../skills/measurement"
   - "../../skills/platform-specs"
   - "../../skills/uae-market"

@@ -73,3 +73,9 @@ UAE, and treat Gulf and other dialects as different
 
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.
+
+## Another Gulf market
+
+When a trend is read for another Gulf market, load
+[gcc-markets](../gcc-markets/SKILL.md) for that market's platforms and
+calendar.

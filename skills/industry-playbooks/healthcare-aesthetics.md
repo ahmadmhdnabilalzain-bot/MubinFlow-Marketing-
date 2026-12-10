@@ -47,6 +47,9 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
 - Carry: Google Search and Google Business Profile for treatment-plus-
   area terms; Instagram and short video for education and doctor
   presence; WhatsApp for booking; reviews as a continuous programme.
+- AI Max text customisation and final URL expansion stay off for
+  regulated lines unless the disclaimers are confirmed; see
+  ppc-specialist frameworks/automation-controls.md.
 - Waste: discount-led Meta lead forms (attract no-shows); paid
   influencer posts without approvals; generic "skin care" awareness.
 

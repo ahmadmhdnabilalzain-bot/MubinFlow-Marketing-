@@ -15,6 +15,7 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/gcc-markets"
   - "../../skills/industry-playbooks"
   - "../../skills/measurement"
   - "../../skills/platform-specs"

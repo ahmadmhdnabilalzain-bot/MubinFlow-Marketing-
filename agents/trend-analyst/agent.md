@@ -16,8 +16,12 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/gcc-markets"
+  - "../../skills/google-data"
   - "../../skills/measurement"
   - "../../skills/platform-specs"
+  - "../../skills/scrapecreators"
+  - "../../skills/social-listening"
   - "../../skills/uae-market"
 tools:
   - type: agent_toolset_20260401

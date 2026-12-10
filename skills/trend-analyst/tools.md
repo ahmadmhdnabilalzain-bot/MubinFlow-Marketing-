@@ -71,3 +71,12 @@ product's research lists what could not be confirmed.
   right to the data in writing; until shown, do not rely on it.
 - Keys: never in a file, a log or a note; they come through the
   host's secrets port.
+
+## Shared packs
+
+- Before quoting any listening volume or sentiment, test the query and the
+  tool as in the [social-listening](../social-listening/SKILL.md) pack.
+- Read [google-data](../google-data/SKILL.md) before quoting a Places,
+  YouTube or PageSpeed figure.
+- Read [scrapecreators](../scrapecreators/SKILL.md) before any pull of
+  public posts, comments or ads, and before spending its credits.

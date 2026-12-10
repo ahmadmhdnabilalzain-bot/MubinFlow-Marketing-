@@ -14,9 +14,12 @@ description: Quality Reviewer. Quality Reviewer knowledge pack for a UAE
 model: claude-fable-5-2
 skills:
   - "../../skills/quality-reviewer"
+  - "../../skills/blender"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/gemini"
+  - "../../skills/higgsfield"
   - "../../skills/measurement"
   - "../../skills/media-generation"
   - "../../skills/platform-specs"

@@ -59,5 +59,9 @@ copy and use a Kuwaiti reviewer for creator scripts. Kuwait is a
 TikTok- and YouTube-heavy market on ad reach
 ([neighbouring markets](../uae-market/SKILL.md)).
 
+For the permit chain and the Gulf creator-permit rules, see compliance
+gulf-markets.md and permit-chain-check.md
+([compliance](../compliance/SKILL.md)).
+
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

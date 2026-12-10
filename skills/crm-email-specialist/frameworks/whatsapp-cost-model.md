@@ -212,5 +212,8 @@ understates it. Add both before the client sees a total.
 - Utility templates carrying a discount line: recategorised.
 - No payment method on the account: replies stop after 1,000.
 
+The legal side of these changes is in compliance electronic-marketing.md,
+section 6b ([compliance](../../compliance/SKILL.md)).
+
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.
