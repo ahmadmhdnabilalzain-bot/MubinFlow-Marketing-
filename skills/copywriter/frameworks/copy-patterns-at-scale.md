@@ -77,7 +77,10 @@ the right-to-left run and Latin names need the handling in
 Platforms assemble text from your modules on their own. Some allow
 several primary texts and headlines in one ad and choose the
 combinations; Meta's text tools can also generate up to five variations
-of a primary text and headline from your own [unverified]. Google search
+of a primary text and headline from your own. [S88] Meta's page says
+text variations are offered when the primary text is in English,
+Portuguese or Spanish and are not in all regions or languages, so
+write Arabic variations yourself. [S88] Google search
 ads combine up to 15 headlines and 4 descriptions
 ([platform specs](../../platform-specs/SKILL.md) has the current limits).
 So write every module as if it could sit under any other; and where an

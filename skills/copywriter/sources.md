@@ -604,3 +604,40 @@
 - tier: X
 - supports: Virgin Radio Dubai 104.4 FM described as an English-language
   hit music station
+
+## S87
+- title: TikTok creative terms (creative best practices glossary)
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/en-US/blog/creative-best-practices-top-performing-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: native content: natural to TikTok, using its styles and features
+
+## S88
+- title: About text generation in Meta Ads Manager
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/180641596861873
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: up to five variations of primary text and headline; English,
+  Portuguese and Spanish inputs
+
+## S89
+- title: A cross-language perspective on speech information rate
+- publisher: Language 87(3), Linguistic Society of America (Cambridge Core)
+- url: https://doi.org/10.1353/lan.2011.0057
+- published: 2011-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: seven languages; density and rate correlate negatively
+
+## S90
+- title: Clearance Services
+- publisher: Radiocentre
+- url: https://www.radiocentre.org/clearance/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK radio script clearance against the BCAP Code within 24 hours

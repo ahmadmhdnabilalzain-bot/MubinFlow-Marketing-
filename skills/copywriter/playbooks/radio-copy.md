@@ -28,17 +28,20 @@ ask the strategist and name no listening figure that you were not given.
   Eye), Arabic stations (for example Al Khaleejiya, Emarat FM, Abu Dhabi
   FM) and stations for other communities (for example Radio Mirchi and
   Suno 102.4) [S85][S86]. Which language each station serves, and its
-  audience, comes from the plan [unverified]; stations and formats
+  audience, comes from the plan [judgment]; stations and formats
   change, so confirm every one before writing.
 - Languages differ in how many syllables a word carries and how fast
   they are spoken, so a word count that fits one language fails in
-  another [unverified: Pellegrino et al., 2011]. The Arabic word budget
-  below is a working figure to measure on the first job.
+  another. A study of seven languages found that information density
+  and speech rate trade off against each other. [S89] The abstract does
+  not name Arabic, so the Arabic word budget below is a working figure
+  to measure on the first job. [judgment]
 - Broadcasters need a written specification and clear the spot before
-  airing; the sound designer holds the audio specifications
-  (`sound-designer` pack, its `uae.md`). Rules on tobacco, health,
-  finance and other categories apply to radio as to any medium:
-  [compliance](../../compliance/SKILL.md).
+  airing; UK radio, for comparison, clears scripts against the BCAP
+  Code through Radiocentre, aiming within 24 hours [S90]. The sound
+  designer holds the audio specifications (`sound-designer` pack, its
+  `uae.md`). Rules on tobacco, health, finance and other categories
+  apply to radio as to any medium: [compliance](../../compliance/SKILL.md).
 
 ## Steps
 

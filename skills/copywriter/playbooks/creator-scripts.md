@@ -22,8 +22,8 @@ A creator's audience follows a voice, not a brand. A script that sounds
 like the brand's voice read by a person is an ad read, and the audience
 treats it as one. Write the least that is necessary and leave the rest
 to the creator [judgment]. The platform's own advice leans the same
-way: feature real people and a not overly polished style [unverified:
-TikTok for Business, creative best practices].
+way: TikTok's creative glossary defines "native" content as ad content
+that feels natural to TikTok, using its styles and features. [S87]
 
 ## Steps
 

@@ -107,7 +107,12 @@ To measure in the first real job:
 - Creator hook comparison across two creators.
 - Share of kit crossings that fail the swap test.
 
-Not verified: the Meta text-variation limit, TikTok creative guidance,
-Radiocentre guidance and the cross-language speech-rate study were not
-opened this session (network and credit limits), so they are tagged
-`[unverified]`. The station-language mapping needs the media plan.
+Read on 2026-12-10: the Meta text-generation limit and its language
+list (S88), TikTok's creative glossary (S87), the Pellegrino 2011
+abstract (S89) and Radiocentre's clearance page (S90). Still
+`[unverified]`: the Arabic seasonal greetings, the dialect rule history
+and Arabic typography points in `frameworks/arabic-craft.md`, which need
+a native reviewer; TikTok's help article on creative best practices
+returned only a glossary. The full Pellegrino paper was not read, only
+its abstract; Radiocentre is a UK body and no UAE clearance page was
+found. The station-language mapping needs the media plan.
