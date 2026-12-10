@@ -38,7 +38,8 @@ and pricing a render on a rented graphics-card machine.
   or newer [S7]; it is not a final-render tool. Do not count on it
   in a job.
 - **Device**: pass `--cycles-device OPTIX` or `CUDA`; add `+CPU` to
-  use both [S2]. Confirm `deviceUsed` in the report
+  use both [S2]. A supported GPU is enabled under CUDA or OptiX in
+  the Cycles device preferences [S28]. Confirm `deviceUsed` in the report
   (engine-support.md): a silent CPU fallback can multiply cost by
   ten or more. [judgment]
 - **Light paths**: fewer bounces for exteriors and graphics; clamp
