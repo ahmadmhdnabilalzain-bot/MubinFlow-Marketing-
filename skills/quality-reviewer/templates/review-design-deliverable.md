@@ -37,10 +37,23 @@ Contrast ratios measured (text 4.5 to 1, large text 3 to 1);
 hierarchy at thumbnail size; safe zones; lettering set by the tool,
 none drawn by a model. Arabic: `person to confirm` with the role.
 
+## Brand conformance
+Logo, colour, type and tone, each: the rule and its page, the value
+seen, pass or fail. `brand not checked: no guidelines` where none.
+
+## Access
+Alt text (string per export), colour-only test, reduced motion,
+reading order: pass, fail or `not checked: <input>`.
+
+## Regulator and contact points
+Approval ref, licence or permit number against the record; each phone
+number, URL, handle and QR code against the approved sheet, and the
+live test (name, date) or `held`.
+
 ## System and rights
-Brand assets as the guidelines say; two languages equal; the source
-log complete (yes or no, what is missing); consent for generated
-people; labels where a scene could be taken for a record.
+Two languages equal; the source log complete (yes or no, what is
+missing); consent for generated people; labels where a scene could be
+taken for a record.
 
 ## Against the references
 Hero layout beside the leaders' at the same position: at the level,

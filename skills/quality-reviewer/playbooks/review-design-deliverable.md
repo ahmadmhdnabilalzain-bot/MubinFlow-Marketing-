@@ -28,17 +28,27 @@ pictures the signed `generation-plan` with its attempt reviews.
    [S1]; hierarchy holds at thumbnail size; nothing under a platform's
    interface area. Arabic is a person's item
    ([words](../frameworks/words-on-screen-and-captions.md)).
-5. **Check the system**: brand assets used as the guidelines say;
-   the Arabic version is designed, not mirrored by rule alone; the
-   same offer reads the same in both languages.
-6. **Check provenance and rights**: the source log lists every
+5. **Check brand conformance and the system**: logo, colour, type
+   and tone each against a cited guideline rule, with page and value
+   seen ([brand](../frameworks/brand-conformance.md)); the Arabic
+   version is designed, not mirrored by rule alone; the same offer
+   reads the same in both languages. No guideline on file: hold the
+   item. Conformance and the leaders' bar are two verdicts; write both.
+6. **Check access**: alt text, colour-only meaning, reduced motion
+   and reading order ([rows](../frameworks/accessibility-rows.md)).
+7. **Check regulator rows and contact points**: for a regulated
+   client the approval, licence and permit rows
+   ([regulator rows](../checklists/regulator-rows.md)); every phone
+   number, URL, handle and QR code against the approved sheet
+   ([contact points](check-contact-points.md)).
+8. **Check provenance and rights**: the source log lists every
    image, font and generated element with a licence line; generated
    pictures of people have consent on file, and a label where a
    viewer could take a scene for a record.
-7. **Put the key pieces beside the references**: first frame or
+9. **Put the key pieces beside the references**: first frame or
    hero layout against the leaders' at the same position. Write
    "at the level", "below" or "not judged".
-8. **Write the review**
+10. **Write the review**
    ([design template](../templates/review-design-deliverable.md)):
    verdict `pass`, `return` or `hold`, with the fix list by export.
 

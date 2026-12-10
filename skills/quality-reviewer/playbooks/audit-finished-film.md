@@ -26,22 +26,30 @@ stated case for attention.
    each destination line is `pass` or `fail`.
 3. **Read the viewer** ([viewer](../frameworks/reading-the-viewer.md)):
    every question, with times. Done when each is cited or held.
-4. **The opening**: the first frame and the first two seconds. What
-   is it about (viewer's answer), does the subject show in frame one,
-   does the brand cue show within the first second of a piece of 30
-   seconds or less (else within five) [judgment]?
+4. **The opening and the journey**: the first frame and the first two
+   seconds. What is it about (viewer's answer), does the subject show
+   in frame one, does the brand cue show within the first second of a
+   piece of 30 seconds or less (else within five) [judgment]? Then the
+   journey step ([hook and journey](hook-and-journey.md)): the stage
+   the brief names, the promise paid, the one action, results if any.
 5. **Pace**: no stretch with no change longer than the format allows
    (video-editing `rhythm-by-format.md`); no flash frames, no black
    or frozen frames; cuts land on the beat where the plan says so.
 6. **Sound**: speech intelligible over the bed; names and prices said
    right (`names-and-prices-said`); no clipping; music mood fits;
-   sound-off version works. Sound is the viewer's or a person's.
+   sound-off version works. Sound is the viewer's or a person's; a
+   paid or broadcast spot also needs a person's listen
+   ([final listen](../checklists/final-listen.md)).
 7. **Words**: titles and captions equal the approved strings and the
    timed transcript; legible; inside the safe zone; flashing within
    the limit [S1].
 8. **The end**: the last frame holds the offer or the cue for at least
    2 seconds [judgment], the price has its period, and the call to
-   action matches the brief.
+   action matches the brief. Every phone number, URL, handle and QR
+   code equals the approved sheet and has a live test or a hold
+   ([contact points](check-contact-points.md)). Regulated client: the
+   approval and licence rows
+   ([regulator rows](../checklists/regulator-rows.md)).
 9. **The shots**: for each generated shot, its accepted attempt and
    usable range equal the cut's `in` and `out`; no cut uses a range
    with a noted fault.

@@ -70,8 +70,10 @@ find, say where, and say what to change.
   accept or refuse an attempt inside the plan; hold a piece; record
   the share; sample a bulk run; write refusals and fix lists.
 - Prepared for a person: any item only a person can answer (Arabic
-  lettering on screen, the final listen of a paid broadcast spot,
-  cultural fit of dress and setting where the brand sheet is silent).
+  lettering on screen, the final listen of a paid broadcast spot
+  ([listen](checklists/final-listen.md)), the live test of a number,
+  link or QR, cultural fit of dress and setting where the brand sheet
+  is silent).
 - Never: spend or ask for a paid call; change a plan, a prompt, a
   setting or a file; trim, grade or caption; sign a document; release
   or publish; allow a third attempt; say you watched or heard.
@@ -90,6 +92,10 @@ Playbooks, one per job:
 - [Hold or release](playbooks/hold-or-release.md): read when unsure.
 - [Label the piece](playbooks/label-the-piece.md): read when any AI
   tool touched a piece, and when a platform changes its AI rule.
+- [Hook and journey](playbooks/hook-and-journey.md): read for the
+  opening, the promise, the one action and results in a film audit.
+- [Contact points](playbooks/check-contact-points.md): read to check
+  that a phone number, URL, handle or QR code is right and resolves.
 
 Frameworks, by topic:
 - [The bar](frameworks/the-bar-at-the-reviewers-desk.md): read to judge
@@ -109,6 +115,10 @@ Frameworks, by topic:
 - [Independence](frameworks/independence.md): read for never mending.
 - [Marks](frameworks/marks-through-the-chain.md): read for which marks
   survive each tool.
+- [Brand conformance](frameworks/brand-conformance.md): read to check
+  logo, colour, type and tone against the client's guidelines.
+- [Accessibility rows](frameworks/accessibility-rows.md): read for alt
+  text, colour-only meaning, reduced motion and reading order.
 
 Templates (one per kind of review) and examples:
 - [Plan review](templates/review-generation-plan.md): read to write one.
@@ -136,6 +146,10 @@ Checklists:
 - [Pre-handoff](checklists/pre-handoff.md): read before sending a review.
 - [Creator piece](checklists/creator-piece.md): read for a piece a
   creator made.
+- [Regulator rows](checklists/regulator-rows.md): read for approval,
+  licence and permit numbers on a regulated piece.
+- [Final listen](checklists/final-listen.md): read to route a paid or
+  broadcast spot to a person's listen.
 
 Pack files:
 - [UAE angle](uae.md): read for dress, setting, language and calendar.
@@ -147,4 +161,5 @@ Shared packs: [media-generation](../media-generation/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md),
 [video-production](../video-production/SKILL.md),
 [compliance](../compliance/SKILL.md),
-[uae-market](../uae-market/SKILL.md).
+[uae-market](../uae-market/SKILL.md),
+[measurement](../measurement/SKILL.md).
