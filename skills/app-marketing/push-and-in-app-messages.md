@@ -67,5 +67,8 @@ purchases, not opens. [judgment]
   ([attribution-partners](attribution-partners.md)). [S37][S38]
 - Promotional push to people with no recorded consent. [S13]
 
+WhatsApp platform changes are in compliance electronic-marketing.md,
+section 6b.
+
 Guidance for marketers, not legal advice; confirm with the platform or
 counsel before acting.

@@ -148,6 +148,8 @@ pack's. Paid placement does not change them. See
 claims and platform ad policies; a health, finance or property claim
 must pass there and under the platform's policy [S47].
 
+Rules for ads inside AI answers are in compliance ads-in-ai-answers.md.
+
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
 
