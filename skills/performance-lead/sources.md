@@ -271,3 +271,94 @@ Every volatile fact in this pack carries a tag from this list.
 - tier: P
 - supports: trial-campaign ad credit formula and the right to change
   or cancel
+
+## S30
+- title: About automated bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2979071
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: bid strategy by goal; Smart Bidding strategies; Enhanced CPC
+  gone from Search and Display from the week of 31 March 2025; value
+  bidding needs two or more differentiated conversion values;
+  portfolio strategies
+
+## S31
+- title: About Target ROAS bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268637
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: minimum conversions by campaign type (15 in 30 days for
+  Search and Shopping; 50 in 35 days for Demand Gen; 10 a day for app);
+  bid limits not recommended; report values 4 weeks or 1 to 2
+  conversion cycles before setting a target; a high target limits
+  traffic
+
+## S32
+- title: About AI Max for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/15910366
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI Max is for Search campaigns only; search term matching,
+  text customisation and final URL expansion; the "14 per cent more
+  conversions" line is Google's own 2025 data, non-retail
+
+## S33
+- title: About keyword matching options
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7478529
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: broad match is the default; Google says to use Smart
+  Bidding with broad match
+
+## S34
+- title: About bid strategies
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1619591734742116
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: spend-based, goal-based and manual bidding; 50 to 100 or
+  more weekly conversions recommended; cost and ROAS goals not
+  guaranteed; bid cap for advertisers who know their conversion rates
+
+## S35
+- title: Meta Advantage+ audience
+- publisher: Meta for Business
+- url: https://www.facebook.com/business/ads/meta-advantage-plus/audience
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: (read as a search summary; page not opened) audience
+  controls (minimum age, locations, languages,
+  custom audience exclusions) kept apart from suggestions
+
+## S36
+- title: Best practices for bidding strategies
+- publisher: TikTok Ads Manager Help Center
+- url: https://ads.tiktok.com/help/article/best-practices-for-bidding-strategies
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: (read as a search summary; page did not render) lowest
+  cost (maximum delivery) against cost cap and bid
+  cap; cost cap bid is the target CPA; budget-to-bid multiples differ
+  by article (10, 20, 50 times); one change at a time, two days apart
+
+## S37
+- title: Campaign bidding strategies
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a421112
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: maximum delivery (automated, charged per thousand
+  impressions, no bid), cost cap and manual bidding; learning phase on
+  a new maximum delivery ad set

@@ -7,8 +7,10 @@ description: "Performance Marketing Lead. Knowledge pack for the Performance \
   and stop-losses, blended against platform return, marginal returns, launch \
   gates, the weekly review, diagnosis, scaling rules, measurement governance, \
   automation governance, lead quality from WhatsApp and phone, SEO and paid \
-  search together, and sign-off checklists. Load it to allocate budget, set \
-  targets, sign off a plan or run the weekly review."
+  search together, lifetime value and payback, platform structure challenge, \
+  lead-to-revenue reconciliation, board reporting, negotiation briefs, review \
+  notes, contract checklists, and sign-off checklists. Load it to allocate \
+  budget, set targets, sign off a plan or run the weekly review."
 model: claude-fable-5-2
 skills:
   - "../../skills/performance-lead"

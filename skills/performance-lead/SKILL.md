@@ -7,7 +7,10 @@ description: >-
   blended against platform return, marginal returns, launch gates, the
   weekly review, diagnosis, scaling rules, measurement governance,
   automation governance, lead quality from WhatsApp and phone, SEO and
-  paid search together, and sign-off checklists. Load it to allocate
+  paid search together, lifetime value and payback, platform structure
+  challenge, lead-to-revenue reconciliation, board reporting,
+  negotiation briefs, review notes, contract checklists, and sign-off
+  checklists. Load it to allocate
   budget, set targets, sign off a plan or run the weekly review.
 ---
 
@@ -92,6 +95,14 @@ Playbooks (one per job):
   phone leads
 - [Peak-season plan](playbooks/peak-season-plan.md): read before a peak
 - [SEO and paid](playbooks/seo-paid-programme.md): read to run them together
+- [Lead to revenue](playbooks/lead-to-revenue-reconciliation.md): read to
+  reconcile leads, the CRM sheet and revenue
+- [Board and CMO pack](playbooks/board-and-cmo-reporting.md): read to prepare
+  a board or CMO review and its questions
+- [Platform and vendor meetings](playbooks/platform-negotiation-brief.md):
+  read to brief the person who negotiates
+- [Review notes](playbooks/specialist-review-notes.md): read to write notes
+  that coach and the monthly pattern sheet
 Frameworks:
 - [Unit economics](frameworks/unit-economics.md): read for break-even and
   allowable cost
@@ -113,6 +124,8 @@ Frameworks:
   high cases
 - [Seasonality and auctions](frameworks/seasonality-auction.md): read when costs
   swing
+- [Lifetime value and payback](frameworks/ltv-and-payback.md): read when a
+  target rests on repeat value or cash payback
 Templates, examples, checklists:
 - [Budget allocation template](templates/budget-allocation.md): read to write
   `budget-allocation`
@@ -137,6 +150,10 @@ Templates, examples, checklists:
   `email-campaign`, `lifecycle-report`
 - [Sign assessments](checklists/sign-assessments.md): read to sign the four
   outside assessments (search, paid, conversion, lifecycle)
+- [Challenge a platform structure](checklists/challenge-platform-structure.md):
+  read to question a bid, structure or audience
+- [Agency and vendor contracts](checklists/agency-vendor-contract.md): read
+  before a contract or renewal is signed
 - [Review the recommendation](checklists/review-recommendation.md): read to
   give the department's position on `agency-recommendation`
 Reference:

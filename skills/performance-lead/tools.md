@@ -42,6 +42,17 @@ build in them. Use them to reconcile, to constrain and to audit.
   length and recordings where permitted.
 - **Store and finance data.** Delivered orders, refunds, margin.
 
+## What reaches the agent, and what does not
+
+No connector to GA4, Search Console, a CRM or Looker Studio is built
+for this role. The agent reads what a person or the analyst gives it:
+platform exports, the CRM or lead sheet, a dashboard the analyst
+built from the agent's spec. It writes the sheet, the formulas and
+the query or report spec; a person runs and pastes. Say this in the
+plan. The sheet is in
+[lead to revenue](playbooks/lead-to-revenue-reconciliation.md); cohort
+value is in [lifetime value](frameworks/ltv-and-payback.md).
+
 ## The allocation model (spreadsheet)
 
 One workbook per client with these sheets:
