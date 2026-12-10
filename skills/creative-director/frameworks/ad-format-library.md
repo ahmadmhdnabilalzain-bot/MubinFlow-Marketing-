@@ -16,6 +16,10 @@ run, not what won, because the Ad Library shows no results or spend
 [S76]. Treat the counts as a hint of effort, never of performance. The
 sample was US and UK direct-to-consumer; none is UAE-specific.
 
+Owner rule (ledger 4df): the library lists formats, not per-platform
+versions. One piece is made once and published in each platform's
+size ([one piece](platform-native-creative.md)); paid ads follow it.
+
 ## How to use it
 
 1. Write the angle first: one problem, one reason to believe.

@@ -95,7 +95,8 @@ Frameworks:
 - [Honest picture](frameworks/honest-picture.md): read to label picture kinds.
 - [Distinctive assets](frameworks/distinctive-assets.md): read to build assets.
 - [Story](frameworks/story-structures.md): read to shape a narrative.
-- [Platform-native](frameworks/platform-native-creative.md): read to adapt.
+- [One piece, every ratio](frameworks/platform-native-creative.md): read
+  to compose for every size.
 - [Critique](frameworks/critique-method.md): read to judge and phrase notes.
 - [Logo and identity](frameworks/logo-identity.md): read to assess a logo.
 - [Architecture and naming](frameworks/brand-architecture-naming.md): read
