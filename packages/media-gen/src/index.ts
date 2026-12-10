@@ -223,3 +223,4 @@ export type {
   ModeRule, ModelRules, RuleBreak, RulesFields, RulesMedia,
   RulesRequest, RulesVerdict,
 } from "./rules-types";
+export * from "./retain-index";
