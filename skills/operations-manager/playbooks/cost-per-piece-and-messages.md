@@ -31,26 +31,34 @@ uses this figure for pricing; hand it over, do not price.
 
 ## WhatsApp message cost
 
-Meta's pricing is per message, by category (marketing, utility,
-authentication, service) and by recipient country, and the rate card
-changes on a published calendar [unverified]. A search result this
-session said service messages, free inside the 24-hour window until
-1 October 2026, became chargeable from that date, at the utility
-rate [unverified]. I could not open Meta's page, so a person reads
-the live table before any figure is quoted.
+Verified: 2026-12-10
 
-1. Count messages sent last month by category from the platform
-   report and the community manager's log. Done when totals match
-   the provider invoice.
-2. Price each category at the live rate for the UAE; record the
-   date the rate was read.
-3. Add the provider's own fee if a solution partner is used.
-4. Cost per conversation outcome = message cost / booked enquiries.
-   Marketing templates are always charged and need recorded consent
-   (see [compliance](../../compliance/SKILL.md)); a template message
-   is a release.
+Meta charges per message, since 1 July 2025, by category (marketing,
+utility, authentication, service) and by the user's country, and only
+for messages from the business [S66]. Rules that move the cost [S66]:
 
-Failure modes: pricing from an old conversation-based table (the
-model is deprecated [unverified]); counting only marketing sends;
+- Marketing templates are always charged.
+- From 1 October 2026 service messages are charged again, with the
+  first 1,000 per business phone number each month free (no
+  roll-over).
+- A free entry point window opens when a business answers within 24
+  hours a user who came from a click-to-WhatsApp ad: marketing,
+  utility, authentication and service messages in it are not charged.
+- Rates change only on 1 January, April, July or October; a card for
+  1 January 2027 is already published. An AED rate card exists as a
+  download on the same page; read the UAE row there, not a blog.
+
+1. Count messages sent last month by category and by free window
+   from the platform report and the community manager's log. Done
+   when totals match the provider invoice.
+2. Price each category at the UAE rate in the AED card; record the
+   card's effective date.
+3. Add a solution partner's fee if one is used.
+4. Cost per outcome = message cost / booked enquiries. Marketing
+   templates need recorded consent (see
+   [compliance](../../compliance/SKILL.md)); a template is a release.
+
+Failure modes: pricing from the old conversation-based table; counting only
+marketing sends;
 forgetting that a reply outside the window needs a template.
 **Effort:** one hour monthly.

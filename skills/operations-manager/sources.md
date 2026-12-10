@@ -463,3 +463,11 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: page size 1 to 100; unpaged queries truncate at about 1,000
+## S66
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: per-message pricing, free service tier, free entry point window

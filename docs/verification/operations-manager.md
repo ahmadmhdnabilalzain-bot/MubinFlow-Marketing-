@@ -87,8 +87,10 @@ Manager (pipeline: Operations Agent).
   `playbooks/cost-control.md`.
 - Evals: scenarios 12 to 14 and rubric entries.
 
-To measure: the federal law's Article 4 text, the model providers'
-sub-processor and training pages, and Meta's current rate table were
-not read on primary pages (access blocked); statements are tagged
-`[unverified]`. Check the questionnaire shape against a real buyer
+To measure: the federal law's Article 4 text (portal still refuses automated
+reads) and the model
+providers' sub-processor and training pages were not read on primary
+pages and stay tagged `[unverified]`. Meta's pricing page was read
+on 2026-12-10 (S66); the AED figures themselves are in a download
+and are not quoted. Check the questionnaire shape against a real buyer
 form in the first real job.
