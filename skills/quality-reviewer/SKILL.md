@@ -78,24 +78,20 @@ find, say where, and say what to change.
 
 ## Router
 Playbooks, one per job:
-
 - [Review a plan](playbooks/review-generation-plan.md): read before money.
 - [Accept a picture](playbooks/accept-a-picture.md): read for a still.
 - [Accept a shot](playbooks/accept-a-shot.md): read for film.
-- [Voice, effects, music](playbooks/accept-voice-effects-music.md): read
-  for sound.
-- [Design deliverable](playbooks/review-design-deliverable.md): read to
-  review layouts and exports.
+- [Voice, effects, music](playbooks/accept-voice-effects-music.md): sound.
+- [Design deliverable](playbooks/review-design-deliverable.md): layouts.
 - [Audit a film](playbooks/audit-finished-film.md): read for a cut.
-- [Write a refusal](playbooks/write-a-refusal.md): read before any
-  refusal.
+- [Write a refusal](playbooks/write-a-refusal.md): read before any one.
 - [Bulk](playbooks/sample-in-bulk.md): read when many assets arrive.
 - [Share](playbooks/first-attempt-share.md): read to count and to act.
-- [Hold or release](playbooks/hold-or-release.md): read when evidence is
-  missing or unsure.
+- [Hold or release](playbooks/hold-or-release.md): read when unsure.
+- [Label the piece](playbooks/label-the-piece.md): read when any AI
+  tool touched a piece, and when a platform changes its AI rule.
 
 Frameworks, by topic:
-
 - [The bar](frameworks/the-bar-at-the-reviewers-desk.md): read to judge
   against the leaders without rubber-stamping or perfectionism.
 - [Severity and budget](frameworks/severity-and-the-budget.md): read to
@@ -111,39 +107,43 @@ Frameworks, by topic:
 - [Words](frameworks/words-on-screen-and-captions.md): read for lettering,
   captions and Arabic.
 - [Independence](frameworks/independence.md): read for never mending.
+- [Marks](frameworks/marks-through-the-chain.md): read for which marks
+  survive each tool.
 
 Templates (one per kind of review) and examples:
-
 - [Plan review](templates/review-generation-plan.md): read to write one.
 - [Attempt review](templates/review-attempt.md): read to write one.
 - [Design review](templates/review-design-deliverable.md): read to write it.
 - [Film review](templates/review-finished-film.md): read to write one.
+- [Disclosure record](templates/review-disclosure-record.md): read to write one.
 - [Rimal plan](examples/rimal-plan-review.md): read for a plan returned.
-- [Daleel picture](examples/daleel-picture-attempt.md): read for a
-  picture refused.
-- [Rimal shot](examples/rimal-shot-attempt.md): read for a shot accepted
-  with a range.
-- [Sahaab design](examples/sahaab-design-review.md): read for a regulated
-  design set.
+- [Daleel picture](examples/daleel-picture-attempt.md): picture refused.
+- [Rimal shot](examples/rimal-shot-attempt.md): shot accepted with a range.
+- [Sahaab design](examples/sahaab-design-review.md): regulated design set.
 - [Daleel film](examples/daleel-film-audit.md): read for a bilingual film.
+- [Disclosure, picture](examples/disclosure-record-picture.md): read
+  for a generated still.
+- [Disclosure, film](examples/disclosure-record-film.md): read for a
+  film and a rule that moved.
+- [Disclosure, voice](examples/disclosure-record-voice.md): read for a
+  synthetic voice.
 
 Checklists:
-
 - [Plan](checklists/plan-review.md): read before a plan verdict.
 - [Attempt](checklists/attempt-acceptance.md): read before accepting.
 - [Design](checklists/design-review.md): read before a design verdict.
 - [Film](checklists/film-audit.md): read before a film verdict.
 - [Pre-handoff](checklists/pre-handoff.md): read before sending a review.
+- [Creator piece](checklists/creator-piece.md): read for a piece a
+  creator made.
 
 Pack files:
-
 - [UAE angle](uae.md): read for dress, setting, language and calendar.
 - [Tools](tools.md): read for the viewer, meters and the host's records.
 - [Sources](sources.md): read to check a tagged fact.
 
-Shared packs: [media-generation](../media-generation/SKILL.md) (the
-attempt budget, judging and the scoring sheet),
-[video-editing](../video-editing/SKILL.md) (the final check),
+Shared packs: [media-generation](../media-generation/SKILL.md),
+[video-editing](../video-editing/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md),
 [video-production](../video-production/SKILL.md),
 [compliance](../compliance/SKILL.md),
