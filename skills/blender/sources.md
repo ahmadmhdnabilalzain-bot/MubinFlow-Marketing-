@@ -368,3 +368,165 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: pods API, per minute, hour and day request limits
+
+## S42
+- title: Principled BSDF
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: layers of the Principled BSDF; dispersion Cycles only
+
+## S43
+- title: Bevel Modifier
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: width types and limit methods
+
+## S44
+- title: Light Objects
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/render/lights/light_object.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: light power, typical sun strengths, exposure advice
+
+## S45
+- title: Cameras
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/render/cameras.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: focal length and field of view
+
+## S46
+- title: Instance on Points Node
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances/instance_on_points.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: the scatter node exists in the 5.3 manual
+
+## S47
+- title: Cloth
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/physics/cloth/index.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: cloth manual sections
+
+## S48
+- title: Fluid domain cache
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/cache.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: replay, modular and all cache types; resumable; bake all
+
+## S49
+- title: Particles
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/physics/particles/index.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: emitter and hair particle systems
+
+## S50
+- title: Grease Pencil introduction
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/grease_pencil/introduction.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: grease pencil object and tools
+
+## S51
+- title: Render passes
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/render/layers/passes.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: pass list; Cryptomatte levels
+
+## S52
+- title: Cycles object settings
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/render/cycles/object_settings/object_data.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: shadow catcher, holdout, ray visibility
+
+## S53
+- title: Simulation Zone
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/simulation/simulation_zone.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: state items, caching, baking to disk, non-sequential render
+
+## S54
+- title: Build modifier (grease pencil)
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/build.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: sequential, concurrent and additive modes
+
+## S55
+- title: Blender 5.0: Python API
+- publisher: Blender Foundation
+- url: https://developer.blender.org/docs/release_notes/5.0/python_api/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: legacy action API removed; File Output node items; node replacements
+
+## S56
+- title: uharfbuzz 0.57.0
+- publisher: Python Package Index
+- url: https://pypi.org/project/uharfbuzz/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Python bindings for the HarfBuzz shaping engine; Apache 2.0
+
+## S57
+- title: arabic-reshaper 3.1.0
+- publisher: Python Package Index
+- url: https://pypi.org/project/arabic-reshaper/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: delete_harakat default and its effect; presentation forms; MIT
+
+## S58
+- title: python-bidi 0.6.12
+- publisher: Python Package Index
+- url: https://pypi.org/project/python-bidi/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: bidirectional reordering of a string
+
+## S59
+- title: OpenEXR 3.5.5
+- publisher: Python Package Index
+- url: https://pypi.org/project/OpenEXR/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Python bindings used to list EXR parts

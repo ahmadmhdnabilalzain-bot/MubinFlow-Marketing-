@@ -7,6 +7,12 @@ Blender. Engine choice and cost are in render-engines-and-cost.md;
 brand colour handling in colour-ocio-aces.md. A client's own product
 is shown as it is: see [compliance](../compliance/SKILL.md).
 
+Detail by topic: three-d-modelling.md, three-d-materials.md,
+three-d-lighting-camera.md, three-d-animation-rigging.md,
+three-d-geometry-nodes.md, three-d-simulations.md,
+three-d-grease-pencil.md, three-d-arabic-text.md and
+three-d-compositor-handoffs.md.
+
 ## Product shot, step by step
 
 1. **Get the truth**: dimensions, finish, colour values from the

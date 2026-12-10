@@ -35,6 +35,10 @@ the Arabic editor's job.
    area `not scored` until then).
 5. Write the text, a gloss and the font file id in the job note.
 
+Arabic that must have depth (extruded or beveled) is the one exception:
+shape it with a shaping engine and build curves, as tested in
+three-d-arabic-text.md; the Arabic editor still reviews every frame.
+
 Done when the layer is a picture, the Arabic reviewer has said
 "person to confirm: done", and no Blender text object carries
 Arabic.

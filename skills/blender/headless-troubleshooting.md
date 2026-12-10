@@ -15,8 +15,12 @@ success with nothing to show. Each row below was reproduced with the
   instance could not be created [S40]. Recovery: set
   `scene.render.compositor_device = 'CPU'` and turn the compositor off
   where it is not needed; use Cycles on the CPU; or run on a machine
-  with the GPU libraries. A sequencer-only render and a Cycles CPU
-  render both worked in the same container [S40].
+  with the GPU libraries. Part 2 tested the last route: installing
+  the Ubuntu packages `libegl1`, `libgl1-mesa-dri`, `libvulkan1` and
+  `mesa-vulkan-drivers` made EEVEE render with no card, in software
+  (see Part 2 below); the GPU compositor was not retested. A
+  sequencer-only render and a Cycles CPU render both worked in the same
+  container [S40].
 - **`RuntimeError: Could not initialize streams, probably unsupported
   codec combination`**: container and codec disagree (WEBM with H264).
   A partial file named like the output was left on disk [S40][S11].
@@ -54,6 +58,50 @@ success with nothing to show. Each row below was reproduced with the
 - **Audio 16 ms longer than picture** on a 4.4 s film: normal encoder
   padding, not a drift [S40][judgment].
 
+## Part 2: aborts met testing 3D and motion (bpy 5.3.1)
+
+Each was reproduced with the `bpy` 5.3.1 module on Linux, 4 cores, no
+graphics card [S40]. Scripts are in the three-d files.
+
+- **Exit 134 on any EEVEE or grease-pencil render**: no `libEGL.so.1`.
+  Recovery: install the Mesa packages above; EEVEE then ran in
+  software. A first 400 x 400 EEVEE frame took 12 s and a second with a
+  new shader 28 s, against 0.7 s for Cycles on the CPU: the software
+  rasteriser is far slower than a card, so these timings say nothing
+  about the rented machine [S40].
+- **`WARNING CUEW initialization failed`** on every Cycles start: no
+  CUDA library present; harmless on the CPU [S40].
+- **`TypeError: enum "RECT" not found in ('SQUARE', 'RECTANGLE',
+  'DISK', 'ELLIPSE')`**: area light shapes are spelled in full.
+- **`NodeSocketInt.default_value expected an int type`** on a Random
+  Value input: inputs change with `data_type`; look them up by name
+  among the enabled ones (three-d-geometry-nodes.md).
+- **`TypeError: id properties not supported for this type`** on
+  `modifier['Socket_2']`; a plain float on `properties.inputs[...]` is
+  accepted and ignored. Set `inputs[id]['value']` and call
+  `object.update_tag()`.
+- **`AttributeError: 'Action' object has no attribute 'fcurves'`**:
+  the legacy action API was removed in 5.0; use the channelbag
+  (three-d-animation-rigging.md) [S55].
+- **`ReferenceError: StructRNA of type Mesh has been removed`**: a
+  mesh read after `to_mesh_clear()`; read counts first.
+- **`Node type CompositorNodeMixRGB undefined`**: the mix node is
+  `ShaderNodeMix` on 5.3.1 [S55].
+- **`TypeError ... enum "OPEN_EXR_MULTILAYER" not found`**: set
+  `image_settings.media_type = 'MULTI_LAYER_IMAGE'` first.
+- **`ModuleNotFoundError: No module named 'OpenEXR'`**: the module named
+  in the 5.3 notes is not in the pip wheel; `pip install OpenEXR`
+  to list a file's parts [S6][S59].
+- **Fluid bake returns `FINISHED` with no files, then exit 134**:
+  Mantaflow's embedded scripts fail (`setConst`, `create` missing,
+  `bake_mesh_N` not defined) in the pip module. Count the cache files
+  after every bake (three-d-simulations.md).
+
+Failures that return success, added: a grease pencil Build modifier at
+its defaults renders an empty first frame (three-d-grease-pencil.md);
+a modifier input set as a plain float keeps the old value; the fluid
+bake above.
+
 ## Deprecation warnings you will see on 5.3.1
 
 These printed as `DeprecationWarning` and say they are expected to be
@@ -76,7 +124,8 @@ use behind one helper function so the change is a single edit.
 
 - Time per frame on the rented GPU for each shot type.
 - Which of the product engine's refusals appear on a real job.
-- Whether EEVEE runs on the rented image (graphics libraries present).
+- Whether EEVEE runs on the rented image (graphics libraries present);
+  here it ran only in software, so its speed is still unmeasured.
 - Peak memory of the scene against the card's memory.
 
 ## Quality gate
