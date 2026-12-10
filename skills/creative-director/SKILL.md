@@ -105,16 +105,22 @@ Frameworks:
 - [Operations](frameworks/creative-operations.md): read to set rounds, records.
 - [Cultural sensitivity](frameworks/cultural-sensitivity.md): read to
   review religion, symbols and representation.
-- [Ramadan phases](frameworks/ramadan-phases.md): read for tone by phase.
-- [Ramadan copy](frameworks/ramadan-copy.md): read for season copy.
-- [Ramadan image](frameworks/ramadan-image.md): read for season images.
-- [Ramadan sound](frameworks/ramadan-sound.md): read for season sound.
-- [Pre-testing](frameworks/pre-testing.md): read to plan a test.
-- [Long and short](frameworks/long-and-short.md): read for brand vs sales.
+- [Ramadan phases](frameworks/ramadan-phases.md): read for tone by phase;
+  [copy](frameworks/ramadan-copy.md) for season copy.
+- Ramadan [image](frameworks/ramadan-image.md),
+  [sound](frameworks/ramadan-sound.md).
+- [Pre-testing](frameworks/pre-testing.md): read to plan a test;
+  [long and short](frameworks/long-and-short.md) for brand vs sales.
 - [Production budgets](frameworks/production-budgets.md): read to scope a shoot.
 - [AI assets](frameworks/ai-asset-direction.md): read to direct AI imagery.
 - [Campaign systems](frameworks/campaign-systems.md): read to build a kit.
 - [Client notes](frameworks/handling-client-notes.md): read to answer notes.
+- Sector craft, load the client's sector (a second if it straddles two):
+  [real estate](frameworks/sector-real-estate.md),
+  [government](frameworks/sector-government.md),
+  [luxury](frameworks/sector-luxury.md),
+  [hospitality](frameworks/sector-hospitality.md),
+  [FMCG](frameworks/sector-fmcg.md).
 Templates, examples, checklists:
 - [creative-brief](templates/creative-brief.md): read to write one
   (Ramadan block).
@@ -127,16 +133,15 @@ Templates, examples, checklists:
 - [Rimal decision](examples/rimal-review-decision.md): scored sign-off.
 - [Tharwa brief](examples/tharwa-creative-brief.md): a B2B brief.
 - [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
-- [Sign-off](checklists/signoff-review.md): read before approving work.
-- [Sign assessments](checklists/sign-assessments.md): read before signing.
+- [Sign-off](checklists/signoff-review.md): read before approving work;
+  [sign assessments](checklists/sign-assessments.md) before signing.
 - [Recommendation](checklists/review-agency-recommendation.md): read to
   review the agency's recommendation.
 - [Cultural review](checklists/cultural-review.md): read before a
   concept reaches the client.
 Pack files:
 - [UAE angle](uae.md): read for how the UAE and GCC change the craft.
-- [Tools](tools.md): read to choose or operate design and AI tools.
-- [Sources](sources.md): read to check a tagged fact.
+- [Tools](tools.md): read to operate design tools; [sources](sources.md): tags.
 
 Shared packs: [uae-market](../uae-market/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md),
