@@ -1,0 +1,69 @@
+# Press
+
+Verified: 2026-12-10
+
+Read when buying newspapers, magazines or publisher digital. Content
+licensing and press law are in [compliance](../compliance/SKILL.md).
+
+## The market
+
+- Khaleej Times describes itself as the UAE's largest English-language
+  media platform and sells print and digital together. Its media kit
+  claims 37.2 million consumer reach across channels, 21.7 million on
+  Facebook and 6.5 million-plus website users [S15]. These are
+  publisher figures; the unit, period and overlap are not stated.
+- Gulf News and Khaleej Times stopped weekend print editions in June
+  2023 [unverified]; the commentary is from a trade columnist that
+  could not be opened.
+- Old circulation and penetration figures are not current: a 2004
+  readership survey put daily newspaper penetration at 59.5 percent
+  of residents [S32]. Do not use it to plan.
+- Current audited circulation was not found; ask for the audit
+  certificate and its date.
+
+## When press is right
+
+- Credibility and public notice: announcements, regulated notices,
+  property and recruitment [judgment].
+- Premium and older English-reading audiences, for B2B and finance
+  [judgment].
+- Not for: response in days. Publisher digital works as a premium
+  display or native route [judgment].
+
+## How a senior buys it
+
+1. Ask for the media kit, the rate card and the date of the audience
+   data [S15].
+2. Ask for the positions and sizes with page numbers and the
+   dates they will run.
+3. Ask for a tear sheet (a copy of the page as printed) after
+   publication for proof.
+4. For digital, ask for the ad-server log and viewability reporting.
+5. Negotiate: package print with digital; accept discount only with
+   volume commitments in writing [judgment].
+6. Done when the order lists dates, positions, sizes, tear sheets
+   and digital reports.
+
+## Judgement calls
+
+- A print ad in Arabic and English: buy the Arabic title for Arabic
+  readers; do not run an English ad in an Arabic daily by default.
+  See [languages](../uae-market/SKILL.md).
+- Sponsored content (advertorial) must be labelled: see
+  [compliance](../compliance/SKILL.md).
+- Print lead times are days; ask the publisher for copy deadlines
+  and extend them for Ramadan and Eid issues.
+
+## Failure modes
+
+- Reach claims from social followers are not print reach.
+- Position promised, not guaranteed: write the position into the
+  order or ask for a make-good.
+
+## What to check first when results are bad
+
+- Was the ad where the order said, and was the phone number or code
+  correct? Check the tear sheet.
+
+Guidance for marketers, not legal advice; confirm with the regulator
+or counsel before acting.
