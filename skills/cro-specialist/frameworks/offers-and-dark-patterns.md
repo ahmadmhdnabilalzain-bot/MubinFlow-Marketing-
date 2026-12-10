@@ -41,11 +41,28 @@ agent does not build any of them. Specifically:
 - Free trials or services whose obligations are in small print.
 - Making unsubscribe, cancel or refund harder than signing up.
 - Fake or purchased reviews or testimonials.
+- Fake screenshots (chats, results, dashboards, "before and after")
+  and stock or AI-made faces shown as customers.
+- Invented proof counters ("2,400 happy clients") or live-visitor
+  widgets that are not live.
+- Free-to-paid pressure: repeated upgrade pop-ups that block the task,
+  auto-renewing trials with the terms out of sight, and a cancel route
+  that needs a call or a login the buyer cannot recover.
+- Engagement or follower numbers bought, swapped or pod-made and then
+  shown as proof.
 
 Prevalence is high: an EU sweep found 148 of 399 shops used at least
 one of three dark patterns, including 42 with fake countdown timers
 [S56]; a crawl of 11,000 shopping sites found 1,818 instances [S57].
 That does not make them safe; regulators target them.
+
+## The honest upgrade pattern
+
+For a free-to-paid page or prompt: show the price in AED incl. VAT,
+the renewal rule and the cancel route on the same screen; trigger the
+prompt from real use, not from the page load; allow "not now" without
+a guilt line. Email and WhatsApp side of the flow: the lifecycle
+specialist's upgrade-flow playbook. [judgment]
 
 ## When asked to do one
 

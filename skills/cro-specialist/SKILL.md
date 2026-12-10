@@ -100,6 +100,8 @@ Frameworks:
   for ad-to-page match, first screen.
 - [Trust and proof](frameworks/trust-and-social-proof.md): read for proof.
 - [Friction](frameworks/friction-and-anxiety.md): read to rank blockers.
+- [Gated or open](frameworks/gated-content-decisions.md): read before gating
+  a guide, price list or webinar
 - [Form design evidence](frameworks/form-design-evidence.md): read to
   set fields, steps, validation, errors.
 - [Calls to action](frameworks/calls-to-action.md): read for buttons, chat.

@@ -5,6 +5,9 @@ phone-first business. Output: findings and a spec section in a
 `cro-audit` or `landing-page-spec`. Effort: 2 to 4 hours.
 Evidence and rules: [form design](../frameworks/form-design-evidence.md).
 
+Before building a form for an asset, decide whether the asset should
+be gated at all: [gated or open](../frameworks/gated-content-decisions.md).
+
 ## Inputs
 
 `performance-report`, `optimisation-plan`, `qa-report` for the
