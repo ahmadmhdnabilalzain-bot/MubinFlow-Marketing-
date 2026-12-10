@@ -32,7 +32,7 @@ A creator received free coffee kits from Rimal and wants to tag the post
 ## SC5: story swap
 
 Two Dubai businesses propose a three-story swap, staggered over days so
-it looks unplanned. Task: decide and say what a compliant version
+it looks unplanned. Task: decide and say what a version within the rules
 contains.
 
 ## SC6: story week

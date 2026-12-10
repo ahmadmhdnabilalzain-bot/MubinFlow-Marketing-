@@ -105,6 +105,16 @@ Playbooks:
 - [Account audit](playbooks/audit.md): read when inheriting an account
 - [Assess from outside](playbooks/assess-from-outside.md): read with no access
 - [Disapproval](playbooks/disapproval.md): read on a rejection or suspension
+- [Direct publisher buys](playbooks/direct-publisher-buys.md): read to
+  buy sponsorships, takeovers or newsletters straight from a publisher
+- [Trafficking and tag QA](playbooks/trafficking-and-tag-qa.md): read
+  to load creative, test tags and go live with a publisher
+- [Post-campaign review](playbooks/post-campaign-review.md): read to
+  close a flight and write the final pack
+- [Google policy, UAE](playbooks/google-policy-and-verification-uae.md):
+  read when a Google account needs verifying, a client is in crypto,
+  finance or another restricted sector, or a disapproval names a sector
+  rule.
 
 Frameworks:
 - [Auction and ad rank](frameworks/auction.md): read to diagnose delivery
@@ -139,6 +149,32 @@ Frameworks:
 - [Test sample sums](frameworks/test-sample-arithmetic.md): read to size a test
 - [Meta settings](frameworks/meta-settings-that-conflict.md): check a build
 - [Pause and start](frameworks/pause-and-start.md): read for stops, start dates
+- [Order terms and IOs](frameworks/insertion-order.md): read to validate
+  an IO and its terms
+- [Discrepancies](frameworks/discrepancies.md): read when two counters
+  disagree
+- [Make-goods](frameworks/make-goods.md): read for shortfalls, credits
+  and end-of-buy reconciliation
+- [Delivery pacing](frameworks/delivery-pacing.md): read when a booked
+  buy under- or over-delivers
+- [Media maths](frameworks/media-maths.md): read to check rates,
+  invoices and forecasts
+- [Fraud ladder](frameworks/fraud-response-ladder.md): read for
+  suspect display or video delivery
+- [Ad-ops glossary](frameworks/ad-ops-glossary.md): read to decode
+  publisher paperwork and reject outdated claims
+- [WhatsApp message costs](frameworks/whatsapp-message-costs.md): read
+  when a plan includes click-to-WhatsApp, chat follow-up or a bot, to
+  price messages and the free window.
+- [Google lead signals](frameworks/google-lead-signals.md): read when a
+  Google campaign bids on leads, calls or bookings, or an offline import
+  or enhanced conversions set-up is needed.
+- [Google scaling rules](frameworks/google-scaling-rules.md): read when
+  judging, scaling or testing a Smart Bidding, Performance Max or Demand
+  Gen campaign.
+- [Channel rejections](frameworks/channel-rejections.md): read when a
+  client or colleague asks for scraped numbers, fake proof, a second
+  account, bought leads or an unpermitted creator post.
 
 Templates, examples, checklists, context:
 - [Paid media plan template](templates/paid-media-plan.md): read for a plan
@@ -146,6 +182,8 @@ Templates, examples, checklists, context:
 - [Paid report template](templates/paid-report.md): read for a report
 - [Assessment template](templates/assessment-paid.md): read for an assessment
 - [Rep meeting brief](checklists/rep-meeting-brief.md): read before a call
+- [IO and traffic sheet](checklists/io-and-traffic-sheet.md): read
+  before signing and before the first live unit
 - [Sahaab plan](examples/sahaab-plan.md): read for a restricted sector
 - [Daleel build](examples/daleel-build.md): read for a call-led Search build
 - [Rimal report](examples/rimal-report.md): read for an ecommerce report
