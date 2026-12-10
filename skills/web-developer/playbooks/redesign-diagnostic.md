@@ -10,6 +10,10 @@ given, the [site assessment](assess-client-site.md) if it exists.
 **Output**: a one-page decision: redesign, repair, or leave, with the
 numbers behind it. Goes to the operations-manager with the estimate.
 
+The strategist's redesign-or-not framework (marketing-strategist pack,
+frameworks/redesign-or-not.md) holds the business case; this playbook
+holds the technical tests and does not repeat it.
+
 A redesign is for performance: being found, converting, and being easy
 to update. It is not for novelty. Fixing what exists often beats a
 fresh build. [judgment]

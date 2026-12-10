@@ -58,6 +58,9 @@ That does not make them safe; regulators target them.
 
 ## The honest upgrade pattern
 
+Offer timing and live-price rules sit in the strategist's
+offer-timing-and-live-pricing framework (marketing-strategist pack).
+
 For a free-to-paid page or prompt: show the price in AED incl. VAT,
 the renewal rule and the cancel route on the same screen; trigger the
 prompt from real use, not from the page load; allow "not now" without
