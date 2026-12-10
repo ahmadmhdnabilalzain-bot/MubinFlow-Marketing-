@@ -49,7 +49,8 @@ Useful flags [S2]:
   playback [S4].
 - Operators that need a window or area (`bpy.ops.sequencer.*` many
   of them) fail without context [judgment]; override with
-  `context.temp_override` [S37], or, better, edit data directly (strips, nodes, properties).
+  `context.temp_override` [S37], or, better, edit data directly
+  (strips, nodes, properties).
 - Python drivers and startup scripts do not run unless autoexec is
   enabled (`-y`); keep it off for client files [S2].
 
