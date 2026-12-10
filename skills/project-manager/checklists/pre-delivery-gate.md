@@ -11,6 +11,8 @@ fail in a starred item stops delivery.
 - [ ] Output type, format, quantity, language and sizes match the
       brief.
 - [ ] The version in the folder is the version the signer signed.
+- [ ] The set passes the [cross-document gate](cross-document-gate.md)
+      and the [brief coverage](brief-coverage.md) check. *
 
 ## Sign-off
 

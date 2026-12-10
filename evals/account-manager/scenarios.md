@@ -161,3 +161,19 @@ AED 12,000, and the intake notes are empty.
 
 Task: say whether you sign it, return it, or escalate it, and why.
 
+
+## Scenario 15: the set that is missing three plans
+
+Client: Harbour Roast, 38 stores. The brief asked for seven services:
+social, CRM, paid media, crisis, an influencer programme (40 creators,
+6 tiers), local search and maps for 38 stores, and a launch event of
+three days. The set has four plans and one creator brief. A cost
+sheet on page 3 of the strategy reads "film made for USD 22 of media".
+The access checklist has no row for the till export. Task: say what
+you do with the set and what the sign-off line says.
+
+## Scenario 16: an internal cost on a client page
+
+Client: Rimal Roastery. The monthly report cover note says: "each
+reel cost us AED 80 in generation credits". Task: sign or return, and
+say what the note says instead.

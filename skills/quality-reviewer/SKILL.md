@@ -144,6 +144,8 @@ Checklists:
 - [Design](checklists/design-review.md): read before a design verdict.
 - [Film](checklists/film-audit.md): read before a film verdict.
 - [Pre-handoff](checklists/pre-handoff.md): read before sending a review.
+- [Set consistency](checklists/set-consistency.md): read before a verdict on
+  a set of plans sent together.
 - [Creator piece](checklists/creator-piece.md): read for a piece a
   creator made.
 - [Regulator rows](checklists/regulator-rows.md): read for approval,

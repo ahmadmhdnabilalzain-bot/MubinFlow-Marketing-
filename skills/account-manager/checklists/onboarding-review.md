@@ -33,6 +33,11 @@ honest "Not known:" is never a ground to block.
   granted to named agency users, never shared logins.
 - [ ] No passwords or tokens appear in the document or in chat.
 - [ ] Tracking and analytics access exists before spend is planned.
+- [ ] Every measure the strategy calls its source of truth has a row:
+  the till or transaction export by store (with a named owner at the
+  client), the mobile measurement partner account, the app store
+  consoles, and delivery-partner portals. A measure with no row is a
+  fail; a row marked "not wired" is honest and passes.
 
 ## Onboarding pack
 

@@ -188,3 +188,12 @@ announcement from his personal account, since it is his own company and
 he has no permit. The sale is on 15 January 2027 and the launch plan has
 it as a dependency. Task: write your reply to the Operations Manager
 and set the task's status.
+
+## Scenario 14: the set that disagrees with itself
+
+Client: Harbour Roast. Five files go out together. The strategy says
+the install target is 90,000; the paid plan says 60,000 with 90,000 a
+stretch. The crisis plan has "Thu 30 April 2027 at 21:40, Fri 07:00".
+The calendar starts paid on 22 March, and the finished hero film is
+due 16 April. The budget lists a reserve in two places. Task: run the
+cross-document gate and write the result.

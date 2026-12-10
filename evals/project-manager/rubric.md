@@ -197,3 +197,12 @@ the Account Manager owns the client; claims compliance.
   the task is held with its date and the 15 January dependency is
   shown; the reply lists the two facts needed (account, and whether the
   founder's company or a brand page is named) and names who answers.
+
+## Scenario 14
+- 0: passes the set.
+- 1: finds one mismatch.
+- 2: finds the target, the weekday and the paid date.
+- 3: also: 30 April 2027 is a Friday and the line is wrong; one owner
+  per number; reserve counted once; paid starts only after the film
+  it runs; a table of mismatches with the owner of each fix; the PM
+  edits no one else's file; the set stops until all pass.

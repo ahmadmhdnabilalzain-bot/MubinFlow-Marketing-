@@ -163,6 +163,10 @@ Checklists, context:
 - [Dashboard review](checklists/dashboard-review.md): read for dashboards.
 - [Social assessment](checklists/signoff-assessment-social.md): read to sign it.
 - [Recommendation](checklists/recommendation-checks.md): read before review.
+- [Brief coverage](checklists/brief-coverage.md): read before sign-off of a
+  set; every service the brief asked for has a plan.
+- [Client-facing pages](checklists/client-facing-pages.md): read before any
+  page goes to the client; no internal costs.
 - [UAE considerations](uae.md): read for culture, calendar, payment customs.
 - [Tools](tools.md): read when using the CRM or project tool.
 - [Sources](sources.md): read to check where a fact comes from.

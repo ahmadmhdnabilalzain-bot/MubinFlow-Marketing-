@@ -26,6 +26,10 @@ evidence to the build sheet.
 - [ ] Every link opens the right page on mobile; UTM values match the
       taxonomy; no link points to a staging site.
 - [ ] Tokens render with real and empty test values.
+- [ ] Arabic merge fields: test rows for a Latin name, a feminine and a
+      masculine member, an empty gender, and the counts 0, 1, 2, 3, 11
+      with their nouns; all read correctly (see
+      [segmentation](../playbooks/segmentation-personalisation.md)).
 - [ ] Arabic version reads right-to-left in the test render; numbers,
       AED amounts and dates read correctly.
 - [ ] Claims, prices, dates and offer end are the approved ones; any
