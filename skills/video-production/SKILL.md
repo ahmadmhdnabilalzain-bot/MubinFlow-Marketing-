@@ -117,14 +117,13 @@ public, paid or sent to people waits for the client's release.
 - [Repurposing long video](repurposing.md): read when cutting a long
   video, webinar or podcast into shorts.
 - [Live video](live.md): read when planning or running a live stream.
-- [Permits, consent and drones](permits-and-consent.md): read before
-  any shoot in a public place, on private property, with people, or
-  with a drone.
+- [Permits, consent and drones](permits-and-consent.md): read before any
+  shoot in public, on private property, with people, or with a drone.
 - [Accessibility](accessibility.md): read when checking captions,
   contrast, motion, audio description.
-- [Quality checklist](quality-checklist.md): read before any video goes
-  to sign-off; for health, tax, finance, property and education
-  videos read it first (regulator route, expert, escalation).
+- [Quality checklist](quality-checklist.md): read before sign-off; for
+  health, tax, finance, property, education read it first (regulator
+  route, expert, escalation).
 - [Budgets and roles](budgets-and-roles.md): read when scoping effort,
   choosing a production tier, or when the client has no budget.
 - [Sources](sources.md): read when a fact needs its source or its
@@ -146,10 +145,6 @@ public, paid or sent to people waits for the client's release.
 - [People formats](format-methods-stories.md): read for film, interview, event.
 - [Campaigns](format-methods-campaigns.md): read for ads, property, fashion.
 - [Scoring a plan](plan-scoring.md): read before a plan is shot.
-- [Performance creative](performance-creative.md): read when planning a
-  batch of ad creative for volume: the concept matrix, modular shoots,
-  batch size, creative analytics and the next batch.
-- [Authorisation and screens](performance-rights-and-screens.md): read
-  when promoting a creator's post as an ad, writing Arabic-first
-  variants, or cutting for connected TV and screens.
+- [Performance creative](performance-creative.md): read for ad batches.
+- [Rights, screens](performance-rights-and-screens.md): read for Spark, TV.
 - [Worked decisions](worked-decisions.md): read when a plan hits a fork.

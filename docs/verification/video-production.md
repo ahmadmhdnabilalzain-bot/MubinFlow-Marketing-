@@ -57,3 +57,27 @@ Branch: `claude/kb-video-production`. Shared knowledge pack.
   sources and five questions were replaced with it.
 - Hook window, file naming, platform-specs and measurement links, the
   words standard and the regulated-sector order were aligned.
+
+## Mastery build (2026-12-10)
+
+Unit: performance creative.
+
+- Concept matrix, modular shoots, batch sizing, creative analytics
+  by concept, fatigue versus similarity, next-batch method:
+  `skills/video-production/performance-creative.md`.
+- Partnership and Spark-style authorisation, Arabic-first variants,
+  connected TV and screen cut-downs:
+  `skills/video-production/performance-rights-and-screens.md`.
+- Ten sources added (S47 to S56); ten questions (Q60 to Q69) in
+  `evals/video-production/questions-performance.md`.
+
+Still to measure or confirm:
+
+- Batch-size numbers (test share, five times target cost per concept,
+  1.3 times fatigue trigger) are judgment; record them against the
+  first real accounts.
+- Meta ad-code use limits and TikTok authorisation durations are
+  marked unverified; their help pages did not render without a login.
+- Meta video metric definitions were read through search summaries
+  only and are not cited.
+- Digital out-of-home craft and specs wait for the out-of-home pack.
