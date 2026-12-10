@@ -90,3 +90,9 @@ File: frameworks/method-and-formula.md.
 How do client revision rounds enter a sheet? As their own line with
 their own count, never inside the 90% allowance. File:
 frameworks/retries-and-rejects.md.
+
+### Q20
+A client wants the same film on three platforms. How many generations
+are costed? One; the other platforms are resizes, free when a plain
+crop by our own tools, else priced per resize at the published unit
+price (LEDGER 4df). File: frameworks/deliverable-to-service-map.md.

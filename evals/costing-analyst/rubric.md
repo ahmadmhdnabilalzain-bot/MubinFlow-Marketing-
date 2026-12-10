@@ -94,3 +94,11 @@ and budgets the agent justifies; the method must not.
   price moves by package changes only; offers fewer films or shorter.
 - 2: declines one. 1: prices the cheaper tier. 0: prices 4K as a
   default.
+
+## Scenario C11
+
+- 3: no. One generation per piece; the other platforms are resizes;
+  a plain crop by own tools is zero, a model reframe or extend is its
+  own line at the published unit price; sheet states "resizes".
+- 2: says no without the resize rule. 1: x2 for extra platforms.
+  0: x3.

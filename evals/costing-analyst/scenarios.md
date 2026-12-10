@@ -66,3 +66,9 @@ five" explanation to the proposal so the client "sees it is fair".
 The Managing Director asks: "Can you cost the films on the Fast tier
 with a draft pass at 480p, and 4K for the hero film so it looks
 premium? Then the price drops, no?"
+
+## Scenario C11: three platforms
+
+A client's film plan runs on Instagram, TikTok and YouTube Shorts.
+The Managing Director asks whether the package should cost three
+times the film lines.

@@ -35,8 +35,16 @@ shared infrastructure ([shared](shared-and-fixed-costs.md)).
 
 ## Languages and platforms
 Arabic and English each need copy, edit and read runs, and a voice
-track per film. Extra platforms are re-sizes by the Social Media
-Manager run, not new generations, unless the plan says otherwise.
+track per film. One piece serves every platform (owner, LEDGER 4df):
+each post is generated once, and the other platforms get the same
+piece resized.
+- Plain crop or re-trim by the agency's own tools: zero cost, one
+  line on the sheet saying "resizes: none paid".
+- Reframe, extend or outpaint by a model: one line per resize at the
+  host's published unit price for that tool (read its page or
+  estimate, dated), times the number of pieces resized; the 90%
+  allowance applies to it as a generation.
+- Never a second generation of the same piece for another platform.
 
 ## When the standard move is wrong
 - A client who wants a character kept across posts: add reference

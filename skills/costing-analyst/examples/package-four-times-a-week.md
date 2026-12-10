@@ -24,6 +24,8 @@ USD 1 = AED 3.6725 [unverified], 2026-12-10. Excluding VAT.
 - ScrapeCreators 200 credits at 0.00188: 0.38
 - Firecrawl 100 credits at 0.00099: 0.10
 - Cloudflare share, USD 5 over 10 clients: 0.50
+- Resizes to other platforms: plain crops by own tools, none paid
+  (one generation a piece)
 - RunPod GPU time: none in this mix
 
 Total: USD 228.21. In AED: 838.10.

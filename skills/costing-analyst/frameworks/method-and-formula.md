@@ -31,6 +31,11 @@ the exact package x 5 (owner, LEDGER 4ch). No minimum price (4cl).
   only when the client's brief asks in writing; the sheet then names
   the brief line.
 
+## One piece, every platform (LEDGER 4df)
+Cost one generation per piece plus each resize at its own published
+unit price; a plain crop by the agency's own tools costs nothing.
+The number of platforms never multiplies the generation lines.
+
 ## Formula
 - Text line (USD) = counted input tokens x input price + counted
   output tokens x output price.
