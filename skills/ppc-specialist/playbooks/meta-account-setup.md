@@ -1,0 +1,105 @@
+# Playbook: Meta account, access and tracking foundations
+
+Verified: 2026-12-10
+
+## Trigger
+
+A first Meta build for a client, an inherited account, or an agency
+taking over access. Run before [Meta build](meta.md) step 1.
+
+## Inputs
+
+`access-checklist`, the client's business portfolio details, Page and
+Instagram handles, payment status, domain, site platform (store plugin,
+tag manager, or hand-edited code).
+
+## Steps
+
+1. Ownership first. The client's own business portfolio owns the ad
+   account, Page, Instagram account and pixel or dataset; the agency is a
+   partner, never the owner. Done when the client's portfolio shows all
+   four assets and the agency holds none as owner [judgment].
+2. Give access the narrow way. In the portfolio, an admin with full
+   control adds the agency as a partner by its portfolio ID, with partial
+   access to named tasks (create content, manage ads) rather than full
+   control [S167]. Done when the access list shows the tasks and no more.
+3. Roles on the ad account: Admin can change payment and permissions,
+   Advertiser can build and edit ads, Analyst can only read [S165]. Give
+   the agency Advertiser, give finance Analyst, keep Admin with the
+   client owner [judgment]. Once the account sits in a portfolio, change
+   permissions only there, not in Ads Manager settings [S166].
+4. Two-factor sign-in. Meta may require it to publish ads, including for
+   portfolios over 90 days old, and may restrict or remove ad access
+   without it [S164]. Each person turns it on from their own profile.
+   Done when every person with ad access has it on. Never ask for or hold
+   a client's password or codes ([guardrails](../frameworks/guardrails.md)
+   rule 9).
+5. Domain verification. Verify the sales domain in the portfolio when you
+   need to control who edits ad links, or when selling through Meta's
+   commerce surfaces [S163]. Done when the domain shows as verified, or a
+   reason is written for skipping it. Meta's page lists reasons to use
+   it; do not call it mandatory for every build [S163].
+6. Payment. A card or invoice that will not fail mid-month; currency AED
+   and time zone chosen at creation, since changing them later is
+   restricted [unverified]. Set the account spending limit as in
+   [bids and budgets](../frameworks/meta-bid-and-budget.md).
+7. Page and profile. A real Page with name, description, images and some
+   real posts, so the ad is not the only thing a buyer sees; Arabic and
+   English both filled in [judgment].
+8. Install the pixel by the route that fits the site, then check it:
+   - Store or site-builder plugin: the least code; check that the plugin
+     sends server events too.
+   - Tag manager: the route for sites that change often; Meta documents
+     adding the pixel through Google Tag Manager [S175].
+   - Hand-edited head code: only when a developer owns the release
+     process.
+   Verify with Meta's Pixel Helper in the browser and then Test events in
+   Events Manager ([tracking check](tracking-check.md)). Done when each
+   event shows once with the right value and currency.
+9. Event priority. Aggregated Event Measurement is Meta's protocol for web
+   and app events from iOS 14 and later devices, and events sent through
+   the Conversions API can also be processed under its limits [S145].
+   The help page does not state a current event count in the part read;
+   open Events Manager and read the limits shown there before telling a
+   client to rank events [unverified]. Rule: rank the deepest event that
+   still happens often enough first
+   ([signals](../frameworks/conversion-signals.md)).
+10. Record all of it in the build sheet "Account settings".
+
+## Decision points
+
+- The client holds the account in a personal profile: move the ad account
+  into a business portfolio first; a person can be removed from an
+  account they created only through a portfolio [S166].
+- No time for domain verification before launch: launch if the sales
+  domain is not under dispute and no link-edit control is needed; log it
+  as open [judgment].
+
+## Quality gate
+
+[Pre-launch checklist](../checklists/pre-launch.md) account block passes.
+
+## Output
+
+Filled "Account settings" in the `campaign-build`; access evidence.
+
+## Failure modes
+
+- The agency created the ad account in its own portfolio and holds the
+  client's history hostage. Detect: the owner on the asset list is not
+  the client.
+- A shared login. Detect: one email on every action in the history.
+- Pixel installed twice (plugin and manual). Detect: Pixel Helper shows
+  two fires per page.
+- Two-factor required mid-campaign and an access lock. Detect: a notice
+  in Business Support Home.
+
+## Spend guardrail
+
+No spend before this playbook is done. Opening an account is not
+the agent's act: prepare the steps for the client
+([guardrails](../frameworks/guardrails.md)).
+
+## Effort
+
+One to two hours with the client present.

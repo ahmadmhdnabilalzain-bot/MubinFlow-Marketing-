@@ -30,6 +30,9 @@ what the service accepts. The Ads Editor and web app can be stricter.
   import-and-extend line, with spend set by audience size
   [judgment].
 
+Naming: Apple Search Ads is now called Apple Ads, because the offer has
+grown beyond search [S818]. Older notes and tools still say Search Ads.
+
 ## Apple Ads: creative assets [S104]
 
 - Images for search results and Today tab ads: 3:2, 1920 x 1280 to

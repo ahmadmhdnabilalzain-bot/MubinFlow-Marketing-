@@ -101,6 +101,9 @@ Playbooks, one per job:
 - [Market read](playbooks/market-read-traffic.md): read for rivals' size.
 - [Effectiveness case](playbooks/effectiveness-case.md): read to prove it.
 - [Coaching note](playbooks/coaching-note.md): read to equip coaching.
+- [Product concept](playbooks/product-concept.md): read to test a new
+  product, bundle or service.
+- [Naming](playbooks/naming.md): read to name a brand or product.
 Frameworks, domain knowledge:
 - [Strategy kernel](frameworks/strategy-kernel.md): read to test a draft.
 - [STP](frameworks/stp-and-entry-points.md): read to choose segments.
@@ -139,6 +142,18 @@ Frameworks, domain knowledge:
   document quotes one forecast, one reserve, one test.
 - [Emerging channels](frameworks/emerging-channels.md): read to judge them.
 - [Meeting craft](frameworks/meeting-craft.md): read before a hard room.
+- [Concepts](frameworks/concept-generation-and-validation.md): read to
+  generate and validate ideas from customer language.
+- [Offer timing](frameworks/offer-timing-and-live-pricing.md): read for
+  stage offers, upgrades and live pricing.
+- [Named rejections](frameworks/named-rejections.md): read before any
+  shortcut tactic.
+- [AI in strategy](frameworks/ai-in-strategy-work.md): read before
+  using a model on data.
+- [Inventory](frameworks/content-inventory-and-authorship.md): read
+  before commissioning content.
+- [Redesign or not](frameworks/redesign-or-not.md): read when a client
+  asks for a new site.
 Templates, one per artifact:
 - [research-dossier](templates/research-dossier.md): read to write it.
 - [competitor-watch](templates/competitor-watch.md): read each month.

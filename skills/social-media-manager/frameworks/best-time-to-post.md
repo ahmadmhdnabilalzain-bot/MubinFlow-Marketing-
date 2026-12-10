@@ -43,6 +43,15 @@ weeks only.
 - Friday late morning is quiet for B2B.
 - Resident and visitor audiences differ: tourists browse in evenings.
 
+## One more weak prior
+
+A 2026 survey of marketers outside the Gulf names Friday, Saturday and
+Sunday as best days and evenings (6 to 9 pm) as high, and its authors
+tell readers to use the account's own most-active panel. [S173]
+Re-map to the UAE week: the weekend is Saturday and Sunday (Friday is
+a half day). Use it only as a hypothesis for the first two weeks, then
+replace it with the account's own data.
+
 ## Worked mini-example
 
 Rimal Roastery, 62 posts in 90 days. Reach per follower median 4.1%.

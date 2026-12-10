@@ -1,6 +1,6 @@
 # The UAE angle for the Performance Lead
 
-Verified: 2026-12-06. General facts on people, calendar and language
+Verified: 2026-12-10. General facts on people, calendar and language
 are in the [UAE market pack](../uae-market/SKILL.md); platform ad rules
 are in the [compliance pack](../compliance/SKILL.md). This file holds
 the consequences for judging, allocating and deciding.
@@ -98,6 +98,31 @@ returns, so:
   hours.
 - Week boundaries: the working week and weekend days differ across
   clients; use Monday to Sunday for reporting and note it.
+
+## Creators, consent and price claims
+
+- Anyone publishing promotional content on social media in the UAE,
+  paid or unpaid, falls under the UAE Media Council's Advertiser
+  Permit scheme, launched on 30 July 2025 [S45]. Reports differ on
+  the grace period and the enforcement date [S46]: confirm with the
+  Council before a paid creator flight [unverified]. Log each
+  creator's permit number and the advertising label.
+- Direct marketing to a list rests on recorded consent, with a way
+  to opt out [S48]; the DIFC and ADGM have their own regimes.
+- A discount, prize or "was" price must be real; advertising a false
+  one is misleading under the consumer protection law and its
+  regulation [S47]. Rules for offer wording are in the compliance
+  pack.
+
+## Reading the breakdowns for the UAE
+
+Read results by emirate (Dubai, Abu Dhabi, Sharjah and the northern
+emirates behave differently on cost and conversion), by hour in UAE
+time, and by language. Treat a Saturday-Sunday weekend as its own
+pattern; Friday is a short working day for many firms. Ramadan moves
+the busy hours to the evening
+([peak-season plan](playbooks/peak-season-plan.md)).
+Do this monthly, per the weekly review's breakdown step.
 
 ## Buying behaviour that changes decisions
 

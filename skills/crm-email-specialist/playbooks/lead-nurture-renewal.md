@@ -37,6 +37,32 @@ sales process, approved case material.
    client's value threshold. Done when exit on renewal is tested.
 8. Lost deals: after 90 days, add to a quarterly update; re-score.
 
+## Offer timing by journey stage
+
+Match each message to the stage the contact is in, not to the
+calendar. [judgment]
+
+- Awareness: a story or teaser about the category. No price.
+- Information (reading, not comparing): one fact that defines the
+  problem or category. No price cut; a discount offered to someone
+  who is only researching teaches them to wait and costs margin.
+- Inquiry (comparing): a guide to choosing, a checklist, an honest
+  comparison within the comparative-claims rules in the
+  [compliance pack](../../compliance/SKILL.md).
+- Consideration: price in AED incl. VAT, guarantee, bundle, service
+  terms, proof.
+- Transaction: remove friction: saved details, delivery time stated,
+  payment options. A reminder, not a push.
+- Enjoyment (after purchase): set-up help, use tips, support route.
+- Advocacy: a review request, or a referral reward the compliance
+  owner has approved.
+
+Done when every nurture message in the map names its stage and no
+message before consideration carries a price cut. A deadline is real
+or absent: see [refused practices](../frameworks/refused-practices.md).
+Gated assets and the form that unlocks them follow the rule in the
+CRO specialist's pack (gated or open content).
+
 ## Decision points
 
 - Lead from a partner or event with no consent: do not nurture; a

@@ -1115,3 +1115,112 @@
 - retrieved: 2026-12-10
 - tier: S
 - supports: Leq(m) 82 dB check to ISO 21727 (UK, not UAE)
+
+## S126
+- title: Use hashtags on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/351460621611097
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: up to 5 tags a post; more than 5 will not post
+
+## S127
+- title: About Instagram insights
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/788388387972460
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: views, viewers; past 90 days window
+
+## S128
+- title: Add a website to your Instagram profile
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/362497417173378
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: up to five links
+
+## S129
+- title: View insights on your Instagram stories
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/383939598845756
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: story metrics; two years of insights
+
+## S130
+- title: Add a story to your Story Highlights
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/813938898787367
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: highlights stay until removed
+
+## S131
+- title: Using stickers on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/151273688993748
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: sticker list; not all on reels
+
+## S809
+- title: Google Ads Highlights of 2025
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/16756291
+- published: 2025-12-08
+- retrieved: 2026-12-10
+- tier: P
+- supports: Smart Bidding Exploration, partner reporting, creator hub, AI Max
+  updates
+
+## S818
+- title: News
+- publisher: Apple Ads
+- url: https://ads.apple.com/news
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Apple Search Ads is now Apple Ads
+
+## S821
+- title: Performance Max campaigns specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091269
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: asset counts, business name rule, final URL expansion note
+
+## S822
+- title: Video ads specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091270
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: video reach compositions, companion banner, thumbnails
+
+## S823
+- title: Demand Gen campaigns specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091672
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Demand Gen text and asset limits
+
+## S824
+- title: Search campaigns specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17092074
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: business name and logo assets; RSA limits

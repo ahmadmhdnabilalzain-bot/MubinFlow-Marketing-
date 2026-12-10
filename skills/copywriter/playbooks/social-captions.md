@@ -1,4 +1,4 @@
-# Playbook: social captions per platform
+# Playbook: social captions, one message for every platform
 
 ## Trigger
 
@@ -20,7 +20,11 @@ visual or a description of it, the `platform-specs` limits.
 2. **Look at the asset.** The caption completes the visual; never
    describe what the picture already says. Done when you can name
    what the caption adds: context, hook, proof, or the action.
-3. **Set the platform's job.** Instagram: the first line decides
+3. **Keep one message.** The piece is made once and published on
+   every platform (ledger 4df); the caption carries the same message
+   everywhere and changes only what a platform forces: length, tags,
+   link field. Where a platform's habit differs, adjust the wording
+   and never the idea. Habits: Instagram: the first line decides
    expansion; LinkedIn: a point of view with a reason; TikTok: the
    caption supports the video hook and carries search words; X: one
    thought; Facebook: community and local detail; Google Business

@@ -51,6 +51,15 @@ fails on evidence; items marked (M) must pass.
 - [ ] Attribution window and model are stated and unchanged.
 - [ ] Outcome upload plan for leads is in place.
 
+## Contextual buys
+
+- [ ] Any buy chosen by page context (topic, site list, keyword
+  context) names the context, an exclusion list and a pass line; it
+  is read against an open-audience baseline on cost per qualified
+  result, not on click rate [judgment].
+- [ ] The placement report is read weekly; a context that matches
+  the topic but brings no qualified result is cut.
+
 ## Creative
 
 - [ ] At least three angles; headline and description variety on
@@ -65,6 +74,11 @@ fails on evidence; items marked (M) must pass.
 - [ ] Search-terms or placement waste is reported with action taken.
 - [ ] Diagnosis names a layer and a test, not an opinion.
 - [ ] Next actions have owner, date and metric.
+- [ ] An optimisation log (what changed, when, why) and any outside
+  vendor or ad-server report sit with the report; broken-tag days
+  are named.
+- [ ] No rejected practice appears in the plan, creative or report
+  ([rejected practices](../frameworks/rejected-practices.md)).
 
 Result: approved / approved with changes / returned. Reviewer and date.
 
@@ -74,7 +88,8 @@ Result: approved / approved with changes / returned. Reviewer and date.
       source and date, reach and frequency targets.
 - [ ] Meta objectives are current; every control exists for its
       objective (PPC pack, Meta settings).
-- [ ] A holdout, geo split or lift design with owner and date.
+- [ ] A holdout, geo split or lift design with owner and date
+      (a platform lift study needs the rep's access) [S41].
 - [ ] One pause switch lists every platform; paid starts follow the
       launch they support (PPC pack, pause and start).
 - [ ] [Tie-out](tie-out.md) passed.

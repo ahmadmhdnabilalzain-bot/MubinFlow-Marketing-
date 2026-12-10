@@ -16,6 +16,10 @@ feed.
    side count and compute the over-claim ratio
    ([blended against platform](../frameworks/blended-vs-platform.md)).
    Done when the week's claimed and deflated figures sit side by side.
+   Every week, also tie the platform's conversions to the analytics
+   count and to the CRM or dispatch sheet: one line per channel,
+   three counts, one gap. A gap that moved more than 10 per cent
+   since last week sends the review to tracking first [judgment].
 2. **Check pacing and anomalies.** Pacing ratio per channel; any
    alert fired ([risk controls](../frameworks/risk-controls.md)).
 3. **Check data lag.** Exclude the last 2 to 3 days from rate
@@ -36,7 +40,21 @@ feed.
    ([scale decision](scale-decision.md)): steps of 15 to 25 per cent,
    never inside a learning period.
 8. **Write what you are not changing and why** (a channel in
-   learning, a test still reading).
+   learning, a test still reading). Respect the edit window: no
+   second budget edit on the same campaign inside 3 days of the first
+   [judgment]; the 7-day rule below still stands for new or edited
+   campaigns.
+8a. **Read the breakdowns once a month, not weekly.** Age and gender,
+   emirate, hour of day and placement, each against cost per
+   qualified result. A weak slice becomes a test line or an
+   exclusion with an owner; it never becomes three edits in one week.
+   Check the hour split against the UAE time zone and the WhatsApp
+   desk's staffed hours; the weekend is Saturday and Sunday, so
+   read Friday as a half working day for most clients [judgment].
+8b. **Post-run reflection.** For each test or change that reached
+   its read date, add three lines to the log: what surprised us,
+   what worked, what we change next. A review with no reflection
+   lines repeats last quarter.
 9. **Update the forecast range** for the month-end and the leading
    signal that tells which case you are in.
 10. **Send** to the specialists and the analyst the same day; the
@@ -68,6 +86,9 @@ condition.
 - A review that lists metrics and decides nothing.
 - Chasing last week's winner (regression to the mean).
 - Letting a specialist's enthusiasm drive spend.
+- Changing a budget on day two because day one was slow; a count
+  alone misleads, so read cost per result against spend, and let
+  the shift follow cost, not volume.
 
 ## Effort
 

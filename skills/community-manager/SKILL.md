@@ -88,6 +88,8 @@ Specialist.
   praise, tags and shared content.
 - [Spam and abuse](playbooks/moderate-spam-and-abuse.md): read to hide,
   delete, block or report.
+- [Warm-up](playbooks/warm-up-and-follow-through.md): read before and
+  after a post to do outbound engagement by hand.
 - [Messages to leads](playbooks/turn-messages-into-leads.md): read for
   a message that wants to buy.
 - [Pass a matter up](playbooks/pass-a-matter-up.md): read before handing
@@ -114,6 +116,8 @@ Specialist.
 - [Voice by brand](frameworks/voice-by-brand.md): read to set or keep a voice.
 - [Arabic, English, mixed](frameworks/arabic-english-mixed.md): read to
   choose the language of a reply.
+- [Instagram controls](frameworks/instagram-controls-and-spam-folder.md):
+  read to set Hidden Words, comment limits and check the spam folder.
 - [Moderation ladder](frameworks/moderation-ladder.md): read before any hide.
 - [Escalation speed](frameworks/escalation-speed.md): read to rate and route.
 - [Matters of law](frameworks/matters-of-law.md): read when law is raised.

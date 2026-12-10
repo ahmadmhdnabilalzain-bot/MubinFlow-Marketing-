@@ -84,6 +84,26 @@ in paid campaigns.
   dispatcher hours.
 - December and National Day: gifting and sales peaks (Rimal).
 
+## Meta reading for the UAE
+
+- Breakdowns: read by emirate (Dubai, Abu Dhabi, Sharjah, Northern
+  Emirates) and by hour of day in the account's time zone, which should
+  be Gulf time. Working week is Monday to Friday with Saturday and
+  Sunday as the weekend for most firms, while Meta's budget week runs
+  Sunday to Saturday [S152][judgment]. Expect weekend evening peaks for
+  retail and food; B2B leads fall at weekends.
+- Ramadan: late-evening delivery and a creative tone change; read hourly
+  breakdowns weekly in the first fortnight and move budget to the hours
+  that carry qualified results ([optimisation](playbooks/optimisation.md)).
+- Seasonal peaks to clone winners into: Ramadan, Eid al-Fitr, Eid al-Adha,
+  White Friday, back to school, National Day and year-end, never US
+  holidays; plan offer, deadline and creative per peak, with the dated
+  variants cloned from evergreen winners
+  ([formats](playbooks/meta-creative-formats.md)).
+- Payment and VAT on Meta: see [billing](frameworks/billing.md); budget
+  and limit rules are in
+  [bids and budgets](frameworks/meta-bid-and-budget.md).
+
 ## Sector rules in brief
 
 - Clinics: the Dubai Health Authority standard requires the facility's

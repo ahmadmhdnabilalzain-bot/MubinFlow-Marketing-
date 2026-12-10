@@ -36,12 +36,21 @@ permits file).
      credited to the organic post [S136].
    - Meta partnership ad: the ad runs from the creator's handle after
      the creator gives permission [S138].
-   - Google and YouTube: there is no equivalent page read; use the
-     creator's YouTube video as an asset only through a channel link
-     the creator grants, and mark the route [unverified].
+   - Google and YouTube: the creator partnerships hub in Google Ads
+     lets a team find sponsored creator videos, run outreach and read
+     paid and organic reports for linked videos [S809]. Demand Gen can
+     then use the linked video. Permission steps in the hub were not
+     read in detail [unverified]; confirm in the account.
 2. Clear the people first, before any brief. Done when written:
    - the creator holds the UAE advertiser permit, or is exempt, with
-     the number on file (compliance pack, permits file);
+     the number on file (compliance pack, permits file). The permit
+     applies to anyone who posts promotional content, paid or not, and
+     the number must show on the creator's accounts before any ad is
+     published; only the accounts linked to the permit may carry
+     advertising [S819]. Penalties start at AED 20,000 and rise to
+     AED 1 million for serious or repeat breaches [S819];
+   - the account that will publish is the one named on the permit:
+     check the handle against the permit record;
    - the agreement names paid use ("whitelisting"), platforms, start
      and end dates, fee for the paid window, and who may stop it;
    - the client's sector approval exists where the sector needs one.
@@ -125,6 +134,13 @@ A one-page creator brief; `campaign-build` rows with the authorisation
 end date; a line in the change log.
 
 ## Failure modes
+
+- A creator posts for a gift or free service with no fee: still an
+  advertisement under the permit rule [S819]; the brief goes through the
+  same checks.
+- An agency account or a staff member posting from the creator's handle:
+  permit holders may not let others advertise through their accounts
+  [S819].
 
 - Boosting a post with no paid-use clause.
 - A code that lapses mid-flight and the ad quietly stops.

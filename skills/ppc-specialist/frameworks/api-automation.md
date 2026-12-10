@@ -36,7 +36,11 @@ agent never asks for a login ([guardrails](guardrails.md)).
   insights, manage audiences, and send server events through the
   Conversions API [S8].
 - Automated rules inside Ads Manager can pause or change budgets on
-  conditions; treat them like scripts and put them in the change log.
+  conditions; treat them like scripts and put them in the change log
+  [S162]. Worked recipes, floors and ceilings are in
+  [Meta automated rules](meta-automated-rules.md): notify first, a
+  spend floor before any pause, a 20% once-a-week ceiling on any raise,
+  and the plan's cap in the rule itself.
 
 ## LinkedIn, TikTok, Snapchat
 
