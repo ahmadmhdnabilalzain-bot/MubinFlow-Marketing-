@@ -76,9 +76,9 @@ Paths below are relative to `skills/managing-director/` unless shown.
     playbooks/coaching-and-storytelling.md. Evals: S19, Q12.
 23. Delegation, decision rights, owner relationship - before Partial;
     after Matches. frameworks/decision-rights.md (new section),
-    frameworks/standing-price-band.md; SKILL.md "Acting alone". The
-    release policy in `org/` is unchanged; the band applies only if
-    the owner grants it. Evals: S20, Q6.
+    SKILL.md "Acting alone". The release policy in `org/` is
+    unchanged; the price is the Costing Analyst's sheet times five
+    (the standing band is withdrawn, LEDGER 4ch). Evals: S20, Q6.
 24. Running an agency of AI agents - Exceeds; Exceeds. frameworks/
     ai-operated-agency.md.
 25. Arabic and GCC cultural leadership - before Partial; after
@@ -97,5 +97,5 @@ After: Exceeds 2, Matches 18, Partial 0, Missing 0, Route 3
 - Official Saudi licence and RHQ pages not read; secondary source only
   (S66). UAE fees and times for permits and visas not read; marked
   [unverified] in the checklist.
-- The owner has not granted the standing price band; the pack only
-  describes it.
+- The standing price band is withdrawn (LEDGER 4ch); the price rule
+  is the Costing Analyst's sheet times five.

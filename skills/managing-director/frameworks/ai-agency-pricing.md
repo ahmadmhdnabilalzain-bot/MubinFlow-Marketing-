@@ -4,8 +4,9 @@ Verified: 2026-12-10
 
 Use when pricing work that AI agents produce and people review, when a
 client says "AI made it cheaper", or when someone proposes a fee tied
-to results. Not for the base models and floors: see [pricing models](
-pricing-models.md) and [agency economics](agency-economics.md).
+to results. Not for the base models and agency health: see
+[pricing models](pricing-models.md) and
+[agency economics](agency-economics.md).
 
 ## 1. Sort services by repeatability and measurability
 
@@ -26,69 +27,72 @@ the result is in the client's own system.
 Rule: only the measurable column can carry any results-linked fee. A
 service scoring 1 on measurability never does. [judgment]
 
-## 2. Priced output packages
+## 2. The price rule and the output packages
 
-Sell a package as N approved pieces a month at a stated service level,
-not as hours or as "AI access".
+The selling price of a package is the Costing Analyst's total API
+cost for that exact package, times five, in AED, rounded up to the
+nearest AED 10. You quote that figure and do not set a margin of your
+own. The Costing Analyst's cost sheet (lines, totals, rate-card date,
+assumptions) is attached to the proposal for the owner and kept
+internal: the client sees the kind and count of pieces, never a
+model, a provider or a tool.
 
+- Three content packages are offered to every client: twice a week,
+  four times a week, daily (9, 17 and 30 pieces a month). One piece
+  is defined in the Costing Analyst's sheet until the owner sets it.
+- A change of count, language, length or platform is a new sheet and
+  a new price, never a negotiated multiplier.
+- Search work and other services are priced apart, by the same rule.
+- Listed apart, at what they cost the agency and not multiplied: the
+  client's ad spend, permits, third-party licences (music, stock,
+  fonts, creator rights) and printing. A licence line appears only
+  when the client asks for something that needs one.
+- No minimum price applies until the owner sets one.
 - Define "approved": passed the reviewer check and released by the
   named human, with a stated number of revision rounds (default two).
-- Include a ceiling for rejected drafts the client causes (changed
-  brief after approval): extra pieces at the rate card.
-- Three tiers differing by volume and turnaround, as in [pricing and
-  packaging](../playbooks/pricing-and-packaging.md).
+  A changed brief after approval is a new sheet.
 - Unused pieces lapse at month end; a carry-over of one month is the
   most to offer. [judgment]
 
-## 3. Cost per approved piece
+## 3. Actual spend against the sheet
 
-Put this number in the economics sheet and on the scorecard.
+The price is fixed by the estimate; the check afterwards is spend.
+The Operations Manager compares actual monthly spend with the sheet
+and flags more than 20% over [judgment]; you re-quote only when the
+package or a rate changes, at the next renewal or by agreement.
 
-cost per approved piece = (tool and token cost + review hours x loaded
-hourly rate + rework hours x loaded hourly rate + senior sign-off
-hours x loaded rate) divided by pieces approved in the month.
+Read with first-time approval: a falling spend with falling approval
+means review is being skipped. Check first when spend rises: approval
+rate and retries, then brief quality, then rate changes.
 
-- Count pieces approved, not drafted: a rejected draft still cost
-  tokens and review time.
-- Read it with first-time approval. A falling cost with falling
-  approval means review is being skipped; check the approval rate
-  before celebrating a saving.
-- Check first when it rises: approval rate, then brief quality, then
-  rework on one account, then tool price changes.
-- Agent capacity is never zero cost: see [agency economics](
-  agency-economics.md).
-
-Fictional worked example, Rimal Roastery, 40 approved social posts a
-month: tool cost AED 600; review 14 hours at AED 130 loaded = AED
-1,820; rework 5 hours = AED 650; sign-off 2 hours at AED 260 = AED
-520. Total AED 3,590, so AED 89.75 per approved piece. Package price
-AED 7,200 (AED 180 a piece): margin 50.1%, above the 45% floor. If
-rework doubles to 10 hours, cost is AED 4,240 (AED 106 a piece) and
-margin 41.1%, below the floor: fix briefs and approval rate first,
-then raise the price at renewal. [judgment]
+Fictional illustration, Rimal Roastery, 17 pieces a month: if the
+sheet totals AED 1,310 in API cost, the price is AED 6,550 (1,310 x
+5), shown to the client as 17 pieces and a monthly report. If actual
+spend reaches AED 1,600, that is 22% over: the Operations Manager
+flags it, the sheet is re-estimated, and the price changes only by
+that new sheet.
 
 ## 4. The reply to "AI made it cheaper, so discount it"
 
-1. Agree on what fell: drafting time. Show the cost per approved
-   piece trend. Done when the client sees the fall is real but partial.
+1. Agree on what fell: drafting time. Show the sheet: the price is
+   five times what the work costs to make. Done when the client sees
+   how the price is built.
 2. Show what did not fall: senior judgement, review, brand and legal
    checks, platform fees, and the liability of a named human.
-3. Offer the trade: more output or faster turnaround at the same
-   price, or a scoped reduction priced from the new cost. Never a
-   blanket cut, because price follows the value of the result and the
-   floor, not the production cost alone. [judgment]
-4. Hold the floor. If the client's rival quote is below floor, say what
-   it omits (review, revisions, reporting) and do not match.
-5. Record the agreed change as a scope or price change in the
-   contract, with the 10% discount cap from [pricing models](
-   pricing-models.md) still applying.
+3. Offer the trade: fewer pieces, one language or a shorter film,
+   each priced by a new sheet. Never a blanket cut and never a lower
+   multiplier. [judgment]
+4. If the client's rival quote is lower, say what it omits (review,
+   revisions, reporting) and do not match.
+5. Record the agreed change as a scope and price change in the
+   contract, from the new sheet.
 
-## 5. Hybrid fee with a floor
+## 5. Hybrid fee with a base
 
-Structure: base fee that covers cost plus delivery-margin floor, then
+Structure: base fee from the Costing Analyst sheet times five, then
 a variable part on a result.
 
-- Base: at least the floor for planned scope. The variable part is
+- Base: the sheet times five for planned scope. The variable part is
   upside, never needed to clear cost.
 - Variable: a tiered bonus on a metric the client's own system holds
   (booked jobs, attended consultations), with a cap of 30% of the
@@ -137,7 +141,7 @@ hybrid fee in section 5, not a pure outcome fee.
   Disclose AI use as in [AI agency](ai-operated-agency.md) and show
   the cost trend.
 - Bonus on a metric the agency can game (clicks): use booked jobs.
-- Floor erosion by discounting while cost per approved piece is rising.
+- A multiplier cut to win a deal: change the scope and re-cost it.
 
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.

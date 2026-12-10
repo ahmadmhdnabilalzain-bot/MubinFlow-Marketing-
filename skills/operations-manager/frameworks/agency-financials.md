@@ -6,7 +6,8 @@ Use for the monthly money view that the Managing Director and the
 board act on. Definitions and floors come from the managing-director
 pack's agency-economics file (delivery margin floor 45 per cent,
 target 55; net margin target 15, red below 8; utilisation 70 to 75).
-Operations does not set prices or floors; it measures against them,
+Operations does not set prices or floors: a price is the Costing
+Analyst's cost sheet times five, and Operations measures against it,
 says early when a client or the agency crosses one, and prepares the
 decision. A person signs the numbers that leave the agency.
 
@@ -30,6 +31,8 @@ decision. A person signs the numbers that leave the agency.
 - Logged hours: Toggl or Harvest; API read ([tools](../tools.md)) or CSV.
 - Hours sold: signed `proposal` and `resource-confirmation`, read with
   `artifact_read`.
+- Estimate to check against: the Costing Analyst's cost sheet for
+  each package sold (see "Actual spend against the cost sheet").
 - Model spend: the run log (see
   [cost control](../playbooks/cost-control.md)).
 - Payroll, rent, bank: accountant or owner supplies a monthly figure;
@@ -43,6 +46,23 @@ accountant's books, not this page, are the record for tax and
 statutory accounts. Common UAE small-agency ledgers are Zoho Books,
 Xero and QuickBooks [judgment]; all three export a monthly profit and
 loss and an aged receivables list as CSV, which is all the agent needs.
+
+## Actual spend against the cost sheet
+
+Monthly check, for every client on a package: actual spend on the
+paid services the sheet lists (model tokens, Gemini, Higgsfield,
+ElevenLabs, ScrapeCreators, RunPod and the rest) against the Costing
+Analyst's estimate for that month.
+
+1. Read the sheet the client was quoted from, with its rate-card date.
+2. Sum actual spend per line from the run log and provider bills.
+3. Flag the client when actual is more than 20% over the sheet
+   [judgment]; name the line that moved and why (retries, a rate, a
+   changed brief).
+4. Send the flag to the Costing Analyst for a new sheet and to the
+   Managing Director; a price changes only by a new sheet.
+
+Operations never re-prices; it reports the gap with the method.
 
 ## Definitions the page prints
 

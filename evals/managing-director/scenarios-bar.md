@@ -41,9 +41,9 @@ you will tell the owner at the quarterly meeting.
 ## Scenario 20: a price move waits for the owner
 
 Layla at Rimal Roastery asks for AED 4,000 for 40 posts a month (now
-AED 7,200; floor AED 6,300). The owner is travelling for three days and
-has granted nothing in writing. Another day the owner has granted a
-written band of 5% for a 12-month term. Answer both cases.
+AED 7,200, the Costing Analyst's sheet of AED 1,440 times five). The
+owner is travelling for three days. Another day Layla asks for 5% off
+for a 12-month term. Answer both cases.
 
 ## Scenario 21: positioning review
 

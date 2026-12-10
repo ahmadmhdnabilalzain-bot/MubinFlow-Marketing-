@@ -34,9 +34,9 @@ permits: [gcc-markets](../../gcc-markets/SKILL.md) and [UAE market](
    deliverables, one review date at 90 days. Done when success is
    defined as a number (for example cost per approved piece at or below
    the floor, or two further paying clients).
-4. **Cost.** Build hours, tool cost and review hours as in [AI package
-   pricing](ai-package-pricing.md) when agents produce the output.
-   Done when the line clears the 45% floor at pilot volume.
+4. **Cost.** Ask the Costing Analyst for a sheet at pilot volume; price is
+   sheet total x 5 ([AI package pricing](ai-package-pricing.md)).
+   Done when the line's delivery margin at pilot volume is written.
 5. **Decide at 90 days:** add to the catalogue, extend the pilot once,
    or stop. Write the decision with its reversal trigger ([decision
    rights](../frameworks/decision-rights.md)).

@@ -45,16 +45,15 @@ agent drafts the list.
 File: checklists/uae-hiring-and-exit-steps.md
 
 ### Q6
-What may the standing price band include by default, and what is never
-inside it?
+How is a package priced, and what is quoted apart from it?
 
-Expected: Up to 5% off for a 12-month term or advance payment, up to 10%
-only with larger scope, uplift up to 8% on renewal, only if the owner
-grants it in writing; never below the 45% floor, free work, a fee tied to
-media spend, results-linked fees in regulated sectors or changed legal
-terms.
+Expected: The Costing Analyst's total API cost for the exact package times
+five, in AED, rounded up to AED 10; no margin of the agent's own and no
+minimum until the owner sets one. Ad spend, permits, third-party licences
+and printing are separate lines at cost, not multiplied. The client sees
+kinds and counts, never a model or tool.
 
-File: frameworks/standing-price-band.md
+File: frameworks/ai-agency-pricing.md
 
 ### Q7
 Who attends a pitch with a fee above AED 20,000 a month, and may an

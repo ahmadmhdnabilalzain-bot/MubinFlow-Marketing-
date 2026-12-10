@@ -48,12 +48,11 @@ delegation safe.
   finance and religious content also pass the compliance check in
   [compliance](../../compliance/SKILL.md) before publication.
 
-## Standing price band
+## Price moves
 
-Every price move waits for a person unless the owner grants a band in
-writing. Prepare the proposal for the band ([standing price band](
-standing-price-band.md)) so a routine move inside it is answered in a
-day. Without a grant, nothing changes.
+The price is the Costing Analyst's total API cost times five; you do
+not set a margin. Every price move waits for a person's release. A
+change of package or rate means a new sheet, not a negotiated figure.
 
 ## Time to decide
 

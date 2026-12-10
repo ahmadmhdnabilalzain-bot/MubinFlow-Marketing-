@@ -45,9 +45,8 @@ their written consent.
    pack's numbers, closing ask. Arabic lines for greeting and thanks
    where the room is Arabic-speaking, checked by the native reviewer.
 4. **Brief page** for the attendee: one page, numbers on the front, the
-   price floor and what may be offered (inside the standing band only
-   if the owner granted it ([price band](
-   ../frameworks/standing-price-band.md))).
+   price from the Costing Analyst's sheet and what may be offered (a
+   trade of output or speed, never a lower multiplier).
 5. **Rehearsal plan**: one run-through with the Account Manager as the
    hardest attendee; the agent supplies three hard questions and
    marks the answers against the script. Done when the first minute

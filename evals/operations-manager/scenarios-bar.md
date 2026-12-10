@@ -71,3 +71,9 @@ and produce what is needed.
 The creative team keeps skipping the doctor gate when posts are late.
 You have no line authority over them. Propose how a senior gets the
 standard followed.
+
+## Scenario 24: spend over the sheet
+
+The Costing Analyst's sheet for a 17-piece package totalled AED 1,310 for the
+month. Actual provider bills and the run log show AED 1,640. The client is
+paying the quoted price. Say what you do and what you do not do.
