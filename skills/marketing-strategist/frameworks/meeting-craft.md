@@ -17,8 +17,9 @@ has a favourite idea; a board meets; a number is disputed.
    fact.
 2. **Separate three things** on one page: the **number** (what the data
    says, with grade), the **claim** (what we conclude), and the **idea**
-   (what we propose). Founders reject ideas faster than numbers; keep
-   the number outside the argument.
+   (what we propose). Founders reject ideas faster than numbers, so
+   hold the number fixed and test the idea: never trade the number
+   away to save the idea, and never argue taste with data.
 3. **Rank the likely objections** (cost, timing, taste, "we tried it",
    rival does it) with a reply that gives the evidence and offers a test.
 4. **Suggest who speaks to whom first**: an ally sees the diagnosis
@@ -55,6 +56,20 @@ has a favourite idea; a board meets; a number is disputed.
 - Meetings run long and decisions follow later; plan two touches.
 - Arabic and English: provide both versions of the one-page, and let
   the Arabic Editor check the Arabic.
+
+## Worked meeting pack (regulated sector, filled)
+
+Sahaab, Dr Reem rejects an offer-led message. Number: the goal is 95
+consultations a month at no more than AED 260 each (brief; grade:
+stated). Claim: an offer-led first message is likely to lower cost per
+booking, but the regulator's claim limits apply (grade: inferred).
+Idea: test an educational lead against the offer, four weeks, pass
+line a cost per booking at or under AED 260. Reply to "offers look
+cheap": "We agree the clinic's name comes first. This test keeps the
+offer out of the headline and compares it with the educational lead."
+Reply to "we tried it": "Which month? We will compare it with the
+same measure." Reply to "the regulator": "Every line goes to you
+before it runs." Pre-wire Faisal with the limits first.
 
 ## Failure modes
 

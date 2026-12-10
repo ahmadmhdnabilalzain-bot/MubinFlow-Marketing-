@@ -75,6 +75,16 @@ decision and its cost of delay". Week 3: the same update leads with
 the ask. Workload check shows 88 per cent committed; you move the
 monthly report draft to the analyst's slot.
 
+## Worked example: a stretch task, not a rescue
+
+Khalid sends a vague late-reply message to a client. You do not send a
+correction yourself. Fact: "the reply went at 17:40, after the agreed
+17:00". Effect: "the client chased twice". Expectation: "replies by
+17:00 or a holding line". Then set a stretch task: he drafts the
+recovery note to the client, you agree what good looks like (ask
+first, date, owner), he sends it, and you debrief within a day. You
+step in only if the client would be harmed before he can act.
+
 ## Failure modes
 
 - Rescuing instead of coaching. Detect: you rewrite their message and

@@ -64,6 +64,14 @@ the cost it moves.
    Director holds; if you lack it, give days and ask. Never invent a
    rate.
 
+Day figures in a costing are never shown without a source: the
+reference class, the three-point estimate or the logged actual. An
+illustration is labelled "Illustration:" and is never presented as
+the costing. Quote the sum at the 85th percentile (expected values
+plus root-sum-square of spreads), then check the start date by
+counting back from submission and the fixed event: if the total
+elapsed days do not fit, say so as a no-go reason.
+
 ## 3. Contingency and the confidence you quote
 
 Contingency is time or money provided to deal with risks should they
