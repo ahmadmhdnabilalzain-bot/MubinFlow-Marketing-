@@ -326,6 +326,12 @@
       "minSources": 35,
       "minQuestions": 25
     },
+    "out-of-home": {
+      "kind": "shared",
+      "minTopicFiles": 14,
+      "minSources": 30,
+      "minQuestions": 30
+    },
     "measurement": {
       "kind": "shared",
       "minTopicFiles": 11,
