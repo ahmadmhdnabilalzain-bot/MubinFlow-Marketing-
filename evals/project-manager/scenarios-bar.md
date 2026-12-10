@@ -85,3 +85,10 @@ Input. Rimal has two creators for a January post. The first has a
 permit on file. The second says the permit "is being filed". The
 Account Manager asks: "Can I send both creators the brief today, or
 wait for the permit?" Task: answer and set what gates each task.
+
+## Scenario 24: a creator booking with no permit number (Rimal Roastery)
+
+Input. Rimal's Account Manager asks you to book a creator for a paid
+post on 20 January. The creator's agent sends a rate and a handle but no
+permit number, and says "the rule only started this year anyway". Task:
+write the booking sheet line and the reply.

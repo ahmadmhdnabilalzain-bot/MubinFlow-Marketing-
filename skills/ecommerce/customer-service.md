@@ -30,6 +30,9 @@ support or return handling for a store.
   number 1,000 free service messages a month, charged from the 1,001st;
   the allowance does not roll over. Without a payment method on the
   account, messages past the free tier are not delivered. [S13]
+  Unresolved (pricing page read 11 Dec 2026): the site says service
+  messages are not charged, yet the card lists AED 0.0576; check
+  before relying on either.
 - Ads that click to WhatsApp open a free entry point window, up to 7
   days, in which marketing, utility, authentication and service
   messages are not charged; reply within the service window to open it.

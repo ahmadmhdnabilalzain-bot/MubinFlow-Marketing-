@@ -9,13 +9,13 @@ it alone.
 
 ## The rule the market holds
 
-The UAE Media Council's standards (Federal Media Law No. 55 of 2023,
-in force from 29 May 2025) require respect for the Divine Entity,
-Islamic beliefs, monotheistic religions and other beliefs; for the
-state's governance, symbols and institutions; for the UAE's cultural
-heritage and national identity; and bar content that raises sectarian,
-regional or tribal strife. [S11] Fines are stated by the source; this
-pack states none. In Saudi Arabia the audiovisual regulator asked a
+The National Media Authority's standards (Federal Media Law No. 55 of
+2023; the penalties resolution applies from 29 May 2025) require
+respect for the Divine Entity, Islamic beliefs, monotheistic religions
+and other beliefs; for the state's governance, symbols and
+institutions; for the UAE's cultural heritage and national identity;
+and bar content that raises sectarian, regional or tribal strife. [S11]
+Fines are stated by the source; this pack states none. In Saudi Arabia the audiovisual regulator asked a
 video platform in 2022 to remove ads it called contrary to Islamic
 and societal values. [S15]
 

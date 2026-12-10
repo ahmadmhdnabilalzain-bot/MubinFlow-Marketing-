@@ -100,7 +100,8 @@ pack. What they change for strategy:
 - Creators and individuals who advertise on social media may need an
   Advertiser Permit from the NMA (formerly UAE Media Council); see the
   advertiser and creator permits file. Budget the lead time before any
-  creator plan.
+  creator plan: 3 working days to decide, 15 working days with no
+  decision counts as rejected (NMA guide, read 11 Dec 2026).
 - Consent decides which contacts a CRM or WhatsApp plan may use: size
   the owned-audience plan on contacts with consent on record, not on
   list size (Rimal: 6,100 of 9,400 addresses have consent).

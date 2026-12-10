@@ -29,15 +29,16 @@ Instagram. Ad policies are in [compliance](../compliance/SKILL.md).
   attribution flag cannot be edited. [S36]
 - Deferred deep linking is not available for new iOS 14 and later
   SKAdNetwork campaigns. [S36]
-- Aggregated Event Measurement allows at most 8 conversion events per
-  app, prioritised. [S36]
+- Aggregated Event Measurement for app events does not support custom
+  event optimisation; the help page read on 11 Dec 2026 gives no event
+  count, so quote none. [S36]
 - Cost-per-action billing is not available on such ad sets. [S36]
 
 ## Decision rules
 
-1. **Choose the eight events with the funnel in mind.** The order
-   decides what Meta can optimise for when a person has done several.
-   Put the revenue event first only if volume supports it. [judgment]
+1. **Choose the events with the funnel in mind.** The setup decides
+   what Meta can optimise for when a person has done several. Put the
+   revenue event first only if volume supports it. [judgment]
 2. **Creative is the lever.** With one ad set the targeting is
    automated, so produce 6 to 10 distinct concepts (not recuts) per
    cycle. [judgment]
@@ -56,7 +57,7 @@ Instagram. Ad policies are in [compliance](../compliance/SKILL.md).
 
 - Creating a second SKAdNetwork campaign for an app already promoted
   in another ad account (not allowed). [S36]
-- Ranking events wrongly after the campaign is live (flag locked).
+- Choosing events wrongly after the campaign is live (flag locked).
   [S36]
 - Buying installs and measuring revenue ten days later: iOS reports
   are delayed by Apple's postback timing

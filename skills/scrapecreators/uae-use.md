@@ -73,6 +73,6 @@ Verified: 2026-12-10
 ## Money and time
 
 - The vendor bills in USD; reports say AED with the conversion rate
-  and day stated (the dirham is pegged at about 3.6725 to the dollar
-  [unverified]).
+  and day stated (the dirham is pegged at 3.6725 to the dollar,
+  Central Bank of the UAE, updated 10 Dec 2026).
 - Reports use Gulf time (UTC+4).

@@ -110,12 +110,12 @@ scheduling rules below.
   their own permit, and a visitor uses the visitor route. The rules and
   the stop cases are in the [compliance pack](../compliance/SKILL.md),
   file `advertiser-and-creator-permits`; link to them, do not restate.
-- Creator permit lead time: for a visiting creator the NMA's service
-  page states three working days and a fee of AED 500 [S22]. A
-  citizen or resident permit lasts one year and a visitor permit
-  three months, renewable [S23]. No NMA page opened gives a resident
-  service time, and a request with no decision in 15 working days
-  being treated as refused is not confirmed [unverified]. Guides that
+- Creator permit lead time: the NMA service page states a decision in
+  3 working days [S22], and the guide treats no decision after 15
+  working days as a rejection (NMA pages, read 11 Dec 2026). A citizen
+  or resident permit lasts one year; a visitor permit three months,
+  extendable to six [S23]. The fee is free for the first three years, then
+  AED 1,000; the AED 500 visitor fee is unconfirmed. Guides that
   describe practice report 14 to 21 working days, including the trade
   licence and police clearance steps [unverified]. Agency rule
   [judgment]: plan 21 working days from the day complete documents

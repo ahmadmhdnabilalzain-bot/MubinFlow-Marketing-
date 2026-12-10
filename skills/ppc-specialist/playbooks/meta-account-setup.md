@@ -56,13 +56,13 @@ tag manager, or hand-edited code).
    Verify with Meta's Pixel Helper in the browser and then Test events in
    Events Manager ([tracking check](tracking-check.md)). Done when each
    event shows once with the right value and currency.
-9. Event priority. Aggregated Event Measurement is Meta's protocol for web
-   and app events from iOS 14 and later devices, and events sent through
-   the Conversions API can also be processed under its limits [S145].
-   The help page does not state a current event count in the part read;
-   open Events Manager and read the limits shown there before telling a
-   client to rank events [unverified]. Rule: rank the deepest event that
-   still happens often enough first
+9. Event setup. Aggregated Event Measurement is Meta's protocol for web
+   and app events, and events sent through the Conversions API can also
+   be processed under its limits [S145]. For website events Meta no
+   longer asks you to rank eight events per domain, and domain
+   verification is not required for event setup (help page read 11 Dec
+   2026). App events: no custom event optimisation. Optimise to the
+   deepest event that still happens often enough
    ([signals](../frameworks/conversion-signals.md)).
 10. Record all of it in the build sheet "Account settings".
 

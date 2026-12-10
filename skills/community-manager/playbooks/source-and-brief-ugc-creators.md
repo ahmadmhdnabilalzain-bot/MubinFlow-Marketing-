@@ -30,9 +30,10 @@ talks about the brand ([social-listening](../../social-listening/SKILL.md)).
    signs ([S31]), language fit. Done when each has a one-line verdict
    and a person approves the shortlist.
 3. Check permits before the first message: a UAE creator who promotes
-   needs the Media Council advertiser permit the compliance pack names
-   (announced July 2025; applies to paid or unpaid promotion) [S35]; the brand
-   checks, the creator holds it. A creator brief does not wait for the
+   needs the National Media Authority advertiser permit the compliance
+   pack names (paid or unpaid promotion; NMA pages, read 11 Dec 2026)
+   [S35]; the brand checks, the creator holds it. Ask for the permit
+   number before a paid post. A creator brief does not wait for the
    permit; the posting does. Done when the number and date are in the
    register or the post is marked "not before".
 4. Write the brief (one page, Arabic and English as the creator needs):

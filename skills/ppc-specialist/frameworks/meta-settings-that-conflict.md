@@ -7,10 +7,12 @@ the objective does not offer is stopped on day one.
 
 ## Current objectives
 
-- Meta's objectives are Awareness, Traffic, Engagement, Leads, App
-  promotion and Sales [unverified]. "Video views" and "App installs"
-  are goals inside them, not campaign objectives. Name the objective
-  first, then the performance goal.
+- Meta has six objectives: Awareness, Traffic, Engagement, Leads, App
+  promotion and Sales (help page read 11 Dec 2026, `docs/research/
+  local-reads.md` section 4b). They replace brand awareness, reach,
+  video views, store traffic, messages, conversions, lead generation,
+  app installs and catalogue sales; the old conversions and messaging
+  objectives no longer exist. Name the objective first, then the goal.
 - Check the account's own objective list before you write the build;
   names change and the account is the source of truth.
 

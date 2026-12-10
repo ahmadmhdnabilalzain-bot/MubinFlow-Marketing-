@@ -39,11 +39,15 @@ deepest event that still happens often enough for the volumes in
   ([UAE angle](../uae.md)).
 - Aggregated Event Measurement is the protocol for web and app events
   from iOS 14 and later devices, and server events can also be processed
-  under its limits [S145]. The old rule of ranking up to eight events
-  came from 2021; do not repeat a count to a client without reading the
-  limits shown in Events Manager for that domain today [unverified].
-  Practice: make the deepest event that still meets the learning volume
-  the top priority, and keep Lead or Purchase, not page views, at the top.
+  under its limits [S145]. For website events Meta's help page (read 11
+  Dec 2026) says you no longer rank eight conversion events per domain;
+  the Events Manager tab was removed, and value sets and domain
+  verification are not needed for event setup. The page gives no date
+  for these changes and names no limit for Conversions API events. Do
+  not tell a client to rank eight events (`docs/research/local-reads.md`
+  section 4a). Practice: make the deepest event that still meets the
+  learning volume the top priority, and keep Lead or Purchase, not
+  page views, at the top.
 - Redundancy: run pixel and server together so one covers the other, with
   a shared event ID so the pair counts once (above).
 - Monitor Event coverage (aim for 75% of events also covered by the

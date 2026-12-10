@@ -1156,9 +1156,12 @@
 - publisher: Meta Business Help Centre
 - url: https://www.facebook.com/business/help/721422165168355
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-11
 - tier: P
-- supports: iOS 14+ event protocol; CAPI events may fall under its limits
+- supports: iOS 14+ event protocol; CAPI events may fall under its limits;
+  no ranking of eight website events, no value sets, no domain
+  verification needed for event setup; app events: no custom event
+  optimisation; undated changes; "as of 9 October 2024" note
 ## S146
 - title: About bid strategies
 - publisher: Meta Business Help Centre
@@ -1557,10 +1560,11 @@
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-11
 - tier: P
 - supports: per-message pricing, free entry point window up to 7 days, service
-  tier
+  tier; UAE AED rate card effective 1 Oct 2026 (page updated 2 Dec 2026);
+  a 72-hour click window; service-free conflict with the card, unresolved
 
 ## S802
 - title: Upcoming pricing updates for Meta Business Agent, service and utility
@@ -1784,3 +1788,12 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: AI videos labelled; not editable in tool
+
+## S830
+- title: Exchange Rates
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/en/forex-eibor/exchange-rates/
+- published: 2026-12-10
+- retrieved: 2026-12-11
+- tier: P
+- supports: US dollar 3.6725 AED

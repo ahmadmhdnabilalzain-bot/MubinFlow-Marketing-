@@ -45,6 +45,13 @@ handle card numbers ([guardrails](guardrails.md)).
   reports it in its return; a UAE-billed invoice that already shows
   VAT needs no second entry [S92]. The rate is usually 5%
   [S92]. The client's accountant decides the treatment.
+- The Federal Tax Authority's clarification VATP044 (26 May 2025)
+  covers imported services in general: reverse charge in Box 3 of the
+  return, a self-issued invoice unless the supplier's invoice is kept,
+  and input tax recovery. It does not mention advertising, platforms
+  or social media (text search, read 11 Dec 2026), so do not cite it
+  as a ruling on ad platforms. Treat the ad-platform link as an
+  accountant's call [S92]. Not covered: a business not VAT registered.
 - Google's tax page says it cannot give VAT advice and that taxes
   depend on the contracting entity [S52]. Which entity bills a UAE
   advertiser was not confirmed on the pages read [unverified].
