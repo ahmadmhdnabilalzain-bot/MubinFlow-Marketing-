@@ -37,7 +37,9 @@ not quoted. Windows and limits are in
 - Pitfalls: a conversation from a non-follower lands in Requests and
   is easy to miss; message and comment webhooks are separate; stories
   replies are messages.
-- Facebook Pages tools were not read for this pack.
+- Facebook private replies and windows: see platform steps
+  (frameworks/platform-report-steps.md).
+  The Page help menus were not read as text. [S24][S25]
 
 ## WhatsApp Business
 
