@@ -221,3 +221,8 @@ One Dubai kitchen, no dine-in. All figures are assumptions [judgment].
   use the range as a check, not a target.
 - Money in the worked case is before VAT [judgment].
 - UAE: delivery share and Ramadan hours above [S18][S81].
+
+## Lead platforms
+
+Platforms that sell leads, the speed-to-lead rule and CRM routing: see
+[lead platforms](lead-platforms.md).

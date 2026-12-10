@@ -219,3 +219,8 @@ slots; the performance lead orders any further pause, prepared for a
 person's release, as is any restart. Send the next 100 enquiries to
 August and keep the saved AED 4,500 (100 x 45) for the March
 contract-renewal push.
+
+## Lead platforms
+
+Hiring technicians through job boards: see
+[hotels, jobs and clinic booking](lead-platforms-travel-jobs-clinics.md).

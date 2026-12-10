@@ -48,3 +48,30 @@ the worked case in the healthcare, retail, home services and B2B files.
   statistics than the other sectors.
 - Links to other shared packs point to each pack's `SKILL.md`, with the
   file named beside the link.
+
+## Mastery build
+
+Built 2026-12-10 on branch `claude/mb-industry-playbooks`.
+
+- Unit: lead platforms. Files: `lead-platforms.md` (hub, rate-card
+  questions, speed rule, CRM routing, 90-day judgement),
+  `lead-platforms-property-auto.md` (Property Finder, Bayut, dubizzle,
+  DubiCars, YallaMotor), `lead-platforms-travel-jobs-clinics.md`
+  (Google hotel booking links, online travel agents, metasearch, job
+  boards, clinic booking). Each sector playbook gained a short "Lead
+  platforms" pointer.
+- Sources S171 to S185 added, retrieved 2026-12-10. Evals:
+  `questions-3.md`, Q55 to Q62.
+- Checks: validate-pack, check-lines pass.
+
+Coverage map: portal advertising, `lead-platforms-property-auto.md`;
+auto portals, same file; hotel metasearch, free booking links, online
+agents, direct booking, `lead-platforms-travel-jobs-clinics.md`; job
+boards and clinic aggregators, same file; CRM routing and speed rule,
+`lead-platforms.md`.
+
+To measure: Bayut, dubizzle, YallaMotor and Bayt product and price
+pages blocked automated reads on 2026-12-10, so their packages are
+unverified; UAE rates for clinic aggregators and metasearch engines;
+the reply-time targets and viewing, test-drive and show rates in the
+worked examples are hypotheses for the first real job.

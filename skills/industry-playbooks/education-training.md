@@ -259,3 +259,7 @@ enquiry rises as spend widens.
 - Fee message after a freeze still leads on price. Signal: tours held
   fall while clicks rise.
 
+## Lead platforms
+
+Platforms that sell leads, the speed-to-lead rule and CRM routing: see
+[lead platforms](lead-platforms.md).

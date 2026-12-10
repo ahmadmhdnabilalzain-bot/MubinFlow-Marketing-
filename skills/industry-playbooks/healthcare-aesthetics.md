@@ -195,3 +195,8 @@ patient. The cost per booking will rise as spend scales.
   approval record in the log.
 - Outcome words slip in from a template: "safest", "no side effects",
   "the only" [S3]. Early signal: a word-list scan flags a draft.
+
+## Lead platforms
+
+Clinic booking platforms and how to judge them: see
+[hotels, jobs and clinic booking](lead-platforms-travel-jobs-clinics.md).
