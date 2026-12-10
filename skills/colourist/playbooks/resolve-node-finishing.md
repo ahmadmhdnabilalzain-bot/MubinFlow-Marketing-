@@ -26,7 +26,11 @@ list with hero shots, edition of Resolve (free or Studio).
    [S23]. Anything above 60 fps, above UHD, noise reduction or
    Dolby Vision needs Studio; a 10-bit render is not listed as Studio
    only on that page [unverified]. Done when the pass names the
-   edition and no step needs a feature it lacks.
+   edition and no step needs a feature it lacks. Write it as one
+   edition line in the pass: "Edition: Resolve free; UHD at 60 fps
+   cap; no noise reduction, no Dolby Vision or HDR10+, no IMF or DCP;
+   SDR only." For Studio: "Edition: Resolve Studio; seat confirmed by
+   <who>." A refused Studio feature goes in the same line.
 2. Set colour management once (colour-pipeline): per-clip input
    space, one timeline working space, one output space. Either
    Resolve's colour-managed mode or ACES (steps in "ACES set-up").
@@ -72,6 +76,21 @@ display-referred BT.709 and give them the Rec.709 input transform, then
 note it in the pass (colour-pipeline). Never stack an ACES output
 transform on a file whose delivery space is already BT.709, and never
 grade an ACES timeline while a viewer LUT is also baked in.
+
+Worked example (fixture): Rimal phone clip stated as Rec.709, one
+generated clip, a brand `.cube` LUT, SDR delivery.
+1. Probe each clip; log the stated space. Phone clip: Rec.709 input
+   transform. Generated clip: also Rec.709 (display-referred). If a
+   phone clip probes HLG, that clip alone gets the HLG transform;
+   a clip stated as Rec.709 gets no HLG branch.
+2. One output transform only: Rec.709 for SDR. The master is made
+   once, at the end of the ACES chain.
+3. The LUT: refuse it unless it is made for the working space. If
+   offered, test it on a ramp and a chart with one change only, and
+   record the result. A LUT made for display space sits after the
+   output transform only if the pass says so; never both.
+4. Render, then probe the file: BT.709 tags and range `tv`. Done
+   when the probe, the input choice and the output tag agree.
 
 In Blender the same chain is an OpenColorIO config: a scene-linear
 working role, a display and a view set explicitly, and input spaces on

@@ -30,7 +30,8 @@ Film Editor's), caption positions, `look`.
    its tolerance (keep-the-product-true). Boldness is never paid for
    with skin or product colour.
 5. Check the caption: the caption box area has luma that gives at
-   least 4.5 to 1 against the caption colour [S29]; if the grade
+   least 4.5 to 1 (English) against the caption colour [S29], or the
+   Arabic figure in arabic-and-bilingual; if the grade
    brightens the area, darken the background there, or ask the Film
    Editor for a caption plate (arabic-and-bilingual).
 6. Check crush and clip: floor not crushed past 5 per cent, no clipped

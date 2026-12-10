@@ -32,7 +32,8 @@ item is a `return`; an item only a person can answer is `hold`.
   icons and chart marks reach 3 to 1.
 - [ ] Reduced motion: any moving or HTML placement is safe with
   motion reduced, or `not checked: reduced-motion variant` with an
-  owner; nothing flashes above three a second.
+  owner; nothing flashes above three a second, or `not checked: flash
+  limit` on a flattened export.
 - [ ] Reading order: the order a screen reader gets equals the visual
   order, right to left for Arabic, or `not checked: layer order`.
 - [ ] Regulator rows answered for a regulated client

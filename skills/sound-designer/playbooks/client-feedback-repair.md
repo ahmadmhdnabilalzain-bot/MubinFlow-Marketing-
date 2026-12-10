@@ -40,6 +40,25 @@ a written reply for the person in the room.
    the date air-ready if the choice is made today, and the date if
    it is made after the weekend.
 
+## Worked date calculation (fixture)
+
+Today is Thursday 2026-12-10. The spot airs Saturday 2026-12-12 and
+the client wants the music over the voice. The station wants five
+working days for a new master [as told by the buyer]. Count from the
+first working day after the day the choice is made. The UAE weekend
+is Saturday and Sunday [judgment; check uae-market for holidays].
+
+- Choice made today (Thursday 10th): days 1 to 5 are Fri 11, Mon 14,
+  Tue 15, Wed 16, Thu 17. Air-ready Thursday 17 December.
+- Choice made after the weekend (Monday 14th): days 1 to 5 are Tue 15
+  to Mon 21. Air-ready Monday 21 December.
+- Either way the Saturday 12th slot is lost; say so. Add a day for
+  the Arabic editor's review and the client's own sign-off. Offer
+  the A/B inside today, so the choice can be made today.
+
+Done when both dates are written as calendar dates, the weekend and
+any holiday are checked, and the lost slot is named.
+
 ## Words for the person in the room
 
 - "I hear that you want it to feel like [brand word]. Let me show you

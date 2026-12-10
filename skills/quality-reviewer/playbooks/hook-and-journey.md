@@ -58,7 +58,16 @@ cost per result; see [measurement](../../measurement/SKILL.md)).
    has results, set them beside the opening and end: a low hook rate
    points at frames one and two; a high hook rate with a steep fall
    before the middle points at a promise not paid; healthy watch time
-   with weak clicks points at the end card or the destination. State
+   with weak clicks points at the end card or the destination.
+   Hold rate is views at 15 seconds over 3-second views, so a low
+   one points at the stretch from 00:03 to 00:15: list what happens
+   there and when the promise is paid. A promise paid after about 10
+   seconds in a film of 20 seconds or less is late for that point
+   [judgment]: it is a `return` even if "paid" passes elsewhere. The
+   pack holds no good or bad hold-rate figure: compare with the
+   account's own earlier cuts of the same length, or write `hold
+   rate: no reference`. Run the sound-off test (titles and captions
+   alone) on the opening before reading the number. State
    the numbers, the threshold used (3-second or 2-second) and the
    length band; compare like with like
    (measurement `kpi-reach-engagement.md`). With no results write

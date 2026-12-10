@@ -39,7 +39,10 @@ stated case for attention.
    right (`names-and-prices-said`); no clipping; music mood fits;
    sound-off version works. Sound is the viewer's or a person's; a
    paid or broadcast spot also needs a person's listen
-   ([final listen](../checklists/final-listen.md)).
+   ([final listen](../checklists/final-listen.md)); the list the
+   listener hears, in order: every word; names, prices and dates said
+   right; Arabic pronunciation; the join of two voice takes; clipping
+   and level jumps; music licence and any lyric; the last 2 seconds.
 7. **Words**: titles and captions equal the approved strings and the
    timed transcript; legible; inside the safe zone; flashing within
    the limit [S1].

@@ -44,6 +44,22 @@ notes, the client's brief, the reaction as the person reports it.
 8. After the meeting, the person sends the agent the decision in writing;
    the agent updates the plan and the log.
 
+## Worked note (fixture): "the face looks different"
+
+For the Account Manager, Rimal Roastery, four of five shots accepted.
+- Opening: "Four of five shots passed first time; the barista's face
+  drifts in shot 3."
+- Cause: the model re-draws a face on each clip. Fix 1 (no extra
+  cost beyond one attempt, ready 2026-12-12 [fixture date]): re-anchor
+  from the last accepted frame and use the consented photograph as a
+  reference. Fix 2 (a paid step, USD 6 against the reserve, ready
+  2026-12-14): train a Soul ID from the consented pictures; it is a
+  likeness, so the signed consent must cover it, and it counts as an
+  attempt.
+- Never a look-alike or a third try on the same prompt. Arabic Editor
+  checks the Arabic lines. I cannot answer live; send the choice in
+  writing.
+
 ## Phrases the person can use [judgment]
 
 - "This one reads right to the eye; the problem is the hands, and hands

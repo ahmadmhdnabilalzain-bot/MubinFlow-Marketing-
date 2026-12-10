@@ -61,6 +61,19 @@ Hours [judgment]: 2 to 4 per 5 s shot for a clean subject; 4 to 8 with
 hair and hands against a busy plate; add 1 hour for a Gulf white-cloth
 or black-abaya edge against a dark or bright plate.
 
+Worked brief (fixture), a barista's hair and hands, steam rising, a
+busy shelf behind, 5 s, Rimal Roastery:
+
+- Tool: Nuke Roto or After Effects Roto Brush, then refined by hand;
+  Mocha for the shelf edge if it moves. Name the tool in the brief.
+- Parts: body, hair band (wide), hands, cup. Steam is not keyed: a
+  separate soft hold-out with a wide, soft edge band, plate left in.
+- Hardest frames named (for example 48, 69, 90), checked first.
+- Accept test on black, grey, white and the real plate; the same
+  frames sent as before and after.
+- Hours: 4 to 8 (hair and hands on a busy plate); the Creative
+  Director approves the hours before work starts.
+
 ## Clean-up (moving removal, paint)
 
 What the desk person does: tracks the plate, builds a clean plate from

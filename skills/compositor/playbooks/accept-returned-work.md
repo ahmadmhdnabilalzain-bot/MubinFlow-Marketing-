@@ -53,6 +53,8 @@ Shot S<n> frames a-b, task, version v<nn>: ACCEPT | ACCEPT WITH NOTES |
 RETURN. Passed: measure = value (target). Failed: frame f, measure =
 value (target), fix wanted. For a person: frames, what to look at.
 Hours: briefed x, used y.
+Enlargement or added frames: service, version, factor, cost against
+the estimate.
 ```
 
 ## Worked example (Sahaab Skin Clinic, a cream tub, not a person)
@@ -63,6 +65,14 @@ but area change is 3.4 per cent at frames 52 to 55 (target 2). Return
 note: frames 52 to 55, area change 3.4 against 2, tighten the thumb edge.
 The label is compared with the supplied artwork and reads the same; no
 claim or result is shown. Held for a person: the thumb at phone size.
+
+Enlargement example: "Shot S4 frames 20 to 60, enlarge, v02: RETURN.
+Failed: frame 41, face detail differs from the source (the enlarger
+invented it). Fix wanted: re-run at factor 1.5 (not 2), 1080 x 1920
+first, with the Generation Specialist. Service X, version 3, factor 2,
+cost USD 4 against the estimate USD 6. A real person's face needs the
+consent on file and a named person to confirm identity on a side-by-side,
+even in a generated shot. Hours: briefed 2, used 3."
 
 ## Failure modes
 

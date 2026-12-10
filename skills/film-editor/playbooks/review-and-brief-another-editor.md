@@ -37,7 +37,14 @@ commercial side. You supply the review and the brief; a person leads.
    cut exists), could try (taste). Done when each note has a class, a frame
    and a proposed change.
 5. Say what is good, specifically, so the editor keeps it. A review that
-   only lists faults teaches fear, not craft [judgment].
+   only lists faults teaches fear, not craft [judgment]. When you
+   cannot see the picture, name what the measures show is right (a
+   join on the beat, a hold that meets its floor) and write "not seen:
+   the picture" for the rest; never invent praise.
+   Worked hook check: "ثلاثة أسابيع فقط" has 3 words (about 1.1 s,
+   33 frames at 30 fps) and 16 characters with spaces (16 / 14 =
+   1.14 s, 35 frames); the floor is 20. It holds the longest, 35. A
+   cut with 33 fails the character hold: must fix.
 6. Cost each change before asking: a trim is class A; a reorder or a new
    shot is class B or C ([change after lock](change-after-lock.md)).
 7. Return one numbered list, never a stream; set a date in Gulf time.
