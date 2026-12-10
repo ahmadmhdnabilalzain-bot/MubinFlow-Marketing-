@@ -47,12 +47,39 @@ From the filters documentation [S7]:
 ## Desk compositors (a person's tools)
 
 Layer-based tools stack layers; node-based tools connect operations in
-a graph [S6]. DaVinci Resolve's Fusion page is node-based, built into
-Resolve, with 2D and 3D tools for retouching, repair and effects [S26].
+a graph [S6]. The agent specifies the task and the measures and
+records the result; an agent cannot drive any of them today except
+Blender through its engine. Behaviour of a version not read is
+`[unverified]`. The package and the return are in
+[hand off to Nuke and After Effects](
+playbooks/hand-off-to-nuke-and-after-effects.md).
+
+- **Nuke** (Foundry): node graph. Roto (shapes only) and RotoPaint
+  (shapes and paint, for rig removal and dustbusting) [S36]. Choose
+  for clean plates, multi-pass inputs and studio pipelines. Gets: a
+  repeatable graph (`.nk`). This agent gets the same by a written
+  package, a returned project file and its own measures.
+- **Fusion** (DaVinci Resolve's node page [S26]): hard keys, hand roto,
+  planar and camera tracks, clean plates, reflections; comp beside the
+  grade and delivery.
+- **After Effects** (Adobe): layered comps, expressions, templates; AI
+  object matte (Roto Brush family) [S37]; Content-Aware Fill for
+  removal, modes Object and Surface, lighting correction [S38]. A
+  fill is a layer to check, not a finished patch. Choose for social
+  and brand work and client templates.
+- **Mocha Pro** (Boris FX): planar tracking, roto, removal, PowerMesh
+  warp tracking; plug-in for After Effects, Nuke, Fusion and others, or
+  standalone [S34]. Choose when the track is the hard part.
+- **Photoshop** (Adobe): layered, colour-managed stills, smart objects,
+  masks, Content Credentials on export [S40]. The agent writes the
+  layer spec ([stills pass](playbooks/stills-pass.md)).
+- **Blender compositor**: the one desk tool the agent can run, through
+  the engine ([blender](../blender/SKILL.md)).
+
 Use: hard keys, hand roto, planar and camera tracks, clean plates,
-reflections, relight by normals. The agent specifies the task and the
-measures and records the result; an agent cannot drive them today.
-Behaviour of a particular desktop tool is `[unverified]` unless read.
+reflections, relight by normals. Briefs for each task are in
+[brief the desk](playbooks/brief-the-desk.md) and
+[brief enlargement and repair](playbooks/brief-enlarge-and-repair.md).
 
 ## Services (a model, a hosted API)
 
