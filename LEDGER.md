@@ -2630,3 +2630,11 @@ The owner's words are in
 - **Meaning**: the benchmark study opens every pulled post and reel
   one by one and records each aspect per piece; nothing is sampled.
   The units get 180 minutes in place of 90.
+
+### 4cs. Other agencies' fees are not a measure (owner, 2026-12-10)
+
+- **Owner's words**: "i dont care what these people pay for other
+  agencies. its not important info at all".
+- **Meaning**: no unit, judge or pack compares our price with what
+  brands pay other agencies, or treats a low price as a risk or a
+  weakness. Price follows 4ch and 4cl only. Judges score the work.
