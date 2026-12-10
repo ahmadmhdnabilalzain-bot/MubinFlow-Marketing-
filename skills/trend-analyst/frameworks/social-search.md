@@ -53,7 +53,7 @@ test below before saying a field counts.
   second, in the post's language.
 - **Spoken line**: the term said clearly; transcripts misread Gulf
   dialect and mixed speech, so check the auto captions.
-- **Hashtags**: two to five, one broad, one place, one specific; a
+- **Hashtags**: three to five, one broad, one place, one specific; a
   hashtag is a label, not the search.
 
 The words are the copywriter's to write; this agent writes the term
