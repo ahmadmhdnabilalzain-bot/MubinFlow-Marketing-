@@ -55,7 +55,7 @@ export function refusePlate(p: PlateLock): string | null {
 export function plateFilter(track: TrackPoint[]): string {
   return `[1:v]format=rgba,scale=w='${line(track, "w")}':h=-2:`
     + `eval=frame[p];[0:v][p]overlay=x='${line(track, "x")}':`
-    + `y='${line(track, "y")}':eval=frame:format=auto:shortest=1`;
+    + `y='${line(track, "y")}':eval=frame:format=auto:shortest=1[v]`;
 }
 
 /** Writes the shot with the product plate locked over it. Returns a
@@ -64,7 +64,8 @@ export async function plateLock(p: PlateLock): Promise<string | null> {
   const why = refusePlate(p);
   if (why) return why;
   await ffmpeg(["-i", p.video, "-loop", "1", "-i", p.product,
-    "-filter_complex", plateFilter(p.track), "-an",
-    "-c:v", "libx264", "-crf", "10", "-pix_fmt", "yuv420p", p.out]);
+    "-filter_complex", plateFilter(p.track), "-map", "[v]",
+    "-map", "0:a?", "-c:a", "copy", "-c:v", "libx264", "-crf", "10",
+    "-pix_fmt", "yuv420p", p.out]);
   return null;
 }
