@@ -1,6 +1,7 @@
 # Sources
 
-Every source verified for this pack. Retrieved on the date shown.
+Every source opened and read for this pack. Retrieved on the
+date shown.
 
 ## S1
 - title: Models
@@ -9,16 +10,16 @@ Every source verified for this pack. Retrieved on the date shown.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: model ids, languages, character limits, deprecations, concurrency
+- supports: model ids, languages, limits, deprecations, concurrency
 
 ## S2
-- title: Create speech (text to speech API reference)
+- title: Create speech (API reference)
 - publisher: ElevenLabs Documentation
 - url: https://elevenlabs.io/docs/api-reference/text-to-speech/convert
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: speech request parameters, output formats, voice settings, audio effects
+- supports: speech parameters, formats, voice settings, effects
 
 ## S3
 - title: ElevenLabs documentation index (llms.txt)
@@ -28,3 +29,165 @@ Every source verified for this pack. Retrieved on the date shown.
 - retrieved: 2026-12-10
 - tier: P
 - supports: endpoint list, regional servers
+
+## S4
+- title: Eleven Music (overview)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/overview/capabilities/music
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: music limits, formats, audio reference, finetunes
+
+## S5
+- title: Compose music (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/music/compose
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: music parameters, plans, lengths, C2PA
+
+## S6
+- title: Sound effects (overview)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/overview/capabilities/sound-effects
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: sound effect prompting, limits, loop, cost
+
+## S7
+- title: Create sound effect (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: sound effect parameters and ranges
+
+## S8
+- title: Text to speech best practices
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: pauses, IPA, tags, normalisation, pace, prompting v4
+
+## S9
+- title: Errors
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/eleven-api/resources/errors
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: error types, codes, rate limits, concurrency
+
+## S10
+- title: Eleven v4
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: v4 cloning, accent handling, variants, settings
+
+## S11
+- title: ElevenAPI pricing
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/pricing/api
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: list prices, plans, included usage, free tier
+
+## S12
+- title: Music Terms
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/music-terms
+- published: 2026-10-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: music commercial rights by plan, prompt bans
+
+## S13
+- title: Terms of Service (non-EEA)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/terms-of-use
+- published: 2026-10-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: ownership of output, content licence, opt-out
+
+## S14
+- title: Prohibited Use Policy
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/use-policy
+- published: 2026-10-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: consent, impersonation, elections, disclosure
+
+## S15
+- title: Create dialogue (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: dialogue parameters, voice cap, character advice
+
+## S16
+- title: Audio isolation (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/audio-isolation/convert
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: isolation request fields
+
+## S17
+- title: Voice changer (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/speech-to-speech/convert
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: voice changer fields and options
+
+## S18
+- title: Instant Voice Cloning
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: instant clone length, quality, export, consent box
+
+## S19
+- title: Professional Voice Cloning
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/professional-voice-cloning
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: professional clone data length, verification
+
+## S20
+- title: Music best practices
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/overview/capabilities/music/best-practices
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: music prompt method and examples
+
+## S21
+- title: Arabic text to speech
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/text-to-speech/arabic
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: Arabic marketing claims on regional accents
