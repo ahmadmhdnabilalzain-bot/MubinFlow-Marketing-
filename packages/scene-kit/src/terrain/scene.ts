@@ -26,6 +26,8 @@ export interface BuildDeps { fetch: Fetcher; post?: Poster;
   osm?: OsmData; textureOut: string }
 export interface BuildResult { scene: PlaceScene; texturePng: Buffer }
 
+/** Buildings sink a little so no gap shows on a slope. */
+const SINK = -3;
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
 function place(fp: Footprint, g: HeightGrid, w: number, d: number) {
@@ -33,7 +35,7 @@ function place(fp: Footprint, g: HeightGrid, w: number, d: number) {
   const low = Math.min(...ring.map(([x, y]) =>
     heightAt(g, x / w + 0.5, 0.5 - y / d)));
   const c = centroid(ring);
-  return { ...fp, base: round1(Math.min(low,
+  return { ...fp, base: round1(SINK + Math.min(low,
     heightAt(g, c[0] / w + 0.5, 0.5 - c[1] / d))) };
 }
 
