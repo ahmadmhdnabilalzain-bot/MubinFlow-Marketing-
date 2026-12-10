@@ -76,6 +76,8 @@ is marked a single read.
   auth, envelope, cache, status codes, concurrency, storage.
 - [Credits and costs](credits-and-costs.md): read before any paid
   call or batch: pack prices, cost per endpoint, the Firecrawl rate.
+- [Routes by need](routes.md): read to choose Firecrawl or the
+  vendor's own API for followers, posts, comments, ads, transcripts.
 - [The Firecrawl route](firecrawl-route.md): read when calling through
   Firecrawl: capability names, options, discovery, pricing, limits.
 - [The product's adapter](adapter.md): read when changing or using the

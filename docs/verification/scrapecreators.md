@@ -1,11 +1,12 @@
 # Verification note: scrapecreators
 
 What was built: the shared pack `skills/scrapecreators/` (router,
-21 topic files, sources) and `evals/scrapecreators/questions.md`
+22 topic files, sources) and `evals/scrapecreators/questions.md`
 (37 questions), with the pack's entry in `org/packs.json`.
 
 ## Coverage map
 
+- Route choice: `routes.md`.
 - Brief: every model or endpoint the product may use, inputs, limits,
   prices, quotas, failure modes: `how-the-api-works.md`,
   `credits-and-costs.md`, `firecrawl-route.md`, the platform files
