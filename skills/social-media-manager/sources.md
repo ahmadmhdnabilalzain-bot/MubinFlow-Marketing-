@@ -1377,3 +1377,43 @@ page was opened.
 - retrieved: 2026-12-10
 - tier: P
 - supports: list of TikTok Shop seller countries; no UAE or Saudi Arabia
+
+## S152
+- title: About Spark Ads
+- publisher: TikTok Ads Help Center
+- url: https://ads.tiktok.com/help/article/spark-ads?lang=en
+- published: 2026-06
+- retrieved: 2026-12-10
+- tier: P
+- supports: organic posts boosted keep engagement on the organic post;
+  10 minute maximum video; 10,000 Spark Ads per ad account; objectives
+
+## S153
+- title: Measure key moments for audience retention
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9314415?hl=en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: retention report; intro, spikes, dips; needs 60 seconds
+  and 100 views; compare with similar-length videos
+
+## S154
+- title: Live streaming on YouTube (vertical and horizontal formats)
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/2474026?hl=en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: live goes out in 16:9 and 9:16 together by default;
+  shared chat; vertical metrics after 24 hours; Super Chat by eligibility
+
+## S155
+- title: Add video thumbnails (custom thumbnails)
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/72431?hl=en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 16:9 thumbnails for videos, 9:16 for Shorts, 1:1 for
+  podcast playlists

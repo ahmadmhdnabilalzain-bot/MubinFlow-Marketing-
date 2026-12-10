@@ -1,0 +1,65 @@
+# AI-accelerated production: what to use, what to refuse
+
+## When to use
+
+Use when deciding how to make a rough cut, a voice-over, B-roll, a
+caption file or a set of micro-clips. Generation rules and limits are
+in the [media-generation pack](../../media-generation/SKILL.md), which
+governs; this file says what a senior social manager asks for and
+checks. Disclosure rules are in [brand safety](brand-safety.md).
+
+## What the agent does with AI tools
+
+The app gives the agent these (see its product policy and operating
+protocol): generated pictures, clips, voice lines and music through the
+media tools, at most two attempts per step and a cost cap; renders of
+scenes made by code; no ability to watch or hear a finished file. A
+person (or the film-editor) uses desktop editors. Where an AI feature
+is only in a vendor's desktop tool, say "not available to the agent"
+and brief a person.
+
+## Uses, ranked by risk (lowest first)
+
+1. Captions and transcripts: draft with a tool, correct Arabic by a
+   native speaker.
+2. Repurposing: long video into candidate clips (a tool proposes
+   moments; a person chooses). Treat the tool's list as a start.
+3. Rough cut by a tool, finish by an editor.
+4. B-roll and abstract visuals: generated illustrations or
+   backgrounds.
+5. Voice-over: only a licensed voice or the client's own voice with
+   written consent; a synthetic voice is labelled where the platform
+   asks.
+6. Product shots: generated only if the product is shown accurately;
+   otherwise film it.
+7. People: never as a patient, customer, doctor or technician; never
+   with a real person's face or voice without consent.
+
+## Method
+
+1. Decide by the brief: is the shot true to life and a claim? If yes,
+   film it.
+2. Run the pre-flight of the media-generation pack before each attempt.
+3. Look at every output: Arabic lettering, hands, product shape,
+   cultural slips, brand colours, wrong text.
+4. Label: Meta's AI info [S77][S78]; TikTok's AI label and `is_aigc`
+   flag [S82][S89]; YouTube's altered or synthetic setting [S43];
+   Pinterest [S102]. Log the tool and the prompt.
+5. Keep the human check the standard requires; the client sees pieces
+   carrying Arabic before they go public.
+
+## Failure modes
+
+- A generated product that does not match the real one (a return risk).
+- Garbled Arabic on a cover.
+- A synthetic voice that reads Gulf names wrongly.
+- An unlabelled realistic clip.
+- A third attempt requested after the host refuses it.
+
+## Worked mini-example
+
+Daleel Home Care wants 12 micro-clips from one video. A tool proposes
+24 moments; the agent selects 12 against the hook list, briefs the
+editor; captions are drafted by a tool and corrected by a native
+Arabic reader; no generated technician appears; one generated abstract
+water-drop background is labelled in the production note.
