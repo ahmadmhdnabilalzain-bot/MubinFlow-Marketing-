@@ -2677,3 +2677,25 @@ The owner's words are in
 - **Meaning**: no ScrapeCreators purchase. The owner runs a session on
   their own computer that studies the 4cv fields the same way and
   pushes its results to `claude/bm-local`; the lead reviews and merges.
+
+### 4cx. No native Arabic speaker (owner, 2026-12-10)
+
+- **Owner's words**: "there wont be a native speaker. fine a
+  solution".
+- **Meaning**: no step may wait for a native reader or listener. The
+  lead's solution, the attested-usage check
+  (`docs/briefs/arabic-proof.md`): two blind reads by different model
+  families (the gulf-reader and Gemini), a back-translation, and every
+  dialect word, idiom, slogan and call to action found in real Gulf
+  use (two dated public sources) or replaced by one that is. When the
+  reads disagree, the plainer Modern Standard line wins. Voice is
+  transcribed and judged by Gemini against the script. Nothing tells
+  a client a native speaker checked the work.
+
+### 4cy. Proof by two or three posts (owner, 2026-12-10)
+
+- **Owner's words**: "360 USD for testing??? why, we will create only
+  2-3 posts to test".
+- **Meaning**: the 19-test plan is replaced. The launch gate is two
+  or three posts chosen to cover the most gaps at once; the lead
+  picks them and caps the spend near USD 50 in all.
