@@ -2760,3 +2760,18 @@ The owner's words are in
   senior practitioner standard) until no gap is left in any area.
   The material itself stays out of the repository; only paraphrased
   methods enter the packs. Brief: `docs/briefs/course-upgrade.md`.
+
+### 4de. Estimate from published prices; 90% pass first time (owner, 2026-12-10)
+
+- **Owner's words**: "it doesnt take a real try to actually
+  estimate. the price per song exist online for every model and tool
+  you will use. and for us we have to pass in the first generation in
+  90% of the cases. thats why unless you confirm the agents are built
+  perfectly for the task then we wont generate anything".
+- **Meaning**: cost sheets use each provider's published unit price
+  (per image, second, song, minute, token), not trial runs. The plan
+  assumes nine in ten generations are accepted first time, so a
+  generation line carries at most 1 / 0.9 (about 1.11) of its unit
+  cost, not 1.5 or 2.0. First-time pass is a quality target the
+  agents must be built to meet; nothing is generated until the
+  agents are confirmed ready for the task (with 4cy and 4cz).
