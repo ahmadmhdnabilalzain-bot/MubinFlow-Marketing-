@@ -2408,3 +2408,15 @@ The owner's words are in
 - **Limit kept**: it is a model, not a native person. Launch lines and
   anything legal, religious or royal still wait for a person's release
   under the existing release rules.
+
+### 4cf. ScrapeCreators key on the free tier (owner, 2026-12-10)
+
+- **Owner's words**: "for the scrapecreaters give me a prompt for the
+  local session to create an api key", then "i have the key for
+  scrape".
+- **Done**: the owner signed up on the free tier (no payment details)
+  and entered the key in the secure form; it is a network secret on
+  the marketing environment for `api.scrapecreators.com`, header
+  `x-api-key`. A free balance check answered: 200 credits.
+- **Still the owner's**: buying credits. Agents spend the free
+  credits only on real work, never on trial runs.
