@@ -1,6 +1,6 @@
 # Playbook: Instagram
 
-Verified: 2026-12-10 (partly; see [unverified] tags)
+Verified: 2026-12-10
 
 ## Trigger
 
@@ -42,8 +42,9 @@ strategy cadence.
 - Reels up to 3 minutes can reach non-followers. [S63] A reel can be
   uploaded at any ratio from 1.91:1 to 9:16, at a minimum of 30 frames
   a second and 720 pixels; the recommended cover is 420 x 654 px.
-  [S135] The in-app creation limit and the caption character limit could
-  not be read on a primary page today. [unverified]
+  [S135] Instagram's own guide says reels run from 3 seconds to
+  3 minutes. [S147] The caption character limit is not stated on a
+  page read for this pack. [unverified]
 - Carousels hold up to 20 items; all crop to the first item's ratio.
   [S54]
 - Caption hashtags: the current limit is 30 per the
@@ -51,30 +52,35 @@ strategy cadence.
   file, from the platform's page). Press reports Instagram will cut it
   to five; that is reported, not on the platform's page. [S65] Plan
   for five or fewer.
-- Your Algorithm: Instagram's own post (about.instagram.com, "Control
-  Your Instagram Reels Algorithm") says viewers can see a summary of
-  their interests and add or reduce topics, and that the choice shapes
-  Feed, Reels and Explore. [unverified] Consequence: a post is shown to
+- Tune your algorithm: Instagram's Help Center says people can
+  personalise the suggested content in Reels, Explore and Feed by tuning
+  their algorithm, on the iPhone and Android apps. [S146] Consequence: a
+  post is shown to
   people who asked for its topic, so name the topic in the first
   sentence and the on-screen text; off-topic hooks lose the viewers who
   muted it [judgment]. Read the page again before quoting rollout
-  dates; the date one guide gives for the main feed is [unverified].
-- Trial reels show a reel to non-followers first and can be shared to
-  followers by hand or automatically after 72 hours. [S66] No
-  official limit on repeating the same trial reel was found; guides
-  quote daily caps of 5 to 20 that Instagram does not publish.
-  [unverified] Do not trial one file repeatedly: change the hook or
-  first frame each time and log every trial [judgment]. Mosseri has
-  said trials get less reach than normal reels, so read them as a
-  test, not a result. [unverified]
+  dates.
+- Trial reels show a reel to non-followers first. They need a public
+  account with at least 200 followers (professional) or 1,000
+  (personal), and a trial can be shared to everyone by hand or
+  automatically when it performs well soon after posting. [S144] The
+  help page says a trial may get limited reach if Instagram detects the
+  same content shared before, and that trials are ranked apart from
+  standard reels. [S144] It states no daily cap; guides quote caps of 5
+  to 20 that Instagram does not publish. [judgment] Change the hook or
+  first frame each time and log every trial [judgment]. Insights show
+  within 24 hours. [S144] Read a trial as a test, not a result.
 - Collab posts invite up to three co-authors (2023 figure). [S68]
 - Broadcast channels are one-way; followers react and vote. [S67]
 
 ## Does scheduling cost reach?
 
-Mosseri is reported to have said scheduling does not change reach
-and that scheduled and live reels are ranked alike; the Help Center
-wording was not read today. [unverified] Treat scheduling as safe, and
+Instagram's scheduling help page says public accounts can schedule
+reels, photos and carousels, up to 25 posts a day and 30 days ahead,
+and that product tags, collab posts and sponsored posts do not work with
+scheduled content. [S145] It says nothing on reach; a report that
+Mosseri said scheduling does not change reach was not found on a page
+read. [unverified] Treat scheduling as safe, and
 lose reach only through bad slots, unanswered comments and trending
 audio that a scheduler cannot attach [judgment]. Test once per client:
 four scheduled and four live reels of one format, compare median

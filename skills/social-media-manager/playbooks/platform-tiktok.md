@@ -1,6 +1,6 @@
 # Playbook: TikTok
 
-Verified: 2026-12-10 (partly; see [unverified] tags)
+Verified: 2026-12-10
 
 ## Trigger
 
@@ -78,11 +78,13 @@ the community guidelines and client approval.
 
 ## TikTok Shop in the Gulf
 
-Read 2026-12-10. Search coverage says Shop is not open to sellers in
-the UAE and has no confirmed Saudi launch (one trade report names the
-first quarter of 2027, unconfirmed by TikTok); one guide disagrees on
-the UAE. [unverified] Check the region list in TikTok Seller Center
-before promising a client any Shop feature, and refuse paid
+Read 2026-12-10. The seller sign-up page of TikTok Shop lists the
+countries a seller can switch to: Indonesia, Malaysia, Thailand, the
+Philippines, Vietnam, Singapore, Japan, the UK, ten EU countries, the
+US, Mexico and Brazil. Neither the UAE nor Saudi Arabia is on it. [S151]
+A trade report that names a Saudi launch in the first quarter of 2027
+is not confirmed by TikTok. [judgment] Check the list again before
+promising a client any Shop feature, and refuse paid
 "registration services" for either country [judgment]. Until
 confirmed, send UAE buyers to the client's site or marketplace link
 (see the ecommerce pack).

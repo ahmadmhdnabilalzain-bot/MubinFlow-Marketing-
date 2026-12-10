@@ -1301,3 +1301,79 @@ page was opened.
 - retrieved: 2026-12-06
 - tier: P
 - supports: scheduling up to 365 days with Meta One plans
+
+## S144
+- title: Trial reels on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1013292530224018
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: eligibility (200 or 1,000 followers); limited reach for repeated
+  content; insights in 24 hours; share to everyone
+
+## S145
+- title: How to create and manage scheduled posts and Reels on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/439971288310029
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 25 posts a day, 30 days ahead; public account; incompatible
+  features
+
+## S146
+- title: Tune your algorithm on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1941193210111174
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: personalising suggested content in Reels, Explore and Feed
+
+## S147
+- title: How to Make Instagram Reels: Complete 2026 Guide
+- publisher: About Instagram
+- url: https://about.instagram.com/blog/tips-and-tricks/how-to-make-instagram-reels
+- published: 2026-09-28
+- retrieved: 2026-12-10
+- tier: P
+- supports: reel length 3 seconds to 3 minutes
+
+## S148
+- title: Schedule a post and manage scheduled posts for your Facebook Page
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1252240869631062
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Page posts schedulable 20 minutes to 29 days ahead
+
+## S149
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 1,000 free service messages; quarterly price updates; free entry
+  window 7 days; business agent rate; billing lapse; utility
+  messages in window
+
+## S150
+- title: Meta Terms for WhatsApp Business Platform, section 4.7
+- publisher: WhatsApp
+- url: https://www.whatsapp.com/legal/business-solution-terms
+- published: 2026-09-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI Providers clause
+
+## S151
+- title: TikTok Shop UK seller sign-up page (country switcher)
+- publisher: TikTok Shop
+- url: https://seller-uk.tiktok.com/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: list of TikTok Shop seller countries; no UAE or Saudi Arabia

@@ -86,20 +86,23 @@ Facts checked on 2026-12-06.
 
 ## Mastery build (2026-12-10)
 
-Unit: platform currency. Built under a network limit: Meta and TikTok
-hosts could not be opened, so every new fact is tagged `[unverified]`
-and comes from search summaries.
+Unit: platform currency. First built under a network limit, then
+re-read on 2026-12-10 once the network opened.
 
-- WhatsApp pricing and Channels: `playbooks/platform-whatsapp.md`.
-- Instagram Your Algorithm, trial-reel repeats, scheduling and reach:
-  `playbooks/platform-instagram.md`.
-- TikTok Shop in the UAE and Saudi Arabia: `playbooks/platform-tiktok.md`.
+- WhatsApp pricing, free window (7 days), billing lapse and the AI
+  Providers clause: read on Meta's pages (S149, S150).
+- Instagram trial reels, scheduling (25 a day, 30 days) and tuning the
+  algorithm: read on the Help Center (S144 to S146); reel length 3
+  minutes from the about.instagram.com guide (S147).
+- Facebook Page scheduling 20 minutes to 29 days (S148).
+- TikTok Shop: the seller sign-up country list has no UAE or Saudi
+  Arabia (S151).
 
-To re-read on the platform's own page, then clear the tags:
-developers.facebook.com WhatsApp pricing page and its AI providers
-page; WhatsApp Business messaging policy; about.instagram.com post
-"Control Your Instagram Reels Algorithm"; Instagram Help Center on
-trial reels and scheduling; TikTok Seller Center region list.
+Still unverified: the Instagram caption limit; the claim that scheduling
+does not change reach; Business Suite comment keyword filters; Snapchat
+Public Profile API allowlist; the UAE expatriate share; amendments to
+Decree-Law 34 of 2021 (not on a host this task could open); regional
+availability of platform trend screens; YouTube Shorts upload cadence.
 
 Still to measure: scheduled versus live reach test; trial-reel
-repeat limit.
+repeat limit (Instagram publishes none).
