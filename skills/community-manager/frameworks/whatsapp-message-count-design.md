@@ -1,7 +1,7 @@
 # Design for message count: fast first reply, Arabic and English, low cost
 
-Rates here come from [WhatsApp economics](whatsapp-economics-and-policy.md)
-and are `[unverified]` until its leads are read on Meta's pages.
+Rates here come from [WhatsApp economics](whatsapp-economics-and-policy.md),
+checked on Meta's pages on 2026-12-10 [S18][S19].
 
 ## When to use
 
@@ -14,7 +14,7 @@ twice: a saved message that costs a second conversation is no saving.
 
 Cost is the number of messages the business sends past 1,000 per number
 a month, times the service rate; the customer's messages are free.
-[unverified] So design for the fewest business messages that still
+[S18] So design for the fewest business messages that still
 answer, never for the fewest words. [judgment]
 
 ## Six moves, in order
@@ -39,22 +39,22 @@ answer, never for the fewest words. [judgment]
 
 ## Worked month: Daleel Home Care (fictional)
 
-Daleel handles 450 WhatsApp chats a month. Rate: AED 0.0577 a service
-message. [unverified]
+Daleel handles 450 WhatsApp chats a month. Rate: AED 0.0576 a service
+message. [S19]
 
 Before the design:
 - 6 business messages a chat: 450 x 6 = 2,700.
-- Billable: 2,700 - 1,000 = 1,700; 1,700 x 0.0577 = AED 98.09.
+- Billable: 2,700 - 1,000 = 1,700; 1,700 x 0.0576 = AED 97.92.
 - Reminders in templates are priced in the cost model; left out here.
-  Service total AED 98.09.
+  Service total AED 97.92.
 
 After moves 1 to 5, 4.5 messages a chat:
-- 450 x 4.5 = 2,025; billable 1,025; 1,025 x 0.0577 = AED 59.14.
-- Service total AED 59.14, a saving of AED 38.95 a month.
+- 450 x 4.5 = 2,025; billable 1,025; 1,025 x 0.0576 = AED 59.04.
+- Service total AED 59.04, a saving of AED 38.88 a month.
 
 Add-on, priced apart:
 - If Meta's agent wrote the 2,025 replies at AED 0.15 to 0.18: AED 298 to
-  373 on top. [unverified]
+  373 on top. [S18]
 
 Reading for the client: the first 1,000 messages are free, so a client
 below about 220 chats a month at 4.5 messages pays nothing for service

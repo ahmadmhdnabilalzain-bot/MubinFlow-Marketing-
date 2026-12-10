@@ -71,7 +71,8 @@ not quoted. Windows and limits are in
 ## Other helpers
 
 - Shared inbox and social listening tools from third parties exist;
-  what each does and costs was not read for this pack. [unverified]
+  what each does and costs is not covered here; check the vendor's
+  own page first. [judgment]
   Use only a tool the host has connected; never paste a customer's data
   into an outside service.
 - A translator is for reading a comment you cannot read, never for

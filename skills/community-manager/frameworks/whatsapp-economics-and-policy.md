@@ -1,8 +1,8 @@
 # WhatsApp economics and policy: what a reply costs and what is allowed
 
-Verified: not yet. Every figure below was read in search results, not on
-Meta's own page, so each carries `[unverified]`. Re-read the leads in
-`docs/verification/community-manager.md` before a client sees a number.
+Verified: 2026-12-10. Read on Meta's own pages (sources S18 to S23).
+Prices change on the first day of a quarter, so re-read the rate card
+before a client sees a number.
 
 ## When to use
 
@@ -15,40 +15,46 @@ Facebook direct messages: they have no per-message price.
 
 - Each business phone number gets 1,000 free service messages a month;
   the allowance does not roll over, and the 1,001st is charged. Since
-  1 October 2026. [unverified]
+  1 October 2026. [S18]
 - A service message is a free-form reply sent inside the 24-hour window
   that opens when the customer writes. It is charged by the message the
   business sends, whether a person, a bot or a third-party AI wrote it.
-  [unverified]
+  [S18]
 - Prices of the other categories (utility, marketing, authentication)
   and the dated UAE rate card sit in the CRM and Email Specialist's
-  cost model; this file prices service replies only. Prices change on
-  the first day of a quarter. [unverified]
-- Service rate for the UAE as quoted by vendors: USD 0.0157 a message,
-  which is AED 0.0577 at the dirham peg of 3.6725. [unverified]
+  cost model; this file prices service replies only. Meta may change
+  prices only on 1 January, 1 April, 1 July or 1 October. [S18]
+- Service rate for the UAE on Meta's rate calculator: AED 0.0576 a
+  message, or USD 0.0157 on the USD card. [S19] Use the AED figure; it
+  differs from a conversion at the dirham peg by a hundredth of a fils.
 
 ## Rules that change what an agent may send
 
 - Opt-in comes before any message outside the 24-hour window; opt-out
-  is honoured at once. [unverified] The detail is in
+  is honoured at once. [S20][S22] The detail is in
   [platform reply rules](platform-reply-rules.md).
 - Automation inside the window is allowed when a person is a clear,
-  prompt route: a human hand-off, a phone number or an email. [unverified]
-- A policy effective 15 January 2026 bars AI companies from offering a
-  general-purpose assistant on the platform. It tests whether the AI is
-  the main thing offered, judged by Meta; a business's own support
+  prompt route: a human hand-off, a phone number, an email, web
+  support, a store visit or a support form. [S20]
+- The Business Solution Terms, section 4.7, bar providers of AI
+  technologies, such as general-purpose assistants, from using the
+  platform to offer that technology when it is the primary rather than
+  incidental function, as Meta decides. [S21] The pricing page dates the
+  terms update to 15 January 2026. [S23] A business's own support
   assistant, which books, answers order questions and hands up, is not
-  what it targets. [unverified]
-- A conversation that starts from a Click-to-WhatsApp ad or a Page
-  button opens a longer window, reported as 72 hours, with free messages
-  in it. Vendors disagree on the exact terms, so do not plan a budget on
-  it until the page is read. [unverified]
+  an AI provider's main offer; the test is Meta's, so ask the Account
+  Manager before a client launches a broad assistant. [judgment]
+- A message that answers a user who came from a Click-to-WhatsApp ad
+  opens a free entry point window of up to 7 days. In it Meta charges
+  nothing for marketing, utility, authentication or service messages;
+  Meta Business Agent messages stay charged. [S18] It is 7 days, not 72
+  hours; an older figure in vendor notes is out of date.
 
 ## Meta's own business agent
 
-- Meta offers its own AI agent for businesses, billed by tokens at a
-  single global rate reported as USD 2.00 per million, which Meta
-  estimates at 4 to 5 cents a reply, with no free tier. [unverified]
+- Meta offers its own AI agent for businesses, billed by tokens at one
+  global rate of USD 2.00 per million; Meta estimates 4 to 5 US cents a
+  message, with no free tier. [S18]
 - In dirhams that is about AED 0.15 to 0.18 a reply, against AED 0.058
   for a service message. The agent's cost sits on top of the message
   charge, not instead of it. [judgment]
@@ -57,9 +63,9 @@ Facebook direct messages: they have no per-message price.
 
 ## Billing lapse: can a client's agent stop silently?
 
-Vendors disagree. One reading: with no valid payment method in Billing
-Hub, delivery stops at the free 1,000. Another: all outgoing API
-messages stop. [unverified] Treat both as possible.
+Meta states it: with no payment method, service messages are delivered
+inside the free 1,000 and not after it. [S18] Other message categories
+have their own rules; treat any silent failure as possible billing.
 
 1. At onboarding, record who owns the payment method on the client's
    Meta business portfolio and its expiry month. Done when both are in

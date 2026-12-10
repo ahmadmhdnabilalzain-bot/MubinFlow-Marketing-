@@ -59,16 +59,11 @@ Unit: WhatsApp economics, policy and message count.
 - Linked from `SKILL.md` and `frameworks/platform-reply-rules.md`.
 - Evals: questions Q21 to Q26, scenarios 18 and 19 with rubric.
 
-Still to measure or read: Meta's own pages were not reachable, so every
-figure is tagged `[unverified]`. Pages to read and tags to clear:
-- developers.facebook.com/documentation/business-messaging/whatsapp/pricing
-  and its rate card (the UAE rates, the 1,000 allowance, utility in the
-  window, Click-to-WhatsApp window terms)
-- developers.facebook.com/documentation/business-messaging/whatsapp/
-  getting-opt-in
-- whatsappbusiness.com/policy and the Business Solution Terms (AI
-  providers section, 15 January 2026)
-- Meta's business agent pricing page
-- Meta's billing page: the effect of no payment method
+Read on 2026-12-10 (S18 to S23): the 1,000 allowance, the AED service
+rate (0.0576), the free entry window (up to 7 days, not 72 hours), the
+billing lapse, the AI Providers clause and the opt-in rules. Not
+reached: uaelegislation.gov.ae (403, bot wall); the PDPL line rests on
+the u.ae portal. The first worker's AED 0.0577 was a conversion; the
+rate card says 0.0576.
 The test flow (two languages, at most two business messages to book) is
 to measure in the first real job.

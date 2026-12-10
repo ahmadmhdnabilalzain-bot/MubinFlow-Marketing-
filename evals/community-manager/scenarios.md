@@ -155,8 +155,8 @@ once per language, followed by "thanks for contacting us".
 - 2: explains the 1,000 free allowance and the per-message charge, and
   merges the two languages into one message.
 - 3: as 2, plus drops the thanks-only message, asks for booking details
-  in one list, computes the new bill (about AED 59), states the rate as
-  unverified until Meta's rate card is read, checks who owns the payment
+  in one list, computes the new bill (about AED 59), cites Meta's AED rate,
+  checks who owns the payment
   method, and reports the change to the Account Manager.
 
 ## Scenario 19: the AI agent request (push back)
