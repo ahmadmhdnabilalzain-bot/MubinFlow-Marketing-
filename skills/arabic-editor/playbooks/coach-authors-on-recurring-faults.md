@@ -25,16 +25,20 @@ their growth beyond what the next pieces show.
    and noun, register, calque from English, names, numerals, marks,
    direction. A fault is "recurring" at three or more in five pieces.
    [judgment]
-2. **Rank the causes.** Order by severity first, then by count. Coach
-   the top one or two; more than two causes in one note is not heard.
-   [judgment]
+2. **Rank the causes.** Order by severity first, then by count, so a
+   level 3 seen once outranks a level 4 seen four times when the note
+   has room; the count only decides between equal levels. Coach the top
+   one or two; more than two causes in one note is not heard. Use the
+   levels the reviews recorded; do not re-level them. [judgment]
 3. **Find the root.** Ask why: a habit (الان for الآن on a keyboard),
    a rule not known (number-noun agreement), a source habit
    (thinking in English and translating), or no sheet read. The root
    decides the lesson.
 4. **Write the note** in the template below: the fault, two real lines
    from the author's work, the fix with a gloss, the rule in one
-   sentence with its source, and one habit to adopt.
+   sentence with its source, and one habit to adopt. Quote the lines
+   in the note itself; "taken from the records" is not a note. If the
+   stored lines are not to hand, use the lines in the task and say so.
 5. **Offer one drill** of ten items drawn from the pack, checked by the
    editor at the next review. Three types: spot the fault, correct the
    line, write the line from the English.
@@ -109,3 +113,9 @@ spelling framework. Habit: add الآن to the author's text-replace list
 and run a find on it before each send. Drill: ten lines, five with the
 fault. Next check: five pieces later; count 1 or none closes it.
 Calques (two) wait for the next note.
+
+Second cause when a level 3 is present: a masculine imperative with a
+feminine possessive, "اطلب قهوتكِ", sheet's address rule masculine or
+impersonal, once in five pieces, level 3 as recorded. Fix "اطلب قهوتك"
+(Order your coffee, m.) or the impersonal "قهوتك بانتظارك". It goes in
+the note under the madda, ahead of the calques, though it is seen once.

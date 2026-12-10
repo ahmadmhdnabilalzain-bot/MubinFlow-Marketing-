@@ -50,9 +50,12 @@ re-invents.
 - Deprecation: mark, give a replacement, set a date, remove after the
   date; never silent.
 - Branches and drafts: work on a copy; publish when signed. Tools
-  support this: Figma variables hold modes and aliases and publish to a
-  team library on Professional and above [S101]; Dev Mode gives
-  developers the inspected properties and version comparison [S103].
+  support this: Figma variables hold modes and aliases on all plans;
+  publishing them to a team library and Dev Mode need a paid plan:
+  Professional, Education, Organization, Government or Enterprise
+  [S101][S103]. Plan names change; check the client's plan page.
+  Dev Mode gives developers the inspected properties and version
+  comparison.
 - Seasonal skins (Ramadan, Eid, National Day) change the semantic
   layer only (`tokens.md`); they expire on a date written in the
   system.

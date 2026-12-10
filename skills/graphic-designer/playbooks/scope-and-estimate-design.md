@@ -101,6 +101,27 @@ Critical path: client copy, then approval, then printer (3 working days
 from signed proof). Phase 1: carousel and one banner by day 3; phase 2:
 stories and banner by day 5; phase 3: insert on day 6 to the printer.
 
+Best, likely and worst per task, then the verdict against the
+calendar (hours; B = best, L = likely, W = worst):
+
+| Task | B | L | W | Expected |
+|---|---|---|---|---|
+| Carousel, 2 languages | 3 | 4 | 6 | 4.2 |
+| Stories x3 | 2 | 3 | 5 | 3.2 |
+| Banners x2 sizes | 2 | 3 | 4 | 3.0 |
+| Bag insert, to proof | 4 | 6 | 10 | 6.3 |
+| Direction | 1 | 1 | 2 | 1.2 |
+| Export, hand-off | 1 | 2 | 3 | 2.0 |
+
+Sum of expected 19.9 h; with the Arabic multiplier and a 20 per cent
+buffer about 31 h of work. Waiting adds to it: reviews four reviewers
+in turn (about 4.5 days), printer 3 working days from signed proof.
+Verdict, stated plainly: the 31 h of work fits nine days only if the
+four reviews overlap and the copy arrives on day 1; the printer chain
+(copy, approval, proof, 3 days) is the critical path and at worst
+does not fit. Say "fits if", "does not fit if", and what to cut
+(scope, never checks).
+
 ## Failure modes
 
 - One number for everything.

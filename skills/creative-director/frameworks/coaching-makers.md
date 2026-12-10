@@ -64,6 +64,17 @@ Use the lightest rung that works; move up only when the fault returns.
 5. **Redirect the work.** Reassign the piece (another maker, another
    route) and log why. Fits a fault that survives rung 3 twice.
 
+Count occurrences by rounds in which the fault appears, starting at
+the first. A fault in R2, R3 and R4 is the first, second and third
+occurrence: R3 is the second (rung 2), R4 the third (rung 3).
+
+Duplicate versions (eight sent, three near-identical) are a named
+pattern: no choice was made. Rung 2 with the principle "send one,
+defend it": ask the maker which one and why before you give a
+verdict, judge only that one by the critique order at thumbnail size,
+and do not redraw it. Log it. A maker may send two only when the brief
+asked for two routes.
+
 Rule: a fault named in two rounds and unchanged in the third is a
 coaching failure first, a maker failure second. Check that your note
 was specific (criterion, evidence, change) before you escalate.

@@ -60,6 +60,9 @@ says how designer and writer work the same layout.
 
 - Measure: 45 to 75 characters a line on the web in Latin; 40 to 60 in
   Arabic at body size [judgment].
+- Arabic strings are written by the copywriter, never machine- or
+  word-for-word translated by you; you design the width for the longer
+  of the two.
 - Room: leave 30 per cent spare width in a button or tag for Arabic
   and for longer strings (German-style growth rules are not enough
   for Arabic, which changes height more than width [judgment]).

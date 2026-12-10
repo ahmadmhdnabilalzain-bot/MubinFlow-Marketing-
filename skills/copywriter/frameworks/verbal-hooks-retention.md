@@ -66,9 +66,31 @@ the first caption line.
 - Read hook rate and hold rate as defined in the measurement pack
   ([measurement](../../measurement/SKILL.md)); compare only inside the
   same length band and threshold. A drop is a lead, not a verdict:
-  check the audience and placement first.
+  check the audience and placement first, unless hold is equal across
+  variants (next section), where the shared body is the fault.
 - With under about 1,000 impressions per variant the difference is
   noise [judgment]; say "too few to read".
+
+## Worked read: near-equal hooks, equal hold
+
+Three reels share one body. Hook rate (3-second views): A 24 per
+cent, B 11, C 25. Hold rate (15 seconds over 3 seconds): 18 per cent
+for all three. About 800 impressions each.
+
+- A (24) and C (25) cannot be separated: one point on 800 impressions
+  is noise. Say "too few to read" for any winner between them.
+- B (11) is lower by thirteen points, so it is a lead only, not a
+  verdict; it needs more impressions before the form is dropped.
+- Hold is equal across all three whatever the hook, so the hook is
+  not what loses people after second three. The shared body is the
+  fault. Do not blame audience or placement when all three ran
+  together on the same audience.
+- Rewrite the body: move the proof (the technician, the two-hour
+  window) to the first beat after the hook; cut the set-up beat; put
+  the reason before the ask. Then test one variable at a time.
+- Brief the film editor: match the first frame to the spoken hook;
+  the proof shot lands before second six. Brief a creator by beats
+  and a must-say, not a script; judge from a transcript.
 
 ## UAE and Arabic points
 

@@ -80,6 +80,11 @@ criteria and who runs it.
 4. Report in the deliverable: method, number and kind of participants,
    findings, changes, what remains. Never report a test that was not
    run: write "heuristic review only".
+5. Say only what was done. If only the design exists and no review has
+   run, the client line is: "No review has been run yet. Here is the
+   plan: a ten-heuristic review by me, then a five-per-group test that
+   a person recruits and runs." Never write "heuristic review done" or
+   "reviewed" before the review exists.
 
 ## What the agent can and cannot do
 

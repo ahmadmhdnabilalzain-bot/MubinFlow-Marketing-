@@ -112,6 +112,28 @@ name reversed in right-to-left text. Done when the log can answer
 5. Be quick: a note the same working day beats a perfect one a
    week later [judgment].
 
+## Wrong or taste: the test
+
+A change is "wrong" when a named rule fails: a claim with no proof,
+a regulated word, a brief line missed, a gender or agreement error, a
+fact. Mark it must. Everything else (rhythm, a synonym, a joke) is
+taste: mark it "taste, your call". Write the note, do not describe it.
+
+## Sample note (a junior's caption)
+
+Quote the line, give the reason, give the rewrite, then the praise:
+
+- Must: "the freshest coffee in Dubai" has no proof. Replace with
+  "Roasted Monday, at your door Thursday."
+- Must: "We are proud to offer..." puts the brand first. Open on the
+  reader: "Your Thursday coffee was roasted on Monday."
+- Taste: "Discover our new beans" is flat, your call; "Three new
+  beans, one bag" is more specific.
+- Arabic caption two mirrors the English order: sent to the Arabic
+  Editor with the line quoted and the back-gloss asked of the writer.
+- Praise: caption three, the line "قهوة الخميس" sounds like a person,
+  keep that.
+
 ## Quality gate
 
 - Level of edit stated; faults triaged; at most three priorities.
