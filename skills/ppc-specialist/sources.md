@@ -1079,3 +1079,75 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: creative_features_spec, enroll_status OPT_IN or OPT_OUT
+## S136
+- title: About Spark Ads
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/help/article/spark-ads
+- published: 2026-06
+- retrieved: 2026-12-10
+- tier: P
+- supports: Spark Ads use organic posts; engagement credited to the post; caps
+## S137
+- title: How to create Spark Ads for Manual and Search Campaigns
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/help/article/spark-ads-creation-guide
+- published: 2026-06
+- retrieved: 2026-12-10
+- tier: P
+- supports: creator post code; caption locked; private video becomes public
+## S138
+- title: About partnership ad permissions
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/442108830566254
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: content and account-level permissions; creators can revoke
+## S139
+- title: Manage account-level permissions for partnership ads
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/526786565561304
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Creator Marketing Hub requests, accept, pending and inactive states
+## S140
+- title: Partnership Ad Codes
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ad-codes
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: creator generates a code for a post; used in Ads Manager or the API
+## S141
+- title: Editorial policy
+- publisher: Google Ads policy help
+- url: https://support.google.com/adspolicy/answer/6021546
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: punctuation, repetition, spelling, spacing, phone number in text
+## S142
+- title: About lead form assets
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9423234
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: OTP verification, 60-day lead storage, export, webhook
+## S143
+- title: About instant form types
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/252352181957512
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: More Volume and Higher Intent (review step); read by summary
+## S144
+- title: Privacy violations and personal attributes
+- publisher: Meta Transparency Centre
+- url: https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: no asserting personal attributes; page not rendered here
