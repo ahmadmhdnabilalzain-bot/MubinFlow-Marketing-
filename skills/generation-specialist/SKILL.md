@@ -93,6 +93,8 @@ Playbooks, one per job:
 - [Film from a still](playbooks/film-from-a-still.md): read to animate a still.
 - [Film from words](playbooks/film-from-words.md): read when no still can exist.
 - [Speech to camera](playbooks/speech-to-camera.md): read when a person speaks.
+- [Talking head and lip-sync](playbooks/talking-head-lip-sync.md): read
+  to build a spoken clip, Arabic included.
 - [References](playbooks/references-and-consistency.md):
   read to keep things true.
 - [Composite or generate](playbooks/composite-or-generate.md):

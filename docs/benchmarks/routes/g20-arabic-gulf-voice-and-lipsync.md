@@ -97,3 +97,22 @@ is run (PT09). Voice cost is pennies, so that test is cheap.
   per 1,000.
 - Lip-sync price was not quoted by a free call; use `estimate_video_cost`
   before the run. The plan estimate for 4 clips is USD 46.10.
+
+## Built in code (2026-12-10, BG3)
+
+The Arabic route is coded as in G08: transcript diff with Arabic
+normalisation (diacritics, alef forms, Eastern digits), lost-figure check,
+and the attested-usage record (`unattested`: a phrase needs two dated
+https sources, else plain Modern Standard; dialect is blocked for health,
+finance and religion). Sync Lipsync 3 is the first candidate: it is the
+only one whose pages name Arabic. Its clip limit is not found, so the
+planner refuses it until the proof sets one.
+
+## Proof still needed
+
+- Test: one Gulf Arabic line of 20 words (about 8 s) in the Hamad or
+  Dana voice, a silent 8 s clip of an invented character, Sync Lipsync 3,
+  720p, 9:16; Gemini transcript match plus mouth check. Two attempts.
+- Cost (2026-12-10): voice about USD 0.02 a take; Sync USD 0.86 to 1.06
+  an attempt: about USD 2.5 in all. Run `estimate_video_cost` first.
+- Pass: zero word errors, mouth, teeth, hands 4 of 5 or more.
