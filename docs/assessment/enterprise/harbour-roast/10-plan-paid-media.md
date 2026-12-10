@@ -67,7 +67,7 @@ AED 14 or less. The client's cost per reactivated member target of AED
 - Rotation: at least 6 distinct concepts live at once on Meta and
   TikTok. Arabic-first and English-first variants of each.
 - Never in an ad: "best", a health claim, a competitor, an unapproved
-  claim (14), a prize without the permit number.
+  claim (13), a prize without the permit number.
 
 ## Budget and pacing
 

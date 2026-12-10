@@ -94,6 +94,10 @@ Total for 16 weeks (4 months), modelled:
 
 ## Cost sheet (the costing step, done by hand)
 
+INTERNAL: the client is shown kinds and counts of pieces and the price,
+never a model, provider or tool (4bh). This section is the operator's
+working sheet and is not shown on the client's screen.
+
 Rate card: dated 2026-12-10; figures are the packs' own, not re-read at
 source today, so each is "pack figure". Exchange rate AED 3.6725 per US
 dollar (the fixed peg). Claude tokens: no rate read, so assumed.

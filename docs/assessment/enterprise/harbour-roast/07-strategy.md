@@ -75,7 +75,7 @@ Position: for people who treat coffee as a reason to meet, Harbour
 Roast Reserve is the unhurried place at the harbour where the roast
 is made in front of you, because we roast on site and serve what we
 roast, [claim: "roast on site": the client's claims log must hold
-proof; see 14].
+proof; see 13].
 
 Reasons to believe (client-supplied, to be confirmed in writing): an
 in-store roastery theatre; a reserve bar with single-origin tastings;
@@ -164,7 +164,7 @@ The global Brand Book 7.2 governs. This note adds Arabic rules only.
 - Voice: the Arabic brand sheet (05). Sound: no chart music; Gulf
   instruments only if the commissioned track exists.
 - Rights: logo, font, music and creators in the claims and rights log
-  (14, 15). Governance: any change to this note goes to Copenhagen.
+  (13 to 15). Governance: any change to this note goes to Copenhagen.
 
 Blocked by: the app's data (installs, active members, language split);
 the client's definition of "reactivated"; the points rules.

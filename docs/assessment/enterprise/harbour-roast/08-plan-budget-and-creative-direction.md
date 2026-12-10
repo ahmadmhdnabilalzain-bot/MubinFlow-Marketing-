@@ -145,7 +145,7 @@ For Copenhagen each piece carries a literal gloss.
 - Faces: casting is by paid talent with releases or by generated
   characters clearly labelled as such in the pack (Global Legal rule); a
   real customer is never impersonated. For the hero, the recommended
-  route is real talent: a person is needed (see 16 and 18).
+  route is real talent: a person is needed (see 15 and 18).
 - Sound: a commissioned or globally licensed track only. The harbour:
   water, a cup set down. Voice: Arabic and English, a native Gulf voice
   checked by a listener.

@@ -66,7 +66,7 @@ exclamation mark; hashtags as one string; hours written 7 ص and 1 ص.
 Brief: the story in 08; one voice, a calm woman's; Modern Standard
 Arabic with no Gulf shade in the voice (05); English version is a
 separate recording, not a dub.
-Assets: film D3 and its production spec (16), music (to be decided).
+Assets: film V1 and its production spec (15), music (to be decided).
 
 Voice-over, Arabic (read time about 24 s with pauses):
 في آخر النهار، يبقى لنا موعد.
@@ -94,7 +94,7 @@ then a name-less message; the reason to stay is to see who is meeting
 whom. Claims log: none beyond the date and place; "we roast" is the
 flagship's roastery (client's fact).
 Compliance: AI disclosure noted in the pack if generated imagery is
-used (16); no real person's likeness; music rights open (16).
+used (15); no real person's likeness; music rights open (15).
 Test plan: 15-second cut versus 30 (07, test 2); a native listener
 hears the Arabic voice before release.
 Arabic review (simulated): level 3: "مدينةٌ كاملة" with the nunation

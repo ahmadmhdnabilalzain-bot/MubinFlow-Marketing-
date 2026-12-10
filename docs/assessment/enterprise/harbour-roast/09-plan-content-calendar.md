@@ -11,7 +11,7 @@ the anchors of the other weeks and the reserve posts.
 - Client: Dhow Gate Hospitality (Harbour Roast Gulf). Version v1 draft.
 - Window: Mon 1 Mar to Sun 27 Jun 2027. Detailed: 17 Apr to 5 May.
 - Platforms: Instagram, TikTok, Snapchat (primary); YouTube and X for
-  the hero and service posts; Google Business Profile posts (12).
+  the hero and service posts; Google Business Profile posts (C5 in 13).
 - Cadence: the Daily package, 30 pieces a month, each in Arabic and
   English, up to three platforms. Months: March 30, April 30, May 30,
   June 30 (4 x 30 = 120 pieces: 60 films and 60 pictures or carousels).
@@ -86,7 +86,7 @@ and creator post.
 ## Post assets and approvals
 
 - Assets: film and still files by the design and video deliverables
-  (15, 16); Arabic captions by the copywriter (14); the Arabic editor's
+  (14, 15); Arabic captions by the copywriter (13); the Arabic editor's
   review recorded on each.
 - Approvals per post: Gulf Brand Manager (2 working days); Copenhagen for
   hero cuts and any new logo use (5 working days: so the opening
