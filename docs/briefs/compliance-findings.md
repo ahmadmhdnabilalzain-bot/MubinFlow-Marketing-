@@ -1,0 +1,54 @@
+ROLE: WORKER
+
+# Brief: compliance findings from the mastery build (collecting)
+
+Rule changes and gaps that workers found while building other packs.
+The compliance unit reads each source named here before writing a
+line, and cites the law, the regulator or the platform. Nothing here
+is a confirmed rule until that unit has read it.
+
+## From the second batch of reports
+
+- ai-generated-content: Meta's "AI info" label now covers
+  third-party AI tools through provenance detection and sits in
+  "About this ad" (Meta newsroom, updated 1 June 2026). Meta may
+  withhold generative features from financial-services and
+  pharma or health ads (Meta help, About Advantage+ creative).
+- ai-generated-content: Google's generative-AI content page
+  (updated 2026-12-01) says AI-generated product images need IPTC
+  TrainedAlgorithmicMedia metadata for Merchant Center.
+- Ads in AI answers: OpenAI's ad policy (updated 2026-12-09) bars
+  finance, legal and health ads outside the US unless approved, and
+  individual housing and job listings. Compliance has no note on
+  ads inside AI answers.
+- electronic-marketing: app push is also bound by Apple 4.5.4 and
+  the Android 13 permission; see app-marketing
+  push-and-in-app-messages.md.
+- advertiser-and-creator-permits: the NMA page says posts about your
+  own business are exempt, and the permit number must be shown on
+  the account. Check the pack against it.
+- Dubai Municipality Advertising Content Regulation Guidelines,
+  launched 17 Oct 2026 (dm.gov.ae press release); the text is
+  unread.
+- Dubai out-of-home permits go through Mada Media's unified platform
+  (since April 2025). Check any line that names another body.
+- Abu Dhabi DoH outdoor food and drink policy (SEHHI grades A and B
+  only, from the end of 2025, per one news report): primary text
+  still needed.
+- food-supplements-cosmetics and real-estate-advertising: pointers
+  to the out-of-home content-flags and approvals files.
+
+## From the third batch (uae-media-buying)
+
+- Site permits for outdoor and screens: Dubai Decree 6/2020 (the
+  site-permit regime), Abu Dhabi Law 2/2012 and the northern
+  emirates. Compliance lacks them; uae-media-buying
+  public-space-rules holds what was read. The Abu Dhabi permitting
+  unit is unsettled (trade sources conflict).
+
+## From the first batch
+
+The WhatsApp pricing and policy changes (crm-email-specialist
+whatsapp-cost-model.md) and the Clarity consent note (cro-specialist
+S85) are listed in `links-unit.md`, section "compliance". Read them
+there.
