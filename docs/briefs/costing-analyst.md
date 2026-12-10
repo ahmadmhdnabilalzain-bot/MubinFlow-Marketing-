@@ -22,10 +22,14 @@ the result and does not set its own margin.
 - Method, step by step, in the pack:
   1. Take the package as offered (deliverables, counts, languages,
      sizes, durations, months).
-  2. Map each deliverable to the agents and API calls that make it:
-     language model work per agent (tokens in and out), pictures,
-     film, voice, music, data reads (ScrapeCreators, Google, others),
-     rendering. Read the generation-specialist, higgsfield,
+  2. Map each deliverable to the agents and paid services that make
+     it. Owner's list (4ch): Claude (Anthropic API) tokens in and out
+     for every agent's work, read from `org/runtime.json` models and
+     Anthropic's published prices; Gemini; Higgsfield; ElevenLabs;
+     ScrapeCreators; RunPod GPU time (Blender and other renders);
+     Firecrawl; Google APIs; Cloudflare relays and hosting shared
+     across clients per month; and any service added later. Read the
+     generation-specialist, higgsfield,
      elevenlabs, gemini, scrapecreators and media-generation packs for
      models and their credit costs.
   3. Count expected retries and rejected outputs from those packs'
@@ -36,9 +40,10 @@ the result and does not set its own margin.
      quote says so.
   5. Total API cost; selling price = total x 5, rounded up to the
      nearest AED 10.
-  6. List separately, marked "to be confirmed by the owner", costs
-     that are not API calls: ad spend, permits, licences, printing,
-     a person's review time. Apply no minimum price.
+  6. List separately, marked "to be confirmed by the owner", the
+     client's own ad spend, permits, third-party licences and
+     printing: they are not multiplied by five. Apply no minimum
+     price until the owner sets one.
 - Output: a cost sheet (lines, totals, rate-card date, assumptions)
   that the Managing Director attaches to the proposal. Re-estimate
   when the package or a rate changes; flag when actual monthly spend

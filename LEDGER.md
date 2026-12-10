@@ -2452,3 +2452,12 @@ The owner's words are in
   marked "to be confirmed", and no minimum is applied.
 - Brief: `docs/briefs/costing-analyst.md` (unit CA1), started after
   GR1 merges, because both units add an agent to the same files.
+- **Owner, same day**: "so anthropic api / gemini / higgsfield /
+  elevenlabs / scrapecreator / run / and any other cost should be
+  included". Every paid service the agents use goes into the cost
+  that is multiplied by five: Claude (Anthropic API) tokens for every
+  agent's work, Gemini, Higgsfield, ElevenLabs, ScrapeCreators,
+  RunPod GPU time, Firecrawl, Google APIs, the Cloudflare relays and
+  hosting, and any service added later. Still open: the client's own
+  ad spend and third-party licences or printing (on top at cost, or
+  not), and a minimum package price.
