@@ -433,6 +433,12 @@
       "minTopicFiles": 14,
       "minSources": 30,
       "minQuestions": 30
+    },
+    "gcc-markets": {
+      "kind": "shared",
+      "minTopicFiles": 10,
+      "minSources": 30,
+      "minQuestions": 30
     }
   }
 }
