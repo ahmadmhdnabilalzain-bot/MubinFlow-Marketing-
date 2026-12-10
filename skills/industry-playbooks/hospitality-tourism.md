@@ -236,3 +236,8 @@ A four-star, 120 rooms, Dubai. Assumptions [judgment] unless sourced.
   differ widely; hotel booking value is far higher than a click, so
   cost per booking is the better measure.
 - UAE: occupancy and visitor figures above [S5][S30][S89].
+
+## Lead platforms
+
+Google booking links, OTA commission mechanics and metasearch: see
+[hotels, jobs and clinic booking](lead-platforms-travel-jobs-clinics.md).

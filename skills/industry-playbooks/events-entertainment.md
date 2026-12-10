@@ -223,3 +223,8 @@ Abu Dhabi, 5,000 capacity, average ticket AED 250. Assumptions
   source; ticket revenue per click is the better measure.
 - Money in the worked case is before VAT [judgment].
 - UAE: calendar facts above [S27][S28].
+
+## Lead platforms
+
+Platforms that sell leads, the speed-to-lead rule and CRM routing: see
+[lead platforms](lead-platforms.md).

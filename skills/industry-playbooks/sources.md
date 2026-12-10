@@ -891,3 +891,138 @@ practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: P
 - supports: membership registers mainland and free zone companies
+
+## S171
+- title: About hotel campaigns in Google Ads
+- publisher: Google Hotel Center Help
+- url: https://support.google.com/hotelprices/answer/9238461
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hotel campaign migration from Q4 2026; AI Max hotel formats
+
+## S172
+- title: How travelers find hotel booking links
+- publisher: Google Hotel Center Help
+- url: https://support.google.com/hotelprices/answer/9238462
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: ads badge and free booking links; lowest partner price shown
+
+## S173
+- title: What makes up a hotel booking link
+- publisher: Google Hotel Center Help
+- url: https://support.google.com/hotelprices/answer/9296693
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: paid and free booking links; links go to hotel, OTA or metasearch
+
+## S174
+- title: Hotel owners: how to get started on Google
+- publisher: Google Hotel Center Help
+- url: https://support.google.com/hotelprices/answer/9920009
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: three steps: identify, share rates, run ads
+
+## S175
+- title: How to get started with hotel campaigns
+- publisher: Google Hotel Center Help
+- url: https://support.google.com/hotelprices/answer/9238463
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: price feed, integration partners, linked Hotel Center
+
+## S176
+- title: Categories for lodging businesses
+- publisher: Google Hotel Center Help
+- url: https://support.google.com/hotelprices/answer/9970971
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hotel eligibility: front desk, on-site manager, address
+
+## S177
+- title: Understanding your commission
+- publisher: Booking.com for Partners
+- url: https://partner.booking.com/en-us/help/commission-invoices-tax/commission/how-much-commission-do-i-pay
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: commission basis and programmes; non-refundable; city tax
+
+## S178
+- title: Property Finder Partner Hub home page
+- publisher: Property Finder
+- url: https://www.propertyfinder.ae/partnerhub/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: portal's own claims about searches and agent preference
+
+## S179
+- title: How to get more quality leads in real estate
+- publisher: Property Finder Partner Hub
+- url: https://www.propertyfinder.ae/partnerhub/how-to-get-more-quality-leads-in-real-estate/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: verified listings claim, four to six times; free to verify
+
+## S180
+- title: Partners grow with DubiCars (advertise)
+- publisher: DubiCars
+- url: https://www.dubicars.com/advertise
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: DubiCars audience and lead claims; dealer products listed
+
+## S181
+- title: Okadoc for providers
+- publisher: Okadoc
+- url: https://www.okadoc.com/en-ae/pro
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: provider features: booking, pre-booking checks, reminders, video
+
+## S182
+- title: About Okadoc
+- publisher: Okadoc
+- url: https://www.okadoc.com/en-ae/about-okadoc
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: patient filters; founding story
+
+## S183
+- title: Job post budget options on LinkedIn
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a516634
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: daily and total budget for job posts; 30-day spread
+
+## S184
+- title: The Short Life of Online Sales Leads
+- publisher: Harvard Business Review
+- url: https://hbr.org/2011/03/the-short-life-of-online-sales-leads
+- published: 2011-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: study finding most companies respond to online leads too slowly
+
+## S185
+- title: GulfTalent home page
+- publisher: GulfTalent
+- url: https://www.gulftalent.com/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: job board for UAE and Gulf; recruitment solutions link

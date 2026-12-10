@@ -233,3 +233,8 @@ per order, plus the add-on sale at the counter. At 150 pick-ups a
 month that is about AED 1,117 (150 x 7.45) before add-ons, net of
 VAT; worth doing only if staff time is free, so test with a 30-day
 count of pick-ups.
+
+## Lead platforms
+
+Platforms that sell leads, the speed-to-lead rule and CRM routing: see
+[lead platforms](lead-platforms.md).

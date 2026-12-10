@@ -255,3 +255,9 @@ break-even rule, not forecasts; cost per lead rises as spend scales.
   no escrow number in the brief on launch day minus ten.
 - Permit costs swallow the budget in Abu Dhabi off-plan [S33]. Early
   signal: permit invoices above 40 per cent of the quarter's media.
+
+## Lead platforms
+
+Portal spend, listing scorecard and lead routing: see
+[property and car portals](lead-platforms-property-auto.md) and
+[lead platforms](lead-platforms.md).

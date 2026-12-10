@@ -199,3 +199,8 @@ cost per activated card rises past the AED 450 ceiling when spend grows.
   Early signal: CPC up 15 per cent while approval rate is flat.
 - A creator is unregistered or unpermitted: the firm is exposed [S38].
   Early signal: no registration or permit number in the brief.
+
+## Lead platforms
+
+Platforms that sell leads, the speed-to-lead rule and CRM routing: see
+[lead platforms](lead-platforms.md).
