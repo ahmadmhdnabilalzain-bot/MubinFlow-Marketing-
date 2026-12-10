@@ -197,3 +197,120 @@
 - retrieved: 2026-12-10
 - tier: S
 - supports: Blender displays text left to right only; shaping not built
+
+## S23
+- title: GPU Cloud Pricing
+- publisher: Runpod
+- url: https://www.runpod.io/pricing
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: per-second billing, no commitment
+
+## S24
+- title: L40S vs H100 vs A100: Choosing the Right GPU
+- publisher: Runpod
+- url: https://www.runpod.io/articles/comparison/choosing-gpus
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hourly prices L40S, RTX 4090, A100; VRAM
+
+## S25
+- title: EEVEE limitations
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/eevee/limitations/limitations.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: EEVEE screen-space limits, shadows, DoF, blended materials
+
+## S26
+- title: EEVEE
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/eevee/index.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: EEVEE is rasterised, Cycles more accurate
+
+## S27
+- title: Cycles sampling
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: adaptive sampling, denoisers, prefilter and quality
+
+## S28
+- title: Cycles GPU rendering
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: CUDA and OptiX devices, DLSS viewport denoiser
+
+## S29
+- title: Defocus Node
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/compositing/types/filter/blur/defocus.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: post-process depth of field, f-stop, max blur, hints
+
+## S30
+- title: Film Grain Node
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/compositing/types/camera_lens_effects/film_grain.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: film grain node, presets, animated grain
+
+## S31
+- title: Glare Node
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/compositing/types/filter/glare.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: glare types, threshold, quality, outputs
+
+## S32
+- title: Denoise Node
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/compositing/types/filter/denoise.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Open Image Denoise, albedo and normal passes, prefilter
+
+## S33
+- title: Solve (motion tracking)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/movie_clip/tracking/clip/toolbar/solve.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: tripod motion for rotate-only cameras
+
+## S34
+- title: Solve (motion tracking, older manual)
+- publisher: Blender Manual 2.80
+- url: https://docs.blender.org/manual/en/2.80/movie_clip/tracking/clip/editing/solve.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: eight common tracks on both keyframes
+
+## S35
+- title: Motion Tracking introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/movie_clip/tracking/introduction.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: camera, tripod and object motion solving
