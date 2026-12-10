@@ -81,7 +81,16 @@ governs; the law-firm note [S7] is secondary. Confirm before quoting.
   publish ads only through accounts registered and linked to the
   permit, not let anyone else advertise through the account, comply
   with media content standards, and get any sector approval the law
-  requires before publishing [S4].
+  requires before publishing [S4]. Page re-read 2026-12-10; it matches
+  this file.
+- Holders must also make sure the advertiser is not a fake company or
+  a person using a pseudonym, and that the deal does not run through a
+  bank account with a fictitious or fraudulent identity [S4]. Ask the
+  advertiser for its trade licence before the creator signs.
+- The exemption for posts about your own business covers only
+  individuals advertising their own products or services, or those of a
+  company they own, on personal accounts [S4]. A brand account or a
+  post for another brand is outside it.
 - Deadline history: announced mid-2025 with an October 2025 deadline,
   later moved to 31 January 2026 [S7]. Press says 1 February 2026
   was the first day of enforcement [unverified].
@@ -123,6 +132,13 @@ governs; the law-firm note [S7] is secondary. Confirm before quoting.
   aerial or marine photography, with approval of texts and content
   [S1]. Drones, public sites and crowd shots need a person to check the
   location permit before the shoot day.
+
+## Other Gulf markets
+
+This file covers the UAE only. Saudi, Kuwaiti and Omani creator rules
+are in [gulf-markets.md](gulf-markets.md), which points to the
+gcc-markets pack. Run [permit-chain-check.md](permit-chain-check.md)
+for every creator, in every market.
 
 ## Operating procedure before any creator work
 

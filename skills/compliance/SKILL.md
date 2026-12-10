@@ -1,21 +1,19 @@
 ---
 name: compliance
 description: >-
-  Shared UAE marketing-compliance pack. Covers who regulates
-  advertising, media content, creator and advertiser permits, consumer
-  protection, personal data and consent, electronic marketing, online
-  content law, sector rules (health, real estate, finance, food,
-  education), restricted categories, promotions, IP and likeness,
-  platform ad policies, AI-generated content, cookies, the
-  pre-publication check and the stop rules. Load before publishing,
-  advertising, messaging or handling personal data for a UAE client.
+  Shared UAE marketing-compliance pack. Covers regulators, media
+  content, creator and advertiser permits, consumer protection, personal
+  data, electronic marketing, online content law, sector rules (health,
+  property, finance, food, education), restricted categories,
+  promotions, IP and likeness, platform ad policies, ads in AI answers,
+  outdoor permits, AI content, cookies, pre-flight and stop rules. Load
+  before publishing, advertising, messaging or handling client data.
 ---
 
 # Compliance (shared pack)
 
-Verified: 2026-12-06. UAE rules moved fast from 2023 to 2026; treat
-every dated fact as a lead to re-check.
-
+Verified: 2026-12-06; dated changes: [change watch](change-watch.md).
+UAE rules moved fast in 2023 to 2026: re-check every dated fact.
 Naming: the National Media Authority (NMA) replaced the UAE Media
 Council on 1 January 2026 [S10]; read older "Media Council" as NMA.
 
@@ -99,25 +97,26 @@ Sector rules:
   property, brokers and developers.
 - [Education advertising](education-advertising.md): read for
   schools, nurseries, universities and training centres.
-- [Financial promotion](financial-promotion.md): read for banks,
-  loans, insurance, investing, forex and virtual assets.
-- [Financial regimes in detail](financial-promotion-regimes.md): read
-  for CBUAE, VARA, DFSA and ADGM clauses behind the summary.
-- [Restricted categories](restricted-categories.md): read for
-  alcohol, tobacco, vaping, gaming, betting and similar.
-- [Restricted categories, adjacent](restricted-categories-more.md):
-  read for gaming licences, pork, weapons, CBD, hotels and the gaps.
+- [Financial promotion](financial-promotion.md) and
+  [regimes](financial-promotion-regimes.md): read for banks, loans,
+  insurance, investing, forex, virtual assets, CBUAE, VARA, DFSA, ADGM.
+- [Restricted categories](restricted-categories.md) and
+  [adjacent ones](restricted-categories-more.md): read for alcohol,
+  tobacco, vaping, betting, gaming licences, pork, weapons, CBD, hotels.
+- New areas: [ads in AI answers](ads-in-ai-answers.md),
+  [outdoor permits](outdoor-and-site-permits.md),
+  [Gulf markets](gulf-markets.md), [permit chain](permit-chain-check.md)
+  and [change watch](change-watch.md): read for AI-answer buys, outdoor,
+  Gulf creators, sign-off before release, and dated rule changes.
 
 Rights, platforms and technology:
 
-- [IP and likeness](ip-and-likeness.md): read for music, images,
-  logos, photographing people and national symbols.
-- [IP and likeness: people and symbols](ip-and-likeness-more.md):
-  read for photographing people, minors, drones and national symbols.
-- [Meta and Google ad policies](platform-ad-policies-meta-google.md):
-  read before building Meta or Google ads.
-- [Google Ads and YouTube policies](platform-ad-policies-meta-google-more.md):
-  read before building Google, Merchant Center or YouTube ads.
+- [IP and likeness](ip-and-likeness.md) and
+  [people and symbols](ip-and-likeness-more.md): read for music, images,
+  logos, photographing people, minors, drones and national symbols.
+- [Meta and Google ad policies](platform-ad-policies-meta-google.md) and
+  [Google Ads and YouTube](platform-ad-policies-meta-google-more.md):
+  read before building Meta, Google, Merchant Center or YouTube ads.
 - [TikTok, Snapchat and LinkedIn ad policies](platform-ad-policies-other.md):
   read before building ads on those platforms.
 - [AI-generated content](ai-generated-content.md): read when any
