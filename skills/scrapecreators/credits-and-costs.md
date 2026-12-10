@@ -6,7 +6,7 @@ Verified: 2026-12-10
 
 - Packs: Free 100 credits; Freelance USD 47 for 25,000 (USD 1.88
   per 1,000 one-credit requests); Business USD 497 for 500,000
-  (USD 0.99 per 1,000); Enterprise from 1,000,000. [S6]
+  (USD 0.99 per 1,000); Enterprise from 1,000,000. [S6][S5]
 - Purchased credits do not expire; the vendor says it will disclose
   any future expiry before purchase. [S6]
 - Sign-up gives 100 free credits; up to 1,200 more can be claimed
