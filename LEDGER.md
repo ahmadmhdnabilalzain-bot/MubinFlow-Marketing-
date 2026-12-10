@@ -2395,3 +2395,16 @@ The owner's words are in
 - **Until they answer**: the opt-out stays on, client material is
   treated as possibly used for training, and free-plan outputs stay
   out of client ads (`skills/higgsfield/terms-and-ownership.md`).
+
+### 4ce. Build the Gulf Arabic reader as an agent (owner, 2026-12-10)
+
+- **Owner's words**: "for the native gulf arabic reader you have to
+  build him", answering the lead's question who checks Arabic by ear.
+- **Decided**: a 27th agent, the Gulf Arabic Reader (`gulf-reader`),
+  in the creative group under the Creative Director. It is a second,
+  separate reader of finished Arabic, never of its own text, and is
+  added to those who may review Arabic in the gate. Brief:
+  `docs/briefs/gulf-reader.md` (unit GR1).
+- **Limit kept**: it is a model, not a native person. Launch lines and
+  anything legal, religious or royal still wait for a person's release
+  under the existing release rules.
