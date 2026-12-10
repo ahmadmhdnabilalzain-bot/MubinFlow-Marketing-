@@ -51,3 +51,10 @@ export {
   ARABIC_MARGIN, checkCopy, checkCopyFor, getCopyLimit,
   type CopyRefusal, type CopyResult,
 } from "./copy-check";
+export * from "./captions-types";
+export { captionLimits, LIMITS_TALL, LIMITS_WIDE } from "./captions-limits";
+export { directionOf, readLength, splitLines } from "./captions-text";
+export { buildCues, groupWords } from "./captions-build";
+export { assertCaptions, checkCues } from "./captions-check";
+export { stamp, toSrt, toVtt } from "./captions-write";
+export { burnInPlan, type BurnPlan, type PlanItem } from "./captions-plan";

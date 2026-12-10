@@ -56,6 +56,14 @@ export {
 } from "./eleven-dub";
 export type { DubArgs, DubSource, Target } from "./eleven-dub";
 export { fetchHttp } from "./http";
+export { SCRIBE_PRICES, GEMINI_STT_PRICES } from "./prices-stt";
+export type {
+  SttAudio, SttOptions, SttResult, SttWord, Transcript,
+} from "./stt-types";
+export { scribeTranscribe } from "./stt-scribe";
+export { geminiTranscribe } from "./stt-gemini";
+export { crossCheck } from "./stt-compare";
+export { speechToText, speechToTextChecked } from "./stt-run";
 export { GEMINI_RELAY_ENV, geminiRelay, viaRelay } from "./relay";
 export { Sheet } from "./sheet";
 export {
