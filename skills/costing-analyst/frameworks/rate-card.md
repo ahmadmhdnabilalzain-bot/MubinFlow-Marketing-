@@ -46,12 +46,8 @@ size, never 4K without a written brief (4dc).
 - Music per minute USD 0.15; sound effects per minute 0.12 [S4].
   Music is priced by the minute generated, prorated by the second.
 
-## ScrapeCreators
+## ScrapeCreators (called directly)
 - 25,000 credits for USD 47 = USD 0.00188 a credit, 2026-12-10 [S8].
-
-## Firecrawl
-- Standard USD 99 a month monthly billing for 100,000 credits = USD
-  0.00099 a credit, 2026-12-10 [S7]. One credit a scraped page [S7].
 
 ## RunPod GPU time (Blender and other renders)
 - Per hour, billed per second, 2026-12-10 [S6]: L40S 48 GB USD 1.09;

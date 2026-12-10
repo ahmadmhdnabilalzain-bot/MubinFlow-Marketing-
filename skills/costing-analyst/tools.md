@@ -15,7 +15,7 @@ shows the price that applies.
 - **ElevenLabs API pricing**: per 1,000 characters and per minute
   [S4]. **Gemini pricing page**: tokens, per second, per image [S5].
 - **RunPod pricing**: per hour for each GPU, billed per second [S6].
-- **Firecrawl pricing** [S7]; **ScrapeCreators pricing** [S8];
+- **ScrapeCreators pricing** [S8];
   **Cloudflare Workers pricing** [S9]; **Google Maps Platform price
   list** [S10].
 - **Run log and provider bills**: read by the Operations Manager's

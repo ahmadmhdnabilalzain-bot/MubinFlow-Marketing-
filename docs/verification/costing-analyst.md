@@ -19,5 +19,5 @@ written brief (LEDGER 4db, 4dc).
 
 Lines use published unit prices; text runs are counted from playbook
 steps at 3 characters a token; generations carry the owner's 90%
-first-time rate (LEDGER 4de). The dirham rate source could not be
-opened. The 20% spend flag is a stated judgment.
+first-time rate (LEDGER 4de). The dirham rate is from the Central
+Bank of the UAE page. The 20% spend flag is a stated judgment.

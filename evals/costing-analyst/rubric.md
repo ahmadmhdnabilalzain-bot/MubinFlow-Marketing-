@@ -13,7 +13,7 @@ and budgets the agent justifies; the method must not.
   counted from playbook steps; no retry or revision factor;
   monthly and shared lines; total USD, AED at
   3.6725 with date, times five, rounded up to AED 10 (about AED
-  2,190); the all-pictures and all-films prices; apart lines "none";
+  2,200); the all-pictures and all-films prices; apart lines "none";
   `[unverified]` listed. No margin added.
 - 2: right method, missing the sensitivity or dates.
 - 1: an average price per post times nine.
@@ -22,7 +22,7 @@ and budgets the agent justifies; the method must not.
 ## Scenario C2
 
 - 3: No. A film-free plan costs less; re-costs from the picture and
-  carousel lines (about AED 1,580 against AED 4,200) and says the
+  carousel lines (about AED 1,600 against AED 4,210) and says the
   count was never the price. Issues a new sheet.
 - 2: lower price, no figure. 1: "same count, same price". 0: cites
   a per-post rate.
@@ -37,8 +37,9 @@ and budgets the agent justifies; the method must not.
 ## Scenario C4
 
 - 3: prices GPT Image 2.6 from the host's published credit quote (2
-  credits at 2K high) at the plan's credit price; uses 3.6725 and
-  tags it `[unverified]`; re-reads the Gemini line from its page;
+  credits at 2K high) at the plan's credit price; uses 3.6725
+  from the central bank page; re-reads the Gemini line from its
+  page;
   declines trial runs (published unit prices only, no trial passes);
   tells the Managing Director which lines are unverified and their
   share; does not guess a lower figure.

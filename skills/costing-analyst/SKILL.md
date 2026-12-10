@@ -3,7 +3,7 @@ name: costing-analyst
 description: >-
   Costing Analyst: prices a client's exact package. Lists every paid
   call the package needs (Claude tokens per agent, Gemini, Higgsfield,
-  ElevenLabs, ScrapeCreators, RunPod GPU time, Firecrawl, Google APIs,
+  ElevenLabs, ScrapeCreators, RunPod GPU time, Google APIs,
   shared Cloudflare relays and hosting), counts retries and rejected
   outputs, prices each line from a dated rate card in AED at a stated
   rate, and returns a cost sheet. Selling price is the sheet total

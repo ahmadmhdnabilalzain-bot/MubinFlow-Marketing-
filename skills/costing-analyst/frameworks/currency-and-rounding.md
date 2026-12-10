@@ -4,11 +4,10 @@ Use on every sheet. Providers bill in US dollars; the client pays in
 dirhams excluding VAT.
 
 ## The rate
-- The dirham is held at AED 3.6725 per US dollar; the other packs
-  cite the Central Bank of the UAE's exchange-rate page for it, which
-  could not be opened in this session (blocked), so the rate is
-  `[unverified]` here, read 2026-12-10. Re-read when the page opens
-  and state the date on the sheet.
+- USD 1 = AED 3.6725, Central Bank of the UAE exchange-rate page,
+  last updated 10 December 2026, read 2026-12-10 [S7]. The page lists
+  the rate for VAT-related obligations [S7].
+- Re-read the page on every refresh and state its date on the sheet.
 - State on the sheet: "USD 1 = AED 3.6725, source and date".
 
 ## Steps
@@ -20,8 +19,8 @@ dirhams excluding VAT.
    cost sheet; the sheet is excluding VAT.
 
 ## Worked
-USD 119.15 x 3.6725 = AED 437.56. x 5 = 2,187.80. Rounded up:
-AED 2,190.
+USD 119.78 x 3.6725 = AED 439.88. x 5 = 2,199.40. Rounded up:
+AED 2,200.
 
 ## Failure modes
 - Rounding each line up: inflates the price by the line count.
@@ -32,5 +31,5 @@ AED 2,190.
   that no conversion applies.
 
 ## When the rate cannot be read
-Use 3.6725, tag `[unverified]`, and tell the Managing Director. A
-peg moving would be a major event; escalate rather than guess.
+Use the last read figure, tag `[unverified]`, and tell the Managing
+Director. A peg moving would be a major event; escalate.

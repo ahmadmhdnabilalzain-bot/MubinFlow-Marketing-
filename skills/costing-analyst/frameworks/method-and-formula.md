@@ -45,7 +45,7 @@ The number of platforms never multiplies the generation lines.
 - Price (AED) = ceiling of (total AED x 5 / 10) x 10, VAT excluded.
 
 Worked: a 20-second film at 1080p = 20 x 0.6518 / 0.9 = USD 14.48.
-Total AED 437.56; x 5 = 2,187.80; rounded up to 2,190.
+Total AED 439.88; x 5 = 2,199.40; rounded up to 2,200.
 
 ## What the formula never does
 - Adds a margin, a risk buffer or a discount: uncertainty goes into

@@ -41,8 +41,8 @@ cost x 1 / 0.9; no revision multiplier. File:
 frameworks/retries-and-rejects.md.
 
 ### Q9
-Which dirham rate and why `[unverified]`? 3.6725 per dollar; the
-central bank page could not be opened. File:
+Which dirham rate and from where? USD 1 = AED 3.6725, Central Bank of
+the UAE page, last updated 10 December 2026. File:
 frameworks/currency-and-rounding.md.
 
 ### Q10

@@ -29,8 +29,9 @@ platforms). Done when each run has a token budget
 
 ## Every month, any package
 Strategy and calendar run, Marketing Analyst report run, Account
-Manager and Creative Director direction runs; ScrapeCreators and
-Firecrawl for trend and competitor reading; the client's share of
+Manager and Creative Director direction runs; ScrapeCreators (called
+directly) for trend and competitor reading, other pages read with the
+agency's own browser at no cost; the client's share of
 shared infrastructure ([shared](shared-and-fixed-costs.md)).
 
 ## Languages and platforms

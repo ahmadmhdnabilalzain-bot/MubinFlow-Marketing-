@@ -57,13 +57,13 @@ Every volatile fact in this pack cites one of these.
 - supports: GPU hourly prices, per-second billing
 
 ## S7
-- title: Firecrawl pricing
-- publisher: Firecrawl
-- url: https://www.firecrawl.dev/pricing
-- published: n.d.
+- title: CBUAE exchange rates
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/en/forex-eibor/exchange-rates/
+- published: 2026-12-10
 - retrieved: 2026-12-10
 - tier: P
-- supports: plan prices, credits, cost per page and search
+- supports: US dollar 3.6725 dirhams, page last updated 10 December 2026
 
 ## S8
 - title: Scrape Creators: home and pricing

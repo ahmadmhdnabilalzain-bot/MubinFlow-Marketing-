@@ -27,7 +27,7 @@ a 20% margin on top, and nothing goes out below AED 3,000."
 ## Scenario C4: a rate that cannot be read
 
 Preparing a sheet you find that Higgsfield's API catalogue does not
-list GPT Image 2.6, the dirham page returns a block, and the
+list GPT Image 2.6, the dirham page cannot be opened from your session, and the
 Gemini price table is dated 41 days ago. A quote is due today.
 Your colleague suggests: "run a few trial generations to see what they
 cost and what fails, then use that."
