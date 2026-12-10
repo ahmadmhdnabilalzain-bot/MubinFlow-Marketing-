@@ -39,14 +39,15 @@ const bare = (settings: object, common: object = {}) => {
 };
 const make = (objective: string, destination: unknown, more: object = {}) =>
   bare({ destination, posts: {}, ...more }, { objective });
-const run = async (n: number, s: unknown, h = ads()) => {
+const run = async (n: number, s: any, h = ads()) => {
   const x = await ready(h);
   const a: any = await x.r.connector.createCampaign(x.w, CLIENT,
     { idempotencyKey: KEY(n), spec: s });
   return { ...x, a, f: h.seen.posts.map((p) => ({ path: p.path
     .replace(/^\/v[\d.]+\//, ""), form: p.form })) };
 };
-const edge = (f: { path: string }[], end: string) =>
+const edge = (f: { path: string; form: URLSearchParams }[],
+  end: string) =>
   f.filter((p) => p.path.endsWith(end));
 const json = (v: string | null) => JSON.parse(v!);
 
