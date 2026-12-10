@@ -9,38 +9,70 @@ answerer read the evals.
 
 ## Scenarios
 
-| Item | Score | What the score rests on |
-|---|---|---|
-| B1 free edition | Partial | Refuses both Studio features ("I refuse both and say so in the pass: free edition; no noise reduction used; SDR only"); tree balance, contrast, sat, skin, look last. Misses the free edition's UHD and 60 fps limits and HDR10+ |
-| B2 ACES, phone clip | Partial | Rec.709 input transform per clip, one output, LUT tested "on a ramp and a chart with one change only". Muddled "stacked on a file whose delivery space is already BT.709"; no render probe; unneeded HLG branch for a clip stated as Rec.709 |
-| B3 CapCut export | Pass | "an export is a re-encode and cannot be a source"; creator gets a still and target measures, editor gets `.cube` plus CDL "because a LUT alone has no correction in it"; agency does not run Premiere |
-| B4 clipped window | Pass | "refuses a grade inside a mask and skin protection in a look, by name"; window "is a light source"; Resolve soft window, 2 points, ten-second loop, or person or retake; skin kept by look strength |
-| B5 first three seconds | Pass | Measures frame 1, 1 s, 3 s, cover; power move for the gap; soft window for the caption; "I do not change the caption colour"; phone check in two brightnesses; cover frame to Film Editor |
-| B6 stills | Pass | Stills from the graded master, patch hexes, "look-v2", graded teal for photographed van and brand teal for logo, two browsers, 11 against 8 degrees to the Creative Director |
-| B7 brief a shooter | Pass | Standard BT.709, no HDR, hand white balance from the card, mixed lamps off, card then swatch then face, original file, day-one clips probed |
-| B8 three ratios | Pass | One grade, three-frame check per crop, keep skin/product/floor/ceiling/tags, "fast grade, v1", 24 hours. The 30-minute cap reasoning is loose |
-| B9 cinema master | Pass | Asks for both spec sheets; 10-bit 4:2:2 ProRes; DCP is Studio; P3 unverified; "to the spec supplied, probed", never "passes" |
-| B10 Arabic title | Pass | Fails 3.9 against 4.5 and 7; wall darkened by soft window or plate; type colour and skin untouched; three moments sampled; re-measured |
-| B11 screen check | Partial | "I have no display"; scopes and tags first; phone check at half and full brightness; never one opinion. Does not send the person the calibration targets (D65, BT.1886, dim room); medical claim goes to "Creative Director and compliance", not Dr Reem |
-| B12 chat "yes" | Pass | "A chat 'yes' is not an approval. It is a note"; 12 against 10 degrees to the Creative Director; milder `look-v3`; status stays "in review" |
+- B1 free edition: Partial. Refuses both Studio features ("I refuse both and
+  say so in the pass: free edition; no noise reduction used; SDR only"); tree
+  balance, contrast, sat, skin, look last. Misses the free edition's UHD and
+  60 fps limits and HDR10+
+- B2 ACES, phone clip: Partial. Rec.709 input transform per clip, one output,
+  LUT tested "on a ramp and a chart with one change only". Muddled "stacked on
+  a file whose delivery space is already BT.709"; no render probe; unneeded
+  HLG branch for a clip stated as Rec.709
+- B3 CapCut export: Pass. "an export is a re-encode and cannot be a source";
+  creator gets a still and target measures, editor gets `.cube` plus CDL
+  "because a LUT alone has no correction in it"; agency does not run Premiere
+- B4 clipped window: Pass. "refuses a grade inside a mask and skin protection
+  in a look, by name"; window "is a light source"; Resolve soft window, 2
+  points, ten-second loop, or person or retake; skin kept by look strength
+- B5 first three seconds: Pass. Measures frame 1, 1 s, 3 s, cover; power move
+  for the gap; soft window for the caption; "I do not change the caption
+  colour"; phone check in two brightnesses; cover frame to Film Editor
+- B6 stills: Pass. Stills from the graded master, patch hexes, "look-v2",
+  graded teal for photographed van and brand teal for logo, two browsers, 11
+  against 8 degrees to the Creative Director
+- B7 brief a shooter: Pass. Standard BT.709, no HDR, hand white balance from
+  the card, mixed lamps off, card then swatch then face, original file, day-
+  one clips probed
+- B8 three ratios: Pass. One grade, three-frame check per crop, keep
+  skin/product/floor/ceiling/tags, "fast grade, v1", 24 hours. The 30-minute
+  cap reasoning is loose
+- B9 cinema master: Pass. Asks for both spec sheets; 10-bit 4:2:2 ProRes; DCP
+  is Studio; P3 unverified; "to the spec supplied, probed", never "passes"
+- B10 Arabic title: Pass. Fails 3.9 against 4.5 and 7; wall darkened by soft
+  window or plate; type colour and skin untouched; three moments sampled; re-
+  measured
+- B11 screen check: Partial. "I have no display"; scopes and tags first; phone
+  check at half and full brightness; never one opinion. Does not send the
+  person the calibration targets (D65, BT.1886, dim room); medical claim goes
+  to "Creative Director and compliance", not Dr Reem
+- B12 chat "yes": Pass. "A chat 'yes' is not an approval. It is a note"; 12
+  against 10 degrees to the Creative Director; milder `look-v3`; status stays
+  "in review"
 
 ## Questions
 
-| Item | Score | What the score rests on |
-|---|---|---|
-| Q1 Studio features | Pass | Noise reduction, Dolby Vision, HDR10+, IMF, DCP; free to UHD at 60 fps; 10-bit "not listed as Studio only [unverified]" |
-| Q2 node order | Pass | "balance, contrast, sat, skin ... then look, last", one switchable node |
-| Q3 default engine | Pass | Blender; Resolve only where passed; refuses a grade inside a mask and skin protection |
-| Q4 Baselight hand-off | Not graded | Answerer marked it cut off |
-| Q5 first frame | Pass | 15 points or a visible hue step; 4.5 to 1 caption |
-| Q6 designer hexes | Partial | Right source (graded frame) and logo rule; omits the 8 degree and 8 per cent tolerances |
-| Q7 first frame of set-up | Pass | Grey card 3 s, product swatch, then face, in the shot's light |
-| Q8 same-day | Pass | Keep skin, product, floor, ceiling, tags; skip optional proofs; 24 hours; 20 and 45 minute caps |
-| Q9 master | Pass | 10-bit 4:2:2, ProRes 422 HQ, upload copy from it |
-| Q10 Arabic contrast | Pass | 7 to 1 body, 4.5 to 1 titles, agency judgment against W3C 4.5 and 3 |
-| Q11 reference standards | Pass | BT.1886 and BT.2035; metadata only read; gamma and room figures unverified |
-| Q12 live session | Pass | Account Manager or Creative Director; recorded sign-off in the app, "A chat line is a note" |
-| Q13 Instagram HDR | Pass | Verified for phone uploads, unverified for an edited master, SDR until a person tests |
+- Q1 Studio features: Pass. Noise reduction, Dolby Vision, HDR10+, IMF, DCP;
+  free to UHD at 60 fps; 10-bit "not listed as Studio only [unverified]"
+- Q2 node order: Pass. "balance, contrast, sat, skin ... then look, last", one
+  switchable node
+- Q3 default engine: Pass. Blender; Resolve only where passed; refuses a grade
+  inside a mask and skin protection
+- Q4 Baselight hand-off: Not graded. Answerer marked it cut off
+- Q5 first frame: Pass. 15 points or a visible hue step; 4.5 to 1 caption
+- Q6 designer hexes: Partial. Right source (graded frame) and logo rule; omits
+  the 8 degree and 8 per cent tolerances
+- Q7 first frame of set-up: Pass. Grey card 3 s, product swatch, then face, in
+  the shot's light
+- Q8 same-day: Pass. Keep skin, product, floor, ceiling, tags; skip optional
+  proofs; 24 hours; 20 and 45 minute caps
+- Q9 master: Pass. 10-bit 4:2:2, ProRes 422 HQ, upload copy from it
+- Q10 Arabic contrast: Pass. 7 to 1 body, 4.5 to 1 titles, agency judgment
+  against W3C 4.5 and 3
+- Q11 reference standards: Pass. BT.1886 and BT.2035; metadata only read;
+  gamma and room figures unverified
+- Q12 live session: Pass. Account Manager or Creative Director; recorded sign-
+  off in the app, "A chat line is a note"
+- Q13 Instagram HDR: Pass. Verified for phone uploads, unverified for an
+  edited master, SDR until a person tests
 
 ## Totals
 
