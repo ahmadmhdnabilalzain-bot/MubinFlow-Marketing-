@@ -177,7 +177,7 @@ the model provider (the session's own access is used until the
 build ends), Firecrawl for the app (replaces Apify, 4bu), OpenAI,
 the platforms' apps, payment, email.
 
-**BUILD IN FLIGHT (2026-12-10, 18:41 UTC).** The lead builds nothing
+**BUILD STATE (2026-12-10, 18:52 UTC).** The lead builds nothing
 (4bw); up to 15 workers run at once, checked every 5 minutes by a
 timer in the lead session (4bz). Merged into the integration branch:
 the six platform packs; every `mb-*` mastery unit and verify pass;
@@ -207,9 +207,12 @@ key, and each coverage file names the blocker. The bar evals are
 written, not yet run. HR1 (`hf-route-refresh.md`) re-routed picture
 jobs to the live Higgsfield connector catalogue; the developer route in
 `packages/media-gen/src/hf-routing.ts` lists a smaller set and is left
-as is. Running: SU1 (`su1-breakdown.md`, the owner's agent-by-agent
-comparison with a 20-year senior, in `docs/assessment/breakdown/`), SG1
-and SG2 (`shared-gaps.md`, the shared-pack gaps the bar build found).
+as is. SU1 wrote the owner's agent-by-agent comparison with a 20-year senior
+(`docs/assessment/breakdown/`): 568 of 633 bar bullets match on paper,
+12 open, 53 route to a person; 9 agents ready under review, 16 with
+named gaps, the compositor needs a person. SG1 and SG2
+(`shared-gaps.md`) closed most shared-pack gaps; pages that could not
+be read are tagged `[unverified]` in the packs. No worker is running.
 
 Open: the Blender gateway token lived only in an archived worker's
 container; rotate it and store it as a network secret for
