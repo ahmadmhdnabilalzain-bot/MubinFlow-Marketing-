@@ -87,12 +87,12 @@ These are craft judgments from practice unless tagged. [judgment]
 
 - Kling 3.0 has Standard, Pro, 4K and Turbo workflows [S33]. Take
   the lowest that reaches the destination size; 4K only when the
-  delivery ceiling needs it. Which costs more than which: read the
+  client's brief asks for it in writing. Which costs more than which: read the
   estimate, never assume. [judgment]
 - Seedance resolution is a tier, `480p` to `4k`, default `720p`
   [S15]. Take the master from
   `skills/platform-specs/delivery-ceilings.md` and the smallest tier
-  that reaches it; never 4k unless that file says so.
+  that reaches it; never 4k unless the client's brief asks for it in writing.
 - Sound: Kling 3.0 defaults native sound on; Kling O3 first and
   last frame defaults it off [S18][S20]. Seedance defaults audio on
   [S15]. Set the flag in every request; generated sound is a separate
@@ -111,5 +111,5 @@ used (continuity). [judgment]
 
 - Choosing by name recognition: a famous model on a task its guide
   does not describe.
-- Choosing 4K because it exists.
+- Choosing 4K because it exists, not because the brief asked in writing.
 - Using a text-to-video model for a product shot: see rule 3.

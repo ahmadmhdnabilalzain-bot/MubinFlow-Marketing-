@@ -26,7 +26,8 @@ Every film carries an invisible SynthID watermark [S1].
 
 - `aspect_ratio`: `16:9` (default) or `9:16`. Nothing else [S1].
 - `resolution`: `360p`, `720p` (default), `1080p` upscaled, `4k`
-  upscaled [S1]. The documentation does not give the pixel size of each
+  upscaled [S1]; never `4k` unless the client's brief asks for it in
+  writing. The documentation does not give the pixel size of each
   tier or of 9:16; measure the first file with `ffprobe` and record it
   (`omni-faults.md`).
 - `duration`: any whole second from `3s` to `15s`, default `10s`. A set

@@ -55,6 +55,8 @@ function plan(r: MarketingMediaRequest) {
   if (a.format !== "png" && a.format !== "jpg") return refuse(
     "google's page shows png and jpeg pictures only");
   const s = pickSize(a.width, a.height);
+  if (s && s.tier === "4K" && !r.fourK) return refuse(
+    "4K is made only when the client's brief asks for it in writing");
   return s ?? refuse(`google offers no size that holds ${a.width}x`
     + `${a.height} in the ratios its page lists`);
 }

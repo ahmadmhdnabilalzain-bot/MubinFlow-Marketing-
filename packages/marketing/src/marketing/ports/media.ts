@@ -19,6 +19,8 @@ export type MarketingMediaRequest = {
   component: string; kind: MarketingMediaKind;
   provider: string; model: string;
   requestSheet: string; asked: MarketingOutputProfile;
+  /** True only when the client's brief asks for 4K in writing. */
+  fourK?: boolean;
 };
 
 /** One render by the studio: nothing is bought. `source` is the file

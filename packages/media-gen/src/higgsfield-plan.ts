@@ -143,6 +143,8 @@ export function planHiggsfield(r: MarketingMediaRequest, sheet: Sheet,
   if (f.res && dims) {
     const t = tierFor(m, dims[0], dims[1]);
     if (typeof t !== "string") return t;
+    if ((tierEdge(t) ?? 0) >= 2160 && !r.fourK) return refuse(
+      "4K is made only when the client's brief asks for it in writing");
     body[f.res] = t;
   }
   if (f.ratio && dims && m.kind !== "film-picture") {
