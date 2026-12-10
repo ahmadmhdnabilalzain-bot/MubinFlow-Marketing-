@@ -49,15 +49,15 @@ Unit: HDR delivery.
   generated SDR shots.
 - Evals: scenarios 16 to 18 and their rubric entries.
 
-Verified today: the YouTube HDR page (S4). Not reachable in this
-build: BT.2100 (S17), Instagram and TikTok help pages, FFmpeg and
-Wikipedia. Those rows keep `[unverified]` or an existing source id.
+Verified on 2026-12-10: the YouTube HDR page (S4); BT.2100 (S17, in
+force as BT.2100-3, 02/2025); Meta's engineering posts on HDR Reels and
+Dolby Vision on Instagram (S21, S22); the Resolve vendor page (S16).
+Not found: an Instagram help page on HDR upload specs (the help search
+returned no HDR article), and a TikTok page on HDR (support.tiktok.com
+did not load for a search). Those rows keep `[unverified]`.
 
-To measure: Instagram and TikTok HDR behaviour on a private upload;
-BT.2100 PQ and HLG wording; HLG default on current phones; a
-phone-clip convert in the installed engine.
+To measure: Instagram and TikTok HDR behaviour on a private upload; HLG
+default on current phones; a phone-clip convert in the installed engine.
 
-Pages still to open when the network allows (read from search
-summaries only): the Meta engineering post "Bringing HDR video to
-Reels"; ITU-R BT.2100-3 PDF on itu.int; the TikTok Help Centre HDR
-page, if one exists; Instagram help on upload quality.
+Still to open: an Instagram help page on HDR upload and a TikTok page
+on HDR, if either exists.

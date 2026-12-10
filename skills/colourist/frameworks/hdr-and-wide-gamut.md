@@ -1,6 +1,6 @@
 # HDR and wide gamut
 
-Verified: 2026-12-10 (YouTube row only; other rows marked).
+Verified: 2026-12-10 (YouTube and Instagram rows; TikTok marked).
 
 Read when a source is tagged HDR, a phone clip is wide-gamut, or a
 client asks for HDR. The default for the agency's short films is SDR
@@ -79,16 +79,24 @@ YouTube (opened 2026-12-10) [S4]:
   with no per-shot control.
 - Non-HDR viewers get SDR.
 
-Instagram [unverified]: Meta's engineering post (2023) reportedly says
-phone-camera-roll HDR uploads to Reels play back in HDR, and names HLG
-and PQ as the formats. Read from a search summary, not the page. No
-Instagram help page with HDR upload specs was found. Forum reports of
-washed-out HDR Reels are anecdote. Deliver SDR until a person has
-opened the Meta post and tested privately.
+Instagram (Meta's engineering posts, opened 2026-12-10) [S21][S22]:
+- Meta lets people upload HDR video from the phone's camera roll to
+  Reels on Facebook and Instagram, and the video can play back in HDR
+  [S21].
+- The post names HLG and PQ as the formats met, with HDR10+ or Dolby
+  Vision metadata possible [S21].
+- Meta makes an SDR version for devices without HDR and tone-maps it
+  itself; early Android HDR Reels came out washed out until it did [S21].
+- Instagram for iOS keeps Dolby Vision and ambient viewing metadata from
+  iPhone HDR clips; iPhone HDR is HEVC Main 10 [S22].
+- These posts describe phone uploads. No Instagram help page with HDR
+  upload specs for an edited master was found [unverified]. Deliver SDR
+  for an edited master until a person has tested privately.
 
-TikTok [unverified]: no official TikTok page on HDR was found. A
-secondary site claims uploads are re-encoded to 8-bit 4:2:0 and HDR
-metadata is dropped. Treat as SDR only.
+TikTok [unverified]: no official TikTok page on HDR was found on
+2026-12-10; support.tiktok.com did not load for a search. A secondary
+site claims uploads are re-encoded to 8-bit 4:2:0 and HDR metadata is
+dropped. Treat as SDR only.
 
 ## HLG phone footage
 
