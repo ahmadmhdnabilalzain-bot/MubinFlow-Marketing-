@@ -46,6 +46,31 @@ Operations Manager confirms; the project manager schedules from it.
 8. Issue the confirmation. Done when the project manager confirms it can
    schedule from it.
 
+## Kick-off tasks, the operations side
+
+The account manager runs the kick-off meeting and the client-onboarding
+pack owns its agenda and script; operations supplies these tasks, all
+done before the meeting. Done when each has an owner and a tick.
+
+1. The client's project exists in the task tool with the required fields
+   (client, type, artifact id) and the statuses in the SOP.
+2. Time tracking has the client and task codes; the task id is
+   mandatory.
+3. Vault, seats and logins pass a login test; two admins named on every
+   client asset (see [access management](../frameworks/access-management.md)).
+4. The service-level sheet is signed and attached (see
+   [client service levels](client-service-levels.md)); the escalation
+   path has names and backups.
+5. The change log and the scope line are open for the client (see
+   [scope and change orders](scope-and-change-orders.md)); the hours sold
+   are entered as the burn baseline.
+6. Backups named for each workflow; SOPs for the client's recurring tasks
+   exist or are scheduled.
+7. First `ops-review` date and first review of hours-sold ratio set (day
+   30).
+8. The exit path exists from day one: the asset inventory starts now
+   (see [client offboarding](client-offboarding.md)).
+
 ## Decision points
 
 - Load over 80 per cent and no fix: recommend a later start or a

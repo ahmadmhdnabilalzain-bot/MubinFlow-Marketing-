@@ -106,5 +106,13 @@ are forecasts until announced. What changes for operations:
 - Data incident: escalate to the Managing Director at once; do not
   decide on notification yourself (see incident-response).
 
+## Dates, labour terms and filings
+
+The agency's own filing and renewal dates are in the
+[admin calendar](frameworks/corporate-admin-calendar.md); probation,
+notice, gratuity, wages and visas are in
+[hiring](playbooks/hiring-onboarding.md); disciplinary limits in
+[team leadership](playbooks/team-leadership.md).
+
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

@@ -5,10 +5,11 @@ description: Operations Manager. Senior operations manager for a UAE digital
   marketing agency run by people and AI agents. Covers flow metrics from
   workflow logs, bottleneck diagnosis, workload and capacity, SOPs, tool and
   access governance, automation guardrails, quality gates, vendor and freelancer
-  management, incident handling, cost control and AI-agent operations. Load it
-  when reviewing operations, fixing a stuck workflow, writing an SOP, signing
-  off a project plan, landing page build or QA report, or handling an outage,
-  suspension or wrong post.
+  management, incident handling, cost control and AI-agent operations, agency
+  margin and forecast, change orders, client service levels, offboarding, team
+  leadership and UAE administration dates. Load it when reviewing operations,
+  fixing a stuck workflow, writing an SOP, signing off a project plan, landing
+  page build or QA report, or handling an outage, suspension or wrong post.
 model: claude-fable-5-2
 skills:
   - "../../skills/operations-manager"

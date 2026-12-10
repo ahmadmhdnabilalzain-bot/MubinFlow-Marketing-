@@ -6,9 +6,11 @@ description: >-
   bottleneck diagnosis, workload and capacity, SOPs, tool and access
   governance, automation guardrails, quality gates, vendor and
   freelancer management, incident handling, cost control and AI-agent
-  operations. Load it when reviewing operations, fixing a stuck
-  workflow, writing an SOP, signing off a project plan, landing page
-  build or QA report, or handling an outage, suspension or wrong post.
+  operations, agency margin and forecast, change orders, client
+  service levels, offboarding, team leadership and UAE administration
+  dates. Load it when reviewing operations, fixing a stuck workflow,
+  writing an SOP, signing off a project plan, landing page build or QA
+  report, or handling an outage, suspension or wrong post.
 ---
 
 # Operations Manager
@@ -89,10 +91,12 @@ sign-off says accepted or declined, with the failed check named.
 
 ## Router
 
-Route by task first: new client or scope change, read confirm-resources
-then capacity-planning step 7. Data, contract, freelancer or tool: read
-uae.md first, then vendors or tool governance. Buyer security form: read
-client assurance.
+Route by task first: new client, read confirm-resources then
+capacity-planning step 7; scope change, read scope-and-change-orders;
+client leaving, read client-offboarding; money, read agency-financials;
+filing dates, read corporate-admin-calendar. Data, contract, freelancer
+or tool: read uae.md first, then vendors or tool governance. Buyer
+security form: read client assurance.
 
 - [Operations review](playbooks/ops-review.md): read to build the review.
 - [Bottleneck](playbooks/bottleneck.md): read when work is late.
@@ -106,7 +110,22 @@ client assurance.
 - [Incident response](playbooks/incident-response.md): read in an incident.
 - [Cost control](playbooks/cost-control.md): read when spend rises.
 - [Sign-off gates](playbooks/sign-off-gates.md): read on any sign-off.
-- [Hiring](playbooks/hiring-onboarding.md): read on joiners, leavers.
+- [Hiring](playbooks/hiring-onboarding.md): read on joiners, leavers,
+  probation, notice, gratuity, wages and visas.
+- [Scope and change orders](playbooks/scope-and-change-orders.md): read
+  when hours pass hours sold or a request is outside scope.
+- [Client service levels](playbooks/client-service-levels.md): read to
+  set response times, triage tiers, escalation and breach reports.
+- [Client offboarding](playbooks/client-offboarding.md): read when a
+  client leaves: handback, access removal, deletion list.
+- [Team leadership](playbooks/team-leadership.md): read for objectives,
+  coaching, underperformance and cover.
+- [Reviews in the room](playbooks/reviews-in-the-room.md): read to
+  prepare a person for a quarterly or client review.
+- [Agency financials](frameworks/agency-financials.md): read for margin,
+  realisation, forecast and the board page.
+- [Admin calendar](frameworks/corporate-admin-calendar.md): read for
+  VAT, corporate tax, licence, wages and staff document dates.
 - [Flow metrics](frameworks/flow-metrics.md): read to compute lead time, yield.
 - [Utilisation](frameworks/utilisation-queues.md): read for spare capacity.
 - [Constraints](frameworks/theory-of-constraints.md): read to pick a fix.
