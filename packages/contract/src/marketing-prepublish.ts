@@ -62,3 +62,7 @@ export const MarketingPrepublishResult = z.strictObject({
 });
 export type MarketingPrepublishResult =
   z.infer<typeof MarketingPrepublishResult>;
+export type MarketingPrepublishSizing =
+  z.infer<typeof MarketingPrepublishSizing>;
+export type MarketingPrepublishFinding =
+  z.infer<typeof MarketingPrepublishFinding>;
