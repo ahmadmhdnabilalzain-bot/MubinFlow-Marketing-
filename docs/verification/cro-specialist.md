@@ -104,3 +104,25 @@ and Tharwa fixture clients; 2 checklists; `uae.md`; `tools.md`;
   events are copied from the measurement plan by its names.
 - VAT display is written as the agency's working rule with a link to the
   compliance pack's consumer protection file.
+
+## Mastery build (2026-12-10)
+
+Branch `claude/mb-cro-specialist`. Five units added.
+
+- Visitors from AI answers and agents: `playbooks/ai-referred-visitors.md`.
+- Small-scale personalisation with a held-out control:
+  `playbooks/small-scale-personalisation.md`.
+- Session replay under the data law:
+  `frameworks/session-replay-and-privacy.md`.
+- Arabic and RTL evidence graded against practice:
+  `frameworks/arabic-rtl-evidence.md`.
+- Wallet and buy-now-pay-later test library:
+  `frameworks/wallet-and-bnpl-tests.md`.
+- Evals: scenarios 13 to 17 and their rubric entries.
+- Sources S81 to S94 added; S33 reused.
+
+Still to measure: every wallet and pay-later test result; the
+personalisation holdout sizes on a real client; the AI segment on a
+client's own analytics; Arabic page experiments. A second source for
+the claim that independent studies find a small AI conversion gap was
+not opened.

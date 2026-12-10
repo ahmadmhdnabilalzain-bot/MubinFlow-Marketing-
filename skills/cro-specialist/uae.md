@@ -140,3 +140,6 @@ specific to conversion craft.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
+
+Evidence grades for Arabic and RTL claims:
+[Arabic and RTL evidence](frameworks/arabic-rtl-evidence.md).

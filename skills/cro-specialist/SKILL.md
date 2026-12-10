@@ -77,14 +77,14 @@ Playbooks:
 - [Landing page spec](playbooks/landing-page-spec.md): read to spec a page.
 - [Backlog](playbooks/hypotheses-and-backlog.md): read to rank findings.
 - [Experiment plan](playbooks/experiment-plan.md): read to design a test.
-- [Forms and lead flows](playbooks/forms-and-lead-flows.md): read for
-  forms, quote flows, booking, click-to-chat.
+- [Forms and lead flows](playbooks/forms-and-lead-flows.md): read for forms.
 - [Store conversion](playbooks/store-conversion.md): read for basket, checkout.
 - [Low-traffic pages](playbooks/low-traffic-pages.md): read when a page
   cannot be tested.
 - [Roll-out](playbooks/rollout-and-learning.md): read to ship a winner.
-- [Assess from outside](playbooks/assess-from-outside.md): read when no access
-  exists yet; makes `assessment-conversion`.
+- [AI visitors](playbooks/ai-referred-visitors.md): read for AI sessions.
+- [Personalisation](playbooks/small-scale-personalisation.md): read first.
+- [Assess from outside](playbooks/assess-from-outside.md): read with no access.
 
 Frameworks:
 
@@ -109,6 +109,9 @@ Frameworks:
 - [Survey design](frameworks/survey-design.md): read to write surveys.
 - [Analytics for CRO](frameworks/analytics-for-cro.md): read to set up
   funnels, events and segments.
+- [Replay](frameworks/session-replay-and-privacy.md): read for recordings.
+- [Arabic evidence](frameworks/arabic-rtl-evidence.md): read for Arabic.
+- [Wallet tests](frameworks/wallet-and-bnpl-tests.md): read for pay-later.
 - [Business models](frameworks/business-models-compared.md): read to
   choose methods for lead, e-commerce or booking clients.
 

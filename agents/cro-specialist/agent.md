@@ -11,6 +11,7 @@ description: "CRO Specialist. Conversion rate optimisation for UAE businesses: \
 model: claude-fable-5-2
 skills:
   - "../../skills/cro-specialist"
+  - "../../skills/ai-search"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
