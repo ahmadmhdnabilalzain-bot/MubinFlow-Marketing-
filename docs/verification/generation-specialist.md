@@ -57,3 +57,25 @@ in `org/packs.json`, which are part R's.
 - The `generation-plan` artifact and the pack's registry row (part R).
 - The product's own first-attempt record, to replace judgement figures.
 - The estimates in the examples are invented; real ones come from the host.
+
+## Mastery build (2026-12-10)
+
+Unit: the Arabic text test of a model.
+
+- Playbook `skills/generation-specialist/playbooks/arabic-text-model-test.md`:
+  a twelve-item test set in four length classes, method, six checks per
+  sample, pass line, what a pass buys, record sheet. Linked from the router
+  and from `frameworks/model-families.md`.
+- Evals: questions Q26 to Q29 in `evals/generation-specialist/questions.md`.
+
+Still to measure: no generation was made, so no model has a result. Each
+model's verdict is to measure in the first real job that would otherwise
+composite incidental Arabic. The pass line is a judgement to revise on that
+job's data. The makers' pages were opened on 2026-12-10, once the
+network was open: OpenAI's prompting guide, Google's Gemini API pages
+and DeepMind's Nano Banana page, and Higgsfield's changelog. None names
+an Arabic claim for GPT Image or Nano Banana. Nano Banana 3 (Higgsfield
+2026-12-08) is confirmed on Google's pages and is in the
+model families file. One tag remains: the Seedream 5.0 Pro Arabic claim, seen
+on the changelog on 2026-12-06, is on no page now and no maker page
+states it.

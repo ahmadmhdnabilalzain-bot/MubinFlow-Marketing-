@@ -85,6 +85,8 @@ Playbooks:
 - [Bilingual](playbooks/review-bilingual-equivalence.md):
   read when two languages must match.
 - [Titles](playbooks/review-titles-and-graphics.md): read Arabic is on screen.
+- [Lettering in motion](playbooks/review-lettering-and-subtitles-in-motion.md):
+  read when Arabic moves or is subtitled.
 - [Voice script](playbooks/review-voice-script.md): read before speech is made.
 - [Generated speech](playbooks/review-generated-speech.md):
   read when a transcript arrives.

@@ -107,8 +107,9 @@ Playbooks, one per job:
   read when an attempt is refused.
 - [Queues and limits](playbooks/queues-and-limits.md):
   read when the interface waits.
-- [Audit first attempts](playbooks/audit-first-attempt.md):
-  read monthly or on a fall.
+- [Audit first attempts](playbooks/audit-first-attempt.md): read monthly.
+- [Arabic text test](playbooks/arabic-text-model-test.md):
+  read before trusting a model with Arabic text.
 Frameworks:
 
 - [Model families](frameworks/model-families.md):

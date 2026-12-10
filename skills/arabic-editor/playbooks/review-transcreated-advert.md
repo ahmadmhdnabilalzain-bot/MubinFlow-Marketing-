@@ -26,8 +26,8 @@ adapted from an English advert, in a `copy-deliverable` or a
    Arabic can run longer or shorter than the English string. [S10] A
    headline cut to fit may lose its verb: read it again after cutting.
 4. **Check the policy wording** against the platform's own pages for
-   Google, Meta and TikTok [S12][S25][S26] (the last two did not open
-   when this pack was written, so their wording is [unverified]) and
+   Google, Meta and TikTok [S12][S25][S26] (TikTok's page did not render
+   when read on 2026-12-10, so its wording is [unverified]) and
    the sheet: spelling and grammar accepted, punctuation used for its
    purpose, no phone number in the advert text, no claim the sector
    words forbid. [S12] Done when each asset is ticked against each.

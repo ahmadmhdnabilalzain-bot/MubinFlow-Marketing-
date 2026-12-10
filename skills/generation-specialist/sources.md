@@ -3,13 +3,14 @@
 Every source below was opened and read on 2026-12-06. S1, S3 to S5, S7 to
 S26 were opened again on 2026-12-07 and the statements the pack takes from
 them were compared with the pages; S2, S6 and S27 were not opened again.
+S1, S24 and S28 to S30 were opened on 2026-12-10.
 
 ## S1
 - title: OpenAI image prompting guide, GPT-Image-2.6
 - publisher: OpenAI Developers
 - url: https://developers.openai.com/api/docs/guides/image-prompting
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
 - supports: GPT-Image-2.6 variants, parameters, prompting rules, edits
 
@@ -219,10 +220,12 @@ them were compared with the pages; S2, S6 and S27 were not opened again.
 - publisher: Higgsfield Creator Hub changelog
 - url: https://higgsfield.ai/creator-hub/changelog
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
 - supports: launch notes: Nano Banana 2.1, GPT Image 2.6, Seedance 2.5;
   regions (Seedance not offered in the US); Seedream 5.0 Pro Arabic claim
+  (on the 2026-12-06 read only); Nano Banana 3 entry of 2026-12-08;
+  Kling Image 4.0 text entry
 
 ## S25
 - title: Seedance 2.5 on Higgsfield
@@ -250,3 +253,33 @@ them were compared with the pages; S2, S6 and S27 were not opened again.
 - retrieved: 2026-12-06
 - tier: P
 - supports: source priority: absence from the API docs proves nothing
+
+## S28
+- title: Gemini Nano Banana 3
+- publisher: Google AI for Developers, Gemini API
+- url: https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: model code, 1K to 8K output, thinking levels, alpha
+  transparency, layers, layered SVG; no language claim for text
+
+## S29
+- title: Image generation with Gemini
+- publisher: Google AI for Developers, Gemini API
+- url: https://ai.google.dev/gemini-api/docs/image-generation
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Nano Banana 3 listed as the latest model; text rendering
+  described as legible stylised text, with no language named
+
+## S30
+- title: Nano Banana
+- publisher: Google DeepMind
+- url: https://deepmind.google/models/nano-banana/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Nano Banana 3 named the maker's best and most precise image
+  model; model family list
