@@ -33,9 +33,9 @@ const at = (s: { safeParse(v: unknown): any }, v: unknown) =>
 describe("MARKETING_TOOLS", () => {
   it("names the tools, each with an input and a description", () => {
     expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
-      "ad_build", "alarm_answer", "artifact_read", "artifact_submit",
-      "brand_kit", "comment_moderate", "escalate", "film_finish",
-      "hour_to_post",
+      "ad_build", "ad_math", "alarm_answer", "artifact_read",
+      "artifact_submit", "brand_kit", "comment_moderate", "escalate",
+      "film_finish", "hour_to_post",
       "intake_read", "learning_note", "media_make", "media_render",
       "message_send", "platform_read", "public_read", "release_request",
       "reply_send", "review_record", "signoff_decide", "site_look",
