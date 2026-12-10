@@ -44,6 +44,8 @@ Verified: 2026-12-10. Pages: [S12][S3][S6][S1][S10].
 - SynthID is not a public label. Where a platform, a client contract or
   the law requires a visible or declared "AI-generated" label, add it
   yourself; the UAE and platform rules sit in `../compliance/SKILL.md`.
+- What the mark proves, who can check it and what it survives:
+  `synthid.md`. Speech and music carry an audio mark too.
 - Re-encoding, cropping and heavy grading may weaken a watermark; the
   pages read give no figure. Keep the original file with its
   interaction id as provenance [judgment].

@@ -58,6 +58,9 @@ The viewer sends `thinking_level: medium` and `max_output_tokens`
 8,192, so thinking cannot pass the allowance the estimate assumes
 (thinking tokens bill as output [S26]). A host may lower the level for
 easy questions; the chosen level is not yet written to the record.
+`thinking-and-output.md` recommends a cap of 16,384 output tokens
+until measured, low for one-fact checks and never xhigh; raising the
+viewer's cap, and its estimate with it, is a later code unit.
 
 ## Film (`google-film.ts`)
 
