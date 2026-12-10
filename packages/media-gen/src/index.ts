@@ -195,3 +195,11 @@ async function store(o: GeneratingMediaOptions, client: string,
   return marketingOk({ result: put.ref, actualCost: made.cost, ...extras });
 }
 export * from "./prompt-index";
+export * from "./lock-types";
+export {
+  addDraft, isLocked, latest, lockAsset, newState, versionsOf,
+} from "./lock-registry";
+export type { Registry } from "./lock-registry";
+export { judgeStress, stressPlan } from "./lock-stress";
+export { lockGate } from "./lock-gate";
+export type { GateOut } from "./lock-gate";
