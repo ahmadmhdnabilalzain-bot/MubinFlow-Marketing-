@@ -1,0 +1,77 @@
+ROLE: WORKER
+
+# Brief: learn from Higgsfield's public samples (HS1)
+
+The owner: Higgsfield's website shows very good generated samples for
+film, animation, motion graphics and pictures. Study them with our
+own eyes (Gemini) and turn what makes them good into rules our agents
+follow, so our first generation passes (4de: 90% first time).
+
+## Goal
+
+For each media type (film, animation, motion graphics, pictures),
+find what the best public samples on higgsfield.ai do, which model or
+preset made them, and the prompt where the page shows it; then write
+the patterns and quality bars into the packs.
+
+Done when:
+- at least 60 samples are viewed and scored, at least 12 per media
+  type, across the model, preset and community or explore pages;
+- each sample has a row: link, media type, model or preset, prompt if
+  shown, what Gemini saw (camera, motion, light, subject held, text,
+  faults), and a score against our own bar;
+- the patterns are written into the packs as below, with evals.
+
+## How
+
+- Read the pages with the pre-installed Chromium through Playwright
+  (`require('playwright')`, `chromium.launch()`); the pages render with
+  JavaScript. Public pages only: no sign-in, no account, no paid
+  generation (4cn, 4cy).
+- View each sample with Gemini through the relay as in other briefs:
+  `POST <relay>/generativelanguage.googleapis.com/v1beta/models/
+  <model>:generateContent` with curl. Use the flash model; medium
+  media resolution for films so motion faults show. Spending cap for
+  the whole unit: USD 5; log each call's cost.
+- Download a sample only to a scratch folder for viewing; never commit
+  a picture, film or frame. The repository keeps links and our words.
+- Prompts shown on a page: record them as found, with the link, in the
+  benchmark file only; in the packs write the pattern in our words.
+- Compare with our picks in `docs/benchmarks/best-tools-2.md` and the
+  routes in `docs/benchmarks/routes/`. Where the samples suggest a
+  different best model for a kind of piece, say so in your report with
+  the evidence; do not change routing code.
+
+## Files
+
+In scope (new files unless named):
+- `docs/benchmarks/higgsfield-samples.md` (summary and method) and
+  `docs/benchmarks/higgsfield-samples-<type>.md`, one per media type.
+- `skills/generation-specialist/frameworks/sample-patterns.md`: prompt
+  and shot patterns by piece type, with the quality bar each sample
+  set implies.
+- `skills/motion-design/sample-patterns.md`: the same for animation
+  and motion graphics.
+- One router line in each of those two `SKILL.md` files pointing to
+  the new file; add to their `sources.md`.
+- `evals/generation-specialist/scenarios-hs.md` and `rubric-hs.md`,
+  `evals/motion-design/scenarios-hs.md` and `rubric-hs.md`: at least 5
+  scenarios each, testing that the agent applies the patterns.
+
+Out of scope: every other file, all code, routing data.
+
+## Rules
+
+`CLAUDE.md` rules: lines at most 80 characters, British spelling, no
+client names, no claim of compliance. Name real people only as the
+page names them, and never imply one endorses us. Checks:
+`node tools/check-lines.mjs`, `node tools/validate-pack.mjs
+skills/generation-specialist`, the same for `skills/motion-design`,
+`npm run -s gen:check`, `node --test tools/*.test.mjs`.
+
+## Time, branch and report
+
+120 minutes. Branch `claude/hs1-samples`; push only there; no pull
+request. Report to the lead with `send_message` to the session named
+in your first message: samples viewed by type, the strongest patterns,
+any disagreement with our model picks, Gemini spend, checks run.
