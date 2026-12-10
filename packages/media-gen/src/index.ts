@@ -203,3 +203,9 @@ export { memoryHookStore, receiveHook, settleOnce } from "./hook-receive";
 export type {
   HookConfig, HookReply, HookStore, Settle, Settled,
 } from "./hook-receive";
+export { classify, retryAfterMs } from "./fault-classify";
+export { Breakers } from "./fault-breaker";
+export { backoffMs, callOnce, callRead } from "./fault-retry";
+export { guardedRead } from "./fault-guard";
+export { FAULT_ACTIONS, FAULT_KINDS, faultSchema } from "./fault-types";
+export type { Fault, FaultAction, FaultKind } from "./fault-types";
