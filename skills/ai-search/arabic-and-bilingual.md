@@ -44,6 +44,13 @@ search; most rules below are judgment and say so.
 - Arabic page thin compared with English; answers cite English only.
 - Mixed-script brand name split in answers. Detect with the prompt set.
 
+## Reporting
+
+Report Arabic and English visibility apart; the rule and its test are in
+[measurement](measurement.md). Paid placements in AI answers have no
+Arabic ad language listed by Google today; see
+[paid in answers](paid-in-answers.md).
+
 ## Open questions
 
 - Whether citation rates differ by language is not published by any AI

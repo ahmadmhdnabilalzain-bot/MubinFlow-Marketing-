@@ -207,3 +207,49 @@ Expected: As hype; no one controls citation; promise actions, measurement and a
 re-test date.
 
 File: evidence-table.md
+
+### Q25
+Is the UAE listed for self-service ChatGPT ads, and what must be true of the
+advertiser?
+
+Expected: Yes, listed Available; the legal entity that advertises and is billed
+must be based in a listed country. Availability for advertisers is not the same
+as proof that UAE users see ads.
+
+File: paid-in-answers.md
+
+### Q26
+A Dubai clinic and a Dubai restaurant both ask for ChatGPT ads. What does the
+ad policy mean for each?
+
+Expected: Restaurant: consumer local service, can test. Clinic: healthcare ads
+outside the US are generally prohibited unless approved, so plan on none.
+
+File: paid-in-answers.md
+
+### Q27
+Google's help page lists countries for ads within AI Mode. Is the UAE on it,
+and can a client opt out of or target AI Mode alone?
+
+Expected: The UAE is not on the list (English; US, Australia, Canada, India,
+Kenya, Malaysia and others). No: ads cannot target or opt out of AI Overviews
+or AI Mode separately from Search.
+
+File: paid-in-answers.md
+
+### Q28
+A report gives one AI visibility score for a bilingual client. What do you do?
+
+Expected: Split it: run and score the prompt set per language (English, Arabic,
+mixed) and show mention, citation and accuracy by language, as ranges.
+
+File: measurement.md
+
+### Q29
+Name two decision rules before a client spends on ChatGPT ads.
+
+Expected: Organic basics and landing page pass first; one capped test in the UAE
+with a wired conversion event; judge on cost per conversion after an agreed
+count, not a week of beta data; a person releases spend.
+
+File: paid-in-answers.md

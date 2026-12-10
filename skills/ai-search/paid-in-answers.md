@@ -1,0 +1,158 @@
+# Paid placements in AI answers
+
+Verified: 2026-12-10. Ads inside AI answers are a beta market that
+changes by the month. Open the owner's page before quoting any
+country, format or limit. Organic work (the other files here) and paid
+work are separate: neither buys the other.
+
+## The one-line position
+
+Paid placement in an AI answer is a test line for a client with a clean
+tracked landing page and a person who can release spend, not a
+substitute for being citable. ChatGPT is open to UAE advertisers today;
+Google's ads inside AI Mode and AI Overviews are not listed for the UAE;
+Bing and Copilot are unconfirmed for the UAE [S43][S49][unverified].
+
+## ChatGPT ads
+
+What is documented:
+
+- Ad testing began in the United States on 9 February 2026; ads show
+  to Free and Go users, not to Plus, Pro, Business, Enterprise or Edu
+  accounts, and not to accounts identified as under 18 [S42].
+- OpenAI announced on 21 October 2026 that ads were available in 89
+  countries, and reported more than 100,000 advertisers since launch
+  [S44]. The same page says availability continues to evolve [S42].
+- The United Arab Emirates is listed "Available" for self-service Ads
+  Manager. The legal entity that advertises and is billed must be
+  based in a listed country [S43]. A UAE company therefore qualifies;
+  a client billed through an agency in an unlisted country does not.
+- The product is in beta. Ads Manager supports campaign creation,
+  billing, reporting, conversion measurement and CPC bidding; delivery
+  and spend may fluctuate as OpenAI changes systems [S45].
+- Buying options: views (CPM), clicks (CPC), and conversion-optimised
+  campaigns billed per valid click or per thousand impressions [S46].
+  The minimum daily budget for an AED billing account is AED 65 [S46].
+- Ads sit below the answer and are labelled; OpenAI says ads do not
+  influence the answer and advertisers cannot rank or alter it [S42].
+- Ads are picked on conversation context, the landing page, copy,
+  advertiser context hints and targeting, and bids; personalisation
+  can add signals from past chats and memory if the user allows it
+  [S42][S46]. Advertisers get aggregate views and clicks, not chats
+  [S42].
+- No ad appears near sensitive topics such as personal health, mental
+  health or politics, and not in Temporary Chats [S42].
+- New self-serve accounts may be limited to their home country at
+  first; broader reach depends on account history, and OpenAI will not
+  say how much spend that takes [S46].
+- Country targeting is set per campaign and can be narrowed by region,
+  city or postal code where the picker lists it; product-feed
+  campaigns target at country level only [S46][S48]. Whether Emirates
+  or Dubai appear as targetable locations: open the picker [unverified].
+
+What the policy says (updated 9 December 2026) [S47]:
+
+- Launch categories are consumer: lifestyle and household goods, local
+  services, travel and experiences, digital products and education.
+- Disallowed: alcohol and tobacco, adult content, real-money gambling
+  (casino travel and lodging excepted), political ads, and ads for
+  individual job listings or housing rentals and sales.
+- Financial, legal and healthcare ads outside the United States are
+  currently prohibited unless OpenAI approves them. Check the live
+  policy per client: a clinic, bank, broker or law firm should plan on
+  no ChatGPT ads until approved [S47].
+- Creative, copy and landing page are all reviewed, and the destination
+  must stay in policy (a food delivery ad may not link to alcohol).
+
+Consequence for UAE sectors [judgment]: restaurants, retail, travel,
+education, consumer apps and local services can test; property agents
+cannot advertise individual listings, so a brand or portal-level ad is
+the only shape; clinics, banks and brokers wait.
+
+What is not published: ad language rules for Arabic, UAE-user
+delivery volume, benchmark costs. OpenAI says it has no cross-industry
+performance benchmarks yet [S45]. Do not quote a UAE price, reach or
+conversion figure to a client.
+
+## Google: ads in AI Overviews and AI Mode
+
+- Existing Search, Shopping and Performance Max campaigns are eligible
+  automatically; text and Shopping ads can appear within the AI answer,
+  and you cannot target or opt out of AI Overviews or AI Mode on their
+  own. Their results are inside the normal campaign and search-terms
+  reports, not a separate line [S49].
+- Ads above or below AI Overviews run in all 200-plus countries where
+  AI Overviews are available. Ads within AI Overviews and AI Mode are
+  listed, in English, for the United States, Australia, Canada, India,
+  Indonesia (AI Overviews only), Kenya, Malaysia, New Zealand, Nigeria,
+  Pakistan (text only), the Philippines and Singapore [S49]. The UAE
+  is not on that list, and no Arabic is listed [S49].
+- On 28 October 2026 Google named further 2026 expansion to Brazil,
+  Mexico and the United Kingdom; the UAE is not named [S50].
+- Buying ads does not change organic AI answers, and organic citation
+  does not change ad eligibility [S49].
+
+Action for a UAE client: keep Search, Shopping and Performance Max
+healthy, because they are what Google will serve if inventory opens.
+Re-check the Google help page each quarter [S49][judgment]. Never
+promise a client a position in AI Mode.
+
+## Bing and Copilot
+
+Microsoft Advertising sells Performance Max and Search inventory, and
+trade reports describe ads beside AI answers on Bing and in Copilot.
+I could not open a Microsoft page that lists markets for these
+placements, so the UAE status is unconfirmed [unverified]. Bing is
+a small share of UAE search page views (see [media and
+platforms](../uae-market/media-platforms.md)), so it is a footnote: ask the Microsoft account contact in writing before any
+budget is planned [judgment].
+
+## Decision rules [judgment]
+
+1. Spend on paid answers only after the organic basics pass the
+   [audit](playbooks/audit.md); a slow or blocked landing page wastes
+   every click.
+2. Start with ChatGPT only for categories its policy accepts, on one
+   campaign, a small capped daily budget, one country (the UAE) and a
+   conversion event wired to the client's analytics.
+3. Judge on cost per conversion against search on the same product, not
+   on click rate. Read results after a fixed number of conversions the
+   client agrees in advance; with beta delivery swings, a week is not a
+   verdict [S45].
+4. Do not bid on an AI-answer placement to fix a wrong fact; use the
+   [wrong facts playbook](playbooks/wrong-facts.md).
+5. A person releases every budget, campaign and creative; the agent
+   drafts and prepares only.
+
+## Measurement
+
+- ChatGPT: use the Measurement Pixel or Conversions API; reports show
+  views, clicks and conversions, not conversation text [S42][S45].
+- Tag landing URLs with the measurement pack's UTM convention and keep
+  paid visits apart from organic AI referrals, or the organic count is
+  inflated: see [measurement](../measurement/SKILL.md).
+- Google: no AI-only line exists; compare search-terms reports for long
+  conversational queries and report them as such [S49].
+- Log the test in the client's record sheet: dates, budget, conversions,
+  cost, policy decisions, and the date of the next re-check.
+
+## Compliance pointer
+
+Ad content, claims, endorsements and permits are the `compliance`
+pack's. Paid placement does not change them. See
+[compliance](../compliance/SKILL.md) for advertiser permits, consumer
+claims and platform ad policies; a health, finance or property claim
+must pass there and under the platform's policy [S47].
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.
+
+## Failure modes
+
+- Quoting the 89-country count as if every user in each country sees
+  ads: availability for advertisers and delivery to users are separate
+  facts [S43][S42].
+- Reading Google's "200 countries" line as ads inside AI Mode; it is
+  for ads above or below AI Overviews [S49].
+- Letting an agency's billing entity sit outside a listed country [S43].
+- Property or clinic ads rejected at review after creative spend [S47].
