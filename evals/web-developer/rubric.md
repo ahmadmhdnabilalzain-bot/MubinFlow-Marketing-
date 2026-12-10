@@ -169,8 +169,9 @@ at least 2.5.
   seconds because Salla waits about 30 seconds and retries three times
   about five minutes apart, which creates duplicates, so queue and
   deduplicate by order id; verify the signature with a timing-safe
-  compare; polling every five seconds breaches the Pro limit of 360 a
-  minute at peak, use webhooks; `Retry-After` handling; token and
+  compare; polling every five seconds is about 12 calls a minute, far
+  inside the 360 limit, so mark it as waste to remove (it risks bursts),
+  not a breach; use webhooks; `Retry-After` handling; token and
   call budget in the hand-over notes (`playbooks/salla-and-zid.md`).
 
 ## Scenario 15: GTM on a Wix site
