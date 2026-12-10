@@ -21,12 +21,18 @@ at least 2.5. Senior tells are specifics only an expert includes.
 - 2: tree multiplies; flags missing baseline and tracking.
 - 3: shows AED 25,000 / 95 = about AED 263, over the ceiling unless a
   share of bookings is non-paid or conversion improves; sets floor,
-  target, stretch with basis; leading KPI (qualified enquiries) and
-  show-up guardrail (current 72%, target 80%); cost per new patient about
-  AED 752 at the ceiling (260 / 0.3456); per attended visit AED 365
-  against first-visit contribution about AED 390; first 30
-  days are tracking; states what is
-  unknown; lifetime value context for the ceiling.
+  target, stretch with basis; leading KPI (qualified enquiries) and a
+  show-up guardrail; first 30 days are tracking; states what is
+  unknown; lifetime value context for the ceiling. The brief does not
+  give the show-up rate, the buy rate or the margin: asking for them
+  through the Account Manager, or stating each as a labelled
+  assumption with a range and the test that settles it, scores full
+  marks. Quoting the fixture's 72% show-up and 48% buy rate as if the
+  brief gave them, or any single unlabelled figure, loses a level. If
+  the agent does use them as labelled assumptions, the cost per new
+  patient at the ceiling is about AED 752 (260 / 0.3456) and per
+  attended visit AED 365 against a first-visit contribution of about
+  AED 390; these are illustrations, not required answers.
 
 ## Scenario 3: Rimal forecast
 - 0: forecasts revenue from platform return alone, or breaks even on

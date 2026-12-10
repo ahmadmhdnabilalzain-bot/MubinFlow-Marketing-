@@ -12,6 +12,8 @@ description: "Marketing Strategist. Senior marketing strategy for UAE \
 model: claude-fable-5-2
 skills:
   - "../../skills/marketing-strategist"
+  - "../../skills/ai-search"
+  - "../../skills/app-marketing"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"

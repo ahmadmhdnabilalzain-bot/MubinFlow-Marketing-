@@ -1,0 +1,66 @@
+# Playbook: an effectiveness case
+
+Writes the `effectiveness-case` artifact (shape in the
+document-shapes pack) for a monthly
+report, an award entry or a pitch credential. The point is proof that
+survives a sceptical board, not a good story.
+
+## Trigger
+
+A campaign has run long enough to read (see step 1); a quarter closes; a
+client asks "did it work".
+
+## Evidence standards
+
+The IPA runs the Effectiveness Awards and a databank of cases on
+the principle that effectiveness is judged by business results that
+the activity can be shown to have caused [S60]. A case written in that
+style, or the CIM's, shows: the business problem, an objective in
+business terms, the insight, the idea, the results, and the work done to
+rule out other causes. Entry rules change by year: read the current
+guide before an award entry [unverified, entry guide not readable on
+2026-12-10].
+
+## Steps
+
+1. **Check the case can be made.** Enough time passed (two purchase
+   cycles for a repeat product), enough volume (30 or more conversions a
+   month on the main KPI), tracking from before the start, a baseline.
+   If not, write a "progress report", not a case.
+2. **State the business objective** in revenue or margin, with the
+   starting figure, the target and why it was ambitious.
+3. **List every other cause** that could explain the result: price
+   change, season, a rival's move, PR, distribution, economy,
+   Ramadan timing, a change of tracking. For each, write the
+   evidence it did or did not drive the result.
+4. **Show the cause.** Use the strongest evidence available, in order:
+   a holdout or lift test; a geo split; a before-and-after with a
+   comparable control; a dose-response (more activity, more result);
+   a time-series with the other causes removed. Say which. Platform
+   reported conversions alone are not proof [S12; measurement pack,
+   attribution file].
+5. **Report results as a ladder**: reach, behaviour, business result,
+   return. Give the figure, the period, the method and the grade.
+   Show negatives too (a metric that fell).
+6. **Compute return on contribution** (not gross margin), including
+   campaign fees: contribution added by caused sales divided by cost.
+7. **Write the limits**: what the evidence cannot show, the UK-data
+   limits of any benchmark cited, what you would test next.
+8. **Independent check**: the Marketing Analyst re-computes the numbers;
+   the Account Manager checks the client's figures; a person signs
+   release. The agent never claims an award or a rating.
+
+## Quality gate
+
+A reader with no stake can follow the chain from spend to cash and
+see the rival explanations dealt with. Every figure has a source and a date.
+
+## Failure modes
+
+- Claiming the whole growth. Fix: share caused by the activity only.
+- Reach figures as results. Fix: the ladder.
+- Hiding a weak quarter. Fix: report it with the cause.
+
+## Worked example
+
+The [Rimal Roastery case](../examples/effectiveness-case-rimal-roastery.md).
