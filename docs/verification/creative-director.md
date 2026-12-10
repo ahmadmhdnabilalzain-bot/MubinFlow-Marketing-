@@ -83,15 +83,18 @@ Coverage map:
 - Evening posting rhythm: phases framework (slots), image framework
   (food by clock).
 
+Verified 2026-12-10 (V-research): System1 Star, Spike and Fluency
+definitions [S52]; the IPA page states the report's subject but no
+60:40 figure, so the split and Ehrenberg-Bass fame and uniqueness
+stay [unverified] [S53][S54]; NMA permit page read [S56]; Snap
+Ramadan 2026 page read [S55]. Meta Ramadan hub: facebook.com/business
+returned 400 (bot wall); not used. Dubai Lynx winners sit on
+lovethework.com (script page); Lunar Treats not read. Season
+scenarios 21 to 24 and rubric-season.md added.
+
 To measure or finish:
-- Platform seasonal guides: only TikTok's playbook was read in full.
-  Meta's and Snap's guides were not opened; their figures are not used.
+- Platform seasonal guides: only TikTok's playbook was read in full;
+  Snap's page was read for its start-early advice only.
 - Award cases (Dubai Lynx, MENA Effie) were not read case by case.
-- Pre-testing and long-and-short: written from search snippets only;
-  every System1, IPA and Ehrenberg-Bass fact is tagged [unverified].
-  Pages to re-read and clear: system1group.com metrics and Spike
-  pages; ipa.co.uk Long and the Short presentation; Ehrenberg-Bass
-  distinctive assets pages; Meta Ramadan hub; Snap Ramadan 2026
-  insights; Dubai Lynx Lunar Treats entry.
-- Evals: sixteen questions added; scenarios and rubric for the season not
-  yet written.
+- 60:40 and B2B 46:54, asset pass marks, sample-size rules: need the
+  Binet and Field text or a primary IPA page that states them.

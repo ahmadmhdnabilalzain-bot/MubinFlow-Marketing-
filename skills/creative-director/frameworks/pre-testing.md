@@ -13,12 +13,15 @@ informs the director's decision; it never makes it.
 1. **Concept test (rough or animatic).** Does the audience grasp the
    idea, find it relevant, and say what the brand is? Use it to cut
    routes, not to polish one.
-2. **Attention and emotion.** Emotional response is read per second;
-   System1's Star Rating is built on it and its Spike combines it
-   with branding [unverified].
+2. **Attention and emotion.** Emotional response is read per second.
+   System1's Star Rating predicts long-term share growth from the
+   emotions felt; its Spike predicts short-term sales from emotion
+   intensity and speed of brand identification [S52].
 3. **Memory and brand link.** Does the viewer name the right brand at
-   the end? System1 calls this Fluency, with bands from low to
-   exceptional [unverified]. Check the current vendor page for bands.
+   the end? System1 calls this Fluency: the share who correctly
+   attribute the ad to the brand [S52]. Its AI screen gives low,
+   medium or high ranges, not decimals [S52]. Check the vendor page
+   for bands.
 4. **Brand-asset recognition.** Show the asset without the logo and
    ask who it belongs to; see
    [distinctive assets](distinctive-assets.md).

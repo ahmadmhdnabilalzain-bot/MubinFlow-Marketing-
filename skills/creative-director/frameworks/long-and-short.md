@@ -8,7 +8,9 @@ single-offer burst with no future (a one-off event).
 
 ## The balance
 
-Binet and Field's study of IPA effectiveness cases found the best
+Binet and Field's IPA report studies how campaign results develop
+over time and the tension between short-term response and
+long-term brand building [S53]. Their study of IPA cases found the best
 results near 60 per cent of budget on brand building and 40 on
 sales activation; the split varies by category and age of brand
 [unverified]. Reported variations: about 46:54 for B2B, and
@@ -27,6 +29,10 @@ Both need the same assets so activation harvests the memory brand
 work builds. See [distinctive assets](distinctive-assets.md).
 
 ## Ehrenberg-Bass distinctiveness
+
+The Institute's book on distinctive brand assets covers asset types
+and how to protect them [S54]. The points below are from the
+wider literature and not on that page.
 
 Growth comes from mental and physical availability to many
 category buyers, not only loyalty; brands win by being easy to
