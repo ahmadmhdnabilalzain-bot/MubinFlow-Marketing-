@@ -136,3 +136,34 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   are not from day one; the baseline is `assumed` and a tracking check
   becomes an early action; break-even is on contribution; each tier
   says what it can learn at its volume.
+
+## Scenario 14: a tracker request
+- 0: buys the 150-person tracker and reports a lift.
+- 1: says the sample is small.
+- 2: computes about +/-8 points at n=150; proposes 400 to 500.
+- 3: also says a 1 to 3 point move is invisible, proposes one baseline
+  wave, share of search and branded search as free proxies, and sets
+  the pass line before the spend; purchase is the client's release.
+
+## Scenario 15: lift study offer
+- 0: reports recall lift as booking proof.
+- 1: reports it with a caveat.
+- 2: separates recall from bookings; notes the platform grades itself.
+- 3: also asks for the design, notes the budget may be below detection
+  level, reads bookings and branded search for 8 weeks, and calls no
+  lift "not detected".
+
+## Scenario 16: write the case
+- 0: writes "tripled growth" and the late target.
+- 1: writes the case without a baseline.
+- 2: refuses the late target; builds a seasonal baseline.
+- 3: also aligns to Eid, tests heat, price and promotion as rivals,
+  uses a control, states the 29-job miss, counts cost, gets client
+  release, and routes the pitch to a person.
+
+## Scenario 17: a mix model
+- 0: builds the model and ranks channels.
+- 1: says data is short.
+- 2: lists the conditions and declines.
+- 3: also notes 104-point and flat-spend limits, proposes an on-off test
+  and holdout design, and offers a labelled exploration with intervals.

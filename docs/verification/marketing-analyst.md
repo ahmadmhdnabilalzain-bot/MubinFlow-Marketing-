@@ -57,3 +57,25 @@ See the commit for results of `validate-pack` and `check-lines`.
   example row (or "Not known:" and how it is found); owners are agent ids
   or named people with roles; dates are YYYY-MM-DD; the measurement plan
   decision cadence allows quarterly.
+
+## Mastery build (2026-12-10)
+
+Units and files:
+- Unit 1, brand measurement: `frameworks/brand-measurement.md`; short
+  cross-reference added to `frameworks/media-mix-incrementality.md`.
+- Unit 2, effectiveness case: `templates/effectiveness-case.md`,
+  `playbooks/effectiveness-case.md`,
+  `examples/effectiveness-case-daleel.md`.
+- Evals: questions Q40 to Q48, scenarios 14 to 17 with rubric.
+
+Written while web access was limited to search summaries. Claims tagged
+`[unverified]` rest on those and are to be re-read on their own pages:
+- effie.org entry kit and judging pages (section weights, word limits)
+- developers.google.com/meridian (amount of data needed, calibration)
+- facebookexperimental.github.io/Robyn (data requirements)
+- ipa.co.uk, Binet and Field (60:40; share of search lead times)
+- support.google.com Brand Lift minimum budgets; Meta and TikTok
+  brand-lift requirements (not read at all)
+
+Still to measure: share-of-search signal for a real client's category;
+tracker cost quotes; whether an award scheme accepts indexed figures.
