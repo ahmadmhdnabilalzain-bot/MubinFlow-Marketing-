@@ -197,8 +197,9 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 
 ## Mastery scenarios
 
-- WhatsApp reply cost: 3 = replies inside the 24-hour window use the
-  free service allowance, templates only after the window closes, says
+- WhatsApp reply cost: 3 = service replies inside the 24-hour window:
+  card lists AED 0.0576 while the website says free, unresolved, no
+  "free allowance" claim; templates only after the window closes; says
   rates need the live Meta page. 1 = assumes templates are free.
 - Repeated trial reel: 3 = no official limit published, vary the hook,
   log each trial, trials get less reach. 1 = posts ten identical.

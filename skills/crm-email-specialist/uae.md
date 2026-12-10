@@ -87,7 +87,11 @@ for this craft.
   [S10].
 - Service replies were free for two years and are charged again from
   1 October 2026, after 1,000 a month per number [S10]; tell clients
-  who budgeted on the old rule.
+  who budgeted on the old rule. Unresolved (pricing page read 11 Dec
+  2026): the site says service messages are not charged, yet the card
+  lists AED 0.0576; check before relying on either. The same read says
+  messages within 72 hours of an ad click are free, against the seven
+  days above (`docs/research/local-reads.md` section 7).
 
 ## Etiquette
 

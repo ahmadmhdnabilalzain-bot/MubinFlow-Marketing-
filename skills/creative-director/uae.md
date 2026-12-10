@@ -40,12 +40,14 @@ changes in the craft.
 - The NMA says an advertiser permit is required for individuals who
   advertise on social media, paid or not; it lasts one year for
   citizens and residents, with exemptions for own-business posts
-  [S56]. Press-reported start dates conflict [S50]; the permits file of
-  the [compliance](../compliance/SKILL.md) pack holds the current
-  position. An older National Media Council guide also asks for
-  respect for emblems and prior approval in health, education and
-  real estate [S49]. The regulator is now the NMA (formerly the UAE
-  Media Council).
+  [S56]. No enforcement date was found on an official page and the
+  press date of 1 Feb 2026 [S50] is unverified (NMA pages, read 11 Dec
+  2026);
+  the permits file of the [compliance](../compliance/SKILL.md) pack
+  holds the current position. An older National Media Council guide
+  also asks for respect for emblems and prior approval in health,
+  education and real estate [S49]. The regulator is now the NMA
+  (formerly the UAE Media Council).
 - Photographing identifiable people needs consent; an image is
   personal data [S32]. See
   [rights clearance](playbooks/rights-clearance.md).

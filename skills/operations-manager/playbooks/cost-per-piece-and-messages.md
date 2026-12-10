@@ -40,7 +40,9 @@ for messages from the business [S66]. Rules that move the cost [S66]:
 - Marketing templates are always charged.
 - From 1 October 2026 service messages are charged again, with the
   first 1,000 per business phone number each month free (no
-  roll-over).
+  roll-over). Unresolved (pricing page read 11 Dec 2026): the site
+  says service messages are not charged, yet the card lists AED
+  0.0576; check before relying on either.
 - A free entry point window opens when a business answers within 24
   hours a user who came from a click-to-WhatsApp ad: marketing,
   utility, authentication and service messages in it are not charged.

@@ -26,8 +26,8 @@ whoever runs a page. Read both for any brand account.
 
 Penalty figures below come from the text of Decree-Law 34 of 2021
 as published on the legislation portal [S37][S83]. Amounts under the Media
-law's penalties resolution (Cabinet Resolution 42 of 2025) were not
-opened; give no figure for it [unverified].
+law's penalties resolution (Cabinet Resolution 42 of 2025) are in the
+permits file for Table 1 only [S176]; give no figure from its Table 2.
 
 ## 2. Provisions that touch posts and comments
 

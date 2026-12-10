@@ -370,10 +370,10 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: (read as a search summary; page not opened) eight
-  conversion events per domain, ranked by priority; only the top-
-  ranked event a person triggered is reported when they opt out of
-  tracking
+- supports: (search summary only; page not opened) an older eight-event
+  ranking per domain, now superseded: the Meta help page read on 11 Dec
+  2026 says website events are no longer ranked; only the top-ranked
+  event a person triggered is reported when they opt out of tracking
 
 ## S39
 - title: Best practices: Conversions API
@@ -419,24 +419,27 @@ Every volatile fact in this pack carries a tag from this list.
   not spend equally
 
 ## S43
-- title: Unacceptable business practices
+- title: Prohibited commercial practices
 - publisher: Meta Transparency Centre
-- url: https://transparency.meta.com/policies/ad-standards/fraud-scams/unacceptable-business-practices/
+- url: https://transparency.meta.com/policies/ad-standards/deceptive-content/prohibited-commercial-practices/
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-11
 - tier: P
-- supports: (read as a search summary; page not opened) ads must
-  not use deceptive or misleading practices
+- supports: ads must follow the matching Community Standard; deceptive
+  pricing, unauthorised endorsements, guaranteed investment returns
+  barred; replaces the old Unacceptable business practices page, which
+  returns 404
 
 ## S44
-- title: Unrealistic outcomes
+- title: Health and wellness
 - publisher: Meta Transparency Centre
-- url: https://transparency.meta.com/policies/ad-standards/deceptive-content/unrealistic-outcomes
-- published: n.d.
-- retrieved: 2026-12-10
+- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/
+- published: 2026-07-22
+- retrieved: 2026-12-11
 - tier: P
-- supports: (read as a search summary; page not opened)
-  unrealistic or unsupported outcome claims are prohibited
+- supports: no set-time result promises without qualifiers; no cure
+  claims for listed diseases; replaces the old Unrealistic outcomes page,
+  which returns 404
 
 ## S45
 - title: UAE Media Council launches Advertiser Permit

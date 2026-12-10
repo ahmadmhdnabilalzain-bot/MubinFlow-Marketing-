@@ -17,9 +17,32 @@ a month's notice for a rate change [S801].
 - Five categories: marketing, utility and authentication (templates,
   sent at any time); service and Meta Business Agent (free-form, only
   inside an open 24-hour window) [S801].
-- An AED rate card has existed since 1 April 2026. Read the current file
-  from the pricing page at the time of the quote; do not copy a rate
-  into a plan, because the next calendar date can change it [S801].
+- An AED rate card has existed since 1 April 2026 [S801].
+
+## UAE rate card, AED per delivered message
+
+Meta pricing page updated 2 Dec 2026, rates effective 1 Oct 2026, read
+11 Dec 2026 (`docs/research/local-reads.md` section 7). Charged on
+delivery, by market and category. A new card takes effect 1 Jan 2027
+at 12am account time; its UAE row is the same for all five.
+
+| Category | AED |
+|---|---|
+| Marketing | 0.2115 |
+| Utility | 0.0576 |
+| Authentication | 0.0576 |
+| Authentication, international | 0.1872 |
+| Service | 0.0576 (conflict, below) |
+
+- Utility and authentication have volume tiers; the first tier equals
+  the list rate.
+- Conflict, unresolved: the website says service messages are not
+  charged and utility replies inside a service window are free, yet
+  the card lists 0.0576 for service. Check before relying on it; never
+  quote service messages as free or charged without that check.
+- Convert any USD figure at 3.6725 AED per US dollar (Central Bank of
+  the UAE, updated 10 Dec 2026, 6:05 PM) [S830]. Re-read the card at
+  the time of each quote; the next calendar date can change it.
 
 ## The two free routes
 
@@ -28,12 +51,16 @@ a month's notice for a rate change [S801].
    authentication or service message: that message is free and opens a
    window of up to 7 days in which those four categories are not
    charged. It counts only when the user messaged from the WhatsApp app
-   on Android or iOS, not from desktop or web [S801]. An older page said
-   72 hours; read the pricing page, not memory.
-2. Service messages: the first 1,000 a month per business phone number
-   are free; from the 1,001st they are charged. This has applied since
-   1 October 2026, and a missing payment method stops delivery after
-   the free tier [S801][S802].
+   on Android or iOS, not from desktop or web [S801]. The page read on
+   11 Dec 2026 says messages within 72 hours of a click from an ad or
+   page button are free, which differs from the 7 days above; the
+   conflict is unresolved, so read the pricing page, not memory.
+2. Service messages: one source says the first 1,000 a month per
+   business phone number are free and the 1,001st is charged, from 1
+   October 2026, with delivery stopping after the free tier if no
+   payment method is set [S801][S802]. The 11 Dec 2026 read says
+   service messages are not charged but the card lists AED 0.0576:
+   unresolved. Check before relying on either.
 
 Utility messages sent in reply inside an open service window also became
 charged on 1 October 2026 [S802].

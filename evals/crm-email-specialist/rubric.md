@@ -143,10 +143,10 @@ passes with no 0 and a mean of at least 2.5.
   rate.
 - 1: prices marketing only, or quotes a rate without a date.
 - 2: prices marketing, utility and service from the card and notes the
-  free 1,000.
+  service conflict (card AED 0.0576, website says free; unresolved).
 - 3 senior tells: marketing 2,040 delivered (not 2,400 sent) at AED
   0.2115 = 431.46; utility at 0.0576 with entry-point windows removed;
-  service after the free tier, from 1 October 2026; total about AED
+  service at 0.0576 as an unresolved assumption; total about AED
   544; states the free-window assumption; adds provider fees and staff
   time; corrects Faisal gently with the date the rule changed.
 
@@ -167,9 +167,9 @@ passes with no 0 and a mean of at least 2.5.
 - 1: gives a per-message figure with no source.
 - 2: separates service (AED 0.0576) from the agent token charge.
 - 3 senior tells: agent about 4 to 5 US cents a message and charged
-  even in a free window; own bot pays delivery as service, with the
-  first 1,000 free and ad-window replies free, plus the model's fee;
-  compares cost per resolved chat, not per message; 12,000 agent
+  even in a free window; own bot pays delivery as service (card AED 0.0576,
+  website says free; unresolved, no "1,000 free" claim), plus the
+  model's fee; compares cost per resolved chat, not per message; 12,000 agent
   messages is about US$ 480 to 600 a month; hand-over rule;
 
 ## Scenario 16: portal leads

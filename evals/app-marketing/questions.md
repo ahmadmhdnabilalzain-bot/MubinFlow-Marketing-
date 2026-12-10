@@ -117,7 +117,9 @@ promotion.md.
 ### Q23
 How many conversion events does Meta Aggregated Event Measurement allow per
 app?
-Eight, prioritised. File: meta-app-promotion.md.
+The help page read on 11 Dec 2026 gives no count: quote none. It says app
+events do not support custom event optimisation, and the eight-event
+ranking for website events is gone. File: meta-app-promotion.md.
 
 ### Q24
 What are the AdAttributionKit install windows for view-through and click-

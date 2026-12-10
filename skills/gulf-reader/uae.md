@@ -19,9 +19,10 @@ file holds only the consequences for reading Arabic as a Gulf reader.
 
 ## Rules the reader holds in mind
 
-- The UAE Media Council's standards, in force from 29 May 2025,
-  require respect for religion, the state's symbols and heritage,
-  and bar sectarian, regional or tribal strife. [S11] Read the
+- The National Media Authority's media content standards (20 listed;
+  the penalties resolution applies from 29 May 2025) require respect
+  for religion, the state's symbols and heritage, and bar sectarian,
+  regional or tribal strife. [S11] Read the
   [sensitivities](frameworks/sensitivities.md) file for what follows.
 - In Saudi Arabia the audiovisual regulator has pressed a platform to
   remove ads it found contrary to Islamic and societal values. [S15]

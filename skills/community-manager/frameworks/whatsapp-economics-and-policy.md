@@ -15,7 +15,9 @@ Facebook direct messages: they have no per-message price.
 
 - Each business phone number gets 1,000 free service messages a month;
   the allowance does not roll over, and the 1,001st is charged. Since
-  1 October 2026. [S18]
+  1 October 2026. [S18] Unresolved (pricing page read 11 Dec 2026):
+  the site says service messages are not charged, yet the card lists
+  AED 0.0576; check before relying on either.
 - A service message is a free-form reply sent inside the 24-hour window
   that opens when the customer writes. It is charged by the message the
   business sends, whether a person, a bot or a third-party AI wrote it.

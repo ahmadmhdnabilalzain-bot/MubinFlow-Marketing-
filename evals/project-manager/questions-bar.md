@@ -133,3 +133,12 @@ Does the creator permit gate the creator brief?
 Expected: no; the permit gates posting only; the brief and production go
 ahead while it is filed.
 File: frameworks/marketing-dependency-chains.md
+
+### Q23
+What do you ask a creator for before booking a paid post, and what do
+you not state as fact about the permit?
+Expected: the permit number and the exact posting account, written on
+the booking sheet; no number, no post date. The enforcement date is not
+found on an official page (the 1 Feb 2026 press date is unverified), and
+no fixed label wording is prescribed.
+File: playbooks/supplier-booking.md
