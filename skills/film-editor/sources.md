@@ -177,3 +177,11 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: X
 - supports: clip lengths and limits of generated film models; no
   single request makes a finished film
+## S22
+- title: BT.1359: Relative timing of sound and vision for broadcasting
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BT.1359-1-199811-I/en
+- published: 1998-11
+- retrieved: 2026-12-10
+- tier: P
+- supports: detectability and acceptability limits of sound to picture
