@@ -143,7 +143,8 @@ Reference:
 - [Sources](sources.md): read to trace any tagged fact.
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md), [measurement](../measurement/SKILL.md),
-[platform specs](../platform-specs/SKILL.md),
+[specs](../platform-specs/SKILL.md), [AI search](../ai-search/SKILL.md),
 [industry playbooks](../industry-playbooks/SKILL.md),
-[AI search](../ai-search/SKILL.md), [video editing](../video-editing/SKILL.md),
-[media generation](../media-generation/SKILL.md).
+[video](../video-editing/SKILL.md), [media](../media-generation/SKILL.md),
+[out-of-home](../out-of-home/SKILL.md) for outdoor and screen copy,
+[ElevenLabs](../elevenlabs/SKILL.md) for voice and audio.

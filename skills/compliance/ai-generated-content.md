@@ -75,6 +75,9 @@ Meta
   page was not opened; this rests on a worker report. [unverified]
   Primary text still needed. Do not plan generated variants for those
   sectors until the ad account shows the feature is on.
+- Approving machine-made or machine-altered creative before it runs:
+  see performance-lead `frameworks/automation-governance.md`, the
+  creative approval control.
 
 TikTok (ads)
 - Significantly edited or AI-generated ad media is allowed if labelled

@@ -19,6 +19,7 @@ skills:
   - "../../skills/measurement"
   - "../../skills/media-generation"
   - "../../skills/motion-design"
+  - "../../skills/out-of-home"
   - "../../skills/platform-specs"
   - "../../skills/studio-catalogue"
   - "../../skills/uae-market"

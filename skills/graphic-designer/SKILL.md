@@ -68,9 +68,7 @@ variations, auto-export in correct formats, submit to the Director.
   likeness, regulated sectors, AI people.
 
 ## Router
-
 Playbooks (one per job):
-
 - [Social post](playbooks/social-carousel.md): read for a post or carousel.
 - [Paid ads](playbooks/paid-ads.md): read when building ads or a test set.
 - [Banners](playbooks/banners.md): read when doing static or animated banners.
@@ -140,11 +138,13 @@ Role files:
 - [Tools](tools.md): read when driving a tool, CLI or API.
 - [Sources](sources.md): read to check where a fact comes from.
 
-Shared: [platform-specs](../platform-specs/SKILL.md) for sizes
-and safe zones; [uae-market](../uae-market/SKILL.md) for culture;
+Shared: [specs](../platform-specs/SKILL.md) for sizes and safe zones;
+[uae-market](../uae-market/SKILL.md) for culture;
 [compliance](../compliance/SKILL.md) for claims and policy;
 [measurement](../measurement/SKILL.md) for test statistics;
 [video-production](../video-production/SKILL.md) for shoots;
 [video-editing](../video-editing/SKILL.md) for titles and motion;
 [media-generation](../media-generation/SKILL.md) for generated pictures;
-[motion design](../motion-design/SKILL.md) for motion.
+[higgsfield](../higgsfield/SKILL.md) for Higgsfield pictures;
+[motion](../motion-design/SKILL.md) for motion;
+[out-of-home](../out-of-home/SKILL.md) for outdoor and screen media.

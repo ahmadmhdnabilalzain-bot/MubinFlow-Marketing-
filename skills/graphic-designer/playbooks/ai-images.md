@@ -21,7 +21,9 @@ licence rules from the client, platform labelling rules.
    recorded as background, texture, concept or edit.
 2. Choose the tool by terms and need: commercial terms and indemnity
    (licensing framework), reference-image support, output size,
-   transparency, seed control (see tools).
+   transparency, seed control (see tools). For Higgsfield picture models
+   (Soul, Recraft, Ideogram and others), load the higgsfield pack:
+   `../higgsfield/SKILL.md`.
 3. Write the prompt as a spec: subject, setting, composition and crop
    (leave a quiet area for text), lens and light, palette in colour
    words and hex hints, style anchors; negative terms if supported.
