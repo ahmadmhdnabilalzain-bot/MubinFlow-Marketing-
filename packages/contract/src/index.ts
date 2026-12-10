@@ -35,6 +35,7 @@ export * from "./marketing-art-creative-direction";
 export * from "./marketing-art-cro-audit";
 export * from "./marketing-art-design-deliverable";
 export * from "./marketing-art-disclosure-record";
+export * from "./marketing-prepublish";
 export * from "./marketing-art-effectiveness-case";
 export * from "./marketing-art-email-campaign";
 export * from "./marketing-art-engagement-log";
