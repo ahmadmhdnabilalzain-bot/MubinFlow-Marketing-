@@ -341,3 +341,12 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: stabilise location first, minor swaying often left
+
+## S39
+- title: DaVinci Resolve (free and Studio)
+- publisher: Blackmagic Design
+- url: https://www.blackmagicdesign.com/products/davinciresolve
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: free limits 8-bit 60 fps UHD; Studio $295, 10-bit, 120 fps, NR
