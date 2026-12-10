@@ -63,12 +63,14 @@ starting points to question [judgment].
 - Foil (hot stamping): metallic or coloured film pressed on by heat. Needs
   solid shapes and lines, not halftones or gradients. Prepare one
   spot layer, 100 per cent, named after the foil, never overprinting
-  other ink without a decision. Keep strokes at about 0.25 mm or thicker
-  and gaps about the same [unverified]; Arabic joins, dots and thin
-  strokes are the first to fill in.
+  other ink without a decision. A UAE printer asks for separate,
+  clearly identified effect artwork and an approved finish sample
+  [S74]. Keep strokes at about 0.25 mm or thicker and gaps about the
+  same [judgment]; Arabic joins, dots and thin strokes fill in first.
 - Emboss and deboss: a raised or pressed shape made with a die. Shapes
   need space around them; fine joined strokes lose their form. Provide
-  a vector shape on its own layer and expect a die charge and lead time.
+  a vector shape on its own layer; stock, thickness, motif and tooling
+  limit the relief [S74]. Expect a die charge and lead time.
 - Spot UV: gloss varnish on selected areas, best on matt laminate to
   give contrast. Prepare a mask layer in 100 per cent black on a
   named spot. Keep the mask just inside the art edge, not exactly on

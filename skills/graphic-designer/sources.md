@@ -577,3 +577,21 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: variable fonts hold several faces in one font resource
   with continuous variation along design axes
+## S73
+- title: The design brief (Typographic Matchmaking)
+- publisher: Khatt Foundation
+- url: https://www.khtt.net/page/1714/the-design-brief
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: Arabic fonts paired with Latin to share look and feel:
+  stem weight, colour, letter contrast, stroke endings
+## S74
+- title: Printing and finishes guide
+- publisher: UAE Label Printing
+- url: https://uaelabelprinting.com/?uelp_guide=printing-finishes
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: foil and emboss need separate effect artwork and an approved
+  sample; stock, motif and tooling limit relief

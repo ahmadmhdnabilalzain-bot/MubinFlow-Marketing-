@@ -118,7 +118,7 @@ from the baseline and the alef.
 1. Match stroke character before size: contrast, stroke endings,
    curve tension and terminal shape. Typographic matchmaking projects
    paired Latin and Arabic fonts for the same look and feel, with like
-   stem weight, colour, contrast and endings [unverified].
+   stem weight, colour, contrast and endings [S73].
 2. Match weight by colour: set each script as a paragraph and squint.
    Equal darkness is the target, not equal stem width [judgment].
 3. Align on the baseline of the line, then check the alef height

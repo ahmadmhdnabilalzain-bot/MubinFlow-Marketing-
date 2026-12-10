@@ -99,6 +99,6 @@ Still to measure:
 - The tool test in the motion framework, for each animation tool.
 - Foil, emboss and spot UV minimum strokes with a Gulf printer.
 - The printer's own file sheet for each job.
-- Live pages that could not be opened on this date: foundry
+- Pages still unread: Adobe help (refused), foundry
   specimens, the Khatt Foundation pages, Adobe and printer help
-  pages. Claims resting on them are tagged `[unverified]`.
+  pages. Khatt and one UAE printer page were read on a later date and cited.
