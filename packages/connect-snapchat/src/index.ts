@@ -53,3 +53,4 @@ export function createSnapchatConnector(o: SnapchatOptions): {
     port as unknown as MarketingConnector, "invalid-input") };
 }
 export { capabilityRecords } from "./pages";
+export { createSnapchatAdSpend, type AdSpendInput } from "./ads-read";
