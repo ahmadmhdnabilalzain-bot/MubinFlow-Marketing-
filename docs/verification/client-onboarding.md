@@ -70,3 +70,19 @@ seasonality) and the three examples follow their templates section by
 section. The onboarding pack has agreed response times and a dated
 onboarding timeline as named parts. VAT and invoice rules point to the
 managing-director pack.
+
+## Mastery build (2026-12-10)
+
+Unit: small closes (share-of-search and AI-search visibility baseline).
+Branch `claude/mb-small-closes`.
+
+- Baseline: `playbooks/baseline-snapshot.md` steps 5 (three visibility
+  numbers) and 9 (hand-off with the share figure), two decision
+  points, and the quality gate. It links to the AI search pack
+  (`../../ai-search/SKILL.md`, file `measurement`).
+- Evals: scenarios 11 to 13 in `evals/client-onboarding/scenarios.md`,
+  with rubric entries in `evals/client-onboarding/rubric.md`.
+- No new volatile fact was added; the unit names a method and a
+  link. The share-of-search tool is not chosen by this pack.
+- Still to measure: a fresh agent takes scenarios 11 to 13; the prompt
+  set is run on a fixture client once a fixture is ready.
