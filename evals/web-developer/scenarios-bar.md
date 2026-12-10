@@ -102,3 +102,23 @@ Input: Rimal Roastery wants subscriptions, an Arabic store and a
 custom product configurator before Ramadan, with a fixed budget. Task:
 produce scope bands, a range estimate with assumptions, bottlenecks
 and your recommendation.
+
+## Scenario B15: an incident and its record
+
+Input: Rimal Roastery's checkout returns an error since 09:10; a theme
+change went live at 08:40; orders have stopped; the founder is
+travelling. Task: say what you do, in order, who is told, and what the
+incident note holds.
+
+## Scenario B16: security basics on a marketing site
+
+Input: Sahaab's WordPress site runs six marketing scripts, a CRM key in
+a theme file, 14 plugins (five deactivated) and an admin account shared
+by three staff. Task: list what you change and in which order, and what
+you refuse to do on day one.
+
+## Scenario B17: monitoring and a restore test
+
+Input: Daleel's site is live. Uptime checks only the home page, alerts
+go to one mailbox nobody reads, backups are "on" but never restored.
+Task: set up monitoring and prove the backups work.

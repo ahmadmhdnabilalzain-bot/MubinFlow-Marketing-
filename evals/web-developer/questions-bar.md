@@ -184,3 +184,30 @@ Expected: Meetings and reviews 15 to 20%, QA and fixes 20 to 25%, project
 
 File: playbooks/scope-and-estimate.md
 
+
+### Q20
+What are the six steps of the incident procedure, and what is sent to keep a
+maintenance page from being cached?
+
+Expected: Confirm from two places, classify, contain, tell, fix, record. Send
+  503 with Retry-After and no-store.
+
+File: playbooks/monitor-and-maintain.md
+
+### Q21
+Name four things a senior does to a WordPress site in security basics.
+
+Expected: Remove unused plugins and themes, disable dashboard file editing,
+  rate-limit logins, never keep secrets in theme files, roll out CSP in
+  Report-Only first.
+
+File: frameworks/security-basics.md
+
+### Q22
+When are certificate and domain expiry alerts raised, and how often is a
+restore sampled?
+
+Expected: Certificate at 30 and 14 days, domain at 60 and 30 days; a restore
+  sample monthly.
+
+File: playbooks/monitor-and-maintain.md

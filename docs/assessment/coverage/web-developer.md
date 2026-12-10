@@ -106,6 +106,31 @@ Totals after: Matches 18, Partial 0, Missing 0, Route 1.
     Matches. `playbooks/scope-and-estimate.md`. Rates, capacity and
     price come from the operations-manager. Evals: Q19, B14.
 
+## Assessor's added bullets (docs/assessment/bars/web-developer.md)
+
+The assessor's bar adds nine bullets beyond the owner's file. All were
+rated Matches or Exceeds before this unit; none was changed, and the
+three rated "not scenario-tested" now have evals.
+
+- Bilingual and right-to-left design: `playbooks/bilingual-rtl-pages.md`.
+  Eval: existing 8 and 19; B3, B11.
+- Performance and technical SEO: `playbooks/core-web-vitals.md`,
+  `playbooks/technical-seo-changes.md`. Eval: existing 5, 9; B5.
+- Tracking, consent and tag management:
+  `playbooks/tracking-implementation.md`. Eval: existing 2, 15; B8.
+- Forms, CRM and WhatsApp routing: `playbooks/forms-crm-whatsapp.md`.
+  Eval: existing 3.
+- Hosting, domains and monitoring: `playbooks/monitor-and-maintain.md`.
+  Eval: B17, Q22 (was untested).
+- Security basics: `frameworks/security-basics.md`. Eval: B16, Q21.
+- Gulf commerce: `frameworks/gulf-commerce.md`, with transparent
+  checkout design added. Eval: existing 8, 14; B8.
+- Pre-launch QA and release discipline: `playbooks/pre-launch-qa.md`.
+- Incident handling: `playbooks/monitor-and-maintain.md`. Eval: B15,
+  Q20 (was untested).
+- Hand-over notes and mentorship: `playbooks/handover-notes.md`, plus
+  `checklists/design-review.md` for junior standards.
+
 ## What stays open and why
 
 - Nothing is blocked by a key or connector. Four things need a person

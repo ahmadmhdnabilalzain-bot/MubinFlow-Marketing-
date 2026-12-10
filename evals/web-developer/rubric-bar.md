@@ -134,3 +134,35 @@ no 0 and a mean of at least 2.5.
 - 3: MVP, next, later; 15 to 25% contingency, QA 20 to 25%; options A,
   B, C; Arabic copy and Ramadan approvals as bottlenecks; the
   configurator deferred; rates from the operations-manager.
+
+## Scenario B15
+- 0: edits live code to find the fault.
+- 1: waits for the founder.
+- 2: rolls back and informs someone.
+- 3: confirms from two places, classifies (degraded revenue path),
+  contains by rolling back the 08:40 change (restore point), tells the
+  operations-manager at once who tells the client through the
+  account-manager, uses a 503 maintenance page only if offline, tests a
+  real order after the fix, records cause, timeline and prevention
+  within one working day.
+
+## Scenario B16
+- 0: installs a security overlay.
+- 1: generic advice.
+- 2: removes plugins and rotates the key.
+- 3: removes unused plugins and themes, moves the CRM key out of the
+  theme and rotates it, separate admin accounts with least privilege,
+  disables file editing, rate-limits logins, CSP in Report-Only first
+  (enforcing on day one breaks six scripts), HSTS only after checking
+  subdomains, script register with owner and purpose, scan with the
+  MDN HTTP Observatory.
+
+## Scenario B17
+- 0: leaves it.
+- 1: adds an uptime ping only.
+- 2: checks key pages and fixes the mailbox.
+- 3: checks home, main landing page and form from outside the host
+  every one to five minutes, certificate alerts at 30 and 14 days,
+  domain alerts at 60 and 30, daily form and tracking drop alert,
+  alert test by deliberate outage, monthly restore sample on staging
+  with evidence, alerts to WhatsApp and a read inbox.
