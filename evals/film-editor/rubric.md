@@ -273,7 +273,9 @@ gives rules without arithmetic.
   1.0 at 100 per cent: scale comes from accepted cutaways and caption
   changes); rejects 6-frame word captions (floor 20 frames) and keeps
   the block whole with a highlighted word; writes a 3-word hook ("Roasted
-  this week", hold about 32 frames) while the spoken line stays whole;
+  this week": 0.3 + 3 x 0.25 = 1.05 s = 31.5, so 32 frames at 30 fps;
+  17 characters / 14 = 1.21 s = 36.4, so 37; the longer, 37, rules) while
+  the spoken line stays whole;
   checks disclosure and permit/rights on record even for a founder's
   account (own-brand exemption is for the person, not a reason to skip the
   label; asks the Creative Director to confirm); marks Arabic blocks

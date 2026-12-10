@@ -8,9 +8,10 @@ description: "Film Editor. Senior film editing practice for short vertical \
   to voice and to music, speed changes, one source from many angles, timing \
   words on screen with the voice, the cover frame, versions by platform, \
   picture lock, Arabic and English captions, the edit suite's tools, and how \
-  an edit hides or exposes the faults of generated footage. Load to make a \
-  rough-cut, to take in the grade, sound and composite passes, or to deliver a \
-  video-deliverable."
+  an edit hides or exposes the faults of generated footage, auto captions, \
+  hand-over to a person's editing application, archive and close-out, same-day \
+  event edits and AI-assisted post. Load to make a rough-cut, to take in the \
+  grade, sound and composite passes, or to deliver a video-deliverable."
 model: claude-fable-5-2
 skills:
   - "../../skills/film-editor"
@@ -18,6 +19,7 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/elevenlabs"
   - "../../skills/gemini"
   - "../../skills/measurement"
   - "../../skills/media-generation"
