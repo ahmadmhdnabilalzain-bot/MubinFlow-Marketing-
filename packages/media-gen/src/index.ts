@@ -36,6 +36,14 @@ export { ELEVEN_PRICES } from "./prices-eleven";
 export { fetchHttp } from "./http";
 export { GEMINI_RELAY_ENV, geminiRelay, viaRelay } from "./relay";
 export { Sheet } from "./sheet";
+export { cutOut, FILM_LONG_SIDE } from "./matte";
+export type { MatteDeps } from "./matte";
+export { chooseMatte } from "./matte-policy";
+export { matteAvailable, matteLocal } from "./matte-local";
+export { RUNPOD_PRICES } from "./matte-prices";
+export { estimateRunpod, matteRunpod } from "./matte-runpod";
+export type { RunpodDeps, Transfer } from "./matte-runpod";
+export type { MatteDone, MatteFail, MatteJob } from "./matte-types";
 
 const sleepReal = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
