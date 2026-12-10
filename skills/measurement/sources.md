@@ -948,3 +948,219 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: pooled z test for two proportions
+## S128
+- title: Data Manager API overview
+- publisher: Google for Developers
+- url: https://developers.google.com/data-manager/api/devguides
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Data Manager API scope, destinations, audiences and events
+## S129
+- title: Data Manager API: limits and quotas
+- publisher: Google for Developers
+- url: https://developers.google.com/data-manager/api/devguides/limits
+- published: 2026-12-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: project and request limits
+## S130
+- title: Data Manager API: best practices
+- publisher: Google for Developers
+- url: https://developers.google.com/data-manager/api/devguides/concepts/best-practices
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: batching, fast-fail validation, validateOnly, diagnostics
+## S131
+- title: Data Manager API: format user data
+- publisher: Google for Developers
+- url: https://developers.google.com/data-manager/api/devguides/concepts/formatting
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: normalisation, SHA-256 and encoding of identifiers
+## S132
+- title: Data Manager API: encrypt user data
+- publisher: Google for Developers
+- url: https://developers.google.com/data-manager/api/devguides/concepts/encryption
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: key management options for encrypted uploads
+## S133
+- title: Data Manager API reference: Consent
+- publisher: Google for Developers
+- url: https://developers.google.com/data-manager/api/reference/rest/v1/Consent
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: consent fields and their stated scope
+## S134
+- title: Data Manager API: Google Ads multi-source conversions
+- publisher: Google for Developers
+- url: https://developers.google.com/data-manager/api/devguides/events/google-ads/online
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: multi-source conversions, trial period, adjustments
+## S135
+- title: About Customer Match
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6379332
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Customer Match surfaces, 540-day expiry, Smart Bidding use
+## S136
+- title: Customer Match policy
+- publisher: Google Ads Help
+- url: https://support.google.com/adspolicy/answer/6299717
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: eligibility, first-party data rule, prohibitions
+## S137
+- title: How Google uses Customer Match data
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6334160
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: handling of uploaded customer files
+## S138
+- title: Create a Customer Match list by uploading a data file
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7659867
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: file format, headers, hashing and normalisation
+## S139
+- title: Confidential matching
+- publisher: Google Ads Data Manager Help
+- url: https://support.google.com/google-ads-data-manager/answer/14577185
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: trusted execution environment matching, optional encryption
+## S140
+- title: About Google Ads Data Manager
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13761872
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: sources, connections, destinations, IP allowlist
+## S141
+- title: Data Manager: supported data sources
+- publisher: Google Ads Data Manager Help
+- url: https://support.google.com/google-ads-data-manager/table/13860693
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: direct-connection sources
+## S142
+- title: Set up Google tag gateway for advertisers
+- publisher: Google for Developers
+- url: https://developers.google.com/tag-platform/tag-manager/gateway/setup-guide
+- published: 2026-12-01
+- retrieved: 2026-12-10
+- tier: P
+- supports: what the gateway is and what it needs
+## S143
+- title: Google tag gateway with CDN and server-side tagging
+- publisher: Google for Developers
+- url: https://developers.google.com/tag-platform/tag-manager/gateway/sgtm-and-cdn
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: setup options, same-origin rule, two paths
+## S144
+- title: Google tag gateway for advertisers
+- publisher: Google for Developers
+- url: https://developers.google.com/tag-platform/tag-manager/gateway
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: gateway overview and setup routes
+## S145
+- title: Custom Audiences: customer file
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/audiences/guides/custom-audiences/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hashing and multi-key matching, audiences from Conversions API
+## S146
+- title: Customer List Custom Audiences Terms
+- publisher: Meta
+- url: https://www.facebook.com/legal/terms/customaudience
+- published: 2025-12-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: warranties, opt-outs, processor role, no resale
+## S147
+- title: GA4 BigQuery Export
+- publisher: Analytics Help
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: export types, 1M event cap, streaming cost
+## S148
+- title: BigQuery locations
+- publisher: Google Cloud Documentation
+- url: https://cloud.google.com/bigquery/docs/locations
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Middle East regions where BigQuery runs
+## S149
+- title: Share sensitive data with data clean rooms
+- publisher: Google Cloud Documentation
+- url: https://cloud.google.com/bigquery/docs/data-clean-rooms
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: BigQuery clean room model, limits, regions
+## S150
+- title: Ads Data Hub introduction
+- publisher: Google for Developers
+- url: https://developers.google.com/ads-data-hub/guides/intro
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: aggregated join of Google ad data and own data
+## S151
+- title: AWS Clean Rooms
+- publisher: Amazon Web Services
+- url: https://aws.amazon.com/clean-rooms/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: clean room scope and controls
+## S152
+- title: Amazon Marketing Cloud
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/solutions/products/amazon-marketing-cloud
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AMC built on AWS Clean Rooms, pseudonymised inputs
+## S153
+- title: AWS service endpoints and regions
+- publisher: AWS Documentation
+- url: https://docs.aws.amazon.com/general/latest/gr/rande.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Middle East (UAE) region code
+## S154
+- title: Azure geographies
+- publisher: Microsoft Azure
+- url: https://azure.microsoft.com/en-us/explore/global-infrastructure/geographies/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: UAE North and UAE Central regions
