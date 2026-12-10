@@ -67,9 +67,10 @@ manager's intake (version 1):
 | P9 | 31-60 | Weekly report, tracking checks | analyst | access | after-conn. |
 | P10 | 61-90 | Month-two review, Eid, wrap | perf. | data | after-conn. |
 
-"after-conn." means after a connection. Measured by: the KPI tree (`06-marketing-strategy.md`). "Not yet" for
-P6: athlete stories need a shoot or supplied footage and a person at
-the shoot. The agents prepare scripts, shot lists and release forms.
+"after-conn." means after a connection. Measured by: the KPI tree
+(`06-marketing-strategy.md`). "Not yet" for P6: athlete stories need a
+shoot or supplied footage and a person at the shoot. The agents prepare
+scripts, shot lists and release forms.
 
 ## Tiers
 

@@ -74,7 +74,7 @@ whether it suits each market before a piece is made. Not stated as fact.
 | 24 | Wed 3 Mar | picture | IG X | Hero film, closing cut | H | 21 Feb |
 | 25 | Thu 4 Mar | film | IG TT SC | First run: the finish | S3 | 22 Feb |
 | 26 | Fri 5 Mar | picture | IG X | Family kit (shop) | shop | 23 Feb |
-| 27 | Sat 6 Mar | film | IG TT SC | Quiet night: empty court | silent | 24 Feb |
+| 27 | Sat 6 Mar | film | IG TT SC | Quiet: empty court | silent | 24 Feb |
 | 28 | Sun 7 Mar | picture | IG X | Eid morning kit (shop) | shop | 25 Feb |
 | 29 | Mon 8 Mar | film | IG TT SC | Eid greetings A, B held | eid | 26 Feb |
 | 30 | Tue 9 Mar | picture | IG X | Eid greeting, as announced | S5 | 27 Feb |
@@ -97,7 +97,7 @@ whether it suits each market before a piece is made. Not stated as fact.
 | 12 | Fri 19 Feb | picture | IG X | Wheel and ball: rematch | S4 | 9 Feb |
 | 13 | Sat 20 Feb | film | SC TT IG | Stretch after iftar card | card | 10 Feb |
 | 14 | Sun 21 Feb | picture | IG X | Tradition night* | family | 11 Feb |
-| 15 | Mon 22 Feb | film | SC TT IG | Founding Day greeting | greeting | 12 Feb |
+| 15 | Mon 22 Feb | film | SC TT IG | Founding Day post | greeting | 12 Feb |
 | 16 | Tue 23 Feb | picture | IG X | Girls court: league | S2 | 13 Feb |
 | 17 | Wed 24 Feb | film | SC TT IG | Hero film, 30 s cut | H | 14 Feb |
 | 18 | Thu 25 Feb | picture | IG X | First run: the 5 km | S3 | 15 Feb |
@@ -109,7 +109,7 @@ whether it suits each market before a piece is made. Not stated as fact.
 | 24 | Wed 3 Mar | picture | IG X | Hero film, closing cut | H | 21 Feb |
 | 25 | Thu 4 Mar | film | SC TT IG | First run: the finish | S3 | 22 Feb |
 | 26 | Fri 5 Mar | picture | IG X | Family kit (shop) | shop | 23 Feb |
-| 27 | Sat 6 Mar | film | SC TT IG | Quiet night: empty court | silent | 24 Feb |
+| 27 | Sat 6 Mar | film | SC TT IG | Quiet: empty court | silent | 24 Feb |
 | 28 | Sun 7 Mar | picture | IG X | Eid morning kit (shop) | shop | 25 Feb |
 | 29 | Mon 8 Mar | film | SC TT IG | Eid greetings A, B held | eid | 26 Feb |
 | 30 | Tue 9 Mar | picture | IG X | Eid greeting, as announced | S5 | 27 Feb |

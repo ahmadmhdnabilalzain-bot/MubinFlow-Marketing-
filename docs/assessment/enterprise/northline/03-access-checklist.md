@@ -24,8 +24,8 @@ own sign-in screen; the agency holds the least access that does the job.
 
 | Item | Access | Who grants | Product | Status |
 |---|---|---|---|---|
-| Instagram, Facebook, UAE | Post, reply, read | Dubai digital | linked | Requested |
-| Instagram, Facebook, Saudi | Post, reply, read | Riyadh | linked | Requested |
+| Instagram, FB, UAE | Post, reply, read | Dubai digital | linked | Requested |
+| Instagram, FB, Saudi | Post, reply, read | Riyadh | linked | Requested |
 | TikTok, 2 accounts | Post, read | Dubai digital lead | same | Requested |
 | Snapchat Public Profile, Saudi | Post, read | Riyadh lead | same | Requested |
 | YouTube channels | Read; upload by person | Dubai | read only | Requested |
