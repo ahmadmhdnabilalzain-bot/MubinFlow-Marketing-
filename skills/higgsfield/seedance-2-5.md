@@ -63,7 +63,7 @@ public URLs, and `asset://` references are rejected [S14][S15].
 
 - The console shows "from USD 0.1177 a second" for the family; the
   rate for a tier and length is not on the pages. Quote with
-  `/estimate` (pricing-and-estimates.md) [S9][unverified].
+  `/estimate` (pricing-and-estimates.md) [S9][S97].
 - Length and tier drive cost; audio, bitrate and ratio effects on
   price are not documented: measure with `/estimate` before assuming.
 

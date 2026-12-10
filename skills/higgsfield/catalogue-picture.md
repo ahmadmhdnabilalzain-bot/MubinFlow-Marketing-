@@ -4,10 +4,10 @@ Verified: 2026-12-10
 
 Read this to pick a picture model or check an endpoint id. The
 developer pages list 14 families and 17 entries; Soul ID is a
-training workflow, not a generator [S13]. Tag [table] means the
-product's table read 2026-12-06 (unverified for exact limits).
+training workflow, not a generator [S13]. Limits below come from each
+page read on 2026-12-10, cited in the family files.
 
-## Entries and ids [S13][table]
+## Entries and ids [S13]
 
 - SOUL (`higgsfield-ai/soul/standard`), SOUL V2
   (`higgsfield-ai/soul/v2/standard`), SOUL Cinema
@@ -36,14 +36,15 @@ route.
 
 - Resolution vocabulary differs: Soul uses `720p` and `1080p`
   tiers [S32]; Marketing Studio, Qwen, Z-Image, Grok, Recraft use
-  `1k`, `2k`, `4k` [S33][table]. The adapter reads 1K as 1024 on the
+  `1k`, `2k`, `4k` [S33][S49]. The adapter reads 1K as 1024 on the
   long edge (an assumption to verify with a first output).
 - Batches: Soul V2 `batch_size` 1 or 4 [S32]; Ads Studio 1 to 8
-  concepts [S29]; others one image per request [table].
+  concepts [S29]; others one image per request [S100].
 - Reference limits: Marketing Studio 16 [S33]; Ads Studio 10 [S29];
-  Grok 10; Qwen edit 3; Ideogram 1 [table].
-- Seeds: Soul, Soul Cinema, Qwen, Z-Image take `seed`; Marketing
-  Studio and Ads Studio do not [S32][S33][S29][table].
+  Grok 10; Qwen edit 3; Ideogram 1 [S100][S49][S50].
+- Seeds: Soul, Soul Cinema, Qwen and Z-Image take `seed`; Marketing
+  Studio, Ads Studio and Ideogram do not [S32][S52][S49][S51][S33]
+  [S29][S50].
 
 ## Choosing in one line
 

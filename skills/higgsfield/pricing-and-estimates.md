@@ -46,7 +46,7 @@ Credits per generation (a 5-second film unless stated) [S35]:
   (4K: 4); Seedream 5.0 Pro 2.5; Flux.2 Pro 1.
 Worked comparison for Seedance 2.5 720p, 5 s on Plus: 35 credits is
 USD 1.715 at USD 0.049 a credit [S35] (derived); the API console's
-"from USD 0.1177 a second" would give USD 0.59 for 5 s [unverified].
+"from USD 0.1177 a second" [S97] would give USD 0.59 for 5 s.
 The two do not match: the credit price is a retail price for a
 subscriber, the API rate a floor. Always quote the door you will use.
 

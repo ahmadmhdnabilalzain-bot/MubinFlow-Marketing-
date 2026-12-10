@@ -36,12 +36,41 @@ Kling O3 first-last-frame, `kling-video/o3/first-last-frame` [S39]:
 `mode` `std`, `pro` (default) or `4k`; `sound` defaults to off here;
 `multi_shots` with `multi_prompt` (1 to 6) is required when true;
 `aspect_ratio` 16:9, 9:16, 1:1, 3 to 15 s.
-Other Kling families (2.5 Turbo, 2.6, motion control, Omni, O3
-reference and edit) were not re-read: figures below are [table]
-[unverified]: 2.6 Pro 5 or 10 s with sound; 2.5 Turbo 5 or 10 s, no
-sound, no ratio; motion control takes a start picture plus a source
-video; Omni and O3 reference and edit take about four pictures and
-one video, and edits need the source `video_urls`.
+Kling 3.0 Standard image-to-video (`kling-video/v3.0/std/image-to-
+video`) has the same fields as the 4K and Pro image forms [S63]. Turbo
+image-to-video: `prompt` (up to 2,500 characters) and `image_url`
+required, `duration` 3 to 15, `resolution` 720p or 1080p; no sound,
+multi-shot, elements or last frame [S64].
+Kling 2.6 Pro, text and image (`kling-video/v2.6/pro/...`): `duration`
+5 or 10 only; `sound` on or off (default on); `cfg_scale` 0 to 1;
+`aspect_ratio` 16:9, 9:16, 1:1 (text, default 16:9; optional on
+image); image form needs `image_url` [S65][S66].
+Kling 2.5 Turbo (`kling-video/v2.5-turbo/{pro,standard}/...`):
+`duration` 5 or 10; `cfg_scale`; `negative_prompt`; text, and `image_
+url` for image; no sound or ratio field [S67][S68].
+Motion control, 2.6 and 3.0, `kling-video/motion-control/{std,pro}`
+and `kling-video/v3/motion-control/{std,pro}` [S69]: `image_url` and
+`video_url` required, `prompt` optional; the source video is 3 to 30 s
+and the output follows it (send no duration); character image up to
+10 MB, each side 300 to 65,536 px, outside 0.4 to 2.5 width to height
+it is adjusted; video over 100 MB is compressed;
+`character_orientation` `image` or `video` (default video);
+`keep_original_sound` is the string `"yes"` (default) or `"no"`.
+Kling Omni, `kling-video/omni/...` [S70][S71][S72]: first-last-frame
+(`first_frame_url`, `last_frame_url`, `mode` std or pro default pro,
+5 or 10 s, ratios 16:9, 9:16, 1:1); image-reference (`image_urls`,
+`elements`, 3 to 10 s); video-reference (exactly one video, up to
+four images and four elements, 3 to 10 s, ratio) [S75]; video-edit (exactly
+one source video of 3 to 10 s and at most 200 MB, up to four images
+and four elements, no duration field). Prompts up to 2,500 characters.
+Kling O3, `kling-video/o3/...` [S73][S74]: image-reference (`mode` std
+default, pro or 4k; `sound` default off; `image_urls`; 3 to 15 s;
+`multi_shots` with `multi_prompt` required when true even with
+`shot_type` intelligent; a shot must last at least 1 s, zero-second
+shots are rejected though the schema permits them; `first_frame_url`
+and `last_frame_url` are accepted); video-edit (one source video of
+3 to 15.5 s, at most 200 MB, up to four images and elements, `mode`
+std, pro or 4k, default pro); video-reference (one video, 3 to 10 s) [S76].
 
 ## Connector view [S23]
 

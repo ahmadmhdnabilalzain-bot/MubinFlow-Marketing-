@@ -15,8 +15,10 @@ lasting decision [S7].
 - 400: invalid parameters or rejected input. Fix the body, then
   retry. Also what a cancel returns once a job has started [S7][S5].
 - 401: missing or bad credentials. Do not retry; fix the key [S7].
-- 403: insufficient balance. Retry only after funds are added; a
-  person tops up, the agent never does [S7].
+- 403: insufficient balance, or an expired or disabled key (`code`
+  `api_key_expired` or `api_key_disabled`). For balance, retry only
+  after funds are added; a person tops up, the agent never does
+  [S7][S110].
 - 404: request or model not found for this account. Check the id,
   the endpoint spelling and whether the account has the model [S7].
 - 409: the request is still running (for example a delete while

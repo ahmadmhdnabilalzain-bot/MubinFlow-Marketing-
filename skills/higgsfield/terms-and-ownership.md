@@ -66,8 +66,9 @@ file carries a mark. Source terms: last updated 2026-10-23 [S25].
   strips metadata is a grey area: keep the original file as the master
   and disclose AI generation per the compliance pack.
 - A public check of a file's origin exists on the Higgsfield site
-  ("Verify") for credentials and invisible watermarks [S25]
-  [unverified: page title only, not opened].
+  ("Verify", higgsfield.ai/verify-content) for credentials and
+  invisible watermarks; it advises using the original file, since
+  edits, conversions and sharing may remove the markers [S113].
 
 ## Moderation and conduct
 

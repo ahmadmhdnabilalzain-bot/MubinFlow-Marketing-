@@ -3,8 +3,8 @@
 Verified: 2026-12-10
 
 Read this for LTX-2.5, MiniMax H3, Hailuo 2.3, PixVerse V6 and Grok
-Imagine Video 1.5. Figures marked [table] are from the product's
-table read 2026-12-06 [unverified]; [S23] is the connector.
+Imagine Video 1.5. [S23] is the connector; console rates are from the console
+catalogue [S97].
 
 ## LTX-2.5 (Lightricks), text-to-video Fast read today [S42]
 
@@ -15,8 +15,12 @@ table read 2026-12-06 [unverified]; [S23] is the connector.
   `generate_audio` default true; `camera_movement` dolly_in,
   dolly_out, dolly_left, dolly_right, jib_up, jib_down, static,
   focus_shift. `additionalProperties` false.
-- Pro, and the image workflows: [table][unverified] Pro tops out at
-  1080p; image-to-video takes first and last frame.
+- Pro text-to-video [S90]: 720p or 1080p only; `fps` 24, 25 or 50
+  (no 48); other fields as Fast. Use Fast for 2k, 4k or 48 fps.
+- Image-to-video, Fast and Pro [S91][S92]: `image_url` (required first
+  frame) and optional `end_image_url`; `aspect_ratio` explicitly sets
+  the output size; Fast has the same four tiers as text, Pro 720p and
+  1080p.
 - Use for quick drafts at high nominal tiers; check text and hands.
 
 ## MiniMax H3
@@ -30,8 +34,11 @@ table read 2026-12-06 [unverified]; [S23] is the connector.
   3, only alongside an image or video; `aigc_watermark` boolean,
   default false. Reference media may be cropped, resized, trimmed;
   video and audio are each fitted to a 15-second total.
-- Text and image workflows: [table][unverified] same 2K, 5 to 15 s,
-  no sound field. Connector: 4 to 15 s, `batch_size` 1 to 4, and a
+- Text-to-video [S93]: same 2K and 5 to 15 s; for text only,
+  `aspect_ratio` auto or adaptive resolves to 16:9; no sound field.
+- Image-to-video [S94]: `image_url`, optional `end_image_url`; the
+  output ratio follows the keyframe even if `aspect_ratio` is sent.
+  Connector: 4 to 15 s, `batch_size` 1 to 4, and a
   faster H3 Max at 480p and 768p [S23].
 
 ## Hailuo 2.3 (MiniMax), Standard text-to-video read today [S44]
@@ -39,7 +46,8 @@ table read 2026-12-06 [unverified]; [S23] is the connector.
 - `minimax/hailuo-2.3/standard/text-to-video`: `prompt` required;
   `duration` 6 or 10 (default 6); `prompt_optimizer` boolean, default
   true. Output is a fixed 768P: resolution is not a field. No ratio,
-  seed or sound field. Image-to-video: [table][unverified].
+  seed or sound field. Image-to-video [S95]: `image_url`, 6 or 10 s,
+  `prompt_optimizer`, fixed 768P.
 - Connector variants minimax, minimax-fast, 2.3, 2.3-fast with 512,
   768, 1080 tiers (512 incompatible with a last frame, absent on 2.3)
   [S23]. Known for facial emotion and physics [S23].
@@ -54,8 +62,11 @@ table read 2026-12-06 [unverified]; [S23] is the connector.
   (default), 4:3, 1:1, 3:4, 9:16; `generate_audio` default true;
   `seed` 0 to 2,147,483,647; `negative_prompt` 1 to 2,048 characters.
 - It is one of the few film models here with a documented negative
-  prompt. Image-to-video: [table][unverified]. Cheapest console rate
-  on the film list (from about USD 0.025 a second) [table].
+  prompt. Image-to-video [S96]: `image_url`, optional
+  `end_image_url`, 1 to 15 s, 360p to 1080p, `negative_prompt`, `seed`,
+  sound flag; no `aspect_ratio` (framing comes from the picture).
+  Cheapest console rate
+  on the film list (from USD 0.025 a second) [S97].
 
 ## Grok Imagine Video 1.5, reference-to-video read today [S46]
 

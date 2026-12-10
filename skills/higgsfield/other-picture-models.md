@@ -3,12 +3,12 @@
 Verified: 2026-12-10
 
 Read this for Recraft V4.1, Qwen Image 3, Ideogram 4.0, Z-Image Turbo
-and Grok Image 2.0. Pages read today: Recraft V4.1, Qwen edit,
-Ideogram, Z-Image. Grok Image and the other Recraft forms were not
-re-read; their figures are [table][unverified].
+and Grok Image 2.0. Every page below was read today.
 
 ## Recraft V4.1 (four forms) [S48]
 
+- The Pro and Utility forms carry the same fields as the plain form,
+  each with its single tier [S101][S102][S103].
 - Endpoints `recraft/v4.1/text-to-image` (1k only),
   `recraft/v4.1/pro/text-to-image` (2k), `recraft/v4.1/utility/
   text-to-image` (1k) and `recraft/v4.1/utility/pro/text-to-image`
@@ -25,7 +25,7 @@ re-read; their figures are [table][unverified].
   [S24]: never copy one into the other.
 - Utility forms are cleaner, flatter and more predictable for product
   shots and mockups; vector forms suit logos and icons [S24].
-- Console rate exact at about USD 0.035 for the plain form [table].
+- Console rate USD 0.035 for the plain form [S97].
 
 ## Qwen Image 3 edit [S49]
 
@@ -39,8 +39,11 @@ re-read; their figures are [table][unverified].
   both to false. `prompt_extend_mode` accepts only `direct` on edits.
   Enhancement rewrites your words: for exact wording switch it off.
 - 2k square output is 1536 by 1536 pixels (as the page states).
-- Text-to-image (`alibaba/qwen-image-3/text-to-image`) not re-read
-  [table][unverified]; from about USD 0.04.
+- Text-to-image `alibaba/qwen-image-3/text-to-image` [S104]: same
+  fields, no references; `prompt_extend_mode` accepts `direct` or
+  `agent` (agent is text-to-image only); no character limit in the
+  schema (the 4,500-token figure is advice); 2k square is 1536 by
+  1536. Console rate from USD 0.04 a picture [S97].
 
 ## Ideogram 4.0 [S50]
 
@@ -51,7 +54,7 @@ re-read; their figures are [table][unverified].
   `image_weight` 1 to 100 (how strongly to preserve the input;
   edits only). 1:1 is applied by default even with an input image:
   set the ratio yourself.
-- Exact console rate about USD 0.03 [table]. No seed field.
+- Console rate USD 0.03 [S97]. No seed field.
 - Best first try for short English headline art; still verify letter
   by letter (prompting-picture.md).
 
@@ -61,20 +64,24 @@ re-read; their figures are [table][unverified].
   (not 5,000); `resolution` 1k (default) or 2k, both PNG; ten ratios;
   `seed` 0 to 2,147,483,647; `prompt_extend` default false and, when
   on, bills the enhanced price tier.
-- Exact console rate about USD 0.015 [table]. For fast exploration
+- Console rate USD 0.015 [S97]. For fast exploration
   and backgrounds.
 
-## Grok Image 2.0 [table][unverified]
+## Grok Image 2.0 [S100]
 
-`xai/grok-imagine-image-2.0`: generate and edit, up to ten references,
-1k and 2k, ratios incl. `auto`; from about USD 0.04.
+`xai/grok-imagine-image-2.0`: `prompt`; `image_urls` 0 to 10 (omit for
+generation, supply for editing); `quality` low or medium only (default
+medium); `resolution` 1k (default) or 2k; `aspect_ratio` auto
+(default), 1:1, 1:2, 2:1, 3:2, 2:3, 4:3, 3:4, 16:9, 9:16. One image
+per request, no batch count; references may be resized. Console rate
+from USD 0.04 [S97].
 
 ## Craft
 
 1. Explore on Z-Image or Soul 2, then re-make the winner on the
    finishing model with its references.
 2. Reference counts differ per model: Qwen edit 3, Ideogram 1,
-   Marketing Studio 16, Grok 10 [S49][S50][S33][table].
+   Marketing Studio 16, Grok 10 [S49][S50][S33][S100].
 3. Seeds do not transfer across models.
 4. Transparent backgrounds: no developer page read gives a field; the
    connector's GPT Image, Seedream and Nano Banana list one [S24].

@@ -23,8 +23,10 @@ Flare fields, read today [S33]:
   List presets with `GET /marketing-studio/image/presets`.
 - Text-to-picture when no references; editing with up to 16.
 Sunburst has the same schema as Flare, field for field [S53]. The
-2.0 Alpha page was not re-read [unverified]. The console
-rate starts at about USD 0.0162 a picture [table]; quality and size
+2.0 Alpha (`marketing-studio/image`) differs [S99]: `quality` is
+low, medium or high only, and with `enhance_prompt` true quality must
+be high; the other fields match. The console
+rate starts at USD 0.0162 a picture [S97]; quality and size
 change it: quote.
 
 ## Ads Studio [S29]

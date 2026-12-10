@@ -62,6 +62,22 @@ size capacity, or see what changed lately.
   role changes. Keep two admins; one key per service and environment
   [S60].
 
+## Keys and webhook endpoints [S110][S111]
+
+- Keys: name them by service and environment; set an expiry for
+  temporary or contractor use; read the last-used time to find unused
+  ones; disable or delete to revoke. An expired key answers 403 with
+  `code` `api_key_expired`, a disabled one 403 with `api_key_disabled`
+  [S110]. Rotate by creating the new key, deploying it, then deleting
+  the old one [S110].
+- SSO is SAML (Okta, Microsoft or custom), set per organisation by
+  members with the Manage SSO permission [S110].
+- A webhook URL must be HTTPS, resolve only to public IP addresses and
+  carry no credentials; other URLs are rejected at submit. Deliveries
+  are signed from the moment the secret is first revealed [S111].
+- Settings Higgsfield configures on request: account-wide retention,
+  invoice billing, dedicated capacity [S112].
+
 ## Official clients [S61]
 
 Python `pip install higgsfield-client` (3.8 or newer; env `HF_KEY` as

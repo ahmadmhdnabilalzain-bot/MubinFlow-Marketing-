@@ -17,9 +17,14 @@ Text-to-video schema, read today [S26]:
 - No `bitrate_mode`, `output_format`, `seed` or `negative_prompt`.
 - `additionalProperties` false. Public media URLs only.
 
-Image and reference variants [table][unverified]: first and last
-frame fields on image-to-video; reference-to-video takes up to nine
-pictures, three videos and three audio files.
+Image-to-video [S88]: `image_url` (required first frame), optional
+`end_image_url`, prompt optional, 4 to 15 s, 480p to 4k, sound flag;
+no ratio field. Reference-to-video [S89]: needs a non-empty
+`image_urls` (1 to 9) or `video_urls` (1 to 3); audio alone does not
+satisfy the requirement; `audio_urls` up to 3; ratios as text; do not
+mix reference arrays with `image_url`, `end_image_url` or `video_url`;
+reference videos are trimmed to 15 s each; audio files are 2 to 15 s
+and 15 s in total.
 
 ## Connector view
 

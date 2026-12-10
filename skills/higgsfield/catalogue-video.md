@@ -8,12 +8,9 @@ the whole catalogue is 17 picture and 67 film entries and "availability
 and access can change" per account [S1]. Per-workflow fields live in
 the family files; this is the map.
 
-Tag note: a figure tagged [S23] is from the connector's list, which
-uses its own ids (mcp-and-console.md). A figure tagged [table] is from
-the product's catalogue table read on 2026-12-06 (adapter.md); the
-pages checked today (Seedance 2.5, Seedance 2.0 text, Cinema Studio,
-Genjutsu, Ads Studio, Soul 2, Marketing Studio) matched it, the others
-were not re-read: treat [table] as [unverified] for exact limits.
+Tag note: [S23] is the connector's list, which uses its own ids
+(mcp-and-console.md); every other figure comes from the endpoint's own
+developer page, read on 2026-12-10, and is cited in the family file.
 
 ## Families on the developer pages [S12]
 
@@ -43,15 +40,16 @@ but is hidden: use `higgsfield/genjutsu/...` [S28].
 - Seedance 2.5: 4 to 30 s, 480p to 1080p, sound param [S14].
 - Seedance 2.0: 4 to 15 s, 480p to 4k, sound param [S26].
 - Cinema Studio 4.0: 4 to 30 s, 480p and 720p only [S27].
-- Wan 3.0 and Prime: 2 to 30 s, to 1080p, sound param [table].
-- Kling 3.0: 3 to 15 s, ratios 16:9, 9:16, 1:1, sound param [table].
-- Happy Horse 1.1: 2 to 15 s, to 1080p, no sound field [table].
-- LTX-2.5: 6, 8 or 10 s, up to 4k on Fast, 16:9 and 9:16 [table].
-- MiniMax H3: 5 to 15 s, 2K only, no sound field [table].
-- PixVerse V6: 1 to 15 s, 360p to 1080p [table].
-- Wan 2.6 and 2.7: 5 to 15 s and 2 to 15 s, no sound field [table].
+- Wan 3.0 and Prime: 2 to 30 s, to 1080p, sound param [S77].
+- Kling 3.0: 3 to 15 s, ratios 16:9, 9:16, 1:1, sound string [S36].
+- Happy Horse 1.1: 2 to 15 s, to 1080p, no sound field [S87].
+- LTX-2.5: 6, 8 or 10 s, up to 4k on Fast, 16:9 and 9:16 [S42].
+- MiniMax H3: 5 to 15 s, 2K only, no sound field [S43].
+- PixVerse V6: 1 to 15 s, 360p to 1080p [S45].
+- Wan 2.6 and 2.7: 5 to 15 s and 2 to 15 s, no sound field
+  [S80][S47].
 - Grok Imagine Video 1.5: 1 to 15 s, seven image references and one
-  audio reference [table][S23].
+  audio reference [S46][S23].
 
 ## Choosing in one line
 

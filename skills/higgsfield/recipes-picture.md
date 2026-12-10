@@ -38,7 +38,7 @@ the real product before promising [judgment].
 ## 6. Edit a supplied picture (Qwen edit or Marketing Studio refs)
 
 - Up to three references on Qwen edit, 16 on Marketing Studio
-  [table][S33]. "Change only the background to ...; keep the product
+  [S49][S33]. "Change only the background to ...; keep the product
   and label exactly."
 
 ## 7. Headline art (Ideogram)

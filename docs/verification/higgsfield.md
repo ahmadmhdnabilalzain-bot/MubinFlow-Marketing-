@@ -5,7 +5,7 @@ Shared pack `skills/higgsfield`, questions in
 
 ## What was built
 
-- 31 topic files, `SKILL.md` router and `sources.md` (62 sources, all
+- 31 topic files, `SKILL.md` router and `sources.md` (108 sources, all
   primary: the platform's developer pages, its Terms of Use, its help
   centre, its pricing page and its read-only connector tool).
 - 41 factual questions with expected answers and the file that holds
@@ -45,29 +45,21 @@ Shared pack `skills/higgsfield`, questions in
 
 ## What remains
 
-- Model pages read live on 2026-12-10: Seedance 2.5 (five), Seedance
-  2.0 text, Cinema Studio 4.0, Genjutsu (three), Ads Studio, Soul V2,
-  Soul Cinema, Marketing Studio Flare and Sunburst, Soul ID, Kling 3.0
-  (Pro text, 4K image, Turbo text), Kling O3 first-last-frame, Wan 3.0
-  reference, Wan 2.7 text, HappyHorse 1.1 reference, LTX-2.5 text
-  fast, MiniMax H3 reference, Hailuo 2.3 text, PixVerse V6 text, Grok
-  Imagine Video 1.5 reference, Recraft V4.1, Qwen Image 3 edit,
-  Ideogram 4.0, Z-Image Turbo; and the FAQ, capacity, usage, support,
-  organisation, client library and changelog pages.
-- Not re-read, still `[table]` or `[unverified]`: Seedance 2.0 image
-  and reference, Kling 2.5, 2.6, motion control and Omni, Wan 3.0
-  text, image and Prime, Wan 2.6, Happy Horse 1.0 and text and image
-  of 1.1, LTX Pro and image, MiniMax H3 text and image, Hailuo and
-  PixVerse image, SOUL standard, Marketing Studio 2.0 Alpha, Grok
-  Image, the other Recraft forms and Qwen text-to-image; also the
-  access-control, webhook-security and managing-members pages.
-- No paid call was made; the `/estimate` endpoint was not called and
-  no dollar price per second per tier was measured.
-- `npm run gen` writes the org and policy files but its agent step
-  cannot load in this container (a module is missing), so the
-  generated agent files were not rebuilt. Four tool tests fail with
-  or without this pack: the files in the repository are up to date
-  with the data; the catalogue on disk is what the components
-  generate; gen:check fails when the catalogue is stale, and gen
-  repairs it; a stray file in the skill is stale, and gen removes it.
+- Every endpoint page named in the pack was read on 2026-12-10,
+  directly or through a reader tool, and its fields are cited. The
+  console catalogue (`dash.higgsfield.ai/api/v2/catalog-models/`)
+  confirmed the per-second and per-picture rates.
+- Left open: the rate of a given tier and length (the pages and the
+  catalogue give a starting rate only), content-policy rules behind
+  `nsfw`, model timeouts, per-file upload size limits, whether the
+  plan gates on Seedance 2.0 in the connector apply to the API (one
+  `[unverified]` tag), and the managing-members and API-reference
+  overview pages.
+- No paid call was made; the `/estimate` endpoint was not called.
 - Holder links in the role SKILL.md files are left to a later unit.
+- `npm run gen` writes the org and policy files but its agent step
+  cannot load in this container. Four tool tests fail with or without
+  this pack (the files in the repository are up to date with the data;
+  the catalogue on disk is what the components generate; gen:check
+  fails when the catalogue is stale, and gen repairs it; a stray file
+  in the skill is stale, and gen removes it).

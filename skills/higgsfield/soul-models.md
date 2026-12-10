@@ -26,7 +26,7 @@ Page notes that bite:
 - Short prompts in the general style may be enhanced automatically
   even when `enhance_prompt` is false.
 - Explicit `seed: null` is invalid; omit the field.
-- A price: console shows Soul 2 from a very low rate; quote [table].
+- Console rate USD 0.0032 a picture, the cheapest on the list [S97].
 
 ## SOUL Cinema, read today [S52]
 
@@ -38,9 +38,16 @@ Page notes that bite:
   `enhance_prompt` is false; the style is fixed and any `style_id` is
   ignored; the model may be missing from discovery but an authorised
   request can use the endpoint id directly [S52].
-- SOUL (standard) `higgsfield-ai/soul/standard` not re-read
-  [table][unverified]: styles with adjustable strength; console rate
-  from about USD 0.094 a picture.
+- SOUL (standard) `higgsfield-ai/soul/standard` [S98]: `prompt`;
+  `aspect_ratio` default 4:3 (Soul 2 defaults to 1:1); `resolution`
+  720p or 1080p; `style_id` default `464ea177-8d40-4940-8d9d-b438bab2
+  69c7`; `style_strength` 0 to 1 (here it applies); `seed` 1 to
+  1,000,000, may be omitted or null; `batch_size` 1 or 4;
+  `enhance_prompt`; `image_reference_url` (one picture that guides
+  prompt enhancement only, not a character); `custom_reference_id`
+  with `custom_reference_strength` where 0 means the style's default
+  strength, not "off". Short prompts in the general style may be
+  enhanced anyway. Console rate USD 0.0938 a picture [S97].
 - Connector `soul_cinematic` takes 1.5k and 2k tiers [S24].
 
 ## Soul ID: train a character [S34]
