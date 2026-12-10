@@ -108,5 +108,8 @@ Unit: pricing for an agency run by agents.
 - Evals: scenarios 12 to 14 and rubric entries.
 
 Still to measure: cost per approved piece and approval rate in the
-first real job; holding-company outcome-pricing positions were not
-read on primary pages (marked unverified) and need a live check.
+first real job; the WPP outcome-pricing position was read on primary
+transcripts on 2026-12-10 [S62][S63] and the earlier "years away"
+line was dropped; Omnicom's investor pages did not open (www.omc.com
+/investor-relations/ 404; investor.omc.com 403 bot wall), so its
+position stays unverified.

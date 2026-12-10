@@ -112,14 +112,19 @@ Hard limits:
 
 ## 6. Context: the holding companies and outcome pricing
 
-Trade reporting in 2026 says the large holding companies talk of
-outcome-based remuneration but that adoption is slow: WPP's chief
-executive is reported as saying it is still years away, with hybrid
-contracts the near-term form, and Omnicom's finance chief as saying
-clients' payment will change over time [unverified]. Primary pages
-(company statements, results transcripts) could not be opened in the
-build session; read them live before quoting any holding-company
-position to a client. [unverified]
+WPP's own investor transcripts, read in full, point one way: at its
+June 2026 Cannes session its chief executive called tying
+remuneration to client outcomes the "inevitable direction of travel"
+[S62], and the same session's strategy statement said WPP
+"increasingly" ties pay to client growth outcomes where clients
+want it [S62]. A WPP Media panel the same month said outcome and
+output pricing fit best where a client consolidates creative,
+production and media, and noted incentive pricing is not new [S63].
+An earlier trade-press line that WPP sees this as years away was
+not found in those transcripts and is dropped. Omnicom's position
+was not read: its investor pages returned 404 (www.omc.com
+/investor-relations/) and a bot wall, status 403 (investor.omc.com).
+Read them live before quoting it to a client. [unverified]
 
 Use: a client citing "the big groups are moving to outcomes" gets the
 hybrid fee in section 5, not a pure outcome fee.
