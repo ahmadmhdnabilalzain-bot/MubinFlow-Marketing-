@@ -35,7 +35,12 @@
 ## Structure
 - First two seconds: frames 0 to 48. Frame 0 is the steam over the
   cup; the first motion is at frame 3; the hook "صباحك يبدأ بكوب" ("your
-  morning starts with a cup") is on screen from frame 12 for 36 frames.
+  morning starts with a cup") is on screen from frame 12 to frame 45, 33
+  frames, ending on the cut so no title crosses it. Hold needed
+  ([reading time](../frameworks/reading-time.md)): 3 Arabic words, 0.3 +
+  3 x 0.3 = 1.2 s = 28.8, so 29 frames; 15 characters (spaces included)
+  at 14 a second = 1.07 s = 25.7, so 26; floor 20. The longest, 29,
+  rules; 33 gives 4 spare.
   Cover candidate: frame 24 of s01, which is cleaner than frame 0.
 - Beats:
   - Frames 0 to 105: hook and proposition, s01 and s02, voice phrase 1.
@@ -76,8 +81,10 @@
   rim_c0171_v1.otio and rim_c0171_v1.edl written from it.
 - Lock list: rim_c0171_lock_v1.csv, 7 rows, in frames.
 - Words on screen: rim_c0171_titles_v1.csv, 3 lines: the hook (frames 12
-  to 48), the proof line "محمّصة قبل أيام، لا أشهر" ("roasted days ago,
-  not months", frames 120 to 168, hold 48 against a needed 44) and the
+  to 45, hold 33 against a needed 29), the proof line
+  "محمّصة قبل أيام، لا أشهر" ("roasted days ago,
+  not months", frames 120 to 168, hold 48 against a needed 44: 5 words
+  1.8 s = 43.2, so 44; 22 characters 1.57 s = 37.7, so 38) and the
   call to action (frames 396 to 432).
 
 ## Draft

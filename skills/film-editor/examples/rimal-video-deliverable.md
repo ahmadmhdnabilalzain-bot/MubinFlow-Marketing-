@@ -29,7 +29,8 @@ The case is in the `creative-brief`; this document adds its own part.
 - Case of: `creative-brief` v1.
 - Copy asset whose hook is shown: `rim_c0171_vid_9x16_ar_v1`.
 - First frame (first two seconds): steam over a cup in window light; the
-  line "your morning starts with a cup" is on screen at frame 12.
+  line "your morning starts with a cup" (the English gloss of the Arabic
+  hook) is on screen at frame 12; the Arabic holds 33 frames, needed 29.
 
 ## Files
 
@@ -52,6 +53,16 @@ Versions and covers:
 | D1 | master, lock list v1 | 18.0 s | s01 frame 24 |
 | D2 | master frames 0-45, 195-240, 378-432 | 6.0 s | s01 frame 24 |
 | D3 | master, English titles | 18.0 s | s01 frame 24 |
+
+D3's English hook needs its own hold. "Your morning starts with a cup"
+is 6 words (0.3 + 6 x 0.25 = 1.8 s = 43.2, so 44 frames) and 30
+characters (30 / 14 = 2.14 s = 51.4, so 52 frames); the longest, 52,
+rules. Frames 12 to 45 give 33, and a title must not cross the cut at
+45 (a roll of 6 frames gives 39 at most). So D3 carries a shorter line,
+for the `copywriter` to approve: "Start with a cup" is 4 words (0.3 + 4 x
+0.25 = 1.3 s = 31.2, so 32 frames) and 16 characters (1.14 s = 27.4, so
+28); 32 fits in 33. Any other line over 33 frames needs the cut moved or
+the line moved to the caption. Shortening the hold is never the fix.
 
 D2 keeps the hook, the macro and the end; it has no turn, so it is a
 different, smaller film with its own hook line, signed with the master.

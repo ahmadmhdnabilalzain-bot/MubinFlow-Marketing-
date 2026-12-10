@@ -213,7 +213,8 @@ cent), so scale changes come from three cutaways of the beans (generated,
 accepted, 24 to 36 frames each) and a caption style change at the turn.
 The hook, "Roasted this week, not last year", is 6 words: too long for
 the first two seconds, so the written hook is "Roasted this week" (3
-words, hold 0.3 + 3 x 0.25 = 1.05 s, 32 frames at 30 fps); the spoken
+words, hold 0.3 + 3 x 0.25 = 1.05 s, 32 frames at 30 fps, and 17
+characters / 14 = 1.21 s, 37 frames, so 37 rules); the spoken
 line stays whole. The longest still stretch is 66 frames at 30 fps
 (2.2 s), under the 90-frame limit. One claim ("roasted within five days
 of delivery") is in the log; the filler "honestly, the best coffee" is

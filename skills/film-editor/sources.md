@@ -185,3 +185,56 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-10
 - tier: P
 - supports: detectability and acceptability limits of sound to picture
+## S23
+- title: DaVinci Resolve and DaVinci Resolve Studio product pages
+- publisher: Blackmagic Design
+- url: https://www.blackmagicdesign.com/products/davinciresolve/studio
+- published: n.d. (page shows Resolve 21)
+- retrieved: 2026-12-10
+- tier: P
+- supports: Studio price (USD 295, one purchase); free version works
+  with 8-bit formats to 60 fps and UHD; Studio adds 10-bit to 120 fps,
+  text-based editing, magic mask, smart reframe, scene cut detection,
+  object removal, noise reduction, voice isolation (Neural Engine)
+## S24
+- title: Final Cut Pro User Guide for Mac, contents
+- publisher: Apple Support
+- url: https://support.apple.com/guide/final-cut-pro/welcome/mac
+- published: n.d. (lists Final Cut Pro for Mac 13.0)
+- retrieved: 2026-12-10
+- tier: P
+- supports: topics named: magnetic timeline, keywords, Smart
+  Collections, roles, export roles, share roles as files, XML to
+  transfer projects; only the contents were read, not each topic
+## S25
+- title: Auto caption generator
+- publisher: CapCut
+- url: https://www.capcut.com/tools/auto-caption-generator
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: speech recognition makes timed captions, source language
+  detected, caption translation, text editable, the maker's own advice
+  to review language and wording before export; no Arabic accuracy
+  claim is made on the page
+## S26
+- title: C2PA Specifications
+- publisher: C2PA
+- url: https://c2pa.org/specifications/specifications/2.1/index.html
+- published: n.d. (index lists versions to 2.5)
+- retrieved: 2026-12-10
+- tier: P
+- supports: C2PA is the provenance standard behind Content Credentials;
+  an explainer, implementers' guidance and AI guidance exist; the
+  specification text itself was not read
+## S27
+- title: Adobe Premiere help pages (text-based editing, proxy
+  workflow, Dynamic Link, Project Manager)
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere-pro/using/text-based-editing.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: nothing; the pages returned 403 to curl and were not read;
+  every Premiere statement in this pack is [unverified] or rests on
+  S31 of the video-editing pack
