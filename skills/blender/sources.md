@@ -314,3 +314,30 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: camera, tripod and object motion solving
+
+## S36
+- title: Blender as a Python Module
+- publisher: Blender Python API 5.3
+- url: https://docs.blender.org/api/current/info_advanced_blender_as_bpy.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: bpy on PyPI, equals background mode, multiple instances
+
+## S37
+- title: Operators (bpy.ops): overriding context
+- publisher: Blender Python API 5.3
+- url: https://docs.blender.org/api/current/bpy.ops.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: context.temp_override for operators
+
+## S38
+- title: 2D Stabilization workflow (older manual)
+- publisher: Blender Manual 2.80
+- url: https://docs.blender.org/manual/en/2.80/movie_clip/tracking/clip/properties/stabilization/workflow.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: stabilise location first, minor swaying often left
