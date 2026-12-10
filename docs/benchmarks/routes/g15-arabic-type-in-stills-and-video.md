@@ -52,6 +52,29 @@ must match the script exactly (back-read by a second model family).
 Result: This is our own dated test, not a provider sample, which is right here
 because the route avoids a model for the type. Route found stands.
 
+## Own proof render (2026-12-10, BG2)
+
+Free, from our own studio code, on stand-in plates. Not committed.
+
+- Carousel of five 1080x1350 slides, Arabic set by code beside English:
+  Gemini 3.8 Flash read every Arabic line back exactly, joined and
+  right to left, digits right (Arabic-Indic 18 and 11), 0 faults.
+- 20 s clip with an Arabic kinetic title and 11 timed Arabic caption
+  words (pill over the whole word): all read back exactly, nothing cut.
+- Fault found and fixed: stacked English and Arabic lines on an end card
+  overlapped (the studio's own check refused it); see `g02-*.md`.
+- Not done: the attested-usage check on these test lines (they are
+  invented, not client copy) and a native reader (4cx).
+
+## Proof still needed
+
+- Test: 10 headline stills and 3 titles with real client wording, each
+  through the attested-usage check and the Gemini back-read.
+- Model: Nano Banana Pro 2K plates (type stays ours).
+- Length: stills at 1080x1350 and 1080x1920; titles of 2 to 3 s.
+- Cost, dated 2026-12-10: USD 0.91 (study estimate, 10 plates). Needs
+  the owner's word (4cy).
+
 ## Cost per piece
 
 - Stills: about USD 0.05 for the plate; type is free. 10 headline stills and 3
