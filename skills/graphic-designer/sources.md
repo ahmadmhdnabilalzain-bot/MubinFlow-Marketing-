@@ -513,9 +513,11 @@ Every source used in this pack. Tags in the pack are source ids.
 - publisher: Apple Developer
 - url: https://developer.apple.com/design/resources/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
-- supports: Apple publishes product bezels with its design resources
+- supports: Apple publishes product bezels with its design resources;
+  its page tells marketers to review its Marketing Resources and
+  Identity Guidelines before using them
 ## S66
 - title: Add preview assets to showcase your app
 - publisher: Google Play Console Help
@@ -595,3 +597,23 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: X
 - supports: foil and emboss need separate effect artwork and an approved
   sample; stock, motif and tooling limit relief
+
+## S75
+- title: SVGO: introduction
+- publisher: SVGO project
+- url: https://svgo.dev/docs/introduction/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: SVGO removes editor metadata, comments, hidden elements and
+  default values from SVG without changing the rendering
+
+## S76
+- title: FFmpeg filters: palettegen and paletteuse
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: palettegen makes one palette for a stream; paletteuse applies
+  a palette and can encode a GIF; reserve_transparent for GIF

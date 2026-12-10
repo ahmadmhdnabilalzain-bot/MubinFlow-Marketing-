@@ -63,8 +63,12 @@ licence tiers, and the web.dev Largest Contentful Paint threshold.
 
 ## What remains
 
-- A few tool facts carry `[unverified]` and need a reading of the live
-  page.
+- Opened on 2026-12-10: SVGO, FFmpeg's palette filters and Apple's
+  design resources page (now cited). Refused, so still `[unverified]`:
+  Adobe Help pages (After Effects text layers, InDesign Middle Eastern
+  edition) answered 403; pmg.ae and the federal visual identity pages
+  (vig.gmo.gov.ae) answered 403 or a bot wall; Midjourney docs and
+  Shutterstock's licence page answered 403.
 - Shutterstock and Midjourney terms, the UAE position on AI
   disclosure and on imagery of rulers were not confirmed.
 - Printer specs from a second UAE printer were not found.
