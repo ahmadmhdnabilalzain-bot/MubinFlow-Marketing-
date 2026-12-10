@@ -114,6 +114,8 @@ Frameworks (domain knowledge):
 
 - [What rising means](frameworks/what-rising-means.md): before calling.
 - [Trend life](frameworks/trend-life.md): place a thing on its curve.
+- [Consumption and talk](frameworks/consumption-and-talk.md): class a
+  subject as dominant, emergent, fading or past.
 - [Fit and risk](frameworks/fit-and-risk.md): score a row.
 - [Luxury and hotel fit](frameworks/luxury-and-hospitality-fit.md):
   the code test for premium brands.

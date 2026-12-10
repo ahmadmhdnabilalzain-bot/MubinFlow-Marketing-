@@ -34,6 +34,20 @@ claims limits from the dossier.
 - A sound not cleared for business use [S8].
 - A subject of ongoing tragedy.
 
+## Named rejections
+
+Refuse and write under `passed`:
+- Any plan that buys or trades engagement (pods, bought likes, views or
+  followers) to make a ride look bigger [S18][S19].
+- Fake screenshots, staged chats or invented comments used as proof.
+- A fading or micro-trend used for budget, product or a boost
+  ([consumption and talk](../frameworks/consumption-and-talk.md)).
+- Fake urgency to make a ride look scarce.
+- Hidden advertising: no disclosure, or a creator without the permit
+  the regulator requires [S21].
+- Guessing a person's religion, health or personality from replies or
+  purchases for targeting [S20].
+
 ## Failure modes
 
 - Silent passes: the strategist and client need to know what was

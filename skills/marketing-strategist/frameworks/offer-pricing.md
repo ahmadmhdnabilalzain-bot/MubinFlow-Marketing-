@@ -60,6 +60,9 @@ pays back at 16:1 on revenue. Lever: an entry consultation with a
 transparent price and a programme plan, not a discount on injectables
 (regulated claims). Measure programme conversion from first visit.
 
+See also the file on offer timing, upgrades and live pricing:
+[offer-timing-and-live-pricing](offer-timing-and-live-pricing.md).
+
 ## Failure modes
 
 - Cutting price when the real problem is slow response or trust.
