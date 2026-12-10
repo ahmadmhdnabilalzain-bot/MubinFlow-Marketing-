@@ -2669,3 +2669,11 @@ The owner's words are in
   and supermarkets, home and interiors, events, B2B and industry,
   government and semi-government services. Needs more ScrapeCreators
   credits: the owner's decision.
+
+### 4cw. No credit pack; a local session gathers more (owner, 2026-12-10)
+
+- **Owner's words**: "no thats a lot. give me a prompt for the local
+  session to help you with that" (on the USD 47 ScrapeCreators pack).
+- **Meaning**: no ScrapeCreators purchase. The owner runs a session on
+  their own computer that studies the 4cv fields the same way and
+  pushes its results to `claude/bm-local`; the lead reviews and merges.
