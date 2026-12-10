@@ -782,3 +782,264 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: per-user cap, error 131049, US numbers
+
+## S89
+- title: Responsive eCommerce creatives ad specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/ecommerce
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: REC sizes, logo, headline, custom image limits
+
+## S90
+- title: Online video (OLV) ad specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/dsp/video/online-video-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: OLV length, bit rate, tags
+
+## S91
+- title: Streaming TV and Prime Video ad specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/dsp/video/streaming-tv-prime-video-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: STV bit rate, lengths
+
+## S92
+- title: Audio ads specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/audio-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: audio file, RMS and peak, companion image
+
+## S93
+- title: Sponsored Brands video creative
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/sponsored-brands-video
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: SB video specs; UAE locale listed
+
+## S94
+- title: Desktop display ad specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/dsp/desktop
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: DSP desktop sizes and weights
+
+## S95
+- title: Mobile banner ad specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/dsp/mobile-banners
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: DSP mobile sizes and weights
+
+## S96
+- title: noon Ads creative guidelines (PDF)
+- publisher: noon
+- url: https://drive.google.com/file/d/16GKVd5BdME7BXs9Z6xvY0VVwDyV8sGyS/view
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: logo, headline, banner, carousel, video rules
+
+## S97
+- title: How to create a Brand Ads campaign
+- publisher: noon Ads Support
+- url: https://adsupport.noon.com/en/articles/10696604-how-to-create-a-brand-ads-campaign
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: brand ad formats, product counts
+
+## S98
+- title: How to create Brand Carousel ads
+- publisher: noon Ads Support
+- url: https://adsupport.noon.com/en/articles/14333605-how-to-create-brand-carousel-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: carousel 3 to 20 SKUs, placement
+
+## S99
+- title: How to create a Product Ads campaign
+- publisher: noon Ads Support
+- url: https://adsupport.noon.com/en/articles/10682293-how-to-create-a-product-ads-campaign
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 200 products per campaign
+
+## S100
+- title: Careem Ads
+- publisher: Careem
+- url: https://www.careem.com/ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: placement names; creative specs behind a form
+
+## S101
+- title: ResponsiveSearchAd data object
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/advertising/campaign-management-service/responsivesearchad
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: RSA counts, path limit
+
+## S102
+- title: ImageAdExtension data object
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/advertising/campaign-management-service/imageadextension
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: image ratios, alt text
+
+## S103
+- title: Audience ads
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/advertising/guides/audience-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: audience campaign set-up
+
+## S104
+- title: Design your own ads with creative assets
+- publisher: Apple Ads Help
+- url: https://ads.apple.com/app-store/h/help/design-your-own-ads-with-creative-assets
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Apple image and video asset specs
+
+## S105
+- title: Ad placement options
+- publisher: Apple Ads Help
+- url: https://ads.apple.com/app-store/help/ad-placements/0081-ad-placement-options
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: four placements, country count
+
+## S106
+- title: Create ad variations
+- publisher: Apple Ads Help
+- url: https://ads.apple.com/app-store/help/ads/0077-create-ad-variations
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: custom product page variations
+
+## S107
+- title: About video ad specs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13547298
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: YouTube resolution, format, thumbnails
+
+## S108
+- title: Video ads specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091270
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: YouTube text limits, masthead, lengths
+
+## S109
+- title: Video resolution and aspect ratios
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/6375112
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: playback resolutions
+
+## S110
+- title: Connected TV creative specifications
+- publisher: Display and Video 360 Help
+- url: https://support.google.com/displayvideo/answer/14175098
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: CTV tag, bit rate, audio
+
+## S111
+- title: Audio ad specs
+- publisher: Spotify Advertising
+- url: https://ads.spotify.com/en-US/ad-specs/audio-ad-specs/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: audio file, loudness, companion, canvas
+
+## S112
+- title: Podcast and audio minimum requirements
+- publisher: Spotify Advertising
+- url: https://ads.spotify.com/guide-to-creating-audio-ads/podcast-ads-minimum-requirements/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: -16 LUFS and -2.0 dBTP true peak
+
+## S113
+- title: Ads in ChatGPT: the basics
+- publisher: OpenAI Help
+- url: https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: ChatGPT ad formats, limits, billing
+
+## S114
+- title: Create ads for ChatGPT
+- publisher: OpenAI Help
+- url: https://help.openai.com/en/articles/20001212-create-ads-for-chatgpt
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: multi-image beta, copy practice
+
+## S115
+- title: About ads in AI-powered experiences in Google Search
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/18826097
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI Overviews and AI Mode ads
+
+## S116
+- title: Get started with Advantage+ creative
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/advantage-creative/get-started
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: creative features list
+
+## S117
+- title: Digital Out of Home: A Primer, Section 4
+- publisher: IAB with DPAA, DSF, Geopath, OAAA
+- url: https://www.iab.com/wp-content/uploads/2019/03/DOOHSection4.pdf
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: DOOH image and video file specs

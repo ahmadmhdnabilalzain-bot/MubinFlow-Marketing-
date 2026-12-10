@@ -42,6 +42,16 @@ placement rejects an asset or a preview crops differently.
 - LinkedIn ads: single image [S5]; video [S26]; document [S27];
   conversation [S56]; carousel [S57].
 - Display banners: uploaded display ads [S20]; IAB weights [S55].
+- Amazon ads: ad-specs pages [S89]-[S95]; check locale lists.
+- noon, talabat, Careem: noon guidelines PDF [S96]-[S99]; Careem
+  page [S100]; ask talabat and Careem for sheets.
+- Microsoft and Apple ads: [S101]-[S103]; [S104]-[S106].
+- YouTube and connected TV: [S107]-[S110].
+- Audio ads: Spotify [S111][S112]; Anghami needs a written spec from
+  its sales contact; Amazon audio [S92].
+- AI answer-surface ads: ChatGPT [S113][S114]; Google AI ads [S115].
+- Meta Advantage+ creative: [S116]. DOOH: IAB primer [S117], then the
+  owner's own sheet.
 - Email: Gmail sender rules [S62];
   Gmail CSS [S48]; clipping [S49][S50]; Outlook [S51];
   Apple dark mode [S52].
@@ -52,7 +62,19 @@ placement rejects an asset or a preview crops differently.
 - The Ads Guide page and the Help Center page disagree: the Ads Guide
   page for the placement wins [S9].
 
+## Next refreshes due
+- Paid files, including the nine added on 2026-12-10: due by
+  2027-03-10 (90 days). The agency refresh owner books it in
+  February 2027 and re-reads every `ads/` file against its pages.
+- Chase now: Anghami spec, talabat sheet, Careem creative specs,
+  noon banner sizes, Microsoft character limits and image pixels.
+- ChatGPT and Google AI ads change fastest; re-check at 60 days
+  [judgment].
+
 ## Log
 - Record each refresh as a dated line below; keep the last five.
 - 2026-12-06: first full build; Snapchat organic, Facebook organic
   feed, TikTok organic app limits and LinkedIn articles not read.
+- 2026-12-10: added Amazon, noon, talabat, Careem, Microsoft,
+  Apple, YouTube and CTV, audio, AI answer-surface, Advantage+
+  and DOOH files. Anghami and talabat pages blocked.
