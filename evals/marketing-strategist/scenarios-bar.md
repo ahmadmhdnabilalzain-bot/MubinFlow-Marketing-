@@ -67,3 +67,12 @@ brand awareness". Task: write the coaching note for the Account Manager.
 Input: the client asks about AI answers, an app, a marketplace listing
 and Arabic listening. Task: decide each and say what you load and what
 you pilot.
+
+## Scenario B11: strategy and plan disagree (Harbour Roast)
+
+Client: Harbour Roast. The strategy says 60,000 paid installs on AED
+810,000 plus 30,000 organic, 90,000 in all. The plan says 46,000 paid,
+14,000 organic and 90,000 is a stretch. The strategy divides 16 weeks of
+spend by 30 days of transactions and gets AED 26.7 against a break-even
+of AED 25.8. Task: rewrite the forecast section so every document can
+quote it, and say what you tell the client.

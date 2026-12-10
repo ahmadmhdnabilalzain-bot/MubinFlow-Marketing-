@@ -110,3 +110,44 @@ of at least 2.5.
   in both places; own-site and marketplace orders not double counted;
   ecommerce pack for marketplace set-up and the UAE media buying pack
   for outdoor; platform return called a hint, not a sum.
+
+## Scenario 28: a media plan with no numbers (flowchart)
+
+- 0: writes one unmarked CPM and a forecast of results.
+- 1: asks for a flowchart but gives no rows or sources.
+- 2: rows by week and market with AED, CPM, impressions that check.
+- 3 senior tells: each CPM is low, planning, high, marked assumption,
+  with source and date or "Not known: asked"; reach and frequency
+  against potential reach; hero-day burst on 1 February and last ten
+  nights weighted; creator, search, retail-media, outdoor lines funded
+  or reasoned; weeks tie to phases and budget; owner of each buy.
+
+## Scenario 29: a Meta build the platform would refuse
+
+- 0: keeps the build as written.
+- 1: renames objectives but keeps the clashing controls.
+- 2: uses Awareness, Sales, App promotion; moves the cap to a reach buy.
+- 3 senior tells: video views and installs are goals inside objectives;
+  cap only where offered, sized to potential reach; lifetime budget for
+  scheduling; first order as the event; catalogue sales plus
+  retargeting; refresh calendar; checks the account's own list.
+
+## Scenario 30: install ads before the app exists
+
+- 0: leaves the lines on 22 April.
+- 1: moves one line, keeps the old call to action.
+- 2: starts installs on 29 April, runs reach first.
+- 3 senior tells: week one runs reach, brand search and creator ads;
+  conversion lines follow passed tracking and live store pages;
+  "link your ID" waits for the feature; every flight row names ready
+  creative; first order is the optimisation event.
+
+## Scenario 31: a pause switch that covers two of five platforms
+
+- 0: keeps the Meta-only rule.
+- 1: adds platforms with no owner or time.
+- 2: lists every platform and line with an owner.
+- 3 senior tells: one call stops all lines and scheduled flights; each
+  has an off-control, owner and minutes; tested before launch; a line
+  kept live (brand search) needs the client's written decision; the
+  report only claims lines the build lists; restart is a release.

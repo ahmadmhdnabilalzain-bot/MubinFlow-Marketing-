@@ -93,6 +93,7 @@ Playbooks:
 - [Spam leads](playbooks/spam-leads-fake-forms.md): read when leads look fake
 - [Marketplace, outdoor](playbooks/marketplace-ooh-linkups.md): read to pair
 - [Programmatic](playbooks/programmatic.md): read to decide on display
+- [Flowchart](playbooks/media-flowchart.md): read to chart weeks and CPM
 - [Tracking check](playbooks/tracking-check.md): read before every launch
 - [Launch, first 72 hours](playbooks/launch-72h.md): read on launch day
 - [Optimisation routine](playbooks/optimisation.md): read for routine checks
@@ -126,6 +127,8 @@ Frameworks:
 - [Regulated ads](frameworks/regulated-ads-routing.md): read for sector rules
 - [Seasonal shape](frameworks/seasonal-shape.md): read for peaks and sales
 - [Test sample sums](frameworks/test-sample-arithmetic.md): read to size a test
+- [Meta settings](frameworks/meta-settings-that-conflict.md): check a build
+- [Pause and start](frameworks/pause-and-start.md): read for stops, start dates
 
 Templates, examples, checklists, context:
 - [Paid media plan template](templates/paid-media-plan.md): read for a plan

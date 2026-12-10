@@ -75,3 +75,34 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   refresh does not repeat purchase; consent denied; next-day match
   with the Gulf date; WhatsApp and call source reach the log; fails to
   the release owner.
+
+## Scenario B9: the report that skips the brief's KPIs (Northline)
+
+- 0: keeps the platform view.
+- 1: adds a market column without the KPIs.
+- 2: one row per KPI, one column per market.
+- 3 senior tells: rows match the brief one for one; target and status
+  beside each; "Not known: asked" with owner; blended return beside
+  platform figures; counts from the shop's orders; each total's
+  arithmetic shown.
+
+## Scenario B10: "slightly ahead" (Harbour Roast)
+
+- 0: keeps "slightly ahead".
+- 1: says "close to plan".
+- 2: says behind plan against 78 per cent.
+- 3 senior tells: compares spend to the same date, states the gap in
+  AED and per cent, "behind plan by AED x"; a modelled result is not
+  graded against its own model; splits the Meta line by phase;
+  notes the install share of spend against the strategy's mix.
+
+## Scenario B11: the break-even test never reported (Harbour Roast)
+
+- 0: moves the money.
+- 1: asks for the test, no figure.
+- 2: reports cost per incremental transaction against AED 25.8.
+- 3 senior tells: shows figure, week read and the holdout or design
+  that read it; marginal cost of the next AED 80,000, not Google's
+  average; share likely to have come anyway (brand search); sample
+  stated per cell; five against five, not five against one; "Not
+  learnt" where the sample is short.
