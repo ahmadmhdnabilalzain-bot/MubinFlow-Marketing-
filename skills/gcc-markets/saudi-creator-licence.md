@@ -110,5 +110,9 @@ takedown clause with a stated response time (a few hours) [judgment].
 Keep them for the life of the contract plus the period `compliance`
 sets for advertising records [judgment].
 
+For the permit chain and the Gulf creator-permit rules, see compliance
+gulf-markets.md and permit-chain-check.md
+([compliance](../compliance/SKILL.md)).
+
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
