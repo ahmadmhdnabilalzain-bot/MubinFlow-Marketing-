@@ -499,3 +499,97 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: authorisation duration options 7, 30, 60, 365 days
+
+## S63
+- title: Suits star Gabriel Macht features in tongue-in-cheek Dubai real estate advert
+- publisher: The National
+- url: https://www.thenationalnews.com/lifestyle/suits-star-gabriel-macht-features-in-tongue-in-cheek-dubai-real-estate-advert-1.822161
+- published: 2019-02-05
+- retrieved: 2026-12-10
+- tier: S
+- supports: Madinat Jumeirah Living advert positioned against Downtown
+## S64
+- title: MENA Effie Awards announces 2022 winners
+- publisher: Arab News
+- url: https://www.arabnews.com/node/2203876
+- published: 2022-11
+- retrieved: 2026-12-10
+- tier: S
+- supports: UAE Government Media Office Warm Winter grand prix, 2022
+## S65
+- title: UAE's Warm Winter charity drive raises 11 million dollars
+- publisher: Gulf News
+- url: https://gulfnews.com/uae/watch-uaes-warm-winter-charity-drive-raises-11-million-for-families-1.85067706
+- published: 2022-01-19
+- retrieved: 2026-12-10
+- tier: S
+- supports: organiser-reported total, families reached, livestream
+## S66
+- title: The National Policy for Empowering People of Determination
+- publisher: The UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/policies/social-affairs/the-national-policy-for-empowering-people-with-special-needs
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: official term People of Determination in the policy title
+## S67
+- title: Ramadan 2026: capsule collections from Dior, Ferragamo, Ounass and more
+- publisher: The National
+- url: https://www.thenationalnews.com/lifestyle/fashion-beauty/2026/02/12/ramadan-collections-2026-louis-vuitton-celine-burberry/
+- published: 2026-02-12
+- retrieved: 2026-12-10
+- tier: S
+- supports: Louis Vuitton Mirage capsule, bakhoor set with Nada Debs
+## S68
+- title: Elyanna, Sarah Taibah and Marwa Alhashmi: the regional faces
+- publisher: The National
+- url: https://thenationalnews.com/lifestyle/luxury/2025/02/28/elyanna-sarah-taibah-and-marwa-al-hashmi-the-regional-faces-fronting-ramadan-campaigns
+- published: 2025-02-28
+- retrieved: 2026-12-10
+- tier: S
+- supports: Loewe first Ramadan campaign with regional figures; Coach
+## S69
+- title: Dubai celebrates football with its latest global campaign
+- publisher: Adgully
+- url: https://archive.adgully.com/dubai-celebrates-football-with-its-latest-global-campaign-124864.html
+- published: 2022
+- retrieved: 2026-12-10
+- tier: S
+- supports: DET Where the World Celebrates, dates 20 Nov to 18 Dec 2022
+## S70
+- title: OREO goes nuts as its Pistach-YO lights up Burj Khalifa
+- publisher: Gulf News (partner content)
+- url: https://gulfnews.com/uae/oreo-goes-nuts-as-its-pistash-yo-lights-up-burj-khalifa-1.500674160
+- published: 2026-09-15
+- retrieved: 2026-12-10
+- tier: X
+- supports: OREO limited-edition pistachio cookie and Burj Khalifa launch
+
+## Unverified references
+Read in a search result or listed by a page that could not be opened as
+text (script-rendered or blocked). Each is cited in the sector files as
+`[unverified Un]` and never given a source id.
+## U1
+- title: This is Living (entry page)
+- url: https://lovethework.com/work-awards/campaigns/this-is-living-1497921
+- supports: agency claim that the film was the most-watched property film
+## U2
+- title: Design Quarter at D3 x Steven Harrington (entry page)
+- url: https://www.lovethework.com/work-awards/entries/design-quarter-at-d3-x-steven-harrington-702056
+- supports: off-plan launch brief; one Dubai launch every 26 hours in 2023
+## U3
+- title: The UAE Government Media Office: Mars shot (case summary)
+- url: https://www.warc.com/content/paywall/article/the-uae-government-media-office-mars-shot/en-gb/en-GB/141585
+- supports: existence of the case; paywalled
+## U4
+- title: Where The World Celebrates (entry page)
+- url: https://lovethework.com/work-awards/campaigns/where-the-world-celebrates-1507768
+- supports: agency-reported reach of 419 million across 17 markets
+## U5
+- title: Jumeirah launches its first social media video for Burj Al Arab
+- url: https://www.hospitalitynet.org/news/4051795/jumeirah-launches-its-first-social-media-video-advertisement-for-burj-al-arab-the-worlds-most-luxurious-hotel
+- supports: the film and its social launch; blocked to scripted fetch
+## U6
+- title: Lunar Treats (entry page)
+- url: https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
+- supports: OREO Lunar Treats 2024 concept and reported results

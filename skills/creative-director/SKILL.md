@@ -115,6 +115,8 @@ Frameworks:
 - [AI assets](frameworks/ai-asset-direction.md): read to direct AI imagery.
 - [Campaign systems](frameworks/campaign-systems.md): read to build a kit.
 - [Client notes](frameworks/handling-client-notes.md): read to answer notes.
+- [Sectors](frameworks/sectors/README.md): read for property, government,
+  luxury, hospitality or FMCG judgement.
 Templates, examples, checklists:
 - [creative-brief](templates/creative-brief.md): read to write one
   (Ramadan block).
