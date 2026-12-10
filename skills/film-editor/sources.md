@@ -189,7 +189,7 @@ Every source used in this pack. Tags in the pack are source ids.
 - title: DaVinci Resolve and DaVinci Resolve Studio product pages
 - publisher: Blackmagic Design
 - url: https://www.blackmagicdesign.com/products/davinciresolve/studio
-- published: n.d. (page shows Resolve 21)
+- published: n.d.
 - retrieved: 2026-12-10
 - tier: P
 - supports: Studio price (USD 295, one purchase); free version works
@@ -200,7 +200,7 @@ Every source used in this pack. Tags in the pack are source ids.
 - title: Final Cut Pro User Guide for Mac, contents
 - publisher: Apple Support
 - url: https://support.apple.com/guide/final-cut-pro/welcome/mac
-- published: n.d. (lists Final Cut Pro for Mac 13.0)
+- published: n.d.
 - retrieved: 2026-12-10
 - tier: P
 - supports: topics named: magnetic timeline, keywords, Smart
@@ -221,7 +221,7 @@ Every source used in this pack. Tags in the pack are source ids.
 - title: C2PA Specifications
 - publisher: C2PA
 - url: https://c2pa.org/specifications/specifications/2.1/index.html
-- published: n.d. (index lists versions to 2.5)
+- published: n.d.
 - retrieved: 2026-12-10
 - tier: P
 - supports: C2PA is the provenance standard behind Content Credentials;

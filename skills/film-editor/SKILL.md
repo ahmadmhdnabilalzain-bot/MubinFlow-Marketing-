@@ -8,7 +8,9 @@ description: >-
   voice and to music, speed changes, one source from many angles, timing
   words on screen with the voice, the cover frame, versions by platform,
   picture lock, Arabic and English captions, the edit suite's tools, and
-  how an edit hides or exposes the faults of generated footage. Load to
+  how an edit hides or exposes the faults of generated footage, auto
+  captions, hand-over to a person's editing application, archive and
+  close-out, same-day event edits and AI-assisted post. Load to
   make a rough-cut, to take in the grade, sound and composite passes, or
   to deliver a video-deliverable.
 ---
@@ -43,6 +45,22 @@ the `sound-designer`, effects to the `compositor`, words to the
    other change is a new version and re-opens the three passes.
 9. Say in the `rough-cut` what each cut hides; ask for new footage only
    after the edit has failed, with the shot, the fault and the frames.
+
+## Team leadership is not yours
+
+You lead no team and supervise no one: a line role in a studio, none
+here. The Creative Director holds the editorial voice and signs the cut;
+the `quality-reviewer` judges the finished film; the `colourist`,
+`sound-designer` and `compositor` own their passes; the lead briefs
+workers; hiring and freelancers' terms go to the `managing-director` and
+the `account-manager`. You review another editor's cut and brief one:
+[review and brief](playbooks/review-and-brief-another-editor.md).
+
+## Applications you do not own
+
+You hold no Premiere Pro, DaVinci Resolve Studio, Final Cut Pro or After
+Effects seat (LEDGER 4bv). Work is cut in the suite; a person with a seat
+is reached by hand-over, and what returns is checked against the lock.
 
 ## Definition of done
 `rough-cut`: every shot row has asset, in, out and the reason for the
@@ -100,6 +118,18 @@ Playbooks:
 - [Drive the edit suite](playbooks/drive-the-edit-suite.md): read to
   use `edit_look`, `edit_try` or `edit_render`.
 - [Creator style](playbooks/cut-creator-style.md): read for a UGC look.
+- [Hand over to a person](playbooks/hand-over-to-a-person.md): read
+  before sending a cut to anyone working in an editing application.
+- [Auto captions](playbooks/auto-captions.md): read for speech to timed
+  words in Arabic or English.
+- [Close out and archive](playbooks/close-out-and-archive.md): read when a
+  film is signed and delivered.
+- [Review and brief an editor](playbooks/review-and-brief-another-editor.md):
+  read to judge a cut made by others or to brief one.
+- [Same-day event edit](playbooks/same-day-event-edit.md): read for a
+  launch, show or activation film in hours.
+- [AI-assisted post](playbooks/ai-assisted-post.md): read when an AI tool
+  made part of the cut, captions or footage.
 
 Frameworks:
 
@@ -117,6 +147,10 @@ Frameworks:
 - [Reframing](frameworks/reframing.md): read to crop, push or re-shape.
 - [Sound off](frameworks/sound-off.md): read to test a film muted.
 - [Dub, picture side](frameworks/picture-side-of-a-dub.md): read for a dub.
+- [Seats and routes](frameworks/nle-seats-and-routes.md): read when
+  Premiere, Resolve or Final Cut is named.
+- [After Effects, CapCut](frameworks/after-effects-and-capcut-routes.md):
+  read for motion graphics, templates or a CapCut source.
 
 Templates, checklists, examples:
 
@@ -127,6 +161,8 @@ Templates, checklists, examples:
   when taking in the passes.
 - [Final film audit](checklists/final-film-audit.md): read before
   submitting a film and when auditing one.
+- [Caption check](checklists/caption-check.md): read before a caption
+  layer or file is signed.
 - [Roastery rough cut](examples/rimal-rough-cut.md): seven generated shots.
 - [Home care rough cut](examples/daleel-rough-cut.md): one clip, a voice.
 - [Roastery video](examples/rimal-video-deliverable.md): read for a
@@ -145,6 +181,8 @@ Shared packs, by entry only: [video-editing](../video-editing/SKILL.md),
 [motion-design](../motion-design/SKILL.md), [blender](../blender/SKILL.md),
 [gemini](../gemini/SKILL.md), [platform-specs](../platform-specs/SKILL.md),
 [uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
-[media-generation](../media-generation/SKILL.md). For films for outdoor
+[media-generation](../media-generation/SKILL.md),
+[elevenlabs](../elevenlabs/SKILL.md) (speech timing for captions).
+For films for outdoor
 screens, follow the [out-of-home](../out-of-home/SKILL.md) pack's
 loops-and-motion and film-delivery-playbook files.
