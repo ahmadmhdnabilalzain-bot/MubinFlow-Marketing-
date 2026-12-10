@@ -2739,3 +2739,12 @@ The owner's words are in
   media the agents name the single best model or tool today, on
   viewed evidence and public comparisons, and use it. The choice is
   dated and re-checked. Brief: `docs/briefs/best-tools.md`.
+
+### 4dc. No 4K unless the client asks (owner, 2026-12-10)
+
+- **Owner's words**: "and we will never generate 4k media unless
+  clearly requested from the client".
+- **Meaning**: the default output is the platform's delivery size
+  (for example 1080x1920 for Reels); 4K is made or upscaled to only
+  when the client's brief asks for it in writing. "Best model" (4db)
+  is about the model, not the resolution.
