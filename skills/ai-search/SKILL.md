@@ -80,6 +80,10 @@ pack; UAE facts to the [uae-market](../uae-market/SKILL.md) pack.
   sets or reports, or when a tool vendor shows a score.
 - [Arabic and bilingual](arabic-and-bilingual.md): read when the client
   serves Arabic speakers or runs an Arabic and English site.
+- [Arabic prompt sets](arabic-prompt-sets.md): read when building or
+  running an Arabic, dialect or Arabizi prompt set.
+- [GEO decision test](geo-decision-test.md): read when asked whether a
+  brand should invest in AI search at all.
 - [Paid in answers](paid-in-answers.md): read when a client asks about
   ads in ChatGPT, Google AI Mode or AI Overviews, or Bing and Copilot.
 - [Evidence table](evidence-table.md): read before recommending any
@@ -88,6 +92,8 @@ pack; UAE facts to the [uae-market](../uae-market/SKILL.md) pack.
   AI visibility for the first time.
 - [90-day playbook](playbooks/first-90-days.md): read when planning the
   optimisation work after an audit.
+- [Snippet format test](playbooks/snippet-format-test.md): read when
+  testing featured-snippet or answer-box formats.
 - [Wrong facts playbook](playbooks/wrong-facts.md): read when an AI
   answer states something false about a client.
 - [Sources](sources.md): read when you need the page behind a tag.

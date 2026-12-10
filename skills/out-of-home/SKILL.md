@@ -88,6 +88,8 @@ Approval and delivery
 Practice
 - [Worked examples](worked-examples.md): read for finished briefs and
   decisions on the fixture clients.
+- [LED wall test card](led-wall-test-card.md): read when a creative
+  runs on a direct-view LED wall and needs a test before launch.
 - [Review checklist](review-checklist.md): read before hand-off.
 - [Refresh and known gaps](refresh-and-gaps.md): read when a figure is
   older than 90 days or marked unverified.

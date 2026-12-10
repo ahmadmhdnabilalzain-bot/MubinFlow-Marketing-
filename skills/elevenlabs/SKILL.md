@@ -90,6 +90,8 @@ release.
   effect, a loop or an ambience.
 - [Isolation, voice changer and effects](audio-isolation-and-effects.md):
   read when cleaning audio, changing a voice or adding room.
+- [Voice job router](voice-job-router.md): read when a recording is
+  given and you must choose isolation, voice changer or dubbing.
 - [Transcription and alignment](transcription-and-alignment.md): read
   when captions, a transcript or timings are needed.
 - [Dubbing](dubbing.md): read when a finished piece must exist in other
