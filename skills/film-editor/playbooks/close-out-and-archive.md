@@ -85,9 +85,9 @@ Rimal Roastery film `rim_c0171`, versions v1 to v2. Archive: 14 files in
 timelines (suite form, OTIO and EDL); `rejected` holds the dissolve try
 of s03 to s04 ("two frames at once, tears the pour"); the music row
 LIC-music-b-2027 carries its end date, so the note says the film may not
-run after it without a new row. The off-site copy is `not checked` until a person
-confirms its hashes. The restore opens v2, relinks 7 sources, counts 432
-frames, and the last still matches D1.
+run after it without a new row. The off-site copy is `not checked` until
+a person confirms its hashes. The restore opens v2, relinks 7 sources, counts
+432 frames, and the last still matches D1.
 
 ## Failure modes
 
