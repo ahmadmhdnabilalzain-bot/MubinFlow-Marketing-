@@ -47,3 +47,28 @@ See the report to the lead for the run of `validate-pack` and
 - Third-party inbox tools were not read.
 - The templates assume the data of part R: the producer of
   `engagement-log` and `community-rules` is `community-manager`.
+
+## Mastery build (2026-12-10)
+
+Unit: WhatsApp economics, policy and message count.
+
+- `frameworks/whatsapp-economics-and-policy.md`: price model, rules, AI
+  policy of 15 January 2026, Meta's business agent, billing lapse.
+- `frameworks/whatsapp-message-count-design.md`: six moves and a worked
+  month in AED for a fictional client.
+- Linked from `SKILL.md` and `frameworks/platform-reply-rules.md`.
+- Evals: questions Q21 to Q26, scenarios 18 and 19 with rubric.
+
+Still to measure or read: Meta's own pages were not reachable, so every
+figure is tagged `[unverified]`. Pages to read and tags to clear:
+- developers.facebook.com/documentation/business-messaging/whatsapp/pricing
+  and its rate card (the UAE rates, the 1,000 allowance, utility in the
+  window, Click-to-WhatsApp window terms)
+- developers.facebook.com/documentation/business-messaging/whatsapp/
+  getting-opt-in
+- whatsappbusiness.com/policy and the Business Solution Terms (AI
+  providers section, 15 January 2026)
+- Meta's business agent pricing page
+- Meta's billing page: the effect of no payment method
+The test flow (two languages, at most two business messages to book) is
+to measure in the first real job.
