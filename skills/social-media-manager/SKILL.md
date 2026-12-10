@@ -130,7 +130,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Social metrics](frameworks/social-metrics.md): read to choose metrics.
 - [API limits](frameworks/api-limits.md): read before automating anything.
 - [Brand safety](frameworks/brand-safety.md): read for disclosure, AI labels.
-- [Repurposing](frameworks/repurposing.md): read to adapt one idea.
+- [Repurposing](frameworks/repurposing.md): read to fit one post to each size.
 - [Response matrix](frameworks/response-matrix.md): read to route a reply.
 - [Creator scoring](frameworks/creator-scoring.md): read to rank creators.
 - [Crisis severity](frameworks/crisis-severity.md): read to rate an incident.
