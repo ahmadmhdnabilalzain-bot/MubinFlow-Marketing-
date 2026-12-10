@@ -98,6 +98,8 @@ The owner's automation: edit generated shots into the film, finish, submit.
 
 Playbooks:
 
+- [Film brief](playbooks/write-a-film-brief.md): read to write or return
+  a brief with timecodes, voice sync, sound and a shot list.
 - [Take in the assets](playbooks/take-in-the-assets.md): read on arrival.
 - [Choose takes](playbooks/choose-takes.md): read for several attempts.
 - [Build the rough cut](playbooks/build-the-rough-cut.md): read to cut.
@@ -133,6 +135,7 @@ Playbooks:
 
 Frameworks:
 
+- [Film brief page](frameworks/film-brief-structure.md): read to fill one.
 - [Structure](frameworks/short-film-structure.md): read for the hook,
   the turns and the end.
 - [Pace](frameworks/pace-by-platform.md): read to set shot length.

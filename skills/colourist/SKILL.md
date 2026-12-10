@@ -91,6 +91,8 @@ Playbooks (one per job):
   read before the grade leaves your hands.
 - [Prove consistency](playbooks/prove-consistency.md):
   read to build the evidence sheet.
+- [Grade to the real place](playbooks/grade-to-the-real-place.md):
+  read when a place, an hour or an AI character must hold.
 - [Keep the product true](playbooks/keep-the-product-true.md):
   read when colour is a claim.
 - [Deliver HDR or not](playbooks/deliver-hdr-or-not.md):
