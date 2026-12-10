@@ -57,6 +57,18 @@ export const YOUTUBE_LIMITS = {
    * (50 on the channels page; the videos page was read for the part
    * names only). */
   pageSize: 50,
+  /** `search.list` has its own bucket, apart from the shared 10,000
+   * units: 100 calls a day for the project, 1 each. */
+  searchCallsADay: 100,
+  /** `videos.batchGetStats` has its own bucket too: 1 unit a call,
+   * 10,000 calls a day, 600 a minute; up to 50 ids a call. */
+  batchCallsADay: 10000,
+  batchIds: 50,
+  /** Public statistics may be stored 30 calendar days at most. */
+  storeDays: 30,
+  storeAddress: "https://developers.google.com/youtube/terms/"
+    + "developer-policies",
+  storeReadOn: "2026-12-10",
 };
 
 /** PageSpeed Insights. */
@@ -89,4 +101,37 @@ export function estimatePlaces(pages: number, today: string,
   }
   return { ok: true, priceReadOn: L.priceReadOn,
     usd: Math.ceil(pages * L.usdPerThousandRequests * 1000) / 1e6 };
+}
+
+/** What a YouTube plan costs, bucket by bucket: `search.list` and
+ * `videos.batchGetStats` are never added to the shared units. */
+export function estimateYoutube(p: { shared?: number; searches?: number;
+  batches?: number }): { sharedUnits: number; searchCalls: number;
+  batchCalls: number; fits: boolean; showFirst: boolean } {
+  const L = YOUTUBE_LIMITS;
+  const n = (v: number | undefined) => v !== undefined && v > 0
+    ? Math.ceil(v) : 0;
+  const sharedUnits = n(p.shared), searchCalls = n(p.searches);
+  const batchCalls = n(p.batches);
+  return { sharedUnits, searchCalls, batchCalls,
+    fits: sharedUnits <= L.unitsADay && searchCalls <= L.searchCallsADay
+      && batchCalls <= L.batchCallsADay,
+    // The pack's rule: over 1,000 units or over 20 searches is shown
+    // to a person with the figure before it runs.
+    showFirst: sharedUnits > 1000 || searchCalls > 20 };
+}
+
+/** The last day a YouTube read may be kept: 30 days after it. */
+export function youtubeKeepUntil(readAt: string): string {
+  const t = Date.parse(readAt);
+  if (!Number.isFinite(t)) return "";
+  return new Date(t + YOUTUBE_LIMITS.storeDays * 864e5).toISOString()
+    .slice(0, 10);
+}
+
+/** May a stored YouTube read still be kept on `today`? Not past 30
+ * days; a read with no valid date is not kept. */
+export function youtubeKeepable(readAt: string, today: string): boolean {
+  const k = youtubeKeepUntil(readAt);
+  return k !== "" && Date.parse(today) <= Date.parse(k) + 864e5 - 1;
 }

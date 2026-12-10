@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pageSpeed } from "../src";
+import { FIELD_NAMES, pageSpeed } from "../src";
 import { json, rig, scripted } from "./kit";
 
 const NOW = "2026-12-06T10:00:00Z";
@@ -83,5 +83,11 @@ describe("pagespeed", () => {
       http: async () => { throw new Error("socket closed"); } });
     expect(await p.run("c", A)).toMatchObject({ ok: false,
       code: "provider-error" });
+  });
+});
+
+describe("time to first byte", () => {
+  it("is on the adapter's list of field names", () => {
+    expect(FIELD_NAMES).toContain("EXPERIMENTAL_TIME_TO_FIRST_BYTE");
   });
 });
