@@ -177,7 +177,7 @@ the model provider (the session's own access is used until the
 build ends), Firecrawl for the app (replaces Apify, 4bu), OpenAI,
 the platforms' apps, payment, email.
 
-**BUILD IN FLIGHT (2026-12-10, 18:25 UTC).** The lead builds nothing
+**BUILD IN FLIGHT (2026-12-10, 18:30 UTC).** The lead builds nothing
 (4bw); up to 15 workers run at once, checked every 5 minutes by a
 timer in the lead session (4bz). Merged into the integration branch:
 the six platform packs; every `mb-*` mastery unit and verify pass;
@@ -193,19 +193,18 @@ L1 to L4 (blender's holder links still to add); and the SKILL.md
 limit raised to 250 lines. `validate-pack --all` passes 48 of 48, 446
 tool tests, 3,075 contract and 1,911 engine tests pass.
 
-Assessment (4ca, 4cc): the six assessor groups have reported. Every
-agent assessed is "ready with a senior reviewer" except the
-compositor ("not ready": the desk work is a person's). Reports, bars
-and bullet ratings are in `docs/assessment/`; group F's per-agent
-ratings and bars and group A's operations and project bars are still
-arriving. The assessors' sessions may not push, so they send their
-files to the lead, who commits them.
+Assessment (4ca, 4cc): complete. Every agent is "ready with a senior
+reviewer" except the compositor ("not ready": the desk work is a
+person's). Reports, all 26 bars and bullet ratings are in
+`docs/assessment/`. The assessors' sessions may not push, so they sent
+their files to the lead, who committed them.
 
-Running: senior-bar units BB1 to BB13, one per agent
-(`senior-bar-build.md`, `senior-bar-build-2.md`): each writes
-`docs/assessment/coverage/<agent>.md`, closes the gaps in its own pack
-and adds `evals/<agent>/*-bar.md`. Queued: BB14 to BB26 as slots free.
-The eval faults the assessors found are settled in the briefs.
+Senior-bar units (`senior-bar-build.md`, `senior-bar-build-2.md`), one
+per agent: each writes `docs/assessment/coverage/<agent>.md`, closes
+the gaps in its own pack and adds `evals/<agent>/*-bar.md`. Merged:
+social-media-manager, web-developer, copywriter, trend-analyst,
+marketing-analyst. Running: BB2, BB4, BB8 to BB20. Queued: BB21 to
+BB26. The eval faults the assessors found are settled in the briefs.
 
 Open: the Blender gateway token lived only in an archived worker's
 container; rotate it and store it as a network secret for
