@@ -104,6 +104,8 @@ Specialist.
   for a keyword trigger, a link in a DM or a shop question.
 - [Write the rules](playbooks/write-community-rules.md): read to build or
   revise `community-rules`.
+- [Reply sets](playbooks/write-reply-sets-and-holding-line.md): read
+  before launch to write every reply set, greeting and holding line.
 - [Log and measure](playbooks/log-and-measure.md): read to close the week.
 
 ## Frameworks

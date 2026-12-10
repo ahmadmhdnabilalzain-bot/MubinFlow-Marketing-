@@ -140,6 +140,7 @@ Template, examples, checklists:
 - [Pre-handoff](checklists/pre-handoff.md): every submission.
   [Claims check](checklists/claims-and-policy.md): copy with claims.
   [Arabic review](checklists/arabic-review.md): anything with Arabic.
+  [Calques](checklists/arabic-calques-and-surfaces.md): Arabic lines, greetings.
 Reference: [UAE](uae.md) (language, calendar, price wording),
 [Tools](tools.md) (checkers, copy fields), [Sources](sources.md) (trace a tag).
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
