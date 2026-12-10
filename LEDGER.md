@@ -2295,3 +2295,10 @@ The owner's words are in
   watches and hears, and shown to the owner.
 - The RunPod key is given by paste for `api.runpod.io` (the v1
   address was retired on 2026-11-15) and passed a free call.
+
+### 4bw. The lead builds nothing; workers in sub-sessions (owner, 2026-12-10)
+
+- **A standing rule** (owner): every task is built in a
+  sub-session on Sonnet or Haiku, never in the lead's session. The
+  lead plans, briefs, monitors, reviews and merges. Haiku takes
+  small, closed units; Sonnet the rest.
