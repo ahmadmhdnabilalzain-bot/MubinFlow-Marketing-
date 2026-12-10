@@ -126,3 +126,6 @@ Facts not restated here: [UAE market](../uae-market/SKILL.md) holds
 the file `arabic-address-forms.md` and the calendar; the `arabic-editor`
 pack holds spelling, registers, numerals and the severity levels;
 [compliance](../compliance/SKILL.md) holds advertising law.
+
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+clichés, benchmark and score sheet.

@@ -23,6 +23,7 @@ skills:
   - "../../skills/measurement"
   - "../../skills/media-generation"
   - "../../skills/platform-specs"
+  - "../../skills/taste"
   - "../../skills/uae-market"
   - "../../skills/video-editing"
   - "../../skills/video-production"

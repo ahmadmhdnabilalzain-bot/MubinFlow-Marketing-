@@ -22,6 +22,7 @@ skills:
   - "../../skills/platform-specs"
   - "../../skills/social-listening"
   - "../../skills/studio-catalogue"
+  - "../../skills/taste"
   - "../../skills/uae-market"
   - "../../skills/video-editing"
   - "../../skills/video-production"

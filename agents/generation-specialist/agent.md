@@ -28,6 +28,7 @@ skills:
   - "../../skills/motion-design"
   - "../../skills/platform-specs"
   - "../../skills/studio-catalogue"
+  - "../../skills/taste"
   - "../../skills/uae-market"
   - "../../skills/video-production"
   - "../../skills/external/_bridge"

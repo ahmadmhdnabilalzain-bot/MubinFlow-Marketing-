@@ -24,6 +24,7 @@ skills:
   - "../../skills/media-generation"
   - "../../skills/out-of-home"
   - "../../skills/platform-specs"
+  - "../../skills/taste"
   - "../../skills/uae-market"
   - "../../skills/video-editing"
 tools:

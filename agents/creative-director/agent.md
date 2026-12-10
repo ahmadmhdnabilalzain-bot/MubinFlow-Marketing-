@@ -22,6 +22,7 @@ skills:
   - "../../skills/out-of-home"
   - "../../skills/platform-specs"
   - "../../skills/studio-catalogue"
+  - "../../skills/taste"
   - "../../skills/uae-market"
   - "../../skills/video-editing"
   - "../../skills/video-production"

@@ -23,6 +23,7 @@ skills:
   - "../../skills/out-of-home"
   - "../../skills/platform-specs"
   - "../../skills/social-listening"
+  - "../../skills/taste"
   - "../../skills/uae-market"
   - "../../skills/uae-media-buying"
   - "../../skills/video-production"

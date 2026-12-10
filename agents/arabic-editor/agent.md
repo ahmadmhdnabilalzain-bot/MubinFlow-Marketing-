@@ -18,6 +18,7 @@ skills:
   - "../../skills/industry-playbooks"
   - "../../skills/measurement"
   - "../../skills/platform-specs"
+  - "../../skills/taste"
   - "../../skills/uae-market"
 tools:
   - type: agent_toolset_20260401
