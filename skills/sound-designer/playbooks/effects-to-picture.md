@@ -37,7 +37,8 @@ source, layer, level, right.
 
 - An effect that depends on bass: add a mid layer or drop it.
 - A generated shot has silent hands or steps: add one Foley layer only
-  if the silence reads false on the muted-sound test.
+  if the silence reads false on the muted-sound test; a recorded one
+  goes through the [foley and ADR request](foley-and-adr-request.md).
 - A cue with a sharp attack on a phone speaker: lower 2 dB, soften with
   a 1 to 2 ms fade. [judgment]
 - A join that needs a whoosh to work: tell the editor the join is weak.

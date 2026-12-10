@@ -52,7 +52,8 @@ voice, bed, mix, one master per destination, spec line, rights line.
      be read at the time. A third party gives 20 s, so the length
      is also open (platform-specs ads/audio-ads.md).
      [S19][unverified for limits beyond length]
-   - Gulf radio: the station's traffic desk names the file (often a
+   - Gulf radio: fill the [spec intake](broadcaster-spec-intake.md);
+     the station's traffic desk names the file (often a
      WAV at 48 kHz or 44.1 kHz) and the loudness; take it in
      writing, never assume. [unverified]
    Done when each master carries its spec line and a measured value.

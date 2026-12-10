@@ -26,7 +26,9 @@ decision means for the ear. Facts about the language in the UAE are in
 - The models pages list Arabic, and for the multilingual v2 model
   "Arabic (Saudi Arabia, UAE)". [S1][S2] They name no dialect control,
   no Gulf setting and no list of Gulf voices. Treat a Gulf result as
-  a thing to test, not a feature. [unverified]
+  a thing to test, not a feature. [unverified] Test it with the
+  [native-listener sheet](../playbooks/native-listener-test.md) on a
+  voice from the dated [shortlist](gulf-voice-shortlist.md).
 - A voice built from a standard Arabic sample speaks standard Arabic
   whatever the words. A Gulf-sounding result needs a voice whose
   sample is Gulf speech, and a script written in that register.
