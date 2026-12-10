@@ -79,6 +79,8 @@ Playbooks (one per job):
 - [Web visuals](playbooks/web-visuals.md): read when doing hero or page visuals.
 - [Bilingual layouts](playbooks/bilingual.md): read when any asset has Arabic.
 - [AI images](playbooks/ai-images.md): read when generating or editing with AI.
+- [Modular kit](playbooks/build-a-modular-kit.md): read to build a kit.
+- [Print files](playbooks/prepare-print-files.md): read to prep for press.
 - [Export and hand-off](playbooks/export-handoff.md): read to finish assets.
 - [Self-check](playbooks/self-check.md): read before sending to the Director.
 - [Plan a media piece](playbooks/plan-a-media-piece.md): read before paid calls.
@@ -86,7 +88,6 @@ Playbooks (one per job):
 - [Assess a client](playbooks/assess-new-client.md): read to assess a client.
 
 Frameworks:
-
 - [Hierarchy and grids](frameworks/hierarchy.md): read when composing a layout.
 - [Typography](frameworks/type.md): read when choosing sizes or pairs.
 - [Colour and contrast](frameworks/colour.md): read for colour choice.
@@ -102,9 +103,11 @@ Frameworks:
 - [Photography](frameworks/photo.md): read when choosing or retouching photos.
 - [Licensing](frameworks/licensing.md): read before stock, fonts or AI art.
 - [Arabic typography](frameworks/arabic-type.md): read when setting Arabic text.
+- [Arabic lettering](frameworks/arabic-lettering-systems.md): read for wordmarks.
+- [Arabic in motion](frameworks/arabic-in-motion.md): read for animated Arabic.
+- [Packaging](frameworks/packaging-and-finishing.md): read for packs, finishes.
 - [Naming](frameworks/naming.md): read when naming or versioning files.
-- [Developer hand-off](frameworks/dev-handoff.md):
-  read when specifying for a developer.
+- [Developer hand-off](frameworks/dev-handoff.md): read to spec for a developer.
 - [Visual language](frameworks/visual-language.md): read for shape, icons.
 - [Fonts](frameworks/font-governance.md): read for substitutes and approvals.
 - [Product screens](frameworks/product-interface.md): read when showing a UI.
@@ -133,7 +136,6 @@ Templates, checklists, examples:
 - [Roastery plan](examples/rimal-production-plan.md): read for a video plan.
 
 Role files:
-
 - [UAE angle](uae.md): read for RTL, imagery norms and season.
 - [Tools](tools.md): read when driving a tool, CLI or API.
 - [Sources](sources.md): read to check where a fact comes from.

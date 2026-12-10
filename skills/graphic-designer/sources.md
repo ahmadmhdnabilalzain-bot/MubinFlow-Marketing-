@@ -88,7 +88,7 @@ Every source used in this pack. Tags in the pack are source ids.
 - publisher: W3C Internationalization Working Group
 - url: https://www.w3.org/TR/alreq/
 - published: 2025-10-02
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
 - supports: kashida and tatweel, numeral sets, justification
 ## S21
@@ -368,7 +368,7 @@ Every source used in this pack. Tags in the pack are source ids.
 - publisher: Microsoft Learn
 - url: https://learn.microsoft.com/en-us/typography/script-development/arabic
 - published: 2022-06-09
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
 - supports: Arabic OpenType feature order
 ## S31
@@ -559,3 +559,21 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: S
 - supports: include a generic family in every font stack
+## S71
+- title: fvar: Font Variations Table
+- publisher: Microsoft Learn, OpenType specification
+- url: https://learn.microsoft.com/en-us/typography/opentype/spec/fvar
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: variable font axes, registered wght tag, named instances,
+  out-of-range axis values clamped to the font's minimum or maximum
+## S72
+- title: OpenType Font Variations Overview
+- publisher: Microsoft Learn, OpenType specification
+- url: https://learn.microsoft.com/en-us/typography/opentype/spec/otvaroverview
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: variable fonts hold several faces in one font resource
+  with continuous variation along design axes
