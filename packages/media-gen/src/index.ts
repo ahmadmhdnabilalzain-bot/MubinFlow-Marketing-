@@ -195,3 +195,9 @@ async function store(o: GeneratingMediaOptions, client: string,
   return marketingOk({ result: put.ref, actualCost: made.cost, ...extras });
 }
 export * from "./prompt-index";
+export { checkRules } from "./rules-check";
+export { RULES_TABLE } from "./rules-data";
+export type {
+  ModeRule, ModelRules, RuleBreak, RulesFields, RulesMedia,
+  RulesRequest, RulesVerdict,
+} from "./rules-types";
