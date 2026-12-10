@@ -180,3 +180,21 @@
 - tier: P
 - supports: at least one paid rest day a week set by contract or work
   regulations; paid leave on public holidays
+## S22
+- title: Permit for Visiting Individuals to Provide Advertising or
+  Media Content on Social Media
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/services/permit-for-visiting-individuals-to-provide-advertising-or-media-content-on-social-media
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: visitor permit fee AED 500; service time 3 working days
+## S23
+- title: Advertiser Permit
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: permit duration one year and three months; exemptions;
+  no processing time stated

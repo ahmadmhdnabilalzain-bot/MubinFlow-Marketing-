@@ -48,3 +48,6 @@ Branch `claude/mb-small-closes`.
   Q19 to Q21 in `evals/trend-analyst/questions.md`.
 - Still to measure: a fresh agent takes scenarios 11 to 13 and the
   three questions.
+
+Update 2026-12-10 (V-research): NMA advertiser permit and visitor permit
+pages read. No permit lead-time claim in this pack; nothing to change.

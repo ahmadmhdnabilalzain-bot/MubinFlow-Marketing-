@@ -98,3 +98,6 @@ publishing). Branch `claude/mb-small-closes`.
 - Still to measure: read the regulator's permit page and replace the
   tagged figures with the published ones; confirm the start date of the
   regulator's functions (the compliance pack cites 1 January 2026).
+
+Update 2026-12-10 (V-research): NMA advertiser permit and visitor permit
+pages read. Visitor service time (3 working days, AED 500) and permit durations confirmed; resident service time and the 15-day refusal rule not on any page opened, so they stay [unverified].

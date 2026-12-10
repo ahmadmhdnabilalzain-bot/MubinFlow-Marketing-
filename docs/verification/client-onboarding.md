@@ -86,3 +86,6 @@ Branch `claude/mb-small-closes`.
   link. The share-of-search tool is not chosen by this pack.
 - Still to measure: a fresh agent takes scenarios 11 to 13; the prompt
   set is run on a fixture client once a fixture is ready.
+
+Update 2026-12-10 (V-research): NMA advertiser permit and visitor permit
+pages read. No permit lead-time claim in this pack; nothing to change.
