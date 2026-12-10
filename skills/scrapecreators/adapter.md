@@ -4,9 +4,10 @@ Verified: 2026-12-10
 
 Where the code lives: `packages/public-provider`. It serves the port
 `MarketingPublicFigures` for `tiktok`, `instagram` and `facebook`
-through Apify, off unless a token is stored; the owner has dropped
-Apify and the ScrapeCreators adapter through Firecrawl replaces it
-(`LEDGER.md` 4bu).
+through the vendor's own API (route D), off unless a key is stored.
+The owner dropped Apify (`LEDGER.md` 4bu); the Apify build is
+removed. The direct key is not yet released, so no live call has
+been made.
 
 ## What the port returns
 
@@ -31,16 +32,18 @@ Apify and the ScrapeCreators adapter through Firecrawl replaces it
 
 - Bounds: 30 posts a run, USD 0.10 a run, 120 seconds, USD 2 total
   per process, 5 MB per answer. A price table older than 45 days
-  refuses. A run is refused before it starts if it would pass a
-  bound. Token: from Secrets, sent as `Authorization: Bearer`, never
-  in an address.
-- Data: `actors.ts` holds the actors, their prices and the day
-  read. Mapping: `map.ts` turns actor items into the two records.
+  refuses. A run is refused before it starts if its worst-case pages
+  would pass a bound. Key: from Secrets, sent in the `x-api-key`
+  header, never in an address.
+- Data: `endpoints.ts` holds the endpoints, their credit costs and
+  the day read; a credit is priced at USD 0.00188. Mapping: `map.ts`
+  turns answers into the two records, `page.ts` follows the cursor.
   Nothing is downloaded; a `mediaAddress` is passed on where given.
-- Live proof: `MARKETING_PROVIDER_LIVE=1` with the token and three
-  handles.
+  Spend settles to the vendor's `credits_charged`.
+- Live proof: `MARKETING_PROVIDER_LIVE=1` with
+  `SCRAPECREATORS_API_KEY` and three handles; every call is live.
 
-## What a ScrapeCreators adapter must change
+## Mapping and gaps (built; field names await a live check)
 
 Map each record field to an endpoint (these are the vendor's own
 field names where cited):
@@ -78,11 +81,11 @@ field names where cited):
 - Platforms: the port serves three. X, YouTube and LinkedIn are
   not in `SERVED` and the contract's platform list must grow before
   they are returned.
-- Price table: replace the Apify table with the ScrapeCreators
-  table: the credit cost per endpoint (credits-and-costs.md) times
-  two for Firecrawl, and a read day. Keep the freshness guard.
-- Spend: the vendor's `credits_charged` is omitted on this route;
-  `spentMicros()` can only be an estimate from the table, and the
+- Price table: done for the direct route (credits per endpoint at
+  USD 0.00188, read day, freshness guard). A Firecrawl route would
+  double the credits and is not built.
+- Spend: on the direct route `credits_charged` is read per call and
+  settles `spentMicros()`; on a Firecrawl route it is omitted and the
   product's meter must read Firecrawl's usage.
 - Pagination: posts come in pages of different sizes (Instagram 12 or
   more, Facebook 3, TikTok about 30); `complete` is true only when

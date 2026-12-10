@@ -274,7 +274,7 @@ absent and unnamed.
 File: `adapter.md`
 
 ### Q36
-What bounds does today's Apify adapter apply?
+What bounds does the product's adapter apply?
 
 Expected answer: 30 posts a run, USD 0.10 a run, 120 seconds, USD 2 total per
 process, 5 MB an answer; a price table older than 45 days refuses.

@@ -81,7 +81,7 @@ is marked a single read.
 - [The Firecrawl route](firecrawl-route.md): read when calling through
   Firecrawl: capability names, options, discovery, pricing, limits.
 - [The product's adapter](adapter.md): read when changing or using the
-  public-figures port: today's Apify build and the gap to this API.
+  public-figures port: the direct-API build and what is not served yet.
 - [Instagram](instagram.md): read for profiles, posts, reels, comments.
 - [TikTok](tiktok.md): read for profiles, videos, search, sounds, shop.
 - [Facebook](facebook.md): read for pages, posts, groups, comments.

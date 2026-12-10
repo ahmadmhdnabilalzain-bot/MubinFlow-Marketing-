@@ -1,25 +1,28 @@
-// The public figures port through one data provider (Apify): an
-// actor run for TikTok, Facebook and Instagram, off unless a token is
-// stored. A run is bounded and refused before it starts if it would
-// pass a bound. Nothing is downloaded here.
-import { ACTORS, ageDays, type Served } from "./actors";
+// The public figures port through one data provider (ScrapeCreators,
+// its own API): a few GET calls for TikTok, Facebook and Instagram,
+// off unless a key is stored. A run is bounded and refused before it
+// starts if it would pass a bound. Nothing is downloaded here.
+import { CREDIT_MICROS, ENDPOINTS, READ_AT, type Role, type Served }
+  from "./endpoints";
 import { fetchHttp } from "./http";
 import { openToken } from "./keys";
-import { addressOf, itemError, mapAccount, mapPost } from "./map";
-import { DEFAULTS, execute, plan, pos } from "./run";
+import { addressOf, exactCount, mapAccount, mapPost, postTime }
+  from "./map";
+import { readFeed } from "./page";
+import { caller, DEFAULTS, CALL_MS, plan, pos, type Caller,
+  type PublicRefusal } from "./run";
 import {
   MarketingPublicAccount, MarketingPublicPost,
   marketingPublicHandleOf, type MarketingPlatform,
 } from "@payroll/contract";
 import type { MarketingPublicFigures } from "@payroll/marketing/marketing";
-import type { PublicRefusal } from "./run";
 import type { PublicProviderOptions } from "./types";
 
 export type { PublicRefusal } from "./run";
 export type { PublicProviderOptions, Bounds, Http, HttpRequest,
   HttpResponse, KeyConfig }
   from "./types";
-export { ACTORS } from "./actors";
+export { ENDPOINTS } from "./endpoints";
 export { fetchHttp } from "./http";
 
 const SERVED = new Set<string>(["tiktok", "instagram", "facebook"]);
@@ -38,26 +41,11 @@ function check(q: Who) {
   return { platform: q.platform as Served, handle };
 }
 
-const day = (iso: string) => iso.slice(0, 10);
-
-function inputs(p: Served, h: string, role: "account" | "posts",
-  n: number, since?: string): object {
-  if (p === "tiktok") return { profiles: [h], resultsPerPage: n,
-    profileScrapeSections: ["videos"], profileSorting: "latest",
-    ...(since ? { oldestPostDateUnified: since } : {}) };
-  if (p === "instagram") return role === "account" ? { usernames: [h] }
-    : { username: [h], resultsLimit: n,
-      ...(since ? { onlyPostsNewerThan: since } : {}) };
-  const startUrls = [{ url: addressOf("facebook", h) }];
-  return role === "account" ? { startUrls }
-    : { startUrls, resultsLimit: n,
-      ...(since ? { onlyPostsNewerThan: since } : {}) };
-}
-
 /** The port, and what its runs may have cost so far. */
 export type PublicProvider = MarketingPublicFigures & {
   /** Micro-dollars the runs so far could have cost, by the price
-   * table (a bound, not an invoice). */
+   * table and the vendor's `credits_charged` (a bound, not an
+   * invoice). */
   spentMicros(): number;
 };
 
@@ -69,76 +57,100 @@ PublicProvider {
   const ms = pos(b.timeoutMs, DEFAULTS.timeoutMs);
   const maxBytes = pos(b.maxBytes, DEFAULTS.maxBytes);
 
-  async function go(p: Served, role: "account" | "posts", input: object,
-    n: number) {
+  /** Plans, reserves and opens the key; then runs `work`, which
+   * returns what was really spent. */
+  async function go<R extends { ok: boolean; micros: number }>(
+    p: Served, role: Role, n: number,
+    work: (c: Caller, readAt: string) => Promise<R>):
+  Promise<Extract<R, { ok: true }> | PublicRefusal> {
     const t = await o.clock.now();
     if (!t.ok) return bad("provider-error", "the clock did not answer");
-    const pl = plan(p, role, input, n, b, t.instant,
+    const pl = plan(p, role, n, b, t.instant,
       pos(o.maxPriceAgeDays, DEFAULTS.maxPriceAgeDays), spent);
-    if (!("actor" in pl)) return pl;
+    if (!("pages" in pl)) return pl;
     // Reserved at once, before any await, so calls made together see
-    // each other; given back if nothing was charged.
+    // each other; settled to what the calls cost when they end.
     spent += pl.micros;
-    const give = () => { spent -= pl.micros; };
     const k = await openToken(o.keys);
-    if (!k.ok) { give(); return bad("not-connected", k.message); }
-    const r = await execute(http, k.token, pl, o.keys.slot.name, ms,
-      maxBytes);
-    if (!r.ok) {
-      if (["not-connected", "invalid-input", "rate-limited"]
-        .includes(r.code)) give();
-      return r;
-    }
-    const e = itemError(p, r.items as object[]);
-    return e ? bad(e.code, e.message)
-      : { ok: true as const, items: r.items as object[],
-        readAt: t.instant, extra: r.extra };
+    if (!k.ok) { spent -= pl.micros; return bad("not-connected", k.message); }
+    const call = caller(http, k.token, o.keys.slot.name,
+      Math.min(CALL_MS, ms), maxBytes, o.cacheMaxAge);
+    const r = await work(call, t.instant);
+    spent += r.micros - pl.micros;
+    return r.ok ? r as Extract<R, { ok: true }>
+      : bad((r as any).code, (r as any).message);
   }
-  /** What the actor sent beyond what was asked is named, not read. */
-  const extra = (n: number) => n > 0 ? [{ what: `${n} posts more than `
-    + "asked", why: "the actor sent more than the bound; left out" }] : [];
+  return { spentMicros: () => spent,
+    // Where the provider's key is stored; nothing is called.
+    can: async (_c: unknown, p: string) =>
+      SERVED.has(p) && (await openToken(o.keys)).ok,
+    account: (_c: unknown, q: Who) => account(q),
+    posts: (_c: unknown, q: Who & { since: string; max: number }) =>
+      posts(q) } as PublicProvider;
 
-  return {
-    spentMicros: () => spent,
-    // Where the data provider's token is stored; nothing is called.
-    can: async (_c, p) => SERVED.has(p) && (await openToken(o.keys)).ok,
-    async account(_client, q) {
-      const c = check(q);
-      if ("ok" in c) return c;
-      const r = await go(c.platform, "account",
-        inputs(c.platform, c.handle, "account", 1), 1);
-      if (!("items" in r)) return r;
-      const a = mapAccount({ ...c, readAt: r.readAt }, r.items);
-      if (!a) return bad("not-found",
-        `${c.platform} gave no account for the handle`);
-      const ok = MarketingPublicAccount.safeParse(a);
-      return ok.success ? { ok: true, account: ok.data }
-        : bad("provider-error", "the account did not fit the record; "
-          + "kept nothing");
-    },
-    async posts(_client, q) {
-      const c = check(q);
-      if ("ok" in c) return c;
-      const since = Date.parse(q.since);
-      const yr = new Date(since).getUTCFullYear();
-      if (Number.isNaN(since) || yr < 2000 || yr > 2100) return bad(
-        "invalid-input", "since is not a date from 2000 to 2100");
-      const r = await go(c.platform, "posts", inputs(c.platform, c.handle,
-        "posts", q.max, day(new Date(since).toISOString())), q.max);
-      if (!("items" in r)) return r;
-      const ctx = { ...c, readAt: r.readAt };
-      const mapped = r.items.map((i) => mapPost(ctx, i)).filter(
-        (x): x is MarketingPublicPost => x !== undefined
-          && Date.parse(x.postedAt) >= since);
-      const posts = mapped.flatMap((x) => {
-        const v = MarketingPublicPost.safeParse(x);
-        return v.success ? [v.data] : [];
-      });
-      const lost = mapped.length - posts.length;
-      return { ok: true, posts, complete: r.items.length < q.max
-        && r.extra === 0, notRead: [...extra(r.extra),
-        ...(lost === 0 ? [] : [{ what: `${lost} posts`, why: "did not "
-          + "fit the post record (an id or an address)" }])] };
-    },
-  };
+  async function account(q: Who) {
+    const c = check(q);
+    if ("ok" in c) return c;
+    const eps = ENDPOINTS[c.platform].account;
+    const key = { handle: c.handle };
+    const r = await go(c.platform, "account", 1, async (call, readAt) => {
+      const main = await call(eps[0]!, c.platform === "facebook"
+        ? { url: addressOf("facebook", c.handle) } : key);
+      if (!main.ok) return main;
+      const count = eps[1] ? await call(eps[1], key) : undefined;
+      return { ok: true as const, body: main.body, readAt,
+        count: count?.ok ? exactCount(count.body) : undefined,
+        micros: main.micros + (count?.micros ?? 0) };
+    });
+    if (!r.ok) return r;
+    const a = mapAccount({ ...c, readAt: r.readAt }, r.body, r.count);
+    if (!a) return bad("not-found",
+      `${c.platform} gave no account for the handle`);
+    const ok = MarketingPublicAccount.safeParse(a);
+    return ok.success ? { ok: true as const, account: ok.data }
+      : bad("provider-error", "the account did not fit the record; "
+        + "kept nothing");
+  }
+
+  async function posts(q: Who & { since: string; max: number }) {
+    const c = check(q);
+    if ("ok" in c) return c;
+    const since = Date.parse(q.since);
+    const yr = new Date(since).getUTCFullYear();
+    if (Number.isNaN(since) || yr < 2000 || yr > 2100) return bad(
+      "invalid-input", "since is not a date from 2000 to 2100");
+    const r = await go(c.platform, "posts", q.max, async (call, readAt) => {
+      const n = Math.ceil(q.max / ENDPOINTS[c.platform].posts.pageSize);
+      const f = await readFeed(call, c.platform, c.handle,
+        addressOf(c.platform, c.handle), since, n, Date.now() + ms);
+      return { ...f, readAt };
+    });
+    if (!r.ok) return r;
+    return shape({ ...c, readAt: r.readAt }, r.items, since, q.max,
+      r.complete);
+  }
 }
+
+/** The feed's items as records: since, no repeats, at most `max`. */
+function shape(ctx: { platform: Served; handle: string; readAt: string },
+  items: object[], since: number, max: number, complete: boolean) {
+  const p = ctx.platform;
+  const kept = items.filter((i) => Date.parse(postTime(p, i) ?? "")
+    >= since);
+  const mapped = kept.slice(0, max).map((i) => mapPost(ctx, i)).filter(
+    (x): x is MarketingPublicPost => x !== undefined);
+  const posts = mapped.flatMap((x) => {
+    const v = MarketingPublicPost.safeParse(x);
+    return v.success ? [v.data] : [];
+  });
+  const lost = kept.slice(0, max).length - posts.length;
+  const cut = kept.length > max;
+  return { ok: true as const, posts, complete: complete && !cut,
+    notRead: [...(cut ? [{ what: `${kept.length - max} posts more than `
+      + "asked", why: "the provider sent more than the bound; left out" }]
+      : []),
+    ...(lost === 0 ? [] : [{ what: `${lost} posts`, why: "did not fit "
+      + "the post record (an id or an address)" }])] };
+}
+
+export { CREDIT_MICROS, READ_AT };

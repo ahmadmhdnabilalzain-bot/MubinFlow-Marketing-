@@ -52,8 +52,8 @@ conflicts with the spending rules here [judgment].
 ## Community and cloud
 
 - An n8n community node and ready-made Apify actors exist. [S2]
-  The product dropped Apify (`LEDGER.md` 4bu); do not route through
-  the vendor's Apify actors either.
+  The product dropped Apify (`LEDGER.md` 4bu) and calls the vendor's
+  own API; do not route through the vendor's Apify actors.
 
 ## Support and removal
 
