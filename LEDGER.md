@@ -2705,3 +2705,15 @@ The owner's words are in
   paper and with free reads only, how each kind of media in the study
   will be made (`docs/briefs/gap-routes.md`); the owner then says
   when the two or three posts are made.
+
+### 4cz. Build what is missing (owner, 2026-12-10)
+
+- **Owner's words**: "i need the confirmation first that the app is
+  capable of generating any type of media from all those pages we
+  checled" and "if you cant confirm we simply cant launch. you need
+  to build whatever is missing".
+- **Meaning**: launch waits on a confirmation for every kind of media
+  in the study. Where no route exists (`docs/benchmarks/routes/`),
+  the lead briefs units that build one (pipelines, compositing,
+  trained references, tools), not a narrower promise. Paid proof
+  runs still need the owner's word (4cy).
