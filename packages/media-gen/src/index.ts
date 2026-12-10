@@ -180,3 +180,4 @@ async function store(o: GeneratingMediaOptions, client: string,
     mark: rec.record.mark };
   return marketingOk({ result: put.ref, actualCost: made.cost, ...extras });
 }
+export * from "./prompt-index";
