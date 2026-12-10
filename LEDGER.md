@@ -2302,3 +2302,14 @@ The owner's words are in
   sub-session on Sonnet or Haiku, never in the lead's session. The
   lead plans, briefs, monitors, reviews and merges. Haiku takes
   small, closed units; Sonnet the rest.
+
+### 4bx. Each agent masters the platforms of its step (owner, 2026-12-10)
+
+- **The rule** (owner): for every interface the product uses, the
+  agent responsible for that step masters its platform fully.
+- **The lead's reading**: one shared pack per platform, held by the
+  agents of that step: `blender`, `higgsfield`, `elevenlabs`,
+  `gemini`, `google-data`, `scrapecreators`
+  (`docs/briefs/platform-packs.md`). Each new interface gets its
+  pack before it is used for a client. RunPod is run by the engine,
+  not by an agent, and needs none.
