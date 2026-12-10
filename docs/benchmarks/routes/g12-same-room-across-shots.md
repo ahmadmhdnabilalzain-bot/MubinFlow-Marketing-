@@ -53,3 +53,22 @@ stills, judged by layout match.
   each; the proof plan estimate is USD 21.95 with retries.
 - Blender route: L40S USD 1.09 an hour; a 15 s render is about USD 12 (PT13
   estimate).
+
+## Built (BG4, 2026-12-10)
+
+The route is now a playbook: `skills/generation-specialist/playbooks/
+place-same-room-and-walkthrough.md`, with evals P1 to P3 in
+`evals/generation-specialist/scenarios-bg4.md`. It adds a layout line and
+a locked photograph per room, stills before motion, a drift check against
+the photographs and a rule that no room without a photograph is shown.
+The verdict stays "No route yet": nothing was generated, as the brief
+allows no paid generation.
+
+## Proof still needed
+
+- Test PT12: 4 shots of 8 s, 9:16, 720p, Seedance 2.5 in reference mode
+  (up to 30 images), plus 3 stills of one room from 3 angles, made from
+  8 photographs of a stand-in property we own.
+- Pass: reviewer 4 of 5 or more on layout, window count and finishes;
+  nothing added that the photographs lack; "generated" label applied.
+- Cost: USD 21.95 with retries (launch gate estimate, dated 2026-12-10).
