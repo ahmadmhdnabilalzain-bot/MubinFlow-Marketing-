@@ -26,12 +26,13 @@ All three adapters call Google through one door.
   header value).
 - Status mapping: 429, a reason or status naming quota or rate
   limit, or `RESOURCE_EXHAUSTED` becomes `rate-limited` with any
-  `Retry-After`; 401 and 403 become `not-connected`; 404
-  `not-found`; 400 `invalid-input`; else `provider-error`.
-  Pitfall: a YouTube 403 that is not a quota (for example
-  `commentsDisabled` or `forbidden`) would be reported as
-  "did not accept the key" [S22]. Read the service's own words,
-  which are passed on cut to 400 characters.
+  `Retry-After`; 401 becomes `not-connected`, and so does a 403
+  whose reason or words say the key was refused or that names no
+  reason; 404 `not-found`; 400 `invalid-input`; else
+  `provider-error`. A 403 with a named reason such as
+  `commentsDisabled` or `forbidden` is the service's answer about
+  the data and is passed on [S22]. The service's own words are
+  passed on cut to 400 characters.
 - Every text from Google is cleaned: control and direction
   characters removed, length bounded.
 - Header gate: Places is read through the header because its page
@@ -91,13 +92,21 @@ a second language pass; IDs-only discovery.
   title; kind always "video". Reports `complete` false when more
   pages exist; marks shares and saves "not read".
 - Cost: 1 + pages + video chunks. For 50 films: 3 units [S12].
+- Batch read: with the `batchStats` option the figures come from
+  `videos:batchGetStats` (up to 50 ids a call, its own bucket); it
+  gives no title, so titles are marked "not read" [S23].
+- Planning: `estimateYoutube` counts the shared units, the
+  `search.list` calls (100 a day) and the batch calls (10,000 a day)
+  in separate buckets; over 1,000 units or 20 searches is shown to a
+  person first [S12][S23].
+- Keep: a YouTube read may be kept 30 calendar days at most;
+  `youtubeKeepUntil` gives the last day [S24].
 - Gate: refuses until `headerRead.youtube` is set and a key opens.
 
-Not supported yet: `videos:batchGetStats` (answered live with
-statistics for given ids [measured]); `search.list` (its 100 a day
-bucket) [S12];
-comments; captions; reading many channels in one `id=` call
-[S17]; `videos.batchGetStats` [S23]; Shorts classification; tags,
+Not supported yet: `search.list` (the planner counts its 100 a day
+bucket, but the adapter makes no search call) [S12]; comments;
+captions; reading many channels in one `id=` call [S17]; Shorts
+classification; tags,
 category, region restrictions, definition, language; `hl`;
 thumbnails; channel country. Posts are read newest-first then cut
 by `since`; a channel posting many films a day needs a larger
@@ -111,10 +120,9 @@ by `since`; a channel posting many films a day needs a larger
   port.
 - Reads: lab score, and numeric values for FCP, LCP, TBT, CLS and
   Speed Index; field data from the page else the origin, for FCP,
-  LCP, INP, CLS and FID, with percentile and category (the live
-  answer also carries `EXPERIMENTAL_TIME_TO_FIRST_BYTE`, which is
-  reported as one metric not on its list [measured]); final
-  address and analysis time. Anything absent is listed as "not
+  LCP, INP, CLS, FID and time to first byte
+  (`EXPERIMENTAL_TIME_TO_FIRST_BYTE`), with percentile and category;
+  final address and analysis time. Anything absent is listed as "not
   read", including that the service may stop giving field data
   [S25 summary].
 - Not supported yet: other categories (SEO, accessibility, best

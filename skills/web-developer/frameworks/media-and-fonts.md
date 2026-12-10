@@ -41,7 +41,8 @@ agent environment), 2026-12-06.
   the graphic-designer for a poster and a still fallback for
   reduced motion (`prefers-reduced-motion`).
 - Embedded players (YouTube, Vimeo) add hundreds of KB: use a poster
-  with a click-to-load facade.
+  with a click-to-load facade. Video embeds and thumbnails for search
+  are in seo-specialist frameworks/youtube-and-video-seo.md.
 
 ## Fonts
 

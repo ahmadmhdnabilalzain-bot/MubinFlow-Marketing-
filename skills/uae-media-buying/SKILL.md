@@ -45,6 +45,8 @@ or signature leaves the agency without a person's release.
 - Media owners publish reach in their own terms; ask for the method
   and the date before comparing two figures [judgment].
 - Proof of play is written into the order, not requested afterwards.
+- Creative craft and file specs for outdoor and screens are in the
+  [out-of-home](../out-of-home/SKILL.md) pack.
 - The permit sits with the site, the content approval with the
   creative; both can fail after payment. Allow time for each.
 - A test with no control group measures nothing but delivery.

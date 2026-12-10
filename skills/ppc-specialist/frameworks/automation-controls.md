@@ -14,7 +14,9 @@ control carries the risk.
 
 ## What changed in 2026
 
-- AI Max for Search left beta. From September 2026 campaigns using
+- AI Max for Search: its beta label and any Google credits stay
+  [unverified]; see performance-lead frameworks/platform-rep-advice.md.
+  From September 2026 campaigns using
   automatically created assets or the campaign-level broad match setting
   upgrade to AI Max automatically; Dynamic Search Ads follow from
   February 2027, and new DSA campaigns can no longer be created from the
@@ -109,9 +111,10 @@ it. Done when the build can be read without opening the account.
 
 - Negatives: campaign and account level negative keywords apply to Search
   and Shopping inventory only, not to other channels [S124].
-- Exclusions: age, gender and, in beta for some advertisers, household
-  income; for a strict or regulatory requirement, also exclude "Unknown"
-  [S125]. Your-data exclusions remove remarketing lists [S125].
+- Exclusions: age, gender and, in beta for some advertisers
+  [unverified], household income; for a strict or regulatory
+  requirement, also exclude "Unknown" [S125]. Your-data exclusions
+  remove remarketing lists [S125].
 - Brand exclusions, search themes and final URL expansion: see
   [PMax playbook](../playbooks/pmax-shopping.md).
 - Language: PMax language settings no longer apply on Google Search but
@@ -126,7 +129,8 @@ it. Done when the build can be read without opening the account.
   `ai-search/paid-in-answers.md` through the
   [ai-search pack](../../ai-search/SKILL.md) for the cross-platform
   picture; do not plan spend on them before a client account is offered
-  entry [judgment].
+  entry [judgment]. Ads inside AI answers are in ai-search
+  paid-in-answers.md.
 
 ## Worked mini-example: Sahaab Skin Clinic
 

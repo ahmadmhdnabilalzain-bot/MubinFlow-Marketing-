@@ -29,7 +29,9 @@ event quality ([signals](../frameworks/conversion-signals.md)).
   about "entity" grouping or a creative-diversity score were not
   confirmed on a Meta page [unverified].
 - Replaces the old rule of "3 to 6 concepts per ad set": count concepts,
-  not ads, and plan them for the budget (below).
+  not ads, and plan them for the budget (below). Meta gives no ad count;
+  diversification, not iteration, is the lever. Batch sizing is in
+  video-production performance-creative.md.
 
 ## Steps
 

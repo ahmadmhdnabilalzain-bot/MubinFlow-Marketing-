@@ -134,6 +134,9 @@ planned [judgment].
   inflated: see [measurement](../measurement/SKILL.md).
 - Google: no AI-only line exists; compare search-terms reports for long
   conversational queries and report them as such [S49].
+- The other side of this file is in ppc-specialist
+  frameworks/automation-controls.md, section "Paid placements in AI
+  answers".
 - Log the test in the client's record sheet: dates, budget, conversions,
   cost, policy decisions, and the date of the next re-check.
 
@@ -144,6 +147,8 @@ pack's. Paid placement does not change them. See
 [compliance](../compliance/SKILL.md) for advertiser permits, consumer
 claims and platform ad policies; a health, finance or property claim
 must pass there and under the platform's policy [S47].
+
+Rules for ads inside AI answers are in compliance ads-in-ai-answers.md.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

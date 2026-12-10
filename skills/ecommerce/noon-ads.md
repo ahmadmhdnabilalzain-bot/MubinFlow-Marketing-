@@ -81,7 +81,9 @@ the page before a client document. Basics and the break-even sum are in
 - Each advertiser has a spend limit that rises as invoices are cleared. [S44]
 - The Seller Accelerator Program gives eligible new advertisers
   starter credits (1,000 in local currency) and later cashback. Credits
-  are specific to the ad type and expire. Read the live terms. [S49]
+  are specific to the ad type and expire. Read the live terms. UAE
+  credits stay [unverified]; see performance-lead
+  frameworks/platform-rep-advice.md. [S49]
 
 ## Failure modes
 

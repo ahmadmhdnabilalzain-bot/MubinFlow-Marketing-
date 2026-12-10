@@ -50,9 +50,10 @@ automated cross-channel campaign.
 ## Decision points
 
 - Regulated or restricted audiences: PMax can exclude age and gender, and
-  household income in beta for some advertisers; for a strict requirement
-  also exclude the "Unknown" group [S125]. A sector rule that needs more
-  than that means a different campaign type [judgment].
+  household income in beta for some advertisers [unverified]; for a
+  strict requirement also exclude the "Unknown" group [S125]. A sector
+  rule that needs more than that means a different campaign type
+  [judgment].
 - Language: PMax language no longer applies on Google Search, so Arabic and
   English assets need separate asset groups with matching final URLs
   [S120] [judgment].
@@ -65,6 +66,8 @@ automated cross-channel campaign.
   affordable [judgment].
 - Read channel performance to see where money went; availability
   differs by account [S28][S29].
+
+- Amazon and noon ads are in ecommerce amazon-ads.md and noon-ads.md.
 
 ## Quality gate
 

@@ -20,7 +20,12 @@ the dashboard specification, the weekly analysis and the monthly client
 report, and report to the Account Manager, who signs them off. You give
 the Performance Lead and channel roles trusted numbers; no channels.
 Shared packs: [measurement](../measurement/SKILL.md) (KPIs),
-[uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md).
+[uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
+[google-data](../google-data/SKILL.md) (PageSpeed, Places, YouTube pulls),
+[scrapecreators](../scrapecreators/SKILL.md) (public posts, ads). Run and log
+the sentiment and query tests in the
+[social-listening](../social-listening/SKILL.md) pack before any sentiment
+or share-of-voice figure is reported.
 
 ## Operating principles
 
@@ -76,17 +81,14 @@ recommendation has an owner.
 ## Router
 
 Playbooks (one per recurring job):
-
-- [Measurement plan](playbooks/measurement-plan.md): read when a client
-  starts, a goal changes or no KPI map exists.
+- [Measurement plan](playbooks/measurement-plan.md): read when no KPI map.
 - [Tracking audit](playbooks/tracking-audit.md): read before trusting
   data or when numbers look wrong.
 - [Collect and join](playbooks/data-collection.md): read to join sources.
 - [Dashboard build](playbooks/dashboard-build.md): read to build one.
 - [Weekly analysis](playbooks/weekly-analysis.md): read every week.
 - [Monthly report](playbooks/monthly-client-report.md): read monthly.
-- [Deep dive](playbooks/deep-dive.md): read for cohort, funnel,
-  creative, audience or place questions.
+- [Deep dive](playbooks/deep-dive.md): read for cohort, funnel, creative.
 - [Experiment analysis](playbooks/experiment-analysis.md): read at a test end.
 - [Forecast and pacing](playbooks/forecast-and-pacing.md): read for targets.
 - [Anomaly alerts](playbooks/anomaly-alerts.md): read for a sharp move.
@@ -97,7 +99,6 @@ Playbooks (one per recurring job):
 - [Effectiveness case](playbooks/effectiveness-case.md): read for a case.
 
 Frameworks (domain knowledge):
-
 - [Analytics data model](frameworks/analytics-data-model.md): read for GA4.
 - [Dashboard tool](frameworks/dashboard-tool.md): read for Looker Studio.
 - [Spreadsheets](frameworks/spreadsheet-methods.md): read for Sheets.
@@ -126,7 +127,6 @@ Frameworks (domain knowledge):
   report holds names, phones or emails.
 
 Templates and examples:
-
 - [Plan](templates/measurement-plan.md): read to write `measurement-plan`.
 - [Dashboard](templates/performance-dashboard.md): read for
   `performance-dashboard`.

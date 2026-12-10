@@ -35,6 +35,8 @@ filters and the home page. Thresholds here are judgment unless tagged.
   20-product collection is noise.
 - Show active filters as removable chips, and keep the product count
   visible. Keep filter state when the shopper goes back.
+- Templated filter and listing pages at scale are in seo-specialist
+  frameworks/programmatic-seo-guardrails.md.
 - Sort options: best selling, price low to high, price high to low,
   newest. Default to best selling, not newest. [judgment]
 

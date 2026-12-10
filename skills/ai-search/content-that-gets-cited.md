@@ -63,6 +63,8 @@ Verified: 2026-12-06. Evidence level is marked on every tactic: firm
 ## Checking a page before it is prepared for release
 
 - Fetch it as text: is the answer visible without scripts? [S35]
+  Client-rendered content may be invisible to crawlers that do not
+  render; see web-developer frameworks/headless-and-spa.md.
 - Does each number carry a source and date?
 - Would an expert disagree with any sentence?
 - Done when a reader can quote one paragraph and stay accurate.

@@ -74,6 +74,8 @@ certificate trouble, or domain renewal.
   access); otherwise change records where they are.
 - **Domain transfer**: needs the client's authorisation code and
   mailbox access; never during a campaign.
+- **Log export**: how the host exports access logs and what an SEO read
+  of them needs are in seo-specialist playbooks/log-file-analysis.md.
 - **DNSSEC**: IANA's record for `.ae` (updated 2021) showed no secure
   delegation; current status is unconfirmed, so do not enable DNSSEC
   on a `.ae` zone without checking the registrar. [S102][unverified]

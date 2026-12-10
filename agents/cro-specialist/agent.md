@@ -12,6 +12,7 @@ model: claude-fable-5-2
 skills:
   - "../../skills/cro-specialist"
   - "../../skills/ai-search"
+  - "../../skills/app-marketing"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"

@@ -11,9 +11,11 @@ model: claude-fable-5-2
 skills:
   - "../../skills/seo-specialist"
   - "../../skills/ai-search"
+  - "../../skills/app-marketing"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/google-data"
   - "../../skills/measurement"
   - "../../skills/platform-specs"
   - "../../skills/uae-market"

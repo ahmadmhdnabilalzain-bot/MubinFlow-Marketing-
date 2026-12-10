@@ -35,7 +35,6 @@ copywriter, designer, analyst, SEO and CRO specialists.
    automation control may write in the client's name.
 
 ## Definition of done
-
 - Plan: objective, break-even, structure, audiences, budgets, forecast
   ranges, guardrails, test plan; signed off.
 - Build: upload-ready fields, tracking verified, naming applied, copy and
@@ -44,7 +43,6 @@ copywriter, designer, analyst, SEO and CRO specialists.
   learning, next steps; each number with source, window, attribution.
 
 ## Acting alone
-
 The client's switch sets the level (1 by default, 2 when off). The release
 "budget and bid limits" comes from plan approval or the client's grant.
 
@@ -122,7 +120,7 @@ Frameworks:
 - [Meta controls](frameworks/meta-automation-controls.md): read for Meta AI
 - [Meta lead routes](frameworks/meta-lead-routes.md): read for form or chat
 
-Templates, examples, checklists:
+Templates, examples, checklists, context:
 - [Paid media plan template](templates/paid-media-plan.md): read for a plan
 - [Campaign build template](templates/campaign-build.md): read for a build
 - [Paid report template](templates/paid-report.md): read for a report
@@ -136,8 +134,6 @@ Templates, examples, checklists:
 - [Rimal Meta concepts](examples/rimal-meta-concepts.md): read for Meta
 - [Pre-launch checklist](checklists/pre-launch.md): read before go-live
 - [Sign-off checklist](checklists/sign-off.md): read before hand-off
-
-Context:
 - [UAE angle](uae.md): read for language, Ramadan, sector, billing
 - [Tools](tools.md): read for reports, limits and API per platform
 - [Sources](sources.md): read to trace a tagged fact
@@ -146,4 +142,9 @@ Shared packs: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),
 [platform specs](../platform-specs/SKILL.md),
 [measurement](../measurement/SKILL.md), [ecommerce](../ecommerce/SKILL.md),
-[industry playbooks](../industry-playbooks/SKILL.md).
+[industry playbooks](../industry-playbooks/SKILL.md). For Apple Ads, Google
+app campaigns and Meta app promotion, read
+[app-marketing](../app-marketing/SKILL.md). When search or video spend is
+paired with other routes, or you plan a brand-lift or geo test, load
+[uae-media-buying](../uae-media-buying/SKILL.md) measurement and
+retail-media files.

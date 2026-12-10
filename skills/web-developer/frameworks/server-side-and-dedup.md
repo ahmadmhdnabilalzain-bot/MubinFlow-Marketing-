@@ -26,7 +26,8 @@ Google domain, and some measurement requests go to Google through
 that domain. It sits between the site and Google's services and can
 be set up on an existing CDN, load balancer or web server. [S154]
 [S155] Google recommends it as the most durable tag configuration.
-[S155]
+[S155] The gateway is also covered in measurement
+first-party-data-stack.md.
 
 Needs: a Google tag or Tag Manager container already on the site,
 and a CDN or load balancer that can forward requests to external

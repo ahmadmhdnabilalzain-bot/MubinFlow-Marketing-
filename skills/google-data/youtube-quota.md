@@ -25,9 +25,11 @@ a Google Cloud project has a daily allowance of units [S12].
   the shared bucket; more quota is requested through the Quota
   Extension Form [S23]. A guide written before June 2026 saying
   "search costs 100 units of 10,000" is out of date.
-- `videos.batchGetStats` (added 3 June 2026): costs 1 unit in its
-  own bucket with a default of 10,000 units a day [S23]. Its
-  parameters were not on a page read; confirm before relying on it.
+- `videos.batchGetStats` (added 3 June 2026): takes up to 50 ids, with
+  part names contentDetails, id, snippet and statistics, and has its
+  own bucket of 10,000 calls a day and 600 a minute, apart from the
+  shared units [S23] (read 2026-12-10 on the batchGetStats reference
+  page).
 
 ## Cost per method (units)
 

@@ -29,7 +29,8 @@ sum are in [marketplace advertising](marketplace-advertising.md).
 - **Display, video and DVA+**: self-service and managed options; the
   FAQ says the managed option typically needs USD 50,000 minimum
   spend. That page is not marketplace-specific, so ask Amazon Ads for
-  the UAE figure before quoting it. [S57]
+  the UAE figure before quoting it [unverified]; see performance-lead
+  frameworks/platform-rep-advice.md. [S57]
 
 ## Sponsored Brands
 
