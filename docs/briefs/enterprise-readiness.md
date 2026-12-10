@@ -99,3 +99,41 @@ push only there; no pull request. 120 minutes. Report to session
 `session_013JoX2f6CmJZ8tHqNeYqcwr` with send_message: files written,
 the blockers met, and for EA1 the counts of Ready, Partly, Not yet.
 A separate round of judges will score the rehearsals blind.
+
+## Units EJ1 to EJ4: the judges (after ER1 and ER2)
+
+The owner's test is the quality of the work (LEDGER 4cm), so the
+judges score the work, not the paperwork. Each judge reads one or
+both brand folders `docs/assessment/enterprise/<brand>/` and
+nothing else under `docs/assessment/` (not readiness.md, not the
+answers or grades). Judges are not the rehearsal authors.
+
+| Unit | Plays | Scores |
+|---|---|---|
+| EJ1 | the brand's global marketing director | brief, strategy, plan, report |
+| EJ2 | executive creative director, top agency | idea, copy, specs |
+| EJ3 | native Gulf Arabic reader and editor | every Arabic line |
+| EJ4 | regional media and performance director | media plan, build, measures |
+
+The bar (owner, 4cm): the work must be better than what a global
+brand in this category publishes in the Gulf today. Before scoring,
+each judge writes, from their own knowledge and without naming any
+real brand, what that category's leading brands typically publish
+in the Gulf now (ideas, craft, Arabic, media) and what is weak in
+it. That is the benchmark.
+
+For each deliverable in scope: a score from 1 to 5 against that
+benchmark (5 clearly better than it, 4 better in places, 3 level
+with it, 2 below it, 1 not usable); the three things that most
+lower it, quoting the line; and what would make it clearly better.
+End with a verdict per brand: "better than the category today",
+"level, with named fixes" or "below", and the five fixes that would
+raise it most, each naming the pack or agent it belongs to.
+
+Pictures and films are specs here, not finished media (no paid
+generation, 4cg). Judge the spec as a brief to a production team and
+say plainly that the finished media is not yet judged.
+
+Write `docs/assessment/enterprise/judging/<unit>.md` (split if over
+300 lines). Same rules, checks and report route as above; 60
+minutes; branch in the kickoff message.

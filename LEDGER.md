@@ -2550,3 +2550,21 @@ The owner's words are in
   post. The Costing Analyst costs each client's actual mix of post
   types, so a film-heavy plan prices higher than a picture-heavy
   one. Brief: `docs/briefs/costing-analyst.md`.
+
+### 4cm. "Big clients" means quality of work (owner, 2026-12-10)
+
+- **Owner's words**: "when i am saying we should be able to handle
+  big clients. my main concern is the quality of work."
+- **Meaning**: the test for 4ck is whether the work reaches the
+  level a global brand accepts from its lead agency. Contracts,
+  insurance and the like stay listed in the readiness audit but are
+  not the measure. The judges of the two rehearsals score the work
+  only (brief: `docs/briefs/enterprise-readiness.md`, units EJ1 to
+  EJ4), and the per-agent confirmation round continues.
+- **Then, same day**: "so we should be able to generate content
+  better than what they have now". The bar is the work a global
+  brand in the category publishes in the Gulf today: ours must be
+  better, not level. The judges score against that benchmark.
+- **Limit stated to the owner**: pictures and films are judged as
+  specs until real generation is run on the owner's website (4cg);
+  their finished quality is not yet proved.
