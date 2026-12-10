@@ -20,3 +20,13 @@ show only `key=`, so those two refuse (`not-offered`) until the host
 sets `headerRead` after the live proof; PageSpeed may instead run
 `keyless` (its page says a key is optional). Limits, prices and the
 address and day each was read are data in `src/limits.ts`.
+
+## Relay
+
+With `MARKETING_GOOGLE_RELAY` set to the relay's https address, every
+call goes to `<relay>/<google-host>/<path>` (`src/relay.ts`). Then this
+package opens and sends no key, needs no stored key, and does not wait
+for the header proof: the relay supplies the key header. Unset, the
+calls go straight to Google as described above. The address is
+configuration only and is never written into the repository. A value
+that is not an https address throws.

@@ -31,7 +31,7 @@ export function words(res: HttpResponse, key: string): string {
 
 /** The port's code for a status, and when to come back. */
 export function refusal(service: string, res: HttpResponse, key: string,
-  secret: string) {
+  secret: string, relayed = false) {
   const body = readBody(res).error;
   const reason = body?.errors?.[0]?.reason ?? "";
   const quota = res.status === 429 || /quota|ratelimit/i.test(reason)
@@ -41,6 +41,11 @@ export function refusal(service: string, res: HttpResponse, key: string,
     const wait = res.headers["retry-after"];
     return refuse("rate-limited", wait
       ? `${text}; come back after ${wait.slice(0, 40)}` : text);
+  }
+  if ((res.status === 401 || res.status === 403) && relayed) {
+    return refuse("not-connected", `google ${service}: the relay or the `
+      + `network proxy refused the call (HTTP ${res.status}): `
+      + words(res, key));
   }
   if (res.status === 401 || res.status === 403) {
     return refuse("not-connected", `google ${service} did not accept `

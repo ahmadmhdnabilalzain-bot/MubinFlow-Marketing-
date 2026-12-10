@@ -6,6 +6,7 @@
 import {
   errorWords, keyRefused, providerWords, unknownCharge,
 } from "./answer";
+import { viaRelay } from "./relay";
 import type { CallContext, Failure, HttpResponse } from "./types";
 
 export const GOOGLE_BASE = "https://generativelanguage.googleapis.com/v1beta";
@@ -27,15 +28,26 @@ export type Content = { type?: string; mime_type?: string;
 /** Rates for a call, micros a token. */
 export type Rates = { input: number; media: number; text: number };
 
+/** The address a Google call goes to: the relay's, when one is set. */
+export function googleUrl(c: CallContext, url: string): string {
+  return c.relay === undefined ? url : viaRelay(c.relay, url);
+}
+
+/** The key header: none when a relay is set, which supplies it. */
+export function keyHeader(c: CallContext): Record<string, string> {
+  return c.relay === undefined ? { "x-goog-api-key": c.key } : {};
+}
+
 /** Makes the one paid call; the key goes in one header only. */
 export async function createInteraction(c: CallContext, body: object,
   extra: Record<string, string> = {}):
 Promise<{ ok: true; json: Interaction; res: HttpResponse } | Failure> {
   let res: HttpResponse;
   try {
-    res = await c.http({ method: "POST", url: `${GOOGLE_BASE}/interactions`,
+    res = await c.http({ method: "POST",
+      url: googleUrl(c, `${GOOGLE_BASE}/interactions`),
       headers: { "content-type": "application/json",
-        "x-goog-api-key": c.key, ...extra }, body: JSON.stringify(body) });
+        ...keyHeader(c), ...extra }, body: JSON.stringify(body) });
   } catch {
     return unknownCharge("google: the call went out and no answer came; "
       + "whether money was taken is not known");

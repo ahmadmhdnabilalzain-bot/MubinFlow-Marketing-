@@ -20,3 +20,12 @@ answers the contract's questions in the contract's report.
 - Tests use a scripted HTTP seam. One live proof, not run by the
   checks: `MARKETING_VIEWER_AV_LIVE=1 MARKETING_VIEWER_AV_KEY=...
   pnpm --filter @payroll/marketing-viewer-av proof`.
+
+## Relay
+
+With `MARKETING_GEMINI_RELAY` set to the relay's https address (passed
+as `relay` in the config, see `src/relay.ts`), every Gemini call goes
+to `<relay>/<google-host>/<path>`, and this package reads and sends no
+key; `keyClient` and `keyRef` are then not needed. Unset, calls go to
+Google with the key in its header, as before. The address is
+configuration only and is never written into the repository.
