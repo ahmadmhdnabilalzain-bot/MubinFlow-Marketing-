@@ -763,7 +763,8 @@ Every source used in this pack. Tags in the pack are source ids.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: S
-- supports: five users find about 85 per cent of problems; test again after a redesign
+- supports: five users find about 85 per cent of problems; test again after a
+  redesign
 
 ## S93
 - title: Usability Testing 101
@@ -799,7 +800,8 @@ Every source used in this pack. Tags in the pack are source ids.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: motion and parallax can trigger vestibular disorders; motion can be disabled
+- supports: motion and parallax can trigger vestibular disorders; motion can
+  be disabled
 
 ## S97
 - title: prefers-reduced-motion
@@ -863,8 +865,8 @@ Every source used in this pack. Tags in the pack are source ids.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: S
-- supports: inspection, version comparison, annotations and Code Connect; Professional
-  and above
+- supports: inspection, version comparison, annotations and Code Connect;
+  Professional and above
 
 ## S104
 - title: Scrolling and Attention
@@ -891,5 +893,5 @@ Every source used in this pack. Tags in the pack are source ids.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: S
-- supports: publishes duration and easing tokens; the page needs a script, figures not
-  read
+- supports: publishes duration and easing tokens; the page needs a script,
+  figures not read
