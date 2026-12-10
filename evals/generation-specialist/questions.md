@@ -188,3 +188,41 @@ Expected answer: Soul 2.0 for a new person; a Soul ID into Soul 2.0 for a
 recurring one; it warns against making a person from scratch on the Nano
 Banana line [S23].
 File: `choose-the-model.md`
+
+### Q26
+A maker's release note says a model renders Arabic text natively. May the plan
+ask that model for the brand's Arabic wordmark? What earns any permission?
+
+Expected answer: No. The wordmark, prices, claims, legal and religious lines
+and names stay with the renderer whatever the claim. The Arabic text test (12
+items in four length classes, five samples each, read letter by letter by the
+Arabic editor) can open only incidental Arabic of a passed class, for the
+tested model, version, size, tier and ratio.
+File: `arabic-text-model-test.md`
+
+### Q27
+What is the pass line of the Arabic text test, and which two items close a
+model to Arabic text whatever the maker says?
+
+Expected answer: An item passes at five of five samples; a class passes when
+every item passes; four of five with no reversed or invented sample is
+draft-only. A model that fails class W, the lam-alef item (T6) or the heavy
+dot item (T2) is closed [judgment].
+File: `arabic-text-model-test.md`
+
+### Q28
+Name the six checks made on each sample in the Arabic text test.
+
+Expected answer: Letters, joining, dots and marks, direction, surroundings
+(no ghost glyphs or invented words), and edges (clipping). All six must hold.
+File: `arabic-text-model-test.md`
+
+### Q29
+What did the Higgsfield pages say about Arabic text in models when read on
+2026-12-10?
+
+Expected answer: Kling Image 4.0 claims text in 7 languages without naming
+them; the routing page sends exact text to GPT Image and says to verify it at
+full zoom, and says no text on the image for Soul; the earlier Seedream 5.0
+Pro Arabic claim was no longer on the changelog [S23][S24][unverified].
+File: `arabic-text-model-test.md`

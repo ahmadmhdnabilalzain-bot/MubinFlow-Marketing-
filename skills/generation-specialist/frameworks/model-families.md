@@ -146,4 +146,5 @@ models; identity is held by references and anchor images, so "make this
 again" means reusing an asset, not a number [S23]. Where the host does
 show a seed (Seedance Draft keeps it [S24]), record it in `settings`.
 Reliable Arabic or English lettering on a pack, a sign or a screen: not
-asked of any model (the renderer does it).
+asked of any model (the renderer does it). A model's Arabic claim is proved
+by [the Arabic text test](../playbooks/arabic-text-model-test.md) first.

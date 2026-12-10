@@ -57,3 +57,20 @@ in `org/packs.json`, which are part R's.
 - The `generation-plan` artifact and the pack's registry row (part R).
 - The product's own first-attempt record, to replace judgement figures.
 - The estimates in the examples are invented; real ones come from the host.
+
+## Mastery build (2026-12-10)
+
+Unit: the Arabic text test of a model.
+
+- Playbook `skills/generation-specialist/playbooks/arabic-text-model-test.md`:
+  a twelve-item test set in four length classes, method, six checks per
+  sample, pass line, what a pass buys, record sheet. Linked from the router
+  and from `frameworks/model-families.md`.
+- Evals: questions Q26 to Q29 in `evals/generation-specialist/questions.md`.
+
+Still to measure: no generation was made, so no model has a result. Each
+model's verdict is to measure in the first real job that would otherwise
+composite incidental Arabic. The pass line is a judgement to revise on that
+job's data. The makers' own pages were not reachable on 2026-12-10, so the
+claims for GPT Image, Nano Banana and Seedream are as last read or marked
+unverified; Nano Banana 3 (2026-12-08) is not yet in the model families file.
