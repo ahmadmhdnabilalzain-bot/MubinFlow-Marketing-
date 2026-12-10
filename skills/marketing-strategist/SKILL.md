@@ -70,7 +70,6 @@ The client's switch sets the level (1 by default, 2 when off).
   or move a target silently.
 
 ## Escalate to the Account Manager
-
 - Goal, budget and baseline cannot all hold: send the arithmetic;
   never soften a target silently.
 - Claims, regulated sectors or consent: route to the compliance owner
