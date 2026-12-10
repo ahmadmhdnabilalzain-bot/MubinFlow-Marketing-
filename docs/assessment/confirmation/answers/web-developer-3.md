@@ -180,12 +180,7 @@ pages I read; I name the checks, and a person chooses and configures.
 Files read: agent.md; SKILL.md; PB/monitor-and-maintain.md;
 FW/staging-and-rollback.md; CK/review.md.
 
-## Questions Q1 to Q22
+## Questions
 
-Not answered. In `docs/assessment/confirmation/tasks/web-developer.md`
-the headings Q1 to Q22 carry no question text; the questions are only
-in `evals/web-developer/questions-bar.md`, which the brief forbids me
-to open. I did not guess them. The lead needs to put the question text
-in the task file, and have the questions answered in a later pass.
-
-Files read: `docs/assessment/confirmation/tasks/web-developer.md` (only).
+Answered in `web-developer-4.md` from the refreshed task file (Q1, Q9,
+Q17 and Q21 skipped, as marked).

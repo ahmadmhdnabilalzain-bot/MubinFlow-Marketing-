@@ -131,8 +131,8 @@ I convert once, in one place, so late-evening orders land on the right
 day. Files: FW/sql-and-bigquery.md; FW/platform-vs-analytics.md.
 
 QB3: Two sources for a sized prize differ by more than about 30 per
-(the question is cut off here in the task file; I answer the evident
-point.) The lower figure binds and the gap is the first finding; I
+cent. Which wins?
+The lower figure binds and the gap is the first finding; I
 never average them. The 30 per cent line is a [judgment]. Files:
 FW/opportunity-sizing.md.
 
@@ -142,9 +142,9 @@ Confidence is 0.3 for opinion, 0.5 for one source or one test, 0.7 for
 two independent sources, 0.9 for a replicated test. Files:
 FW/opportunity-sizing.md.
 
-QB5: What spam rate should a sender stay below, and what is the
-(cut off in the task file; I give the lines that follow it.) Below
-0.10 per cent, and never 0.30 per cent or more, as the mailbox
+QB5: What spam rate should a sender stay below, and what is the line
+never to reach?
+Below 0.10 per cent, and never 0.30 per cent or more, as the mailbox
 provider's tool reports it. Hard bounce under about 2 per cent of
 sent, one-click unsubscribe above 5,000 a day, requests honoured within
 two days. Files: FW/list-health-and-deliverability.md.
@@ -180,8 +180,8 @@ A person: the web developer, the client's staff or a tester. I write
 the script and read the screenshots and ids they send back; I cannot
 place the order or open the debug view. Files: PB/tracking-audit.md.
 
-QB11: Name one leading metric each for a clinic and a subscription
-(cut off in the task file; I take "subscription business".)
+QB11: Skipped (marked "skip this item" in the refreshed task file).
+For the record, my earlier reading of it:
 Clinic: lead response time, or cost per qualified lead. Subscription:
 repeat rate at 60 to 90 days, a leading indicator of lifetime value.
 A leading metric earns that status only if, in at least eight weekly
