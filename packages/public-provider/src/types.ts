@@ -1,4 +1,4 @@
-// What the adapter takes. The token comes only through the Secrets
+// What the adapter takes. The key comes only through the Secrets
 // port and goes out in one header; nothing here holds a value.
 import type {
   MarketingAdapterCapability, MarketingClock, MarketingSecrets,
@@ -20,9 +20,9 @@ export type Http = (r: HttpRequest) => Promise<HttpResponse>;
 
 export type KeyConfig = {
   secrets: MarketingSecrets; cap: MarketingAdapterCapability;
-  /** Who holds the operator's provider token in Secrets. */
+  /** Who holds the operator's provider key in Secrets. */
   holder: string;
-  /** The host's name for the token and its reference; no reference
+  /** The host's name for the key and its reference; no reference
    * means "not connected". */
   slot: { name: string; ref?: string };
 };
@@ -31,7 +31,7 @@ export type KeyConfig = {
 export type Bounds = {
   /** Most posts one run may ask for; 30. */
   maxPosts?: number;
-  /** Most the provider may charge one run, in micro-dollars, by the
+  /** Most one run may cost, in micro-dollars, by the
    * price table; 100000 (USD 0.10). */
   maxRunMicros?: number;
   /** Milliseconds one run may take; 120000 (the provider's own
@@ -50,4 +50,7 @@ export type PublicProviderOptions = {
   bounds?: Bounds;
   /** A price table older than this many days refuses; 45. */
   maxPriceAgeDays?: number;
+  /** The vendor's cache window for every call (`1d` to `30d`): a
+   * copy that young is answered free. Unset, every call is live. */
+  cacheMaxAge?: "1d" | "3d" | "7d" | "14d" | "30d";
 };
