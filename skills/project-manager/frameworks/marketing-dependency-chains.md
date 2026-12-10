@@ -91,13 +91,25 @@ person (for Sahaab Skin Clinic: Dr Reem) -> permit or licence filing
 
 ## 6. Creator posts: the permit gate
 
-Creator brief -> creator permit number and validity on file, matched to
-the posting account -> client approval of the copy -> posting. The
-permit is a hard predecessor to posting for every creator: no date is
-set on the posting task until the number is on file. Lead times and
-the creator rules: [UAE](../uae.md) and the compliance pack.
+The permit gates posting only. The creator brief, the script, the shoot
+and the client's approval of the copy all go ahead while the permit is
+being filed; only the posting task waits.
 
-## 6. Content calendar chain
+Two chains run side by side and meet at posting:
+
+- Production: creator brief -> script and draft -> client approval of
+  the copy -> ready to post.
+- Permit: permit filed -> permit number and validity on file, matched to
+  the posting account.
+
+Posting needs both. The permit is a hard predecessor to posting for
+every creator: no date is set on the posting task until the number is
+on file, and the plan marks the post "provisional". Never hold the
+creator brief, or the creator's start, for the permit: that wastes the
+lead time the filing already needs. Lead times and the creator rules:
+[UAE](../uae.md) and the compliance pack.
+
+## 7. Content calendar chain
 
 `content-pillars` -> `content-calendar` (social-media-manager, signed
 by account-manager) -> copy and design -> approvals -> scheduling ->
@@ -107,7 +119,7 @@ by account-manager) -> copy and design -> approvals -> scheduling ->
   three weeks ahead of Ramadan and Eid periods when approvals slow
   [judgment].
 
-## 7. Client-supplied inputs
+## 8. Client-supplied inputs
 
 Access, logos, photographs, price lists, medical or legal sign-off:
 each is a task owned by the client, run by the Account Manager, with a
@@ -115,7 +127,7 @@ due date and a stop rule
 ([client input chasing](../playbooks/client-input-chasing.md)).
 Link every dependent task to it so the plan moves when the input does.
 
-## 8. Email chain
+## 9. Email chain
 
 `lifecycle-map` (crm-email-specialist) -> `copy-deliverable` ->
 `email-campaign`; add `design-deliverable` before the campaign only

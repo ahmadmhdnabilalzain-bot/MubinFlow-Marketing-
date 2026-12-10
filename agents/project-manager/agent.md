@@ -16,7 +16,9 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/gcc-markets"
   - "../../skills/measurement"
+  - "../../skills/out-of-home"
   - "../../skills/platform-specs"
   - "../../skills/uae-market"
 tools:

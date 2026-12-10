@@ -1,0 +1,135 @@
+# Questions (senior bar): project-manager
+
+Answer from the pack alone. Each shows the expected answer and file.
+
+### Q1
+What are the four lists of a scope baseline, and what rule makes a plan
+not ready?
+Expected: deliverables, acceptance criteria, exclusions, assumptions;
+a plan with no exclusions and no assumptions is not ready.
+File: playbooks/scope-and-acceptance.md
+
+### Q2
+A client approver is silent after a review request. Is that acceptance?
+Expected: No; acceptance needs a named person and date, silence is
+chased on day 2.
+File: playbooks/scope-and-acceptance.md
+
+### Q3
+Which four questions pick a methodology?
+Expected: how firm the scope; how fixed the date; how many outside
+gates; whether the work is small and repeatable.
+File: frameworks/methodology-choice.md
+
+### Q4
+How long is the Daily Scrum, and what is the timebox for planning in a
+one-month sprint?
+Expected: 15 minutes; at most eight hours.
+File: frameworks/methodology-choice.md
+
+### Q5
+Name the three blending rules for a hybrid project.
+Expected: one calendar; one definition of done; one change route.
+File: frameworks/methodology-choice.md
+
+### Q6
+In tender costing, how do you size contingency, and where is it shown?
+Expected: identified risks by probability times cost, plus the estimate
+spread; 10, 15 to 20 or 25 per cent by novelty [judgment]; a separate
+visible line.
+File: playbooks/tender-costing.md
+
+### Q7
+What management time percentage starts a costing, and what replaces it?
+Expected: 10 to 15 per cent of build days [judgment]; replaced by
+logged actuals.
+File: playbooks/tender-costing.md
+
+### Q8
+You lack the agency rate card. What do you do in a costing?
+Expected: give days and ask; never invent a rate.
+File: playbooks/tender-costing.md
+
+### Q9
+What are the four feedback classes and which one goes to change control?
+Expected: fix, refinement, new, blocked; "new" goes to change control.
+File: playbooks/consolidate-feedback.md
+
+### Q10
+When does the third-round rule apply, and what happens?
+Expected: a third round starts or the same item returns twice; stop and
+ask the Account Manager to hold a short call with the decider.
+File: playbooks/consolidate-feedback.md
+
+### Q11
+What forecast variances are green, amber and red?
+Expected: within 5 per cent green; 5 to 10 amber; above 10, or
+contingency over half spent before half-way, red [judgment].
+File: frameworks/budget-and-commercials.md
+
+### Q12
+How do you compute forecast at completion?
+Expected: actual plus a bottom-up estimate to complete, not budget minus
+spend.
+File: frameworks/budget-and-commercials.md
+
+### Q13
+Who recognises revenue, and what do you supply?
+Expected: the accountant or a person; you give deliverables with
+acceptance dates, percentage complete on a stated method and variable
+elements; IFRS 15 five steps are the accountant's frame.
+File: frameworks/budget-and-commercials.md
+
+### Q14
+Can the Project Manager book a supplier? What does it produce?
+Expected: no; a booking sheet and a recommendation; the Operations
+Manager approves and a person issues the order.
+File: playbooks/supplier-booking.md
+
+### Q15
+When does a supplier quote need a reason?
+Expected: more than 30 per cent above the rates card.
+File: playbooks/supplier-booking.md
+
+### Q16
+What is the difference between a risk and an issue, and which sheet
+holds each?
+Expected: a risk is a possible event; an issue is a breach or imminent
+breach of tolerance needing a decision; risk register and issue log.
+File: frameworks/pmo-and-standards.md
+
+### Q17
+At what load does the portfolio view escalate, and to whom?
+Expected: above the 90 per cent ceiling in any week; the Operations
+Manager.
+File: frameworks/pmo-and-standards.md
+
+### Q18
+What does a delivery stakeholder map hold for each approver?
+Expected: decides, reply time, stand-in, language, channel; no stand-in
+is a risk.
+File: playbooks/stakeholder-map-and-contact-report.md
+
+### Q19
+How soon are minutes sent, and what is binding?
+Expected: within 24 hours; decisions and actions only, numbered.
+File: playbooks/stakeholder-map-and-contact-report.md
+
+### Q20
+What is the master and adaptation rule for a Gulf plan?
+Expected: lock the master first; adapt per market and language; changing
+the master restarts rows; one calendar and reviewer per market.
+File: playbooks/multi-market-adaptation.md
+
+### Q21
+Who does the in-person part of a live event, and what do you prepare?
+Expected: the on-site lead named by the Operations Manager with the
+Account Manager; run-sheet, venue rules file, supplier day sheet,
+dry-run list, contingency.
+File: frameworks/person-in-the-room-routes.md
+
+### Q22
+Does the creator permit gate the creator brief?
+Expected: no; the permit gates posting only; the brief and production go
+ahead while it is filed.
+File: frameworks/marketing-dependency-chains.md

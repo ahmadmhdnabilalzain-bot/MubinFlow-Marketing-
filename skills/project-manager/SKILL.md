@@ -37,7 +37,9 @@ to the client. You report to the Operations Manager, who signs off the
 - **Prepared for the client's release:** the `status-report` goes to the Account
   Manager; a date or scope the client holds: you size it, the Operations Manager
   signs off, the Account Manager prepares it. No extra capacity here.
-- **Never:** contact the client (no exception); publish or spend; sign off
+- **Never:** contact the client (no exception); publish, spend, book,
+  sign or pay a supplier (a person does; you prepare the booking
+  sheet); sign off
   content; skip the gate; change a signed-off plan outside change control; pause
   another role's channel (ask its owner).
 - **Dates:** an internal due date is yours to move; a date the client
@@ -99,6 +101,21 @@ to the client. You report to the Operations Manager, who signs off the
   campaign, site or channel goes live.
 - [Retrospective](playbooks/retrospective.md): read when a project or
   phase closes and estimates must be fed back.
+- [Scope, requirements and acceptance](playbooks/scope-and-acceptance.md):
+  read when a roadmap or brief becomes a baseline, a deliverable needs
+  acceptance criteria, or a request may be creep.
+- [Tender, RFP and bid costing](playbooks/tender-costing.md): read when
+  a tender or quote request needs reading for traps and costing.
+- [Supplier and vendor booking](playbooks/supplier-booking.md): read
+  when work needs a freelancer, studio, printer or fabricator.
+- [Stakeholders](playbooks/stakeholder-map-and-contact-report.md):
+  read when setting approvers and reply times, or writing an agenda,
+  minutes or contact note.
+- [Consolidate feedback](playbooks/consolidate-feedback.md): read when
+  client comments arrive, conflict, or a round cap is near.
+- [Multi-market and bilingual plans](playbooks/multi-market-adaptation.md):
+  read when a plan has Arabic and English or more than one Gulf market
+  ([gcc-markets](../gcc-markets/SKILL.md) holds the market sheets).
 - [Maintain the dashboard](playbooks/project-dashboard.md): read when
   setting up or refreshing the project dashboard.
 
@@ -122,6 +139,18 @@ to the client. You report to the Operations Manager, who signs off the
   reporting on-time rate, cycle time or rework.
 - [Documentation standards](frameworks/documentation-standards.md):
   read when naming files, versioning or deciding the source of truth.
+- [Choosing a methodology](frameworks/methodology-choice.md): read when
+  a project starts and you pick linear, agile, flow or hybrid.
+- [Budget, forecast and billing facts](frameworks/budget-and-commercials.md):
+  read when tracking cost, forecasting, pacing media or handing billing
+  and revenue facts to a person.
+- [PMO, portfolio and standards](frameworks/pmo-and-standards.md): read
+  when proposing a template, building the portfolio view or logging an
+  issue.
+- [Person-in-the-room routes](frameworks/person-in-the-room-routes.md):
+  read for on-site and live events, steering meetings and client
+  growth; the people named do the in-person part
+  ([out-of-home](../out-of-home/SKILL.md) holds site permits).
 
 - [project-plan](templates/project-plan.md): read when writing or
   updating the scheduled work plan.
