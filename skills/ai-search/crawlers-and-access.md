@@ -100,6 +100,9 @@ Treat it as emerging: keep named-bot rules as well [judgment].
    whether robots.txt was fetched. A 403 or challenge on a search bot
    is a fault to fix.
 
+For reading AI crawlers in server logs, see the seo-specialist
+playbooks/log-file-analysis.md playbook.
+
 Crawling and copyright law, and data protection, are in the
 [compliance](../compliance/SKILL.md) pack (files on ip-and-likeness and
 data-protection).

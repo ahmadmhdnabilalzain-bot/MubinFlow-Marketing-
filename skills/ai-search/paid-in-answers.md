@@ -134,6 +134,9 @@ planned [judgment].
   inflated: see [measurement](../measurement/SKILL.md).
 - Google: no AI-only line exists; compare search-terms reports for long
   conversational queries and report them as such [S49].
+- The other side of this file is in ppc-specialist
+  frameworks/automation-controls.md, section "Paid placements in AI
+  answers".
 - Log the test in the client's record sheet: dates, budget, conversions,
   cost, policy decisions, and the date of the next re-check.
 
