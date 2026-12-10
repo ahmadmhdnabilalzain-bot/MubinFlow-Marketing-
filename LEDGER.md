@@ -2800,3 +2800,17 @@ The owner's words are in
   job we need, we build our own version that does the same job,
   written by us from its documented behaviour, with no code copied.
   Brief: `docs/briefs/build-in-code.md`.
+
+### 4dh. Learn from Higgsfield and use its tools (owner, 2026-12-10)
+
+- **Owner's words**: "this video for example is really a good
+  standard" (a public Higgsfield sample) and "the whole website has
+  many useful stuff to be honest. even tools and editing stuff. we
+  need to use them if needed."
+- **Meaning**: Higgsfield's best public samples set the quality bar
+  for film, animation, motion graphics and pictures. Its tools and
+  editing features (for example cut-out, enlargement, reframe, stems,
+  voice change, editing room) are candidates for our pipeline: where
+  one does a job best, we call it from our own code through an
+  adapter in `packages/media-gen`, so the capability is still in our
+  code (4dg). Brief: `docs/briefs/higgsfield-samples.md`.

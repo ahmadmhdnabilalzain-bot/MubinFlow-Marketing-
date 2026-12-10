@@ -54,6 +54,19 @@ patterns must say how to reach it.
   different best model for a kind of piece, say so in your report with
   the evidence; do not change routing code.
 
+## Tools and editing features (LEDGER 4dh)
+
+Also list every Higgsfield tool, app and editing feature the public
+site and its API documentation show (for example cut-out, enlarge,
+reframe, outpaint, stems, voice change, motion control, editing room,
+presets). For each: what it does, inputs and outputs, published
+price, whether the API offers it, and which of our gaps in
+`docs/assessment/code-coverage/CC1.md` it would close. Compare it to
+what we are building ourselves (cut-out, captions, ElevenLabs work in
+round 1) and say which is better for quality, with evidence from its
+samples. Write this to `docs/benchmarks/higgsfield-tools.md`. Do not
+call a paid tool; do not write adapter code (a later unit does).
+
 ## Files
 
 In scope (new files unless named):
@@ -64,6 +77,7 @@ In scope (new files unless named):
   set implies.
 - `skills/motion-design/sample-patterns.md`: the same for animation
   and motion graphics.
+- `docs/benchmarks/higgsfield-tools.md` (the tools list above).
 - One router line in each of those two `SKILL.md` files pointing to
   the new file; add to their `sources.md`.
 - `evals/generation-specialist/scenarios-hs.md` and `rubric-hs.md`,
