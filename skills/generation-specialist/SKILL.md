@@ -99,6 +99,10 @@ Playbooks, one per job:
   read for a real product.
 - [Design a shot](playbooks/design-a-shot.md): read for any shot.
 - [Settings and cost](playbooks/settings-and-cost.md): read to fill settings.
+- [AI characters](playbooks/ai-characters-across-shots.md): read for any
+  person in a film or picture set; held across shots.
+- [Product and place fidelity](playbooks/product-and-place-fidelity.md):
+  read for a real product, a pack or a named place.
 - [People and consent](playbooks/people-and-consent.md):
   read when a person appears.
 - [Write the plan](playbooks/write-the-generation-plan.md):
