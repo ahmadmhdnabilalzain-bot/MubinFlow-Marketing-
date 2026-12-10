@@ -1,6 +1,6 @@
 # Model families: what each is and what it will not do
 
-Verified: 2026-12-06
+Verified: 2026-12-10
 
 Use when choosing or re-choosing a model. Not a price list: a price is the
 host's estimate for the exact request [S19]. Not a ranking: a ranking says
@@ -9,10 +9,13 @@ which output voters liked, not which model fits the job (see
 over month by month; the host's model list for the account decides what you
 may name, and this file says what to expect of what it lists.
 
-## The owner's three, and their place
+## The best for each kind (4db), and the owner's three
 
-The owner named three. Each is the first model to test for its kind of job;
-none is the answer to every job.
+The owner's rule is the best model for each kind, dated and re-checked:
+`docs/benchmarks/best-tools.md`. On 2026-12-10 that is GPT Image 2.6
+Sunburst for stills, Seedance 2.5 for film from stills and references,
+Wan 3.0 for text to video, Eleven v4 for speech. The three below were
+named by the owner; none is the answer to every job.
 
 - Pictures where the layout, the real product or an edit must hold:
   GPT Image 2.6.
@@ -26,9 +29,10 @@ none is the answer to every job.
 
 ## GPT Image 2.6 (OpenAI)
 
-- Two variants. Flare is the smaller model for speed: everyday content,
-  drafts, series. Sunburst is the base model for more detail or precise
-  edits, slower [S1][S24].
+- Two variants. Sunburst is the base model and the one this pack uses,
+  at quality max. Flare is the smaller, faster model; it ranks below
+  Sunburst (1227 against 1266) and is not used for client work
+  [S1][S24].
 - Fields on the maker's API: `quality` (auto, low, medium, high, xhigh,
   max: how much visual detail, such as texture or small lettering),
   `complexity` (low, medium, high: how much the model plans before it
@@ -48,9 +52,8 @@ none is the answer to every job.
   asks a model for words on screen (the renderer lays them on). If part of
   an image must stay pixel-identical, the maker itself says composite the
   approved edit into the original [S1]. Omit `input_fidelity` on edits [S1].
-- Use Flare to find the shot and Sunburst to finish it; try Flare on the
-  same prompt, references, size and quality before paying for Sunburst
-  [S1].
+- Use Sunburst for the shot and for the finish. No cheaper first pass:
+  an owner rule (`LEDGER.md` 4db).
 
 ## Nano Banana 2.1 (Google)
 
@@ -125,10 +128,9 @@ Read on 2026-12-10.
 - Video edit takes a source video and no duration (the output keeps the
   source's length within about 0.3 seconds and its framing) [S13][S7].
   Extend takes a source video and a duration of 4 to 30 [S14].
-- Draft Mode: a 480p draft first, then a render of the one chosen at 1080p
-  (4K later), keeping prompt, references, seed, ratio and duration; a
-  draft costs fewer credits [S24]. Seedance 2.5 Flash: 480p or 720p, for
-  checking motion, composition or a camera move [S24].
+- Draft Mode and Seedance 2.5 Flash exist [S24]; this pack does not use
+  them (`LEDGER.md` 4db). Render the chosen shot at delivery size; 4K
+  only when the brief asks in writing (`LEDGER.md` 4dc).
 - On the film board read for this project Seedance 2.5 sits in a top-eight
   band with overlapping intervals, behind Wan 3.0 and MiniMax H3 on the
   point estimate (`docs/research/s4-sb-leaders.md`) [judgment]. The owner
