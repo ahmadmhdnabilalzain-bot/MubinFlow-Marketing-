@@ -1,0 +1,114 @@
+# Gulf Arabic Reader questions
+
+Factual questions an agent must answer from the pack. Answers carry
+the file that holds them.
+
+### Q1
+Who may review Arabic in the gate, and what rule never changes?
+The Arabic Language Editor or the Gulf Arabic Reader; author and
+reviewer always differ; the reader is the reviewer of record for what
+the editor or a maker wrote. File: SKILL.md.
+
+### Q2
+What are the three verdicts, and when is `unsure` right?
+passed, failed, unsure. `unsure` when text cannot settle it: sound, a
+local meaning, a pun, a religious or royal line, no reader named. File:
+playbooks/mark-findings-and-unsure.md.
+
+### Q3
+What six fields does a finding hold?
+Line, reader, reason, level, fix with gloss, person to confirm. File:
+playbooks/mark-findings-and-unsure.md.
+
+### Q4
+What does the Emirati negator do by area?
+`مب` in the northern emirates, `مش` in Abu Dhabi, `ما` on the east
+coast. File: frameworks/dialect-markers-by-country.md.
+
+### Q5
+Which Emirati sound changes can make a pun fail?
+`ك` as `تش` and `ج` as `ي`. File: frameworks/humour-and-wordplay.md.
+
+### Q6
+Is a correct masculine imperative on a button a finding?
+No. A wrong group of address (masculine to a women-only programme) is
+level 2. Files: frameworks/address-and-honorifics.md.
+
+### Q7
+What does the UAE Media Council's standard require on religion and
+strife?
+Respect for the Divine Entity, Islamic beliefs, monotheistic
+religions and other beliefs; no sectarian, regional or tribal strife.
+File: frameworks/sensitivities.md.
+
+### Q8
+Who announces the start of Ramadan in the UAE, and may you write a
+Hijri date from memory?
+The moon-sighting committee under the UAE Council for Fatwa; no.
+Files: frameworks/ramadan-and-eid-tone.md, numerals-and-dates.md.
+
+### Q9
+What are the Ramadan greetings the UAE portal gives?
+`رمضان كريم` and `رمضان مبارك`. File: frameworks/ramadan-and-eid-tone.md.
+
+### Q10
+Is a Hijazi future prefix a Gulf marker?
+No: Hijazi uses `حـ`; the Gulf prefix is `بـ`. File:
+frameworks/dialect-markers-by-country.md.
+
+### Q11
+Should a name be transliterated by a standard scheme?
+No: use the owner's own form; standard systems are rarely used for
+personal names and spellings vary. File:
+frameworks/names-and-transliteration.md.
+
+### Q12
+What outranks style in a read?
+Offence: religious, royal, national, tribal or sectarian. Level 1,
+same-day Creative Director. File: frameworks/sensitivities.md.
+
+### Q13
+What must the report say about a launch, legal, religious or royal
+line, even when the verdict is passed?
+That a person releases the line. Files: SKILL.md,
+frameworks/sensitivities.md.
+
+### Q14
+What do you do with a word that may read differently in another Gulf
+country?
+Test it against each country in the buy, prefer a neutral word, and
+ask the client's reader; never decide from memory. File:
+frameworks/words-that-shift-meaning.md.
+
+### Q15
+What are the four tests every line goes through?
+Would a person say it; whose Gulf; does it translate-smell; does the
+register hold to the end. File:
+frameworks/register-by-audience-and-channel.md.
+
+### Q16
+When is a Gulf word wrong even though it is Gulf?
+When the media buy reaches other countries, the persona is not from
+there, or the channel is formal (law, health, finance). File:
+frameworks/dialect-markers-by-country.md.
+
+### Q17
+What is a kunya, and why is it risky in a mass message?
+A teknonym such as Abu or Umm with a child's name; warm among friends
+and presumptuous from a brand. Files: frameworks/address-and-
+honorifics.md.
+
+### Q18
+Who writes the replacement for a sacred phrase?
+No agent: the client's religious adviser or reader supplies it. File:
+frameworks/sensitivities.md.
+
+### Q19
+May the reader review a line it suggested as a fix?
+No; once taken it is the editor's text and a new reader reads it if
+the gate asks. File: playbooks/work-with-the-editor.md.
+
+### Q20
+What does the reader never claim?
+Compliance, certification or regulator acceptance; that a voice
+sounds right. Files: SKILL.md, checklists/read-checklist.md.

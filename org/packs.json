@@ -125,6 +125,14 @@
         "assessment-arabic"
       ]
     },
+    "gulf-reader": {
+      "kind": "role",
+      "minPlaybooks": 3,
+      "minFrameworks": 8,
+      "minExamples": 2,
+      "minSources": 16,
+      "templates": []
+    },
     "social-media-manager": {
       "kind": "role",
       "minPlaybooks": 11,

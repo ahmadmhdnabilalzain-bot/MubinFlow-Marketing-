@@ -1,5 +1,5 @@
 import {
-  MARKETING_ARABIC_REVIEWER,
+  MARKETING_ARABIC_REVIEWERS,
   MarketingAgentId,
   MarketingHash,
   Timestamp,
@@ -20,7 +20,8 @@ export type MarketingArabicReadyCode =
   (typeof MARKETING_ARABIC_READY_CODES)[number];
 type Refused = MarketingRefusal<MarketingArabicReadyCode>;
 
-const Who = ["arabic-editor", "maker", "client", "operator"] as const;
+const Who = ["arabic-editor", "gulf-reader", "maker", "client",
+  "operator"] as const;
 const Text = z.string().max(200_000);
 const unit = z.number().min(0).max(1);
 /** The fields of the contract's MarketingArabicReview the gate reads;
@@ -105,13 +106,19 @@ function checkWords(i: Input, add: Add): boolean {
   if (author === reviewer) {
     add("review-by-author", "arabic-editor",
       "The words were reviewed by their own author.");
-  } else if (reviewer !== MARKETING_ARABIC_REVIEWER) {
+  } else if (!(MARKETING_ARABIC_REVIEWERS as readonly string[])
+      .includes(reviewer)) {
     add("review-not-by-arabic-editor", "arabic-editor",
-      "The review was not made by the Arabic language editor.");
-  } else if (r.verdict === "unsure") {
-    add("review-unsure", "client", "The Arabic editor is unsure of the words.");
-  } else if (r.verdict === "failed") {
-    add("review-failed", "maker", "The Arabic editor found faults.");
+      "The review was not made by the Arabic language editor "
+      + "or the Gulf Arabic reader.");
+  } else {
+    const name = reviewer === "gulf-reader" ? "The Gulf Arabic reader"
+      : "The Arabic editor";
+    if (r.verdict === "unsure") {
+      add("review-unsure", "client", `${name} is unsure of the words.`);
+    } else if (r.verdict === "failed") {
+      add("review-failed", "maker", `${name} found faults.`);
+    }
   }
   return true;
 }
@@ -227,7 +234,9 @@ function ready(input: unknown) {
  * MarketingArabicReview: author and reviewer are agent ids, compared
  * after trim, Unicode compatibility form, lower case and removal of
  * Arabic marks, and must differ; the reviewer must be the Arabic
- * language editor, MARKETING_ARABIC_REVIEWER, and must name the piece's
+ * language editor or the Gulf Arabic reader (the reader is the reviewer
+ * of record for what the editor wrote), one of
+ * MARKETING_ARABIC_REVIEWERS, and must name the piece's
  * current `textsVersion`, or it does not count) passed. Arabic in the
  * speech script makes the speech check required: it runs the transcript
  * comparison itself (`failed` is never ready; `unsure` is ready only

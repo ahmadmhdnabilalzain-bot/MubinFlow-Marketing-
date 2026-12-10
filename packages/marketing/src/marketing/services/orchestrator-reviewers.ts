@@ -11,6 +11,11 @@ import {
 
 /** The language editor, who reviews only a document that carries Arabic. */
 export const MARKETING_ARABIC_EDITOR: MarketingAgentId = "arabic-editor";
+/** The second reader of Arabic; like the editor, asked only when the
+ * document carries Arabic. It is on no row's list today. */
+export const MARKETING_GULF_READER: MarketingAgentId = "gulf-reader";
+const ARABIC_ONLY: readonly MarketingAgentId[] = [
+  MARKETING_ARABIC_EDITOR, MARKETING_GULF_READER];
 
 // engine: missing. Which reviewers are "in scope" has no engine rule.
 // Until it has, a reviewer is in scope when one document it produces
@@ -33,7 +38,7 @@ export function marketingRequiredReviewers(
   notAsked: readonly string[] = [],
 ): MarketingAgentId[] {
   return reviewers.filter((r) => !notAsked.includes(r)).filter((r) =>
-    r === MARKETING_ARABIC_EDITOR
+    ARABIC_ONLY.includes(r)
     ? carriesArabic : marketingReviewerInScope(r, scope));
 }
 
@@ -43,7 +48,7 @@ export function marketingAskedReviewers(
   scope: readonly MarketingServiceId[],
 ): MarketingAgentId[] {
   const all = new Set(MARKETING_ARTIFACTS.flatMap((a) => a.reviewers));
-  return [...all].filter((r) => r === MARKETING_ARABIC_EDITOR
+  return [...all].filter((r) => ARABIC_ONLY.includes(r)
     || marketingReviewerInScope(r, scope));
 }
 
