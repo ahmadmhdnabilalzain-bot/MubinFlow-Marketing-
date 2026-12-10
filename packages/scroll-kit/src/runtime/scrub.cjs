@@ -1,0 +1,100 @@
+// The page side of the scroll scrub: scroll progress to a frame, a
+// canvas that draws it, text that comes and goes, and the fallbacks.
+// Native scrolling only (no hijack). A reduced-motion visitor, or one
+// without script, gets the still poster and the text in reading order.
+(function () {
+  var K = typeof module !== "undefined" && module.exports
+    ? module.exports : (window.ScrollKit = window.ScrollKit || {});
+
+  K.frameAt = function (stops, total, progress) {
+    var p = Math.min(1, Math.max(0, progress)) * total;
+    var s = stops[stops.length - 1];
+    for (var i = 0; i < stops.length; i++) {
+      if (p < stops[i].start + stops[i].len) { s = stops[i]; break; }
+    }
+    var k = Math.min(1, Math.max(0, (p - s.start) / s.len));
+    return Math.round(s.from + (s.to - s.from) * k);
+  };
+
+  K.pickSet = function (sets, matches) {
+    for (var i = 0; i < sets.length; i++) {
+      if (!sets[i].media || matches(sets[i].media)) return sets[i];
+    }
+    return sets[sets.length - 1];
+  };
+
+  function cover(ctx, img, w, h) {
+    var s = Math.max(w / img.width, h / img.height);
+    var dw = img.width * s, dh = img.height * s;
+    ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+  }
+
+  function pic(url) {
+    return new Promise(function (ok, bad) {
+      var im = new Image();
+      im.onload = function () { ok(im); };
+      im.onerror = bad;
+      im.src = url;
+    });
+  }
+
+  K.start = function (win, doc, cfg) {
+    var sec = doc.querySelector("[data-scroll-kit]");
+    var cv = sec.querySelector("canvas");
+    var set = K.pickSet(cfg.sets, function (q) {
+      return win.matchMedia(q).matches; });
+    if (win.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      sec.classList.add("sk-still"); return { mode: "still" };
+    }
+    var ctx = cv.getContext("2d");
+    var loader = K.createLoader({ count: set.count, load: pic,
+      url: function (i) { return set.base + set.names[i]; },
+      release: function (im) { im.src = ""; },
+      maxLive: cfg.maxLive || 60, onframe: function () { draw(want); } });
+    var want = 0, shown = null, busy = false;
+    function size() {
+      var r = Math.min(win.devicePixelRatio || 1, 2);
+      cv.width = Math.round(cv.clientWidth * r);
+      cv.height = Math.round(cv.clientHeight * r);
+      shown = null; draw(want);
+    }
+    function draw(i) {
+      var b = loader.best(i);
+      if (!b || b.img === shown) return;
+      shown = b.img; cover(ctx, b.img, cv.width, cv.height);
+    }
+    function words(p) {
+      var items = sec.querySelectorAll("[data-beat]");
+      for (var j = 0; j < items.length; j++) {
+        var on = items[j].getAttribute("data-beat") === K.beatAt(set, p);
+        if (on) items[j].setAttribute("data-active", "");
+        else items[j].removeAttribute("data-active");
+      }
+    }
+    function tick() {
+      busy = false;
+      var r = sec.getBoundingClientRect();
+      var span = r.height - win.innerHeight;
+      var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      want = K.frameAt(set.stops, set.total, p);
+      loader.set(want); draw(want); words(p);
+    }
+    function ask() {
+      if (!busy) { busy = true; win.requestAnimationFrame(tick); }
+    }
+    sec.style.height = set.sectionVh + "vh";
+    sec.classList.add("sk-live");
+    win.addEventListener("scroll", ask, { passive: true });
+    win.addEventListener("resize", size);
+    size(); tick();
+    return { mode: "live", loader: loader };
+  };
+
+  K.beatAt = function (set, p) {
+    var at = p * set.total;
+    for (var i = 0; i < set.stops.length; i++) {
+      if (at < set.stops[i].start + set.stops[i].len) return set.stops[i].id;
+    }
+    return set.stops[set.stops.length - 1].id;
+  };
+})();
