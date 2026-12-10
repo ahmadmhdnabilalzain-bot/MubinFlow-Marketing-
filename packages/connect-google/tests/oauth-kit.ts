@@ -6,7 +6,7 @@ import { marketingMemoryHost } from "@payroll/marketing/marketing";
 import {
   marketingMintCapabilities,
 } from "../../marketing/src/marketing/ports/capability";
-import type { OauthOptions } from "../src";
+import type { HttpRequest, OauthOptions } from "../src";
 import { json, scripted, type Handler } from "./kit";
 
 export const T0 = Date.parse("2026-12-10T10:00:00Z");
@@ -34,5 +34,5 @@ export async function oauthRig(more: Partial<OauthOptions> = {}) {
   return { s, clock, run, base };
 }
 
-export const apiCalls = (seen: { url: string }[]) =>
+export const apiCalls = (seen: HttpRequest[]) =>
   seen.filter((r) => !r.url.includes("oauth2.googleapis.com"));
