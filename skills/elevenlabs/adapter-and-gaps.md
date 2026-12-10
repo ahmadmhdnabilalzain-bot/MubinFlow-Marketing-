@@ -15,10 +15,11 @@ Speech (`kind: voice`):
   refused until its request limit is found on a page. Multilingual v2 is
   refused because `language_code` is not supported on it.
 - Request: `POST /v1/text-to-speech/{voice}?output_format=mp3_44100_128`
-  with `text`, `model_id`, `language_code` (`en` or `ar`) and, if set,
-  `seed`.
+  with `text`, `model_id`, `language_code` (`en`, `ar`, `hi` or `ur`)
+  and, if set, `seed`.
 - Refuses: any format but mp3; a missing voice; a language other than
-  English or Arabic; the form `gulf`; text over 10,000 characters.
+  English, Arabic, Hindi or Urdu; the form `gulf`; text over 10,000
+  characters.
 - Estimate: characters times USD 0.00008.
 
 Music (`kind: music`):
@@ -56,8 +57,7 @@ Speech:
   no `audio_effects`; no output other than mp3 44.1 kHz at 128 kbps.
 - No `eleven_v4_turbo`, `eleven_v3`, Flash or Multilingual v2.
 - No Gulf-form selection (the platform names none) and no language but
-  `en` and `ar`; Urdu and Hindi lines for Daleel Home Care are
-  therefore out of reach, though v4 lists both languages [S10].
+  `en`, `ar`, `hi` and `ur`; others the v4 page lists are refused.
 - No dialogue endpoint, no voice design, no voice cloning, no voice
   changer, no isolation, no transcription or alignment, no dubbing.
 - Request ids and `request_id` from errors are not carried back as

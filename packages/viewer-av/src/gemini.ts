@@ -10,8 +10,13 @@ import { viaRelay } from "./relay";
 export type Film =
   | { kind: "bytes"; bytes: Uint8Array; mime: string }
   | { kind: "youtube"; url: string };
-export type Said = { ok: true; text: string }
+export type Usage = { inTok: number; outTok: number };
+export type Said = { ok: true; text: string; usage?: Usage }
   | { ok: false; why: string };
+/** What the provider is asked to do besides answer: how long it may
+ * think and the most it may write (thinking counts as output). */
+export type Limits = { thinking: string; maxOut: number };
+export const DEFAULT_LIMITS: Limits = { thinking: "medium", maxOut: 8192 };
 
 const WAIT_MS = 5000;
 const WAIT_TURNS = 60;
@@ -37,9 +42,21 @@ export function textOf(body: unknown): string | null {
   return out.length ? out.join("\n") : null;
 }
 
+/** Tokens the answer reports (`usage`): input, and output with the
+ * thinking tokens, which bill as output. Null when not reported. */
+export function usageOf(body: unknown): Usage | null {
+  const u = (body as { usage?: Record<string, unknown> })?.usage;
+  const n = (k: string) => typeof u?.[k] === "number"
+    ? u[k] as number : 0;
+  if (!u || typeof u.total_input_tokens !== "number") return null;
+  return { inTok: n("total_input_tokens"),
+    outTok: n("total_output_tokens") + n("total_thought_tokens")
+      + n("total_tool_use_tokens") };
+}
+
 export type Gemini = {
-  say(film: Film, model: string, prompt: string, signal?: AbortSignal):
-  Promise<Said>;
+  say(film: Film, model: string, prompt: string, signal?: AbortSignal,
+    limits?: Limits): Promise<Said>;
 };
 
 /** The adapter over an HTTP seam and a key opener (the key is read
@@ -92,33 +109,36 @@ export function gemini(h0: Http, key: () => Promise<string | null>,
   }
 
   async function ask(k: string, part: object, model: string,
-    prompt: string, signal?: AbortSignal): Promise<Said> {
+    prompt: string, signal?: AbortSignal, lim: Limits = DEFAULT_LIMITS):
+  Promise<Said> {
     const r = await h({ method: "POST",
       url: `${API_BASE}/v1beta/interactions`,
       headers: { ...head(k), "Content-Type": "application/json" },
       body: JSON.stringify({ model, input: [part,
-        { type: "text", text: prompt }] }),
+        { type: "text", text: prompt }],
+      generation_config: { thinking_level: lim.thinking,
+        max_output_tokens: lim.maxOut } }),
       ...(signal ? { signal } : {}) });
     if (r.status !== 200) return { ok: false,
       why: `the provider refused (${r.status}): ${r.text.slice(0, 200)}` };
-    const t = textOf(json(r.text));
-    return t ? { ok: true, text: t }
+    const body = json(r.text), t = textOf(body), u = usageOf(body);
+    return t ? { ok: true, text: t, ...(u ? { usage: u } : {}) }
       : { ok: false, why: "the provider's answer had no text" };
   }
 
   async function say(film: Film, model: string, prompt: string,
-    signal?: AbortSignal): Promise<Said> {
+    signal?: AbortSignal, lim?: Limits): Promise<Said> {
     const k = relay === undefined ? await key() : "";
     if (k === null) return { ok: false, why: "no key for the provider" };
     if (film.kind === "youtube") return ask(k,
-      { type: "video", uri: film.url }, model, prompt, signal);
+      { type: "video", uri: film.url }, model, prompt, signal, lim);
     const n = film.bytes.length;
     if (n === 0 || n > FILE_MAX_BYTES) return { ok: false,
       why: "the file is empty or over the provider's file limit" };
     if (n <= Math.min(inlineMax, INLINE_MAX_BYTES)) {
       const data = Buffer.from(film.bytes).toString("base64");
       return ask(k, { type: "video", data, mime_type: film.mime },
-        model, prompt, signal);
+        model, prompt, signal, lim);
     }
     const up = await upload(k, film, signal);
     if (typeof up === "string") return { ok: false, why: up };
@@ -126,7 +146,7 @@ export function gemini(h0: Http, key: () => Promise<string | null>,
       const bad = await ready(k, up.name, signal);
       if (bad) return { ok: false, why: bad };
       return await ask(k, { type: "video", uri: up.uri,
-        mime_type: film.mime }, model, prompt, signal);
+        mime_type: film.mime }, model, prompt, signal, lim);
     } finally {
       await h({ method: "DELETE", url: `${API_BASE}/v1beta/${up.name}`,
         headers: head(k) }).catch(() => undefined);

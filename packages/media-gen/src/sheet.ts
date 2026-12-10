@@ -19,7 +19,7 @@ const Reference = z.strictObject({
  * form of it. Words in pictures and film are never asked of a model. */
 const Voice = z.strictObject({
   id: z.string().regex(/^[A-Za-z0-9_-]{8,64}$/),
-  language: z.enum(["en", "ar"]),
+  language: z.enum(["en", "ar", "hi", "ur"]),
   form: z.enum(["standard", "gulf"]).optional(),
 });
 

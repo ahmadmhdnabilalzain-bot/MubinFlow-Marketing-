@@ -32,10 +32,16 @@ const MARK = "Higgsfield's terms (section 6.4, 2026-10-23) say it may "
   + "embed watermarks or provenance signals such as C2PA, and does not "
   + "warrant that any is applied or persists";
 
-const spec = (id: string, body: object, pic: boolean): QueueSpec => ({
+/** Seconds a finished file is kept: at least 3600 (the page's floor). */
+export const HF_KEEP_SECONDS = 3600;
+const keep = (c: CallContext) => String(Math.max(HF_KEEP_SECONDS,
+  Math.floor(c.keepSeconds ?? HF_KEEP_SECONDS)));
+
+const spec = (c: CallContext, id: string, body: object,
+  pic: boolean): QueueSpec => ({
   hosts: ["api.higgsfield.ai"], submitUrl: `${API}/${id}`,
   headers: { "content-type": "application/json",
-    "idempotency-key": randomUUID(), "hf-expires-after": "3600" },
+    "idempotency-key": randomUUID(), "hf-expires-after": keep(c) },
   body, noun: pic ? "picture" : "film", cancelMethod: "POST",
   addresses: (j) => j.request_id && j.status_url && j.cancel_url
     ? { id: j.request_id, status: j.status_url, result: j.status_url,
@@ -44,9 +50,13 @@ const spec = (id: string, body: object, pic: boolean): QueueSpec => ({
     : ["failed", "nsfw", "canceled"].includes(j.status)
       ? { failed: `${j.status}${j.error ? ` (${j.error})` : ""}` }
       : "waiting",
-  fileUrl: (j) => j.video?.url ?? j.images?.[0]?.url,
+  fileUrl: (j) => j.video?.url ?? firstImage(j.images),
   pollMs: pic ? 3000 : 5000,
 });
+
+/** The first image that has an address: a batch may hold errors. */
+const firstImage = (l: unknown): string | undefined => Array.isArray(l)
+  ? l.find((x) => typeof x?.url === "string")?.url : undefined;
 
 /** The provider's own quote for this body, in micros, rounded up. */
 async function quote(c: CallContext, id: string, body: object):
@@ -93,7 +103,7 @@ export const higgsfield: MediaAdapter = {
     if (typeof q !== "number") return q;
     if (q > p.cap) return refuse(`higgsfield quotes ${q} millionths of `
       + `a dollar; the estimate allows ${p.cap}: nothing was made`);
-    const got = await runQueued(c, spec(p.model.id, p.body,
+    const got = await runQueued(c, spec(c, p.model.id, p.body,
       isPicture(p.model)), "higgsfield");
     if (!got.ok) return got;
     return { ok: true, made: { bytes: got.got.bytes, mark: MARK,

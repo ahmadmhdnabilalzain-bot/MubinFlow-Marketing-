@@ -29,10 +29,12 @@ recorded here.
    address), then planned again with the public URLs.
 7. A quote is read from `POST /estimate/<id>`; if it exceeds the cap
    nothing is made. The quote is stored as cost, basis "quote".
-8. Submit with a fresh `Idempotency-Key` and `Hf-Expires-After:
-   3600`; poll the `status_url` (3 s for pictures, 5 s for film);
+8. Submit with a fresh `Idempotency-Key` and `Hf-Expires-After`
+   (3600, the page's floor; the host may set `keepSeconds` higher, never
+   lower); poll the `status_url` (3 s for pictures, 5 s for film);
    `failed`, `nsfw` and `canceled` are failures; the file is taken
-   from `video.url` or `images[0].url`.
+   from `video.url` or the first image
+   that has an address (an errored slot in a batch is skipped).
 9. The mark note records the Terms section on watermarks and C2PA.
 
 ## What it does not support yet
@@ -42,8 +44,9 @@ recorded here.
   `light`, Ads Studio fields (`target_audience`, `niche`,
   `language`), `colors` and `background_color` of Recraft, style
   strength of Soul. Only the nine fields above are filled [S14][S27].
-- Several images from one request: only `images[0]` is kept, so an
-  Ads Studio batch of 8 would pay for 8 and keep one [S29].
+- Several images from one request: one file is kept. The planner
+  never sends `batch_size`, so one image is asked and paid for; a
+  batch of 8 would pay for 8 and keep one [S29], hence stays refused.
 - Edit and extend: the kinds `film-edit`, `film-extend`,
   `film-motion`, `film-swap`, `train` are refused. That covers
   Seedance 2.5 video-edit and video-extend, Genjutsu and Soul ID.

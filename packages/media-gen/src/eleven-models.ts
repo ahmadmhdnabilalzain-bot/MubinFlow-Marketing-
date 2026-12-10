@@ -17,7 +17,8 @@ const D = "https://elevenlabs.io/docs/";
 export const VOICE_MODELS: Record<string, { limit: number | null;
   languages: Record<string, string>; page: string }> = {
   eleven_v4: { limit: 10_000, page: `${D}overview/models`,
-    languages: { en: "English (en)", ar: "Arabic (ar)" } },
+    languages: { en: "English (en)", ar: "Arabic (ar)",
+      hi: "Hindi (hi)", ur: "Urdu (ur)" } },
   eleven_v4_turbo: { limit: null, page: `${D}overview/models`,
     languages: { en: "English (en)", ar: "Arabic (ar)" } },
 };
