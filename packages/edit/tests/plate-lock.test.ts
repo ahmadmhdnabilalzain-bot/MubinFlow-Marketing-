@@ -2,7 +2,7 @@
 import fs from "node:fs";
 // picture" made on the spot. No paid call.
 import { describe, expect, it } from "vitest";
-import { ffmpeg, rgbAt } from "../src/ff";
+import { ff, ffmpeg, rgbAt } from "../src/ff";
 import { plateFilter, plateLock, refusePlate } from "../src/plate-lock";
 import { work } from "./support/env";
 
@@ -33,6 +33,26 @@ describe("product plate-lock", () => {
     // one second on it has moved a hundred pixels to the right
     expect(px(b, 130, 40)[0]).toBeGreaterThan(200);
     expect(px(b, 30, 40)[2]).toBeGreaterThan(200);
+  });
+  it("keeps the shot's own sound", async () => {
+    const dir = work("plate-sound");
+    const s = await standIns(dir);
+    const withSound = `${dir}/sound.mp4`; const out = `${dir}/out.mp4`;
+    await ffmpeg(["-i", s.video, "-f", "lavfi", "-i",
+      "sine=frequency=440:duration=2", "-c:v", "copy", "-c:a", "aac",
+      "-shortest", withSound]);
+    const track = [{ t: 0, x: 10, y: 20, w: 40 }];
+    expect(await plateLock({ ...s, video: withSound, out, track }))
+      .toBeNull();
+    const probe = await ff("ffprobe", ["-v", "error", "-select_streams",
+      "a", "-show_entries", "stream=codec_name", "-of", "csv=p=0", out]);
+    expect(probe.out.trim()).toBe("aac");
+    // a silent shot stays silent, and still renders
+    const quiet = `${dir}/quiet.mp4`;
+    expect(await plateLock({ ...s, out: quiet, track })).toBeNull();
+    const none = await ff("ffprobe", ["-v", "error", "-select_streams",
+      "a", "-show_entries", "stream=codec_name", "-of", "csv=p=0", quiet]);
+    expect(none.out.trim()).toBe("");
   });
   it("refuses a missing product picture, an empty or bad track", () => {
     const base = { video: "a.mp4", product: "/nope.png", out: "o.mp4" };
