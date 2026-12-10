@@ -58,3 +58,4 @@ export { buildCues, groupWords } from "./captions-build";
 export { assertCaptions, checkCues } from "./captions-check";
 export { stamp, toSrt, toVtt } from "./captions-write";
 export { burnInPlan, type BurnPlan, type PlanItem } from "./captions-plan";
+export * from "./market-index";
