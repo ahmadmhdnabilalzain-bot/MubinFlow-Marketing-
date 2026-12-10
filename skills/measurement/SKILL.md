@@ -115,6 +115,10 @@ partial period). Estimates carry a range. Modelled values are labelled.
   or offline import.
 - [Server-side events and de-duplication](server-side-and-dedup.md): read
   when adding server events, or when browser and server counts disagree.
+- [First-party data stack](first-party-data-stack.md): read when
+  building a warehouse, sending CRM data to an ad platform, using
+  Customer Match, custom audiences, a clean room, the Google tag gateway
+  or the Data Manager API.
 - [Attribution](attribution.md): read when platform and analytics numbers
   disagree, or choosing a model or window.
 - [Incrementality](incrementality.md): read when asked whether a channel
