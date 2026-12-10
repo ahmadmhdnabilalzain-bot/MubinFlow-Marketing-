@@ -48,3 +48,7 @@ export * from "./figures-read";
 export * from "./source-reopen";
 export * from "./figures-shapes";
 export * from "./figures-totals";
+export * from "./spend-watch-types";
+export * from "./spend-watch-math";
+export * from "./spend-watch-checks";
+export * from "./spend-watch";
