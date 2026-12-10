@@ -66,6 +66,13 @@ is a confirmed rule until that unit has read it.
 - UAE PDPL Article 4 (scope and exclusions) is still unread in
   primary text.
 
+## From the seventh batch (gemini part 2)
+
+- A visible AI label is a separate duty from an invisible mark such
+  as SynthID; no API call checks for SynthID (a person uses Google's
+  portal). Voice replication needs the speaker's own consent clip
+  (gemini synthid.md and speech-generation.md).
+
 ## From the first batch
 
 The WhatsApp pricing and policy changes (crm-email-specialist

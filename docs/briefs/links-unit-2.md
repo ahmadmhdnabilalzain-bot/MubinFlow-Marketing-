@@ -73,4 +73,22 @@ Pointers:
   adapter-and-gaps.md were updated by the adapter unit; check only
   that no line contradicts them.
 
+## Seventh batch (platform-specs, gemini part 2)
+
+- sound-designer radio-and-audio-spot, step 8: cite Spotify's true
+  peak of -2.0 dBTP from platform-specs (S112). The Anghami line
+  stays [unverified]; its "15s, up to 30" disagrees with a third
+  party's 20 seconds.
+- sound-designer: the loudness and true peak of Gemini speech and
+  Lyria music must be measured before mastering; both arrive as
+  24 kHz or 44.1 kHz source, not a broadcast master (gemini
+  speech-generation.md and music-guide.md).
+- arabic-editor and generation-specialist: Meta Advantage+
+  translation and uncrop need an Arabic review gate (platform-specs
+  ads/meta-advantage-creative.md).
+- film-editor and quality-reviewer: the Gemini viewer cannot judge
+  whether footage is real or synthetic (gemini synthid.md).
+- out-of-home: DOOH file specs agree with the IAB primer in
+  platform-specs ads/dooh.md.
+
 Compliance findings are collected in `compliance-findings.md`.
