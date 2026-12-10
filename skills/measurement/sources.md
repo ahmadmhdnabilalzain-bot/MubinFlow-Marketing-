@@ -1191,3 +1191,61 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: cookies only after consent; enforced for EEA, UK, CH from 2025-10-31
+
+## S300
+- title: Investigate report discrepancies
+- publisher: Google Ad Manager Help
+- url: https://support.google.com/admanager/answer/6160380
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: same range and time zone; up to 20% third-party; under 2% with its
+  own tag type; investigate while live
+
+## S301
+- title: Reporting Discrepancies
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/2721749
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: counting points; 48-72 hour screen movement; compare generated
+  reports; over 1,000 impressions
+
+## S302
+- title: Click and impression counting discrepancies
+- publisher: Campaign Manager 360 Help
+- url: https://support.google.com/dcm/answer/2835377
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: up to 20% normal; causes; under 1,000 impressions not investigated;
+  evidence pack
+
+## S303
+- title: Counting impressions and clicks
+- publisher: Google Ad Manager Help
+- url: https://support.google.com/admanager/answer/2521337
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: clicks without impressions points to tracker set-up fault
+
+## S305
+- title: Browser and proxy server caching
+- publisher: Campaign Manager 360 Help
+- url: https://support.google.com/campaignmanager/answer/2837435
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: cache-buster purpose and macro; cached ads not logged
+
+## S309
+- title: MRC Viewable Ad Impression Measurement Guidelines v1.0
+- publisher: Media Rating Council with IAB
+- url: https://www.iab.com/wp-content/uploads/2015/06/MRC-Viewable-Ad-Impression-Measurement-Guideline.pdf
+- published: 2014-06-30
+- retrieved: 2026-12-10
+- tier: P
+- supports: 50% of pixels for 1 second display, 2 seconds video; 30% for 242,500
+  pixels or more
