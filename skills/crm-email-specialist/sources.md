@@ -78,9 +78,9 @@
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing
 - published: 2026-12-02
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: P
-- supports: per-message pricing, categories, free windows, billing currency
+- supports: per-message pricing, categories, free windows, 2026 changes
 ## S11
 - title: Template categorization
 - publisher: Meta for Developers
@@ -570,3 +570,131 @@
 - retrieved: 2026-12-06
 - tier: X
 - supports: allowed member statuses including pending
+## S74
+- title: Non-template messages: pricing updates
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages
+- published: 2026-09-28
+- retrieved: 2026-12-10
+- tier: P
+- supports: service and Meta Business Agent charging dates; payment method rule
+## S75
+- title: Pricing for AI Providers
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers
+- published: 2026-10-15
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI provider service-message policy; general-purpose AI ban in terms
+## S76
+- title: Template categorization
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization
+- published: 2026-12-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: category definitions, recategorisation, notice periods, reviews
+## S77
+- title: Marketing Messages API for WhatsApp: overview
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview
+- published: 2026-10-13
+- retrieved: 2026-12-10
+- tier: P
+- supports: Cloud API marketing sunset dates
+## S78
+- title: Max price: Marketing Messages API for WhatsApp
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing
+- published: 2026-11-24
+- retrieved: 2026-12-10
+- tier: P
+- supports: max price bid cap, phases, A/B test design
+## S79
+- title: AED rate card effective 1 October 2026 (list rates and tiers)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rate-cards-and-volume-tiers
+- published: 2026-10-01
+- retrieved: 2026-12-10
+- tier: P
+- supports: UAE per-message rates in AED; one UAE volume band
+## S80
+- title: AED rate card effective 1 January 2027
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rate-cards-and-volume-tiers
+- published: 2026-12-02
+- retrieved: 2026-12-10
+- tier: P
+- supports: UAE rates unchanged on the January 2027 card
+## S81
+- title: Authentication-international rates
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/authentication-international-rates
+- published: 2026-05-21
+- retrieved: 2026-12-10
+- tier: P
+- supports: 750,000-message eligibility threshold
+## S82
+- title: Strengthening our commitment to the UAE with new data centres
+- publisher: Zoho Blog
+- url: https://www.zoho.com/blog/index.php/general/uae-data-centres-abu-dhabi-dubai-launch.html
+- published: 2026-01-20
+- retrieved: 2026-12-10
+- tier: P
+- supports: Zoho data centres in Abu Dhabi and Dubai
+## S83
+- title: HubSpot data centers
+- publisher: HubSpot
+- url: https://www.hubspot.com/data-centers
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: HubSpot hosting regions: EU, Canada, Australia, US
+## S84
+- title: Hyperforce in the UAE
+- publisher: Salesforce
+- url: https://www.salesforce.com/eu/products/hyperforce-uae/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Salesforce UAE data residency on Hyperforce
+## S85
+- title: Infrastructure and sub-processors for Bitrix24
+- publisher: Bitrix24
+- url: https://www.bitrix24.id/upload/DPA/Bitrix24_Infrastructure_and_Sub.pdf
+- published: 2026-11-16
+- retrieved: 2026-12-10
+- tier: P
+- supports: Bitrix24 data regions; bitrix24.ae stored in Europe
+## S86
+- title: PropBridge: Property Finder, Bayut and Dubizzle leads to CRM
+- publisher: Bitrix24 Marketplace
+- url: https://www.bitrix24.com/apps/app/vortexweb.property_leads/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: portal lead connector for Bitrix24
+## S87
+- title: Bitrix24 pricing
+- publisher: Bitrix24
+- url: https://www.bitrix24.com/prices/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: flat organisation pricing model
+## S88
+- title: Zoho CRM pricing and editions
+- publisher: Zoho
+- url: https://www.zoho.com/crm/pricing/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: per-user editions; AED among billing currencies
+## S89
+- title: Connect a WhatsApp channel to the conversations inbox
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/inbox/connect-whatsapp-to-the-conversations-inbox
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: HubSpot WhatsApp requirements and limits

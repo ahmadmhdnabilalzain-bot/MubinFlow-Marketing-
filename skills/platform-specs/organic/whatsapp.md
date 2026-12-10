@@ -1,6 +1,7 @@
 # WhatsApp: templates, media, Status and Channels
 
-Verified: 2026-12-06
+Verified: 2026-12-06 (messaging limits, per-user cap, pricing and
+sunset dates re-read 2026-12-10)
 
 Limits below are for the WhatsApp Business Platform (Cloud API).
 Status and Channels have no developer spec; see the end.
@@ -51,6 +52,28 @@ Status and Channels have no developer spec; see the end.
 - Throughput: 80 messages a second per number by default, up to 1,000;
   the upgrade needs an unlimited limit and 100,000 or more users in 24
   hours [S59]. Business-app numbers are fixed at 20 [S59].
+
+- Limit lookup: the old `messaging_limit_tier` field is deprecated;
+  read `whatsapp_business_manager_messaging_limit` instead [S58].
+- Scaling path to 2,000: verify the business, have the partner verify
+  it, or deliver 2,000 messages outside windows to unique numbers in
+  30 days with high-quality templates [S58].
+- Per-user marketing cap: unpublished and adaptive; marketing messages
+  sent inside an open customer-service window do not count; error
+  131049 means wait at least 24 hours, and repeated retries extend the
+  block for up to 24 hours [S88].
+- Marketing templates are not delivered to US (+1) numbers [S88].
+
+## Dates that change what you can send
+- Cloud API stops sending marketing messages on 13 October 2027;
+  accounts created from 13 April 2027 cannot send marketing on it.
+  Utility, authentication and service stay on Cloud API [S87].
+- Service messages (after 1,000 a month per number) and utility
+  messages inside the window are charged from 1 October 2026 [S86].
+- Meta changes prices only on 1 January, 1 April, 1 July and
+  1 October [S86].
+Rates and the cost model sit in the CRM and email pack's WhatsApp
+cost-model framework.
 
 ## Session messages are not templates
 Inside the 24-hour customer service window a business may send

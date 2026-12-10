@@ -755,3 +755,30 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: PAL 625 lines, 50 fields; UAE with DVB-T and DVB-T2
+
+## S86
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing
+- published: 2026-12-02
+- retrieved: 2026-12-10
+- tier: P
+- supports: WhatsApp pricing, free windows, pricing calendar
+
+## S87
+- title: Marketing Messages API for WhatsApp: overview
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview
+- published: 2026-10-13
+- retrieved: 2026-12-10
+- tier: P
+- supports: Cloud API marketing sunset dates
+
+## S88
+- title: Per-user marketing template message limits
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits
+- published: 2026-06-17
+- retrieved: 2026-12-10
+- tier: P
+- supports: per-user cap, error 131049, US numbers

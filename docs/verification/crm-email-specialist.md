@@ -78,3 +78,42 @@ every level. A timing section was added to the lifecycle map.
   the agent to open the current rate card.
 - Shared packs `compliance`, `uae-market` and `measurement` were not yet
   merged; links to them are deferred.
+
+## Mastery build (2026-12-10)
+
+Branch `claude/mb-crm-email-specialist`.
+
+### Units and files
+
+- WhatsApp cost model:
+  `frameworks/whatsapp-cost-model.md` (charging by category, the
+  1 October 2026 changes, UAE rate card in AED, entry-point windows,
+  category policing, AI agents in the window, Marketing Messages API,
+  SMS and RCS fallback, a worked month).
+  Revised: `playbooks/whatsapp-marketing.md`, `uae.md`. Also revised in
+  `skills/platform-specs/`: `organic/whatsapp.md`, `api-limits.md`,
+  `sources.md`.
+- CRM platforms in the Gulf: `frameworks/crm-platforms-gulf.md`
+  (Bitrix24, Zoho, HubSpot, Salesforce: data model, portal lead
+  import, WhatsApp, price, UAE region, selection rules, a worked
+  example).
+- Sources S74 to S89 added to `sources.md`; router updated.
+- Evals: scenarios 13 to 18 and their rubric entries.
+
+### Checks
+
+validate-pack, check-lines, check-org, tests and gen:check are run
+before each push; results are in the lead's report.
+
+### Still to measure
+
+- Free-window messages and the free monthly service tier: confirm on
+  the first real invoice and in pricing analytics whether free-window
+  messages use up the 1,000.
+- Delivery rate of UAE marketing sends (planning figure 85 per cent).
+- Max price test on a client large enough to send 40,000 messages.
+- Whether e& and du enable RCS for business senders.
+- Zoho CRM and Salesforce WhatsApp channel steps and prices; HubSpot,
+  Zoho and Salesforce portal-lead connectors; Salesforce UAE
+  availability by cloud.
+- UAE eligibility for Marketing Messages API optimisation features.

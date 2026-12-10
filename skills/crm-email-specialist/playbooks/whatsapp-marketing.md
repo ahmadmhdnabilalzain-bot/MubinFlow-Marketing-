@@ -1,6 +1,6 @@
 # Playbook: WhatsApp marketing
 
-Verified: 2026-12-06. WhatsApp rules, prices and limits change on fixed
+Verified: 2026-12-10. WhatsApp rules, prices and limits change on fixed
 quarterly dates; re-check the pages in [sources](../sources.md) before
 every new client build and every quarter.
 
@@ -25,12 +25,13 @@ status, `budget-allocation` (message spend and pacing).
    promotional is recategorised after one day's notice, and misuse can
    bring a rate cap or a restriction of days [S11]. Done when each
    template has a one-line category reason.
-3. Price it. Billing is per delivered message by category and recipient
-   country code since July 2025; replies from the user are free [S10].
-   AED is an available billing currency [S10]. UAE rate values sit in
-   Meta's downloadable rate card, not on the page text: open the current
-   card and write the figure and its date into the build sheet [S10].
-   Done when the campaign cost is estimated from that card.
+3. Price it with the [cost model](../frameworks/whatsapp-cost-model.md).
+   Billing is per delivered message by category and recipient country
+   code; messages from the user are free; AED is a billing currency
+   [S10]. Since 1 October 2026 service messages (after 1,000 a month
+   per number) and utility messages inside the window are charged
+   again [S10][S74]. Write the AED rate and its date on the build
+   sheet. Done when the campaign cost is estimated from the card.
 4. Respect the 24-hour service window: it opens on a user message and
    resets on each new one; inside it you may send free-form, media,
    interactive and Flow messages; outside it, approved templates only
@@ -73,16 +74,21 @@ status, `budget-allocation` (message spend and pacing).
 
 ## Decision points
 
-- Click-to-WhatsApp ad leads: replies open a free entry window that can
-  last up to seven days [S10]; use it for the offer and the booking,
-  then move to utility templates for confirmations.
+- Click-to-WhatsApp ad leads: your first reply inside the window opens
+  a free entry window of up to seven days, in which marketing, utility
+  and service messages are free; Meta Business Agent messages stay
+  charged [S10]. Use it for the offer and the booking, and send the
+  confirmations inside it.
 - Utility reminders (appointment, delivery): send as utility only if the
   message is requested or user-specific; add no promotion [S11].
 - Contact asks to stop: honour at once and record it; do not ask them
   to confirm [S13].
-- Marketing on Cloud API is scheduled to end for new accounts in 2027
-  and move to the Marketing Messages API [S17]; choose a provider that
-  supports it.
+- Marketing on Cloud API ends on 13 October 2027; accounts created from
+  13 April 2027 cannot send marketing on it [S77]. Choose a provider
+  that already sends marketing through the Marketing Messages API.
+- A template's category is policed after approval: run the weekly
+  `correct_category` audit in the cost model and treat a mismatch as a
+  price change [S76].
 
 ## Quality gate
 
@@ -99,7 +105,10 @@ fit, hand-over test, release gate named.
 
 - Broadcasting to a phone list from the sales team's contacts: no
   proof of opt-in; the messages are reported and the number loses quality.
-- Promotional text in a utility template: recategorised or restricted.
+- Promotional text in a utility template: recategorised after one
+  day's notice, or at once after a warning [S76].
+- No payment method on the account: service messages stop after the
+  free 1,000 a month [S10].
 - A bot that cannot reach a person: breaches the escalation rule [S13].
 - Throughput assumptions: the default is 80 messages per second per
   number, far above what a small client sends [S45]; the limit that
