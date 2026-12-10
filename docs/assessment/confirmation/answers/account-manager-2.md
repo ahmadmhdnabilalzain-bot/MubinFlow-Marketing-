@@ -1,6 +1,6 @@
-# Answers: account-manager (scenarios 13 to 16, questions)
+# Answers: account-manager (scenarios 13 to 16)
 
-Continues `account-manager.md`.
+Continues `account-manager.md`. Questions: `account-manager-3.md`.
 
 ## Scenario 13: estimate and phase
 
@@ -212,13 +212,3 @@ donation. Checks:
 Files read: agent.md; skills/account-manager/SKILL.md;
 playbooks/partnerships-and-gcc.md; gcc-markets/gulf-launch-order.md,
 bahrain.md; playbooks/integrated-campaign.md.
-
-## Questions Q1 to Q17
-
-The task file `tasks/account-manager.md` lists only the labels Q1 to
-Q17 and no question text. I did not look for the text in `evals/` (not
-allowed) and I will not guess a question. Not answered: Q1 to Q17. The
-lead needs to restore the text in the task file for these to be
-answered.
-
-Files read: docs/assessment/confirmation/tasks/account-manager.md.

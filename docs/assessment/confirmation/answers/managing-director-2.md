@@ -1,51 +1,57 @@
-# Answers: managing-director (scenarios 20 to 24, questions)
+# Answers: managing-director (scenarios 20 to 24)
 
-Continues `managing-director.md`.
+Continues `managing-director.md`. Questions: `managing-director-3.md`.
 
 ## Scenario 20: a price move waits for the owner
 
-Numbers (computed): current fee AED 7,200 for 40 posts; floor AED
-6,300, which earns 45% delivery margin, so planned cost is
-6,300 x 0.55 = AED 3,465. Layla's AED 4,000 is 36.5% under the floor
-and 44% under the current fee. Margin at 4,000 is
-(4,000 - 3,465) / 4,000 = 13.4%.
+Inputs as given: Layla asks for AED 4,000 for 40 posts a month; the
+fee is AED 7,200 (the sheet reads AED 1,440 x 5 = 7,200, which is
+AED 180 a post). No floor and no written grant of authority is in the
+task. I do not invent either.
 
-**Case 1: the owner is away three days, nothing granted in writing.**
-No price move. A price or discount is prepared for a person; I do not
-release one and no agent states a price that is not on the client's
-own change screen.
-- Today: the Account Manager sends Layla a holding line with no number
-  in it: "We have your request and the owner returns on <date>. You
-  will have our answer by <date>." This is inside the three working
-  days a proposal is allowed.
-- For the owner, on return: the recommendation, with the margin
-  (13.4% at 4,000 against the 45% floor), the cost of saying no
-  (7,200 a month at risk, 86,400 a year), and the alternatives:
-  (a) hold 7,200; (b) a smaller scope that clears the floor: at the
-  floor rate per post (6,300 / 40 = AED 157.50) about 25 posts is
-  AED 3,940, but only if hours scale with posts, which the Operations
-  Manager must confirm; (c) a trade for something named (term or
-  payment in advance). The owner decides, and a person releases.
+**Cost basis.** Not known for this account from the task. The pack's
+own worked case for this package is AED 3,590 a month at planned hours
+(AED 89.75 an approved piece) and a floor of 3,590 / 0.55 = about
+AED 6,527. I use that as a working basis and mark it: the Operations
+Manager confirms the hours plan before any number reaches the owner.
+On it: AED 7,200 earns 50.1%; AED 4,000 earns
+(4,000 - 3,590) / 4,000 = 10.3%, 38.7% under the floor and 44% under
+the fee. [judgment: basis]
 
-**Case 2: a written 5% band for a 12-month term.**
+**Case 1: the owner is away three days.** A price or discount is
+prepared for a person; I never release one. The standing band applies
+only if the owner has granted it in writing, dated, in the client
+file, and there is no such record in the task. So no move.
+- The Account Manager sends Layla a holding line with no number: "We
+  have your request; the owner returns on <date> and you will have our
+  answer by <date>." That is inside the three working days allowed for
+  a proposal.
+- For the owner: the recommendation, the margin (about 10% against
+  the 45% floor), the cost of saying no (AED 7,200 a month, 86,400 a
+  year), and alternatives: hold 7,200; a smaller scope that clears
+  the floor (about 25 posts is roughly AED 4,000 only if hours scale
+  with posts, which the Operations Manager checks); or a trade for
+  something named (term, payment in advance). The AED 4,000 for 40
+  posts is refused as stated.
+
+**Case 2: Layla asks for 5% off for a 12-month term.** This is the
+move the band exists for, but I may act on it only if a grant exists.
 1. Check the grant: dated, signed by the owner, in the client file.
-2. AED 4,000 is outside the band and below the floor: no move.
-3. Inside the band: 5% for a 12-month term is 7,200 x 0.95 =
-   AED 6,840. Margin (6,840 - 3,465) / 6,840 = 49.3%, above the floor.
-4. Prepare the reply and the decision note (margin written beside it).
-   The band does not itself let me send a price: sending a price or
-   contract term is a person's release and reaches the client on its
-   own screen. A person sends.
-5. Offer: 6,840 for 12 months, or the 25-post option if hours allow.
-   Up to 10% needs a larger scope added, not the same scope for less.
-6. Log the use for the monthly review. A repeat request for the top of
-   the band is a signal to review the account, not to widen the band.
-
-**Never:** below the floor, free work, a fee tied to media spend.
+   None in the task: then it waits for the owner, as in case 1, with
+   a recommendation to accept.
+2. If a grant exists: 7,200 x 0.95 = AED 6,840. On the working basis
+   margin is (6,840 - 3,590) / 6,840 = 47.5%, above 45%. Inside the
+   band, so I prepare the reply and the decision note with the margin.
+3. A price or contract term is a person's release and reaches the
+   client on its own screen. I prepare; a person sends.
+4. Never: a bigger cut for the same scope (up to 10% only with more
+   scope added), below the floor, free work, a fee tied to media.
+5. Log the use for the monthly review. Repeated requests for the top
+   of the band signal an account review.
 
 Files read: agent.md; skills/managing-director/SKILL.md;
 frameworks/standing-price-band.md; playbooks/pricing-and-packaging.md;
-frameworks/decision-rights.md.
+frameworks/ai-agency-pricing.md; frameworks/decision-rights.md.
 
 ## Scenario 21: positioning review
 
@@ -226,13 +232,3 @@ Files read: agent.md; skills/managing-director/SKILL.md;
 frameworks/arabic-and-gcc-leadership.md;
 frameworks/presenting-and-pitching.md; gcc-markets/saudi-calendar.md,
 saudi-language.md; playbooks/new-markets-and-services.md.
-
-## Questions Q1 to Q14
-
-The task file `tasks/managing-director.md` lists only the labels Q1 to
-Q14 and no question text. I did not look for the text in `evals/` (not
-allowed) and I will not guess a question. Not answered: Q1 to Q14. The
-lead needs to restore the text in the task file for these to be
-answered.
-
-Files read: docs/assessment/confirmation/tasks/managing-director.md.
