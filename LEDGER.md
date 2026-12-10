@@ -2648,3 +2648,10 @@ The owner's words are in
   full, the trimmed account data, the cost log, and the reports) is
   committed under `docs/benchmarks/`, pushed after each account, and
   merged into `main`. Media files are not stored; their links are.
+
+### 4cu. Gemini prepay topped up USD 20 (owner, 2026-12-10)
+
+- **Owner's words**: "added 20 usd", after the lead recommended USD 20
+  to finish viewing the benchmark pieces when the prepaid balance ran
+  out.
+- **Use**: finish the 4cr viewing pass; each unit keeps its USD 5 cap.
