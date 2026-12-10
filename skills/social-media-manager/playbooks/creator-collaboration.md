@@ -62,6 +62,11 @@ approvers, compliance notes, the [UAE file](../uae.md).
 Permit on file, contract signed, claims list client-approved, disclosure
 planned.
 
+## Onboarding the creator
+
+Ask for the kit in [media kit](../frameworks/creator-media-kit.md),
+check the permit number, and confirm the label steps before the shoot.
+
 ## Failure modes
 
 - A creator posts without release: contract remedy; takedown.

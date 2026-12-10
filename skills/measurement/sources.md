@@ -1191,3 +1191,32 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: cookies only after consent; enforced for EEA, UK, CH from 2025-10-31
+
+## S158
+- title: About Instagram insights
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/788388387972460
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: views and viewers definitions; viewers differs from views;
+  insights window of the past 90 days; accounts engaged
+
+## S159
+- title: View insights on your Instagram reels
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/323823612324730
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: plays on the reel page exclude replays
+
+## S160
+- title: Instagram Engagement Report 2026
+- publisher: HubSpot (owner-supplied copy; url is the publisher home)
+- url: https://www.hubspot.com/
+- published: 2026
+- retrieved: 2026-12-10
+- tier: X
+- supports: survey outside the Gulf; platform head quoted on watch
+  time, like rate, send rate; weekly active share; vendor report

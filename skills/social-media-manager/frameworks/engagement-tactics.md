@@ -34,6 +34,9 @@ goal when the goal is bookings; read it as a signal that content lands.
   [UAE file](../uae.md)); run only with a stated goal and permit.
 - Pods and bought engagement: LinkedIn bans inauthentic engagement
   [S31]; Google calls paid or fake reviews fake engagement. [S53]
+- Engagement groups and pods, follow and unfollow, story swaps and
+  giveaways that pay for engagement: all rejected by name in
+  [rejected tactics](rejected-tactics.md).
 - Auto-comment tools: banned or limited on several networks; see
   [API limits](api-limits.md).
 

@@ -97,6 +97,11 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Profile and search](playbooks/profile-and-search.md): read for bios, tags.
 - [Boost hand-off](playbooks/boost-handoff.md): read to pick a post to boost.
 - [Instagram](playbooks/platform-instagram.md): read for Instagram.
+- [Stories](playbooks/stories.md): read to plan Stories and Highlights.
+- [Account stages](playbooks/instagram-account-stages.md): read to set
+  Instagram work by follower stage.
+- [Brand collaborations](playbooks/brand-collaborations.md): read before
+  a joint post with another business.
 - [TikTok](playbooks/platform-tiktok.md): read for TikTok.
 - [Facebook](playbooks/platform-facebook.md): read for Facebook Pages.
 - [LinkedIn](playbooks/platform-linkedin.md): read for LinkedIn.
@@ -107,6 +112,16 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Pinterest](playbooks/platform-pinterest.md): read for Pinterest.
 - [WhatsApp Channels](playbooks/platform-whatsapp.md): read for Channels.
 - [Google Business Profile](playbooks/platform-gbp.md): read for GBP posts.
+- [Reels scorecard](frameworks/reels-scorecard.md): read to diagnose a reel.
+- [Format by KPI](frameworks/format-by-kpi.md): read to pick a format and
+  cap promotion.
+- [Rejected tactics](frameworks/rejected-tactics.md): read when anyone
+  proposes pods, follow and unfollow, swaps, bought engagement.
+- [Media kit](frameworks/creator-media-kit.md): read to brief a creator.
+- [Prompt cards](frameworks/ai-prompt-cards-social.md): read before using
+  a model for analysis or drafts.
+- [Staff authors](frameworks/staff-authored-content.md): read when client
+  staff write or appear.
 - [Matrix](frameworks/content-matrix.md): read to map formats.
 - [Hooks](frameworks/hooks.md): read to write a first second or line.
 - [Best time to post](frameworks/best-time-to-post.md): read to pick slots.
