@@ -511,3 +511,123 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: Decree-Law 45 of 2021: consent, rights, cross-border transfer
+## S72
+- title: End-of-service benefits for employees in the private sector
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: gratuity after one year; 21 and 30 days; two-year cap; 14 days
+## S73
+- title: Terminating employment contracts and arbitrary dismissal
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/terminating-employment-contracts
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: notice 30 to 90 days; dismissal without notice; arbitrary cap
+## S74
+- title: Employment contracts: duration and models in the private sector
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/employment-contracts-duration-and-models-in-the-private-sector
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: fixed-term contracts; probation up to six months; non-compete limits
+## S75
+- title: Disciplinary rules in the private sector
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/disciplinary-rules
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: penalty ladder; written notice and hearing; 30 and 60 day limits
+## S76
+- title: Emiratis' employment in the private sector
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/emiratis-employment-in-private-sector
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Emiratisation: 50 or more staff; 2 per cent a year; contributions
+## S77
+- title: Involuntary Loss of Employment insurance scheme
+- publisher: ILOE (Ministry of Human Resources and Emiratisation scheme)
+- url: https://iloe.ae/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: scheme for private-sector staff with a work permit; premium tiers
+## S78
+- title: Corporate Tax in the UAE
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/en/public-finance/tax/corporate-tax-in-the-uae/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: all taxable persons register; return and payment in nine months
+## S79
+- title: Value Added Tax (VAT)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/valueaddedtaxvat
+- published: 2026-10-28
+- retrieved: 2026-12-10
+- tier: P
+- supports: mandatory above AED 375,000; optional above AED 187,500; records
+## S80
+- title: Filing a tax return for VAT
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/filing-a-tax-return-for-vat
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: return in 28 days; quarterly below AED 150 million; fines
+## S81
+- title: Customer profitability analysis for agencies
+- publisher: Productive
+- url: https://productive.io/blog/customer-profitability-analysis/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: gross and net margin per client; ranking clients; hour ceilings
+## S82
+- title: Scope creep in project management
+- publisher: Productive
+- url: https://productive.io/blog/scope-creep-in-project-management/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: fixed-fee creep hits margin; log every request; change orders
+## S83
+- title: What is a service level agreement (SLA)
+- publisher: Atlassian
+- url: https://www.atlassian.com/itsm/service-request-management/slas
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: SLA parts; response and resolution times; priorities; pause clock
+## S84
+- title: Set goals with OKRs
+- publisher: Google re:Work
+- url: https://rework.withgoogle.com/intl/en/guides/set-goals-with-okrs
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: objectives and key results; scored 0 to 1.0; 60 to 70 per cent
+## S85
+- title: Realization rate
+- publisher: AccountingTools
+- url: https://www.accountingtools.com/articles/realization-rate
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: definition of realisation: billed against billable at standard rates
+## S86
+- title: Manager accounts: link accounts to your manager accounts
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7459601
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: link and unlink an account from a manager account

@@ -29,7 +29,10 @@ signed off by the Managing Director.
    declines. Done when the top two causes are named.
 6. Read cost: model, tool and freelancer spend per client against the
    retainer. Done when each client has a margin line, or the gap in
-   data is named.
+   data is named. Add realisation, the hours-sold ratio, service-level
+   attainment and the forecast score (see
+   [agency financials](../frameworks/agency-financials.md) and
+   [client service levels](client-service-levels.md)).
 7. Read risk: single-admin assets, expiring renewals, open incidents,
    overdue access reviews. Done when each risk has an owner.
 8. Check last period's changes: for each change-log line due for

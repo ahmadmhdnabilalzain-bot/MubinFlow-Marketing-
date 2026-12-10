@@ -42,7 +42,10 @@ the agency.
 7. Report: total, per client, per category, trend, three actions
    with expected saving and risk.
 
-Cost per approved piece and WhatsApp message cost:
+Agency-level margin, realisation and the forecast:
+[agency financials](../frameworks/agency-financials.md). Scope leaks:
+[scope and change orders](scope-and-change-orders.md). Cost per
+approved piece and WhatsApp message cost:
 [cost-per-piece-and-messages](cost-per-piece-and-messages.md).
 
 ## Prices and caps
