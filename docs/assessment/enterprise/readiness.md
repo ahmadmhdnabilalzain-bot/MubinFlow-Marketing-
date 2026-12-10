@@ -10,8 +10,8 @@ claims compliance, a certification or a regulator's acceptance.
 Yes in part, as a Gulf content and production partner, once the first
 live proofs are done.**
 
-Of 61 requirements a global brand's teams set, 2 are Ready, 37 are
-Partly and 22 are Not yet. The knowledge is deep: 26 agents, 51
+Of 61 requirements a global brand's teams set, 2 are Ready, 39 are
+Partly and 20 are Not yet. The knowledge is deep: 26 agents, 51
 packs, 53 hand-off documents, Arabic and Gulf craft. What is thin is
 the proof and the corporate shell around it:
 
@@ -27,7 +27,8 @@ the proof and the corporate shell around it:
 4. **Channels are missing**: Google Ads and analytics, TikTok and Snap
    ads, programmatic, CRM and app messaging, stores (B1, B3, B5,
    B12, B13).
-5. **Generated media is not cleared for paid client work** (A8, D6).
+5. **ElevenLabs commercial rights are not yet confirmed in writing**
+   (A8, D6); Higgsfield output is cleared on the paid API account.
 
 These do not all block a smaller Gulf client. The first four blockers
 for a brief like the two rehearsed in this series are A2, B5, E1 and
@@ -54,13 +55,13 @@ E4 (a chain, measurement, a person on call, proof).
 
 | Group | Items | Ready | Partly | Not yet |
 |---|---|---|---|---|
-| A Brand, creative | 11 | 0 | 7 | 4 |
+| A Brand, creative | 11 | 0 | 8 | 3 |
 | B Media, measure | 13 | 0 | 9 | 4 |
 | C Security, data | 16 | 2 | 9 | 5 |
-| D Commercial, legal | 8 | 0 | 4 | 4 |
+| D Commercial, legal | 8 | 0 | 5 | 3 |
 | E Service, proof | 10 | 0 | 7 | 3 |
 | F Integration | 3 | 0 | 1 | 2 |
-| **All** | **61** | **2** | **37** | **22** |
+| **All** | **61** | **2** | **39** | **20** |
 
 Part files: `readiness-brand-and-media.md` (A, B),
 `readiness-security-and-data.md` (C, F),
@@ -84,8 +85,8 @@ Part files: `readiness-brand-and-media.md` (A, B),
    US$1,000 to 3,000 a month.
 8. Measurement readers (GA4, Search Console, Ads). Closes B5, B8,
    B11. Build unit. No cost.
-9. Plan upgrades for commercial use. Closes A8, D6. Owner.
-   US$30 to 500 a month.
+9. ElevenLabs written answer; a plan only if it says no. Closes
+   A8, D6. Owner. No spend unless needed.
 10. Independent tests and certifications. Closes C11, C13. Vendors.
     US$5,000 to 60,000.
 

@@ -83,14 +83,17 @@ global brand asks), **Not yet** (absent). Cost bands are rough
   the client's, at cost; no extra tool cost.
 
 #### A8. Generated pictures, film and voice cleared for paid work
-**Not yet**
-- Evidence: `LEDGER.md` 4cj: ElevenLabs pay-as-you-go commercial
-  rights not answered; Higgsfield workspace on the free plan, whose
-  terms give commercial use on Plus and Ultra only. "Not cleared
-  for client work" until answered.
-- Closes it: ElevenLabs' written answer (email sent 2026-12-10);
-  a Higgsfield plan upgrade, a spend that is the owner's call.
-  Plan bands: US$30 to 500 a month; confirm on the pricing pages.
+**Partly**
+- Evidence: the app uses the paid Higgsfield API account (the free
+  plan was only the website workspace); `skills/higgsfield/
+  terms-and-ownership.md` allows commercial use of outputs, so
+  picture and film generation count as Ready. ElevenLabs is paid
+  pay-as-you-go; written confirmation of commercial rights is
+  awaited (`LEDGER.md` 4cj, email sent 2026-12-10), not expected to
+  block. Lead's correction of the brief's inventory, 2026-12-10.
+- Note: the same pack also lists commercial use by website plan;
+  the lead should confirm it covers API outputs.
+- Closes it: ElevenLabs' written answer; no spend unless it says no.
 
 #### A9. Hero film adapted for each market
 **Partly**

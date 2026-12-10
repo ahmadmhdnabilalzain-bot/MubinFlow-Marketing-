@@ -63,10 +63,11 @@ certification or a regulator's acceptance.
   two or three early clients; time, not money.
 
 #### D6. Commercial rights to the tools that make the work
-**Not yet**
-- Evidence: same as A8; `LEDGER.md` 4cj. Music, fonts and stock
-  are priced separately at cost when a client asks for a licensed
-  item (`LEDGER.md` 4ch).
+**Partly**
+- Evidence: as A8: Higgsfield output cleared on the paid API
+  account; ElevenLabs answer pending. Music, fonts and stock are
+  priced separately at cost when a client asks for a licensed item
+  (`LEDGER.md` 4ch).
 - Closes it: A8, plus a licence record per asset (A7).
 
 #### D7. Ownership and disclosure of AI-made work
