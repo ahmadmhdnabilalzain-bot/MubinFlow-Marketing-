@@ -2621,3 +2621,12 @@ The owner's words are in
   generate every kind of media in the 4cp accounts. People in a piece
   are judged as AI characters, which clients accept. The benchmark
   study names the gaps; confirmation needs real test generations.
+
+### 4cr. Every piece, every aspect (owner, 2026-12-10)
+
+- **Owner's words**: "they have to check every aspect of every content
+  including the music, voice over used, captions, effects,
+  transitions. literally everything".
+- **Meaning**: the benchmark study opens every pulled post and reel
+  one by one and records each aspect per piece; nothing is sampled.
+  The units get 180 minutes in place of 90.

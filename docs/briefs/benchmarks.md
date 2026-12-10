@@ -38,10 +38,27 @@ credits-and-costs.md, bulk-and-pagination.md) and
    per account, 25 per unit; check the credit balance first and stop
    if fewer than 30 credits remain.
 2. Watch and look, through the Gemini viewer route the gemini pack
-   describes: at least 8 reels and 8 posts per account, chosen as the
-   top 4 by engagement and 4 recent. Estimate cost before each call;
-   cap the unit at USD 5 of Gemini use and log each call's cost.
-3. Write `docs/benchmarks/<handle>.md` (split if over 300 lines):
+   describes (relay path: `<relay base>/<google-host>/<path>`): open
+   every post and watch every reel you pulled, one by one, not a
+   sample (owner, 4cr). Estimate cost before each call; cap the unit
+   at USD 5 of Gemini use and log each call's cost; use a flash model
+   and low media resolution before skipping any piece.
+3. For every piece, write one record (a table row or short block in
+   `docs/benchmarks/<handle>-pieces.md`, split if long) covering every
+   aspect: format and length; the hook in the first 2 seconds; each
+   shot (type, framing, camera move); light; colour grade; texture;
+   people (as AI characters, 4cq); product shots; set and location;
+   transitions (cut, whip, match, morph, zoom, others); effects (speed
+   ramps, masks, 3D, particles, glitches, CGI); motion graphics and
+   on-screen type (font style, Arabic and Latin, animation); captions
+   and subtitles on screen (style, timing, language); music (genre,
+   tempo, licensed track or original, how cuts sit on the beat);
+   voice-over (gender, accent or dialect, tone, human or synthetic,
+   script); sound effects and mix; edit pace (cuts per 10 seconds);
+   ending and call to action; the post caption (length, language,
+   dialect, emoji, hashtags). Write "not visible" where a thing
+   cannot be told, never guess.
+4. Write `docs/benchmarks/<handle>.md` (split if over 300 lines):
    - account facts: followers, posting rate per week, format mix
      (reel, carousel, single picture, story highlights), language mix
      (Arabic, English, both), median and top engagement;
@@ -62,7 +79,7 @@ credits-and-costs.md, bulk-and-pagination.md) and
      what the character must hold (face, hands, body, motion,
      lip-sync, continuity across shots) and whether we can today;
      list only what still needs the client's real product or venue.
-4. Quote at most one short caption line per piece; do not copy
+5. Quote at most one short caption line per piece; do not copy
    images, frames or full captions into the repository. Link instead.
 
 Then write `docs/benchmarks/<unit>-summary.md`: the sector's standard
@@ -86,6 +103,6 @@ certification or regulator acceptance. No generation. Lines at most
 ## Checks, branch, time, report
 
 `node tools/check-lines.mjs` passes. Branch in your kickoff message;
-push only there; no pull request. 90 minutes. Report to session
+push only there; no pull request. 180 minutes. Report to session
 `session_013JoX2f6CmJZ8tHqNeYqcwr` with send_message: files, credits
 and Gemini cost used, and the sector's top five capability gaps.
