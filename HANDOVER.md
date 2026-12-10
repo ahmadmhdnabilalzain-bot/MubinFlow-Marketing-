@@ -177,7 +177,7 @@ the model provider (the session's own access is used until the
 build ends), Firecrawl for the app (replaces Apify, 4bu), OpenAI,
 the platforms' apps, payment, email.
 
-**BUILD IN FLIGHT (2026-12-10, 18:30 UTC).** The lead builds nothing
+**BUILD IN FLIGHT (2026-12-10, 18:41 UTC).** The lead builds nothing
 (4bw); up to 15 workers run at once, checked every 5 minutes by a
 timer in the lead session (4bz). Merged into the integration branch:
 the six platform packs; every `mb-*` mastery unit and verify pass;
@@ -200,11 +200,16 @@ person's). Reports, all 26 bars and bullet ratings are in
 their files to the lead, who committed them.
 
 Senior-bar units (`senior-bar-build.md`, `senior-bar-build-2.md`), one
-per agent: each writes `docs/assessment/coverage/<agent>.md`, closes
-the gaps in its own pack and adds `evals/<agent>/*-bar.md`. Merged:
-social-media-manager, web-developer, copywriter, trend-analyst,
-marketing-analyst. Running: BB2, BB4, BB8 to BB20. Queued: BB21 to
-BB26. The eval faults the assessors found are settled in the briefs.
+per agent: each wrote `docs/assessment/coverage/<agent>.md`, closed the
+gaps in its own pack and added `evals/<agent>/*-bar.md`. All 26 are
+merged (18:41 UTC). Bullets left open need a person, a connector or a
+key, and each coverage file names the blocker. The bar evals are
+written, not yet run. HR1 (`hf-route-refresh.md`) re-routed picture
+jobs to the live Higgsfield connector catalogue; the developer route in
+`packages/media-gen/src/hf-routing.ts` lists a smaller set and is left
+as is. Running: SU1 (`su1-breakdown.md`, the owner's agent-by-agent
+comparison with a 20-year senior, in `docs/assessment/breakdown/`), SG1
+and SG2 (`shared-gaps.md`, the shared-pack gaps the bar build found).
 
 Open: the Blender gateway token lived only in an archived worker's
 container; rotate it and store it as a network secret for
