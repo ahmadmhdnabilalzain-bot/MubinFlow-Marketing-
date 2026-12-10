@@ -89,3 +89,5 @@ export * from "./gulf-calendar-keys";
 export * from "./gulf-calendar-check";
 export * from "./gulf-calendar-check-content";
 export * from "./gulf-calendar-check-plan";
+export * from "./rights-check";
+export * from "./rights-gate";
