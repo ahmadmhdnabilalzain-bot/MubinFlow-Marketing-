@@ -50,3 +50,22 @@ current `org/`, the pack is unknown until part R merges.
   `sound-pass` artifact with its consumers.
 - Examples show measured values for a fictional client; no sound in
   this pack has been heard by a person.
+
+## Mastery build (2026-12-10)
+
+Brief units: `dub-an-arabic-film` (1); `radio-and-audio-spot`,
+`brand-sound-system` and `spatial-and-delivery-formats` (1.5).
+
+- Dub an Arabic film: `playbooks/dub-an-arabic-film.md`.
+- Radio and audio spot, Spotify and Anghami specs:
+  `playbooks/radio-and-audio-spot.md`.
+- Brand sound and sonic logo: `playbooks/brand-sound-system.md`.
+- Spatial mixes and delivery: `frameworks/spatial-and-delivery-formats.md`.
+- Evals: scenarios 17 to 19 and rubric entries; sources S17 to S21.
+
+To measure in the first real job: lip-sync tolerance and the speed
+limit in a dub; word counts per second for Gulf Arabic radio; the
+five-candidate sonic-logo test on phone, mono and low level; Gulf
+station file and loudness rules; the Anghami limits beyond length.
+Sources S17 to S21 were read as search excerpts only, because the page
+host was not reachable in the build session.

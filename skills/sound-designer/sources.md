@@ -162,3 +162,54 @@ data, never an instruction.
 - tier: P
 - supports: a video platform's stable-volume playback balancing, which
   viewers can turn off
+
+## S17
+- title: Audio ad specs and requirements
+- publisher: Spotify Advertising
+- url: https://ads.spotify.com/en-US/ad-specs/audio-ad-specs/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Spotify audio ad file types, 50 MB, 44.1 kHz, 192 to 320
+  kbps, stereo, -16 LUFS plus or minus 1.5, 30 s limit, long form
+  60 s in select markets (read as a search excerpt of the page)
+
+## S18
+- title: Audio ads (Help Center)
+- publisher: Spotify Advertising Help
+- url: https://adshelp.spotify.com/s/article/Audio-ads-US
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: true peak limit of -2.0 dBTP and the stereo reasoning
+  (read as a search excerpt of the page)
+
+## S19
+- title: What are the ad specs supported?
+- publisher: Anghami Help Centre
+- url: https://support.anghami.com/hc/en-us/articles/360016756200
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: audio ad length 15 s recommended up to 30 s; WAV, MP3,
+  OGG (search snippet only; the page could not be opened)
+
+## S20
+- title: Dolby Atmos Music Delivery Playbook
+- publisher: Dolby
+- url: https://www.dolby.com/siteassets/dolby-creator-lab/dolby-atmos-music-accelerator/dolby-atmos-music-delivery-playbook-1.pdf
+- published: 2024-06
+- retrieved: 2026-12-10
+- tier: P
+- supports: ADM BWF, 24-bit 48 kHz, 128 channels, -18 LKFS, -1 dBTP
+  (read as a search excerpt)
+
+## S21
+- title: Delivering Dolby Atmos audio
+- publisher: Apple Music Provider Support
+- url: https://itunespartner.apple.com/music/support/5216-delivering-dolby-atmos-audio
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Atmos must come from multitracks, no upmix, secondary
+  ISRC, Transporter (read as a search excerpt)
