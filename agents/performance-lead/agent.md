@@ -12,12 +12,14 @@ description: "Performance Marketing Lead. Knowledge pack for the Performance \
 model: claude-fable-5-2
 skills:
   - "../../skills/performance-lead"
+  - "../../skills/app-marketing"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
   - "../../skills/measurement"
   - "../../skills/platform-specs"
   - "../../skills/uae-market"
+  - "../../skills/uae-media-buying"
 tools:
   - type: agent_toolset_20260401
     default_config:

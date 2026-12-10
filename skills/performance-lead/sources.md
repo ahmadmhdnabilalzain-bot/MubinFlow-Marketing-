@@ -231,3 +231,43 @@ Every volatile fact in this pack carries a tag from this list.
 - tier: P
 - supports: optimisation score definition, 0 to 100 per cent scale and
   per-recommendation score impact
+
+## S26
+- title: Meta Platforms third quarter 2025 earnings call transcript
+- publisher: Meta Platforms investor relations
+- url: https://s21.q4cdn.com/399680738/files/doc_financials/2025/q3/META-Q3-2025-Earnings-Call-Transcript.pdf
+- published: 2025-10
+- retrieved: 2026-12-10
+- tier: P
+- supports: objective-and-card automation aim; USD 60 billion run-rate
+  through end-to-end tools; no end-of-2026 date stated
+
+## S27
+- title: Meta Platforms second quarter 2026 earnings call transcript
+- publisher: Meta Platforms investor relations
+- url: https://s21.q4cdn.com/399680738/files/doc_financials/2026/q2/META-Q2-2026-Earnings-Call-Transcript.pdf
+- published: 2026-07-29
+- retrieved: 2026-12-10
+- tier: P
+- supports: over USD 75 billion run-rate through Advantage+ end-to-end
+  solutions; end-to-end creative tools
+
+## S28
+- title: About the incentive program for new advertisers
+- publisher: TikTok for Business Help Center
+- url: https://ads.tiktok.com/help/article/about-the-incentive-program-for-new-advertisers
+- published: 2026-11
+- retrieved: 2026-12-10
+- tier: P
+- supports: new-advertiser incentives: not guaranteed, vary by region,
+  UAE listed
+
+## S29
+- title: Terms and Conditions of New Campaign Rebates
+- publisher: TikTok Ads Manager Help Center
+- url: https://ads.tiktok.com/help/article/terms-of-use-website-conversions-campaign-rebate
+- published: 2026-12
+- retrieved: 2026-12-10
+- tier: P
+- supports: trial-campaign ad credit formula and the right to change
+  or cancel
