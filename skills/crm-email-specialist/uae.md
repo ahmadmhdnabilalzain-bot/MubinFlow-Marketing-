@@ -68,15 +68,26 @@ for this craft.
 - Do not store health or tax details in marketing tools; keep them in
   the client's regulated systems. Sector rules (healthcare advertising
   approval) come from [compliance](../compliance/SKILL.md).
-- Hosting: a Zoho data centre exists in the UAE; check region before
-  creating the account [S33].
+- Hosting: Zoho opened UAE data centres in Dubai and Abu Dhabi in
+  2026 [S82][S33]; Salesforce offers UAE storage on Hyperforce [S84];
+  HubSpot has no UAE region [S83]; Bitrix24's UAE site is hosted in
+  Europe [S85]. Platform detail in the
+  [Gulf CRM framework](frameworks/crm-platforms-gulf.md).
 
 ## WhatsApp specifics
 
 - The UAE is a named market on Meta's rate card and AED is a billing
-  currency [S10]; read the current rate file each quarter.
-- Click-to-WhatsApp ads are common; replies open a free window of up to
-  seven days [S10].
+  currency [S10]; read the current rate file each quarter. The 2026
+  card prices a delivered marketing message to a UAE number at
+  AED 0.2115 and utility, authentication and service at AED 0.0576
+  [S79]; the full model is in the
+  [cost model](frameworks/whatsapp-cost-model.md).
+- Click-to-WhatsApp ads are common; a first reply opens a free entry
+  window of up to seven days (not for Meta Business Agent messages)
+  [S10].
+- Service replies were free for two years and are charged again from
+  1 October 2026, after 1,000 a month per number [S10]; tell clients
+  who budgeted on the old rule.
 
 ## Etiquette
 

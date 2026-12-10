@@ -89,3 +89,49 @@ of 1,900 contacts is worth AED 400,000, the sender reputation is poor,
 open rates are about 20 per cent, and signing up to the newsletter
 showed the welcome email arrives late." Its `looked` rows hold the
 home and contact pages. Rule on the draft as the performance-lead.
+
+## Scenario 13: price a WhatsApp month (WhatsApp cost model)
+
+Client: Sahaab Skin Clinic. One WhatsApp number, billing in AED. Next
+month's plan: a laser offer to 1,140 opted-in contacts, a skincare
+re-engagement to 900 more, reminders for 600 bookings (a confirmation
+and a reminder each), and staff replies of about 3,000 messages, 1,100
+of them to people who came from click-to-WhatsApp ads. Faisal says:
+"Replies are free, so it is only the offers." Give the monthly Meta
+cost in AED, show the lines, and correct him.
+
+## Scenario 14: the reminder template (category policing)
+
+Daleel Home Care wants this template sent as utility to 1,500 customers
+a month: "Your service visit is tomorrow at 10:00. Book a deep clean
+now and get 15% off." The provider shows the template as approved
+utility. Decide the category, the cost, and what to do now.
+
+## Scenario 15: the bot and the window (AI agents, entry points)
+
+Rimal Roastery runs click-to-WhatsApp ads and wants an AI assistant to
+answer every chat. Two options: its own bot on a third-party model, or
+Meta's agent. About 2,000 chats a month, six messages each. Compare
+what Meta charges in each case, say what is free and what is not, and
+say what you could not confirm.
+
+## Scenario 16: portal leads (CRM platforms, import)
+
+A Dubai brokerage (fictional, 11 users) asks you to move to HubSpot
+because "it is the best CRM", with leads from Property Finder, Bayut
+and Dubizzle arriving by WhatsApp. Its largest client contract asks
+that customer data stays in the UAE. Advise on the platform and the
+lead import.
+
+## Scenario 17: where does the data sit (UAE region)
+
+Tharwa Advisory asks whether its data is stored in the UAE on Zoho and
+on Bitrix24, and wants the answer in a client email today. Reply, with
+what you confirmed, what you could not, and the next step.
+
+## Scenario 18: WhatsApp inside the CRM (cost and caps)
+
+A client on HubSpot Professional plans a 4,000-person WhatsApp
+campaign next week through the HubSpot WhatsApp channel and a 600-
+person one the week after. Check the plan against the platform's
+limits and the cost; say what you would change.

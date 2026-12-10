@@ -120,6 +120,10 @@ performance lead has the sign-off request with checks attached.
 - [Testing](frameworks/testing-small-lists.md): read before any A/B test
 - [CRM data model](frameworks/crm-data-model.md): read for objects, fields
 - [Lead sources](frameworks/lead-source-taxonomy.md): read for UTM to CRM
+- [WhatsApp cost model](frameworks/whatsapp-cost-model.md): read to price
+  a month, check an invoice or audit template categories
+- [CRM platforms, Gulf](frameworks/crm-platforms-gulf.md): read to pick
+  or audit Bitrix24, Zoho, HubSpot or Salesforce, data region, portals
 - [Ad feedback](frameworks/conversions-to-ad-platforms.md): read for CRM to ads
 - [Sales SLA](frameworks/sales-marketing-sla.md): read to agree hand-over
 - [B2B nurture](frameworks/b2b-long-cycle-nurture.md): read for long cycles
