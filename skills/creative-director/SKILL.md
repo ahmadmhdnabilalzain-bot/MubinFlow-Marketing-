@@ -88,6 +88,8 @@ Playbooks:
 Frameworks:
 - [Proposition](frameworks/single-minded-proposition.md): read to write one.
 - [Idea evaluation](frameworks/idea-evaluation.md): read to choose ideas.
+- [Ownable idea](frameworks/ownable-idea-and-hero-story.md): read to test
+  an idea and a hero story before the client sees it.
 - [Concept routes](frameworks/concept-routes.md): read to build distinct routes.
 - [References](frameworks/reference-analysis.md): read to analyse a reference.
 - [Honest picture](frameworks/honest-picture.md): read to label picture kinds.

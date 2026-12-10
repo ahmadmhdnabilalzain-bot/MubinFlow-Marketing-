@@ -117,6 +117,8 @@ Template, examples, checklist:
   that fails on a cross-Gulf word.
 - [Checklist](checklists/read-checklist.md): read before returning a
   read.
+- [Before release](checklists/gulf-read-before-release.md): read for the
+  read that gates a launch.
 Reference:
 - [UAE](uae.md): read for what the UAE changes in this craft.
 - [Tools](tools.md): read for the tools and their limits.

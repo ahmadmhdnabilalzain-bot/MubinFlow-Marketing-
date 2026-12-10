@@ -146,6 +146,8 @@ Checklists:
 - [Speech](checklists/review-generated-speech.md):
   read when a transcript arrives.
 - [Replies](checklists/review-community.md): read when replies and templates.
+- [Names and numbers](checklists/place-names-gender-numbers.md): read for
+  place names, address, counted nouns and calques.
 - [Advert](checklists/review-transcreated-advert.md): read for an advert.
 Reference:
 - [UAE](uae.md): read when language, digits, calendar.
