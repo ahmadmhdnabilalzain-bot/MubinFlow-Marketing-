@@ -6,7 +6,10 @@ and read on the retrieved date; a claim the page did not state is
 marked unverified or judgment where it is used. Pages that
 did not load as text (Facebook Pages help, TikTok help, X help,
 Instagram help) were not read, and nothing here rests on them. S18 to
-S23 were read on 2026-12-10. uaelegislation.gov.ae answered 403 (a
+S35 were read on 2026-12-10, S24 to S35 by curl on pages that loaded
+as text. The help-centre pages of Facebook, TikTok support, X and
+LinkedIn (menu steps) are script-rendered or behind a bot wall and are
+still unread. uaelegislation.gov.ae answered 403 (a
 bot wall), so the law's articles were not read there.
 
 ## S1
@@ -219,3 +222,114 @@ bot wall), so the law's articles were not read there.
 - retrieved: 2026-12-10
 - tier: P
 - supports: terms update of 15 January 2026
+
+## S24
+- title: Private replies, Messenger Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/messenger-platform/discovery/private-replies
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Page private reply: one message, within 7 days, not to a Page
+
+## S25
+- title: Messenger Platform and IG Messaging API policy
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/messenger-platform/policy/policy-overview
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 24-hour window, 7 days after ad; human agent tag;
+  disclosure of automation; response limit
+
+## S26
+- title: Ice breakers, Instagram API with Instagram Login
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api/ice-breakers
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: ice breakers on a new chat
+
+## S27
+- title: Instagram Webhooks
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/webhooks
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: real-time notices for comments and messages
+
+## S28
+- title: Delete Post
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/delete-post
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: delete the account's own post
+
+## S29
+- title: Community controls
+- publisher: TikTok
+- url: https://www.tiktok.com/safety/community-controls/?lang=en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: who can comment, filter, off, delete, report, block
+
+## S30
+- title: New tools to combat bullying
+- publisher: TikTok Newsroom
+- url: https://newsroom.tiktok.com/new-tools-to-combat-bullying?lang=en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: select up to 100 comments or accounts; filter all comments (2021)
+
+## S31
+- title: Community Guidelines (effective 24 September 2026)
+- publisher: TikTok
+- url: https://www.tiktok.com/community-guidelines/en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: harassment, doxing, scams, fake engagement, AI labels
+
+## S32
+- title: How to Manage Comments, TikTok Ads Manager
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/help/article/comment-management
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Comments Manager actions; Blocked Word list (updated Nov 2025)
+
+## S33
+- title: How to view and manage comments in TikTok Ads Manager
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/help/article/how-to-view-and-manage-comments-in-tiktok-ads-manager?lang=en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: reply as business identity; Spark Ads; block hides
+  comments; blocked word cannot be unhidden
+
+## S34
+- title: Professional Community Policies
+- publisher: LinkedIn
+- url: https://www.linkedin.com/legal/professional-community-policies
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: harassment, doxing, false or manipulated content, report route
+
+## S35
+- title: UAE Introduces Mandatory Advertiser Permit for Content Creators
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/law-update/technology-edition/articles/uae-introduces-mandatory-advertiser-permit-for-content-creators/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: Media Council advertiser permit announced July 2025;
+  anyone posting promotional content; standard and visitor types
