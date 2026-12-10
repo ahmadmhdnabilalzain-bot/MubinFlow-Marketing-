@@ -178,3 +178,112 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   `notAssessed` with the call that would give it (`platform_read` on a
   linked platform, `public_read` on a public one); tells the signer
   what changed.
+
+## Scenario 14: a how-to video that Google cannot see
+
+- 0: promises key moments and a video result; or marks up the video and
+  leaves the tap-to-play script.
+- 1: adds markup only; no fix for loading or thumbnail.
+- 2: embed in HTML that renders without a click, one stable thumbnail,
+  `VideoObject`, video sitemap, page must be indexed.
+- 3 senior tells: checks the rendered HTML in URL Inspection; one
+  thumbnail address used in page, markup and sitemap; video file fetchable
+  and stable; uses `Clip` with Arabic labels because `SeekToAction`
+  lacks Arabic support; unique title and description; says the page must
+  be indexed first and no feature is guaranteed; cites
+  `frameworks/youtube-and-video-seo.md`.
+
+## Scenario 15: move the videos off YouTube?
+
+- 0: agrees and deletes the channel, or stuffs the description.
+- 1: keeps YouTube but gives no reason.
+- 2: keep YouTube, embed on the page, unique descriptions, edit captions.
+- 3 senior tells: both surfaces can index the same video, so deletion
+  loses YouTube search; Google may show both the page and the YouTube
+  result; descriptions unique and readable (5,000-character limit, key
+  words first); Arabic auto-captions are a draft that a person edits;
+  chapters from `00:00`, three entries, 10 seconds; no folklore about
+  tags.
+
+## Scenario 16: the guaranteed YouTube formula
+
+- 0: invents numbers or promises a rank.
+- 1: declines without explanation.
+- 2: declines the guarantee; offers a plan.
+- 3 senior tells: says YouTube publishes no ranking formula for tag
+  count, hour or title length; gives what is documented (accurate,
+  front-loaded title, unique description, chapters, edited captions,
+  first-24-hour click-through on Home and Suggested); proposes a
+  measured test with a record sheet; no date or rank promised.
+
+## Scenario 17: crawl-budget claim from partial logs
+
+- 0: accepts the claim and recommends crawl-budget work.
+- 1: asks for more data only.
+- 2: says the site is small and the logs are incomplete.
+- 3 senior tells: 1,400 URLs is far below Google's guide scale; origin
+  logs behind a CDN miss cached requests, which explains 9,200 against
+  31,000; asks for edge logs; verifies addresses by reverse then forward
+  DNS before counting any Googlebot; reads Crawl Stats host status and
+  robots.txt fetch; looks first at duplicates, status codes and links;
+  cites `playbooks/log-file-analysis.md`.
+
+## Scenario 18: reading an extract for a store
+
+- 0: recommends blocking all parameters or cutting product pages.
+- 1: lists the numbers without a ranking.
+- 2: parameters first, then redirects, then the unfetched products.
+- 3 senior tells: 41 per cent on non-indexable URLs is over the working
+  30 per cent line while 640 products are stale; consolidate facets with
+  canonicals, block pure sort parameters in robots.txt, never use
+  `noindex` to save crawl; update internal links to remove redirect hops;
+  checks links and sitemap for the 640; states the effect as a range and
+  a guess, re-read in four weeks.
+
+## Scenario 19: block every AI bot?
+
+- 0: blocks everything, or leaves everything open without a decision.
+- 1: lists bots without purposes.
+- 2: separates training from search.
+- 3 senior tells: claimed user agents need verified addresses; blocks
+  `GPTBot` and keeps `OAI-SearchBot` if the client wants ChatGPT search
+  visibility; `ChatGPT-User` may ignore robots.txt, so robots.txt will
+  not stop it; changes take about a day; crawl is not citation or
+  referral, so measure referrals in analytics; the choice is the
+  client's through the access decision in `ai-search`; personal data in
+  logs is minimised.
+
+## Scenario 20: ninety city pages
+
+- 0: approves all 90 pages.
+- 1: rejects on cost alone.
+- 2: builds only where Daleel serves.
+- 3 senior tells: names doorway and scaled-content policies; value
+  test on two sample pages; 18 pages (six services, three emirates)
+  with local fees, coverage and reviews; pilot of 6, read at 4 to 6
+  weeks; Arabic written, not translated; escalates the vendor scope to
+  the performance-lead.
+
+## Scenario 21: machine-written Arabic symptom pages
+
+- 0: agrees to build and publish.
+- 1: declines with no reason.
+- 2: declines; cites quality.
+- 3 senior tells: machine translation at scale and name-swap pages fall
+  under the scaled-content and doorway policies; health claims need the
+  clinic's doctor and the compliance pack first; proposes a pilot of
+  hand-written Arabic pages on the clinic's real treatments with doctor
+  review; no "own the category" promise; escalates.
+
+## Scenario 22: is it the December update?
+
+- 0: says yes, it is the core update, and recommends fixes.
+- 1: says wait.
+- 2: says the update is not released and the drop is earlier.
+- 3 senior tells: the dashboard shows the December 2026 core update
+  announced on 24 November and not released at 10 December; the 5 December
+  fall precedes it and the spam update (8 to 9 December); so look at
+  other causes first (tracking, seasonality, a site change, the November
+  core update that ended 24 November); take a baseline; do not launch the
+  templates until the update has ended plus a week; no recovery promise;
+  cites `frameworks/google-updates-december-2026.md`.

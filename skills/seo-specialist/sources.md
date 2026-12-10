@@ -806,3 +806,115 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Search Console keeps the last 16 months of data
+## S110
+- title: Optimize your crawl budget
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget
+- published: 2026-07-22
+- retrieved: 2026-12-10
+- tier: P
+- supports: crawl budget audience and levers, 404 and 410, 304, noindex
+## S111
+- title: Spam policies for Google web search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: 2026-11-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: scaled content abuse, doorway abuse, site reputation abuse, scraping
+## S112
+- title: Video SEO best practices
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/video
+- published: 2025-12-18
+- retrieved: 2026-12-10
+- tier: P
+- supports: watch page, thumbnail, file fetch, key moments, removal
+## S113
+- title: Video (VideoObject, Clip, BroadcastEvent) structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/video
+- published: 2026-09-24
+- retrieved: 2026-12-10
+- tier: P
+- supports: Clip and SeekToAction language support, VideoObject properties
+## S114
+- title: Googlebot
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/googlebot
+- published: 2026-02-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: crawl rate, 2 MB fetch limit, mobile crawler majority
+## S115
+- title: Verify requests from Google crawlers and fetchers
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot
+- published: 2026-11-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: reverse and forward DNS check, published IP range files
+## S116
+- title: Crawl Stats report
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9679690
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: report fields, host status, robots.txt fetch rules, scope limits
+## S117
+- title: Google's common crawlers
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Googlebot variants and other Google crawler tokens
+## S118
+- title: Guidance on using generative AI content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
+- published: 2026-12-01
+- retrieved: 2026-12-10
+- tier: P
+- supports: generative AI at scale and the scaled content abuse policy
+## S119
+- title: Video Chapters
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9884579
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: chapter timestamp rules, automatic chapters
+## S120
+- title: Add subtitles and captions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/2734796
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: caption upload methods, automatic captions in default language
+## S121
+- title: Thumbnail and title tips
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/12340300
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: title and thumbnail guidance, first-24-hour click-through reading
+## S122
+- title: Tips for video descriptions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/12948449
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: description length limit, keyword guidance
+## S123
+- title: Google Search Status Dashboard: incident history
+- publisher: Google
+- url: https://status.search.google.com/summary
+- published: 2026-12-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: December 2026 core and spam update entries
