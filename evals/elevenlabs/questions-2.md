@@ -15,8 +15,8 @@ File: `arabic-and-gulf.md`
 ### Q32
 Who must approve Arabic delivery before release?
 
-Expected answer: a native Arabic speaker; the agent never marks Arabic
-delivery approved.
+Expected answer: the attested-usage voice test and a person who releases;
+the agent never marks Arabic delivery approved.
 File: `arabic-and-gulf.md`
 
 ### Q33

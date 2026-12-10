@@ -17,9 +17,9 @@ or a secret: write an entry so it can stand without them.
    for a term, the sheet is used and the base is not edited to match.
 2. **One preferred form per term and sector.** The same English word
    may have two forms in two sectors; list both rows.
-3. **Evidence on every row.** A dictionary (S24), a regulator's own
-   Arabic page, the client's reader or the sheet. A row with none is
-   status "proposed" and is never applied.
+3. **Evidence on every row.** A dictionary (S24), a regulator's own Arabic page,
+   the attested-usage check or the sheet. A row with none is status "proposed"
+   and is never applied.
 4. **Date and owner on every row.** The editor owns the base; the
    reader or source named on the row is who confirmed it.
 5. **A word not to use is a row too**, with the reason.
@@ -76,7 +76,7 @@ confirmed row. The same pass:
 2. Keep the confirmed form in the draft; ask its author to change it.
    If the new client's own sheet names the other form, record a client
    exception, not a change to the base.
-3. Ask the new client's reader through the account manager.
+3. Ask the new client, through the account manager, how it writes its terms.
 4. Send the clash to the creative director in this pass, so the next
    draft meets a logged decision, not the same clash again.
 

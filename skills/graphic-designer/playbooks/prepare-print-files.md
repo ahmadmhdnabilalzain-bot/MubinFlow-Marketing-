@@ -52,9 +52,10 @@ printer's spec sheet.
 10. Preflight with a profile that checks fonts, images, ink limits,
     bleed and overprint. Done when the report is saved to the job
     folder.
-11. Read the PDF at 100 per cent, panel by panel, with an Arabic
-    reader for every Arabic line: words, order, numerals, dots. Done
-    when the reader signs.
+11. Read the PDF at 100 per cent, panel by panel, with a Gemini read-back for
+    every Arabic line: words, order, numerals, dots. Done when each transcript
+    matches the approved text and the words have passed the attested-usage
+    check.
 12. Send with a cover note: files, size, quantity, finish list,
     profile used and anything unusual. Ask for a proof before the run.
 13. Check the proof against the file: colour, finish, trim, panel
@@ -101,14 +102,13 @@ preflight report, spec answers, proof record. Template:
 
 ## Worked mini-example
 
-Sahaab Skin Clinic A5 flyer (fictional, see `print.md`). The printer's
-sheet gives 3 mm bleed, 5 mm safe, and PDF/X-1a. Document 154 x 216 mm
-for trim 148 x 210. Arabic and English sides, outlined after final
-reading. Regulator approval line and licence number sit inside the
-safe area at 8 pt minimum. Preflight: pass. The Arabic reader flags one
-misplaced dot; the live file is corrected, re-outlined and re-flighted.
-Proof is signed by the clinic's operations manager after the medical
-director has cleared the claims.
+Sahaab Skin Clinic A5 flyer (fictional, see `print.md`). The printer's sheet
+gives 3 mm bleed, 5 mm safe, and PDF/X-1a. Document 154 x 216 mm for trim 148 x
+210. Arabic and English sides, outlined after final reading. Regulator approval
+line and licence number sit inside the safe area at 8 pt minimum. Preflight:
+pass. The Gemini read-back flags one misplaced dot; the live file is corrected,
+re-outlined and re-flighted. Proof is signed by the clinic's operations manager
+after the medical director has cleared the claims.
 
 ## Failure modes
 

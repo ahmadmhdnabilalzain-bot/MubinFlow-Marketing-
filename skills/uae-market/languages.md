@@ -57,4 +57,5 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
   with a one-line switch. Reason: replies in the wrong language lose
   trust fast.
 
-Escalate to a native-speaking reviewer before publishing Arabic.
+Run the gulf-reader's attested-usage check
+(`../gulf-reader/frameworks/attested-usage.md`) before publishing Arabic.

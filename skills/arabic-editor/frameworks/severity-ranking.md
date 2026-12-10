@@ -27,8 +27,9 @@ levels.
 Two placements that are often argued [judgment]:
 - Address that breaks the sheet's address rule (a feminine possessive
   to a mixed audience, a masculine imperative to a women's
-  programme) is level 3: it speaks to the wrong reader. A gender
-  slip that still matches the sheet's address is level 4 agreement.
+  programme) is level 2, as in the Gulf reader's pack: the line
+  speaks to the wrong readers. A gender slip that still matches the
+  sheet's address is level 4 agreement.
 - A calque that is correct Arabic and understood, only stiff
   ("قم بطلب"), is level 5. A calque that changes the meaning or reads
   as translated is level 2 or 4 by the machine-and-translated
@@ -51,7 +52,8 @@ agrees.
   If any part has already run (a title tag, a live ad), the call is
   "return" and the live line is fixed first.
 - **Escalate**: any level 1; a level 2 or 3 the author disputes (see the
-  disagreement playbook); a matter only the client's reader can settle.
+  disagreement playbook); a matter only the client or the attested-usage check
+  can settle.
 
 A piece that is correct passes as it is: write "pass, no changes" and
 nothing else. Inventing level 5 findings to look thorough is itself a
@@ -65,7 +67,7 @@ One finding per issue, in this shape:
 - What is wrong: one sentence, with the rule or sheet entry.
 - Fix: the corrected Arabic, with a gloss.
 - Evidence: the sheet entry, the English line, or the reference.
-- Who settles it, if not the author: "client's reader" or "person to
+- Who settles it, if not the author: "attested-usage check" or "person to
   confirm".
 
 ## Unsourced figures

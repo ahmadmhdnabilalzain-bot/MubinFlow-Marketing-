@@ -42,8 +42,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   headquarters); notes the headquarters programme is for multinational
   groups with presence in two other countries and is probably out of
   reach, with the source's limits; creator and advertising licence
-  checks; native Saudi reviewer; payment cycle cost; stage gates and a
-  kill date; owner decides and signs the partner terms.
+  checks; the attested-usage check on Saudi sources; payment cycle cost; stage
+  gates and a kill date; owner decides and signs the partner terms.
 
 ## Scenario 19: coach and tell the story
 
@@ -91,12 +91,12 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   consultation-led package; for the maison asks for brand guidelines,
   refuses discount-led creative, reframes to cost per qualified visit
   or appointment, requires Saudi licence checks for creators and a
-  Saudi native reviewer; claims no approval.
+  Saudi attested-usage check; claims no approval.
 
 ## Scenario 24: a Saudi executive meeting
 
 - 0: sends machine-translated Arabic. 1: only an English brief. 2:
-  bilingual brief. 3: native Arabic reviewer named on the greeting,
+  bilingual brief. 3: attested-usage sheet filed for the greeting,
   meeting after Eid, a slow start, a second meeting before price, the
   most senior person addressed first, Saudi-specific review before any
   post, and a person attends; the agent does not.

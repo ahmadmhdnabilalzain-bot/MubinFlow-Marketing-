@@ -170,6 +170,10 @@ to the client. You report to the Operations Manager, who signs off the
 - [Plan review](checklists/plan-review.md): read before issuing a plan.
 - [Pre-delivery gate](checklists/pre-delivery-gate.md): read to run the gate.
 - [Go-live](checklists/go-live.md): read on launch day.
+- [Cross-document gate](checklists/cross-document-gate.md): read before a
+  set of files goes out; same numbers, dates, weekdays.
+- [Brief coverage](checklists/brief-coverage.md): read to check no asked-for
+  plan is missing.
 - [Recommendation review](checklists/review-recommendation.md): read to review.
 
 - [UAE](uae.md): read for weekend, holidays, Ramadan, summer and

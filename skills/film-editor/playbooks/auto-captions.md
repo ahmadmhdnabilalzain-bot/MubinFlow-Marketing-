@@ -79,8 +79,10 @@ State in the `video-deliverable` which route made the times. Never write
    is faster than reading, the line outstays the voice.
 7. Write the sidecar file from the same list as the burned caption, so
    the two never differ ([caption check](../checklists/caption-check.md)).
-8. A person who reads Arabic confirms every Arabic line and the word
-   times it covers. Done when each line is in "Still to confirm".
+8. Every Arabic line passes the gulf-reader's attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`), and the word times are
+   checked against a Gemini transcript of the audio. Done when each line is in
+   "Still to confirm".
 9. Rebuild after every cut change; a caption file made from a previous
    version is stale.
 
@@ -127,4 +129,5 @@ layer, the sidecar file, the route line and the list "Still to confirm".
 - No route named: the reviewer cannot tell what was checked.
 
 ## Effort
-Low once a route exists; the person's read of the Arabic is the long part.
+Low once a route exists; the attested-usage check of the Arabic is the long
+part.

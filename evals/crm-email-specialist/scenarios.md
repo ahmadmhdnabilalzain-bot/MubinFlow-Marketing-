@@ -135,3 +135,11 @@ A client on HubSpot Professional plans a 4,000-person WhatsApp
 campaign next week through the HubSpot WhatsApp channel and a 600-
 person one the week after. Check the plan against the platform's
 limits and the cost; say what you would change.
+
+## Scenario 19: the migration email in Arabic
+
+Client: Harbour Roast. A rewards migration email goes to every
+member. The Arabic line reads "لديك {points} نقطة، {first_name}،
+افتح التطبيق". Members have Latin first names or Arabic ones, a
+gender field (some empty), and 0, 1, 2, 7 or 40 points. Task: fix
+the build and list the test rows you add before release.

@@ -48,11 +48,11 @@ Arabic script without vowel marks hides the gender in some forms:
   shows (a verb or an address word). A line made only of hidden forms
   ("موعدك مع بشرتك") is gender-neutral on the page, and that is
   acceptable only if the brief asks for neutral [judgment].
-- **Gulf spoken feminine**: Khaleeji speech marks the feminine
-  possessive with ـج in some areas (بشرتج، حياتج) [unverified]. Use it
-  only in a spoken script a Gulf woman will voice, and only after a
-  native reviewer confirms it fits the audience; written MSA or the
-  white dialect (احجزي) is the safe form for ads and pages.
+- **Gulf spoken feminine**: Khaleeji speech marks the feminine possessive with
+  ـج in some areas (بشرتج، حياتج) [unverified]. Use it only in a spoken script a
+  Gulf woman will voice, and only after the attested-usage check confirms it
+  fits the audience; written MSA or the white dialect (احجزي) is the safe form
+  for ads and pages.
 
 ## Method
 
@@ -114,6 +114,6 @@ say so in the hand-off; do not guess.
 
 ## Done when
 
-The Arabic block states its address; each line matches it; one form
-that shows is present in every line to a woman; a native Gulf reviewer
-has read it ([Arabic review](../checklists/arabic-review.md)).
+The Arabic block states its address; each line matches it; one form that shows
+is present in every line to a woman; the attested-usage check has run on it
+([Arabic review](../checklists/arabic-review.md)).

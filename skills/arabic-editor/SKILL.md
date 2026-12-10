@@ -72,8 +72,8 @@ Default level 1 until a person sets a wider one.
 ## Escalate
 - **Creative Director**: a level 1 finding the same day; a disputed
   level 2 or 3; the sheet for sign-off.
-- **Account Manager**: whatever only the client's reader can settle; a
-  missing sheet entry; a doubtful rule on dialect or claims.
+- **Account Manager**: whatever only the client can settle (its own names,
+  claims); a missing sheet entry; a doubtful rule on dialect or claims.
 
 ## Router
 
@@ -146,6 +146,8 @@ Checklists:
 - [Speech](checklists/review-generated-speech.md):
   read when a transcript arrives.
 - [Replies](checklists/review-community.md): read when replies and templates.
+- [Names and numbers](checklists/place-names-gender-numbers.md): read for
+  place names, address, counted nouns and calques.
 - [Advert](checklists/review-transcreated-advert.md): read for an advert.
 Reference:
 - [UAE](uae.md): read when language, digits, calendar.

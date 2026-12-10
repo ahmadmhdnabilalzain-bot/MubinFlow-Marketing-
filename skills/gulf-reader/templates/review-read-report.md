@@ -13,7 +13,7 @@ Language Editor. Build it with [read a piece](../playbooks/read-a-piece.md).
 - Sheet: <arabic-brand-sheet version, or "none signed off">
 - Reader: <who, where, device, mood>
 - Countries in the buy: <list>
-- Verdict: passed | failed | unsure
+- Verdict: passed | passed with fixes | failed | unsure
 - Limits: <what this read cannot know; one line>
 - Release: <"a person releases this line" for a launch, legal,
   religious or royal line; otherwise "none beyond the gate">

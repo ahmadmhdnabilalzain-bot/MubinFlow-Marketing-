@@ -223,8 +223,8 @@ in the cover note. File: `prepare-print-files.md`
 When are Arabic fonts outlined in a print file?
 
 Expected answer: Only after the text is final and shaped in an engine
-that joins letters, with a live copy kept; an Arabic reader signs the
-PDF. File: `prepare-print-files.md`
+that joins letters, with a live copy kept; the attested-usage check passes the
+PDF text. File: `prepare-print-files.md`
 
 ### Q31
 What UAE printer behaviour with spot colours does the pack cite?

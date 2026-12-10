@@ -137,5 +137,5 @@ quote".
 - Variants: A question, B result plus time ("Cool again in two
   hours"), C contrast. Metric: hook rate on 3-second views, same
   audience, same length band; one variable, the form.
-- Arabic: "بارد من جديد؟" is checked by a native reader; the household
-  address needs no gendered verb.
+- Arabic: "بارد من جديد؟" passes the attested-usage check; the household address
+  needs no gendered verb.

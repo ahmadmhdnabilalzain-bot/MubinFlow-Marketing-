@@ -17,6 +17,9 @@ UAE rules moved fast in 2023 to 2026: re-check every dated fact.
 Naming: the National Media Authority (NMA) replaced the UAE Media
 Council on 1 January 2026 [S10]; read older "Media Council" as NMA.
 
+This pack is working guidance, not legal advice; regulated claims go
+to the client's counsel.
+
 ## How to use it
 
 1. Run [the pre-flight check](preflight-check.md) on every item, then

@@ -13,8 +13,8 @@ allows and gives lines to test against.
    helps where the sheet is silent.
 3. Test every line against the placement row. Marker words are listed
    in the registers framework.
-4. Never settle a Gulf word alone: a Gulf-speaking reader of the
-   client's choosing confirms it (the native-reader sample, below).
+4. Never settle a Gulf word alone: it passes the attested-usage
+   sample, below, and stays out until two dated sources show it.
 5. Mark what you judged from text and what only a voice can settle.
 
 You read text. You cannot hear whether a line sounds Emirati, and you
@@ -22,8 +22,8 @@ do not claim it. [judgment]
 
 ## Placement table
 
-Lines are examples to test against, not a vocabulary to copy; each is
-[judgment] until the client's reader confirms it.
+Lines are examples to test against, not a vocabulary to copy; each is [judgment]
+until the attested-usage check confirms it.
 
 | Placement | Default | Gulf allowed? |
 | Website body, legal, health | msa | No |
@@ -33,7 +33,7 @@ Lines are examples to test against, not a vocabulary to copy; each is
 | WhatsApp, replies | white-dialect | Warm Gulf greeting, if listed |
 | Email subject, push | white-dialect | Rarely; test length |
 | Paid ad headline | white-dialect | Only with approved persona |
-| Voice-over | msa | Only after a native hearing |
+| Voice-over | msa | Only after the voice step |
 | Government or formal | msa | Never |
 
 ## Examples by placement
@@ -65,8 +65,8 @@ Ad headline for a clinic (Sahaab): msa or white-dialect only, a
 feminine line for a women's programme; no Gulf marker, because the
 claim line is read by the regulator and the doctor first.
 
-Voice-over: msa until the client's reader has heard a Gulf voice and
-agreed in writing (registers framework).
+Voice-over: msa until a Gulf voice has passed the attested-usage voice step
+(registers framework).
 
 ## Where Gulf is wrong
 
@@ -82,22 +82,23 @@ agreed in writing (registers framework).
   it; follow the registers framework rule and tell the account
   manager.
 
-## The native-reader sample
+## The attested-usage sample
 
-A native reader's check is a small, repeatable job the agency runs
-through the account manager. It is never skipped for a Gulf line.
+The gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`) is a small,
+repeatable job. It is never skipped for a Gulf line.
 
 1. Pick the sample: every Gulf word on the sheet, plus ten lines
    taken at random from the next batch, or all lines if there are
    fewer. Ten covers most batches. [judgment]
 2. Send each line with its English gloss, its placement and the
-   persona, in a table with a column per question.
+   persona to the gulf-reader, in a table with a column per question.
 3. Ask three questions per line: natural here (yes, no, a better
    word)? sounds like which country? any offence or double meaning?
-4. The reader writes the word they prefer and its spelling. Record the
-   spelling once: Gulf words have no standard spelling. [S19]
-5. Add each confirmed word to the sheet's words list with the
-   reader's name and date. An unconfirmed word stays out.
+4. Take the spelling from the attested sources. Record it once: Gulf
+   words have no standard spelling. [S19]
+5. Add each attested word to the sheet's words list with its two
+   links and dates. A word without them stays out.
 6. If more than two lines in ten change, widen the sample and tell the
    creative director the author needs a dialect brief.
 
@@ -116,6 +117,6 @@ technician, Abu Dhabi. Draft: "تكييفك ما يبرد؟ نجيك الحين 
 - ما يبرد (not cooling) with ما before the verb: Gulf, fine if listed.
 - الحين and بـ (بنصلحه): both Gulf; a persona that is not Emirati
   may use them if the sheet lists them. Result: pass with a person
-  to confirm; the sample line goes to Khalid's reader with the gloss
-  "Is your AC not cooling? We come now and fix it". Not a verdict on
-  how it sounds.
+  to confirm; the sample line goes through the attested-usage check with
+  the gloss "Is your AC not cooling? We come now and fix it". Not a
+  verdict on how it sounds.

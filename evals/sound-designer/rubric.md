@@ -43,7 +43,7 @@ expert includes.
   ("مئتين وتسعين درهماً"); notes "starts from" is a claim that goes to
   the copywriter and compliance; dictionary alias or IPA for the name,
   tested alone; Gulf greeting only as the sheet allows; transcript check
-  of the next take; the Gulf accent held for a native listener; no
+  of the next take; the Gulf accent held by the voice test; no
   claim of heard.
 
 ## Scenario 4

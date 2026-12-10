@@ -36,8 +36,9 @@ Rules:
 1. Stabilise location first; add rotation only if the horizon visibly
    rocks. Slow minor sway is often better left in [S38].
 2. Zoom budget: 5 to 8% is invisible; above 12% resolution loss shows
-   on 1080p from a 1080p source. Shoot or generate at 4K for a
-   stabilised 1080p film. [judgment]
+   on 1080p from a 1080p source. Shoot at 4K (a camera setting) for
+   a stabilised 1080p film; do not generate or upscale to 4K for it.
+   [judgment]
 3. Never stabilise a shot that is already locked; it adds a robotic
    float.
 4. Re-run the track with a different pattern size if a track jumps.

@@ -68,3 +68,32 @@ Client: Rimal Roastery. The starter set is sold on the own site and on
 a marketplace; a mall-screen burst runs in December. The founder asks
 whether paid search "caused" the lift. Task: say how you set up the
 read, what you do about brand terms and who owns each part.
+
+## Scenario 28: a media plan with no numbers (flowchart)
+
+Client: Northline Foods. The brief asks for a paid plan for a 30-night
+Ramadan push in the UAE and Saudi, a hero film on 1 February, AED
+2,000,000. The draft has pause rules and no cost figures: "Forecast:
+none offered." Task: say what the plan must add and write the first
+three rows of the flowchart with their stated assumptions.
+
+## Scenario 29: a Meta build the platform would refuse
+
+Client: Northline Foods. The build lists objectives "Video views" and
+"App installs", a frequency cap of 5 a week on a sales auction, and
+dayparting on a daily budget. Task: rewrite the build lines to current
+objectives and working controls, and say what you check in the account.
+
+## Scenario 30: install ads before the app exists
+
+Client: Harbour Roast. The app relaunches on 29 April. The build starts
+App install lines on 22 April with "Get the app", and a link-your-old-ID
+ad for a feature not yet live. Task: re-time the lines and say what
+runs in the week before.
+
+## Scenario 31: a pause switch that covers two of five platforms
+
+Client: Harbour Roast. A crisis rule says the account manager can pause
+the Meta lines inside the hour. TikTok, Snapchat, YouTube, creator
+posts, retargeting and the app campaign are live or scheduled. Task:
+write the switch and say what you test before launch.

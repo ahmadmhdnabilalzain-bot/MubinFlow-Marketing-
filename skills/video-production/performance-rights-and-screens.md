@@ -96,9 +96,10 @@ languages).
   end-card buttons mirror; keep numbers and Latin brand names in
   their direction and check them by eye (see
   [captions.md](captions.md)).
-- **Register**: Modern Standard Arabic suited to the Gulf unless the
-  concept calls for Khaleeji dialect; a native reader approves each
-  line. A creator's own dialect is a strength, not an error to fix.
+- **Register**: Modern Standard Arabic suited to the Gulf unless the concept
+  calls for Khaleeji dialect; each line passes the gulf-reader's attested-usage
+  check (`../gulf-reader/frameworks/attested-usage.md`). A creator's own dialect
+  is a strength, not an error to fix.
 - **Faces and settings** the audience recognises (family, majlis,
   Friday gatherings, Ramadan evenings) carry more than a translated
   line over a foreign set [judgment]. Calendar and taboos are in

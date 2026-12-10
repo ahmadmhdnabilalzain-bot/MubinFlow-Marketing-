@@ -98,6 +98,8 @@ The owner's automation: edit generated shots into the film, finish, submit.
 
 Playbooks:
 
+- [Film brief](playbooks/write-a-film-brief.md): read to write or return
+  a brief with timecodes, voice sync, sound and a shot list.
 - [Take in the assets](playbooks/take-in-the-assets.md): read on arrival.
 - [Choose takes](playbooks/choose-takes.md): read for several attempts.
 - [Build the rough cut](playbooks/build-the-rough-cut.md): read to cut.
@@ -106,6 +108,8 @@ Playbooks:
   when a film has a voice or a track.
 - [Words and captions](playbooks/words-and-captions.md): read for text.
 - [Versions and cover](playbooks/versions-and-cover.md): read per platform.
+- [Cut for continuity](playbooks/cut-for-continuity.md): read for a
+  film of several generated shots with returning people, products, places.
 - [Hide or expose a fault](playbooks/hide-generated-faults.md): read
   when a shot has a fault.
 - [One source, many angles](playbooks/one-source-many-angles.md): read
@@ -133,6 +137,7 @@ Playbooks:
 
 Frameworks:
 
+- [Film brief page](frameworks/film-brief-structure.md): read to fill one.
 - [Structure](frameworks/short-film-structure.md): read for the hook,
   the turns and the end.
 - [Pace](frameworks/pace-by-platform.md): read to set shot length.

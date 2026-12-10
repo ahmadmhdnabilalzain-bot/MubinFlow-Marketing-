@@ -39,8 +39,8 @@ Arabic that must have depth (extruded or beveled) is the one exception:
 shape it with a shaping engine and build curves, as tested in
 three-d-arabic-text.md; the Arabic editor still reviews every frame.
 
-Done when the layer is a picture, the Arabic reviewer has said
-"person to confirm: done", and no Blender text object carries
+Done when the layer is a picture, the Arabic editor has passed the frame and the
+attested-usage check has run on its words, and no Blender text object carries
 Arabic.
 
 ## Layout and motion in right-to-left films

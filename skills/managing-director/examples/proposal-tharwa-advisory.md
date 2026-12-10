@@ -52,8 +52,9 @@ Diagnostic or phase 0: set-up in weeks 1 to 3 for a fixed fee of AED
 12,000: tracking plan, CRM clean-up, lead definition, landing page.
 Service levels: reply in 1 business day; report on the fifth working
 day of each month.
-Languages: English; Arabic only on request, priced separately and
-checked by a native Arabic reviewer.
+Languages: English; Arabic only on request, priced separately and checked by the
+gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`).
 
 ## Assumptions
 Access and assets: LinkedIn, CRM and website access within five working

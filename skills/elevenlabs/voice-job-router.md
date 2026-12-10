@@ -55,9 +55,9 @@ the app or the API, and the agent writes the job sheet. Facts are in
 
 ## Output
 
-A job sheet: tool, source file and duration, target voice and consent
-reference, languages, expected cost, who runs it, and the listen
-check by a native speaker for Arabic.
+A job sheet: tool, source file and duration, target voice and consent reference,
+languages, expected cost, who runs it, and the attested-usage voice step for
+Arabic.
 
 Guidance for marketers, not legal advice; confirm with counsel before
 acting.

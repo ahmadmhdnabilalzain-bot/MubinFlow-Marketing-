@@ -87,7 +87,7 @@ standards, and answer to the Board or owner for all four**.
   agents that produce client work, and testing them against a standard.
 * **Arabic and GCC cultural leadership:** Leading with Arabic-English
   fluency, relationship-first etiquette, Ramadan and national-day
-  rhythms, and native review of tone for Arabic-speaking audiences.
+  rhythms, and attested-usage review of tone for Arabic-speaking audiences.
 
 ### Sources
 * Managing Director, digital agency (Dubai, LinkedIn job 4496282088):

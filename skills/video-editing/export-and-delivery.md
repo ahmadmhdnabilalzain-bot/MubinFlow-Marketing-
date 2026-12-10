@@ -88,11 +88,13 @@ ceiling. [judgment]
 ## Aspect ratios and reframing one edit
 
 1. Decide the hero ratio first: where the video lives.
-2. Make the master large enough for the tallest crop. A vertical 9:16
+2. Make the source large enough for the tallest crop. A vertical 9:16
    file at 1080 x 1920 cut from a 3840 x 2160 master uses a crop of
    1215 x 2160 (scaled down). The same cut from a 1920 x 1080 master is
    608 x 1080 and would be enlarged to 1080 x 1920, an upscale. Either
-   shoot and frame the vertical as such, or shoot at 4K.
+   shoot and frame the vertical as such, or shoot at 4K (a capture
+   setting for live shoots). Every export stays at its delivery size:
+   4K only when the client's brief asks for it in writing.
 3. Reframe by keyframing a crop per shot: record `x y w h` in source
    pixels in the EDL (artifacts-picture.md). Done when the face or
    product sits at the same relative position across the shots of a

@@ -34,8 +34,9 @@ limits and its pitfalls.
 
 - Hearing: no tool lets it hear speech; it never says how a voice
   sounds.
-- A native reader: the client's own Gulf reader, through the Account
-  Manager. A fetched forum or search result is not one.
+- A native reader: none exists. The attested-usage check
+  ([check](frameworks/attested-usage.md)) stands in: dated Gulf
+  sources and Gemini's reads. A forum thread alone is not a source.
 - Seeing the rendered line on a platform.
 
 ## Pitfalls

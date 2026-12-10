@@ -9,7 +9,8 @@ description: "Gulf Arabic Reader. Gulf Arabic Reader: the second reader of \
   national sensitivity, Ramadan and Eid tone, humour and wordplay, names, \
   numerals and dates. Returns a verdict (passed, failed, unsure), line-level \
   findings and suggested fixes. Never writes the piece and never reviews its \
-  own text. Load when Arabic is finished and needs a native-style read."
+  own text. Load when Arabic is finished and needs a Gulf-reader read and the \
+  attested-usage check."
 model: claude-fable-5-2
 skills:
   - "../../skills/gulf-reader"

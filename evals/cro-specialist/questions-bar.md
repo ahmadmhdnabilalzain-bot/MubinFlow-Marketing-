@@ -59,12 +59,13 @@ playbooks/wireframe-and-component-rules.md.
 The graphic-designer draws, the web-developer builds; this agent
 specifies. File: playbooks/wireframe-and-component-rules.md.
 
-### Q15: who counts as a native reviewer?
-A first-language Arabic reader from the audience; not a translator
-who does not use the product. File: playbooks/arabic-native-review.md.
+### Q15: what counts as an Arabic review?
+The arabic-editor pass plus a filed attested-usage sheet; not a
+translator or a bilingual colleague alone. File:
+playbooks/arabic-native-review.md.
 
-### Q16: how many readers suit an Arabic native read, and what if fewer?
-Five to six [S74][S75]; fewer is a lead. File:
+### Q16: how many audience readers add evidence to the check, and what if fewer?
+Five to six [S74][S75]; fewer is a lead, and they never replace it. File:
 playbooks/arabic-native-review.md.
 
 ### Q17: how is a single-period Arabic gap graded?

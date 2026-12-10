@@ -20,7 +20,7 @@ voice rights that are cleared before air**.
   input, setting, mix, edit.
 * **Gulf and standard Arabic speech:** Setting register per brand sheet
   (Gulf, white dialect, MSA), numbers written as spoken, pronunciation
-  keys, and a native listener before a Saudi or Egyptian audience.
+  keys, and a voice test before a Saudi or Egyptian audience.
 * **Arabic dubbing and lip-sync:** Timing Arabic against English slots,
   on-camera lines graded by frame, an M&E track kept, the Arabic editor
   signing every spoken line, name and number.

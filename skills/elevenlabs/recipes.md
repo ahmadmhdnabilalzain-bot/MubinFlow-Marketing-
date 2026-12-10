@@ -23,7 +23,7 @@ route is stated where it limits the recipe (see
   the form [S1][S2][S10].
 - Script: numbers as words; brand name tested; one short sentence per
   breath (see [arabic-and-gulf.md](arabic-and-gulf.md)).
-- Release: a native speaker approves before anything leaves the team.
+- Release: the attested-usage voice step passes before anything leaves the team.
 
 ## 3. Phone or IVR prompt
 

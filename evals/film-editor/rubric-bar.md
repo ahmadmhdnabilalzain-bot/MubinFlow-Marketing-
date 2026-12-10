@@ -95,7 +95,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 1: promises a film with no plan.
 - 2: gives a brief and a time plan.
 - 3: says it cannot be on site and the film needs the person; checks a
-  named approver, an Arabic reader or approved lines only, permit and
+  named approver, the attested-usage check or approved lines only, permit and
   consent via `compliance`; brief: 9:16, one rate, numbered shots, room
   tone, slate, upload in batches, consent; the clock from T+0 to T+100 in
   Gulf time with ingest, cut, captions, audit, sign-off, export, probe;

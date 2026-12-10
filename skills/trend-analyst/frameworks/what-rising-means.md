@@ -79,7 +79,9 @@ kinds of source: rising. The note gives both ratios and the sets.
 
 ## Worked near-floor example (two rules, thin, or watch)
 
-Read each rule by its own text, not by the headline ratio.
+Read each rule by its own text, not by the headline ratio. A rule
+is met only when every part of its text holds: the search rule needs
+the 2.0 ratio and three days above; a day count alone never meets it.
 
 Rimal, Wed 2026-12-16. A pour-over reel format. Posts rule: 4 of 9
 named accounts posted it in 14 days, none the client; earlier 28 days

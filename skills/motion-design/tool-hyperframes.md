@@ -249,6 +249,8 @@ gradient, a colour patch); method in `docs/research/s3-toolbox.md`.
   intermediate grey levels and text from 194 to 202: barely visible at 4x
   zoom, for 12.6 s against 7.1 s. Spend it on WebGL and canvas content
   ([tool-canvas-svg-webgl.md](tool-canvas-svg-webgl.md)), not on CSS.
+  The 2x file is a step, not the deliverable: deliver 1080 x 1920 unless
+  the client's brief asks for 4K in writing.
 - **Colour management.** HyperFrames writes `yuv420p`, limited range,
   BT.709 primaries, transfer and matrix: the only tool here that tags its
   output. A custom `-vf` re-encode must keep the tags

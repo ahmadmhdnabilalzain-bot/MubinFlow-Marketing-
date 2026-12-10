@@ -22,6 +22,8 @@ the store itself. Page variants are in
   must not run longer than 31 days. [S6]
 - Media: card in landscape 16:9 (1920 x 1080 or 3840 x 2160); detail
   in portrait 9:16 (1080 x 1920 or 2160 x 3840); up to 500 MB. [S7]
+  Make 1920 x 1080 and 1080 x 1920; the larger pair only when the
+  client's brief asks for 4K in writing.
 - Events are submitted for review separately from a new app version.
   [S11]
 

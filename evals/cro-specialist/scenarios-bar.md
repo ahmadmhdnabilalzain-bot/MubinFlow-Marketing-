@@ -39,7 +39,7 @@ graphic-designer asks what to draw. The client has a component
 library with a button, a form field and a testimonial card. Deliver
 the wireframe and component rules outline and name who does what.
 
-## Scenario 22: native Arabic review and an Arabic claim
+## Scenario 22: attested-usage review and an Arabic claim
 
 Tharwa Advisory's agency produced an Arabic version of the corporate
 tax page by machine translation, checked by a bilingual account

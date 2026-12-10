@@ -67,3 +67,14 @@ fails on evidence; items marked (M) must pass.
 - [ ] Next actions have owner, date and metric.
 
 Result: approved / approved with changes / returned. Reviewer and date.
+
+## Added from the judges' findings
+
+- [ ] Plan has a flowchart: weeks, markets, CPM assumptions with
+      source and date, reach and frequency targets.
+- [ ] Meta objectives are current; every control exists for its
+      objective (PPC pack, Meta settings).
+- [ ] A holdout, geo split or lift design with owner and date.
+- [ ] One pause switch lists every platform; paid starts follow the
+      launch they support (PPC pack, pause and start).
+- [ ] [Tie-out](tie-out.md) passed.

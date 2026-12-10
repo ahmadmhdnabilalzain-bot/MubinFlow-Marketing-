@@ -2,12 +2,11 @@
 
 Verified: 2026-12-10
 
-Read when writing, reviewing or briefing Arabic copy, voiceover or
-creator scripts for Saudi audiences. No official source covers this
-topic: everything below is practitioner judgement, and Saudi-specific
-wording must be checked by a native Saudi reviewer before release
-[judgment]. For UAE language choice see
-[uae-market languages](../uae-market/SKILL.md).
+Read when writing, reviewing or briefing Arabic copy, voiceover or creator
+scripts for Saudi audiences. No official source covers this topic: everything
+below is practitioner judgement, and Saudi-specific wording must pass the
+attested-usage check for a Saudi reader before release [judgment]. For UAE
+language choice see [uae-market languages](../uae-market/SKILL.md).
 
 ## The map [judgment]
 
@@ -45,8 +44,8 @@ wording must be checked by a native Saudi reviewer before release
 
 ## Example word choices to test with a reviewer [unverified]
 
-The differences below are common claims and must be confirmed by a
-native reviewer before use. Present them as a test list, not a guide.
+The differences below are common claims and must be attested in two dated Saudi
+public sources before use. Present them as a test list, not a guide.
 
 - "What": Saudi Najdi "وش"; Hejazi "إيش"; Emirati "شو".
 - "I want": Najdi and Gulf forms are close; spellings vary by region.
@@ -55,7 +54,7 @@ native reviewer before use. Present them as a test list, not a guide.
 
 ## Review step
 
-Send every Saudi Arabic deliverable to the Arabic editor role and name
-the target region in the request. The reviewer returns a pass or a list
-of changes. Done when there are no changes and the region is stated in
-the file name [judgment].
+Send every Saudi Arabic deliverable to the Arabic editor role and name the
+target region in the request. The Arabic editor returns a pass or a list of
+changes. Done when there are no changes and the region is stated in the file
+name [judgment].

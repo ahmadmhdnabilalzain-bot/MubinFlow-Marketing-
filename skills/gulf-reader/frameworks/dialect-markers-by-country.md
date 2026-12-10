@@ -6,7 +6,7 @@ Read when a line carries a Gulf marker and you must say which country
 it names to a Gulf ear. A marker is a hint, not a proof: spelling is
 unfixed, speakers move between registers, and cities differ inside a
 country. [S1] No agent holds a reliable word list; this file teaches
-the reading, and the client's own Gulf reader settles any word.
+the reading, and the attested-usage check settles any word.
 
 ## What the sources support
 
@@ -20,8 +20,10 @@ the reading, and the client's own Gulf reader settles any word.
 - Gulf speech has two broad types, Bedouin and sedentary, and a
   speaker's type shows in sounds and word choice. [S1]
 - Kuwaiti reached other Arab audiences through its soap operas. [S3]
-- The Emirati negator differs by area: `مب` in the northern emirates,
-  `مش` in Abu Dhabi, `ما` on the east coast. [S2]
+- `مب` is the Emirati negator Gulf readers know best; a source says
+  it differs by area (`مش`, `ما`), but the split is unattested and both
+  blind reads call `مب` general Emirati. Use `مب` only for an Emirati
+  voice. [S2][AR1]
 - Emirati sounds `ك` as `تش` and `ج` as `ي`; the first appears in
   the writing of words like "chaif" for `كيف`. [S2][S9]
 - Omani speakers often say `ق` as `g`, and many replace `ج` with `g`;
@@ -39,8 +41,8 @@ the reading, and the client's own Gulf reader settles any word.
 
 ## A reading table (marker, shade, risk) [judgment]
 
-Each row is how a Gulf ear tends to place a marker; confirm with the
-client's reader before you say it to the author as fact.
+Each row is how a Gulf ear tends to place a marker; test it with the
+attested-usage check before you say it to the author as fact.
 
 - `وايد` (very): Emirati and Gulf-wide; also Bahraini and Qatari
   shades. Safe for the Gulf, odd in Saudi ears. [unverified]
@@ -51,8 +53,9 @@ client's reader before you say it to the author as fact.
 - `وش` (what): Najdi and Saudi; a UAE line with it reads Saudi.
   `إيش` reads Hijazi or Levantine. `شو` is Levantine and also heard
   in the UAE. [unverified]
-- `أبي` and `أبغى` (I want): Gulf shades; `أبغى` leans Saudi and
-  Kuwaiti, `أبي` leans UAE. [unverified]
+- `أبي` and `أبغى` (I want): Gulf shades; `أبغى` leans Saudi;
+  `أبي` is Kuwaiti, Bahraini and eastern Saudi; the UAE often says
+  `أبا`. Both blind reads rejected "`أبي` leans UAE". [AR1]
 - `بـ` before a verb for the future (`بسوّي`): Gulf, not Hijazi
   (`حـ`) and not Levantine (`رح`). [S8][unverified]
 - `مو` (not, before a noun): Gulf, with `مب` reading Emirati.
@@ -79,14 +82,22 @@ client's reader before you say it to the author as fact.
   Emirati National Day line using the Emirati negator) and a finding
   in a GCC reach campaign.
 
+## A Gulf word is not a typo
+
+A Gulf word that looks like an error to a spelling eye (`خلّ`, `وش`)
+is a dialect word to test against the countries in the buy and the
+sheet. Never mark it as a misspelling; mark the test, and the fix
+only if the test fails.
+
 ## Worked mini-example
 
 Line on a reel for a GCC-wide launch: `وش رايك؟ مب عاجبك؟`
 ("What do you think? Don't you like it?"). `وش` reads Saudi (Najdi),
 `مب` reads Emirati: two countries in four words. Finding level 4.
-Fix: the white-dialect `ما رأيك؟ ما أعجبك؟`, glossed "what do you
+Fix: the white-dialect `ما رأيك؟ ألم يعجبك؟`, glossed "what do you
 think? Did you not like it?"; a Gulf form only if the sheet lists it.
-Result: failed until the author picks one voice.
+Result: passed with fixes (one level 4, the voice mix) until the
+author picks one voice.
 
-Guidance for marketers, not a linguistic authority; confirm dialect
-words with the client's own Gulf reader.
+Guidance for marketers, not a linguistic authority; test dialect
+words with the attested-usage check.

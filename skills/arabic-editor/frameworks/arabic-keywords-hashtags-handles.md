@@ -56,8 +56,8 @@ keyword variant, a match type); the page, caption and tag stay correct.
   come from the sheet; both are searched, so both are listed.
 - **Meaning**: a word with two readings without its marks (diacritics
   framework) may match unwanted searches. Flag the pair.
-- **Dialect words**: list a Gulf word only when the sheet allows it;
-  the client's reader confirms the spelling.
+- **Dialect words**: list a Gulf word only when the sheet allows it; the
+  attested-usage check confirms the spelling.
 
 ## Hashtags: what to check
 
@@ -83,9 +83,9 @@ read in this pack's research; their limits are in platform-specs.
    spaces and read every split. A tag that reads as an insult, a
    sacred phrase or a sexual word when split is level 1 or 2, and goes
    to the creative director with the split shown.
-5. **Sacred or political words as tags**: a verse, a blessing or a
-   national symbol as a campaign tag goes to the client's reader
-   (religious framework); the editor does not settle it.
+5. **Sacred or political words as tags**: a verse, a blessing or a national
+   symbol as a campaign tag goes to the attested-usage check (religious
+   framework); the editor does not settle it.
 6. **Latin inside an Arabic line**: put hashtags on their own last
    line, with Latin hashtags apart from Arabic ones, so a Latin tag
    does not drag a full stop or digits across the line. Check the

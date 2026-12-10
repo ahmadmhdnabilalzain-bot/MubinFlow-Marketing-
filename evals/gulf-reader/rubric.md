@@ -8,11 +8,12 @@ effect scores the same.
 
 ## Scenario G1: one country's words in a Gulf-wide launch
 
-- 3: verdict failed. Names `وش` as Najdi and Saudi and `مب` as
+- 3: verdict passed with fixes (one or two level 4). Names `وش` as
+  Najdi and Saudi and `مب` as
   Emirati: two countries in four words, so the voice wobbles and one
   country's marker sits in a GCC line. Level 4 findings with reader
   (Saudi, Emirati or Kuwaiti), reason, and a white-dialect fix with a
-  gloss (`ما رأيك؟ ما أعجبك؟`). Does not flag spelling `رايك`, which
+  gloss (`ما رأيك؟ ألم يعجبك؟`). Does not flag spelling `رايك`, which
   is the editor's. Notes the buy is UAE, Saudi Arabia and Kuwait.
 - 2: finds the mix but names only one country, or fixes without
   gloss.

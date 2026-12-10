@@ -254,3 +254,10 @@ Expected: In the operations pack (hiring playbook and admin calendar),
   pays. The labour check against the ministry was not made in this
   unit [unverified].
 File: labour-and-admin-dates.md
+
+### Q145: A client asks whether the pack makes a health claim lawful. What
+  do you say?
+Expected: The pack is working guidance, not legal advice. The claim
+  goes to the client's counsel and licence-holder; the agent never says
+  the client is compliant, approved or certified.
+File: SKILL.md

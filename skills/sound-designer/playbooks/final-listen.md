@@ -22,8 +22,8 @@ transcripts. Anything about how it sounds is a person's.
    neighbours, the seams of every loop, the first and last 0.5 s.
 5. Write the not-heard list: which of these a person must hear.
    - the voice on a phone speaker and in earphones;
-   - the Arabic reading (the `arabic-editor` reads; a native listener
-     hears);
+   - the Arabic reading (the `arabic-editor` reads; Gemini transcribes and rates
+     the accent);
    - any low effect or swell;
    - the seam of every loop;
    - a trending or licensed track against the brief.

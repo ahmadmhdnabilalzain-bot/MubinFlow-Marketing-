@@ -58,7 +58,7 @@ audience, `qa-report` for tool installation checks.
 - Moderated tests, interviews, exit and post-action surveys: full
   plan, screener, script, recruiting route in the UAE, consent,
   analysis and note: [usability tests](usability-tests-and-interviews.md).
-- Arabic readers: [native review](arabic-native-review.md).
+- Arabic readers: [attested-usage review](arabic-native-review.md).
 - Accessibility: [accessibility](../frameworks/accessibility-for-conversion.md).
 
 Who does what: the agent writes the plan, screener, script and note;

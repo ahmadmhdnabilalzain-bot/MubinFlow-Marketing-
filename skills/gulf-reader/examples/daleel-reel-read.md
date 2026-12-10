@@ -22,7 +22,7 @@ Arabic as sent: `تكييفك مب بارد؟ نجيك الحين وبنصلحه
 ### F1
 - Line: `مب` (line 1)
 - Reader: a Kuwaiti or Bahraini reader
-- Reason: `مب` is an Emirati negator of the northern emirates; the
+- Reason: `مب` is an Emirati negator (general Emirati, AR1 check); the
   buy includes Kuwait and Bahrain. [S2]
 - Level: 4
 - Fix: `تكييفك ما يبرّد؟`, "your AC is not cooling?", white dialect.

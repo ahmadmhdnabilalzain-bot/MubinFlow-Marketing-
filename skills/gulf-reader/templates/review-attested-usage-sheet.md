@@ -1,0 +1,48 @@
+# Template: attested-usage sheet
+
+One sheet per piece of Arabic, built with
+[the attested-usage check](../frameworks/attested-usage.md). It is
+not a catalogued artifact: it travels with the piece. It records
+evidence; it is not a certificate. It never says a native
+speaker checked the piece.
+
+```
+# Attested-usage sheet: <piece>
+
+- Piece: <name, channel, version>
+- Buy: <countries>
+- Brief lines: <the English meaning, numbered>
+- Date and model: <date; Gemini model name from the answer>
+
+## 1. Blind reads
+- Gulf-reader read (written first): <verdict, items>
+- Gemini as Emirati: <verdict, items>
+- Gemini as Saudi: <verdict, items>
+
+## 2. Back-translation
+| Line | Arabic | Back-translation | Matches brief |
+|------|--------|------------------|---------------|
+
+## 3. Attestation
+| Phrase | Source 1 (link, date) | Source 2 (link, date) | Result |
+|--------|-----------------------|-----------------------|--------|
+Result: attested | not found, replaced | not found, plain line.
+
+## 4. Disagreements and the rule applied
+<line, what differed, which line won and why>
+
+## 5. Voice (only for audio)
+- Transcript equals script: yes | no (differences)
+- Accent for <country>: <rating>
+- Names and numbers flagged: <list or none>
+
+## Decision
+<keep | change | plain line> per line; who releases: a person under
+the release rules for a launch, legal, religious or royal line.
+```
+
+Fill-in rules:
+- Never write "native", "approved by a native" or "checked by a
+  speaker" anywhere on the sheet.
+- A link without a date does not count.
+- Keep the sheet with the piece; the Creative Director reads it.

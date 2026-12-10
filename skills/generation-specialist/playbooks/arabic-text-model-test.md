@@ -151,8 +151,9 @@ Each step ends on the condition shown.
   invented subtitles near the text.
 - **Edges:** nothing clipped by the frame or merged into the surface.
 
-A sample passes when all six hold. A sample that "looks right" and that
-no Arabic reader has read letter by letter has not been checked.
+A sample passes when all six hold. A sample that "looks right" and that no
+Gemini read-back (transcript against the target) has matched letter by letter
+has not been checked.
 
 ## Pass line [judgment]
 

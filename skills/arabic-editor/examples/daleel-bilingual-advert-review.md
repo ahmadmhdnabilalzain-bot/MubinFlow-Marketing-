@@ -28,12 +28,11 @@ levels 2 and 3 return the piece. Verdict for the Reviews line: object.
 
 ## Findings, ranked
 
-1. **Level 1, offence.** Closing line, "انشاء الله". The run-together
-   spelling reads "creation of God"; the phrase is three words,
-   "إن شاء الله". Fix: "نكون عندك اليوم إن شاء الله" (we will be with
-   you today, God willing). Evidence: spelling framework and the
-   English closing line. Ask the client's reader whether the blessing
-   fits beside a same-day promise: client's reader.
+1. **Level 1, offence.** Closing line, "انشاء الله". The run-together spelling
+   reads "creation of God"; the phrase is three words, "إن شاء الله". Fix: "نكون
+   عندك اليوم إن شاء الله" (we will be with you today, God willing). Evidence:
+   spelling framework and the English closing line. Whether the blessing fits
+   beside a same-day promise: attested-usage check.
 2. **Level 2, wrong meaning.** Body, "وصيانة وتركيب" (and maintenance
    and installation). The English offers repair only. Fix: "إصلاح
    مكيفات الهواء في اليوم نفسه". Evidence: the English body and the
@@ -71,4 +70,4 @@ levels 2 and 3 return the piece. Verdict for the Reviews line: object.
 ## Open items
 
 | Item | Owner | Due |
-| Reader: blessing beside the promise | `account-manager` | 2026-12-10 |
+| Blessing beside the promise: attested-usage | `account-manager` | 2026-12-10 |

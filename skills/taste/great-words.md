@@ -47,7 +47,7 @@ Signs:
   does not slide between them mid-line.
 - "You" (singular, plural, male or female) is chosen and held.
 - Idioms are Arabic ones, not English ones in Arabic dress.
-- A native reader finds nothing to wince at, and writes that down.
+- The attested-usage check finds nothing to wince at, and the sheet says so.
 - Numbers, brand names and Latin words sit correctly in the line.
 
 Weak, Saffron Row: «نقدم لكم تجربة طعام استثنائية تلبي جميع
@@ -55,7 +55,8 @@ Weak, Saffron Row: «نقدم لكم تجربة طعام استثنائية تل
 all your tastes). Formal, vague, a calque of a brochure line.
 Strong, Gulf register: «الطاولة جاهزة، والرز على النار.» (The
 table is ready, the rice is on the fire.) A picture, a home sound,
-no claim to prove. Mark it for native-reader confirmation.
+no claim to prove. Mark it for the gulf-reader's attested-usage check
+(`../gulf-reader/frameworks/attested-usage.md`).
 
 ## 4. The social post
 

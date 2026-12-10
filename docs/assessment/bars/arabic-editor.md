@@ -2,7 +2,7 @@
 
 A Senior Arabic Language Editor goes beyond proofreading: they **own the
 correctness, register and cultural fitness of every Arabic word the agency
-publishes**, and know what only a native ear can settle.
+publishes**, and know what only attested usage can settle.
 
 ### Language Accuracy
 * **Spelling, hamza & agreement:** Finds every slip in hamza, ta marbuta, alif

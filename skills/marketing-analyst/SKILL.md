@@ -121,6 +121,7 @@ Frameworks (domain knowledge):
 - [SQL](frameworks/sql-and-bigquery.md): read to write a query to run.
 - [List health](frameworks/list-health-and-deliverability.md): read for lists.
 - [Challenge](frameworks/stakeholder-challenge.md): read for an unproven claim.
+- [Report complete](frameworks/report-completeness.md): read to write one.
 
 Templates and examples (read the one for the output you write):
 - [Plan](templates/measurement-plan.md),

@@ -36,9 +36,9 @@ feeds are in [product feeds](product-feeds.md).
 - Say what the product does for the buyer in the first sentence.
 - Use the shopper's words from reviews and search queries.
 - One idea per bullet; no all-caps; no unverifiable superlatives.
-- Arabic copy is written for the product, not translated word by
-  word; check names, units (grams, millilitres) and tone with a
-  native reader.
+- Arabic copy is written for the product, not translated word by word; check
+  names, units (grams, millilitres) and tone through the gulf-reader's
+  attested-usage check (`../gulf-reader/frameworks/attested-usage.md`).
 
 ## Structured data
 

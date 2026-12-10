@@ -37,17 +37,15 @@ Inputs: `brand-guidelines` or `creative-direction` (if they exist),
    [specificity and proof](../frameworks/specificity-proof-claims.md));
    objection answers; the words we use and the words we avoid.
    Done when each pillar has a proof or is marked "needs proof".
-7. **Add the Arabic voice.** Decide the register (MSA, light Khaleeji,
-   or a mix by channel), address form (formal plural or singular),
-   and which English terms stay Latin. Write the three traits in
-   Arabic, in Arabic, not from the English. See
-   [Arabic craft](../frameworks/arabic-craft.md). Choose the Arabic form
-   of address once for the client, with the
-   reason: masculine singular as the mixed-audience default, plural
-   for a community voice, or neutral nouns where both genders are
-   addressed; every example and template for that client then obeys
-   it. Done when a Gulf reader reviewer confirms they sound like one
-   brand.
+7. **Add the Arabic voice.** Decide the register (MSA, light Khaleeji, or a mix
+   by channel), address form (formal plural or singular), and which English
+   terms stay Latin. Write the three traits in Arabic, in Arabic, not from the
+   English. See [Arabic craft](../frameworks/arabic-craft.md). Choose the Arabic
+   form of address once for the client, with the reason: masculine singular as
+   the mixed-audience default, plural for a community voice, or neutral nouns
+   where both genders are addressed; every example and template for that client
+   then obeys it. Done when the attested-usage check shows each trait line in
+   real Gulf use and the two reads agree they sound like one brand.
 8. **Test it.** Write the same three messages (a launch post, an
    apology, a price rise) in the voice; give them to the Creative
    Director with the brand name masked. Done when they can say whose

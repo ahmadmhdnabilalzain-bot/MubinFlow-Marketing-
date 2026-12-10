@@ -14,7 +14,7 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
   names the next step; builds a microcopy inventory with evidence;
   about 1,000 orders a month cannot read a wording test in weeks, so
   reads before and after with its limit; Arabic written natively and
-  sent to the arabic-editor and a native check; copywriter owns final
+  sent to the arabic-editor and the attested-usage check; copywriter owns final
   brand wording; no figure for the lift.
   Files: frameworks/microcopy-and-ux-writing.md.
 
@@ -61,18 +61,18 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
   developer's jobs, never does them; open questions with an owner.
   Files: playbooks/wireframe-and-component-rules.md.
 
-## Scenario 22: native Arabic review and an Arabic claim
+## Scenario 22: attested-usage review and an Arabic claim
 
 - 0: quotes an Arabic uplift figure or ships the machine text.
 - 1: says "get it reviewed".
 - 2: asks for the arabic-editor.
 - 3 senior tells: no figure exists; own data only; defects first (the
   name field rejecting Arabic letters, bidi); the arabic-editor reviews
-  language; a native reader from the audience reads the live page on a
-  phone; five to six readers [S74][S75] or "lead"; a bilingual account
-  manager is not a native review; writes "native review not done"
-  if absent; log entry with grade, segment, limit; Arabic compared
-  with Arabic on matching device and source.
+  language; the attested-usage check runs on the live page text; audience
+  readers, if supplied, five to six [S74][S75] or "lead", add evidence only;
+  a bilingual account manager is not a review; writes "attested-usage
+  check not done" if absent; log entry with grade, segment, limit; Arabic
+  compared with Arabic on matching device and source.
   Files: playbooks/arabic-native-review.md.
 
 ## Scenario 23: a research round for a checkout that loses people
@@ -82,8 +82,9 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
 - 2: proposes five tests and a survey.
 - 3 senior tells: question and decision first; staff are not
   participants [S103]; screener; think-aloud on a phone with five to
-  six per group, Arabic round with a native host [S102][S74]; tasks
-  with success rules; a person recruits, hosts and records, the agent
+  six per group, Arabic round script through the attested-usage check
+  [S102][S74]; tasks with success rules; a person recruits, hosts and records,
+  the agent
   contacts no one; consent and no card details recorded; incentive
   set by the client; severity and counts in the note; triangulate
   with recordings and the funnel; exit question on the payment step.
@@ -111,7 +112,7 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
 - 3 senior tells: Arabic 3.1 to 3.4 is a gap inside the client's
   own log, one fix, same source mix, grade C or B at best; never
   copied to another client as a rule; the figure for the proposal is
-  not allowed; proposes a matched native-reviewed test if traffic
+  not allowed; proposes a matched attested-usage-checked test if traffic
   allows or a before-and-after with its limit; updates the log.
   Files: playbooks/arabic-native-review.md;
   frameworks/arabic-rtl-evidence.md.

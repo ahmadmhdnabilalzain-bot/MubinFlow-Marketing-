@@ -6,8 +6,8 @@ reasons. Escalate any "yes" under Escalate to the managing director.
 
 ## Language
 
-- [ ] Arabic written natively and read by a native speaker, name on
-  file.
+- [ ] Arabic written in Arabic, not translated, and put through the
+      attested-usage check, sheet on file.
 - [ ] No joke, idiom or pun translated from English.
 - [ ] Register fits the audience (Modern Standard or Khaleeji).
 - [ ] English transliteration of the brand name is fixed and used

@@ -45,8 +45,8 @@ evidence; a fail blocks sending.
       agency cannot show today.
 - [ ] Regulated-sector claims have a named reviewer.
 - [ ] AI-use statement and release level agreed.
-- [ ] Spelling British; Arabic text, if any, checked by a native
-      reviewer.
+- [ ] Spelling British; Arabic text, if any, passes the gulf-reader's
+      attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
 
 ## Send
 

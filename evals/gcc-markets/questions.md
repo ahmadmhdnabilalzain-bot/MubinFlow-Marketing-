@@ -125,7 +125,7 @@ File: saudi-calendar.md
 What is the risk of writing Saudi copy in Emirati dialect?
 
 Expected: Sounds foreign or comic in Riyadh or Jeddah; use white
-dialect or a Saudi reviewer.
+dialect or Saudi wording attested in Saudi sources.
 File: saudi-language.md
 
 ### Q19

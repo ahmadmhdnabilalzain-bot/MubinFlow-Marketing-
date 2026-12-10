@@ -76,7 +76,9 @@ when a TikTok caption has to work as search text.
   all three in the app search bar and log the autocomplete
   suggestions [judgment].
 - Three to five tags is a norm from secondary guides, not a rule
-  [unverified].
+  [unverified]. The agency adopts it as its working rule for
+  Instagram and TikTok [judgment]; the Instagram ceiling is 30
+  [S38].
 
 Guidance for marketers, not legal advice; confirm with the platform
 before acting.

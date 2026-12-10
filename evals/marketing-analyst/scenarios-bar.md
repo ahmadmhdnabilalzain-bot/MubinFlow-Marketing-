@@ -53,3 +53,26 @@ each not see, and how do you size response without claiming cause?
 Write the validation script for the booking page: who runs it, what
 they send back and what proves each event fires once with the right
 value.
+
+## Scenario B9: the report that skips the brief's KPIs (Northline)
+
+Client: Northline Foods. The brief lists six KPIs across the UAE and
+Saudi. The draft first-month report gives platform views, clicks and
+one blended return, with a split by platform only. Task: rebuild its
+table and say what is added or marked not known.
+
+## Scenario B10: "slightly ahead" (Harbour Roast)
+
+Client: Harbour Roast. The plan paces 78 per cent of AED 1,200,000 by
+26 May. The report says AED 836,000 spent, 70 per cent, "slightly
+ahead", and grades itself "on track" against its own model. Task: word
+the pacing line and say what else changes.
+
+## Scenario B11: the break-even test never reported (Harbour Roast)
+
+Client: Harbour Roast. The plan says: if cost per incremental
+transaction is above AED 25.8 after week 8, shift 20 per cent. The
+report gives cost per install and cost per member, and asks to move
+AED 60,000 using the average cost of Google's app campaign. Task:
+write the section the report needs, and the minimum sample for
+the five-versus-one creator test.

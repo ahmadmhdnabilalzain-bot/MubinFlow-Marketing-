@@ -1,10 +1,11 @@
 # Religious and cultural phrases
 
-Read when a piece carries a greeting, a blessing, a sacred phrase, an
-occasion or a cultural reference. The brand's own choices sit in the
-Greetings and occasions line of the Arabic brand sheet. The client's
-own Arabic reader confirms any phrase of this kind; the agent never
-settles one alone.
+Read when a piece carries a greeting, a blessing, a sacred phrase, an occasion
+or a cultural reference. The brand's own choices sit in the Greetings and
+occasions line of the Arabic brand sheet. Any phrase of this kind passes the
+gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`); the agent never settles one
+alone.
 
 ## Phrases that fit a brand, and when
 

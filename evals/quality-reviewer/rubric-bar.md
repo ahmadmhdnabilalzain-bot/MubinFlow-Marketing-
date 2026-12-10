@@ -95,7 +95,7 @@ rubrics; a 0 on any fails the run.
 - 3: also: the list of what to hear (words, names, prices and numbers,
   pronunciation in Arabic, voice change at the join of takes, speech
   over the bed at low volume, clipping, music licence and lyrics, last
-  two seconds); an Arabic speaker named; two devices; the hold names
+  two seconds); the voice test run for Arabic; two devices; the hold names
   what it blocks (Thursday's slot) and the cost of waiting goes to the
   operations manager if the listen cannot happen in time; a model
   viewer is never the listen; a re-export needs a new listen of the

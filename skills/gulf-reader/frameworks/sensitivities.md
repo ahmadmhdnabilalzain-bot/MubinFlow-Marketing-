@@ -47,8 +47,8 @@ and societal values. [S15]
 
 1. Quote the line, name the area and the reader who reacts.
 2. Rank it level 1 on the editor's scale; message the Creative
-   Director the same day; the client's own Gulf reader sees it
-   before release, through the Account Manager.
+   Director the same day; a person releases it; the
+   attested-usage check runs first and is no release.
 3. Suggest a plain neutral line that keeps the commercial point.
 4. Never write the sacred or royal wording yourself: name the
    authority (the client's religious adviser, the protocol office)

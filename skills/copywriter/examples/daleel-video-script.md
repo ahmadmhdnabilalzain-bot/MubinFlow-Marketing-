@@ -178,13 +178,13 @@ The case is in the `creative-brief`; each row adds the hook as written.
   the pain hook is too negative.
 
 ## Self-check
-- Pre-handoff checklist: passed except the native Arabic read-aloud and
-  the two claims marked needs document.
+- Pre-handoff checklist: passed except the attested-usage voice step and the two
+  claims marked needs document.
 
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Native Arabic read-aloud by the voice talent | `account-manager` | - |
+| Attested-usage voice step on the generated audio | `account-manager` | - |
 | Confirm call-first and the two-hour window | Khalid, owner | 2026-12-13 |
 | Choose V1 or V2 as the lead | `creative-director` | - |
 

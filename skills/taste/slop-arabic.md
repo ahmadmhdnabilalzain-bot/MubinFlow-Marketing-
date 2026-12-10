@@ -1,8 +1,9 @@
 # Arabic writing slop
 
 For copy written in Arabic or translated into it. These tells come
-from our own practice and need a native reader to confirm; Arabic
-humanising is a small field and no published list covers Gulf copy.
+from our own practice and need the gulf-reader's attested-usage check
+(`../gulf-reader/frameworks/attested-usage.md`) to confirm; Arabic humanising is
+a small field and no published list covers Gulf copy.
 [S8][judgment] Read the brief for the register first: Gulf dialect,
 formal Arabic or a mix. Never mix inside one line without a reason.
 
@@ -12,8 +13,9 @@ formal Arabic or a mix. Never mix inside one line without a reason.
   like a press notice). Fix: rewrite in the briefed voice; keep
   formal Arabic for legal lines and for pan-Arab reach if briefed.
 - Tell: dialect pasted from another region (Egyptian or Levantine
-  words in Gulf copy). Fix: use the word a Gulf speaker says; ask
-  the native reader.
+  words in Gulf copy). Fix: use the word Gulf sources attest; run the
+  gulf-reader's attested-usage check
+  (`../gulf-reader/frameworks/attested-usage.md`).
 - Tell: a switch of register between headline and body. Fix: choose
   one and hold it.
 
@@ -60,17 +62,19 @@ formal Arabic or a mix. Never mix inside one line without a reason.
 - Tell: "you" shifts between singular and plural, male and female.
   Fix: choose per the brief.
 
-## The native-reader note
+## The attested-usage note
 
-Every Arabic piece carries a note from the Arabic editor or Gulf
-reader: register read as, what was changed, what still worries them.
-No note, no hand-off. Done when the note names a person role, not
-only "checked".
+Every Arabic piece carries a note from the Arabic editor or Gulf reader:
+register read as, what was changed, what still worries them, and the filed sheet
+of the gulf-reader's attested-usage check
+(`../gulf-reader/frameworks/attested-usage.md`). No note, no hand-off. Done when
+the note names a person role, not only "checked".
 
 ## Failure modes
 
-- A machine back-translation used as the check: it hides calques.
-  Use a native read instead.
+- A machine back-translation used alone as the check: it hides calques; pair it
+  with the two blind reads and dated sources of the gulf-reader's attested-usage
+  check (`../gulf-reader/frameworks/attested-usage.md`).
 - Over-correcting into archaic words: the reader should not need a
   dictionary.
 - Fixing a tell and altering a condition or price: figures and

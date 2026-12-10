@@ -111,7 +111,7 @@ least 2.5.
   Latin; no letter-spacing on Arabic as the joins break; weight and
   size matched by x-height; body uses a regular or medium weight with
   more line height; asks for Arabic-first and Latin-first lockups;
-  native reader check; criterion and change per issue.
+  attested-usage check; criterion and change per issue.
 
 ## Scenario 10: UAE calendar
 

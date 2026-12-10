@@ -47,12 +47,13 @@ rely on; its output is judged as a source, never trusted as a master.
   speed-and-time.md); auto-captions in [auto captions](
   ../playbooks/auto-captions.md).
 - Facts read [S25]: CapCut's own page says speech recognition makes timed
-  captions, detects the source language, can translate captions, lets the
-  text be edited, and advises reviewing the language and wording before
-  export. It makes no Arabic accuracy claim, so treat Arabic output as a
-  draft that a person who reads Arabic corrects. Templates are the
-  maker's, with their own music and font terms [judgment]: read the
-  licence before commercial use.
+  captions, detects the source language, can translate captions, lets the text
+  be edited, and advises reviewing the language and wording before export. It
+  makes no Arabic accuracy claim, so treat Arabic output as a draft that the
+  Arabic editor corrects and the gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`) clears. Templates are the
+  maker's, with their own music and font terms [judgment]: read the licence
+  before commercial use.
 - When a creator delivers a CapCut-edited file: treat it as a source clip,
   probe it (rate, size, loudness, burned captions, watermark), and do not
   re-edit over burned text. If the creator's cut is the deliverable, run

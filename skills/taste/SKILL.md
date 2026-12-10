@@ -58,7 +58,7 @@ detectors or platform labels; labelling rules live in
 - The score sheet is filled by someone other than the maker, with
   no 0 on any line and a total at or above the pass mark.
 - Every slop tell found is fixed or has a reason on file.
-- Arabic work carries a native-reader note ([Arabic slop](slop-arabic.md)).
+- Arabic work carries an attested-usage note ([Arabic slop](slop-arabic.md)).
 - Nothing says or implies a regulator or award body approved it.
 
 ## Router

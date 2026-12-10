@@ -79,7 +79,7 @@ with the regulator or counsel before acting.
 
 ## What to ask a client
 
-- Who is the Arabic reader we may use, and for which register?
+- Which register may the Arabic use, as set in the client sheet?
 - Where will the film play (feed, store, lobby, broadcast)?
 - Which of the founder's, staff or presenter's voices may be used, with
   written consent?

@@ -80,6 +80,20 @@ describe("a picture from Nano Banana 2.1", () => {
     expect(g).toMatchObject({ ok: false, code: "invalid-input" });
     expect(s.seen).toHaveLength(0);
   });
+  it("makes 4K only when the client's brief asks for it", async () => {
+    const s = scripted(() => imageAnswer());
+    const r = await rig({ http: s.http });
+    const ref = await sheet(r, { kind: "image", prompt: "a loaf" });
+    const asked = { width: 3840, height: 2160, format: "png" as const };
+    const no: any = await r.media.generate(CLIENT, request("image",
+      { requestSheet: ref, asked }));
+    expect(no).toMatchObject({ ok: false, code: "invalid-input" });
+    expect(no.message).toContain("brief asks for it in writing");
+    expect(s.seen).toHaveLength(0);
+    await r.media.generate(CLIENT, request("image",
+      { requestSheet: ref, asked, fourK: true }));
+    expect(body(s.seen[0]!).response_format.image_size).toBe("4K");
+  });
   it("returns Google's own words for a blocked prompt, as data",
     async () => {
       const s = scripted(() => json(400, { error: { code: "image_safety",
@@ -152,6 +166,18 @@ describe("a film from Omni 1.2 Flash", () => {
           code: "invalid-input" });
       }
     });
+  it("refuses 4K film unless the client's brief asks for it", async () => {
+    const r = await rig();
+    const ref = await sheet(r, { kind: "video", prompt: "x" });
+    const asked = { width: 2160, height: 3840, format: "mp4" as const,
+      lengthSeconds: 5 };
+    const no: any = await r.media.estimate(CLIENT, request("video",
+      { requestSheet: ref, asked }));
+    expect(no.message).toContain("brief asks for it in writing");
+    const yes: any = await r.media.estimate(CLIENT, request("video",
+      { requestSheet: ref, asked, fourK: true }));
+    expect(yes.message ?? "").not.toContain("brief asks for it");
+  });
   it("waits for a film by address: store on, poll to ACTIVE, download",
     async () => {
       let polls = 0;

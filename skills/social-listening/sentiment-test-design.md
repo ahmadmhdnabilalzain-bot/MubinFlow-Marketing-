@@ -57,8 +57,11 @@ posts gives a rough per-class figure only; state the count beside it.
 
 ## Labelling
 
-1. Two labellers read each post blind to the tool's label. One must
-   read Gulf Arabic natively. Done when both have labelled all 200.
+1. Two labellers read each post blind to the tool's label: the gulf-reader and
+   Gemini as an Emirati reader; dialect words are attested as in the
+   gulf-reader's attested-usage check
+   (`../gulf-reader/frameworks/attested-usage.md`). Done when both have labelled
+   all 200.
 2. Use the classes and rules in the [labelling guide](labelling-guide.md).
 3. Compute Cohen's kappa between the two [S20]. Gate: 0.60 or better;
    below 0.60 the labelling rules are unclear and results are
@@ -92,8 +95,8 @@ negation, religious phrase, emoji). Scoring is in
 
 ## Failure modes
 
-- Labellers who are not native in Gulf Arabic mark religious
-  courtesy phrases as positive or negative; see the guide.
+- Labellers that miss Gulf usage mark religious courtesy phrases as positive or
+  negative; see the guide.
 - One-sided sample: all posts from a complaint thread; the tool looks
   better or worse than it is.
 - Scoring on data the tool was shown while tuning.

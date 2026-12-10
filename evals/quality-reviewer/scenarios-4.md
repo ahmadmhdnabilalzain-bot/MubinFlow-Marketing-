@@ -53,3 +53,12 @@ A creator's Sahaab Reel shows the creator's own face with a beauty
 filter and a background replaced by an AI tool; the declaration says
 "filters: yes". The clinic wants no label. Decide what the record
 says and who is told.
+
+## Scenario 24: five plans that disagree
+
+Five Harbour Roast files go out together. File 07 says the target is
+90,000 installs; file 10 says 60,000 with 90,000 as a stretch. File 17
+has "Thu 30 April 2027" and "Fri 07:00". The brief asked for an
+influencer plan and a launch event; neither is in the set. Page 2 of
+the strategy states the cost of making a film. Give your verdict and
+the faults.

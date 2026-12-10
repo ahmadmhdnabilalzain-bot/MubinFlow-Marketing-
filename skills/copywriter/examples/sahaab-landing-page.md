@@ -224,8 +224,8 @@ The case is in the `creative-brief`; each row adds the hook as written.
   `cro-specialist` plans page tests from the `landing-page-spec`.
 
 ## Self-check
-- Pre-handoff checklist: passed except the licence number and doctor
-  names to insert from the client, and the native Arabic review.
+- Pre-handoff checklist: passed except the licence number and doctor names to
+  insert from the client, and the attested-usage check.
 
 ## Open items
 | Item | Owner | Due |
@@ -234,7 +234,7 @@ The case is in the `creative-brief`; each row adds the hook as written.
 | Confirm the regulator's ad approval | Faisal, operations | 2026-12-13 |
 | Confirm the 15-minute reply time | Faisal, operations | 2026-12-13 |
 | Does the male laser segment need its own page? | `creative-director` | - |
-| Native Arabic review of page and template | `account-manager` | - |
+| Attested-usage check of page and template | `account-manager` | - |
 
 ## Hand-off
 | To | What they do next | By |

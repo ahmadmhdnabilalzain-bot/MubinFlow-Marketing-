@@ -99,12 +99,26 @@ Playbooks, one per job:
   read for a real product.
 - [Design a shot](playbooks/design-a-shot.md): read for any shot.
 - [Settings and cost](playbooks/settings-and-cost.md): read to fill settings.
+- [AI characters](playbooks/ai-characters-across-shots.md): read for any
+  person in a film or picture set; held across shots.
+- [Product and place fidelity](playbooks/product-and-place-fidelity.md):
+  read for a real product, a pack or a named place.
+- [Make a full film](playbooks/make-a-full-film.md): read for any film of
+  more than one take; the whole route and how long a film can run.
 - [People and consent](playbooks/people-and-consent.md):
   read when a person appears.
 - [Write the plan](playbooks/write-the-generation-plan.md):
   read to assemble the plan.
 - [After a refusal](playbooks/after-a-refusal.md):
   read when an attempt is refused.
+- [Same room and walk-through](playbooks/place-same-room-and-walkthrough.md):
+  read for one room across shots or a property tour.
+- [Mascot across clips](playbooks/mascot-held-across-clips.md):
+  read for a mascot held across clips.
+- [Aerial and time-lapse](playbooks/aerial-drone-and-time-lapse.md):
+  read for a view from above or a time-lapse.
+- [Crowds and contact](playbooks/crowd-people-and-contact.md):
+  read for two to five people, contact or a crowd.
 - [Queues and limits](playbooks/queues-and-limits.md):
   read when the interface waits.
 - [Audit first attempts](playbooks/audit-first-attempt.md): read monthly.

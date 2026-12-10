@@ -61,11 +61,12 @@ generated (`sound-pass` when it exists).
    is a style the audience reads, but not one that passes the check: keep
    the line whole and highlight the word.
 7. **Arabic captions.** The caption is the speech as spoken, code-switching
-   included. Highlight by word, never by letter: a letter-by-letter reveal
-   or per-letter colour breaks joining [S17]. A Latin word or number in an
-   Arabic block keeps its direction [S18]; look at every such block in the
-   render. A person who reads Arabic confirms each block before release:
-   write `person to confirm`.
+   included. Highlight by word, never by letter: a letter-by-letter reveal or
+   per-letter colour breaks joining [S17]. A Latin word or number in an Arabic
+   block keeps its direction [S18]; look at every such block in the render. Each
+   block passes the gulf-reader's attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`) before release: write
+   `check pending` until it has.
 8. **Sound is raw but clean.** The voice leads; any music under it is
    quiet and ends with the film. The track's rights and its level are the
    `sound-designer`'s ([cut to voice and music](cut-to-voice-and-music.md));
@@ -171,7 +172,8 @@ The look relaxes style, not duty. Each item is a pass or a fail.
 First word by frame 6; hook spoken and written as the same words; no still
 stretch longer than 72 frames; every caption block at or above its hold;
 every spoken claim in the log; label and rights on record; Arabic blocks
-confirmed or marked `person to confirm`; native test sentence written.
+passed the attested-usage check or marked `check pending`; native test
+sentence written.
 
 ## Output
 

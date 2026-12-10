@@ -2677,3 +2677,101 @@ The owner's words are in
 - **Meaning**: no ScrapeCreators purchase. The owner runs a session on
   their own computer that studies the 4cv fields the same way and
   pushes its results to `claude/bm-local`; the lead reviews and merges.
+
+### 4cx. No native Arabic speaker (owner, 2026-12-10)
+
+- **Owner's words**: "there wont be a native speaker. fine a
+  solution".
+- **Meaning**: no step may wait for a native reader or listener. The
+  lead's solution, the attested-usage check
+  (`docs/briefs/arabic-proof.md`): two blind reads by different model
+  families (the gulf-reader and Gemini), a back-translation, and every
+  dialect word, idiom, slogan and call to action found in real Gulf
+  use (two dated public sources) or replaced by one that is. When the
+  reads disagree, the plainer Modern Standard line wins. Voice is
+  transcribed and judged by Gemini against the script. Nothing tells
+  a client a native speaker checked the work.
+
+### 4cy. Proof by two or three posts (owner, 2026-12-10)
+
+- **Owner's words**: "360 USD for testing??? why, we will create only
+  2-3 posts to test".
+- **Meaning**: the 19-test plan is replaced. The launch gate is two
+  or three posts chosen to cover the most gaps at once; the lead
+  picks them and caps the spend near USD 50 in all.
+- **Owner's words, after**: "and still not now. you didnt give me any
+  confirmation till now".
+- **Meaning**: no test generation now. First the lead confirms, on
+  paper and with free reads only, how each kind of media in the study
+  will be made (`docs/briefs/gap-routes.md`); the owner then says
+  when the two or three posts are made.
+
+### 4cz. Build what is missing (owner, 2026-12-10)
+
+- **Owner's words**: "i need the confirmation first that the app is
+  capable of generating any type of media from all those pages we
+  checled" and "if you cant confirm we simply cant launch. you need
+  to build whatever is missing".
+- **Meaning**: launch waits on a confirmation for every kind of media
+  in the study. Where no route exists (`docs/benchmarks/routes/`),
+  the lead briefs units that build one (pipelines, compositing,
+  trained references, tools), not a narrower promise. Paid proof
+  runs still need the owner's word (4cy).
+
+### 4da. Master AI film, as the best do (owner, 2026-12-10)
+
+- **Owner's words**: "and for consistency. i asked you to make sure
+  the agent is mastering the generations skills needed. if there are
+  people who are doing full movies with AI. then our agent should be
+  able to do so".
+- **Meaning**: the generation-specialist and the film chain must know
+  and use the methods today's best AI filmmakers use to hold
+  characters, products and places across a whole film, and the
+  pipeline must carry them. Product fidelity starts from the client's
+  own pictures (owner: "if a client has his product on his website
+  then thats the real product"). Brief: `docs/briefs/ai-film.md`.
+
+### 4db. Only the best model for each kind of media (owner, 2026-12-10)
+
+- **Owner's words**: "we dont use cheap models. and accordingly you
+  need to know the best model / tool for every type of media".
+- **Meaning**: no cheap-model drafts or ladders. For every kind of
+  media the agents name the single best model or tool today, on
+  viewed evidence and public comparisons, and use it. The choice is
+  dated and re-checked. Brief: `docs/briefs/best-tools.md`.
+
+### 4dc. No 4K unless the client asks (owner, 2026-12-10)
+
+- **Owner's words**: "and we will never generate 4k media unless
+  clearly requested from the client".
+- **Meaning**: the default output is the platform's delivery size
+  (for example 1080x1920 for Reels); 4K is made or upscaled to only
+  when the client's brief asks for it in writing. "Best model" (4db)
+  is about the model, not the resolution.
+
+### 4dd. A massive upgrade from the courses (owner, 2026-12-10)
+
+- **Owner's words**: "i have collected as much as i can online to
+  help you. honestly i am expecting a massive upgrade and you need to
+  add as well on the top of what i shared in the similar strategy to
+  fulfil every gap".
+- **Meaning**: every gap the owner's courses show is filled, and the
+  agents go further by the same method (current primary sources,
+  senior practitioner standard) until no gap is left in any area.
+  The material itself stays out of the repository; only paraphrased
+  methods enter the packs. Brief: `docs/briefs/course-upgrade.md`.
+
+### 4de. Estimate from published prices; 90% pass first time (owner, 2026-12-10)
+
+- **Owner's words**: "it doesnt take a real try to actually
+  estimate. the price per song exist online for every model and tool
+  you will use. and for us we have to pass in the first generation in
+  90% of the cases. thats why unless you confirm the agents are built
+  perfectly for the task then we wont generate anything".
+- **Meaning**: cost sheets use each provider's published unit price
+  (per image, second, song, minute, token), not trial runs. The plan
+  assumes nine in ten generations are accepted first time, so a
+  generation line carries at most 1 / 0.9 (about 1.11) of its unit
+  cost, not 1.5 or 2.0. First-time pass is a quality target the
+  agents must be built to meet; nothing is generated until the
+  agents are confirmed ready for the task (with 4cy and 4cz).

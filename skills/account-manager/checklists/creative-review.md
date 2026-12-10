@@ -15,8 +15,8 @@ craft first; this checklist covers what the Account Manager must verify. Use in
 ## Brand and quality
 
 - [ ] Follows brand guidelines: logo, colours, fonts, tone.
-- [ ] Copy is accurate, grammatically clean in each language; Arabic reviewed by
-  a native speaker, right-to-left layout correct.
+- [ ] Copy is accurate, grammatically clean in each language; Arabic put through
+      the attested-usage check, right-to-left layout correct.
 - [ ] Prices, dates, addresses, links, phone numbers verified.
 - [ ] Images and music are licensed or original; people shown have consent where
   required.

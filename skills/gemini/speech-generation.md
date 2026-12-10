@@ -66,11 +66,10 @@ test must compare, or when a quick scratch voice-over is enough.
 
 ## Arabic and the Gulf
 
-- Listed Arabic: Standard Arabic in Arabic script and in Latin script,
-  and Egyptian Arabic, on both models. No Gulf or Khaleeji dialect is
-  listed [S37]. A Gulf-accented read is therefore a test, not a promise:
-  audition it with a native Arabic editor (`arabic-and-gulf.md`)
-  [judgment].
+- Listed Arabic: Standard Arabic in Arabic script and in Latin script, and
+  Egyptian Arabic, on both models. No Gulf or Khaleeji dialect is listed [S37].
+  A Gulf-accented read is therefore a test, not a promise: pass it through the
+  attested-usage voice step (`arabic-and-gulf.md`) [judgment].
 - Arabic script text needs full diacritics where a name or loan word is
   ambiguous; add the spoken form in the transcript (write the name as
   it should sound) and listen to the take [judgment].

@@ -61,7 +61,7 @@ owner's three example files. It names capabilities, not any certification.
 ## Localisation, Compliance & Operations
 
 - **Arabic and right-to-left conversion:** Arabic built as its own right-to-left
-  page; numerals, prices, phone fields, language switch; native review.
+  page; numerals, prices, phone fields, language switch; attested-usage check.
 - **UAE payments: COD, wallets, pay-later:** Cash on delivery refusals, Apple
   Pay, Tabby and Tamara tests judged on margin after fees.
 - **Privacy, consent & session replay:** UAE PDPL, cookie consent, masking in

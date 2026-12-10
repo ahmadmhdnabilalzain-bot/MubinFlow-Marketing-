@@ -16,3 +16,9 @@
   seconds or under and no companion image, [unverified]. Send the
   intake to the sales contact and record the reply.
 - file: skills/platform-specs/ads/broadcast-cinema-and-anghami.md
+
+### Q4. How many hashtags does the agency use on Instagram, and what
+  is the ceiling?
+- answer: Working rule 3 to 5 relevant hashtags [judgment], from
+  secondary guides; the ceiling is 30 [S38]. Never fill the ceiling.
+- file: skills/platform-specs/organic/instagram.md

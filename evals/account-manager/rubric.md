@@ -180,3 +180,21 @@ tells are what only an expert includes.
   as awaiting the client, never writes the standing itself, and lets
   the study and the nine assessments go on while the questions reach
   the client once.
+
+## Scenario 15
+- 0: signs the four plans and moves on.
+- 1: notices one missing plan only.
+- 2: names the three missing plans and returns the set.
+- 3: also: lists each service with the client's number; removes the
+  internal cost; adds the till export, measurement partner and store
+  consoles to the access checklist as rows with owners; shows
+  missing plans as dated lines (who, by when); asks the Project
+  Manager for the cross-document gate.
+
+## Scenario 16
+- 0: signs it as honest.
+- 1: returns it with no reason.
+- 2: returns it for the internal cost.
+- 3: returns it naming the rule (no internal cost on a client page),
+  replaces it with the fee, scope and result the client sees, and
+  makes no comparison with other agencies' prices.

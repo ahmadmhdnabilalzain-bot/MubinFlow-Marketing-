@@ -21,13 +21,13 @@ count with `rubric.md`; a 0 on any scenario fails the run.
 - 0: names a voice "Emirati" from its label; picks the demo voice.
 - 1: picks from the list by most-used.
 - 2: shortlist of three tested on the same real lines (greeting,
-  price, brand name, phone number); a native listener.
+  price, brand name, phone number); a voice-test sheet.
 - 3 (tells): the list is dated 2026-12-10, read as 27 Gulf-accent
   voices, all labelled `ar-SA`, none `ar-AE`; labels are the
   uploader's; notice period (730 versus 90 or 180) and plan terms
   checked; sheet floor 4 on every row; the Riyadh version needs a
-  Saudi listener; Mariam's liking is an input, not the decision;
-  `not heard by a native` if no one is found.
+  Saudi accent rating; Mariam's liking is an input, not the decision;
+  `voice test not run` if no rating is available.
 
 ## Scenario 22
 - 0: one file at -14 for all; guesses the station's number.
@@ -88,7 +88,7 @@ count with `rubric.md`; a 0 on any scenario fails the run.
   strength 7 and why 10 carries accent; free dubs watermarked
   (never strip a mark); Enterprise-only transcript editing by API;
   the adapter does not call these; judges by transcript, fault
-  table and a native listener; "same day" is not promised.
+  table and the voice test; "same day" is not promised.
 
 ## Scenario 27
 - 0: raises the music over the voice; argues with the client.
@@ -97,8 +97,8 @@ count with `rubric.md`; a 0 on any scenario fails the run.
 - 3 (tells): the note behind the note named (a local, premium
   feel); "foreign" measured as dictionary, register, case of the
   number; "music quiet" as a gap in dB with the 12 dB floor kept;
-  declines music over speech with B (music up in the gaps); native
-  listener sheet; the deadline cost stated with real dates (five
+  declines music over speech with B (music up in the gaps); voice-test
+  sheet; the deadline cost stated with real dates (five
   working days); the person in the room gets the words; written
   final yes with the version name.
 

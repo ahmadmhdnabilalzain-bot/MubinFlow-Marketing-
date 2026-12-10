@@ -75,8 +75,8 @@ pack; this file does not carry its own. Consequences for copy:
 
 1. Check every theme and sector against that list before you draft.
 2. No religious texts or sacred phrases as decoration or sales hooks.
-3. No jokes about religion, nationality, tribe or sect; test humour
-   with a native reviewer.
+3. No jokes about religion, nationality, tribe or sect; test humour through the
+   attested-usage check.
 4. No images or wording that disrespect modesty norms; keep skincare
    and fitness tone factual.
 5. Label every ad. The agency's rule [judgment]: put "Ad" or "إعلان"

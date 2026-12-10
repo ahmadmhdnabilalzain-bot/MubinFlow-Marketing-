@@ -5,8 +5,8 @@ Verified: 2026-12-10
 Read when a line holds an everyday word and the media buy reaches
 more than one Gulf country, or when a word is a joke, an insult or an
 endearment in some ears. Every row below is [unverified] unless a
-source tag follows: the agent has no dictionary of Gulf usage, and a
-native reader confirms before any word is struck or kept.
+source tag follows: the agent has no dictionary of Gulf usage, and the
+attested-usage check settles any word before it is struck or kept.
 
 ## Why this file is short
 
@@ -24,8 +24,10 @@ method: spot a high-risk word, state who may misread it, ask a person.
    Emirati source notes some Emirati words are not understood by all
    Emiratis because they come from Bedouin speech. [S9]
 3. **Words with an English or Hindi-Urdu loan.** Gulf varieties carry
-   loans that differ by country (Bahraini `جوتي`, `عمبلوص`). [S6] A
-   loan in a brand line can read as pidgin to some readers. [judgment]
+   loans that differ by country (`جوتي` for shoes is Gulf-wide;
+   `عمبلوص` is unattested). [S6]
+   A loan in a brand line can read as pidgin to some readers.
+   [judgment]
 4. **Endearments and family terms.** `يا بعد عمري`, `حبيبي`,
    `يا عمري` are warm between friends and forward from a brand.
    [judgment]
@@ -44,7 +46,7 @@ method: spot a high-risk word, state who may misread it, ask a person.
    Saudi, Kuwaiti, Qatari, Bahraini, Omani, non-Gulf Arab.
 3. Mark a word high-risk when it has an entry in the six types above.
 4. A high-risk word with no sheet entry: finding level 4 and a
-   question for the client's reader, with the line, the gloss and the
+   run of the attested-usage check, with the line, the gloss and the
    countries. Never decide it from memory.
 5. A word that could read as sexual, insulting or religious in any
    market in the buy: finding level 1 or 2, returned to the editor
@@ -75,7 +77,7 @@ comes to you very fast". For a Saudi ear, `مرّة` is "very". For an
 Emirati or Kuwaiti ear it may read as "once", turning the promise
 into "it comes to you once fast". Finding level 4, high-risk word of
 type 1. Suggest `توصلك بسرعة كبيرة`, glossed "reaches you very fast".
-Question to the client's Saudi and Emirati readers is not needed once
+A run of the attested-usage check is not needed once
 the neutral word is taken.
 
 Guidance for marketers, not a linguistic authority.

@@ -60,6 +60,8 @@ variations, auto-export in correct formats, submit to the Director.
   likeness, regulated sectors, AI people.
 ## Router
 Playbooks (one per job):
+- [Shot list per frame](playbooks/shot-list-per-frame.md): read for any
+  design with a picture: lens, light, look, headline position.
 - [Social post](playbooks/social-carousel.md): read for a post or carousel.
 - [Paid ads](playbooks/paid-ads.md): read when building ads or a test set.
 - [Banners](playbooks/banners.md): read when doing static or animated banners.
@@ -102,6 +104,7 @@ Frameworks:
 - [Front-end](frameworks/front-end-literacy.md): read for HTML, CSS limits.
 - [Register](frameworks/register.md): read to choose polished or creator.
 - [Charts](frameworks/data-charts.md): read when a number leads.
+- [Stock look](frameworks/stock-look.md): read before briefing a picture.
 - [Photography](frameworks/photo.md), [Licensing](frameworks/licensing.md): read
   for photos and retouching; read before stock, fonts or AI art.
 - [Arabic typography](frameworks/arabic-type.md): read when setting Arabic.

@@ -99,8 +99,8 @@ std, pro or 4k, default pro); video-reference (one video, 3 to 10 s) [S76].
 1. One camera instruction per shot ("slow dolly in", "static").
 2. State the end state when using a last frame, in words, too.
 3. Sound off for silent social loops; it cuts cost [S23].
-4. For 4K delivery prefer the 4K workflow over upscaling a 720p
-   result; compare cost with an upscale before choosing (quote both).
+4. Only when the client's brief asks for 4K in writing: prefer the 4K
+   workflow over upscaling a 720p result; quote both before choosing.
 
 ## Failure modes
 

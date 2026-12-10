@@ -40,7 +40,8 @@ objections from the client.
    and why; plan and cost; what we need from you; risks. Done when slide one is
    the decision and the headline of each later slide is a sentence that argues.
 5. **Prepare the bilingual layer.** If any attendee prefers Arabic, the decision
-   memo and key slides exist in both languages, checked by a native speaker;
+   memo and key slides exist in both languages, put through the gulf-reader's
+   attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`);
    titles and honorifics are right. Done when both versions carry the same
    numbers.
 6. **Rehearse the three hardest questions** (cost, risk, "why not the cheaper

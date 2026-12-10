@@ -59,5 +59,5 @@ before-and-after imagery. [S120]
 ## Failure modes
 
 - Tag blocks of 30 copied from a blog.
-- Tags with a hidden second meaning in Arabic: check with a native
-  speaker.
+- Tags with a hidden second meaning in Arabic: run the gulf-reader's
+  attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
