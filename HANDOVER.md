@@ -193,8 +193,8 @@ approved, 2026-12-10). Facts the first workers could not open go to
 three verify units (`mastery-verify.md`) on the same `mb-*` branches.
 About 36 sessions can run at once; finished ones are archived to make
 room. Merged into the integration branch so far: the six platform
-packs; every first-round `mb-*` unit (28 role packs and shared
-packs); the verify passes (V-meta, V-research, V-media); the new
+packs; every first-round `mb-*` unit but marketing-analyst, which
+joins with J2 below; the verify passes (V-meta, V-research, V-media); the new
 shared packs ai-search-uae, app-marketing, social-listening,
 out-of-home, uae-media-buying and gcc-markets; the creative-director
 join; performance-lead (wave 3a); and code: loudness, Google relay
