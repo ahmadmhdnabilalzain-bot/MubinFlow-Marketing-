@@ -11,6 +11,7 @@ description: "Client Intake and Onboarding. Client Intake and Onboarding pack \
 model: claude-fable-5-2
 skills:
   - "../../skills/client-onboarding"
+  - "../../skills/ai-search"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"

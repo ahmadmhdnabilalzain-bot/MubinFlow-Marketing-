@@ -89,6 +89,14 @@ person (for Sahaab Skin Clinic: Dr Reem) -> permit or licence filing
 - Any content change after approval resets the filing step; treat a
   change as a new filing task.
 
+## 6. Creator posts: the permit gate
+
+Creator brief -> creator permit number and validity on file, matched to
+the posting account -> client approval of the copy -> posting. The
+permit is a hard predecessor to posting for every creator: no date is
+set on the posting task until the number is on file. Lead times and
+the creator rules: [UAE](../uae.md) and the compliance pack.
+
 ## 6. Content calendar chain
 
 `content-pillars` -> `content-calendar` (social-media-manager, signed

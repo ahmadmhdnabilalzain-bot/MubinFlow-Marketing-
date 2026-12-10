@@ -34,6 +34,10 @@ fail in a starred item stops delivery.
       promise where the brief forbids one. *
 - [ ] Permit or licence number is on the material where one applies,
       and the permit's dates cover the run. *
+- [ ] Creator posts: each posting creator's advertiser permit number
+      and validity are on file, the number matches the account that
+      posts, and the validity covers the post date. A missing number
+      stops the post. *
 - [ ] Arabic text is read by an Arabic reviewer; layout is right to
       left where required; numbers and punctuation correct.
 - [ ] Brand rules from the guidelines are met (logo, colours, tone).

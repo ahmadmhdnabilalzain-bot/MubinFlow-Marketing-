@@ -18,6 +18,9 @@ fails on evidence.
       the screen's answers are in the working file.
 - [ ] Every sound says cleared, not cleared or not known; no ride rests
       on the last two.
+- [ ] Every ride touching a creator, a health claim or a finance claim
+      has its second-screen check recorded; a missing check means no
+      ride, not a note.
 - [ ] Every ride has a "by" date and hour in Gulf time and a window
       longer than the make chain.
 - [ ] Old rows are kept, moved to `passed` or marked ridden.
