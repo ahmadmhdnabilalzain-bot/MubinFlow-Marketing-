@@ -2638,3 +2638,13 @@ The owner's words are in
 - **Meaning**: no unit, judge or pack compares our price with what
   brands pay other agencies, or treats a low price as a risk or a
   weakness. Price follows 4ch and 4cl only. Judges score the work.
+
+### 4ct. The benchmark results are kept for good (owner, 2026-12-10)
+
+- **Owner's words**: "the report that comes back from these agents now
+  is extremely important and need to be saved permenantly. i wont pay
+  again for such thing".
+- **Meaning**: every paid result of the study (each Gemini answer in
+  full, the trimmed account data, the cost log, and the reports) is
+  committed under `docs/benchmarks/`, pushed after each account, and
+  merged into `main`. Media files are not stored; their links are.

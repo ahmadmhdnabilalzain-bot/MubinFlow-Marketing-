@@ -92,6 +92,21 @@ every kind of media in these accounts. Your verdicts are that gate's
 input, so be strict: Can today only when a named tool and agent make
 it at that quality now.
 
+## Keep everything (owner, 4ct)
+
+The owner will not pay for this study twice. Nothing paid for may be
+lost when your session ends:
+
+- save every Gemini answer in full, unedited, as
+  `docs/benchmarks/raw/<handle>/gemini/<piece-id>.md` (our own text);
+- save the ScrapeCreators data as trimmed JSON in
+  `docs/benchmarks/raw/<handle>/data.json`: per piece the id, link,
+  date, type, duration, counts, music and audio fields, and the first
+  120 characters of the caption; no media files;
+- keep a cost log `docs/benchmarks/raw/<handle>/cost.md` (call, model,
+  tokens, USD);
+- commit and push after each account, not only at the end.
+
 ## Rules
 
 Public data only; no login, no private profile, no contact with any
