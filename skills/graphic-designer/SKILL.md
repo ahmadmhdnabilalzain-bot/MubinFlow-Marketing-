@@ -116,22 +116,22 @@ Frameworks:
 - [Big screens](frameworks/screens-at-distance.md): read for slides and signage.
 - [Cut-outs](frameworks/cutouts-and-masters.md): read for alpha, TIFF, crops.
 - [Brand presence](frameworks/brand-presence.md): read for logo intensity.
+- Sector craft, load the client's sector:
+  [real estate](frameworks/sector-real-estate.md),
+  [government](frameworks/sector-government.md),
+  [hospitality](frameworks/sector-hospitality.md),
+  [luxury](frameworks/sector-luxury.md), [FMCG](frameworks/sector-fmcg.md).
 
 Templates, checklists, examples:
-
-- [design-deliverable](templates/design-deliverable.md):
-  read when assembling any output.
+- [design-deliverable](templates/design-deliverable.md): read for any output.
 - [production-plan](templates/production-plan.md): read to plan a media piece.
 - [Pre-hand-off check](checklists/pre-handoff.md): read before every submission.
 - [Review check](checklists/review-check.md): read when reviewing others' work.
 - [assessment-design](templates/assessment-design.md): read to write it.
 - [Tharwa assessment](examples/assessment-design-tharwa.md): read for one.
-- [Roastery carousel](examples/rimal-carousel.md):
-  read for a bilingual carousel spec.
-- [Clinic variation set](examples/sahaab-variations.md):
-  read for a regulated test set.
-- [Home care banners](examples/daleel-banners.md):
-  read for banners with animation.
+- [Roastery carousel](examples/rimal-carousel.md): read for a bilingual spec.
+- [Clinic variations](examples/sahaab-variations.md): read for a regulated set.
+- [Home care banners](examples/daleel-banners.md): read for animated banners.
 - [Advisory data post](examples/tharwa-data-post.md): read for a chart graphic.
 - [Roastery plan](examples/rimal-production-plan.md): read for a video plan.
 
