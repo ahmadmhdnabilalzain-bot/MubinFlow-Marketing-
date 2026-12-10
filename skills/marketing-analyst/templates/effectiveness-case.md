@@ -13,10 +13,13 @@ Playbook: [effectiveness case](../playbooks/effectiveness-case.md).
 Example: [Daleel summer peak](../examples/effectiveness-case-daleel.md).
 
 ```
-# Effectiveness case: <client> <campaign> (fictional if an example)
+# Effectiveness case: <client> <campaign> (`effectiveness-case`)
 
+- Client: <client name>
 - Version: v<n>, YYYY-MM-DD
 - Author: `marketing-analyst`
+- Status: draft | in review | changes requested | signed off | released |
+  superseded
 - Use: monthly report | award entry | pitch credential
 - Period: dates of the activity and the results window (YYYY-MM-DD)
 - Release: client approval of figures and name, date; award entries
@@ -65,6 +68,9 @@ Example: [Daleel summer peak](../examples/effectiveness-case-daleel.md).
   prove.
 - Consent and data: personal data excluded; client approval of names
   and numbers.
+
+## Open items
+- Each open figure, source or release, with owner and date; or "None".
 
 ## Hand-off
 - To `account-manager` for the client; to `performance-lead` for the

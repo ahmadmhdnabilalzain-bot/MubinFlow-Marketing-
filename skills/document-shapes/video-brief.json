@@ -525,6 +525,7 @@
           "paid-report",
           "lifecycle-report",
           "client-report",
+          "effectiveness-case",
           "client-update",
           "account-plan",
           "escalation",

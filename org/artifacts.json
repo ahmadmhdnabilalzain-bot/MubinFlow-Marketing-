@@ -1038,6 +1038,21 @@
       "signOff": "account-manager"
     },
     {
+      "id": "effectiveness-case",
+      "name": "Effectiveness case: challenge, strategy, idea, results",
+      "stage": "reporting",
+      "inProduct": false,
+      "producer": "marketing-analyst",
+      "consumers": [
+        "account-manager",
+        "performance-lead"
+      ],
+      "reviewers": [
+        "quality-reviewer"
+      ],
+      "signOff": null
+    },
+    {
       "id": "client-update",
       "name": "Weekly client update and meeting notes",
       "stage": "reporting",

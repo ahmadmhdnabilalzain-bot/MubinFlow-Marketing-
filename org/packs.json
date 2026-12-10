@@ -225,7 +225,8 @@
         "performance-dashboard",
         "performance-report",
         "client-report",
-        "learning-log"
+        "learning-log",
+        "effectiveness-case"
       ]
     },
     "generation-specialist": {
