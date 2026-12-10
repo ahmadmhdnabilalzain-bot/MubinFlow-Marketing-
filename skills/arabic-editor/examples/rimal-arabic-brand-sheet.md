@@ -48,9 +48,10 @@ All names are fictional.
 
 - Address: impersonal.
 - Address rule: Use nouns and possessives that carry no gender
-  (فنجانك، طلبك، اشتراكك). Where a button needs a verb, use the
-  masculine singular imperative, as Gulf retail sites do; community
-  replies use the plural. Never write the slash form (احجز/ي).
+  (فنجانك، طلبك، اشتراكك). Where a caption or a button needs a verb,
+  use the masculine singular imperative, as Gulf retail sites and
+  captions do; community replies use the plural. Not used in formal
+  text or in copy aimed at women only. Never write the slash form (احجز/ي).
 - Greetings and occasions: رمضان كريم in Ramadan, عيدكم مبارك at Eid
   and كل عام وأنتم بخير for both. No national-day or other occasion
   greeting unless Layla names the occasion.
