@@ -321,4 +321,4 @@ Files: agents/crm-email-specialist/agent.md;
 playbooks/platform-build-handoff.md; frameworks/platform-klaviyo-mailchimp.md;
 checklists/flow-go-live.md.
 
-Questions continue in `crm-email-specialist-2.md`.
+Questions are in `crm-email-specialist-2.md`.
