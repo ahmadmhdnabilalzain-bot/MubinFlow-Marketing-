@@ -2565,6 +2565,13 @@ The owner's words are in
   better than what they have now". The bar is the work a global
   brand in the category publishes in the Gulf today: ours must be
   better, not level. The judges score against that benchmark.
+- **Then, same day**: "and i am not talking about the influencers
+  used in their content. i am talking about the production quality.
+  so lets say we generated the footage with AI, we should be able to
+  easily match their quality". The measure is production quality of
+  AI-generated footage against what the category ships. Brief:
+  `docs/briefs/production-quality.md` (PQ1, no spend; it ends with a
+  paid test plan for the owner to approve).
 - **Limit stated to the owner**: pictures and films are judged as
   specs until real generation is run on the owner's website (4cg);
   their finished quality is not yet proved.
