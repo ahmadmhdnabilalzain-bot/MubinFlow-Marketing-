@@ -75,6 +75,7 @@ job's data. The makers' pages were opened on 2026-12-10, once the
 network was open: OpenAI's prompting guide, Google's Gemini API pages
 and DeepMind's Nano Banana page, and Higgsfield's changelog. None names
 an Arabic claim for GPT Image or Nano Banana. Nano Banana 3 (Higgsfield
-2026-12-08) is confirmed on Google's pages and is in the model
-families file. One tag remains: the Seedream 5.0 Pro Arabic claim, seen on the changelog on
-2026-12-06, is on no page now and no maker page states it.
+2026-12-08) is confirmed on Google's pages and is in the
+model families file. One tag remains: the Seedream 5.0 Pro Arabic claim, seen
+on the changelog on 2026-12-06, is on no page now and no maker page
+states it.
