@@ -911,3 +911,171 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: monthly invoicing eligibility
+## S115
+- title: We're upgrading Dynamic Search Ads to AI Max
+- publisher: Google Ads and Commerce Blog
+- url: https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/
+- published: 2026-04-15
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI Max out of beta; upgrade dates for ACA, broad match, DSA
+## S116
+- title: How AI Max for Search campaigns works
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/15910187?hl=en-GB
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI Max features, defaults, reports, tracking templates
+## S117
+- title: About AI Max for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/15910366?hl=en-GB
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI Max scope: Search only; 14 per cent Google figure
+## S118
+- title: Changes to target-based bid strategies
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17061251?hl=en-GB
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: budget-limited tCPA and tROAS bid to target from 17 Aug 2026
+## S119
+- title: FAQ: changes to target-based bid strategies
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17125145?hl=en-GB
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: rollout finished 27 August 2026; no automatic target change; scope
+## S120
+- title: Google Ads language targeting changes starting September 2026
+- publisher: Google Ads Developer Blog
+- url: https://developers.google.com/ads/blog/posts/2026/08/google-ads-language-targeting-changes
+- published: 2026-08-13
+- retrieved: 2026-12-10
+- tier: P
+- supports: language setting removed for Search and AI Max; PMax effect
+## S121
+- title: AI Max turns 1 with new ways to steer performance
+- publisher: Google Ads and Commerce Blog
+- url: https://blog.google/products/ads-commerce/ai-max-new-features/
+- published: 2026-04-30
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI Brief guidelines; text disclaimers; AI Max for Shopping
+## S122
+- title: Bringing AI Brief to more languages and a new AI Max report
+- publisher: Google Ads and Commerce Blog
+- url: https://blog.google/products/ads-commerce/ai-max-language-reporting-features/
+- published: 2026-09-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI Brief closed beta, its languages; journey report
+## S123
+- title: A new generation of ads for the AI era of Search
+- publisher: Google Ads and Commerce Blog
+- url: https://blog.google/products/ads-commerce/a-new-generation-of-ads-for-the-ai-era-of-search/
+- published: 2026-05-20
+- retrieved: 2026-12-10
+- tier: P
+- supports: Conversational Discovery ads, Highlighted Answers in AI Mode
+## S124
+- title: Negative keywords in Performance Max campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/15726455?hl=en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: PMax negatives apply to Search and Shopping inventory only
+## S125
+- title: Step 3: set your campaign settings (Performance Max)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/15864837?hl=en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: PMax age, gender and household-income exclusions, data exclusions
+## S126
+- title: Andromeda: supercharging Advantage+ automation
+- publisher: Engineering at Meta
+- url: https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/
+- published: 2024-12-02
+- retrieved: 2026-12-10
+- tier: P
+- supports: retrieval engine; hierarchical index for growth in ad creatives
+## S127
+- title: ASC and AAC deprecation in Marketing API v25.0
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/blog/post/2026/02/13/asc-and-aac-deprecation-mapi-v25/
+- published: 2026-02-13
+- retrieved: 2026-12-10
+- tier: P
+- supports: legacy Advantage+ shopping and app campaigns; 19 May 2026; v26 pause
+## S128
+- title: Marketing API changelog, version 25.0
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/marketing-api-changelog/version25.0
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: creation, duplication and updates of legacy campaigns not allowed
+## S129
+- title: About Advantage+ creative
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/297506218282224
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: enhancement list, defaults, turning off, sector limits
+## S130
+- title: How AI-generated images in ads are identified and labelled on Meta
+- publisher: Meta Help Centre
+- url: https://www.meta.com/en-gb/help/artificial-intelligence/355108217670024/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI info label for Meta and third-party AI tools
+## S131
+- title: Expanding GenAI transparency for Meta's ads products
+- publisher: Meta Newsroom
+- url: https://about.fb.com/news/2025/02/gen-ai-transparency-metas-ads-products/
+- published: 2025-02-03
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI info in About this ad; detection of third-party AI
+## S132
+- title: Get more from your conversions: new tools to optimise value
+- publisher: Meta for Business
+- url: https://business.meta.com/news/optimize-conversions-for-business-values/
+- published: 2025-06-04
+- retrieved: 2026-12-10
+- tier: P
+- supports: incremental attribution toggle; value optimisation, rules
+## S133
+- title: Calibrating attribution with incrementality experiments
+- publisher: Meta for Business
+- url: https://business.meta.com/news/calibrating-attribution-with-incrementality/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Conversion Lift as the test; multiplier calibration
+## S134
+- title: Cannes 2026: new ways to turn discovery into purchase
+- publisher: Meta for Business
+- url: https://www.facebook.com/business/news/cannes-2026-discovery-into-purchase
+- published: 2026-06-17
+- retrieved: 2026-12-10
+- tier: P
+- supports: product data becoming an input to all Sales campaigns
+## S135
+- title: Get started with Advantage+ Creative
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/creative/advantage-creative/get-started
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: creative_features_spec, enroll_status OPT_IN or OPT_OUT

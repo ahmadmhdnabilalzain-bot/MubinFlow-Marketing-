@@ -28,7 +28,8 @@ be live and checked), tracking status.
    enabled [S26][S24]. Pin only legal lines.
 5. Arabic ads: write natively, not translated; the same limits apply
    to Arabic characters, double-width characters count 2 [S26].
-   Check right-to-left rendering in the preview.
+   Check right-to-left rendering in the preview. Keep Arabic and English
+   ads in separate ad groups with pages in the same language [S120].
 6. Add assets: sitelinks, callouts, call, location, price, lead form.
    Done when each links to a real page that works.
 7. Choose bidding ([bidding](../frameworks/bidding.md)): with no
@@ -46,7 +47,11 @@ be live and checked), tracking status.
   groups, not three campaigns [judgment].
 - Broad match: only after the volume in
   [bidding](../frameworks/bidding.md) and a test.
-- Dynamic search ads: only when the site is large and well structured.
+- Dynamic search ads: do not create new ones; Google ends their creation
+  from September 2026 and upgrades existing ones to AI Max, fully from
+  February 2027 [S115]. Use [AI Max](ai-max-and-search-automation.md).
+- Language: the campaign language setting is gone from late September
+  2026; ads and pages in the same language decide matching [S120].
 
 ## Quality gate
 

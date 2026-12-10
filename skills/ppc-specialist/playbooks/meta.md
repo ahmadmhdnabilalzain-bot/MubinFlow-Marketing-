@@ -31,9 +31,10 @@ Conversions API status, customer list.
    ([bidding](../frameworks/bidding.md)). Done when daily budget times 7
    divided by target CPA is at least 50, else merge ad sets or use a
    higher-funnel event [S3].
-6. Creative: 3 to 6 distinct concepts per ad set at first; Arabic and
-   English as separate ads, not translated overlays. Keep the number of
-   ads small to avoid learning limited [S3].
+6. Creative: plan concepts as in
+   [Meta Andromeda](meta-andromeda.md): genuinely different concepts, not
+   near-copies; Arabic and English as separate ads, not translated
+   overlays. The old "3 to 6 concepts" rule is retired.
 7. Placement: automatic by default; review the breakdown after 7 days.
 8. Naming and UTMs per the measurement pack.
 9. Upload paused; check preview in each placement; run the
