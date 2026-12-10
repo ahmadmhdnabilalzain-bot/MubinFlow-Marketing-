@@ -37,3 +37,21 @@ Branch: claude/kb-ai-search. Facts checked on the live web on 2026-12-06.
 - Arabic guidance is mostly judgment; little first-party text exists.
 - Product availability in the UAE for several features is unconfirmed
   and is stated as such in the files.
+
+## Mastery build (2026-12-10)
+
+Unit: paid placements in AI answers, and Arabic and English reported
+apart.
+
+- Paid placements (ChatGPT, Google AI Mode and AI Overviews, Bing and
+  Copilot; UAE status; what a client does; measurement; compliance
+  pointer): `paid-in-answers.md`, sources S42 to S50.
+- Arabic and English reported apart: `measurement.md` (new section and
+  report line), `arabic-and-bilingual.md` (cross-reference),
+  `SKILL.md` operating rule.
+- Evals: `evals/ai-search/questions.md` Q25 to Q29.
+
+To measure: whether UAE users see ChatGPT ads and at what cost; the
+Bing and Copilot market list (no Microsoft page found); Arabic ad
+language support; citation rates by language per client; the first
+real paid-answer test record sheet.

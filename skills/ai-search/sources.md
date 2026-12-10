@@ -371,3 +371,84 @@ S reputable secondary, X practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Claude web search; Team and Enterprise owner enablement
+
+## S42
+- title: Ads and privacy controls in ChatGPT
+- publisher: OpenAI Help Center
+- url: https://help.openai.com/en/articles/20001047-ads-in-chatgpt
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: ChatGPT ad plans, under-18 and sensitive-topic rules, ranking
+
+## S43
+- title: Ads Manager availability by country
+- publisher: OpenAI Help Center
+- url: https://help.openai.com/en/articles/20001245-chatgpt-ads-availability
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: self-service country list including the UAE; billing entity rule
+
+## S44
+- title: ChatGPT Ads expands to 26 new countries
+- publisher: OpenAI
+- url: https://openai.com/index/chatgpt-ads-expands-26-new-countries/
+- published: 2026-10-21
+- retrieved: 2026-12-10
+- tier: P
+- supports: 89 countries; 100,000 advertisers; next-phase plans
+
+## S45
+- title: ChatGPT Ads FAQ for advertisers
+- publisher: OpenAI Help Center
+- url: https://help.openai.com/en/articles/20001220-ads-in-chatgpt-advertiser-faq
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: beta status; CPC and conversion measurement; no benchmarks;
+
+## S46
+- title: Creating campaigns for ChatGPT Ads
+- publisher: OpenAI Help Center
+- url: https://help.openai.com/en/articles/20001210-creating-campaigns-for-chatgpt-ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: objectives, billing methods, AED minimum daily budget
+
+## S47
+- title: Ad policies
+- publisher: OpenAI
+- url: https://openai.com/policies/ad-policies/
+- published: 2026-12-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: allowed and disallowed ad categories; non-US finance
+
+## S48
+- title: Targeting (Ads documentation)
+- publisher: OpenAI Developers
+- url: https://developers.openai.com/ads/campaign-targeting.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: geographic
+
+## S49
+- title: About ads in AI-powered experiences in Google Search
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/18826097?hl=en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: eligible campaign types; country and language list; no opt-out;
+
+## S50
+- title: Ads in AI Mode expand to new markets
+- publisher: Google Ads and Commerce Blog
+- url: https://blog.google/products/ads-commerce/ads-in-ai-mode-global/
+- published: 2026-10-28
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI Mode ads expansion countries; Sponsored label

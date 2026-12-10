@@ -94,7 +94,7 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - publisher: DataReportal (Kepios)
 - url: https://datareportal.com/reports/digital-2027-united-arab-emirates
 - published: 2026-11-04
-- retrieved: 2026-12-06
+- retrieved: 2026-12-10
 - tier: S
 - supports: UAE internet, social and ad reach, Oct 2026
 ## S23
@@ -716,3 +716,48 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: P
 - supports: page showed only the 2026 Dubai World Cup, Sat 28 March 2026
+
+## S85
+- title: Amazon now delivering across the UAE in 15 minutes with Amazon Now
+- publisher: Amazon (About Amazon)
+- url: https://www.aboutamazon.com/news/innovation/amazon-now-delivery-uae
+- published: 2025-10-20
+- retrieved: 2026-12-10
+- tier: P
+- supports: Amazon Now 15-minute delivery; Prime threshold
+
+## S86
+- title: Investor relations: our business
+- publisher: talabat
+- url: https://ir.talabat.com/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: talabat markets; customers, partners, riders
+
+## S87
+- title: Uber acquires controlling stake in Careem from e&
+- publisher: The National
+- url: https://www.thenationalnews.com/business/markets/2026/06/01/uber-acquires-controlling-stake-in-uaes-careem-for-100-million/
+- published: 2026-06-01
+- retrieved: 2026-12-10
+- tier: S
+- supports: Careem Technologies stake sale
+
+## S88
+- title: Deliveroo UAE joins DoorDash following deal completion
+- publisher: QSR Media
+- url: https://qsrmedia.com/food-services/news/deliveroo-uae-joins-doordash-following-deal-completion
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: DoorDash completes Deliveroo takeover
+
+## S89
+- title: Keeta marks first anniversary in the UAE (advertorial)
+- publisher: The National
+- url: https://www.thenationalnews.com/advertorial/2026/09/28/keeta-marks-first-anniversary-in-the-uae-by-celebrating-nationwide-growth-and-local-impact/
+- published: 2026-09-28
+- retrieved: 2026-12-10
+- tier: X
+- supports: Keeta UAE launch and spread across emirates

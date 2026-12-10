@@ -68,6 +68,9 @@ general facts and keep only their role-specific consequences.
   launches, shoots or deliveries, or when Ramadan hours matter.
 - [Media and platforms](media-platforms.md): read when choosing
   channels or judging a Western playbook against UAE use.
+- [Retail and delivery platforms](retail-and-delivery-platforms.md):
+  read when a client sells through food, grocery or marketplace apps,
+  or a plan must say who owns the shopper relationship.
 - [Buying behaviour](buying-behaviour.md): read when designing an offer,
   checkout, payment option, delivery promise or review strategy.
 - [Business landscape](business-landscape.md): read when the client is
