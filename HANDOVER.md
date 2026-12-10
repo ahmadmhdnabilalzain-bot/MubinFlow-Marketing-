@@ -177,40 +177,39 @@ the model provider (the session's own access is used until the
 build ends), Firecrawl for the app (replaces Apify, 4bu), OpenAI,
 the platforms' apps, payment, email.
 
-**BUILD IN FLIGHT (2026-12-10).** The lead builds nothing (4bw);
-workers on `claude/w-*`, `claude/kb-*` and `claude/mb-*` branches.
-Code: loudness fix, Google relay base, Blender on RunPod. Platform
-packs (4bx): blender, higgsfield, elevenlabs, gemini, google-data,
-scrapecreators; one later unit adds their holder links. Mastery
-build (4by): the lead and creative audits are in; their units are
-in `docs/briefs/mastery-build*.md`, one worker per pack. The
-performance audit is in too (`mastery-build-performance.md`), and
-five new shared packs are briefed in `new-packs.md`. Later, in
-order: performance-lead, platform-specs, sector creative craft,
-compliance (collects every worker's rule findings), then one links
-unit. The environment's network is open to the public web (owner
-approved, 2026-12-10). Facts the first workers could not open go to
-three verify units (`mastery-verify.md`) on the same `mb-*` branches.
-About 36 sessions can run at once; finished ones are archived to make
-room. Merged into the integration branch so far: the six platform
-packs; every first-round `mb-*` unit but marketing-analyst, which
-joins with J2 below; the verify passes (V-meta, V-research, V-media); the new
-shared packs ai-search-uae, app-marketing, social-listening,
-out-of-home, uae-media-buying and gcc-markets; the creative-director
-join; performance-lead (wave 3a); and code: loudness, Google relay
-base, Blender on RunPod, Google adapter gaps (3e1) and media adapter
-gaps (3e2). `validate-pack --all` passes 48 of 48. Still running:
-platform-specs (3b), blender part 2 (3c), gemini part 2 (3d),
-ScrapeCreators (3f), studio tests, and the effectiveness-case
-artifact (J2, `w-small-joins.md`). Three studio picture tests were
-already red before the build: Wikimedia refuses the stock-footage
-fetch (HTTP 429), so stand-ins make the transitions too flat;
-`w-studio-tests.md` fixes the cause. Pointer lines and compliance
-findings wait in `links-unit.md`, `links-unit-2.md` and
-`compliance-findings.md`. Open: the Blender gateway token lived only
-in an archived worker's container; rotate it and store it durably
-before the first real render. With dependencies installed
-(`pnpm install`), all 445 tool tests pass here.
+**BUILD IN FLIGHT (2026-12-10, 18:15 UTC).** The lead builds nothing
+(4bw); up to 15 workers run at once, checked every 5 minutes by a
+timer in the lead session (4bz). Merged into the integration branch:
+the six platform packs; every `mb-*` mastery unit and verify pass;
+the new shared packs (ai-search, app-marketing, social-listening,
+out-of-home, uae-media-buying, gcc-markets); wave 3 (performance-lead,
+platform-specs, blender part 2, gemini part 2, Google and media
+adapter gaps, ScrapeCreators adapter); sector craft for
+creative-director, copywriter and graphic-designer; compliance
+mastery; industry-playbooks government, luxury and FMCG; the studio
+test fix; the effectiveness-case artifact (J2); and the links units
+L1 to L4 (holder links and pointer lines from `links-unit.md` and
+`links-unit-2.md`; blender's holder links still to add).
+`validate-pack --all` passes 48 of 48, 445 tool tests pass.
+
+Running: J3 (disclosure-record and security-questionnaire-answers
+artifacts, `w-artifact-ids-2.md`); the six-group agent assessment
+(4ca, `assess-agents.md`); the SKILL.md limit raise to 250 lines
+(`skill-router-limit.md`); and the first senior-bar units, BB1
+social-media-manager, BB2 seo-specialist, BB3 web-developer
+(`senior-bar-build.md`). The owner set the minimum standard on
+2026-12-10 (4cc, direction 58): every agent gets a senior bar of
+about 20 to 25 capabilities; the assessors write the other 23 bars
+into `docs/assessment/bars/`, then one unit per agent closes its gaps.
+The assessors' sessions may not push, so they send their files to the
+lead, who commits them to `docs/assessment/`.
+
+Open: the Blender gateway token lived only in an archived worker's
+container; rotate it and store it as a network secret for
+mf-files before the first real render. Old git-ignored studio
+stand-ins need deleting to refresh; the real-photo fetch still needs
+a better user agent. A full `npm run check` on the integration tip
+is due before the pull request to `main`.
 
 **FINAL STATE AT THE MOVE (2026-12-07, 11:00 UTC). This block
 overrides the items below where they differ.** Every sub-session
