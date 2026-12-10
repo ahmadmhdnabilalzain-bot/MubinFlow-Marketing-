@@ -183,9 +183,13 @@ Code: loudness fix, Google relay base, Blender on RunPod. Platform
 packs (4bx): blender, higgsfield, elevenlabs, gemini, google-data,
 scrapecreators; one later unit adds their holder links. Mastery
 build (4by): the lead and creative audits are in; their units are
-in `docs/briefs/mastery-build*.md`, one worker per pack. Held for
-the performance audit: new packs `gcc-markets`, `social-listening`,
-`out-of-home`, and sector creative craft. With dependencies
+in `docs/briefs/mastery-build*.md`, one worker per pack. The
+performance audit is in too (`mastery-build-performance.md`), and
+five new shared packs are briefed in `new-packs.md`. Later, in
+order: performance-lead, platform-specs, sector creative craft,
+compliance (collects every worker's rule findings), then one links
+unit. The environment's network is open to the public web (owner
+approved, 2026-12-10). With dependencies
 installed (`pnpm install`), all 445 tool tests pass here.
 
 **FINAL STATE AT THE MOVE (2026-12-07, 11:00 UTC). This block
