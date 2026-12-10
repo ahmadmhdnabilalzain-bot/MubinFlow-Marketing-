@@ -115,7 +115,7 @@ Templates (one per kind of review) and examples:
 - [Attempt review](templates/review-attempt.md): read to write one.
 - [Design review](templates/review-design-deliverable.md): read to write it.
 - [Film review](templates/review-finished-film.md): read to write one.
-- [Disclosure record](templates/review-disclosure-record.md): read to write one.
+- [Disclosure record](templates/disclosure-record.md): read to write one.
 - [Rimal plan](examples/rimal-plan-review.md): read for a plan returned.
 - [Daleel picture](examples/daleel-picture-attempt.md): picture refused.
 - [Rimal shot](examples/rimal-shot-attempt.md): shot accepted with a range.

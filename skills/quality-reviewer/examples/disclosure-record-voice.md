@@ -1,17 +1,18 @@
-# Example: disclosure record, a synthetic voice
+# Disclosure record: Sahaab, your first visit (`disclosure-record`)
 
 Sahaab Skin Clinic (fictional), a 20-second Reel with a synthetic
 Arabic voice-over that explains how a consultation works. No claims
 about results. Footage is the clinic's real reception and a generated
 sign-in animation. TikTok and Instagram, paid.
 
-```
+- Client: Sahaab Skin Clinic
+- Version: v1, 2026-12-10; file hash on the attempt record
+- Author: `quality-reviewer`
+- Status: in review
 - Piece: V1, "your first visit", kind voice (mixed with film)
-- Version: 1; file hash on the attempt record
 - Platforms and placements: TikTok ad; Instagram Reels ad
 - Release planned: 2026-12-15
 - Verdict: hold, then clear
-```
 
 ## 1. Chain
 - Hop 1. Voice generator (request v1-a2, attempt 2 of 2). Made the
@@ -57,10 +58,27 @@ Crop: 9:16 and 4:5 pass. Re-encode at 360 px wide: the English line
 reads; the Arabic line fails (the bar is too thin at that size).
 The maker must raise the Arabic line to 36 px. Version 2 passes.
 
+## 7. Watch
+Platform pages re-read 2026-12-17. Version history: v1 holds on the
+Arabic line; the next version is cleared when it is at 36 px.
+
 ## 8. Verdict
 Version 1: hold, one change: the Arabic line at 36 px. Version 2:
-clear. Open items: the PPC specialist sets both toggles. The record
-says what was checked, not that the Reel is lawful.
+clear. The record says what was checked, not that the Reel is lawful.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Raise the Arabic line to 36 px | `graphic-designer` | 2026-12-12 |
+| Set both toggles at set-up | `ppc-specialist` | 2026-12-15 |
+| Send a claim to Dr Reem | `creative-director` | 2026-12-15 |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `creative-director` | Read, then write the decision | 2026-12-12 |
+| `social-media-manager` | Nothing: no organic row in this record | - |
+| `ppc-specialist` | Set both toggles and check Ads Manager | 2026-12-15 |
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

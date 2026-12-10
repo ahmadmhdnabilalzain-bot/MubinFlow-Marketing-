@@ -79,9 +79,8 @@ other pack.
   directly from `SKILL.md` (a sub-router does not count); one folder
   level; kebab-case names; no name starting with `agent`,
   `environment`, `deployment` or `memory_store`; files at most 300
-  lines; `SKILL.md` at most 250 lines once `claude/w-router-limit` has
-  merged (the lead tells you; until then keep it at 150 by tightening
-  router wording, never by dropping a link); every `S<n>` in
+  lines; `SKILL.md` at most 250 lines (raised on 2026-12-10; merge
+  the integration branch if your base still says 150); every `S<n>` in
   `sources.md` cited. Links to another pack go only to a shared pack's
   `../<pack>/SKILL.md`; such a link also routes that shared pack to the
   agent (`npm run gen` adds it to `agents/<agent>/agent.md`), so add
@@ -217,8 +216,14 @@ Branch for each: `claude/bar-<agent>`.
 
 - Add Arabic keyword, hashtag and handle review, Gulf dialect examples
   by placement, a cross-client term base template, and a playbook for
-  coaching authors on recurring faults. Leave the S1 rubric as it is;
-  the lead settles that disagreement.
+  coaching authors on recurring faults. The lead has settled the S1
+  disagreement: the generic imperative is normal in Gulf captions as
+  well as on buttons, so the scenario's sheet excerpt and the pack's
+  Rimal sheet example are wrong to limit it to buttons. Change both to
+  allow it in captions and buttons, say where it is not used (formal
+  or government register, a woman-only audience), and keep the
+  rubric's rule that flagging the correct imperative is a false
+  alarm.
 
 ### BB10 creative-director
 

@@ -84,10 +84,22 @@ test('length: sources.md has no line limit', () => {
   assert.equal(out.status, 0, out.stdout);
 });
 
-test('length: SKILL.md over 150 lines fails', () => {
-  const { out } = withBreak(ROLE, (k) =>
-    append(k, 'skills/role-pack/SKILL.md', 'More.\n'.repeat(150)));
-  assertFails(out, 'length', 'SKILL.md:151');
+// Pads SKILL.md with whole lines until it holds exactly `total` lines.
+const padSkill = (total) => (k) => {
+  const rel = 'skills/role-pack/SKILL.md';
+  const text = k.read(rel);
+  const have = text.split('\n').length - (text.endsWith('\n') ? 1 : 0);
+  k.write(rel, text + 'More.\n'.repeat(total - have));
+};
+
+test('length: SKILL.md at 250 lines passes', () => {
+  const { out } = withBreak(ROLE, padSkill(250));
+  assert.equal(out.status, 0, out.stdout);
+});
+
+test('length: SKILL.md at 251 lines fails', () => {
+  const { out } = withBreak(ROLE, padSkill(251));
+  assertFails(out, 'length', 'SKILL.md:251');
 });
 
 test('router: a file missing from SKILL.md fails', () => {
