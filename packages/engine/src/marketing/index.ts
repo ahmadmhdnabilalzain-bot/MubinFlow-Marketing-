@@ -48,3 +48,7 @@ export * from "./figures-read";
 export * from "./source-reopen";
 export * from "./figures-shapes";
 export * from "./figures-totals";
+export * from "./proposal-price";
+export * from "./proposal-discount";
+export * from "./proposal-change";
+export * from "./health-score";
