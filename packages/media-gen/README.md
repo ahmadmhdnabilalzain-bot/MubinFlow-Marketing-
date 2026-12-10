@@ -148,3 +148,15 @@ set, every Google address goes to `<relay>/<google-host>/<path>`, no key
 is opened and no key header is sent; the relay supplies the key. Unset,
 calls go to Google with the key in its header, as before. The address
 is configuration only and is never written into the repository.
+
+## Script to storyboard to shots
+
+`storyboard-*.ts` turn a script into a planned film: scenes, a shot
+list with camera size, angle, move and length, a character bible
+(six anchors), a continuity sheet, a batch plan (references, frames,
+films, in waves) and multi-shot clips within a model's limits. The
+result goes straight to `planFilm`. It does the same job as
+MemeCalculate/moyin-creator (script to scenes to shots to batch
+generation); it is written by us from its documented behaviour, and
+no code is copied. Speech stays on the shot for the voice track; a
+picture prompt never carries the words.

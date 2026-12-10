@@ -45,6 +45,27 @@ export type {
   PlanOut, PlannedRef, PlannedShot, ShotIn,
 } from "./film-plan";
 export { splitTakes, toSheet } from "./film-chain";
+export { readScript, idOf } from "./storyboard-script";
+export type {
+  Beat, Person, SceneDoc, ScriptDoc, ScriptOut, Time,
+} from "./storyboard-script";
+export { STYLES, styleNames } from "./storyboard-camera";
+export type { Angle, Move, Size, Style } from "./storyboard-camera";
+export { coverScene } from "./storyboard-shots";
+export type { Shot } from "./storyboard-shots";
+export {
+  ANCHORS, anchorText, buildSheet, lacks, missingAnchors,
+} from "./storyboard-bible";
+export type { Bible, Supplied, Supply } from "./storyboard-bible";
+export { planStoryboard, storyboard } from "./storyboard-plan";
+export type {
+  Storyboard, StoryOptions, StoryOut,
+} from "./storyboard-plan";
+export { batchPlan } from "./storyboard-batch";
+export type { Batch, Job } from "./storyboard-batch";
+export { GROUP_DEFAULTS, groupShots } from "./storyboard-group";
+export type { Group, GroupLimits, GroupOut } from "./storyboard-group";
+export { runTime, shotCsv, shotTable } from "./storyboard-export";
 
 const sleepReal = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
