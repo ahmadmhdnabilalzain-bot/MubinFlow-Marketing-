@@ -2638,3 +2638,42 @@ The owner's words are in
 - **Meaning**: no unit, judge or pack compares our price with what
   brands pay other agencies, or treats a low price as a risk or a
   weakness. Price follows 4ch and 4cl only. Judges score the work.
+
+### 4ct. The benchmark results are kept for good (owner, 2026-12-10)
+
+- **Owner's words**: "the report that comes back from these agents now
+  is extremely important and need to be saved permenantly. i wont pay
+  again for such thing".
+- **Meaning**: every paid result of the study (each Gemini answer in
+  full, the trimmed account data, the cost log, and the reports) is
+  committed under `docs/benchmarks/`, pushed after each account, and
+  merged into `main`. Media files are not stored; their links are.
+
+### 4cu. Gemini prepay topped up USD 20 (owner, 2026-12-10)
+
+- **Owner's words**: "added 20 usd", after the lead recommended USD 20
+  to finish viewing the benchmark pieces when the prepaid balance ran
+  out.
+- **Use**: finish the 4cr viewing pass; each unit keeps its USD 5 cap.
+
+### 4cv. The 25 accounts do not cover every field (owner, 2026-12-10)
+
+- **Owner's words**: "i havent included all types of business for the
+  instagram links cause its extremely tiring. but that doesnt mean
+  that these are covering all fields we need".
+- **Decided by the lead**: the lead picks further public reference
+  accounts for the fields the 25 miss and studies them the same way
+  (4cp, 4cr, 4ct). Fields: clinics and aesthetics, beauty and
+  perfume, fashion retail, hotels and hospitality, fine dining and
+  cafés, schools and training, banks and fintech, telecom, e-commerce
+  and supermarkets, home and interiors, events, B2B and industry,
+  government and semi-government services. Needs more ScrapeCreators
+  credits: the owner's decision.
+
+### 4cw. No credit pack; a local session gathers more (owner, 2026-12-10)
+
+- **Owner's words**: "no thats a lot. give me a prompt for the local
+  session to help you with that" (on the USD 47 ScrapeCreators pack).
+- **Meaning**: no ScrapeCreators purchase. The owner runs a session on
+  their own computer that studies the 4cv fields the same way and
+  pushes its results to `claude/bm-local`; the lead reviews and merges.
