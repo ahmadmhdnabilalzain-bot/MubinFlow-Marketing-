@@ -746,3 +746,150 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: X
 - supports: sponsored practitioner view that packaging must say what the product
   is and why it matters; constant redesign can weaken recognition
+
+## S91
+- title: 10 Usability Heuristics for User Interface Design
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/ten-usability-heuristics/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: the ten heuristics used for the heuristic review
+
+## S92
+- title: Why You Only Need to Test with 5 Users
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: five users find about 85 per cent of problems; test again after a redesign
+
+## S93
+- title: Usability Testing 101
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/usability-testing-101/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: facilitator, tasks, participants and moderated or unmoderated tests
+
+## S94
+- title: Understanding SC 2.5.5: Target Size (Enhanced)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 44 by 44 CSS pixel target size, level AAA
+
+## S95
+- title: Understanding SC 2.5.8: Target Size (Minimum)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 24 by 24 CSS pixel target and the spacing exception, level AA
+
+## S96
+- title: Understanding SC 2.3.3: Animation from Interactions
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: motion and parallax can trigger vestibular disorders; motion can be disabled
+
+## S97
+- title: prefers-reduced-motion
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: media feature that detects a reduce-motion setting
+
+## S98
+- title: CSS logical properties and values
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: inline and block properties that follow writing direction
+
+## S99
+- title: CSS container queries
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: container-type and queries on a container rather than the page
+
+## S100
+- title: Cumulative Layout Shift (CLS)
+- publisher: web.dev
+- url: https://web.dev/articles/cls
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: a CLS of 0.1 or less at the 75th percentile is good
+
+## S101
+- title: Guide to variables in Figma
+- publisher: Figma
+- url: https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: variables and modes for tokens; publishing to team libraries needs
+  Professional or above
+
+## S102
+- title: clamp()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/clamp
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: minimum, preferred and maximum values for fluid sizes
+
+## S103
+- title: Guide to Dev Mode in Figma
+- publisher: Figma
+- url: https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: inspection, version comparison, annotations and Code Connect; Professional
+  and above
+
+## S104
+- title: Scrolling and Attention
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/scrolling-and-attention/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: attention is highest above the fold and falls further down the page
+
+## S105
+- title: Lottie Documentation
+- publisher: LottieFiles community
+- url: https://lottiefiles.github.io/lottie-docs/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: the Lottie JSON animation format and its documentation
+
+## S106
+- title: Easing and duration
+- publisher: Material Design 3
+- url: https://m3.material.io/styles/motion/easing-and-duration/tokens-specs
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: publishes duration and easing tokens; the page needs a script, figures not
+  read
