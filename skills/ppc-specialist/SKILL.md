@@ -89,6 +89,9 @@ Playbooks:
 - [WhatsApp, lead forms](playbooks/whatsapp-lead-forms.md): read for chat leads
 - [LinkedIn](playbooks/linkedin.md): read for B2B targeting and lead forms
 - [TikTok and Snapchat](playbooks/tiktok-snapchat.md): read to buy short video
+- [Creator, Spark](playbooks/creator-spark-partnership-ads.md): creator ads
+- [Spam leads](playbooks/spam-leads-fake-forms.md): read when leads look fake
+- [Marketplace, outdoor](playbooks/marketplace-ooh-linkups.md): read to pair
 - [Programmatic](playbooks/programmatic.md): read to decide on display
 - [Tracking check](playbooks/tracking-check.md): read before every launch
 - [Launch, first 72 hours](playbooks/launch-72h.md): read on launch day
@@ -119,12 +122,17 @@ Frameworks:
 - [Health scorecard](frameworks/account-health-scorecard.md): read to score
 - [Meta controls](frameworks/meta-automation-controls.md): read for Meta AI
 - [Meta lead routes](frameworks/meta-lead-routes.md): read for form or chat
+- [Arabic ad copy](frameworks/arabic-ad-copy.md): read for Arabic ads
+- [Regulated ads](frameworks/regulated-ads-routing.md): read for sector rules
+- [Seasonal shape](frameworks/seasonal-shape.md): read for peaks and sales
+- [Test sample sums](frameworks/test-sample-arithmetic.md): read to size a test
 
 Templates, examples, checklists, context:
 - [Paid media plan template](templates/paid-media-plan.md): read for a plan
 - [Campaign build template](templates/campaign-build.md): read for a build
 - [Paid report template](templates/paid-report.md): read for a report
 - [Assessment template](templates/assessment-paid.md): read for an assessment
+- [Rep meeting brief](checklists/rep-meeting-brief.md): read before a call
 - [Sahaab plan](examples/sahaab-plan.md): read for a restricted sector
 - [Daleel build](examples/daleel-build.md): read for a call-led Search build
 - [Rimal report](examples/rimal-report.md): read for an ecommerce report
