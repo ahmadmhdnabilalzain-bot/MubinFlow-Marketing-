@@ -850,3 +850,180 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-10
 - tier: P
 - supports: Apple Pay primary option, button rules, do not hide the button
+
+## S95
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: success criteria named (reflow, keyboard, focus, dragging,
+  consistent help); new criteria in 2.2
+
+## S96
+- title: Understanding SC 1.4.3 Contrast (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 4.5:1 for text, 3:1 for large text; values not rounded
+
+## S97
+- title: Understanding SC 1.4.1 Use of Color
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: colour not the only means of conveying information
+
+## S98
+- title: Understanding SC 4.1.3 Status Messages
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: status messages announced without taking focus
+
+## S99
+- title: Understanding SC 2.3.3 Animation from Interactions
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: motion from interaction can be disabled (Level AAA)
+
+## S100
+- title: Error-Message Guidelines
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/error-message-guidelines/
+- published: 2023-05-14
+- retrieved: 2026-12-10
+- tier: S
+- supports: error messages visible, constructive, low effort; placed
+  near the source
+
+## S101
+- title: How to Conduct a Heuristic Evaluation
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: three to five independent evaluators; ten heuristics
+
+## S102
+- title: Thinking Aloud: The #1 Usability Tool
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/
+- published: 2012-01-15
+- retrieved: 2026-12-10
+- tier: S
+- supports: think-aloud testing as a cheap, flexible first method
+
+## S103
+- title: Screening Participants for User-Research Studies
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/screening-participants/
+- published: 2024-11-01
+- retrieved: 2026-12-10
+- tier: S
+- supports: screeners match participants to the research goal
+
+## S104
+- title: Minimize A/B testing impact in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/website-testing
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: no cloaking; rel=canonical on test URLs; 302 not 301;
+  run tests only as long as needed
+
+## S105
+- title: CausalImpact
+- publisher: Google (open-source package documentation)
+- url: https://google.github.io/CausalImpact/CausalImpact.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: counterfactual time-series method with control series
+
+## S106
+- title: Checkout flow: average form fields
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/checkout-flow-average-form-fields
+- published: 2024-06-26
+- retrieved: 2026-12-10
+- tier: P
+- supports: 11.3 average checkout fields; most sites need about 8
+
+## S107
+- title: Usability testing of inline form validation
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/inline-form-validation
+- published: 2024-01-09
+- retrieved: 2026-12-10
+- tier: P
+- supports: 31 per cent of sites lack inline validation; avoid
+  premature validation; clear errors when corrected
+
+## S108
+- title: UX Writing Study Guide
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/ux-writing-study-guide/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: short copy, command labels and links as a writing topic
+  (guide index only; the linked articles were not read)
+
+## S109
+- title: Understanding SC 3.3.7 Redundant Entry
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: information already given is auto-populated or selectable
+
+## S110
+- title: Understanding SC 3.3.8 Accessible Authentication (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: no cognitive function test in login without an alternative
+
+## S111
+- title: Influencing your title links in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/title-link
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: displayed title may differ; recrawl takes days to weeks
+
+## S112
+- title: Open-Ended vs. Closed Questions in User Research
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/open-ended-questions/
+- published: 2024-01-26
+- retrieved: 2026-12-10
+- tier: S
+- supports: use open questions in interviews (title and summary read)
+
+## S113
+- title: Control your snippets in search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/snippet
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: snippets built mainly from page content; description may
+  be used

@@ -116,3 +116,22 @@ vendor's page on the day and tell the performance-lead before any spend
   sign-in is refused: write "not seen: behind a sign-in".
 - Pitfall: a load time is one lab reading from one machine; a fact
   that could not be measured says so, and is never filled in.
+
+## Accessibility checks and wireframes
+
+- Lighthouse, axe and WAVE list machine-detectable failures; the web-
+  developer or the client's developer runs them and pastes the result;
+  `site_look` reads headings, labels, links, fonts and colours on one
+  page. Never write "accessible" from a score.
+- Screen readers (VoiceOver, TalkBack, NVDA): a person runs them from
+  the agent's script; without one, the audit says "not done"
+  ([accessibility](frameworks/accessibility-for-conversion.md)).
+- Figma or a prototype tool: the designer or web-developer draws from
+  the agent's written structure; this agent has no drawing tool
+  ([wireframes](playbooks/wireframe-and-component-rules.md)).
+- Interview and test recording, panels and incentives: a person
+  arranges them; the agent writes the plan and note
+  ([usability tests](playbooks/usability-tests-and-interviews.md)).
+- Search testing: Search Console exports and a causal-impact run by
+  the marketing-analyst or a person; the agent writes the plan
+  ([SEO split tests](frameworks/seo-split-tests.md)).

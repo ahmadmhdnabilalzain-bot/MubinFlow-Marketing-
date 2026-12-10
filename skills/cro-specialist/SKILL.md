@@ -84,6 +84,14 @@ Playbooks:
 - [AI visitors](playbooks/ai-referred-visitors.md): read for AI sessions.
 - [Personalisation](playbooks/small-scale-personalisation.md): read first.
 - [Assess from outside](playbooks/assess-from-outside.md): read with no access.
+- [Usability tests](playbooks/usability-tests-and-interviews.md): read to
+  run tests, interviews, exit surveys.
+- [Heuristic review](playbooks/heuristic-evaluation.md): read for an
+  expert review with no traffic.
+- [Wireframes](playbooks/wireframe-and-component-rules.md): read to
+  set structure and component rules.
+- [Arabic review](playbooks/arabic-native-review.md): read for native
+  review and the Arabic results log.
 
 Frameworks:
 - [Behaviour models](frameworks/behaviour-models-and-evidence.md): read
@@ -112,6 +120,12 @@ Frameworks:
 - [Wallet tests](frameworks/wallet-and-bnpl-tests.md): read for pay-later.
 - [Business models](frameworks/business-models-compared.md): read to
   choose methods for lead, e-commerce or booking clients.
+- [Microcopy](frameworks/microcopy-and-ux-writing.md): read for buttons,
+  labels, errors, confirmations (copywriter owns the writing).
+- [Accessibility](frameworks/accessibility-for-conversion.md): read to
+  check WCAG 2.2 AA basics on the money path.
+- [SEO split tests](frameworks/seo-split-tests.md): read to test
+  titles, descriptions, links, schema.
 
 Templates:
 - [cro-audit](templates/cro-audit.md): read before writing it.
