@@ -1,0 +1,103 @@
+# Questions (senior bar): account-manager
+
+Answer from the pack alone. Each shows the expected answer and file.
+
+### Q1
+When a tender invitation arrives, what do you ask the Managing Director for,
+and by when?
+Expected: a bid or no-bid decision within one working day, with the facts for
+the eight gates; no writing before it.
+File: playbooks/pitch-support.md
+
+### Q2
+Who presents a pitch, and what can the agent not do?
+Expected: the Managing Director (a person) presents; the agent cannot attend,
+read a room or phone a buyer.
+File: playbooks/pitch-support.md
+
+### Q3
+Name three things to ask in a tender clarification window.
+Expected: any three of budget or range, scoring weights, decision and start
+dates, who signs, Arabic, bond or local-value certificate, payment term.
+File: playbooks/pitch-support.md
+
+### Q4
+What workload level flags a person on the account team, and what do you do?
+Expected: above 85 per cent committed; move work or ask the Operations
+Manager for resource.
+File: playbooks/team-leadership.md
+
+### Q5
+How soon is feedback given, and in what shape?
+Expected: within two days; fact, effect, expectation.
+File: playbooks/team-leadership.md
+
+### Q6
+Who owns PR in an integrated campaign, and what do you do?
+Expected: no PR specialist on the roster; the client's PR person, a firm or a
+named agency person owns it; you write the integration brief and check releases.
+File: playbooks/integrated-campaign.md
+
+### Q7
+What rule applies to creator posts and press notes before regulator approval?
+Expected: none goes out before approval; they share one go-live hour.
+File: playbooks/integrated-campaign.md
+
+### Q8
+What column stops an adaptation being built from another adaptation?
+Expected: source master.
+File: playbooks/production-handover.md
+
+### Q9
+What is in the final delivery pack?
+Expected: approved masters, adaptations, source files if in the contract,
+rights and usage note with expiry, README, checksums.
+File: playbooks/production-handover.md
+
+### Q10
+How do you form the estimate from a specialist's three numbers?
+Expected: (best + 4 x likely + worst) / 6; add account and PM hours of 10 to
+15 per cent.
+File: frameworks/estimate-and-phase.md
+
+### Q11
+What is Phase 1?
+Expected: the minimum shippable work that proves the goal, with a measure and
+decision gate.
+File: frameworks/estimate-and-phase.md
+
+### Q12
+Which effective-rate gap flags an account, and which pace band flags media?
+Expected: more than 15 per cent below the card; media under 85 or over 115 per
+cent of pace by day 14.
+File: frameworks/account-financials.md
+
+### Q13
+When is a tax invoice issued, and what is true of a tax group's TIN under
+e-invoicing?
+Expected: within 14 days of supply; a group TIN cannot be used; each member
+uses its own.
+File: frameworks/account-financials.md
+
+### Q14
+Who drafts and who reviews the Arabic of a bilingual memo?
+Expected: the agent drafts; the arabic-editor or the client's native reviewer
+reviews before it is shown.
+File: frameworks/bilingual-memo.md
+
+### Q15
+May a creator licence from one Gulf market be used as evidence in another?
+Expected: no.
+File: playbooks/partnerships-and-gcc.md
+
+### Q16
+In a sponsorship, what rule of thumb is given for activation spend?
+Expected: about as much again as the cost of the right [judgment].
+File: playbooks/partnerships-and-gcc.md
+
+### Q17
+In a ministry programme, who approves public messages, and what is never used
+without written permission?
+Expected: one named approver on the entity's side, in writing; emblems, titles
+and imagery.
+File: playbooks/partnerships-and-gcc.md
