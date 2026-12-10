@@ -166,6 +166,14 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
+**KEYS (2026-12-10).** Google (Places, YouTube, PageSpeed),
+Gemini (paid tier), Higgsfield and ElevenLabs are given and each
+passed a free live call (`LEDGER.md` 4bt). They live in the
+personal environment named after this repository; Google's two go
+through relays on the owner's Cloudflare account, so the Google
+adapters must take a base address (not yet done). Not given:
+Apify, the model provider, the platforms' apps, payment, email.
+
 **FINAL STATE AT THE MOVE (2026-12-07, 11:00 UTC). This block
 overrides the items below where they differ.** Every sub-session
 of the old account has stopped; none will push again. `main`
