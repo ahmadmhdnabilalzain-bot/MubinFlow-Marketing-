@@ -33,6 +33,11 @@ guarantees one.
 - A more relevant ad can beat a higher bid, and you are never charged
   more than your bid [S1].
 
+- The charge event (impression, click, other) changes billing, not the
+  winner; optimising for a result shows the ad to people likely to act.
+  A reach goal buys people, not clicks; a click goal buys clickers, not
+  buyers. Say which the client is paying for [S174][judgment].
+
 ## Decision rules
 
 1. Low impression share with budget left: the cause is rank (bid or

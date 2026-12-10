@@ -24,7 +24,11 @@ every item. The structure is the fenced block.
 - Platform; account name; currency (AED); time zone.
 - Tracking template; UTM rules (measurement pack naming).
 - Conversions: each action, primary or secondary, and what counts.
-- Attribution: setting and window.
+- Attribution: setting and window (Meta: per ad set; one window for
+  judging results, recorded by the name shown in the account).
+- Ownership and access: portfolio owner, agency role, two-factor on,
+  domain status, account spending limit and its reset date.
+- Meta budget type (campaign or ad set) and reason.
 - Economics: allowed cost per lead or result, from the plan.
 
 ## Campaign table
@@ -38,6 +42,8 @@ every item. The structure is the fenced block.
 ## Ad group or ad set table
 - For each ad group or ad set: name; audience or keyword theme; bid or
   cost control; placements; optimisation event; attribution window.
+- Meta: bid strategy (highest volume, highest value, cost per result
+  goal, ROAS goal or bid cap) with the figure and the reason.
 
 ## Targeting detail
 - Keywords: each with match type and the `keyword-map` row it comes

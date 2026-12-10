@@ -30,6 +30,22 @@ twelve campaigns starves all of them.
   volume in [bidding](bidding.md):
   merge them and let the platform broaden.
 
+## Meta: budget type and the prospecting split
+
+- Prospecting and retargeting live in separate campaigns. Retargeting
+  converts at a lower cost and, left in one campaign, takes the budget
+  that new reach needs; it also counts people already on their way
+  twice [judgment]. Creative per step:
+  [retargeting ladder](meta-retargeting-ladder.md).
+- Choose campaign budget when ad sets are alike in value and audiences
+  are distinct; choose ad set budgets when you must control each ad set
+  or sizes differ greatly ([Meta bids and budgets](meta-bid-and-budget.md))
+  [S151].
+- Merge thin ad sets into fewer, funded ones before adding ads: a
+  starved ad set cannot leave learning [S3].
+- Choose Advantage+ or manual set-up on purpose and record why
+  ([Meta controls](meta-automation-controls.md)).
+
 ## Volume test
 
 1. List each campaign's conversions in the last 30 days.

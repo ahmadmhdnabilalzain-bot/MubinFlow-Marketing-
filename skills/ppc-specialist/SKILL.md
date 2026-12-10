@@ -86,6 +86,10 @@ Playbooks:
 - [Demand Gen and YouTube](playbooks/demand-gen-youtube.md): read for video
 - [Meta build](playbooks/meta.md): read to build Facebook and Instagram
 - [Meta Andromeda](playbooks/meta-andromeda.md): read for Meta creative
+- [Meta account setup](playbooks/meta-account-setup.md): read before a
+  first Meta build: ownership, roles, two-factor, pixel
+- [Meta formats](playbooks/meta-creative-formats.md): read to choose ad
+  formats, concepts and the test order
 - [WhatsApp, lead forms](playbooks/whatsapp-lead-forms.md): read for chat leads
 - [LinkedIn](playbooks/linkedin.md): read for B2B targeting and lead forms
 - [TikTok and Snapchat](playbooks/tiktok-snapchat.md): read to buy short video
@@ -122,6 +126,12 @@ Frameworks:
 - [Automation controls](frameworks/automation-controls.md): read for AI Max
 - [Health scorecard](frameworks/account-health-scorecard.md): read to score
 - [Meta controls](frameworks/meta-automation-controls.md): read for Meta AI
+- [Meta bids and budgets](frameworks/meta-bid-and-budget.md): read for
+  bid strategy, budget type, spending limit
+- [Meta rules](frameworks/meta-automated-rules.md): read before any
+  Ads Manager automated rule
+- [Retargeting ladder](frameworks/meta-retargeting-ladder.md): read for
+  creative per step and AI audience blending
 - [Meta lead routes](frameworks/meta-lead-routes.md): read for form or chat
 - [Arabic ad copy](frameworks/arabic-ad-copy.md): read for Arabic ads
 - [Regulated ads](frameworks/regulated-ads-routing.md): read for sector rules
