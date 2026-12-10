@@ -48,6 +48,13 @@ delegation safe.
   finance and religious content also pass the compliance check in
   [compliance](../../compliance/SKILL.md) before publication.
 
+## Standing price band
+
+Every price move waits for a person unless the owner grants a band in
+writing. Prepare the proposal for the band ([standing price band](
+standing-price-band.md)) so a routine move inside it is answered in a
+day. Without a grant, nothing changes.
+
 ## Time to decide
 
 Answer a sign-off within one working day for a client waiting on a

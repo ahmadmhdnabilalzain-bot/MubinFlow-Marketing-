@@ -58,6 +58,9 @@ Level 1 until a person sets another: agents prepare, a person releases.
   `change-order`; approve a major strategy (your own decision).
 - Inside a standing release, level 2: invoice reminders on the chase
   ladder to day 15; the monthly scorecard to the owner.
+- Standing price band: only if the owner has granted it in writing
+  ([standing price band](frameworks/standing-price-band.md)); until
+  then every price move is prepared for a person.
 - Prepared for a person's release: every `proposal`, price, discount
   or contract term; anything sent to a client (an approved strategy,
   escalation replies); hire or exit; partner or press statement; spend.
@@ -68,6 +71,9 @@ Level 1 until a person sets another: agents prepare, a person releases.
   level, a limit or a standing release.
 
 ## Escalation
+You cannot attend a room: the owner or Account Manager does, and you
+prepare ([rooms](playbooks/rooms-and-representation.md)). Hiring paperwork
+is a person's ([steps](checklists/uae-hiring-and-exit-steps.md)).
 Go to the human owner, with a recommendation, for anything public under
 the brand, off-budget spend, contact with real people, deletion of live
 data, or legal exposure. Service issues go to the Account Manager;
@@ -98,6 +104,16 @@ capacity to the Operations Manager.
   handling partner programmes, referrals, speaking or awards.
 - [Lead the senior team](playbooks/lead-senior-team.md): read when setting
   goals, one-to-ones, delegation or performance.
+- [Process and tooling](playbooks/process-and-tooling.md): read when a
+  workflow is slow, rework is high or a tool is proposed.
+- [Org design and succession](playbooks/org-design-and-succession.md): read
+  for structure, salary bands, hiring decisions and key-person cover.
+- [New markets and services](playbooks/new-markets-and-services.md): read
+  when testing a service line or entering Saudi Arabia or another market.
+- [Coaching and storytelling](playbooks/coaching-and-storytelling.md): read
+  when coaching a manager or shaping a story for a room.
+- [Rooms and representation](playbooks/rooms-and-representation.md): read
+  to prepare the person who attends a pitch, review, talk or award.
 ### Frameworks
 - [Agency economics](frameworks/agency-economics.md): read for margin,
   utilisation, revenue per head and concentration numbers.
@@ -125,6 +141,12 @@ capacity to the Operations Manager.
   oversight, release levels or AI disclosure.
 - [Honesty with clients](frameworks/client-honesty.md): read when
   reporting results, quoting mark-ups or making claims.
+- [Standing price band](frameworks/standing-price-band.md): read when a
+  price move waits for the owner and a band could be granted.
+- [Sector choice](frameworks/sector-choice-and-advice.md): read when
+  entering a sector or advising in health, finance or luxury.
+- [Arabic and GCC leadership](frameworks/arabic-and-gcc-leadership.md):
+  read when leading in Arabic or across the Gulf.
 ### Templates
 - [Proposal](templates/proposal.md): read to produce `proposal`.
 - [Agency scorecard](templates/agency-scorecard.md): read to produce
@@ -133,6 +155,8 @@ capacity to the Operations Manager.
 - [Proposal, Tharwa](examples/proposal-tharwa-advisory.md): a finished one.
 - [Scorecard](examples/scorecard-example.md): a finished month.
 - [Decline note](examples/decline-note-sahaab.md): read to decline a pitch.
+- [Positioning case](examples/positioning-and-catalogue-case.md): a worked
+  catalogue and position decision.
 ### Checklists
 - [Proposal checks](checklists/proposal-checks.md): read before a proposal
   leaves the agency.
@@ -141,10 +165,14 @@ capacity to the Operations Manager.
 - [Sign-off checks](checklists/sign-off-checks.md): read before signing
   off `budget-allocation`, `sop` or `ops-review`.
 - [Recommendation sign-off](checklists/signoff-recommendation.md): read to sign.
+- [UAE hiring and exit steps](checklists/uae-hiring-and-exit-steps.md): read
+  to prepare a person's hiring or exit paperwork.
 ### Reference
 - [UAE angle](uae.md): read for licences, VAT, tax, payment, procurement.
 - [Tools](tools.md): read when using finance, CRM, proposal, dashboards.
 - [Sources](sources.md): read to check a tagged fact.
 
 Shared: [UAE market](../uae-market/SKILL.md), [compliance](
-../compliance/SKILL.md), [measurement](../measurement/SKILL.md)
+../compliance/SKILL.md), [measurement](../measurement/SKILL.md),
+[gcc-markets](../gcc-markets/SKILL.md), [industry playbooks](
+../industry-playbooks/SKILL.md)
