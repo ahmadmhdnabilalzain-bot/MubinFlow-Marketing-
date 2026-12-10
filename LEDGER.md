@@ -2717,3 +2717,16 @@ The owner's words are in
   the lead briefs units that build one (pipelines, compositing,
   trained references, tools), not a narrower promise. Paid proof
   runs still need the owner's word (4cy).
+
+### 4da. Master AI film, as the best do (owner, 2026-12-10)
+
+- **Owner's words**: "and for consistency. i asked you to make sure
+  the agent is mastering the generations skills needed. if there are
+  people who are doing full movies with AI. then our agent should be
+  able to do so".
+- **Meaning**: the generation-specialist and the film chain must know
+  and use the methods today's best AI filmmakers use to hold
+  characters, products and places across a whole film, and the
+  pipeline must carry them. Product fidelity starts from the client's
+  own pictures (owner: "if a client has his product on his website
+  then thats the real product"). Brief: `docs/briefs/ai-film.md`.
