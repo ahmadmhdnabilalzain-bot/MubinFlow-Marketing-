@@ -281,3 +281,12 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: free zone companies and mainland trading
+## S54
+- title: Google Trends: FAQ about Google Trends data
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Trends data is a sample of searches, normalised to time and
+  place and scaled 0 to 100 for relative comparison
