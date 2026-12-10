@@ -20,7 +20,7 @@ import { openKey } from "./keys";
 import { HEADER_READ } from "./limits";
 import { seconds, count } from "./yt-read";
 
-const API = "https://youtube.googleapis.com/youtube/v3";
+const API = "https://www.googleapis.com/youtube/v3";
 const VIDEO = /^[A-Za-z0-9_-]{1,32}$/;
 const HANDLE = /^[A-Za-z0-9._-]{3,30}$/;
 const SOURCE = { kind: "youtube-data" } as const;

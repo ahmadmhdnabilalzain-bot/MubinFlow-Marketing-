@@ -20,9 +20,9 @@ const channel = json(200, { items: [{ id: "UC1", snippet: { title: "A" },
 
 describe("the relay address", () => {
   it("keeps the Google host, the path and the query", () => {
-    expect(viaRelay(RELAY, "https://youtube.googleapis.com/youtube/v3"
+    expect(viaRelay(RELAY, "https://www.googleapis.com/youtube/v3"
       + "/channels?part=snippet&forHandle=%40a")).toBe(
-      `${RELAY}/youtube.googleapis.com/youtube/v3/channels`
+      `${RELAY}/www.googleapis.com/youtube/v3/channels`
       + "?part=snippet&forHandle=%40a");
   });
   it("is unset when the variable is unset, and trims a slash", () => {
@@ -65,7 +65,7 @@ describe("with a relay, YouTube", () => {
       handle: "acme" });
     expect(a.ok).toBe(true);
     const r = s.seen[0]!;
-    expect(r.url.startsWith(`${RELAY}/youtube.googleapis.com/youtube/v3`
+    expect(r.url.startsWith(`${RELAY}/www.googleapis.com/youtube/v3`
       + "/channels?")).toBe(true);
     expect(r.url).toContain("forHandle=%40acme");
     expect(Object.keys(r.headers)).not.toContain("x-goog-api-key");
