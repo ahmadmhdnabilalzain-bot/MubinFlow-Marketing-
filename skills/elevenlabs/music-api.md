@@ -39,6 +39,13 @@ plans, audio reference and inpainting [S4][S1].
   are for Pro and above in the app terms [S12].
 - Query `enable_logging`: `false` is zero retention, enterprise only [S5].
 
+## Detailed response
+
+`POST /v1/music/detailed` takes the same body plus `with_timestamps`
+(word times) and `with_waveform_visual`, and answers with a
+multipart/mixed message of JSON metadata and the audio [S26]. Use it
+when lyrics must be timed to picture.
+
 ## Composition plans (v2 and v2.5)
 
 A plan holds `chunks`. Each chunk is either a generation chunk or an

@@ -191,3 +191,48 @@ date shown.
 - retrieved: 2026-12-10
 - tier: X
 - supports: Arabic marketing claims on regional accents
+
+## S22
+- title: Create transcript (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/speech-to-text/convert
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: transcription fields, limits, surcharges
+
+## S23
+- title: Create forced alignment (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/forced-alignment/create
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: alignment inputs, size limit, outputs
+
+## S24
+- title: Create speech with timing (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: speech with character timing
+
+## S25
+- title: Stream speech (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/text-to-speech/stream
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: streaming speech endpoint and formats
+
+## S26
+- title: Compose music with details (API reference)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/api-reference/music/compose-detailed
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: detailed music response, timestamps, waveform
