@@ -53,44 +53,43 @@ replies 15; TikTok audience demographics 26; Google company ads with
 File: `credits-and-costs.md`
 
 ### Q7
-What does a ScrapeCreators credit cost through Firecrawl, and what does the
-Firecrawl price work out to on Standard?
+What does one ScrapeCreators credit cost on the Freelance pack and on the
+Business pack?
 
-Expected answer: Two Firecrawl credits per vendor credit. Standard is USD 83
-for 100,000 credits, so USD 0.00166 per vendor credit (Hobby USD 0.0064).
+Expected answer: Freelance is USD 47 for 25,000 credits, USD 0.00188 a
+credit; Business is USD 497 for 500,000, about USD 0.00099 a credit.
 File: `credits-and-costs.md`
 
 ### Q8
-Which vendor fields are omitted on the Firecrawl route, and what replaces them
-for spend?
+How is the spend of a call read, and where is it recorded?
 
-Expected answer: `credits_charged` and `credits_remaining` (vendor account
-fields). Spend is read from the Firecrawl credit meter before and after.
-File: `firecrawl-route.md`
+Expected answer: From `credits_charged` in the answer to every call,
+recorded per client, per task and per day; never from the estimate.
+File: `credits-and-costs.md`
 
 ### Q9
-Which profile endpoints exist in the Firecrawl catalogue of ScrapeCreators
-capabilities?
+Which endpoint gives an Instagram account's follower count, and does the posts
+feed carry it?
 
-Expected answer: None. Instagram, TikTok, Facebook, X, YouTube channel and
-LinkedIn profile reads are absent; so are transcripts and the four vendor ad
-libraries.
-File: `firecrawl-route.md`
+Expected answer: `/v1/instagram/profile` or `basic-profile`. The posts feed
+carries no follower count; a figure not read goes in `notRead`.
+File: `routes.md`
 
 ### Q10
-Which Firecrawl tools discover contracts for free, and which run and bill a
-capability?
+Which route reaches the vendor, and what is needed before a live call?
 
-Expected answer: Free: `alexandria_library_search`, `firecrawl_find_tools`,
-`firecrawl_search` with sources alexandria. Billed: `alexandria_library_read`
-(up to ten calls) and `firecrawl_scrape` with an `alexandria` body.
-File: `firecrawl-route.md`
+Expected answer: The vendor's own API only. It is not yet connected: a key
+held by a person and the owner's release are needed. No other provider is
+part of the product.
+File: `routes.md`
 
 ### Q11
-What is Adyntel's price for a Meta ad library page, and when is a page free?
+Which sources serve a rival's paid ads, and which providers are not part of
+the product?
 
-Expected answer: 9 credits when the page has ads; an empty page or HTTP 204
-costs nothing.
+Expected answer: The vendor's ad-library endpoints and the official
+libraries. Adyntel, Upspring, Microsoft and SearchApi are not part of the
+product; an ad not read is reported as not read.
 File: `ad-libraries.md`
 
 ### Q12

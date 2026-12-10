@@ -13,10 +13,11 @@ moving result looks right is `viewer-or-person`.
 
 ## Never render above what a destination shows
 
-Owner's rule: choose the output for each platform so nothing is
-rendered higher than the requirement. Extra size is compressed away by
-the platform, loses quality and costs money. Done when each export line
-shows its ceiling and a reason for any gap.
+Owner's rules: the film is made once and each platform gets that
+film in its size (ledger 4df); choose the output for each platform so
+nothing is rendered higher than the requirement. Extra size is
+compressed away by the platform, loses quality and costs money. Done
+when each export line shows its ceiling and a reason for any gap.
 
 1. List the destinations for the project.
 2. For each, take its ceiling (largest size and top quality it really

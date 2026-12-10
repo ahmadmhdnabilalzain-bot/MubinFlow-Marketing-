@@ -12,11 +12,11 @@ ones a UAE agency can use; the rest are named at the end.
   (all, day, week, month, year), `after`, `trim`. The vendor warns
   that `sort=new` "often returns weakly related or unrelated
   sitewide posts", and that comment search supports relevance, new
-  and top only. Use relevance plus `timeframe`. [S14]
+  and top only. Use relevance plus `timeframe`. [S3]
 - Subreddit posts (`sort` best, hot, new, top, rising), subreddit
   details, subreddit search, post comments (GET or POST, `cursor`
   one opaque value, do not combine cursors), user profile (1
-  credit). [S2][S14]
+  credit). [S2][S3]
 - Reddit ad search and ad by id exist (ad-libraries.md). [S2]
 - Use: unfiltered consumer language about a category. UAE use is
   thin outside expat and finance topics [judgment]; check volume with

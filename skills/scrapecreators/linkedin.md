@@ -51,9 +51,3 @@ logged-out view; reading it as a full picture is the main error.
   is a hard stop.
 - A person profile read is personal data: store only what the task
   needs, for the shortest time (terms-and-privacy.md).
-
-## Through Firecrawl
-
-Only company posts, post and post search exist on the route. For a
-company profile the catalogue offers HarvestAPI (5 credits a call).
-[S21]

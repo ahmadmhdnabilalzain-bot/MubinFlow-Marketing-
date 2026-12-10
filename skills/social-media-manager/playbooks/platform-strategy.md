@@ -33,14 +33,17 @@ the client's production capacity.
 4. Set each platform's job, cadence and mix:
    - Instagram: 3 posts a week plus stories.
    - TikTok: 3 videos a week or none.
-   - Facebook Page: 3 a week, mostly repurposed.
+   - Facebook Page: 3 a week, the same pieces.
    - LinkedIn: 2 to 3 page posts and 2 executive posts a week.
    - X: 3 a week, daily for news.
    - YouTube: 1 long-form a month plus Shorts.
    - Google Business Profile: 1 a week.
    - Threads, Snapchat, Pinterest, WhatsApp Channels: 1 to 3 a week.
    These are starting cadences [judgment]; the platform playbooks give
-   the reasoning. Done when each active platform has a line.
+   the reasoning. A cadence is the number of slots on that platform:
+   the same pieces fill them, each made once and fitted to the size
+   ([repurposing](../frameworks/repurposing.md)). Done when each active
+   platform has a line.
 5. Set the content mix per the
    [content matrix](../frameworks/content-matrix.md).
 6. Set language, community and moderation hours; sign the rule

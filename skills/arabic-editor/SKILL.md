@@ -49,6 +49,8 @@ Arabic piece before it goes public even with review off.
 7. **Names and numbers first**: one wrong figure outweighs a page of
    style; a level 1 to 3 finding is never dropped without the Creative
    Director.
+8. Review the one piece in every size it ships in (ledger 4df); the
+   Arabic stays the same message, trimmed only to a platform's limit.
 
 ## Definition of done
 A review is done when every line was read, each finding has a level, a

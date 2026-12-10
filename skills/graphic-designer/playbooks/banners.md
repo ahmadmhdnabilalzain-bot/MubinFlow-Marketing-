@@ -35,7 +35,9 @@ its URL and the date read in the deliverable (step 1).
    (square, wide, tall, small strip). Done when each group has a master
    and the spec date is recorded.
 2. Design one master per group (for instance 300 x 250, 728 x 90,
-   160 x 600, 320 x 50). Not one design scaled to all sizes.
+   160 x 600, 320 x 50), all from the same piece: same idea, image,
+   line and offer, re-composed to fit each shape, not stretched and
+   not a new idea per size.
 3. Layout rules: logo, headline, one visual, one call to action
    button; headline at least 14 px high on small sizes, 20 px or more
    on 300 x 250 [judgment]; a 1 px border so white ads do not float on

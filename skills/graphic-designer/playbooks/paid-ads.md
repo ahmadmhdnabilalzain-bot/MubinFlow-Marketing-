@@ -25,7 +25,8 @@ needs ad creative for a campaign, or a test set for one.
 5. Clone the control for each variant and change only the variable.
    Check each variant against the diff rule.
 6. Pull the placement sizes and safe zones from `platform-specs`;
-   adapt per placement by re-composing, not by stretching.
+   fit each placement by re-composing the same ad (reframe, crop or
+   extend), not by stretching and not by a new idea per placement.
 7. Mandatory elements: legal lines, licence numbers, "ad" labels from
    `compliance`; AI labels if AI imagery is used (AI images playbook).
 8. Alt text where the placement has the field.

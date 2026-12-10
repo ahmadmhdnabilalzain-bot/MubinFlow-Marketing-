@@ -75,6 +75,9 @@ absent report holds the piece (judging.md).
    wording (second-attempt.md).
 9. Parameters come from the host's list; set every costly default
    explicitly (model-parameters.md). Prices are not here.
+10. One piece for every platform (ledger 4df): generate once at the
+   master ratio; other sizes are crops or extensions of that piece,
+   never a new generation per platform.
 
 ## Definition of done
 
