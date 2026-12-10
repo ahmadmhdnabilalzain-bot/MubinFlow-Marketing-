@@ -2344,6 +2344,6 @@ The owner's words are in
 - **The lead's reading**: workers measure, not describe: a sourced
   senior profile per role, a side-by-side table, and test cases from
   the pack's own evals answered by a fresh agent and scored against
-  the rubric (`docs/briefs/agent-assessment.md`). The results name
+  the rubric (`docs/briefs/assess-agents.md`). The results name
   weaknesses, so they go to the owner privately and are not pushed to
   this public repository.
