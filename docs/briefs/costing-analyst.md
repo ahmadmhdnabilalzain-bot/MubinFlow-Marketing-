@@ -102,6 +102,13 @@ minutes. Report to session `session_013JoX2f6CmJZ8tHqNeYqcwr` with
 send_message: files changed, wiring, the rate-card lines and dates,
 eval count, check output.
 
+## Note from the CA0 review
+
+`skills/managing-director/templates/proposal.md` now says "each = cost
+sheet total x 5" on the client-facing Fees line. The client must never
+see the multiplier or the cost (4bh): move that rule into the
+template's filling notes and leave the Fees line with amounts only.
+
 ## Unit CA0: pricing text only, run now beside GR1
 
 Do only goal items 3 and 4 above (Managing Director and Operations
