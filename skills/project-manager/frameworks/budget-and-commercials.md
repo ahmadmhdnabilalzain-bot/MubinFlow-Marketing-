@@ -81,16 +81,22 @@ pack's 2 per cent tolerance; name it, do not re-derive it.
 
 ## 6. Revenue recognition: what you hand over
 
-Under IFRS 15 an entity identifies the contract and its performance
-obligations, determines and allocates the price, and recognises revenue
-when each obligation is satisfied, at a point in time or over time,
-using a measure of progress for over-time obligations [S25]. For an
-agency, a retainer is usually over time; a one-off build or a report
+Name IFRS 15 and its five steps in one line whenever revenue
+is asked: (1) identify the contract, (2) identify the performance
+obligations, (3) determine the transaction price, (4) allocate it to
+the obligations, (5) recognise revenue when each is satisfied, at a
+point in time or over time, using a measure of progress for
+over-time obligations [S25]. For an agency, a retainer is usually
+over time; a one-off build or a report
 may be at a point in time. The accountant decides which. You provide:
 the deliverables list with acceptance dates, percentage complete by
 deliverable on a stated method (days spent over days forecast, or
 milestones accepted), and any variable element (a bonus on results).
 Say clearly: the method is the accountant's; this is a fact pack.
+Show the progress figure with its method and tie it to the choice:
+15 of 40 forecast days is 37.5 per cent on a days method; the
+accountant decides whether that, or accepted milestones, measures
+progress for that obligation.
 
 ## Failures
 

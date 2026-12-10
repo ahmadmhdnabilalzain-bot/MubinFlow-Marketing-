@@ -39,6 +39,18 @@ whether it earns a place; the specialist pack holds the method.
 - **Outdoor and radio**: see
   [offline and earned media](offline-and-earned-media.md).
 
+## Verdict rules
+
+- No asset, so not applicable: no app means app marketing is "never";
+  no product to list means a marketplace is "not applicable". Never
+  "not now" for a channel the client cannot use.
+- "Not yet": give the re-read date and the measure that would change
+  the verdict (for listening, posts a month that name the client).
+- Every pilot has a measure and a pass line written first. For an AI
+  answer pilot: share of a fixed prompt set, run by a person, in which
+  the client is named correctly; pass line stated before the run, for
+  example 3 of 10 prompts at the first re-read [judgment].
+
 ## Output
 
 A table: channel, buyer evidence, measurable (yes, partly, no), unit
@@ -55,5 +67,6 @@ yet, never). The "not yet" rows carry a re-read date.
 
 AI search: pilot (clinic questions are searched; the SEO specialist
 audits whether assistants name Sahaab; no spend beyond content and
-profile fixes). Marketplace: not applicable. App: never (no app).
-Listening: not yet (volume too low), re-read in a quarter.
+profile fixes; pass line 3 of 10 prompts [judgment]). Marketplace:
+not applicable. App: never (no app). Listening: not yet (volume too
+low), re-read in a quarter on posts a month naming the clinic.

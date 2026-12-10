@@ -60,6 +60,23 @@ when); the brief draft; the budgets set at set-up.
    and the first four decision-point dates. Done when the project
    manager acknowledges.
 
+## Side-by-side grid for documents that disagree
+
+Quote each line exactly and show only what each document says. A cell
+the document does not state reads "not stated"; never fill a gap with
+"per brief" or a guess.
+
+| Row | Proposal | Brief | Accepted terms |
+|---|---|---|---|
+| Service | "social media support" | not stated | not stated |
+| Posts a month | not stated | 8 | 12 |
+| Languages | not stated | not stated | English only |
+| Rounds | not stated | not stated | not stated |
+
+A verbal promise (such as Arabic) is "not on record" until the account
+manager confirms it in writing. Hold work on the disputed rows and
+send the grid to the account manager.
+
 ## Decision points
 
 - The client says by message that the terms are "agreed" but the

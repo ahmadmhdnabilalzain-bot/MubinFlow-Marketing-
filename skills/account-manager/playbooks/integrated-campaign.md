@@ -74,6 +74,27 @@ press note leaves until it is in. You move the creator post date from
 the 9th to the 16th and tell Faisal why in a line: "the approval arrives
 by the 14th; posting before it is not allowed".
 
+## Worked workstream table: Sahaab (filled)
+
+Columns: owner; counts; lead time; approval; cost; depends on.
+
+- Paid: performance-lead; 6 ads, 2 audiences; 5 days; claims (Dr
+  Reem); media, client-paid; depends on the claims approval.
+- Creators: social-media-manager; 2 posts, disclosed; 10 days;
+  permit and claims; per brief; permit and approved copy.
+- Press note: client's PR person; 1 note; 4 days; claims; in quote;
+  the claims approval.
+- Lift-wall: out-of-home; 1 site; 21 days; building owner; quoted;
+  final artwork.
+- Film: film-editor; 1 x 30 s; 12 days; Dr Reem; production line;
+  signed script.
+
+Every cell is filled or reads "Not known: <who, by when>". The one-line
+message to the client: "Everything waits on one item: your claims
+approval, due the 14th; once it is in, all five workstreams go live
+together on the 16th." Integrated status is that table with a colour
+and the next date per row, sent as one view.
+
 ## Failure modes
 
 - Eight owners, no plan. Detect: two workstreams state different dates.

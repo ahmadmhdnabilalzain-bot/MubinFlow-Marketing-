@@ -91,6 +91,19 @@ nothing can be proven later without a starting number.
 - Share tools differ in scale: never compare one tool's index with
   another's; use one tool per client for the whole series [judgment].
 
+## The Not known: register (one row per item)
+
+Columns: item; why not pulled; who is asked; asked on; chase on;
+meanwhile.
+
+- Search Console clicks: agency not yet added; Faisal; 2026-12-14;
+  2026-12-17; public pulls only.
+- "Always in ChatGPT": client belief; a person runs the prompt set;
+  2026-12-14; 2026-12-18; logged "stated", untested.
+
+Every Not known: row has a person and two dates. A row with no date
+is not finished.
+
 ## Quality gate
 
 Every number has value, window, source and date; every tracking claim was

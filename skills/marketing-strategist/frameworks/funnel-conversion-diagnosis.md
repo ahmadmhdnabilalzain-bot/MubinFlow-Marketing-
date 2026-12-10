@@ -49,6 +49,20 @@ step is wasted: fix the biggest leak first.
    guardrail. Do not start paid scaling until the first two fixes ship
    or are scheduled.
 
+## Value of a point: the arithmetic (illustration, not a client figure)
+
+Value of one point = monthly entries to the step x 0.01 x the share
+that goes on to the end of the funnel x contribution per end result.
+Illustration, all inputs assumed and to be replaced from the brief:
+2,000 mobile visits a month, a rise of one point in visit-to-booking
+gives 20 more bookings; at 72 per cent show-up that is 14.4 shown; at
+an assumed AED 300 contribution each, one point is about AED 4,300 a
+month. Compute the same line for show-up (one point of 95 booked is
+0.95 shown) and for the call step, then order the leaks by that
+number. Any input not in the brief is labelled "Assumption:" and
+replaced when the client gives it. Each CRO test carries a guardrail
+(for example, no fall in booking quality or in show-up).
+
 ## Failure modes
 
 - Judging on bounce rate alone. Fix: use event conversion.

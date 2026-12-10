@@ -21,7 +21,13 @@ get a short written recap in this shape the next morning.
    the sentence order; check on a phone.
 6. Decision line carries an owner and a date; deemed approval only if
    the contract says so.
-7. Send a dated PDF as the record; the chat message only points to it.
+7. The "If no reply" line uses the fallback the client or the contract
+   has stated (for example "we will call you at 10:00"); never swap in
+   our own default. With none stated, write "we will call you at
+   <time> to confirm" and keep the work held.
+8. Client-facing text carries no internal tags: no [judgment],
+   [unverified] or reviewer notes. Keep them in the hand-off note.
+9. Send a dated PDF as the record; the chat message only points to it.
 
 ## Shape
 

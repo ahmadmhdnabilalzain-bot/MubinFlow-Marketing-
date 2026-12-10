@@ -29,6 +29,11 @@ ends; the Account Manager asks "what should I teach them".
 6. **Tone**: say the work, not the person; one praise before one
    correction; give the reason in business terms.
 
+If the junior's page is not supplied, the note cannot name a "done
+well" example. Ask the Account Manager for the page and hold the
+note; never leave a placeholder such as "[to fill]" and never invent a
+praise line.
+
 ## Steps for the agent
 
 1. Read the draft against the

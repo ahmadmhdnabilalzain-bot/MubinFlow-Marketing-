@@ -55,6 +55,10 @@ prepares everything the person needs and writes up afterwards.
 5. **What not to promise**: outcomes, dates for ad performance, a
    price, a legal term. State the first-read and decision-point
    wording from [expectations](../frameworks/expectations-14-days.md).
+   Name the first-read date in the pack: 14 days after access is in
+   place, falling on a working day outside Friday prayer and any
+   holiday; if access is not in, write "first read: 14 days after
+   access".
 6. **Two asks of the client**: the three needs from the welcome, with
    dates.
 
@@ -85,6 +89,11 @@ never skip the scope and approver block [judgment].
   it?"
 - Approver: "Who says yes to a post? How long do you need? If we hear
   nothing, nothing goes out."
+- Founder who was burned (sample): "Last time you lost control of
+  your account. Here, the ad account is yours, you are admin, we are
+  a partner you can remove, and we never ask for a password. We
+  cannot guarantee a number. We commit to the activities, the dates
+  and a read-out on [first-read date]."
 - Timing: "In the first two weeks you will see [first activities]. At
   [date] we read the first results together and decide what changes.
   We do not promise a result by then; platforms need time to learn."
