@@ -1,21 +1,19 @@
-# Example: disclosure record, a picture
+# Disclosure record: Rimal Roastery, the first pour (`disclosure-record`)
 
 Rimal Roastery (fictional), a generated still of a pour for an
 Instagram feed post, organic. Fixture client facts are in
 `docs/standards/fixture-clients.md`.
 
-```
-# Disclosure record
-
 - Client: Rimal Roastery
+- Version: v1, 2026-12-10; file hash on the attempt record, p3-a1
+  accepted
+- Author: `quality-reviewer`
+- Status: in review
 - Piece: P3, "the first pour", kind picture
-- Version: 1; file hash on the attempt record, p3-a1 accepted
 - Platforms and placements: Instagram feed, organic; Facebook page
   cross-post, organic
 - Release planned: 2026-12-14
-- Author: `quality-reviewer`
 - Verdict: clear, with two items for a person
-```
 
 ## 1. Chain
 - Hop 1. Image generator (request p3-a1). Made the whole still.
@@ -66,11 +64,22 @@ third, so the label stays whole.
   2026-12-10.
 
 ## 7. Watch
-Meta page re-read 2026-12-17. Version 1 only.
+Meta page re-read 2026-12-17. Version history: version 1 only.
 
 ## 8. Verdict
-Clear. Open items: the social media manager sets the toggle at
-upload; the creative director confirms the caption line
-"Made with AI, poured by us" is the wording the client wants.
+Clear. The record shows what was checked; it does not say the post is
+lawful.
 
-The record shows what was checked; it does not say the post is lawful.
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Set the native toggle at upload | `social-media-manager` | 2026-12-14 |
+| Confirm the caption wording | `creative-director` | 2026-12-12 |
+| Re-read the Meta newsroom page | `quality-reviewer` | 2026-12-17 |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `creative-director` | Read, then write the decision | 2026-12-12 |
+| `social-media-manager` | Set label and toggle, both rows | 2026-12-14 |
+| `ppc-specialist` | Nothing: no paid row in this record | - |

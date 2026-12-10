@@ -25,6 +25,11 @@ import {
   MarketingArabicBrandSheet,
 } from "./marketing-art-arabic-brand-sheet";
 import {
+  MARKETING_SECURITY_QUESTIONNAIRE_ANSWERS_HEADER,
+  MARKETING_SECURITY_QUESTIONNAIRE_ANSWERS_SECTIONS,
+  MarketingSecurityQuestionnaireAnswers,
+} from "./marketing-art-security-questionnaire-answers";
+import {
   MARKETING_PROPOSAL_HEADER,
   MARKETING_PROPOSAL_SECTIONS,
   MarketingProposal,
@@ -86,7 +91,8 @@ import {
 } from "./marketing-art-win-plan";
 
 // Artifact ids that belong in this map:
-// proposal, client-brief, access-checklist, onboarding-pack,
+// proposal, security-questionnaire-answers, client-brief,
+// access-checklist, onboarding-pack,
 // resource-confirmation, arabic-brand-sheet, the nine assessments and
 // the agency recommendation.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
@@ -95,6 +101,11 @@ export const MARKETING_STAGE_ONBOARDING = {
     schema: MarketingProposal,
     sections: MARKETING_PROPOSAL_SECTIONS,
     header: MARKETING_PROPOSAL_HEADER,
+  },
+  "security-questionnaire-answers": {
+    schema: MarketingSecurityQuestionnaireAnswers,
+    sections: MARKETING_SECURITY_QUESTIONNAIRE_ANSWERS_SECTIONS,
+    header: MARKETING_SECURITY_QUESTIONNAIRE_ANSWERS_HEADER,
   },
   "access-checklist": {
     schema: MarketingAccessChecklist,

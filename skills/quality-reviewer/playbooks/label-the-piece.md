@@ -90,7 +90,7 @@ The label passed both tests. A person is named for each toggle.
 ## Output
 
 `disclosure-record`, in the layout of
-[the template](../templates/review-disclosure-record.md). Examples:
+[the template](../templates/disclosure-record.md). Examples:
 [picture](../examples/disclosure-record-picture.md),
 [film](../examples/disclosure-record-film.md),
 [voice](../examples/disclosure-record-voice.md).

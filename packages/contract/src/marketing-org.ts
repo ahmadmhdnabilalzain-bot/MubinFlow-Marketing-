@@ -37,6 +37,7 @@ export type MarketingAgentId = z.infer<typeof MarketingAgentId>;
 /** The id of one hand-off artifact in the catalogue. */
 export const MarketingArtifactId = z.enum([
   "proposal",
+  "security-questionnaire-answers",
   "client-brief",
   "access-checklist",
   "onboarding-pack",
@@ -69,6 +70,7 @@ export const MarketingArtifactId = z.enum([
   "creative-direction",
   "creative-brief",
   "review-decision",
+  "disclosure-record",
   "copy-deliverable",
   "design-deliverable",
   "production-plan",
@@ -357,6 +359,17 @@ export const MARKETING_ARTIFACTS = [
     consumers: ["account-manager", "client-onboarding", "operations-manager"],
     reviewers: [],
     signOff: null,
+    approval: null,
+  },
+  {
+    id: "security-questionnaire-answers",
+    name: "Answers to a buyer's security questionnaire",
+    stage: "onboarding",
+    producer: "operations-manager",
+    inProduct: false,
+    consumers: ["account-manager", "managing-director"],
+    reviewers: [],
+    signOff: "managing-director",
     approval: null,
   },
   {
@@ -815,6 +828,17 @@ export const MARKETING_ARTIFACTS = [
     producer: "creative-director",
     inProduct: true,
     consumers: ["copywriter", "graphic-designer", "social-media-manager"],
+    reviewers: [],
+    signOff: null,
+    approval: null,
+  },
+  {
+    id: "disclosure-record",
+    name: "Disclosure record: marks, labels and platform rules per piece",
+    stage: "production",
+    producer: "quality-reviewer",
+    inProduct: true,
+    consumers: ["creative-director", "social-media-manager"],
     reviewers: [],
     signOff: null,
     approval: null,
@@ -1473,6 +1497,7 @@ export const MARKETING_RULES = {
 /** The contract stage file that holds each artifact's schema. */
 export const MARKETING_STAGE_FILE = {
   proposal: "onboarding",
+  "security-questionnaire-answers": "onboarding",
   "client-brief": "onboarding",
   "access-checklist": "onboarding",
   "onboarding-pack": "onboarding",
@@ -1505,6 +1530,7 @@ export const MARKETING_STAGE_FILE = {
   "creative-direction": "production",
   "creative-brief": "production",
   "review-decision": "production",
+  "disclosure-record": "production",
   "copy-deliverable": "production",
   "design-deliverable": "production",
   "production-plan": "production",

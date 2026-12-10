@@ -74,7 +74,8 @@
       "templates": [
         "ops-review",
         "sop",
-        "resource-confirmation"
+        "resource-confirmation",
+        "security-questionnaire-answers"
       ]
     },
     "creative-director": {
@@ -286,7 +287,9 @@
       "minFrameworks": 6,
       "minExamples": 2,
       "minSources": 15,
-      "templates": []
+      "templates": [
+        "disclosure-record"
+      ]
     },
     "trend-analyst": {
       "kind": "role",
