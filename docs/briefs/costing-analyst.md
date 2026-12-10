@@ -46,19 +46,24 @@ the result and does not set its own margin.
      printing. By default a package uses the agency's own services
      (Higgsfield, ElevenLabs and the like), so it has no licence
      line; add one only when the client asks for something that
-     needs a licence. Apply no minimum price until the owner sets
-     one.
+     needs a licence. No minimum price (owner, 4cl).
 - Output: a cost sheet (lines, totals, rate-card date, assumptions)
   that the Managing Director attaches to the proposal. Re-estimate
   when the package or a rate changes; flag when actual monthly spend
   runs more than 20% over the estimate [judgment].
 - The three packages (LEDGER 4ci): twice a week, four times a week,
-  daily; 9, 17 and 30 pieces a month. Until the owner defines a
-  piece, cost one as: Arabic and English, posted to up to three
-  platforms, half short films of 15 to 30 seconds and half pictures
-  or carousels, plus a monthly report. Write the three cost sheets
-  as the pack's worked examples, with the piece definition stated as
-  an assumption at the top so it can be changed in one place.
+  daily; 9, 17 and 30 posts a month. One piece of content is one
+  post, whatever it is (owner, 4cl): a picture, a carousel, a short
+  film, a long film or a story each count as one. Because a film
+  costs more to make than a picture, a cost sheet costs the actual
+  mix of post types in that client's plan, line by line. For the
+  three worked examples, state at the top an assumed mix (half short
+  films of 15 to 30 seconds, half pictures or carousels; Arabic and
+  English; up to three platforms; a monthly report) so it can be
+  changed in one place, and show how the price moves when the mix
+  is all pictures or all films.
+- Remove any "minimum price" or "floor" wording left in the
+  Managing Director and Operations Manager packs (4cl).
 - No figure from a real client.
 
 ## Goal and done when

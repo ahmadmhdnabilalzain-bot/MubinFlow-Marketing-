@@ -2539,3 +2539,14 @@ The owner's words are in
   for client work; the training opt-out question to Higgsfield stays
   open. ElevenLabs is paid pay-as-you-go API use; its written answer
   on commercial rights is awaited (4cj) and is not expected to block.
+
+### 4cl. No minimum price; one content piece is one post (owner, 2026-12-10)
+
+- **Owner's words**: "no minimum package price. content is any post
+  no matter what it is."
+- **Meaning**: the selling price is the cost sheet x 5 (4ch) with no
+  floor. A package of 9, 17 or 30 pieces (4ci) is 9, 17 or 30
+  posts; a picture, a carousel, a story or a film each counts as one
+  post. The Costing Analyst costs each client's actual mix of post
+  types, so a film-heavy plan prices higher than a picture-heavy
+  one. Brief: `docs/briefs/costing-analyst.md`.
