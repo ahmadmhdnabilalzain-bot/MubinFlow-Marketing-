@@ -2430,3 +2430,25 @@ The owner's words are in
   first real work is the owner's own website, each output checked by
   a person and every correction logged per agent, which gives the
   first performance score. No client is used for it.
+
+### 4ch. A costing agent; price is five times API cost (owner, 2026-12-10)
+
+- **Owner's words**: "for pricing, their should be an agent
+  responsible for costing, where he we will estimate the total api
+  cost needed to generate the exact package offered for the client
+  then multiply the price by 5 and that would be the selling price".
+- **Decided**: a 28th agent, the Costing Analyst (`costing-analyst`),
+  under the Operations Manager. For each package offered it lists
+  every API call the package needs (models, providers, counts, sizes,
+  lengths, expected retries) and prices it from the providers' stated
+  rates on a dated rate card, in AED at a stated exchange rate. The
+  selling price is that total times five. The Managing Director
+  quotes that figure; it does not set its own margin. The standing
+  price band (`standing-price-band.md`) is withdrawn.
+- **Open, owner's**: whether costs that are not API calls (ad spend,
+  permits, music or stock licences, printing, a person's review time)
+  are billed on top at cost, and whether a package has a minimum
+  price. Until answered, the quote lists them as separate lines
+  marked "to be confirmed", and no minimum is applied.
+- Brief: `docs/briefs/costing-analyst.md` (unit CA1), started after
+  GR1 merges, because both units add an agent to the same files.

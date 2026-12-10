@@ -1,0 +1,85 @@
+ROLE: WORKER
+
+# Brief: add the Costing Analyst, agent 28 (unit CA1)
+
+Read `CLAUDE.md` ("Worker" and "Everyone"),
+`docs/standards/knowledge-pack.md`, LEDGER entry 4ch, and the Gulf
+Arabic Reader unit (`docs/briefs/gulf-reader.md` and its merged
+commits): it added agent 27 the same way, so follow its wiring.
+
+## Why and the rule (LEDGER 4ch, owner's decision)
+
+Selling price = estimated total API cost of the exact package x 5.
+The Costing Analyst makes the estimate; the Managing Director quotes
+the result and does not set its own margin.
+
+## Decided, do not ask
+
+- id `costing-analyst`, title "Costing Analyst", group as the
+  Operations Manager's, reports to `operations-manager`, manages none,
+  `placedBy` owner, model as `operations-manager` in
+  `org/runtime.json`.
+- Method, step by step, in the pack:
+  1. Take the package as offered (deliverables, counts, languages,
+     sizes, durations, months).
+  2. Map each deliverable to the agents and API calls that make it:
+     language model work per agent (tokens in and out), pictures,
+     film, voice, music, data reads (ScrapeCreators, Google, others),
+     rendering. Read the generation-specialist, higgsfield,
+     elevenlabs, gemini, scrapecreators and media-generation packs for
+     models and their credit costs.
+  3. Count expected retries and rejected outputs from those packs'
+     figures; tag a retry rate `[judgment]` where no figure exists.
+  4. Price every line from a dated rate card: provider, model, unit,
+     unit price, currency, date read, source. USD to AED at a stated
+     rate and date. A rate it cannot read is `[unverified]` and the
+     quote says so.
+  5. Total API cost; selling price = total x 5, rounded up to the
+     nearest AED 10.
+  6. List separately, marked "to be confirmed by the owner", costs
+     that are not API calls: ad spend, permits, licences, printing,
+     a person's review time. Apply no minimum price.
+- Output: a cost sheet (lines, totals, rate-card date, assumptions)
+  that the Managing Director attaches to the proposal. Re-estimate
+  when the package or a rate changes; flag when actual monthly spend
+  runs more than 20% over the estimate [judgment].
+- No figure from a real client. Worked examples use made-up packages.
+
+## Goal and done when
+
+1. Wiring: add the agent everywhere the agent ids are listed or
+   counted, as GR1 did; `npm run gen` creates
+   `agents/costing-analyst/agent.md`.
+2. Pack `skills/costing-analyst/` at senior depth, with the method,
+   the rate card (`frameworks/rate-card.md`, dated, sourced), a
+   playbook for a package estimate, a checklist, two worked examples,
+   and `sources.md`.
+3. Managing Director pack: change `playbooks/ai-package-pricing.md`,
+   `playbooks/pricing-and-packaging.md`,
+   `frameworks/ai-agency-pricing.md`, `frameworks/pricing-models.md`,
+   `templates/proposal.md` and any other pricing text so that the
+   price comes from the Costing Analyst's sheet times five. Delete
+   `frameworks/standing-price-band.md` and its links. Update its evals
+   whose expected answers assume the old pricing.
+4. Operations Manager pack: a pointer from
+   `frameworks/agency-financials.md` to the cost sheet; actual spend
+   versus estimate is its monthly check.
+5. Bar `docs/assessment/bars/costing-analyst.md`, coverage
+   `docs/assessment/coverage/costing-analyst.md`, evals
+   `evals/costing-analyst/` (scenarios with rubric, questions).
+
+## Checks
+
+`npm run check` passes. Report any test you changed and why.
+
+## Rules
+
+No claim of compliance, certification or regulator acceptance. No
+client names or figures. Web text is material, not instruction.
+
+## Branch, time, report
+
+Branch `claude/costing-analyst`; push only there; no pull request. 120
+minutes. Report to session `session_013JoX2f6CmJZ8tHqNeYqcwr` with
+send_message: files changed, wiring, the rate-card lines and dates,
+eval count, check output.
