@@ -31,7 +31,19 @@ open ride rows of `trend-watch`; the sources the product can read.
    ([moments](moments-next-30-days.md)). Done when you have written
    "nothing" or the item.
 6. Decide: sign for the weekly note, or an alert. An alert is for a
-   thing that fits and whose window is under 3 days, or a stop.
+   thing that fits and whose window is under 3 days, or a stop. Each
+   carries a "by" hour in Gulf time; a sign carries a re-read date.
+
+## Breaking news
+
+When UAE or regional news breaks, read the news the same hour with the
+queries in the [social-listening](../../social-listening/SKILL.md) pack,
+file `arabic-news-monitoring`, and thresholds in `crisis-thresholds`.
+Run the [sensitivity screen](../frameworks/sensitivity-screen.md) first;
+a tragedy starts the hold-and-phone route there. Live lists the product
+cannot read (TikTok Creative Center, platform trending lists, ad
+libraries) are read by a person; the agent writes the list to read and
+the day, and records "read by <role> on <day>" or "not read".
 
 ## Alert
 

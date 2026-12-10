@@ -46,6 +46,17 @@ or knows that field clears it; never count it as "no".
   alert. Silence is the default; a condolence is the client's
   decision, drafted on the plain wording of the official
   announcement, with no offer, and released by a person [judgment].
+- The hold-and-phone route [judgment]: (1) at minute 0 send the
+  alert, headed `HOLD`, to the Account Manager, the Social Media Manager
+  and, for each client, the person on the client's side who can stop a
+  post; (2) list every scheduled post, paid advert and auto-reply for
+  the next 48 hours by client and hour in Gulf time; (3) ask the Social
+  Media Manager to confirm the hold in the same hour; (4) if neither
+  confirms in 60 minutes, send the same to the Managing Director; (5)
+  check again at hour 6 and each morning; (6) lift the hold only on a
+  named person's word and say so in the notes. The agent sends alerts
+  and reads; it cannot stop a post or phone anyone: a person does that,
+  and the alert says who.
 - During a crisis, do not use the trend that grew around it, even
   for a charity client, without a named person's decision.
 - A war or conflict nearby: no riding of the subject; no

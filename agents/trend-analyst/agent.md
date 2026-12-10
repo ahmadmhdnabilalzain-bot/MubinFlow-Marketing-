@@ -13,11 +13,13 @@ description: "Trend and Culture Analyst. Role pack for the Trend and Culture \
 model: claude-fable-5-2
 skills:
   - "../../skills/trend-analyst"
+  - "../../skills/ai-search"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
   - "../../skills/gcc-markets"
   - "../../skills/google-data"
+  - "../../skills/industry-playbooks"
   - "../../skills/measurement"
   - "../../skills/platform-specs"
   - "../../skills/scrapecreators"

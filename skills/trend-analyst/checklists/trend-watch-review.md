@@ -19,6 +19,8 @@ sending. Agree, change or object, with reasons.
 - [ ] Moments: moon dates are windows; announced dates have a source
       and a day read.
 - [ ] Arabic and English terms were both searched.
+- [ ] Every call has a "by" in Gulf time; no watch row lacks a re-read
+      date, and no re-read date is past.
 - [ ] The make chain is realistic for the client's team.
 - [ ] Nothing in the note would embarrass the client if a viewer saw it.
 

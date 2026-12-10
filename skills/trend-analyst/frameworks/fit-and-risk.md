@@ -20,6 +20,9 @@ Score each pass or fail from evidence, never feeling. The note's
 5. **Make**: the client can make it inside the window with what it
    has: people on camera, place, product, language.
 
+A premium, luxury or hospitality client adds a sixth test, the code:
+see [luxury and hospitality fit](luxury-and-hospitality-fit.md).
+
 Result: 5 pass is `ride`; 4 pass with the fail being Make is
 `calendar`; 4 pass otherwise is `adapt`; 3 or fewer is `pass`
 [judgment].

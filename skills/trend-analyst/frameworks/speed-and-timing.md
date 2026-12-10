@@ -46,6 +46,50 @@ chain before you recommend a ride.
   7 days or less use the viewer's local time [S1]. Convert to Gulf
   time (UTC+4) before you quote an hour.
 
+## The "by" hour on every call
+
+Every call carries a "by": a date and an hour in Gulf time (UTC+4),
+written `by Thu 2026-12-17 15:00 Gulf`. Gulf time has no daylight
+saving, so the offset never changes. What the "by" means by call:
+
+- **ride**: the hour the post is released; the last link of the chain.
+- **adapt**: the hour the adapted brief reaches the maker.
+- **calendar**: the hour the slot idea must be approved to make its
+  date.
+- **watch**: the hour of the re-read (a date and an hour, never "soon").
+- **pass**: the hour the `passed` row is next looked at, or "no
+  re-read" with the reason (a stop by the sensitivity screen).
+
+A call with no "by" is not finished. An answer to "is it rising?" is
+the same: figures, stage, call and "by" in one block, even when the
+call is `watch` and the "by" is the re-read [judgment].
+
+## Build the "by" backwards [judgment]
+
+1. Window end: first seen plus the stage's life ([trend life](trend-life.md)),
+   less one day of slack. Write it in Gulf time.
+2. Subtract the release hour, the check (4 hours of a person's time),
+   the make (hours from the budget above) and the screen (1 hour).
+3. Count working hours only: Mon to Thu 09:00 to 18:00, Friday
+   09:00 to 12:00 [judgment; confirm the client's own hours]. Nights
+   and the weekend count only if a person has said they work them.
+4. The "by" is the latest release hour that leaves every link its
+   hours. If it is already past, the call is `pass` or `calendar`.
+
+Worked example: Rimal Roastery. A pour-over reel format is seen on
+Wed 2026-12-16 at 09:00 Gulf, stage rise, window 4 weeks. Row 2 hours
+(11:00), screen 1 hour (12:00), make a film from a template 8 hours
+(Wed 12:00 to 18:00, Thu 09:00 to 11:00), check 4 hours (Thu 11:00
+to 15:00). `by Thu 2026-12-17 15:00 Gulf`. Had the same thing been
+seen on Thu at 14:00, the make would run into Friday's half day:
+`by Mon 2026-12-21 12:00 Gulf`, and the row says why.
+
+## Several sites in one window
+
+A client with branches or hotels needs one brief that every site can
+act on; see the playbook
+[brief the sites in 72 hours](../playbooks/brief-sites-72-hours.md).
+
 ## When not to rush
 
 - A subject tied to death, war, disaster or politics: stop the chain;

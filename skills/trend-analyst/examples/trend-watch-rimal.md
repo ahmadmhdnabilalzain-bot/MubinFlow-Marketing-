@@ -73,7 +73,7 @@ read at set-up. All figures are invented. Follows the
    - Risk: small; a made-up price would be a claim without proof.
    - Rights: cleared (no sound).
    - Call: adapt. Use the box, drop the price; add the roast date. By
-     Fri 2026-12-18.
+     Fri 2026-12-18 12:00 Gulf time.
      A season: no standing lane; ends 2027-01-03.
 3. What: a search for the Arabic for "cold brew" (a term with two
    common spellings).
@@ -85,7 +85,8 @@ read at set-up. All figures are invented. Follows the
    - Stage: seed.
    - Fit: yes. Risk: none.
    - Rights: cleared (no sound).
-   - Call: watch. Read again 2026-12-16.
+   - Call: watch. By and re-read: Wed 2026-12-16
+     09:00 Gulf time, by the analyst; moves to ride if the ratio holds.
 
 ## Passed
 - What: a dance-to-camera format with a trending beat. Why: sound
