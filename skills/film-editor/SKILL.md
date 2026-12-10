@@ -144,7 +144,7 @@ Shared packs, by entry only:
 [video-editing](../video-editing/SKILL.md) (general craft, sound, export),
 [video-production](../video-production/SKILL.md) (shoots, captions),
 [motion-design](../motion-design/SKILL.md) (graphics),
-[platform-specs](../platform-specs/SKILL.md) (sizes, zones),
+[platform-specs](../platform-specs/SKILL.md) (sizes, safe zones),
 [uae-market](../uae-market/SKILL.md) (culture, calendar),
-[compliance](../compliance/SKILL.md) (claims), [gemini](../gemini/SKILL.md),
+[compliance](../compliance/SKILL.md) (claims, policy),
 [media-generation](../media-generation/SKILL.md) (how assets are made).

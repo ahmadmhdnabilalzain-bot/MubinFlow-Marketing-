@@ -147,4 +147,4 @@ attempt budget, judging and the scoring sheet),
 [platform-specs](../platform-specs/SKILL.md),
 [video-production](../video-production/SKILL.md),
 [compliance](../compliance/SKILL.md),
-[uae-market](../uae-market/SKILL.md), [gemini](../gemini/SKILL.md).
+[uae-market](../uae-market/SKILL.md).

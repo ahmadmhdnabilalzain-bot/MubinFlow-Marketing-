@@ -41,5 +41,5 @@ message of the branch.
 - Pages not opened: Live API guide, long decode, the music and speech
   guides, the model pages of Carbon-adjacent what's-new guides, and
   Google's own watermark documentation.
-- The three holder role packs link to this pack and the generated
-  agent files were regenerated.
+- The holder role packs do not link to this pack yet; the lead adds the
+  links for all packs at once.
