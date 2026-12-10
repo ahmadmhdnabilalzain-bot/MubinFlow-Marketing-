@@ -127,3 +127,147 @@ Every source below was opened and read on 2026-12-10.
 - retrieved: 2026-12-10
 - tier: P
 - supports: schema, defaults, bitrate_mode, output_format, 4 to 30 s
+
+## S15
+- title: Seedance 2.5: Reference to video API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/seedance-2-5/reference-to-video.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: reference limits 30 images, 10 videos, 10 audio, 50 items
+
+## S16
+- title: Seedance 2.5: Image to video API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/seedance-2-5/image-to-video.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: image_url, end_image_url, optional prompt
+
+## S17
+- title: Seedance 2.5: Video edit API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/seedance-2-5/video-edit.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: edit schema, no duration, 9 extra videos, 4 s minimum
+
+## S18
+- title: Seedance 2.5: Video extend API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/seedance-2-5/video-extend.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: extend schema, duration 4 to 30
+
+## S19
+- title: Webhooks
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/how-to/webhooks.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hf_webhook, envelope, signatures, rotation, retries
+
+## S20
+- title: Data retention and deletion
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/enterprise/data-retention.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: retention ranges, Hf-Expires-After, what delete removes
+
+## S21
+- title: Model training opt-out
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/enterprise/model-training.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: console setting to exclude API data from training
+
+## S22
+- title: Headers
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/api-reference/headers.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: request, query, response and webhook headers
+
+## S23
+- title: Higgsfield connector model list, video (read-only tool)
+- publisher: Higgsfield MCP connector
+- url: https://higgsfield.ai/mcp?tab=claude
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: connector model ids, modes, ranges for video models
+
+## S24
+- title: Higgsfield connector model list, image (read-only tool)
+- publisher: Higgsfield MCP connector
+- url: https://higgsfield.ai/mcp?tab=claude
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: connector picture model ids, resolutions, reference limits
+
+## S25
+- title: Terms of Use Agreement (last updated 2026-10-23)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/terms-of-use-agreement
+- published: 2026-10-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: sections 4, 5, 6.4, outputs, likeness warranty, provenance
+
+## S26
+- title: Seedance 2.0: Text to video API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/seedance-2/text-to-video.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 2.0 schema, 4 to 15 s, 4k tier, no bitrate field
+
+## S27
+- title: Cinema Studio 4.0: Generate API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/cinema-studio-4/generate.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: camera, lens, era, genre, light, pacing enums, tokens
+
+## S28
+- title: Genjutsu: Motion transfer API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/genjutsu/motion-transfer.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: source video 4 to 30 s, 1 to 8 images, endpoint spelling
+
+## S29
+- title: Ads Studio: Generate ads API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/ads-studio/generate.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: batch 1 to 8, token prices, 0.084 estimate, errors list
+
+## S30
+- title: Who owns my generations, and can I use them commercially?
+- publisher: Higgsfield Creator Hub help centre
+- url: https://higgsfield.ai/creator-hub/help-center/account/who-owns-my-generations-and-can-i-use-them-commercially
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: ownership, commercial use, training, indemnity, no exclusivity
