@@ -81,6 +81,9 @@ read 2026-12-10). Instrumental: Mureka V8 1167; Suno V5 1159; Lyria 3 Pro
 
 ## 8. Upscaling
 
+Only when the brief asks for it in writing (`LEDGER.md` 4dc); a 4K
+upscale is never a default. Picks below apply once it is asked.
+
 ### 8a. Image
 
 - Best: native 4k from GPT Image 2.6 Sunburst for a generated still; for

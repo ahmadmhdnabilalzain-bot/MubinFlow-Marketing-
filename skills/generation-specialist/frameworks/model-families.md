@@ -129,8 +129,8 @@ Read on 2026-12-10.
   source's length within about 0.3 seconds and its framing) [S13][S7].
   Extend takes a source video and a duration of 4 to 30 [S14].
 - Draft Mode and Seedance 2.5 Flash exist [S24]; this pack does not use
-  them (`LEDGER.md` 4db). Render the chosen shot at 1080p, or 4K where
-  the host lists it and the job needs it.
+  them (`LEDGER.md` 4db). Render the chosen shot at delivery size; 4K
+  only when the brief asks in writing (`LEDGER.md` 4dc).
 - On the film board read for this project Seedance 2.5 sits in a top-eight
   band with overlapping intervals, behind Wan 3.0 and MiniMax H3 on the
   point estimate (`docs/research/s4-sb-leaders.md`) [judgment]. The owner

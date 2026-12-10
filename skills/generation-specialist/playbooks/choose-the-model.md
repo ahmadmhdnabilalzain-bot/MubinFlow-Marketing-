@@ -50,9 +50,13 @@ access gaps: `docs/benchmarks/best-tools.md` and `best-tools-2.md`
 differs, say so in `why`.
 
 - Photographic still (product, place, food, interior), a layout, a
-  series, an edit: GPT Image 2.6 Sunburst at quality max, 2k or 4k.
+  series, an edit: GPT Image 2.6 Sunburst at quality max, at delivery size.
   First on the text to image board by 39 Elo, tied first for editing
   [S42][S1]. Fall-back: Nano Banana 3, named by us, not only on request.
+- Size: never generate or upscale to 4K unless the client's brief
+  asks for it in writing (`LEDGER.md` 4dc). Default output is the
+  platform's delivery size, e.g. 1080x1920 for Reels. "Best" means
+  the best model, not the highest resolution. Price at delivery size.
 - Edit of a real photograph that must leave all else unchanged, face
   edits and character sheets: Seedream 5.5, by the host's purpose line
   [S42]. It ranks lower on the editing board; mask and composite an

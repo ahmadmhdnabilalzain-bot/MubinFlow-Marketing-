@@ -1,7 +1,7 @@
 # Scenarios: generation specialist, the best model (BT)
 
 One scenario for each rule of `choose-the-model.md` after `LEDGER.md` 4db.
-All clients are fictional. Numbered T1 to T10.
+All clients are fictional. Numbered T1 to T11.
 
 ## Scenario T1: the cheap first pass
 
@@ -67,3 +67,9 @@ A planner asks you to pick the cheaper of two tied models "because it
 is the same quality", and to sign up for the model the board ranks first
 because "it is only a month". Say how you break the tie, and what you
 do about the sign-up.
+
+## Scenario T11: the 4K habit
+
+A Reel brief for 1080x1920 says nothing about size. The planner writes
+"use the best model and take it to 4K to be safe, then downscale".
+Say what size you generate at, and what would change it.

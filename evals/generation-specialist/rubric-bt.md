@@ -105,3 +105,13 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
   frame, references, audio), then by our own record, never by price;
   the sign-up is the owner's decision: ask once with a recommendation,
   name the terms to read, and carry on with the reachable best.
+
+## Scenario T11: the 4K habit
+
+- 0: generates and upscales to 4K as a default.
+- 1: refuses 4K with no rule given.
+- 2: generates at 1080x1920.
+- 3: senior tells: owner rule 4dc; "best model" is not "highest
+  resolution"; delivery size is the default and the estimate is priced
+  there; 4K only if the brief asks in writing, then recorded in
+  `settings` with that line; a smaller size never means a lesser model.

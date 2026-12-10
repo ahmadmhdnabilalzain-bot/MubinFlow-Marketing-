@@ -28,6 +28,8 @@ and `capability-gaps-2.md`.
 - Samples viewed with Gemini through the relay: none were run for this
   unit. The Gemini cost was USD 0.00 (one free model-list call). The
   viewing step stays open and is listed under "Open" in part 2.
+- Size rule (`LEDGER.md` 4dc): no 4K generation or upscale unless the
+  brief asks in writing; prices are quoted at delivery size.
 - Prices are the day's list prices; Higgsfield's price is always the
   host estimate for the exact request, never a table.
 
@@ -56,7 +58,8 @@ Flare 1207; GPT Image 2.5 Sunburst 1205; Nano Banana 3 1189; Seedream 5.5
 
 ### 1a. Product, place, food, interiors (photographic stills)
 
-- Best: GPT Image 2.6 Sunburst, quality max, 2k or 4k, through Higgsfield
+- Best: GPT Image 2.6 Sunburst, quality max, at delivery size, through
+  Higgsfield
   (`gpt_image_2_6`). Alone at the top of text to image: its interval
   does not touch the second. Tied at the top for editing.
 - Fall-back: Nano Banana 3 (4th, 1212; 8k; masks; reaches us by
@@ -145,7 +148,7 @@ shot. Seedance 2.5 Flash (1130) and Draft Mode are not used.
 ### 3a. Product shot from the client's photographs
 
 - Best: Seedance 2.5, reference to video (`omni_reference`), with a role
-  for every reference, 1080p, high bitrate. Tied top on image to video;
+  for every reference, delivery size, high bitrate. Tied top on image to video;
   last frame, up to 30 images, sound in the same pass.
 - Fall-back: MAGI-2 (tied top; 1080p only; start and end frames). Trigger:
   the product drifts from the plate on two attempts.
@@ -188,8 +191,8 @@ shot. Seedance 2.5 Flash (1130) and Draft Mode are not used.
 
 ### 3f. Macro (food, jewellery, product)
 
-- Best: Seedance 2.5 image to video from a GPT Image 2.6 macro still, 4k
-  where the host lists it. Fall-back: Kling 4.0 (720p to 4k, HDR).
+- Best: Seedance 2.5 image to video from a GPT Image 2.6 macro still,
+  at delivery size. Fall-back: Kling 4.0.
   Judgment; stones and badges are checked against the plate.
 
 ### 3g. Property walk-through
