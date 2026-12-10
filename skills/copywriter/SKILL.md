@@ -117,6 +117,8 @@ Frameworks:
 - [Machine marks](frameworks/machine-text-marks.md): read when cleaning a draft.
 - [Transcreation](frameworks/localisation-transcreation.md): read to localise.
 - [Arabic craft](frameworks/arabic-craft.md): read to write or check Arabic.
+- [Sectors](frameworks/sectors/README.md): read when the client's sector is
+  real estate, government, luxury, hospitality or FMCG.
 Template, examples, checklists:
 - [Template](templates/copy-deliverable.md): read when structuring a submission.
 - [Rimal captions](examples/rimal-instagram-captions.md): read for captions.

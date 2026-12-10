@@ -641,3 +641,84 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: UK radio script clearance against the BCAP Code within 24 hours
+
+## S91
+- title: Emaar Properties home page: new launches
+- publisher: Emaar Properties
+- url: https://www.emaar.com/en/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: communities, release counts, units available
+
+## S92
+- title: Aldar home page
+- publisher: Aldar Properties
+- url: https://www.aldar.com/en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Live Life to the Fullest line; villas, apartments, offices
+
+## S93
+- title: The UAE Government
+- publisher: u.ae, the official platform of the UAE Government
+- url: https://u.ae/en/about-the-uae/the-uae-government
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: leader honorifics; Year of Family; translation disclaimer
+
+## S94
+- title: Roads and Transport Authority home page
+- publisher: RTA Dubai
+- url: https://www.rta.ae/wps/portal/rta/ae/home
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: user-task navigation; campaign and awareness sections
+
+## S95
+- title: Cartier official website, United Arab Emirates
+- publisher: Cartier
+- url: https://www.cartier.com/en-ae/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: identity line; gift navigation; appointment; chapters
+
+## S96
+- title: Jumeirah home page
+- publisher: Jumeirah
+- url: https://www.jumeirah.com/en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: feeling line; staycation offer wording with stated savings
+
+## S97
+- title: Visit Dubai home page
+- publisher: Visit Dubai, Government of Dubai
+- url: https://www.visitdubai.com/en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: visitor-plan wording; travel safety notice
+
+## S98
+- title: Almarai home page, English
+- publisher: Almarai
+- url: https://www.almarai.com/en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: daily-habit line; no added sugar juice line; recipes beside products
+
+## S99
+- title: Almarai home page, Arabic
+- publisher: Almarai
+- url: https://www.almarai.com/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Arabic gathering-led line written for the moment
