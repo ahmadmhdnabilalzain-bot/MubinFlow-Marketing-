@@ -99,3 +99,34 @@ point time, de-duplication result and the main cause of a speed gap.
 - The certificate lifetime schedule rests on one secondary source.
 - UAE personal data law regulations and cookie provisions were not read.
 - No independent review or fresh-agent evaluation has been run.
+
+## Mastery build (2026-12-10)
+
+Two units, built from pages read on 2026-12-10 (sources S154 to S182).
+
+Unit 1: store platforms and builders.
+- `playbooks/salla-and-zid.md`: Salla and Zid authorisation, limits,
+  webhooks, storefront events, integration steps, one worked example.
+- `playbooks/site-builders.md`: Webflow, Framer, Wix, Squarespace,
+  Adobe Commerce and BigCommerce; code placement and API limits.
+- `frameworks/build-choice.md`: a choice list for these platforms.
+
+Unit 2: headless sites and the Google tag gateway.
+- `frameworks/headless-and-spa.md`: rendering choices and their effect
+  on crawling, tags, consent and INP; hydration and pixels; edge
+  caching; Arabic fonts and right-to-left in component libraries.
+- `frameworks/server-side-and-dedup.md`: new section on the Google
+  tag gateway.
+
+Evals: scenarios 14 to 19 and their rubric entries, three per unit.
+
+Still to measure:
+- Webflow and Framer code-placement and plan rules were not readable
+  on the check date; marked `[unverified]` or left out.
+- Adobe Commerce hosting and BigCommerce plan quotas were not read in
+  full.
+- The recovery effect of the Google tag gateway for a UAE site: test
+  14 days before and after in the first real job.
+- INP before and after for a framework app: first real job.
+- Salla token refresh and webhook retry behaviour on a live store.
+- No independent review or fresh-agent evaluation has been run.

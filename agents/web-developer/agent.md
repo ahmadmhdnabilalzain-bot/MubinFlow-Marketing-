@@ -12,6 +12,7 @@ description: Web Developer. Knowledge pack for the Web Developer agent of a
 model: claude-fable-5-2
 skills:
   - "../../skills/web-developer"
+  - "../../skills/ai-search"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"

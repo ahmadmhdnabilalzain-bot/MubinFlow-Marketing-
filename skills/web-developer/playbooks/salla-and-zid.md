@@ -132,6 +132,22 @@ Read as "topic: Salla, Zid". Both rate-limit with a leaky bucket.
   private app only if the call budget and token refresh are
   affordable; otherwise change the requirement.
 
+## Worked mini-example
+
+Rimal Roastery (fictional) tests a Salla store for gift boxes, kept
+beside its Shopify store. Integration map: orders to the Klaviyo
+list through the `order.created` webhook with the rule
+`payment_method != cod` removed, because cash orders must also reach
+Omar's fulfilment sheet; order status back to the customer by
+WhatsApp, started on `order.status.updated`. Peak: 40 orders in a
+pre-Eid hour is under one order a minute, so the call budget is
+fine; the risk is the token, which lasts two weeks, so the refresh
+runs weekly and alerts on failure. Tracking: the store's purchase
+event is mapped to `purchase` with the order ID as the dedup key.
+Proof to record: a test order shows one purchase in preview and in
+the platform's debug view. Figures from a live store: to measure in
+the first real job.
+
 ## Quality gate
 
 Webhook signature verified; token refresh tested before expiry; call
