@@ -24,6 +24,7 @@ client reports.
 |Utilisation|88%|81%|77%|85%|R|`operations-manager`|
 |Largest client|27%|24%|23%|25%|R|`managing-director`|
 |First-time approval|68%|74%|72%|70%|A|`creative-director`|
+|Cost per approved post|AED 112|AED 96|AED 98|AED 105|R|`operations-manager`|
 
 ## Money
 Revenue: AED 262,000: fees AED 214,000, project AED 48,000,

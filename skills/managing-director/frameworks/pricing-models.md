@@ -21,6 +21,9 @@ retainers in one survey, with a majority citing retainers as the main
 model in others, depending on sample and wording; treat any single
 share as a guide only [S2][S7]. [judgment]
 
+For services produced by agents, packages, cost per approved piece and
+results-linked fees: [pricing an AI agency](ai-agency-pricing.md).
+
 ## Retainer
 
 - Default for ongoing work. Fix deliverable counts, response times and
