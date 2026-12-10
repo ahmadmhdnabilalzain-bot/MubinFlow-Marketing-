@@ -143,7 +143,7 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Pre-handoff](checklists/pre-handoff.md): run before any hand-off.
 - [Change-set review](checklists/change-set-review.md): run before launch.
 ### Reference
-- [UAE](uae.md): read for Arabic, local; dates: [uae-market](../uae-market/SKILL.md).
+- [UAE](uae.md): Arabic, local; dates: [uae-market](../uae-market/SKILL.md).
 - [Tools](tools.md): read to choose a tool; limits; how this agent gets results.
 - [Sources](sources.md): the sources behind every tagged fact.
 - Other packs: [google-data](../google-data/SKILL.md) (speed, Places),
