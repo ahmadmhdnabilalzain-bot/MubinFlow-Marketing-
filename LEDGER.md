@@ -2280,3 +2280,18 @@ The owner's words are in
 - **The Claude key waits** (owner): until the build ends, the
   agents run on the session's own access; the app's own key is
   given at launch, in the production host's secrets.
+
+### 4bv. Editing: Blender on rented machines, paid by the hour (owner, 2026-12-10)
+
+- **Pay per use, no licence** (owner). The editor is Blender,
+  driven by code, on a graphics-card machine rented from RunPod
+  per second and stopped after each edit; FFmpeg and the studio
+  code beside it. Resolve Studio and Adobe are not bought; free
+  Resolve stays in reserve for a type of film a test shows
+  Blender cannot finish.
+- **Every type of film** (owner): before the editor is accepted,
+  one real test per type on the example client (live action,
+  creator style, product, generated), judged by the viewer that
+  watches and hears, and shown to the owner.
+- The RunPod key is given by paste for `api.runpod.io` (the v1
+  address was retired on 2026-11-15) and passed a free call.
