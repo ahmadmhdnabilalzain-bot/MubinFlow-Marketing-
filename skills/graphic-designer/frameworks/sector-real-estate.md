@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+Load this file when the brief is a property launch, hoarding,
+brochure, listing image or render.
+
 ## What the client buys
 
 A developer or brokerage buys a signed reservation, not a pretty
@@ -23,9 +26,10 @@ a hundred times a month without drift.
   not show its text without scripts [unverified].
 - DAMAC, Riverside Views and Capri One launch (CampaignME report):
   a sell-out at launch built from outdoor, digital and events
-  together [unverified: the page refused automated reading, so no
-  design detail is cited]. Use it only as a prompt to read the
-  trade write-up before pitching a system.
+  together [unverified: https://campaignme.com/damacs-riverside-views-
+  capri-one-sells-out-at-launch-heres-how-it-was-done/ refused
+  automated reading, so no design detail is cited]. Use it only as
+  a prompt to read the write-up before pitching a system.
 - Dubai Land Department "Madmoun" QR code: a design constraint every
   property piece now carries [S77]. See the formats below.
 
@@ -111,7 +115,7 @@ regulator or counsel before acting.
 - Creative Director: signs the launch system; owns the honest-picture
   call.
 - Copywriter: headline, claims, Arabic copy; see copywriter
-  `frameworks/sectors/sector-real-estate.md`.
+  `frameworks/sector-real-estate.md`.
 - `compliance`: permit, claims, AI imagery clearance.
 - `platform-specs`: sizes and safe zones.
 - Video and motion roles: the show-home film and the teaser.

@@ -746,13 +746,3 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: X
 - supports: sponsored practitioner view that packaging must say what the product
   is and why it matters; constant redesign can weaken recognition
-
-## S91
-- title: Lunar Treats (Oreo, Saatchi & Saatchi ME, Dubai)
-- publisher: LIONS (Dubai Lynx campaign page)
-- url: https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
-- published: 2024
-- retrieved: 2026-12-10
-- tier: S
-- supports: the campaign is entered at Dubai Lynx; page text not readable
-  without scripts

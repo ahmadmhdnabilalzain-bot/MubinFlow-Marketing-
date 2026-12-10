@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+Load this file when the brief is a luxury or mass-premium brand,
+boutique display, gift pack or Ramadan and Eid capsule.
+
 ## What the client buys
 
 A luxury maison buys desire protected over decades. One careless
@@ -100,7 +103,7 @@ regulator or counsel before acting.
 ## Hand-offs
 
 - Creative Director: restraint call, any new style, creators.
-- Copywriter: see copywriter `frameworks/sectors/sector-luxury.md`.
+- Copywriter: see copywriter `frameworks/sector-luxury.md`.
 - Photographer or video roles: craft shots and the film.
 - `compliance`: likeness, AI imagery, creator disclosure.
 - Print vendor via the Director: finishes and proofs.

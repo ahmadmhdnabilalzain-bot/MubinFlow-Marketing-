@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+Load this file when the brief is a pack, shelf strip, retail-media
+banner or Ramadan range.
+
 ## What the client buys
 
 An FMCG brand buys a place in the shopper's hand in under three
@@ -23,8 +26,9 @@ recognition [S90].
   platform's shelf and in a bag, in two alphabets [S88]. Its full
   brief was not read [unverified].
 - Oreo "Lunar Treats" (Saatchi & Saatchi ME, Dubai, Ramadan 2024):
-  a Ramadan-moon product idea entered at Dubai Lynx [S91]. The
-  entry's results are not shown without scripts [unverified].
+  a Ramadan-moon product idea, entered at Dubai Lynx [unverified:
+  https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
+  shows no text without scripts].
 
 ## The craft rules for this pack's discipline
 
@@ -103,7 +107,7 @@ regulator or counsel before acting.
 
 - Creative Director: distinctive assets, range architecture.
 - Copywriter: pack and shelf copy; see copywriter
-  `frameworks/sectors/sector-fmcg.md`.
+  `frameworks/sector-fmcg.md`.
 - `ecommerce` pack: marketplace and retail-media specs.
 - `compliance`: label, claims, offers.
 - Print vendor via the Director: substrate and proof.

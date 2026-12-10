@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+Load this file when the brief is a hotel, restaurant, attraction,
+menu or room imagery.
+
 ## What the client buys
 
 A hotel, restaurant or attraction sells an evening or a stay before
@@ -106,7 +109,7 @@ regulator or counsel before acting.
 
 - Creative Director: outlet identities and photography brief.
 - Copywriter: menu and room copy; see copywriter
-  `frameworks/sectors/sector-hospitality.md`.
+  `frameworks/sector-hospitality.md`.
 - Photographer (video-production): shot list, styling, lighting.
 - `compliance`: alcohol, claims, consent.
 - Social Media and Web Developer: crops, alt text, booking buttons.

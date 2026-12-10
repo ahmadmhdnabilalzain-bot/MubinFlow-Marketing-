@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+Load this file when the brief is for a ministry, authority or
+national occasion, an identity system or a form.
+
 ## What the client buys
 
 A ministry, authority or government-owned company buys clarity,
@@ -115,7 +118,7 @@ regulator or counsel before acting.
 - Creative Director: identity changes, national-occasion approvals,
   chains of sign-off.
 - Copywriter: service and awareness copy; see copywriter
-  `frameworks/sectors/sector-government.md`.
+  `frameworks/sector-government.md`.
 - `compliance`: emblem, flag, likeness and approval rules.
 - Web Developer: accessible forms and components.
 - Social Media: alt text and captions on every post.
