@@ -61,5 +61,6 @@ Pass 1 total: USD 0.2341
 | DBqQPwtxbll | video | gemini-4-hydrogen | 5569 | 765 | 0.0141 |
 | DBN1KRezZKn | video | gemini-4-hydrogen | 5157 | 819 | 0.0139 |
 | DBGGuu9ztgv | video | gemini-4-hydrogen | 5465 | 760 | 0.0139 |
+| C-CMjcuzCqo | video | gemini-4-hydrogen | 2523 | 1406 | 0.0143 |
 
-Pass 2 total: USD 0.5388
+Pass 2 total: USD 0.5531

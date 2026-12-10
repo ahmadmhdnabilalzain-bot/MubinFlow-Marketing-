@@ -91,15 +91,10 @@ compliance claim is made.
 ## Coverage and cost of the study
 
 - ScrapeCreators: 24 calls, 97 credits; 103 credits left.
-- Gemini pass 1 (72 pieces, 16 per account, 8 for the picture-only
-  firm): about USD 1.02. Pass 2 (every pulled piece, full record):
-  57 of 163 done, about USD 0.86, then the prepaid Gemini credit
-  ran out ("payment required"). Pass 2 is complete for the
-  albanna_advocates firm and for advocatesabdullaalawadi (32 of 33);
-  the other three accounts have pass-1 records only for their 16
-  chosen pieces. Remaining pieces are marked "not viewed".
-- Owner decision needed: top up the Gemini credit to finish pass 2
-  (about USD 2.5 for the 106 pieces left).
+- Gemini pass 1 (72 pieces): about USD 1.02. Pass 2 (all 163 pulled
+  pieces, full record each, opened one by one): about USD 2.54. Unit
+  total about USD 3.56 of the USD 5 cap. The prepaid credit ran out
+  once mid-study and was topped up by the owner; nothing was lost.
 - Records are in `<handle>-pieces-N.md`; raw answers, trimmed data
   and cost logs are in `raw/<handle>/`.
 - No generation, no contact with any account.

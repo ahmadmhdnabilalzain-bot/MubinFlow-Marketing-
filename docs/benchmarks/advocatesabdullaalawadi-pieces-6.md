@@ -107,37 +107,43 @@ Caption line: "Curious about how arbitration works?   It’s a confidential a"
 - Real product or venue: An office/library setting and the law firm's
   branding/logo.
 
-### C-CMjcuzCqo (reel, 2024-07-30) first pass only
+### C-CMjcuzCqo (reel, 2024-07-30)
 
 Link: https://www.instagram.com/reel/C-CMjcuzCqo/
 Counts: likes 3, comments 1, plays 27216
 Audio: {"audio_type": "original_sounds", "original_sound": {"title": "Original
   audio", "artist": "advocatesabdullaalawadi"}}
 Caption: 436 chars, English, 0 emoji, 7 hashtags
-Full record not made: the Gemini prepaid credit ran out.
-Fields below are the first-pass answer; other fields not read.
-- kind: video
-- shot_types: wide, medium, close-up
-- camera_moves: smooth gimbal push-ins and slight pans
-- light: bright artificial interior lighting with backlit marble pillars and
-  cove lights
-- grade_and_texture: clean, crisp digital finish with warm wood and cool white
-  marble contrast
-- product_or_subject: Abdulla Alawadi law firm office interior
-- people: none
-- motion_graphics: white flash transitions and a static bilingual logo overlay
-  at the end
-- type_latin_arabic: sans-serif Latin and Arabic lettering
-- onscreen_text_quote: ABDULLA ALAWADI ADVOCATES & LEGAL CONSULTANTS
-- sound_music_voice: not present
-- spoken_language: not present
-- edit_pace: about 4 cuts per 10 seconds, 12 seconds total
-- hook_first_2s: smooth push-in toward the glass entrance doors of the office
-- aspect_ratio: 9:16
-- what_it_does: Tours the reception and waiting lounges of the Abdulla Alawadi
-  law firm.
-- why_it_works: Builds institutional credibility by highlighting a clean,
-  upscale office environment.
-- needs_real_filming: the real office interior, physical branded signage, and
-  authentic architectural layout
-- confidence: 0.9
+Caption line: "Welcome to Abdulla Alawadi & Associates!   Take a tour of ou"
+- Format, length: Vertical 9:16 video, approximately 13 seconds long.
+- Hook, first 2 s: Low-angle push-in toward glass entrance doors with gold
+  branding, revealing a bright reception area.
+- Shots: 00:00-00:01 Wide low-angle push-in on glass entrance doors. 00:01-00:03
+  Wide push-in on dark wood reception desk. 00:03-00:05 Wide shot panning past
+  backlit stone pillars. 00:05-00:07 Medium-wide pan across black leather lounge
+  seating. 00:07-00:09 Close-up behind UAE desk flags focusing on wall signage.
+  00:09-00:12 Medium-wide shot of a waiting room with logo overlay.
+- Light: Bright indoor architectural lighting with recessed ceiling spotlights,
+  cove lighting, and backlit stone pillars.
+- Grade: Clean, natural, slightly warm grade emphasizing dark wood, white
+  marble, and gold accents.
+- Texture: Glossy marble flooring, smooth wood paneling, tufted black leather,
+  glass, and translucent backlit stone.
+- People as AI character: Not visible.
+- Product: Not visible.
+- Set, location: Modern, upscale law firm office interior in the UAE.
+- Transitions: Smooth, quick cross-dissolves between shots.
+- Effects: Smooth gimbal stabilization and subtle speed-ramping.
+- Motion graphics, type: Centered logo overlay at 00:09-00:12: 'ABDULLA ALAWADI
+  & ASSOCIATES' with Arabic text.
+- On-screen captions: Not visible.
+- Music: Ambient corporate instrumental, moderate tempo, cuts loosely synced to
+  the beat.
+- Voice-over: Not visible.
+- Sound effects, mix: Music-only audio mix with no distinct sound effects.
+- Edit pace: Approximately 4 to 5 cuts per 10 seconds.
+- Ending, CTA: Ends on a waiting room shot with the firm's logo centered; no
+  explicit call to action.
+- What it does: Showcases the luxury interior and branding of Abdulla Alawadi &
+  Associates law firm.
+- Real product or venue: Yes, the real law firm office venue.
