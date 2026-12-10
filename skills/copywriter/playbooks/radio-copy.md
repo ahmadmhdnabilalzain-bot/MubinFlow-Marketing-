@@ -218,6 +218,9 @@ play the spot over a phone speaker to someone who has not seen the
 brief and ask what it was for. A pass is four listeners of five who name
 the brand and the action [judgment; to measure in the first real job].
 
+When the spot is voiced by a synthetic voice, the elevenlabs pack holds
+the audio tags, pronunciation and Arabic delivery.
+
 ## Effort
 
 One :30 and its :15 in two languages, timed and logged: half a day.

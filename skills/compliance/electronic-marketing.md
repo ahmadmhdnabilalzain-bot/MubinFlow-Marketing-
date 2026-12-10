@@ -218,7 +218,8 @@ UAE-law basis, and Meta's rules do not replace either.
 ## 6b. WhatsApp platform changes (read 2026-12-10)
 
 These are Meta's platform rules, not UAE law. The rate card and cost
-model are in the crm-email-specialist pack, `whatsapp-cost-model.md`.
+model are in crm-email-specialist `frameworks/whatsapp-cost-model.md`;
+cite it for each change below.
 Meta's developer pricing and template pages were opened [S147][S149].
 - Service messages are charged again from 1 October 2026, after 1,000
   free a month per business phone number. With no payment method on
@@ -238,8 +239,11 @@ Meta's developer pricing and template pages were opened [S147][S149].
 - Pricing for AI providers has its own policy, effective 16 February
   2026 and updated 12 May 2026 [S147]. A bar on general-purpose AI
   assistants from 15 January 2026 was reported to the unit; Meta's
-  terms page refused the fetch. [unverified] Do not put a general
-  chat assistant behind a client's WhatsApp number; ask a person.
+  terms page refused the fetch. [unverified] The cost model, section 6,
+  reports the same bar on AI providers offering a general-purpose
+  assistant, and allows a client's own support bot. Do not put a
+  general chat assistant behind a client's WhatsApp number; ask a
+  person.
 - None of this replaces the UAE opt-in rules above.
 
 App push

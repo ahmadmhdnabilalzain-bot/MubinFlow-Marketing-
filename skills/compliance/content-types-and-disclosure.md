@@ -105,6 +105,8 @@ the toggle does not replace the words [S18][S102].
   [S96]; plus the word "Ad" or "إعلان" first in the caption. Brand
   content page not opened here: see the Meta file for what was and was
   not verified.
+  The authorisation record for partnership ad codes and Spark Ads is in
+  video-production `performance-rights-and-screens.md`.
 - **TikTok**: switch on the Commercial Content Disclosure setting; the
   label reads "Paid partnership" or "Commercial content". Brand
   mention plus product recommendation flags a post even with no

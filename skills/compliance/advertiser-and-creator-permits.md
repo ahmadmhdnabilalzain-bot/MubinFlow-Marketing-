@@ -135,9 +135,11 @@ governs; the law-firm note [S7] is secondary. Confirm before quoting.
 
 ## Other Gulf markets
 
-This file covers the UAE only. Saudi, Kuwaiti and Omani creator rules
-are in [gulf-markets.md](gulf-markets.md), which points to the
-gcc-markets pack. Run [permit-chain-check.md](permit-chain-check.md)
+This file covers the UAE only. Saudi creator permits (Mawthooq, issued
+by GAMR) are in the gcc-markets pack, `saudi-creator-licence.md`. The
+Saudi, Kuwaiti and Omani creator rules are in
+[gulf-markets.md](gulf-markets.md), which points to that pack.
+Run [permit-chain-check.md](permit-chain-check.md)
 for every creator, in every market.
 
 ## Operating procedure before any creator work

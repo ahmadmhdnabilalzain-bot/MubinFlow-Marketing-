@@ -81,6 +81,9 @@ metric tied to the objective.
 
 A test plan and a result note linked from `creative-direction`.
 
+The production side of batches and the concept matrix is in
+video-production `performance-creative.md`.
+
 ## Failure modes
 
 - Many variables at once. Detect: cannot name the cause.

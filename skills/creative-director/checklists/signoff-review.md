@@ -62,6 +62,12 @@ pass" is a decline.
 - [ ] Music licence covers paid use.
 - [ ] Talent consent plan stated.
 
+## Outdoor and screen extras
+
+- [ ] Before approving any outdoor or screen creative, the out-of-home
+  pack's glance, approvals and review checklist files were read
+  (`../out-of-home/SKILL.md`).
+
 ## Record
 
 - [ ] A `review-decision` is filed with the version and date.

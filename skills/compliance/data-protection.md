@@ -229,9 +229,9 @@ CRM practice [judgment]:
   months; the PDPL bars keeping data after its purpose ends (Art
   5(7)). [S21]
 
-Audience uploads: upload only contacts whose consent covers
-advertising use; it is also a cross-border transfer (section 5).
-[judgment]
+Audience uploads: upload only contacts whose consent covers advertising
+use; also a cross-border transfer (section 5). See measurement
+`first-party-data-stack.md`. [judgment]
 
 DPO (Art 10) and impact assessment (Art 21) apply to high-risk or
 large-scale sensitive processing; numeric thresholds await the

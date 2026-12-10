@@ -144,7 +144,6 @@ Pack files:
 - [Tools](tools.md): read to operate design tools; [sources](sources.md): tags.
 
 Shared packs: [uae-market](../uae-market/SKILL.md),
-[platform-specs](../platform-specs/SKILL.md),
-[measurement](../measurement/SKILL.md),
-[media-generation](../media-generation/SKILL.md),
-[motion design](../motion-design/SKILL.md).
+[specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
+[media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md).
+Outdoor or screen creative: read [out-of-home](../out-of-home/SKILL.md) first.
