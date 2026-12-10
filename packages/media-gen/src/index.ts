@@ -224,3 +224,14 @@ export type {
   RulesRequest, RulesVerdict,
 } from "./rules-types";
 export * from "./retain-index";
+export { gateNarration } from "./narration-gate";
+export type { GateOptions, GateOut } from "./narration-gate";
+export { judgeTake, lineStatus } from "./narration-measure";
+export {
+  GOOD_WINDOW, MAX_TRIES, SOFT_WINDOW, TAIL_SECONDS,
+  Line as NarrationLine, Shot as NarrationShot, Take as NarrationTake,
+} from "./narration-types";
+export type {
+  LineReceipt, LineStatus, Receipt as NarrationReceipt, TakeJudgement,
+  Verdict as NarrationVerdict,
+} from "./narration-types";
