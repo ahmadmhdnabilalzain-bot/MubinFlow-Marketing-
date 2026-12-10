@@ -177,6 +177,17 @@ the model provider (the session's own access is used until the
 build ends), Firecrawl for the app (replaces Apify, 4bu), OpenAI,
 the platforms' apps, payment, email.
 
+**BUILD IN FLIGHT (2026-12-10).** The lead builds nothing (4bw);
+workers on `claude/w-*`, `claude/kb-*` and `claude/mb-*` branches.
+Code: loudness fix, Google relay base, Blender on RunPod. Platform
+packs (4bx): blender, higgsfield, elevenlabs, gemini, google-data,
+scrapecreators; one later unit adds their holder links. Mastery
+build (4by): the lead and creative audits are in; their units are
+in `docs/briefs/mastery-build*.md`, one worker per pack. Held for
+the performance audit: new packs `gcc-markets`, `social-listening`,
+`out-of-home`, and sector creative craft. With dependencies
+installed (`pnpm install`), all 445 tool tests pass here.
+
 **FINAL STATE AT THE MOVE (2026-12-07, 11:00 UTC). This block
 overrides the items below where they differ.** Every sub-session
 of the old account has stopped; none will push again. `main`
