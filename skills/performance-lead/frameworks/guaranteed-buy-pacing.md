@@ -1,0 +1,60 @@
+# Delivery pacing for guaranteed and direct buys
+
+Verified: 2026-12-10. Use when a flight is sold by impressions, plays
+or days (a publisher takeover, a sponsorship, a fixed-rate banner,
+an app placement) and delivery is behind or ahead. Budget pacing for
+auction channels is in
+[allocation and pacing](allocation-and-pacing.md); this file is about
+delivery against a contract.
+
+## Read two ratios, not one
+
+- **Spend ratio:** actual spend to date over planned spend to date.
+- **Delivery ratio:** actual impressions (or plays) to date over
+  planned to date, counted by the agreed counter. Name the counter
+  in the plan: the buyer's ad server or the publisher's. Two
+  counters never match exactly; settle the tolerance in the order,
+  before the flight, not after a dispute [judgment].
+
+Act at a delivery ratio below 0.85 or above 1.10 [judgment]. Under-
+delivery is a make-good question; over-delivery is a cost question if
+the rate is per day and a waste question if the cap is hit early.
+
+## Check order when delivery is behind
+
+1. **Plan arithmetic.** Does the budget at the agreed rate buy the
+   goal? Goal impressions = cost / CPM x 1,000. A goal that the money
+   cannot buy is a plan fault, not a delivery fault.
+2. **Dates.** Start, end and daily caps as booked; creative approved
+   on the start date; the tag live (a late tag is the commonest cause).
+3. **Targeting pool.** Multiply the filters (location, language,
+   age, interest, device, daypart), estimate the pool, and compare it
+   with the goal. A pool smaller than the goal needs frequency far
+   above the cap to deliver; widen a filter, or cut the goal.
+4. **Frequency and pacing caps.** A tight cap on a small pool stalls.
+5. **Counting.** A tag or pixel that fires late or twice moves the
+   counter; compare against the publisher's report for the same
+   hours in the UAE time zone.
+6. **Demand curve.** A sale, Ramadan evenings, a news peak or a
+   school holiday moves supply; read last year's curve
+   ([seasonality](seasonality-auction.md)).
+
+Change one thing, log it, and read the next day's delivery.
+
+## Rules
+
+- Ask for a delivery report every week of a flight, and the final one
+  within the days the order states; chase before the invoice is
+  paid, not after.
+- Where delivery ends short, the remedy is the order's: more days at
+  no charge, a credit, or a rate cut. If the order is silent on it,
+  that is a gap for the next order
+  ([contract checklist](../checklists/agency-vendor-contract.md)).
+- Viewable impressions follow the counter's own rule; the industry
+  standard counts an impression viewable when half the pixels are in
+  view for a set time, and the time differs for video [S49]. Write
+  which rule the order uses.
+- Where an ad travels through resellers, ask the publisher for the
+  seller lines that authorise them; a node not listed in the
+  publisher's file can be treated as unauthorised [S50].
+- The person places and signs every order; you check the numbers.
