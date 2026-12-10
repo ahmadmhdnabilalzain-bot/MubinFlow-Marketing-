@@ -27,10 +27,13 @@ you own how the name reads to a Gulf reader and to its owner.
 2. **Reading.** Say how a Gulf reader says the Arabic. A brand name
    spelled `ج` is said `ج` by some and `ي` by others; the owner's way
    is the brand's. [S2] Ask the client for the sound.
-3. **Meaning.** Check the Arabic of a brand name for another
-   meaning in any market in the buy; a name that reads fine in
-   one country and rudely in another is a level 2 finding.
-   [judgment]
+3. **Meaning.** Check how the name sounds in every market in the
+   buy, Saudi ears as well as Emirati; another meaning in any of
+   them is a level 2 finding. If none is found, say so. [judgment]
+3b. **Descriptor.** A descriptor next to the name (`للاستشارات`,
+   "Advisory") is read against the sheet's full brand name and the
+   English, not the short form. It is not a finding by itself; it is
+   one only if it differs from the sheet or the English.
 4. **Honorific and order.** Title, first name, father's line,
    family name in the owner's order; a name cut after the first
    word loses the family. [S13]

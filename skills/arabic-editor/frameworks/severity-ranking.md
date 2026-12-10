@@ -27,8 +27,9 @@ levels.
 Two placements that are often argued [judgment]:
 - Address that breaks the sheet's address rule (a feminine possessive
   to a mixed audience, a masculine imperative to a women's
-  programme) is level 3: it speaks to the wrong reader. A gender
-  slip that still matches the sheet's address is level 4 agreement.
+  programme) is level 2, as in the Gulf reader's pack: the line
+  speaks to the wrong readers. A gender slip that still matches the
+  sheet's address is level 4 agreement.
 - A calque that is correct Arabic and understood, only stiff
   ("قم بطلب"), is level 5. A calque that changes the meaning or reads
   as translated is level 2 or 4 by the machine-and-translated
