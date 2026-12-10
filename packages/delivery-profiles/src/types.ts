@@ -10,7 +10,8 @@ const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 export const ProfilePlatform = z.enum([
   "instagram", "facebook", "tiktok", "x", "youtube", "linkedin",
   "snapchat", "google-business-profile", "meta-ads", "tiktok-ads",
-  "google-ads", "linkedin-ads", "snapchat-ads", "x-ads",
+  "google-ads", "linkedin-ads", "snapchat-ads", "x-ads", "threads",
+  "pinterest",
 ]);
 export type ProfilePlatform = z.infer<typeof ProfilePlatform>;
 

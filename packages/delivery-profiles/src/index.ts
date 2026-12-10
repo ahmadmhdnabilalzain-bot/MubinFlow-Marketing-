@@ -7,6 +7,8 @@ import { GOOGLE_ADS, TIKTOK_ADS } from "./data-other-ads";
 import {
   LINKEDIN_ADS, SNAPCHAT_ADS, X_ADS,
 } from "./data-li-snap-x-ads";
+import { PINTEREST } from "./data-pinterest";
+import { THREADS } from "./data-threads";
 import { GBP, SNAPCHAT, X } from "./data-x-snap-gbp";
 import { LINKEDIN, YOUTUBE } from "./data-youtube-others";
 import type { DeliveryProfile } from "./types";
@@ -29,6 +31,7 @@ export const PROFILES: readonly DeliveryProfile[] = [
   ...INSTAGRAM, ...FACEBOOK, ...TIKTOK, ...YOUTUBE, ...LINKEDIN, ...X,
   ...SNAPCHAT, ...GBP, ...META_ADS, ...META_CARDS, ...TIKTOK_ADS,
   ...GOOGLE_ADS, ...LINKEDIN_ADS, ...SNAPCHAT_ADS, ...X_ADS,
+  ...THREADS, ...PINTEREST,
 ];
 
 /** A profile by its id, if there is one. */
@@ -71,3 +74,4 @@ export {
   physicalCm, pixelsPerMetre, resolutionFor,
   type LetterNeed, type TextInput, type TextVerdict,
 } from "./dooh-legibility";
+export * from "./market-index";

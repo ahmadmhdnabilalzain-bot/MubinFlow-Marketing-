@@ -44,7 +44,7 @@ export const LIMITS_TALL: Record<CaptionLanguage, CaptionLimits> = {
 };
 
 const TALL = new Set<ProfilePlatform>(["instagram", "tiktok", "snapchat",
-  "tiktok-ads", "snapchat-ads"]);
+  "tiktok-ads", "snapchat-ads", "pinterest"]);
 
 /** The limits for a platform and language. Platforms the profiles
  * list as upright-first get the narrow set; the rest the wide one. */
