@@ -34,7 +34,7 @@
 - published: 2026-11
 - retrieved: 2026-12-10
 - tier: P
-- supports: ripple editing, OpenTimelineIO, hardware decoding off, compositor strips
+- supports: ripple editing, OpenTimelineIO, hardware decoding off
 
 ## S5
 - title: Blender 5.3: Compositor
