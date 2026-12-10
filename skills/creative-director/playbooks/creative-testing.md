@@ -66,6 +66,23 @@ lead.
 - A brand film cannot be tested for sales in weeks; use a holdout or
   brand lift study with the analyst.
 
+## Format-first ladder
+
+When a client has no proven angle, test in this order [judgment]:
+
+1. **Format.** Run cheap statics and memes from the
+   [format library](../frameworks/ad-format-library.md) to find which
+   angle gets a response. Two to four formats, one angle each.
+2. **Angle.** Take the best format and vary the reason to buy. One
+   problem, several angles; several formats for the best angle.
+3. **Execution.** Only then polish: casting, light, edit, Arabic
+   type. Polishing before the angle is known wastes the shoot.
+
+Read format tests by the objective metric, not by clicks. Why vary
+formats at all: Meta advises a mixed-format strategy [S77]. Many
+near-identical ads give the system little to choose between; give it
+distinct concepts, not recuts [judgment].
+
 ## Using emotion-based testing tools
 
 Vendor testing tools score emotional response and claim to predict

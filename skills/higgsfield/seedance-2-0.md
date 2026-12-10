@@ -39,7 +39,8 @@ them is not stated [unverified].
 
 ## When 2.0 beats 2.5
 
-- You need 4K output directly (2.5 stops at 1080p) [S26][S14].
+- The client's brief asks for 4K in writing (2.5 stops at 1080p)
+  [S26][S14].
 - A client approved a look made on 2.0 and wants continuity.
 - Draft work where the 15 s ceiling is fine and Mini is cheaper
   [S23] (price not read: quote).
@@ -48,8 +49,8 @@ them is not stated [unverified].
 
 Anything longer than 15 s, edit or extend of existing film (2.5
 only), and 4-frame multi-shot continuity beyond what a prompt can
-carry. The 4K tier is the costliest on the family: quote before use
-and consider 1080p plus an upscale (judging-output.md).
+carry. The 4K tier is the costliest on the family: quote before use;
+otherwise stay at 1080p (judging-output.md).
 
 ## Failure modes
 

@@ -47,6 +47,15 @@ the sizes and windows below were read today.
 6. Keep audience overlap low: two ad sets targeting the same people
    bid against each other and cause learning limited [S3].
 
+## Planned test: Advantage+ audience against manual
+
+Meta says Advantage+ audience can lower cost per result and recommends
+testing it for nearly every campaign except retargeting [S168]. Run the
+head-to-head in [testing](../playbooks/testing.md); do not assume either
+side wins. Keep manual filters and warm lists, and judge by cost per
+qualified result, not click volume
+([retargeting ladder](meta-retargeting-ladder.md)).
+
 ## Customer lists
 
 - Use only lists whose consent covers advertising use; record the

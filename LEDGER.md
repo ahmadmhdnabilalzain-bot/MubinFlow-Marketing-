@@ -2748,3 +2748,69 @@ The owner's words are in
   (for example 1080x1920 for Reels); 4K is made or upscaled to only
   when the client's brief asks for it in writing. "Best model" (4db)
   is about the model, not the resolution.
+
+### 4dd. A massive upgrade from the courses (owner, 2026-12-10)
+
+- **Owner's words**: "i have collected as much as i can online to
+  help you. honestly i am expecting a massive upgrade and you need to
+  add as well on the top of what i shared in the similar strategy to
+  fulfil every gap".
+- **Meaning**: every gap the owner's courses show is filled, and the
+  agents go further by the same method (current primary sources,
+  senior practitioner standard) until no gap is left in any area.
+  The material itself stays out of the repository; only paraphrased
+  methods enter the packs. Brief: `docs/briefs/course-upgrade.md`.
+
+### 4de. Estimate from published prices; 90% pass first time (owner, 2026-12-10)
+
+- **Owner's words**: "it doesnt take a real try to actually
+  estimate. the price per song exist online for every model and tool
+  you will use. and for us we have to pass in the first generation in
+  90% of the cases. thats why unless you confirm the agents are built
+  perfectly for the task then we wont generate anything".
+- **Meaning**: cost sheets use each provider's published unit price
+  (per image, second, song, minute, token), not trial runs. The plan
+  assumes nine in ten generations are accepted first time, so a
+  generation line carries at most 1 / 0.9 (about 1.11) of its unit
+  cost, not 1.5 or 2.0. First-time pass is a quality target the
+  agents must be built to meet; nothing is generated until the
+  agents are confirmed ready for the task (with 4cy and 4cz).
+
+### 4df. One piece of content for every platform (owner, 2026-12-10)
+
+- **Owner's words**: "we wont generate separate content for the
+  client on different platforms. the size could be different yea but
+  the content is the same".
+- **Meaning**: a post is made once and published on each platform in
+  that platform's size (for example 9:16, 4:5, 1:1, 16:9). Resizing is
+  reframing, cropping or extending the same piece, not a new
+  generation or a new idea per platform. Copy stays the same message;
+  only what a platform forces changes (length limits, hashtags,
+  links). Cost sheets count one generation per piece, plus the
+  resizes at their own unit price.
+
+### 4dg. Build it in our code; a licence is no excuse (owner, 2026-12-10)
+
+- **Owner's words**: "dont give me excuses about commercial usage. if
+  someonething doesnt have it, then you check its code and build an
+  alterantive for us that can do the same exact thing. and all those
+  have to be in the code, not just a skill for you here".
+- **Meaning**: every capability the agents rely on exists in our own
+  code (packages), not only as pack text. Where a public tool does a
+  job we need, we build our own version that does the same job,
+  written by us from its documented behaviour, with no code copied.
+  Brief: `docs/briefs/build-in-code.md`.
+
+### 4dh. Learn from Higgsfield and use its tools (owner, 2026-12-10)
+
+- **Owner's words**: "this video for example is really a good
+  standard" (a public Higgsfield sample) and "the whole website has
+  many useful stuff to be honest. even tools and editing stuff. we
+  need to use them if needed."
+- **Meaning**: Higgsfield's best public samples set the quality bar
+  for film, animation, motion graphics and pictures. Its tools and
+  editing features (for example cut-out, enlargement, reframe, stems,
+  voice change, editing room) are candidates for our pipeline: where
+  one does a job best, we call it from our own code through an
+  adapter in `packages/media-gen`, so the capability is still in our
+  code (4dg). Brief: `docs/briefs/higgsfield-samples.md`.

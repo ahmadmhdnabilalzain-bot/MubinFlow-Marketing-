@@ -107,6 +107,26 @@ says more.
 - A qualifier that contradicts the headline is a removal in disguise;
   remove the claim.
 
+## Social proof in ads: the honesty rules
+
+1. Hold documentary proof that each quote is genuine and contact
+   details for the person; a quote taken from a published source still
+   needs proof it is accurate [S102].
+2. Hold permission to use the words and the face [S102].
+3. Keep the meaning: a review of one product is not a review of the
+   range; do not edit a quote into a new claim [S102].
+4. Never write a review as a customer [S102].
+5. Disclose a paid or owning voice next to the quote: a director or
+   investor quoted like a customer was ruled misleading in the UK
+   [S102]. UK rules are a yardstick, not UAE law.
+6. Count claims ("10,000 customers") need a dated figure on file.
+7. Photos of the reviewer must be of that reviewer; a stock photo is
+   acceptable only where the testimony is genuine [S102].
+8. No health professional or celebrity endorsing a medicine; check the
+   sector file in `compliance` for the UAE position.
+9. Before and after: proof the images are genuine and typical, or the
+   ad misleads [S107].
+
 ## When the client insists
 
 If a client demands an unprovable claim: log it as "client instructs",

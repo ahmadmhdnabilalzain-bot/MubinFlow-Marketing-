@@ -44,6 +44,30 @@ consent data, `measurement-plan` events.
      singular. A test row exists for 0, 1, 2, 3, 11.
    - Every token has a fallback (see step 6) and passes the empty test.
 8. Document each segment on the map: rule, size, refresh, owner.
+9. Run five acceptance tests on every proposed segment: measurable
+   from fields that exist today; big enough to earn its own message
+   (see the 200-contact floor in step 3); reachable on a consented
+   channel; deliverable (someone can write, translate and approve a
+   separate message for it); distinct (its behaviour differs from
+   its nearest neighbour). One fail: merge it or drop it. Done when
+   each map row shows five passes. [judgment]
+10. Name every cluster. A model output (a weighted blend of spend and
+    age, a lookalike score) is not a segment until a person names it
+    in plain words, writes the rule and the action. Done when the row
+    holds name, rule, action and owner; unnamed clusters stay out of
+    sends.
+11. Find occasions for prospects, who have no history. Read text the
+    client owns and may use for this purpose (reviews, support
+    tickets, call notes, WhatsApp threads the customer started), names
+    removed. Pull the occasion, the time of day, the pressure and the
+    task, then write one sentence per hypothesis (for example: a
+    night-shift nurse reorders coffee at 6 am). Done when each
+    hypothesis rests on at least five separate mentions or is labelled
+    "guess to test". [judgment]
+12. Fuse the views. Use the data cut (RFM, behaviour) for the existing
+    base and the occasion cuts for people with no history; test each
+    occasion with one email or ad variant before building a flow. Done
+    when every live occasion segment has a test result or an end date.
 
 ## Decision points
 
@@ -56,6 +80,16 @@ consent data, `measurement-plan` events.
   inferred sensitive data; use only what the contact stated for this
   purpose. See [privacy duties](../frameworks/privacy-duties.md).
 - Suppress, do not target, customers with an open complaint.
+- Refused: guessing a person's personality, mood, religion, health or
+  income band from purchases or loyalty data, then using it to pick
+  an offer. It is profiling beyond what the contact gave. The UAE data
+  law summary bars processing without consent, bar listed
+  exceptions [S18], and the consumer-law summary says suppliers may not use
+  consumer data for marketing [S22]. Personality-to-offer mapping is
+  also unproven. Send any such idea to the compliance owner first
+  ([compliance](../../compliance/SKILL.md)). Guidance for marketers,
+  not legal advice; confirm with the regulator or counsel before
+  acting.
 
 ## Quality gate
 

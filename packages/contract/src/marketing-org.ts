@@ -22,6 +22,7 @@ export const MarketingAgentId = z.enum([
   "ppc-specialist",
   "cro-specialist",
   "crm-email-specialist",
+  "costing-analyst",
   "web-developer",
   "marketing-analyst",
   "generation-specialist",
@@ -191,7 +192,12 @@ export const MARKETING_AGENTS = [
     title: "Operations Manager",
     group: "operations",
     reportsTo: "managing-director",
-    manages: ["project-manager", "web-developer", "quality-reviewer"],
+    manages: [
+      "project-manager",
+      "web-developer",
+      "quality-reviewer",
+      "costing-analyst",
+    ],
   },
   {
     id: "creative-director",
@@ -283,6 +289,13 @@ export const MARKETING_AGENTS = [
     title: "Email, CRM and Automation Specialist",
     group: "performance",
     reportsTo: "performance-lead",
+    manages: [],
+  },
+  {
+    id: "costing-analyst",
+    title: "Costing Analyst",
+    group: "operations",
+    reportsTo: "operations-manager",
     manages: [],
   },
   {

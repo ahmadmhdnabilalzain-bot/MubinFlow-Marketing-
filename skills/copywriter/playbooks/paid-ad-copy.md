@@ -67,6 +67,17 @@ from the brief, and the claims the client can prove.
    challengers change, what metric decides. Done when the PPC
    Specialist can load the matrix without questions.
 
+## Static, offer and social-proof ads
+
+For big-type statics, us-versus-them, listicles, review cards, offers
+and founder notes, write inside
+[static ad copy formats](../frameworks/static-ad-copy-formats.md).
+Refuse the tricks in [copy rejections](../frameworks/copy-rejections.md)
+and offer the replacement. For quotes and counts, apply the social
+proof rules in [specificity](../frameworks/specificity-proof-claims.md).
+Rival copy seen in the Meta Ad Library is idea input only: the Library
+shows no results or spend for commercial ads [S110].
+
 ## Decision points
 
 - **Many variants, small budget**: with AED 18,000 a month across a
@@ -75,6 +86,12 @@ from the brief, and the claims the client can prove.
 - **Dynamic keyword insertion**: use only where the keyword reads
   naturally in every case, and never for restricted or sensitive
   terms; otherwise write the keyword by hand.
+- **Offer ad**: make the deal the biggest element, show what is
+  included, state the deadline; the "was" price must have been charged
+  before, with dates on file. Real deadline, real stock, or silence
+  [S103][S104].
+- **Founder note ad**: only with a true reason and a written
+  approval from the signatory; otherwise run the offer plainly.
 - **Price in the ad**: include it when price is the objection and the
   client will honour it; add dates and conditions
   ([UAE](../uae.md) for permits).

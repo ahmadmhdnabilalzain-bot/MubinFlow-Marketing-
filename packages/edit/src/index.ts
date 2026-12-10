@@ -37,3 +37,11 @@ export { captionClips as marketingEditCaptionClips, checkCaptions
 export type { TimedWord as MarketingEditTimedWord } from "./captions";
 export { beatReport as marketingEditBeatReport, cutFrames
   as marketingEditCutFrames } from "./beat-check";
+export {
+  plateFilter as marketingEditPlateFilter, plateLock
+  as marketingEditPlateLock, refusePlate as marketingEditRefusePlate,
+} from "./plate-lock";
+export type {
+  PlateLock as MarketingEditPlateLock, TrackPoint
+  as MarketingEditTrackPoint,
+} from "./plate-lock";

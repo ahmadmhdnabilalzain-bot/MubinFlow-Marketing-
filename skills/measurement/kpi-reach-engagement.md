@@ -77,6 +77,14 @@ Pitfalls:
 
 ## Attention and video
 
+- **Reels scorecard (Instagram)**: average watch time as a share of
+  reel length; like rate = likes / viewers; send rate = sends / viewers.
+  Use viewers (unique accounts), not views, so replays do not inflate
+  the rates; a reel's plays on the reel page exclude replays
+  [S158][S159]. A 2026 survey quotes the platform head on the three
+  numbers; treat as second-hand [S160]. Decision rules are in the
+  social-media-manager pack, reels scorecard.
+
 - **Video view rate** = views / impressions, with the platform's view
   threshold named (2s, 3s, 6s, 15s, 30s).
 - **Hook rate** = 3-second views / impressions: does the opening stop
@@ -166,6 +174,12 @@ Require a minimum reach (for example 500 accounts) before ranking
   awareness signals; use the trend, not the level, and expect noise.
 - **Follower growth** = net new followers / starting followers. Report
   net of unfollows and name the paid share. Followers are not reach.
+  When it falls, compare unfollows with the promotional share of posts
+  in the window before acting [judgment].
+- **Weekly active followers** = accounts engaged in a week / followers.
+  Instagram's insights give accounts engaged per period [S158]; one
+  2026 survey outside the Gulf puts about a third as typical [S160].
+  Prior only; set the client's own baseline.
 - **Net promoter score** = percentage of promoters (9 to 10) minus
   percentage of detractors (0 to 6) on the 0 to 10 recommend question
   [S41]. Passives count in the base only [S41].

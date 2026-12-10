@@ -11,9 +11,9 @@ Any "up or down" statement, any forecast and any year-on-year view.
 2. **Trailing mean** (last four same-length periods): steadier; the
    default weekly baseline.
 3. **Same period last year:** only when the calendar aligns (below).
-4. **Seasonal index:** value for the week divided by the annual weekly
-   average, from at least 12 months of data. Needed for Daleel's
-   April to September peak.
+4. **Seasonal index:** value for the period divided by the average
+   period, from at least three full cycles (below). Needed for
+   Daleel's April to September peak.
 5. **Control group:** an unaffected market or product line; best when
    an event distorts everything.
 
@@ -68,6 +68,23 @@ Ramadan and Eid from 20 March; in 2025 Ramadan ran through the month
 day) against 176,000 for the 29 Ramadan days of 2025 (6,069 a day):
 +18.1% per day. The raw figure understated the stronger underlying
 result because 2026's March held only 19 Ramadan days and Eid.
+
+## Building a seasonal index in four moves
+1. Gather at least three full cycles of the same measure, same
+   definition (a tracking change inside the window breaks it).
+2. Average the like periods: all Q1s together, all Q2s together.
+3. Divide each average by the overall mean of the averages: that is
+   the index (1.00 is a normal period).
+4. Divide each raw value by its index to seasonally adjust it.
+Daleel bookings by quarter over three years, Q1 to Q4: 100, 160, 180,
+110; 108, 172, 196, 116; 112, 180, 204, 124. Averages 106.7, 170.7,
+193.3, 116.7; overall mean 146.8; indices 0.73, 1.16, 1.32, 0.79. The
+latest Q1 (112) and Q2 (180) adjust to about 154 and 155: raw growth of
+61% is season, not progress.
+Limits: moving holidays (Ramadan, Eids) shift between periods, so
+give them their own event factors instead of folding them into a
+calendar index. With fewer than three cycles, use a control market or
+say the index is not available `[judgment]`.
 
 ## Failure modes
 - Last year's dates reused for a moving holiday.

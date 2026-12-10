@@ -60,6 +60,11 @@ The whole structure sits in the block below.
 | `trend-analyst` | <read what none of them does> | <YYYY-MM-DD> |
 ```
 
+For a B2B bid, read the buyer's request for proposal for the priority
+it does not state: which words recur, which risk it fears, who signs.
+Note the buyer's own words in the plan and reuse them in the response.
+Use public, lawful material only.
+
 Fill every field; write "Not known:" and how it will be found where a
 value does not exist yet. A figure is quoted only as `public_read` or
 `targets_project` gave it, with the reading it rests on; a figure with

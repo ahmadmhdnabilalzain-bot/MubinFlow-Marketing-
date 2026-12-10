@@ -61,9 +61,12 @@ Review point: day 90, <YYYY-MM-DD>.
 Decision at the review point: what is decided then, on which measure.
 
 ## Fees and billing
+Filling note (never printed): each fee is the Costing Analyst's cost
+sheet total times five, rounded up to AED 10; quote the sheet's date
+in the file, not here. The client sees amounts, never the multiplier,
+the sheet or any cost (LEDGER 4bh).
 Fee model: retainer | project | performance | hybrid.
-Fees: amounts in AED excluding VAT; each = cost sheet total x 5,
-rounded up to AED 10 (sheet date: <YYYY-MM-DD>).
+Fees: amounts in AED excluding VAT.
 At cost, not multiplied: ad spend, permits, third-party licences,
 printing, or Not applicable.
 VAT: rate and amount in AED on its own line.

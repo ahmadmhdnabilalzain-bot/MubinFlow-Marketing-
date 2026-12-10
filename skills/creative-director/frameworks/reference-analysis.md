@@ -95,6 +95,19 @@ in a white room.
   room and the real doctor". The route passes the recognition test; and
   the doctor's claims go through the review process, not the reference.
 
+## Using the Meta Ad Library as a reference source
+
+The Ad Library lists the active ads of any Page, plus branded content
+with a paid-partnership label [S76]. It shows no results, spend or
+reach for commercial ads [S76]. So:
+
+1. Ask the trend analyst for a teardown (playbook `read-ad-library`),
+   not a pile of screenshots.
+2. Treat a long-running ad, or many near-copies of one ad, as a
+   possible winner to test, never as proof [judgment].
+3. Take the principle, not the execution: apply the swap test above.
+4. Log the date and the Page; ads vanish when they stop running.
+
 ## Failure modes
 
 - A reference list with no reasons. Detect: no pass sentence per item.

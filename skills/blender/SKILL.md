@@ -137,6 +137,8 @@ compliance owner before any render is paid for.
 - [Playbook: creator style](playbook-creator.md): read for vertical, fast,
   captioned films.
 - [Playbook: product](playbook-product.md): read for product films, packshots.
+- [Playbook: 3D routes](playbook-3d-routes.md): read for turntables, jewellery
+  macros and tower reveals.
 - [Playbook: generated](playbook-generated.md): read for generated pictures.
 - [Playbook: motion-led](playbook-motion-led.md): read for graphics-led films.
 - [Judging a finish](judging-a-finish.md): read before scoring a render.

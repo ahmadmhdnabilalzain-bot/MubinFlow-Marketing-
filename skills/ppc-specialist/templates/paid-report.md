@@ -21,6 +21,10 @@ test) gets every field on every item. The structure is the fenced block.
 ## Headline
 - Three sentences: result against goal, what drove it, what happens
   next. Use the client's outcome, not clicks.
+- Reading note, one line each: cost per result is judged with spend (more
+  results at a higher cost can be worse); frequency is read with the
+  click and cost trend, not alone; the attribution setting named in the
+  account is used for the whole period.
 
 ## Scorecard
 - For each figure (spend, results, cost per result, return): one

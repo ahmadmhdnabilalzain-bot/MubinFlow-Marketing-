@@ -41,6 +41,31 @@ form fields, CRM, `lifecycle-map`.
    lead-platforms.md ([industry-playbooks](../../industry-playbooks/SKILL.md)).
 8. Feed back: monthly, compare score bands to outcomes; move weights.
 
+## Base-rate check before routing
+
+A good score on a rare outcome still flags mostly the wrong people.
+Worked example: 1,000 leads a month, 4 per cent become customers (40).
+A score that catches 90 per cent of buyers and wrongly flags 10 per
+cent of non-buyers flags 36 buyers and 96 non-buyers: only 27 per cent
+of "hot" leads buy. [judgment]
+
+1. Compute precision (flagged leads that win, divided by all flagged)
+   from the last 90 days. Done when the figure sits on the dashboard.
+2. If precision is under 30 per cent and sales cannot call every
+   flag within the speed rule, raise the threshold or require both
+   fit and engagement to be high. Done when sales capacity covers the
+   flagged volume. [judgment]
+3. Never describe a score as "likely to buy" without its precision.
+   Say "27 in 100 leads at this grade bought last quarter".
+4. A model score needs volume. Google's predictive audiences need
+   at least 1,000 returning users who did and 1,000 who did not do the
+   event in seven days [S115]; most client lists are far smaller, so
+   keep points-based scores and review them by hand.
+5. A rare, well-fitting trait (a job title) is weak proof when many
+   people share it; add a behavioural signal before routing.
+6. Keep a person watching: a score cannot warn of a buyer type it has
+   never seen. Review ten low-scored won deals each quarter.
+
 ## Decision points
 
 - Score high but fit low (a student with a hundred clicks): do not route.

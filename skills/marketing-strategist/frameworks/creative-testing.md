@@ -93,6 +93,24 @@ each; the analyst's interval for the 0.02 gap runs from about minus 0.01
 to plus 0.05, so unproven; the next test is the angle (freshness against
 gift).
 
+## Hook skeleton and pre-flight list [judgment]
+
+Skeletons by length, to brief and to check a draft, never to forecast
+results. 30 seconds: the frame in the first 5, the feeling by 10, the
+function by 20, the call by 25, the brand close at 30. 15 seconds:
+frame, one message, call and brand. 6 to 8 seconds: frame and call.
+Print or banner: frame, message, call. Platform guidance backs a
+strong start but gives no fixed seconds, so the figures are craft
+rules to test on the client's own account.
+
+Pre-flight list (label it so): something moves early; one small
+surprise; people shown; benefit before problem; sound on and off both
+work; brand cue present; the context of use is visible. A draft that
+fails three or more goes back; passing is not proof it will work.
+
+Buy a placement only if topic and context fit the message; otherwise
+lower the bid or exclude it (performance lead's paid review).
+
 ## Failure modes
 
 - Changing hook and caption together and crediting the hook.

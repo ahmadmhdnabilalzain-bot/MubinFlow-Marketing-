@@ -71,7 +71,8 @@ Numbers are starting points. [judgment]
   banner size; guess the banner.
 - Senior: apply the pack's rule not to render above a destination's
   ceiling: render each known destination at its own ceiling cut from the
-  master, never upscale, ask the web team for the banner size, and tell
+  master, never upscale (4K only when the client's brief asks for it in
+  writing, not "to be safe"), ask the web team for the banner size, and tell
   the client that 4K from a 1080p source costs more and is compressed
   again by the platform (`[unverified]` that nothing visible is gained).
   For the vertical cut warn that a crop of 608 x 1080 would be enlarged.

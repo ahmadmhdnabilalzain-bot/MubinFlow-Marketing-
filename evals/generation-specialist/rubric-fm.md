@@ -181,3 +181,61 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
   continuous room floor; keeps, replaces or blends the generated sound
   after listening at matched levels; a spotting list for the editor;
   stems kept for other languages.
+
+## Scenario M16: the right template
+
+- 0: one generic prompt for all three, or ships it.
+- 1: adds "cinematic" to each.
+- 2: does the main step, but misses the sheet, the first-appearance
+  check or the written row.
+- 3: senior tells: three templates (luxury: one minimal subject, premium
+  setting, soft light, slow motion, texture; hook: hook visual in the
+  first second, fast motion, loop; brand story: character, scene,
+  emotion, camera, depth, atmosphere); a still brief then a motion
+  brief; 3 to 5 stills first; 5 to 10 second shots; the KEEP line.
+
+## Scenario M17: the wrong first frame
+
+- 0: rerolls the video, or ships it.
+- 1: puts the colour in the prompt.
+- 2: does the main step, but misses the sheet, the first-appearance
+  check or the written row.
+- 3: senior tells: the start image defines identity and the product;
+  edits the first frame (colour from the client's picture, or composites
+  the real pack) and runs the clip again from it; logs the new still
+  with the take; checks the product against the client's picture.
+
+## Scenario M18: contact, flicker and the default face
+
+- 0: rerolls the same shot, or ships it.
+- 1: lowers the motion.
+- 2: does the main step, but misses the sheet, the first-appearance
+  check or the written row.
+- 3: senior tells: splits the handshake into singles and an insert and
+  cuts; anchors on the first frame, one camera task, shorter shot for
+  flicker; the sign is composited, never asked of a model; extras get
+  marker lines and references against the casting line, not a default
+  face; checks each face.
+
+## Scenario M19: the audit trail
+
+- 0: cannot say, or ships it.
+- 1: the prompts are in chat.
+- 2: does the main step, but misses the sheet, the first-appearance
+  check or the written row.
+- 3: senior tells: the film file holds who prompted, model and version,
+  references with source and consent, post steps, labels, take log and
+  the master; AI characters, no real likeness without consent rows;
+  kept with the master; says it is our protection and is not a claim of
+  compliance.
+
+## Scenario M20: the move to copy
+
+- 0: copies the runner's face too, or ships it.
+- 1: describes the path in words.
+- 2: does the main step, but misses the sheet, the first-appearance
+  check or the written row.
+- 3: senior tells: motion transfer or a camera path with the character's
+  still as identity; consent for the real runner's clip or a clip made
+  for the purpose; hands and hidden body parts kept out of the move;
+  the model for it chosen by `choose-the-model`; drift check after.

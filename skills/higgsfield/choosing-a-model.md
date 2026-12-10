@@ -37,8 +37,9 @@ takes [S114]. The developer interface lists its own subset (see
 3. Length and ratio: pick the model whose range holds the length with
    room (Seedance 2.5 to 30 s [S14]; 2.0 to 15 s [S26]; Cinema Studio
    to 30 s at 720p [S27]).
-4. Delivery tier: 1080p for social and web; 4K only where the client
-   will use it (Seedance 2.0 4k [S26], Kling 3.0 4K [S37], LTX Fast 4k [S42]).
+4. Delivery tier: 1080p for social and web; 4K only when the client's
+   brief asks for it in writing (Seedance 2.0 4k [S26], Kling 3.0 4K
+   [S37], LTX Fast 4k [S42]).
 5. Budget and deadline: quote (pricing-and-estimates.md).
 
 ## The product's ranked routes (read 2026-12-06)

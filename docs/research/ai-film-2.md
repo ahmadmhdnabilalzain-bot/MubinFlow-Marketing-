@@ -87,3 +87,53 @@ characters, consent rows for any real likeness, disclosure through
 - `skills/film-editor/playbooks/cut-for-continuity.md`: three scales and
   the worksheet fields.
 - Evals M12 to M15 and N8 in both packs.
+
+## Addendum: three more documents (digest 2, 2026-12-10)
+
+- "AI Video Creation Guide (A-Z): From Idea to Image to Video", an
+  unattributed 4-page how-to, undated. Cited as Guide A-Z.
+- "Transform Video Creation With AI: 5 Must-Have Apps", a vendor deck of
+  25 pages, undated, on low-cost apps and a superseded model. Not used
+  for method; its prices and tool claims are not taken.
+- "Advances in AI-Generated Images and Videos", Bougueffa and others,
+  Int. J. Interactive Multimedia and Artificial Intelligence 9(1),
+  173 to 208, published 28 Nov 2024. A survey with data to mid-2024.
+
+Not taken, by rule: low-cost tools and tiers (`LEDGER.md` 4db), 4K
+export defaults (4dc), and the superseded models.
+
+What was taken:
+
+1. Five prompt formulas by kind of piece (ad, short-form hook, luxury,
+   brand story, motion), and the image prompt order subject,
+   environment, style, lighting, camera angle, details (Guide A-Z, pp. 1
+   to 3). Landed as per-piece templates in `make-a-full-film`.
+2. Three to five stills per concept, then the video; clips of 5 to 10
+   seconds (Guide A-Z, pp. 1, 2).
+3. The start image defines identity: first-frame conditioning and
+   attention keep content, so the first frame must be clean (survey,
+   p. 187). Text to image, then image to video gives better quality and
+   consistency than text alone (survey, pp. 184, 185).
+4. Edit the first frame with any image editor (style, subject, identity)
+   and propagate through the clip, instead of repainting frames
+   (survey, pp. 190, 191).
+5. Using the last frame as the next first frame is a recognised
+   long-shot method with error build-up (survey, pp. 188, 189).
+6. Pose and trajectory control: one reference person along a pose
+   sequence, and motion or camera paths from a reference; weak on hands
+   and unseen parts, so the pack keeps them out of the move (survey,
+   pp. 187, 188, 192).
+7. Failure modes with fixes: flicker (p. 201, 190), poor interaction
+   with several active elements (p. 192), unstable hands (p. 188),
+   weak text and layout in images (p. 179), realistic people and
+   skin-tone bias (p. 179), identity loss in long clips (p. 186),
+   generic output from a one-line prompt (deck, p. 23).
+8. Ethics and provenance: label AI content, keep a prompt and model
+   log, consent for any real likeness (survey, pp. 173, 201). Landed as
+   the audit trail, our protection if a claim or a source is questioned.
+9. Detection of AI content is imperfect and weaker on video (survey,
+   pp. 174, 182, 193): a reason to keep our own record, not to rely
+   on being undetectable.
+
+All figures and tool claims in these three are dated and vendor or
+author claims; nothing here sets a model, a price or a size.

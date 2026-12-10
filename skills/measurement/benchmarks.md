@@ -112,6 +112,17 @@ starting hypothesis, run for the planned learning period (four to six
 weeks [judgment]), then replace the range with the observed baseline.
 Put the date of the swap in the measurement plan.
 
+## Survey figures: a worked caution
+
+A vendor survey of marketers (2026, outside the Gulf, self-reported)
+gives best days and hours, format rankings, a typical weekly share of
+followers engaging and a 1:3 promotion mix. They describe what
+marketers say, not what platforms measured, and none is a UAE figure.
+Use each as a hypothesis for the first two weeks, re-map weekends to
+Saturday and Sunday, and replace it with the baseline [S160].
+Instagram's own insights are limited to the past 90 days in the app;
+export weekly to build 13 weeks [S158].
+
 ## What to say to a client who insists
 
 "The average includes businesses unlike yours, defined in ways we cannot

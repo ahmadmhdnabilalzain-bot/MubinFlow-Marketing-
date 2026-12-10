@@ -36,6 +36,30 @@ of them and says which metric answers which question.
    changed what a Shorts view counts as on 2025-03-31. [S38] Note
    definition changes in the report.
 
+## Instagram definitions to name in the report
+
+Instagram's insights now lead with views (plays or displays, repeats
+included) and viewers (unique accounts); a reel's plays exclude
+replays on the reel page. Name which you report. [S157][S158] Read
+reels with the [reels scorecard](reels-scorecard.md) and stories with
+[stories](../playbooks/stories.md) (views, viewers, interactions,
+accounts engaged, profile activity). [S166]
+
+## Community health: weekly active followers
+
+Track the share of followers who touch the account in a week
+(accounts engaged over followers, from the insights). A survey outside
+the Gulf found about a third typical; treat as a prior, not a target.
+[S173] Set the client's own baseline over 13 weeks.
+
+## Follower-loss diagnosis
+
+When net follows fall: (1) check unfollow dates against action-post
+share and posting frequency (a promotional share above one in five is
+the usual cause, see [format by KPI](format-by-kpi.md)); (2) check
+whether a giveaway or paid push brought low-fit followers; (3) check
+spam or bot follower removal. Log the cause; do not chase the count.
+
 ## Benchmarks: how to use them
 
 - Treat studies as context. A 2025 study of brand accounts of 1,000

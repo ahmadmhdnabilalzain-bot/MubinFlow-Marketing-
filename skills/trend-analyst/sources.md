@@ -174,3 +174,52 @@ author. A tag in the pack points to a block here.
 - tier: P
 - supports: a claim can monetise, track or block, and can differ by
   country or region; a claimed Short of 1 to 3 minutes is blocked
+
+## S18
+- title: Deceptive behaviours and fake engagement (Integrity and Authenticity)
+- publisher: TikTok Community Guidelines
+- url: https://www.tiktok.com/community-guidelines/en/integrity-authenticity
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: trade of services that boost engagement artificially is not allowed;
+  fake likes and followers are removed
+
+## S19
+- title: Preventing inauthentic behaviour on Instagram
+- publisher: Meta Newsroom
+- url: https://about.fb.com/news/2019/04/preventing-inauthentic-behavior-on-instagram/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Meta action against sale of fake likes, views and followers; 2019
+
+## S20
+- title: Data protection laws
+- publisher: UAE Government portal (u.ae), UAE Data Office
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Decree-Law 45 of 2021: processing personal data needs consent except
+  set cases
+
+## S21
+- title: ICC Advertising and Marketing Communications Code
+- publisher: International Chamber of Commerce
+- url: https://iccwbo.org/news-publications/policies-reports/icc-advertising-and-marketing-communications-code/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: code updated 2024 covers influencer marketing and AI
+
+## S22
+- title: About the Meta Ad Library
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: active ads of any Page shown; paid-partnership branded content
+  included; no results or spend for commercial ads; Report and API for
+  political and EU ads

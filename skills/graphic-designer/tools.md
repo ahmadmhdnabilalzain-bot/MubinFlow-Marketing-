@@ -88,8 +88,9 @@ limits change; read the live page before relying on a limit.
   16 within stated limits; png, jpeg, webp output; transparent
   background with png or webp; reference images via edits; no seed
   parameter on its page [S58].
-- Gemini image API: 1K, 2K, 4K output, up to 14 reference images, and
-  a SynthID watermark on outputs [S59].
+- Gemini image API: 1K, 2K, 4K output (4K only when the client's brief
+  asks for it in writing), up to 14 reference images, and a SynthID
+  watermark on outputs [S59].
 - Stability Ultra: seed, nine aspect ratios, image-to-image, 150
   requests per 10 seconds [S60].
 - Firefly: see Adobe. Seed returned in output; custom models help

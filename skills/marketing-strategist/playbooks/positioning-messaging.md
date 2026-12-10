@@ -49,6 +49,8 @@ real strengths and proof.
    (see [test and learn](../frameworks/test-and-learn.md)). Done when a
    winner is chosen or the test is in the roadmap.
 
+For a new name, use the [naming playbook](naming.md).
+
 ## Decision points
 
 - Two strong differentiators compete: lead with the one that is easier

@@ -72,6 +72,14 @@ below); platforms revise them, so re-check before quoting a client.
   volume above; causes are small audience, low budget, low bid, auction
   overlap, a rare optimisation event and too many ads [S3].
 
+- Strategy choice and the cost, bid cap and ROAS goal rules are in
+  [Meta bids and budgets](meta-bid-and-budget.md): highest volume first,
+  a cost goal once the cost is stable, bid cap only with a tested
+  conversion rate, ROAS goal only with value optimisation. Meta suggests
+  50 to 100 or more weekly conversions for goal-based bids [S146].
+- CPC and CPM are billing, not goals: judge on cost per result, and use
+  reach buying only when reach is the plan ([auction](auction.md)).
+
 ## Other platforms
 
 - TikTok and LinkedIn: see the volumes at the top of this file.

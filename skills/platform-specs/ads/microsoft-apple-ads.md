@@ -30,10 +30,14 @@ what the service accepts. The Ads Editor and web app can be stricter.
   import-and-extend line, with spend set by audience size
   [judgment].
 
+Naming: Apple Search Ads is now called Apple Ads, because the offer has
+grown beyond search [S818]. Older notes and tools still say Search Ads.
+
 ## Apple Ads: creative assets [S104]
 
 - Images for search results and Today tab ads: 3:2, 1920 x 1280 to
-  3840 x 2560 px; JPEG, JPG or PNG.
+  3840 x 2560 px; JPEG, JPG or PNG. Make 1920 x 1280; the top of the
+  range only when the client's brief asks for 4K in writing.
 - Video (search results only): 3:2, same pixel range; 5 to 30
   seconds; 30 or 60 fps; MP4, M4V or MOV. Audio may be included but
   does not play.

@@ -124,6 +124,11 @@ Frameworks:
   high cases
 - [Seasonality and auctions](frameworks/seasonality-auction.md): read when costs
   swing
+- [Rejected practices](frameworks/rejected-practices.md): read when a
+  plan, brief or report uses pods, bought signals, fake urgency or
+  fake proof
+- [Guaranteed-buy pacing](frameworks/guaranteed-buy-pacing.md): read
+  when a direct or fixed-rate flight under- or over-delivers
 - [Lifetime value and payback](frameworks/ltv-and-payback.md): read when a
   target rests on repeat value or cash payback
 - [Holdouts](frameworks/incrementality-and-holdouts.md): read to sign a paid

@@ -31,6 +31,10 @@ open the live policy for each placement.
 - [ ] "Was" prices were charged before; dates and conditions shown.
 - [ ] Discount or sale permit is held where required ([UAE](../uae.md)).
 - [ ] Free or bonus items have their terms stated.
+- [ ] Any deadline is real and ends when stated; no restarting timer.
+- [ ] Any stock or "few left" line matches stock data on file.
+- [ ] Each quote, review or count has proof, permission and a date.
+- [ ] A paid, owning or related voice is disclosed beside the quote.
 
 ## Platform wording
 

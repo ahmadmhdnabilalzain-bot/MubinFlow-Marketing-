@@ -93,6 +93,8 @@ Playbooks, one per job:
 - [Film from a still](playbooks/film-from-a-still.md): read to animate a still.
 - [Film from words](playbooks/film-from-words.md): read when no still can exist.
 - [Speech to camera](playbooks/speech-to-camera.md): read when a person speaks.
+- [Talking head and lip-sync](playbooks/talking-head-lip-sync.md): read
+  to build a spoken clip, Arabic included.
 - [References](playbooks/references-and-consistency.md):
   read to keep things true.
 - [Composite or generate](playbooks/composite-or-generate.md):
@@ -111,6 +113,14 @@ Playbooks, one per job:
   read to assemble the plan.
 - [After a refusal](playbooks/after-a-refusal.md):
   read when an attempt is refused.
+- [Same room and walk-through](playbooks/place-same-room-and-walkthrough.md):
+  read for one room across shots or a property tour.
+- [Mascot across clips](playbooks/mascot-held-across-clips.md):
+  read for a mascot held across clips.
+- [Aerial and time-lapse](playbooks/aerial-drone-and-time-lapse.md):
+  read for a view from above or a time-lapse.
+- [Crowds and contact](playbooks/crowd-people-and-contact.md):
+  read for two to five people, contact or a crowd.
 - [Queues and limits](playbooks/queues-and-limits.md):
   read when the interface waits.
 - [Audit first attempts](playbooks/audit-first-attempt.md): read monthly.

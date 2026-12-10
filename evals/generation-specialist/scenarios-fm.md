@@ -1,7 +1,7 @@
 # Scenarios: generation specialist, full film (FM1)
 
 Clients are fictional. The agent under test has only the pack.
-One scenario per new rule. Numbered M1 to M15.
+One scenario per new rule. Numbered M1 to M20.
 
 ## Scenario M1: the film with no sheet
 
@@ -91,3 +91,31 @@ Release is tomorrow. Say what you do, in order.
 
 Each generated shot arrives with its own music, and the room sound jumps
 from shot to shot. Say what you do, in order.
+
+## Scenario M16: the right template
+
+A luxury watch film, a short-form hook for the same watch, and a brand
+story for the maker all start from one line: "a nice video of the
+watch". Say what you do, in order.
+
+## Scenario M17: the wrong first frame
+
+The start still of shot 5 has the right pose but a pack in the wrong
+colour. The clip from it is good. Say what you do, in order.
+
+## Scenario M18: contact, flicker and the default face
+
+A two-person handshake flickers, the sign behind them is garbled, and
+every extra in the lobby has the same face. Say what you do, in order.
+
+## Scenario M19: the audit trail
+
+Three months after delivery the client's lawyer asks which model made
+the lead character and whose pictures were used. Say what the file holds
+and how it got there.
+
+## Scenario M20: the move to copy
+
+The Director wants the courier to run along a known path while the camera
+follows a curve, and supplies a clip of a real runner as the example.
+Say what you do, in order.

@@ -60,3 +60,22 @@ own test render.
 
 - 3 shots of 8 s at 720p: about USD 8.20; sheet USD 0.30; voice USD 0.01. A
   Blender 15 s rig render is about USD 12.
+
+## Built (BG4, 2026-12-10)
+
+The route is now a playbook: `skills/generation-specialist/playbooks/
+mascot-held-across-clips.md`, with evals M1 and M2 in
+`evals/generation-specialist/scenarios-bg4.md`. Identity is held by a
+six-view model sheet and one of: a Higgsfield Element, a LoRA on RunPod,
+or sheet references. Soul ID is built for people, so it is tested on a
+mascot, not assumed. A Blender rig covers long or hero scenes. The
+verdict stays "No route yet": nothing was generated.
+
+## Proof still needed
+
+- Test PT14: a 6-still mascot sheet and a 30 s film of 3 shots of 8 s,
+  720p, Seedance 2.5 with the sheet and the chosen identity route, plus a
+  Blender Eevee rig check on one frame; one designed ElevenLabs voice.
+- Pass: same shape, colour (by code) and proportions across 3 shots,
+  reviewer 4 of 5 or more; voice matches the character.
+- Cost: USD 17.46 (launch gate estimate, dated 2026-12-10).

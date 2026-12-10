@@ -64,6 +64,18 @@ Each test: what to check, pass rule, what a fail means.
     ([list health](list-health-and-deliverability.md)). Name a date
     for the sunset action, not "soon".
 
+### Cleaning and fill tests (run when a table feeds a model or alert)
+19. **Gap type.** Each missing field marked random or patterned, with
+    the fix order and flag column in
+    [data cleaning](data-cleaning-decisions.md). Fail: a patterned gap
+    filled by average.
+20. **Dummy entries.** Junk names, numbers and emails flagged. Pass:
+    junk under 5% of form fills `[judgment]`, shown as a separate
+    count.
+21. **Outlier type.** Each outlier labelled point, context or
+    collective before it enters a mean or an alert.
+22. **Units.** One time zone, one currency, scaled before combining.
+
 ## Reading results
 - Any fail in tests 1, 3, 5, 8 or 11 blocks outcome-based claims.
   Report the fault, the affected metric and the repair owner.
@@ -82,3 +94,5 @@ a new campaign went live without UTMs; fix link register and annotate.
 ## Failure modes
 - Running checks on the cleaned table only. Test the raw file too.
 - Treating a pass as proof; checks catch faults, not strategy errors.
+- Letting a model summarise a table without re-adding totals; see
+  [AI in analysis](llm-assisted-analysis.md).

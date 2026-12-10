@@ -140,6 +140,17 @@ same rule with the dispatch log as evidence: the average is not the
 promise; the figure you state must be one the client meets for nearly all
 jobs [judgment].
 
+## 3b. Deadlines, stock lines and "was" prices in ads
+
+A time limit or a stock line is a claim about the terms of the offer.
+Keep it true: the end date is real and the offer ends then; a timer
+never restarts; a "few left" line has a stock figure behind it; a
+"was" price was actually charged, with dates on file. The UAE basis is
+the misleading-advertising test above [S11][S12]; UK rulings on
+restarting timers and low-stock bars are a useful yardstick, not UAE
+law [S167][S168]. The format-level screen is in
+[Meta formats](platform-ad-policies-meta-formats.md).
+
 ## 4. Dated stamps and freshness dates
 
 When a date becomes a claim: the moment it is shown to the audience as
