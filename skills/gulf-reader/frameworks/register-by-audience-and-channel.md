@@ -36,7 +36,8 @@ silent; the sheet always wins.
 - **Replies and WhatsApp**: warm white dialect; a Gulf greeting is
   welcome, a long Gulf sentence from a brand reads as acting.
 - **Voice-over and radio**: the hardest. Text cannot show how a Gulf
-  line sounds; return `unsure` and name the native hearing needed.
+  line sounds; return `unsure`; the voice step of the attested-usage
+  check (Gemini transcript and accent rating) is the hearing.
 - **Paid ad headline**: white dialect; Gulf only with an approved
   persona, because an ad speaks for the brand to strangers.
 

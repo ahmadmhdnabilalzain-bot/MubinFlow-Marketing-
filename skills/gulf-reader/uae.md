@@ -10,7 +10,7 @@ file holds only the consequences for reading Arabic as a Gulf reader.
 ## Language facts
 
 - Emirati speakers see their variety as distinct from Qatari or Kuwaiti;
-  the Emirati negator changes by area (`مب`, `مش`, `ما`). [S2]
+  `مب` is the Emirati negator; area variants (`مش`, `ما`) are unattested. [S2]
 - Gulf Arabic is a continuum; Kuwaiti, Qatari and Emirati can differ
   enough, especially in sound, to hinder understanding. [S1]
 - Most Saudis speak Najdi or Hijazi, not Gulf Arabic proper. [S1][S5]

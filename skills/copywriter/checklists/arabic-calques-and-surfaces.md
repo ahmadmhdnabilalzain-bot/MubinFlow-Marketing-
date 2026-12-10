@@ -14,12 +14,15 @@ use them, and use the fix.
 
 - من الحبّة إلى الكوب: "bean to cup" word for word. Say what is done:
   حبوب نحمّصها هنا ونسكبها لك.
-- محاصيل (coffee): harvests or crops, not origins. Write ثلاثة بلدان.
+- محاصيل (coffee): lots or harvests, as Saudi coffee guides use it;
+  not origins. For origins write ثلاثة بلدان.
 - احصل على: cold and stock. Write لك، خذ، اطلب (اطلبي to a woman).
 - مزوّداً بالشحن: "equipped with charging". Write عند كل مقعد مقبس شحن.
 - محتوى من العلامة: "branded content". Name the real thing.
-- كوب for served coffee: a takeaway word. Write فنجان.
-- مقهى alone: a bare category word. Use the brand's word, or كافيه.
+- كوب: used by Starbucks UAE (2026-12-02) for coffee, but a second
+  source is missing; فنجان fits Arabic coffee only. Name the drink.
+- مقهى: plain and common in Gulf print; no restriction. كافيه and the
+  brand's own word are also fine.
 - قم بـ، يتم، توجد: newsreader verbs. Use the plain verb.
 - تسوّق الآن: a command with no gender. Write تسوّقي/تسوّقوا من التطبيق.
 

@@ -73,7 +73,7 @@ Same caption, longer: `احجز استشارتك اليوم، وخلّ بشرت�
 gender fault is `احجز`; `خلّ` is a separate question. It is a Gulf
 word, not a typo: test it against the countries in the buy and the
 sheet. If the sheet lists it, fix only the gender (`احجزي`, `خلّي`);
-if not, offer a neutral `دعي بشرتك تتكلم`. Unreviewed by a native
-reader.
+if not, offer a neutral `دعي بشرتك تتكلم`. Settled by the
+attested-usage check, not a native reader.
 
 Guidance for marketers; the client's own reader has the last word.

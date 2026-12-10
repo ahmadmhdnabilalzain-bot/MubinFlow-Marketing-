@@ -10,7 +10,7 @@ children and calques that read as subtitles. Marks as in
       Take the developer's or authority's official Arabic form from
       the client, and record the source. Do not use a word Dubai
       already uses for another place: المرسى alone is near Dubai
-      Marina (مرسى دبي), and "ميناء دبي" is a different area. Test
+      Marina (مرسى دبي), and "ميناء دبي" names more than one place. Test
       the line with a located phrase, such as the official area name
       plus the building.
 - [ ] A bare place noun is never the whole address in a paid headline.
@@ -33,5 +33,7 @@ children and calques that read as subtitles. Marks as in
 - [ ] One spelling of each greeting across copy, design and film.
 - [ ] Each register on the sheet has three sample lines that differ
       in words, not only spelling.
-- [!] The holding line for a crisis is approved in Arabic by the
-      client's reader before release, and the release is gated on it.
+- [!] The holding line for a crisis passes the gulf-reader's
+      attested-usage check
+      (`../gulf-reader/frameworks/attested-usage.md`) before release,
+      and the release is gated on its sheet.
