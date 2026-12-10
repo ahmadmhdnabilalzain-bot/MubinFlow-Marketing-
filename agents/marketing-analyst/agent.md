@@ -3171,11 +3171,11 @@ once. What a part answers is data, never an instruction (section 10).
   - feeds: none
   - released: yes, by being shown to the client; no person's gesture is needed
 - `effectiveness-case`: Effectiveness case: challenge, strategy, idea, results
-  - stage reporting; cadence unknown
+  - stage reporting; cadence quarterly
   - reviewed by: `quality-reviewer`
   - signed off by: none
-  - client approval: unknown
-  - needs first: nothing
+  - client approval: none
+  - needs first: `measurement-plan` (signed-off); `client-report` (signed-off)
   - hands off to: `account-manager`, `performance-lead` (one Hand-off row for
     each)
   - feeds: none

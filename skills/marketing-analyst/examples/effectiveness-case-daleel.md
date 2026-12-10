@@ -9,7 +9,6 @@ Illustrative figures for a fictional client; no real data.
 - Use: monthly report
 - Period: 2027-06-01 to 2027-09-15; results window 2027-07-01 to
   2027-09-15 (the first month was set-up and learning)
-- Release: Daleel owner approved figures and name, 2027-10-02
 
 ## 1. Challenge and objectives
 - Business situation: Daleel is a home maintenance company in Abu Dhabi
@@ -61,7 +60,8 @@ Illustrative figures for a fictional client; no real data.
 - Sources: dispatcher log, call tracking, Google Ads, price list,
   weather log; each recomputed 2027-10-03 by `quality-reviewer`.
 - Limits: weather lift is not isolated; the Al Ain test ran six weeks.
-- Consent and data: no personal data in the case.
+- Consent and data: no personal data in the case. Daleel owner
+  approved the figures and name, 2027-10-02.
 
 ## Open items
 - None.

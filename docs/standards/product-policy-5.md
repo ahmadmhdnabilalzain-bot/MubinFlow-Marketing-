@@ -17,7 +17,7 @@ Documents: landing-page-build, qa-report.
 #### `agency-only`
 The agency's own work: not available yet.
 Documents: proposal, resource-confirmation, ops-review, agency-scorecard,
-account-plan.
+account-plan, effectiveness-case.
 
 ## Conditional needs
 

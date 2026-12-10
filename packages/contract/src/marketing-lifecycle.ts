@@ -1075,6 +1075,17 @@ export const MARKETING_LIFECYCLE = {
     releasedBy: "show",
     feeds: ["client-update"],
   },
+  "effectiveness-case": {
+    stage: "reporting",
+    needs: [
+      { artifact: "measurement-plan", status: "signed-off" },
+      { artifact: "client-report", status: "signed-off" },
+    ],
+    cadence: "quarterly",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
   "account-plan": {
     stage: "reporting",
     needs: [
@@ -1279,6 +1290,7 @@ export const MARKETING_ORDER = {
     "ranking-report",
     "lifecycle-report",
     "client-report",
+    "effectiveness-case",
     "client-update",
     "account-plan",
   ],

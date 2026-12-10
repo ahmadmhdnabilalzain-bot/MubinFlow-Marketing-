@@ -151,6 +151,7 @@ export const MARKETING_SERVICES = [
       "ops-review",
       "agency-scorecard",
       "account-plan",
+      "effectiveness-case",
     ],
   },
 ] as const;

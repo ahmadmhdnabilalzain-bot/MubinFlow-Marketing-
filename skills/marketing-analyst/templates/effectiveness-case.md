@@ -22,8 +22,6 @@ Example: [Daleel summer peak](../examples/effectiveness-case-daleel.md).
   superseded
 - Use: monthly report | award entry | pitch credential
 - Period: dates of the activity and the results window (YYYY-MM-DD)
-- Release: client approval of figures and name, date; award entries
-  and pitch use also need a person's release
 
 ## 1. Challenge and objectives
 - Business situation: one paragraph: category, size, position, what
@@ -67,7 +65,7 @@ Example: [Daleel summer peak](../examples/effectiveness-case-daleel.md).
 - Limits: sample, period, measurement gaps, what the result does not
   prove.
 - Consent and data: personal data excluded; client approval of names
-  and numbers.
+  and numbers; award entries and pitch use also need a person's release.
 
 ## Open items
 - Each open figure, source or release, with owner and date; or "None".
