@@ -37,6 +37,13 @@ the intake screen.
 8. Date the first four decision points: day 14, 30, 60, 90. Done when
    the dates are in Part E and the client's inbox shows them.
 
+9. Run the content inventory with the client: decks, brochures, event
+   photos, recorded talks, old ads, price sheets, reviews, who on the
+   staff can write or speak. Log each in `03-brand-assets` or
+   `04-research` with stage, language and rights. Done when the
+   strategist has the list and each item has a reuse decision (see
+   the strategist's inventory and authorship framework).
+
 ## Folder tree and naming
 
 ```

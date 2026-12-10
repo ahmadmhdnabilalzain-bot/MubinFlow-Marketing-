@@ -139,3 +139,17 @@ counsel before acting.
 - For the cost-per-visit rule on portal leads, see industry-playbooks
   lead-platforms.md, through the
   [industry-playbooks](../industry-playbooks/SKILL.md) pack.
+
+## Data law, pricing and AI notes
+
+- The data law (Decree-Law 45 of 2021) bars processing personal data
+  without the owner's consent except in set cases, and the UAE Data
+  Office is the regulator [S61]. Profiling, scoring and model-made
+  segments need the compliance owner first.
+- The consumer law treats misleading prices and false discounts as
+  breaches and bars use of consumer data for marketing by suppliers
+  [S62].
+- Rejected tactics: [named rejections](frameworks/named-rejections.md).
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

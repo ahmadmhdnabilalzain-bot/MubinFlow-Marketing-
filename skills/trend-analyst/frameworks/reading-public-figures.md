@@ -66,6 +66,24 @@ comparison uses views. Written as: "pour-over reels: 12 posts by 4
 accounts, median 0.21 (own other reels 0.11); likes not read on 2
 accounts".
 
+## Is the figure bought?
+
+Some followers, views and comments are bought or traded, and platforms
+bar that [S18][S19]. Before using an account as a leader or a creator
+as a fit: look for growth in steps with no post to explain it; comments
+that are only emoji or generic praise; views far over followers on
+every post; likes with no saves or shares. Two or more flags: mark the
+account `doubtful` and keep it out of medians. Say "possibly inflated";
+do not accuse a person by name in client text.
+
+## Spokesperson fit [judgment]
+
+For a creator or face a client may use, compare the person's public
+voice with the brand's (open or formal, warm or direct, calm or
+intense). A close match amplifies; a deliberate one-step gap can
+stretch the brand but not so far that belief breaks. Rights and
+disclosure are separate gates ([rights](rights-in-trends.md)).
+
 ## Failure modes
 
 - Using a rival's best post as the norm: use the median and the count.

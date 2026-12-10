@@ -65,7 +65,8 @@ replaced when the client gives it. Each CRO test carries a guardrail
 
 ## Failure modes
 
-- Judging on bounce rate alone. Fix: use event conversion.
+- Judging on bounce rate alone. Fix: use event conversion; GA4 now
+  reads bounce as the share of sessions that were not engaged [S63].
 - Fixing the homepage when ads land on a form. Fix: trace by landing
   page.
 - Ignoring the phone. Fix: call tracking, if absent, is the first fix.
