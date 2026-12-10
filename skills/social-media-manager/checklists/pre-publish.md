@@ -44,6 +44,9 @@ Run before every post. Each item passes or fails on evidence.
 - [ ] News checked this morning: nothing makes the post insensitive.
 - [ ] Scheduled queue not paused by an incident.
 
+Approving machine-made creative before it runs is in performance-lead
+frameworks/automation-governance.md.
+
 ## After publishing (30 minutes)
 
 - [ ] Live post matches the preview; link, tags and media work.

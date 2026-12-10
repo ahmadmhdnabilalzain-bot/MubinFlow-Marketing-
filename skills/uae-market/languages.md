@@ -31,6 +31,10 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
   inside Arabic text need bidi checks.
 - Translate meaning, not words: machine output often fails on tone and
   punctuation.
+- Evidence grades for Arabic and RTL claims are in cro-specialist
+  frameworks/arabic-rtl-evidence.md.
+- Arabic spellings and Franco-Arabic for queries are in social-listening
+  arabic-query-variants.md ([social-listening](../social-listening/SKILL.md)).
 
 ## Bilingual layout and order [judgment]
 

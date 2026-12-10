@@ -55,5 +55,5 @@ Arabia, goes to `compliance`.
 - Never combine VAT rates in one price table.
 - A "GCC" plan is six or seven plans sharing a brand, not one.
 
-Influencer licensing in Saudi Arabia exists but its details were not
-confirmed [unverified]; send it to `compliance`.
+Saudi creator permits (Mawthooq, per GAMR) are in the
+[gcc-markets](../gcc-markets/SKILL.md) pack, file saudi-creator-licence.md.

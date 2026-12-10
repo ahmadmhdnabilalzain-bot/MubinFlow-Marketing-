@@ -26,6 +26,9 @@ the viewer; you call no paid generation service yourself.
   biases [S10]; ask each attempt alone, never two together; do not
   tell it what the piece is for. See
   [viewer](frameworks/reading-the-viewer.md).
+- The Gemini viewer cannot judge whether footage is real or synthetic
+  (gemini synthid.md); read that file in the
+  [gemini](../gemini/SKILL.md) pack before relying on its verdict.
 
 ## Measures the host gives
 
@@ -86,3 +89,12 @@ operations manager, not a reason to refuse a picture.
 - A transcript treated as the voice.
 - A mix sheet's loudness cited as a measure of the export.
 - Reviewing the review copy (timecode burned in) as the final file.
+
+## Shared packs for finished film and pictures
+
+- A film finished in Blender is judged against what the engine supports;
+  read [blender](../blender/SKILL.md) before reviewing its cut, grade,
+  composite or mix.
+- A Higgsfield generation is judged against its models, prices and failure
+  modes; read [higgsfield](../higgsfield/SKILL.md) first.
+- A Gemini generation or viewer verdict: read [gemini](../gemini/SKILL.md).

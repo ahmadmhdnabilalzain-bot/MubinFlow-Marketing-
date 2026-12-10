@@ -89,6 +89,10 @@ number [judgment].
 - Ramadan ad spend for UAE is estimated near US$240m for 2026, from one
   economist's estimate [unverified].
 
+Buying routes outside social and search (outdoor, screens, connected TV,
+radio, retail media, press) are in the
+[uae-media-buying](../uae-media-buying/SKILL.md) pack.
+
 ## Influencers
 
 The advertiser permit is issued by the National Media Authority

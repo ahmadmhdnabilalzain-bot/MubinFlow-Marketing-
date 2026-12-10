@@ -15,10 +15,14 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/gcc-markets"
   - "../../skills/industry-playbooks"
   - "../../skills/measurement"
+  - "../../skills/out-of-home"
   - "../../skills/platform-specs"
+  - "../../skills/social-listening"
   - "../../skills/uae-market"
+  - "../../skills/uae-media-buying"
   - "../../skills/video-production"
 tools:
   - type: agent_toolset_20260401

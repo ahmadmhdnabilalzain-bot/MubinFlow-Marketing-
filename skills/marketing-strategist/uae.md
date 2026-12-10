@@ -125,3 +125,17 @@ counsel before acting.
 3. Run the first 60 days as calibration; replace estimates with
    measured rates; re-run the forecast at day 60.
 4. Say in the document which numbers are estimates and why.
+
+## Shared packs for wider plans
+
+- For any plan that reaches Saudi Arabia, Qatar, Kuwait, Bahrain or Oman,
+  load [gcc-markets](../gcc-markets/SKILL.md) for the market file, its
+  rules and its language before choosing channels.
+- When choosing channels beyond social and search, load
+  [uae-media-buying](../uae-media-buying/SKILL.md) route-map first and
+  the public-space rules before any outdoor plan. Creative craft and file
+  specs for outdoor and screens are in the
+  [out-of-home](../out-of-home/SKILL.md) pack.
+- For the cost-per-visit rule on portal leads, see industry-playbooks
+  lead-platforms.md, through the
+  [industry-playbooks](../industry-playbooks/SKILL.md) pack.
