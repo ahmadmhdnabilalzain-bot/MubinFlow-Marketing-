@@ -1,6 +1,8 @@
 Producer: client-onboarding. Sign-off: account-manager. Readers:
 account-manager, project-manager, operations-manager. Six parts, sent
-in this order. The product has no kick-off meeting: Part B is the
+in this order. The product has no kick-off screen (a live kick-off is
+the account
+manager's, prepared by the kick-off playbook): Part B is the
 set-up walk-through, the client's path through the intake, terms, set-up
 and link screens, and the set-up walk-through fields of Part A name
 the set-up date and the screen link. The part titles keep their names so the

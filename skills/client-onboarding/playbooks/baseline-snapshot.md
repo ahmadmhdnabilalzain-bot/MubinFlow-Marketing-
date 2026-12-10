@@ -44,7 +44,10 @@ nothing can be proven later without a starting number.
      record of enquiries for the last 30 days. Done when each
      difference above 20 per cent has a named cause [judgment].
 5. Take the search-visibility baseline before any content, tag or
-   profile change. Record three numbers, each with window, tool, date
+   profile change; the
+   [worked example](../examples/visibility-baseline-worked.md) shows
+   which pulls need a tool or a person. Record three numbers, each
+   with window, tool, date
    and the terms used in English and Arabic [judgment]:
    - Share of search: the brand's search interest against each named
      competitor, same window and UAE region, from one tool only. Done
