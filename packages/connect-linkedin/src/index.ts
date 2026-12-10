@@ -46,3 +46,4 @@ export function createLinkedInConnector(o: LiOptions): {
     port as unknown as MarketingConnector, "invalid-input") };
 }
 export { capabilityRecords } from "./pages";
+export { createLinkedInAdSpend, type AdSpendInput } from "./ads-read";
