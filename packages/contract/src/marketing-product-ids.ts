@@ -16,7 +16,8 @@ export type MarketingContentKind = z.infer<typeof MarketingContentKind>;
 /** A platform the module reaches through its own connector. */
 export const MarketingPlatformId = z.enum([
   "instagram", "facebook", "tiktok", "x", "youtube", "linkedin",
-  "snapchat", "google-business-profile", "meta-ads", "tiktok-ads",
+  "snapchat", "google-business-profile", "threads", "pinterest",
+  "meta-ads", "tiktok-ads",
   "google-ads", "linkedin-ads", "snapchat-ads", "x-ads",
   "google-analytics", "search-console", "tag-manager",
 ]);
