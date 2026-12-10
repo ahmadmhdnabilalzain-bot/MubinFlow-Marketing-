@@ -95,6 +95,9 @@ export type GeneratingMediaOptions = {
    * replaces the request's own provider and model. */
   models?: ModelSettings;
   ceilings?: Ceilings;
+  /** Seconds Higgsfield keeps a finished file; 3600 (the least the
+   * page allows) if unset or lower. */
+  keepSeconds?: number;
   /** Waits between status reads; real time if unset. */
   sleep?: (ms: number) => Promise<void>;
 };
@@ -107,6 +110,9 @@ export type CallContext = {
   relay?: string;
   filmDelivery: "inline" | "uri"; sleep: (ms: number) => Promise<void>;
   ceilings: Ceilings;
+  /** Seconds Higgsfield keeps a finished file; 3600 (the least the
+   * page allows) if unset or lower. */
+  keepSeconds?: number;
   /** The reference pictures the sheet lists, read from Files. */
   references: { mime: string; data: string }[];
 };

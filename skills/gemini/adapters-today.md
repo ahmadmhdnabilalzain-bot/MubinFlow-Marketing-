@@ -27,8 +27,12 @@ Google are in the other files; this file is what the code does.
   deleted afterwards; waits up to 60 polls of 5 s for `ACTIVE`; refuses
   films of 3 hours or more or over 2 GB.
 - Estimate: 100 tokens a second plus 2,000 prompt tokens plus a full
-  output allowance (8,192 by default); ceiling USD 1 per film; recorded
-  as "by table", not from reported usage; timeout 600 s.
+  output allowance (8,192 by default); ceiling USD 1 per film; timeout
+  600 s. Sends `generation_config` with `thinking_level` (`medium`
+  unless the host sets `thinkingLevel`) and `max_output_tokens` (the
+  same allowance the estimate assumes). Where the answer reports
+  `usage`, cost is worked out from it (thinking counted as output) and
+  recorded as "usage"; with none, the estimate, "by table".
 - Asks every question in one call; JSON is requested in the words of the
   prompt only. `describe` also takes a YouTube address.
 - A second `listen` after `watch` costs nothing; `bothViewers` keeps the
@@ -41,24 +45,19 @@ Google are in the other files; this file is what the code does.
    [S16].
 2. `system_instruction`: the code says none was found; the field is
    documented [S17].
-3. Reported `usage` (`total_input_tokens`, `total_thought_tokens`, ...):
-   the code says none was found; it is documented, so cost can be
-   recorded as "usage" and checked against the table [S17].
 4. `processing` settings: fps, clips, layers, agentic; `resolution` per
    part (`watch-and-hear.md`) [S4][S11].
-5. `thinking_level` and `max_output_tokens`: no output ceiling is sent,
-   so the estimate's allowance is not enforced by the provider [S17].
 6. `seed`, `service_tier` (flex halves the price [S19]), background
    or streaming for long films [S17][S4].
 7. Retry with backoff for 429 or 5xx: none; the failure is returned.
 8. Neon price row; model drift check on the answer's `model` field.
 
-### Cost of defaults the viewer does not set
+### Cost of the defaults it does set
 
-No `thinking_level` is sent, so Hydrogen thinks at `high` by default
-and Carbon at `medium`; thinking tokens bill as output and can pass the
-8,192-token allowance the estimate assumes [S26]. Set the level (start
-at `medium`) and a `max_output_tokens`, and read `usage` [S26][S17].
+The viewer sends `thinking_level: medium` and `max_output_tokens`
+8,192, so thinking cannot pass the allowance the estimate assumes
+(thinking tokens bill as output [S26]). A host may lower the level for
+easy questions; the chosen level is not yet written to the record.
 
 ## Film (`google-film.ts`)
 

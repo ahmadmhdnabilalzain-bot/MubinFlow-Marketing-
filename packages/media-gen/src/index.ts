@@ -87,6 +87,7 @@ async function make(o: GeneratingMediaOptions, client: string,
     ...(relay === undefined ? {} : { relay }),
     filmDelivery: o.filmDelivery ?? "inline", sleep: o.sleep ?? sleepReal,
     ceilings: o.ceilings ?? {},
+    ...(o.keepSeconds === undefined ? {} : { keepSeconds: o.keepSeconds }),
     references: refs.references }, r, p.sheet);
   if (!out.ok && out.code === "not-connected") {
     return marketingRefuse("not-connected" as const,

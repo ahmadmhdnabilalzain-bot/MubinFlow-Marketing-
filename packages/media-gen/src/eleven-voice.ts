@@ -3,10 +3,11 @@
 // https://elevenlabs.io/docs/api-reference/text-to-speech/convert,
 // /docs/overview/models and /pricing/api, read again on 2026-12-06.
 // What a request may ask, for each model offered (`eleven-models.ts`):
-// language `en` or `ar` (both listed for the Eleven v4 family, which
-// takes `language_code`), form `standard` only: no page names a Gulf
-// form. The models page lists "Arabic (Saudi Arabia, UAE)" for the
-// multilingual v2 models and the speech page says `language_code` is
+// language `en`, `ar`, `hi` or `ur` (all listed for the Eleven v4
+// family, which takes `language_code`), form `standard` only: no
+// page names a Gulf form. The models page lists "Arabic (Saudi
+// Arabia, UAE)" for the multilingual v2 models and the speech page
+// says `language_code` is
 // not supported on them, so they are refused. The pages also say:
 // `language_code` is ISO 639-1; the request holds up to 10,000
 // characters (the models page says 100,000: the lower is kept); mp3

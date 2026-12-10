@@ -6,7 +6,7 @@ export type AvEvent = {
   model: string; address?: string; sentAs?: "inline" | "file" | "address";
   lengthMs?: number; prompt?: string; said?: string;
   estimateMicros?: number; costMicros?: number;
-  costBasis?: "by table"; outcome: string; seconds?: number;
+  costBasis?: "by table" | "usage"; outcome: string; seconds?: number;
   reports?: unknown[];
 };
 export type AvSink = { event(e: AvEvent): void | Promise<void> };
