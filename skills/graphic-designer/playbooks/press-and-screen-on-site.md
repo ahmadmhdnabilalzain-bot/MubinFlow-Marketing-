@@ -17,7 +17,7 @@ judge the photographs and notes they bring back.
 - The client's marketing person, a person from the agency side, the
   printer's account manager with a client's written sign-off, or a
   hired production manager. Name one person and a stand-in before the
-  day. The agent releases nothing; the person who is on site
+  day. Release is a person's act: the person on site
   prints their name on the proof record (`prepare-print-files.md`).
 - For outdoor and venue work the permit and approval chain sits with
   the owner and the `out-of-home` pack (approvals-and-permits.md,
