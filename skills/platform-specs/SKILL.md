@@ -61,6 +61,8 @@ Organic formats
   photo mode or profile assets.
 - [LinkedIn](organic/linkedin.md): read when preparing a LinkedIn
   post, document, video, article or company page.
+- [Hashtags and handles](organic/hashtags-and-handles.md): read when a
+  hashtag, handle or caption carries Arabic or must work as search text.
 - [X](organic/x.md): read when preparing an X post, media or profile.
 - [YouTube](organic/youtube.md): read when preparing a YouTube video,
   Short, thumbnail or channel art.
@@ -98,6 +100,8 @@ Paid formats
   ChatGPT ads or Google ads in AI Overviews and AI Mode.
 - [Meta Advantage+ creative](ads/meta-advantage-creative.md): read
   when a client asks what Meta may change in a finished ad.
+- [TV, cinema and Anghami masters](ads/broadcast-cinema-and-anghami.md):
+  read when mastering a spot for a Gulf channel, cinema or Anghami.
 - [DOOH](ads/dooh.md): read when sizing or exporting a digital
   out-of-home file, with the out-of-home pack for the owner's sheet.
 

@@ -1164,3 +1164,30 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: UAE North and UAE Central regions
+
+## S155
+- title: Import events (Data Import)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10325025
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: event CSV fields, two-day window, unassigned imported, 24 hours
+
+## S156
+- title: Measurement Protocol overview
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: client_id join, session_id within 24 hours
+
+## S157
+- title: Clarity consent mode
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-mode
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: cookies only after consent; enforced for EEA, UK, CH from 2025-10-31

@@ -133,6 +133,12 @@ partial period). Estimates carry a range. Modelled values are labelled.
   tracking, consent banners, hashing or messaging consent are in play.
 - [Reporting cadence](reporting-cadence.md): read when planning what is
   reviewed daily, weekly, monthly or quarterly, and by whom.
+- [Offline events to GA4](offline-events-to-ga4.md): read when a CRM
+  sale or call must appear in GA4.
+- [Heatmap and recording consent](replay-and-heatmap-consent.md): read
+  when installing a replay or heatmap tool.
+- [Panel traffic estimates](panel-traffic-estimates.md): read when a
+  tool's competitor traffic number is quoted or used.
 - [Sources](sources.md): read when you need the origin or retrieval date
   of a cited fact.
 

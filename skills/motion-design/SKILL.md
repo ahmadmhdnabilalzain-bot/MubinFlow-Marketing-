@@ -132,6 +132,9 @@ only a person can confirm is marked. A reviewed render has a fault list
   render shows judder, strobing, fringe, slip or a short hold.
 - [Code or generation](code-or-generation.md): read when a shot could
   be drawn in code or generated.
+- [Reduced motion and Lottie weight](reduced-motion-and-lottie-weight.md):
+  read when motion ships on a web page or app, or a Lottie file
+  arrives; the single rule other packs point to.
 - [Restraint](restraint.md): read for serious brands and when
   deciding what not to animate.
 - [Scoring sheet](scoring-sheet.md): read when scoring a spec or a
