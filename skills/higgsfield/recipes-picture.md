@@ -8,7 +8,7 @@ the real product before promising [judgment].
 ## 1. Packshot on colour (Recraft utility)
 
 - Route: `recraft/v4.1/utility/pro/text-to-image`, 2K, palette from
-  brand colours as `#RRGGBB` [S24], flat front view.
+  brand colours as `{"rgb": [R, G, B]}` objects [S48], flat front view.
 - Use for tiles and marketplace banners where the real packshot is
   not yet shot. For the final product listing use the real photo.
 

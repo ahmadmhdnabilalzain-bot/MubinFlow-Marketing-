@@ -316,3 +316,183 @@ Every source below was opened and read on 2026-12-10.
 - retrieved: 2026-12-10
 - tier: P
 - supports: Plus and Ultra plans, credits per generation, concurrency
+
+## S36
+- title: Kling 3.0: Pro text to video API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/kling-3/pro-text-to-video.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Kling 3.0 fields, multi_prompt, sound string, elements
+
+## S37
+- title: Kling 3.0: 4K Image to video API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/kling-3/4k-image-to-video.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: image_url, last_image_url, no aspect ratio field
+
+## S38
+- title: Kling 3.0: Turbo Text to video API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/kling-3/turbo-text-to-video.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Turbo fields, 3072 character prompt, no sound field
+
+## S39
+- title: Kling O3: First last frame API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/kling-o3/first-last-frame.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: first_frame_url, mode std pro 4k, sound default off
+
+## S40
+- title: Wan 3.0: Reference to video API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/wan-3/reference-to-video.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Wan 3.0 reference fields, thinking, seed note, limits
+
+## S41
+- title: HappyHorse 1.1: Reference to video API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/happy-horse-1-1/reference-to-video.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 1 to 9 images, 2 to 15 s, no reference video
+
+## S42
+- title: LTX-2.5: Text to video fast API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/ltx-2-5/text-to-video-fast.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: LTX fields, fps, camera_movement, tiers to 4k
+
+## S43
+- title: MiniMax H3: Reference to video API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/minimax-h3/reference-to-video.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: H3 reference limits, 2K, aigc_watermark, 7000 chars
+
+## S44
+- title: Hailuo 2.3: Standard text to video API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/hailuo-2-3/standard-text-to-video.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: fixed 768P, 6 or 10 s, prompt_optimizer
+
+## S45
+- title: PixVerse V6: Text to video API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/pixverse-v6/text-to-video.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: PixVerse fields, negative_prompt, 360p to 1080p
+
+## S46
+- title: Grok Imagine Video 1.5: Reference to video API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/grok-video-1-5/reference-to-video.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Grok modes, 7 images, 1 audio, 1080p refused in reference mode
+
+## S47
+- title: Wan 2.7: Text to video API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/wan-2-7/text-to-video.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Wan 2.7 fields, negative_prompt, prompt_extend, audio_url
+
+## S48
+- title: Recraft V4.1: Text to image API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/recraft-v4-1/text-to-image.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: rgb colour objects, jpg png webp, 1k only, 14 ratios
+
+## S49
+- title: Qwen Image 3: Edit images API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/qwen-image-3/edit.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 1 to 3 references, prompt_extend, thinking, negative prompt
+
+## S50
+- title: Ideogram 4.0: Generate API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/ideogram-4/generate.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: rendering_speed case, image_weight, 23 ratios, 2048 chars
+
+## S51
+- title: Z-Image Turbo: Generate API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/z-image-turbo/generate.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 800 character prompt, prompt_extend price tier, seed
+
+## S52
+- title: SOUL Cinema: Text to image API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/soul-cinema/generate.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Soul Cinema fields, fixed style, enhancement with reference
+
+## S53
+- title: Marketing Studio Image: 2.5 Sunburst API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/marketing-studio-image/sunburst.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Sunburst schema identical to Flare
+
+## S54
+- title: Genjutsu: Object swap API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/genjutsu/object-swap.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: object swap fields, 409,600 pixel floor
+
+## S55
+- title: Genjutsu: Restyle API
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/genjutsu/restyle.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: restyle presets endpoint, limits, per-second prices

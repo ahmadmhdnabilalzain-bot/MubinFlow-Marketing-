@@ -10,11 +10,40 @@ video-to-video family; three workflows [S12].
 
 - `higgsfield/genjutsu/motion-transfer/v1.0`: a source video's motion
   drives the subject in reference pictures [S28].
-- `higgsfield/genjutsu/object-swap/v1.0` and `.../restyle/v1.0`:
-  replace an object, or restyle by preset. Restyle needs a
-  `preset_id` the sheet cannot carry [table][unverified].
-Use the `higgsfield/` spelling; a legacy misspelt path still answers
-for old clients but is hidden from discovery [S28].
+- `higgsfield/genjutsu/object-swap/v1.0`: swap an object in footage;
+  same fields as motion transfer, and the source must have at least
+  409,600 pixels a frame (width times height; 640 by 640 is about the
+  floor) [S54].
+- `higgsfield/genjutsu/restyle/v1.0`: restyle a clip by preset; see
+  below [S55].
+Use the `higgsfield/` spelling; legacy misspelt paths still answer for
+old clients but are hidden from discovery [S28][S54].
+
+## Restyle, read today [S55]
+
+- Five inputs only: `video_url`, `preset_id`, `image_urls`, `prompt`,
+  `resolution`. Batch, duration, ratio, FPS, seed, background image
+  and provider are not exposed.
+- `preset_id` (required UUID) comes from
+  `GET /models/higgsfield/genjutsu/restyle/v1.0/presets`, which lists
+  the system presets (`id`, `name`, `preview_url`) by name and id. A
+  hidden or removed preset fails; no style is substituted. One preset
+  per request; no personal presets.
+- Source: at least 4 s, at most 200 MiB (counted even if trimmed);
+  only the first 30 s are used, audio included; original audio is
+  kept, with no new-soundtrack control; output length and FPS may
+  differ from the source.
+- `image_urls`: optional, up to 5 character pictures, up to 64 MiB
+  each, JPEG or PNG practical; with none the source subjects are
+  restyled; with several, describe each one's role in the prompt, as
+  there is no mapping field. `prompt` up to 10,000 characters;
+  resolution strings are case-sensitive; send `[]` or "" not null.
+- Approximate price per source second, rounded up to whole seconds
+  after trimming: 480p USD 0.318, 720p 0.681, 1080p 1.632 [S55]. An
+  8.1 s source bills as 9 s. Restyle is the costliest film workflow
+  read here: draft at 480p, and trim the source to the beat you need.
+- Preserved: motion, composition, audio; guidance does not guarantee
+  exact preservation.
 
 ## Motion transfer fields [S28]
 

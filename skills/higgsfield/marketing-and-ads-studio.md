@@ -22,7 +22,8 @@ Flare fields, read today [S33]:
   pictures: the product first, an optional person or model second.
   List presets with `GET /marketing-studio/image/presets`.
 - Text-to-picture when no references; editing with up to 16.
-Sunburst and Alpha pages were not re-read [unverified]. The console
+Sunburst has the same schema as Flare, field for field [S53]. The
+2.0 Alpha page was not re-read [unverified]. The console
 rate starts at about USD 0.0162 a picture [table]; quality and size
 change it: quote.
 

@@ -13,8 +13,14 @@ marked [judgment], plus field limits from the schemas.
   on text, edit and extend [S14][S15][S16][S17][S18].
 - Genjutsu prompt up to 10,000 characters [S28]; Ads Studio brief up
   to 8,000 [S29]; Marketing Studio 5,000 [S33].
-- No model here documents a negative prompt: say what you want
-  instead of what you do not [unverified].
+- Negative prompts exist only where the page shows the field: PixVerse
+  V6 (up to 2,048 characters) and Wan 2.7 [S45][S47]. Seedance 2.5,
+  Kling 3.0, LTX, MiniMax H3, Wan 3.0 reference and HappyHorse 1.1
+  show none [S14][S36][S42][S43][S40][S41]: say what you want
+  instead of what you do not.
+- Prompt ceilings: Kling 3.0 2,500 characters and Turbo 3,072
+  (longer is truncated), LTX 5,000, PixVerse 5,000, MiniMax H3 uses the
+  first 7,000, Kling shot prompts 512 each [S36][S38][S42][S45][S43].
 
 ## Shape of a good prompt [judgment]
 

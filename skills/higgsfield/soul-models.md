@@ -28,14 +28,20 @@ Page notes that bite:
 - Explicit `seed: null` is invalid; omit the field.
 - A price: console shows Soul 2 from a very low rate; quote [table].
 
-## SOUL (standard) and SOUL Cinema [table][unverified]
+## SOUL Cinema, read today [S52]
 
-`higgsfield-ai/soul/standard` (styles, adjustable strength) and
-`higgsfield-ai/soul/cinema` (cinema-inspired stills): `prompt`,
-`resolution` 720p or 1080p, `aspect_ratio`, `seed`. The console shows
-Soul Standard from about USD 0.094 a picture [table]. Connector
-`soul_cinematic` also takes 1.5k and 2k tiers and a Soul Cinema
-character id [S24].
+`higgsfield-ai/soul/cinema`: `prompt`; `resolution` 720p (default) or
+1080p; ratios 9:16, 16:9, 4:3, 3:4, 1:1 (default), 2:3, 3:2;
+`enhance_prompt` (default false); `batch_size` 1 or 4; `seed` 1 to
+1,000,000; `custom_reference_id` and `custom_reference_strength`.
+- Passing a character reference turns prompt enhancement on even when
+  `enhance_prompt` is false; the style is fixed and any `style_id` is
+  ignored; the model may be missing from discovery but an authorised
+  request can use the endpoint id directly [S52].
+- SOUL (standard) `higgsfield-ai/soul/standard` not re-read
+  [table][unverified]: styles with adjustable strength; console rate
+  from about USD 0.094 a picture.
+- Connector `soul_cinematic` takes 1.5k and 2k tiers [S24].
 
 ## Soul ID: train a character [S34]
 

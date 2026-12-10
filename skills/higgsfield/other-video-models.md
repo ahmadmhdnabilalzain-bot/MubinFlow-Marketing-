@@ -6,53 +6,77 @@ Read this for LTX-2.5, MiniMax H3, Hailuo 2.3, PixVerse V6 and Grok
 Imagine Video 1.5. Figures marked [table] are from the product's
 table read 2026-12-06 [unverified]; [S23] is the connector.
 
-## LTX-2.5 (Lightricks)
+## LTX-2.5 (Lightricks), text-to-video Fast read today [S42]
 
-- Four endpoints: text and image, each Fast and Pro under
-  `lightricks/ltx-2.5/` [table].
-- Lengths 6, 8 or 10 s only; ratios 16:9 and 9:16 only; Fast goes to
-  720p, 1080p, 2k, 4k, Pro to 1080p; sound flag [table].
-- Use for quick 4K-labelled drafts and abstract or product-light
-  work; check text and hands by hand.
+- `lightricks/ltx-2.5/text-to-video/fast`: `prompt` 2 to 5,000
+  characters; `duration` 6, 8 or 10 (required, default 6 applied by
+  the server); `resolution` 720p (default), 1080p, 2k, 4k;
+  `aspect_ratio` 16:9 or 9:16; `fps` 24, 25 (default), 48 or 50;
+  `generate_audio` default true; `camera_movement` dolly_in,
+  dolly_out, dolly_left, dolly_right, jib_up, jib_down, static,
+  focus_shift. `additionalProperties` false.
+- Pro, and the image workflows: [table][unverified] Pro tops out at
+  1080p; image-to-video takes first and last frame.
+- Use for quick drafts at high nominal tiers; check text and hands.
 
 ## MiniMax H3
 
-- `minimax/h3/{text,image,reference}-to-video`: 5 to 15 s, `2K` as the
-  only tier, many ratios plus `auto` and `adaptive`, no sound field,
-  reference-to-video with up to nine pictures, three videos, three
-  audio files [table]. Connector: 4 to 15 s, `batch_size` 1 to 4,
-  keyframes and references [S23]. H3 Max is a faster 480p and 768p
-  option [S23].
+- Reference-to-video read today [S43]: `minimax/h3/reference-to-
+  video`; `prompt` required (the provider uses only the first 7,000
+  characters); `duration` 5 to 15, default 5; `resolution` is the
+  case-sensitive `"2K"` only; `aspect_ratio` auto (default),
+  adaptive, 21:9, 16:9, 4:3, 1:1, 3:4, 9:16; `image_urls` 1 to 9 or
+  `video_urls` 1 to 3 (at least one of the two); `audio_urls` up to
+  3, only alongside an image or video; `aigc_watermark` boolean,
+  default false. Reference media may be cropped, resized, trimmed;
+  video and audio are each fitted to a 15-second total.
+- Text and image workflows: [table][unverified] same 2K, 5 to 15 s,
+  no sound field. Connector: 4 to 15 s, `batch_size` 1 to 4, and a
+  faster H3 Max at 480p and 768p [S23].
 
-## Hailuo 2.3 (MiniMax)
+## Hailuo 2.3 (MiniMax), Standard text-to-video read today [S44]
 
-- Standard text and image, 6 or 10 s, no ratio or tier field [table].
-  Connector variants: minimax, minimax-fast, 2.3, 2.3-fast;
-  resolutions 512, 768, 1080 with 512 incompatible with a last frame
-  and absent on 2.3 [S23]. Known for facial emotion and physics
+- `minimax/hailuo-2.3/standard/text-to-video`: `prompt` required;
+  `duration` 6 or 10 (default 6); `prompt_optimizer` boolean, default
+  true. Output is a fixed 768P: resolution is not a field. No ratio,
+  seed or sound field. Image-to-video: [table][unverified].
+- Connector variants minimax, minimax-fast, 2.3, 2.3-fast with 512,
+  768, 1080 tiers (512 incompatible with a last frame, absent on 2.3)
+  [S23]. Known for facial emotion and physics [S23].
+- Turn `prompt_optimizer` off when the prompt is already exact: an
+  optimiser can rewrite product claims [judgment].
+
+## PixVerse V6, text-to-video read today [S45]
+
+- `pixverse/v6/text-to-video`: `prompt` 1 to 5,000 characters;
+  `duration` a number 1 to 15 (fractions are allowed by the schema);
+  `resolution` 360p, 540p, 720p (default), 1080p; `aspect_ratio` 16:9
+  (default), 4:3, 1:1, 3:4, 9:16; `generate_audio` default true;
+  `seed` 0 to 2,147,483,647; `negative_prompt` 1 to 2,048 characters.
+- It is one of the few film models here with a documented negative
+  prompt. Image-to-video: [table][unverified]. Cheapest console rate
+  on the film list (from about USD 0.025 a second) [table].
+
+## Grok Imagine Video 1.5, reference-to-video read today [S46]
+
+- `xai/grok-imagine-video/v1.5/reference-to-video`: `prompt`
+  required; `duration` 1 to 15 (default 5); `resolution` 480p
+  (default), 720p, 1080p; `aspect_ratio` auto (default), 1:1, 16:9,
+  9:16, 4:3, 3:4, 3:2, 2:3.
+- Three modes, not combinable: text only; `image_url` as first frame;
+  or references: `image_urls` up to 7 and `audio_url` (one). In
+  reference mode 1080p is rejected though the shared schema lists
+  it; images must be JPEG, PNG, WebP or GIF, not SVG.
+- Connector: Video 1.5 and a Lite variant, 1080p upscaled from 720p
   [S23].
-
-## PixVerse V6
-
-- Text and image, 1 to 15 s, tiers 360p to 1080p, `seed`, sound flag
-  [table]. Cheapest console rate on the film list (from about USD
-  0.025 a second) [table]; useful for storyboards (pictures to
-  moving animatics) and animated stickers.
-
-## Grok Imagine Video 1.5 (xAI)
-
-- Reference-to-video endpoint with up to seven pictures, one audio
-  file, 1 to 15 s, 480p to 1080p, ratios incl. `auto` [table].
-  Connector: Video 1.5 and a Lite variant (1080p upscaled from 720p)
-  [S23]. Strong on camera motion and physics [S23].
 
 ## How to choose among them
 
 1. Need quantity at low price: PixVerse, Hailuo, LTX Fast.
 2. Need many references: MiniMax H3 or Grok (pictures) before
    Seedance 2.5 (30).
-3. Need audio from the model: LTX and PixVerse have flags; MiniMax
-   and Hailuo have none in the API table [table].
+3. Need audio from the model: LTX and PixVerse have flags [S42][S45];
+   MiniMax H3 and Hailuo Standard have none [S43][S44].
 4. Anything client-facing and finished: bench against Seedance 2.5
    first (choosing-a-model.md).
 
