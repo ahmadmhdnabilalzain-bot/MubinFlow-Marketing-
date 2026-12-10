@@ -144,5 +144,7 @@ sent to real people waits for a person's release.
 - [Worked decisions](worked-decisions.md): read for models 1 to 5.
 - [More worked decisions](worked-decisions-2.md): read for models 6 to 10.
 - [Tool map](tool-map.md): read when a person edits in a named application.
+- [Pro Tools and Audition](daw-control-names.md): read when the sound
+  step must be written for Audition or Pro Tools.
 - [Final check](final-check.md): read before any edit goes to sign-off.
 - [Sources](sources.md): read when a fact needs its source.

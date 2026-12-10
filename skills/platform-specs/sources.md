@@ -1043,3 +1043,75 @@
 - retrieved: 2026-12-10
 - tier: S
 - supports: DOOH image and video file specs
+
+## S118
+- title: X Help hashtag and username rules (read refused, HTTP 403)
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/how-to-use-hashtags
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: none read; Arabic hashtag and handle rules stay unverified
+
+## S119
+- title: Instagram username help (script shell only)
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/370054663112398
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: none read; handle character rules stay unverified
+
+## S120
+- title: TikTok username help (script shell only)
+- publisher: TikTok Support
+- url: https://support.tiktok.com/en/account-and-privacy/account-information/username
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: none read; handle character rules stay unverified
+
+## S121
+- title: 2023 MVM On Screen Advertising Rate Card UAE
+- publisher: Motivate Val Morgan (UAE cinema sales house)
+- url: https://motivatevalmorgan.com/wp-content/uploads/2023/08/2023-MVM-On-Screen-Advertising-Rate-Card-UAE.pdf
+- published: 2023
+- retrieved: 2026-12-10
+- tier: S
+- supports: UAE cinema material: one DCP per location, 1998 x 1080, 82 dB
+
+## S122
+- title: AdMatx audio guide, Anghami row (host unreachable from here)
+- publisher: AdMatx support
+- url: https://support.admatx.com/198814-Audio-Guide
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: third-party note that Anghami is 20 seconds or under, no companion
+
+## S123
+- title: EBU R 128 loudness normalisation and permitted maximum level
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: -23 LUFS, -1 dBTP; short-form advert rule
+
+## S124
+- title: ITU-R BS.1770 loudness and true-peak meters
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BS.1770
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: meter basis for LUFS and dBTP
+
+## S125
+- title: DCM Cinema Production Requirements 2026 (UK)
+- publisher: DCM
+- url: https://www.dcm.co.uk/uploads/files/Production/DCM-Cinema-Production-Requirements-2026.pdf
+- published: 2026
+- retrieved: 2026-12-10
+- tier: S
+- supports: Leq(m) 82 dB check to ISO 21727 (UK, not UAE)

@@ -76,6 +76,8 @@ or signature leaves the agency without a person's release.
   publisher digital.
 - [Rates and budgets](rates-and-budgets.md): read when pricing a plan
   or sanity-checking a quote.
+- [Negotiation checklist](negotiation-checklist.md): read when a quote
+  has arrived and terms can still move.
 - [Measurement](measurement.md): read when designing brand lift, a geo
   test, a call or footfall count, or a post-campaign read.
 - [Buying procedure](buying-procedure.md): read when moving from plan

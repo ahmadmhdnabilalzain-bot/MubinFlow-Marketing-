@@ -452,3 +452,12 @@ S reputable secondary, X practitioner or vendor.
 - retrieved: 2026-12-10
 - tier: P
 - supports: AI Mode ads expansion countries; Sponsored label
+
+## S51
+- title: Featured snippets and your website
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/featured-snippets
+- published: 2025-12-10
+- retrieved: 2026-12-10
+- tier: P
+- supports: featured snippets chosen by Google; nosnippet and max-snippet
