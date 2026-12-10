@@ -38,6 +38,8 @@ vendor's page on the day and tell the performance-lead before any spend
   product, with free monthly allowances (see the vendor's pricing
   page) [S31]. Needs an event-based setup; suited to clients with a
   developer.
+- Masking, consent and retention rules:
+  [session replay and privacy](frameworks/session-replay-and-privacy.md).
 - Pitfall: form field masking; heatmaps built on small samples.
 
 ## Surveys

@@ -724,3 +724,129 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-06
 - tier: X
 - supports: one vendor A/B test of a multi-step form with its sample
+
+## S81
+- title: AI Traffic Converts at 3x the Rate of Other Channels (Study)
+- publisher: Microsoft Clarity blog
+- url: https://clarity.microsoft.com/blog/ai-traffic-converts-at-3x-the-rate-of-other-channels-study/
+- published: 2025
+- retrieved: 2026-12-10
+- tier: X
+- supports: AI referral conversion, 1,277 publisher sites, share under 1%
+
+## S82
+- title: AI Traffic Conversion Rates: 97 B2B websites, 29M visits
+- publisher: Orbit Media Studios
+- url: https://www.orbitmedia.com/blog/conversion-rates-ai-search/
+- published: 2026
+- retrieved: 2026-12-10
+- tier: X
+- supports: AI referrals 0.5% of sessions, lead conversion 2.1 vs 0.5%, caveats
+
+## S83
+- title: Holdouts
+- publisher: Statsig Docs
+- url: https://docs.statsig.com/holdouts
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: holdout size 1 to 2%, three to six months, one per unit
+
+## S84
+- title: Masking content
+- publisher: Microsoft Learn (Clarity)
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-masking
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Clarity masking modes, element masking, no retroactive change
+
+## S85
+- title: Consent Mode
+- publisher: Microsoft Learn (Clarity)
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-consent
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Clarity consent signal EEA/UK/CH; cookies after consent
+
+## S86
+- title: Privacy controls (session replay)
+- publisher: PostHog Docs
+- url: https://posthog.com/docs/session-replay/privacy
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: input masking by default, masking runs in the browser
+
+## S87
+- title: International Usability: Big Stuff the Same, Details Differ
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/international-usability-details-differ/
+- published: 2011-06-05
+- retrieved: 2026-12-10
+- tier: P
+- supports: UAE tests, mirrored-F pattern, mirror rule, global site advice
+
+## S88
+- title: Location of navigation menus: an experimental study, Arabic users
+- publisher: Salmeron, Abu Mallouh, Kammerer (UAIS journal)
+- url: https://www.uv.es/lasalgon/papers/salmeron%20abu%20mallouh%202015.pdf
+- published: 2015
+- retrieved: 2026-12-10
+- tier: P
+- supports: 25 Arabic readers rated right-hand menus higher on Arabic pages
+
+## S89
+- title: Localizing GUIs for Right-to-Left Languages: A Practical Study
+- publisher: AHFE Open Access
+- url: https://openaccess.cms-conferences.org/publications/book/978-1-964867-19-9/article/978-1-964867-19-9_24
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: RTL localisation lacks standards, vendor guides leave gaps
+
+## S90
+- title: Inline markup and bidirectional text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/articles/inline-bidi-markup/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: numerals and Latin text flow left to right inside Arabic text
+
+## S91
+- title: On-Site Messaging
+- publisher: Tabby Docs
+- url: https://docs.tabby.ai/pay-in-4-custom-integration/on-site-messaging
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: TabbyPromo product/cart, TabbyCard checkout, re-init on price
+
+## S92
+- title: Drive more sales with Tabby
+- publisher: Tabby Docs
+- url: https://docs.tabby.ai/marketing/placement-best-practices
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: vendor claim of +18 per cent conversion and +33 per cent basket
+
+## S93
+- title: Widgets - Promotional Messaging
+- publisher: Tamara Docs
+- url: https://docs.tamara.co/docs/direct-widgets
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: widget placement by page; vendor claims +30% conversion
+
+## S94
+- title: Apple Pay
+- publisher: Apple Human Interface Guidelines
+- url: https://developer.apple.com/design/human-interface-guidelines/apple-pay
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Apple Pay primary option, button rules, do not hide the button
