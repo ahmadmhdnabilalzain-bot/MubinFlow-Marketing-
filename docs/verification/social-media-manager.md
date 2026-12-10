@@ -83,3 +83,23 @@ Facts checked on 2026-12-06.
   and Hand-off, headers filled in the examples, dates and permit rules
   linked to the uae-market and compliance packs, asset naming from the
   measurement pack.
+
+## Mastery build (2026-12-10)
+
+Unit: platform currency. Built under a network limit: Meta and TikTok
+hosts could not be opened, so every new fact is tagged `[unverified]`
+and comes from search summaries.
+
+- WhatsApp pricing and Channels: `playbooks/platform-whatsapp.md`.
+- Instagram Your Algorithm, trial-reel repeats, scheduling and reach:
+  `playbooks/platform-instagram.md`.
+- TikTok Shop in the UAE and Saudi Arabia: `playbooks/platform-tiktok.md`.
+
+To re-read on the platform's own page, then clear the tags:
+developers.facebook.com WhatsApp pricing page and its AI providers
+page; WhatsApp Business messaging policy; about.instagram.com post
+"Control Your Instagram Reels Algorithm"; Instagram Help Center on
+trial reels and scheduling; TikTok Seller Center region list.
+
+Still to measure: scheduled versus live reach test; trial-reel
+repeat limit.

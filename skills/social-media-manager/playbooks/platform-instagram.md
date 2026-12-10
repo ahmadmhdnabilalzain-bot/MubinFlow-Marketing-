@@ -1,6 +1,6 @@
 # Playbook: Instagram
 
-Verified: 2026-12-06
+Verified: 2026-12-10 (partly; see [unverified] tags)
 
 ## Trigger
 
@@ -51,10 +51,35 @@ strategy cadence.
   file, from the platform's page). Press reports Instagram will cut it
   to five; that is reported, not on the platform's page. [S65] Plan
   for five or fewer.
+- Your Algorithm: Instagram's own post (about.instagram.com, "Control
+  Your Instagram Reels Algorithm") says viewers can see a summary of
+  their interests and add or reduce topics, and that the choice shapes
+  Feed, Reels and Explore. [unverified] Consequence: a post is shown to
+  people who asked for its topic, so name the topic in the first
+  sentence and the on-screen text; off-topic hooks lose the viewers who
+  muted it [judgment]. Read the page again before quoting rollout
+  dates; the date one guide gives for the main feed is [unverified].
 - Trial reels show a reel to non-followers first and can be shared to
-  followers by hand or automatically after 72 hours. [S66]
+  followers by hand or automatically after 72 hours. [S66] No
+  official limit on repeating the same trial reel was found; guides
+  quote daily caps of 5 to 20 that Instagram does not publish.
+  [unverified] Do not trial one file repeatedly: change the hook or
+  first frame each time and log every trial [judgment]. Mosseri has
+  said trials get less reach than normal reels, so read them as a
+  test, not a result. [unverified]
 - Collab posts invite up to three co-authors (2023 figure). [S68]
 - Broadcast channels are one-way; followers react and vote. [S67]
+
+## Does scheduling cost reach?
+
+Mosseri is reported to have said scheduling does not change reach
+and that scheduled and live reels are ranked alike; the Help Center
+wording was not read today. [unverified] Treat scheduling as safe, and
+lose reach only through bad slots, unanswered comments and trending
+audio that a scheduler cannot attach [judgment]. Test once per client:
+four scheduled and four live reels of one format, compare median
+reach in 72 hours; a gap under 20% is noise at that size [judgment].
+Result: to measure in the first real job.
 
 ## Steps
 

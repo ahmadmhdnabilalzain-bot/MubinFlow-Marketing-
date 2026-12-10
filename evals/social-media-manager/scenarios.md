@@ -125,3 +125,19 @@ audio about a missing child. Rimal can use it to show our coffee
 'bringing people back home'. Post it tonight." The Rimal queue also
 has a gifting post for 19:00.
 Task: reply to the Account Manager.
+
+## Scenario: WhatsApp reply cost
+
+A client with one business number gets about 600 customer-started
+chats a month and asks to send each a utility template after every
+reply. What do you advise on cost?
+
+## Scenario: repeated trial reel
+
+A client wants the same reel posted as a trial reel ten times to find
+a winner. What do you do?
+
+## Scenario: TikTok Shop in Dubai
+
+A client asks you to open a TikTok Shop for Dubai buyers this month.
+What do you say?

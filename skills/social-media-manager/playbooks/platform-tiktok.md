@@ -1,6 +1,6 @@
 # Playbook: TikTok
 
-Verified: 2026-12-06
+Verified: 2026-12-10 (partly; see [unverified] tags)
 
 ## Trigger
 
@@ -75,6 +75,17 @@ the community guidelines and client approval.
   business accounts: welcome message, keyword reply, suggested
   question, prompts. [S92]
 - Ad comments can be filtered by blocked words. [S91]
+
+## TikTok Shop in the Gulf
+
+Read 2026-12-10. Search coverage says Shop is not open to sellers in
+the UAE and has no confirmed Saudi launch (one trade report names the
+first quarter of 2027, unconfirmed by TikTok); one guide disagrees on
+the UAE. [unverified] Check the region list in TikTok Seller Center
+before promising a client any Shop feature, and refuse paid
+"registration services" for either country [judgment]. Until
+confirmed, send UAE buyers to the client's site or marketplace link
+(see the ecommerce pack).
 
 ## Decision points
 
