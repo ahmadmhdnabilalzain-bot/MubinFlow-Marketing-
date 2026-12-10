@@ -487,3 +487,41 @@ automated reading and are not sources.
 - tier: X
 - supports: asset passport and registry, ten-of-ten static stress test,
   fifteen-block shot prompt, generation log and surgical iteration
+## S88
+- title: Higgsfield public sample "The Fall" (the owner's reference)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/s/d1NjFzX9VVY
+- published: 2026-12-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: the anchor film: Happy Wan, 1080p, 45 s, nine shots, prompt as
+  shown on the page; frames and track checked by a person and by Gemini
+
+## S89
+- title: Higgsfield community generations, shots viewed with prompts
+- publisher: Higgsfield
+- url: https://higgsfield.ai/community/generations
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 355 clips and 53 stills viewed by Gemini flash; prompts where
+  the page shows them; fault counts and the sound-named comparison
+
+## S90
+- title: Higgsfield effects, apps and studio pages (samples)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/effects
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: preset and template sample films (collage, comic, product motion)
+
+## S91
+- title: Higgsfield API explore and pricing pages
+- publisher: Higgsfield
+- url: https://open.higgsfield.ai/explore
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: model list with per-second and per-image prices; Happy Wan up
+  to 45 s from USD 0.050 a second; Seedance 2.5 4 to 30 s from 0.118

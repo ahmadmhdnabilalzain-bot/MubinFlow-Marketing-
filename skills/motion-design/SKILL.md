@@ -82,6 +82,8 @@ only a person can confirm is marked. A reviewed render has a fault list
 ## Router
 
 - [Principles as numbers](principles-as-numbers.md): read first, for numbers.
+- [Sample patterns](sample-patterns.md): read for the bar set by the best
+  public animation and motion graphics.
 - [Easing and springs](easing-and-springs.md): read when choosing a curve.
 - [Choreography](choreography.md): read when more than one thing moves.
 - [Kinetic typography](kinetic-type.md): read when type itself moves.

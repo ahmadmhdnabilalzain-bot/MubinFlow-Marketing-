@@ -776,3 +776,31 @@ pages refused automated access; every Adobe fact is tagged
 - tier: X
 - supports: hook patterns by format, platform timing notes, luxury and
   software video rules
+
+## S80
+- title: Higgsfield public sample "The Fall" (the owner's reference)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/s/d1NjFzX9VVY
+- published: 2026-12-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: the anchor film and its prompt structure; habits that carry over
+
+## S81
+- title: Higgsfield community generations, animation and motion samples
+- publisher: Higgsfield
+- url: https://higgsfield.ai/community/generations
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 125 animated and 24 motion-graphics clips viewed by Gemini flash;
+  patterns and fault counts in `docs/benchmarks/higgsfield-samples-*.md`
+
+## S82
+- title: Higgsfield effects and marketing studio pages (preset samples)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/effects/examples/scrapbook-collage
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: collage and product-motion template samples
