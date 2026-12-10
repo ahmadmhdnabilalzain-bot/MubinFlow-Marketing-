@@ -59,7 +59,8 @@ the rows for your unit first (`CC1*.md`, `cc2*.md`, `cc3*.md`, `cc4*.md`).
   politics, tragedy, other brands' crises) in English and Arabic.
   Read `skills/trend-analyst` first.
 - **CB16 Gulf Arabic lexicon.** New files
-  `packages/engine/src/marketing/lexicon-*.ts` with tests: Gulf and Saudi usage by country,
+  `packages/engine/src/marketing/lexicon-*.ts` with tests: Gulf and
+  Saudi usage by country,
   every entry with an attested public source and date read (owner
   4cx: no native speaker, so the attested-usage check stands in);
   religious and royal terms list; a check that flags a word whose
