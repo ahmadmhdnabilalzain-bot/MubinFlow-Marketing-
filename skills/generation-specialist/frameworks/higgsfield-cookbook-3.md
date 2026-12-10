@@ -139,7 +139,8 @@ in a tool of its own. Part of the [cookbook](higgsfield-cookbook.md).
 ## Marketplace listing cards
 
 - Scopes: `main` (one main image to the marketplace rules),
-  `product-images` (main plus five), `aplus` (main plus seven modules), `full-set` (all) [S81].
+  `product-images` (main plus five), `aplus` (main plus seven modules),
+  `full-set` (all) [S81].
 - Custom assets: `main_image`, `infographic`, `multi_angle`, `detail_shot`,
   `lifestyle`, `whats_in_box`, and seven A+ modules (hero banner, pain
   points, features, ingredients, efficacy, how to use, endorsement) [S81].
