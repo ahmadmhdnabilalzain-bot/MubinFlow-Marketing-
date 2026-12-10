@@ -30,3 +30,14 @@ for the header proof: the relay supplies the key header. Unset, the
 calls go straight to Google as described above. The address is
 configuration only and is never written into the repository. A value
 that is not an https address throws.
+
+## Google Ads (read only)
+
+`src/gads-*.ts`, API v26 (read 2026-12-10; sunset November 2027). Same
+OAuth path as the other readers (scope `adwords`), plus a sealed
+developer token (`developerTokenRef`) and an optional
+`loginCustomerId`. Only two calls can leave: the account list and a
+`googleAds:search` of a fixed query (`gads-query.ts`). Reads: accounts,
+a manager's client tree, campaigns, ad groups, keywords, search terms,
+and spend and conversions by day. Money is in whole micros and in
+currency units; the by-day totals are summed in micros.
