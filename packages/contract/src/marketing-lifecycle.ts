@@ -296,6 +296,15 @@ export const MARKETING_LIFECYCLE = {
     releasedBy: "person",
     feeds: [],
   },
+  "security-questionnaire-answers": {
+    stage: "onboarding",
+    needs: [],
+    cadence: "once",
+    clientApproval: "always",
+    release: true,
+    releasedBy: "person",
+    feeds: [],
+  },
   "client-brief": {
     stage: "onboarding",
     needs: [],
@@ -945,6 +954,14 @@ export const MARKETING_LIFECYCLE = {
     release: false,
     feeds: [],
   },
+  "disclosure-record": {
+    stage: "production",
+    needs: [],
+    cadence: "on-event",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
   "content-calendar": {
     stage: "production",
     needs: [
@@ -1236,6 +1253,7 @@ export const MARKETING_ORDER = {
   ],
   onboarding: [
     "proposal",
+    "security-questionnaire-answers",
     "client-brief",
     "access-checklist",
     "onboarding-pack",
@@ -1283,6 +1301,7 @@ export const MARKETING_ORDER = {
     "composite-pass",
     "video-deliverable",
     "review-decision",
+    "disclosure-record",
   ],
   reporting: [
     "paid-report",
