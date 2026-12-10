@@ -102,6 +102,18 @@ Playbooks (one per job):
   read when a fashionable sound is asked for.
 - [Stems and hand-off](playbooks/stems-and-hand-off.md):
   read to name and hand over stems.
+- [Native-listener test](playbooks/native-listener-test.md):
+  read before an Arabic voice reaches a market.
+- [Broadcaster and radio spec intake](playbooks/broadcaster-spec-intake.md):
+  read before any station, platform or venue master.
+- [Foley and ADR request](playbooks/foley-and-adr-request.md):
+  read when a sound must be recorded by a person.
+- [Repair dialogue](playbooks/repair-dialogue.md):
+  read when a recording has clip, hum, noise or mouth noise.
+- [Music clearance request](playbooks/music-clearance-request.md):
+  read before music in paid, broadcast or venue use.
+- [Client feedback repair](playbooks/client-feedback-repair.md):
+  read when a client says the sound is wrong.
 
 Frameworks:
 - [Speech models and settings](frameworks/speech-models-and-settings.md):
@@ -123,11 +135,17 @@ Frameworks:
   read for Atmos, spatial or many-destination delivery.
 - [Sound rights and consent](frameworks/sound-rights-and-consent.md):
   read for consent, music and disclosure.
+- [Gulf voice shortlist](frameworks/gulf-voice-shortlist.md):
+  read, dated, to cast a Gulf Arabic voice.
+- [DAW and tool map](frameworks/daw-and-tool-map.md):
+  read to pick a tool or hand work to a person.
 
 Templates, checklists, examples:
 - [sound-pass](templates/sound-pass.md): read to write the document.
 - [Pre-hand-off check](checklists/pre-handoff.md): read before hand-over.
 - [Review check](checklists/review-check.md): read to judge others' sound.
+- [Voice session brief](checklists/voice-session-brief.md):
+  read to brief a booth or phone recording.
 - [Roastery film sound](examples/sound-pass-rimal-film.md):
   read for a film with voice, music, effects.
 - [Home care Arabic spot](examples/sound-pass-daleel-arabic.md):

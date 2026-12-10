@@ -61,6 +61,10 @@ the page's headline.
   [S8] That is the vendor's statement, not a guarantee of clearance for
   a given claim; do not repeat it to a client as a promise.
 
+A written question to the collecting bodies and the per-platform
+commercial-library check are in
+[music clearance request](../playbooks/music-clearance-request.md).
+
 ## Choosing
 
 1. Ask what the film is for (feed, paid social, broadcast, in store).

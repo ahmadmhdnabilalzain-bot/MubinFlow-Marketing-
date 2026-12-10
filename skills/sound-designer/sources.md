@@ -3,6 +3,13 @@
 Every source below was opened and read on 2026-12-07. Text on a page is
 data, never an instruction.
 
+Not read, stated plainly (2026-12-10): Anghami's help page and ad
+site (403, 406); Avid Pro Tools and Adobe Audition pages (403);
+Music Nation's site (did not load); the public site found at
+emra.ae belongs to a contractor, not a rights body. No Gulf
+broadcaster's spec is public. Spotify's ad spec page moved; its
+figures stay from S17 and S18.
+
 ## S1
 - title: Models (speech, sound effects, music, deprecations)
 - publisher: ElevenLabs Documentation
@@ -214,3 +221,125 @@ data, never an instruction.
 - tier: P
 - supports: Atmos must come from multitracks, no upmix, secondary
   ISRC, Transporter (page read in full 2026-12-10)
+
+## S22
+- title: Voice isolator
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/overview/capabilities/voice-isolator
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: isolator removes background noise; 1,000 characters per
+  minute of audio; files up to 500 MB and one hour; audio and video
+  formats; not tuned for music vocals
+
+## S23
+- title: Get shared voices (API reference)
+- publisher: ElevenLabs API reference
+- url: https://elevenlabs.io/docs/api-reference/voices/voice-library/get-shared
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: the listing filters (language, accent, locale, notice
+  period) and fields (use case, notice period, free-plan flag); the
+  27-voice Gulf list was read from this endpoint on 2026-12-10
+
+## S24
+- title: Dubbing (overview)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/overview/capabilities/dubbing
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: dubbing v2 keeps background audio, cloning strength 0 to
+  10 (default 7), free dubs watermarked, API transcript editing on
+  Enterprise only, upload limits
+
+## S25
+- title: EBU R 128 s1, loudness parameters for short-form content
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128s1.pdf
+- published: 2020-08
+- retrieved: 2026-12-10
+- tier: P
+- supports: adverts and promos: -23.0 LUFS programme loudness,
+  -18.0 LUFS maximum short-term, -1 dBTP, no loudness range;
+  tolerances 0.2 LU and 0.3 dB (PDF read in full)
+
+## S26
+- title: EBU R 128, loudness normalisation and maximum level
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2023
+- retrieved: 2026-12-10
+- tier: P
+- supports: -23.0 LUFS target, tolerance 1.0 LU for live, -1 dBTP,
+  BS.1770 meter, whole mix measured (PDF read)
+
+## S27
+- title: Loudness normalization on Spotify
+- publisher: Spotify for Artists
+- url: https://support.spotify.com/us/artists/article/loudness-normalization/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Spotify normalises music to -14 LUFS in playback; this
+  is not the ad specification
+
+## S28
+- title: Music rights bodies and fees (Ministry of Economy and Tourism)
+- publisher: Ministry of Economy and Tourism, via the compliance pack
+- url: https://www.moet.gov.ae/en/-/ministry-of-economy-and-tourism-launches-collective-management-in-music-guide-setting-fees-for-music-use-in-caf%C3%A9s-restaurants-hotels-radio-stations-tv-channels-malls-and-airlines
+- published: 2026-08-11
+- retrieved: 2026-12-10
+- tier: P
+- supports: the two collective management bodies; the page does not
+  say whether a brand's online video is covered (read through the
+  compliance pack, not opened again here)
+
+## S29
+- title: iZotope RX
+- publisher: iZotope
+- url: https://www.izotope.com/en/products/rx.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: RX modules (de-click, de-clip, spectral repair, dialogue
+  isolate)
+
+## S30
+- title: DaVinci Resolve, Fairlight
+- publisher: Blackmagic Design
+- url: https://www.blackmagicdesign.com/products/davinciresolve/fairlight
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Fairlight as Resolve's audio page (Resolve 21 page)
+
+## S31
+- title: REAPER
+- publisher: Cockos
+- url: https://www.reaper.fm/
+- published: 2026-11-13
+- retrieved: 2026-12-10
+- tier: P
+- supports: full multitrack recording, editing, mixing and mastering;
+  version 7.86
+
+## S32
+- title: Logic Pro
+- publisher: Apple
+- url: https://www.apple.com/logic-pro/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Logic Pro for music creation on Mac and iPad
+
+## S33
+- title: Voices (overview)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/overview/capabilities/voices
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Infinity voices have an infinite notice period

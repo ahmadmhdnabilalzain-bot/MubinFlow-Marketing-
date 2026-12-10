@@ -53,6 +53,23 @@ brief; read the result.
   repository's adapter prices music per minute and states a 5-minute
   limit, and it must send a current model id (see report).
 
+## ElevenLabs isolation, voice changer and dubbing
+
+- Voice isolator: removes background noise from audio or video; 1,000
+  characters per minute; 500 MB and one hour at most; not tuned for
+  music vocals. [S22]
+- Dubbing v2: keeps the background audio; cloning strength 0 to 10,
+  default 7 (high values carry the original accent over); free
+  dubs are watermarked; editing transcripts by API is Enterprise
+  only. [S24] Dubbing needs the speaker's consent (see
+  [sound rights](frameworks/sound-rights-and-consent.md)).
+- The adapter calls none of these yet (shared-pack gap); a person
+  runs them in the app, or a signed plan line adds them. Judge the
+  output, never ship it raw: transcript check, fault table, a native
+  listener ([sheet](playbooks/native-listener-test.md)).
+- Other tools and hand-over lines: [tool map](frameworks/daw-and-tool-map.md).
+- EBU R 128 is read from the standard, not a summary. [S26]
+
 ## The sound engine (`packages/studio/src/sound`)
 
 - Seven cues made in code (whoosh, hit, tick, pop, riser, sub swell,

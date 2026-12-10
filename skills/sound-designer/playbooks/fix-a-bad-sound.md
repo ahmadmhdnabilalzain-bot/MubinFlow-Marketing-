@@ -9,6 +9,8 @@ or your own check fails.
 
 ## Steps
 
+0. A client's spoken note: restate it first (see
+   [client feedback repair](client-feedback-repair.md)).
 1. Name the symptom in the reviewer's words and in a measure: "voice
    buried" is a gap in dB; "harsh" a band; "wrong word" a transcript
    difference. Done when each note has a number or a timecode.
