@@ -18,7 +18,7 @@ competitors and category terms in Arabic and English.
   seasonality, not size.
 - Platform trend surfaces (TikTok's, Instagram's audio page, X's
   trending list) are the fastest signal; none has a public API worth
-  relying on; read by hand. [unverified]
+  relying on; read by hand. [judgment]
 - Paid listening tools exist (Brandwatch, Meltwater and others); check
   Arabic coverage before buying: Brandwatch's product page lists five
   European languages in its selector and no Arabic [S8]; Meltwater

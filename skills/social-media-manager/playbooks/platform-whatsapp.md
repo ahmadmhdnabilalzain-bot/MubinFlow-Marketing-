@@ -1,6 +1,6 @@
 # Playbook: WhatsApp Channels (and the WhatsApp Business Platform)
 
-Verified: 2026-12-06
+Verified: 2026-12-10
 
 ## Trigger
 
@@ -42,9 +42,29 @@ Daleel). Keep the two products apart.
 - Outside a 24-hour window from the customer's last message, only
   approved templates can be sent; opt-in is required. [S75]
 - Pricing is per delivered message by category (marketing, utility,
-  authentication) and country, since 1 July 2025. [S74]
+  authentication) and country, since 1 July 2025. [S74] Meta's pricing
+  page reflects updates effective 1 October 2026, and prices change
+  only on 1 January, 1 April, 1 July or 1 October. [S149]
+- Since 1 October 2026 each business phone number gets 1,000 free
+  service (free-form, inside the 24-hour window) messages a month,
+  billed at the country rate from the 1,001st; the allowance does not
+  roll over. [S149]
+- Utility messages sent inside an open service window were free from
+  1 July 2025; Meta has resumed charging for them. Messages in a free
+  entry window are not charged. [S149]
 - Entry from a Click-to-WhatsApp ad opens a free window of up to
-  7 days. [S74]
+  7 days. [S149]
+- The Business Solution Terms bar AI providers from using the platform
+  to offer AI technology as the primary function, as Meta decides.
+  [S150] A business's own assistant for its customers is not that.
+  [judgment]
+- Meta's own business agent costs USD 2.00 per million tokens, about
+  4 to 5 US cents a message. [S149] With no payment method, service
+  messages are delivered only within the free 1,000. [S149] The economics
+  sit in the community manager's WhatsApp pricing framework.
+- Rule of thumb: design replies to land inside the 24-hour window and
+  inside the free allowance; send a template only when the window has
+  closed [judgment].
 Handling and handoffs are in [inbox and DMs](inbox-and-dms.md);
 legal rules on marketing messages sit in the compliance pack.
 

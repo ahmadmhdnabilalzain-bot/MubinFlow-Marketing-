@@ -83,3 +83,26 @@ Facts checked on 2026-12-06.
   and Hand-off, headers filled in the examples, dates and permit rules
   linked to the uae-market and compliance packs, asset naming from the
   measurement pack.
+
+## Mastery build (2026-12-10)
+
+Unit: platform currency. First built under a network limit, then
+re-read on 2026-12-10 once the network opened.
+
+- WhatsApp pricing, free window (7 days), billing lapse and the AI
+  Providers clause: read on Meta's pages (S149, S150).
+- Instagram trial reels, scheduling (25 a day, 30 days) and tuning the
+  algorithm: read on the Help Center (S144 to S146); reel length 3
+  minutes from the about.instagram.com guide (S147).
+- Facebook Page scheduling 20 minutes to 29 days (S148).
+- TikTok Shop: the seller sign-up country list has no UAE or Saudi
+  Arabia (S151).
+
+Still unverified: the Instagram caption limit; the claim that scheduling
+does not change reach; Business Suite comment keyword filters; Snapchat
+Public Profile API allowlist; the UAE expatriate share; amendments to
+Decree-Law 34 of 2021 (not on a host this task could open); regional
+availability of platform trend screens; YouTube Shorts upload cadence.
+
+Still to measure: scheduled versus live reach test; trial-reel
+repeat limit (Instagram publishes none).

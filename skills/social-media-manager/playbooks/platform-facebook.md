@@ -23,8 +23,9 @@ Calendar, reels and photos, community rules.
 - API scheduling for Reels: more than 10 minutes and at most 29 days
   ahead; the daily reel cap is in the platform-specs pack. [S72] For other
   posts one page says 30 days and another 75; plan with 30. [S71]
-- Meta Business Suite scheduling window and comment keyword filters
-  could not be read on a primary page. [unverified] Check the tool.
+- Facebook Page posts can be scheduled between 20 minutes and 29 days
+  ahead. [S148] The Business Suite comment keyword filters were not
+  read on a page; check the tool. [unverified]
 
 ## Steps
 
