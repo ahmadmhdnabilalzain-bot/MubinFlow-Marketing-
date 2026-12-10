@@ -87,6 +87,8 @@ Playbooks:
 - [SEO article](playbooks/seo-article.md): read when writing from an SEO brief.
 - [Email, WhatsApp](playbooks/email-and-whatsapp.md): read for sequences.
 - [Video scripts](playbooks/video-and-reel-scripts.md): read for video scripts.
+- [Creator scripts](playbooks/creator-scripts.md): read for creator-led scripts.
+- [Radio](playbooks/radio-copy.md): read for :30 and :15 radio spots.
 - [Arabic](playbooks/arabic-copy-and-transcreation.md): read for any Arabic.
 - [Products](playbooks/product-descriptions.md): read when writing store copy.
 - [Edit and check](playbooks/edit-proof-self-check.md): read before submitting.
@@ -100,6 +102,7 @@ Frameworks:
 - [Claims](frameworks/specificity-proof-claims.md): read when a draft claims.
 - [Claim research](frameworks/claim-research.md): read to source a claim.
 - [Screen writing](frameworks/writing-for-screen.md): read for voice-over.
+- [Kit patterns](frameworks/copy-patterns-at-scale.md): read for modular kits.
 - [Readability](frameworks/readability-scanning-microcopy.md): read when laying
   out pages and forms.
 - [Persuasion](frameworks/persuasion-and-manipulation.md): read when using

@@ -86,3 +86,28 @@
   language with the template's fields; claims logs are tables; owners and
   dates follow standard version 6; the Ramadan example is split into an
   email deliverable and a WhatsApp deliverable.
+
+## Mastery build (2026-12-10)
+
+Units and files:
+
+- Creator-led hooks and scripts: `playbooks/creator-scripts.md`.
+- Copy patterns for a modular kit:
+  `frameworks/copy-patterns-at-scale.md`.
+- Radio copy, :30 and :15, one voice, call to action, bilingual timing:
+  `playbooks/radio-copy.md`.
+- Questions: `evals/copywriter/questions-mastery.md` (13).
+- Router in `SKILL.md` gained three items; `sources.md` gained S73 to S75.
+
+To measure in the first real job:
+
+- Words per second in Arabic and English radio reads (record sheet in
+  the radio playbook); the Arabic word budget is a working figure.
+- The four-of-five recall pass line for radio.
+- Creator hook comparison across two creators.
+- Share of kit crossings that fail the swap test.
+
+Not verified: the Meta text-variation limit, TikTok creative guidance,
+Radiocentre guidance and the cross-language speech-rate study were not
+opened this session (network and credit limits), so they are tagged
+`[unverified]`. The station-language mapping needs the media plan.
