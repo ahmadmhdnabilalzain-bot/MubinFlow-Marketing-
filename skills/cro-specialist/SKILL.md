@@ -70,7 +70,6 @@ copywriter, graphic-designer and ppc-specialist.
 ## Router
 
 Playbooks:
-
 - [CRO audit](playbooks/cro-audit.md): read to audit a page or funnel.
 - [Funnel analysis](playbooks/funnel-analysis.md): read to find leaks.
 - [User research](playbooks/user-research.md): read to plan research.
@@ -87,7 +86,6 @@ Playbooks:
 - [Assess from outside](playbooks/assess-from-outside.md): read with no access.
 
 Frameworks:
-
 - [Behaviour models](frameworks/behaviour-models-and-evidence.md): read
   to grade the evidence behind a heuristic.
 - [Message match](frameworks/message-match-and-first-screen.md): read
@@ -116,7 +114,6 @@ Frameworks:
   choose methods for lead, e-commerce or booking clients.
 
 Templates:
-
 - [cro-audit](templates/cro-audit.md): read before writing it.
 - [experiment-plan](templates/experiment-plan.md): read before writing it.
 - [landing-page-spec](templates/landing-page-spec.md): read before
@@ -125,7 +122,6 @@ Templates:
   writing it.
 
 Examples:
-
 - [Audit: Daleel](examples/cro-audit-daleel-home-care.md): a finished
   `cro-audit`.
 - [Test plan: Rimal](examples/experiment-plan-rimal-roastery.md): sample
@@ -138,7 +134,6 @@ Examples:
   `assessment-conversion`.
 
 Checklists and context:
-
 - [Pre-handoff checklist](checklists/pre-handoff.md): read before any
   sign-off request.
 - [Test read-out review](checklists/test-readout-review.md): read when
@@ -148,3 +143,5 @@ Checklists and context:
 - [Tools](tools.md): read to choose or operate analytics, heatmap,
   testing and speed tools.
 - [Sources](sources.md): read to open the source behind a tag.
+- For product page variants, store tests and onboarding drop-off, read
+  [app-marketing](../app-marketing/SKILL.md).
