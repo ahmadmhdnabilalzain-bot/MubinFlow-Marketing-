@@ -2324,3 +2324,26 @@ The owner's words are in
   against the strongest agencies in Dubai and the world in 2026
   (`docs/briefs/mastery-audit.md`); each gap becomes a build unit,
   built and reviewed to the pack standard, then merged.
+
+### 4bz. Up to 15 sub-sessions, checked every 5 minutes (owner, 2026-12-10)
+
+- **The rule** (owner): open as many sub-sessions as the work needs,
+  up to 15 in parallel, and check them every 5 minutes; finish
+  quickly.
+- **The lead's reading**: the cloud scheduler allows nothing more
+  often than hourly, so the 5-minute check runs as a timer inside the
+  lead's session. It ends with that session; the next lead sets it
+  again.
+
+### 4ca. Each agent compared with a 20-year senior (owner, 2026-12-10)
+
+- **The direction** (owner): a breakdown of every agent, its updated
+  knowledge and capabilities, compared with a senior person with 20
+  years in that field, so the owner can judge whether it is good
+  enough.
+- **The lead's reading**: workers measure, not describe: a sourced
+  senior profile per role, a side-by-side table, and test cases from
+  the pack's own evals answered by a fresh agent and scored against
+  the rubric (`docs/briefs/agent-assessment.md`). The results name
+  weaknesses, so they go to the owner privately and are not pushed to
+  this public repository.
