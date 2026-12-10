@@ -314,6 +314,12 @@
       "minSources": 30,
       "minQuestions": 20
     },
+    "gcc-markets": {
+      "kind": "shared",
+      "minTopicFiles": 10,
+      "minSources": 30,
+      "minQuestions": 30
+    },
     "compliance": {
       "kind": "shared",
       "minTopicFiles": 16,
