@@ -29,7 +29,9 @@ export type MarketingGoalCheck = {
 /** A refusal with its reason. */
 export type MarketingGoalRefusal = { ok: false; message: string };
 
-const fig = (n: number): string => (Math.round(n * 100) / 100).toString();
+const FIG = new Intl.NumberFormat("en", { maximumFractionDigits: 2,
+  useGrouping: false });
+const fig = (n: number): string => FIG.format(n);
 
 function judgeRange(i: MarketingGoalCheckInput): [MarketingGoalVerdict,
   string] | MarketingGoalRefusal {
