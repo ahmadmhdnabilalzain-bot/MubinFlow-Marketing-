@@ -18,8 +18,9 @@ must be honest: a "not yet" with what closes it is worth more than a
 ## Tools in place (the lead's inventory, 2026-12-10)
 
 Keys or connectors on the account: Higgsfield (picture, film, Meta ads
-and TikTok tools; workspace on the free plan), ElevenLabs
-(pay-as-you-go; commercial use asked in writing, 4cj), Gemini (paid
+and TikTok tools; the app uses the paid API account, commercial use
+cleared, 4cj), ElevenLabs (paid pay-as-you-go API; written
+confirmation of commercial rights awaited, 4cj), Gemini (paid
 key via relay), Google relay (Places, YouTube, PageSpeed), RunPod
 (GPU), ScrapeCreators (free credits), Firecrawl (credits used up),
 Postiz (scheduling and analytics for social channels), Supabase,

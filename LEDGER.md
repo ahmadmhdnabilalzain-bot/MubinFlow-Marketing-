@@ -2529,3 +2529,13 @@ The owner's words are in
   sportswear brand and a coffee chain), judged blind afterwards.
   Real brand names stay out of the repository. Brief:
   `docs/briefs/enterprise-readiness.md`.
+- **Correction, owner, same day**: "nothing is on free plan. we are
+  using api and we pay for that". The lead's "free plan" reading came
+  from the website workspace seen through the read-only Higgsfield
+  connector, not from the paid API account the app uses
+  (api.higgsfield.ai, paid balance). The Higgsfield pack already reads
+  the Terms as allowing commercial use of outputs for all users, with
+  the paid API on the safe side. So Higgsfield API output is cleared
+  for client work; the training opt-out question to Higgsfield stays
+  open. ElevenLabs is paid pay-as-you-go API use; its written answer
+  on commercial rights is awaited (4cj) and is not expected to block.
