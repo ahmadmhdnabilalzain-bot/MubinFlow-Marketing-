@@ -1664,3 +1664,33 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-10
 - tier: P
 - supports: Federal Decree-Law 45 of 2021; consent required except listed cases
+
+## S209
+- title: How to move a site (site moves with URL changes)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+- published: 2026-08-20
+- retrieved: 2026-12-10
+- tier: P
+- supports: change one thing at a time; expect temporary ranking
+  changes; move a section first; transfer images and downloads
+
+## S210
+- title: Prerender pages in Chrome for instant page navigations
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/web-platform/prerender-pages
+- published: 2026-11-13
+- retrieved: 2026-12-10
+- tier: P
+- supports: speculation rules; eagerness settings; prerender only
+  likely pages; delay analytics until activation
+
+## S211
+- title: Create a passkey for passwordless logins
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/passkey-registration
+- published: 2026-12-10
+- retrieved: 2026-12-10
+- tier: P
+- supports: passkeys replace passwords; registration; sign-in through
+  form autofill
