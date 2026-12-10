@@ -2468,3 +2468,11 @@ The owner's words are in
   printing are separate quote lines at what they cost the agency, not
   multiplied by five. Still open: a minimum package price (none until
   the owner sets one).
+- **Owner, same day**: "we use the standard services from higgsfield
+  and eleven labs and such stuff. unless the client strictly request
+  something that requires a license then we wont include that".
+  Decided: a package is made with the agency's own services
+  (Higgsfield, ElevenLabs and the like), whose cost is already in the
+  API cost times five. A third-party licence line (a known song,
+  stock, a paid font, creator rights) appears only when the client
+  asks for something that needs one, at cost.

@@ -43,7 +43,11 @@ the result and does not set its own margin.
   6. List separately, at what they cost the agency and not
      multiplied by five (owner, 4ch): the client's ad spend, permits,
      third-party licences (music, stock, fonts, creator rights) and
-     printing. Apply no minimum price until the owner sets one.
+     printing. By default a package uses the agency's own services
+     (Higgsfield, ElevenLabs and the like), so it has no licence
+     line; add one only when the client asks for something that
+     needs a licence. Apply no minimum price until the owner sets
+     one.
 - Output: a cost sheet (lines, totals, rate-card date, assumptions)
   that the Managing Director attaches to the proposal. Re-estimate
   when the package or a rate changes; flag when actual monthly spend
