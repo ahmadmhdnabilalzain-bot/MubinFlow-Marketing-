@@ -37,7 +37,8 @@ the file that holds the source.
 - LinkedIn ad: intro 150, headline 70 [S5].
 - Pinterest title 100, first 40 show; 30 for Arabic [S34].
 - X: 280 characters [S32]. Threads: 500 [S36].
-- Instagram caption 2,200; 30 hashtags [S38].
+- Instagram caption 2,200; ceiling 30 hashtags [S38], working rule
+  3 to 5 [judgment].
 - WhatsApp template body 1,024; header 60; button 25 [S46].
 - Snapchat headline 34; brand 25 [S37].
 

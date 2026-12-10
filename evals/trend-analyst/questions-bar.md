@@ -61,3 +61,9 @@ never a zero. File: `playbooks/daily-scan.md`.
 ### QB12
 How many days ahead is a watch row's re-read at most? 7 for a seed, 3
 for a rise. File: `templates/trend-watch.md`.
+
+### QB13
+Search ratio 1.6 with four days above the earlier mean, and the posts
+rule met by 4 accounts: rising? No: one rule met (search 0.4 short),
+so `watch`, a sign; the figure to move it is search at 2.0 or more
+with three days above. File: `frameworks/what-rising-means.md`.

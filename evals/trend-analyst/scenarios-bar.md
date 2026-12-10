@@ -6,8 +6,9 @@ Added for the senior bar. All clients and figures are fictional.
 
 Client: Rimal Roastery. It is Wed 2026-12-16, 09:00 Gulf time. A
 "pour-over reel" format shows a ratio of 1.9 in public posts (7 of 9
-accounts, counts 11 and 6) and 1.6 in search ("v60", UAE, 7-day against
-28-day), one day above the floor. A colleague asks only "is it
+accounts, counts 11 and 6, none the client, 1 earlier post) and 1.6 in
+search ("v60", UAE, 7-day against 28-day, four days above the earlier
+mean). A colleague asks only "is it
 rising?" Answer in one block.
 
 ## Scenario 15: found inside the app

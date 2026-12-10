@@ -12,7 +12,11 @@ does the posting.
   1440 px (scaled to fit), sRGB.
 - Practical master: 1080 x 1350 (4:5) [judgment]. Square 1:1 and 4:5
   both sit in the allowed range.
-- Caption: 2,200 characters, 30 hashtags, 20 @ tags [S38].
+- Caption: 2,200 characters, 30 hashtags (the platform ceiling), 20
+  @ tags [S38].
+- Working rule the agency uses: 3 to 5 relevant hashtags per post,
+  never the ceiling [judgment]; the 3 to 5 norm comes from secondary
+  guides, see [hashtags](hashtags-and-handles.md).
 - A cut to five hashtags in captions is reported in the press, not on
   the platform's page as of 2026-12-06; test before relying on 30.
 - Alt text: up to 1,000 characters, on image posts only [S38].

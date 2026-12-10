@@ -29,13 +29,13 @@ ppc-specialist frameworks/meta-automation-controls.md.
 - Ratio 4:5, 1440 x 1800 px, JPG or PNG [S14].
 - Max 30 MB; minimum width 500 px; ratio tolerance 1% [S14].
 - Accepted ratio range: 4:5 (400 x 500) to 1.91:1 [S14].
-- Primary text 125 characters; headline 40; up to 30 hashtags [S14].
+- Primary text 125 characters; headline 40; up to 30 hashtags, a ceiling [S14].
 
 ## Instagram Feed video
 
 - Ratio 9:16, 1080 x 1920 px; MP4, MOV or GIF [S9].
 - Length 1 second to 60 minutes; max 4 GB; min width 250 px [S9].
-- Primary text 125 characters; up to 30 hashtags [S9].
+- Primary text 125 characters; up to 30 hashtags, a ceiling [S9].
 - No edit lists or special boxes in the container [S9].
 
 ## Instagram Stories ads
