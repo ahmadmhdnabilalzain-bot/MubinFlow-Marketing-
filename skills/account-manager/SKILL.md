@@ -125,6 +125,8 @@ Frameworks:
 - [Approvals and decision trail](frameworks/approvals-trail.md): read for SLAs.
 - [Working with the Project Manager](frameworks/working-with-pm.md): read when
   client versus timeline ownership is unclear.
+- [Bilingual memo](frameworks/bilingual-memo.md): read for an Arabic and
+  English decision memo or recap; a fixed template shape, not an artifact.
 - [Estimate and phase](frameworks/estimate-and-phase.md): read to size, price
   from hours or split work into phases.
 - [Account financials](frameworks/account-financials.md): read monthly for
@@ -137,8 +139,6 @@ Templates:
 - [work-request](templates/work-request.md): read to brief a client request.
 - [change-order](templates/change-order.md): read to change scope, price, dates.
 - [agency-recommendation](templates/agency-recommendation.md): read to write it.
-- [bilingual-memo](templates/bilingual-memo.md): read for an Arabic and
-  English decision memo or recap.
 
 Examples:
 - [Clinic weekly update](examples/client-update-sahaab.md): a `client-update`.

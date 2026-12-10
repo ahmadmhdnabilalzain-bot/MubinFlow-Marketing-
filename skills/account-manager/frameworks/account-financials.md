@@ -74,12 +74,13 @@ Managing Director; present with the data, in writing.
 
 ## Worked example: Daleel Home Care, April
 
-Fee AED 9,000 ex VAT (assumed for this example); hours 41; effective rate AED 220 against a
-card of AED 320: 31 per cent below, flag. Extras absorbed 9 hours
-(AED 2,880 at card). Media AED 18,000: at day 14 spent AED 10,800;
-pace = 10,800 / (18,000 x 14/30) = 129 per cent. Flag: capacity is the
-limit (see the plan), so ask to slow spend. Forecast: May fee 9,000,
-a pending change order (AED 3,200) at 50 per cent counted as 1,600.
+Fee AED 9,000 ex VAT (assumed for this example); hours 41; effective
+rate AED 220 against a card of AED 320: 31 per cent below, flag.
+Extras absorbed 9 hours (AED 2,880 at card). Media AED 18,000: at
+day 14 spent AED 10,800; pace = 10,800 / (18,000 x 14/30) = 129 per
+cent. Flag: capacity is the limit (see the plan), so ask to slow
+spend. Forecast: May fee 9,000; a pending change order (AED 3,200)
+at 50 per cent counts as 1,600.
 
 ## Failure modes
 

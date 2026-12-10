@@ -1,4 +1,4 @@
-# Template: bilingual decision memo (Arabic and English)
+# Framework: bilingual decision memo (Arabic and English)
 
 A one-page memo that asks a client for a decision, written in English
 and formal Modern Standard Arabic with identical figures. Use for a

@@ -18,6 +18,7 @@ skills:
   - "../../skills/gcc-markets"
   - "../../skills/industry-playbooks"
   - "../../skills/measurement"
+  - "../../skills/out-of-home"
   - "../../skills/platform-specs"
   - "../../skills/uae-market"
 tools:
