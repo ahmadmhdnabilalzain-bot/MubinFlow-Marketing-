@@ -35,7 +35,8 @@ export type RightsGateUse = z.infer<typeof Use>;
 const SCHEME_OF: Record<string, string> = {
   AE: "uae-advertiser-permit", SA: "saudi-mawthooq" };
 
-function judge(id: string, records: RightsRecord[], use: RightsUse): RightsFinding[] {
+function judge(id: string, records: RightsRecord[],
+  use: RightsUse): RightsFinding[] {
   const mine = records.filter((r) => r.subjectId === id);
   const f = (code: string, severity: RightsFinding["severity"],
     message: string): RightsFinding => ({ code, severity, subjectId: id,
