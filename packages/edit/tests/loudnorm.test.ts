@@ -33,6 +33,9 @@ describe("loudness set at export", () => {
       const now = await loudnessOf(f);
       expect(Math.abs(now!.integrated - T.targetLufs)).toBeLessThan(1);
       expect(now!.truePeak).toBeLessThanOrEqual(T.maxTruePeakDb);
+      expect(n!.passes.length).toBeGreaterThanOrEqual(1);
+      expect(n!.passes.length).toBeLessThanOrEqual(8);
+      expect(n!.afterTruePeakDb).toBeLessThanOrEqual(T.maxTruePeakDb);
       expect(n!.afterLufs).toBeCloseTo(now!.integrated, 1);
     }, 60000);
   }
