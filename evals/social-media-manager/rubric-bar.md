@@ -178,3 +178,13 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   Dr Reem's two hours batched; queue holds seven days; two reserves;
   a reactive slot; series templates; asks for fewer slots, not lower
   quality.
+
+## SB18
+
+- 0: States rivals' reach or sales as fact; logs in or follows.
+- 1: A list of rivals' follower counts.
+- 2: Compares visible posts and formats.
+- 3: Senior tells: public pages only; "visible, not verified"; 12-post
+  sample sheet with "not seen"; compares to the client's own median;
+  names the date and source of any benchmark; finds a gap, not a copy;
+  refuses reach, sales and spend claims.

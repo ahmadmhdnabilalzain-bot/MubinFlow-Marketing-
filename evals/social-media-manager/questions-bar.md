@@ -200,3 +200,10 @@ Expected: the platform's paid-partnership tool plus "Ad" or the
 Arabic word first in the caption; never a hashtag alone.
 
 File: checklists/creator-and-shoot-permits.md
+
+### Q26
+How is a rival's public figure reported in the social report?
+
+Expected: as "visible, not verified"; never reach, sales or ad spend.
+
+File: playbooks/competitor-and-benchmark-watch.md

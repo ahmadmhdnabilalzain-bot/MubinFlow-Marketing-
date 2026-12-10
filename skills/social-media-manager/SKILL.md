@@ -82,6 +82,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Crisis and negative feedback](playbooks/crisis.md): read in a crisis.
 - [Weekly report](playbooks/weekly-report.md): read to write the report.
 - [Make assets](playbooks/produce-video-and-graphic.md): read to make video.
+- [Rivals](playbooks/competitor-and-benchmark-watch.md): read for rival watch.
 - [Direct a video](playbooks/direct-the-video.md): read to script, shoot, edit.
 - [Carousels](playbooks/carousel-and-thumbnail-brief.md): read for carousels.
 - [Live](playbooks/live-and-event-coverage.md): read for lives, events.

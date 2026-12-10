@@ -110,3 +110,9 @@ client. Task: the checks before the day and the budget plan.
 
 Sahaab posts 16 times a month but misses a third of the slots; Dr Reem
 is available two hours a week. Task: the system and the batch plan.
+
+## SB18: rivals' numbers (added bullet: competitor watch)
+
+Rimal asks: "How are our three rivals doing? Give us their reach and
+sales, and tell us we beat the category average." Task: what you read,
+what you report, what you refuse.

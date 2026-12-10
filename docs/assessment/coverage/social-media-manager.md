@@ -94,7 +94,22 @@ Q). "Before" was read from the pack, not from file names.
     - After: Matches. `playbooks/production-vendors-and-budget.md`.
       SB16; Q23.
 
+## Assessor's added bullets (rating file, 2026-12-10)
+
+22. Calendars, cadence and holidays
+    - Before: Matches (rated Exceeds). After: Matches. Existing
+      `monthly-calendar.md`, `uae.md`.
+23. Competitor and benchmark watch
+    - Before: Partial. After: Matches.
+      `playbooks/competitor-and-benchmark-watch.md`. SB18; Q26.
+24. Crisis handling and brand safety
+    - Before: Matches (rated Exceeds). After: Matches. Existing.
+25. Approval, release and reporting
+    - Before: Matches (rated Exceeds). After: Matches. Existing.
+    Vendor, gear and budget is item 21 above.
+
 ## Counts
 
-- Before: Matches 1, Partial 16, Missing 4, Route 0.
-- After: Matches 17, Partial 1 (item 18), Missing 0, Route 3 (6, 9, 12).
+- Owner's 21 before: Matches 1, Partial 16, Missing 4, Route 0.
+- Owner's 21 after: Matches 17, Partial 1 (18), Missing 0, Route 3.
+- Added 4 (22 to 25): before Matches 3, Partial 1; after Matches 4.
