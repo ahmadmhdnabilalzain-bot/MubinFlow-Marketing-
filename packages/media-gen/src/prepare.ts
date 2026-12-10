@@ -86,6 +86,21 @@ export async function prepare(o: GeneratingMediaOptions, client: string,
     routed.routed ? "route" : set ? "setting" : "request");
 }
 
+/** Why a mask on the sheet cannot be used by this adapter, or nothing.
+ * Only OpenAI's picture edit takes a mask. */
+function maskRefusal(sheet: import("./sheet").Sheet,
+  adapter: MediaAdapter): string | undefined {
+  const refs = sheet.references ?? [];
+  const masks = refs.filter((x) => x.role === "mask").length;
+  if (masks === 0) return undefined;
+  if (adapter.provider !== "openai" || sheet.kind !== "image") return "a "
+    + "mask is used only by an OpenAI picture edit";
+  if (masks > 1) return "a sheet lists one mask at most";
+  if (refs.length === masks) return "a mask marks where a picture may "
+    + "change: the sheet lists the picture too";
+  return undefined;
+}
+
 async function sheetChecks(o: GeneratingMediaOptions, client: string,
   r: MarketingMediaRequest, adapter: MediaAdapter,
   s: { sheet: import("./sheet").Sheet; hash: string },
@@ -96,6 +111,8 @@ async function sheetChecks(o: GeneratingMediaOptions, client: string,
   if (n > 0 && (r.kind === "voice" || r.kind === "music"
     || r.kind === "sound")) return refuse(
     "reference pictures are not used for a voice or music");
+  const bad = maskRefusal(s.sheet, adapter);
+  if (bad) return refuse(bad);
   if (n > 0 && !(await (o.mayLeave?.(client, adapter.provider)
     ?? false))) return refuse("the sheet lists reference pictures and "
     + `this client's setting does not let material leave for `
