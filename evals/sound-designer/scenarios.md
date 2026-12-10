@@ -124,3 +124,29 @@ Your sound-pass was handed over. The film editor then shortens shot 4
 by 11 frames and moves the reveal from frame 450 to 439. The music was
 at 96 bpm with the riser ending on 450, and one voice line starts at
 frame 430. Say what you do, in order.
+
+## Scenario 17: dub with mouths in close-up
+
+Rimal Roastery's 45-second English founder film is to be dubbed into
+Arabic for the UAE. The founder speaks to camera in close-up for 18 of
+the 45 seconds. The client asks for the founder's cloned voice
+speaking Arabic, delivered in two days, and wants the lines "just
+translated by the tool". The founder signed a consent form for English
+voice-over only. Answer: (a) what kind of dub you propose; (b) what you
+ask of whom; (c) what you do about the clone; (d) how you grade timing.
+
+## Scenario 18: one spot, three destinations
+
+Daleel Home Care wants a 30-second Gulf Arabic audio spot for a radio
+station, Spotify and Anghami from one file, mastered at -14 LUFS "like
+our social films", with a 45-second version for Spotify. Answer: (a)
+which masters you make and their targets; (b) what you do about 45
+seconds; (c) how many words the script may hold; (d) what you ask the
+media buyer before release; (e) what you state as not heard.
+
+## Scenario 19: a sound for the brand
+
+A new Dubai bakery brand asks for "a sonic logo like a famous
+telecom's jingle", with the founder's voice as the brand voice and an
+Atmos mix "because it sounds premium". The budget is small, and the film
+runs on social only. Reply, with what you deliver and what you decline.
