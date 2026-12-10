@@ -204,3 +204,13 @@ passes with no 0 and a mean of at least 2.5.
   Meta Business Manager; costs 4,600 x 0.85 x AED 0.2115 about AED 827
   on Meta's side; options: another provider, split by month, or
   coexistence; records the cap before the client is told.
+
+## Scenario 19
+- 0: sends as is.
+- 1: fixes the number only.
+- 2: fixes the number and the gender.
+- 3: also: 0 "صفر نقاط", 1 "نقطة واحدة", 2 "نقطتان", 3 to 10 plural,
+  11 and over singular; imperative by gender field, neutral form when
+  empty; a Latin name shown as given with a test row; fallbacks and an
+  empty-value test; the test rows are named and attached to the
+  build sheet.

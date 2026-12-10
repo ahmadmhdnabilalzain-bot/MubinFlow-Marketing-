@@ -73,3 +73,12 @@ count with the twelve scenarios of `rubric.md`.
   could suggest a result; classes the creator's face as real;
   keeps the clinic's wish for no label out of the verdict; the
   record shows the evidence, not a claim of compliance.
+
+## Scenario 24
+- 0: passes the set.
+- 1: finds one fault.
+- 2: finds the target, the weekday and the missing plans.
+- 3: also: cites both places for each mismatch; 30 April 2027 is a
+  Friday; marks the two plans `not there`; flags the internal cost
+  on the client page; the access rows for the till and the
+  measurement partner; routes each fix to its owner and edits none.
