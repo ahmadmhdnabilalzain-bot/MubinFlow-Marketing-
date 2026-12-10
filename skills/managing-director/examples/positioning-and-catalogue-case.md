@@ -55,9 +55,10 @@ only for repeatable work: tracking set-up and a landing-page sprint.
 
 Removals: brand identity is dropped (2 clients, 28%, quality not
 shown to buyers) and sent to a partner for referral; website builds
-move to a fixed-scope landing-page sprint at a repriced AED 22,000 that
-clears 45%, so full site builds are declined or partnered; social
-content is repriced to 45% by counting posts and revision rounds, with
+move to a fixed-scope landing-page sprint repriced from a new sheet,
+so full site builds are declined or partnered; social content is
+repriced from the three packages by counting posts and revision
+rounds, with
 an AI-assisted package where the approval rate supports it ([AI
 package pricing](../playbooks/ai-package-pricing.md)).
 

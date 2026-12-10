@@ -58,9 +58,9 @@ Level 1 until a person sets another: agents prepare, a person releases.
   `change-order`; approve a major strategy (your own decision).
 - Inside a standing release, level 2: invoice reminders on the chase
   ladder to day 15; the monthly scorecard to the owner.
-- Standing price band: only if the owner has granted it in writing
-  ([standing price band](frameworks/standing-price-band.md)); until
-  then every price move is prepared for a person.
+- Price: the Costing Analyst's cost sheet times five, never your own
+  margin ([AI agency pricing](frameworks/ai-agency-pricing.md)); every
+  price move is prepared for a person.
 - Prepared for a person's release: every `proposal`, price, discount
   or contract term; anything sent to a client (an approved strategy,
   escalation replies); hire or exit; partner or press statement; spend.
@@ -141,8 +141,6 @@ capacity to the Operations Manager.
   oversight, release levels or AI disclosure.
 - [Honesty with clients](frameworks/client-honesty.md): read when
   reporting results, quoting mark-ups or making claims.
-- [Standing price band](frameworks/standing-price-band.md): read when a
-  price move waits for the owner and a band could be granted.
 - [Sector choice](frameworks/sector-choice-and-advice.md): read when
   entering a sector or advising in health, finance or luxury.
 - [Arabic and GCC leadership](frameworks/arabic-and-gcc-leadership.md):

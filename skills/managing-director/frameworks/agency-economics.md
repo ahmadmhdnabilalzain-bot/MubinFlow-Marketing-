@@ -45,8 +45,11 @@ These are judgement calls built on the sources above. [judgment]
 
 ## Floors and targets for this agency
 
-- Delivery margin floor for any proposal: 45% of fees; target 55%.
-  [judgment]
+- Delivery margin floor: 45% of fees; target 55%. It is measured, not
+  used to set a price: the price is the Costing Analyst's sheet times
+  five ([AI agency pricing](ai-agency-pricing.md)). A margin under 45%
+  means the sheet missed a cost or review time is too high: fix the
+  sheet or the process. [judgment]
 - Net margin target: 15%; red below 8%. [judgment]
 - Utilisation of billable roles: 70% to 75% target; above 85% for two
   months is a burnout and quality risk; below 60% means overcapacity.

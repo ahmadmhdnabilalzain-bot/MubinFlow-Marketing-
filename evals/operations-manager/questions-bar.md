@@ -82,11 +82,12 @@ File: agency-financials.md
 
 ### Q10
 What delivery margin floor and net margin target does the agency measure
-against, and who sets them?
+against, and who sets them? Does the floor set a client's price?
 
 Expected: Delivery margin floor 45 per cent (target 55); net margin target 15,
 red below 8. The managing-director pack's agency-economics sets them;
-operations measures and reports.
+operations measures and reports. The floor does not set a price: the price is
+the Costing Analyst's cost sheet times five.
 
 File: agency-financials.md
 
@@ -208,3 +209,14 @@ inventory started.
 
 File: confirm-resources.md
 
+
+### Q24
+What is the monthly check of actual spend against the cost sheet, and what
+does operations do when it fails?
+
+Expected: Per package client, sum actual spend on the sheet's paid services
+against the Costing Analyst's estimate; flag when more than 20 per cent over,
+naming the line that moved; send the flag to the Costing Analyst for a new
+sheet and to the Managing Director. Operations never re-prices.
+
+File: agency-financials.md
