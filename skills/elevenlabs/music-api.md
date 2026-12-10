@@ -17,8 +17,9 @@ plans, audio reference and inpainting [S4][S1].
 - `prompt`: plain text. Cannot be used with `composition_plan` [S5].
 - `composition_plan`: structured plan. Cannot be used with `prompt` [S5].
 - `music_length_ms`: only with `prompt`. The reference allows 3,000 to
-  600,000 ms; the overview and pricing say 5 minutes maximum. If omitted
-  the model chooses a length [S5][S4][S11]. Plan to 300,000 ms.
+  600,000 ms; the overview and pricing say 5 minutes maximum; the plan
+  guide says 10 minutes. If omitted the model chooses a length
+  [S5][S4][S11][S30]. Plan to 300,000 ms.
 - `model_id`: `music_v1`, `music_v2`, `music_v2_5` [S5].
 - `seed`: cannot be combined with `prompt`; reproducibility is not
   guaranteed and may change across system updates [S5].
@@ -71,8 +72,28 @@ Generation chunk:
 Audio-reference chunk: a `song_id` (found in the response headers when a
 song is generated) and a `range` in ms [S5].
 
+Limits from the plan guide [S30]: up to 30 chunks; total 3 seconds to
+10 minutes; each chunk 3 to 120 seconds; up to 50 positive and 50
+negative styles a chunk. Styles must be in English; lyrics can be in
+any language. Phonetic sounds go in parentheses: `(ooh)`. Short inline
+cues go in curly braces: `{guitar solo}`. A vocal style for the whole
+chunk belongs in `positive_styles`, not in brackets inside the text.
+Copyrighted content in styles returns a `bad_composition_plan` error
+with a suggested alternative [S30]. Generate a first plan from a prompt
+with the plan endpoint (`POST /v1/music/plan`), edit it, then compose
+[S30][S29].
+
 A `music_v1` plan is a different shape (global positive and negative
 styles and sections) and errors on other models [S5]. Never mix shapes.
+
+## Other music endpoints
+
+The retention page lists: `POST /v1/music/stream`, `/v1/music/detailed`
+and its stream, `/v1/music/plan`, `/v1/music/stem-separation`,
+`/v1/music/video-to-music`, `/v1/music/upload` and the finetunes
+endpoints [S29]. Their parameters were not read for this pack
+[unverified]. In zero-retention mode, `store_for_inpainting=true` is
+rejected, and upload and finetunes are not eligible [S29].
 
 ## Audio reference, finetunes, inpainting
 

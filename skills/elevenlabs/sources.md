@@ -245,3 +245,30 @@ date shown.
 - retrieved: 2026-12-10
 - tier: P
 - supports: release dates, v4 launch, limit change, SFX v3, pricing change
+
+## S28
+- title: How to choose the right model
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/eleven-api/choosing-the-right-model
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: model choice by requirement and use case
+
+## S29
+- title: Zero Retention Mode (Enterprise)
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: retention, eligible endpoints, deletion, backups
+
+## S30
+- title: Composition plans
+- publisher: ElevenLabs Documentation
+- url: https://elevenlabs.io/docs/eleven-api/guides/how-to/music/composition-plans
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: plan structure, limits, lyrics format, plan endpoint

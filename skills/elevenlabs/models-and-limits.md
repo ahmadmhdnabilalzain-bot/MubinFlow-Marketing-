@@ -77,6 +77,9 @@ re-test a use case now and then [S10].
 
 ## Choosing a model (rules)
 
+The platform's own guide picks `eleven_v4` for quality and content
+creation and `eleven_v4_turbo` for low latency [S28]. For marketing:
+
 1. Finished marketing voice-over, any language it covers: `eleven_v4`.
    Re-test when a voice sounded better on v3, because v4 clones sound
    different from their v3 versions [S10].

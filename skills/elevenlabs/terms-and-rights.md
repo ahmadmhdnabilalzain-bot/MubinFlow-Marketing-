@@ -25,8 +25,14 @@ and disclosure. The terms pages were last updated 2026-10-09 [S13][S14]
   your voice on its own without permission [S13].
 - An account holder can opt out of training use in the Data use menu of
   Terms and Privacy; the opt-out does not undo earlier use [S13].
-- Zero-retention mode (`enable_logging=false`) is for enterprise
-  customers [S2].
+- Zero-retention mode (`enable_logging=false`) is for select enterprise
+  customers and may be refused for high-risk uses; it covers speech,
+  dialogue, voice changer, transcription, alignment, sound effects and
+  music generation, but not voice cloning, finetunes, dubbing or the
+  web app [S2][S29].
+- Without it, history is kept; generations can be deleted through the
+  API, though debugging and moderation logs may keep related data, and
+  backups hold deleted items for up to 30 days [S29].
 - Rule: never put a client's confidential text, a person's private
   details or recordings of a real person into any request without that
   client's written agreement; for sensitive work, use a workspace with
