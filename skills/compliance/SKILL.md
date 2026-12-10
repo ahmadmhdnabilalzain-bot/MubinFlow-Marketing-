@@ -103,11 +103,11 @@ Sector rules:
 - [Restricted categories](restricted-categories.md) and
   [adjacent ones](restricted-categories-more.md): read for alcohol,
   tobacco, vaping, betting, gaming licences, pork, weapons, CBD, hotels.
-- [Changes and new areas](changes-and-new-areas.md): read for
-  [ads in AI answers](ads-in-ai-answers.md),
+- New areas: [ads in AI answers](ads-in-ai-answers.md),
   [outdoor permits](outdoor-and-site-permits.md),
   [Gulf markets](gulf-markets.md), [permit chain](permit-chain-check.md)
-  and [change watch](change-watch.md).
+  and [change watch](change-watch.md): read for AI-answer buys, outdoor,
+  Gulf creators, sign-off before release, and dated rule changes.
 
 Rights, platforms and technology:
 

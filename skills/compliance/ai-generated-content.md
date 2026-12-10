@@ -204,6 +204,16 @@ Provenance standards (what a file can carry)
   every edit that they survived. A credential is a signal, not a
   disclosure to the viewer, and its absence proves nothing.
 
+Invisible marks are not labels (gemini pack, `synthid.md`, 2026-12-10
+read on the integration branch; Google's SynthID pages not re-opened
+here [unverified])
+- Google's SynthID watermark is invisible. A visible AI label is a
+  separate duty; never describe a mark as a label.
+- No API call detects SynthID. A person checks a file in Google's
+  SynthID Detector portal or the Gemini app; record who checked, when,
+  which file and the result. "Not found" never proves a file is real.
+- Keep the original file and the generation record as provenance.
+
 The agency labels first. Platform labels are the second layer.
 1. Decide the label from section 3 before upload, for every piece.
 2. Put the visible label on the asset, or in the caption, as the
