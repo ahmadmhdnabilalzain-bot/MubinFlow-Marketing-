@@ -1,9 +1,10 @@
 # Benchmark: pizzahutuae
 
 Public reference account (LEDGER 4cp), not a client. Read 10 December
-2026 from public data; 8 reels and 8 posts watched (top 4 by
-engagement and 4 recent of each). Counts are public Instagram plays
-and likes, not reach, saves or shares.
+2026 from public data; all 36 pulled pieces watched, each one opened.
+Every piece has its own record in pizzahutuae-pieces.md and the next
+parts; raw answers and data are in raw/pizzahutuae/. Counts are
+public Instagram plays and likes, not reach, saves or shares.
 
 ## Account facts
 
@@ -82,36 +83,57 @@ and likes, not reach, saves or shares.
 ## What the app must be able to make
 
 - Offer post with price hook in Arabic and English, terms visible. Agent and
-  tool: graphic-designer, copywriter, arabic-editor, compliance for terms.
+  tool: graphic-designer, copywriter, arabic-editor; compliance for terms.
   Verdict: Can today.
-- Cheese-pull and dip macro, 5 to 8 seconds. Agent and tool:
-  generation-specialist, Seedance 2.5 from a real product still. Verdict:
-  Close (real food texture needs a review pass).
-- Meme and game-interface parody single. Agent and tool: graphic-designer, GPT
-  Image 2.6, copywriter. Verdict: Can today.
-- Giant box or festival illustration, flat vector style. Agent and tool:
-  graphic-designer, Nano Banana 2.1. Verdict: Can today.
-- Epic trailer piece with fantasy VFX and a score. Agent and tool:
-  generation-specialist, Seedance 2.5, sound-designer, compositor. Verdict:
-  Close (VFX look is generable; IP such as a famous ring needs clearing).
-- Arabic voice-over for a price film, Gulf delivery. Agent and tool:
-  sound-designer, ElevenLabs voice. Verdict: Can today.
-- Burned-in bilingual subtitles and bold Arabic price type. Agent and tool:
+- Meme and game-interface parody single. Agent and tool: graphic-designer on
+  GPT Image 2.6, copywriter. Verdict: Can today.
+- Giant box or National Day illustration in flat vector style. Agent and tool:
+  graphic-designer on Nano Banana 2.1. Verdict: Can today.
+- Bold Arabic price type and burned-in bilingual subtitles. Agent and tool:
   arabic-editor, film-editor with a real font. Verdict: Can today.
-- Creator in a car explaining savings, real eating. Agent and tool: none;
-  needs a real creator. Verdict: Gap (real person, real food).
-- Solo-date story with a diner on camera. Agent and tool:
-  generation-specialist with a consented face, or a creator. Verdict: Gap
-  (realism and consent).
-- Contest film with a real prize and entry steps. Agent and tool: film-editor,
-  copywriter, compliance. Verdict: Close (rules and consent are a person's
-  job).
+- Gulf Arabic voice-over for a price film. Agent and tool: sound-designer on
+  ElevenLabs. Verdict: Close (Gulf delivery needs a native review).
+- Cheese-pull and dip macro, 5 to 8 seconds. Agent and tool:
+  generation-specialist on Seedance 2.5 from the real product still. Verdict:
+  Close (real food texture needs a review pass).
+- Epic trailer piece with fantasy VFX and an orchestral score. Agent and tool:
+  generation-specialist on Seedance 2.5, sound-designer, compositor. Verdict:
+  Close (the look is generable; a famous franchise needs an IP check).
+- Creator in a car explaining a savings offer with real eating. Agent and
+  tool: generation-specialist with an invented presenter, ElevenLabs Arabic
+  voice. Verdict: Gap (spoken Arabic on camera, eating and a phone screen in
+  hand).
+- Solo-date story: a woman dining alone with word-by-word captions. Agent and
+  tool: generation-specialist, film-editor. Verdict: Close (silent or
+  voice-over only; spoken lines are a Gap).
+- Contest film with real prize, steps and QR code. Agent and tool:
+  film-editor, copywriter, compliance. Verdict: Close (rules and the real
+  prize come from the client).
 
-## What generation cannot replace
+## People as AI characters (owner, 4cq)
 
-The top reels are creator-led: a real person in a real car or
-restaurant, with an Arabic voice and real eating. Pasta, pizza
-close-ups and graphic offers can be composed from real product
-photos; the presenter and the tasting cannot. Contest films need the
-real prize, rules and a legal and compliance check before anything
-goes out.
+Pieces with people: a creator in a car, a solo diner, a presenter with
+a contest, staff briefly, a young man holding a pizza, hands with
+food. All are judged as made with AI characters.
+
+- Face and identity: one presenter per film; the same face across
+  car, restaurant and phone shots needs one character still.
+- Hands: opening boxes, pulling cheese, dipping bread, holding a phone
+  and a QR code. The hardest part; keep them to short shots.
+- Body and motion: sitting, eating, walking in a restaurant; eating
+  motion (chewing, cheese strings) is a known weak spot.
+- Lip-sync: the car savings reel and the contest film are spoken to
+  camera, in Arabic and English. Arabic speech is the weakest
+  route; use voice-over with the character not speaking where possible.
+- Continuity: uniform, car interior, restaurant set across shots.
+
+Verdict: Close for voice-over films; Gap for spoken Arabic on camera
+and real eating until a bench test passes.
+
+## What still needs the client's real product or venue
+
+The real pizza, pasta meals, boxes, price terms, the app screen and
+the QR code must come from the client. A real Pizza Hut restaurant
+set and a real prize for a contest are the client's; an invented set
+can stand in for the shop. Offers and contest terms need compliance
+review before anything goes out.

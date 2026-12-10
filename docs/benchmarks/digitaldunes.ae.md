@@ -1,11 +1,11 @@
 # Benchmark: digitaldunes.ae
 
 Public reference account (LEDGER 4cp), not a client: a small marketing
-agency in the UAE. Read 10 December 2026 from public data; 8 reels
-and 4 of 8 posts watched. The other four posts (three recent, one
-top-four) were not viewed because the Gemini prepaid balance ran out
-mid-run; they are not guessed here. Counts are public Instagram
-plays and likes, not reach, saves or shares.
+agency in the UAE. Read 10 December 2026 from public data; all 38 pulled
+pieces watched, each one opened.
+Every piece has its own record in digitaldunes.ae-pieces.md and the
+next parts; raw answers and data are in raw/digitaldunes.ae/. Counts
+are public Instagram plays and likes, not reach, saves or shares.
 
 ## Account facts
 
@@ -85,37 +85,53 @@ plays and likes, not reach, saves or shares.
 
 ## What the app must be able to make
 
-- Agency showreel with kinetic type synced to a beat drop. Agent and tool:
-  film-editor, motion-design, sound-designer for the beat. Verdict: Can today.
-- Proof grid of client work and logos (50+ brands). Agent and tool:
-  motion-design, compositor; needs client permission. Verdict: Can today.
-- Flat 2D explainer with cut-out assets and an animated car. Agent and tool:
-  motion-design, graphic-designer, Seedance 2.5 for the car loop. Verdict: Can
+- Curiosity-gap carousel (apology hook, contrarian claims) with a portfolio.
+  Agent and tool: copywriter, graphic-designer. Verdict: Can today.
+- AI luxury image carousel with the prompt printed on the slide. Agent and
+  tool: graphic-designer on GPT Image 2.6 or Nano Banana 2.1. Verdict: Can
   today.
-- Curiosity-gap carousel (apology, contrarian claims). Agent and tool:
-  copywriter, graphic-designer. Verdict: Can today.
-- AI luxury image carousel with the prompt shown. Agent and tool:
-  graphic-designer, GPT Image 2.6 or Nano Banana 2.1. Verdict: Can today.
-- Talking-head lesson with a clone effect. Agent and tool:
-  generation-specialist with a consented face, or film-editor on real footage.
-  Verdict: Close (clones and snap cuts are an edit; the host must be filmed).
-- Hospitality reels: slow-motion pours, macro coffee. Agent and tool:
-  generation-specialist, Seedance 2.5 from a venue still; colourist. Verdict:
-  Close (real venue and drink need review).
-- Live-event reels: stage, audience, crew. Agent and tool: none; needs filming
-  at the event. Verdict: Gap (real filming).
+- Agency showreel with kinetic type synced to a beat drop and a proof grid of
+  logos. Agent and tool: film-editor, motion-design, sound-designer; client
+  logos need permission. Verdict: Can today.
+- Flat 2D explainer with cut-out assets and an animated car. Agent and tool:
+  motion-design, graphic-designer, compositor. Verdict: Can today.
 - Long argued captions with five hashtags and a DM call to action. Agent and
   tool: copywriter. Verdict: Can today.
+- Talking-head lesson with a snap cut and a clone effect. Agent and tool:
+  generation-specialist with an invented host, ElevenLabs voice, compositor.
+  Verdict: Close (spoken English on camera; the clone is a composite).
+- Hospitality reels: slow-motion pours, macro coffee, plated food. Agent and
+  tool: generation-specialist on Seedance 2.5 from a venue still; colourist.
+  Verdict: Close (liquids and flame need a review pass).
+- Live-event reels: stage, audience, crew, a comedian's joke. Agent and tool:
+  generation-specialist, film-editor. Verdict: Gap (a real event, real audio
+  and real laughter).
 - Arabic and Qatar or Morocco versions of the same pieces. Agent and tool:
   arabic-editor, copywriter, gcc-markets. Verdict: Close (the account has
   none; the app can add them).
 
-## What generation cannot replace
+## People as AI characters (owner, 4cq)
 
-The venue and event reels (bartending, coffee, a comedy night) are
-client footage and must be filmed. The showreel structure, the
-carousels, the kinetic type and the 2D explainer are all within
-reach. This account is small and irregular, so it sets a modest
-production bar but a high strategy bar: a clear point of view per
-post and a proof grid. Client logos need the client's written
-permission.
+Pieces with people: a woman explaining visual hooks with clones, diners
+and bartenders in hospitality reels, a performer and audience, a
+comedian on stage. All are judged as made with AI characters.
+
+- Face and identity: one host through a talking lesson; clones are the
+  same face repeated, which suits a generated character.
+- Hands: bartender pours, hands on a typewriter, cups; short shots.
+- Body and motion: bowing, pouring, driving a 2D car; fine in short
+  shots.
+- Lip-sync: the lesson is spoken to camera in English; the comedy and
+  event reels depend on real audio.
+- Continuity: the same host and set across the lesson; venue pieces
+  need a real place to be credible.
+
+Verdict: Close for a presenter lesson; Gap for live-event and
+comedy reels.
+
+## What still needs the client's real product or venue
+
+Client logos, venue and event footage are the clients'. The agency's
+own showreel needs the real client work and written permission to show
+it. A comedian or a live audience cannot be invented credibly for a
+real event record.

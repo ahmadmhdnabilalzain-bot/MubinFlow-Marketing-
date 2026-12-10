@@ -45,30 +45,33 @@ explainers can be generated or composited from a real product photo.
 
 ## Top five capability gaps for the sector
 
-1. Real people on camera (creators, baristas, presenters): the
-   best food reels rely on them. The app can edit and finish client
-   footage but cannot replace it; a generated face needs consent
-   and a realism review. Close it with a creator or staff filming
-   brief and a consented-likeness route in generation-specialist.
+Verdicts follow the launch gate (LEDGER 4cq): "Can today" only where a
+named tool and agent make it at that quality now. People are judged as
+AI characters the client accepts (4cq).
+
+1. A cast of AI characters that holds: face, hands, body, motion,
+   lip-sync and continuity across 10 to 40 shots (Starbucks anthem,
+   Costa staff reels, Pizza Hut presenters). One invented lead in
+   voice-over reels is Close; spoken multi-person and Arabic-on-camera
+   scenes are a Gap until a bench test passes. Close it with a
+   character still reused as the start image in 8 to 12 second shots.
 2. Trend audio and licensed music: reels ride trend songs the app
-   cannot clear. Close it with a music rule (library or generated
-   music from ElevenLabs) and a timed list of clearable sounds.
-3. A mascot that stays the same across clips (Papa John's): the
-   Seedance 2.5 pack warns of drift after about 15 seconds. Close it
-   with a character sheet, fixed references and short shots; a
-   Blender rig for a stable cast.
+   cannot clear. Close it with an original-music rule from ElevenLabs
+   and a timed list of what can be cleared.
+3. A mascot that stays the same across clips (Papa John's 3D cast, the
+   three best reels at 0.9 to 2.8m plays). Seedance 2.5 drifts after
+   about 15 seconds. Close it with one character sheet, short shots and
+   a Blender 5.3 rig.
 4. Real-food and real-object fidelity: cream, cheese pull, dips,
-   Arabic names on real cups. Models blur small text and food
-   physics. Close it with real-product references, compositing a
-   real cut-out, Arabic type laid with a real font, and a review
-   pass with the quality-reviewer.
-5. Speed on a meme or a day: the winners react the same week (a
-   game parody, a national-day offer, a seasonal drink). Close it
-   with a trend-analyst feed into a ready template set, so a 4:5
-   meme or a 9:16 offer ships in hours.
+   eating, Arabic names on held cups. Close it with the client's clean
+   packshots, compositing the real product, Arabic type in a real
+   font, and a quality-reviewer pass on every food shot.
+5. Speed on a meme or a dated moment (a game parody, National Day,
+   a seasonal drink). Close it with a trend-analyst feed into a ready
+   template set so a 4:5 meme or a 9:16 offer ships in hours.
 
 ## Run record
 
-Counts and costs are in the report to the lead session. No generation
-was made. Four digitaldunes.ae posts were not watched after the
-prepaid Gemini balance ran out; the files say so.
+All 182 pulled pieces were watched, one by one, each with its own
+record (<handle>-pieces.md). Raw answers, trimmed data and cost logs
+are under raw/<handle>/. No generation was made.

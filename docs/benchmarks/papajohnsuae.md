@@ -1,9 +1,10 @@
 # Benchmark: papajohnsuae
 
 Public reference account (LEDGER 4cp), not a client. Read 10 December
-2026 from public data; 8 reels and 8 posts watched (top 4 by
-engagement and 4 recent of each). Counts are public Instagram plays
-and likes, not reach, saves or shares.
+2026 from public data; all 36 pulled pieces watched, each one opened.
+Every piece has its own record in papajohnsuae-pieces.md and the next
+parts; raw answers and data are in raw/papajohnsuae/. Counts are
+public Instagram plays and likes, not reach, saves or shares.
 
 ## Account facts
 
@@ -77,38 +78,58 @@ and likes, not reach, saves or shares.
 
 ## What the app must be able to make
 
-- Recurring 3D mascot cast (pepper, garlic cup, pizza slice) held consistent
-  across clips. Agent and tool: generation-specialist: character sheet,
-  Seedance 2.5 with references; Blender for a fixed rig. Verdict: Close
-  (identity drifts past about 15 seconds; build from short shots).
-- Cinematic 3D scene: warehouse, chest, adventure light. Agent and tool:
-  generation-specialist, Seedance 2.5; Blender 5.3 for a fixed set. Verdict:
-  Close.
-- Mascot dialogue with distinct character voices and an evil laugh. Agent and
-  tool: sound-designer, ElevenLabs voices and effects. Verdict: Can today.
-- Orchestral adventure score and synthwave bed. Agent and tool:
-  sound-designer, ElevenLabs music. Verdict: Can today.
-- Genre parodies: villain, game, breaking news, whodunit. Agent and tool:
-  creative-director, copywriter, trend-analyst. Verdict: Can today.
-- On-screen game text, news ticker, evidence boxes. Agent and tool:
-  motion-design, compositor, studio composition. Verdict: Can today.
-- Chat and search-history mock-up stills and reels. Agent and tool:
-  graphic-designer, motion-design. Verdict: Can today.
-- ASMR bite and cheese pull on real food. Agent and tool: film-editor on real
-  footage; sound-designer for crunch. Verdict: Gap (needs a real pizza and a
-  real bite).
-- Arabic version of the same mascot films. Agent and tool: arabic-editor,
-  ElevenLabs Gulf voice, copywriter. Verdict: Close (the account has none; a
-  reference for a new market).
+- Chat, search-history and text-message mock-up stills and reels. Agent and
+  tool: graphic-designer, motion-design. Verdict: Can today.
+- On-screen game text, news ticker, evidence boxes, order-now end-card. Agent
+  and tool: motion-design, compositor. Verdict: Can today.
+- Meme and silhouette teaser stills with real food photo. Agent and tool:
+  graphic-designer with the real pizza photo, compositor. Verdict: Can today.
+- Mascot dialogue with distinct voices, evil laugh, effects. Agent and tool:
+  sound-designer on ElevenLabs voices and effects. Verdict: Can today.
+- Orchestral adventure score and synthwave bed. Agent and tool: sound-designer
+  on ElevenLabs music. Verdict: Close (original music; the mood is easy, a hit
+  score is not).
+- Recurring 3D mascot cast (pepper, garlic cup, pizza slice) held identical
+  across clips. Agent and tool: generation-specialist: one character sheet,
+  Seedance 2.5 with references in short shots; Blender 5.3 rig for a fixed
+  cast. Verdict: Close (identity drifts past about 15 seconds; the 3D look is
+  within reach).
+- Cinematic 3D scene: warehouse, treasure chest, adventure light. Agent and
+  tool: generation-specialist on Seedance 2.5; Blender 5.3 for a fixed set.
+  Verdict: Close.
+- ASMR bite and cheese pull on real food in a car. Agent and tool:
+  generation-specialist with an invented woman, sound-designer for crunch.
+  Verdict: Gap (eating motion, cheese physics and ASMR sound are not proven).
 - Franchise-style parodies of films and games. Agent and tool:
   creative-director, compliance. Verdict: Close (an IP check comes before any
   use).
+- Arabic version of the mascot films (the account has none). Agent and tool:
+  arabic-editor, ElevenLabs Gulf voice, copywriter. Verdict: Close (Arabic
+  speech needs a native review).
 
-## What generation cannot replace
+## People as AI characters (owner, 4cq)
 
-Almost nothing in the best reels needs a camera: they are 3D
-characters, sound and a clean story. That is the most generable
-sector standard in this unit. Two cautions: a recurring mascot needs
-one fixed character sheet so it stays the same across clips, and a
-real-food ASMR reel still needs a real pizza and a real bite.
-Anything that mimics a film or game franchise needs an IP check.
+Almost all Papa John's pieces are non-human: the cast is food mascots
+(a pepper, a garlic cup, a pizza slice) and animated customers, so
+the character test is about mascots rather than faces. Two pieces show
+real people: the car ASMR reel and a hand with a slice.
+
+- Face and identity (mascots): the same cast, same proportions and
+  colours in every clip; the biggest risk is drift in a series.
+- Hands: mascots have simple limbs, which is an advantage; human
+  hands appear only in the ASMR piece.
+- Body and motion: stylised walking, spinning chairs, game-style
+  actions; a strength of video models.
+- Lip-sync: mascots speak in short lines; cartoon mouths tolerate
+  loose sync better than a human face.
+- Continuity: set, props and voices across a 20 to 60 second story.
+
+Verdict: Close for the mascot films (the best reels in this sector);
+Gap for the human ASMR reel.
+
+## What still needs the client's real product or venue
+
+The mascot designs, the real pizza photos, the offer terms and the
+app are the client's. Everything else in the best reels is within
+reach of generation and 3D. A real pizza and a real bite are only
+needed for the ASMR format.

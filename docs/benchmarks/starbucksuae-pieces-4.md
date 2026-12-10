@@ -1,8 +1,152 @@
-# Pieces: starbucksuae (part 4 of 6)
+# Pieces: starbucksuae (part 4 of 8)
 
 One record per pulled piece, from a Gemini viewing of the public media.
 Full answers: raw/starbucksuae/gemini/<id>.md. "not visible" means the viewer
 could not tell. Counts are public likes, comments and plays.
+
+## DgUB4KcxuNl (reel, 2026-11-29)
+
+https://www.instagram.com/reel/DgUB4KcxuNl/
+- Counts: likes 119, comments 1, plays 37015, 10 s.
+- Caption start: We make the coffee.⁣ You make it Starbucks.⁣⁣ ⁣ ستاربكس
+  تبدأها.⁣ وإنت 
+- Format: Vertical short-form video, 9 seconds (00:00 to 00:09).
+- Hook: Close-up of two Starbucks iced drinks on a counter with a blurred
+  barista behind, paired with top text 'POV: The shopping trip doesn't
+  start...'.
+- Shots: Shot 1 (00:00-00:01): Eye-level close-up of two drinks on a counter,
+  static camera. Shot 2 (00:02): Medium shot following two women in a clothing
+  boutique, handheld move. Shot 3 (00:03-00:04): Medium close-up of a woman
+  pulling a garment from a bag, slight handheld tilt. Shot 4 (00:05-00:06):
+  Wide-angle medium shot of two women taking a selfie on a bench, slight
+  handheld move. Shot 5 (00:07-00:09): Static medium shot with foreground drinks
+  and blurred background, overlaid with logo.
+- Light: Soft, warm indoor artificial lighting from boutique shelves and
+  overhead fixtures.
+- Grade: Warm, slightly desaturated natural tones with rich greens and creams.
+- Texture: Clean digital video with shallow depth of field on close-ups and
+  natural skin and fabric textures.
+- People as AI characters: Two young women with dark hair; the first must
+  maintain her face, smile, denim jacket, and hand grip on a shopping bag and
+  clothes, while the second must maintain her face, sunglasses, cream suit, and
+  hand grip on a pink phone and Starbucks cup across shots.
+- Product: Opening close-up (00:00-00:01) of two iced Starbucks drinks with
+  names written on the cups, plus a foregrounded table shot (00:07-00:09) behind
+  the logo.
+- Set: Starts at a Starbucks counter, then moves to an upscale clothing boutique
+  with glass-enclosed racks, shoes, and a white bench.
+- Transitions: Hard cuts between shots, with a background blur transition into
+  the final branded end card.
+- Effects: Shallow depth of field, background blur on the end card, and subtle
+  wide-angle lens look in the selfie shot.
+- Graphics and type: Centered white sans-serif text at the top ('POV: The
+  shopping trip doesn't start...') and a centered white Starbucks logo with
+  stacked uppercase text at the end.
+- Captions: None; only the top POV hook text and end-card tagline appear.
+- Music: not visible
+- Voice: not visible
+- Sound effects and mix: not visible
+- Edit pace: Moderate pace with 5 shots across 9 seconds (approx. 5.5 cuts per
+  10s).
+- Ending and CTA: Blurred background with foreground drinks, centered Starbucks
+  logo, and tagline 'WE MAKE THE COFFEE. YOU MAKE IT STARBUCKS.'
+- Aspect: 9:16 vertical.
+- Language: Written English; spoken language not visible.
+- Cuts: about 5.
+
+## DgO4Pf_yfhQ (reel, 2026-11-27)
+
+https://www.instagram.com/reel/DgO4Pf_yfhQ/
+- Counts: likes 186, comments 7, plays 22482, 11 s.
+- Caption start: We make the coffee.⁣ You make it Starbucks.⁣⁣ ⁣ ستاربكس
+  تبدأها.⁣ وإنت 
+- Format: Vertical short-form social video, 10 seconds long.
+- Hook: Opens with two men debating over iced coffees on a couch, followed by a
+  split-screen introducing 'FAHAD' and 'KHALED'.
+- Shots: 1. Wide static shot of two men on a couch. 2. Split-screen close-ups of
+  Fahad and Khaled indoors. 3. Fast whip-pan of them walking onto a padel court.
+  4. Medium-wide shot touching rackets at the net. 5. Close-up of a racket
+  hitting a ball. 6. Close-up of the ball bouncing on the court. 7. Medium
+  close-up of a barista placing two coffees on a counter. 8. Medium close-up of
+  Khaled gesturing. 9. Wide shot back on the couch. 10. Blurred end card with
+  logo.
+- Light: Bright, natural outdoor daylight on the court and couch; soft, even
+  indoor lighting for the split-screen and barista shots.
+- Grade: Clean, natural commercial grade with vibrant blues on the padel court
+  and warm skin tones.
+- Texture: Crisp digital video with smooth surfaces, sharp focus on foreground
+  subjects, and shallow depth of field in close-ups.
+- People as AI characters: Fahad and Khaled must maintain consistent facial
+  hair, hairstyles, and outfits (white tee/shorts vs. grey tee/shorts with
+  towel) across indoor and outdoor shots, with natural hand gestures holding
+  cups, phone, and rackets.
+- Product: Two iced Starbucks coffees in clear plastic cups with green logos and
+  handwritten names ('Fahad' and 'Khaled') placed on a white counter, plus cups
+  held by the characters.
+- Set: Outdoor blue padel court with metal fencing and palm trees, a shaded
+  patio seating area with a couch and coffee table, and a Starbucks coffee shop
+  counter.
+- Transitions: Hard cuts synced to the beat, with a fast whip-pan into the court
+  walk-on.
+- Effects: Split-screen framing at 00:01 and heavy background blur on the 00:10
+  end card.
+- Graphics and type: White serif text overlays ('FAHAD', 'KHALED', 'One', 'Two
+  coffee orders', 'A whole lot of opinions') and the Starbucks logo with 'WE
+  MAKE THE COFFEE. YOU MAKE IT STARBUCKS.'
+- Captions: None.
+- Music: Upbeat, percussive hip-hop/pop beat with claps and a 'Come on!' vocal
+  sample, tightly synced to the cuts.
+- Voice: None.
+- Sound effects and mix: Padel ball hit, footsteps/ambient court sounds, and
+  rhythmic handclaps mixed cleanly under the music.
+- Edit pace: Fast-paced edit with approximately 9 cuts in 10 seconds.
+- Ending and CTA: Ends on a blurred shot of the two coffees with the Starbucks
+  logo and tagline 'WE MAKE THE COFFEE. YOU MAKE IT STARBUCKS.'
+- Aspect: 9:16 vertical.
+- Language: English written text; no spoken dialogue.
+- Cuts: about 9.
+
+## DgMhpE2B_CF (reel, 2026-11-26)
+
+https://www.instagram.com/reel/DgMhpE2B_CF/
+- Counts: likes 1815, comments 5, plays 2228703, 8 s.
+- Caption start: New drink alert! 🤩🍏⁣ ⁣ Your matcha just got a crumbly twist!
+  Meet ou
+- Format: Vertical short-form social video, 7 seconds long.
+- Hook: A person wearing green oven mitts grabs a freshly baked apple crumble
+  dish from a wooden counter surrounded by baking ingredients.
+- Shots: Shot 1 (00:00-00:07): High-angle medium close-up of a wooden counter,
+  static at first, followed by a subtle digital push-in at 00:05 when the drink
+  is placed.
+- Light: Warm, soft indoor overhead lighting casting gentle shadows on the
+  wooden surface.
+- Grade: Warm, natural tones with rich browns, red apples, and vibrant greens
+  from the matcha, oven mitts, and bowls.
+- Texture: Smooth dark wood grain, crumbly baked topping, glossy apple skins,
+  and frothy cream with fine spice dust.
+- People as AI characters: Only forearms and hands are visible; no face or body.
+  An AI character must maintain consistent skin tone, natural hand anatomy, and
+  smooth gripping motion when holding the green oven mitts and placing the cup.
+- Product: Hero shot of a clear Starbucks cup filled with iced matcha latte,
+  topped with white foam and crumble, centered on the wooden table.
+- Set: Home kitchen wooden countertop against a plain olive-beige wall, dressed
+  with apples, measuring spoons, and bowls.
+- Transitions: No cuts; continuous single-take action where the baking dish is
+  removed and replaced by the drink.
+- Effects: Subtle digital zoom-in starting around 00:05 to emphasize the
+  finished drink.
+- Graphics and type: Centered two-line title 'Iced Apple Crumble Matcha Latte'
+  in white serif text inside dark brown rounded boxes, appearing at 00:05.
+- Captions: None.
+- Music: not visible
+- Voice: not visible
+- Sound effects and mix: not visible
+- Edit pace: 0 cuts per 10 seconds (single continuous shot).
+- Ending and CTA: Ends on a close-up of the iced latte with its title on screen;
+  no explicit call to action.
+- Aspect: 9:16
+- Language: Written: English. Spoken: not visible.
+- Cuts: about 0.
 
 ## DgJyFCvxd2Q (reel, 2026-11-25)
 
@@ -106,182 +250,3 @@ https://www.instagram.com/reel/DgHYfJEgAA_/
 - Aspect: 9:16
 - Language: English
 - Cuts: about 19.
-
-## Df_beCfBT1e (reel, 2026-11-21)
-
-https://www.instagram.com/reel/Df_beCfBT1e/
-- Counts: likes 90, comments 2, plays 6560, 15 s.
-- Caption start: This is your sign to treat yourself to our delicious Black
-  Forest Cake
-- Format: Vertical short-form social video, 14 seconds long.
-- Hook: Cherries drop into a clear glass bowl on a red tablecloth while bold
-  white text animates in: 'CHERRIES IN EVERY BITE'.
-- Shots: 1. 00:00-00:14: Continuous static medium close-up at a slightly high
-  angle. Cherries drop into a bowl, a hand slides the bowl away, places a plate
-  of cake down, and spoons cherry topping onto it.
-- Light: Warm, soft studio lighting with out-of-focus bokeh fairy lights in the
-  dark background.
-- Grade: Rich, warm festive tones featuring deep reds, dark chocolate browns,
-  and crisp whites.
-- Texture: Glossy cherries, matte fabric tablecloth, creamy and crumbly cake
-  layers, ceramic plate and mug, and a metallic gold spoon.
-- People as AI characters: Only a hand is visible (face, body, and lip-sync not
-  visible). Must hold consistent fair skin, glossy red nail polish, and natural
-  motion when sliding the bowl, placing the plate, and spooning sauce.
-- Product: A slice of Black Forest cake with chocolate shavings and cherry
-  topping on a white scalloped plate, with a white Starbucks mug topped with
-  whipped cream in the background.
-- Set: Indoor tabletop studio set with a red tablecloth, a pine sprig, a dark
-  brown backdrop, and warm string lights.
-- Transitions: None; single continuous shot.
-- Effects: Subtle bokeh background lights.
-- Graphics and type: Bold white sans-serif text ('CHERRIES IN EVERY BITE', 'A
-  PURE CHOCOLATE BLISS', 'BLACK FOREST CAKE') animating in, plus the green
-  Starbucks logo fading in at the top.
-- Captions: None.
-- Music: Upbeat, cheerful pop-funk instrumental at a medium-fast tempo; text
-  animations loosely follow the rhythm.
-- Voice: None.
-- Sound effects and mix: Music-only mix with no audible foley or sound effects.
-- Edit pace: 0 cuts per 10 seconds.
-- Ending and CTA: Ends on the plated cake with 'BLACK FOREST CAKE' text and the
-  Starbucks logo; no explicit call to action.
-- Aspect: 9:16
-- Language: English (written only).
-- Cuts: about 0.
-
-## Df82w-OJU8u (reel, 2026-11-20)
-
-https://www.instagram.com/reel/Df82w-OJU8u/
-- Counts: likes 197, comments 4, plays 102238, 17 s.
-- Caption start: Just when you thought chocolate couldn't get any better 🤎⁣ ⁣
-  Say hell
-- Format: Vertical promotional video, 16 seconds long.
-- Hook: Starts with a blurred Starbucks logo over a barista steaming milk,
-  followed by a burst of steam clearing the frame.
-- Shots: 1. Medium shot, static, blurred barista with Starbucks logo overlay,
-  steam clears it. 2. Medium close-up, pan left, syrup pumps on counter. 3.
-  Close-up, static, barista pumping syrup into holiday cup. 4. High-angle,
-  static, barista's hand pointing at espresso machine. 5. Low-angle close-up,
-  static, espresso pouring into glass. 6. Close-up, static, espresso shot
-  finishing, barista grabs it. 7. High-angle medium close-up, static, barista
-  pouring espresso into cup. 8. Close-up, static, barista adding chocolate
-  whipped cream. 9. Close-up, static, barista dusting cocoa powder. 10. Medium
-  shot, static, barista smiling at camera. 11. Close-up, static, barista's hand
-  placing finished cup on counter, then walking away.
-- Light: Warm, indoor café lighting with soft overhead lights and some
-  backlighting creating bokeh.
-- Grade: Warm and inviting with rich browns, reds, and greens, typical of
-  holiday themes.
-- Texture: Smooth, creamy textures of the whipped mousse, glossy liquids, and
-  matte paper cup.
-- People as AI characters: One male barista with a beard, wearing a black
-  Starbucks cap, black polo, and red apron with 'Ahmad' nametag. AI must
-  maintain consistent facial features, friendly smile, natural hand movements
-  for pouring/pumping, and continuity of the uniform.
-- Product: Close-ups of the Starbucks holiday cup (light blue with red bows),
-  espresso shot, and the finished Chocolate Mousse Latte.
-- Set: Starbucks café counter, featuring espresso machines, syrup pumps, and
-  typical café background.
-- Transitions: Quick cuts, often timed with the music beat or natural movement
-  (like steam clearing).
-- Effects: Blur-to-focus transition at the start; shallow depth of field
-  throughout.
-- Graphics and type: Starbucks logo at 00:00. White serif text 'Meet your next
-  craving' (00:02-00:08) and 'Chocolate Mousse Latte' (00:14-00:15).
-- Captions: No captions or subtitles.
-- Music: Upbeat, jazzy instrumental music with a steady, cheerful tempo, synced
-  with the video's cuts.
-- Voice: No voice-over.
-- Sound effects and mix: Subtle café sounds (steam hiss) mixed with the
-  prominent music track.
-- Edit pace: Fast-paced, approximately 7 cuts per 10 seconds.
-- Ending and CTA: Ends with a close-up of the finished drink on the counter; no
-  explicit call to action.
-- Aspect: 9:16 (vertical).
-- Language: English (on-screen text).
-- Cuts: about 11.
-
-## Df6RIKdMT_A (reel, 2026-11-19)
-
-https://www.instagram.com/reel/Df6RIKdMT_A/
-- Counts: likes 175, comments 6, plays 320467, 5 s.
-- Caption start: How many hours did you stay up gaming? 👀🎮
-- Format: Vertical short-form video, 4 seconds long.
-- Hook: Opens with a close-up of a hand locking an espresso portafilter,
-  followed by espresso pouring, with bold white text: 'Stayed up all night
-  playing? You'll need this'.
-- Shots: 1. 00:00: Extreme close-up of a hand gripping a metal espresso
-  portafilter, slight handheld movement. 2. 00:01: Extreme close-up of espresso
-  pouring from a spout with steam rising, static camera. 3. 00:02-00:04:
-  Close-up of a barista's hand placing a white Starbucks paper cup onto a wooden
-  table, static camera.
-- Light: Warm, directional lighting with soft highlights on the metal and cup,
-  and gentle shadows.
-- Grade: Warm, rich tones with deep browns, creamy whites, and muted greens.
-- Texture: Smooth paper cup, brushed metal, rising steam, and glossy wooden
-  table reflection.
-- People as AI characters: Only hands are visible; an AI character would need to
-  maintain natural hand anatomy, skin tone, and grip continuity when locking the
-  portafilter and setting down the cup.
-- Product: Close-up of a white Starbucks hot cup with a green logo and white lid
-  being placed on a table.
-- Set: Coffee shop counter and table setting with a blurred green apron and
-  pastry tray in the background.
-- Transitions: Hard cuts between all three shots.
-- Effects: Shallow depth of field and natural steam.
-- Graphics and type: Static, centered white bold sans-serif text with a black
-  outline near the top: 'Stayed up all night playing? You'll need this'.
-- Captions: None, other than the main on-screen hook text.
-- Music: not visible
-- Voice: not visible
-- Sound effects and mix: not visible
-- Edit pace: Fast pace, 2 cuts in 4 seconds (approx. 5 cuts per 10s).
-- Ending and CTA: Ends on a static close-up of the Starbucks cup on the table;
-  no explicit call to action.
-- Aspect: 9:16
-- Language: Written English; spoken language not visible.
-- Cuts: about 2.
-
-## Df5TdfDCEak (reel, 2026-11-18)
-
-https://www.instagram.com/reel/Df5TdfDCEak/
-- Counts: likes 299, comments 7, plays 390310, 7 s.
-- Caption start: The first mission before the game is a Starbucks run
-- Format: Short vertical social video, 6 seconds long.
-- Hook: A delivery rider in black gloves hands over a Starbucks Delivers bag,
-  paired with bold white text reading "We deliver the coffee".
-- Shots: Shot 1 (00:00-00:01): Medium shot of a delivery person holding a
-  Starbucks bag, slight handheld move. Shot 2 (00:01-00:02): Close-up of the bag
-  handoff, slight handheld move. Shot 3 (00:02-00:03): Medium shot of two men
-  gaming, slight handheld move. Shot 4 (00:03-00:06): Medium close-up of the man
-  in a white ghutra reacting excitedly, slight handheld move.
-- Light: Soft, moody ambient lighting; cool, dim nighttime light in the handoff
-  shots, and warm, soft indoor light in the gaming shots.
-- Grade: Cinematic and slightly desaturated, with cool shadows in the delivery
-  shots and warm, natural skin tones indoors.
-- Texture: Smooth digital video with shallow depth of field and natural paper
-  and fabric textures.
-- People as AI characters: The delivery rider's face is not visible; AI must
-  hold consistent black studded gloves and jacket. The gamer in the white ghutra
-  must hold consistent beard, facial features, white thobe, and natural hand
-  grip on the black controller across shots 3 and 4, with expressive laughing
-  motion.
-- Product: Brown Starbucks Delivers paper bag with green logo and sticker held
-  in shots 1 and 2.
-- Set: Dimly lit outdoor doorway with greenery for the delivery; cozy indoor
-  living room with patterned curtains for the gaming scene.
-- Transitions: Hard cuts between shots.
-- Effects: None visible, aside from the overlaid text.
-- Graphics and type: Bold white GTA-style display font with black outline
-  centered near the top: "We deliver the coffee" then "You pLay all night long".
-- Captions: None, only the main onscreen title text.
-- Music: not visible
-- Voice: not visible
-- Sound effects and mix: not visible
-- Edit pace: Fast-paced, approximately 5 to 6 cuts per 10 seconds.
-- Ending and CTA: Ends on the gamer laughing with onscreen text "You pLay all
-  night long"; no explicit call to action.
-- Aspect: 9:16 vertical.
-- Language: Written English; spoken language not visible.
-- Cuts: about 3.

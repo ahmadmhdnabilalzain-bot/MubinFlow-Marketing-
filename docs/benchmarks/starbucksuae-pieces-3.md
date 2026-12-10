@@ -1,8 +1,135 @@
-# Pieces: starbucksuae (part 3 of 6)
+# Pieces: starbucksuae (part 3 of 8)
 
 One record per pulled piece, from a Gemini viewing of the public media.
 Full answers: raw/starbucksuae/gemini/<id>.md. "not visible" means the viewer
 could not tell. Counts are public likes, comments and plays.
+
+## DgcE32qMqxh (reel, 2026-12-02)
+
+https://www.instagram.com/reel/DgcE32qMqxh/
+- Counts: likes 564, comments 14, plays 935446, 28 s.
+- Caption start: البحر يعلّمنا الشجاعة! وبرعاية ستاربكس، سنا وجهينة يسيرون
+  لاكتشاف حياة
+- Format: Vertical social video, 28 seconds long.
+- Hook: Opens with a blurred shot of two women on a boat with green Arabic text,
+  then cuts to them walking down a wooden pier toward a dhow boat.
+- Shots: 1. 00:00-00:01: Medium wide, blurred, static, two women sitting on a
+  boat. 2. 00:01-00:03: Medium shot from behind, tracking forward, women walking
+  on a pier. 3. 00:03-00:04: Close-up, static, hand holding a Starbucks cup. 4.
+  00:04-00:06: Medium close-up, static, woman in teal hijab speaking. 5.
+  00:06-00:07: Medium wide, backlit, static, women standing on the boat. 6.
+  00:07-00:08: Wide shot, static, wooden dhow boat on calm water. 7.
+  00:08-00:10: Medium shot, static, guide showing oyster cages. 8. 00:10-00:11:
+  Close-up, static, woman sipping from Starbucks cup. 9. 00:11-00:12: Extreme
+  close-up, static, hands opening an oyster. 10. 00:12-00:13: Medium shot,
+  static, guide at a table with women watching. 11. 00:13-00:14: Extreme
+  close-up, static, hands holding an open oyster. 12. 00:14-00:15: Extreme
+  close-up, static, pearl inside the shell. 13. 00:15-00:16: Medium shot,
+  static, guide gesturing while speaking. 14. 00:16-00:17: Extreme close-up,
+  static, pearl on a palm. 15. 00:17-00:18: Close-up, rack focus, hand holding a
+  pearl with blurred face behind. 16. 00:18-00:19: Close-up, static, strand of
+  pearls on red cloth. 17. 00:19-00:25: Medium two-shot, static, women talking
+  on the boat. 18. 00:25-00:28: Static green graphic end card.
+- Light: Warm, natural golden hour sunlight, frequently backlit with soft lens
+  flares.
+- Grade: Warm and rich grade emphasizing deep teals, golds, and natural skin
+  tones.
+- Texture: Clean digital video with natural water, wood, and fabric textures,
+  plus shallow depth of field.
+- People as AI characters: Woman 1 must hold her teal hijab, embroidered dress,
+  makeup, Starbucks cup, and Arabic lip-sync. Woman 2 must hold her long brown
+  hair, beige trench coat, Starbucks cup, and Arabic lip-sync. The guide must
+  hold his beard, glasses, white kandura, red-and-white ghutra, hand gestures,
+  and Arabic lip-sync.
+- Product: A teal-and-green illustrated Starbucks paper cup is held by the women
+  in multiple shots, including a dedicated close-up at 00:03 and a sipping shot
+  at 00:10.
+- Set: A wooden pier, a traditional wooden dhow boat on calm water, and a
+  floating pearl farm platform with traditional red-patterned table covers.
+- Transitions: Hard cuts throughout, with a blur-to-focus opening.
+- Effects: Natural golden-hour lens flares, shallow depth of field, and rack
+  focus.
+- Graphics and type: Green Arabic title at 00:00, white bold 'COURAGE AT SEA'
+  with a shell line icon at 00:01, and a dark green end card with white text 'We
+  Celebrate in a Land WE CALL HOME'.
+- Captions: Small white English subtitles centered near the bottom of the frame
+  throughout the dialogue.
+- Music: Upbeat, inspiring orchestral and ambient background music with a steady
+  rhythm.
+- Voice: Human voices speaking conversational Arabic in Gulf/Emirati and
+  Levantine dialects with a warm, enthusiastic tone.
+- Sound effects and mix: Clean dialogue mixed over the music with subtle ambient
+  water and boat sounds.
+- Edit pace: Moderate to fast pace, averaging about 6.4 cuts per 10 seconds.
+- Ending and CTA: Ends on a dark green brand card reading 'We Celebrate in a
+  Land WE CALL HOME' with no explicit CTA.
+- Aspect: 9:16
+- Language: Arabic spoken; Arabic and English written.
+- Cuts: about 18.
+
+## DgayiYFA4uc (reel, 2026-12-01)
+
+https://www.instagram.com/reel/DgayiYFA4uc/
+- Counts: likes 437, comments 23, plays 418893, 37 s.
+- Caption start: بين البحر والجبال والصحراء والمستقبل، حكاية اتحاد نفخر بها.
+  🇦🇪⁣ ⁣ بر
+- Format: Vertical social video, 36 seconds long (00:00 to 00:36).
+- Hook: Opens with a waving UAE flag and green Arabic text, cutting to two women
+  walking out of a traditional-style Starbucks.
+- Shots: 00:00 Medium shot UAE flag waving, static. 00:01 Medium-wide two women
+  exiting Starbucks, tracking. 00:02 Medium close-up women passing Starbucks
+  logo, tracking. 00:03 Close-up hand holding cup, static. 00:04 Close-up water
+  ripples, moving. 00:05 Wide shot abra boat at sunset, static. 00:06 Close-up
+  cup against sunset, static. 00:08 Medium shot women on boat, static. 00:09
+  Wide shot pearl farm boat, static. 00:10 Medium shot Emirati man showing pearl
+  nets, static. 00:12 Extreme close-up hand opening oyster, static. 00:13 Medium
+  close-up women looking at pearl, static. 00:14 Whip pan. 00:15 Wide shot women
+  hiking mountains, tracking. 00:16 Wide shot mountain peaks, static. 00:17
+  Medium shot women from behind, static. 00:18 Close-up woman drinking from cup,
+  static. 00:19 Whip pan. 00:20 Wide shot women walking in desert, static. 00:21
+  Medium shot man with falcon, static. 00:22 Close-up woman smiling at falcon,
+  static. 00:23 Wide shot women by campfire, static. 00:24 Medium close-up woman
+  smiling, static. 00:25 Over-the-shoulder desert sunset, static. 00:26 Close-up
+  cup in desert, static. 00:27 Wide shot women talking by fire, static. 00:28
+  Close-up cup in hand, static. 00:29 Medium shot women walking on promenade,
+  tracking. 00:30 Close-up cup, static. 00:31 Wide shot Dubai skyline, static.
+  00:32 Medium-wide women walking, tracking. 00:33 Medium shot women facing
+  skyline, static. 00:34 Close-up cup before skyline, static. 00:35 Green end
+  card.
+- Light: Natural golden hour, sunrise, and sunset lighting throughout, featuring
+  warm backlighting and soft lens flares.
+- Grade: Warm, cinematic grade with rich golden highlights, deep teals in
+  shadows and water, and natural skin tones.
+- Texture: Crisp digital video with natural textures of sandstone, water, desert
+  sand, rocky mountains, and fabric.
+- People as AI characters: Two young women (one in abaya/hijab, one in casual
+  wear); an AI version must hold consistent facial features, natural hand grips
+  on cups, fluid walking gaits, and outfit continuity per location.
+- Product: Multiple close-ups of the limited-edition green/teal Starbucks UAE
+  National Day cup held in hand against scenic backdrops.
+- Set: Al Seef heritage area, Dubai Creek, a traditional pearl farm, UAE
+  mountains, desert dunes, and Dubai waterfront with Burj Khalifa skyline.
+- Transitions: Mostly hard cuts, with two fast whip-pan motion-blur transitions
+  at 00:14 and 00:19.
+- Effects: Natural lens flares from backlighting and motion blur on whip-pan
+  transitions.
+- Graphics and type: Green Arabic title at 00:00 ('اتحادنا رحلة نفخر بها') and
+  white text end card at 00:35 ('We Celebrate in a Land WE CALL HOME').
+- Captions: Small white English subtitles centered in the lower third throughout
+  the voiceover.
+- Music: Uplifting, cinematic orchestral/ambient instrumental track, mid-tempo,
+  building gently with the visuals.
+- Voice: Human female voiceover in Emirati Arabic dialect with a warm,
+  nostalgic, and proud tone.
+- Sound effects and mix: Subtle whoosh sound effects on transitions, balanced
+  cleanly under the voiceover and music.
+- Edit pace: Moderate pace, averaging around 8 to 10 cuts per 10 seconds.
+- Ending and CTA: Ends on a dark green brand card with 'We Celebrate in a Land
+  WE CALL HOME' and no explicit call to action.
+- Aspect: 9:16 vertical.
+- Language: Spoken: Arabic (Emirati); Written: Arabic (opening title) and
+  English (subtitles and end card).
+- Cuts: about 31.
 
 ## DgZEnG1PmnV (reel, 2026-12-01)
 
@@ -140,147 +267,3 @@ https://www.instagram.com/reel/DgUrHQiJNF-/
 - Aspect: 9:16
 - Language: No spoken language; written text is in English and Arabic.
 - Cuts: about 1.
-
-## DgUB4KcxuNl (reel, 2026-11-29)
-
-https://www.instagram.com/reel/DgUB4KcxuNl/
-- Counts: likes 119, comments 1, plays 37015, 10 s.
-- Caption start: We make the coffee.⁣ You make it Starbucks.⁣⁣ ⁣ ستاربكس
-  تبدأها.⁣ وإنت 
-- Format: Vertical short-form video, 9 seconds (00:00 to 00:09).
-- Hook: Close-up of two Starbucks iced drinks on a counter with a blurred
-  barista behind, paired with top text 'POV: The shopping trip doesn't
-  start...'.
-- Shots: Shot 1 (00:00-00:01): Eye-level close-up of two drinks on a counter,
-  static camera. Shot 2 (00:02): Medium shot following two women in a clothing
-  boutique, handheld move. Shot 3 (00:03-00:04): Medium close-up of a woman
-  pulling a garment from a bag, slight handheld tilt. Shot 4 (00:05-00:06):
-  Wide-angle medium shot of two women taking a selfie on a bench, slight
-  handheld move. Shot 5 (00:07-00:09): Static medium shot with foreground drinks
-  and blurred background, overlaid with logo.
-- Light: Soft, warm indoor artificial lighting from boutique shelves and
-  overhead fixtures.
-- Grade: Warm, slightly desaturated natural tones with rich greens and creams.
-- Texture: Clean digital video with shallow depth of field on close-ups and
-  natural skin and fabric textures.
-- People as AI characters: Two young women with dark hair; the first must
-  maintain her face, smile, denim jacket, and hand grip on a shopping bag and
-  clothes, while the second must maintain her face, sunglasses, cream suit, and
-  hand grip on a pink phone and Starbucks cup across shots.
-- Product: Opening close-up (00:00-00:01) of two iced Starbucks drinks with
-  names written on the cups, plus a foregrounded table shot (00:07-00:09) behind
-  the logo.
-- Set: Starts at a Starbucks counter, then moves to an upscale clothing boutique
-  with glass-enclosed racks, shoes, and a white bench.
-- Transitions: Hard cuts between shots, with a background blur transition into
-  the final branded end card.
-- Effects: Shallow depth of field, background blur on the end card, and subtle
-  wide-angle lens look in the selfie shot.
-- Graphics and type: Centered white sans-serif text at the top ('POV: The
-  shopping trip doesn't start...') and a centered white Starbucks logo with
-  stacked uppercase text at the end.
-- Captions: None; only the top POV hook text and end-card tagline appear.
-- Music: not visible
-- Voice: not visible
-- Sound effects and mix: not visible
-- Edit pace: Moderate pace with 5 shots across 9 seconds (approx. 5.5 cuts per
-  10s).
-- Ending and CTA: Blurred background with foreground drinks, centered Starbucks
-  logo, and tagline 'WE MAKE THE COFFEE. YOU MAKE IT STARBUCKS.'
-- Aspect: 9:16 vertical.
-- Language: Written English; spoken language not visible.
-- Cuts: about 5.
-
-## DgO4Pf_yfhQ (reel, 2026-11-27)
-
-https://www.instagram.com/reel/DgO4Pf_yfhQ/
-- Counts: likes 186, comments 7, plays 22482, 11 s.
-- Caption start: We make the coffee.⁣ You make it Starbucks.⁣⁣ ⁣ ستاربكس
-  تبدأها.⁣ وإنت 
-- Format: Vertical short-form social video, 10 seconds long.
-- Hook: Opens with two men debating over iced coffees on a couch, followed by a
-  split-screen introducing 'FAHAD' and 'KHALED'.
-- Shots: 1. Wide static shot of two men on a couch. 2. Split-screen close-ups of
-  Fahad and Khaled indoors. 3. Fast whip-pan of them walking onto a padel court.
-  4. Medium-wide shot touching rackets at the net. 5. Close-up of a racket
-  hitting a ball. 6. Close-up of the ball bouncing on the court. 7. Medium
-  close-up of a barista placing two coffees on a counter. 8. Medium close-up of
-  Khaled gesturing. 9. Wide shot back on the couch. 10. Blurred end card with
-  logo.
-- Light: Bright, natural outdoor daylight on the court and couch; soft, even
-  indoor lighting for the split-screen and barista shots.
-- Grade: Clean, natural commercial grade with vibrant blues on the padel court
-  and warm skin tones.
-- Texture: Crisp digital video with smooth surfaces, sharp focus on foreground
-  subjects, and shallow depth of field in close-ups.
-- People as AI characters: Fahad and Khaled must maintain consistent facial
-  hair, hairstyles, and outfits (white tee/shorts vs. grey tee/shorts with
-  towel) across indoor and outdoor shots, with natural hand gestures holding
-  cups, phone, and rackets.
-- Product: Two iced Starbucks coffees in clear plastic cups with green logos and
-  handwritten names ('Fahad' and 'Khaled') placed on a white counter, plus cups
-  held by the characters.
-- Set: Outdoor blue padel court with metal fencing and palm trees, a shaded
-  patio seating area with a couch and coffee table, and a Starbucks coffee shop
-  counter.
-- Transitions: Hard cuts synced to the beat, with a fast whip-pan into the court
-  walk-on.
-- Effects: Split-screen framing at 00:01 and heavy background blur on the 00:10
-  end card.
-- Graphics and type: White serif text overlays ('FAHAD', 'KHALED', 'One', 'Two
-  coffee orders', 'A whole lot of opinions') and the Starbucks logo with 'WE
-  MAKE THE COFFEE. YOU MAKE IT STARBUCKS.'
-- Captions: None.
-- Music: Upbeat, percussive hip-hop/pop beat with claps and a 'Come on!' vocal
-  sample, tightly synced to the cuts.
-- Voice: None.
-- Sound effects and mix: Padel ball hit, footsteps/ambient court sounds, and
-  rhythmic handclaps mixed cleanly under the music.
-- Edit pace: Fast-paced edit with approximately 9 cuts in 10 seconds.
-- Ending and CTA: Ends on a blurred shot of the two coffees with the Starbucks
-  logo and tagline 'WE MAKE THE COFFEE. YOU MAKE IT STARBUCKS.'
-- Aspect: 9:16 vertical.
-- Language: English written text; no spoken dialogue.
-- Cuts: about 9.
-
-## DgMhpE2B_CF (reel, 2026-11-26)
-
-https://www.instagram.com/reel/DgMhpE2B_CF/
-- Counts: likes 1815, comments 5, plays 2228703, 8 s.
-- Caption start: New drink alert! 🤩🍏⁣ ⁣ Your matcha just got a crumbly twist!
-  Meet ou
-- Format: Vertical short-form social video, 7 seconds long.
-- Hook: A person wearing green oven mitts grabs a freshly baked apple crumble
-  dish from a wooden counter surrounded by baking ingredients.
-- Shots: Shot 1 (00:00-00:07): High-angle medium close-up of a wooden counter,
-  static at first, followed by a subtle digital push-in at 00:05 when the drink
-  is placed.
-- Light: Warm, soft indoor overhead lighting casting gentle shadows on the
-  wooden surface.
-- Grade: Warm, natural tones with rich browns, red apples, and vibrant greens
-  from the matcha, oven mitts, and bowls.
-- Texture: Smooth dark wood grain, crumbly baked topping, glossy apple skins,
-  and frothy cream with fine spice dust.
-- People as AI characters: Only forearms and hands are visible; no face or body.
-  An AI character must maintain consistent skin tone, natural hand anatomy, and
-  smooth gripping motion when holding the green oven mitts and placing the cup.
-- Product: Hero shot of a clear Starbucks cup filled with iced matcha latte,
-  topped with white foam and crumble, centered on the wooden table.
-- Set: Home kitchen wooden countertop against a plain olive-beige wall, dressed
-  with apples, measuring spoons, and bowls.
-- Transitions: No cuts; continuous single-take action where the baking dish is
-  removed and replaced by the drink.
-- Effects: Subtle digital zoom-in starting around 00:05 to emphasize the
-  finished drink.
-- Graphics and type: Centered two-line title 'Iced Apple Crumble Matcha Latte'
-  in white serif text inside dark brown rounded boxes, appearing at 00:05.
-- Captions: None.
-- Music: not visible
-- Voice: not visible
-- Sound effects and mix: not visible
-- Edit pace: 0 cuts per 10 seconds (single continuous shot).
-- Ending and CTA: Ends on a close-up of the iced latte with its title on screen;
-  no explicit call to action.
-- Aspect: 9:16
-- Language: Written: English. Spoken: not visible.
-- Cuts: about 0.

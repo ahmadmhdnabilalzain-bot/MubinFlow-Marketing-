@@ -1,9 +1,10 @@
 # Benchmark: costacoffeeuae
 
 Public reference account (LEDGER 4cp), not a client. Read 10 December
-2026 from public data; 8 reels and 8 posts watched (top 4 by
-engagement and 4 recent of each). Counts are public Instagram plays
-and likes, not reach, saves or shares.
+2026 from public data; all 36 pulled pieces watched, each one opened.
+Every piece has its own record in costacoffeeuae-pieces.md and the
+next parts; raw answers and data are in raw/costacoffeeuae/. Counts
+are public Instagram plays and likes, not reach, saves or shares.
 
 ## Account facts
 
@@ -77,35 +78,65 @@ and likes, not reach, saves or shares.
 
 ## What the app must be able to make
 
-- Seasonal still: cup inside an ornament, glow, bokeh. Agent and tool:
-  graphic-designer, GPT Image 2.6 or Nano Banana 2.1 with the real cup as
-  reference. Verdict: Can today.
-- Hero drink macro with cream pour, 5 to 8 seconds. Agent and tool:
-  generation-specialist, Seedance 2.5 image-to-video; colourist. Verdict:
-  Close (food physics and cream detail need review).
-- Offer post (55 per cent off, free drink) with a hand and cup. Agent and
-  tool: graphic-designer, compositor, arabic-editor for the Arabic line.
+- Seasonal still: cup inside an ornament, glow, bokeh, real cup composited.
+  Agent and tool: graphic-designer with the real cup packshot, compositor.
   Verdict: Can today.
+- Offer post (55 per cent off, free drink) with price, terms and app call to
+  action. Agent and tool: graphic-designer, copywriter, arabic-editor for the
+  Arabic line. Verdict: Can today.
 - Pure-graphic meme (error message beside a latte). Agent and tool:
   graphic-designer, copywriter. Verdict: Can today.
-- Trend remix: black-and-white to colour reveal on a product. Agent and tool:
-  film-editor, colourist on real footage. Verdict: Close (the grade is easy;
-  the footage must be real).
-- Instagram interface composited into a real scene. Agent and tool:
-  compositor, Blender compositor. Verdict: Close (needs a clean plate).
-- Licensed trend audio and pop songs. Agent and tool: sound-designer,
-  ElevenLabs music. Verdict: Gap (trend sounds cannot be licensed; library or
-  generated music instead).
-- Uniformed staff on camera: dance, taste test, banter. Agent and tool: none;
-  needs the client's team. Verdict: Gap (real people).
+- Logo end-card and kinetic lyric text in a real font. Agent and tool:
+  motion-design, compositor. Verdict: Can today.
 - Bilingual caption pair and Costa Club app call to action. Agent and tool:
   copywriter, arabic-editor. Verdict: Can today.
+- Hero drink macro with cream pour, 5 to 8 seconds. Agent and tool:
+  generation-specialist on Seedance 2.5 image-to-video from the real drink
+  still; colourist. Verdict: Close (food physics and cream detail need a
+  review pass).
+- Black-and-white to colour reveal on a product. Agent and tool: film-editor,
+  colourist on generated or supplied footage. Verdict: Close (the grade is a
+  finishing step; the shot comes from generation).
+- Instagram interface composited into a scene. Agent and tool: compositor,
+  Blender compositor. Verdict: Close (needs a clean plate or a generated one).
+- Music bed in place of the trending pop song. Agent and tool: sound-designer
+  on ElevenLabs music. Verdict: Close (trend sounds are not ours to clear; a
+  original bed lacks the trend pull).
+- Staff-led films: dance, taste test with spoken banter, POV store walk. Agent
+  and tool: generation-specialist with invented barista characters, ElevenLabs
+  voices, film-editor. Verdict: Gap (lip-sync, three-person dialogue and a
+  branded uniform are not proven).
 
-## What generation cannot replace
+## People as AI characters (owner, 4cq)
 
-Staff dance reels, taste tests and the in-store POV pieces are the
-reach drivers here and depend on real baristas, a real store and
-licensed trend audio. The app can make the stills, offer posts,
-macro drink film and graphic memes; the staff-led films must be
-filmed by the client. A look-alike barista in uniform is a consent
-and brand risk.
+Pieces with people: staff in uniform dancing, a three-barista blind
+taste test, a barista and a POV hand in a store, a fitness host with
+a spoken voice-over and several companions, a woman with a composited
+oversized bag, lifestyle stills with a hand or a partial figure. All
+are judged as made with AI characters.
+
+- Face and identity: baristas in Costa uniform and red caps; one
+  character across shots in single-take films is simple; three
+  baristas in one scene must stay distinct.
+- Hands: cups, whipped cream, protein cans, phone, bag. The most
+  exposed point; keep drinks in wide or composited shots.
+- Body and motion: hand dance to a trend song, running, pilates, a
+  walk through a store. Seedance 2.5 handles fluid motion; exact
+  beat-sync to a licensed song is a finishing job.
+- Lip-sync: the taste test and the fitness host speak on camera. The
+  speech-to-camera playbook calls this the job that fails most often.
+  English first; Arabic speech is unreliable.
+- Continuity: uniform logo, cup branding and the store set across a
+  20 to 30 second single take (past about 15 seconds identity drifts;
+  build from short shots).
+
+Verdict: Close for silent or voice-over staff reels; Gap for spoken
+multi-person scenes until a bench test passes.
+
+## What still needs the client's real product or venue
+
+The real cups, canned coffee, protein cans, bags and the Costa Club
+app screen must come from the client as clean photos or screenshots.
+A real store set is only needed if the client wants the real shop on
+screen; the uniform and brand marks are the client's to supply and
+approve. Trend songs are not ours to use without clearing.

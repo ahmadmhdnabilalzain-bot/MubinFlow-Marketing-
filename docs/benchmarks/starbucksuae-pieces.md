@@ -1,4 +1,4 @@
-# Pieces: starbucksuae (part 1 of 6)
+# Pieces: starbucksuae (part 1 of 8)
 
 One record per pulled piece, from a Gemini viewing of the public media.
 Full answers: raw/starbucksuae/gemini/<id>.md. "not visible" means the viewer
@@ -243,55 +243,3 @@ https://www.instagram.com/reel/DgplXFbCSL4/
 - Language: English spoken and written in overlays; Arabic and English on the
   store easel sign.
 - Cuts: about 26.
-
-## DgmDZNRu-bq (reel, 2026-12-06)
-
-https://www.instagram.com/reel/DgmDZNRu-bq/
-- Counts: likes 96, comments 0, plays 8654, 13 s.
-- Caption start: We make the coffee.⁣ You make it Starbucks.⁣⁣ ⁣ ستاربكس
-  تبدأها.⁣ وإنت 
-- Format: Vertical social video, 12 seconds long.
-- Hook: Flash-lit candid medium shot of two women holding Starbucks drinks,
-  followed by a quick cut to one sipping her Frappuccino, then a POV text
-  overlay.
-- Shots: Shot 1 (00:00): Medium shot, dutch angle, handheld, two women posing
-  with drinks. Shot 2 (00:00-00:01): Medium close-up, handheld, woman sipping
-  Frappuccino. Shot 3 (00:02): Medium shot, static, woman in denim jacket
-  laughing. Shot 4 (00:03): Medium close-up, static, woman holding green jacket.
-  Shot 5 (00:04): Medium shot, handheld, woman covering lens with hand. Shot 6
-  (00:05-00:06): Medium shot, handheld, Noor pointing at Frappuccino. Shot 7
-  (00:07-00:08): Medium shot, handheld, Layla holding iced matcha. Shot 8
-  (00:09-00:10): Medium shot, static, both taking a selfie. Shot 9
-  (00:11-00:12): Product shot, static, drinks on table with blurred background.
-- Light: Direct on-camera flash in the first second, transitioning to warm, soft
-  indoor boutique lighting.
-- Grade: Warm, slightly desaturated fashion-editorial grade with rich greens and
-  creamy neutrals.
-- Texture: Clean digital video with slight grain in the flash-lit opening and
-  smooth skin and fabric textures.
-- People as AI characters: Two young women (Noor and Layla). AI must hold
-  consistent facial features, hairstyles, outfits, natural hand anatomy gripping
-  cups and phone, and smooth laughing motion across cuts.
-- Product: Iced caramel Frappuccino with whipped cream and iced green matcha
-  latte in clear Starbucks cups, held in hands throughout and placed on a table
-  at the end.
-- Set: Upscale indoor clothing boutique or walk-in closet with glass-fronted
-  wardrobes, hanging garments, and a white tufted bench.
-- Transitions: Hard cuts, plus a hand-cover-lens wipe transition at 00:04.
-- Effects: Direct flash look in the opening and heavy background blur on the
-  final end-card.
-- Graphics and type: White serif and sans-serif text overlays ('POV: Your
-  Starbucks order...', 'Noor: Frappuccino...', 'Layla: Oat milk...', 'Does your
-  coffee order...'), plus centered Starbucks logo at the end.
-- Captions: None; only narrative title cards.
-- Music: Upbeat electronic pop instrumental, medium-fast tempo, with cuts
-  loosely synced to the beat.
-- Voice: None; no voice-over or audible dialogue.
-- Sound effects and mix: Music-driven mix with no distinct sound effects
-  audible.
-- Edit pace: Fast-paced edit, approximately 7 to 8 cuts per 10 seconds.
-- Ending and CTA: Ends with the Starbucks logo and tagline 'WE MAKE THE COFFEE.
-  YOU MAKE IT STARBUCKS.' over blurred background action.
-- Aspect: 9:16
-- Language: Written English; no spoken language.
-- Cuts: about 8.

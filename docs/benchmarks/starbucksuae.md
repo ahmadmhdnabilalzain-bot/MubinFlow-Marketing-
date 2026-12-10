@@ -20,7 +20,7 @@ plays and likes, not reach, saves or shares.
   0.33 per cent; top 17.8 per cent (one creator-style reel, 3.6
   million plays). Median plays 332,788 across items that show them.
 - Every pulled piece has its own record in starbucksuae-pieces.md (and
-  parts 2 to 6); raw answers and data are in raw/starbucksuae/.
+  the next parts); raw answers and data are in raw/starbucksuae/.
 - Reading note: the last six days' reels show 34 to 96 likes against
   2,000 to 8,000 plays; counts were still maturing or likes were
   limited, so recent engagement is understated.
