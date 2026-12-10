@@ -1,0 +1,81 @@
+# Apple Ads (App Store advertising)
+
+Verified: 2026-12-10.
+
+Use when planning or auditing paid placements on the App Store.
+Attribution of the installs it drives is in
+[skan-adattributionkit](skan-adattributionkit.md).
+
+## Placements
+
+- Today tab: shows app name, icon and subtitle; the tap goes to a
+  custom product page. [S21]
+- Search tab: a prominent ad at the top of the Search tab. [S21]
+- Search results: an ad at the top of results for a keyword; two
+  bidding strategies, manual bids or a conversion-maximising option
+  ("Maximize Conversions"), with keywords you pick or suggested ones.
+  [S21]
+- Product pages: ads shown to people who scroll to the bottom of a
+  product page, across all categories or chosen ones. [S21]
+- Pricing is cost per tap: you set the highest amount you will pay
+  for a tap. [S21]
+- Apple states a 100 USD credit for new advertisers and a platform API
+  and an Attribution API for download measurement. [S21][S23]
+- Claims such as "70 per cent of visitors use search" and "over 60
+  per cent conversion at the top of search" are Apple's own marketing
+  figures; do not quote them as benchmarks for a client. [S21]
+
+## Account structure
+
+- Campaigns hold ad groups. Search results ad groups carry bids,
+  audience settings, keywords and negative keywords; other campaign
+  types carry bids and audience only. [S22]
+- Search Match can be on or off, and a CPA cap can be set on a
+  search results ad group. [S22]
+- Audience refinement: customer type, demographics, location; devices
+  (iPhone, iPad); dayparting. The account time zone sets start and end
+  times and reporting. [S22]
+- Keep each ad group to one keyword theme. [S22]
+
+## Recommended structure (judgment)
+
+1. **Brand** (exact match on the app's own name and Arabic spelling):
+   defensive, small budget, high conversion. [judgment]
+2. **Category** (generic words that fit the app): the volume
+   campaign.
+3. **Competitor**: only if the client agrees; guideline 2.3.7 bars
+   using trademarks in the app's own metadata, not bidding. [S13]
+   Check the client's legal view first. [judgment]
+4. **Discovery** (Search Match on, broad): to harvest search terms;
+   move winners to exact in the category campaign and add the rest as
+   negatives. [judgment]
+5. Separate English and Arabic keyword sets so reports show each. 
+   [judgment]
+
+## Decision rules
+
+- Pair each ad group with the custom product page that matches its
+  keywords ([product-page-variants](product-page-variants.md)). [S21]
+- Judge on cost per install from the attribution partner and on
+  in-app events, not on taps. Set the CPA cap only after 30 or more
+  conversions in the ad group. [judgment]
+- Do not read a tap-to-install conversion rate from a brand ad group
+  as proof the channel works: those users were already looking for
+  the app. Compare with organic installs on the same days
+  ([incrementality in measurement](../measurement/SKILL.md)). [judgment]
+
+## UAE availability
+
+Apple's country page read today did not list the UAE by name, and a
+2019 news report listed it. Confirm in the Apple Ads account before
+planning budget. [unverified]
+
+## Failure modes
+
+- Search Match on in a brand campaign, spending on unrelated words.
+- One bid for English and Arabic although competition differs.
+- Counting reinstalls as new users: the Attribution API reports
+  downloads and redownloads separately. [S21]
+
+Guidance for marketers, not legal advice; confirm with the platform or
+counsel before acting.

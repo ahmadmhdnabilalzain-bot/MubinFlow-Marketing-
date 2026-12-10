@@ -373,6 +373,12 @@
       "minTopicFiles": 10,
       "minSources": 28,
       "minQuestions": 20
+    },
+    "app-marketing": {
+      "kind": "shared",
+      "minTopicFiles": 14,
+      "minSources": 30,
+      "minQuestions": 30
     }
   }
 }
