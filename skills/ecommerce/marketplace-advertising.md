@@ -2,6 +2,9 @@
 
 Verified: 2026-12-06. Covers Amazon Ads (Sponsored Products) and noon
 ads. Open the platform's own help pages before quoting a setting.
+Product detail: [Amazon Ads](amazon-ads.md), [noon ads](noon-ads.md),
+[quick commerce and retailer media](quick-commerce-retail-media.md),
+[measurement](retail-media-measurement.md).
 
 ## How the platforms charge
 
@@ -12,9 +15,11 @@ ads. Open the platform's own help pages before quoting a setting.
 - **noon ads**: Product Ads and Brand Ads are cost-per-click in a
   first-price auction: you pay the bid you set when you win. Brand Ads
   are for the brand or its authorised representative. [S25]
-  Dynamic bidding can raise a bid up to 2 times in high competition
-  (auto targeting only) or lower it in quiet periods; fixed bids stay
-  constant. [S25] A product campaign holds at most 200 products; group
+  Dynamic bidding comes in two kinds: up and down (up to 2 times in
+  high competition, auto targeting only) and down only (never above
+  your maximum, from January 2026); fixed bids stay constant. [S25][S46]
+  Rank also weighs a relevance score, so a higher bid alone may not
+  win. [S41] A product campaign holds at most 200 products; group
   products of one category and price range. [S26]
 
 ## Break-even logic
