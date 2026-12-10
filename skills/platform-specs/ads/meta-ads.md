@@ -7,6 +7,10 @@ page for that placement wins; re-check it before you buy [S9].
 Ads Manager crops and pads a single asset to fit other ratios, so
 upload a native version for each placement that matters [S6].
 
+Legacy Advantage+ shopping and app campaigns cannot be created or
+duplicated through the Marketing API from v25 (19 May 2026); see
+ppc-specialist frameworks/meta-automation-controls.md.
+
 ## Aspect ratio choices
 
 - Feed placements take 1:1 and 4:5 for images and video. 4:5 is

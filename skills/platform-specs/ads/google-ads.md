@@ -8,6 +8,10 @@ character counts as 2; Arabic and English count 1 each [S16].
 
 ## Responsive search ads (RSA)
 
+The campaign-level language setting is removed from Search and AI Max
+from late September 2026; matching follows the ad language. See
+ppc-specialist frameworks/automation-controls.md.
+
 - Headlines: up to 15, minimum 3; 30 characters each [S1].
 - Descriptions: up to 4, minimum 2; 90 characters each [S1].
 - Display path fields: 15 characters each [S1].
