@@ -1,11 +1,9 @@
 # Sources
-Every source below was opened on the retrieval date through
-Firecrawl; the vendor's documentation host refuses direct requests
-from the build environment. Entries for Firecrawl's Alexandria catalogue
-were read through its read-only catalogue tools, which have no page of
-their own: the address given is the product's home page. The TikTok
-Commercial Content Library help page refused automated access; the
-pack states its coverage with [unverified].
+Every source below was opened on the retrieval date; the vendor's
+documentation host refuses direct requests from the build environment,
+so those pages were read through a web reader. The TikTok Commercial
+Content Library help page refused automated access; the pack states
+its coverage with [unverified].
 
 ## S1
 - title: Scrape Creators API Documentation: Introduction
@@ -139,102 +137,6 @@ pack states its coverage with [unverified].
 - supports: email finder behaviour, credit cost of 1 or 10, limits of empty
   results
 
-## S14
-- title: Firecrawl Alexandria catalogue: ScrapeCreators provider and contracts
-- publisher: Firecrawl
-- url: https://www.firecrawl.dev/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: capabilities exposed through Firecrawl, their options, the 2-for-1
-  credit rule, omitted vendor account fields, TikTok search filter caveats,
-  YouTube and Reddit options
-
-## S15
-- title: Firecrawl pricing
-- publisher: Firecrawl
-- url: https://www.firecrawl.dev/pricing
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: plan prices, credit allowances, concurrency, credit units,
-  Alexandria billing rule
-
-## S16
-- title: Firecrawl Alexandria catalogue: Adyntel provider
-- publisher: Firecrawl
-- url: https://www.firecrawl.dev/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: S
-- supports: Meta, Google, LinkedIn and TikTok ad library capabilities, options
-  and 9-credit pricing
-
-## S17
-- title: Firecrawl Alexandria catalogue: Upspring provider
-- publisher: Firecrawl
-- url: https://www.firecrawl.dev/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: S
-- supports: Meta ad intelligence capabilities with hooks, personas, offers and
-  advertiser briefs
-
-## S18
-- title: Firecrawl Alexandria catalogue: Microsoft Ad Library provider
-- publisher: Firecrawl
-- url: https://www.firecrawl.dev/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: S
-- supports: Bing ads in the EU and EEA, impression ranges, credit prices
-
-## S19
-- title: Firecrawl Alexandria catalogue: Oriane provider
-- publisher: Firecrawl
-- url: https://www.firecrawl.dev/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: S
-- supports: indexed Instagram and TikTok profile and post lookups, projection
-  prices, index not a live feed
-
-## S20
-- title: Firecrawl Alexandria catalogue: Influencers.club provider
-- publisher: Firecrawl
-- url: https://www.firecrawl.dev/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: S
-- supports: creator enrichment capabilities and credit prices
-
-## S21
-- title: Firecrawl Alexandria catalogue: HarvestAPI provider
-- publisher: Firecrawl
-- url: https://www.firecrawl.dev/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: S
-- supports: LinkedIn company profile and posts capabilities and prices
-
-## S22
-- title: Firecrawl Alexandria catalogue: Virlo provider
-- publisher: Firecrawl
-- url: https://www.firecrawl.dev/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: S
-- supports: free viral and trending short-video datasets
-
-## S23
-- title: Firecrawl Alexandria catalogue: X provider
-- publisher: Firecrawl
-- url: https://www.firecrawl.dev/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: S
-- supports: inference-backed X research, not a paginated timeline
-
 ## S24
 - title: Meta Ad Library API
 - publisher: Meta
@@ -246,8 +148,8 @@ pack states its coverage with [unverified].
   scope, political ad fields, AE as an accepted country code, creative terms
 
 ## S25
-- title: Firecrawl Alexandria catalogue: Google Ads Transparency provider
-- publisher: Firecrawl
+- title: Google Ads Transparency Center
+- publisher: Google
 - url: https://adstransparency.google.com/
 - published: n.d.
 - retrieved: 2026-12-10
@@ -264,16 +166,6 @@ pack states its coverage with [unverified].
 - retrieved: 2026-12-10
 - tier: P
 - supports: existence and title of the federal personal data protection law
-
-## S27
-- title: Firecrawl Alexandria catalogue: SearchApi provider
-- publisher: Firecrawl
-- url: https://www.firecrawl.dev/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: S
-- supports: Bing search ads for a query and market, 2 credits, EU-only limit
-  of the Microsoft library
 
 ## S28
 - title: MCP integration
@@ -311,3 +203,103 @@ pack states its coverage with [unverified].
 - tier: P
 - supports: permitted use of output, customer responsibility for third-party
   terms, storage, termination, payments and refunds, governing law
+
+## S32
+- title: TikTok profile endpoint
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/v1/tiktok/profile
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: that the endpoint exists, with the vendor's one-line
+  description: public TikTok profile read exists
+
+## S33
+- title: Instagram profile endpoint
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/v1/instagram/profile
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: that the endpoint exists, with the vendor's one-line
+  description: public profile data, recent posts, related accounts
+
+## S34
+- title: Instagram posts endpoint
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/v2/instagram/user/posts
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: that the endpoint exists, with the vendor's one-line
+  description: a public profile's public posts
+
+## S35
+- title: Facebook profile endpoint
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/v1/facebook/profile
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: that the endpoint exists, with the vendor's one-line
+  description: public Facebook page information
+
+## S36
+- title: Twitter profile endpoint
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/v1/twitter/profile
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: that the endpoint exists, with the vendor's one-line
+  description: profile information including stats
+
+## S37
+- title: LinkedIn company endpoint
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/v1/linkedin/company
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: that the endpoint exists, with the vendor's one-line
+  description: a LinkedIn company page
+
+## S38
+- title: Reddit search endpoint
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/v1/reddit/search
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: that the endpoint exists, with the vendor's one-line
+  description: Reddit post search
+
+## S39
+- title: Facebook ad library company ads endpoint
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/v1/facebook/adLibrary/company/ads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: that the endpoint exists, with the vendor's one-line
+  description: all ads a company has running
+
+## S40
+- title: Credit balance endpoint
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/v1/credit-balance
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: that the endpoint exists, with the vendor's one-line
+  description: credits remaining on the account
+
+## S41
+- title: TikTok search by hashtag endpoint
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/v1/tiktok/search/hashtag
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: that the endpoint exists, with the vendor's one-line
+  description: TikTok videos by hashtag

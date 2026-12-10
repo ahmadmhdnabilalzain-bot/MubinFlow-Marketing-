@@ -30,8 +30,6 @@ audience for commercial ads outside Europe.
 - LinkedIn Ad Library: LinkedIn accepts dates from one year ago to
   yesterday; impressions by country are shown where LinkedIn
   publishes them. [S3]
-- Microsoft (Bing) Ad Library: only ads served in the EU and
-  EEA. [S18]
 
 Consequence for the UAE: the only broad public source for a UAE
 rival's commercial ads is the Meta Ad Library website, read through a
@@ -62,26 +60,10 @@ provider that scrapes it. Say so in every deliverable.
   `companyId`, `countries`, dates) and `linkedin/ad`; native media
   and impressions where exposed. [S3]
 - Reddit: `reddit/ads/search`, `reddit/ad`. [S2]
-- None of these is in the Firecrawl catalogue of the product's
-  route (firecrawl-route.md); sibling providers are below.
-
-## Providers on the Firecrawl route
-
-- Adyntel: `meta-ads/library/advertiser` (by company domain or page
-  URL; `country_code` one code or ALL; `media_type`; `active_status`
-  omitted for active only; `continuation_token`), `meta-ads/library/
-  search` (keyword), `google/ads`, `linkedin/company-ads`,
-  `linkedin/keyword-search`, `tiktok-ads/company`. 9 credits when a
-  page has ads (18 with text extraction on Google or influencer ads
-  on TikTok); an empty page or HTTP 204 costs nothing. [S16]
-- Upspring: Meta ads with scored hook, persona, offer and landing
-  page, advertiser briefs with spend and traffic tiers, comparisons
-  of two advertisers; taxonomy lookups are free. [S17]
-- Microsoft Ad Library: Bing ads in the EU and EEA, with dates and
-  impression ranges; 2 to 3 credits a call. [S18]
-- SearchApi: Bing ads on a live results page for one query and
-  market, 2 credits, "the Microsoft Ad Library only covers ads served
-  in the EU". [S27]
+- Other providers (Adyntel, Upspring, Microsoft, SearchApi) are not
+  part of the product. A rival's paid ads are read through the vendor
+  endpoints above and the official libraries, or reported as not
+  read.
 
 ## Method
 

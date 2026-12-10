@@ -51,6 +51,9 @@ them (`omni-faults.md` says how to record the proof).
 8. Every generated film and picture carries SynthID and must be
    labelled as the client's rules and the law require
    (`terms-and-rights.md`).
+9. One piece for every platform (ledger 4df): generate once at the
+   master ratio; other sizes are crops or extensions of that piece,
+   not new generations.
 
 ## Definition of done
 

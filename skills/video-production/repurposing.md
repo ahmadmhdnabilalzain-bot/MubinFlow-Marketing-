@@ -57,4 +57,6 @@ and claims.
 - Clip starts mid-thought: move the in point earlier or write a hook
   line.
 - Misquote by trimming: restore the missing clause.
-- Same clip, same caption on every platform: tailor cover and caption.
+- A clip remade or re-angled per platform: make it once and fit each
+  size (ledger 4df). Only the cover frame, the tags and where the link
+  goes change; the message and the first line stay the same.

@@ -15,7 +15,7 @@ does the posting.
 - Caption: 2,200 characters, 20 @ tags [S38].
 - Hashtags: the Help Center now says up to 5 tags on a post; a caption
   or comment with more will not post [S126]. This replaces the older
-  API ceiling of 30 in [S38]; use 3 to 5, see
+  figure of 30; use 3 to 5, see
   [hashtags](hashtags-and-handles.md).
 - Alt text: up to 1,000 characters, on image posts only [S38].
 - Up to 3 collaborators on a feed image, Reel or carousel [S38].

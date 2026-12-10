@@ -20,7 +20,9 @@ story, reel cover or carousel in a `content-calendar` slot.
    sequence, steps, list or story of 3 to 10 slides [judgment]; story
    frames for time-boxed offers.
 3. List the placements and pull sizes and safe zones from
-   `platform-specs`. Done when each placement has a canvas size.
+   `platform-specs`. Design the piece once; each placement gets
+   its size by reframing, cropping or extending the same piece, not a
+   new layout idea. Done when each placement has a canvas size.
 4. Choose the thumb-stop device (small-screen framework) and write it
    into the deliverable.
 5. Carousel structure: slide 1 hook (stands alone as an ad); slides 2

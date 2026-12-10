@@ -134,8 +134,8 @@ Short?
 - answer: 15 minutes unless verified; 256 GB or 12 hours, whichever is less.
 - file: skills/platform-specs/organic/youtube.md
 
-### Q30. What is the Instagram caption limit and hashtag limit via the API?
-- answer: 2,200 characters and 30 hashtags.
+### Q30. What is the Instagram caption limit and hashtag limit?
+- answer: 2,200 characters and up to 5 hashtags a post [S126].
 - file: skills/platform-specs/organic/instagram.md
 
 ### Q31. What are the Instagram Reel duration and file-size limits via the API?

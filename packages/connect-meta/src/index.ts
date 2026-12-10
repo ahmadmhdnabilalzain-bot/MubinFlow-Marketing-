@@ -10,6 +10,7 @@ import {
   GRAPH_VERSION, type MetaCtx, type MetaOptions,
 } from "./ctx";
 import { adsExtras, adsResults, metaAds } from "./ads";
+import { metaDm, type MetaDm } from "./dm-ops";
 import { fetchHttp, withTimeout } from "./http";
 import { memoryLedger } from "./ledger";
 import { Seen } from "./seen";
@@ -33,6 +34,7 @@ export function createMetaConnector(o: MetaOptions): {
   connector: MarketingConnector; publicFigures: MarketingPublicFigures;
   signIn: ReturnType<typeof metaSignIn>;
   ads: ReturnType<typeof adsExtras>;
+  dm: MetaDm;
 } {
   const ctx: MetaCtx = { o, version: o.version ?? GRAPH_VERSION,
     http: withTimeout(o.http ?? fetchHttp, o.timeoutMs ?? 30_000),
@@ -56,9 +58,11 @@ export function createMetaConnector(o: MetaOptions): {
   ...metaAds(ctx), readResults: (c: string, i: { platform?: unknown }) =>
     i?.platform === "meta-ads" ? adsResults(ctx, c, i as never)
       : reads.readResults(c, i as never) };
-  return { signIn: metaSignIn(ctx), ads: adsExtras(ctx),
+  return { signIn: metaSignIn(ctx), ads: adsExtras(ctx), dm: metaDm(ctx),
     connector: marketingGuard(port as unknown as MarketingConnector,
     "invalid-input"), publicFigures: marketingGuard(
     metaPublicFigures(ctx), "invalid-input") };
 }
 export { capabilityRecords } from "./pages";
+export { metaDm } from "./dm-ops";
+export type { MetaDm } from "./dm-ops";

@@ -31,7 +31,9 @@ belong to the Director, Copywriter, `compliance` and `platform-specs`.
 4. Test one variable at a time; record which (variations framework).
 5. Measure every colour pair; text under 4.5:1 does not ship.
 6. Use only assets with a recorded licence. No licence line, no use.
-7. Take sizes and safe zones from `platform-specs` at export time.
+7. One piece for every platform (ledger 4df): design a piece once,
+   then reframe, crop or extend it to each platform's size from
+   `platform-specs`; never a new design or idea per platform.
 8. Use the client's tokens and templates; a new style goes to the
    Creative Director, not into a quiet drift.
 9. Flag what is unverified (rights, specs, claims).

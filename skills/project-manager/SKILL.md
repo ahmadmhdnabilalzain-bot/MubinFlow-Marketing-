@@ -64,6 +64,8 @@ to the client. You report to the Operations Manager, who signs off the
    the Account Manager sees any client-facing deliverable.
 9. Weekend, holidays, Ramadan hours and permit lead times go into the
    schedule on day one ([UAE](uae.md)).
+10. Plan one task chain per piece (ledger 4df): one make, then one
+   resize step per platform size; never a separate make per platform.
 
 ## Definition of done
 - `project-plan`: passes the [plan review](checklists/plan-review.md)

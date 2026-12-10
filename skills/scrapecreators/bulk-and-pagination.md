@@ -21,12 +21,12 @@ combine cursors from two responses.
   `cursor=null` is uncharged; user tweets has no cursor (one window
   of about 100). [S3]
 - YouTube: `continuationToken` everywhere; comments are capped at
-  about 1,000 top or 7,000 newest. [S12][S14]
+  about 1,000 top or 7,000 newest. [S12]
 - LinkedIn: company posts `page` 1 to 7; job search `cursor` as the
   next offset to 990; post search cursor 1 to 11. [S3]
-- Reddit: `after` for posts, `cursor` for comments. [S14]
+- Reddit: `after` for posts, `cursor` for comments. [S3]
 - Meta ads: `cursor`; switch to POST with the same body when the
-  cursor gets too large. [S3] Adyntel: `continuation_token`. [S16]
+  cursor gets too large. [S3]
 
 ## Stop rules
 
@@ -57,11 +57,10 @@ partial read and the record says so.
 - The vendor sets no rate limit and asks for under 500 concurrent
   requests. [S1] A client on a small plan should run far fewer:
   start at 4 concurrent calls, never more than 10, and one per
-  account per page [judgment]. Firecrawl's own plan has concurrent
-  limits (Hobby 5, Standard 25). [S15]
+  account per page [judgment].
 - Client timeout 45 seconds; a timed-out call may still have been
   charged by the provider: check the balance, do not repeat blind.
-- Sleep 90 seconds after an HTTP 429 (Firecrawl or vendor), then
+- Sleep 90 seconds after an HTTP 429, then
   one retry.
 
 ## Batch design
@@ -69,7 +68,7 @@ partial read and the record says so.
 1. Input list: handle or URL, platform, window, page ceiling.
 2. Per item: first page with `trim=true` where offered and
    `cache_max_age` set; keep going only while the stop rules allow.
-3. Cap: items x pages x credit cost x route factor under the budget;
+3. Cap: items x pages x credit cost under the budget;
    print the cap before the first call.
 4. Order: cheapest and most informative first (profile before posts,
    posts before comments); a failed account does not block the rest.
@@ -82,7 +81,7 @@ partial read and the record says so.
 
 Weekly watch of four fictional rival cafes for Rimal Roastery:
 Instagram posts, since 7 days, ceiling 2 pages each, budget 12
-credits (24 on Firecrawl). Each account's first page holds the week
+credits. Each account's first page holds the week
 in most cases; stop rule 2 ends it. Spend 4 to 8 credits; the second
 page is paid only for a prolific account. The record for an account
 that hit the ceiling says "partial: ceiling reached, oldest item 3
