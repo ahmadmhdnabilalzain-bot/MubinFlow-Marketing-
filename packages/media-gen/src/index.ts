@@ -33,6 +33,28 @@ export type {
   HfJob, HfKind, HfListed, HfModel, HfRouteRow,
 } from "./hf-types";
 export { ELEVEN_PRICES } from "./prices-eleven";
+export type { CallContext } from "./types";
+export { ELEVEN_MORE_PRICES } from "./eleven-prices";
+export { chooseFormat, readFormat } from "./eleven-formats";
+export type { Chosen, Deliverable, Plan } from "./eleven-formats";
+export { voiceSettingsBody } from "./eleven-settings";
+export type { VoiceSettings } from "./eleven-settings";
+export { checkSpeak, speakPart } from "./eleven-speak";
+export type { Locator, SpeakArgs, Spoken } from "./eleven-speak";
+export { speakLong, splitText } from "./eleven-long";
+export type { LongArgs, LongSpeech } from "./eleven-long";
+export { joinAudio } from "./eleven-join";
+export {
+  addRules, createDictionary, locators, ruleBodies,
+} from "./eleven-pron";
+export type { Dictionary, Rule } from "./eleven-pron";
+export { changeVoice, isolateVoice } from "./eleven-convert";
+export type { ChangeArgs, Converted, Recording } from "./eleven-convert";
+export {
+  addDubLanguage, createDub, dubEstimate, fetchDubFile, getDubLanguage,
+  pollDub,
+} from "./eleven-dub";
+export type { DubArgs, DubSource, Target } from "./eleven-dub";
 export { fetchHttp } from "./http";
 export { GEMINI_RELAY_ENV, geminiRelay, viaRelay } from "./relay";
 export { Sheet } from "./sheet";
