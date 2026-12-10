@@ -16,6 +16,34 @@ The final script per language, the approved character still, the
 `production-plan` row. No real face or voice without written consent
 ([people and consent](people-and-consent.md)).
 
+## Pick by input type (searched 2026-12-10)
+
+Reachable now: Higgsfield, ElevenLabs, RunPod, Gemini. A tool on
+another account needs a sign-up, which is the owner's decision (4db):
+listed, never signed up for. Published comparisons are mostly by
+vendors (VEED, HeyGen, Higgsfield blogs): weak evidence. No page or
+sample for Gulf Arabic was found for any tool below; none was viewed.
+
+1. Existing footage or dubbing. Best today: Sync Lipsync 3, reachable
+   in the Higgsfield catalogue. Sync Lipsync 2 is its older model, no
+   longer the pick. Sync names Arabic; clip limit not found.
+2. Still portrait to talking presenter. Candidates: HeyGen Avatar IV
+   (claims 175+ languages, Arabic translation page; needs a HeyGen
+   account) and Hedra Character-3 (Tom's Guide lip-sync test winner;
+   needs a Hedra account). Reachable now: a still made into a silent
+   clip, then Sync Lipsync 3; or Intone. Pick stays Sync until a
+   Gulf Arabic proof shows a candidate better.
+3. Stylised character or custom acting. Candidates: Runway Act-One
+   and Lip Sync, Kling Lip Sync (VEED, a rival, found it less accurate
+   and 68% slower than its own model; reachable if the Higgsfield
+   catalogue lists it, else a Kling account). Pick today: Seedance 2.5
+   or Grok Video 1.5 with audio references, then Sync to correct.
+
+Sources: tomsguide.com lip-sync battle; veed.io best lip-sync API
+(2026); heygen.com Arabic translate page; kling.ai best lip sync
+video AI. No pick changed: the new tools need an account and no Gulf
+Arabic sample exists to compare.
+
 ## Steps
 
 1. Write the script, final, before any voice. For Arabic the
