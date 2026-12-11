@@ -16,7 +16,7 @@ are they". Re-read at least quarterly.
   ad libraries [S5][S45][S46][S47], app store pages, Business Profile
   counts, review pages, trade press.
 - **Cannot**: a paid traffic panel (Similarweb, Semrush Traffic
-  Analytics, Ahrefs) needs a login. Say so plainly. A person with a
+  Analytics, Ahrefs) needs a login. Say so plainly. The client, holding a
   licence, or the SEO specialist's tool seat, runs the pull from the
   agent's written spec and sends back the export; the agent reads it.
   Similarweb's free pages blocked automated reading on 2026-12-10
@@ -38,7 +38,7 @@ are they". Re-read at least quarterly.
    Trends, English and Arabic spellings, 12 months [S37]. It is a proxy
    for brand strength, not sales. Done when the shares sum to 100 and
    the term list is saved.
-4. **Traffic estimate, in a range.** Write the spec for a person: the
+4. **Traffic estimate, in a range.** Write the spec for the licence holder: the
    domains, the country (UAE, then the Gulf), 12 months, desktop and
    mobile, visits, channel mix, top pages, branded share. Panel tools
    estimate from sampled data and are least reliable for small sites;

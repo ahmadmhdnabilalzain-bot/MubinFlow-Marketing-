@@ -30,11 +30,10 @@ data, platform audience reports, sales or front-desk conversations.
    message ([UAE](../uae.md)). Check whether conversion, value or
    repeat rate differs; if not, do not split. Done when each split is
    backed by a number or dropped.
-4. **Interview.** After a person releases the outreach, speak to 8 to 12
-   customers, including two lost
-   ones and two high-value ones; 25 minutes each. Done when you have
-   quotes for the trigger event, the alternatives considered, the
-   anxieties and the decision criteria.
+4. **Interview.** After the client releases the outreach (LEDGER 4a), speak to 8
+   to 12 customers, including two lost ones and two high-value ones; 25 minutes
+   each. Done when you have quotes for the trigger event, the alternatives
+   considered, the anxieties and the decision criteria.
 5. **Find category entry points.** From interviews, search queries and
    reviews, list the situations and cues that make someone think of the
    category ([STP and entry points](../frameworks/stp-and-entry-points.md)).

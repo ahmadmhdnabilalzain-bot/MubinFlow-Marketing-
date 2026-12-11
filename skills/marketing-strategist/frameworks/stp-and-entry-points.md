@@ -42,7 +42,7 @@ Build in this order:
 4. Fuse the views: the behavioural cut for the base, the idea-based
    cuts for new customers; give each segment its own offer, wording
    and service.
-5. A model's weighted blend of traits is not a segment until a person
+5. A model's weighted blend of traits is not a segment until the strategist
    names it and decides the action. Do not infer religion, health or
    personality from purchases ([named rejections](named-rejections.md)).
 

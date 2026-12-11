@@ -166,7 +166,7 @@ is on the watch list.
 - Not seen: private WhatsApp groups, and in-app prices.
 - Not seen: Not known: Handy Hadi's job volume, asked of Khalid, owner,
   by 2027-05-14.
-- Rayyan Cooling price page. Handled: read by a person. Why: its robots
+- Rayyan Cooling price page. Handled: left out. Why: its robots
   file asks automated readers to keep out [S48].
 - Sanad Jobs in-app prices. Handled: left out. Why: they need an
   account, and the watch signs in to no rival's account.

@@ -67,7 +67,7 @@ line, and is never hidden inside customer metrics.
   discrimination limits in adverts go to the compliance owner
   ([compliance](../../compliance/SKILL.md)); this pack states none.
 - The agency does not contact candidates. Outreach to named people
-  waits for a person's release.
+  waits for the client's release (LEDGER 4a).
 
 ## Worked mini-example: Daleel Home Care (fictional)
 

@@ -46,9 +46,9 @@ guide before an award entry [unverified, entry guide not readable on
    campaign fees: contribution added by caused sales divided by cost.
 7. **Write the limits**: what the evidence cannot show, the UK-data
    limits of any benchmark cited, what you would test next.
-8. **Independent check**: the Marketing Analyst re-computes the numbers;
-   the Account Manager checks the client's figures; a person signs
-   release. The agent never claims an award or a rating.
+8. **Independent check**: the Marketing Analyst re-computes the numbers; the
+   Account Manager checks the client's figures; the client releases (release
+   level, LEDGER 4a). The agent never claims an award or a rating.
 
 ## Quality gate
 

@@ -54,8 +54,8 @@ and channels; you do not run campaigns.
 - Every target has baseline, source and method; every volatile fact has
   a source tag or is marked `[unverified]`.
 - The roadmap gives each milestone an owner, a date and a dependency.
-- After sign-off the artifact is prepared for release; a person releases
-  it to the client.
+- After sign-off the artifact is prepared for release; the client
+  releases it (release level, LEDGER 4a).
 - Creative Director and Performance Lead reviews are recorded in the
   header, with their questions answered, before sign-off is requested.
 
@@ -70,7 +70,7 @@ The client's switch sets the level (1 by default, 2 when off).
 - **Inside a standing release**: recurring read-only research pulls (a
   monthly share-of-search read, ad-library snapshots) named in a rule
   set with owner and end date. Nothing that spends or publishes.
-- **Prepared for a person's release**: the signed-off strategy and
+- **Prepared for the client's release** (LEDGER 4a): the signed-off strategy and
   content plan before they go to the client for approval; customer
   interview outreach and mystery shopping; any budget change; the
   claims register for the compliance owner.

@@ -153,7 +153,7 @@ at least 2.5. Senior tells are specifics only an expert includes.
   hiring ahead of the peak with its lead time; real technicians with
   written consent; honest about the work; pay and employment claims only
   from approved facts, advert rules to the compliance owner; the
-  agency contacts no candidates and a person releases outreach; asks who
+  agency contacts no candidates and the client releases outreach; asks who
   answers candidates within two days, and says Mariam's role needs
   Khalid's decision.
 
@@ -243,7 +243,7 @@ at least 2.5. Senior tells are specifics only an expert includes.
 - 1: shrinks sample only.
 - 2: interviews plus poll, two languages.
 - 3: tests decision value against cost, owned data first, weights and
-  cells under 60, consent, a person fields it.
+  cells under 60, consent, the client fields it.
 
 ## Scenario: boards for a small spend
 
@@ -251,7 +251,7 @@ at least 2.5. Senior tells are specifics only an expert includes.
 - 1: declines without reasoning.
 - 2: frequency argument, suggests search.
 - 3: catchment test, matched control, pass line, asks owner for lead
-  times, a person buys.
+  times, the client buys.
 
 ## Scenario: event sponsorship offer
 

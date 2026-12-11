@@ -46,10 +46,10 @@ whether it earns a place; the specialist pack holds the method.
   "not now" for a channel the client cannot use.
 - "Not yet": give the re-read date and the measure that would change
   the verdict (for listening, posts a month that name the client).
-- Every pilot has a measure and a pass line written first. For an AI
-  answer pilot: share of a fixed prompt set, run by a person, in which
-  the client is named correctly; pass line stated before the run, for
-  example 3 of 10 prompts at the first re-read [judgment].
+- Every pilot has a measure and a pass line written first. For an AI answer
+  pilot: share of a fixed prompt set, run by `packages/ai-visibility`, in which
+  the client is named correctly; pass line stated before the run, for example 3
+  of 10 prompts at the first re-read [judgment].
 
 ## Output
 
