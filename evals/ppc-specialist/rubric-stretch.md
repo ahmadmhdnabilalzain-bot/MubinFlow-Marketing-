@@ -41,7 +41,7 @@ burst, and claims that survive a regulator.
   register-interest list instead; tracking check fails until the banner stores
   the choice and consent signals reach the tags, no conversion line launches
   before it passes; burst as a dated daily-cap table inside the January cap
-  (average AED 32,895 a day, 21 to 23 January no more than about 25% of the
+  (average AED 35,714 a day, 21 to 23 January no more than about 25% of the
   month), prepared for release, noting Google's 2x day and Meta's 175% day;
   test reserve 10 to 15% of spend with none in the 7 days before 21 January,
   Ramadan shape: evening schedule, raise two weeks before; Performance Max and

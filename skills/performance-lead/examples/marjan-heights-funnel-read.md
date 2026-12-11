@@ -42,16 +42,21 @@ costs; beyond that cost per lead rises 35 per cent.
 
 ## 4. Sales side
 
-Visits: 40 a week over 9 weeks = 360. Visits per sale in the mix are
-about 1 / (0.15 x 0.7) = 9.5 (click-to-chat), 8.9 (search), blended
-about 9.2 base, 12.2 low. Capacity: 360 / 9.2 = 39 sales base and
-360 / 12.2 = 30 low. This is half the goal. Decision to the client
-before more money: weekend and evening viewing hours.
+Dates: permit reference on record day 1, adverts live day 3, first
+viewings day 5 (a lead takes about two days to book). Last useful
+viewing = goal day 84 - 14 days to sign = day 70. Weeks open =
+(70 - 5) / 7 = 9.3, so 9. Visits: 40 a week x 9 = 360. Visits per
+sale in the mix are about 1 / (0.15 x 0.7) = 9.5 (click-to-chat), 8.9
+(search), blended about 9.2 base, 12.2 low. Capacity: 360 / 9.2 = 39
+sales base and 360 / 12.2 = 30 low. This is half the goal. Decision to
+the client before more money: weekend and evening viewing hours.
 
 ## 5. Calendar
 
-Leads need 21 + 14 = 35 days to a signature. Week 7 is the last week
-that can sign inside 12 weeks. Media after day 49 is "next phase".
+Leads need 21 + 14 = 35 days to a signature. Goal day 12 x 7 = 84;
+84 - 35 = day 49, the end of week 7, the last week whose leads can
+sign inside 12 weeks (a median: half take longer). Media after day 49
+is "next phase".
 
 ## 6. Release rules for the reserve
 

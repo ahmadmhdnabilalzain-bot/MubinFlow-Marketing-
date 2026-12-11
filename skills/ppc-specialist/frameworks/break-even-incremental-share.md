@@ -15,25 +15,25 @@ contribution, equal the spend. So:
     incremental orders needed = spend / contribution per order
     break-even share = incremental orders needed / all orders in the window
 
-Worked (Badr & Co: contribution AED 120 an order, about 3,700 online
-orders a week):
-- Meta prospecting AED 60,000 a week: 60,000 / 120 = 500 orders a week,
-  13.5% of 3,700. If switching it off would lose fewer than 500 orders a
+Worked (Khayal Furniture, invented: contribution AED 160 an order, about
+2,400 online orders a week):
+- Meta prospecting AED 45,000 a week: 45,000 / 160 = 281 orders a week,
+  11.7% of 2,400. If switching it off would lose fewer than 281 orders a
   week, it loses money on the first order.
-- Brand search and retargeting AED 24,000 a week: 24,000 / 120 = 200
-  orders, 5.4% of 3,700.
+- Brand search and retargeting AED 18,000 a week: 18,000 / 160 = 113
+  orders, 4.7% of 2,400.
 
 Add store sales that the loyalty ID links to ads; the denominator then
 grows and the share falls. Count only the linked sales, as the unlinked
-42% cannot be tied to anyone.
+share (36% where 64% are linked) cannot be tied to anyone.
 
-The share is the bar a test must clear. A line the platform shows at 9.4
-and a line shown at 2.1 each need to be tested against their own bar; the
+The share is the bar a test must clear. A line the platform shows at 10.2
+and a line shown at 2.4 each need to be tested against their own bar; the
 platform figure is a hint about attribution, not about cause.
 
 ## Why platform return and finance return differ
 
-Platform 5.8 against finance 2.6 comes from two things: overlap (two
+Platform 6.4 against finance 2.9 comes from two things: overlap (two
 platforms claim the same order, so claims sum above orders) and captured
 demand (brand and retargeting meet people already on their way). Never add
 platform returns; reconcile each line to orders.
@@ -47,13 +47,14 @@ response curve is [judgment]:
     marginal return = b x average return
 
 At b = 0.5 the next dirham earns about half the average. Worked: moving
-AED 2.8m into brand and retargeting that now spend AED 1.25m a year is
-+224% (2.8 / 1.248). Those pools are limited by how many people search the
-brand or have visited the shop; at 3.24 times the spend, results grow by
-3.24^0.5 = 1.8 times, so the extra AED 2.8m buys about 0.8 of the old
-results, not 2.24 times. Meanwhile AED 2.8m is 90% of the annual Meta
-prospecting spend (AED 3.12m), so the other line loses nearly all its
-reach and the brand pool it feeds shrinks.
+AED 1.5m into brand and retargeting that now spend AED 0.936m a year is
++160% (1.5 / 0.936). Those pools are limited by how many people search
+the brand or have visited the shop; at 2.6 times the spend, results grow
+by 2.6^0.5 = 1.61 times, so the extra AED 1.5m buys about 0.61 of the old
+results, not 1.6 times. Meanwhile AED 1.5m is 64% of the annual Meta
+prospecting spend (AED 2.34m), so the other line loses most of its reach
+and the brand pool it feeds shrinks. Method: new spend over old, to the
+power b, less one.
 
 ## Rule for moving money
 

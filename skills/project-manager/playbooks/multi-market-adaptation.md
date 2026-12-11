@@ -70,16 +70,55 @@ between them.
 
 ### An approval window that is shorter than the chain
 
-Count the client's working days available to approve against the days
-the chain needs. Example: 14 working days (4 to 21 January, with
-Thursday 21 as the real deadline) against 17 needed (master 2, film
-10, versions 2, approval 3): short by 3. Options, each with a decider:
-(a) a delegate approver in writing for the owner's travel (25 January
-to 3 February); (b) two batches, the hero film and UAE set first,
-the other markets second; (c) a later launch date, the client's call.
+Derive the real deadline, then count. The deadline is the earlier of
+two dates: the launch date less platform review and the calendar
+buffer, and the day before the approver leaves, less one working day
+for slip. Then count the client's working days from the first day work
+can start to that deadline, against the days the chain needs.
+
+Example (invented): Saudi National Day launch, Thursday 23 September;
+the owner is away Sunday 5 to Friday 17 September; work starts Tuesday
+17 August. Launch side: 2 days platform review plus 2 buffer puts
+approval at Thursday 16 September. Travel side: the last working day
+before leaving is Friday 3 September, less one is Thursday 2
+September. The earlier is 2 September. Working days 17 August to 2
+September: 4 + 5 + 4 = 13. Chain: master 2, film 8, versions with one
+Arabic review per market 4, approval 3 = 17: short by 4. Options, each
+with a decider: (a) a delegate approver in writing for the owner's
+travel; (b) two batches, the hero film and the first market first, the
+other markets second; (c) a later launch date, the client's call. Do
+not drop a review or an approval.
+
 "The same Arabic for all markets" is declined: headlines and scripts
-are transcreated, pages adapted, legal text translated, with one
-Arabic reviewer and a usage check per market, master locked first.
+are transcreated, pages adapted, legal text translated, with one Arabic
+reviewer and a usage check per market, master locked first.
+
+### Questions for the client, in both languages
+
+When the brief leaves out a budget, a creator fee or an approver, ask
+one question each, in English and in Arabic, for the Account Manager to
+send. The Arabic is marked for the Arabic editor to review first and
+is never sent as it stands. Brackets are filled from the brief.
+
+Budget. English: "Please confirm the media budget in dirhams, excluding
+VAT, and the email or document it comes from. Two figures have reached
+us and we will not plan on either until you confirm."
+Arabic (for the Arabic editor): "نرجو تأكيد ميزانية الإعلانات بالدرهم
+قبل ضريبة القيمة المضافة، مع ذكر الرسالة أو المستند الذي تعتمدون عليه.
+وصلتنا قيمتان مختلفتان ولن نبني الخطة على أي منهما قبل تأكيدكم."
+
+Creator fee. English: "Please send each creator's fee in writing, with
+what it covers (posts, usage rights, period). A fee agreed by phone is
+not a booking until we have it on paper."
+Arabic (for the Arabic editor): "نرجو إرسال أجر كل مؤثر كتابةً، مع بيان
+ما يشمله (عدد المنشورات وحقوق الاستخدام والمدة). الاتفاق الهاتفي على
+الأجر لا يُعد حجزاً قبل وصوله مكتوباً."
+
+Approver. English: "Who can approve while [name] is away from [date] to
+[date]? Please name one person in writing, with their email, by [date]."
+Arabic (for the Arabic editor): "من يملك صلاحية الاعتماد أثناء غياب
+[الاسم] من [التاريخ] إلى [التاريخ]؟ نرجو تحديد شخص واحد بالاسم كتابةً،
+مع بريده الإلكتروني، قبل [التاريخ]."
 
 ## 4. Reviewers and review time
 

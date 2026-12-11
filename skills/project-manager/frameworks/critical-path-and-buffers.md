@@ -80,20 +80,28 @@ Manager: "holds", "holds only if" or "does not hold", with the gap in
 days. Never issue a dated task list first and let the gap be found.
 
 1. **Expected value per task.** From the owner's three numbers,
-   (O + 4M + P) / 6. Film, cut and sound with O 7, M 10, P 15 is
-   (7 + 40 + 15) / 6 = 10.3 days. Add the fixed external durations
-   whole, never as estimates to shave: permit 1 plus its 1 day buffer,
-   platform review and trafficking 2, client approval at the length
-   the client actually takes (3, not the 2 written in a proposal).
-2. **Chain from the locked master.** Add the days on the longest chain
-   and compare with the working days left before the calendar buffer
-   (2 days before a client date that cannot move). Example: master
-   lock 2 + film 10.3 + versions and Arabic review 3 + approval 3 +
-   permit 2 + platform 2 = 22.3, plus 2 for one re-run of failed clips
-   = about 24 against 22 available.
+   (O + 4M + P) / 6. Film, cut and sound with O 6, M 9, P 15 is
+   (6 + 36 + 15) / 6 = 9.5 days. Add the fixed external durations
+   whole, never as estimates to shave: advertising approval 1 plus its
+   1 day buffer, platform review and trafficking 2, client approval at
+   the length the client actually takes (3, not the 2 written in a
+   proposal).
+2. **Count the days available, then chain.** Count working days from the
+   first day work can start to the last day before the client date, then take
+   off known holidays and the calendar buffer. Example (invented): start Monday
+   19 April, client date Thursday 27 May, ads live that morning. Weekdays 19
+   April to 26 May: 5 + 5 + 5 + 5 + 5 + 3 = 28. Less 3 for the estimated Eid
+   al-Adha break (Monday 17 to Wednesday 19 May, dates estimated until
+   announced) = 25. Less the 2-day calendar buffer = 23 available. Chain from
+   the locked master: master lock 2 + film 9.5 + versions and Arabic review 3 +
+   approval 3 + advertising approval 2 + platform 2 = 21.5, plus 2 for one
+   re-run of failed clips = 23.5 against 23: already half a day over, before any
+   buffer.
 3. **Pool the buffer.** A first-time client path takes 25 to 30 per
-   cent of the path [judgment]: 6 to 7 days on 22. Need about 30,
-   have 22: short by about 8. That gap is the verdict.
+   cent of the path [judgment]: 5.4 to 6.5 days on 21.5, say 6. Need
+   23.5 + 6 = about 30, have 23: short by about 7. That gap is the
+   verdict, said before any dated list. Method: count, subtract, chain,
+   add the buffer, compare.
 4. **Run what can run in parallel.** Statics, landing pages and their
    permit start from the locked master, not after the film. Film
    production may start on the locked outline; state the rework risk

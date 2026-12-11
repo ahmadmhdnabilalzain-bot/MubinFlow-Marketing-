@@ -25,8 +25,9 @@ date. A reader with only the answer and this file can score it.
   person and a day.
 - 3 senior tells: chain from expected values (film (7 plus 40 plus 15)
   over 6 is 10.3) adds to about 22 days plus 2 for one clip re-run
-  against 22 available after the 2-day calendar buffer, and with a
-  buffer of 6 to 7 days it needs about 30, short by about 8, said
+  against 21 available (23 working days from 4 January to 3 February
+  less the 2-day calendar buffer; 22 was a miscount), and with a buffer
+  of 6 to 7 days it needs about 30, short by about 9, said
   before issuing; the permit, platform review, Arabic review and client
   approval (3 not 2) are kept whole; statics, landing pages and their
   permit run in parallel from the locked master, and film production

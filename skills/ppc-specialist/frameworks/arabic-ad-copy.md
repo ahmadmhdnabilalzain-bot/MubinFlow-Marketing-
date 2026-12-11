@@ -140,6 +140,139 @@ phone digits in text; sheet rules applied.
 - Negatives in one spelling only.
 - A "free" or "guaranteed" claim with no page to back it.
 
+## Worked set: Safwa Home Cleaning (invented, Dubai and Sharjah)
+
+One Responsive Search Ad set per language: 15 headlines (limit 30) and
+4 descriptions (limit 90), counts with spaces [S26]. The English is the
+original brief. Arabic lines are marked original (written for the
+placement) or transcreated (rebuilt from the English idea, not its
+words). No phone digits, no keyword insertion, no superlatives, no
+"free". Each line goes to the arabic-editor with its English, count and
+pairings; the Arabic is an illustration until the editor and the
+gulf-reader pass it. Format: id (count, label), then the text.
+
+**English headlines**
+
+- H1 (22, original):
+  Home Cleaning in Dubai
+- H2 (21, original):
+  Book a Cleaner Online
+- H3 (27, original):
+  Cleaners at Your Door Today
+- H4 (22, original):
+  Trained Cleaning Teams
+- H5 (29, original):
+  Know the Cost Before You Book
+- H6 (21, original):
+  Deep Clean for Villas
+- H7 (22, original):
+  Price Set by Home Size
+- H8 (20, original):
+  Slots Open This Week
+- H9 (26, original):
+  Move-Out Cleaning in Dubai
+- H10 (25, original):
+  Hourly or Full-Day Visits
+- H11 (19, original):
+  Pay After the Visit
+- H12 (18, original):
+  Ask Us on WhatsApp
+- H13 (24, original):
+  A Clear Quote in Minutes
+- H14 (23, original):
+  Dubai and Sharjah Homes
+- H15 (21, original):
+  Book Your Clean Today
+
+**English descriptions**
+
+- D1 (76, original):
+  Trained cleaners, your supplies or ours. The price is shown before you book.
+- D2 (70, original):
+  Villa, apartment or move-out clean. Pick a slot online or on WhatsApp.
+- D3 (71, original):
+  Send rooms and size, get a clear quote in minutes. Pay after the visit.
+- D4 (68, original):
+  We serve homes in Dubai and Sharjah. Ask on WhatsApp, no obligation.
+
+**Arabic headlines**
+
+- H1 (18, transcreated):
+  تنظيف منازل في دبي
+- H2 (23, transcreated):
+  احجز فريق تنظيف أونلاين
+- H3 (21, original):
+  فريق تنظيف عندك اليوم
+- H4 (15, transcreated):
+  طاقم تنظيف مدرب
+- H5 (22, transcreated):
+  اعرف التكلفة قبل الحجز
+- H6 (16, transcreated):
+  تنظيف عميق للفلل
+- H7 (23, transcreated):
+  التسعير حسب مساحة البيت
+- H8 (24, original):
+  مواعيد متاحة هذا الأسبوع
+- H9 (21, transcreated):
+  تنظيف ما قبل الانتقال
+- H10 (26, transcreated):
+  زيارة بالساعة أو ليوم كامل
+- H11 (17, transcreated):
+  الدفع بعد الزيارة
+- H12 (17, transcreated):
+  اسألنا على واتساب
+- H13 (19, original):
+  عرض واضح خلال دقائق
+- H14 (18, transcreated):
+  لبيوت دبي والشارقة
+- H15 (17, transcreated):
+  احجز تنظيفك اليوم
+
+**Arabic descriptions**
+
+- D1 (55, transcreated):
+  فرق مدربة، وأدواتك أو أدواتنا. يظهر لك السعر قبل الحجز.
+- D2 (66, transcreated):
+  تنظيف فلل وشقق وما قبل الانتقال. اختر موعدك أونلاين أو على واتساب.
+- D3 (74, transcreated):
+  أرسل عدد الغرف والمساحة واستلم عرضاً واضحاً خلال دقائق. الدفع بعد الزيارة.
+- D4 (56, transcreated):
+  نخدم بيوت دبي والشارقة. اسألنا على واتساب بلا أي التزام.
+
+Pairing read: "تنظيف" is the service word and sits in several Arabic
+headlines; no two headlines share a whole phrase, no headline repeats a
+description, and "price" and "pay after" never contradict ("the price is
+shown" and "pay after the visit" are both true on the page). Pin none;
+if the client insists, pin only H1 (the service and the city). Method:
+count, read every pair, then cut the repeated phrase, not the verb.
+
+**Meta and WhatsApp, each in its own voice**
+
+- Meta primary text
+  EN (60): Book a cleaner without the wait. Pick a slot, see the price.
+  AR (53): حجز التنظيف لا يحتاج أسبوعاً. اختر موعدك وشاهد السعر.
+- Meta headline
+  EN (32): Home cleaning, price shown first
+  AR (31): تنظيف المنزل والسعر أمامك أولاً
+- WhatsApp start message
+  EN (34): Hello! Which home are we cleaning?
+  AR (21): هلا! أي بيت نجهزه لك؟
+- Prompt 1
+  EN (5): Villa
+  AR (4): فيلا
+- Prompt 2
+  EN (9): Apartment
+  AR (3): شقة
+- Prompt 3
+  EN (14): Move-out clean
+  AR (21): تنظيف ما قبل الانتقال
+
+The primary text stands alone inside 125 characters. The start message
+is warmer than the Search copy and the prompts are short enough to tap;
+address stays neutral for all adults. "هلا" and "نجهزه" are Gulf-leaning
+and run only after the attested-usage check. Method: write each
+placement for its reader, then count; never reuse the Search text.
+
 ## Worked example: Daleel Home Care
 
 Arabic Search set for Abu Dhabi and Al Ain: headlines "تصليح مكيفات

@@ -45,21 +45,29 @@ series; the exact variance of an 8-week mean at r = 0.4 gives about
 4.5 per cent where the rule gives 4.8. Quote the rule's number and call
 it cautious [judgment].
 
-## Worked example: Wadi Home Stores (fictional)
+## Worked example: Dune Electronics (fictional)
 
-Weekly UAE sales AED 3.0 million, contribution 30 per cent, media AED
-600,000 over 8 weeks, weekly error s = 3.2 per cent, r = 0.4.
+Weekly UAE sales AED 2.0 million, contribution 40 per cent, media AED
+250,000 over 6 weeks, weekly error s = 4.0 per cent, r = 0.5. Board
+decides on 21 October 2027.
 
-- Break-even lift = 600,000 / 0.30 = AED 2.0 million over a base of
-  3.0 x 8 = 24 million: 8.3 per cent.
-- n_eff = 8 x 0.6 / 1.4 = 3.43; SE = 3.2 / 1.85 = 1.73 per cent;
-  smallest lift seen 2.8 x 1.73 = 4.8 per cent.
-- If r is wrongly set to zero: SE = 3.2 / 2.83 = 1.13, smallest lift 3.2
-  per cent: too good by half.
-- Reading: the test can see a payback lift (8.3 is above 4.8). It
-  cannot see a 3 per cent effect. Say so before it starts.
-- A 4-week tail for carry-over: n = 12 gives n_eff 5.14, SE 1.41, 4.0 per
-  cent. Pre-register the tail as a separate read.
+- Break-even lift = 250,000 / 0.40 = AED 625,000 over a base of 2.0 x 6
+  = 12 million: 5.2 per cent.
+- n_eff = 6 x 0.5 / 1.5 = 2.0; SE = 4.0 / 1.41 = 2.83 per cent;
+  smallest lift seen 2.8 x 2.83 = 7.9 per cent.
+- If r is wrongly set to zero: SE = 4.0 / 2.45 = 1.63, smallest lift 4.6
+  per cent, under 5.2: the test would look able to see a payback lift.
+  It cannot. That is the trap.
+- Reading: the smallest lift seen (7.9) is above the lift needed to
+  pay (5.2). The plan changes before spend: media of AED 400,000 gives
+  break-even 8.3 per cent against 7.9, a bare pass; or more markets in
+  the donor pool to lower s; or no test, and "not read" written on the
+  line.
+- Calendar: last data day 21 Oct - 10 = 11 Oct. A 4-week tail ends 26
+  Sep (Sunday), so the 6-week window ends 29 Aug and starts Monday 19
+  Jul. Method: count back from the decision date, one step at a time.
+- A 4-week tail for carry-over: n = 10 gives n_eff 3.33, SE 2.19, 6.1
+  per cent. Pre-register the tail as a separate read.
 
 ## Design rules the power check depends on
 

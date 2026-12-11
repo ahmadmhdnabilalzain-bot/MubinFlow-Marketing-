@@ -4,7 +4,7 @@ Verified: 2026-12-11
 
 Use when a Dubai training or education client runs Arabic and English
 ads, a founder wants one language first, and a regulator approves ads.
-Example: [Majlis academy](../examples/majlis-bilingual-academy.md).
+Example: [Tamkeen institute](../examples/tamkeen-bilingual-institute.md).
 
 ## 1. KHDA filing: what runs, waits, is refused
 
@@ -17,13 +17,14 @@ guidelines [S834][S835]. So:
   the social plan, until each is approved.
 - Refused: claims without evidence ([claim words](claim-words.md)).
 
-An approval covers the exact text it was filed for. An approval dated 12
-October lapses at the date printed on it (read it; if three months, 12
-January) and does not cover new lines. File now every asset that will run
-to the intake (28 March), so the approval period reaches it; if it cannot,
-diary a second filing before the lapse. The account manager files; the
-agent prepares the pack: each asset, its count, placement, language and
-the evidence for any claim. The turnaround is whatever KHDA says; ask.
+An approval covers the exact text it was filed for. An approval dated 15
+November lapses at the date printed on it (read it; if three months, 15
+February) and does not cover new lines. If the lapse falls before the flight
+starts, nothing runs until a new approval is on file. File now every asset that
+will run to the intake (6 June), so the approval period reaches it; if it
+cannot, diary a second filing before the lapse. The account manager files; the
+agent prepares the pack: each asset, its count, placement, language and the
+evidence for any claim. The turnaround is whatever KHDA says; ask.
 
 ## 2. Arabic and English sets
 
@@ -45,31 +46,34 @@ keyword only if it converts; it is not built into ads.
 
 ## 4. Small samples: do not call a winner
 
-Last quarter: Arabic 6 enrolments from 150 leads (4.0%), AED 118 a lead;
-English 10 from 110 (9.1%), AED 190 a lead. Cost per enrolment: 118 / 0.04
-= AED 2,950 against 190 / 0.091 = AED 2,090. Difference test: pooled rate
-16 / 260 = 6.15%; SE = sqrt(0.0615 x 0.9385 x (1/150 + 1/110)) = 3.0%;
-z = (9.1 - 4.0) / 3.0 = 1.7, p about 0.09. Not proven. Cost per lead is
-not the decision; enrolment is.
+Last quarter (invented): Arabic 5 enrolments from 120 leads (4.2%), AED 95
+a lead; English 9 from 140 (6.4%), AED 150 a lead. Cost per enrolment: 95
+/ 0.0417 = AED 2,280 against 150 / 0.0643 = AED 2,333. Difference test:
+pooled rate 14 / 260 = 5.4%; SE = sqrt(0.054 x 0.946 x (1/120 + 1/140)) =
+2.8%; z = (6.4 - 4.2) / 2.8 = 0.8, p about 0.4. Not proven, and the two
+languages cost the same per enrolment. Cost per lead is not the decision;
+enrolment is. Method: rate = enrolments / leads; pool; SE; z.
 
-Likely cause: median first reply 11 hours in Arabic against 40 minutes in
-English, because both advisers write English better. Ask for an
-Arabic-writing adviser and a reply rule (for example, under 1 hour in
+Likely cause of any gap: median first reply 6 hours in Arabic against 30
+minutes in English, because both advisers write English better. Ask for
+an Arabic-writing adviser and a reply rule (for example, under 1 hour in
 office hours) before judging the language.
 
-Sample: to read 4% against 9% at 80% power, 16 x 0.065 x 0.935 / 0.05^2 =
-about 380 leads a cell, which costs about AED 45,000 Arabic and AED 72,000
-English: more than the AED 90,000. So decide on a split and read early
-signals (reply time, qualified rate) at weeks 4 and 8.
+Sample: to read 4.2% against 6.5% at 80% power, 16 x 0.054 x 0.946 /
+0.025^2 = about 1,300 leads a cell, which costs about AED 124,000 Arabic
+and AED 196,000 English: far more than the AED 72,000. So decide on a
+split and read early signals (reply time, qualified rate) at weeks 4 and
+8.
 
 ## 5. Budget split and target
 
-Split about 70% English, 30% Arabic. AED 90,000: English 63,000 / 190 =
-331 leads x 9.1% = 30; Arabic 27,000 / 118 = 229 x 4.0% = 9; about 39
-enrolments at AED 2,300 each. At 50/50: 45,000 / 118 x 4.0% = 15 plus
-45,000 / 190 x 9.1% = 22, about 37. Target 40 needs AED 2,250 each; all
-inside the AED 3,000 allowed. Read date: end of week 4 and the budget
-split re-decided on the first read only if the reply rule is in place.
+With equal cost per enrolment, split 50/50 as a hedge. AED 72,000:
+Arabic 36,000 / 95 = 379 leads x 4.2% = 16; English 36,000 / 150 = 240 x
+6.4% = 15; about 31 enrolments at AED 2,300 each. At 60/40 English: 43,200
+/ 150 x 6.4% = 18.5 plus 28,800 / 95 x 4.2% = 12.6, about 31: no gain.
+Target 30 needs AED 2,400 each; all inside the AED 2,500 allowed. Read
+date: end of week 4 and the budget split re-decided on the first read only
+if the reply rule is in place.
 
 ## 6. One note for two readers
 
