@@ -107,3 +107,70 @@ each 3 or more: no (8, 9). Stops hit: Arabic unread. Verdict: return.
 - Edited outside the listed files: `site-runtime/package.json`,
   both tsconfigs (WebGPU types), `.gitignore`, `pnpm-lock.yaml`.
 - Screenshots and videos are in `.cache/` (ignored).
+
+## Round 48 (RES1): machine checks only
+
+Date 2026-12-11. Nothing in the site was changed. Arabic check:
+`packages/arabic-check` (OCR data fetched with `pnpm --filter
+./packages/arabic-check data`), run on every Arabic page served from
+127.0.0.1 by `checks/run.mjs`. Results and crops are in
+`checks/arabic/`. Site-judge was run again (`--no-video --ar-path
+/ar`); its numbers are in `checks/judge/pack.json`.
+
+### Machine Arabic check
+
+| page | verdict | words unread | errors | in `checks/` |
+|---|---|---|---|---|
+| 404 | passed | 0 | none | `arabic/404` |
+| home | failed | 85 | digits-wrong-set | `arabic/home` |
+
+Errors and large-size failures:
+
+- home: digits-wrong-set: western digits, the brief chose arabic-indic (`2`)
+- home: digits-wrong-set: western digits, the brief chose arabic-indic (`24`)
+- home: digits-wrong-set: western digits, the brief chose arabic-indic (`000`)
+- home: failed on read-back at 32 px or more: `حيث يصبح ٤٠ ٥٠٪ ٣ ٤ كيلوواط`
+
+How to read it (the tool's own verdicts stand; these are limits, not
+excuses):
+
+- Every page reports the skip link ("skip to content") as unread at
+  14 to 20 px: it is off screen until focused, so its screenshot is
+  clipped. Many large-size failures are crops where the text was
+  clipped, mid-animation or not yet painted (some crops are blank), so
+  OCR had little to read. Whether any of these is a real defect is
+  not settled by this run.
+- The tool takes at most 40 Arabic blocks per page; longer pages are
+  only partly covered.
+- OCR counts vary between runs (the same page gave 81, 88 and 89
+  findings).
+- The tool crashes on Arabic inside inline SVG (`innerText` is absent
+  on SVG elements). `checks/run.mjs` serves the HTML with a one-line
+  shim for that; nothing else is changed.
+
+### Site-judge, re-run
+
+| run | fps mean | fps p5 | LCP ms | CLS | page MB | INP ms |
+|---|---|---|---|---|---|---|
+| desktop-en | 59.8 | 59.9 | 96 | 0.0018 | 0.12 | 16 |
+| desktop-ar | 59.7 | 59.9 | 208 | 0 | 0.12 | 16 |
+| phone-en | 60 | 59.5 | 164 | 0 | 0.12 | 24 |
+| phone-ar | 60 | 59.5 | 192 | 0 | 0.1 | 32 |
+| phone-en-throttled | | | 452 | 0.0001 | 0.14 | 104 |
+| phone-ar-throttled | | | 476 | 0.0214 | 0.13 | 96 |
+
+Phone runs have no frame rate in the judge's own output (shown n/a).
+Within run-to-run noise of the numbers above in this file; no
+measure moved enough to re-score lines 1 to 8 or 10.
+
+### Line 9 (Arabic), re-scored
+
+The machine half now exists and did not pass: no page of this site is
+`passed` on every check apart from those marked passed in the table.
+The reader panel half is not run (no model key, 4eg). Line 9 needs
+both (website standard), so it stays below 3: score stays 2, capped.
+Mean and verdict are unchanged.
+
+GPU home has real error findings (mixed digit sets in Arabic runs: Western
+`2`, `24`, `000` among Arabic-Indic). If the reviewer takes those as
+confirmed, line 9 is 1 and the no-line-below-2 rule fails too.
