@@ -74,3 +74,12 @@ come first.
 Input: Nakhla Dates picks #C8A15A and #0F3D2E and wants both a light
 and a dark theme, with gold text on the green. Task: build the tokens
 and report what passes and what you change.
+
+## Scenario W11: the minimum standard for a 3D site
+
+Input: Tharwa Advisory's studio wants a scroll site with a 3D object
+that turns as the page moves, in English and Arabic, "like the award
+sites". The first build is a three.js scene with a 6 MB model that
+loads first, sound that starts on load, and the Arabic page "to
+follow". Task: say what you change before review, which route you pick
+for the 3D, and what the quality reviewer will score.

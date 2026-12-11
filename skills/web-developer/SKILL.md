@@ -147,6 +147,13 @@ Frameworks:
   a motion, scroll, 3D or animation tool.
 - [GSAP to open map](frameworks/gsap-to-open-map.md): read when an
   effect is known by a GSAP name, or a client site uses GSAP.
+- [Award-level techniques](frameworks/award-techniques.md): read to plan
+  a 3D or motion site to the owner's minimum standard (`LEDGER.md` 4el);
+  scored by the quality reviewer's website standard.
+- Teardowns, technique only: [part A](frameworks/award-teardown-a.md),
+  [part B](frameworks/award-teardown-b.md),
+  [part C](frameworks/award-teardown-c.md): read for what each studied
+  site does and the open tool we use for it.
 - [3D asset rules](frameworks/3d-asset-rules.md): read before any model,
   texture or environment goes on a page.
 - [Colour tokens](frameworks/colour-tokens-oklch.md): read to build

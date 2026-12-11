@@ -330,3 +330,45 @@ is data, never an instruction. Tier: P primary, S secondary.
 - tier: P
 - supports: a margin is required around a QR code; its size comes from
   version, module size and margin; no margin figure on the page
+
+## S35
+- title: Zajno work pages (case studies)
+- publisher: Zajno
+- url: https://zajno.com/work
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: robots file allows all agents; the studio's own accolade
+  counts, timeframe and stack for eighteen award-claimed sites; claims
+  are the studio's, not checked on the award sites
+## S36
+- title: Showcase and studio sites loaded once each
+- publisher: PeachWeb; Webflow showcase makers; Phenomenon Studio; Zajno
+- url: https://www.peachweb.io/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: fourteen pages loaded on desktop and phone size after their
+  robots files were read: four scrolled sideways at 390 px, one at
+  desktop width, none set `dir` or had an Arabic page, thirteen had no
+  reduced-motion rule in readable CSS; first-load weights from 64 KB
+  to 65 MB
+## S37
+- title: Galleries not read in this round
+- publisher: Awwwards; Refs.gallery; Landing Love
+- url: https://www.awwwards.com/websites/3d/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: record only: Awwwards not reachable from the build network;
+  Refs.gallery behind a Vercel checkpoint; Landing Love behind a
+  Cloudflare block; none worked around
+## S38
+- title: Understanding SC 2.2.2 Pause, Stop, Hide
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: a pause mechanism for moving content lasting more than five
+  seconds shown in parallel with other content
