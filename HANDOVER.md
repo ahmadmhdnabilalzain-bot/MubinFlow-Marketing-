@@ -170,7 +170,7 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ### Exam results index (baseline, written screen)
 
-Updated 17:26 UTC. Handed in: 31 of 31.
+Updated 17:35 UTC. Handed in: 31 of 31.
 
 - Where: private repo `mubinflow-exams`, branch `main`, folder
   `results/`. Start with `results/README.md` (how the exam was
@@ -181,6 +181,9 @@ Updated 17:26 UTC. Handed in: 31 of 31.
   where the packs had nothing), the hand-in message, the
   marking key, the hardness review, the sources, and the full
   session transcript once the sitting ends.
+- Complete: all 31 hand-ins, each with its session transcript.
+  `results/_first-signals.md` lists the lead's first signals
+  from the candidates' own reports (not marks).
 - Not marked. The cause analysis is the owner's, next week
   (LEDGER 4fi). Nothing from the results enters this repo.
 
