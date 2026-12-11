@@ -152,3 +152,20 @@ the numbering, cross-references and run-bound rules agree, remove
 repeats, and keep every rule. A test in `tools/` checks that every
 "section N" reference points at a heading that exists. Files: the
 protocol, the new test.
+
+## OF1. Official routes before any scraper
+
+When the client has connected its Instagram business account, read
+rivals' public figures through the platform's own business discovery
+route (followers, post count, recent posts with like and comment
+counts) and Meta's Ad Library for rivals' running ads; YouTube public
+statistics through the YouTube Data API. `public_read`
+(ScrapeCreators, 4bu) is used only where no official route gives the
+figure (for example TikTok), and a row always names its source.
+Check each route's current terms and limits in the vendor's own
+documentation first and cite them in `sources.md`. Never log in as a
+person, never use a scraper that works around a block. Files: the
+`platform_read` and `public_read` handlers in `packages/marketing/`,
+the connector packages they call (`packages/connect-*`), their
+tests, and lines added to `skills/social-media-manager/` and
+`skills/marketing-analyst/`.
