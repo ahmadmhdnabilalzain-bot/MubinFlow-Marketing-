@@ -12,6 +12,8 @@ import type { SnapCtx, SnapchatOptions } from "./ctx";
 import { memoryLedger } from "./ledger";
 import { snapLinks } from "./link";
 import { snapReads } from "./read";
+import { createSnapchatAdSpend } from "./ads-read";
+import { snapchatReadSpend } from "./spend-join";
 import { snapSignIn } from "./signin";
 import { snapWrites } from "./write";
 
@@ -43,12 +45,13 @@ export function createSnapchatConnector(o: SnapchatOptions): {
         `${name}: ${WHY[name] ?? NOT_OFFERED}`);
   };
   const offered = ["publish", "removePost"];
-  const others = ["readSpend", "readInvoices", "handleCallback",
+  const others = ["readInvoices", "handleCallback",
     "listConversations", ...MARKETING_WRITING_METHODS]
     .filter((n) => !offered.includes(n));
   const port = { ...Object.fromEntries(others.map((n) =>
     [n, refused(n)])), ...snapLinks(ctx), ...snapReads(ctx),
-  ...snapWrites(ctx) };
+  ...snapWrites(ctx),
+    readSpend: snapchatReadSpend(createSnapchatAdSpend(o)) };
   return { signIn: snapSignIn(ctx), connector: marketingGuard(
     port as unknown as MarketingConnector, "invalid-input") };
 }
