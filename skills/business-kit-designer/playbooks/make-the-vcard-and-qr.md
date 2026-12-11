@@ -21,8 +21,16 @@ confirmed, the item the code sits on.
    may drop the second `FN`; also put the Arabic form in `NICKNAME`, and
    test on iOS and Android [judgment]. Done when both phones show a
    sensible name.
-3. Fold lines at 75 octets and use CRLF line ends [S2]. Done when a
-   strict reader accepts the file.
+3. Fold lines at 75 octets and use CRLF line ends [S2]. The limit is
+   in octets (bytes), not letters: in UTF-8 an Arabic letter is two
+   octets, a space or a Western digit one, and the property name and
+   parameters count too. A multi-octet letter is never split: fold
+   before it. The fold is CRLF then one space; that space counts in
+   the next line's 75. Worked: `NOTE;LANGUAGE=ar:` is 17 octets, so 58
+   remain on the first line, and the next letter that would reach 76 starts
+   the continuation line. Count with a script (octets of each physical
+   line, not characters) and save the count. Done when no line passes
+   75 and a strict reader accepts the file.
 4. Decide the QR payload: the vCard itself, a link to the client's
    contact page, or the web address. A link survives a changed phone
    number; a vCard works offline. Done when the choice and its reason are

@@ -320,3 +320,66 @@ those opened again for this pack are listed.
 - tier: P
 - supports: an open-source JavaScript library that transforms an HTML
   document into print-ready PDF
+
+## S75
+- title: Offset printing (ProcessStandard Offset and ISO 12647)
+- publisher: Fogra
+- url: https://www.fogra.org/en/topics/offset-printing
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: the ISO 12647 series with ProcessStandard Offset is the
+  tool for colour-reliable print; ISO 2846 inks are a prerequisite for
+  the target values
+
+## S76
+- title: Prepress technology
+- publisher: Fogra
+- url: https://www.fogra.org/en/topics/prepress-technology
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: prints wrongly called contract proofs are not
+  colour-binding and cause approval problems
+
+## S77
+- title: Fogra certifications of prepress technology
+- publisher: Fogra
+- url: https://www.fogra.org/en/certification/prepress-technology
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: contract proofing is tied to ISO 12647; colour-accurate
+  proofs and matching conditions are prerequisites
+
+## S78
+- title: Sign legibility, letter height and viewing distance
+- publisher: results from a search (MUTCD criterion, FHWA study)
+- url: https://www.fhwa.dot.gov/publications/research/safety/15027/004.cfm
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: about 30 ft of reading distance per inch of letter height;
+  up to 40 ft per inch for good vision; the page itself was seen in a
+  search summary, not opened; the maker's table wins
+
+## S79
+- title: Halal National Mark, MoIAT
+- publisher: Ministry of Industry and Advanced Technology (UAE)
+- url: https://moiat.gov.ae/en/halal
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: the national mark is licensed on top of a halal
+  certificate; seen in a search summary, the page did not open here;
+  the client's documents are what we read
+
+## S80
+- title: WhatsApp Business Messaging Policy
+- publisher: WhatsApp
+- url: https://business.whatsapp.com/policy
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: a business profile keeps accurate, current contact
+  details; contact only people who opted in
