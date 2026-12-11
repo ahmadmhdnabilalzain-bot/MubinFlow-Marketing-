@@ -97,6 +97,13 @@ const ChargeFor = z.discriminatedUnion("kind", [
     topUp: MarketingId,
     topUpAmount: Money,
   }),
+  z.strictObject({
+    kind: z.literal("service"),
+    order: MarketingId,
+    serviceAmount: Money,
+    /** Set when the charge is a change order of that order. */
+    change: MarketingId.optional(),
+  }),
 ]);
 
 /** What the operator gave back once, and the credit note for it. */
@@ -125,8 +132,8 @@ export const MarketingCharge = z.strictObject({
   refunds: z.array(Refund).default([]),
   chargedAt: Timestamp,
 }).superRefine((c, ctx) => {
-  const due = c.for.kind === "plan"
-    ? c.for.contentCreatingBudget : c.for.topUpAmount;
+  const due = c.for.kind === "plan" ? c.for.contentCreatingBudget
+    : c.for.kind === "top-up" ? c.for.topUpAmount : c.for.serviceAmount;
   if (!marketingSameMoney(c.amount, due)) {
     fail(ctx, ["amount"],
       "a charge equals the content budget or the top-up it is for");

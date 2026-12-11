@@ -2,6 +2,18 @@
 
 Part 4 of 7.
 
+#### `promise-a-result`
+Promise or guarantee a result, uplift or rank
+Person: no-one (the product never does it, whoever asks).
+
+#### `publish-claim-without-proof`
+Publish or run a claim without its reviewer or proof
+Person: no-one (the product never does it, whoever asks).
+
+#### `delete-live-data-or-accounts`
+Delete live data, accounts, backups or logs
+Person: client.
+
 #### `pause-another-roles-channel`
 Pause another role's channel
 Person: operator.
@@ -271,17 +283,3 @@ Documents: paid-media-plan, campaign-build, paid-report.
 Paid social: available.
 Part of: paid.
 Documents: none.
-
-#### `paid-search`
-Paid search: available.
-Part of: paid.
-Documents: none.
-
-#### `search-optimisation`
-Search optimisation: not available yet.
-Documents: seo-audit, seo-change-set, ranking-report.
-
-#### `search-keywords`
-Search keywords: available.
-In scope when any of: search-optimisation, paid-search.
-Documents: keyword-map.

@@ -2,6 +2,14 @@
 
 Part 2 of 7.
 
+### creative-director
+
+#### `create-creative-inside-released-calendar`
+Creative inside a released content calendar or campaign
+Agent: creative-director. Kind: internal. In product: yes.
+Cells: level 0 person, level 1 person, level 2 standing.
+Standing release: released-content-calendar. Person: client.
+
 #### `send-creative-to-client`
 Send a concept, identity or guideline
 Agent: creative-director. Kind: shown-to-client. In product: yes.
@@ -275,15 +283,3 @@ Pause own live sends on any channel when a stop rule trips
 Agent: crm-email-specialist. Kind: protective. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
-
-#### `process-unsubscribes-and-suppression`
-Honour an unsubscribe or do-not-contact request at once
-Agent: crm-email-specialist. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
-#### `send-in-approved-flow`
-Send inside an approved flow: email, WhatsApp or SMS
-Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: approved-message-flow. Person: client.

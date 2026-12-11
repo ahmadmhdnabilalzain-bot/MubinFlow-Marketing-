@@ -2,6 +2,18 @@
 
 Part 3 of 7.
 
+#### `process-unsubscribes-and-suppression`
+Honour an unsubscribe or do-not-contact request at once
+Agent: crm-email-specialist. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `send-in-approved-flow`
+Send inside an approved flow: email, WhatsApp or SMS
+Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: approved-message-flow. Person: client.
+
 #### `send-one-off-campaign`
 Send a one-off campaign: email, WhatsApp or SMS
 Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
@@ -273,15 +285,3 @@ Person: operator.
 #### `sign-or-alter-legal-terms`
 Sign, draft or alter legal terms
 Person: operator.
-
-#### `promise-a-result`
-Promise or guarantee a result, uplift or rank
-Person: no-one (the product never does it, whoever asks).
-
-#### `publish-claim-without-proof`
-Publish or run a claim without its reviewer or proof
-Person: no-one (the product never does it, whoever asks).
-
-#### `delete-live-data-or-accounts`
-Delete live data, accounts, backups or logs
-Person: client.

@@ -1,0 +1,99 @@
+// A standalone service bought on its own (website, logo, company
+// profile and kit), paid in full before work starts (LEDGER 4dw, 4ea).
+// The record keeps counts and prices the client may see, never cost
+// or multiplier (4bh).
+import { z } from "zod";
+import { IsoDate, Timestamp, text } from "./primitives";
+import { MarketingId } from "./marketing-id";
+import {
+  MarketingClientId, MarketingHash, MarketingPositiveMoney,
+  MarketingSigner,
+} from "./marketing-product-ids";
+
+/** The three services sold alone. */
+export const MarketingServiceRoute = z.enum(
+  ["website", "logo", "profile"]);
+export type MarketingServiceRoute = z.infer<typeof MarketingServiceRoute>;
+
+/** Where an order stands. */
+export const MarketingServiceOrderState = z.enum(
+  ["inquiry", "estimated", "paid", "working", "delivered", "closed",
+    "refunded"]);
+export type MarketingServiceOrderState =
+  z.infer<typeof MarketingServiceOrderState>;
+
+const Line = z.strictObject({
+  label: text(1, 80),
+  count: z.number().int().min(1).max(1000),
+});
+
+/** The estimate as the client sees it: counts and prices only. */
+export const MarketingServiceEstimate = z.strictObject({
+  sheetDate: IsoDate,
+  rateDate: IsoDate,
+  /** What the client pays: the work and the rounds line together. */
+  price: MarketingPositiveMoney,
+  roundsSold: z.literal(1),
+  /** The rounds line, shown apart and included in `price`. */
+  roundsPrice: MarketingPositiveMoney,
+  lines: z.array(Line).min(1).max(60),
+});
+
+/** The terms the client owner accepted before paying. */
+export const MarketingServiceTerms = z.strictObject({
+  version: text(1, 40),
+  wordingHash: MarketingHash,
+  by: MarketingSigner,
+  at: Timestamp,
+}).refine((t) => t.by.role === "client-owner",
+  { message: "the client owner accepts", path: ["by", "role"] });
+
+/** Work beyond the estimate, priced and paid before it starts. */
+export const MarketingServiceChange = z.strictObject({
+  id: MarketingId,
+  reason: text(1, 300),
+  price: MarketingPositiveMoney,
+  requestedAt: Timestamp,
+  charge: MarketingId.optional(),
+});
+export type MarketingServiceChange =
+  z.infer<typeof MarketingServiceChange>;
+
+/** One order of a service. Key: its id. */
+export const MarketingServiceOrder = z.strictObject({
+  id: MarketingId,
+  client: MarketingClientId,
+  route: MarketingServiceRoute,
+  state: MarketingServiceOrderState,
+  /** Names the stored inquiry (the first part of the client brief). */
+  inquiry: text(1, 200),
+  estimate: MarketingServiceEstimate.optional(),
+  terms: MarketingServiceTerms.optional(),
+  charge: MarketingId.optional(),
+  paidAt: Timestamp.optional(),
+  roundsUsed: z.number().int().min(0).max(1).default(0),
+  changes: z.array(MarketingServiceChange).max(20).default([]),
+  openedAt: Timestamp,
+}).superRefine((o, ctx) => {
+  const bad = (path: string[], message: string) =>
+    ctx.addIssue({ code: "custom", path, message });
+  const priced = o.state !== "inquiry";
+  if (priced && !o.estimate) bad(["estimate"], "an estimate is held");
+  if (!priced && o.estimate) bad(["state"], "an estimate moves the state");
+  const paid = !["inquiry", "estimated"].includes(o.state);
+  if (paid && (!o.charge || !o.paidAt)) {
+    bad(["charge"], "a paid order holds its charge and date");
+  }
+  if (!paid && o.paidAt) bad(["paidAt"], "an unpaid order has no paid date");
+  if ((paid || o.charge) && !o.terms) {
+    bad(["terms"], "terms are accepted before any charge");
+  }
+  if (o.state === "inquiry" && o.charge) {
+    bad(["charge"], "an inquiry holds no charge");
+  }
+  if (o.estimate
+    && Number(o.estimate.roundsPrice) >= Number(o.estimate.price)) {
+    bad(["estimate", "roundsPrice"], "the rounds line is part of the price");
+  }
+});
+export type MarketingServiceOrder = z.infer<typeof MarketingServiceOrder>;

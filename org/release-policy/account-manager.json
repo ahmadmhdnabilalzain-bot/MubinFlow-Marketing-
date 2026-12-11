@@ -133,6 +133,19 @@
       "person": "client",
       "inProduct": true,
       "from": ["skills/performance-lead/SKILL.md"]
+    },
+    {
+      "id": "pay-for-service",
+      "what": "Pay in full, in advance, for a standalone service",
+      "owner": "account-manager",
+      "kind": "paid",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/account-manager/SKILL.md"]
     }
   ]
 }

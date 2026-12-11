@@ -1,0 +1,51 @@
+# Playbook: standalone service orders
+
+## Trigger
+A client asks for a website, a logo or a company profile and kit on
+its own (LEDGER 4dw, 4ea), or sends revision feedback on one.
+
+## Inputs
+The inquiry; the costing analyst's estimate shown as counts and one
+price; the terms of the order; the delivered items.
+
+## Steps
+1. Take the inquiry: short brief, colours, reference links. Missing
+   items are asked at once, by date, never guessed. Done when the
+   costing analyst has a whole inquiry.
+2. Show the estimate and the terms together: payment in full in
+   advance, no cancellation, one revision of clear feedback, more as
+   a change order. Done when the client owner has both on one screen.
+3. The client owner accepts the terms and pays through the
+   `pay-for-service` release. Nothing is made before the charge has
+   succeeded; you only read and draft until then.
+4. Revision feedback arrives: check it before the round starts. Each
+   point names a delivered item and says what to change in words
+   that can be done, inside the signed brief. Done when every point
+   passes.
+5. A vague point goes back to the client with a plain question and a
+   date. A new direction, a full rework or a change to the brief is
+   not a revision: ask the costing analyst for a change order and
+   tell the client it is paid before work starts.
+6. Count the round only when it starts. One round is sold; a second
+   is a change order.
+
+## Decision points
+- The client says the work is not what was meant: compare it with
+  the signed brief; if it matches, the round is the answer.
+- A refund is asked for: it is the operator's alone; you pass the
+  request on with the facts.
+
+## Quality gate
+No work before payment; no round on vague feedback; no wording that
+promises more than the terms; provider fees never quoted as ours.
+
+## Output
+A dated reply to the client and a note to the project manager.
+
+## Failure modes
+Starting a round on "make it better"; treating a rework as a
+revision; quoting cost or multiplier; closing a job as undeliverable
+(there is no such outcome: escalate to the operator).
+
+## Effort
+Ten minutes to check a round; thirty to take an inquiry.

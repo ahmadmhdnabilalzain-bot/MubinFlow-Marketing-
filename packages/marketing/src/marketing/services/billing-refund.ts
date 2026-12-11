@@ -90,8 +90,29 @@ async function keep(e: Env, i: In, version: number, next: MarketingCharge,
       ["refund-unrecorded", i.charge]);
     return marketingBillingRefuse("store-failed", w.message);
   }
+  await refundOrder(e, i.client, next);
   await e.ports.finance.record(i.client, { kind: "charge", charge: next });
   await marketingAuditNow(e.ports, i.client, { kind: "signer", signer },
     "charge", [i.charge]);
   return marketingOk({ charge: next });
+}
+
+/** A full refund of a service order's own charge marks it refunded:
+ * the operator's act, kept with the work done (never a cancellation
+ * by the client). A change order's refund leaves the order as it is. */
+async function refundOrder(e: Env, client: string, c: MarketingCharge) {
+  if (c.for.kind !== "service" || c.for.change || c.state !== "refunded") {
+    return;
+  }
+  const orderId = c.for.order;
+  const tx = await e.ports.store.transaction(client, async (s) => {
+    const o = await s.get(client, "service-order", orderId);
+    if (!o.ok) return o;
+    return s.replace(client, "service-order",
+      { ...o.record, state: "refunded" }, o.version);
+  });
+  if (!tx.ok) {
+    await marketingTellOperator(e.ports, client,
+      ["order-refund-unrecorded", orderId]);
+  }
 }

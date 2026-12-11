@@ -20,8 +20,8 @@ import { marketingResolveClaim, MARKETING_CLAIM_MINUTES }
   from "./billing-claim";
 import { marketingInvoiceFor } from "./billing-invoice";
 import {
-  marketingBillingRefuse, type MarketingBillingAnswer,
-  type MarketingBillingEnv,
+  marketingApprovalOf, marketingBillingRefuse,
+  type MarketingBillingAnswer, type MarketingBillingEnv,
 } from "./billing-types";
 
 /** What one charge is for, and what goes in force with it. */
@@ -32,7 +32,7 @@ export type MarketingTake = {
   /** What the claim's key is made of, before the attempt number. */
   keyParts: string[];
   /** Puts the plan or top-up in force beside its charge. */
-  bind: (tx: MarketingStoreOps, chargeId: string) =>
+  bind: (tx: MarketingStoreOps, chargeId: string, state?: string) =>
   Promise<MarketingAnswer<object, string>>;
 };
 
@@ -42,8 +42,7 @@ type Taken = MarketingBillingAnswer<{ charge: MarketingCharge;
 type Claim = { chargeId: string; charge: MarketingCharge };
 const who = (t: MarketingTake) =>
   ({ kind: "signer", signer: t.signer }) as const;
-const approvalOf = (c: MarketingCharge) =>
-  c.for.kind === "plan" ? c.for.planApproval : c.for.topUp;
+const approvalOf = marketingApprovalOf;
 
 type Got = { v: string; held: MarketingCharge | null };
 
@@ -106,7 +105,7 @@ async function judge(s: MarketingStoreOps, t: MarketingTake,
     if (!made.ok) return made;
   }
   if (v === "done") {
-    const b = await t.bind(s, chargeId);
+    const b = await t.bind(s, chargeId, "succeeded");
     if (!b.ok && b.code !== "exists") return b;
   }
   return marketingOk({ v, held: rec });
@@ -182,8 +181,7 @@ async function close(e: Env, t: MarketingTake, chargeId: string) {
  * paid charge sets going, and the answer for the approval asking. */
 async function recorded(e: Env, t: MarketingTake, c: MarketingCharge):
   Promise<Taken> {
-  const own = c.for.kind === "plan" ? c.for.planApproval === t.id
-    : c.for.topUp === t.id;
+  const own = approvalOf(c) === t.id;
   const r = await after(e, t, c.id, c);
   if (own) return r;
   return marketingBillingRefuse("period-already-charged",
@@ -220,7 +218,7 @@ async function settle(e: Env, t: MarketingTake, chargeId: string,
       return { ok: false as const, code: "invalid-record",
         message: "the charge does not fit its schema" };
     }
-    const bound = await t.bind(st, chargeId);
+    const bound = await t.bind(st, chargeId, pc.state);
     if (!bound.ok) return bound;
     paid = next.data;
     return st.replace(t.client, "charge", next.data, cur.version);
@@ -244,7 +242,7 @@ async function alreadyDone(e: Env, t: MarketingTake, chargeId: string):
   }
   // Another call recorded the charge first: put this approval in force.
   const bound = await e.ports.store.transaction(t.client,
-    (s) => t.bind(s, chargeId).then((b) =>
+    (s) => t.bind(s, chargeId, "succeeded").then((b) =>
       b.ok || b.code === "exists" ? marketingOk() : b));
   return bound.ok ? marketingOk({ charge: held.record, already: true })
     : marketingBillingRefuse("store-failed", bound.message);

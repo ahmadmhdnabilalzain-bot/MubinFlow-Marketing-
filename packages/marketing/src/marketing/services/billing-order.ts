@@ -1,0 +1,309 @@
+// A service order paid in advance (LEDGER 4dw, 4ea, 4eb): the estimate
+// from an inquiry, the one payment in full through `marketingTake`, a
+// change order as a second charge, and the check of revision feedback.
+// Every free check runs before a card is touched. No money logic is
+// here: sums and rules come from the engine.
+import {
+  MarketingServiceOrder, type MarketingServiceChange,
+} from "@payroll/contract";
+import {
+  marketingChangePrice, marketingInquiryGaps, marketingRevisionCheck,
+  marketingServiceAmountOk, marketingServicePrice, marketingTermsGate,
+} from "@payroll/engine/marketing";
+import { marketingOk, type MarketingStoreOps } from "../ports";
+import {
+  marketingAuditNow, marketingDoor, marketingNow, marketingTellUser,
+} from "./common";
+import { marketingTake } from "./billing-charge";
+import {
+  marketingBillingRefuse, type MarketingBillingAnswer,
+  type MarketingBillingEnv as Env,
+} from "./billing-types";
+import {
+  MarketingOrderChangeIn, MarketingOrderEstimateIn, MarketingOrderMoveIn,
+  MarketingOrderPayIn,
+  MarketingOrderQuoteIn, MarketingOrderRevisionIn,
+} from "./order-input";
+
+type Order = MarketingServiceOrder;
+type Held = { record: Order; version: number };
+type Who = { signer: import("@payroll/contract").MarketingSigner;
+  now: string };
+const COLLECTION = "service-order" as const;
+
+async function who(e: Env, session: string, client: string,
+  roles: Parameters<Env["ports"]["identity"]["require"]>[2]):
+  Promise<MarketingBillingAnswer<Who>> {
+  const r = await e.ports.identity.require(session, client, roles);
+  if (!r.ok) return marketingBillingRefuse(r.code, r.message);
+  const now = await marketingNow(e.ports);
+  return now.ok ? marketingOk({ signer: r.signer, now: now.instant })
+    : marketingBillingRefuse("no-clock", now.message);
+}
+
+async function load(e: Env, client: string, id: string):
+  Promise<MarketingBillingAnswer<Held>> {
+  const o = await e.ports.store.get(client, COLLECTION, id);
+  return o.ok ? marketingOk({ record: o.record, version: o.version })
+    : marketingBillingRefuse("no-estimate", "there is no estimate for it");
+}
+
+/** Makes the estimate of an inquiry and stores it; the price stays
+ * what it was when first made. An inquiry too thin to count gets
+ * questions, not a guess. */
+export async function marketingOrderEstimate(e: Env, input: unknown):
+  Promise<MarketingBillingAnswer<{ order: Order; already: boolean }>> {
+  const d = marketingDoor(MarketingOrderEstimateIn, input);
+  if (!d.ok) return d;
+  const i = d.value;
+  const w = await who(e, i.session, i.client, ["client-owner", "operator"]);
+  if (!w.ok) return w;
+  const held = await e.ports.store.get(i.client, COLLECTION, i.id);
+  if (held.ok) return marketingOk({ order: held.record, already: true });
+  const gaps = marketingInquiryGaps(i.route, i.scope);
+  if (gaps.length > 0) {
+    return marketingBillingRefuse("inquiry-thin",
+      `the inquiry needs: ${gaps.join(", ")}`);
+  }
+  const day = await e.ports.clock.localDate();
+  const rate = day.ok ? await e.ports.rates.rateOn(day.date) : null;
+  if (!day.ok || !rate?.ok) {
+    return marketingBillingRefuse("no-rate", "no rate today");
+  }
+  const price = marketingServicePrice({ ...i.sheet, rate: rate.rate,
+    multiplier: (await e.settings()).multiplier });
+  if (!price.ok) return marketingBillingRefuse("bad-amount", price.message);
+  const rec = MarketingServiceOrder.safeParse({ id: i.id,
+    client: i.client, route: i.route, state: "estimated",
+    inquiry: i.inquiry, openedAt: w.now, estimate: {
+      sheetDate: i.sheet.sheetDate, rateDate: day.date, price: price.price,
+      roundsSold: 1, roundsPrice: price.roundsPrice,
+      lines: i.sheet.lines } });
+  if (!rec.success) {
+    return marketingBillingRefuse("bad-input", "the estimate is not whole");
+  }
+  const made = await e.ports.store.create(i.client, COLLECTION, rec.data);
+  if (!made.ok) return marketingBillingRefuse("store-failed", made.message);
+  return marketingOk({ order: rec.data, already: false });
+}
+
+function judgeOrder(e: Env, o: Order, i: { expectedPrice: string;
+  termsAccepted: boolean; termsHash: string }):
+  MarketingBillingAnswer<{ terms: { version: string; wordingHash: string } }> {
+  const held = e.serviceTerms?.();
+  if (!held) return marketingBillingRefuse("no-terms",
+    "the service terms are not set; the operator sets them");
+  if (["refunded", "closed"].includes(o.state) || !o.estimate) {
+    return marketingBillingRefuse("order-not-open", "the order is closed");
+  }
+  if (!marketingServiceAmountOk({ charged: i.expectedPrice,
+    due: o.estimate.price })) {
+    return marketingBillingRefuse("estimate-changed",
+      `the estimate is ${o.estimate.price}, not ${i.expectedPrice}`);
+  }
+  const gate = marketingTermsGate({ accepted: i.termsAccepted,
+    shownHash: i.termsHash, heldHash: held.wordingHash });
+  if (gate !== "ok") {
+    return marketingBillingRefuse(gate === "terms-changed"
+      ? "terms-changed" : "terms-not-accepted",
+    "the terms are shown and accepted before payment");
+  }
+  return marketingOk({ terms: held });
+}
+
+/** The client owner pays the estimate in full, before any work. */
+export async function marketingOrderPay(e: Env, input: unknown):
+  Promise<MarketingBillingAnswer<{ charge: object; already: boolean }>> {
+  const d = marketingDoor(MarketingOrderPayIn, input);
+  if (!d.ok) return d;
+  const i = d.value;
+  const w = await who(e, i.session, i.client, ["client-owner"]);
+  if (!w.ok) return w;
+  const held = await load(e, i.client, i.id);
+  if (!held.ok) return held;
+  const o = held.record;
+  if (o.charge && !["estimated", "inquiry"].includes(o.state)) {
+    const c = await e.ports.store.get(i.client, "charge", o.charge);
+    if (c.ok && c.record.state === "succeeded") {
+      return marketingOk({ charge: c.record, already: true });
+    }
+  }
+  const v = judgeOrder(e, o, i);
+  if (!v.ok) return v;
+  const kept = await keepTerms(e, i.client, held, v.terms, w);
+  if (!kept.ok) return kept;
+  return marketingTake(e, { client: i.client, signer: w.signer,
+    cardRef: i.cardRef, id: i.id,
+    amount: (o.estimate as { price: string }).price,
+    keyParts: [i.client, "service", i.id],
+    part: { kind: "service", order: i.id,
+      serviceAmount: (o.estimate as { price: string }).price },
+    bind: (tx, chargeId, state) => bindOrder(tx, i.client, i.id, chargeId,
+      state) }).then((r) => r.ok ? marketingOk({ charge: r.charge,
+      already: r.already }) : r);
+}
+
+async function keepTerms(e: Env, client: string, held: Held,
+  terms: { version: string; wordingHash: string }, w: Who):
+  Promise<MarketingBillingAnswer<object>> {
+  if (held.record.terms?.wordingHash === terms.wordingHash) {
+    return marketingOk({});
+  }
+  const next = MarketingServiceOrder.safeParse({ ...held.record,
+    terms: { ...terms, by: w.signer, at: w.now } });
+  if (!next.success) return marketingBillingRefuse("bad-input", "terms");
+  const r = await e.ports.store.replace(client, COLLECTION, next.data,
+    held.version);
+  return r.ok ? marketingOk({})
+    : marketingBillingRefuse("store-failed", r.message);
+}
+
+/** Puts the charge on the order; in force only when it succeeded. */
+async function bindOrder(tx: MarketingStoreOps, client: string,
+  orderId: string, chargeId: string, state: string | undefined) {
+  const cur = await tx.get(client, COLLECTION, orderId);
+  if (!cur.ok) return cur;
+  const c = await tx.get(client, "charge", chargeId);
+  const o = cur.record;
+  const change = c.ok && c.record.for.kind === "service"
+    ? c.record.for.change : undefined;
+  const at = c.ok ? c.record.chargedAt : o.openedAt;
+  const next = change ? { ...o, changes: o.changes.map(
+    (x) => x.id === change ? { ...x, charge: chargeId } : x) }
+    : { ...o, charge: chargeId, ...(state === "succeeded"
+      ? { state: "paid" as const, paidAt: at } : {}) };
+  const ok = MarketingServiceOrder.safeParse(next);
+  if (!ok.success) return { ok: false as const, code: "invalid-record",
+    message: "the order does not fit its schema" };
+  return tx.replace(client, COLLECTION, ok.data, cur.version);
+}
+
+/** The charge of a service order that succeeded by a provider event:
+ * the order is paid. Called inside the event's transaction. */
+export const marketingOrderPaidByEvent = (tx: MarketingStoreOps,
+  client: string, orderId: string, chargeId: string) =>
+  bindOrder(tx, client, orderId, chargeId, "succeeded");
+
+/** A change order is quoted by the costing analyst's sheet. */
+export async function marketingOrderQuote(e: Env, input: unknown):
+  Promise<MarketingBillingAnswer<{ change: MarketingServiceChange }>> {
+  const d = marketingDoor(MarketingOrderQuoteIn, input);
+  if (!d.ok) return d;
+  const i = d.value;
+  const w = await who(e, i.session, i.client, ["client-owner", "operator"]);
+  if (!w.ok) return w;
+  const held = await load(e, i.client, i.order);
+  if (!held.ok) return held;
+  const had = held.record.changes.find((c) => c.id === i.id);
+  if (had) return marketingOk({ change: had });
+  const day = await e.ports.clock.localDate();
+  const rate = day.ok ? await e.ports.rates.rateOn(day.date) : null;
+  if (!rate?.ok) return marketingBillingRefuse("no-rate", "no rate today");
+  const p = marketingChangePrice({ workMicros: i.workMicros,
+    rate: rate.rate, multiplier: (await e.settings()).multiplier });
+  if (!p.ok) return marketingBillingRefuse("bad-amount", p.message);
+  const change = { id: i.id, reason: i.reason, price: p.price,
+    requestedAt: w.now };
+  const next = MarketingServiceOrder.safeParse({ ...held.record,
+    changes: [...held.record.changes, change] });
+  if (!next.success) {
+    return marketingBillingRefuse("bad-input", "the change is not whole");
+  }
+  const r = await e.ports.store.replace(i.client, COLLECTION, next.data,
+    held.version);
+  return r.ok ? marketingOk({ change })
+    : marketingBillingRefuse("store-failed", r.message);
+}
+
+/** The client owner pays a quoted change order: a second charge by the
+ * same path. Work on it starts when it succeeds. */
+export async function marketingOrderChange(e: Env, input: unknown):
+  Promise<MarketingBillingAnswer<{ charge: object; already: boolean }>> {
+  const d = marketingDoor(MarketingOrderChangeIn, input);
+  if (!d.ok) return d;
+  const i = d.value;
+  const w = await who(e, i.session, i.client, ["client-owner"]);
+  if (!w.ok) return w;
+  const held = await load(e, i.client, i.order);
+  if (!held.ok) return held;
+  const ch = held.record.changes.find((c) => c.id === i.id);
+  if (!ch) return marketingBillingRefuse("no-change", "no such change order");
+  if (!["paid", "working", "delivered"].includes(held.record.state)) {
+    return marketingBillingRefuse("order-not-open",
+      "the order itself is not yet paid");
+  }
+  if (!marketingServiceAmountOk({ charged: i.expectedPrice,
+    due: ch.price })) {
+    return marketingBillingRefuse("estimate-changed",
+      `the change order is ${ch.price}, not ${i.expectedPrice}`);
+  }
+  return marketingTake(e, { client: i.client, signer: w.signer,
+    cardRef: i.cardRef, id: i.id, amount: ch.price,
+    keyParts: [i.client, "service-change", i.id],
+    part: { kind: "service", order: i.order, serviceAmount: ch.price,
+      change: i.id },
+    bind: (tx, chargeId, state) => bindOrder(tx, i.client, i.order,
+      chargeId, state) }).then((r) => r.ok ? marketingOk({
+    charge: r.charge, already: r.already }) : r);
+}
+
+/** The account manager's check of revision feedback; a good round
+ * starts and is counted. A vague point is sent back to be clear; a new
+ * direction is for a change order. */
+export async function marketingOrderRevision(e: Env, input: unknown):
+  Promise<MarketingBillingAnswer<{ verdict: string; vague: string[];
+    outside: string[] }>> {
+  const d = marketingDoor(MarketingOrderRevisionIn, input);
+  if (!d.ok) return d;
+  const i = d.value;
+  const w = await who(e, i.session, i.client, ["client-owner", "operator"]);
+  if (!w.ok) return w;
+  const held = await load(e, i.client, i.order);
+  if (!held.ok) return held;
+  const o = held.record;
+  const r = marketingRevisionCheck({ points: i.points,
+    delivered: i.delivered,
+    roundsLeft: o.state === "delivered" || o.state === "working"
+      ? 1 - o.roundsUsed : 0 });
+  if (r.verdict === "start") {
+    const next = { ...o, roundsUsed: 1, state: "working" as const };
+    const wr = await e.ports.store.replace(i.client, COLLECTION, next,
+      held.version);
+    if (!wr.ok) return marketingBillingRefuse("store-failed", wr.message);
+    await marketingAuditNow(e.ports, i.client,
+      { kind: "signer", signer: w.signer }, "move", [i.order]);
+  } else if (w.signer.role === "client-owner") {
+    await marketingTellUser(e.ports, i.client, w.signer, "to-read",
+      ["revision-" + r.verdict, i.order]);
+  }
+  return marketingOk({ verdict: r.verdict, vague: r.vague,
+    outside: r.outside });
+}
+
+const NEXT: Record<string, string> = { paid: "working",
+  working: "delivered", delivered: "closed" };
+
+/** The operator moves a paid order along: paid, working, delivered,
+ * closed. Nothing moves before the charge has succeeded; a stuck order
+ * is never closed as undeliverable (4ea): there is no such state. */
+export async function marketingOrderMove(e: Env, input: unknown):
+  Promise<MarketingBillingAnswer<{ order: Order }>> {
+  const d = marketingDoor(MarketingOrderMoveIn, input);
+  if (!d.ok) return d;
+  const i = d.value;
+  const w = await who(e, i.session, i.client, ["operator"]);
+  if (!w.ok) return w;
+  const held = await load(e, i.client, i.order);
+  if (!held.ok) return held;
+  if (NEXT[held.record.state] !== i.to) {
+    return marketingBillingRefuse("order-not-open",
+      `an order that is ${held.record.state} cannot go to ${i.to}`);
+  }
+  const next = MarketingServiceOrder.safeParse({ ...held.record,
+    state: i.to });
+  if (!next.success) return marketingBillingRefuse("bad-input", "state");
+  const r = await e.ports.store.replace(i.client, COLLECTION, next.data,
+    held.version);
+  return r.ok ? marketingOk({ order: next.data })
+    : marketingBillingRefuse("store-failed", r.message);
+}
