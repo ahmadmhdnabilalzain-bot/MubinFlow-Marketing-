@@ -8,8 +8,9 @@ import { isLocale } from "../../../i18n/config";
 import { num, usd } from "../../../lib/format";
 import { firstShotView } from "../../../server/data/first-shot";
 import { requireOperator } from "../../../server/seat";
+import { pageTitle } from "../../../lib/page-title";
 
-export const metadata = { title: "First shot" };
+export const generateMetadata = pageTitle("operatorFirstShot");
 export const dynamic = "force-dynamic";
 
 export default async function FirstShot() {

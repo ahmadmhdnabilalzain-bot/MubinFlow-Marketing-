@@ -6,7 +6,7 @@ import {
   MARKETING_FIRST_SHOT_AIM, MARKETING_FIRST_SHOT_ALARM,
   MARKETING_FIRST_SHOT_MIN, marketingFirstShotReport,
   marketingStoreShotLedger, type ShotReport,
-} from "@payroll/marketing/marketing";
+} from "@payroll/marketing/first-shot";
 import { kit } from "../host";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";

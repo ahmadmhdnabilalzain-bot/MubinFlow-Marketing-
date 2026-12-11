@@ -593,8 +593,7 @@
       "title": "Choose a tier, {business}",
       "lead": "Each month's work is paid on a payment page that is not ours.",
       "provider": {
-        "stripe": "Paid through Stripe. Your card goes on its page, not ours.",
-        "scripted": "Scripted payments: no card, no money moves."
+        "stripe": "Paid through Stripe. Your card goes on its page, not ours."
       },
       "pay": "Pay on the payment page",
       "paid": "Paid. Your work has opened.",
@@ -861,7 +860,8 @@
     "clientFigures": "My figures",
     "clientWaiting": "What waits for me",
     "clientQuestions": "Questions",
-    "clientSetup": "Set-up"
+    "clientSetup": "Set-up",
+    "operatorFirstShot": "First shot"
   },
   "firstShot": {
     "title": "First shot",
