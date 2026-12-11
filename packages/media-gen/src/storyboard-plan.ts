@@ -4,7 +4,7 @@
 import { readContinuity, type ContinuitySheet } from "./continuity";
 import { planFilm, type PlanOut, type ShotIn } from "./film-plan";
 import type { FilmGuard } from "./film-chain-guard";
-import { splitTakes } from "./film-chain";
+import { splitTakes, takeLimits, type FilmTake } from "./film-chain";
 import {
   ANGLE_TEXT, MOVE_TEXT, SIZE_TEXT, LENS_OF, LIGHT_OF, STYLES, styleNames,
 } from "./storyboard-camera";
@@ -18,11 +18,14 @@ export type StoryOptions = {
   style?: string; supply?: Supply;
   /** Longest single take, seconds (default 8). */
   maxTake?: number;
+  /** The model and mode the takes are cut for; its length rule sets
+   * the shortest take (default seedance_2_5, t2v). */
+  model?: string; mode?: string;
 };
 
 export type Storyboard = {
   doc: ScriptDoc; shots: Shot[]; sheet: ContinuitySheet;
-  film: ShotIn[];
+  film: FilmTake[];
   /** Pictures still to be made: `kind:id`. */
   needs: string[];
   /** Bible anchors still empty: `name:anchor`. */
@@ -67,8 +70,15 @@ export function storyboard(text: string, o: StoryOptions = {}): StoryOut {
   const shots = doc.scenes.flatMap(coverScene);
   const sheet = readContinuity(buildSheet(doc, supply, STYLES[style]!));
   if (!sheet.ok) return sheet;
+  const model = o.model ?? "seedance_2_5"; const mode = o.mode ?? "t2v";
+  const limits = takeLimits(model, mode);
+  if (!limits) return { ok: false, message:
+    `no length rule is held for ${model} (${mode}): read its page first` };
+  if (limits.min > (o.maxTake ?? 8)) return { ok: false, message:
+    `${model} takes no less than ${limits.min} s; maxTake ${o.maxTake} `
+    + `is below it` };
   const film = shots.flatMap((sh) => splitTakes(
-    shotIn(doc, sh, supply, style), o.maxTake ?? 8));
+    shotIn(doc, sh, supply, style), o.maxTake ?? 8, limits));
   const gaps = doc.people.flatMap((p) => missingAnchors(
     supplied(supply, p.name)?.bible)
     .map((a) => `${p.name}:${a}`));

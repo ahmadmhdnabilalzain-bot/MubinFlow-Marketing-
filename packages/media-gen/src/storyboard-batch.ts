@@ -14,6 +14,9 @@ export type Job = {
   prompt: string; needs: string[]; tries: number;
   /** The file a reference or frame job writes. */
   file?: string;
+  /** A video job: seconds asked of the model, and the length the
+   * edit trims it to when it was lengthened to the model's minimum. */
+  seconds?: number; trim?: number;
 };
 
 export type Batch = { jobs: Job[]; waves: string[][];
@@ -77,7 +80,9 @@ function allJobs(b: Storyboard, o: BatchOptions, refs: Job[]): Job[] {
       target: s.id, prompt: s.prompt, needs: needOf(s), tries,
       file: `frames/${s.id}.png` });
     jobs.push({ id: `video-${s.id}`, stage: "video", target: s.id,
-      prompt: s.prompt, tries, needs: chained && prev
+      prompt: s.prompt, tries, seconds: s.seconds,
+      ...(s.trim !== undefined ? { trim: s.trim } : {}),
+      needs: chained && prev
         ? [`video-${prev.id}`, ...needOf(s)]
         : [`frame-${s.id}`] });
   }

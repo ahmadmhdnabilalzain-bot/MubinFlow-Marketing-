@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  addDraft, emptyContinuity, lockAsset, planFilm,
+  addDraft, emptyContinuity, lockAsset, planFilm, splitTakes, takeLimits,
   type ContinuitySheet, type Registry, type ShotIn,
 } from "../src";
 import type { FilmGuard } from "../src/film-chain-guard";
@@ -75,5 +75,49 @@ describe("film checks before spend", () => {
     const g = guard({ estimate: () => null });
     const p = planFilm(sheet(), [shot("a")], g);
     expect(!p.ok && p.message).toContain("shot a");
+  });
+});
+
+describe("minimum take length", () => {
+  const base = { prompt: TEXT, seconds: 0, id: "s" };
+  const lim = { min: 4, max: 15 };
+  it("joins short pieces instead of going below the minimum", () => {
+    const t = splitTakes({ ...base, seconds: 7 }, 2, undefined);
+    expect(t.length).toBe(4);
+    const j = splitTakes({ ...base, seconds: 7 }, 5, lim);
+    expect(j.map((x) => x.seconds)).toEqual([7]);
+    const k = splitTakes({ ...base, seconds: 9 }, 5, lim);
+    expect(k.map((x) => x.seconds)).toEqual([4.5, 4.5]);
+  });
+  it("lengthens one short scene and marks the trim", () => {
+    const t = splitTakes({ ...base, seconds: 1.75 }, 8, lim);
+    expect(t).toHaveLength(1);
+    expect(t[0]!.seconds).toBe(4);
+    expect(t[0]!.trim).toBe(1.75);
+  });
+  it("moves up to the next length in a closed set", () => {
+    const t = splitTakes({ ...base, seconds: 5 }, 8,
+      { min: 4, max: 8, only: [4, 6, 8] });
+    expect(t[0]!.seconds).toBe(6);
+    expect(t[0]!.trim).toBe(5);
+  });
+  it("never makes a take above the model's longest", () => {
+    const t = splitTakes({ ...base, seconds: 30 }, 20,
+      { min: 4, max: 8, only: [4, 6, 8] });
+    expect(t.every((x) => x.seconds <= 8)).toBe(true);
+  });
+  it("refuses a minimum above the longest take", () => {
+    expect(() => splitTakes({ ...base, seconds: 9 }, 3, lim)).toThrow();
+  });
+  it("reads the limits from the rule table", () => {
+    expect(takeLimits("seedance_2_5", "t2v")).toEqual({ min: 4, max: 30 });
+    expect(takeLimits("veo3_1", "default")?.only).toEqual([4, 6, 8]);
+    expect(takeLimits("nope", "x")).toBeNull();
+  });
+  it("leaves no take below the minimum for any length", () => {
+    for (let s = 1; s <= 40; s += 0.25) {
+      const t = splitTakes({ ...base, seconds: s }, 8, lim);
+      expect(t.every((x) => x.seconds >= 4 - 1e-9)).toBe(true);
+    }
   });
 });

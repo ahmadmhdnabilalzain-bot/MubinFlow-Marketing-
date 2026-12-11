@@ -153,14 +153,20 @@ describe("the planned film", () => {
     const r = planStoryboard(b, guard());
     expect(r.ok).toBe(false);
   });
-  it("splits a long beat into chained takes", () => {
-    const b = board({ maxTake: 3 });
-    const t = b.film.filter((s) => s.id.startsWith("s1-4-t"));
-    expect(t.length).toBeGreaterThan(1);
-    expect(t.every((s) => s.chain)).toBe(true);
-    // a take too short for any model is refused, naming the take
-    const short = planStoryboard(b, guard());
-    expect(!short.ok && short.message).toMatch(/t\d.*duration/);
+  it("joins pieces that would fall below the minimum", () => {
+    const b = board({ maxTake: 2, model: "wan_3_0", mode: "default" });
+    expect(b.film.find((s) => s.id.startsWith("s1-2"))?.id).toBe("s1-2");
+    expect(b.film.every((s) => s.seconds >= 2)).toBe(true);
+    expect(planStoryboard(b, guard({ request: (s) => ({
+      model: "wan_3_0", mode: "default",
+      fields: { duration: s.seconds } }) })).ok).toBe(true);
+  });
+  it("refuses a take below the model the guard picks", () => {
+    const b = board({ model: "wan_3_0", mode: "default" });
+    const g = guard({ request: (s) => ({ model: "seedance_2_0",
+      mode: "default", fields: { duration: s.seconds } }) });
+    const r = planStoryboard(b, g);
+    expect(!r.ok && r.message).toMatch(/duration/);
   });
   it("refuses an unknown style, in words", () => {
     const r = storyboard(SCRIPT, { style: "oil" });
@@ -234,11 +240,30 @@ describe("the checks on the storyboard path", () => {
     const r = planStoryboard(board(), guard({ registry: [] }));
     expect(!r.ok && r.message).toContain("refused before spend");
   });
-  it("refuses a shot shorter than the model takes, in words", () => {
-    const g = guard({ request: (s) => ({ model: "seedance_2_0",
-      mode: "default", fields: { duration: s.seconds } }) });
-    const r = planStoryboard(board(), g);
-    expect(!r.ok && r.message).toMatch(/shot "s1-1".*duration/);
+  it("cuts every take at or above the model minimum", () => {
+    for (const [model, mode, min] of [["seedance_2_5", "t2v", 4],
+      ["kling3_0", "default", 3], ["wan_3_0", "default", 2]] as const) {
+      const b = board({ model, mode });
+      expect(b.film.every((s) => s.seconds >= min)).toBe(true);
+      const g = guard({ request: (s) => ({ model, mode,
+        fields: { duration: s.seconds } }) });
+      expect(planStoryboard(b, g).ok).toBe(true);
+    }
+  });
+  it("marks a lengthened take with the length the edit keeps", () => {
+    const b = board();
+    const longer = b.film.filter((s) => s.trim !== undefined);
+    expect(longer.length).toBeGreaterThan(0);
+    expect(longer.every((s) => s.trim! < s.seconds)).toBe(true);
+    const r = batchPlan(b, guard());
+    if (!r.ok) throw new Error(r.message);
+    const j = r.jobs.find((x) => x.id === `video-${longer[0]!.id}`)!;
+    expect(j.trim).toBe(longer[0]!.trim);
+    expect(j.seconds).toBe(longer[0]!.seconds);
+  });
+  it("refuses a longest take below the model minimum", () => {
+    const r = storyboard(SCRIPT, { supply, maxTake: 3 });
+    expect(!r.ok && r.message).toMatch(/no less than 4 s/);
   });
   it("keeps the chosen models and lint warnings on the plan", () => {
     const r = planStoryboard(board(), guard());
