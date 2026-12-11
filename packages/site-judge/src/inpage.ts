@@ -3,7 +3,8 @@
 // uploads to WebGL. Everything stays in the page.
 export const INIT_SCRIPT = `(() => {
   const j = window.__judge = { lcp: null, cls: 0, dts: [], on: false,
-    glBytes: 0, glContexts: 0 };
+    glBytes: 0, glContexts: 0,
+    ev: {} };
   try {
     new PerformanceObserver((l) => {
       for (const e of l.getEntries()) j.lcp = e.startTime;
@@ -12,6 +13,13 @@ export const INIT_SCRIPT = `(() => {
       for (const e of l.getEntries())
         if (!e.hadRecentInput) j.cls += e.value;
     }).observe({ type: 'layout-shift', buffered: true });
+    new PerformanceObserver((l) => {
+      for (const e of l.getEntries()) {
+        if (!e.interactionId) continue;
+        j.ev[e.interactionId] = Math.max(j.ev[e.interactionId] || 0,
+          e.duration);
+      }
+    }).observe({ type: 'event', durationThreshold: 16, buffered: true });
   } catch (_) {}
   let last = 0;
   const tick = (t) => {

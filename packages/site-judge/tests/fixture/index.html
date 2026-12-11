@@ -11,6 +11,7 @@ canvas{width:200px;height:120px;display:block}
 <section class="a"><h1 id="t">Welcome to the fixture</h1>
 <p id="p">A tiny site for the judge.</p>
 <canvas id="gl" width="200" height="120"></canvas>
+<button id="b">Work</button>
 <div class="fall" id="fall">Static fallback shown without WebGL.</div>
 </section>
 <section class="b"><h2>Middle</h2><p>More words to read here.</p></section>
@@ -21,6 +22,9 @@ if (q === "ar" || navigator.language.startsWith("ar")) {
   document.documentElement.lang = "ar"; document.documentElement.dir = "rtl";
   document.getElementById("t").textContent = "أهلا بكم";
 }
+document.getElementById("b").onclick = () => {
+  const t = performance.now(); while (performance.now() - t < 60);
+};
 const gl = document.getElementById("gl").getContext("webgl");
 if (gl) {
   const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);

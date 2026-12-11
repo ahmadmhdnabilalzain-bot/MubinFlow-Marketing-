@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Fixture</title><meta name="viewport"
+content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;font-family:Arial,sans-serif}
+section{height:600px;padding:40px}
+.a{background:#123}.b{background:#345;color:#fff}.c{background:#eef}
+canvas{width:200px;height:120px;display:block}
+.fall{max-width:100%}
+</style></head><body>
+<section class="a"><h1 id="t">Welcome to the fixture</h1>
+<p id="p">A tiny site for the judge.</p>
+<canvas id="gl" width="200" height="120"></canvas>
+<button id="b">Work</button>
+<div class="fall" id="fall">Static fallback shown without WebGL.</div>
+</section>
+<section class="b"><h2>Middle</h2><p>More words to read here.</p></section>
+<section class="c"><h2>End</h2><p>Last band of the page.</p></section>
+<script>
+const q = new URLSearchParams(location.search).get("lang");
+if (q === "ar" || navigator.language.startsWith("ar")) {
+  document.documentElement.lang = "ar"; document.documentElement.dir = "rtl";
+  document.getElementById("t").textContent = "أهلا بكم";
+}
+document.getElementById("b").onclick = () => {
+  const t = performance.now(); while (performance.now() - t < 60);
+};
+const gl = document.getElementById("gl").getContext("webgl");
+if (gl) {
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(3000), gl.STATIC_DRAW);
+  gl.clearColor(0.2, 0.5, 0.8, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  document.getElementById("fall").hidden = true;
+}
+</script></body></html>
