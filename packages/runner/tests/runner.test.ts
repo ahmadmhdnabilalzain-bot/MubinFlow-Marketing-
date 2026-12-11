@@ -35,7 +35,7 @@ describe("the prompt and tools", () => {
       "../../../agents/client-onboarding/agent.md", import.meta.url), "utf8");
     const custom = [...file.matchAll(/^ {4}name: (\w+)$/gm)]
       .map((m) => m[1]);
-    expect(custom).toHaveLength(26);
+    expect(custom).toHaveLength(28);
     expect(r.tools.map((t) => t.name)).toEqual(["read", "glob", "grep",
       ...custom]);
     expect(r.native).toEqual(["web_search", "web_fetch"]);

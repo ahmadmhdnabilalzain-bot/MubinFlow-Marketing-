@@ -2420,6 +2420,150 @@ tools:
           additionalProperties: {}
       required: [client, calc, figures]
       additionalProperties: false
+  - type: custom
+    name: social_report
+    description: The weekly social report's figures for named platforms, worked
+      out by code from the daily readings against the client's own earlier
+      weeks, with what was not given. Give the figures of your written report as
+      claims and any that differ from the computed ones are refused, each named.
+      Only the social media manager and the marketing analyst may.
+    input_schema:
+      type: object
+      properties:
+        client:
+          type: string
+          pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+        week:
+          type: string
+          pattern: "^\\d{4}-W(0[1-9]|[1-4]\\d|5[0-3])$"
+        platforms:
+          minItems: 1
+          maxItems: 11
+          type: array
+          items:
+            type: string
+            enum: [instagram, tiktok, facebook, linkedin, x, youtube, snapchat,
+              threads, pinterest, whatsapp-channel, google-business-profile]
+        claims:
+          maxItems: 200
+          type: array
+          items:
+            type: object
+            properties:
+              platform:
+                type: string
+                minLength: 1
+                maxLength: 40
+              figure:
+                type: string
+                enum: [reach, views, profileVisits, likes, comments, shares,
+                  saves, interactions, linkTaps, followers]
+              measure:
+                type: string
+                enum: [total, perDay, daysRead, base, changePct]
+              value:
+                type: number
+            required: [platform, figure, measure, value]
+            additionalProperties: false
+      required: [client, week, platforms]
+      additionalProperties: false
+  - type: custom
+    name: spend_watch
+    description: Set the day rows of paid campaigns against their plans and get
+      the spend alarms the engine raises (pace, caps, cost rise, spend with no
+      result), with the figures shown. Alarms are data; nothing is paused. Only
+      the performance lead and the PPC specialist may.
+    input_schema:
+      type: object
+      properties:
+        client:
+          type: string
+          pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+        plans:
+          minItems: 1
+          maxItems: 100
+          type: array
+          items:
+            type: object
+            properties:
+              campaignId:
+                type: string
+                minLength: 1
+                maxLength: 100
+              currency:
+                type: string
+                pattern: "^[A-Z]{3}$"
+              totalBudget:
+                type: number
+                minimum: 0
+              startDate:
+                type: string
+                pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+              endDate:
+                type: string
+                pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+              dailyCap:
+                type: number
+                minimum: 0
+              lifetimeCap:
+                type: number
+                minimum: 0
+            required: [campaignId, currency, startDate, endDate]
+            additionalProperties: false
+        rows:
+          maxItems: 2000
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+              platform:
+                type: string
+                enum: [tiktok, linkedin, snapchat, google, meta]
+              campaignId:
+                type: string
+                minLength: 1
+                maxLength: 100
+              campaignName:
+                type: string
+                maxLength: 300
+              spend:
+                type: number
+                minimum: 0
+              currency:
+                type: string
+                pattern: "^[A-Z]{3}$"
+              impressions:
+                anyOf:
+                  - type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  - type: "null"
+              clicks:
+                anyOf:
+                  - type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  - type: "null"
+              conversions:
+                anyOf:
+                  - type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  - type: "null"
+            required: [date, platform, campaignId, campaignName, spend,
+              currency, impressions, clicks, conversions]
+            additionalProperties: false
+        open:
+          maxItems: 200
+          type: array
+          items:
+            type: string
+            maxLength: 200
+      required: [client, plans, rows]
+      additionalProperties: false
 ---
 
 # Operating protocol

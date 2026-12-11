@@ -31,6 +31,9 @@ import { MarketingTargetsProjectInput } from "./marketing-tools-targets";
 import {
   MarketingAlarmAnswerInput, MarketingLearningNoteInput,
 } from "./marketing-tools-figures";
+import {
+  MarketingSocialReportInput, MarketingSpendWatchInput,
+} from "./marketing-toolhost-report-input";
 import { MarketingSiteLookInput } from "./marketing-tools-site";
 import { MarketingSiteSurveyInput } from "./marketing-site-survey";
 import {
@@ -411,6 +414,19 @@ export const MARKETING_TOOLS = {
       + "calculation and give its figures. Only the PPC specialist, the "
       + "performance lead, the marketing analyst and the CRO "
       + "specialist may." },
+  social_report: { input: MarketingSocialReportInput,
+    description: "The weekly social report's figures for named platforms, "
+      + "worked out by code from the daily readings against the client's "
+      + "own earlier weeks, with what was not given. Give the figures of "
+      + "your written report as claims and any that differ from the "
+      + "computed ones are refused, each named. Only the social media "
+      + "manager and the marketing analyst may." },
+  spend_watch: { input: MarketingSpendWatchInput,
+    description: "Set the day rows of paid campaigns against their plans "
+      + "and get the spend alarms the engine raises (pace, caps, cost "
+      + "rise, spend with no result), with the figures shown. Alarms "
+      + "are data; nothing is paused. Only the performance lead and "
+      + "the PPC specialist may." },
 } as const;
 
 /** The name of one of the tools. */
