@@ -895,3 +895,37 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: S
 - supports: publishes duration and easing tokens; the page needs a script,
   figures not read
+
+## S107
+- title: Studied library: social posts and brand campaigns (index and
+  35 studies)
+- publisher: MubinFlow Marketing, shared taste pack
+- url: https://github.com/ahmadmhdnabilalzain-bot/MubinFlow-Marketing-/tree/main/skills/taste/library/social
+- published: 2026-12-11
+- retrieved: 2026-12-11
+- tier: S
+- supports: the ten social patterns, which piece shows which move,
+  and the limits of the capture (web campaign pages, English only,
+  feeds not read)
+
+## S108
+- title: Business cards by business category: studied library (index
+  and 46 studies)
+- publisher: MubinFlow Marketing, shared taste pack
+- url: https://github.com/ahmadmhdnabilalzain-bot/MubinFlow-Marketing-/tree/main/skills/taste/library/cards
+- published: 2026-12-11
+- retrieved: 2026-12-11
+- tier: S
+- supports: the ten card patterns, the guide by category, the Arabic
+  and Latin lessons and the stated gap in Gulf-made cards
+
+## S109
+- title: Studied library: company profiles, brochures and reports
+  (index and 29 studies)
+- publisher: MubinFlow Marketing, shared taste pack
+- url: https://github.com/ahmadmhdnabilalzain-bot/MubinFlow-Marketing-/tree/main/skills/taste/library/profiles
+- published: 2026-12-11
+- retrieved: 2026-12-11
+- tier: S
+- supports: the ten patterns for pieces with pages, the Gulf and
+  Arabic lessons and the limits of the capture

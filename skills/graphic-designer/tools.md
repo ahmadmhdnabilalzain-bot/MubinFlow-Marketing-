@@ -171,3 +171,95 @@ sizes [S62]; IAB lightweight guidance [S63]. See banners playbook.
   picture.
 - Pitfall: a master smaller than the largest size wanted is refused,
   not enlarged; render it larger.
+
+## Round-53 tools: when to use each and how to read it
+
+These arrive in the agency's packages in round 53. The description
+here is what each is for and how a designer reads its answer; the
+exact call is in the package's own notes, and a tool that is not yet
+in your tool list is simply not used. None of them makes a design
+decision: each gives a measurement or a draft that you look at.
+
+### Colour ramps and pairs (`packages/brand-kit`)
+
+- Use: when a client has one or two brand colours and the piece
+  needs tints, shades, a dark-mode partner or a text colour that can
+  be read on a brand ground. It builds a ramp in OKLCH with even
+  lightness steps from one hex, a dark counterpart of the ramp, and
+  a read of any text and ground pair.
+- Read: a pair's answer gives the WCAG ratio, the APCA lightness
+  contrast (signed: negative means light text on a dark ground) and
+  one `pass`. A pair passes only when both tests agree for the
+  stated use (body, large, other, mark). Treat a split verdict as a
+  fail for body text; the two methods disagree most on mid tones
+  and dark grounds, which is exactly where brand colours sit.
+- Read: an even ramp is even in lightness, not in appeal. Look at
+  the steps as swatches beside the brand colour; chroma falls where
+  the screen gamut runs out, so a vivid brand colour can give dull
+  light tints. Choose the steps you will use (usually three or four)
+  and ignore the rest.
+- Does not: choose the palette, or replace the 4.5:1 floor in this
+  pack; APCA is read beside WCAG, never instead of it.
+- Pitfall: a pair that passes for `large` used at caption size.
+
+### Token capture from a client's site (`packages/brand-kit`)
+
+- Use: at assessment or before a first piece for a client with a
+  live site and no guidelines: it reads colours, type, spacing,
+  radii and shadows from captured pages into design-token JSON.
+- Read: the result is what the site uses today, not what the
+  brand intends. A colour found once is probably a mistake on
+  the site; eleven near-greys mean there is no system yet. Use it
+  to describe the gap in `assessment-design` and to propose a
+  closed set; do not adopt it as the brand without the Creative
+  Director.
+- Pitfall: fonts named in the capture carry no licence. The fonts
+  framework still applies.
+
+### Raster to vector (`packages/vectorise`)
+
+- Use: to turn a pencil sketch, a brush texture, a paper edge or a
+  generated picture into clean SVG for a pattern, a texture or an
+  illustration base. It traces, simplifies paths, snaps
+  near-straight lines and near-circles, and reports node counts
+  before and after.
+- Read: a large fall in nodes with the shape still true is a good
+  trace. A high count after simplifying means the source was noisy:
+  clean the picture and trace again instead of shipping heavy
+  paths. Open the SVG over the source at 400 per cent and look at
+  corners and curves; snapped circles and lines can tidy away a
+  wobble that was the charm of the sketch.
+- Never: a traced logo. A mark is rebuilt on the grid by the
+  `logo-designer`; a traced path is never a final mark. The same
+  rights rule applies to a traced picture as to its source.
+
+### Shaped Arabic and kashida in print (`packages/business-kit`)
+
+- Use: when a printed piece carries running Arabic: a brochure, a
+  report, a bilingual card. The package renders shaped,
+  bidirectional text to PDF and PNG and can justify Arabic lines
+  with kashida, the stretch bar, in place of wide word gaps. The
+  `business-kit-designer` operates it for kit jobs; for a campaign
+  piece ask for the render through the Creative Director or use the
+  tool if it is in your list.
+- Read: look at every justified paragraph at print size. Good
+  kashida is nearly invisible: one stretch in a word before any word
+  has two, none inside lam-alef, none beside a vowel mark. Rivers
+  of white mean the line needed a stretch it did not get; a line of
+  long bars means the measure is too narrow for justified setting,
+  so set that column ragged.
+- Read: the package has the Arabic read back from the render by an
+  automated reader. A passed read-back means the letters joined and
+  ran in the right direction; it does not mean the page is well
+  composed. That judgement is yours and the Arabic Editor's.
+- Pitfall: automatic kashida is for running text. Lettering for a
+  title is drawn or set by hand and judged as artwork.
+
+### Motion templates (`packages/motion-html`)
+
+- Use: you do not render motion. When a static piece needs a logo
+  reveal, kinetic type, a lower third or an end card, hand the
+  `motion-design` role the signed master, the brand tokens and the
+  ratio list; the templates take their look from the tokens.
+- Read: judge the returned clip on its last frame first. It should
+  be your static piece, exactly.
