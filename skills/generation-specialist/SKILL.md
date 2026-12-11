@@ -158,6 +158,8 @@ Frameworks:
   read for each model's contract.
 - [Picture prompts](frameworks/picture-prompt-anatomy.md):
   read to structure a still.
+- [Picture lessons](frameworks/picture-lessons.md): read for set locks,
+  text contracts and paid-call rules.
 - [Film prompts](frameworks/film-prompt-anatomy.md): read to structure a clip.
 - [Sample patterns](frameworks/sample-patterns.md): read for the bar set by
   the best public films and the plan of a long sequence.
