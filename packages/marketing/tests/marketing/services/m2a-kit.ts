@@ -119,13 +119,15 @@ type Todo = { step: string; artifact: string; version: number };
 
 /** A recommendation says it saw only the assessments its task is built
  * from: an assessment of a service not sold was never made. */
-function sawOnly<T extends { document: { envelope: { artifact: string };
-  body: any } }>(t: MarketingTask, s: T): T {
-  if (s.document.envelope.artifact !== "agency-recommendation") return s;
-  const have = new Set((t.builtFrom ?? []).map((b) => b.artifact));
+function sawOnly<T>(t: MarketingTask, given: T): T {
+  const s = given as { document: { envelope: { artifact?: string };
+    body: any } };
+  if (s.document.envelope.artifact !== "agency-recommendation") return given;
+  const have = new Set<string>(
+    (t.builtFrom ?? []).map((b) => String(b.artifact)));
   s.document.body.whatWeSaw = s.document.body.whatWeSaw.filter(
     (w: { discipline: string }) => have.has(`assessment-${w.discipline}`));
-  return s;
+  return given;
 }
 
 function callsFor(t: MarketingTask, todo: Todo) {
