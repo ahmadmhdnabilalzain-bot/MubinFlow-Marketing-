@@ -72,6 +72,23 @@ scheduling rules below.
 - Content and campaigns for Ramadan and Eid are produced two to three
   weeks before the month starts, because approvals slow during it.
 
+### A launch on the first day of Ramadan
+
+The first day is set by the moon sighting, so it cannot be a fixed
+date until announced. Arm the launch instead of dating it:
+
+1. Everything approved, filed and scheduled, with the go on a trigger:
+   the announcement. Planned date is the estimate, marked "estimate".
+2. A 2-day calendar buffer before the estimate; all approvals closed
+   before it, since approvals slow once the month starts.
+3. The go or hold is decided on the announcement day by the named
+   decider; each market's date comes from its own sheet.
+4. Content that must not run before the day is scheduled but held, and
+   a day-early or day-late version is not needed if the copy says
+   "this Ramadan" and avoids a date.
+5. Approver absence is planned at kick-off: a delegate approver in
+   writing for every away period, names and dates on the plan.
+
 ## Summer
 
 - Many clients and staff travel in July and August, and decision-makers

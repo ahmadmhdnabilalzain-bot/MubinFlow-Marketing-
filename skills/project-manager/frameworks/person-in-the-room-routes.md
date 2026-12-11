@@ -56,6 +56,32 @@ You prepare, 4 weeks before [judgment]:
   sheet.
 - **After:** lessons, the snag log and invoices reconciled to orders.
 
+### Fabrication chain and the venue file
+
+Work back from load-in. Chain: client design approval, drawings,
+signed artwork and deposit, fabrication, factory test, ready date,
+load-in. Example: load-in Wednesday 17 February, factory-tested by
+Friday 12 February. A fabricator at 20 working days needs signed
+artwork and deposit by Friday 15 January; at 14 working days,
+Friday 22 January; drawings (5 days) by Friday 8 January; client
+approval (3 days) by Wednesday 13 January. Count the mall's design
+approval, unknown until seen, in days: with 2 working days spare the
+first supplier misses. Ask each supplier in writing whether Ramadan
+hours apply (estimated from 8 February).
+
+A phone "yes" books nothing: an order exists once the signatory signs
+and the Operations Manager or owner approves; the Account Manager
+tells the client in writing. You cannot be on site: name the on-site
+lead (an Operations Manager nominee, with the Account Manager and the
+client's events team); you keep the sheet current and re-forecast from
+their posts at set times.
+
+Use the [run-sheet and venue file](run-sheet-and-venue-file.md)
+for the minute-level sheet. Every venue item not seen is "unknown",
+with a date by which the Account Manager gets the mall pack. Gates
+with deciders: factory test sign-off 12 February; go or no-go by 18:00
+on 17 February before trucks leave; a review at T-7.
+
 ## 2. Steering committee and executive presentation
 
 You prepare for the Account Manager to present:

@@ -98,6 +98,77 @@ Show the progress figure with its method and tie it to the choice:
 accountant decides whether that, or accepted milestones, measures
 progress for that obligation.
 
+## 7. Generation spend: ledger and re-runs
+
+Generated media is a pass-through line with its own cap (the client's
+or the agency's, written in the plan). Work that spends starts only
+after the client has paid; previews are shown only after payment; the
+Operations Manager or the owner releases spend, never you.
+
+1. **Ledger.** One row per generated item: id, tool, unit cost in AED,
+   attempt number, outcome (passed, failed, with cause), running total,
+   cap left. Example: 14 clips at AED 220 is AED 3,080 against a cap of
+   AED 6,000, so AED 2,920 remains.
+2. **Re-run only what failed.** 5 failed of 14: re-run 5 by 220 =
+   AED 1,100, leaving AED 1,820. Re-running all 14 again (AED 3,080)
+   would exceed the AED 2,920 left, and wastes 9 good clips: refused.
+3. **Cause and fix before a second paid attempt.** Write both in the
+   ledger row: "garbled Arabic signage: composite the signage in post",
+   "wrong tower shape: take the shape from the approved render". No
+   cause, no second attempt. A second attempt that fails the same way
+   is escalated to the Operations Manager, not tried a third time.
+4. **First-shot rate.** Passed on the first attempt over attempted:
+   9 of 14 is 64 per cent; 15 of 24 is 62.5 per cent. Report it weekly.
+   The waste is spend on failed attempts: 5 by 220 = AED 1,100 here.
+   A falling rate goes to the Operations Manager with its cause.
+5. **Rework days.** Each re-run costs its days (2 per batch in the
+   example) as well as AED; put both in the forecast.
+
+## 8. Forecast to completion, from work left
+
+Four numbers, from the `task-log`: planned to date (PV), earned (EV,
+done and accepted), actual (AC), remaining by bottom-up estimate (ETC).
+
+- Forecast at completion = AC + ETC. Never "budget minus spend".
+- Example, 12-week programme, baseline 60 days: PV 46, EV 41, AC 52,
+  ETC 26. Forecast 52 + 26 = 78, which is 18 over (30 per cent): red.
+  Cost performance 41 / 52 = 0.79; schedule performance 41 / 46 =
+  0.89. Both below 0.9. "Budget minus spend" gives 8 days left, but
+  26 are needed: refuse it.
+- Date forecast: the days left on the scarcest person (13 for a
+  developer at 96 per cent load) plus the fixed steps after them
+  (approval 3, gate 1, platform 2) is 19 working days against 14
+  available: about 5 working days late. Say so on the report.
+- Split the overrun by cause before deciding anything: client-caused
+  days go to a change request through the Account Manager, sized in
+  days (AED is the rate card holder's); agency-caused days are
+  absorbed and recorded for the lessons log.
+
+## 9. Contingency used up
+
+Contingency is released by you for named, known risks and logged each
+time. Example: 15 per cent of 60 is 9 days. If the agency-caused part
+of the overrun (5 rework plus 4 under-estimate) is 9, the whole
+contingency is gone with three weeks left. Say that plainly to the
+Operations Manager, who decides; do not relabel the agency's days as
+client-caused, do not spend it silently, do not re-baseline to erase
+the variance. The baseline moves only by a signed change
+([change control](../playbooks/change-control.md)). What follows is a
+recovery plan ([recovery plan](../playbooks/recovery-plan.md)).
+
+## 10. Supplier quotes against a cap that includes VAT
+
+A client cap "including VAT" is compared with quotes plus VAT. Sum all
+lines excluding VAT, then add 5 per cent, then compare; never compare
+an ex-VAT sum to an inclusive cap. Example: AED 268,000 fabricator,
+46,000 LED and audio, 38,000 mall fee, 12,000 insurance and staff
+18 by 3 days at AED 650 (AED 35,100) is AED 399,100; with 5 per cent
+(AED 19,955) it is AED 419,055, leaving AED 945 (0.2 per cent) under
+a cap of AED 420,000: no contingency. With the AED 301,000 fabricator
+it is AED 453,705, AED 33,705 over. Say both numbers, rule out what
+breaks the cap, and ask the owner to choose: raise the cap, or drop a
+line (here the AED 46,000 arch).
+
 ## Failures
 
 - Spend-based "percent complete" (budget burnt = work done): use

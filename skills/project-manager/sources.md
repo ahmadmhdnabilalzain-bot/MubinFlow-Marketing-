@@ -270,3 +270,15 @@
 - tier: P
 - supports: 29 competences; a five-point ratings scale (aware,
   practiced, competent, proficient, expert)
+
+## S32
+- title: Incident management
+- publisher: National Cyber Security Centre (UK)
+- url: https://www.ncsc.gov.uk/collection/incident-management
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: good preparation is the one thing that helps most; an
+  incident response plan and team; a lifecycle of identify, protect,
+  detect, respond and recover; used here for the order of containment,
+  evidence and review, adapted to marketing faults

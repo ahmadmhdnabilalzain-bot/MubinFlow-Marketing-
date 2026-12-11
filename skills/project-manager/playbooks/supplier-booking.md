@@ -77,6 +77,14 @@ provider [S24].
 10. **Close.** Rate the supplier (on time, first-pass yield, rework);
     return rates and times to the vendor record; release access.
 
+## Quote against a cap with VAT
+
+Compare quotes after VAT, not before: see section 10 of
+[budget](../frameworks/budget-and-commercials.md). Ask every quote in
+writing for lead time, Ramadan hours, what the deposit buys and the
+artwork date; a quote that is silent on these is incomplete. A
+supplier "confirmed" by phone is not booked.
+
 ## Events and installations: route
 
 On-site build and live-event work needs people in the room. See
