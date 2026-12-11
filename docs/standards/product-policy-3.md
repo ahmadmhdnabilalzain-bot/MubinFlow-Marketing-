@@ -114,6 +114,14 @@ Agent: marketing-analyst. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
 
+### business-kit-designer
+
+#### `re-export-signed-off-kit-item`
+Re-export a signed-off kit item in a new size or language
+Agent: business-kit-designer. Kind: internal. In product: yes.
+Cells: level 0 person, level 1 person, level 2 standing.
+Standing release: template-reexport-rules. Person: client.
+
 ### community-manager
 
 #### `send-reply-in-listed-classes`
@@ -277,11 +285,3 @@ Person: operator.
 #### `promise-a-result`
 Promise or guarantee a result, uplift or rank
 Person: no-one (the product never does it, whoever asks).
-
-#### `publish-claim-without-proof`
-Publish or run a claim without its reviewer or proof
-Person: no-one (the product never does it, whoever asks).
-
-#### `delete-live-data-or-accounts`
-Delete live data, accounts, backups or logs
-Person: client.

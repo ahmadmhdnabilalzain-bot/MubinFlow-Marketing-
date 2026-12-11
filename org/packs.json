@@ -442,6 +442,14 @@
       "minSources": 35,
       "minQuestions": 32
     },
+    "business-kit-designer": {
+      "kind": "role",
+      "minPlaybooks": 14,
+      "minFrameworks": 7,
+      "minExamples": 2,
+      "minSources": 10,
+      "templates": []
+    },
     "app-marketing": {
       "kind": "shared",
       "minTopicFiles": 14,

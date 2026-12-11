@@ -108,8 +108,8 @@ tools:
                 seo-specialist, ppc-specialist, cro-specialist,
                 crm-email-specialist, costing-analyst, web-developer,
                 marketing-analyst, generation-specialist, film-editor,
-                colourist, sound-designer, compositor, quality-reviewer,
-                trend-analyst, community-manager]
+                colourist, sound-designer, compositor, business-kit-designer,
+                quality-reviewer, trend-analyst, community-manager]
             period:
               type: string
               pattern: "^\\d{4}-(0[1-9]|1[0-2])$"
@@ -187,7 +187,8 @@ tools:
                     cro-specialist, crm-email-specialist, costing-analyst,
                     web-developer, marketing-analyst, generation-specialist,
                     film-editor, colourist, sound-designer, compositor,
-                    quality-reviewer, trend-analyst, community-manager]
+                    business-kit-designer, quality-reviewer, trend-analyst,
+                    community-manager]
                 status:
                   type: string
                   enum: [draft, in-review, changes-requested, signed-off,
@@ -248,8 +249,8 @@ tools:
                           cro-specialist, crm-email-specialist, costing-analyst,
                           web-developer, marketing-analyst,
                           generation-specialist, film-editor, colourist,
-                          sound-designer, compositor, quality-reviewer,
-                          trend-analyst, community-manager]
+                          sound-designer, compositor, business-kit-designer,
+                          quality-reviewer, trend-analyst, community-manager]
                       verdict:
                         type: string
                         enum: [agree, change, object]
@@ -339,8 +340,9 @@ tools:
                         seo-specialist, ppc-specialist, cro-specialist,
                         crm-email-specialist, costing-analyst, web-developer,
                         marketing-analyst, generation-specialist, film-editor,
-                        colourist, sound-designer, compositor, quality-reviewer,
-                        trend-analyst, community-manager]
+                        colourist, sound-designer, compositor,
+                        business-kit-designer, quality-reviewer, trend-analyst,
+                        community-manager]
                     date:
                       type: string
                       format: date
@@ -364,8 +366,9 @@ tools:
                         seo-specialist, ppc-specialist, cro-specialist,
                         crm-email-specialist, costing-analyst, web-developer,
                         marketing-analyst, generation-specialist, film-editor,
-                        colourist, sound-designer, compositor, quality-reviewer,
-                        trend-analyst, community-manager]
+                        colourist, sound-designer, compositor,
+                        business-kit-designer, quality-reviewer, trend-analyst,
+                        community-manager]
                     date:
                       type: string
                       format: date
@@ -463,8 +466,9 @@ tools:
                               cro-specialist, crm-email-specialist,
                               costing-analyst, web-developer, marketing-analyst,
                               generation-specialist, film-editor, colourist,
-                              sound-designer, compositor, quality-reviewer,
-                              trend-analyst, community-manager]
+                              sound-designer, compositor, business-kit-designer,
+                              quality-reviewer, trend-analyst,
+                              community-manager]
                           - type: object
                             properties:
                               person:
@@ -507,8 +511,9 @@ tools:
                               cro-specialist, crm-email-specialist,
                               costing-analyst, web-developer, marketing-analyst,
                               generation-specialist, film-editor, colourist,
-                              sound-designer, compositor, quality-reviewer,
-                              trend-analyst, community-manager]
+                              sound-designer, compositor, business-kit-designer,
+                              quality-reviewer, trend-analyst,
+                              community-manager]
                           - type: string
                             const: all
                       next:
@@ -564,8 +569,8 @@ tools:
                           cro-specialist, crm-email-specialist, costing-analyst,
                           web-developer, marketing-analyst,
                           generation-specialist, film-editor, colourist,
-                          sound-designer, compositor, quality-reviewer,
-                          trend-analyst, community-manager]
+                          sound-designer, compositor, business-kit-designer,
+                          quality-reviewer, trend-analyst, community-manager]
                       version:
                         type: integer
                         minimum: 1
@@ -605,8 +610,8 @@ tools:
                           cro-specialist, crm-email-specialist, costing-analyst,
                           web-developer, marketing-analyst,
                           generation-specialist, film-editor, colourist,
-                          sound-designer, compositor, quality-reviewer,
-                          trend-analyst, community-manager]
+                          sound-designer, compositor, business-kit-designer,
+                          quality-reviewer, trend-analyst, community-manager]
                       closedIn:
                         type: integer
                         minimum: 1
@@ -831,8 +836,8 @@ tools:
                       ppc-specialist, cro-specialist, crm-email-specialist,
                       costing-analyst, web-developer, marketing-analyst,
                       generation-specialist, film-editor, colourist,
-                      sound-designer, compositor, quality-reviewer,
-                      trend-analyst, community-manager]
+                      sound-designer, compositor, business-kit-designer,
+                      quality-reviewer, trend-analyst, community-manager]
                   - type: object
                     properties:
                       person:
@@ -881,8 +886,8 @@ tools:
             send-strategy-to-client,
             send-reminder-or-invitation-from-signed-template,
             release-offer-or-claim, read-analyse-and-draft, hand-off-and-log,
-            sign-off-or-return, onboarding-internal-setup,
-            send-onboarding-message-in-signed-flow,
+            sign-off-or-return, re-export-signed-off-kit-item,
+            onboarding-internal-setup, send-onboarding-message-in-signed-flow,
             send-onboarding-message-outside-flow, send-contract-for-e-signature,
             share-folder-with-client, send-reply-in-listed-classes,
             send-reply-outside-listed-classes,
@@ -1417,8 +1422,8 @@ tools:
                 seo-specialist, ppc-specialist, cro-specialist,
                 crm-email-specialist, costing-analyst, web-developer,
                 marketing-analyst, generation-specialist, film-editor,
-                colourist, sound-designer, compositor, quality-reviewer,
-                trend-analyst, community-manager]
+                colourist, sound-designer, compositor, business-kit-designer,
+                quality-reviewer, trend-analyst, community-manager]
             - type: string
               const: person
         reason:
@@ -2707,8 +2712,8 @@ tools:
               seo-specialist, ppc-specialist, cro-specialist,
               crm-email-specialist, costing-analyst, web-developer,
               marketing-analyst, generation-specialist, film-editor, colourist,
-              sound-designer, compositor, quality-reviewer, trend-analyst,
-              community-manager]
+              sound-designer, compositor, business-kit-designer,
+              quality-reviewer, trend-analyst, community-manager]
         artifacts:
           maxItems: 24
           type: array
@@ -2815,7 +2820,8 @@ tools:
             ppc-specialist, cro-specialist, crm-email-specialist,
             costing-analyst, web-developer, marketing-analyst,
             generation-specialist, film-editor, colourist, sound-designer,
-            compositor, quality-reviewer, trend-analyst, community-manager]
+            compositor, business-kit-designer, quality-reviewer, trend-analyst,
+            community-manager]
         artifact:
           type: string
           enum: [proposal, security-questionnaire-answers, client-brief,

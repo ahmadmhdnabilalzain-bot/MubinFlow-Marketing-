@@ -1,0 +1,80 @@
+# Playbook: make the stationery
+
+Letterhead, envelopes and compliment slips, from one colour recipe.
+
+## Trigger
+
+The kit list has a letterhead, one or more envelope sizes or a
+compliment slip.
+
+## Inputs
+
+Signed data sheet, identity files, the printer's sheet, the envelope
+maker's dieline and window position, the client's word processor.
+
+## Steps
+
+1. Letterhead, A4 210 x 297 mm: mark at the top, a details line or
+   footer, a smaller mark on page two. Leave at least 60 per cent of the
+   page clear for writing [judgment]. Done when a typed letter of 300
+   words fits with room.
+2. Details line: licence number, TRN and registered address show only if
+   the client decides after confirmation. Leave a slot and a note when
+   unconfirmed. Done when each shown item is `confirmed by client`.
+3. Arabic letterhead: mirrored in layout, not in letters; the mark and
+   numbers do not mirror. Done when a proof of each language reads right.
+4. DOCX template with real styles: heading, body, address block, header
+   and footer holding the letterhead, fonts embedded or listed. Done when
+   the file opens in Word and Google Docs and a new paragraph takes the
+   body style without manual fixes. See
+   [editable sources](deliver-editable-sources.md).
+5. Print background PDF in CMYK for print shops, from one colour recipe
+   shared with the card and envelope; a second printer changes the colour
+   [judgment]. Stock 100 to 120 gsm uncoated; check laser-printer fit and
+   a 5 mm unprinted edge for desktop printers [judgment]. Done when the
+   printer confirms the stock and finish in writing.
+6. Envelopes: DL 110 x 220 mm, C5 162 x 229 mm, C4 229 x 324 mm are the
+   usual sizes [judgment]. A window decides where the address falls: ask
+   the printer for the window position and the maker's dieline. Never draw
+   a dieline. Done when the dieline file is in the job record.
+7. Print an inside tint for privacy only if the client asks and the
+   printer confirms. Done when the choice is recorded.
+8. Compliment slip: one third of A4, 210 x 99 mm, or DL sized; the same
+   mark and details line, no signature block. Done when it sits correctly
+   in a DL envelope.
+9. Proof: set a real letter in each language, print it at actual size on
+   a desktop printer, and check the first page and the continuation page.
+   Done when a stranger can read the sender and a reply route in ten
+   seconds.
+
+## Decision points
+
+- Client wants the licence line on the letterhead: ask which authority
+  and kind of licence; some documents ask for it and the rule differs by
+  emirate and type, so ask, never state a rule [judgment].
+- Client wants the stamp area: leave a blank box; artwork comes from the
+  stamp playbook if they choose it.
+- Window envelope for invoices: coordinate with the invoice template so
+  the address block lines up with the window.
+
+## Quality gate
+
+Details match the sheet; 60 per cent clear; styles hold in the DOCX;
+Arabic version has direction set at paragraph and run level; printer
+confirms stock, sizes and window.
+
+## Output
+
+`design-deliverable` lines: letterhead PDF background, DOCX template,
+envelope and slip print PDFs with the maker's dielines, source files.
+
+## Failure modes
+
+- Letterhead too heavy; clients cannot write on it.
+- Fallback fonts break Arabic joins in Word; embed the font or give the
+  client the files and licences.
+- Unprinted margin on a desktop printer cuts the footer.
+
+## Effort
+
+One day for the set; one more for each extra envelope.

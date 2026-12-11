@@ -87,7 +87,8 @@
         "film-editor",
         "colourist",
         "sound-designer",
-        "compositor"
+        "compositor",
+        "business-kit-designer"
       ],
       "pipelineAgent": "Creative Director Agent",
       "placedBy": "owner"
@@ -253,6 +254,15 @@
     {
       "id": "compositor",
       "title": "Compositor",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "lead"
+    },
+    {
+      "id": "business-kit-designer",
+      "title": "Business Kit Designer",
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
