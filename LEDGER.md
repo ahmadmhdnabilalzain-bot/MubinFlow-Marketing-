@@ -2895,3 +2895,16 @@ The owner's words are in
   method compared with our pack; the verdict is adopt, adapt or skip.
   Nothing is installed or run from them and no code or prompt is
   copied (units RP1 to RP6 in `docs/briefs/round-12.md`).
+
+### 4dq. Words as strong as the media (owner, 2026-12-11)
+
+- **Owner's words**: "Also i think in parallel you need to make sure
+  that not only the media creation is perfect. A big part is
+  actually the content copyrighting, stories, hook and such stuff.
+  You need to build this gap perfectly as well."
+- **Meaning**: copywriting, story and hooks get the same programme
+  as Higgsfield (4dm), run in parallel with it: study the best
+  primary sources, measure the copywriter, creative director and
+  social media manager with blind answers and independently written
+  questions, score strictly, then close every gap and make the packs
+  agree. Units WS, WB, WQ and WC in `docs/briefs/round-16.md`.
