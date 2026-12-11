@@ -52,6 +52,35 @@ passes or fails on evidence; link the evidence in the `qa-report`.
 - [ ] HTTPS only, no mixed content; headers as agreed.
 - [ ] No secrets in source; script register updated.
 
+## Launch gate (nothing goes live until every line passes)
+- [ ] Staging was approved in writing by the client's owner, with a
+      link, phone and desktop screenshots in both languages.
+- [ ] Speed on a throttled mobile profile is inside the budgets
+      (hero under 1 MB, page under 3 MB, 3D loaded after the poster).
+- [ ] Every link, form, redirect and image works; forms reach the
+      inbox or CRM; test payments pass in test mode, one per method.
+- [ ] Mail test shows SPF, DKIM and DMARC pass; the DNS export from
+      before the change is saved and every non-web record is intact.
+- [ ] SSL valid, HTTP redirects to HTTPS, no mixed content.
+- [ ] Arabic and right-to-left pass on a phone; each Arabic line in a
+      scene was read by a person.
+- [ ] Fallbacks shown: no WebGL, slow phone, reduced motion.
+- [ ] No registrar ownership, contact, transfer or authorisation-code
+      setting was touched; each DNS change had the owner's approval.
+
+## Right first time (before any paid media request)
+- [ ] The spec is complete and confirmed: brief, colours, words,
+      sizes, rights, and the ambition per page.
+- [ ] Free checks passed: prompt lint, model check on any 3D file,
+      a local still checked against the client's reference.
+- [ ] The best route was chosen and written, with a second route for
+      failure ([no dead ends](../playbooks/no-dead-ends.md)).
+- [ ] No paid call is a cheap draft; a second paid attempt names its
+      cause and fix, and the cause is logged as a lesson.
+- [ ] Any paid output not used is recorded as waste with its cause.
+- [ ] The quality reviewer scored the work against the brief; weak
+      work was fixed before it reached the client.
+
 ## Release
 - [ ] Restore point taken; rollback steps and time written.
 - [ ] Release slot proposed to the person who releases; smoke test steps listed.

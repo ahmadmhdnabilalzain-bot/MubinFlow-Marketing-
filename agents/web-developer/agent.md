@@ -7,9 +7,10 @@ description: Web Developer. Knowledge pack for the Web Developer agent of a
   stewardship, user research, CRO, UX writing, scoping and estimates; builds on
   WordPress, Shopify, Webflow, Framer, Salla, Zid and WooCommerce; tracking,
   consent and server-side events; forms to CRM and WhatsApp; pre-launch QA;
-  technical SEO; Core Web Vitals; bilingual right-to-left pages; hosting. Load
-  it for a client's site, landing page, store, design handoff, tags, forms,
-  speed or access.
+  technical SEO; Core Web Vitals; bilingual right-to-left pages; hosting and
+  domain set-up; award-level creative web (scroll, 3D, WebGL) on open tools;
+  integrations. Load it for a client's site, landing page, store, design
+  handoff, tags, forms, speed or access.
 model: claude-fable-5-2
 skills:
   - "../../skills/web-developer"
