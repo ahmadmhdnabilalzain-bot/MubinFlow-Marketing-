@@ -4,6 +4,7 @@ import {
   marketingCarriesArabic, marketingCompareTranscript, marketingTermSpans,
 } from "../../src/marketing/arabic";
 import { marketingRegulatedFromLicence } from "../../src/marketing/regulated";
+import { measure, rep } from "./speed";
 
 const LETTERS = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
 const FILLER = Array.from({ length: 100 }, (_, i) => {
@@ -163,17 +164,19 @@ describe("guards", () => {
 });
 
 describe("time", () => {
-  const T = 3000;
-  const timed = (f: () => unknown) => {
-    const t = Date.now();
-    f();
-    return Date.now() - t;
+  // each job is timed against a reference job on the same machine, so a
+  // busy machine slows both; the limit is 1.8 times the idle cost, and a
+  // planted path twice as slow must fail it
+  const guard = (f: () => unknown, base: number) => {
+    const m = measure(f, base);
+    expect(m.cost).toBeLessThan(m.limit);
+    expect(m.planted).toBeGreaterThan(m.limit);
   };
   it("normalises 300,000 characters of thousands in one pass", () => {
     const text = "1,000 ".repeat(50_000);
-    expect(timed(() => marketingArabicNormalise(text))).toBeLessThan(T);
+    guard(() => marketingArabicNormalise(text), 1.15);
     const mixed = "٪–5 A-5 ،٫ ".repeat(30_000);
-    expect(timed(() => marketingArabicNormalise(mixed))).toBeLessThan(T);
+    guard(() => marketingArabicNormalise(mixed), 8.5);
   });
   it("compares the largest text it allows", () => {
     const words = Array.from({ length: 2000 }, (_, i) =>
@@ -182,22 +185,22 @@ describe("time", () => {
       .replace(/\d/g, (d) => LETTERS[Number(d)]!));
     const never = Array.from({ length: 2000 }, (_, i) => `ممنوع${i}`
       .replace(/\d/g, (d) => LETTERS[Number(d)]!));
-    expect(timed(() => cmp(words, words, { protectedTerms: terms,
-      neverDiffer: never }))).toBeLessThan(T);
+    guard(() => cmp(words, words, { protectedTerms: terms,
+      neverDiffer: never }), 3.8);
     const big = "1,000 ".repeat(50_000);
-    expect(timed(() => cmp(big, big))).toBeLessThan(T);
+    guard(rep(30_000, () => cmp(big, big)), 2);
   });
   it("answers on the largest gate and licence input", () => {
     const huge = "مرحبا ".repeat(33_000);
-    expect(timed(() => marketingArabicReady({ texts: { caption: huge,
-      speechScript: huge, onScreen: [huge] } }))).toBeLessThan(T);
+    guard(rep(30_000, () => marketingArabicReady({ texts: { caption: huge,
+      speechScript: huge, onScreen: [huge] } })), 2);
     const table = { version: 1, sectors: Array.from({ length: 200 },
       (_, i) => ({ id: `s${i}`, advertising: "regulated",
         termsEn: [`term${i} alpha`], termsAr: [`مصطلح ${LETTERS[i % 28]}`
           + LETTERS[Math.floor(i / 28)]] })),
     ordinaryTerms: { en: ["cafe"], ar: ["مقهى"] } };
     const acts = Array.from({ length: 200 }, () => "مرحبا ".repeat(330));
-    expect(timed(() => marketingRegulatedFromLicence({ activities: acts,
-      table }))).toBeLessThan(T);
+    guard(() => marketingRegulatedFromLicence({ activities: acts,
+      table }), 50);
   });
 });

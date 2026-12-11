@@ -15,6 +15,7 @@ import {
 import { marketingNextSteps } from "../../src/marketing/lifecycle";
 import type { MarketingHaveDoc, MarketingNextFacts }
   from "../../src/marketing/lifecycle";
+import { growth } from "./speed";
 import { MARKETING_TRIGGERED } from "../../src/marketing/triggers";
 import {
   docOf, entries, facts, FULL, heldFor, PERIOD, stepsOf, take,
@@ -239,23 +240,40 @@ describe("9. a pause end with an offset", () => {
 });
 
 describe("11. a big list is answered quickly", () => {
-  it("10,000 documents and 10,000 triggers for one artifact", () => {
-    const target = ids.find((id) => (MARKETING_TRIGGERED as readonly string[])
-      .includes(rowOf(id)!.cadence as string) && rowOf(id)!.needs.length === 0
-      && entries.find((e) => e.id === id)!.inProduct
-      && FULL.includes(marketingServiceOf(id) as never))!;
-    const have: MarketingHaveDoc[] = Array.from({ length: 10_000 },
-      (_, i) => docOf(target, { key: `made-${i}` }));
-    const triggers = Array.from({ length: 10_000 }, (_, i) => ({
-      artifact: target, key: i < 5000 ? `made-${i}` : `new-${i}`,
+  const target = () => ids.find((id) => (MARKETING_TRIGGERED as readonly
+    string[]).includes(rowOf(id)!.cadence as string)
+    && rowOf(id)!.needs.length === 0
+    && entries.find((e) => e.id === id)!.inProduct
+    && FULL.includes(marketingServiceOf(id) as never))!;
+  // n documents and n triggers, half of them already made
+  const job = (n: number, calls = 1) => {
+    const t = target();
+    const have: MarketingHaveDoc[] = Array.from({ length: n }, (_, i) =>
+      docOf(t, { key: `made-${i}` }));
+    const triggers = Array.from({ length: n }, (_, i) => ({
+      artifact: t, key: i < n / 2 ? `made-${i}` : `new-${i}`,
       period: PERIOD, from: { event: "client-request" } }));
-    // a quadratic pass over 10,000 x 10,000 takes minutes; 8 s allows a
-    // loaded test machine without hiding one
-    const t0 = Date.now();
-    const r = marketingNextSteps(have, facts({ triggers: triggers as never,
-      scope: [...MarketingServiceId.options] }));
-    expect(Date.now() - t0).toBeLessThan(8000);
+    const ask1 = () => marketingNextSteps(have, facts({
+      triggers: triggers as never, scope: [...MarketingServiceId.options] }));
+    return () => {
+      let r = ask1();
+      for (let k = 1; k < calls; k++) r = ask1();
+      return r;
+    };
+  };
+  it("10,000 documents and 10,000 triggers for one artifact", () => {
+    const r = job(10_000)();
     expect(r.ok && r.steps.filter((s) => s.kind === "start"
-      && s.artifact === target)).toHaveLength(5000);
+      && s.artifact === target())).toHaveLength(5000);
+    // timed against 1,000 of each in this run, so load cancels out: ten
+    // times the list should take about ten times as long, a quadratic
+    // pass a hundred times; growth over 17.5 fails
+    const g = growth(job(2000), job(10_000), 12);
+    expect(g.ratio).toBeLessThan(g.limit);
+  }, 60_000);
+  it("a planted path that grows faster is caught", () => {
+    // three passes at ten times the list, one at the small: 30 times
+    const g = growth(job(2000), job(10_000, 3), 12, 1);
+    expect(g.ratio).toBeGreaterThan(g.limit);
   }, 60_000);
 });

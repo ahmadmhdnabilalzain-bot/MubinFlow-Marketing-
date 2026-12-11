@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { measure } from "./speed";
 import {
   MARKETING_ARABIC_NEVER_DIFFER, marketingArabicNormalise,
   marketingCompareTranscript,
@@ -119,9 +120,12 @@ describe("protected terms", () => {
     const text = words.join(" ");
     const protectedTerms = Array.from({ length: 500 }, (_, k) =>
       words.slice(k, k + 10).join(" "));
-    const start = Date.now();
-    const r = cmp(text, text, { protectedTerms, failAt: 0.5 });
+    const run = () => cmp(text, text, { protectedTerms, failAt: 0.5 });
+    const r = run();
     expect(r.ok && r.result).toBe("passed");
-    expect(Date.now() - start).toBeLessThan(3000);
+    // against a reference job on this machine; a path twice as slow fails
+    const m = measure(run, 3.5);
+    expect(m.cost).toBeLessThan(m.limit);
+    expect(m.planted).toBeGreaterThan(m.limit);
   });
 });
