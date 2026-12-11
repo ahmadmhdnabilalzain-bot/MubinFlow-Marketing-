@@ -183,7 +183,8 @@ export function queuedRunner(db: SqlRunner,
       // the run goes on in the queue; a later pass takes it up
       if (o.background) return marketingRefuse("pending", "the run is "
         + "in the queue");
-      if (now() > until) return u && u.startedMs === null
+      if (now() > until) return u && (u.startedMs === null
+        || (u.state === "held" && (u.heldReason ?? "").startsWith("budget:")))
         ? marketingRefuse("not-started", "the run is still waiting in "
           + "the queue")
         : marketingRefuse("unavailable", "the run started and did not "

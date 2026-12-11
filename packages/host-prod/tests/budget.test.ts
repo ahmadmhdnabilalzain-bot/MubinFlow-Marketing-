@@ -82,8 +82,10 @@ describe("the day's budget", () => {
       const { db, h, round } = await rig(50);
       await db.query("insert into budget_spend values ($1, $2, 0, "
         + "9000000)", [CLIENT, gulfDay(h.time.ms())]);
+      // 3 s: the deadline must fall after the round holds the unit,
+      // even on a loaded test machine
       const runner = queuedRunner(db, h.queue.enqueue, h.time.ms,
-        { pollMs: 10, waitMs: 400 });
+        { pollMs: 10, waitMs: 3000 });
       const p = runner.run(CLIENT, { task: { id: "t-held" } as never,
         tools: undefined as never });
       await new Promise((r) => setTimeout(r, 100));
