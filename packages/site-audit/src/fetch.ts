@@ -14,6 +14,7 @@ const MAX_BYTES = 3 * 1024 * 1024;
 const MAX_HOPS = 6;
 
 export class Disallowed extends Error {}
+export class RedirectLoop extends Error {}
 
 export interface RobotsInfo { status: number; text: string | null;
   robots: Robots }
@@ -81,7 +82,12 @@ export class Fetcher {
       const to = res.headers.get("location");
       if (res.status >= 300 && res.status < 400 && to) {
         await res.body?.cancel();
-        here = new URL(to, here).href;
+        const next = new URL(to, here).href;
+        if (chain.some((h) => h.url === next)) {
+          throw new RedirectLoop(`redirect loop: ${chain.map(
+            (h) => h.url).join(" > ")} > ${next}`);
+        }
+        here = next;
         continue;
       }
       return await finish(url, here, res, chain, method, max);

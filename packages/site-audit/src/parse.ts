@@ -88,6 +88,7 @@ export function factsOf(got: Got): Facts {
   const mixed = mixedOf(d, base);
   d.querySelectorAll("script,style,noscript").forEach((e) => e.remove());
   const root = d.documentElement;
+  const text = squash(d.body?.textContent);
   return { url: got.url, finalUrl: base, status: got.status,
     chain: got.chain, bytes: got.bytes, type: got.type,
     lang: root?.getAttribute("lang") ?? null,
@@ -102,5 +103,6 @@ export function factsOf(got: Got): Facts {
     alternates: alternatesOf(d, base), jsonLd, links: l.links, images,
     mixed, digits: digitsOf(d.body?.textContent ?? ""),
     contact: l.contact || d.querySelector("form") !== null,
-    formCount: d.querySelectorAll("form").length };
+    formCount: d.querySelectorAll("form").length,
+    text: text.slice(0, 3000), textLength: text.length };
 }

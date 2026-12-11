@@ -1,11 +1,27 @@
 #!/usr/bin/env node
+// site-audit move <old-url> <new-url> [--max-pages n]   (redirect map)
 // site-audit <url> [--out dir] [--max-pages n] [--key /a /b ...]
 //   [--no-browser] [--chromium-args "<args>"]
 import { splitArgs } from "../../site-judge/src/index";
 import { audit } from "./audit";
+import { planMove, toTsv } from "./move";
 import { fromCaller } from "../../site-judge/src/paths";
 
 const a = process.argv.slice(2);
+if (a[0] === "move") {
+  const [, oldUrl, newUrl] = a;
+  if (!oldUrl || !newUrl) {
+    console.error("usage: site-audit move <old-url> <new-url>");
+    process.exit(2);
+  }
+  const mx = a.indexOf("--max-pages");
+  const m = await planMove({ oldUrl, newUrl, ...(mx > 0
+    ? { maxPages: Number(a[mx + 1]) } : {}) });
+  console.log(toTsv(m));
+  console.error(`${m.rules.length} rules, ${m.review.length} to review `
+    + `by hand, ${m.issues.length} rule faults`);
+  process.exit(0);
+}
 const VALUE = ["--out", "--max-pages", "--chromium-args"];
 const flag = (n: string) => a.indexOf(n) >= 0
   ? a[a.indexOf(n) + 1] : undefined;
