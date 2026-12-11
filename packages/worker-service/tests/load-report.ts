@@ -22,6 +22,10 @@ export function summarise(i: In) {
   const cal = new Map<string, number>();
   for (const r of runs) if (r.artifact === "content-calendar"
     && !cal.has(r.client)) cal.set(r.client, r.end);
+  const last = new Map<string, number>();
+  for (const r of runs) last.set(r.client, Math.max(last.get(r.client)
+    ?? 0, r.end));
+  const toLast = [...last].map(([c, e]) => e - i.intake.get(c)!);
   const toCal = [...cal].map(([c, e]) => e - i.intake.get(c)!);
   const by = new Map<string, { n: number; sec: number; max: number }>();
   for (const r of runs) {
@@ -49,9 +53,13 @@ export function summarise(i: In) {
     busiest10min: Math.max(...Array.from({ length: Math.ceil(span
       / 600_000) }, (_, k) => perMin(i.t0 + k * 600_000,
       i.t0 + (k + 1) * 600_000))) },
+    intakeToLastRunMin: { n: toLast.length, p50: min(pct(toLast, 0.5)),
+      p95: min(pct(toLast, 0.95)), max: min(Math.max(...toLast)),
+      min: min(Math.min(...toLast)) },
+    calendarsMade: cal.size,
     intakeToCalendarMin: { n: toCal.length, p50: min(pct(toCal, 0.5)),
-      p95: min(pct(toCal, 0.95)), max: min(Math.max(...toCal)),
-      min: min(Math.min(...toCal)) },
+      p95: min(pct(toCal, 0.95)), max: min(Math.max(0, ...toCal)),
+      min: min(Math.min(0, ...toCal)) },
     queueWaitSec: { p50: pct(waits, 0.5) / 1000, p95: pct(waits, 0.95)
       / 1000, max: Math.max(...waits) / 1000 },
     byArtifact: Object.fromEntries([...by].sort((a, b) =>
