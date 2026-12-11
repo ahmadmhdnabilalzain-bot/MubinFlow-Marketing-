@@ -39,6 +39,12 @@ export function partsOf(cart: string):
     ? { client: p[0], period: p[1] } : null;
 }
 
+/** Why a payment's mode disagrees with the setup's, or null. */
+const modeMix = (test: boolean, mode: Mode): string | null =>
+  test === (mode === "test") ? null : mode === "live"
+    ? "A test payment reached a live setup."
+    : "A live payment reached a test setup.";
+
 const MONEY = new Set(["sale", "capture"]);
 const HELD = new Set(["auth"]);
 
@@ -52,11 +58,8 @@ export function eventOf(f: URLSearchParams, o: { store: string | null;
   if (o.store && g("tran_store") !== o.store) {
     return refuse("bad-event", "The advice is for another store.");
   }
-  if ((g("tran_test") === "1") !== (o.mode === "test")) {
-    return refuse("not-for-us", o.mode === "live"
-      ? "A test payment reached a live setup."
-      : "A live payment reached a test setup.");
-  }
+  const mix = modeMix(g("tran_test") === "1", o.mode);
+  if (mix) return refuse("not-for-us", mix);
   if (!MONEY.has(type) && !HELD.has(type)) {
     return refuse("not-for-us", "Not a payment: refunds and voids wait.");
   }
