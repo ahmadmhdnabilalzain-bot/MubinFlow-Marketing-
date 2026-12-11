@@ -23,6 +23,7 @@ export type {
 } from "./types";
 export type { MadeRecord } from "./provenance";
 export type { PriceTable, PriceRow } from "./prices";
+export { priceOf } from "./prices";
 export { GOOGLE_PRICES } from "./prices-google";
 export { OPENAI_PRICES } from "./prices-openai";
 export { FAL_PRICES } from "./prices-fal";
@@ -85,6 +86,9 @@ export type {
 } from "./storyboard-script";
 export { STYLES, styleNames } from "./storyboard-camera";
 export type { Angle, Move, Size, Style } from "./storyboard-camera";
+export { ANGLES, LENS_OF, MOVES, SIZES } from "./storyboard-camera";
+export { cheapestRoute, routeTable } from "./route-table";
+export type { RouteChoice, RouteRow } from "./route-table";
 export { coverScene } from "./storyboard-shots";
 export type { Shot } from "./storyboard-shots";
 export {
