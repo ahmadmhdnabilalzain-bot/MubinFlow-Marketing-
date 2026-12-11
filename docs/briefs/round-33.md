@@ -97,3 +97,20 @@ mainly `skills/generation-specialist/frameworks/sound-method*.md`,
 `skills/higgsfield/kling.md`. Add a table to the end of the scores
 file: line, gap, file changed, what now covers it. Edit only those
 files and the scores file.
+
+## SI6. The film-answer gaps left open by SI5
+
+Read `docs/assessment/higgsfield/scores-iq-film.md` on branch
+`claude/r33-si5` (`git fetch origin claude/r33-si5`; read it, do not
+merge it) and close its open lines, from sources you read and date
+(no paid run, 4cy), in these files only:
+`skills/generation-specialist/frameworks/makers-finish-voice-sync.md`,
+`skills/generation-specialist/playbooks/talking-head-lip-sync.md`,
+`skills/generation-specialist/frameworks/higgsfield-recipe-happy-wan.md`,
+`skills/higgsfield/recipes-video.md`,
+`skills/generation-specialist/frameworks/higgsfield-recipe-tools-edit.md`,
+`skills/higgsfield/pricing-and-estimates.md`,
+`skills/higgsfield/prompting-video.md` and
+`skills/generation-specialist/frameworks/makers-video-google-grok.md`
+Report a list: line, gap, file changed, what now covers it.
+Do not edit the scores file; the lead joins the lists.
