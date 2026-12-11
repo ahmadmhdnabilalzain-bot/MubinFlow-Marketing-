@@ -47,3 +47,11 @@ export type {
 } from "./plate-lock";
 export { routeRefusal as marketingEditRouteRefusal } from "./refuse-route";
 export type { Connected as MarketingEditConnected } from "./refuse-route";
+export type { ExportSettings as MarketingEditExportSettings }
+  from "./blender-job";
+export type { Refused as MarketingEditRefused, Rendered
+  as MarketingEditRendered, RenderOptions as MarketingEditRenderOptions }
+  from "./render";
+export { normaliseLoudness as marketingEditNormaliseLoudness }
+  from "./loudnorm";
+export type { Normalised as MarketingEditNormalised } from "./loudnorm";

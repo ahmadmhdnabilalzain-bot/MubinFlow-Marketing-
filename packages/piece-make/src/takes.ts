@@ -1,0 +1,81 @@
+// Every shot of a reel: its clips, a take at a time through the
+// TakeMaker, each checked, the best kept, the clips joined to the
+// shot's length. Spend is asked of the ledger before each call.
+import fs from "node:fs";
+import path from "node:path";
+import { coverShot, type Coverage, type ShotLine }
+  from "@payroll/marketing-spec-cost";
+import { bestOf, judgeTakes, type Verdict } from "./choose";
+import { ffmpeg } from "./ff";
+import type { Ledger } from "./ledger";
+import type { Log } from "./log";
+import { measureTake } from "./measure";
+import type { TakeMaker, TakeRequest } from "./types";
+
+export interface ShotCtx {
+  maker: TakeMaker; ledger: Ledger; log: Log; dir: string;
+  width: number; height: number; fps: number; rate: number;
+}
+
+async function oneTake(c: ShotCtx, r: TakeRequest) {
+  const key = `video:${r.shot.id}`;
+  c.ledger.allow(key, await c.maker.estimate(r));
+  const made = await c.maker.generate(r, c.dir);
+  c.ledger.charge(key, made.costAedMicros);
+  const measure = await measureTake(made.file);
+  return { take: r.take, file: made.file, measure };
+}
+
+function note(v: Verdict): string {
+  return `take ${v.take}: ${v.ok ? "usable" : "refused: "
+    + v.reasons.join("; ")} (sharpness ${v.measure.sharpness.toFixed(1)}, `
+    + `motion ${v.measure.motion.toFixed(2)})`;
+}
+
+/** The best clip for one clip slot: the planned takes, then more one
+ * at a time (inside the sheet) until one passes. */
+async function bestClip(c: ShotCtx, shot: ShotLine, cover: Coverage,
+  clip: number): Promise<string> {
+  const want = { width: c.width, height: c.height, seconds: cover.clipS };
+  const made: Awaited<ReturnType<typeof oneTake>>[] = [];
+  const base = { shot, clip, width: c.width, height: c.height,
+    seconds: cover.clipS, fps: c.fps };
+  for (let n = 1; n <= cover.takes; n++) {
+    made.push(await oneTake(c, { ...base, take: n }));
+  }
+  let verdicts = judgeTakes(made, want);
+  while (!bestOf(verdicts)) {
+    c.log.add("takes", `${shot.id} clip ${clip + 1}: none of ${made.length}`
+      + " takes passed, asking for one more");
+    made.push(await oneTake(c, { ...base, take: made.length + 1 }));
+    verdicts = judgeTakes(made, want);
+  }
+  for (const v of verdicts) c.log.add("takes", `${shot.id} clip ${clip + 1}`
+    + ` ${note(v)}`);
+  const win = bestOf(verdicts) as Verdict;
+  c.log.add("choice", `${shot.id} clip ${clip + 1}: kept take ${win.take}`
+    + ` of ${made.length}, the sharpest that passed`);
+  return win.file;
+}
+
+/** Joins clips of one shot and trims to the shot's seconds. */
+async function join(files: string[], seconds: number, out: string) {
+  const list = `${out}.txt`;
+  fs.writeFileSync(list, files.map((f) => `file '${f}'`).join("\n"));
+  await ffmpeg(["-f", "concat", "-safe", "0", "-i", list, "-t",
+    String(seconds), "-an", "-c:v", "libx264", "-preset", "veryfast",
+    "-crf", "14", "-pix_fmt", "yuv420p", out]);
+}
+
+/** The shot file: its best clips joined to the shot's length. */
+export async function makeShot(c: ShotCtx, shot: ShotLine):
+Promise<string> {
+  const cover = coverShot(shot, c.rate);
+  const clips: string[] = [];
+  for (let i = 0; i < cover.clips; i++) {
+    clips.push(await bestClip(c, shot, cover, i));
+  }
+  const out = path.join(c.dir, `${shot.id}.mp4`);
+  await join(clips, shot.seconds, out);
+  return out;
+}
