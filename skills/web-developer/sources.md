@@ -1673,7 +1673,10 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-10
 - tier: P
 - supports: change one thing at a time; expect temporary ranking
-  changes; move a section first; transfer images and downloads
+  changes; move a section first; transfer images and downloads; read again
+  2026-12-11 for lower-traffic timing, URL mapping, redirects and chains,
+  canonical and noindex checks, a year of redirects, crawl capacity, and
+  Search Console verification
 
 ## S210
 - title: Prerender pages in Chrome for instant page navigations
@@ -1963,3 +1966,74 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
   not a page plan; rules split into a floor that never ships and
   reflex defaults a build may overrule on the record; the hero built
   alone and reviewed cold; the page checked at eight widths
+## S240
+- title: Incident response (SRE workbook)
+- publisher: Google SRE
+- url: https://sre.google/workbook/incident-response/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: roles of commander, operations and communications; mitigate before
+  root cause; rollback as a generic mitigation; working record; postmortem
+## S241
+- title: Arabic Layout Requirements
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: joined letters; diacritic placement differs between fonts;
+  stretching is by the joins and uneven; ascenders and descenders; numeral
+  families
+## S242
+- title: CSS Text Module Level 3
+- publisher: W3C
+- url: https://www.w3.org/TR/css-text-3/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: letter-spacing and justification must not break the connections of
+  cursive scripts such as Arabic
+## S243
+- title: WebGL best practices
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: context loss events when the GPU runs out of memory; compressed
+  textures; lose contexts eagerly
+## S244
+- title: Browser detection using the user agent string
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Browser_detection_using_the_user_agent
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: user agents imitate each other; feature detection preferred
+## S245
+- title: animation-timeline: view()
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline/view
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: scroll-driven timelines and the supports test
+## S246
+- title: Health and Wellness (ad standards)
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: age rule for cosmetic procedures; clickbait with timed outcomes;
+  teeth whitening outside the age rule
+## S247
+- title: Standards for Medical Advertisement Content on Social Media, v1.1
+- publisher: Dubai Health Authority
+- url: https://www.dha.gov.ae/uploads/042022/Standards%20for%20Medical%20Advertisement%20Content%20in%20Social%20Media2022433965.pdf
+- published: 2022-08-03
+- retrieved: 2026-12-11
+- tier: P
+- supports: banned absolute words; documented consent; before-and-after rules;
+  licence number on the account; risks stated

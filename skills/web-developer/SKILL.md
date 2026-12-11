@@ -156,6 +156,8 @@ Playbooks:
 - [Domains and hosting](playbooks/domains-dns-hosting.md): read for DNS, mail.
 - [Vet a plugin](playbooks/vet-app-or-plugin.md): read when adding an add-on.
 - [Hand-over notes](playbooks/handover-notes.md): read when a build is done.
+- [Site migration cut-over](playbooks/site-migration-cutover.md): read
+  for a platform or URL move with times, DNS, rollback, monitoring.
 - [Salla and Zid](playbooks/salla-and-zid.md): read when a store runs on either.
 - [Site builders](playbooks/site-builders.md): read for builder limits, tags.
 - [Assess a site](playbooks/assess-client-site.md): read for a new client.
@@ -232,6 +234,7 @@ Templates, examples, checklists, reference:
 - [Store QA](examples/coffee-store-qa-report.md): a finished QA.
 - [Tracking repair](examples/home-care-tracking-repair.md): a tracking fix.
 - [Clinic assessment](examples/assessment-website-sahaab.md): a finished one.
+- [Cut-over](examples/site-migration-cutover-marsa.md): a finished plan.
 - [Pre-handoff](checklists/pre-handoff.md): read when handing a build over.
 - [Design review](checklists/design-review.md): read to review
   rendered work, yours or another's.

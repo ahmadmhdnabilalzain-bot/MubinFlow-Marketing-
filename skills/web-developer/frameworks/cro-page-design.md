@@ -5,7 +5,7 @@ decides how well. The cro-specialist owns hypotheses and test
 statistics; you own how a page looks and works so a visitor acts.
 Hooks for experiments are in [A/B hooks](ab-test-hooks.md).
 
-Verified: 2026-12-10
+Verified: 2026-12-11
 
 ## What a senior does first
 
@@ -66,6 +66,65 @@ Check in this order; stop at the first fault.
 event fire once (see [tracking](../playbooks/tracking-implementation.md))?
 3. Speed and errors on phone. 4. Message match. 5. Hierarchy and the
 action. 6. Friction in the form. 7. Proof. Then propose a test.
+
+## Health claims on clinic pages
+
+Rule: you build the words you are given and approve none of them.
+Outcome claims, patient photos and licence lines are the clinic's
+medical director's and the account-manager's call, in writing. You do
+not publish them until that written approval is on file. [judgment]
+
+What the Dubai Health Authority's social media standards say for the
+facilities it licenses, read in the 2022 text (version 1.1): [S247]
+- Absolute or exaggerated words must not be used: "the best", "100%",
+  "no side effects", "assured success", "immediate results", "magic",
+  "miraculous", "safest", "the only". A treatment must not be
+  presented as guaranteed or a sure cure; so "guaranteed permanent"
+  is refused whatever the owner wants.
+- Documented consent is needed from any person shown, limited to the
+  subject and period it names.
+- Before-and-after pictures show the same person, the same lens and no
+  editing, with a visible line that results vary and the risks, set
+  in the same type size as the rest.
+- The clinic's account states its advertising licence number. For a
+  page, ask for the clinician's licence line and the advertising
+  licence number; if missing, leave a marked placeholder, never an
+  invented one.
+Meta's ad rules add: cosmetic procedures are for people 18 and over,
+and "specific outcomes within a set timeframe" without qualifiers is
+treated as clickbait; teeth-whitening products are outside the
+age rule. [S246] Rules differ by emirate and by regulator and change;
+read the current text, and never write that a page complies.
+
+Page moves: price and "from" terms next to the offer; risks and
+"results vary" in plain text under any result; photos only from the
+stock the clinic cleared; no comparison with other clinics; no fear
+copy.
+
+## The 20-hour trade-off table
+
+A fee of AED 6,000 over 20 hours is AED 300 an hour. Write the table
+before accepting, and say what is cut to fit. [judgment]
+
+- Plan and gaps: 4 h (spec read, questions, budget, section order).
+- Build: 8 h (one page, system or one subset font, one AVIF hero,
+  form, WhatsApp link).
+- Tags and consent: 3 h (banner, pixel on consent, one event per
+  action, debug proof).
+- QA: 3 h (eight widths, throttled phone, form to CRM).
+- Hand-over: 2 h (restore point, notes, client release).
+- Total: 20 h.
+
+Fits only if: one language, five fields or fewer, no custom motion,
+no stock hunt, two revision rounds in the 2 h of hand-over. Options
+when the client asks for more:
+- Arabic twin: about +20 % (4 h): trade for a smaller QA pass, or
+  quote the extra AED 1,200 (4 h x AED 300), or state the gap in
+  writing. Never ship a machine translation.
+- Custom animation: not in 20 h; offer a static hero.
+- Second landing page for another offer: new quote.
+- Extra fields or a booking calendar: swap with the Arabic twin.
+The client decides; write the choice and the hours in the build.
 
 ## How this agent gets the result
 
