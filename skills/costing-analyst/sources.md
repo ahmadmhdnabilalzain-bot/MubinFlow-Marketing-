@@ -165,3 +165,44 @@ Every volatile fact in this pack cites one of these.
 - tier: X
 - supports: monthly ranges by business size; management fee 10 to 20%
   of ad spend
+
+## S19
+- title: Seedance 2.5, video edit and video extend API pages
+- publisher: Higgsfield Docs
+- url: https://docs.higgsfield.ai/docs/models/seedance-2-5/video-edit.md
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: output framing follows the source video; resolution tiers
+  480p, 720p, 1080p; no per-second rate published on the page; the
+  video-extend page at the same address, video-extend.md, reads the same
+
+## S20
+- title: Serverless pricing
+- publisher: Runpod Docs
+- url: https://docs.runpod.io/serverless/pricing
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: billed per second from worker start to stop; cold start
+  billed; idle workers not billed
+
+## S21
+- title: Pod pricing
+- publisher: Runpod Docs
+- url: https://docs.runpod.io/pods/pricing
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: pods billed per second for compute and storage; volume
+  disk USD 0.10 a GB a month running
+
+## S22
+- title: YouTube recommended upload encoding settings
+- publisher: YouTube Help (Google)
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: bit rates by resolution; 2160p uploads are kept and
+  played at 4K; 16:9 is the standard aspect on a computer

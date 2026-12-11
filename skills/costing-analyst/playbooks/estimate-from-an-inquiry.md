@@ -34,6 +34,10 @@ as data); the route's scope variables
    Provider fees (domain, host, gateway, Shopify) are the client's
    own and are never added.
 7. Run the [checks](../checklists/cost-sheet-checks.md).
+8. Answer any offer the terms do not sell (a budget, more options,
+   unlimited changes, a refund) as in [terms](
+   ../frameworks/terms-and-over-budget-offers.md); count the runs
+   from [run counts](../frameworks/service-run-counts.md).
 
 ## Decision points
 - Reference links not readable: price from the brief and say so.

@@ -12,6 +12,9 @@ Claude and Gemini text runs are counted once from their steps
 ## Rule
 - Line cost = quantity x published unit price x 1.11 (1 / 0.9).
 - No other retry factor and no revision multiplier on generation.
+  Planned coverage (several takes a shot) is not a retry factor: it
+  is counted as seconds generated first and then divided by 0.9
+  ([coverage](coverage-and-film-seconds.md)).
 - A failed or moderated request is not charged
   ([rate card](rate-card.md), [S11]); do not plan on it either.
 - A generation step is still capped at two attempts by the engine

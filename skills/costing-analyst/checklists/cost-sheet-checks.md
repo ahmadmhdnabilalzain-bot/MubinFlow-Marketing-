@@ -14,7 +14,18 @@ Each item passes or fails on evidence in the sheet.
       revision multiplier; revision rounds, if sold, are own lines.
 - [ ] One generation a piece; each paid resize is its own line; a
       plain crop is shown as none paid.
-- [ ] Film is at the delivery tier (1080p); no 4K without a brief line.
+- [ ] Film is at the delivery tier (1080p); 4K only on a written
+      client line for YouTube, quoted with its date, tagged.
+- [ ] Every film shows delivered and generated seconds, its shot
+      classes and ratios; first-pass and coverage lines apart.
+- [ ] Rivals' films read once are one monthly line.
+- [ ] A render has frames, seconds a frame (the slowest of three),
+      price an hour and the 20% allowance; no 1 / 0.9.
+- [ ] A landscape cut is a paid resize line, tagged if no rate.
+- [ ] Months are rounded once each; the package is their sum.
+- [ ] A gross budget is backed out; the price is under the net.
+- [ ] Each supplier quote has a date, validity and lapse date; no
+      contingency or handling fee on the sheet.
 - [ ] No cheap, fast or draft model on any line.
 - [ ] Every `[unverified]` rate and every assumption is listed at the
       end.
