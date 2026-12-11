@@ -39,6 +39,7 @@ Pack `skills/gulf-reader` (agent 27, units GR1 and round 58).
 
 Dialect word rows are tagged unverified until dated sources from two
 owners are recorded. Eid and national-day detail by country is thin.
-Listening (a spoken take) is not taught: the reader sees text only.
-Lines that say a person or the client's own reader decides are left as
-found and listed in the round report.
+Listening to a spoken take is not taught: the reader sees text only.
+Reading what an audience writes is taught in
+playbooks/read-what-a-gulf-audience-says.md. A client may add its own
+reader; that stays the client's option.

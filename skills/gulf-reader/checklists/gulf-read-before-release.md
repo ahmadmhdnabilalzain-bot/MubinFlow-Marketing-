@@ -18,8 +18,8 @@ this on each launch set, then return the usual
       word that is wrong for one market is flagged.
 - [ ] Every reply set, greeting and holding line is present in
       Arabic. A missing surface is a finding, not a note.
-- [ ] The Arabic holding line is approved in writing before release;
-      if it is not, say "do not release".
+- [ ] The Arabic holding line has passed the automated reader panel
+      (4er) before release; if it has not, say "do not release".
 - [ ] You state what you could not confirm; the attested-usage sheet
       ([check](../frameworks/attested-usage.md)) is filed, and no one
       tells the client a native speaker or a person checked it; the

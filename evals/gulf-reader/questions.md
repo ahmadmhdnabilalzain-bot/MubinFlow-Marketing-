@@ -112,3 +112,14 @@ different reader. File: playbooks/work-with-the-editor.md.
 What does the reader never claim?
 Compliance, certification or regulator acceptance; that a voice
 sounds right. Files: SKILL.md, checklists/read-checklist.md.
+
+### Q21
+A comment reads "wallah ta7fa" in Latin letters. What first?
+Sort the script, convert the Arabizi and mark the conversion as a
+guess; then read tone. File: playbooks/read-what-a-gulf-audience-says.md.
+
+### Q22
+May a share of positive comments be quoted from an untested label?
+No: without a passed sentiment test no label is quoted, and a figure
+carries its base. Files: playbooks/read-what-a-gulf-audience-says.md,
+../social-listening/SKILL.md.

@@ -96,6 +96,9 @@ Playbooks:
   read when writing a finding or deciding the verdict.
 - [Work with the editor](playbooks/work-with-the-editor.md): read when
   returning a read, or when an author disputes a finding.
+- [Read what a Gulf audience says](playbooks/read-what-a-gulf-audience-says.md):
+  read when comments or replies need reading; links the
+  [listening pack](../social-listening/SKILL.md).
 Frameworks:
 - [Attested usage](frameworks/attested-usage.md): read when Arabic is
   finished and no native reader exists; with the panel it is the
