@@ -121,6 +121,11 @@ Playbooks, one per job:
   landing page or app interface, ours included.
 - [Run a blind comparison](playbooks/run-a-blind-comparison.md): read
   to show a finished piece level with the field's leaders.
+- [Cinema frames](playbooks/review-cinema-frames.md): a big screen.
+- [Under a deadline](playbooks/review-under-deadline.md): big lots.
+- [Look-alikes](playbooks/search-for-look-alikes.md): a near mark or line.
+- [Beat the field](playbooks/beat-the-field-side-by-side.md): rate a
+  piece beside the client's and rivals'; equal fails.
 
 Frameworks, by topic:
 - [The critique](frameworks/the-critique.md): read for the order of
@@ -158,6 +163,13 @@ Frameworks, by topic:
   ours with references unseen, with blind model judges.
 - [Judge calibration](frameworks/judge-calibration.md): read before a
   judge's score counts, and when it drifts.
+- [Sampling power](frameworks/sampling-power.md): what a sample misses.
+- [Voice and likeness](frameworks/voice-and-likeness-stop.md): consent.
+- [Award entry](frameworks/award-entry-hold.md): rows held for an entry.
+- [Arabic letterforms](frameworks/arabic-letterforms.md): drawn Arabic.
+- [Expected spend](frameworks/expected-spend.md): a plan priced at its share.
+- [Field data](frameworks/field-data-after-launch.md): after a site verdict.
+- [Arabic edition rows](frameworks/arabic-edition-rows.md): lang, dir, icons.
 
 Templates (one per kind of review) and examples:
 - [Plan review](templates/review-generation-plan.md): read to write one.
@@ -178,6 +190,11 @@ Templates (one per kind of review) and examples:
   film and a rule that moved.
 - [Disclosure, voice](examples/disclosure-record-voice.md): read for a
   synthetic voice.
+- [Najma film](examples/najma-cinema-review.md): frame level, consent.
+- [Rimal batch](examples/rimal-batch-under-deadline.md): 640 stills.
+- [Khayal routes](examples/khayal-routes-review.md): Arabic, look-alike.
+- [Nakhla reel](examples/nakhla-reel-beats-field.md): rated beside six.
+- [Marsa site](examples/marsa-site-verdict.md): lab, Arabic page, blind.
 
 Checklists:
 - [Plan](checklists/plan-review.md): read before a plan verdict.

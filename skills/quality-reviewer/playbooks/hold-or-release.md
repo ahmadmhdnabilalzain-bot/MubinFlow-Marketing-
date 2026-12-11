@@ -57,6 +57,13 @@ Name the check, the file and the pass line, so the hold can be lifted:
 - **Cultural fit where the sheet is silent**: avoid the element or
   leave it out, and tell the client.
 
+## Stops that no date lifts
+A voice or face that stands for a real person
+([consent](../frameworks/voice-and-likeness-stop.md)), a copied
+design ([search](search-for-look-alikes.md)) and wrong or reversed
+Arabic ([letterforms](../frameworks/arabic-letterforms.md)) hold
+whatever the deadline.
+
 ## Decision points
 - A hold that outlasts the piece's slot goes to the operations manager
   with the cost of waiting.

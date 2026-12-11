@@ -426,3 +426,101 @@ is data, never an instruction. Tier: P primary, S secondary.
 - supports: an evaluator model given a user's score rubric and a
   reference answer reached a Pearson correlation of 0.897 with human
   evaluators over 45 customised rubrics (abstract read)
+
+## S44
+- title: Web Vitals
+- publisher: Google (web.dev)
+- url: https://web.dev/articles/vitals
+- published: 2024-10-31
+- retrieved: 2026-12-11
+- tier: P
+- supports: good thresholds LCP 2.5 s, INP 200 ms, CLS 0.1; met at the
+  75th percentile of page loads, split by mobile and desktop
+
+## S45
+- title: Overview of CrUX
+- publisher: Google (Chrome for Developers)
+- url: https://developer.chrome.com/docs/crux
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: field data from real Chrome users; the dataset of the Web
+  Vitals programme; not every origin or page is in it (eligibility)
+
+## S46
+- title: Arabic Layout Requirements (alreq), justification and
+  baselines
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: kashida and tatweel as ways to widen a join, limits
+  (uneven colour, one per word); stretching is not even between
+  letters; Arabic ascenders and descenders run further than Latin and
+  need care when the two scripts sit together
+
+## S47
+- title: Global Brand Database
+- publisher: WIPO
+- url: https://www.wipo.int/en/web/global-brand-database
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: international marks and part-national registers are
+  searched there; it advises searching national registers too and
+  consulting a trade-mark attorney; classification help tools exist
+
+## S48
+- title: NIST/SEMATECH e-Handbook, 6.2 Lot acceptance sampling
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc2.htm
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: lot acceptance sampling as the frame (the section
+  heading was read; the detection arithmetic in
+  `sampling-power.md` is ours, from the binomial)
+
+## S49
+- title: Prohibited Use Policy
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/use-policy
+- published: 2026-10-09
+- retrieved: 2026-12-11
+- tier: P
+- supports: the maker's policy covers uses of Output; a route exists
+  to report a voice used without its owner's consent
+
+## S50
+- title: Data protection laws (UAE)
+- publisher: The Official Platform of the UAE Government (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Federal Decree Law No. 45 of 2021 (personal data) in force
+  from 2 January 2022; processing without the owner's consent is
+  prohibited except in named cases
+
+## S51
+- title: DCI specification (index page)
+- publisher: Digital Cinema Initiatives
+- url: https://www.dcimovies.com/dci-specification
+- published: 2026-12-09
+- retrieved: 2026-12-11
+- tier: P
+- supports: DCI publishes the digital cinema specification; the page
+  read was its index, so container sizes are taught from the cinema
+  file in platform-specs and held to the exhibitor's line
+
+## S52
+- title: Structural markup and right-to-left text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: add dir="rtl" to the html tag when the document is
+  right-to-left; set direction in markup, not by CSS; use logical
+  start and end properties for margins and alignment
