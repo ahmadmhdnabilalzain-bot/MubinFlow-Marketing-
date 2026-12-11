@@ -1,6 +1,7 @@
 # Tool map
 
-Read when the client's editor works in an application and the pack's plain-numbers
+Read when the client's editor works in an application and the
+pack's plain-numbers
 instruction must be found in its controls. The pack stays tool-neutral:
 every other file works from numbers and names. This file is only the
 bridge, and it maps to four applications: Premiere Pro (PP; Adobe now
