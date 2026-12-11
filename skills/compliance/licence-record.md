@@ -153,7 +153,7 @@ Fields to add:
   plan should not have held client content at all.
 
 Do not promise a client exclusive ownership of an AI image, and do not
-use AI output as the logo or core brand asset without a person's
+use AI output as the logo or core brand asset without the client's
 sign-off.
 
 ## 6. Expiry and the live-content rule
@@ -219,7 +219,8 @@ a font from a design tool.
    but bar use in a logo. The ad has no logo use; log the clause; ok.
 3. The ad carries an AI-generated steam image. The record holds the
    tool, plan, terms clause on commercial use, the prompt and a label
-   decision. Layla signs off the brand use; a person releases.
+   decision. Layla signs off the brand use; the client releases (release level,
+   LEDGER 4a).
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

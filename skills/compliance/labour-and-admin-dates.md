@@ -24,10 +24,10 @@ not drift apart.
 
 - Quote a date or a period only from that pack's file, with its tag.
   Never from memory.
-- Never file, pay, sign or contact a regulator or bank. A person does,
-  with the accountant and the corporate service provider.
+- Never file, pay, sign or contact a regulator or bank. The client does,
+  with their accountant and the corporate service provider.
 - Employee versus freelancer status of a creator or editor changes
-  permits and contracts. Raise it as a question for a person; see
+  permits and contracts. Raise it as a question for the client; see
   [advertiser and creator permits](advertiser-and-creator-permits.md).
 - Electronic invoicing dates sit in
   [e-invoicing](e-invoicing-agency-invoices.md), not in the calendar.

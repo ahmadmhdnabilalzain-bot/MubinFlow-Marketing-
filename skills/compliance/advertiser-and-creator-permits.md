@@ -205,8 +205,8 @@ Council's PDF [S184]. Fines double on a repeat within one year
   applies. [judgment]
 - Filming: Article 13 has competent authorities issue permits for land,
   aerial or marine photography, with approval of texts and content
-  [S1]. Drones, public sites and crowd shots need a person to check the
-  location permit before the shoot day.
+  [S1]. Drones, public sites and crowd shots need the client to supply the
+  location permit, which the pre-flight record checks before the shoot day.
 
 ## Other Gulf markets
 

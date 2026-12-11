@@ -162,8 +162,8 @@ Approval: who, when, proof ref
 
 No record, no upload. Approval from the data owner does not replace
 the people's own consent where the law or the contract needs it, and a
-client member cannot approve for a client owner's data. A person
-releases anything public made with the data.
+client member cannot approve for a client owner's data. The client
+releases anything public made with the data (release level, LEDGER 4a).
 
 ## 7. Failure modes
 
@@ -188,7 +188,7 @@ a patient testimonial video before the doctor reviews it.
 1. Class 3 and health-related: a patient's face, voice and story.
 2. The tool is on a free personal plan; the vendor will not state its
    training position. It fails questions 1 to 3.
-3. Decision: do not upload. Offer captions written by a person from the
+3. Decision: do not upload. Offer captions written by the agent from the
    script, or a business-plan tool with the section 5 settings evidenced
    and approval from Dr Reem and Faisal on the record.
 4. The testimonial itself still needs the patient's written consent and

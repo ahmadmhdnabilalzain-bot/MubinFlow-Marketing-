@@ -38,13 +38,13 @@ Platform change: from 10 March 2026 Google Ads allows entities
 authorised by the GCGRA to advertise lotteries, internet gaming and
 sports wagering in the UAE, with the operator holding a GCGRA licence
 and passing Google's country certification [S113]. This does not lift
-the stop rule below: a person must still see the licence first.
+the stop rule below: the client must still supply the licence first.
 
 ## 2. What a marketer may and may not do
 
 Default: no promotion of any gaming, betting, lottery or casino
-service unless the operator holds a GCGRA licence and a person has
-seen the licence and the GCGRA's advertising standards. The GCGRA
+service unless the operator holds a GCGRA licence and the client has
+supplied the licence and the GCGRA's advertising standards. The GCGRA
 warned that advertisers and payment processors that support unlicensed
 operators risk sanctions and effects on their ability to operate in
 the UAE [S78].
@@ -159,7 +159,7 @@ Run these in order. Stop at the first "yes".
    You are responsible for what you reshare. Drop the tag or reshare
    [S80].
 5. Is a regulator name, a licence, or "approved" claim being used in
-   copy? Do not write one unless a person supplies the permit text
+   copy? Do not write one unless the client supplies the permit text
    [judgment]. Never write that the client is compliant or approved.
 
 When the standard move is wrong. The standard agency move is to pick
@@ -192,7 +192,7 @@ Brief: "Friday Splash Brunch, bottomless bubbly, AED 395."
    AED 195 for adults." Image: food and the pool. No glasses.
 4. Send to the account lead with the rule and the removed offer. Note
    the AED 395 price is tied to drinks and not published [judgment].
-5. A person decides whether any licensed-venue exception is available.
+5. The client decides whether any licensed-venue exception is available.
    Until then the agent publishes nothing about drinks.
 
 ## 9. Gaps in this file

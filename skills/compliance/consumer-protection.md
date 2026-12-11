@@ -147,7 +147,7 @@ Decision rules:
 - Read this literally. An English-only consumer ad is exposed.
   The pack assumes bilingual output for consumer ads. How a regulator
   treats a single-language social post is not stated in the
-  text I read. Ask a person if the client wants English-only.
+  text I read. Ask the client if they want English-only.
   [S11][judgment]
 - Penalty reach: Art 26 and Art 8 cl 4 breaches are in the law's
   AED 3,000 to 200,000 band. The annex fine for each is AED 100,000. [S11][S12]

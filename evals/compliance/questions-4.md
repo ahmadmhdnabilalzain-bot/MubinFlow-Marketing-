@@ -30,7 +30,7 @@ File: private-data-in-media.md
 Expected: The maker records the frame check; a second agent named as
   reviewer repeats it on other frames; the client's data owner confirms
   in writing if real customer, patient or staff records were on screen;
-  a person releases.
+  the client releases (release level, LEDGER 4a).
 File: private-data-in-media.md
 
 ### Q117: Which three questions decide whether a tool may receive client

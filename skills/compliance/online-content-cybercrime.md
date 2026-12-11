@@ -113,7 +113,7 @@ Set these in writing with the client before launch [judgment]:
    and the Streisand effect; platform reporting is the cleaner tool.
 4. Pin short house rules on the page and in the bio.
 5. Keep a moderation log: comment, time, action, reason, who.
-6. Two-person rule for any deletion in a crisis.
+6. Any deletion in a crisis needs the client's written yes first.
 
 Check first when comment quality is bad: whether an influencer or a
 paid ad pushed traffic from the wrong audience.
@@ -144,7 +144,7 @@ Triage in this order; done when the class and owner are recorded.
    official source: the false-news penalty rises in crises (Art. 52(2))
    [S37][S83].
 2. Illegal content on the page (defamation, privacy, hate): remove,
-   preserve evidence, notify a person within the hour.
+   preserve evidence, tell the client within the hour.
 3. A false rumour about the client: do not repeat it; publish one factual
    statement approved by the client and, if needed, the client's lawyer in
    writing.
