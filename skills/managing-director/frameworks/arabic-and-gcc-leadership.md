@@ -64,6 +64,34 @@ file is what the Managing Director does with them.
    that market's usage and calendar before anything runs; use the market files
    in [gcc-markets](../../gcc-markets/SKILL.md).
 
+## A formal Arabic letter to a Saudi executive
+
+Use when answering a chairman's or director's office. Draft in Arabic
+and English; both are marked draft until the gulf-reader's filed sheet
+exists and the owner releases them.
+
+Form, in order:
+
+1. **Salutation to the office or person, by title**: "حضرة الأستاذ
+   رئيس مجلس الإدارة المحترم" (to the esteemed Chairman), or the
+   chairman's name and title, never first name.
+2. **Peace and respect**: "تحية طيبة وبعد،".
+3. **Thanks, by name of the group, for the invitation.**
+4. **The substance, in short paragraphs**: what the agency can and
+   cannot do, in plain formal Modern Standard Arabic, with Saudi
+   register (no UAE or Levantine colloquial).
+5. **The next step and its date**: a meeting, a call, or a paper.
+6. **Close**: "وتفضلوا بقبول فائق الاحترام والتقدير،" then the name and
+   title of the sender.
+
+Rules: address the most senior person first; one request per
+paragraph; no figures that have not been priced from the sheet; no
+claim of Saudi work the agency does not have; no discussion of any
+payment to a third party in the letter beyond the neutral line in
+[anti-bribery](anti-bribery-and-intermediaries.md). Send a plain
+English version beside it for the owner. The Arabic is never machine
+translated; the agent does not approve it.
+
 ## Review of tone for Arabic-speaking audiences
 
 Put four questions to the gulf-reader's attested-usage check

@@ -1,0 +1,120 @@
+# Playbook: respond to a tender
+
+Trigger: a written invitation to tender, usually run by a procurement
+office, with a scoring grid, fixed terms and a date. The general
+enquiry route is [win new business](win-new-business.md); this file is
+the method when procurement sits between you and the buyer.
+
+Inputs: the invitation in full, the Costing Analyst's dated sheet for
+the scope as written, [pitch qualification](
+../frameworks/pitch-qualification.md), [agency economics](
+../frameworks/agency-economics.md), [media money](
+../frameworks/media-money-and-transparency.md), [proposal anatomy](
+../frameworks/proposal-and-sow-anatomy.md).
+
+## Steps
+
+1. **Read the rules before the brief.** List who may be contacted, the
+   question deadline, the submission date, the oral date, the scoring
+   weights and every term that moves money or liability. Done when one
+   page holds them.
+2. **Obey the contact rule.** Where procurement is the only permitted
+   contact, every question, courtesy call and introduction goes
+   through it. Contact with anyone else, even a friendly one, can
+   disqualify the bid. Do not ask the owner's network to "put a word
+   in". Done when the log shows procurement as the only recipient.
+3. **Qualify on the invitation as written.** Run the eight gates. A
+   fail on gate 3, 6 or 7 means decline or reshape. A government-
+   linked buyer needs vendor registration first ([UAE angle](
+   ../uae.md)). Done when each gate has evidence.
+4. **Read the scoring as a price list.** A weight is what the buyer
+   will pay for. Work out what each point costs you:
+   - Fee 40%: usually scored against the lowest bid or the incumbent.
+     Compute your fee from the sheet (times five) and the fee a rival
+     could charge. If the gap is the multiplier, accept the lost
+     points; never cut it.
+   - Creative spec 30%: unpaid spec is refused (step 6).
+   - Team and references 30%: win these; they cost no margin.
+   Done when each weighted line shows the points you expect and why.
+5. **Price from the sheet, then test the invitation's own fee form.**
+   Sheet total times five, rounded up to AED 10, per month and per
+   year. If the buyer asks for a percentage of media, show your fee as
+   a percentage of media beside theirs: fee over media. Then test the
+   rival's number on your own economics: its fee less your sheet cost
+   over its fee. If that is under the owner's floor, you cannot match
+   it. Done when the four figures sit side by side.
+6. **Handle spec work.** Refuse unpaid creative routes. Offer in order:
+   (a) a method and credentials session, free, with no ideas shown;
+   (b) a paid pitch credited against the first invoice on award;
+   (c) a paid diagnostic. Ideas stay the agency's until paid. Done
+   when the reply says so in one sentence (see Paid-pitch terms below).
+7. **Write the clarification letter.** One letter to procurement, in
+   writing, before the question deadline: signer and decision maker,
+   scoring detail and who scores, the scope split into lots, the
+   media payment route and the standing of rebates. Template below.
+   Done when it is sent with a copy kept.
+8. **Table every term** with position and fall-back ([proposal anatomy](
+   ../frameworks/proposal-and-sow-anatomy.md), contract fall-backs).
+   Done when no term is left as "to discuss".
+9. **Decide: bid, reshape or decline.** Prepare the owner's note. You
+   do not submit; the owner decides any price, term or submission. Done
+   when the note has a recommendation and the deadline.
+10. **Prepare the oral round.** The owner and the Account Manager
+    attend; the agent briefs them and cannot be in the room ([rooms](
+    rooms-and-representation.md)). Done when the brief is filed a day
+    ahead.
+
+## Clarification letter, in six lines
+
+1. Thank procurement and name the tender by its reference.
+2. Ask who signs the contract and who scores the response.
+3. Ask for the scoring grid beneath each weight and how fee is scored.
+4. Ask whether the scope may be bid in lots, and which lot is first.
+5. Ask how media is paid (direct to platforms or through the agency)
+   and who owns any rebate or volume credit.
+6. Say the answers will be shared with all bidders if the buyer
+   prefers, and promise nothing else: no price, no idea, no visit.
+
+## Paid-pitch terms
+
+- A pitch fee stated up front, covering at least the direct cost of
+  the sheet's hours for the work asked. Hours at the sheet, times
+  five, is the quote; a token fee is spec work with a label.
+- Credited against the first invoice if the agency wins; kept if not.
+- The work stays the agency's property until paid; on payment the
+  buyer receives a licence for the work as shown, not the thinking.
+- No more than three routes, no scripts or storyboards beyond the
+  fee's hours, one presentation, no hand-over of files.
+- The ANA and 4As pitching principles say spec work should be paid
+  or limited [S1]; cite them once, politely.
+
+## Numbers
+
+Sheet times five per month and per year; fee over media; rival fee less
+your cost over its fee; share of concentration after the win;
+float (see [media money](
+../frameworks/media-money-and-transparency.md)). Worked example:
+[tender, Sahil Resorts](../examples/tender-response-sahil.md).
+
+## Quality gate
+
+Procurement log clean; eight gates filled; scoring read as price;
+terms table complete; owner note written; nothing promised outside
+the sheet.
+
+## Output
+
+A qualification record, a decision, a terms table, a reply of at most
+250 words to procurement, and a one-page note for the owner.
+
+## Failure modes
+
+- Cutting the multiplier to win fee points, then losing money.
+- A cold call to a director "to understand the brief".
+- Accepting float because the scoring rewards a low fee.
+- Answering the spec to be polite: the work is then the buyer's.
+- Promising key people for years without a replacement route.
+
+## Effort
+
+Six to ten senior hours to decide; a submitted bid can take 40 more.

@@ -92,6 +92,8 @@ capacity to the Operations Manager.
   agent-made output, a discount request or a results-linked fee.
 - [Win new business](playbooks/win-new-business.md): read when an enquiry,
   referral or tender arrives.
+- [Tender response](playbooks/tender-response.md): read when a
+  procurement-led tender, scoring grid or unpaid spec arrives.
 - [Strategy approval](playbooks/strategy-approval.md): read when a major
   strategy reaches you after the Account Manager.
 - [Monthly review](playbooks/monthly-agency-review.md): read when preparing
@@ -149,6 +151,12 @@ capacity to the Operations Manager.
   entering a sector or advising in health, finance or luxury.
 - [Arabic and GCC leadership](frameworks/arabic-and-gcc-leadership.md):
   read when leading in Arabic or across the Gulf.
+- [Synthetic media and awards](frameworks/synthetic-media-and-awards.md):
+  read for recreated voices, AI "customers" and award entries.
+- [Holding statement](frameworks/holding-statement.md): read in a public
+  incident, with the escalation playbook.
+- [Anti-bribery](frameworks/anti-bribery-and-intermediaries.md): read when
+  anyone asks for a fee to a third party or a buyer's relative.
 ### Templates
 - [Proposal](templates/proposal.md): read to produce `proposal`.
 - [Agency scorecard](templates/agency-scorecard.md): read to produce
@@ -156,6 +164,7 @@ capacity to the Operations Manager.
 ### Examples
 - [Proposal, Tharwa](examples/proposal-tharwa-advisory.md): a finished one.
 - [Scorecard](examples/scorecard-example.md): a finished month.
+- [Tender response](examples/tender-response-sahil.md): a tender answered.
 - [Decline note](examples/decline-note-sahaab.md): read to decline a pitch.
 - [Positioning case](examples/positioning-and-catalogue-case.md): a worked
   catalogue and position decision.

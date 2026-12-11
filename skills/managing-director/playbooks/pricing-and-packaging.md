@@ -75,6 +75,64 @@ Sign-off line goes on the `change-order`; each defect is an Open items
 row. The Account Manager then prepares it for release to the client; a
 price or contract term is never automatic.
 
+## The small-client ladder
+
+Same craft, honesty and margin at any budget. Say yes at full price to
+a smaller scope; never cut the multiplier, start free or make a claim
+the agency cannot stand behind.
+
+1. **List the wish list** and get each part's sheet. Price the whole
+   list: sheet times five. If it is three times the budget, say so and
+   show it as "later", not "no".
+2. **Offer three options** from separate sheets, each with cash by
+   month: a core (one steady monthly package), a starter (a heavier
+   first month to set up), and the whole list as a later stage.
+3. **Cash by month**: fee plus media plus anything at cost, for each
+   of the first three months, against the budget. Show what remains
+   for creators or extras at cost.
+4. **Round**: sheet times five, up to AED 10. Show VAT at 5% on its
+   own line only if the client is registered or has asked; do not
+   assume it.
+5. **Media**: ads run from an account in the client's name and are
+   paid direct. Never the agency's card.
+6. **Start**: hold the start until a signed contract and any licence
+   the product needs are seen. First month billed in advance. Release
+   level 0 for the first 30 days; AI-use statement in the contract.
+
+Worked: core sheet AED 1,723 times five is AED 8,615, so AED 8,620 a
+month. Starter AED 2,306 times five is AED 11,530. Whole list AED
+9,138 times five is AED 45,690 a month. With a budget of AED 15,000 a
+month: core plus AED 4,000 of media is 12,620 a month, 37,860 over
+three months, AED 2,380 a month left for creators at cost; or starter
+with AED 3,000 of media in month one (14,530), then the core with
+AED 4,000 (12,620). VAT on 8,620 at 5% is AED 431.
+
+### Equity for fees
+
+Never accept equity or revenue share in place of the fee as the
+agency's own decision. It is the owner's decision, recommended
+against at this level: it brings no cash, no control and a value
+nobody can state. Claim no value for it. If the owner wishes to
+consider it, a sheet-times-five base fee remains and the equity is
+a separate, lawyer-drafted matter.
+
+### Food and health claims at small scale
+
+A food or wellness product does not escape the rules by being small.
+"Cures seasonal allergies" or "doctor recommended" is a health claim
+needing evidence, the compliance checks and, in the UAE, the rules
+for food and health claims in [compliance](
+../../compliance/SKILL.md). Offer true claims instead: origin,
+harvest date, how it is made. Check the food licence before the
+start. Never promise an order count; give a range with assumptions
+after 30 days of data.
+
+### The reply
+
+Warm, plain, under 200 words: what can be done well in the days
+available, what the options cost by month, and "not in this budget"
+for the rest, without apology.
+
 ## Quality gate
 
 Sheet attached and dated, price = total x 5; media shown

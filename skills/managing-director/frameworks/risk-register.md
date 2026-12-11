@@ -24,6 +24,13 @@ owner, an indicator, a trigger and a response.
   match the activity; confirm in [UAE angle](../uae.md).
 - Contract gaps: work without a signed contract. Trigger: any billable
   hour before signature on a new client. Response: hold the start until signed.
+- Bribery and related-party payments: a request to pay a fee, commission
+  or gift to a person or company linked to a buyer. Indicator: any such
+  request. Trigger: one. Response: refuse, tell the owner the same
+  day, ask counsel ([anti-bribery](anti-bribery-and-intermediaries.md)).
+- Synthetic voice or likeness without full written consent; AI figures
+  as customers; award entries without the client's authority
+  ([synthetic media](synthetic-media-and-awards.md)).
 - Influencer and endorsement disclosure; copyright and music rights.
 
 ## Class 2: platform account risk

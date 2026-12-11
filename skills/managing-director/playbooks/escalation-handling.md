@@ -61,6 +61,79 @@ Account Manager and stay behind them. [judgment]
 - Client behaviour (abuse, impossible demands): one written warning,
   then exit per [portfolio management](portfolio-management.md).
 
+## Public incident sequence
+
+Use when something the agency made is live, being shared and drawing
+public anger (a wrong word, an offensive line, a false claim). The
+steps above still apply; this adds the clock, the voices and the
+evidence.
+
+### Who speaks
+
+- One accountable lead: you, until the Account Manager takes over.
+  Write the name on the plan.
+- The client keeps the public voice. The agency does not post, reply
+  to a reporter or comment on the client's behalf. The client's
+  authorised user releases any statement.
+- The channel owner acts on the channel (Performance Lead: paid;
+  Social Media Manager: organic). You ask, you do not touch.
+- The owner is told the same day for anything public, legal or
+  involving a credit above the Account Manager's limit.
+
+### The first hour
+
+1. **Acknowledge** to the client in minutes: you own it, who is doing
+   what, the clock time of the next update.
+2. **Stop the harm** while evidence is kept. Ask the channel owners to
+   pause paid items under the brand-safety stop rule and to
+   unpublish the organic item. Unpublish, never delete.
+3. **Preserve evidence first**, before any change: screenshots of the
+   post and the ads with ids, the full run log, the review record
+   (panel record, check sheets), the brief, the approval trail,
+   timestamps. No edit, no backdating, no tidy-up of a missing sheet.
+   Done when the file is saved and listed.
+4. **Size the spend at risk**: daily paid media over 24 is the hourly
+   rate (AED 86,000 a day is about AED 3,600 an hour). Put it beside
+   the liability cap.
+5. **Draft the holding statement** for the client's release
+   ([holding statement](../frameworks/holding-statement.md)) and the one press
+   line. Nothing leaves without the client's release.
+
+### Next 48 hours
+
+- Hour 2 to 12: facts only (what ran, where, who saw it, which check
+  was skipped). Tell the client the process failure plainly if it is
+  the agency's. Do not blame a person, an agent or a tool in public.
+- Before the owner call: a message of at most 120 words with the
+  recommendation.
+- Hour 12 to 48: the client decides on restart, a follow-up post and
+  any apology wording; the agency supplies options and the check
+  sheet. Restart is the client's release.
+- Hour 48: written timeline, exposure against cap, credit position.
+
+### Evidence rules
+
+- Unpublish, hide or pause: never delete, never edit in place.
+- Keep the agent's run log whole, including notes that hurt.
+- Say what happened, including a skipped check. Hiding it turns an
+  error into a breach of trust.
+- Counsel is told the same day when the incident is legal, public or
+  involves a possible claim. Written acceptance of blame waits for the
+  root cause and the owner's decision.
+
+### Credit rule
+
+A large service failure caused by the agency's own process earns a
+credit up to 25% of one month's fee, once (AED 90,000 a month gives AED
+22,500). A demand up to the contract cap is the owner's decision, not
+conceded in the first hours and not accepted in writing before the
+root cause is known.
+
+### Press line
+
+One line to a reporter: "We refer all questions to [client] press
+office; the agency has no comment." Nothing more, to anyone.
+
 ## Decision rights
 
 You authorise credits above the Account Manager's limit
