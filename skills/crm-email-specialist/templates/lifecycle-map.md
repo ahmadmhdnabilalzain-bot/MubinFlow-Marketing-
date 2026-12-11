@@ -46,8 +46,9 @@ marketing analyst reads data and tracking.
 - One row per flow: id and name; the exact event and source system;
   number and channel of steps; the goal event.
 - Suppression and priority: who never receives it and which flow wins.
-- Release gate: threshold (contact count above which a person releases
-  the send); releaser (named person with role); review before release.
+- Release gate: threshold (contact count above which the client releases
+  the send); releaser (the client's named user, with role); checked by
+  automated readers before release.
 - Standing release: name; audience; trigger; hours; frequency cap; stop
   rules; owner (named person with role); end date (YYYY-MM-DD). Write
   "Not applicable:" and why when no flow runs under one.

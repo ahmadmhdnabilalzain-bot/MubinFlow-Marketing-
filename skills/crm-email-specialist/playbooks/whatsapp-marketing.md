@@ -58,8 +58,8 @@ status, `budget-allocation` (message spend and pacing).
    characters): read them in the platform-specs pack
    ([platform-specs](../../platform-specs/SKILL.md), WhatsApp file).
    Done when every button fits its limit and has a handled reply.
-8. Hand over to a person. Automation is allowed in the window if a
-   prompt escalation route to a human exists [S13]. Set the triggers:
+8. Hand over to the client's team. Automation is allowed in the window
+   if a prompt escalation route to a human exists [S13]. Set the triggers:
    a question the bot cannot answer, the word "agent", a price
    negotiation, a complaint, a medical or tax question. Done when the
    hand-over is tested with a real message and a named person answers
@@ -71,10 +71,10 @@ status, `budget-allocation` (message spend and pacing).
    wider window is not confirmed, so the shorter one is the safe
    default [judgment]; see its electronic marketing
    file ([compliance](../../compliance/SKILL.md)).
-10. Pass the [pre-send checklist](../checklists/pre-send.md). A person
-   releases every one-off broadcast, and any send above 500 recipients
-   [judgment]; only a flow a person approved runs under a standing
-   release.
+10. Pass the [pre-send checklist](../checklists/pre-send.md). The client
+   releases (release level, LEDGER 4a) every one-off broadcast, and any
+   send above 500 recipients [judgment]; only a flow the client
+   approved runs under a standing release.
 
 ## Decision points
 

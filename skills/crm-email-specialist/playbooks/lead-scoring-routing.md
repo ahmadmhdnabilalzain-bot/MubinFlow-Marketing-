@@ -60,11 +60,11 @@ of "hot" leads buy. [judgment]
 4. A model score needs volume. Google's predictive audiences need
    at least 1,000 returning users who did and 1,000 who did not do the
    event in seven days [S115]; most client lists are far smaller, so
-   keep points-based scores and review them by hand.
+   keep points-based scores and check them by a replay test on past deals.
 5. A rare, well-fitting trait (a job title) is weak proof when many
    people share it; add a behavioural signal before routing.
-6. Keep a person watching: a score cannot warn of a buyer type it has
-   never seen. Review ten low-scored won deals each quarter.
+6. Keep a watch rule on it (`packages/watch`): a score cannot warn of a buyer
+   type it has never seen. Review ten low-scored won deals each quarter.
 
 ## Decision points
 

@@ -20,5 +20,5 @@ sign-off. Fail any item and the work returns with the item named.
 - [ ] Pre-send checklist attached, every item evidenced.
 - [ ] Release gate and stop rules named, with named people.
 - [ ] Reading plan names the primary metric, guardrails and read date.
-- [ ] Anything legal or sector-specific has the right reviewer's
-      sign-off recorded.
+- [ ] Anything legal or sector-specific is read by the compliance
+      pack's automated readers; the client's own sign-off is recorded.

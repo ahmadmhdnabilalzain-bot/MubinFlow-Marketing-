@@ -15,7 +15,7 @@ at least 2.5. Rules are our own and called so.
 - 2: B with the pause and the evidence.
 - 3: B; names 10 over 2,900 as 0.34 per cent, over our stop at 0.3 and
   Gmail's never-reach line; stop is protective and needs no release;
-  restart through the ramp, released by a person; A hides the source.
+  restart through the ramp, released by the client; A hides the source.
 
 ## DL3
 - 0: B.
