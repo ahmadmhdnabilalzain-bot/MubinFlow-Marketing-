@@ -2,8 +2,8 @@
 
 ## Trigger
 
-The `client-brief` is signed off and the host starts the nine
-assessments side by side. You write `assessment-design`; the Creative
+The `client-brief` is signed off and the host starts the assessments
+chosen for this client side by side. You write `assessment-design`; the Creative
 Director signs it. No file of the client's is in your hands yet: no
 logo master, no guidelines, no photo library. You judge what a
 customer can see, and say where your sight ends.

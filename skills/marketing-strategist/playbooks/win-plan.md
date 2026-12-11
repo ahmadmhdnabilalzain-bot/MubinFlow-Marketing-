@@ -1,14 +1,14 @@
 # Playbook: how we win (the win plan)
 
-Trigger: the research dossier and the nine assessments of a new
+Trigger: the research dossier and the assessments chosen for a new
 client are signed off. Output: the [win plan](../templates/win-plan.md),
 an internal paper that the Account Manager turns into the agency's
 recommendation. It is never shown to a client, and no leader is named
 in anything a client sees (LEDGER 4ba).
 
 Inputs: the dossier's competitors section (the leaders, each figure
-with its stored reading, or found with what its pages show); the nine
-assessments; `public_read` for any figure you still need; the field
+with its stored reading, or found with what its pages show); the
+chosen assessments; `public_read` for any figure you still need; the field
 library's note on whether the choice widened.
 
 ## Steps
@@ -30,10 +30,10 @@ library's note on whether the choice widened.
    shows none does it; where no source read their accounts, it rests
    on what you looked at (`site_look` on their own pages), stated as
    "among what we could see", with the pages and the date.
-4. For each of the nine disciplines write what the agency will do
+4. For each chosen discipline write what the agency will do
    better, as an aim, never a promised result, resting on a figure
    (with its reading) or a finding (with the assessment that holds it).
-   Done when all nine are present and each rests on one.
+   Done when all chosen ones are present and each rests on one.
 5. Write what we will not copy and why: a discount-led post the client
    never entered, a tone that does not suit the client, anything a
    rule forbids. Done when each has a reason a reader can check.

@@ -4,9 +4,9 @@ Artifact id `agency-recommendation`. Made by the account-manager. Six
 reviewers: marketing-strategist, marketing-analyst, project-manager,
 creative-director, performance-lead, operations-manager. Signed by the
 managing-director; then the client reads it and chooses. Built from the
-signed `client-brief`, the signed `research-dossier` and the nine signed
-assessments, all listed in `Built from`. Read by the client: plain
-words. No result is guaranteed.
+signed `client-brief`, the signed `research-dossier` and the signed
+assessments chosen for this client, all listed in `Built from`. Read
+by the client: plain words. No result is guaranteed.
 
 ```
 # What the agency recommends (`agency-recommendation`)
@@ -44,7 +44,8 @@ words. No result is guaranteed.
 ## What we saw
 - <Discipline>, by <maker>: <digest, two sentences: what was found,
   what could not be judged>. Version: v<n>.
-- One line for each of the nine; a missing discipline is refused.
+- One line for each assessment chosen for this client; a missing
+  one is refused.
 
 ## Diagnosis
 - One to three sentences naming the cause. Points to: the dossier's
