@@ -1,10 +1,11 @@
 // What each model family takes: length of prompt, clip length, ratios.
 // Clip lengths and ratios are the host catalogue's (model-facts.md,
 // 2026-12-10). Prompt lengths are marked by `basis`: "maker" where the
-// maker's own API page states the cap (MiniMax 7,000, Kling 3,072,
-// read 2026-12-11), "ours" where no figure was found and the cap is
-// set low enough that detail is not lost. A host that learns a
-// maker's real limit changes the row here and nowhere else.
+// maker's own API page states the cap (MiniMax 7,000; Kling 4.0
+// 26,000 English, 11,000 other languages; read 2026-12-11), "ours"
+// where no figure was found and the cap is set low enough that
+// detail is not lost. A host that learns a maker's real limit
+// changes the row here and nowhere else.
 import type { Family } from "./prompt-types";
 
 export type Limit = {
@@ -14,6 +15,8 @@ export type Limit = {
   hardChars: number;
   /** Where the prompt figures come from. */
   basis: "ours" | "maker";
+  /** Cap for a prompt not in English, where the maker sets one. */
+  otherChars?: number;
   /** The length the maker advises, below the hard cap, if it says. */
   advisedChars?: number;
   /** Clip length: a range, or the lengths offered one by one. */
@@ -32,8 +35,8 @@ export const LIMITS: Record<Family, Limit> = {
   "seedance": { softWords: 300, hardChars: 4000, basis: "ours",
     seconds: { min: 4, max: 30 },
     refs: { image: 30, video: 10, audio: 10, all: 50 } },
-  "kling": { softWords: 200, hardChars: 3072, basis: "maker",
-    advisedChars: 2500,
+  "kling": { softWords: 200, hardChars: 26000, otherChars: 11000,
+    basis: "maker",
     seconds: { min: 3, max: 30 },
     refs: { image: 10, video: 1, audio: 0, all: 11 } },
   "veo": { softWords: 150, hardChars: 1500, basis: "ours",
@@ -59,6 +62,18 @@ export const LIMITS: Record<Family, Limit> = {
   "seedream": { softWords: 150, hardChars: 3000, basis: "ours",
     refs: { image: 10, video: 0, audio: 0, all: 10 } },
 };
+
+// Any letter outside the Latin script counts as "other language".
+// The maker mixes by a weighted sum it does not publish, so one such
+// letter takes the lower cap: safe, not exact (Kling 4.0 page).
+const OTHER = /[^\u0000-\u024F\s\p{P}\p{N}\p{S}]/u;
+
+/** The hard cap for this text: the other-language cap if it has one. */
+export function hardCharsFor(f: Family, text: string): number {
+  const l = LIMITS[f];
+  return l.otherChars !== undefined && OTHER.test(text)
+    ? l.otherChars : l.hardChars;
+}
 
 /** Whether a clip length is one the family offers. */
 export function secondsOk(f: Family, s: number, version?: string):

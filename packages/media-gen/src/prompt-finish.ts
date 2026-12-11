@@ -2,7 +2,7 @@
 // family's length, refuse if it still does not fit, and return the
 // prompt with its fields and warnings.
 import { assemble, type Clause } from "./prompt-assemble";
-import { LIMITS, wordCount } from "./prompt-limits";
+import { LIMITS, hardCharsFor, wordCount } from "./prompt-limits";
 import { refusals, warnings } from "./prompt-lint";
 import {
   issue, refuse, type BuildResult, type Family, type Issue,
@@ -19,8 +19,9 @@ export function finish(family: Family, cs: Clause[], w: Issue[],
   if (r.length > 0) return refuse(...r);
   const lim = LIMITS[family];
   const a = assemble(cs, lim.softWords, sep);
-  if (a.text.length > lim.hardChars) return refuse(issue("too-long",
-    `${a.text.length} characters is over ${lim.hardChars} for ${
+  const cap = hardCharsFor(family, a.text);
+  if (a.text.length > cap) return refuse(issue("too-long",
+    `${a.text.length} characters is over ${cap} for ${
       family} even after dropping what can go`));
   if (a.dropped.length > 0) w.push(issue("dropped",
     `to fit ${lim.softWords} words, dropped: ${a.dropped.join(", ")}`));

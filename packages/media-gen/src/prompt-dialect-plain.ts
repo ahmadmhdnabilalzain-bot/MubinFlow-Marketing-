@@ -1,7 +1,8 @@
-// The plain film dialects: Kling, Veo and Wan, one shot per clip,
-// whose maker guides this pack has not read. Only the field names are
-// known (from the catalogue); the wording is the shared grammar's and
-// is marked unverified until an own test says otherwise.
+// The plain film dialects: Veo and Wan, one shot per clip, whose
+// maker guides this pack has not read (Kling's guide is read, and its
+// dialect says so). Only the field names are known (from the
+// catalogue); the wording is the shared grammar's and is marked
+// unverified until an own test says otherwise.
 import type { FilmDialect } from "./prompt-dialect-types";
 import { soundPlain } from "./prompt-grammar-sound";
 import type { FilmFamily, FilmSpec } from "./prompt-types";

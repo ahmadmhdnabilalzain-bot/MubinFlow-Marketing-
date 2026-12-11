@@ -1,5 +1,5 @@
 // Kling dialect as read from its maker. Stand-ins.
-import { LIMITS } from "../src/prompt-limits";
+import { LIMITS, hardCharsFor } from "../src/prompt-limits";
 import { describe, expect, it } from "vitest";
 import { buildPrompt } from "../src/prompt-build";
 import { codes, film, shot } from "./prompt-kit";
@@ -43,9 +43,23 @@ describe("kling, from the maker's guide", () => {
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.prompt).toMatch(/\[Shot 2\] (Cut to )?\w*\s?shot/i);
   });
-  it("caps the prompt at 3,072 and advises 2,500", () => {
-    expect(LIMITS.kling.hardChars).toBe(3072);
-    expect(LIMITS.kling.advisedChars).toBe(2500);
+  it("caps the prompt at 26,000 English, 11,000 other, no advice", () => {
+    expect(LIMITS.kling.hardChars).toBe(26000);
+    expect(LIMITS.kling.otherChars).toBe(11000);
+    expect(LIMITS.kling.advisedChars).toBeUndefined();
     expect(LIMITS.kling.basis).toBe("maker");
+  });
+  it("picks the cap by the language of the text", () => {
+    expect(hardCharsFor("kling", "A baker lifts a loaf.")).toBe(26000);
+    expect(hardCharsFor("kling", "خباز يرفع رغيفا")).toBe(11000);
+    expect(hardCharsFor("minimax", "خباز")).toBe(7000);
+  });
+  it("refuses 12,000 Arabic characters but takes 12,000 English", () => {
+    const body = (w: string) => ({ shots: [shot({
+      action: (w + " ").repeat(Math.ceil(12000 / (w.length + 1))) })] });
+    const en = buildPrompt(film({ family: "kling", ...body("bake") }));
+    const ar = buildPrompt(film({ family: "kling", ...body("يخبز") }));
+    expect(JSON.stringify(ar)).toMatch(/too-long/);
+    expect(JSON.stringify(en)).not.toMatch(/too-long/);
   });
 });

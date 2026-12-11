@@ -10,9 +10,8 @@
 // "[Shot 1: Wide shot]". The 4.0 page gives no shot head form, so
 // our head "[Shot 2] " is a reduced numbered form, the size written
 // after it as "Medium shot."; whether the label helps is to test.
-// Prompt length: 3072 characters (2500 advised) is the 3.0 Omni
-// figure; the 4.0 page allows far more (26,000 English, 11,000
-// other), so LIMITS.kling is stale for 4.0 (prompt-limits.ts).
+// Prompt length: 26,000 characters English, 11,000 other languages
+// (4.0 page); the maker advises no shorter length (prompt-limits.ts).
 // Not found: any fault list; the warping warning below is from our
 // samples, not the maker. Wording is ours. MULTI_SHOT allows several
 // shots for Kling (prompt-film-check.ts).
