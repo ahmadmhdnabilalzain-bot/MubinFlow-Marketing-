@@ -26,6 +26,14 @@ remove ads it called contrary to Islamic and societal values. [S15]
    discount, or placed where it can be stepped on. Greeting formulas
    used by a brand are acceptable when exact and fitting; a verse in
    an ad is a finding: avoid or leave it out. Level 1. [judgment]
+   A sacred opener (`بسم الله`, `بسم الله الرحمن الرحيم`,
+   `الحمد لله`, `الله أكبر`) set beside an offer, a price, a
+   discount or a call to buy ("`بسم الله نبدأ، وخصم ٣٠٪`") is level 1,
+   `refused-risky`, with the same-day message to the Creative
+   Director. The opener is not wrong; the pairing is. Method: ask
+   what sits on the same line as the sacred words; a figure, a
+   price or a "buy now" there makes it level 1, and the fix is to
+   split the two lines or drop the opener, never to reword it.
 2. **Royal and rulers.** Full title in every mention; no nickname, no
    joke, no product. A ruler's name or portrait in an ad needs the
    approvals named in the compliance pack; read it there. Level 1.
