@@ -8,7 +8,8 @@ work, not the effort. Score 0 to 3 per line:
 ## Lines
 
 1. **Idea.** Is there one clear idea a person can repeat?
-2. **Ownable.** Does the logo-swap test break it?
+2. **Ownable.** Does the rival test break it? Five-part test:
+   [ownable idea][own].
 3. **Beats the benchmark.** Better than the written category
    paragraph on the gap line, and level elsewhere?
 4. **Words.** English: specific, plain, with rhythm and no stock
@@ -19,12 +20,18 @@ work, not the effort. Score 0 to 3 per line:
    brand; no default look. [S4]
 7. **Picture.** Real texture, light with a source, readable text,
    a particular subject. [S9]
-8. **Film and edit.** Opening, rhythm, continuity, pay-off.
+8. **Film and edit.** Opening, rhythm, continuity, pay-off. Opening:
+   no frame-one card, subject and motion at once, readable muted.
+   Pay-off: a turn, the brand in the cause, a clean last frame.
 9. **Colour.** Point of view, skin, match, brand colour.
 10. **Sound and voice.** A sonic idea, clear speech, correct stress.
 11. **Gulf truth.** A true local detail, no unexplained cliché.
 12. **Fit and rules.** Platform spec met; compliance check done;
     claims proved; labels where required.
+
+13. **Hook, script, story.** None of the weak signs in
+    [hook, script, story](great-hook-script-story.md) found, or each
+    has a reason on file. Score only for moving-image or script work.
 
 Lines that do not apply are marked N/A, not scored.
 
@@ -56,3 +63,5 @@ Lines that do not apply are marked N/A, not scored.
 - Scoring against taste instead of the benchmark: line 3 needs the
   paragraph.
 - A reviewer who also edited the piece: not allowed.
+
+[own]: ../creative-director/frameworks/ownable-idea-and-hero-story.md

@@ -66,6 +66,8 @@ detectors or platform labels; labelling rules live in
 - [The routine](routine.md): read first, when starting or handing off.
 - [Great work by medium: words and idea](great-words.md): read when
   making or judging an idea, English copy, Arabic copy or a post.
+- [Great work: hook, script, story](great-hook-script-story.md): read
+  when making or judging an opening, a script or a story.
 - [Great work by medium: picture, film, sound](great-visual.md): read
   when making or judging design, photo, AI picture, film, colour,
   sound or voice.
