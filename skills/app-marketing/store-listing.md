@@ -75,8 +75,9 @@ variants and tests are in
 - A rejected update because screenshots show features the build does
   not have. Check against the build before submitting.
 - Listing in Arabic that is a machine translation of the English
-  title: ask an Arabic editor to read it ([uae-market](../uae-market/SKILL.md)
-  languages file).
+  title: run it through `packages/arabic-check` and the reader panel
+  (`packages/reader-panel`), checked by automated readers
+  ([uae-market](../uae-market/SKILL.md) languages file).
 - A new device size missing, so screenshots look scaled. Re-read S1.
 
 ## Worked mini-example (fictional)

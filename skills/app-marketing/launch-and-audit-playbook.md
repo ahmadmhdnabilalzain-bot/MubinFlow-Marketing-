@@ -37,8 +37,9 @@ privacy declarations.
 8. **Messaging on**: welcome and first-value push, after consent
    ([push-and-in-app-messages](push-and-in-app-messages.md)).
 
-All spend, publishing and sends wait for a person's release; the agent
-drafts and checks.
+All spend, publishing and sends wait for the client's yes (a standing
+release counts); the agent drafts and checks. Arabic text is checked
+by `packages/arabic-check` and `packages/reader-panel`.
 
 ## Audit checklist (pass or fail on evidence)
 
