@@ -22,3 +22,4 @@ export { convertHex } from "./print-cmyk";
 export { buildKitFull, type FullKit, type Pending } from "./kit-extra";
 export { MATRIX, matrixPaths } from "./file-matrix";
 export { toPdfX4 } from "./print-x4";
+export { lockupPrintPdf } from "./print-vector";

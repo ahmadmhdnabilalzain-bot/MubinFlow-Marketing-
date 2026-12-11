@@ -8,6 +8,7 @@ const cmyk = z.tuple([z.number().min(0).max(100), z.number().min(0).max(100),
 
 export const colourSchema = z.object({
   id, name: z.string().min(1), hex, cmyk: cmyk.optional(),
+  spot: z.string().min(1).optional(),   // e.g. a Pantone name
   role: z.enum(["primary", "secondary", "accent", "neutral"]),
 });
 

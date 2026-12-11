@@ -16,6 +16,7 @@ import type { Made } from "./kit-files";
 import { type Kit, buildKit, manifestOf } from "./kit";
 import { type Lockup, layout, lockupNames } from "./lockups";
 import { lockupPdf } from "./pdf";
+import { vectorPrintFiles } from "./print-vector-files";
 import { logoPage, structureCheckX4, toPdfX4 } from "./print-x4";
 import { toPdfX as makeX3 } from "./print-pdfx";
 import { type PrintProfile, bundledProfile } from "./print-profile";
@@ -127,7 +128,8 @@ export async function buildKitFull(raw: unknown,
   const pr = printFiles(id, lks, prof);
   const extra = [...vectorFiles(id, lks), ...jpgFiles(id, lks),
     ...await webpFiles(id, lks), ...web, ...appIconFiles(id),
-    ...socialFiles(id), ...pr.files, ...noteFiles(id, lks)];
+    ...socialFiles(id), ...await vectorPrintFiles(id, lks),
+    ...pr.files, ...noteFiles(id, lks)];
   const failed = extra.flatMap((f) => f.checks).filter((c) => !c.ok);
   if (failed.length) {
     throw new KitRefused(failed.flatMap((c) => c.detail));
