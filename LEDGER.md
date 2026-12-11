@@ -3308,7 +3308,7 @@ The owner's words are in
   design library and runtime blocks (round 36) and the rounds that
   follow. Client zero starts only once the build is done.
 
-### 4en. Mastery, not a beginner: web developer and logo designer (owner, 2026-12-11)
+### 4en. Mastery for the web developer and logo designer (owner, 2026-12-11)
 
 - **Owner**: "I am expecting perfection and mastery. Not just a
   beginner agent." The web developer must design any website at the
