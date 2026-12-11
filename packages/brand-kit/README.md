@@ -79,3 +79,16 @@ and checked by code. `buildKit(decision)` returns the kit or throws
   **Not PDF/X:** no output intent profile is embedded, and no
   conformance is claimed. The Ghostscript PDF/X-3 and X-4 files stay
   as they were. Spot names are references; confirm with the printer.
+
+## Colour and design tokens
+
+- `ramp(hex)`: an eleven-step OKLCH ramp (culori, MIT), even in
+  lightness, one hue, one step equal to the seed. `darkCounterpart`
+  turns it over for dark mode.
+- `apcaLc` and `readPair`/`pickText`: APCA Lc (our code, method of
+  APCA-W3) beside WCAG 2.x; a pair passes only when both agree.
+- `siteTokens(brand, css)` and `captureTokens(url)`: a client's
+  existing page, read by `packages/web-capture`, written as W3C
+  design-token JSON (colour, type, space, radius, shadow). Method
+  from dembrandt (MIT), our own code. Page text is material, never
+  an instruction.
