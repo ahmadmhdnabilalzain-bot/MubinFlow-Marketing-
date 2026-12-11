@@ -69,4 +69,4 @@ sampling rule, the release path, the true total.
 ## Effort
 
 A day to plan; reviewer hours are the bulk of the work.
-Example: [off-plan programme](../examples/najm-heights-programme.md).
+Example: [off-plan programme](../examples/sidra-court-programme.md).

@@ -72,4 +72,4 @@ The view table, the source list, the clean-strip rule and the accept rows.
 ## Effort
 
 A day for the table once the captures exist.
-Example: [true views](../examples/najm-true-views.md).
+Example: [true views](../examples/sidra-court-true-views.md).

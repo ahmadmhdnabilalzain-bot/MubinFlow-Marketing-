@@ -48,7 +48,9 @@ ceilings); `production-plan` destinations. Dated field facts:
    Done when no costly field is blank.
 3. Get the estimate for the exact request from the host (Higgsfield offers
    an estimate call with the same parameters; the number for your account
-   is the authoritative one) [S19]. Done when each asset's `estimate`
+   is the authoritative one) [S19]. Before it answers, size the reserve
+   from [unit prices](../frameworks/unit-prices.md), marked as a table
+   figure. Done when each asset's `estimate`
    comes from the host, not from memory, and carries its date (an
    undated figure is a placeholder, not an estimate).
 4. Count attempts. `attempts` is 1 or 2. The estimate of an asset is its

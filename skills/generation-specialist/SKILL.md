@@ -126,15 +126,15 @@ Playbooks, one per job (every prompt is built through the
 - [Crowds and contact](playbooks/crowd-people-and-contact.md):
   read for two to five people, contact or a crowd.
 - [Trailer plates](playbooks/trailer-plates.md): cinema job plates;
-  [example](examples/salt-road-trailer-plates.md).
+  [example](examples/glass-ferry-trailer-plates.md).
 - [Photo request](playbooks/photo-request-and-clock.md): missing sides,
-  fixed slot; [example](examples/layali-photo-request.md).
+  fixed slot; [example](examples/tin-photo-request.md).
 - [Small budget](playbooks/small-budget-film.md): cut scope, not the
-  model; [example](examples/furn-al-hara-bakery-film.md).
+  model; [example](examples/dar-al-hilwa-sweets-film.md).
 - [Bulk programme](playbooks/bulk-programme.md): hundreds of assets;
-  [example](examples/najm-heights-programme.md).
+  [example](examples/sidra-court-programme.md).
 - [True views](playbooks/true-views-and-impressions.md): unbuilt views;
-  [example](examples/najm-true-views.md).
+  [example](examples/sidra-court-true-views.md).
 - [Shot plan from reports](playbooks/shot-plan-from-reports.md): read
   before any generation; [example](examples/shot-plan-from-reports.md).
 - [Queues and limits](playbooks/queues-and-limits.md): when it waits.
@@ -153,7 +153,8 @@ Frameworks:
 - [Method evidence](frameworks/prompt-method-evidence.md): 216 rows.
 - [Prompt reverse](frameworks/prompt-reverse.md): read to take any
   reference apart into the same layers and make its idea, not its copy.
-- [Model facts](frameworks/model-facts.md): the dated table.
+- [Model facts](frameworks/model-facts.md): the dated table; [unit
+  prices](frameworks/unit-prices.md).
 - [AI chain](frameworks/ai-production-chain.md): whose each step is.
 - [Release gate](frameworks/automation-and-release-gate.md): pipelines;
   [tools outside](frameworks/tools-outside-the-route.md): ComfyUI, Blender.

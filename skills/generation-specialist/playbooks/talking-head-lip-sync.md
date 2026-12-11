@@ -88,7 +88,25 @@ Arabic sample exists to compare.
    that passed all checks; before a proof, no model is ranked and the
    first choice is Sync Lipsync 3 for Arabic (the only one that names
    Arabic) and a film model with audio for English.
-7. Record the sheet: script, voice id, model, attempts, transcript
+7. Arabic lip-sync proof, before the full clip. Cut a 10 to 15 s proof
+   of the hardest line: one with a price or phone number, the brand
+   name, and the sounds a sync model gets wrong (ayn, ha, qaf, the
+   emphatic consonants). Settle the free checks first (transcript,
+   phoneme list, slot length), then make the one paid proof at the
+   delivery tier. Score it with the step 5 reader. Done when the
+   proof passes at 4 or more on mouth, teeth and hands and the
+   transcript has zero word errors; a fail is a named cause and one
+   change, never a retry of the same call (4eb). The full clip is made
+   only from a passed proof.
+8. Native-listener read, as a step of the sheet. Ask the automated
+   reader (Gemini through the relay, cap USD 1 a unit) to listen as a
+   Gulf Arabic listener: rhythm and stress, how each number is read,
+   the brand name, anything that sounds robotic, each scored 1 to 5,
+   with the second at which it hears each fault. Write the result as
+   "automated read, not a native listener". Never write that a native
+   speaker or a person checked it. If the client wants a person's ear,
+   name it as the client's own step; the client releases (4a).
+9. Record the sheet: script, voice id, model, attempts, transcript
    diff, scores, cost. Never tell a client a native speaker checked it.
 
 ## Sync model, speaker and limits (read 2026-12-11)

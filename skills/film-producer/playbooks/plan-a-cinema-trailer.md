@@ -128,7 +128,7 @@ generation-plan from it after sign-off.
 "Salt Road" (Mizan Pictures, invented): case B for 14 plates (dust
 storm, night souk, a fall, a truck), the rest supplied footage. The
 generation plates are costed in the generation-specialist's
-`examples/salt-road-trailer-plates.md`; this plan adds the time map
+`examples/glass-ferry-trailer-plates.md`; this plan adds the time map
 above, the sound rows (music at act 3, a 1.2 s silence at 0:41, a
 braam hit at 1:25) and the versions list.
 
