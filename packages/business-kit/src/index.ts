@@ -7,4 +7,5 @@ export { encode as encodeQr, qrSvg, scanBack } from "./qr";
 export { vcard, parseVcard } from "./vcard";
 export { signature } from "./signature";
 export { sections, allText } from "./content";
+export * as idml from "./idml";
 export { LABELS, arabicLines, type ArabicLine } from "./labels";

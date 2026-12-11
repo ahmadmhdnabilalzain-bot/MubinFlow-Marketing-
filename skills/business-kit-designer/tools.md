@@ -67,3 +67,17 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
 - InDesign, Canva and Figma, unless the client supplies the account;
   IDML is not promised. LibreOffice, Scribus and sharp wait for an owner
   decision.
+
+## IDML templates (`packages/business-kit/src/idml`)
+
+- Use: writes our own InDesign templates as IDML, from the published
+  specification: two business cards (band, type-led), a tri-fold, an
+  8-page A4 company profile and a letterhead, each in English and
+  Arabic (right-to-left binding, mirrored frames and folds). Bleed 3 mm,
+  safe area 5 mm margins, CMYK swatches and paragraph styles named,
+  fonts by name only (Inter, Noto Sans Arabic); no font is bundled.
+  `templatePdf` gives a proof PDF with the same pages and sizes.
+- Limits: starting swatches, not the client's; text is placeholders in
+  square brackets; the Arabic is the attested labels only (4cx).
+  Opened here as a zip with the required parts; not yet opened in
+  InDesign itself, so open one before sending to a client.
