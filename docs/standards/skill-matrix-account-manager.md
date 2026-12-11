@@ -30,7 +30,7 @@ automated reader panel and a "person" is the owner.
 
 ## Summary of state
 
-Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
+Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 
 ## Rows
 
@@ -135,11 +135,11 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
 ### AM06. Escalation and bad news
 
 - Mastery: raises a problem early with facts, a recovery plan and a
-  date, and routes what it cannot decide to a person.
+  date, and routes what it cannot decide to the owner.
 - Proof task: run the rimal escalation and a missed-deadline case.
 - Measured by: engine flags tests; evals rubric.
-- Pass line: a flagged item reaches a named person; rubric level 3;
-  the client note carries cause, fix and date.
+- Pass line: a flagged item reaches the Managing Director or the
+  owner; rubric level 3; the client note carries cause, fix and date.
 - State: partly built
 - Backed by: packages/engine/src/marketing/flags.ts,
   packages/engine/tests/marketing/flags.test.ts,
@@ -192,9 +192,10 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
 
 - Mastery: a memo that reads natively in Arabic and English, with
   terms, numerals and direction right, not a translation.
-- Proof task: write the same memo in both languages and have a Gulf
-  reader mark both.
-- Measured by: the reader panel; engine Arabic copy tests.
+- Proof task: write the same memo in both languages and have the
+  `gulf-reader` pack mark both.
+- Measured by: the reader panel (`packages/reader-panel`); engine
+  Arabic copy tests.
 - Pass line: reader accepts both with no change; copy tests find no
   direction, numeral or term fault.
 - State: partly built
@@ -285,14 +286,16 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
   money settled, access revoked, data returned or erased, a door left
   open.
 - Proof task: close a client with open pieces and a part-paid month.
-- Measured by: none yet; no tool, no test, no playbook.
+- Measured by: evals questions Q19 and Q20; the close pack in the
+  playbook. No tool or test yet.
 - Pass line: open pieces and the month position are shown; access of
   every platform is listed as revoked; data return or erasure is
   recorded with its date.
-- State: not built
-- Backed by: skills/account-manager/frameworks/account-health-metrics.md
-- Taught in: not taught: no playbook covers a close. Only the health signals in
-  `account-health-metrics.md` bear on it.
-- Gap: the pack has no offboarding playbook; the engine has the month
-  position (money-views) but no close. Needs a playbook, a close
-  check and a record of access revoked.
+- State: partly built
+- Backed by: skills/account-manager/playbooks/offboarding.md,
+  skills/account-manager/frameworks/account-health-metrics.md
+- Taught in: the steps and close pack in `offboarding.md`; leave signals in
+  `account-health-metrics.md`.
+- Gap: the playbook is taught but not run; the engine has the month
+  position (money-views) but no close check and no record of access
+  revoked.

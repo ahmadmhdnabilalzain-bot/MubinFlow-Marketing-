@@ -83,8 +83,8 @@ costs. Nothing in the deck cannot be defended with a number.
 Decision memo (not a catalogued artifact: one page with goal, recommendation,
 reasons, cost, range and the decision wanted), the deck (bilingual if needed),
 and the client approval recorded on the artifact's header with who, when and
-where the proof is. The deck and any message to the client are prepared for
-release by a person.
+where the proof is. The deck and any message to the client are shown to the
+client in the app's inbox.
 
 
 ## Failure modes

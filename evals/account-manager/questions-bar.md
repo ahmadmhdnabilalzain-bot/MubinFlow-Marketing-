@@ -111,3 +111,19 @@ published on every platform the tier uses in that platform's size; one
 price per piece, plus resizes at their own unit price.
 
 File: templates/agency-recommendation.md
+
+### Q19
+A client gives notice. In what order do you hand back access, and what
+must be true before the agency's own users are removed?
+Expected: list every platform from the onboarding access list; the
+client holds admin first; remove the agency's users; read the removal
+back from the platform's user list; log the date.
+File: playbooks/offboarding.md
+
+### Q20
+A client leaving owes part of a month and asks for their contact
+lists. What do you do, and who decides on a credit or a deletion?
+Expected: state the month position in AED with the due date; return the
+lists as the contract says; never hold files or data back as leverage;
+the owner decides any credit, write-off or deletion of live data.
+File: playbooks/offboarding.md

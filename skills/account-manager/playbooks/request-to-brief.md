@@ -81,7 +81,7 @@ specialist who did not attend the call could start from it alone.
 ## Output
 
 `work-request` (template linked above), plus the confirmation message to the
-client, prepared for release by a person.
+client, shown to the client in the app's inbox.
 
 
 ## Failure modes

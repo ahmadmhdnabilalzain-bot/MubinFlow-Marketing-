@@ -49,15 +49,17 @@ for the base, bar and client-experience sets).
   dead. No file was removed: no newer judgement file covers another.
 - Sources: all 38 sources are cited by a pack file; none removed.
 - Matrix: `skill-matrix-account-manager.md` now has a "Taught in" field
-  per row naming the file that teaches it. AM13 (offboarding) is still
-  not taught.
+  per row naming the file that teaches it. AM13 (offboarding) was not
+  taught then.
 - Coverage added to the map below: production hand-over, integrated
   campaign, pitch support, team leadership, partnerships and GCC,
   standalone orders, account financials, estimate and phase, bilingual
   memo, client context.
 - Everything here was checked by automated readers and tools only.
-- Two lines say a person releases a prepared item
-  (`request-to-brief.md:84`, `present-strategy.md:87`); left as found.
+- Round 59: AM13 is now taught in `playbooks/offboarding.md` (sources
+  S39, S40; questions Q19, Q20). Person lines that had a person release
+  or check work now say the client sees it in the inbox, or name the
+  pack that checks it; owner decisions are worded as the owner's.
 
 ## Checks
 

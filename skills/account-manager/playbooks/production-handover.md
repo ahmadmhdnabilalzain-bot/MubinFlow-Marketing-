@@ -36,7 +36,7 @@ logged.
 5. **Quality-control gate** before client sight: spec (size, weight,
    safe areas, bitrate), brand, claims and disclosure, spelling in both
    languages, sound levels, links and codes that resolve, file names.
-   The quality-reviewer signs; you sign off per
+   The quality-reviewer pack's checks pass; you sign off per
    [deliverable sign-off](deliverable-signoff.md).
 6. **Show the client** with the version, what changed and what you need
    from them; count the round.

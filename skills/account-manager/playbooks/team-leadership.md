@@ -8,9 +8,8 @@ When you line-manage account executives or the reports named in the
 role summary, or review another person's client writing. The agency's
 formal performance process belongs to the operations-manager and the
 Managing Director; this playbook is how you lead your own team inside
-it. The agent coaches by written feedback and set standards; a person
-holds the conversations, and a human manager owns hiring, pay and
-disciplinary steps.
+it. The agent coaches by written feedback and set standards; the owner
+holds the conversations and owns hiring, pay and disciplinary steps.
 
 ## Principles
 
