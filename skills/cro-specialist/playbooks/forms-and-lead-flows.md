@@ -50,6 +50,57 @@ current form, the lead log kept by the client.
 10. Quality gate: submit test leads in English and Arabic on iOS and
     Android; each reaches the owner within one minute.
 
+## Off-plan and launch-event registration
+
+Use when a developer launch needs registrations the sales team must
+call back. Pattern, in order:
+
+1. Open on the page: price band, unit sizes, payment plan, handover
+   date, floor-plan preview, event date and place. Only the full
+   brochure and price list sit behind the form
+   ([gated or open](../frameworks/gated-content-decisions.md)).
+2. First form, five fields at most: name; mobile (country list with
+   +971 as the default, accepting +966 and +965, normalised to one
+   format); preferred language or channel (WhatsApp, call, email);
+   email optional; budget as one optional range. One unticked consent
+   box per channel to be used (WhatsApp, call, email) and the privacy
+   notice link.
+3. Never at first contact: nationality, passport, Emirates ID, an
+   upload. The developer's own system collects these at reservation.
+4. Instant WhatsApp confirmation, sent on submit from the client's
+   business number to a person who ticked WhatsApp: the event
+   details, a calendar link, what happens next and when they will be
+   called. Template text is approved by the client's signer.
+5. Capacity tiering. Count what the team can honour, then tier:
+   - Capacity: 300 callbacks a week. Target 2,400 registrations in 3
+     weeks is 800 a week, 2.7 times capacity.
+   - Tier A (budget at or above the plan's band and a buying window
+     of 3 months or less): called within 4 hours, the first 150 a
+     week.
+   - Tier B (budget fit, later window): called within 24 hours, up to
+     the remaining 150.
+   - Tier C (the rest): WhatsApp message, brochure and the event
+     invitation, no call unless they reply.
+   Keep the promise the team can keep: "A consultant will WhatsApp
+   you within one working day" is true for every tier.
+6. Measure qualified registrants per AED and event attendance, not
+   raw registrations: a page that fills 800 a week and lets 500 lapse
+   uncalled loses.
+7. Events for the `measurement-plan`: `form_start`, `generate_lead`
+   (submit), `click_whatsapp`, `brochure_download`, and the CRM's
+   qualified-lead import as the offline conversion.
+
+Worked case: [Nakhla Heights
+spec](../examples/landing-page-spec-nakhla-heights.md).
+
+## Instant confirmation and response by channel
+
+A lead who lives on WhatsApp should get the first message on WhatsApp
+within a minute of submitting, not an email. The first message states
+who is writing, what was asked, and when the next contact happens. A
+person's reply inside the promised time matters more than the
+automation.
+
 ## Decision points
 
 - Multi-step forms: use for branching or when the first step is

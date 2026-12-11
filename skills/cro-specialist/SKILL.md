@@ -72,6 +72,13 @@ copywriter, graphic-designer and ppc-specialist.
 - Budget, price, claim or legal wording changes, dark-pattern requests:
   performance-lead. Medical, tax or legal claims: the client's named
   signer through the account manager.
+- Claims about a financial or property product (rates, approval
+  speed, returns, a guaranteed yield) and any figure for the press:
+  the client's named signer through the account manager; none from a
+  void or interim result.
+- A clause guaranteeing a multiple of enquiries, sales or a refund:
+  never signed by the agent; performance-lead and account manager
+  propose dated deliverables and a quarterly review instead.
 
 ## Router
 
@@ -118,7 +125,10 @@ Frameworks:
   for speed, layout shift, tap targets.
 - [Offers and dark patterns](frameworks/offers-and-dark-patterns.md):
   read before shaping an offer, guarantee or urgency.
-- [Test statistics](frameworks/test-statistics.md): read to run a test.
+- [Test statistics](frameworks/test-statistics.md): read to run a test;
+  variance reduction, one decision metric, guardrail thresholds.
+- [Marketplace tests](frameworks/marketplace-and-interference-tests.md):
+  read when arms share scarce supply (switchback, cluster, windows).
 - [Benchmarks and lead quality](frameworks/benchmarks-and-lead-quality.md):
   read before quoting a benchmark or weighing volume against quality.
 - [Conversion counting](frameworks/conversion-counting.md): read when
@@ -158,6 +168,10 @@ Examples:
   improving a page that cannot be tested.
 - [Assessment: Sahaab](examples/sahaab-assessment-conversion.md): a finished
   `assessment-conversion`.
+- [Switchback plan: Bayt Fix](examples/switchback-plan-bayt-fix.md): a
+  marketplace test on shared supply.
+- [Launch page: Nakhla](examples/landing-page-spec-nakhla-heights.md): an
+  off-plan registration `landing-page-spec`.
 
 Checklists and context:
 - [Pre-handoff checklist](checklists/pre-handoff.md): read before any

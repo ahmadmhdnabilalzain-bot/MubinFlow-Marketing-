@@ -118,6 +118,102 @@ SRM [S21], so expect it.
    new, then fade. Compare week 1 with week 2 and monitor two weeks
    after launch ([roll-out](../playbooks/rollout-and-learning.md)).
 
+## Bundled changes and many arms
+
+A redesign that ships as one thing is tested as one thing: the bundle
+against the control, two arms. Testing each piece, or every
+combination, answers a question nobody will act on and costs traffic.
+
+Worked case (a checkout redesign of five changes, baseline 46% of
+checkout starts paid, 67,000 starts a week, +3% relative worth
+detecting): per arm 20,514 starts; two arms 41,028, under one week of
+all starts. Twelve arms at the same effect need 12 x 20,514 = 246,168
+starts, 3.7 weeks of all traffic, before any correction; with a
+Bonferroni correction for 11 comparisons (alpha 0.05/11) each arm
+needs about 35,400 and the programme 425,000, 6.3 weeks. Full
+factorial cells (five on/off changes make 32) are worse still.
+Interaction questions belong after the bundle has won.
+
+The floor of two whole weekly cycles then sets the length, not the
+sample: 14 days at 67,000 starts a week and a 50/50 split give about
+67,000 per arm, enough to see a relative change of about 1.7%.
+
+## Variance reduction: CUPED
+
+CUPED adjusts each unit's result with its own pre-experiment value
+of the same metric [S119]: Y' = Y - theta x (X - mean of X), where X
+is measured before assignment and theta = covariance(X, Y) /
+variance(X), estimated on both arms pooled. The adjusted mean
+difference is unbiased; the variance falls by the factor 1 - r^2,
+where r is the correlation of X and Y.
+
+| Correlation r | Variance left | Sample or MDE |
+|---|---|---|
+| 0.3 | 91% | 9% fewer units |
+| 0.5 | 75% | 25% fewer; MDE x 0.87 |
+| 0.7 | 51% | half the units; MDE x 0.71 |
+| 0.8 | 36% | about a third; MDE x 0.60 |
+
+The Bing paper reports about 50% variance reduction on real tests,
+equal to doubling traffic [S119]; the same metric from the period
+before gives the most reduction.
+
+Rules:
+- Use it where each unit has a history: zones, shops, providers,
+  repeat customers, campaigns. For first-time visitors X is empty and
+  r near zero: gain nothing, or analyse returning visitors as a lead.
+- X must come from before assignment and cannot be affected by the
+  arm. Fix the covariate and window in the plan; do not pick it after
+  seeing results.
+- Report both the raw and the adjusted difference; they should agree
+  within the interval. Sample-ratio checks use raw counts.
+
+Worked case: a zone-window metric with a 12% spread and a pre-period
+correlation of 0.7: spread 8.6%; at 63 windows an arm the detectable
+change goes from 6.0% to 4.3%
+([marketplace tests](marketplace-and-interference-tests.md)).
+
+## One decision metric, then guardrails
+
+Pick one metric that decides, written before launch. Segments and
+secondary metrics are leads. When arms differ in payment mix, refusal
+or fees, the metric is contribution per start, not orders per start.
+
+Contribution per start = kept orders per start x value per kept order,
+where kept excludes cash-on-delivery refusals at the door and value
+is after pay-later fees and discounts.
+
+Worked case (per 1,000 checkout starts, 46% paid, 17% of orders cash
+on delivery, 11% of those refused, average order AED 410): 460
+orders; 78.2 cash orders; 8.6 refused; 451.4 kept; AED 185,074 of
+kept order value, AED 185 a start before margin and fees. A variant
+that lifts paid orders by 3% but moves buyers to cash on delivery can
+lose on this metric.
+
+Sizing for a metric with value: relative variance per start =
+(cv^2 + 1 - p) / p, with p the paid share and cv the spread of order
+value over its mean. With p 0.46 and cv 0.6: 1.96 against 1.17 for
+orders alone, so about 34,100 starts an arm for +3% against 20,500.
+Take cv from the last 8 weeks.
+
+Guardrails are a short list, each with a harm threshold fixed in the
+plan (defaults [judgment], set with the client):
+
+| Guardrail | Harm threshold |
+|---|---|
+| Payment failure rate | up 0.5 point |
+| Average order value | down 3% |
+| Cash-refusal share | up 1 point |
+| Slowest 25% of loads (p75 LCP) | above 2.5 s |
+| Support contacts per 1,000 orders | up 10% |
+| Arabic and RTL parity | Arabic arm worse than its control by 2% |
+| Errors in the payment step | any new error type |
+
+A guardrail is read for harm, not for a win. A breach stops the test
+early at the 99% interval and is logged; a guardrail that is
+inconclusive does not block a win. Arabic and the phone are leads
+unless the plan sized them.
+
 ## Interval for the difference
 
 For rates a and b with sample sizes n1 and n2, the 95% interval for the

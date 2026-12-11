@@ -14,6 +14,48 @@ At a 3% baseline a +20% change needs about 13,900 visitors per arm;
 Low significance levels give quicker answers but more false winners
 [S77].
 
+## Tiny-sample arithmetic
+
+Sessions needed per arm (alpha 0.05, power 80%, formula in
+[test statistics](../frameworks/test-statistics.md)):
+
+| Baseline | +25% | +50% | +100% (doubling) |
+|---|---|---|---|
+| 2.0% | 13,800 | 3,800 | 1,140 |
+| 2.5% | 11,000 | 3,040 | 900 |
+| 3.0% | 9,100 | 2,520 | 750 |
+
+Worked case: 410 sessions a month and 9 enquiries is 2.2% (counted
+only from the site). Doubling to 4.4% needs about 1,030 sessions an
+arm, 2,060 in all, over 5 months of all traffic: no test. Four tests
+at once make it worse: each arm of each test gets a quarter of the
+traffic. A change in button colour is not worth a test at any size,
+since its plausible effect is a few per cent of a few per cent.
+
+Count noise: a monthly count of enquiries is a Poisson count, so its
+spread is about its square root. The 95% range (exact) for a count
+seen once:
+
+| Seen in a month | Plausible range |
+|---|---|
+| 3 | 0.6 to 8.8 |
+| 6 | 2.2 to 13.1 |
+| 9 | 4.1 to 17.1 |
+| 12 | 6.2 to 21.0 |
+| 21 | 13.0 to 32.1 |
+
+So 9 this month and 12 next is not a change: both sit inside the
+range of one steady rate. A before-and-after read is only a hint
+until the pooled counts differ by more than their ranges allow, which
+in single digits means a doubling, not a rise of a third.
+
+Read a change per 100 sessions over blocks of 4 to 6 weeks, one change
+a block, with the traffic mix recorded; keep, revert or iterate by a
+rule written before the block starts (keep if the rate per 100
+sessions is higher and qualified chats do not fall; revert if it falls
+two blocks running; otherwise iterate). State the limit in the
+report: not proof.
+
 ## Inputs
 
 `performance-report` for traffic and conversions, `optimisation-plan`,

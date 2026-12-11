@@ -1077,3 +1077,34 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: X
 - supports: method for overlay triggers, formats and measurement (read for
   coverage; wording ours)
+
+## S119
+- title: Improving the sensitivity of online controlled experiments by
+  utilizing pre-experiment data (CUPED)
+- publisher: Deng, Xu, Kohavi, Walker; WSDM 2013 (Microsoft)
+- url: https://exp-platform.com/Documents/2013-02-CUPED-ImprovingSensitivityOfControlledExperiments.pdf
+- published: 2013-02
+- retrieved: 2026-12-11
+- tier: P
+- supports: covariate adjustment with pre-period data; variance cut of
+  about 50% on Bing tests; same pre-period metric gives most reduction
+
+## S120
+- title: Design and analysis of switchback experiments
+- publisher: Bojinov, Simchi-Levi, Zhao (arXiv 2009.00148, v4)
+- url: https://arxiv.org/abs/2009.00148
+- published: 2025-09-17
+- retrieved: 2026-12-11
+- tier: P
+- supports: interference in marketplaces; switchback designs expose one
+  unit to alternating arms over time
+
+## S121
+- title: Financial products and services, Advertising Policies Help
+- publisher: Google Ads
+- url: https://support.google.com/adspolicy/answer/2464998
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: advertisers must follow local rules in each targeted
+  location; product-specific disclosure rules for loans

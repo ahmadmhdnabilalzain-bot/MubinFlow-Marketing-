@@ -39,8 +39,12 @@ found, or "Not applicable:" and why.
 ## Design
 - Variants: control and each variant, with a link or screenshot.
 - Unchanged: what must not change.
-- Unit of randomisation: visitor | session | user.
-- Why this unit: one line.
+- Unit of randomisation: visitor | session | user | zone-window
+  (shared supply, see marketplace tests) | zone.
+- Why this unit: one line; for shared supply, the lag, window and
+  washout.
+- Arms: control and one bundle; a list of arms over three needs its
+  correction and its sample shown.
 - Traffic included: sources, devices, languages.
 - Traffic excluded: staff, bots and any other group.
 - Split: percentage to each variant; reason for any uneven split.
@@ -49,8 +53,15 @@ found, or "Not applicable:" and why.
   `crm-email-specialist`, each with dates YYYY-MM-DD to YYYY-MM-DD.
 
 ## Metrics
-- Primary metric: one, with its event name from `measurement-plan`.
-- Guardrails: at least two, each with a harm threshold.
+- Decision metric: one, written before launch, with its event name
+  from `measurement-plan` (contribution per start where payment mix
+  or fees differ by arm; approved or qualified per visitor for a
+  lender or lead business, read after the approval lag).
+- Guardrails: at least two, each with a number as harm threshold
+  and the direction of harm (for example payment failure up 0.5
+  point; p75 LCP above 2.5 s; Arabic arm worse than its control by
+  2%).
+- Variance reduction: pre-period covariate and window, or "none".
 - Secondary metrics: diagnostic only, listed by name.
 
 ## Sample and duration
@@ -64,9 +75,16 @@ found, or "Not applicable:" and why.
 - Feasibility: run | redesign as a bigger change | low-traffic route.
 
 ## Decision rules
-- Stopping rule: fixed end date or sample, written before launch.
+- Stopping rule: fixed end date or sample, written before launch;
+  early stop for harm only, at the 99% interval.
+- Window: dates, whole weeks, the regime it sits in (sale, Ramadan,
+  ordinary), and what is frozen elsewhere.
+- Ramp and holdback: steps (for example 10, 50, 100%) with dates; the
+  old version switchable; holdback share and length, or "none" with
+  the limit of a before-and-after check.
 - No peeking, or the sequential method used.
-- Sample-ratio check: who runs it and the thresholds.
+- Sample-ratio check: who runs it and the thresholds; a read-out
+  with p below 0.001 is void and the plan says what is rerun.
 - Win, lose, inconclusive: what ships in each case.
 - Segments read afterwards, and the caution on them.
 
