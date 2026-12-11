@@ -31,7 +31,7 @@ director signs. You do not rewrite another discipline's content.
        client can give in a week; if not, the gap is named.
 7. [!] Cost: nothing in a tier needs a tool or vendor not already
        approved; any new one is named with a cost.
-8. [!] Each of the nine assessments is in `whatWeSaw` with its
+8. [!] Each assessment chosen for this client is in `whatWeSaw` with its
        version, and each is signed; the recommendation does not
        repeat what an assessment says as if newly found.
 9. [!] No result is guaranteed; no claim of compliance.

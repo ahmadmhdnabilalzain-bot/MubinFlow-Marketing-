@@ -3,9 +3,10 @@
 Run it yourself first. Each item passes or fails on evidence.
 
 - [ ] `builtFrom` lists the `client-brief`, the `research-dossier` and
-      all nine assessments, each signed, with versions.
-- [ ] `whatWeSaw` has nine rows, one for each discipline, each with the
-      maker and the version.
+      all the assessments chosen for this client, each signed, with
+      versions.
+- [ ] `whatWeSaw` has one row for each assessment chosen for this client,
+      each with the maker and the version.
 - [ ] Each of the three things points to at least two finding ids, one
       of them `observed`.
 - [ ] The diagnosis points to the dossier's findings and names one

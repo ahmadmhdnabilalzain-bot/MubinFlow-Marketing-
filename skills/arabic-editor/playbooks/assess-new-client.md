@@ -2,8 +2,8 @@
 
 ## Trigger
 
-The `client-brief` is signed off and the host starts the nine
-assessments side by side. You write `assessment-arabic`; the Creative
+The `client-brief` is signed off and the host starts the assessments
+chosen for this client side by side. You write `assessment-arabic`; the Creative
 Director signs it. This is not yet the `arabic-brand-sheet`: no sheet
 exists, so no entry is the rule. You judge the Arabic a customer can
 already meet and say where a model's sight ends.

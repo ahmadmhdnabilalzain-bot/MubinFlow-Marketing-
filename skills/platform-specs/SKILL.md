@@ -32,12 +32,18 @@ on the platform's own page. Sources are tagged `[S#]` and listed in
 ## Reading a platform for an assessment
 
 Instagram and Facebook disallow automated reading in their robots
-files [judgment: dated at each refresh], so before a sale their pages
-are not read. The sources that may unlock an assessment of them are
-the client's own connection, an official API with the agency's keys,
-a client export and a screenshot the client sends. Until one is there
-the area is "not assessed" and the sheets here are the only claim made
-about the platform. Re-read the robots files at each refresh.
+files [judgment: dated at each refresh], so a crawl of their pages is
+not made. Before a sale the order is: public figures through
+`public_read` when a key is set; then one glance at each profile the
+business itself links, as a person would press the link (no further
+links, no collection of posts or figures, no log-in; a sign-in wall
+is recorded, not worked around); only what neither gives is "not
+assessed", with the reason and who can give it. A glance is one look,
+not insights. The sources that may unlock more are the client's own
+connection, an official API with the agency's keys, a client export
+and a screenshot the client sends. The sheets here stay the only
+claim about the platform's rules. Re-read the robots files at each
+refresh.
 
 ## Character limits versus pixels
 

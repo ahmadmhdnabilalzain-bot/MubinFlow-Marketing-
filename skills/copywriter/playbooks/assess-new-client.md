@@ -2,8 +2,8 @@
 
 ## Trigger
 
-The `client-brief` is signed off and the host starts the nine
-assessments side by side. You write `assessment-copy`; the Creative
+The `client-brief` is signed off and the host starts the assessments
+chosen for this client side by side. You write `assessment-copy`; the Creative
 Director signs it. No account of the client's is connected yet: you
 work from the public face of the business and from the brief. The
 assessment feeds the agency's recommendation, so it must say what you
