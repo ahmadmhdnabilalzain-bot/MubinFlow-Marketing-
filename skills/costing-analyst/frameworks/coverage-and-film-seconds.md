@@ -45,13 +45,41 @@ Worked, a 20-second product film (four shots: two hero, two plates):
 (first pass 14.48, coverage 21.73). The film as a whole is USD 44.25
 with its Claude run, four start stills, voice, music and the read.
 
+## Film cost by length, USD, 1080p, rate card read 2026-12-10
+Default classes when there is no storyboard: shots of 5 s, hero half
+the shots rounded down, the rest plates. Generated seconds = 5 x (3 x
+hero + 2 x plates); billed = generated / 0.9. Columns: delivered
+seconds, hero+plates, generated seconds, Seedance, Claude film run,
+stills, voice+music+read.
+
+| s | H+P | Gen s | Seedance | Claude | Stills | V,M,R | Film |
+|---|---|---|---|---|---|---|---|
+| 20 | 2+2 | 50 | 36.21 | 7.46 | 0.44 | 0.15 | 44.25 |
+| 25 | 2+3 | 60 | 43.45 | 7.46 | 0.54 | 0.18 | 51.64 |
+| 30 | 3+3 | 75 | 54.32 | 7.46 | 0.65 | 0.21 | 62.64 |
+| 40 | 4+4 | 100 | 72.42 | 7.81 | 0.87 | 0.27 | 81.37 |
+| 45 | 4+5 | 110 | 79.66 | 7.81 | 0.98 | 0.30 | 88.75 |
+| 60 | 6+6 | 150 | 108.63 | 7.81 | 1.31 | 0.39 | 118.14 |
+
+Method: a table is a check, not a price. A real film uses its own
+storyboard classes, and a month's month lines (5.43) are added once.
+Take only the first-pass part (delivered x 0.6518 / 0.9) when a sheet
+states one take a shot; the 20 s film is then 22.53, not 44.25.
+
+Where the Colourist run sits: one run, USD 0.345 (8 steps), on the
+film's Claude line, added once to a film over 30 seconds. The 40, 45
+and 60 s rows carry it (7.46 + 0.345 = 7.81); 20, 25 and exactly 30 s
+do not. It is never added for each shot or take, and a hybrid cut
+counts it once for the whole film.
+
 ## Start stills and the rest of the film
 - One start still a shot, not a take: the takes of one shot share it.
   A 30-second film is six stills.
 - Voice, music and the Gemini read are priced on delivered seconds;
   they are not repeated for takes.
 - Claude runs are counted once for the film ([counts](token-budgets.md)).
-- The Colourist run is added for a film over 30 seconds.
+- The Colourist run is added for a film over 30 seconds (see the
+  table above for where it sits).
 
 ## Steps
 1. Take the storyboard or, where there is none, write the shot list

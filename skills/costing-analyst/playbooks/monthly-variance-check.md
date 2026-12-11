@@ -47,7 +47,7 @@ no one-off sits in the trend; USD is compared with USD.
 ## Output
 A variance note to the Operations Manager and Managing Director, with
 the new sheet's prices on the options considered. A worked case:
-[the optics note](../examples/variance-split-optics.md).
+[the old-sheet note](../examples/variance-split-no-coverage.md).
 
 ## Failure modes
 Comparing USD actuals with an AED sheet; a one-off read as a trend;
