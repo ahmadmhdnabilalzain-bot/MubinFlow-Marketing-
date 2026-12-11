@@ -35,15 +35,20 @@ export function qualityFor(form: Form, env: Env): Quality {
 }
 
 // Rolling average of frame work. Over budget for a full window means
-// the block should step its quality down. A gross overrun (average
-// over three times the budget) does not wait for the window: after
-// EARLY frames it steps down, so a loaded machine is answered within
-// a bounded number of frames, not thirty.
+// the block should step its quality down. The first WARM frames are
+// warm-up (shader compile, upload) and are not counted at all. After
+// that, a gross overrun does not wait for the window: when each of
+// the last EARLY frames is over three times the budget (the lowest
+// one, so a single spike cannot trigger it) the block steps down.
+export const WARM = 2;
 export const EARLY = 3;
 export class FrameMeter {
   private ms: number[] = [];
-  constructor(readonly budgetMs: number, private window = 30) {}
+  private seen = 0;
+  constructor(readonly budgetMs: number, private window = 30,
+    private warm = WARM) {}
   record(ms: number): void {
+    if (this.seen++ < this.warm) return;
     this.ms.push(ms);
     if (this.ms.length > this.window) this.ms.shift();
   }
@@ -52,9 +57,10 @@ export class FrameMeter {
       this.ms.reduce((a, b) => a + b, 0) / this.ms.length : 0;
   }
   over(): boolean {
-    const n = this.ms.length, avg = this.average();
-    if (n >= EARLY && avg > this.budgetMs * 3) return true;
-    return n >= this.window && avg > this.budgetMs;
+    const n = this.ms.length;
+    if (n >= EARLY &&
+      Math.min(...this.ms.slice(-EARLY)) > this.budgetMs * 3) return true;
+    return n >= this.window && this.average() > this.budgetMs;
   }
   reset(): void { this.ms = []; }
 }
