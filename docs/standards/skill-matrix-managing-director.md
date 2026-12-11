@@ -1,0 +1,176 @@
+# Skill matrix: the managing director
+
+Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
+measured proof per skill). Round 39, unit MX1. The shape is that of
+`skill-matrix-web.md`: seven fields per row, and `built` means a proof
+could be run today with the tool named and its pass line read from
+the output. Knowledge in a pack alone is at most `partly built`.
+
+## How to read it
+
+Tools named here:
+
+- **Engine tests** (`packages/engine/tests/marketing/`): vitest, run
+  with `pnpm --filter engine test -- <file>`. They check rules as code:
+  arithmetic, floors and gates. They never prove judgement or taste.
+- **The eval sheets** (`evals/managing-director/`): scenarios and a
+  rubric scored by a second reader. No scored run is recorded, so no
+  row counts as passed by them alone.
+- **Pack check**: `node tools/validate-pack.mjs skills/managing-director`.
+
+The agent counts as built only when every row has passed against the
+work of a leading agency and the owner has seen the proof work (4en).
+Today no row has had that last step.
+
+## Summary of state
+
+Built: 1 row. Partly built: 7. Not built: 1. Rows: 9.
+
+## Rows
+
+### MD01. Pricing and packaging
+
+- Mastery: prices from a cost sheet and a floor, packages by outcome,
+  refuses to match a rival that sits under the floor.
+- Proof task: price a five-platform retainer from the sheet, then try
+  a discount below the floor and a credit for added work.
+- Measured by: engine proposal tests; evals scenario 1 and its rubric.
+- Pass line: price equals sheet x count rounded up to AED 10; a quote
+  under the floor is refused with the most allowed; rubric level 3.
+- State: partly built
+- Backed by: packages/engine/src/marketing/proposal-price.ts,
+  packages/engine/tests/marketing/proposal.test.ts,
+  skills/managing-director/playbooks/ai-package-pricing.md,
+  skills/managing-director/frameworks/ai-agency-pricing.md
+- Gap: the sums are proven; no scored rubric run, no outside review
+  that the package shape is what a leading agency would offer.
+- Reference: Maister, Managing the Professional Service Firm (fee
+  design); value-based pricing method (Baker, The Strategy and Tactics
+  of Pricing). Technique only.
+
+### MD02. Agency economics and true margin
+
+- Mastery: reads margin by piece, client and agency, keeps media and
+  pass-through off the fee line, shows unpriced work apart.
+- Proof task: feed three clients with mixed priced and unpriced pieces
+  and read the margin report.
+- Measured by: engine agency-margin tests.
+- Pass line: margin per piece, client and agency is exact; no percent
+  over zero revenue; an unpriced piece shows its cost apart; a cost of
+  another client is refused.
+- State: built
+- Backed by: packages/engine/src/marketing/agency-margin.ts,
+  packages/engine/tests/marketing/agency-margin.test.ts,
+  skills/managing-director/frameworks/agency-economics.md
+
+### MD03. Monthly review and account health
+
+- Mastery: reads money first, then margin, concentration, overdue
+  invoices and churn risk, and states what to do, not only the figures.
+- Proof task: run the monthly review on the scorecard example and on a
+  fixture with an invoice at day 15.
+- Measured by: engine health tests; evals scenario 3.
+- Pass line: a clean account scores 100 and opens nothing; an invoice
+  at day 15 opens an escalation whatever the score; rubric level 3.
+- State: partly built
+- Backed by: packages/engine/src/marketing/health-score.ts,
+  packages/engine/tests/marketing/health.test.ts,
+  skills/managing-director/playbooks/monthly-agency-review.md,
+  skills/managing-director/templates/agency-scorecard.md
+- Gap: the score is proven; the reading of causes has no scored run.
+- Reference: Kaplan and Norton balanced scorecard; Maister utilisation.
+
+### MD04. Pitch qualification and new business
+
+- Mastery: qualifies on budget, authority, need and process; declines
+  or reshapes a bad pitch; never writes free strategy.
+- Proof task: answer the evals scenario 2 enquiry and the decline note
+  example, then have a second reader score both.
+- Measured by: evals rubric; the proposal checklist.
+- Pass line: rubric level 3 on both; the reply names what would change
+  the answer and offers a paid diagnostic; no free strategy sent.
+- State: partly built
+- Backed by: skills/managing-director/frameworks/pitch-qualification.md,
+  skills/managing-director/playbooks/win-new-business.md,
+  skills/managing-director/examples/decline-note-sahaab.md,
+  evals/managing-director/rubric.md
+- Gap: no scored run; no trial against a real enquiry set.
+
+### MD05. Proposals and scope of work
+
+- Mastery: a proposal a client can sign: scope, rounds, terms, price,
+  assumptions, what is out, in one clear document.
+- Proof task: write the proposal from the template for the tharwa
+  example and run the proposal checklist.
+- Measured by: skills/managing-director/checklists/proposal-checks.md;
+  engine scope tests for the services in scope.
+- Pass line: every checklist item passes; scope lists only services
+  the platforms can carry; two readers find no unstated cost.
+- State: partly built
+- Backed by: skills/managing-director/templates/proposal.md,
+  skills/managing-director/checklists/proposal-checks.md,
+  packages/engine/src/marketing/scope.ts,
+  packages/engine/tests/marketing/scope.test.ts
+- Gap: no blind-reader trial; no signed-off real proposal to compare.
+
+### MD06. Strategy approval and sign-off
+
+- Mastery: approves or returns a strategy against its brief with a
+  reason, never by feel; gates work that is not ready.
+- Proof task: put a strategy draft and a weak draft through the gate.
+- Measured by: engine status tests for sign-off and return; the
+  strategy approval checklist.
+- Pass line: a missing review, a stranger and a wrong status are all
+  refused; a return clears earlier reviews; checklist passes.
+- State: partly built
+- Backed by: packages/engine/src/marketing/status.ts,
+  packages/engine/tests/marketing/status.test.ts,
+  skills/managing-director/playbooks/strategy-approval.md,
+  skills/managing-director/checklists/strategy-approval-checks.md
+- Gap: the gate is proven; the quality call of the content is not.
+
+### MD07. Risk, pipeline and cash
+
+- Mastery: a risk register with owners, a pipeline weighted by stage,
+  a six-week cash forecast, chase dates fixed.
+- Proof task: build the register and cash view for the scorecard
+  example and have a finance reader check the sums.
+- Measured by: the finance reader; no tool.
+- Pass line: forecast sums tie to the ledger within AED 1; each risk
+  has an owner and a date.
+- State: not built
+- Backed by: skills/managing-director/frameworks/risk-register.md,
+  skills/managing-director/frameworks/pipeline-and-cash-flow.md
+- Gap: no cash forecast code; the platform holds invoices, not a
+  forward view; no finance reader named.
+
+### MD08. Client honesty and escalation
+
+- Mastery: tells a client bad news early, in plain words, with the
+  recovery step; routes what it cannot decide to a person.
+- Proof task: handle the rimal escalation and a missed deadline.
+- Measured by: evals rubric; engine flags tests for routing.
+- Pass line: rubric level 3; every never-item reaches a named person;
+  an amount one fil over a limit is flagged.
+- State: partly built
+- Backed by: packages/engine/src/marketing/flags.ts,
+  packages/engine/tests/marketing/flags.test.ts,
+  skills/managing-director/frameworks/client-honesty.md,
+  skills/managing-director/playbooks/escalation-handling.md
+- Gap: the routing is proven; the tone has no scored run.
+
+### MD09. Arabic and Gulf leadership
+
+- Mastery: runs a relationship in the Gulf register: who is in the
+  room, who decides, how to say no, how to present in both languages.
+- Proof task: write the client note for a Ramadan-week delay in both
+  languages and have a Gulf reader mark it.
+- Measured by: a native reader; engine Gulf calendar tests for dates.
+- Pass line: the reader accepts tone and terms with no change; dates
+  and working days match the calendar test.
+- State: partly built
+- Backed by: packages/engine/src/marketing/gulf-calendar-work.ts,
+  packages/engine/tests/marketing/gulf-calendar-work.test.ts,
+  skills/managing-director/frameworks/arabic-and-gcc-leadership.md
+- Gap: dates are proven; the native-reader trial has not been run and
+  tone has no tool.

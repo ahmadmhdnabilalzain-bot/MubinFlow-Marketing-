@@ -1,0 +1,414 @@
+# Skill matrix: the app itself
+
+Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4el (every
+website and app interface, our own included, is judged against the
+six galleries and returned below it), 4ei (our own app is client
+zero), 4em (client zero waits for a real web developer) and 4en
+(mastery, a proof per skill). The shape is that of
+`skill-matrix-web.md`: the seven fields and the meaning of `built`
+are the same. A row is `built` only if its proof could be run today
+with the tool named and its pass line read from the output.
+
+This file measures the product a client and the operator meet: the
+screens in `org/product.json` and `apps/web/`. It measures the app
+as built, with no promise that it is good. Two kinds of row sit side
+by side. Function rows ask whether the thing works and is kept to its
+owner; most of those have a browser or unit test. Craft rows ask
+whether it is the work of a leading agency; none of those has a tool
+that reads the result, so none is built.
+
+Tools named here:
+
+- **The web tests** (`apps/web/tests/`): vitest tests of the data and
+  words, and browser tests in `apps/web/tests/e2e/` that start the
+  app on a made-up client with the installed Chromium. They need a
+  workspace install; they were read, not run, when this file was
+  written, so no pass line below is quoted from a run.
+- **site-judge** (`packages/site-judge/`): records a scroll-through,
+  screenshots at 1440 and 390 px and the numbers. It reads a built
+  folder today, not a running app; running it on the app is a gap.
+- **The website sheet**:
+  `skills/quality-reviewer/checklists/website-sheet.md`.
+- **A reference set**: the 4el galleries, read for technique only
+  (4eh), kept by URL and title.
+
+The app counts as built only when every row has passed and the owner
+has seen it work (4en). Today no row has had that last step. No row
+claims compliance or regulator acceptance.
+
+## Summary of state
+
+Built: 9 rows. Partly built: 9. Not built: 3. Rows: 21.
+
+## Rows
+
+### A01. Sign-up to the first screen
+
+- Mastery: a stranger signs up in one sitting and sees at once what
+  happens next; the study's progress shows with no fee.
+- Proof task: sign up as a made-up business with and without a
+  study fee, in English, and read the first screen.
+- Measured by: the browser tests for sign-up and the study fee.
+- Pass line: every step of both journeys passes; the first screen
+  after sign-up names the next action; zero errors on the page.
+- State: built
+- Backed by: apps/web/src/app/sign-up/page.tsx,
+  apps/web/src/components/signup/study.tsx,
+  apps/web/tests/e2e/signup.test.ts,
+  apps/web/tests/e2e/signup-fee.test.ts,
+  apps/web/tests/study.test.ts,
+  packages/signup/src/flow.ts
+- Gap: none for function. Whether the page persuades is row A18.
+
+### A02. Sign-in by e-mail link
+
+- Mastery: a signed-up owner gets in with a link and a stranger gets
+  none; the development form cannot reach production.
+- Proof task: request a link as a known and an unknown address; open
+  it; start the production build and ask for the development form.
+- Measured by: the auth and production tests and the sign-in journey.
+- Pass line: the known address signs in; the stranger gets no link
+  and no hint; the development form is refused in production.
+- State: built
+- Backed by: apps/web/src/app/sign-in/page.tsx,
+  apps/web/src/server/auth.ts,
+  apps/web/tests/auth.test.ts,
+  apps/web/tests/e2e/journeys.test.ts,
+  apps/web/tests/e2e/production.test.ts
+- Gap: none for the flow. Real mail delivery is not tested here.
+
+### A03. Brief and set-up
+
+- Mastery: the client confirms the brief the agents drafted, links
+  accounts and finishes set-up without help, and is never asked for
+  a card number or a password.
+- Proof task: confirm a brief, link an account, refuse a card number
+  in a set-up step, and try a step as a member.
+- Measured by: the client browser tests and the connect test.
+- Pass line: every step is kept; a card number is refused; a member is
+  refused a step; the link made is shown to the client.
+- State: partly built
+- Backed by: apps/web/src/app/client/connect/[id]/page.tsx,
+  apps/web/src/components/client/steps-a.tsx,
+  apps/web/src/server/connect.ts,
+  apps/web/tests/connect.test.ts,
+  apps/web/tests/e2e/client.test.ts
+- Gap: the link flow runs against the scripted host; no real
+  platform account has been linked from the app.
+
+### A04. Questions for the client
+
+- Mastery: the few questions that block work are grouped, worded
+  plainly, kept when answered and shown in the client's language.
+- Proof task: list the questions, answer one, switch language, and
+  paste a card number into an answer.
+- Measured by: the journey and plain-words tests.
+- Pass line: five groups, each worded in both languages; the answer
+  is kept; the card number is refused; zero queue words shown.
+- State: built
+- Backed by: apps/web/src/server/data/mine-questions.ts,
+  apps/web/src/components/client/form.tsx,
+  apps/web/tests/e2e/journeys.test.ts,
+  apps/web/tests/plain-words.test.ts
+- Gap: none for function. Wording quality is rows A13 and A19.
+
+### A05. Plan, tiers and price lines
+
+- Mastery: the client sees what each tier buys in plain lines, the
+  total, and VAT as its own line, and chooses or declines.
+- Proof task: open the plan and tiers as owner and as member.
+- Measured by: the journey, client and plain-words tests.
+- Pass line: every line priced; VAT a line of its own; a member is
+  refused the choice and the owner is not; money is AED and a figure.
+- State: built
+- Backed by: apps/web/src/app/client/plan/page.tsx,
+  apps/web/src/components/client/tiers.tsx,
+  apps/web/src/components/client/priced.tsx,
+  apps/web/src/server/money.ts,
+  apps/web/tests/e2e/journeys.test.ts,
+  apps/web/tests/plain-words.test.ts
+- Gap: none for function. Whether the page sells is row A18.
+
+### A06. Payment
+
+- Mastery: a card payment that opens work on success, holds it and
+  says so on failure, and refuses a forged call-back.
+- Proof task: pay, fail a payment, and post a forged call-back to the
+  hosted checkout against the scripted gateway.
+- Measured by: the sign-up browser tests and the gateway tests.
+- Pass line: a paid order opens work; a failed payment holds work
+  and says so; the forged call-back is refused; zero cards stored.
+- State: partly built
+- Backed by: apps/web/src/app/checkout/[client]/page.tsx,
+  apps/web/src/app/api/pay/callback/route.ts,
+  apps/web/tests/e2e/signup.test.ts,
+  packages/pay-stripe/tests/stripe.test.ts,
+  packages/pay-telr/src/verify.ts
+- Gap: the live gateway test needs keys and has not run; no real
+  card has been charged; no refund or dispute path is tested.
+
+### A07. Work and review
+
+- Mastery: a piece arrives, the owner approves or sends it back with
+  a comment, the new version sits beside the request, a member can
+  only look.
+- Proof task: approve one piece, send one back, and try both as a
+  member.
+- Measured by: the client browser tests.
+- Pass line: approve and send back work for the owner and are all
+  refused for a member; the operator sees the comment; the version
+  shows beside the request.
+- State: built
+- Backed by: apps/web/src/components/client/piece-frame.tsx,
+  apps/web/src/components/client/decide.tsx,
+  apps/web/src/components/client/versions.tsx,
+  apps/web/tests/client.test.ts,
+  apps/web/tests/e2e/client.test.ts
+- Gap: none for function. Opening a video or a long page is not
+  tested.
+
+### A08. Figures in plain words
+
+- Mastery: results shown as what they mean for sales and enquiries,
+  true to the source, with the target beside the result.
+- Proof task: load the figures for a made-up client and read each
+  chart against its source numbers.
+- Measured by: the figures browser test; a reader who is not a
+  marketer reads the page and answers three questions.
+- Pass line: every plotted number equals its source; the reader
+  answers 3 of 3 questions right without help.
+- State: partly built
+- Backed by: apps/web/src/components/client/chart.tsx,
+  apps/web/src/components/client/figures-body.tsx,
+  apps/web/src/server/data/figures-build.ts,
+  apps/web/tests/e2e/figures.test.ts
+- Gap: the numbers are tested; no non-marketer reader has tried it.
+
+### A09. Orders and invoices
+
+- Mastery: each client sees its own orders and invoices, the PDF
+  carries the tax lines a UAE buyer expects, and the number is stable.
+- Proof task: open an order and an invoice as two clients; download
+  the PDF; read its fields against the tax-invoice field list.
+- Measured by: the journey and sign-up browser tests; the PDF test.
+- Pass line: a client sees its own and no other; the PDF holds every
+  field on the list; VAT is its own line.
+- State: partly built
+- Backed by: apps/web/src/app/invoices/[client]/page.tsx,
+  apps/web/src/app/client/orders/page.tsx,
+  packages/signup/src/invoice.ts,
+  packages/signup/tests/pdf.test.ts,
+  apps/web/tests/e2e/journeys.test.ts
+- Gap: no accountant has read the invoice; the field list is not a
+  claim of compliance.
+
+### A10. Operator console
+
+- Mastery: the operator sees every client, what waits and for whom,
+  documents with every version kept, runs and cost, in one place.
+- Proof task: sign in as the operator; list clients; open one; read
+  a document and its versions.
+- Measured by: the operator browser test and the access test.
+- Pass line: the list shows what waits and for whom; every version of
+  a document opens; a person who is not the operator is refused.
+- State: built
+- Backed by: apps/web/src/app/operator/page.tsx,
+  apps/web/src/app/operator/[client]/page.tsx,
+  apps/web/src/components/operator/documents.tsx,
+  apps/web/tests/e2e/operator.test.ts,
+  apps/web/tests/access.test.ts
+- Gap: none for function. Behaviour with a hundred clients is not
+  tested.
+
+### A11. Operator health, costs and standing
+
+- Mastery: the operator sees spend, queue, vendor and grant health,
+  and each client's standing, before the client sees a problem.
+- Proof task: load the health, cost and standing pages on a run with
+  a seeded alert and a seeded overspend.
+- Measured by: the health, costs and first-shot tests, unit and
+  browser.
+- Pass line: the seeded alert and the overspend both show on the
+  page with the right figure (2 of 2); totals equal the run's own records.
+- State: built
+- Backed by: apps/web/src/app/operator/health/page.tsx,
+  apps/web/src/app/operator/costs/page.tsx,
+  apps/web/src/app/operator/standing/page.tsx,
+  apps/web/tests/health.test.ts,
+  apps/web/tests/costs.test.ts,
+  apps/web/tests/e2e/health.test.ts,
+  apps/web/tests/e2e/costs.test.ts
+- Gap: none for the figures. Nothing yet sends the operator an alert
+  outside the page.
+
+### A12. Isolation and security
+
+- Mastery: a client reaches only its own pages and files; no page
+  fails with a server error on a bad address; scripts carry a nonce.
+- Proof task: request another client's page, order, invoice and file;
+  request malformed addresses; read the page headers.
+- Measured by: the access, safe and browser tests.
+- Pass line: every cross-client request is refused; zero 500s on the
+  malformed set; the policy carries a nonce on client and operator.
+- State: built
+- Backed by: apps/web/src/server/access.ts,
+  apps/web/src/app/api/file/[client]/[...ref]/route.ts,
+  apps/web/tests/access.test.ts,
+  apps/web/tests/safe.test.ts,
+  apps/web/tests/e2e/operator.test.ts,
+  apps/web/tests/e2e/signup.test.ts
+- Gap: none for these checks. No outside penetration test.
+
+### A13. Arabic wording
+
+- Mastery: every client line reads as natural Gulf business Arabic,
+  with a native reader's attestation, not a literal translation.
+- Proof task: send every Arabic line in the messages file to the
+  gulf-reader's attested-usage check and read the verdict.
+- Measured by: the message-keys test for parity; the gulf-reader's
+  check for wording.
+- Pass line: both languages hold the same keys; every Arabic line is
+  attested or listed as waiting, none shown as read when it is not.
+- State: partly built
+- Backed by: apps/web/src/messages/ar.json,
+  apps/web/src/messages/en.json,
+  apps/web/tests/message-keys.test.ts,
+  apps/web/arabic-attest.md
+- Gap: new lines wait for the attested-usage check; today they are
+  plain Modern Standard and nothing says a native read them.
+
+### A14. Arabic layout
+
+- Mastery: the screens mirror as a native app would: direction,
+  icons, charts, numerals, fonts and spacing, with no broken join.
+- Proof task: capture every client and operator screen in Arabic at
+  1440 and 390 px; a native reader marks faults.
+- Measured by: a screenshot set from site-judge or the browser tests;
+  the reader's fault list.
+- Pass line: zero layout faults marked on all captured screens; every
+  chart and table reads right to left.
+- State: not built
+- Backed by: apps/web/src/app/layout.tsx,
+  apps/web/src/components/lang-switch.tsx,
+  apps/web/tests/e2e/client.test.ts
+- Gap: only direction on one screen is tested; no capture set and no
+  reader. The Arabic font stack is set in `globals.css` but unchecked.
+
+### A15. Phone use
+
+- Mastery: every client journey works with one hand on a 390 px
+  phone: reachable actions, no sideways scroll, readable type.
+- Proof task: drive sign-up, review and payment at 390 x 844 and
+  list overflow and tap targets.
+- Measured by: a browser test at the phone preset; site-judge's phone
+  screenshots.
+- Pass line: zero horizontal scroll on every page; every tap target
+  at least 44 px; each journey completes.
+- State: partly built
+- Backed by: apps/web/src/components/shell.tsx,
+  apps/web/tests/plain-words.test.ts,
+  packages/site-judge/src/types.ts
+- Gap: a test pins the phone bar's breakpoint only; no journey runs
+  at phone width; site-judge reads a folder, not a running app.
+
+### A16. Speed
+
+- Mastery: every screen paints in under 2.5 s on a mid phone over
+  slow 4G and answers a tap in under 200 ms.
+- Proof task: measure each client and operator page on emulated mid
+  phone and slow 4G, three runs each; break a budget on purpose.
+- Measured by: site-judge or PageSpeed through
+  `packages/connect-google` against a running build.
+- Pass line: LCP under 2.5 s, INP under 200 ms, CLS under 0.1 on
+  every page, on three runs.
+- State: not built
+- Backed by: packages/connect-google/src/pagespeed.ts,
+  packages/site-judge/src/judge.ts
+- Gap: no measure of the app has ever been taken; no budget set.
+
+### A17. Accessibility
+
+- Mastery: WCAG 2.2 AA by construction: contrast, focus, names,
+  keyboard order, reduced motion, and Arabic reading order.
+- Proof task: scan every page with axe and drive each journey by
+  keyboard alone.
+- Measured by: an axe-core run (run only, not bundled) in the browser
+  tests; a keyboard run recorded on the website sheet.
+- Pass line: zero serious or critical findings on every page; every
+  control reachable and visible on focus; text contrast 4.5:1.
+- State: partly built
+- Backed by: apps/web/tests/plain-words.test.ts,
+  apps/web/src/app/globals.css,
+  skills/quality-reviewer/frameworks/accessibility-rows.md
+- Gap: the muted text colours are tested for 4.5:1; no page is
+  scanned; no keyboard or screen-reader run.
+
+### A18. The look against the 4el galleries
+
+- Mastery: the app is as well designed as the work in the six
+  galleries: hierarchy, type, spacing, motion and a clear identity.
+- Proof task: capture the ten main screens at 1440 and 390 px and
+  score them against the reference set on the website sheet.
+- Measured by: the website sheet, scored by a second reader, with
+  site-judge captures.
+- Pass line: every screen scores 4 of 5 or more on concept and
+  detail, with no critical fault.
+- State: not built
+- Backed by: apps/web/src/app/globals.css,
+  apps/web/src/components/ui/button.tsx,
+  apps/web/src/components/ui/card.tsx,
+  skills/quality-reviewer/checklists/website-sheet.md
+- Gap: one accent colour and plain cards; no scored review; client
+  zero waits for the web developer (4em). The owner's own view is
+  that the web side is far below the standard.
+
+### A19. Plain words and honest copy
+
+- Mastery: no jargon or queue words reach the client; money is AED
+  and a figure; nothing claims compliance, a ranking or a result.
+- Proof task: scan every message and page text for banned words and
+  claims; a non-marketer reads five screens.
+- Measured by: the plain-words and message-keys tests; a word scan;
+  a reader's notes.
+- Pass line: zero banned words or claims on the scan; the reader
+  names the next action on each of five screens.
+- State: partly built
+- Backed by: apps/web/tests/plain-words.test.ts,
+  apps/web/tests/message-keys.test.ts,
+  apps/web/src/messages/en.json
+- Gap: the tests cover named groups; no whole-text scan and no
+  outside reader.
+
+### A20. Empty, error and waiting states
+
+- Mastery: a new client with nothing yet, a failed step and a long
+  wait each show what is happening and what to do.
+- Proof task: open each client page on an empty run, on a failed
+  payment and on a refused action; read the text shown.
+- Measured by: the browser tests; a reader's notes.
+- Pass line: no page is blank or shows a stack; each says the next
+  action; a bad address answers 404.
+- State: partly built
+- Backed by: apps/web/src/components/refusal.tsx,
+  apps/web/src/components/client/notice.tsx,
+  apps/web/src/server/data/waiting.ts,
+  apps/web/tests/e2e/operator.test.ts,
+  apps/web/tests/e2e/signup.test.ts
+- Gap: the 404 and the failed payment are tested; the empty run is
+  not.
+
+### A21. Unsubscribe and consent
+
+- Mastery: one touch ends messages, with no sign-in; a look changes
+  nothing; the answer is kept.
+- Proof task: open the link as a mail scanner would, then confirm it
+  once, then open it again.
+- Measured by: the unsubscribe unit test and the journey test.
+- Pass line: the first look changes nothing; one touch records the
+  answer; every later visit shows it kept.
+- State: built
+- Backed by: apps/web/src/app/unsubscribe/[id]/page.tsx,
+  apps/web/src/server/unsubscribe.ts,
+  apps/web/tests/unsubscribe.test.ts,
+  apps/web/tests/e2e/journeys.test.ts
+- Gap: none for function.

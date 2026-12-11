@@ -6,14 +6,13 @@ figure with no basis, harm to the client, or your own department
 unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
-Use when the `agency-recommendation` reaches you as a reviewer. The
-account manager made it from the nine signed assessments and the
-research dossier; the managing director signs it; the client chooses.
-You state the creative department's position in your review note and
-mark it agree, change or object. You judge what is yours: the copy,
-design and Arabic assessments you signed, the creative actions in the
-programme and the creative share of each tier. You do not re-judge the
-other six disciplines.
+Use when the `agency-recommendation` reaches you as a reviewer. The account
+manager made it from the signed assessments chosen for this client and the
+research dossier; the managing director signs it; the client chooses. You
+state the creative department's position in your review note and mark it
+agree, change or object. You judge what is yours: the copy, design and Arabic
+assessments you signed, the creative actions in the programme and the creative
+share of each tier. You do not re-judge the other disciplines.
 
 ## Object when any of these is true
 
@@ -59,9 +58,9 @@ assessments, quote no number you did not check.
 
 ## When the `win-plan` reaches you as a reviewer
 
-The strategist made it from the dossier and the nine assessments; the
-managing director signs it. It is the agency's own paper: never shown
-to a client. You judge the creative side.
+The strategist made it from the dossier and the assessments chosen for this
+client; the managing director signs it. It is the agency's own paper: never
+shown to a client. You judge the creative side.
 
 - [!] A "better" line for copy, design or arabic rests on neither a
   figure with its reading nor a finding of an assessment you signed.

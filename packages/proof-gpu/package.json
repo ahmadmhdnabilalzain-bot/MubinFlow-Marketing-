@@ -1,0 +1,21 @@
+{
+  "name": "@payroll/proof-gpu",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests",
+    "build": "tsx scripts/build.ts",
+    "judge": "tsx scripts/judge.ts"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "5.3.1",
+    "@types/node": "22.20.7",
+    "@webgpu/types": "0.1.74",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.63.0",
+    "tsx": "4.23.15"
+  }
+}

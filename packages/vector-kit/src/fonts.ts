@@ -1,0 +1,76 @@
+// Fonts are fetched at run time into a git-ignored cache from their
+// open sources. None is committed. Each licence is recorded beside it.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const CACHE_DIR = join(
+  dirname(fileURLToPath(import.meta.url)), "..", ".cache");
+
+const NOTO = "https://raw.githubusercontent.com/notofonts";
+const FONTS = `${NOTO}/notofonts.github.io/main/fonts`;
+
+export type FontSource = {
+  id: string; family: string; weight: number;
+  script: "latin" | "arabic"; style: string;
+  url: string; licenceUrl: string; licence: "OFL-1.1";
+};
+
+function noto(id: string, family: string, dir: string, file: string,
+  script: "latin" | "arabic", style: string, repo: string): FontSource {
+  return {
+    id, family, weight: 700, script, style,
+    url: `${FONTS}/${dir}/hinted/ttf/${file}`,
+    licenceUrl: `${NOTO}/${repo}/main/OFL.txt`, licence: "OFL-1.1",
+  };
+}
+
+export const SOURCES: FontSource[] = [
+  noto("noto-sans-bold", "Noto Sans", "NotoSans",
+    "NotoSans-Bold.ttf", "latin", "humanist sans", "latin-greek-cyrillic"),
+  noto("noto-sans-arabic-bold", "Noto Sans Arabic", "NotoSansArabic",
+    "NotoSansArabic-Bold.ttf", "arabic", "naskh-based sans", "arabic"),
+  noto("noto-kufi-arabic-bold", "Noto Kufi Arabic", "NotoKufiArabic",
+    "NotoKufiArabic-Bold.ttf", "arabic", "kufi", "arabic"),
+  noto("noto-naskh-arabic-bold", "Noto Naskh Arabic", "NotoNaskhArabic",
+    "NotoNaskhArabic-Bold.ttf", "arabic", "naskh", "arabic"),
+];
+
+export function source(id: string): FontSource {
+  const s = SOURCES.find((x) => x.id === id);
+  if (!s) throw new Error(`font ${id} is not a known source`);
+  return s;
+}
+
+export function fontPath(id: string): string {
+  return join(CACHE_DIR, "fonts", `${id}.ttf`);
+}
+
+async function download(url: string): Promise<Buffer> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`fetch ${url}: ${res.status}`);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+function recordLicence(s: FontSource, text: string): void {
+  const file = join(CACHE_DIR, "licences.json");
+  const all = existsSync(file)
+    ? JSON.parse(readFileSync(file, "utf8")) : {};
+  all[s.id] = { family: s.family, licence: s.licence,
+    fontUrl: s.url, licenceUrl: s.licenceUrl,
+    licenceText: text, fetchedOn: new Date().toISOString() };
+  writeFileSync(file, JSON.stringify(all, null, 2));
+}
+
+/** Fetch a font once; later calls read the cache. */
+export async function ensureFont(id: string): Promise<Buffer> {
+  const s = source(id);
+  const path = fontPath(id);
+  if (existsSync(path)) return readFileSync(path);
+  mkdirSync(dirname(path), { recursive: true });
+  const [font, licence] = await Promise.all(
+    [download(s.url), download(s.licenceUrl)]);
+  writeFileSync(path, font);
+  recordLicence(s, licence.toString("utf8"));
+  return font;
+}

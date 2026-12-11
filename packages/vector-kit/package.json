@@ -1,0 +1,25 @@
+{
+  "name": "@payroll/marketing-vector-kit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "fonts": "tsx scripts/fetch-fonts.ts"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "fontkit": "2.0.4",
+    "harfbuzzjs": "1.6.4",
+    "opentype.js": "2.0.1",
+    "paper": "0.17.0",
+    "svgo": "4.1.0"
+  },
+  "devDependencies": {
+    "@types/fontkit": "2.0.9",
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15"
+  }
+}

@@ -15,7 +15,7 @@ export function mountClipReveal(root: ParentNode, env: Env,
   const items = [...root.querySelectorAll<HTMLElement>(
     o.selector ?? "[data-clip]")];
   const form = chooseForm(env);
-  if (form === "still" || typeof IntersectionObserver === "undefined") {
+  if (form === "still") {
     return { form, dispose: () => undefined };
   }
   const rtl = isRtl(items[0] ?? document.documentElement);
@@ -25,20 +25,39 @@ export function mountClipReveal(root: ParentNode, env: Env,
   const dur = (o.duration ?? 800) * (form === "phone" ? 0.7 : 1);
   const gap = form === "phone" ? 0 : o.stagger ?? 80;
   let n = 0;
-  const io = new IntersectionObserver((entries) => {
-    for (const en of entries) {
-      if (!en.isIntersecting) continue;
-      const e = en.target as HTMLElement, k = kindOf(e);
-      io.unobserve(e);
-      const a = e.animate([{ clipPath: clipPath(k, 0, rtl) },
-        { clipPath: clipPath(k, 1, rtl) }], { duration: dur,
-        delay: (n++ % 5) * gap, easing: "cubic-bezier(.2,.7,.2,1)",
-        fill: "both" });
-      a.onfinish = () => { e.style.clipPath = ""; a.cancel(); };
-    }
-  }, { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
-  items.forEach((e) => io.observe(e));
+  const pending = new Set(items);
+  const seen = (e: HTMLElement) => {
+    const r = e.getBoundingClientRect(), h = innerHeight;
+    // The layout box is measured, not painted: a clipped box has no
+    // visible area for IntersectionObserver.
+    if (r.width === 0 && r.height === 0) return false;
+    const vis = Math.min(r.bottom, h * 0.9) - Math.max(r.top, 0);
+    return vis >= Math.min(r.height, h) * 0.15 && vis > 0;
+  };
+  const reveal = (e: HTMLElement) => {
+    const k = kindOf(e);
+    pending.delete(e);
+    const a = e.animate([{ clipPath: clipPath(k, 0, rtl) },
+      { clipPath: clipPath(k, 1, rtl) }], { duration: dur,
+      delay: (n++ % 5) * gap, easing: "cubic-bezier(.2,.7,.2,1)",
+      fill: "both" });
+    a.onfinish = () => { e.style.clipPath = ""; a.cancel(); };
+  };
+  let queued = false;
+  const check = () => {
+    queued = false;
+    for (const e of [...pending]) if (seen(e)) reveal(e);
+  };
+  const queue = () => {
+    if (queued || pending.size === 0) return;
+    queued = true; requestAnimationFrame(check);
+  };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  queue();
   return { form, dispose: () => {
-    io.disconnect(); items.forEach((e) => { e.style.clipPath = ""; });
+    removeEventListener("scroll", queue);
+    removeEventListener("resize", queue);
+    items.forEach((e) => { e.style.clipPath = ""; });
   } };
 }

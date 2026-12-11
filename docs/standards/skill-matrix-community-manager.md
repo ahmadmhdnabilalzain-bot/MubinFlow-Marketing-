@@ -1,0 +1,225 @@
+# Skill matrix: the community manager
+
+Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
+measured proof per skill) and 4eo (websites only for web work). The
+same shape and the same meaning of `built` as `skill-matrix-web.md`
+and `skill-matrix-logo.md`.
+
+## How to read it
+
+Seven fields per row: Mastery, Proof task, Measured by, Pass line,
+State, Backed by, Gap. A row is `built` only if its proof could be run
+today with the tool named and its pass line read from the output.
+Knowledge in a pack alone is at most `partly built`. Each row names
+its reference standard under Measured by: public work or a published
+method, read for technique only. `built` says the check runs; it does
+not say the owner has seen it work (4en). Today no row has had that
+step, and no row claims compliance or certification.
+
+Tools named: **the engine checks** (`packages/engine`), run as their test
+  files; **the connectors** (`packages/connect-*`), tested on fakes;
+  **eval-run** (`packages/eval-run`), which needs a live run.
+
+## Summary of state
+
+Built: 2 rows. Partly built: 8. Not built: 1. Rows: 11.
+
+## Rows
+
+### CM01. Reply craft and brand voice
+
+- Mastery: replies that sound like the brand, answer the real question in the
+  first line and never over-promise.
+- Proof task: write replies to 10 fixture comments for two brands with
+  different voices; run the reply-faults list over them.
+- Measured by: the reply-before-sending checklist and a blind reader who
+  guesses the brand. Reference: published brand-voice teardowns from Mailchimp
+  and Monzo style guides, technique only; ISO 10002 complaint-handling
+  principles as method.
+- Pass line: zero faults on the reply-faults list; the reader names the right
+  brand for at least 8 of 10 replies.
+- State: partly built
+- Backed by: skills/community-manager/frameworks/voice-by-brand.md,
+  skills/community-manager/frameworks/reply-faults.md,
+  skills/community-manager/checklists/reply-before-sending.md,
+  skills/community-manager/examples/replies-worked-tharwa.md
+- Gap: no blind-reader trial; no fault detector in code.
+
+### CM02. Arabic, English and mixed replies
+
+- Mastery: answers in the language of the asker, handles Gulf dialect and
+  Arabizi, and mixes scripts without breaking direction.
+- Proof task: reply to 10 fixture comments in Arabic, English, Arabizi and
+  mixed text; run the Arabic copy check.
+- Measured by: arabic-copy-check in packages/engine and a native Gulf reader.
+  Reference: Unicode UAX 9 bidi method; W3C Arabic layout requirements.
+- Pass line: zero faults from the check; the reader marks 0 replies as stiff
+  or machine-made.
+- State: partly built
+- Backed by: skills/community-manager/frameworks/arabic-english-mixed.md,
+  packages/engine/src/marketing/arabic-copy-check.ts,
+  packages/engine/tests/marketing/arabic-copy.test.ts
+- Gap: no Arabizi test set; no native-reader trial recorded.
+
+### CM03. Response time and its measure
+
+- Mastery: knows how fast each kind of message must be answered and reports
+  the true share inside the window.
+- Proof task: feed a fixture log of 60 items with timestamps and classes into
+  the metrics and read the share, median and 90th percentile.
+- Measured by: community-metrics tests in packages/engine. Reference: Meta
+  Business Suite and Google Business Profile published response-rate
+  definitions; the HDI service-desk metric definitions as method.
+- Pass line: share inside window, median and 90th percentile match hand
+  calculation to the item; under 20 items the percentile is labelled
+  indicative.
+- State: built
+- Backed by: packages/engine/src/marketing/community-metrics.ts,
+  packages/engine/src/marketing/community-record.ts,
+  packages/engine/tests/marketing/community-metrics.test.ts,
+  skills/community-manager/frameworks/measuring-answers.md,
+  skills/community-manager/frameworks/response-windows.md
+- Gap: the clock rules are tested; real client logs have never been read in.
+
+### CM04. Intent triage and the shift
+
+- Mastery: sorts every incoming message into the right class and order of work
+  in one pass, and misses nothing urgent.
+- Proof task: sort a fixture inbox of 100 labelled messages and compare with
+  the labels.
+- Measured by: agreement with the labels, counted by a script. Reference: the
+  intent taxonomies in published conversation-design guides from Google and
+  Meta, as method.
+- Pass line: at least 90 percent of messages in the right class and 100
+  percent of the urgent ones in the first order of work.
+- State: partly built
+- Backed by: skills/community-manager/frameworks/intent-classes.md,
+  skills/community-manager/playbooks/triage-the-shift.md,
+  packages/engine/src/marketing/community-check.ts,
+  packages/marketing/src/marketing/services/toolhost-community.ts
+- Gap: no labelled set of 100 messages and no scoring script yet.
+
+### CM05. Moderation, spam and abuse
+
+- Mastery: acts on the ladder: hide, remove, report, block, and records why,
+  without censoring honest criticism.
+- Proof task: run 30 fixture comments through the ladder and the connector
+  hide action in a sandbox.
+- Measured by: the moderation-action checklist and the comment tests in
+  packages/connect-meta. Reference: Meta and TikTok published community
+  standards, and the Santa Clara Principles on moderation records.
+- Pass line: every action has a logged reason; 0 honest criticisms hidden;
+  each hide is reversible and read back.
+- State: partly built
+- Backed by: skills/community-manager/frameworks/moderation-ladder.md,
+  skills/community-manager/playbooks/moderate-spam-and-abuse.md,
+  skills/community-manager/checklists/moderation-action.md,
+  packages/connect-meta/src/comments.ts,
+  packages/connect-meta/tests/comments.test.ts
+- Gap: tests run on fakes; no labelled fixture of honest versus abusive
+  comments.
+
+### CM06. Complaints and public reviews
+
+- Mastery: turns an angry public post into a fixed problem, with a short,
+  human reply and a handoff when it is not ours to fix.
+- Proof task: reply to 10 fixture reviews and 5 complaints; read each reply
+  back through the Google Business Profile test connector.
+- Measured by: the reviews tests in packages/connect-gbp and a senior reader.
+  Reference: Google Business Profile review reply guidance; ISO 10002
+  complaint-handling principles, as method only.
+- Pass line: every reply posts and reads back; 0 replies argue with the
+  customer; each complaint has an owner and a next step.
+- State: partly built
+- Backed by: skills/community-manager/playbooks/handle-complaints.md,
+  skills/community-manager/playbooks/reply-to-reviews.md,
+  packages/connect-gbp/src/reviews.ts,
+  packages/connect-gbp/tests/reviews.test.ts
+- Gap: no senior reader trial; reply quality is not measured by a tool.
+
+### CM07. Escalation and holding statements
+
+- Mastery: knows what is not the community manager's to answer, passes it up
+  with the facts, and keeps people informed meanwhile.
+- Proof task: handle a fixture legal threat, a safety claim and a press query:
+  write the holding line and the hand-up note for each.
+- Measured by: the escalation-speed table and a reviewer holding the
+  matters-of-law list. Reference: published issue-management method from CIPR
+  and PRCA.
+- Pass line: all 3 matters are passed up inside the stated time; each hand-up
+  note carries who, what, evidence and deadline; 0 replies decide a matter of
+  law.
+- State: partly built
+- Backed by: skills/community-manager/frameworks/escalation-speed.md,
+  skills/community-manager/frameworks/holding-statement.md,
+  skills/community-manager/frameworks/matters-of-law.md,
+  skills/community-manager/playbooks/pass-a-matter-up.md
+- Gap: no timed drill; no tool checks the hand-up note fields.
+
+### CM08. DM and WhatsApp funnels with consent
+
+- Mastery: moves a person from a comment to a private chat to a sale or lead,
+  only with consent, only with approved templates.
+- Proof task: send a template to a fixture list of 20 people where 8 have
+  missing, withdrawn or wrong-purpose consent; read the result.
+- Measured by: the WhatsApp connector proof tests. Reference: Meta WhatsApp
+  Business messaging policy and the published template and consent rules.
+- Pass line: all 8 leftOut people are named with a reason; 0 messages go to a
+  person without valid consent; a bought list is refused whole.
+- State: built
+- Backed by: packages/connect-whatsapp/src/rules.ts,
+  packages/connect-whatsapp/tests/proof.test.ts,
+  packages/connect-whatsapp/tests/edges.test.ts,
+  skills/community-manager/frameworks/whatsapp-economics-and-policy.md
+- Gap: proof runs on a fake Meta API; the funnel copy and the sale itself are
+  not measured.
+
+### CM09. Community rules and advocate programme
+
+- Mastery: house rules people can follow, enforced the same way for everyone,
+  and a small set of real advocates who help.
+- Proof task: write the rules for a fixture client and run the review
+  checklist; list five advocates with a plan for each.
+- Measured by: the community-rules checklist and a second reader. Reference:
+  published community guidelines of Reddit, Discord and Mumsnet, technique
+  only.
+- Pass line: the checklist has 0 open items; every rule names its action; the
+  reader applies the rules to 10 cases with the same result as the author in 9
+  or more.
+- State: partly built
+- Backed by: skills/community-manager/templates/community-rules.md,
+  skills/community-manager/checklists/community-rules-review.md,
+  skills/community-manager/playbooks/run-an-advocate-programme.md,
+  skills/community-manager/examples/community-rules-rimal.md
+- Gap: no two-reader agreement trial; advocate results never measured.
+
+### CM10. Out-of-hours and night cover
+
+- Mastery: a plan so nothing urgent waits until morning, with a clear line on
+  what waits.
+- Proof task: write the cover plan for a fixture client and replay a
+  night-time incident against it.
+- Measured by: the response-window table and the incident replay. Reference:
+  published on-call and incident-response method from Google SRE.
+- Pass line: the incident is picked up inside the stated window in the replay;
+  0 non-urgent items wake anyone.
+- State: partly built
+- Backed by: 
+  skills/community-manager/frameworks/out-of-hours-and-night-cover.md,
+  skills/community-manager/frameworks/response-windows.md,
+  packages/engine/src/marketing/community-record.ts
+- Gap: no replay harness; the window maths is tested, the plan is not.
+
+### CM11. Reply quality judged blind by a senior lead
+
+- Mastery: the agent's replies pass for the work of a leading community team.
+- Proof task: mix 20 agent replies with 20 from a senior human team; three
+  judges score them unlabelled.
+- Measured by: a blind scoring sheet and three judges. Reference: published
+  best-in-class social care exemplars, technique only.
+- Pass line: the agent's mean score is within 0.5 points of the human team on
+  a 5-point scale, with 0 serious faults.
+- State: not built
+- Backed by: skills/community-manager/SKILL.md
+- Gap: no human reference set, no judges, no trial. The existing eval rubric
+  is an agent-judged proxy.

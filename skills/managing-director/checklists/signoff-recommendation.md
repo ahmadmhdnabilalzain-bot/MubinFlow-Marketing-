@@ -9,10 +9,12 @@ date, and the recommendation is returned to the account manager.
 
 ## Every discipline took part
 - [ ] `Built from` lists the signed `client-brief`, the signed
-      `research-dossier` and all nine signed assessments, with
+      `research-dossier` and all the signed assessments chosen for
+      this client, with
       versions. A draft or unsigned one fails the item.
-- [ ] `whatWeSaw` has nine rows: social, copy, design, Arabic, search,
-      paid, conversion, lifecycle, website. Each digest says what was
+- [ ] `whatWeSaw` has one row for each assessment chosen for this client
+      (of social, copy, design, Arabic, search, paid, conversion,
+      lifecycle, website). Each digest says what was
       found and what could not be judged. The host refuses a gap; you
       refuse one too.
 - [ ] Six review notes are on the file, each opening with `agree`,
@@ -77,7 +79,7 @@ performance lead, trend analyst).
 
 - [!] Every figure in it rests on a reading the host holds; none is the
   maker's own arithmetic.
-- [!] All nine disciplines say what they will do better, each resting
+- [!] Every chosen discipline says what it will do better, each resting
   on a figure or a finding, none promising a result.
 - [!] No leader is named in anything the client will see: the
   recommendation built from it names none.

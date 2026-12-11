@@ -166,6 +166,39 @@ Layout and system:
   story, an event or a cause [S6].
 - [Webflow: effects](webflow-effects.md): read to pick a single scroll,
   hover or 3D effect for any brief [S6].
+- [Open source: 3D transitions](open-3d-transitions.md): read for WebGL
+  and CSS page transitions; more in
+  [part 2](open-3d-transitions-2.md) [S7].
+- [Open source: 3D sites](open-3d-sites.md): read for open demos and
+  portfolio sites built in 3D [S7].
+- [Open source: drei](open-3d-drei.md): read for React 3D building
+  blocks (glass, shadows, scroll, views, speed); more in
+  [part 2](open-3d-drei-2.md) and [part 3](open-3d-drei-3.md) [S8].
+- [Open source: Three.js examples](open-3d-threejs.md): read for the
+  official examples; more in [part 2](open-3d-threejs-2.md),
+  [part 3](open-3d-threejs-3.md) and [part 4](open-3d-threejs-4.md)
+  [S9].
+- [Open source: 3D libraries](open-3d-libs.md): read for scroll rigs,
+  glTF tooling and device tiers [S8].
+- [Open source: type in motion](open-motion-type.md): read for letter
+  and word effects, Arabic-safe splitting included [S7].
+- [Open source: scroll and grid motion](open-motion-scroll.md): read
+  for pinned, sticky and scroll-scrubbed layouts [S7].
+- [Open source: layout transitions](open-motion-grid.md): read for
+  grid-to-detail, menu and flip-style moves [S7].
+- [Open source: hover reveals](open-motion-hover.md): read for clip
+  hovers and view switches [S7].
+- [Open source: cursors and tilt](open-motion-reveal.md): read for
+  cursor trails, pixel and layer moves, tilt [S7].
+- [Open source: page engines](open-motion-pages.md): read for page
+  transition engines and text hovers [S7].
+- [Open source: browser-native motion](open-motion-platform.md): read
+  for View Transitions, CSS scroll-driven motion and bilingual builds
+  [S10].
+- [Open source: the open tools](open-motion-libraries.md): read for
+  Motion, Lenis and Open Props [S10].
+- [Open source: slideshows and smooth scroll](open-motion-more.md):
+  read for slideshows and persistent elements [S7].
 
 Entries from the other galleries sit in files named
 `<source>-<sector>.md` beside these; the router gains one line per file

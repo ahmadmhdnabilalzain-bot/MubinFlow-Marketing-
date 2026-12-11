@@ -46,7 +46,7 @@ this one sets how the forms are drawn and tied together.
    accent; the small form uses no more than two. Check contrast by the
    brand kit's AA checks.
 7. Run the render set with `smallSizeCheck` (`packages/vector-kit`):
-   it renders at 16, 24, 32 and 96 px and flags lost detail. Clean
+   it renders at 16, 24, 32 and 80 px and flags lost detail. Clean
    the paths with svgo through the kit's `cleanSvg` and render PNGs
    with resvg through `renderPng` (names follow the VK1 brief;
    confirm in the package index).

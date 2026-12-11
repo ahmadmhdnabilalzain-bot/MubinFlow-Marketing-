@@ -16,7 +16,7 @@ const ROOT_EXTS = new Set(['.md', '.json']);
 const EXTS = new Set(['.ts', '.tsx', '.css', '.html', '.json', '.mjs',
   '.md', '.sql']);
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'test-results',
-  'playwright-report', '.next']);
+  'playwright-report', '.next', '.cache']);
 // next-env.d.ts and AGENTS.md are written by `next dev`.
 const SKIP_FILES = new Set(['pnpm-lock.yaml', 'package-lock.json',
   'yarn.lock', 'next-env.d.ts',
