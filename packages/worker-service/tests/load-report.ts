@@ -74,7 +74,8 @@ export function summarise(i: In) {
     ticks: i.reports.length,
     store: { queries: i.db.n, p50Ms: Math.round(pct(i.db.ms, 0.5) * 10)
       / 10, p95Ms: Math.round(pct(i.db.ms, 0.95) * 10) / 10,
-    maxMs: Math.round(i.db.ms.reduce((a, b) => Math.max(a, b), 0)), peakInFlight: i.db.peak,
+    maxMs: Math.round(i.db.ms.reduce((a, b) => Math.max(a, b), 0)),
+    peakInFlight: i.db.peak,
     totalSec: Math.round(i.db.ms.reduce((a, b) => a + b, 0) / 1000),
     slowestKinds: [...i.db.byKind].sort((a, b) => b[1].ms - a[1].ms)
       .slice(0, 8).map(([k, v]) => ({ k, n: v.n, totalSec: Math.round(

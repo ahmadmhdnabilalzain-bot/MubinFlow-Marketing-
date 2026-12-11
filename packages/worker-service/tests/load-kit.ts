@@ -4,7 +4,7 @@
 // then submits the scripted documents of the pilot.
 import { createHash } from "node:crypto";
 import { AsyncLocalStorage } from "node:async_hooks";
-import type { SqlRunner } from "@payroll/marketing-host-pg";
+import type { SqlRunner } from "../../host-pg/src";
 import type { MarketingTask } from "@payroll/contract";
 import { marketingScreenOf } from "@payroll/engine/marketing";
 import { scripted } from "../../pilot/tests/kit";
@@ -164,7 +164,8 @@ export async function answerPeople(h: ProdHost, svc: {
       ...(s.period ? { period: s.period } : {}),
       ...(s.key ? { key: s.key } : {}) });
     if (a.ok) n += 1;
-    else refusals.push(`${s.artifact} ${s.kind}: ${JSON.stringify(a).slice(0, 160)}`);
+    else refusals.push(`${s.artifact} ${s.kind}: ${JSON.stringify(a)
+      .slice(0, 160)}`);
   }
   return n;
 }
@@ -201,8 +202,12 @@ async function plan(h: ProdHost, svc: Parameters<typeof answerPeople>[1],
   if (best.size === 0) { refusals.push("plan: no plan documents"); return 0; }
   const card = await h.ports.payments.saveCard(client,
     { providerRef: "pm_demo_a1" });
-  if (!card.ok) { refusals.push(`card ${JSON.stringify(card).slice(0, 120)}`); return 0; }
-  const a = await svc.plan.approve({ session, client, id: stableId(client), period, cardRef: card.cardRef,
+  if (!card.ok) {
+    refusals.push(`card ${JSON.stringify(card).slice(0, 120)}`);
+    return 0;
+  }
+  const a = await svc.plan.approve({ session, client,
+    id: stableId(client), period, cardRef: card.cardRef,
   documents: [...best].map(([artifact, version]) => ({ artifact,
     version })) });
   if (!a.ok) refusals.push(`plan ${JSON.stringify(a).slice(0, 200)}`);

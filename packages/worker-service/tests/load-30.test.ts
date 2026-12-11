@@ -17,7 +17,8 @@ import { createService } from "../src";
 import { readWork } from "../src/work";
 import { memoryRecords } from "../src/records";
 import {
-  answerPeople, drawSeconds, refusals, knowTask, seeded, speedClock, standIn, timed,
+  answerPeople, drawSeconds, refusals, knowTask, seeded, speedClock,
+  standIn, timed,
   type Counters,
 } from "./load-kit";
 import { summarise } from "./load-report";
@@ -115,11 +116,9 @@ describe.skipIf(!ON)("thirty clients at once", () => {
           x.record.envelope.clientApproval ? "+ca" : ""}`).join(" "));
         progress("STEPS " + JSON.stringify(((await readWork(h.ports as never,
           ids[0]!, periods.get(ids[0]!)!)) as any).work?.waiting));
-        progress("VERS " + (dl.records ?? []).filter((x: any) => /creative|measurement/.test(
-          x.record.envelope.artifact)).map((x: any) => `${x.record.envelope.artifact} v${
-          x.record.envelope.version} ${x.record.envelope.status}`).join(", "));
         progress("LAST " + JSON.stringify(reports.at(-1)?.waiting));
-        progress(`refused ${[...new Set(refusals)].slice(0, 2).join(' | ')}\nruns ${counters.runs.length} calendars ${done()} `
+        progress(`refused ${[...new Set(refusals)].slice(0, 2).join(" | ")}\n`
+          + `runs ${counters.runs.length} calendars ${done()} `
           + `answers ${answers} ticks ${reports.length} waiting ${
             JSON.stringify(w)} arts ${[...new Set(counters.runs.map(
             (x) => x.artifact))].length}`);
