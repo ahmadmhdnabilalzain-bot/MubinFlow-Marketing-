@@ -10,8 +10,9 @@ import { requireClientPerson } from "../../../../server/seat";
 import { setupOf } from "../../../../server/data/mine-setup";
 import { disconnectPlatform } from "../../actions";
 import { Button } from "../../../../components/ui/button";
+import { pageTitle } from "../../../../lib/page-title";
 
-export const metadata = { title: "Connect" };
+export const generateMetadata = pageTitle("clientConnectId");
 
 export default async function Connect({ params }:
   { params: Promise<{ id: string }> }) {

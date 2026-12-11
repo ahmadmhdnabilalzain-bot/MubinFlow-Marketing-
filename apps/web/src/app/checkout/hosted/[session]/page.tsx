@@ -5,8 +5,9 @@ import { Card, Frame } from "../../../../components/signup/frame";
 import { signupWorld } from "../../../../server/signup";
 import { seatForClient } from "../../../../server/signup-seat";
 import { settle } from "./actions";
+import { pageTitle } from "../../../../lib/page-title";
 
-export const metadata = { title: "Payment page (scripted)" };
+export const generateMetadata = pageTitle("checkoutHostedSession");
 
 /** The scripted provider's own page, standing in for the hosted
  * payment page of a real provider. It takes no card, and only the

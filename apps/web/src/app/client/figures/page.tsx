@@ -4,8 +4,9 @@ import { Refusal } from "../../../components/refusal";
 import { spanOf } from "../../../client/figures";
 import { figuresOf } from "../../../server/data/mine-figures";
 import { requireClientPerson } from "../../../server/seat";
+import { pageTitle } from "../../../lib/page-title";
 
-export const metadata = { title: "My figures" };
+export const generateMetadata = pageTitle("clientFigures");
 
 export default async function Figures({ searchParams }:
   { searchParams: Promise<{ span?: string }> }) {

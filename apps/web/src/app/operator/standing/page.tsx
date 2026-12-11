@@ -7,8 +7,9 @@ import { standingBoard } from "../../../server/data/standing";
 import { requireOperator } from "../../../server/seat";
 import type { Standing } from "../../../client/figures";
 import { isLocale } from "../../../i18n/config";
+import { pageTitle } from "../../../lib/page-title";
 
-export const metadata = { title: "Standing" };
+export const generateMetadata = pageTitle("operatorStanding");
 const TONE = { ahead: "accent", "on-the-path": "accent", behind: "bad",
   "not-read": "neutral" } as const satisfies Record<Standing, string>;
 

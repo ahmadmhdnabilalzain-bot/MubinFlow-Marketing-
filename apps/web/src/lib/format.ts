@@ -26,6 +26,9 @@ export const usd = (l: Locale, micros: number): string =>
     currency: "USD", minimumFractionDigits: 2,
     maximumFractionDigits: 4 }).format(micros / 1_000_000);
 
+/** Dirham as "AED" and the figure, the same in both languages (no
+ * dotted Arabic abbreviation, so no stray full stop). Mark for 4cx:
+ * the attested Gulf form is the letters AED beside the figure. */
 export const aed = (l: Locale, amount: number): string =>
-  new Intl.NumberFormat(intlTag(l), { style: "currency",
-    currency: "AED" }).format(amount);
+  `AED ${new Intl.NumberFormat(intlTag(l), { minimumFractionDigits: 2,
+    maximumFractionDigits: 2 }).format(amount)}`;

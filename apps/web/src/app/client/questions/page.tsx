@@ -9,8 +9,9 @@ import { Card } from "../../../components/ui/card";
 import { questionsOf } from "../../../server/data/mine-questions";
 import { requireClientPerson } from "../../../server/seat";
 import { saveAnswers } from "../actions";
+import { pageTitle } from "../../../lib/page-title";
 
-export const metadata = { title: "Questions" };
+export const generateMetadata = pageTitle("clientQuestions");
 
 export default async function Questions({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>> }) {
@@ -31,7 +32,9 @@ export default async function Questions({ searchParams }: {
         <p className="text-sm text-ink-2" data-testid="unanswered">
           {t("left", { n: v.unanswered })}</p>
         {v.groups.map((g) => <section key={g.group} className="grid gap-3">
-          <h2 dir="auto" className="text-lg font-semibold">{g.group}</h2>
+          <h2 dir="auto" className="text-lg font-semibold">
+            {t.has(`groups.${g.group}` as never)
+              ? t(`groups.${g.group}` as never) : g.group}</h2>
           {g.questions.map((x) => <Card key={x.field} data-testid="question">
             <label htmlFor={`q-${x.field}`} dir="auto"
               className="block font-medium">{x.ask}</label>

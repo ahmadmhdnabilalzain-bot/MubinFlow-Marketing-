@@ -8,8 +8,9 @@ import { offeredTiers, moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
 import { day } from "../../../lib/format";
+import { pageTitle } from "../../../lib/page-title";
 
-export const metadata = { title: "Your plan" };
+export const generateMetadata = pageTitle("clientPlan");
 
 export default async function Plan() {
   const seat = await requireClientPerson();

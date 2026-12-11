@@ -276,7 +276,8 @@
       "document": "A document",
       "version": "Version {n}, {at}",
       "read": "Read it",
-      "open": "Open the preview"
+      "open": "Open the preview",
+      "otherTitle": "An approval waits for you"
     },
     "ask": {
       "approve": "Approve",
@@ -367,7 +368,11 @@
       "saysOn": "On course: {actual} so far against {target}.",
       "target": "Target",
       "actual": "Actual",
-      "posts": "Each post",
+      "posts": {
+        "title": "Each post",
+        "lead": "Each post, its figures, and how it compares with usual.",
+        "none": "No posts yet. They appear here after the first post is out."
+      },
       "needs": "What this screen needs from the store",
       "platform": {
         "instagram": "Instagram",
@@ -503,7 +508,14 @@
       "waits": "Waiting for this:",
       "note": "Read as information, never as orders. 400 letters each.",
       "save": "Save my answers",
-      "open": "Questions"
+      "open": "Questions",
+      "groups": {
+        "business": "Your business",
+        "people": "People and roles",
+        "money": "Money and budget",
+        "customers": "Your customers",
+        "access": "Access and accounts"
+      }
     },
     "money": {
       "each": "{n} a month at {price} each",
@@ -511,7 +523,21 @@
       "vat": "VAT",
       "credit": "Study fee already paid",
       "total": "Total a month",
-      "boostNote": "Passed on at cost; tax treatment is for your accountant."
+      "boostNote": "Passed on at cost; tax treatment is for your accountant.",
+      "line": {
+        "present": {
+          "picture post": "Picture post",
+          "carousel post": "Carousel post",
+          "reel": "Reel",
+          "short film": "Short film",
+          "story": "Story",
+          "creator-style film": "Creator-style film"
+        },
+        "piece": "{present} on {platform}",
+        "pieceSeconds": "{present} on {platform}, {n} seconds",
+        "boosting": "Boosting of published pieces",
+        "study": "Study of your business and its recommendation"
+      }
     },
     "plan": {
       "title": "Your plan",
@@ -566,8 +592,7 @@
       "title": "Choose a tier, {business}",
       "lead": "Each month's work is paid on a payment page that is not ours.",
       "provider": {
-        "stripe": "Paid through Stripe. Your card goes on its page, not ours.",
-        "scripted": "Scripted payments: no card, no money moves."
+        "stripe": "Paid through Stripe. Your card goes on its page, not ours."
       },
       "pay": "Pay on the payment page",
       "paid": "Paid. Your work has opened.",
@@ -618,8 +643,12 @@
       },
       "questions": {
         "title": "Waiting for you",
-        "none": "Nothing waits for you now."
-      }
+        "none": "Nothing waits for you now.",
+        "document": "{name}, version {n}",
+        "approval": "An approval waits for you",
+        "work": "Work is waiting on your answer"
+      },
+      "titleNoName": "Choose a tier"
     },
     "invoices": {
       "title": "Invoices",
@@ -809,5 +838,27 @@
     "unknown": "We could not find this address. It may be a very old link.",
     "ambiguous": "We could not tell whose link this is. Reply to any message.",
     "off": "This cannot be done right now. Please try again later."
+  },
+  "titles": {
+    "operator": "Clients",
+    "operatorOrders": "Orders",
+    "operatorCosts": "Costs",
+    "operatorStanding": "Standing",
+    "operatorStandingClient": "Client figures",
+    "operatorHealth": "Health",
+    "operatorHealthClient": "Health of a client",
+    "invoicesClient": "Invoices",
+    "signUp": "Sign up",
+    "unsubscribeId": "Unsubscribe",
+    "signIn": "Sign in",
+    "checkoutClient": "Choose and pay",
+    "checkoutHostedSession": "Payment page",
+    "clientOrders": "Orders and invoices",
+    "clientPlan": "Your plan",
+    "clientConnectId": "Connect",
+    "clientFigures": "My figures",
+    "clientWaiting": "What waits for me",
+    "clientQuestions": "Questions",
+    "clientSetup": "Set-up"
   }
 }

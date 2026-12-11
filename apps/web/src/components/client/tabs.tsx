@@ -19,7 +19,7 @@ export function TabBar() {
   const on = (h: string) => h === "/client" ? here === h
     : here.startsWith(h);
   return <nav aria-label={t("label")} className={
-    "fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 "
+    "fixed inset-x-0 bottom-0 z-10 md:hidden border-t border-line bg-paper/95 "
     + "backdrop-blur pb-[env(safe-area-inset-bottom)]"
   }>
     <ul className="mx-auto flex max-w-3xl">
