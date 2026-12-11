@@ -236,3 +236,32 @@ attested Arabic only, 4cx), print needs (bleed, creep, panel widths
 for tri-fold). Files: `frameworks/brochure-library*.md` in
 `skills/business-kit-designer/` (BC1 owns `card-library*`; add lines
 only to SKILL.md and `sources.md`).
+
+## CF3 also (second case study)
+
+Two more cases for CF3, in the same files plus `preflight-claims.ts`
+and `preflight-words*.ts` and their tests: "the first one we made",
+"our first basket" and "be the first to know" (an origin story or an
+invitation, not a superlative) pass, while "the first and only" and
+"first ever" still hold; and a line that reports the client's own
+badge as evidence ("the site shows a Money Back Guarantee badge")
+passes when it is marked as a quote of the client's material, not a
+promise we make.
+
+## AV1. Assumed values where a plan needs a number
+
+The second case study could not write the strategy's forecast, the
+budget allocation or a pillar target without inventing figures:
+those fields take no "not known" or "assumed" value. Let the forecast
+in `marketing-strategy`, every amount in `budget-allocation` and
+`MarketingLooseMeasure` carry `assumed` (with its basis, as PS1's
+assumed path) or "not known" (with who gives it), and make the
+engine hold release while an assumed money figure is unconfirmed.
+Also: a document whose `builtFrom` names `brand-guidelines` is held
+until that document exists (a check, not a trust); `audience:
+babies-children` is accepted at the top level of the claims input
+with a clear error elsewhere; a `content-calendar` may span two
+calendar months (a 4-week campaign) up to 6 weeks. Files: the
+contract files of those artifacts and of the claims input, their
+fixtures and tests, the engine hold in `packages/engine/`, generated
+shapes. Not `preflight-*` (CF3).
