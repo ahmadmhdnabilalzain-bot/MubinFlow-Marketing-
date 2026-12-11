@@ -93,6 +93,7 @@ export * from "./gulf-calendar-check-plan";
 export * from "./preflight-common";
 export * from "./preflight-words";
 export * from "./preflight-words-more";
+export * from "./preflight-words-child";
 export * from "./preflight-claims";
 export * from "./preflight-offers";
 export * from "./preflight-endorsement";

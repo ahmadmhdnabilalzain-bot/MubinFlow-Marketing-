@@ -98,6 +98,8 @@ Sector rules:
   clinics, doctors, medicines and health claims.
 - [Food, supplements and cosmetics](food-supplements-cosmetics.md):
   read for food, drink, supplement and beauty product claims.
+- [Child-product claims](child-product-claims.md): read for baby and
+  child products: safe, tested, doctor approved, SIDS, risk wording.
 - [Real estate advertising](real-estate-advertising.md): read for
   property, brokers and developers.
 - [Education advertising](education-advertising.md): read for

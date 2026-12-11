@@ -87,6 +87,54 @@ describe("the claims gate", () => {
   });
 });
 
+describe("the claims gate for baby and child products", () => {
+  const run = (text: string, extra: object = {}) =>
+    marketingPreflightClaims({ text, today, ...extra });
+  const held = [
+    ["The safest sleep for your newborn. Doctor approved.",
+      ["safety-without-evidence", "endorsement-without-evidence"]],
+    ["Safe sleep for your newborn.", ["safety-without-evidence"]],
+    ["Paediatrician approved basket.", ["endorsement-without-evidence"]],
+    ["Reduces the risk of SIDS.", ["risk-reduction-without-evidence"]],
+    ["Meets all safety standards.", ["safety-without-evidence"]],
+  ] as const;
+  for (const [text, want] of held) {
+    it(`holds "${text}", naming the evidence needed`, () => {
+      const r = run(text) as { findings: { rule: string;
+        reason: string }[] };
+      expect(outcome(r)).toBe("hold");
+      for (const w of want) expect(rules(r)).toContain(w);
+      expect(r.findings.every((f) => f.reason.includes("needs"))).toBe(true);
+    });
+  }
+  it("passes an ordinal first, holds the first and first ever", () => {
+    expect(outcome(run("Made for the first weeks"))).toBe("pass");
+    expect(outcome(run("Kind to skin in the first year"))).toBe("pass");
+    expect(outcome(run("Ready for her first birthday"))).toBe("pass");
+    expect(outcome(run("The first basket of its kind"))).toBe("hold");
+    expect(outcome(run("A first ever for Dubai"))).toBe("hold");
+  });
+  it("raises the level for children: weak words hold there only", () => {
+    expect(outcome(run("Organic cotton throw"))).toBe("pass");
+    expect(outcome(run("Organic cotton for your baby"))).toBe("hold");
+    expect(outcome(run("Organic cotton", { audience: "babies-children" })))
+      .toBe("hold");
+  });
+  it("clears a claim with live evidence", () => {
+    const evidence = [{ wording: "meets all safety standards",
+      topic: "safety", source: "report 12", checkedBy: "Sam",
+      expiresOn: "2027-06-01" }];
+    expect(outcome(run("Meets all safety standards.", { evidence })))
+      .toBe("pass");
+  });
+  it("holds the Arabic forms", () => {
+    expect(outcome(run("نوم آمن لطفلك"))).toBe("hold");
+    expect(outcome(run("موصى به من الأطباء"))).toBe("hold");
+    expect(outcome(run("يقلل خطر متلازمة موت الرضيع المفاجئ")))
+      .toBe("hold");
+  });
+});
+
 describe("the offers gate", () => {
   const offer = { price: "AED 99", termsShown: true, endsOn: "2026-12-31" };
   it("passes a piece with no offer words", () => {
