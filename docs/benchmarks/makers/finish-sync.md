@@ -158,5 +158,5 @@ and `developer-guides/sync-mode`. No sign-up, no paid call.
   from `sync.so/llms.txt`). Usage-billed accounts pay a plan fee plus
   per-frame usage, with no bundled generations.
 - Rule for our system: do not assume a no-face job is free before
-  17 December 2026; read the recorded cost after each job and log it. Refuse the job
-  first if the clip has no visible, speaking face (see UT3 above).
+  17 December 2026; read the recorded cost after each job and log it.
+  Refuse the job first if the clip has no visible, speaking face (see UT3 above).
