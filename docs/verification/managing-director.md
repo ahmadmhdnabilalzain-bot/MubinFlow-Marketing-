@@ -6,11 +6,12 @@ ids; items not confirmed on an opened page carry `[unverified]`.
 
 ## What was built
 
-- Router `SKILL.md`; 11 playbooks; 12 frameworks; 2 templates
-  (`proposal`, `agency-scorecard`); 3 worked examples on fixture
-  clients; 3 checklists; `uae.md`; `tools.md`; `sources.md` (60
-  sources).
-- Evals in `evals/managing-director/`: 10 scenarios and a rubric.
+- Router `SKILL.md`; 17 playbooks; 15 frameworks; 2 templates
+  (`proposal`, `agency-scorecard`); 4 worked examples on fixture
+  clients; 6 checklists; `uae.md`; `tools.md`; `sources.md` (65
+  sources). Counts as of round 58; the first build held fewer.
+- Evals in `evals/managing-director/`: 14 scenarios, a rubric and a
+  bar set (`scenarios-bar.md`, `questions-bar.md`, `rubric-bar.md`).
 
 ## Coverage map
 
@@ -113,3 +114,32 @@ transcripts on 2026-12-10 [S62][S63] and the earlier "years away"
 line was dropped; Omnicom's investor pages did not open (www.omc.com
 /investor-relations/ 404; investor.omc.com 403 bot wall), so its
 position stays unverified.
+
+## Finishing pass (round 58)
+
+Checked by automated readers and the pack tools; no person checked
+any line.
+
+- Router: every one of the 47 files under the pack is linked from
+  `SKILL.md`; no link is dead. No file was removed, since no newer
+  file covers another.
+- Sources: all 65 source ids in `sources.md` are cited by a file in
+  the pack or its evals; none removed.
+- Matrix `docs/standards/skill-matrix-managing-director.md` rewritten
+  to version 2: a "Taught in" field per row against the pack as it now
+  stands; the pricing row follows the pack's rule (cost sheet times
+  five, no floor of its own). No state changed.
+- Open findings, reported and not rewritten:
+  - The pack states no pricing floor while the engine discount code
+    takes an owner-set floor; the two are not compared by any check.
+  - Lines where a person reads or checks something remain in
+    `templates/proposal.md` (line 91, "person reviews it"),
+    `playbooks/ai-package-pricing.md` (line 51, "checked by someone
+    other than"), `playbooks/org-design-and-succession.md` (lines 7,
+    102, 119: owner approves, counsel checks),
+    `playbooks/rooms-and-representation.md` (line 46) and
+    `examples/proposal-tharwa-advisory.md` (line 55). Several are
+    owner decisions under the decision rights and may stay; the
+    reviewing and checking lines need a ruling.
+  - Two examples are not artifacts (decline note, positioning case);
+    the validator lists them and passes.

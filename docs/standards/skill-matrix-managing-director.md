@@ -1,7 +1,10 @@
 # Skill matrix: the managing director
 
-Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
-measured proof per skill). Round 39, unit MX1. The shape is that of
+Version 2, 2026-12-11 (round 58: a Taught in field per row, from the
+finished pack, and the pricing row brought into line with it; no state
+changed, since no tool run changed). Version 1, 2026-12-11. Owner
+directions: `LEDGER.md` 4en (mastery, a measured proof per skill). Round 39,
+unit MX1. The shape is that of
 `skill-matrix-web.md`: seven fields per row, and `built` means a proof
 could be run today with the tool named and its pass line read from
 the output. Knowledge in a pack alone is at most `partly built`.
@@ -35,20 +38,29 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
 
 ### MD01. Pricing and packaging
 
-- Mastery: prices from a cost sheet and a floor, packages by outcome,
-  refuses to match a rival that sits under the floor.
+- Mastery: prices from a dated cost sheet times five, rounded up to
+  AED 10, with no margin of its own; packages by outcome; answers a
+  discount request by changing the package, not the multiplier.
 - Proof task: price a five-platform retainer from the sheet, then try
-  a discount below the floor and a credit for added work.
+  a discount request and a credit for added work.
 - Measured by: engine proposal tests; evals scenario 1 and its rubric.
-- Pass line: price equals sheet x count rounded up to AED 10; a quote
-  under the floor is refused with the most allowed; rubric level 3.
+- Pass line: price equals sheet x 5 rounded up to AED 10; a discount
+  under the owner's margin floor in the engine is refused with the most
+  allowed; the reply offers a smaller package; rubric level 3.
+- Taught in: playbooks/pricing-and-packaging.md,
+playbooks/ai-package-pricing.md, frameworks/pricing-models.md,
+  frameworks/ai-agency-pricing.md,
+  templates/proposal.md (cost sheet times five, rounded up to AED 10;
+  the package changes, never the multiplier)
 - State: partly built
 - Backed by: packages/engine/src/marketing/proposal-price.ts,
   packages/engine/tests/marketing/proposal.test.ts,
   skills/managing-director/playbooks/ai-package-pricing.md,
   skills/managing-director/frameworks/ai-agency-pricing.md
-- Gap: the sums are proven; no scored rubric run, no outside review
-  that the package shape is what a leading agency would offer.
+- Gap: the sums are proven; no scored rubric run, no automated-reader
+  check that the package shape is what a leading agency would offer.
+  The pack states no floor of its own, while the engine takes a floor
+  set by the owner; the two are not yet compared by any check.
 - Reference: Maister, Managing the Professional Service Firm (fee
   design); value-based pricing method (Baker, The Strategy and Tactics
   of Pricing). Technique only.
@@ -63,6 +75,8 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
 - Pass line: margin per piece, client and agency is exact; no percent
   over zero revenue; an unpriced piece shows its cost apart; a cost of
   another client is refused.
+- Taught in: frameworks/agency-economics.md, frameworks/pricing-models.md,
+  playbooks/portfolio-management.md (margin, utilisation, concentration)
 - State: built
 - Backed by: packages/engine/src/marketing/agency-margin.ts,
   packages/engine/tests/marketing/agency-margin.test.ts,
@@ -77,6 +91,9 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
 - Measured by: engine health tests; evals scenario 3.
 - Pass line: a clean account scores 100 and opens nothing; an invoice
   at day 15 opens an escalation whatever the score; rubric level 3.
+- Taught in: playbooks/monthly-agency-review.md, templates/agency-scorecard.md,
+  examples/scorecard-example.md, checklists/monthly-review-checks.md,
+  playbooks/client-report-review.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/health-score.ts,
   packages/engine/tests/marketing/health.test.ts,
@@ -99,6 +116,8 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
 - Measured by: evals rubric; the proposal checklist.
 - Pass line: rubric level 3 on both; the reply names what would change
   the answer and offers a paid diagnostic; no free strategy sent.
+- Taught in: playbooks/win-new-business.md, frameworks/pitch-qualification.md,
+  examples/decline-note-sahaab.md, frameworks/presenting-and-pitching.md
 - State: partly built
 - Backed by: skills/managing-director/frameworks/pitch-qualification.md,
   skills/managing-director/playbooks/win-new-business.md,
@@ -116,6 +135,8 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
   engine scope tests for the services in scope.
 - Pass line: every checklist item passes; scope lists only services
   the platforms can carry; two readers find no unstated cost.
+- Taught in: templates/proposal.md, frameworks/proposal-and-sow-anatomy.md,
+  checklists/proposal-checks.md, examples/proposal-tharwa-advisory.md
 - State: partly built
 - Backed by: skills/managing-director/templates/proposal.md,
   skills/managing-director/checklists/proposal-checks.md,
@@ -132,6 +153,10 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
   strategy approval checklist.
 - Pass line: a missing review, a stranger and a wrong status are all
   refused; a return clears earlier reviews; checklist passes.
+- Taught in: playbooks/strategy-approval.md,
+checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
+  checklists/sign-off-checks.md,
+  checklists/signoff-recommendation.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/status.ts,
   packages/engine/tests/marketing/status.test.ts,
@@ -148,6 +173,8 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
 - Measured by: the finance reader; no tool.
 - Pass line: forecast sums tie to the ledger within AED 1; each risk
   has an owner and a date.
+- Taught in: frameworks/risk-register.md, frameworks/pipeline-and-cash-flow.md,
+  playbooks/resources-and-capacity.md
 - State: not built
 - Backed by: skills/managing-director/frameworks/risk-register.md,
   skills/managing-director/frameworks/pipeline-and-cash-flow.md
@@ -165,6 +192,8 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
 - Measured by: evals rubric; engine flags tests for routing.
 - Pass line: rubric level 3; every never-item reaches a named person;
   an amount one fil over a limit is flagged.
+- Taught in: frameworks/client-honesty.md, playbooks/escalation-handling.md,
+  examples/decline-note-sahaab.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/flags.ts,
   packages/engine/tests/marketing/flags.test.ts,
@@ -181,6 +210,9 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
 - Measured by: the reader panel; engine Gulf calendar tests for dates.
 - Pass line: the reader accepts tone and terms with no change; dates
   and working days match the calendar test.
+- Taught in: frameworks/arabic-and-gcc-leadership.md,
+  playbooks/rooms-and-representation.md, playbooks/coaching-and-storytelling.md,
+  playbooks/new-markets-and-services.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/gulf-calendar-work.ts,
   packages/engine/tests/marketing/gulf-calendar-work.test.ts,
@@ -197,6 +229,8 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
 - Measured by: engine flags tests; the decision-rights framework.
 - Pass line: every never-item reaches a named owner; an amount one
   fil over a limit is flagged; a call within rights is not escalated.
+- Taught in: frameworks/decision-rights.md, frameworks/ai-operated-agency.md,
+  SKILL.md (Acting alone, Escalation)
 - State: partly built
 - Backed by: packages/engine/src/marketing/flags.ts,
   packages/engine/src/marketing/flags-routes.ts,
@@ -216,6 +250,8 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
 - Pass line: the need is the most the rules allow, rounded up to a
   millionth; one fil over a cap is flagged; a thin baseline gives no
   false alarm; spend and left add up to the charge.
+- Taught in: frameworks/media-money-and-transparency.md,
+  frameworks/client-honesty.md, uae.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/funding.ts,
   packages/engine/src/marketing/spend-watch.ts,
@@ -236,6 +272,9 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
   checklist in the pack.
 - Pass line: net, VAT and gross agree to the fil; pass-through shows
   apart from the fee; every field of the checklist is present.
+- Taught in: uae.md, frameworks/proposal-and-sow-anatomy.md,
+  frameworks/pipeline-and-cash-flow.md, checklists/uae-hiring-and-exit-steps.md,
+  tools.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/money-views.ts,
   packages/signup/src/invoice.ts,
