@@ -283,3 +283,9 @@ export { estimateSeedance, makeSeedance, SeedanceInput }
 export type { SeedanceRequest } from "./byteplus-film";
 export { openByteplusKey } from "./byteplus-common";
 export type { ByteplusCall } from "./byteplus-common";
+export { SYNC_PRICES, syncPriceOf } from "./prices-sync";
+export type { SyncPriceTable } from "./prices-sync";
+export { syncEstimate, syncQuote } from "./sync-cost";
+export { syncCreate, syncLipsync, syncPoll } from "./sync-call";
+export { openSyncKey } from "./sync-key";
+export { SyncRequest, syncModelOf } from "./sync-request";
