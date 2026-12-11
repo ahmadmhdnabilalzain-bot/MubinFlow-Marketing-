@@ -929,3 +929,74 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: S
 - supports: the ten patterns for pieces with pages, the Gulf and
   Arabic lessons and the limits of the capture
+
+## S110
+- title: Design tips for effective out of home advertising
+- publisher: Lamar Advertising
+- url: https://lamar.com/en/advertising-resources/design-tips
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: seven words or fewer, four to five seconds of exposure,
+  high contrast and recall; no letter-height table is given
+
+## S111
+- title: Foil artwork requirements and technical specifications
+- publisher: Aura Print
+- url: https://aura-print.com/uk/foil-artwork-setup-guide
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: foil as its own 100% black layer, separate from print;
+  limits vary by house (first part of the page read)
+
+## S112
+- title: Ink coverage
+- publisher: Tradeprint
+- url: https://help.tradeprint.co.uk/ink-coverage
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: total ink is C+M+Y+K added; 300% ceiling; automatic
+  reduction above it shifts the colour
+
+## S113
+- title: Profile conversion via device link (list of target settings)
+- publisher: proof.de
+- url: https://shop.proof.de/en/Profile-Conversion-via-DeviceLink.html
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: a listing of 280% total area coverage for PSO Uncoated
+  v3 and 300% for PSO Coated v3 (search result excerpt only; the
+  printer's figure rules)
+
+## S114
+- title: Creating signage that sells
+- publisher: University of Kentucky Market Ready
+- url: https://marketready.uky.edu/sites/default/files/2022-07/Creating%20Signage%20that%20Sells%20UT.pdf
+- published: 2022-07
+- retrieved: 2026-12-11
+- tier: S
+- supports: one inch of letter height per 30 feet of legibility
+  distance, citing the United States Sign Council
+
+## S115
+- title: Arabic and Persian layout requirements
+- publisher: W3C Internationalization Working Group
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Arabic joining, numerals, direction and justification
+  requirements (introduction read; sections cited by name only)
+
+## S116
+- title: Designing for foil stamping
+- publisher: Boxcar Press
+- url: https://www.boxcarpress.com/designing-for-foil-stamping/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: foil is opaque; art looks bolder and thin reverses fill in;
+  8 pt minimum type; clearance from scores; edge foil margin
