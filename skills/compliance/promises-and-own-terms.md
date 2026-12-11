@@ -1,0 +1,46 @@
+# Promises against the client's own terms
+
+Verified: 2026-12-11
+
+Read before writing or approving any "money back", "satisfaction
+guarantee", "full refund", "free returns", delivery time, "free
+delivery" or warranty line, and before a landing page or shop badge
+is copied into an advert.
+
+## The rule
+
+A promise in a piece must not go beyond the client's own written
+terms for refunds, returns, delivery or warranty. A badge that reads
+"Money Back Guarantee" beside a policy that refunds faulty items only,
+within 3 days, misleads the buyer: the badge is the promise, the
+policy is the evidence, and the evidence is narrower [S11] [S12].
+
+## What to record
+
+For each kind of terms (refund, returns, delivery, warranty):
+
+1. The client's words, copied, not summarised.
+2. The source (the page or document) and the day it was read.
+3. The figures the words carry: faulty items only or not, days
+   allowed, slowest delivery in days, when delivery is free, months
+   of warranty.
+
+Terms older than a year go to a person to re-read. A terms record
+with no source or date is no evidence.
+
+## What the gates do
+
+- The offers gate takes refund and returns terms; the policy gate
+  takes delivery and warranty terms. Both read `terms` in the
+  pre-flight run.
+- Wording that goes beyond the terms holds, and the finding names the
+  piece's words and the terms' words side by side.
+- Such wording with no terms on record holds with "terms needed".
+  Ask the client for the policy page; never write terms for them.
+
+## Fixing a hold
+
+Narrow the line to what the terms give ("refund for faulty items
+within 3 days"), or the client changes the policy in writing and the
+new terms are recorded. A badge on the client's own site that goes
+beyond the policy is raised with the client; do not copy it.

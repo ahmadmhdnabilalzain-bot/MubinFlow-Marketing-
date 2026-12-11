@@ -98,6 +98,7 @@ export * from "./preflight-offers";
 export * from "./preflight-endorsement";
 export * from "./preflight-consent";
 export * from "./preflight-policy";
+export * from "./preflight-terms";
 export * from "./preflight";
 export * from "./lexicon-match";
 export * from "./lexicon-data";

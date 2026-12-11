@@ -16,6 +16,7 @@ import type {
   MarketingGateResult, MarketingPreflightFinding,
   MarketingPreflightHit, MarketingPreflightRefusal,
 } from "./preflight-common";
+import { marketingPreflightTermsCheck } from "./preflight-terms";
 import {
   MARKETING_APPROVAL_SECTORS, MARKETING_BANNED_SECTORS,
   MARKETING_PERSON_SECTORS,
@@ -39,6 +40,8 @@ const Input = z.strictObject({
   })).max(20).default([]),
   /** The lowest age the audience is set to, when it is set. */
   audienceMinAge: z.number().int().min(13).max(99).optional(),
+  /** The client's delivery and warranty terms, as evidence. */
+  terms: z.array(z.unknown()).max(20).optional(),
 });
 
 /** The first hit for each sector. */
@@ -96,6 +99,13 @@ function others(f: In, text: string, o: Out): void {
   }
 }
 
+function termsGate(f: In, text: string, o: Out): void {
+  for (const x of marketingPreflightTermsCheck(text, f.today,
+    f.terms ?? [], ["delivery", "warranty"])) {
+    (x.rule === "terms-out-of-date" ? o.people : o.holds).push(x);
+  }
+}
+
 /** Checks the sectors a piece touches. */
 export function marketingPreflightPolicy(input: unknown):
   MarketingGateResult | MarketingPreflightRefusal {
@@ -106,5 +116,6 @@ export function marketingPreflightPolicy(input: unknown):
   banned(p.data, text, o);
   approvals(p.data, text, o);
   others(p.data, text, o);
+  termsGate(p.data, text, o);
   return marketingPreflightResult("policy", o.holds, o.people);
 }
