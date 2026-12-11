@@ -1864,7 +1864,7 @@ tools:
           type: string
           enum: [post-behind, week-behind, days-not-read, grant-lapse,
             spend-pace, spend-daily-cap, spend-lifetime-cap, spend-cost-rise,
-            spend-no-conversions]
+            spend-no-conversions, rounds-near, rounds-limit]
         subject:
           type: string
           minLength: 1
