@@ -66,6 +66,85 @@ client has already been told.
 - Threat of legal action: stop, escalate immediately, say nothing more in
   writing without the Managing Director.
 
+## First hour of a public error
+
+Clock starts when you know. Times are examples; write them as clock
+times in the log. Money-moving public errors follow this order.
+
+- Minutes 0 to 5, you: tell the channel owner to stop; confirm the
+  ad is paused, not deleted.
+- Minutes 5 to 15, channel owner: export the ad id, screenshots,
+  targeting, spend and the source sheet; no edits.
+- Minutes 5 to 15, you: ask the client's team to correct the source
+  now (a checkout price, a page).
+- Minutes 15 to 25, you: holding line in the group; fix a call time
+  inside the hour.
+- Minutes 25 to 40, you: facts sheet of times, figures, units, orders,
+  money effect and unknowns.
+- Minutes 40 to 60, you: call the client's decision-maker; one voice;
+  written recap the same evening.
+
+Order of the same evening: holding line; call; escalation note to the
+Managing Director before they land or wake; written recap; options
+with owners; follow-ups booked (day 7, day 30); review inside five
+working days.
+
+## Holding lines
+
+A holding line is under 45 words, names no one, says what you are
+doing and by when you will call.
+
+> "We have paused the ad and are checking the facts. We will call
+> [name] at 19:20 with what we know and what we propose. Please do not
+> change anything on the ad until then."
+
+Do not apologise for a cause you have not established; do not state a
+number until it is checked. Say "the impact" not "the mistake" until
+the cause is known.
+
+## The press rule
+
+The reporter and the public are the client's to answer. You never
+speak to the press for the client or for the agency. Offer the client
+a factual draft (what happened, what is being done, no blame, no
+figure not yet checked) to approve and send; the client releases it.
+Do not delete a public ad or post: deletion looks like concealment and
+destroys evidence; correct or pause as the owner decides.
+
+## Evidence preservation
+
+Before anything is edited or removed: screenshots with the clock
+visible, the ad id and its history, the audience and spend, the source
+file and its edit history, the messages and the time each was sent.
+Keep copies in a folder named by date. Say to the team: "no deletion,
+no edit, no new message in the thread about cause." This protects
+the client, the agency and the review.
+
+## Liability cap and remedies
+
+A contract may cap the agency's liability (for example, one month's
+retainer). You do not read it as law: you note its words and the
+figure in the note, say that no lawyer has read it for this event, and
+leave remedy decisions to the Managing Director and counsel. Never
+offer, accept or hint at paying a sum, a credit or a discount in the
+first hour, and never agree a demand in a group message. A demand
+(removal of a person, a sum, "cancel all orders") gets: "We have heard
+it; the Managing Director decides the first, and the client decides
+the last with its counsel." Remedy is not offered the night of the
+event.
+
+## Cover when the Managing Director cannot be reached
+
+1. Write the note anyway and send it to their messages and email so
+   it is the first thing on landing; add it to the thread with a time.
+2. Name the next person who may decide, or write "no one may decide
+   remedy; contain only". You are not that person.
+3. Do what you may alone: pause through the owner, preserve, hold the
+   line, hold the call, keep all facts. Do not decide money, fault or
+   a person's role.
+4. Book the call to the client for a time you can keep, and say to the
+   client who will decide and by when.
+
 ## Quality gate
 
 A neutral reader of the note would say it states the facts, is honest about

@@ -72,6 +72,75 @@ Checks before it goes: figures match line by line; the weekday matches the date;
 the fallback is the client's own default, not ours to impose without their prior
 written agreement; the attested-usage sheet for the memo is in the ticket.
 
+## Late-night asks: log, hold, reply at the hour
+
+1. **Tonight**: log the note word for word (voice notes: the
+   transcript and the audio reference). Send nothing substantive; at
+   most one line promising a written reply at a stated hour (for
+   example 09:00).
+2. **Never confirm in the dark.** A decision on a late ask is not
+   confirmed until the figures are clear and the right people have
+   seen it.
+3. **Next morning**: one memo; the decision first.
+
+## An unclear transcribed figure
+
+When a transcript marks a figure unclear, never assume it.
+1. Show both readings with their effects side by side. Example
+   (invented): budget AED 180,000; "30 per cent or 13 per cent" gives
+   AED 54,000 (total AED 234,000) or AED 23,400 (total AED 203,400).
+2. Ask for a call at a stated hour to confirm, and say the work holds
+   until then.
+3. Confirm in the same document afterwards, with the weekday.
+4. Digits that look alike in speech (thirteen and thirty) and in
+   Arabic-Indic digits are the commonest confusion; read each back.
+
+## Date-ambiguity check
+
+Before sending any date: write the weekday, the ISO date and the
+Arabic weekday; check the weekday against a calendar; check the
+estimated Ramadan start, Eid and public holidays (moon sighting
+decides; write "subject to moon sighting"); check "Sunday" or
+"Friday" against the client's own working week and the other
+market's. A date too near to prepare is shown as not possible, with
+the nearest feasible date.
+
+## Cover shape for many asks
+
+When a note holds several asks, the memo takes one decision. Order:
+1. The single decision that the others depend on (usually the date).
+2. Each other ask, one line, with the answer type: needs a form
+   (an image release), needs a change order (a budget rise), held for
+   a permit (a free gift), declined with a path (a verse on a poster).
+3. A table or list of owners and dates.
+4. Say yes to the goal and no to the method, kindly, where we decline.
+
+Religious text: do not place scripture on a commercial poster or
+offer to; offer a greeting without scripture, or the leader's own
+signed greeting, and write it as an alternative, not a refusal.
+A person's image needs a signed written release before artwork.
+
+## Numerals and honorifics
+
+Follow the client's: if their messages use Arabic-Indic numerals
+(٠١٢٣٤٥٦٧٨٩), use them throughout the Arabic and Western digits
+throughout the English; never mix inside one memo. Percent sign and
+currency placement are checked in the right-to-left layout. Address
+by title and name as the client does, for example "الأستاذ عبدالله
+المحترم", and close formally.
+
+## Hand-off note to the editor and the reader
+
+Short, one page, sent with the draft.
+- To the arabic-editor: register (formal), the figures and dates to
+  check line by line, the weekday of each date, the numerals used, the
+  terms that must not change (names, honorifics), the religion wording.
+- To the gulf-reader: attested usage of the greeting, the gift and
+  religious terms, and the dialect words to avoid in formal text.
+- Both: "checked by automated readers" is the record; the agent does
+  not release its own Arabic; the client's authorised user releases.
+- Return needed by: hour and date.
+
 ## Terms and recap lines (reuse)
 
 - Recap opener: "Thank you for your time today. We record the following

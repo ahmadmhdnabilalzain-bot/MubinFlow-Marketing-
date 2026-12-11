@@ -36,6 +36,61 @@ is the account method on top of them.
 7. **Never carry a UAE answer across.** A creator licence, approval or
    claim in one market is no evidence in another.
 
+## A2. Market table, launch gates and the money
+
+**Market table template.** One column per market; a blank is a
+question with an owner and a date.
+
+```
+Field           UAE        Bahrain    Saudi Arabia
+Audience        ...        ...        ...
+Language        ...        ...        own copy and review
+Platforms       ...        ...        ...
+Calendar        ...        ...        ...
+Weekend         Sat, Sun   Fri, Sat   Fri, Sat (Sunday works)
+VAT             ...        ...        ...
+Creator rule    ...        ...        licence before any paid post
+Regulator       ...        ...        ...
+Entity or agent ...        ...        entity or agent needed
+Payment         ...        ...        ...
+Owner           ...        ...        ...
+```
+
+Fill each cell from the [gcc-markets](../../gcc-markets/SKILL.md)
+sheets; check the weekend (it differs by market and changes). Send
+the blanks as questions the same day.
+
+**Gate for each market** (no market starts before its gate is met):
+contract and schedule signed; the purchase order or a letter of
+intent; local approver named; local copy reviewed in Arabic by
+automated readers and released by the client's authorised user;
+creator licences issued; entity or agent in place; media dates held.
+
+**Order of launch.** The first market is where the gates are met.
+Example (invented): UAE 2027-03-15; Bahrain 2027-04-05 as a pilot;
+Saudi Arabia last, because the client's Saudi company is due only by
+2027-03-31. The Saudi date is therefore conditional on the entity,
+the licences and the Saudi Arabic check, not fixed at 2027-04-12.
+
+**Saudi creators.** The Saudi licence is per creator: four creators at
+SAR 15,000 each is SAR 60,000, not refundable, with 30 days to
+process [S41]. No paid Saudi post before the licences are issued; a
+UAE permit counts for nothing there. Creators living in the UAE who
+post to Saudi audiences are covered by the Saudi rule.
+
+**Saudi Arabic.** Its own copy, its own review; never reuse Gulf
+copy written for the UAE.
+
+**Contract before booking.** See
+[account financials](../frameworks/account-financials.md): nothing is
+booked in the agency's name; exposure against the float limit;
+client-signed insertion orders, client-paid deposits, a signed letter
+of intent and schedule. Message to the client on a Friday hold, under
+200 words: what we need by Friday 12:00 (the signed schedule or
+letter of intent, or the client's signed orders), why (the agency
+cannot carry the booking), what we have asked the owners (a short
+hold extension) and who decides what is outside our authority.
+
 ## B. Sponsorship and rights-holder partnership
 
 A rights-holder (a club, event, venue or organisation) sells the right
@@ -64,6 +119,38 @@ ensure activation.
    ([integrated campaign](integrated-campaign.md)) with named owners.
 6. **Report** per activation: reach, content produced, leads and sales
    in the client's metric, spend vs the right, lessons.
+
+### Sponsorship value arithmetic and term table
+
+1. **Share of media**: right fee / media budget. Example: AED 1.4
+   million against AED 5.8 million is 24 per cent.
+2. **Activation**: spend roughly as much again on activation
+   [judgment]; AED 1.4m + 1.4m = AED 2.8m, 48 per cent of media.
+   A right with no activation money is an unused asset.
+3. **Compare with the paid alternative**: the outcome you would buy
+   for the same AED in paid media at today's cost per outcome.
+4. **Ask counsel** to read every term; guidance, not legal advice.
+
+Term by term (example offer: exclusivity in every territory, approvals
+in 10 working days, 100 per cent on signing, no make-good, no
+termination except non-payment, no activation budget):
+
+- Exclusivity scope: narrow to the category and the territories the
+  client will use.
+- Approvals: 10 working days against launch dates leaves no float;
+  ask for 3 to 5 and deemed approval on silence.
+- Payment: tranches tied to delivery in place of 100 per cent on
+  signing.
+- Make-goods: equal value if events are cancelled or moved.
+- Termination: for failure to deliver, a change of control or a
+  morality event.
+- Ambush: the rights-holder's duty to act against rivals.
+- Data: the client's access to audience and ticket data.
+- Renewal: first refusal and a price cap.
+- Activation: a budget line of at least the right's fee.
+
+Pressure to sign by a deadline is the offer's. Do not sign by Friday;
+the Managing Director and counsel decide. Guidance, not legal advice.
 
 ## C. Ministry and government-entity programmes
 
