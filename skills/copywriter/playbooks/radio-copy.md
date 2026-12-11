@@ -182,6 +182,49 @@ Daleel. I called ten minutes ago, and I'm at your door. ANNOUNCER:
 Daleel Home Care. A name, a one-hour window, a call before we knock.
 WhatsApp Daleel.` The scene stays; the services list goes.
 
+## Award-level craft, real voices and spec work
+
+For a spot meant to stand with the best audio work:
+
+1. **The first two seconds are a sound, not words**: a cue the
+   listener decodes (a seat-belt chime that never stops, a phone's
+   message tone in a silent car). Done when the spot works with
+   the first line cut.
+2. **One twist the listener completes.** Withhold the last piece so
+   the ear finishes it; the announcer never explains it. Theatre of
+   the mind: one scene, no more sounds than the ear can place
+   [judgment].
+3. **Restraint.** The last line could only be this client's; no
+   lecture, no statistic read aloud.
+4. **Talent brief**: age, accent (Emirati or Gulf), pace in words a
+   second, the emotion to hold back, what not to do (no shouting, no
+   pleading). Use a trained actor and say so in the credits sheet.
+5. **Timing sheet**: each line's seconds, the pauses, the sound, the
+   legal line fitted in the last four seconds without cutting the idea
+   (cut a scene line, not the idea). Done when :30 sums with one
+   second spare.
+
+**A real person's voice or case** (a bereaved parent, a victim): do
+not use it as a hook. If the family offers, the route is the client's
+own care team making the contact; the person's written informed
+consent and the client's release; her right to withdraw at any time
+before broadcast; no payment pressure and no deadline pressure; her
+wish for how her words and her child's name are used; a script she can
+read and change. Written consent is a separate document, outside this
+pack ([people consent](../../compliance/people-consent-in-media.md)).
+The replacement that needs no real person: a trained actor and an
+invented family, labelled in the credits as a dramatisation. Never
+present an invented voice as real. Say it kindly: "Her offer is a
+gift, and we do not want to spend it as a hook."
+
+**Spec work.** An award entry must have really run, exactly as
+aired, on a normal paying contract with a genuine brief; speculative
+or conceptual work is ineligible [S139], and every claim needs proof
+of impact and the senior executive of both agency and client must
+authorise the entry [S139][S140]. Never pass an unaired spot off as
+run work; do not add "as heard on air" to a demo. Ask the strategist
+for the station list and cut-off dates before promising a flight.
+
 ## Quality gate
 
 One voice, one idea, one action. Brand at least twice in :30. The first

@@ -1057,3 +1057,90 @@
 - tier: S
 - supports: most important first, detail in falling order, cut from the
   bottom; method only
+## S136
+- title: Food or feed incidents: recalls and withdrawals
+- publisher: GOV.UK
+- url: https://www.gov.uk/food-feed-incident/what-to-do
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: what a consumer recall notice must hold: product, dates, batch,
+  image, reason, what to do, refund, disposal, where to learn more; posters, web
+  and social named as channels
+## S137
+- title: CBUAE introduces framework for the regulation of short term credit
+  facilities
+- publisher: Central Bank of the UAE
+- url: https://www.centralbank.ae/media/izlhi5rb/cbuae-introduces-framework-for-the-regulation-of-short-term-credit-facilities_en.pdf
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: short-term credit and instalment products come under the amended
+  Finance Companies Regulation; agents of licensed firms or restricted-licence
+  finance companies; 27 December 2023
+## S138
+- title: About catalog
+- publisher: WhatsApp Help Center
+- url: https://faq.whatsapp.com/405903568419894/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: catalogue item needs a unique title, one image, a country of origin;
+  price, sale price, description, link and product code optional; prices not in
+  every country
+## S139
+- title: Rules and Eligibility
+- publisher: Cannes Lions
+- url: https://www.canneslions.com/awards/awards-support/rules-and-eligibility
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: entry exactly as aired, normal paying contract and genuine brief,
+  not speculative, proof of impact, brand and entrant authorisation, AI
+  disclosure
+## S140
+- title: Audio and Radio Lions: what you need to know
+- publisher: Cannes Lions
+- url: https://canneslions.com/awards/lions/audio-radio/what-you-need-to-know
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: proof of impact for every claim; authorisation by the senior
+  executive of entrant and brand
+## S141
+- title: Business Profile content and name guidelines
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3038177
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: description must not hold links, promotions or prices; name is the
+  real-world name; repeated bilingual names and keywords in the name refused;
+  categories are not keywords
+## S142
+- title: Fake and misleading content, fake engagement, incentivised reviews
+- publisher: Google Maps contribution policy
+- url: https://support.google.com/contributionpolicy/answer/7400114
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: reviews must reflect a genuine experience; incentives for a review,
+  or to change or remove one, are not allowed
+## S143
+- title: Language plural rules (Arabic)
+- publisher: Unicode CLDR
+- url: https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Arabic cardinal categories zero, one, two, few (3 to 10), many (11
+  to 99), other (100 and over); five of six differ from English
+## S144
+- title: Unicode Bidirectional Algorithm basics
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/articles/inline-bidi-markup/uba-basics
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: numbers are weak, run left to right inside right-to-left text;
+  adjacent runs and Latin names beside numbers need isolating

@@ -20,8 +20,12 @@ the copywriter's craft and points to the home for the rest.
    selling to consumers, assume Arabic is needed and confirm with
    counsel.
 3. Many audiences are multilingual (Hindi, Urdu, Tagalog, Russian,
-   Chinese). Ask the strategist whether the plan includes them; this
-   pack does not cover those languages.
+   Chinese). Ask the strategist whether the plan includes them. This
+   pack writes and checks English and Arabic only. Outside-language
+   rule: write no Urdu, Hindi or other language for publication
+   without a native reader's check; brief the reader with the
+   English facts, the register and what to return, and cost the check
+   in the budget ([micro budget](playbooks/micro-budget-business.md)).
 4. Bilingual layouts: Arabic leads on Arabic-led accounts; each
    language has its own block and CTA. Allow for Arabic's greater
    width [S69].

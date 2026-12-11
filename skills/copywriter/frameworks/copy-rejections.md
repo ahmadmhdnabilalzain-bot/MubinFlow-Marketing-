@@ -56,6 +56,29 @@ file in `compliance`.
 **Paid voice shown as neutral.** An owner or investor quoted like a
 customer. Disclose the link in the same line [S102].
 
+**Spec work passed off as run work.** A demo spot, a case film or an
+entry that never ran, or that was changed after airing, entered or
+shown as live work. Award rules require the work to be submitted
+exactly as published on a real paying contract and brief, with proof of
+impact for each claim [S139][S140]. Replace with the unaired piece
+labelled "concept, not run" and no results.
+
+**A real person's grief used as a hook.** A victim's or family's real
+voice or case without informed written consent and the client's
+release. Replace with a trained actor, labelled as a dramatisation,
+and offer the consent route only through the client's care team
+([radio copy](../playbooks/radio-copy.md)).
+
+**Fake reviews and review rewards.** Reviews written for the business,
+or offered a discount or gift for posting or removing one. Google
+bars incentives and fake engagement [S142]. Replace with a QR card and
+a plain request to real customers
+([micro budget](../playbooks/micro-budget-business.md)).
+
+**Copy in a language no one has checked.** Urdu, Hindi or any language
+outside the checked set, written "because you are clever". Replace with
+English and Arabic and a paid native check.
+
 ## Failure modes
 
 - A refusal with no replacement, so the client writes it themselves.
