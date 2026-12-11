@@ -37,6 +37,9 @@ A route is a way of reaching an idea, not a style.
    drawn in minutes, filled black, with a one-line label. No colour,
    no polish, no font hunting. Done when 30 or more exist and each
    route has six or more.
+   Of the thirty, at least ten come from the six methods in
+   beyond-the-literal. Done when ten or more are labelled with a
+   method.
 3. Add the Arabic at the start, not the end. On each thumbnail
    that carries a name, draw the Arabic name too, as a quick shape, so
    no idea is one that only works in Latin. Done when the Arabic
@@ -56,9 +59,12 @@ A route is a way of reaching an idea, not a style.
      order, without one looking added?
    - Own-it test: can the client's staff say in one sentence why it
      is theirs? If not, it is a decoration.
+   - Literal test: is the idea only the product drawn? If so, strike
+     it (see beyond-the-literal).
    Done when every strike has its test written beside it.
 6. Cut to three. Keep the three that survive most tests and differ
-   in idea. If more than three survive, merge groups that say the
+   in idea, and at least one from the non-literal family. If more
+   than three survive, merge groups that say the
    same thing, then keep those with the most distinct ideas. If fewer
    than three survive, go back to step 2 with a new route, once.
 7. Write the reason for each of the three, three sentences: the idea,

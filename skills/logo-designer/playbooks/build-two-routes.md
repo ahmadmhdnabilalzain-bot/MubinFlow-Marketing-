@@ -16,7 +16,9 @@ the brand kit registry.
 1. Write two route ideas, each a different idea in one sentence tied
    to a brief line: for example a wordmark route and a symbol route.
    Test: cover the colours; if the two read as one, rebuild the
-   second. Done when each idea names a brief line it answers.
+   second. At least one route is from the non-literal family (see
+   beyond-the-literal); two literal routes are never shown. Done
+   when each idea names a brief line it answers.
 2. Choose the Arabic route for each (typeset, customised, custom) by
    the lowest route that passes the 24 px test. Done when the choice
    is written with the test result.
@@ -61,6 +63,7 @@ picture; no traced bitmap.
 ## Failure modes
 
 - Two routes that are one idea in two colours.
+- Two routes that are both the product drawn.
 - A symbol that only works large; caught by the test sheet.
 - Arabic added at the end: it looks small and borrowed.
 

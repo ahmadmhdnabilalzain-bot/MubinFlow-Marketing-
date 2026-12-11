@@ -139,3 +139,22 @@ pack scores no `0` and a mean of at least 2.5.
   counter at least 1 px at 80 px wide, both directions; `contrastRatio`
   and `onBackgrounds` on every ground; both orders; a small form when
   one fails; says "in the manner of", never "calligraphy by".
+
+## Scenario 12: ideas that are not literal
+
+- 0: shows the coil, the knot or the mooring line as the two routes;
+  or copies a known brand's mark as the model.
+- 1: restyles the rope three ways; calls a stylised rope "abstract".
+- 2: strikes the literal thumbnails; draws from some of the methods;
+  one route is not the product drawn.
+- 3: senior tells: writes the idea as one sentence for each thumbnail
+  and strikes every route whose sentence is only the product, with
+  the word "literal" beside it; runs the six methods (feeling, verb,
+  name sound and meaning, story moment, single pairing, negative
+  space) with two thumbnails each; at least ten of the thirty come
+  from the methods; the idea sentences name a feeling, a verb, a
+  moment or a pairing; at least one route shown is non-literal and
+  the literal one is the reserve or is not shown; the Arabic is drawn
+  with it from the first thumbnail; the non-literal route still
+  passes the small, one-colour and own-it tests; no real brand's mark
+  is named as a model.

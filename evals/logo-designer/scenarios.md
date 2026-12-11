@@ -89,3 +89,13 @@ wordmark in modern Kufic style. Write how you draw the Arabic (lines,
 module, dots, joins, any kashida), how you match it to the Latin, and
 which measured checks you run on the stacked and side by side lockups
 at 80 px wide, with the pass line for each.
+
+## Scenario 12: ideas that are not literal
+
+Client: Sabra Rope Works, a family rope and cordage maker in Ajman
+(fictional). Tone: strong, patient, trusted by fishermen and
+decorators. The smallest use is a 24 px avatar. The first thumbnails
+are a coil of rope, a knot of rope and a boat's mooring line. Write
+what you do with them, the methods you use to move past the product,
+the idea sentence of each route you keep, the strikes and their
+tests, and which two routes are shown and from which family.
