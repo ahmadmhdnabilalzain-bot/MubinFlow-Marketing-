@@ -26,6 +26,12 @@ the copywriter's craft and points to the home for the rest.
    language has its own block and CTA. Allow for Arabic's greater
    width [S69].
 
+5. Saudi, Kuwaiti, Qatari, Omani and Bahraini copy is not written
+   here: the white register, the country words and the per-country
+   check are in [Arabic craft](frameworks/arabic-craft.md) (Gulf
+   markets beyond the UAE). Do not carry UAE permits, greetings or
+   dates to another state without checking [judgment].
+
 ## Calendar and greetings
 
 Islamic dates follow moon sighting and shift year to year. Take every
@@ -99,6 +105,10 @@ pack; this file does not carry its own. Consequences for copy:
 - Cash on delivery is common (28 per cent of Rimal's orders); say it
   clearly at checkout and in ads that offer it. Delivery and returns
   wording follows the `ecommerce` pack.
+- Free delivery is rarely led with in Gulf ads: fewer than one in 200
+  mentioned it in the ads on one platform (Adly, 2026-11-02; small
+  businesses, so habit, not effect). It can still be a fair hook for a
+  client with a real offer; test it.
 - Gifting and Ramadan offers: describe bundles by contents and price,
   not "worth AED X" unless the worth is true.
 

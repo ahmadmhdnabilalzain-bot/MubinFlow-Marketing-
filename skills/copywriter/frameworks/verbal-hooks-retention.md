@@ -193,7 +193,22 @@ rule above applies.
    seconds; US, sample not shown, so use as direction [S111]. A
    proverb as an opener must pass the attested-usage check; Arabic
    lines in this file are marked for it.
-5. In Ramadan evening viewing and buying rise; the Social Media
+5. **Arabic hook patterns for the first seconds** [judgment], each
+   `[AU pending]` until checked. Write the hook for the Arabic ear
+   first; never translate the English line.
+   - *A fact in a pair*: two verbs of equal weight and one fact,
+     "نحمّص ونوصّل" (we roast and we deliver).
+   - *A known form turned*: a greeting or saying the audience knows,
+     twisted in the same beat; needs a Gulf native writer and a source
+     for the form.
+   - *The question as people ask it*: spoken, in the white register
+     ("بارد من جديد؟"), not a written-style question.
+   - *A ritual first*: the picture or line starts on the habit (the
+     first cup, the gathering), then the claim.
+   Say the line aloud: it must end inside the hook window, and the
+   muted read must still work on screen. Pairing and rhythm are in
+   [Arabic craft](arabic-craft.md).
+6. In Ramadan evening viewing and buying rise; the Social Media
    Manager chooses the time ([seasonal copy](../playbooks/seasonal-copy.md)).
 
 ## Who does the in-person part

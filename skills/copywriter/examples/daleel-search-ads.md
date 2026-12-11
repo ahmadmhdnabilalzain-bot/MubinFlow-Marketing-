@@ -81,6 +81,7 @@
   limits as for the English ad; the rule for counting Arabic is read in
   `platform-specs` and checked in the ad preview; no pinning.
 - Language: ar.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: 6 headlines, counts in brackets, with an English gloss:
   1. صيانة تكييف في أبوظبي (21), "AC maintenance in Abu Dhabi"
   2. فني يتصل بك قبل الوصول (22), "The technician calls before arriving"
@@ -105,6 +106,8 @@
 ## Attention case
 
 The case is in the `creative-brief`; each row adds the hook as written.
+
+Every Arabic hook below is `[AU pending]` (4cx).
 
 - `dal_c0412_rsa_en_v1`, `dal_c0412_rsa_ar_v1`
   - Case of: `creative-brief` v1.

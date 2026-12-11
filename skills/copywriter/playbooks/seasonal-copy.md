@@ -26,7 +26,9 @@ working week and tone-and-imagery page
 2. **Choose the greeting and the register.** Ramadan: "Ramadan
    Kareem" or "Ramadan Mubarak" [S77]; Eid: "Eid Mubarak", "كل عام
    وأنتم بخير"; National Day: "Eid Al Etihad" is the official name.
-   Never "Happy Ramadan". Pick one greeting per brand and keep it
+   Never "Happy Ramadan": Ramadan is a month of observance, not a
+   party, so the standard greetings wish blessing and generosity
+   instead [judgment]. Pick one greeting per brand and keep it
    across the season. Done when the voice guide or the client has
    approved the greeting.
 3. **Find the occasion's job** (one per asset):
@@ -34,12 +36,19 @@ working week and tone-and-imagery page
      Offers speak about family, sharing and the evening meal, not
      about pressure. Start messaging before day one; TikTok's Ramadan
      guidance says to show up early (`culture.md` in the market pack).
+   - *Pace*: a split by market, not a rule. Think with Google (2022,
+     second-hand via a search summary, page not re-read) reports KSA
+     and Egypt favouring fast, upbeat Ramadan ads and the UAE split
+     between that and slow, relaxed; test the pace per client.
    - *Eid*: gifting, family, travel, thanks. Honest cut-off dates for
      delivery, set from the confirmed date.
    - *National Day*: pride, thanks, belonging. Keep the voice proud
      and respectful; national symbols follow the compliance rule
      (the flag, the emblem and a ruler's portrait are not sales
-     props; see `media-content-standards.md` in the compliance pack).
+     props; see `media-content-standards.md` in the compliance pack). A
+     request for a flag on a product or a sales post goes in plain
+     text to the Account Manager with a note for the compliance pack,
+     not only to "the client's counsel".
    - *Commemoration Day (30 November)*: no offers, no promotion; a
      short, quiet message or silence [judgment].
    - *Flag Day (3 November)*: a content moment, not a day off.
@@ -76,8 +85,10 @@ working week and tone-and-imagery page
 9. **Plan the quiet days.** On Commemoration Day or a day of national
    mourning, pause scheduled promotional posts; the Social Media
    Manager holds the pause switch, you list which assets are
-   promotional. Done when each scheduled asset is marked promotional
-   or not.
+   promotional. Write the list for the manager: one row per scheduled
+   asset (id, date, platform, promotional yes or no, action: pause,
+   keep or rewrite as a quiet message). Done when each scheduled asset
+   in the window is on the list.
 
 ## Decision points
 

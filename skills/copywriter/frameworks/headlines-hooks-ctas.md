@@ -41,6 +41,13 @@ a question" does not always point the right way [S122][S123].
 - **Contrast**: "Roasted Monday. At your door by Thursday."
 - **News or date**: new item, deadline, season. Needs a true date.
 
+Arabic headlines and hooks are written for Arabic, not carried over
+from the English: start from the customer's Arabic words, use a pair or
+a known form where it fits, and ask whether the line would exist if the
+English did not. The patterns are in [hooks](verbal-hooks-retention.md)
+(UAE and Arabic points) and the craft in [Arabic craft](arabic-craft.md).
+A word-for-word copy of the English hook fails the Arabic review.
+
 Avoid: cleverness the reader must decode; puns in Arabic that depend on
 an English sound; questions with an obvious "no".
 

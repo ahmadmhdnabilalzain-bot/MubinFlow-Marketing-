@@ -24,6 +24,16 @@ written in the deliverable with the reason it stands.
       hold its proof; no hook is a generality or promises reach.
 - [ ] Nothing is invented to earn a stop: no fact, figure, scarcity or
       testimonial.
+- [ ] Each asset's case row is filled field by field, never left as a
+      template: hook type (question, result plus time, number,
+      objection, contrast, identity, news; see
+      [hooks](../frameworks/verbal-hooks-retention.md)), the reason to
+      stop, the origin (the voice-of-customer row or the rival
+      pattern, with date), the action asked (save, comment, link in
+      bio), and the claims rows. Where research holds no finding, the
+      row says "no finding found" and the date.
+- [ ] A caption's first line carries the lead phrase or the reason to
+      stop, never only the trade ("we are proud to...").
 
 ## Facts and claims
 

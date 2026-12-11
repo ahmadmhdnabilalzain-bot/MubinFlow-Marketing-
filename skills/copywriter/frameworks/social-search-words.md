@@ -111,6 +111,14 @@ Media Manager owns the plan and the posting.
 - **Google Search Console** (via the SEO Specialist): queries that
   bring a video watch page; the agent reads an export, not the tool.
 
+## What was not found
+
+Instagram and TikTok do not publish the full inputs their search
+ranking uses, and I found no source that confirms them. Words in
+caption, on-screen text, speech and subtitles are the places the
+platforms say they read; "more findable" is the strongest honest
+claim, never "will rank". Say so in the deliverable, with the date.
+
 ## Failure modes
 
 - A hashtag wall in place of a first line.
@@ -128,11 +136,15 @@ reviews: "pour over coffee at home". Support: "how much coffee per cup".
 - Spoken, first ten seconds: "Pour over coffee at home takes three
   things: ..."
 - On-screen, first two seconds: "Pour over at home".
-- Caption first line: "How much coffee for a pour over? 15 grams to
-  250 ml, then adjust." (a brewing ratio from Layla's guide, logged)
+- Caption first line carries the lead phrase: "Pour over coffee at
+  home: 15 grams to 250 ml, then adjust." (a brewing ratio from
+  Layla's guide, logged). The question form moves to the second line.
 - Alt text and description: "Pour over coffee at home: dose, water,
-  timing" in English; the Arabic post carries "قهوة مقطّرة في البيت"
-  as its own lead phrase only if autocomplete returned it.
-- Tags: #pouroverathome #roastedindubai #قهوة_مختصة (each tested).
+  timing" in English; the Arabic post carries its own lead phrase,
+  typed as searchers type it (no vowel marks), only if autocomplete
+  returned it. «قهوة مقطّرة» may read as distilled, not poured, so the
+  Arabic Editor and the gulf reader choose the term `[AU pending]`.
+- Tags: #roastedindubai #homebrew #قهوة_مختصة (each tested; none
+  repeats the lead phrase joined together).
 - Deliverable row: lead phrase, source "customer review 14 Nov",
   placed in five of five places.

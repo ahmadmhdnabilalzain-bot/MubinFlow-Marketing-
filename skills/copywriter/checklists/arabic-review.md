@@ -18,6 +18,15 @@ attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
 - [ ] For a service for women, every line to her is feminine and
       carries a form that shows (a verb or address word).
 - [ ] Arabic punctuation (، ؛ ؟) used inside Arabic text.
+- [ ] Every Arabic line, including each headline, body line, button,
+      error and confirmation, carries `[AU pending]` or its checked
+      result; no Arabic line is left unmarked.
+- [ ] A line meant to be gender-neutral is searched for hidden ـك
+      forms (بك، موعدك، بشرتك، نتصل بك، احجز... ـك) and for
+      masculine imperatives (احصل، أدخل، اختر); each hit is either
+      rewritten as a noun or impersonal form, or kept as a stated
+      masculine address. See [address and gender](
+      ../frameworks/arabic-address-gender.md). `[AU pending]`
 
 ## Numbers, names and direction
 
