@@ -14,6 +14,8 @@ export interface JudgeOptions {
   locales?: Locale[];
   viewports?: Viewport["name"][];
   chromium?: string;
+  /** Extra browser arguments, e.g. to enable WebGPU. */
+  chromiumArgs?: string[];
   /** Query parameter that switches language; default "lang". */
   langParam?: string;
   frames?: number;
@@ -29,6 +31,8 @@ export interface Numbers {
   fpsMean: number; fpsMin: number; fpsP5: number; frames: number;
   lcpMs: number | null; cls: number; totalBytes: number;
   requests: number; glBytes: number; glContexts: number;
+  /** WebGPU buffer and texture bytes created, an estimate. */
+  gpuBytes: number; gpuBuffers: number; gpuTextures: number;
   consoleErrors: string[];
   /** Interaction to Next Paint: worst and 75th percentile, in ms.
    *  0 means every interaction was under the 16 ms event threshold;

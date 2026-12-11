@@ -1,6 +1,7 @@
 export { judge } from "./judge";
 export { sheet, HEADINGS } from "./sheet";
 export { fpsFrom, percentile } from "./stats";
+export { splitArgs } from "./browser";
 export { serve } from "./server";
 export { inpFrom } from "./inp";
 export { pageUrl } from "./run";

@@ -17,7 +17,7 @@ export async function judge(o: JudgeOptions): Promise<Pack> {
   await mkdir(o.out, { recursive: true });
   const srv: Served | null = o.dir ? await serve(o.dir) : null;
   const base = srv?.url ?? (o.url as string);
-  const b = await launch(o.chromium);
+  const b = await launch(o.chromium, o.chromiumArgs);
   try {
     const want = o.viewports ?? ["desktop", "phone"];
     const runs = [], throttled = [];

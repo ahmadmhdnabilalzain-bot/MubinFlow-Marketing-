@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // site-judge <build-dir|local-url> [--out dir] [--no-video]
 //   [--frames n] [--pages / /services ...] [--ar-path /ar]
-//   [--no-throttle]
+//   [--no-throttle] [--chromium-args "<args>"]
+import { splitArgs } from "./browser";
 import { judge } from "./judge";
 import { fromCaller } from "./paths";
 
 const a = process.argv.slice(2);
-const VALUE = ["--out", "--frames", "--ar-path"];
+const VALUE = ["--out", "--frames", "--ar-path", "--chromium-args"];
 const flag = (n: string) => a.indexOf(n) >= 0
   ? a[a.indexOf(n) + 1] : undefined;
 /** Paths after --pages, up to the next flag. */
@@ -33,6 +34,8 @@ if (!target) {
 const isUrl = /^https?:/.test(target);
 const frames = flag("--frames");
 const arPath = flag("--ar-path");
+const chromiumArgs = splitArgs(flag("--chromium-args")
+  ?? process.env.SITE_JUDGE_CHROMIUM_ARGS);
 const pack = await judge({
   ...(isUrl ? { url: target } : { dir: fromCaller(target) }),
   out: fromCaller(flag("--out") ?? ".cache/judgement"),
@@ -41,6 +44,7 @@ const pack = await judge({
   ...(frames ? { frames: Number(frames) } : {}),
   ...(pages ? { pages } : {}),
   ...(arPath ? { arPath } : {}),
+  ...(chromiumArgs.length > 0 ? { chromiumArgs } : {}),
 });
 console.log(`judged ${pack.runs.length} runs, ${pack.throttled.length} `
   + `throttled; sheet: ${pack.source}`);
