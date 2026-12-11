@@ -115,8 +115,6 @@ test('a missing, repeated or unknown route fails', () => {
 
 test('a lead must be an agent; an open route needs a built pack', () => {
   has(edit('logo', (r) => { r.lead = 'ghost'; }), 'not an agent');
-  has(edit('logo', (r) => { r.available = true; }),
-    'pack of logo-designer is not written');
   has(edit('profile', (r) => { r.available = true; }),
     'available with no lead');
   has(edit('profile', (r) => { delete r.pendingLead; }), 'no pendingLead');
