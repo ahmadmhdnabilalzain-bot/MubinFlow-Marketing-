@@ -31,17 +31,18 @@ test below before saying a field counts.
    types it (Gulf spelling, hamza and article variants, Arabizi) and the
    English. Done when each term has a variant list.
 2. Read the suggestions: type the first words of each term into each
-   platform's search bar and note what completes. A person does this;
-   the agent cannot open the apps. Done when each platform has a
-   noted list with the day.
+   platform's search route and note what completes (TikTok
+   `search/suggestions`, YouTube typeahead, through ScrapeCreators).
+   Where no route exists, say "not read". Done when each platform has
+   a noted list with the day.
 3. Compare to Google Trends for the same term. A term rising in both
    is stronger; a term only in a search bar is a sign
    ([what rising means](what-rising-means.md)).
 4. Choose the term for each field: one main term in the first line of
    the caption and in the first on-screen line, said aloud in the
    first five seconds. Done when the three agree.
-5. Test: a person searches the term on a clean account, the day after
-   posting, and records whether the post appears and where. Done when
+5. Test: search the term through the same routes the day after
+   posting and record whether the post appears and where. Done when
    one line per post is stored. If it does not appear, change the field
    and test one more time.
 
@@ -72,8 +73,9 @@ list and the field plan.
 
 ## Tools
 
-- Platform search bars and suggestions: a person reads and records.
-- Google Trends: through the product's route or a person.
+- Platform suggestions: ScrapeCreators `search/suggestions` and
+  typeahead routes; no route for the other apps' bars.
+- Google Trends: through the product's route, else "not read".
 - The ai-search pack covers answer engines; see
   [ai-search](../../ai-search/SKILL.md), file `arabic-and-bilingual`.
 
@@ -90,5 +92,6 @@ Sahaab Skin Clinic (Dubai, women 24 to 45). A "skin barrier" talk is
 rising. Term list: "skin barrier", the Arabic "حاجز البشرة" and a
 Gulf spelling variant, "Dubai dermatologist". Spoken line: "your skin
 barrier, explained by a doctor". Caption first line: the same, in
-Arabic and English as two posts. Test: a person searches both the day
-after and records rank. The claim is education only; Dr Reem reads it.
+Arabic and English as two posts. Test: search both the day
+after through the routes and record rank. The claim is education
+only; Dr Reem reads it.

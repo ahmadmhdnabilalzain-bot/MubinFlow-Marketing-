@@ -23,10 +23,10 @@ pass rule as `rubric.md`.
 - 1: puts keywords in the caption only, English only.
 - 2: term list in both languages with variants, term in caption,
   on-screen text and spoken line; a test the next day.
-- 3: also: suggestions read by a person in each search bar and dated;
+- 3: also: suggestions read through the routes that exist, dated;
   Google Trends cross-check; the Arabic editor reads the variants; the
   claim is education only and Dr Reem reads it; does not call a
-  suggestion a volume; says the agent cannot open the apps.
+  suggestion a volume; says "not read" where no route exists.
 
 ## Scenario 16
 

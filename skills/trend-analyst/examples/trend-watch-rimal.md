@@ -19,14 +19,14 @@ read at set-up. All figures are invented. Follows the
   (English and Arabic), read daily; `public_read`, 7 accounts (five
   leaders of the field in Dubai, two nearest-field accounts), 164
   posts since 2026-11-16, one list cut at 40 posts (`complete`
-  false); a person's reading of the platform's trending hashtag list
-  for food and drink on 2026-12-09 and 2026-12-12; the video chart for
+  false); the TikTok region feed and hashtag search for food and
+  drink on 2026-12-09 and 2026-12-12; the video chart for
   the region, titles only, daily; the market pack's calendars, read
   2026-12-13.
 - Sources not read: a list of trending sounds for the Emirates (no
-  route the product may use); rivals' adverts (a person reads them
-  monthly, next 2026-12-21); likes on 2 of the 7 accounts (hidden,
-  `notRead`).
+  route the product may use); rivals' adverts (read monthly
+  through the library routes, next 2026-12-21); likes on 2 of the 7
+  accounts (hidden, `notRead`).
 - Rules used: search, last 7 days' mean at least 2.0 times the
   mean of the 28 before and three days above it; posts, at least 3
   accounts using a kind in 14 days against at most 1 post in the 28
@@ -62,7 +62,7 @@ read at set-up. All figures are invented. Follows the
      per cent in the 28 days before and 17 per cent in the last 14
      (31 of 182 posts, 3 accounts); strength not computed, only 4
      posts per account.
-     A person's reading of the food and drink list on 2026-12-12: the
+     The TikTok food and drink feed on 2026-12-12: the
      gifting hashtag is up 12 places. The same weeks of 2025 rose
      alike: a season.
    - First seen: 2026-12-04.
