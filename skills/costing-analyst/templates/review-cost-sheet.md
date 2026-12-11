@@ -20,6 +20,10 @@ moves the price sits in this block.
 Rate-card date; USD to AED rate and its date and source.
 
 ## Lines
+Films: delivered seconds, shot classes and ratios, generated
+seconds; a first-pass line and a coverage line. Renders: frames,
+seconds a frame, hours, allowance. Resizes: one line each, or "none
+paid". Rivals' films read once: one monthly line.
 One line per call group: what, quantity x unit price (x 1 / 0.9 on
 generations),
 USD, provider and model, date read, source id, tags. Claude lines
@@ -35,7 +39,7 @@ Price if every post is a picture; as assumed; if every post is a film.
 
 ## Apart, at cost, not multiplied
 Ad spend; permits; third-party licences; printing: each a figure with
-its quote or "none". Never inside the total.
+its quote, its date and validity, or "none". Never inside the total.
 
 ## Unverified and assumptions
 Every `[unverified]` rate and each assumption (90% pass rate, mix,

@@ -41,6 +41,9 @@ Times five: AED 2,199.40. Selling price, rounded up to AED 10:
 
 ## Unverified and assumptions
 - No `[unverified]` rate on this sheet.
+- Film basis: first-pass line only (one take a shot); a plan
+  with stated shot classes adds the coverage line
+  ([coverage](../frameworks/coverage-and-film-seconds.md)).
 - Assumptions: 90% first-time pass rate (owner); the mix; 200
   research requests; 10 active clients; 3 characters
   a token; a 20-second film is 4 shots of 5 seconds.

@@ -16,6 +16,12 @@ Nothing. The sheet and the x 5 price exclude VAT; the proposal adds
 it once, on the net. Never put VAT on a sheet line, on an apart line
 at cost, or twice.
 
+## A client's gross budget
+VAT inside a stated budget is backed out before pricing: net =
+gross / 1.05, floored to the fil; the price must land at or under
+the net, rounded down to AED 10 for the ceiling
+([reverse costing](reverse-costing-and-vat.md)).
+
 ## Rate and registration
 The UAE standard rate is 5% [S13]. A client below the registration
 threshold may not charge VAT; that is the client's tax position, so

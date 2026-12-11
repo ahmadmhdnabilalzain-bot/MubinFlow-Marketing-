@@ -10,6 +10,10 @@
   read runs and the voice tracks; Arabic text takes more tokens
   [unverified]. A single-language package prices lower, and that is
   a package change, not a discount.
+- **Arabic briefs**: figures may be Arabic-Indic digits and the
+  thousands mark ٬; read them as written and write the client line
+  in the client's digits ([Arabic line](
+  frameworks/arabic-client-line.md)).
 - **Permits and licences**: filming, media and music permissions are
   authority or supplier costs, listed apart at cost
   ([apart](frameworks/pass-through-lines.md)). See the

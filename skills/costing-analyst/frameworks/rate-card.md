@@ -23,6 +23,17 @@ size, never 4K without a written brief (4dc).
 - Other models, per second [S2]: Seedance 2.0 0.0804 (from); Kling
   4.0 0.1257 (from); Genjutsu 0.154; reference only.
 - Failed and moderated requests are not charged [S11].
+- Seconds billed are seconds generated: a film's takes and the first-
+  pass allowance are counted before this rate is applied
+  ([coverage](coverage-and-film-seconds.md)).
+- 4K video, Seedance 2.5: not published; tiers stop at 1080p
+  [S12]. Priced only on a written client ask for YouTube, at 4 x
+  0.6518 = USD 2.6072 a second `[unverified]`, 2026-12-11
+  ([resolution](resolution-and-resizes.md)).
+- Video outpaint or landscape extension of a finished master: no
+  rate is published; the edit and extend endpoints keep the source
+  framing [S19]. Priced per output second at 0.6518 `[unverified]`,
+  x 1 / 0.9, 2026-12-11.
 
 ## Higgsfield pictures: GPT Image 2.6
 - Not in the API catalogue [S2]. Quoted in credits: 2 credits for a 2K
@@ -48,6 +59,11 @@ size, never 4K without a written brief (4dc).
 - Music per minute USD 0.15; sound effects per minute 0.12 [S4].
   Music is priced by the minute generated, prorated by the second.
 
+## Rivals' films read once
+- A read is Gemini 4 Carbon on the film at 100 tokens a second plus
+  1,115 tokens of method in, 988 out: USD 0.042 for 45 seconds, plus
+  one ScrapeCreators credit, USD 0.0019, 2026-12-11 [S5][S8].
+
 ## ScrapeCreators (called directly)
 - 25,000 credits for USD 47 = USD 0.00188 a credit, 2026-12-10 [S8].
 
@@ -56,6 +72,9 @@ size, never 4K without a written brief (4dc).
   RTX 4090 0.89; A40 0.59; RTX 5090 1.39.
 - Render cost = frames x seconds a frame / 3,600 x price an hour;
   seconds a frame come from [Blender](../../blender/SKILL.md).
+- Billing is by the second from machine start to stop, boot and
+  cold start included [S20][S21]; 20% boot and upload allowance
+  [judgment] ([GPU lines](gpu-render-lines.md)). No 1 / 0.9.
 
 ## Cloudflare relays and hosting
 - Workers Paid plan USD 5 a month for the account; 10 million

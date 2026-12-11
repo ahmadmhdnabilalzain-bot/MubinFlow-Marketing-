@@ -18,6 +18,12 @@ dirhams excluding VAT.
 4. VAT is added by the Managing Director's proposal, never in the
    cost sheet; the sheet is excluding VAT.
 
+## Over several months
+Round once a month, on that month's sheet. The package figure is
+the sum of the monthly prices; a single sheet rounded once over the
+summed cost can differ by up to AED 10 a month and is shown only as a
+note ([multi-month](../playbooks/cost-a-multi-month-package.md)).
+
 ## Worked
 USD 119.78 x 3.6725 = AED 439.88. x 5 = 2,199.40. Rounded up:
 AED 2,200.
