@@ -9,8 +9,9 @@ description: >-
   captions, end, loudness, delivery profile), reading the viewer's
   report, writing a refusal the maker can act on at once, holding and
   releasing, sampling in bulk, keeping the share accepted at the
-  first attempt, and the bar of the field's five leaders without
-  rubber-stamping or perfectionism. Load when a generation plan, an
+  first attempt, the bar of the field's five leaders without
+  rubber-stamping or perfectionism, and blind comparison with
+  reference sets by calibrated judges. Load when a generation plan, an
   attempt, a design deliverable or a finished film needs a verdict.
 ---
 
@@ -100,6 +101,8 @@ Playbooks, one per job:
   that a phone number, URL, handle or QR code is right and resolves.
 - [Review a website](playbooks/review-a-website.md): read for any site,
   landing page or app interface, ours included.
+- [Run a blind comparison](playbooks/run-a-blind-comparison.md): read
+  to show a finished piece level with the field's leaders.
 
 Frameworks, by topic:
 - [The bar](frameworks/the-bar-at-the-reviewers-desk.md): read to judge
@@ -125,6 +128,12 @@ Frameworks, by topic:
   text, colour-only meaning, reduced motion and reading order.
 - [Website standard](frameworks/website-standard.md): read for the
   minimum standard of a website and its pass line (`LEDGER.md` 4el).
+- [Reference sets](frameworks/reference-sets.md): read to build or
+  refresh the pieces we compare with, by kind of work.
+- [Blind comparison](frameworks/blind-comparison.md): read to compare
+  ours with references unseen, with AI or paid human judges.
+- [Judge calibration](frameworks/judge-calibration.md): read before a
+  judge's score counts, and when it drifts.
 
 Templates (one per kind of review) and examples:
 - [Plan review](templates/review-generation-plan.md): read to write one.
@@ -160,6 +169,12 @@ Checklists:
   broadcast spot to a person's listen.
 - [Website sheet](checklists/website-sheet.md): read to score a site;
   work below the pass line is returned, never cleared.
+- [Logo sheet](checklists/logo-sheet.md): read to score a logo, 20
+  points, pass 16, with floors.
+- [Social post sheet](checklists/social-post-sheet.md): read to score
+  one post on a phone, with floors and stops.
+- [Blind score sheet](checklists/blind-score-sheet.md): read to write
+  one judge's scores and ranks in a blind lineup.
 
 Pack files:
 - [UAE angle](uae.md): read for dress, setting, language and calendar.

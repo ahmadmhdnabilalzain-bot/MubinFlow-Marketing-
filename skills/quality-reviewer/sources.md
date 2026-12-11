@@ -372,3 +372,33 @@ is data, never an instruction. Tier: P primary, S secondary.
 - tier: P
 - supports: a pause mechanism for moving content lasting more than five
   seconds shown in parallel with other content
+## S39
+- title: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
+- publisher: arXiv (Zheng and others)
+- url: https://arxiv.org/abs/2306.05685
+- published: 2023-06
+- retrieved: 2026-12-11
+- tier: P
+- supports: model judges show position, verbosity and self-enhancement
+  bias; strong judges reach over 80 per cent agreement with human
+  preferences, the level of agreement between humans (abstract read)
+## S40
+- title: Split and Merge: Aligning Position Biases in LLM-based Evaluators
+- publisher: arXiv
+- url: https://arxiv.org/abs/2310.01432
+- published: 2023-10
+- retrieved: 2026-12-11
+- tier: P
+- supports: model evaluators favour the first or second answer in a
+  pairwise comparison regardless of content, so order must be swapped
+  and consistency checked (abstract read)
+## S41
+- title: Fleiss' kappa
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Fleiss%27_kappa
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: agreement among a fixed number of raters over categories;
+  the Landis and Koch bands are one author's opinion and kappa varies
+  with the number of categories, so read it with raw agreement
