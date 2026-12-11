@@ -17,7 +17,7 @@ const min = (ms: number) => Math.round(ms / 600) / 100;
 
 export function summarise(i: In) {
   const runs = i.counters.runs;
-  const end = Math.max(...runs.map((r) => r.end));
+  const end = runs.reduce((a, r) => Math.max(a, r.end), 0);
   const span = end - i.t0;
   const cal = new Map<string, number>();
   for (const r of runs) if (r.artifact === "content-calendar"
@@ -61,7 +61,7 @@ export function summarise(i: In) {
       p95: min(pct(toCal, 0.95)), max: min(Math.max(0, ...toCal)),
       min: min(Math.min(0, ...toCal)) },
     queueWaitSec: { p50: pct(waits, 0.5) / 1000, p95: pct(waits, 0.95)
-      / 1000, max: Math.max(...waits) / 1000 },
+      / 1000, max: waits.reduce((a, b) => Math.max(a, b), 0) / 1000 },
     byArtifact: Object.fromEntries([...by].sort((a, b) =>
       b[1].sec - a[1].sec).map(([k, v]) => [k, { runs: v.n,
       meanSec: Math.round(v.sec / v.n), maxSec: Math.round(v.max) }])),
@@ -74,7 +74,7 @@ export function summarise(i: In) {
     ticks: i.reports.length,
     store: { queries: i.db.n, p50Ms: Math.round(pct(i.db.ms, 0.5) * 10)
       / 10, p95Ms: Math.round(pct(i.db.ms, 0.95) * 10) / 10,
-    maxMs: Math.round(Math.max(...i.db.ms)), peakInFlight: i.db.peak,
+    maxMs: Math.round(i.db.ms.reduce((a, b) => Math.max(a, b), 0)), peakInFlight: i.db.peak,
     totalSec: Math.round(i.db.ms.reduce((a, b) => a + b, 0) / 1000),
     slowestKinds: [...i.db.byKind].sort((a, b) => b[1].ms - a[1].ms)
       .slice(0, 8).map(([k, v]) => ({ k, n: v.n, totalSec: Math.round(
