@@ -6,11 +6,12 @@ Pack `skills/sound-designer/`, evals `evals/sound-designer/`. Branch
 
 ## What was built
 
-- `SKILL.md` router; 13 playbooks; 10 frameworks; one template
+- `SKILL.md` router; 22 playbooks; 13 frameworks; one template
   (`sound-pass`); three examples (two `sound-pass` examples on Rimal
-  Roastery and Daleel Home Care, one set of worked decisions); two
-  checklists; `uae.md`; `tools.md`; `sources.md` with 16 sources.
-- Evals: 11 scenarios and a rubric.
+  Roastery and Daleel Home Care, one set of worked decisions); three
+  checklists; `uae.md`; `tools.md`; `sources.md` with 33 sources.
+- Evals: scenarios and a rubric, plus the bar set (`scenarios-bar.md`,
+  `rubric-bar.md`, `questions-bar.md`).
 
 ## Coverage map
 
@@ -39,10 +40,28 @@ Pack `skills/sound-designer/`, evals `evals/sound-designer/`. Branch
 
 ## Checks
 
-`node tools/check-lines.mjs` passes. `node tools/validate-pack.mjs` was
-run against a copy of the repository whose `org/` data had a row for the
-pack and the three new artifacts; every check passed there. Against the
-current `org/`, the pack is unknown until part R merges.
+
+## Round 58 finishing pass (2026-12-11)
+
+- Router: every file in the pack is linked from `SKILL.md` and no link
+  is dead (`validate-pack` router and links pass). No file was removed;
+  no newer file covers another.
+- Sources: all 33 are cited by a remaining file; none removed.
+- Matrix: `docs/standards/skill-matrix-sound-designer.md` is version 3,
+  with a "Taught in" field on each of the 19 rows. States are
+  unchanged: teaching is not proof.
+- Checks: `node tools/validate-pack.mjs skills/sound-designer` passes
+  (46 files, 33 sources); line length and tool tests are run with the
+  round. All content here was checked by automated readers; nothing in
+  this pack has been heard.
+- Person-checks left in the pack (findings, not rewritten):
+  `SKILL.md` lines 31 and 65 (phone and earphone listen, final listen
+  are a person's); `tools.md` 80; `checklists/voice-session-brief.md`
+  33; `playbooks/repair-dialogue.md` 49 and 67;
+  `playbooks/make-the-sound-pass.md` 70; `playbooks/radio-and-audio-spot.md`
+  90; `playbooks/stems-and-hand-off.md` 34; `examples/worked-decisions.md`
+  33. Review also lists the Arabic voice attestation in
+  `playbooks/native-listener-test.md`.
 
 ## What remains
 
