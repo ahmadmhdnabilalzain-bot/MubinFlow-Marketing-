@@ -41,7 +41,8 @@ to measure. Re-read the page before a figure that decides money.
 2. Ask for the fewest fields. On Places the highest field sets the
    price of the whole request (places-fields-and-skus.md).
 3. Price before running: estimate calls, SKU and free cap, and
-   state the figure in AED when a person must release it
+   state the figure in AED when the client must release it
+   (release level, LEDGER 4a)
    (places-cost-and-quota.md).
 4. Store only what the terms let you store: for Places, the place
    ID; for YouTube, nothing older than the refresh rule
@@ -70,10 +71,10 @@ the sample size and the figures' limits.
 - Alone: plan calls, estimate cost and quota, run free or
   within-free-cap calls the client's release already covers, read
   and interpret answers, write findings and hand-offs.
-- Prepared for a person to release: any call that will spend money
-  or more than a tenth of a day's YouTube quota; any figure
-  shown to a client with Google attribution; anything that stores
-  Places data beyond the place ID.
+- Prepared for the client to release (release level, LEDGER 4a): any
+  call that will spend money or more than a tenth of a day's YouTube
+  quota; any figure shown to a client with Google attribution;
+  anything that stores Places data beyond the place ID.
 - Never: put a key in an address, a log or a file; run a loop
   after an error; store Places names, addresses, ratings or
   reviews as a database; claim a use is within Google's terms.

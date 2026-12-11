@@ -54,8 +54,8 @@ Product detail: [Amazon Ads](amazon-ads.md), [noon ads](noon-ads.md),
 - Do not raise ad spend on a listing that has lost the featured offer,
   has stock under two weeks or has a rating under about 4.0. [judgment]
 - Stop spend on products with 20 clicks and no sale after checking
-  price and content. The channel's owner may stop it as a safe stop;
-  starting again is a release. [judgment]
+  price and content. The agent may stop it as a safe stop; starting
+  again is the client's release (release level, LEDGER 4a). [judgment]
 - noon dynamic up-and-down bidding doubles the bid in busy periods:
   set a ceiling so a sale peak does not blow the budget. [S25]
 

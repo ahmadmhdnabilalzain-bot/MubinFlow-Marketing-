@@ -41,8 +41,9 @@ Arabia](saudi-creator-licence.md), [Qatar](qatar.md),
    on file.
 2. Creator rule: licence or disclosure rule read from the sheet and
    the check built into contracts.
-3. Language: Arabic copy reviewed by a speaker of that market's
-   dialect.
+3. Language: Arabic copy passes the Arabic checks (OCR read-back,
+   shaping check, three-reader panel; LEDGER 4er) with that market's
+   dialect named.
 4. Calendar: holidays, weekend and Ramadan hours loaded.
 5. Channel: marketplace, delivery app or own store chosen
    ([Saudi channels](saudi-commerce.md)).

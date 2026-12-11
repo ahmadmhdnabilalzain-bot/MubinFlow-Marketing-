@@ -60,7 +60,9 @@ Oman. Oman has two overlapping regimes: read both.
   official page; Oman's National Day is commonly given as 20 November
   [unverified]. Check each year's royal decree before dating a launch.
 - Omani Arabic is Gulf Arabic with its own markers; white dialect for
-  national copy and an Omani reviewer for creator scripts [judgment].
+  national copy; creator scripts pass the Arabic checks
+  (OCR read-back, shaping check, three-reader panel; LEDGER 4er)
+  with Omani named as the market [judgment].
   Oman is the slowest-connected market in the group on the
   uae-market figures
   ([neighbouring markets](../uae-market/SKILL.md)).

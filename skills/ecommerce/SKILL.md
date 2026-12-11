@@ -36,10 +36,11 @@ calendar live in [uae-market](../uae-market/SKILL.md).
 
 ## Acting alone
 
-This pack gives practice, not permission. An agent drafts and signs
-off listings, feeds, price and promotion changes, store edits and
-message copy, then prepares them for a person's release; it makes
-none of them live alone. Inside a standing release (named limits,
+This pack gives practice, not permission. An agent drafts and checks
+listings, feeds, price and promotion changes, store edits and
+message copy (checked by automated readers), then prepares them for
+the client's release (release level, LEDGER 4a); it makes none of
+them live alone. Inside a standing release (named limits,
 owner, end date) it may apply the changes the release lists. It
 stops spend or a live automation it owns as a safe stop and logs it;
 starting again is a release. Replies to complaints, refunds, price

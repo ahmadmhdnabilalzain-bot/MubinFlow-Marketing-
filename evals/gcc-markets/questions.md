@@ -132,7 +132,8 @@ File: saudi-language.md
 Who owns a Saudi Arabic review before release, and what must the
 request name?
 
-Expected: The Arabic editor role; the target region.
+Expected: The Arabic editor role; the target region; then the OCR
+read-back, shaping check and three-reader panel (4er).
 File: saudi-language.md
 
 ### Q20

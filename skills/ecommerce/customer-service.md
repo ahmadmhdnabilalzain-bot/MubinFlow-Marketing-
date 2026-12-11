@@ -10,7 +10,8 @@ support or return handling for a store.
 - Targets (judgment, adjust to team size): first reply within 15
   minutes in business hours and within 2 hours outside; resolution
   within one business day for delivery questions and three for
-  returns; a human handover whenever the shopper asks. [judgment]
+  returns; a handover to the client's own staff whenever the shopper
+  asks. [judgment]
 - Publish hours and the channel list on the contact page, in the
   order confirmation and in the footer.
 
@@ -58,7 +59,8 @@ monthly: they are the fixes for the product, site and carrier.
 ## Handover and automation
 
 - Automation answers order status, delivery windows and policy
-  questions; a human takes complaints, damage and anything emotional.
+  questions; the client's own staff take complaints, damage and
+  anything emotional.
 - Do not use a bot to refuse a legal return right ([delivery and
   returns](delivery-returns.md)).
 - Keep an after-hours auto-reply stating when the team returns.
