@@ -51,7 +51,7 @@ encoder is small) but WebP is better left to a library.
 
 | Tool | Licence | Cost | Why wanted | Status |
 |---|---|---|---|---|
-| Ghostscript | GNU AGPL | free; paid licence price unpublished | CMYK, PDF/X-3 | owner |
+| Ghostscript | GNU AGPL | free; paid price unpublished | PDF/X-3 | owner |
 | Inkscape 1.4+ | GPL | free | EPS, CMYK PDF, AI import | owner |
 | resvg-js | MPL-2.0 | free | exact SVG to PNG | owner |
 | potrace | GPL-2.0 | free | tracing; not wanted (no tracing rule) | refuse |
@@ -70,8 +70,8 @@ call, as with Ghostscript.
 
 | Tool | Cost read | Does | Note |
 |---|---|---|---|
-| Illustrator | US$22.99 a month annual, $34.49 monthly (third party) | native .ai | owner |
-| Affinity | free; AI features need Canva Pro (about $120 a year) | opens AI, PSD, IDML | desktop app |
+| Illustrator | $22.99 a month annual, $34.49 monthly (3rd party) | .ai | owner |
+| Affinity | free; AI features need Canva Pro (~$120 a year) | AI, PSD, IDML | app |
 | Pantone Connect | prices conflict (see 04) | Pantone libraries | owner |
 | RAL Digital | not read | RAL RGB and Lab values | owner decision |
 | RAL fan deck | physical | binding colour | client or sign maker |
