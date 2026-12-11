@@ -26,6 +26,12 @@ read as "riches", so the creative director and `gulf-reader` confirm
 the register suits a tax adviser before the routes are shown; the
 back-translation and two dated Gulf sources are on the sheet.
 
+## Built and dropped
+
+- Built: the shared vertical, the plain monogram and a seal.
+- Dropped: the seal. It filled at 16 pixels and looked like every
+  other advisory firm's.
+
 ## Routes
 
 - Route A, the shared vertical: the stem of the Latin T and the Arabic
@@ -34,14 +40,14 @@ back-translation and two dated Gulf sources are on the sheet.
   high-contrast serif with Naskh matched by weight. Colours: navy
   #14284B on cream, contrast 14.1 to 1; gold #B58A2E for rules only
   (3.1 to 1 on cream, never for text); mono and reverse tested. Size
-  test: passes at 16 pixels with the dot placed apart, and at 32, 64,
-  512 and 2048. Mock-ups: proposal cover, email signature, glass door
+  test: passes at 16 pixels with the dot placed apart, and at 24, 32
+  and 80. Mock-ups: proposal cover, email signature, glass door
   vinyl. Weakest point: the vinyl maker's minimum line weight is not
   yet known.
 - Route B, the plain monogram: a "T" monogram in a square with the
   Arabic wordmark beside it. Cleaner, but more common. Colours: navy
   on cream, mono and reverse tested, contrast 14.1 to 1. Size test:
-  passes at 16, 32, 64, 512 and 2048 pixels. Mock-ups: LinkedIn
+  passes at 16, 24, 32 and 80 pixels. Mock-ups: LinkedIn
   avatar, invoice head. Weakest point: the monogram in a square is
   the look of many firms in the search.
 - Recommendation: route A. It is the only route that is not a

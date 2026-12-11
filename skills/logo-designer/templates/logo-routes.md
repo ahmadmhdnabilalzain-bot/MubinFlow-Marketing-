@@ -1,8 +1,8 @@
 # Template: logo-routes
 
 Artifact id `logo-routes`. Producer: Logo Designer. Sign-off: `creative-
-director`. Two or three concept routes, tested at size, for the client to
-choose from.
+director`. Three marks built, two shown, each on the test sheet, for the client
+to choose from.
 
 ```
 # Logo routes (`logo-routes`)
@@ -18,11 +18,16 @@ choose from.
 ## Search before drawing
 - What the category search found and what the routes avoid because of it
 
+## Built and dropped
+- The three marks built (names), the one dropped, and why
+
 ## Routes
-- Two or three routes; each: name, idea in one sentence, construction,
-  Arabic and Latin pairing, colours (hex, mono, reverse, contrast
-  ratio of at least 4.5 to 1), a size test at 16, 32, 64, 512 and 2048
-  pixels, two or three mock-ups, and the weakest point
+- The two shown routes, recommended first; each: name, idea in one
+  sentence, construction, Arabic and Latin pairing, colours (hex,
+  contrast ratio of at least 4.5 to 1), size tests at 16, 24, 32 and
+  80 pixels, the other test-sheet views (one colour, reversed,
+  blurred, shelf) each with whether it holds and a note, two or
+  three mock-ups, and the weakest point
 
 ## Choice
 - The route the client chose (or none yet), and whether the one

@@ -13,7 +13,10 @@ describe("logo-routes", () => {
   });
   it.each([
     ["one route", "body.routes", [good.body.routes[0]]],
-    ["four routes", "body.routes", Array(4).fill(good.body.routes[0])],
+    ["three routes shown", "body.routes",
+      [...good.body.routes, good.body.routes[0]]],
+    ["a dropped mark that is shown", "body.built.dropped", "Tamar stamp"],
+    ["two built marks", "body.built.names", ["Date and loaf", "Oven arch"]],
     ["a colour that is not hex", "body.routes.0.colours.hex.0", "brown"],
     ["a mark on its ground under 4.5", "body.routes.0.colours.contrastRatio",
       3.9],
@@ -22,10 +25,18 @@ describe("logo-routes", () => {
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });
+  it("a view of the test sheet is required", () => {
+    expect(path("body.routes.0.views.blurred", undefined))
+      .toBe("body.routes.0.views.blurred");
+  });
   it("every route is tested at every set size", () => {
     const sizes = good.body.routes[0].sizeTests.slice(1);
     expect(path("body.routes.0.sizeTests", sizes))
       .toBe("body.routes.0.sizeTests");
+  });
+  it("a shown route must have been built", () => {
+    const names = ["Date and loaf", "Moon", "Oven arch"];
+    expect(path("body.built.names", names)).toBe("body.routes");
   });
   it("route names differ", () => {
     expect(path("body.routes.1.name", good.body.routes[0].name))

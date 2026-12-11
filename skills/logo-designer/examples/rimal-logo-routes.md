@@ -61,6 +61,12 @@ dropped after its test sheet: at 24 px it read as an R alone, so
 the Arabic had become a caption. It stays in the file, not shown.
 Moves log: left "bean in a badge" by mining the Arabic name.
 
+## Built and dropped
+
+- Built: concepts 1, 8 and 9 (route A, route B and the dropped one).
+- Dropped: concept 8. At 24 pixels it read as an R alone, so the
+  Arabic had become a caption.
+
 ## Routes
 
 - Route A, the grain (recommended): the name in Arabic with the
@@ -77,8 +83,8 @@ Moves log: left "bean in a badge" by mining the Arabic name.
   sheet: blurred, a bar with one dark knot, so the move survives;
   at 16 pixels the lockup is too long and the small form (the م
   alone on an ink square) is used; found at once on the shelf,
-  the only mark with no badge. Reads at 16 (small form), 32, 64,
-  512 and 2048 pixels. Mock-ups: bag label, van door, avatar.
+  the only mark with no badge. Reads at 16 (small form), 24, 32
+  and 80 pixels. Mock-ups: bag label, van door, avatar.
   Weakest point: at 24 pixels the filled loop can look like an ink
   fault until the mark is known.
 - Route B, the date frame: a plain upright frame with both names
@@ -93,7 +99,7 @@ Moves log: left "bean in a badge" by mining the Arabic name.
   tested. Test sheet: blurred, an upright rectangle, a shape and
   not yet this client's; at 16 pixels the names are lost and the
   small form is the empty frame with a notch; distinct on a shelf
-  of circles. Reads at 16 (small form), 32, 64, 512 and 2048
+  of circles. Reads at 16 (small form), 24, 32 and 80
   pixels. Mock-ups: bag label with a date, shipping box, store
   header. Weakest point: with no date inside and no name beside
   it, the small form is a box.
