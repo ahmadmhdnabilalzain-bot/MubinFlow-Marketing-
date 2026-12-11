@@ -1,0 +1,7 @@
+The method of the prompt set, the answer engines behind a port and the
+share-of-voice score follows elmohq/elmo (MIT). The markdown twin and
+llms.txt follow dodopayments/dualmark (Apache-2.0). The readiness idea
+follows rubenmarcus/aeo.js, which has no licence file, so only the idea
+was used. No source of these projects is copied into this repository;
+all code here is our own. It reads robots.txt with the parser in
+packages/site-look.
