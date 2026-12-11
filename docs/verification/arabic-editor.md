@@ -33,8 +33,8 @@
 ## What remains
 
 - All Arabic in the pack, the examples and the evals was written and
-  checked by automated readers only. No person has read it, and a
-  native reader's pass is still needed before it is relied on.
+  checked by automated readers only (the reader panel and
+  `packages/arabic-check`, decision 4er); no person has read it.
 - Checked on 2026-12-10: Meta's personal-attributes rule (read), the
   dirham symbol (Central Bank release and Unicode 18.0), the Netflix
   general requirements page (does not say whether spaces count), and
@@ -75,7 +75,7 @@ letters rests on judgement. The Netflix guide puts a kashida before a
 figure in ordinals, which the pack's marks framework does not allow in
 client copy; the playbook says which rule governs. The Arabic in the
 playbook, its example and the scenarios was written by a model and needs
-a native reader's pass.
+a re-read by the automated reader panel.
 
 ## Finishing pass (round 58)
 
@@ -85,7 +85,15 @@ a native reader's pass.
 - Matrix `docs/standards/skill-matrix-arabic-editor.md`: a Taught in
   field added to each of the 15 rows. No state changed.
 - Counts above brought to the pack as it stands (50 files, 37 sources).
-- Pack text where a person acts, reported and not rewritten: `SKILL.md`
-  says a client setting for Arabic "adds the client's own look at an
-  Arabic piece before it goes public"; the sheet is "signed off" by the
-  Creative Director and confirmed by the client.
+- Pack text where a person acted, reworded (round 59, decision 4er):
+  the sheet and the assessment are now passed by the automated reader
+  panel (`packages/reader-panel`: editor, Gulf and back-translation
+  readers, all must pass, at most two rewrites, then refused) and the
+  client confirms the sheet. The client's own look at an Arabic piece
+  stays, worded as the client's option. Other "person" lines (coaching,
+  replies, keyword volumes, availability) now name the client, the
+  client's export or a connector.
+- The "Sign-off: `creative-director`" header line stays in the sheet
+  and assessment because the pack frame check requires it (the roster
+  names the signer); it is an agent role, and the panel line sits
+  beside it.

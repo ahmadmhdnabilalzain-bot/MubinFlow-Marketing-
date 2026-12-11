@@ -7,7 +7,9 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
 - Author: `arabic-editor`
 - Status: signed off
 - Built from: `client-brief` v1; public pages as listed
-- Sign-off: `creative-director`, 2027-02-23
+- Reader panel: passed (editor, Gulf, back-translation), 2027-02-23,
+  rewrites 0
+- Sign-off: `creative-director`, 2027-02-23, after the panel
 
 ## Looked at
 
@@ -151,6 +153,6 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
 
 | To | What they do next | By |
 |---|---|---|
-| `creative-director` | Signed it; reads it with the copy one | 2027-02-23 |
+| `creative-director` | Reads it with the copy one | 2027-02-23 |
 | `account-manager` | Reads it into the agency's recommendation | 2027-02-24 |
 | `marketing-strategist` | Read it into the win plan | 2027-02-24 |

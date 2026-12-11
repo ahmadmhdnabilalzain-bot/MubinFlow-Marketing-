@@ -53,7 +53,7 @@ its limits and its pitfalls.
   sounds. It reads the script, the transcript and the viewer's report.
 - Seeing the shaping of letters on a platform: the machine Arabic
   check renders and shapes it (`docs/standards/automated-review.md`).
-- A native reader: none is used. The gulf-reader's attested-usage
+- A native reader or any person: none is used. The gulf-reader's attested-usage
   check (`../gulf-reader/frameworks/attested-usage.md`) and the blind
   reader panel stand in.
 

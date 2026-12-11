@@ -1,4 +1,4 @@
-Producer: arabic-editor. Sign-off: creative-director. Readers: every consumer in
+Producer: arabic-editor. Checked by: reader-panel. Readers: every consumer in
 the Hand-off table. The client confirms how each name and term is written; the
 Arabic wording passes the gulf-reader's attested-usage check
 (`../../gulf-reader/frameworks/attested-usage.md`). The agent cannot hear or
@@ -19,9 +19,12 @@ holds no copy of any piece.
   released | superseded
 - Built from: `client-brief` v<n>, and the client's own Arabic material,
   named in words
-- Sign-off: `creative-director`, <YYYY-MM-DD>
+- Reader panel: passed (editor, Gulf, back-translation), <YYYY-MM-DD>,
+  rewrites <0 to 2>
+- Sign-off: `creative-director`, <YYYY-MM-DD>, after the panel passed
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
-- Release: <person>, <YYYY-MM-DD>, level <n> | standing release <name>
+- Release: <client owner or agent>, <YYYY-MM-DD>, level <n> |
+  standing release <name>
 
 ## Register
 One block per channel the client uses (site, social, paid, email,
@@ -94,7 +97,7 @@ One block per word or phrase:
 | `copywriter` | Write to the sheet; flag a gap | YYYY-MM-DD |
 | `graphic-designer` | Set names, digits, marks as written | YYYY-MM-DD |
 | `social-media-manager` | Use register, tag and handle rules | YYYY-MM-DD |
-| `creative-director` | Sign off; hold it as the Arabic rule | YYYY-MM-DD |
+| `creative-director` | Hold it as the Arabic rule | YYYY-MM-DD |
 | `crm-email-specialist` | Subject lines, address form | YYYY-MM-DD |
 | `ppc-specialist` | Ad text and prices as written | YYYY-MM-DD |
 | `sound-designer` | Voice register and word stress | YYYY-MM-DD |

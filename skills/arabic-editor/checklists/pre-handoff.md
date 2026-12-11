@@ -1,6 +1,7 @@
 # Pre-handoff: the Arabic brand sheet
 
-Run before submitting `arabic-brand-sheet` to the creative director.
+Run before submitting `arabic-brand-sheet` to the reader panel
+(`packages/reader-panel`): all three readers must pass.
 Each item passes or fails on evidence.
 
 - [ ] The client brief's languages line names Arabic.

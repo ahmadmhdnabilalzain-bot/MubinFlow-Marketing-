@@ -10,7 +10,7 @@ generation pack's Arabic voice file, which this pack does not repeat.
 
 The writing, the marks on names, how numbers will be read, the
 register, the length of sentences. It cannot judge how a voice
-sounds, stresses or pronounces; that stays with a person, and the
+sounds, stresses or pronounces; no voice is judged by the agent, and the
 finding says "automated check". [judgment]
 
 ## Rules for a script

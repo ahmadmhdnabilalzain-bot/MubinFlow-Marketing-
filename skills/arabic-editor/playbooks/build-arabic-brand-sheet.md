@@ -51,9 +51,12 @@ a sheet already released (then write a new version).
     questions for the client. Each entry gets the confirmer's name and date, or
     stays "Not known:" with an Open item. Done when the confirmations are
     recorded.
-11. **Check and submit.** Run the sheet checklist; submit to the
-    creative director for sign-off; then the client approves and a
-    person releases. Done when the status is signed off.
+11. **Check and submit.** Run the sheet checklist; send it to the
+    automated reader panel (editor, Gulf, back-translation; all must
+    pass; a split goes back for a rewrite at most twice, then the
+    sheet is refused); then the client confirms and the sheet is
+    released under the release rules. Done when the panel has passed
+    it and the client has confirmed.
 
 ## Decisions
 

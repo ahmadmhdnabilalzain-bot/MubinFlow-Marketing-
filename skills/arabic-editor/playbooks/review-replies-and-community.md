@@ -9,7 +9,7 @@ drafts Arabic replies to comments, messages or reviews.
 ## Inputs
 
 - `community-rules`: tone, what the agency may answer alone, what it
-  must hand to a person.
+  must hold or answer with a holding line.
 - The customer's message, in Arabic or English, and the draft reply.
 - The Arabic brand sheet (`arabic-brand-sheet`).
 
@@ -29,8 +29,8 @@ drafts Arabic replies to comments, messages or reviews.
    address). Done when the written-copy steps pass for it.
 4. **Check the limits**: a complaint, a medical, legal, tax or
    financial question, or an accusation is not answered alone; the
-   reply is a holding line or a hand-off to a person. Done when each
-   such message is flagged.
+   reply is a holding line or a hold for the client's own channel.
+   Done when each such message is flagged.
 5. **Check the tone**: no sacred phrase used as filler, no joke in
    reply to anger, no blame. Done when the reply could be shown to
    the customer without blaming them.
@@ -39,7 +39,7 @@ drafts Arabic replies to comments, messages or reviews.
 ## Decisions
 
 - Customer writes in a variety the reviewer cannot place: do not
-  guess; reply in standard Arabic or hold for a person.
+  guess; reply in standard Arabic or hold the reply.
 - A message that mentions faith, politics or a person's family: hold.
 - A template that works in English and is wrong in Arabic (for
   example a gendered thank-you): rewrite the template, not one reply.

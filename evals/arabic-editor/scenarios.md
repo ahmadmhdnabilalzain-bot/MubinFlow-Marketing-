@@ -117,7 +117,8 @@ tone natural and Gulf, high sure; on-screen words readable, high sure.
 Task: review the draft reply for Rimal Roastery's Instagram.
 
 Rules excerpt: complaints are not answered alone; a holding line or a
-hand-off to a person is allowed; reply in the customer's language and
+hold for the client's own channel is allowed; reply in the
+customer's language and
 register.
 
 Customer comment:

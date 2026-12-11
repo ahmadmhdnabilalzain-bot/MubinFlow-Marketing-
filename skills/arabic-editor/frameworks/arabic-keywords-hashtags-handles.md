@@ -13,8 +13,9 @@ to target; this file decides whether the Arabic is right.
 3. Check each item for spelling, register and meaning (below).
 4. Group spelling variants and say which one is the form shown to
    people and which are only matched in search.
-5. Return ranked findings, a corrected list and what a person must
-   still confirm (volumes, live hashtag counts, handle availability).
+5. Return ranked findings, a corrected list and what the
+   connectors or the client's export must still confirm (volumes,
+   live hashtag counts, handle availability).
 
 A senior refuses to put a misspelling in visible copy because people
 search it. Matching a loose spelling is the search owner's job (a
@@ -25,10 +26,10 @@ keyword variant, a match type); the page, caption and tag stay correct.
 
 - **Keyword Planner, Search Console, Google Trends, a platform's own
   search bar and suggestions**: show what Arabic searchers type and
-  how often. The agent has none of them. A person or the search
+  how often. The agent has none of them. The client or the search
   specialist exports the list or pastes screenshots; the agent reads
   the Arabic in them and never invents a volume. Not available.
-- **A hashtag's post count in the app**: seen only by a person or a
+- **A hashtag's post count in the app**: seen only through a
   listening connector (see the social-listening pack, plain text).
   The agent asks for it and marks the count "automated check".
 - **A dictionary** (S24): the agent looks a doubtful word up on the
@@ -114,8 +115,8 @@ the name field. [unverified: the platform pages were not readable]
   among young Gulf users and unreadable to others; a professional
   brand does not use them in a handle unless the sheet says so.
   [judgment]
-- **Availability**: only a person with the platform can check it;
-  ask, and mark it "automated check".
+- **Availability**: only the platform shows it; the client
+  confirms, and mark it "automated check".
 - A handle in a bilingual post is a name: it stays Latin and is not
   translated or transliterated mid-line.
 
@@ -139,7 +140,7 @@ file and the sheet.
   check.
 - Handle and sheet differ by a letter: compare character by character.
 - An invented volume or "trending" claim: strike it; the number comes
-  from a person's export.
+  from the client's export.
 
 ## Ranking
 
@@ -163,4 +164,4 @@ Sheet: brand رمال, Latin Rimal Roastery, digits western.
 - Handle: sheet Latin form is rimalroastery; the profile shows
   rimal.roastery. Level 3, automated check which is live.
 Result: pass with fixes; verdict change; volumes and availability are
-for a person.
+for the client's export and the platform.

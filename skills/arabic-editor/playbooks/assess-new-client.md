@@ -60,7 +60,7 @@ given at intake only) and the web tools (read, never seen).
    legal line, a pun. Done when each is listed with who can settle it.
 9. Grade, choose the three opportunities the client would feel first,
    write "Not assessed" and "Do not", run the quality gate and send it to
-   the Creative Director.
+   the automated reader panel, then to the Creative Director.
 
 ## Grading
 
