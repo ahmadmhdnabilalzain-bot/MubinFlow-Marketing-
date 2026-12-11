@@ -60,8 +60,9 @@ start date. Do not accept the account and hope.
 
 ## Decision points
 
-- Agent capacity is elastic but its output waits for human review:
-  count releaser hours as demand.
+- Agent capacity is elastic but its output waits for the client's release
+  (release level, LEDGER 4a) and a check by automated readers: count the
+  releaser's hours as demand.
 - A person's load looks low but their queue is long: investigate
   batching or interruptions.
 - Leave: approved leave is never reassigned work "just this once".

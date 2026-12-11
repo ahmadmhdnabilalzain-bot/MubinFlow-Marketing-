@@ -78,7 +78,7 @@ done before the meeting. Done when each has an owner and a tick.
 - The client needs a tool that fails the data check: propose an
   alternative before the kickoff, not after.
 - Onboarding hours exceed the proposal: tell the Managing Director
-  before the start, since the price is a person's to renegotiate.
+  before the start, since the price is the owner's to renegotiate.
 
 ## Failure modes
 

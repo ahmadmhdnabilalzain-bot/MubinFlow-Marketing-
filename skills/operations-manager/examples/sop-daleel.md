@@ -36,11 +36,11 @@ dispatch spreadsheet, the campaign list with daily budgets.
 ## Roles
 
 - Does: `ppc-specialist` changes budgets inside its standing release
-  (the limits in the `paid-media-plan`, signed by a person) and
+  (the limits in the `paid-media-plan`, signed by the owner) and
   safe-stops its own campaigns under this SOP; Mariam, dispatcher
   (`client`), reports capacity and confirms Green.
 - Signs off: `operations-manager` signs off the capacity log.
-- Releases: a person releases any budget change outside the standing
+- Releases: the owner releases any budget change outside the standing
   release; Samira Haddad, agency director.
 - Told: `account-manager` tells Khalid, owner (`client`), of any stop.
 
@@ -91,7 +91,7 @@ dispatch spreadsheet (read-only), the capacity log.
   manager tells Khalid and the agency checks that the client's
   Google Business Profile hours match.
 - Budget changes above 50 per cent in one day are outside the standing
-  release: a person releases them.
+  release: the owner releases them.
 
 ## Quality gate
 

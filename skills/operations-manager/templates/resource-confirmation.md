@@ -25,7 +25,8 @@ written that way too), role, available hours per week, planned hours
 per week (average of weeks 1 to 4), load (%), decision, who decides
 (agent id or named person with role). For an agent, available hours
 and load may be a dash (elastic capacity); planned hours is then the
-human review time its output needs. Every row above 80 per cent has a
+time its output needs from the client's release and the
+automated readers. Every row above 80 per cent has a
 decision other than "hold".
 
 ## Hours

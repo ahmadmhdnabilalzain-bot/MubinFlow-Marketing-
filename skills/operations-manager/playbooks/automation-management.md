@@ -28,14 +28,14 @@ approval step (rung 3 or 4 on the
    spending or volume cap; a release step for any external action;
    an idempotency key so retries do not duplicate; a kill switch.
    Done when each is in the record.
-3. Build with an error path: failures notify a person and write to the
-   log. In n8n, use an error workflow [S11]; in Zapier, watch held
-   and failed runs and replay after fixing [S10]. Done when a
-   deliberate failure produced an alert.
+3. Build with an error path: failures notify the Operations Manager and write
+   to the log. In n8n, use an error workflow [S11]; in Zapier, watch held and
+   failed runs and replay after fixing [S10]. Done when a deliberate failure
+   produced an alert.
 4. Test on a copy or sandbox with five normal and three bad inputs.
    Done when results are logged and the owner signed.
-5. Launch in shadow mode for one week: it proposes, a person does.
-   Done when agreement with the person is at least 95 per cent
+5. Launch in shadow mode for one week: it proposes, the existing process still
+   runs. Done when agreement with the person is at least 95 per cent
    [judgment].
 6. Go live with monitoring: runs, failures, duration, spend, queue age
    of its release queue. Alert on first failure; page on three in a row.
@@ -58,7 +58,7 @@ approval step (rung 3 or 4 on the
   reduce.
 - Webhooks can lose events: add scheduled reconciliation [judgment].
 - An automation that edits client systems moves to rung 3: the
-  a person releases it in writing.
+  the client's authorised user releases it in writing.
 
 ## Failure modes
 

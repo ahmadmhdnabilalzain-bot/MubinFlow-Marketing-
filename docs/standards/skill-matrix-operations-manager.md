@@ -249,9 +249,9 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   packages/watch/tests/log.test.ts,
   packages/queue/src/budget.ts,
   packages/runner/src/runner.ts
-- Taught in: `frameworks/ai-agent-operations.md`, `playbooks/ops-review.md`,
-  `playbooks/client-service-levels.md`; the watch rules themselves are code,
-  not pack text.
+- Taught in: `playbooks/watch-rules.md` (what is watched, when it
+  alerts, who is told), `frameworks/ai-agent-operations.md`,
+  `playbooks/client-service-levels.md`; the rules themselves are code.
 - Gap: watch (23), queue (34 pass, 2 skipped) and runner (43 pass, 1
   skipped) pass on fakes; no live notifier or queue was watched
   through a real day; the agent has no tool to read alerts.
@@ -294,9 +294,11 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   packages/marketing/tests/marketing/secrets-never.test.ts,
   skills/operations-manager/frameworks/access-management.md,
   skills/compliance/SKILL.md
-- Taught in: `frameworks/access-management.md`,
-  `playbooks/client-offboarding.md`, `uae.md` (data), shared `compliance`
-  pack. No retention schedule is taught yet.
+- Taught in: `playbooks/retention-schedule.md` (the schedule, the
+  clocks, who removes), `frameworks/access-management.md`,
+  `playbooks/client-offboarding.md`, `uae.md` (data), shared
+  `compliance` pack.
 - Gap: isolation and secrets are proven; no erasure, export or
-  retention code exists; the pack has no retention schedule. Links
+  retention code exists; the schedule is a list carried out by the tool
+  owner, with house-rule periods. Links
   to AM13. No claim of compliance with any law is made.

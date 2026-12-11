@@ -79,4 +79,4 @@ about two thirds of the time; faster working cannot fix it.
 - Averages across clients hide the one that is late. Cut by client
   when n allows.
 - AI-agent tasks finish in minutes; the wait is in the release queue.
-  Measure agent time and human wait separately.
+  Measure agent time and release wait separately.

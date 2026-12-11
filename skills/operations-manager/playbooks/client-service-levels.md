@@ -12,8 +12,8 @@ the account manager presents it (see the account-manager pack). Operations
 never sends it to a client. No claim of a guarantee unless the contract
 carries one and counsel has read it.
 
-**Inputs:** `proposal`, capacity table, `task-log`, approvals trail,
-inbox and chat timestamps (a person exports, or the tool is read through
+**Inputs:** `proposal`, capacity table, `task-log`, approvals trail, inbox and
+chat timestamps (exported by the account manager, or the tool is read through
 its API), `escalation` artifacts, incident log.
 
 **Output:** a one-page service-level sheet, the triage table, the

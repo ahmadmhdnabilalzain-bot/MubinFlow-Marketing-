@@ -1,12 +1,11 @@
 # Template: sop
 
-Producer: `operations-manager`. Sign-off: `managing-director`. Readers:
-every agent. A signed-off `sop` is adopted by the Operations Manager
-alone; a change that widens a release level, a limit or a standing
-release is outside it and goes to a person. In every table each column
-has a value in each row; a cell is a dash only where the template says
-so. People named are an agent id, `client` or a named person with their
-role.
+Producer: `operations-manager`. Sign-off: `managing-director`. Readers: every
+agent. A signed-off `sop` is adopted by the Operations Manager alone; a change
+that widens a release level, a limit or a standing release is outside it and
+goes to the owner's or the client's release. In every table each column has a
+value in each row; a cell is a dash only where the template says so. People
+named are an agent id, `client` or a named person with their role.
 
 ```
 # Standard operating procedure (`sop`)

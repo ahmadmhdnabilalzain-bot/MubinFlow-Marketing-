@@ -631,3 +631,11 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: link and unlink an account from a manager account
+## S87
+- title: Monitoring Distributed Systems (Site Reliability Engineering, ch. 6)
+- publisher: Google SRE
+- url: https://sre.google/sre-book/monitoring-distributed-systems/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: alert on symptoms; page only on what needs action; low noise

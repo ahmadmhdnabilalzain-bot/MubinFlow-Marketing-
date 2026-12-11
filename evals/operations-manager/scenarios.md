@@ -123,7 +123,7 @@ no certificate. Prepare the answers and say who signs.
 
 ## Scenario 13: price per approved piece
 
-November: 140 posts drafted, 96 approved by a person; model spend AED
+November: 140 posts drafted, 96 released by the client; model spend AED
 1,900, tools AED 600, 22 review hours at AED 120. Compute cost per
 approved piece and say whether a fall to 40 approved pieces' worth of
 cost next month is a saving if rework doubles.

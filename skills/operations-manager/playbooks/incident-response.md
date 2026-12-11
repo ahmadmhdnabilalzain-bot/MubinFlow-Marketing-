@@ -57,7 +57,7 @@ account.
 
 **Data incident:** contain, record who and what data, and escalate
 at once to the Managing Director. Decisions on notifying people or
-authorities belong to a person with counsel, using the
+authorities belong to the owner with counsel, using the
 applicable law (see uae.md). Operations does not decide. Rotate any
 exposed credentials, review access logs, and check connected
 automations.

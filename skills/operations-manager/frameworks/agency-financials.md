@@ -9,7 +9,8 @@ target 55; net margin target 15, red below 8; utilisation 70 to 75).
 Operations does not set prices or floors: a price is the Costing
 Analyst's cost sheet times five, and Operations measures against it,
 says early when a client or the agency crosses one, and prepares the
-decision. A person signs the numbers that leave the agency.
+decision. The Managing Director (the owner's seat) signs the numbers that leave
+the agency.
 
 ## What a senior owns
 
