@@ -55,3 +55,20 @@ relying on a limit.
 
 - Android adaptive icons [S4], Apple app icons [S6] and the favicon
   set [S3]: read the live page before quoting a size.
+
+## The vector kit (`packages/vector-kit`)
+
+- Use: drawing and looking. `constructionGrid` and `modularGrid`
+  give the guides; `outlineText` and `outlineLetter` turn a licensed
+  face into paths to redraw; `matchWeights` brings an Arabic and a
+  Latin outline to one stem; `overshoot` and `centreVisually` make
+  the optical corrections; `smallSizeCheck` renders 16, 24, 32 and
+  80 px and returns flags; `contrastRatio` and `onBackgrounds`
+  measure colour.
+- `testSheet(svg, options)`: one picture of the mark small, in one
+  colour, reversed, blurred at two strengths and on a shelf beside
+  up to eight other marks, with the small-size flags. It lands in
+  the same round as this pack; read the package index for its
+  options before the first call.
+- Pitfall: the numbers are aids. Look at the picture; a mark can
+  pass every flag and still have no silhouette.

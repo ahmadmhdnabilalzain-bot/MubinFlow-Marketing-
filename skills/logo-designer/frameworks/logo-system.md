@@ -20,6 +20,15 @@ this one sets how the forms are drawn and tied together.
 - One-colour and reversed forms: for stamps, engraving, embroidery,
   dark grounds.
 
+## In the studied library
+
+File names are in `skills/taste/library/logos/`. The family is cut
+from the mark, never added to it: `mastercard.md` and
+`saks-fifth-avenue.md` take pattern and frames from the logo's own
+geometry; `slack.md` builds the symbol from two parts that make
+the rest; `garde.md` and `the-public-theater.md` name the one rule
+that never bends so the others can.
+
 ## How
 
 1. Name the invariants once: stroke width relation, corner radius,

@@ -301,3 +301,15 @@ thin the sentence also carries `[unverified]`.
 - supports: [read: introduction and origin in full] a small round script
   valued for easy legibility; the six pens called the proportioned scripts
   (the proportion method itself was not read)
+
+## S33
+- title: Logo design skill for AI agents, README
+- publisher: kaankiziltug (GitHub, MIT licence)
+- url: https://github.com/kaankiziltug/logo-design-skill
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: [read: the README's "How it works" section; method only, no
+  text, code or example logos taken] the order research, eight to twelve
+  one-line concepts, three built, tests at 16 px, one colour and on a
+  competitor shelf, then a recommendation

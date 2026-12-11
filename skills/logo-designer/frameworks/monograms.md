@@ -16,6 +16,17 @@ a row of separate initials is a cypher, not a monogram [S27]. Keep the
 two words apart in the brief: clients ask for "a monogram" when they
 mean either.
 
+## In the studied library
+
+File names are in `skills/taste/library/logos/`. `mit-media-lab.md`
+fuses two letters into one path and proves the rule on more glyphs;
+`culture-pass-club.md` builds a square-grid monogram from one
+stroke, with stroke and gap equal, a strong route for a Gulf
+client; `m7.md` makes the monogram from as many parts as the name
+counts; `polene.md` pairs a formal wordmark with a softer initial
+for small uses. In each the letters stay findable: check that
+first.
+
 ## How
 
 1. Choose the letters: one initial, two, or the first and last. More

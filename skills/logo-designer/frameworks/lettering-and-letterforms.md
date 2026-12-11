@@ -20,6 +20,16 @@ and fonts framework first; a face without a licence line is not used.
    throughout. Draw only the letters in the name (and the tagline if
    it is part of the mark); a full alphabet is not the job.
 
+## In the studied library
+
+File names are in `skills/taste/library/logos/`. One move, the
+rest quiet: `mobil.md` (one red round letter), `threads.md` (one
+slant and cut, as if from a highlighter), `yahoo.md` (one quirk
+made a measured angle). Start from a face with a reason and redraw
+only what breaks the rhythm: `perfume-palace.md`. Let weight carry
+a quality of the product: `ottimo.md`. A wordmark with two tricks
+has none.
+
 ## How
 
 Tool steps in `packages/vector-kit` (names follow the VK1 brief;

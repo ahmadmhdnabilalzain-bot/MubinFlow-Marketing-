@@ -1,7 +1,16 @@
 # Checklist: reviewing a logo made by another hand
 
 Use it as the Creative Director, the Quality Reviewer or a second
-designer. Judge the evidence, never the taste.
+designer. Look at the rendered mark and its test sheet first, then
+the notes; judge what is seen, with reasons.
+
+## Idea
+
+- [ ] The idea can be said in one line and is more than a style.
+- [ ] The mark is off the field's cliché list and off the default,
+      or the sheet says why the plain choice is right here.
+- [ ] Held beside the studied pieces of its kind, it would not look
+      out of place.
 
 ## Craft
 
@@ -12,7 +21,9 @@ designer. Judge the evidence, never the taste.
 
 ## Tests
 
-- [ ] The seven test rows are on file for the signed mark.
+- [ ] The test sheet is on file for the signed mark: small sizes,
+      one colour, reversed, blurred and shelf.
+- [ ] The blur shows a silhouette or the wordmark's one move.
 - [ ] The brand kit report shows no failing check.
 - [ ] Views at true size were seen, not only zoomed ones.
 

@@ -4,110 +4,87 @@ Verified: 2026-12-11
 
 ## When to use
 
-Use it inside the idea generation framework, at step 2 (the
-thumbnails) and again at the cut. A route whose idea is only the
-product drawn (rope for a rope maker, a basket for a basket maker, a
-tooth for a dentist) is sound but literal. It scores low on idea and
-on distinct, because every competitor can draw it. This framework
-moves the idea past the picture of the product. It is technique only:
-no existing brand's mark is a model to copy.
+Use it while writing concepts, when every line on the page is the
+product drawn: a bean for the roaster, a tooth for the dentist, a
+roof for the broker. The product's picture belongs to the whole
+category, so it tells no one which business this is. Do not use it
+to ban pictures: a picture is fair when it is already the client's
+own or is cut to one shape with a second meaning. File names below
+are studies in `skills/taste/library/logos/`. The questions are our
+method [judgment].
 
-## Two families
+## Six questions that move an idea off the product
 
-- Literal family: the mark shows the product, its tool, its material
-  or its place, as the buyer would name it.
-- Non-literal family: the mark shows what the buyer is after, an act,
-  a sound, a moment or a meeting of two things. The product may be
-  absent or only hinted.
+Put each to the brief and write one concept line from any that
+gives an answer. Most give nothing on a given job; one is enough.
 
-A literal route is allowed. It is never the only kind shown.
-
-## Six methods
-
-Run each method on every brief and write at least two thumbnails
-from each. Done when six methods carry two thumbnails each.
-
-1. Feeling the buyer is after. Write what the buyer feels when the
-   job is done well: calm, safe, welcomed, ready. Draw that, not the
-   thing sold. Ask: what does the buyer have after buying?
-2. A verb, not a noun. List the verbs the business does (bind, hold,
-   carry, mend, gather, rise). Pick one and draw the action, or its
-   result, in simple shapes.
-3. The name's sound and meaning. Say the name aloud in Arabic and in
-   Latin. Note the rhythm, the doubled letter, the open vowel, the
-   meaning of the root. Draw the sound (a repeat, a swell, a pause)
-   or the meaning, when it is not the product.
-4. A story moment. Pick one moment in a customer's day or a
-   maker's day: the first cup, the door opened, the last stitch.
-   Draw the moment before or after, not the whole scene.
-5. One unexpected pairing. Name the business object, then name one
-   unrelated object that shares a quality with it (a shape, a
-   motion, a number). Join them in one simple form that reads as one
-   thing. Done when the join is a single silhouette, not two icons
-   side by side.
-6. Negative space. Draw the product as the gap between shapes, or
-   hide a second reading in the gap. The second reading must come
-   from methods 1 to 5, not from the product.
-
-## Worked example (invented client)
-
-Warsha Weaving, a palm-frond basket maker in Ras Al Khaimah
-(fictional). Brief: warm, patient, made by hand; sold to gift
-buyers; smallest use a 24 px avatar. The literal routes drawn first:
-a basket, a coil of rope, a rocking line. All three are the product.
-
-Method by method:
-- Feeling: the buyer gives a gift that says "you were thought of".
-  Draw a pair of open hands made of one woven line.
-- Verb: weave, to cross and return. Draw one over-under crossing, a
-  single knot of two strokes, read as the verb.
-- Sound and meaning: the Arabic name has a doubled letter; the
-  doubling is an echo. Draw the doubled letter as two stems, one
-  slightly behind, an echo.
-- Story moment: the last frond tucked in. Draw one end of a line
-  turning back into the form, finished.
-- Pairing: basket and a rising sun share a curve and a count of
-  rays. One silhouette: a bowl whose rim is the horizon.
-- Negative space: a bowl of light shapes whose gap reads as a hand
-  holding a gift.
-
-Cut: the basket, rope and rocking line fail the literal test (below).
-The over-under knot survives the small test at 16 px and the
-one-colour test. The echo of the doubled letter survives the
-two-script test. Shown: the knot (verb) as the non-literal route and
-the bowl and horizon as the second. The literal basket is kept as the
-reserve.
+1. What does the name mean, and what else does it mean? `dadu.md`:
+   the name means play, and also the mark a swing leaves behind;
+   the identity is made of marks play leaves. `gota.md`: the name
+   means drop; the mark is the stain of a good night.
+2. What does the business do, as one verb? `library-of-congress.md`:
+   a library holds, so the word opens like a shelf and holds
+   pictures. Draw the act or its trace, not the thing sold.
+3. What does the buyer have afterwards? Calm, a welcome, a kept
+   promise. `pbs.md` draws the public, the people the service is
+   for, and not a television.
+4. What do the two scripts share? `mira.md`: one stroke is the
+   Latin apostrophe and the Arabic vowel sign, in a brand whose
+   name means mirror. Lay the two names over each other and look
+   for a common stroke, dot or rhythm.
+5. What is the business made of, in number or unit? `m7.md` is
+   seven blocks; `tandem.md` the fewest pixels that show two
+   things working together.
+6. What can the gap draw? `nbc.md` lets negative space draw the
+   body; `chase.md` designs the hole as carefully as the solid.
+   The second reading must come from questions 1 to 5, never from
+   the product again.
 
 ## The literal test
 
-Strike a route when its idea is only the product drawn. To test:
+Write the concept in one line. Could a stranger who knows only what
+the business sells have guessed this mark? If yes, and the line
+names an object and nothing else, the idea is the product. It is a
+cliché candidate: check it against the field sheet's list.
 
-1. Write the idea in one sentence ("a mark that shows ...").
-2. Ask: could a stranger who knows only the product name guess this
-   mark? If yes, the idea is the product.
-3. Ask: does the sentence name a feeling, a verb, a sound, a moment
-   or a pairing, and not only an object? If no, the idea is the
-   product.
+A literal idea that gains a reading from one of the six questions
+passes, when the reading is in the line: "a date stone cut like a
+loaf" is two things the bakery joins; "a loaf" is not.
 
-A route fails when step 2 is yes and step 3 is no. Record the strike
-as "literal" beside the thumbnail. A literal route that adds one of
-the six methods is not struck: the added reading must be in the
-sentence.
+## When the literal mark is right
 
-## The rule for the routes shown
+- The picture is already owned by the client in customers' eyes:
+  reduce it, do not replace it (`nbc.md`, `warner-bros.md`).
+- The picture fits the trade and can be one shape (`showtime.md`:
+  a spotlight for a show business, drawn as a single circle in the
+  name).
+- The client is new, small and local, and the sign must say the
+  trade from across a road: let the wordmark carry one non-literal
+  move and let the sign's plain words say the trade (`mobil.md`).
 
-At least one of the two routes shown comes from the non-literal
-family. If both survivors are literal, go back to the methods once,
-make six more thumbnails from methods 1 to 5, and cut again. If the
-second pass still gives none, show the best non-literal route with
-its risk named. Never show two literal routes only.
+Of the two routes shown, at most one is literal.
+
+## Worked mini-example
+
+Warsha Weaving, a palm-frond basket maker in Ras Al Khaimah
+(fictional). Tone: warm, patient, made by hand; smallest use a
+24 px avatar. First lines on the page: a basket, a coil of rope, a
+palm frond. All three are the product, and the palm is on the Gulf
+cliché list. Question 2 gives a verb: to weave is to cross over and
+return. Concept: one over-and-under crossing of two strokes, drawn
+at the stroke weight of both names. Question 3
+gives the buyer's side: a gift that says "you were thought of";
+concept: two open hands made of one woven line. Built: the crossing
+holds at 16 px in one colour; the hands close into a blot at 24 px
+and are dropped. The crossing is held against `chase.md` (few
+alike parts, the gap designed) and `tandem.md` (the least that
+shows two things working together).
 
 ## Failure modes
 
 - Calling a styled picture of the product "abstract".
-- A pairing drawn as two icons side by side.
-- A clever idea no staff member can say in one sentence (fails the
-  own-it test).
-- A non-literal idea that only works in Latin.
-- Copying a known brand's trick: the methods give a way in, never a
-  model to follow.
+- A pairing drawn as two icons side by side, not one silhouette.
+- A clever idea no member of staff could explain in a sentence.
+- An idea that only works in Latin.
+- Copying a studied mark's device: the questions are a way in, the
+  answers belong to those clients.
