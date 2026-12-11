@@ -211,6 +211,14 @@ Frameworks:
   [Google, Grok](frameworks/makers-video-google-grok.md),
   [Alibaba, FLUX](frameworks/makers-video-alibaba-flux.md),
   [Kling, MiniMax](frameworks/makers-video-kling-minimax.md).
+- [Picture makers](frameworks/makers-picture.md): read to choose a
+  picture model; per model: [GPT Image](frameworks/makers-picture-gpt.md),
+  [Nano Banana](frameworks/makers-picture-nano-banana.md),
+  [Seedream, Soul](frameworks/makers-picture-seedream-soul.md).
+- [Finishing makers](frameworks/makers-finish.md): read to choose a
+  cut-out, dub, voice change or lip-sync; detail in
+  [cut-out](frameworks/makers-finish-cutout.md) and
+  [voice, sync](frameworks/makers-finish-voice-sync.md).
 Templates, checklists, examples:
 
 - [generation-plan](templates/generation-plan.md): read to assemble the plan.
