@@ -17,6 +17,9 @@ ceilings); `production-plan` destinations. Dated field facts:
 
 ## Steps
 
+0. Print sizes: pixels over inches give ppi. A3 is 11.7 x 16.5 in, so
+   900 px across is about 55 ppi, 5.5 times short of 300 ppi; work it
+   out per job (`skills/higgsfield/print-size.md`).
 1. Take the shape from the destination: the aspect ratio, the smallest
    resolution that reaches the master, the length the edit needs plus a
    half second of margin each end. Never generate large to scale down.

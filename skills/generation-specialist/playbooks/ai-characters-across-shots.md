@@ -78,8 +78,11 @@ Source: `docs/research/ai-film-1.md`. For the whole film route see
    scene gets one sheet each, named in the prompt, never both faces on
    one picture. Done when each sheet reads alone.
 2. Trained identity for any character in more than one scene:
-   - Higgsfield Soul ID: about 20 to 80 pictures (20 or more is the
-     start), 960 px or more, varied angle, light and expression, no
+   - Higgsfield Soul ID: the maker page allows 1 to 100 pictures and
+     advises no count; we use 10 to 30 [judgment]; "5 to 20" and "20
+     to 80" are not found (S34, 2026-12-10; see
+     `skills/higgsfield/soul-models.md`). 960 px or
+     more, varied angle, light and expression, no
      sunglasses or masks, one person only; saved as an Element so the
      id is typed, not uploaded, with each shot (our connector:
      `soul_train_wizard`, `elements_create`, `elements_assign`).
