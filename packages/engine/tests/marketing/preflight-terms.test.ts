@@ -139,6 +139,16 @@ describe("promises against the client's own terms", () => {
       expect(outcome(marketingPreflightClaims({ text, today })))
         .toBe("hold");
   });
+  it("reads save as keeping a post, not an offer, in both languages", () => {
+    for (const text of ["Save this for later.", "Save it", "Save for later",
+      "احفظوه لاحقًا", "احفظ المنشور"])
+      expect(outcome(marketingPreflightOffers({ text, today })))
+        .toBe("pass");
+    for (const text of ["Save 20%", "Save AED 100", "Save up to 20% today",
+      "وفّر 20%", "وفر 100 درهم", "خصم 20%"])
+      expect(rules(marketingPreflightOffers({ text, today })))
+        .toContain("offer-without-record");
+  });
   it("runs through the whole pre-flight run", () => {
     const r = marketingPreflightRun({ kind: "post", today,
       text: "Money back guarantee", terms: [refund] });
