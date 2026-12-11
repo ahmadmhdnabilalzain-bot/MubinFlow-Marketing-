@@ -903,6 +903,30 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/proof-law:
+    devDependencies:
+      '@fontsource-variable/newsreader':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/noto-naskh-arabic':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@payroll/marketing-site-judge':
+        specifier: workspace:*
+        version: link:../site-judge
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/public-provider:
     dependencies:
       '@payroll/contract':
@@ -1740,6 +1764,12 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/newsreader@5.3.1':
+    resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
+
+  '@fontsource-variable/noto-naskh-arabic@5.3.1':
+    resolution: {integrity: sha512-OEg14hjBeZtSNp92B06i1uiQBTJk33gnh7UpRFvn/aHBSaiZ51q4pvX6MbOGheSpSsAG0MUGSx5N6EzPYF70Tw==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -4429,6 +4459,10 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource-variable/newsreader@5.3.1': {}
+
+  '@fontsource-variable/noto-naskh-arabic@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 
