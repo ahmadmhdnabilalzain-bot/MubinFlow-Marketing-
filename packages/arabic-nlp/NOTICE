@@ -1,0 +1,12 @@
+This package calls CAMeL Tools (https://github.com/CAMeL-Lab/
+camel_tools), copyright New York University Abu Dhabi, licensed under
+the MIT License. It is installed from PyPI at the version pinned in
+py/requirements.txt; none of its source is copied into this repository.
+
+Models used by the live run, downloaded by the user, not stored here:
+- Dialect identification "Model-26" (camel_data package
+  dialectid-model26), listed in the CAMeL Tools data catalogue under
+  the MIT licence.
+- CAMeLBERT-Mix sentiment (CAMeL-Lab/bert-base-arabic-camelbert-mix-
+  sentiment on Hugging Face), listed under the Apache-2.0 licence.
+The job code in py/ is our own.

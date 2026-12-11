@@ -1,0 +1,223 @@
+{
+ "note": "Comments written for this test: no real people.",
+ "note2": "The recorded scores are hand-made stand-ins in the models' output",
+ "note3": "shape, not captures of the real models.",
+ "comments": [
+  {
+   "id": "c01",
+   "text": "شلونكم؟ الخدمة وايد حلوة والله",
+   "expected": {"route": "gulf", "sentiment": "positive"},
+   "recorded": {
+    "dialect": {"DOH": 0.35, "RIY": 0.25, "MUS": 0.15, "MSA": 0.25},
+    "sentiment": {"positive": 0.93, "negative": 0.035, "neutral": 0.035}
+   }
+  },
+  {
+   "id": "c02",
+   "text": "ما عجبني التوصيل، تأخر وايد",
+   "expected": {"route": "gulf", "sentiment": "negative"},
+   "recorded": {
+    "dialect": {"DOH": 0.3, "MUS": 0.3, "RIY": 0.2, "MSA": 0.2},
+    "sentiment": {"positive": 0.06, "negative": 0.88, "neutral": 0.06}
+   }
+  },
+  {
+   "id": "c03",
+   "text": "الأكل مب زين اليوم",
+   "expected": {"route": "gulf", "sentiment": "negative"},
+   "recorded": {
+    "dialect": {"RIY": 0.4, "DOH": 0.3, "JED": 0.1, "MSA": 0.2},
+    "sentiment": {"positive": 0.095, "negative": 0.81, "neutral": 0.095}
+   }
+  },
+  {
+   "id": "c04",
+   "text": "ابي أعرف كم سعر الباقة",
+   "expected": {"route": "gulf", "sentiment": "neutral"},
+   "recorded": {
+    "dialect": {"RIY": 0.5, "DOH": 0.2, "JED": 0.1, "MSA": 0.2},
+    "sentiment": {"positive": 0.13, "negative": 0.13, "neutral": 0.74}
+   }
+  },
+  {
+   "id": "c05",
+   "text": "الموظف كان خوش آدمي وايد",
+   "expected": {"route": "gulf", "sentiment": "positive"},
+   "recorded": {
+    "dialect": {"DOH": 0.45, "MUS": 0.2, "BAS": 0.1, "MSA": 0.25},
+    "sentiment": {"positive": 0.9, "negative": 0.05, "neutral": 0.05}
+   }
+  },
+  {
+   "id": "c06",
+   "text": "هالمنتج يجنن، شكراً لكم",
+   "expected": {"route": "gulf", "sentiment": "positive"},
+   "recorded": {
+    "dialect": {"JED": 0.4, "RIY": 0.3, "DOH": 0.1, "MSA": 0.2},
+    "sentiment": {"positive": 0.95, "negative": 0.025, "neutral": 0.025}
+   }
+  },
+  {
+   "id": "c07",
+   "text": "متى ينزل العرض الجديد؟",
+   "expected": {"route": "gulf", "sentiment": "neutral"},
+   "recorded": {
+    "dialect": {"RIY": 0.4, "DOH": 0.2, "MUS": 0.1, "MSA": 0.3},
+    "sentiment": {"positive": 0.15, "negative": 0.15, "neutral": 0.7}
+   }
+  },
+  {
+   "id": "c08",
+   "text": "الجودة نزلت هالمرة، مب مثل أول",
+   "expected": {"route": "gulf", "sentiment": "negative"},
+   "recorded": {
+    "dialect": {"DOH": 0.35, "RIY": 0.3, "MUS": 0.1, "MSA": 0.25},
+    "sentiment": {"positive": 0.08, "negative": 0.84, "neutral": 0.08}
+   }
+  },
+  {
+   "id": "c09",
+   "text": "عز الله ما قصرتوا",
+   "expected": {"route": "gulf", "sentiment": "positive"},
+   "recorded": {
+    "dialect": {"DOH": 0.3, "RIY": 0.25, "MUS": 0.2, "MSA": 0.25},
+    "sentiment": {"positive": 0.78, "negative": 0.11, "neutral": 0.11}
+   }
+  },
+  {
+   "id": "c10",
+   "text": "الخدمة دي وحشة أوي ومش هرجع تاني",
+   "expected": {"route": "egypt", "sentiment": "negative"},
+   "recorded": {
+    "dialect": {"CAI": 0.7, "ALX": 0.15, "MSA": 0.15},
+    "sentiment": {"positive": 0.02, "negative": 0.96, "neutral": 0.02}
+   }
+  },
+  {
+   "id": "c11",
+   "text": "عايز أعرف السعر كام؟",
+   "expected": {"route": "egypt", "sentiment": "neutral"},
+   "recorded": {
+    "dialect": {"CAI": 0.65, "ALX": 0.15, "MSA": 0.2},
+    "sentiment": {"positive": 0.14, "negative": 0.14, "neutral": 0.72}
+   }
+  },
+  {
+   "id": "c12",
+   "text": "بجد المنتج ده تحفة",
+   "expected": {"route": "egypt", "sentiment": "positive"},
+   "recorded": {
+    "dialect": {"CAI": 0.6, "ASW": 0.15, "ALX": 0.1, "MSA": 0.15},
+    "sentiment": {"positive": 0.94, "negative": 0.03, "neutral": 0.03}
+   }
+  },
+  {
+   "id": "c13",
+   "text": "كتير حلو هالمنتج، شكراً",
+   "expected": {"route": "levant", "sentiment": "positive"},
+   "recorded": {
+    "dialect": {"BEI": 0.4, "DAM": 0.25, "AMM": 0.15, "MSA": 0.2},
+    "sentiment": {"positive": 0.92, "negative": 0.04, "neutral": 0.04}
+   }
+  },
+  {
+   "id": "c14",
+   "text": "ما في توصيل لعندي؟ شو الحل",
+   "expected": {"route": "levant", "sentiment": "neutral"},
+   "recorded": {
+    "dialect": {"DAM": 0.4, "BEI": 0.3, "AMM": 0.1, "MSA": 0.2},
+    "sentiment": {"positive": 0.17, "negative": 0.17, "neutral": 0.66}
+   }
+  },
+  {
+   "id": "c15",
+   "text": "خدمة زبالة وما رح اشتري مرة تانية",
+   "expected": {"route": "levant", "sentiment": "negative"},
+   "recorded": {
+    "dialect": {"AMM": 0.4, "DAM": 0.3, "JER": 0.1, "MSA": 0.2},
+    "sentiment": {"positive": 0.035, "negative": 0.93, "neutral": 0.035}
+   }
+  },
+  {
+   "id": "c16",
+   "text": "بزاف مزيان الخدمة",
+   "expected": {"route": "maghreb", "sentiment": "positive"},
+   "recorded": {
+    "dialect": {"RAB": 0.4, "FES": 0.3, "TUN": 0.1, "MSA": 0.2},
+    "sentiment": {"positive": 0.91, "negative": 0.045, "neutral": 0.045}
+   }
+  },
+  {
+   "id": "c17",
+   "text": "الثمن غالي بزاف",
+   "expected": {"route": "maghreb", "sentiment": "negative"},
+   "recorded": {
+    "dialect": {"FES": 0.35, "RAB": 0.35, "ALG": 0.1, "MSA": 0.2},
+    "sentiment": {"positive": 0.1, "negative": 0.8, "neutral": 0.1}
+   }
+  },
+  {
+   "id": "c18",
+   "text": "واش كاين التوصيل؟",
+   "expected": {"route": "maghreb", "sentiment": "neutral"},
+   "recorded": {
+    "dialect": {"ALG": 0.45, "RAB": 0.2, "TUN": 0.1, "MSA": 0.25},
+    "sentiment": {"positive": 0.16, "negative": 0.16, "neutral": 0.68}
+   }
+  },
+  {
+   "id": "c19",
+   "text": "خدمة ممتازة وأنصح بها الجميع",
+   "expected": {"route": "msa", "sentiment": "positive"},
+   "recorded": {
+    "dialect": {"MSA": 0.8, "DOH": 0.08, "CAI": 0.05},
+    "sentiment": {"positive": 0.97, "negative": 0.015, "neutral": 0.015}
+   }
+  },
+  {
+   "id": "c20",
+   "text": "تأخر وصول الطلب كثيراً",
+   "expected": {"route": "msa", "sentiment": "negative"},
+   "recorded": {
+    "dialect": {"MSA": 0.75, "RIY": 0.1, "BEI": 0.05},
+    "sentiment": {"positive": 0.05, "negative": 0.9, "neutral": 0.05}
+   }
+  },
+  {
+   "id": "c21",
+   "text": "كم سعر المنتج؟",
+   "expected": {"route": "msa", "sentiment": "neutral"},
+   "recorded": {
+    "dialect": {"MSA": 0.6, "RIY": 0.15, "DOH": 0.1},
+    "sentiment": {"positive": 0.19, "negative": 0.19, "neutral": 0.62}
+   }
+  },
+  {
+   "id": "c22",
+   "text": "وايد حلو",
+   "expected": {"route": "gulf", "sentiment": "positive"},
+   "recorded": {
+    "dialect": {"DOH": 0.2, "BAS": 0.2, "BAG": 0.15, "MUS": 0.1, "MSA": 0.35},
+    "sentiment": {"positive": 0.55, "negative": 0.225, "neutral": 0.225}
+   }
+  },
+  {
+   "id": "c23",
+   "text": "ابغى اطلب بس ما اعرف كيف",
+   "expected": {"route": "gulf", "sentiment": "neutral"},
+   "recorded": {
+    "dialect": {"JED": 0.2, "SAN": 0.25, "RIY": 0.2, "DOH": 0.1, "MSA": 0.25},
+    "sentiment": {"positive": 0.21, "negative": 0.21, "neutral": 0.58}
+   }
+  },
+  {
+   "id": "c24",
+   "text": "الله يعطيكم العافية",
+   "expected": {"route": "gulf", "sentiment": "positive"},
+   "recorded": {
+    "dialect": {"MSA": 0.5, "DOH": 0.2, "RIY": 0.15, "CAI": 0.05},
+    "sentiment": {"positive": 0.85, "negative": 0.075, "neutral": 0.075}
+   }
+  }
+ ]
+}
