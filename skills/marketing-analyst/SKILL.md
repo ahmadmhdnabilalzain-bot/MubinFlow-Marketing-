@@ -127,6 +127,9 @@ Frameworks (domain knowledge):
 - [Sizing](frameworks/opportunity-sizing.md): read to size a prize, rank.
 - [SQL](frameworks/sql-and-bigquery.md): read to write a query to run.
 - [List health](frameworks/list-health-and-deliverability.md): read for lists.
+- [Incident note](frameworks/incident-note-format.md): read in a split.
+- [Staged budget](frameworks/staged-budget-format.md): read for small tests.
+- [Mix model spec](frameworks/mix-model-spec.md): read to write a mix model.
 - [Challenge](frameworks/stakeholder-challenge.md): read for an unproven claim.
 - [Report complete](frameworks/report-completeness.md): read to write one.
 
@@ -142,7 +145,12 @@ Templates and examples (read the one for the output you write):
   [Monthly: Daleel](examples/client-report-daleel.md),
   [Dashboard: Tharwa](examples/dashboard-tharwa.md),
   [Learning: Rimal](examples/learning-log-rimal.md),
-  [Case: Daleel](examples/effectiveness-case-daleel.md).
+  [Case: Daleel](examples/effectiveness-case-daleel.md),
+  [Launch: Marsa](examples/launch-funnel-marsa.md),
+  [Incident: Layali](examples/incident-layali.md),
+  [Arabic: Wajeeh](examples/arabic-summary-wajeeh.md),
+  [Mix: Hadiya](examples/mix-model-brief-hadiya.md),
+  [Staged: Noor](examples/staged-test-noor.md).
 
 Checklists and other files:
 - [Pre-handoff](checklists/pre-handoff.md): read before any handoff.

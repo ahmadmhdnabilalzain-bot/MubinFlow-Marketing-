@@ -64,6 +64,30 @@ share of new customers with suspicion `[judgment]`.
 - For Daleel, test branded search off in Al Ain for three weeks while
   Abu Dhabi stays on; measure calls and bookings in both.
 
+## Sizing a paired-geo test before it runs
+Work in the log of sales so effects read as percentages.
+1. **Pair noise.** Weekly SD of one geo's log sales: s (say 0.10).
+   Matched pairs correlate at r (say 0.9). The SD of a pair's log
+   ratio is s x sqrt(2 x (1 - r)) = 0.10 x sqrt(0.2) = 0.045.
+2. **Average over weeks and pairs.** Four weeks: 0.045 / sqrt(4) =
+   0.022. Eight pairs: 0.022 / sqrt(8) = 0.0079.
+3. **Minimum detectable effect** = 2.8 x that (1.96 for 5% two-sided
+   plus 0.84 for 80% power) = 2.2%. On weekly sales of AED 900,000
+   in the tested geos that is about AED 19,800 a week.
+4. **Break-even loss check.** The saving from cutting the channel
+   against the sales loss that wipes it out. Cut AED 5.4 million a
+   year, 35% of it spent in the tested geos: 5.4 million / 52 x 35% =
+   AED 36,346 a week. At 40% contribution margin, break-even sales
+   loss = 36,346 / 0.40 = AED 90,865 a week, 10.1% of AED 900,000.
+5. **Decide if the test can decide.** The test sees 2.2%; the cut is
+   only wrong if the loss is above 10.1%. A 2.2% floor is far below
+   10.1%, so the test can say "the cut pays" or "it does not".
+   Otherwise add pairs or weeks, or choose a bolder cut.
+6. **Run it clean:** outside Ramadan, Eid and sale weeks; pairs
+   chosen so search spillover between them is small; metric, stop
+   date and decision rule fixed first. Matched-pair design
+   background: [S68].
+
 ## Worked mini-example
 Formulas. Expected purchases without ads = exposed people x holdout
 rate. Incremental purchases = observed exposed purchases minus that.

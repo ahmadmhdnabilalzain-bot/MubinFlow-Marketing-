@@ -89,3 +89,37 @@ line.
 
 ## Effort
 Two to four hours; ten minutes per weekly refresh.
+
+## Long-lag funnels: off-plan launches and big tickets
+Sales close weeks or months after the spend, so the outcome in the
+bank is the last stage, not the first. Plan and report in stages.
+Worked case: [Marsa Heights](../examples/launch-funnel-marsa.md).
+1. **Name the stages and the lag of each:** lead, qualified lead,
+   meeting or viewing, expression of interest (EOI), sales and
+   purchase agreement (SPA). An EOI is a refundable booking, never a
+   sale; an SPA is signed. Done when every stage has a CRM date field.
+2. **Back out the funnel from the target.** Divide the SPA target by
+   each stage rate in turn: SPAs / EOI-to-SPA rate gives EOIs, and so
+   on up to leads. Done when the leads needed and the cost per lead
+   allowed (budget / leads) are written.
+3. **Give each rate a range,** from the last comparable launch and
+   the calendar, not a point. A launch crossing Ramadan moves
+   viewings, so the last launch is not a like-for-like source.
+4. **Use matured cohorts for any sales claim.** A cohort is the leads
+   created in one week. Read its SPAs only when most of its EOIs have
+   passed the median EOI-to-SPA time; read at day 60 and day 90.
+   Until then a cohort shows leading stages only.
+5. **Build the board page on leading indicators** against pace:
+   leads, qualified, meetings, EOIs, each with the pace line from
+   step 2. SPAs are shown but marked immature. Cost per lead and per
+   meeting are shown; cost per sale and ROAS are not, until a cohort
+   matures. EOIs carry their refund rate beside them.
+6. **Reconcile sales to the developer's own SPA register,** not the ad
+   or CRM count. Done when the two totals match or the gap is named.
+7. **Say what is not seen:** brokers, walk-ins, outdoor, referrals.
+   Digital is reported as contribution by first-touch lead source,
+   not as the cause of the launch.
+
+Formula: stage target = next stage target / stage rate. Cost per
+stage = spend / stage count. Cost per SPA = spend / SPAs, also shown
+as a share of sales value.

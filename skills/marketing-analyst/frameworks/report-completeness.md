@@ -44,6 +44,14 @@ cell (test sample sums in the [PPC pack](
 and the gap. Nine posts or a thousand impressions is "Not learnt".
 Compare like with like: five against five, not five against one.
 
+## Currency, tax and clock basis
+
+A report covering two markets states, once, near the top: the
+reporting currency and the peg used, ex or inc VAT, the time zone of
+each market, and the weekend of each. Revenue per AED of spend is
+worked on ex-VAT revenue; the table shows both markets and the blend.
+Details and arithmetic: [UAE specifics](../uae.md).
+
 ## Numbers that must derive
 
 Show the arithmetic for each total in a footnote or appendix. A figure

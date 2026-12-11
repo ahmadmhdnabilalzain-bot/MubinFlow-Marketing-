@@ -44,6 +44,27 @@ status, anomaly rules and experiment reads.
   changes, larger effects, or lead-quality proxies; or accept a
   before-and-after read and label it weaker evidence.
 
+## Small counts: the exact (Poisson) range
+Under about 30 events the plus-or-minus-1.96 rule misleads. For a
+count k, the exact 95% range for the true mean has a lower end of
+chi-square(0.025, 2k) / 2 and an upper end of chi-square(0.975,
+2k + 2) / 2 [S231]; any spreadsheet
+can compute it. Worked values: 5 events: 1.6 to 11.7; 7: 2.8 to 14.4;
+9: 4.1 to 17.1; 11: 5.5 to 19.7; 38: 26.9 to 52.2.
+- Cost per order from a range: spend / range ends. AED 3,100 on 7
+  orders is AED 443; with 2.8 to 14.4 orders, AED 215 to 1,100.
+  If break-even sits inside, nothing is proven either way.
+
+## Difference between two rates
+Rate difference = p2 - p1; its interval is the difference plus or
+minus 1.96 x sqrt(p1(1-p1)/n1 + p2(1-p2)/n2); p from the z score.
+Worked: A 5 orders on 1,390 clicks (0.36%), B 9 on 1,500 (0.60%).
+SE = sqrt(0.0036 x 0.9964 / 1,390 + 0.006 x 0.994 / 1,500) = 0.00256.
+Difference 0.24 points; interval -0.26 to +0.74 points; z 0.94, p
+near 0.35. Write "unproven", not "B wins". To settle 0.36% against
+0.60% at 80% power needs about 16 x 0.0048 x 0.9952 / 0.0024^2 =
+13,300 clicks per arm.
+
 ## Peeking
 - Stopping a test when significance first appears makes the stated
   significance meaningless [S57]. In the measurement pack's

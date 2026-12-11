@@ -60,6 +60,25 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
   conversion and value.
 - Arabic metric names in the dictionary (see the Tharwa dashboard).
 
+## Saudi and other GCC markets in one report
+- **Pegs.** AED at 3.6725 to the dollar [S201]; the riyal at 3.75
+  [S230]. So 1 AED = 3.75 / 3.6725 = 1.0211 SAR, and SAR 1 = AED
+  0.9793. Convert once, at the peg, and say so; never add AED and SAR.
+- **Tax basis.** Compare revenue ex VAT: UAE VAT 5% [S200], Saudi
+  VAT 15% `[unverified]`. Divide gross by 1.05 or 1.15 first.
+- **Revenue per spend,** both in AED ex VAT, with shop orders as the
+  count. Worked: UAE gross AED 1,026,000 / 1.05 = 977,143; spend AED
+  214,000; 4.57 per AED. Saudi gross SAR 1,290,000 / 1.15 = SAR
+  1,121,739 x 0.9793 = AED 1,098,557; spend SAR 295,000 = AED
+  288,903; 3.80. Blend (977,143 + 1,098,557) / (214,000 + 288,903) =
+  4.13.
+- **Clock and week.** Saudi Arabia is UTC+3 all year, an hour behind
+  GST (UTC+4) `[unverified]`; its weekend is Friday and Saturday
+  `[unverified]`. Cut each market's days by its own clock and say it;
+  a late order in Riyadh lands on the same GST day an hour later.
+- Check Saudi Ramadan and national-day dates in the
+  [uae-market](../uae-market/SKILL.md) pack before comparing.
+
 ## Leads analytics does not see
 - Many UAE leads arrive by WhatsApp and phone. Build capture: call
   tracking numbers per channel, click-to-chat links with a source code,
