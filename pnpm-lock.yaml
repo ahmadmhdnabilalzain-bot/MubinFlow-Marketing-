@@ -903,6 +903,31 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/proof-scroll:
+    dependencies:
+      '@payroll/marketing-site-runtime':
+        specifier: workspace:*
+        version: link:../site-runtime
+    devDependencies:
+      '@fontsource/amiri':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/cormorant-garamond':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/public-provider:
     dependencies:
       '@payroll/contract':
@@ -1740,6 +1765,12 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource/amiri@5.3.1':
+    resolution: {integrity: sha512-WJyNWpCMseN5D6Mazjw+4uomW6pf5dceZ4s+O8Rgpx1a1wrUxphOltmY9PYvuQWULWPKu5bswfmcX+vD5uRKVQ==}
+
+  '@fontsource/cormorant-garamond@5.3.1':
+    resolution: {integrity: sha512-p4s1hwOL1LRi3yttsa53gytDm1PwcBI7ImJ5K/IRtLOxajZCCaQKLsNPE6VBs4e2YL3WkB6vEMon5ocHqPeO6w==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -4429,6 +4460,10 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource/amiri@5.3.1': {}
+
+  '@fontsource/cormorant-garamond@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 
