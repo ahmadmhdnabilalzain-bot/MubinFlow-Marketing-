@@ -1,0 +1,36 @@
+# Sources (read 2026-12-11, search summaries: re-read)
+
+- id: S1
+- url: https://skillsoft.com/book/designing-brand-identity-an-essential-guide-for-the-whole-branding-team-fourth-edition-228536e0-f167-11e6-9684-0242c0a80902
+- id: S2
+- url: https://blog.29lt.com/tag/arabic
+- id: S3
+- url: https://evilmartians.com/chronicles/how-to-favicon-in-six-files-that-fit-most-needs
+- id: S4
+- url: https://developer.android.com/guide/practices/ui_guidelines/icon_design_adaptive
+- id: S5
+- url: https://medium.com/google-design/515af294c783
+- id: S6
+- url: https://developer.apple.com/design/human-interface-guidelines/app-icons.md
+- id: S7
+- url: https://support.99designs.com/hc/en-us/articles/360028764992-What-final-files-should-I-deliver-to-clients
+- id: S8
+- url: https://petapixel.com/2022/10/28/you-have-to-pay-a-subscription-to-use-pantone-colors-in-photoshop-now
+- id: S9
+- url: https://shop.ral-farben.de/en/ral-digital-colour-library-ral-classic.html
+- id: S10
+- url: https://pdfa.org/technical-side-and-requirements-of-pdfx
+- id: S11
+- url: https://inkscape.org/learn/cms
+- id: S12
+- url: https://www.capterra.com/p/227125/Adobe-Illustrator/pricing/
+- id: S13
+- url: https://www.techradar.com/pro/software-services/affinity-takes-on-adobe-in-the-best-way-possible-by-making-all-its-software-free-for-everyone
+- id: S14
+- url: https://wipo.int/wipolex/en/legislation/details/21302
+- id: S15
+- url: https://www.moet.gov.ae/en/web/guest/w/trademark-registration-1
+- id: S16
+- url: https://chambers.com/practice-guides/guides/trade-marks-copyright-2026/uae/law-and-practice
+- id: S17
+- url: https://www.moet.gov.ae/en/-/ministry-of-economy-and-tourism-introduces-trademark-service-fees-as-part-of-efforts-to-enhance-uae-s-appeal-for-national-and-international-brands-and-support-sme-owners
