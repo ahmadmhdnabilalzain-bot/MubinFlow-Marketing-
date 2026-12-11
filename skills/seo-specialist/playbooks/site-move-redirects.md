@@ -80,3 +80,75 @@ grade.
 
 A small site: half a day with the mapper. A large site: two to three
 days of review, weighted by traffic [judgment].
+
+## At a million URLs: rules, not rows
+
+A map with one row per URL stops being reviewable past a few tens of
+thousands. Write redirects as rules per template, run at the edge or
+server, and keep a short row-level file for the exceptions.
+
+1. Group the old URLs by template (area, listing, project, guide,
+   expired). Per template, state the old pattern, the new pattern and
+   whether the new path can be built from the old one alone.
+2. Where it can (a guide `/en/blog/{slug}` to `/guides/{slug}/`), one
+   rule does it: pattern, target, status 301, one hop. Test the rule on
+   a sample of 200 per template, stratified by traffic band.
+3. Where the new path needs data the old one lacks (a listing id that
+   now carries an area slug), do not send the request through the
+   application and then redirect again: that is two hops. Load an
+   `id` to `slug` table into an edge key-value store and answer the
+   redirect from it in one step. 600,000 pairs of a few dozen bytes is
+   tens of megabytes, small for such a store. Anything the table lacks
+   falls through to the expiry rule below.
+4. Row-level exceptions go in a file read before the rules: the
+   money pages and the pages that hold strong links (for example the
+   top 5,000 by clicks and by referring domains), and the pages whose
+   intent changed. Exceptions win over rules; the rule order is
+   exceptions, then specific rules, then general rules, then the
+   fallback.
+5. Link pages are judged by referring domains, not clicks. If 38,000
+   domains point at a few thousand pages, those pages get a hand-checked
+   row each, in the exception file, with an owner.
+6. Test rules, not rows: every rule has a count of old URLs it covers,
+   a sample result, and a rollback by removing the rule. `checkRules`
+   still finds loops and chains in the exception file and the sample.
+
+Sample rows (keep these fields): old URL, new URL, type (rule or
+exception), status, rule id, owner, confidence, weight (clicks and
+referring domains), checked on (date).
+
+| Old | New | Type | Status | Rule | Owner | Conf. | Weight |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `/en/bay/` | `/buy/bay/` | exc. | 301 | X-14 | SEO | 0.95 | 31k, 2.4k |
+| `/en/p/88231` | `/buy/area/88231/` | rule | 301 | R-LIST | edge | 0.99 | 40 |
+| `/en/p/71920` | none | rule | 410 | R-EXP | edge | 0.9 | 3 |
+
+Weight is clicks a month, then referring domains where they matter.
+
+## Expired listings: 410 or the parent
+
+Sending 700,000 expired listings to the home page is a mass redirect to
+an unrelated page, which Google may treat as a soft 404. [S5][S12] Decide
+by rule, per listing, from data the site holds:
+
+- Redirect to the parent area page (301) only while a close match
+  exists: the area page is indexable, and the area still has at least
+  10 active listings of the same type (sale or rent) and similar size,
+  and the expired listing was live within the last 90 days.
+- Otherwise answer 410 with a short page that shows the listing is
+  gone and offers three live alternatives. A 404 and a 410 are close in
+  effect; 410 states the intent. [S5]
+- Never redirect to the home page, and never redirect expired listings
+  to a different area or type.
+- Keep a count: how many fall to each branch, and review the share
+  monthly. A rising 410 share is normal, because 62 per cent of live
+  listings can leave within 45 days.
+- Expired listings that earned links get an exception row.
+
+Arithmetic for the crawl: if the old site gets 400,000 Googlebot
+requests a day and 1.3 million URLs must be refetched to see their
+redirect, a full pass needs about 3 days of every request, and in
+practice 3 to 6 weeks because the rest of the site keeps its share. Say
+so in the forecast; submit sitemaps split by template, each under 50,000
+URLs and 50 MB uncompressed, so 612,000 active listings need 13 files
+or more, and keep each `lastmod` true. [S3]

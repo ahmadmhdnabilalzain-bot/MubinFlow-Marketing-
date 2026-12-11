@@ -63,3 +63,56 @@ Two Arabic spellings of laser hair removal in Dubai share one cluster
 after both show the same results page; the target is one `/ar/` URL;
 sources: Search Console Arabic rows, autocomplete and a tool estimate
 (labelled); the attested-usage sheet is filed; Dr Reem approves medical text.
+
+## Two Arabic markets, kept as separate rows
+
+Saudi and UAE searchers use different words for the same job, so one
+Arabic row is wrong. A money-transfer example (invented client): the
+formal phrase `تحويل اموال الى مصر` leans Saudi and written, the
+colloquial `تحويل فلوس مصر` leans UAE and spoken. Keep each as its own
+row with language, country, intent, source, and the page type the live
+results show (comparison, bank page, app page). Read the results in
+that country; do not copy a tool's volume across rows. A Latin-letter
+version of the same query (`tahweel fulus misr`) is a variant noted on
+the Arabic row's page, not a page of its own. Reply to a client in the
+register she writes in; do not correct her dialect.
+
+## Regulated services: the claims list
+
+For remittance, exchange, insurance, lending, health and similar
+services, the SEO writes nothing that states a rate, a fee, a speed, a
+licence or a guarantee as fact until the client's compliance expert has
+approved it in writing. Keep a claims register, one row per claim:
+wording in each language, where it appears (title, meta, heading, body,
+markup), the evidence, the approver, the date, the expiry.
+
+Claim classes to hold for approval:
+
+- Price: "best rate", "lowest fees", "zero fees", "no hidden charges".
+- Speed: "instant", "in minutes", "same day".
+- Status: "licensed", "regulated", "approved", "safe", "trusted".
+- Comparison: any named competitor or "better than the bank".
+- Guarantee: "guaranteed", "risk free", "money back".
+- Any figure in AED, in a title, a snippet or schema markup.
+
+Safe wording until approved: say what the page does ("see today's
+rate before you send", "fees shown before you confirm") and link to the
+live rate rather than printing it. Never print a rate in a title or in
+structured data: it goes stale and becomes a false claim. The page
+carries no statement of compliance, certification or regulator
+acceptance unless the client supplies the exact text. Ranking
+promises ("number one", "first") are refused: no one controls them.
+
+## Thin corridor pages: merge by rule
+
+Hundreds of near-identical corridor pages (one per country pair, one
+template, a swapped name) are doorway-like and dilute each other.
+[S26] Decide by rule, not by list: keep a separate page only when the
+corridor has at least 3 facts that differ and a query seen in Search
+Console or the live results. Typical differing facts: payout methods,
+limits, the delivery time the client approves, the documents needed.
+Merge the rest to one page per receiving country with the data in HTML
+(not only in a script widget, so crawlers can read it), 301 the
+retired pages to it, and `noindex` those with no close parent. Count
+the outcome per rule. A 400-page set usually falls to 25 to 60 pages
+that earn their place. [judgment]

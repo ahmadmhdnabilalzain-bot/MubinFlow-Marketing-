@@ -28,6 +28,23 @@ reviewing snippets and media. Not for: ad copy (see the copywriter).
 - Arabic: write the Arabic title natively, with the Arabic brand name if
   the brand uses one; never reuse a transliterated English title.
 
+## Title width in pixels
+
+Google truncates a title by the width of the space it has, not by
+characters, and publishes no pixel figure. [S34] A working figure for a
+desktop result is about 580 to 600 pixels at the result's title
+size; test it, do not trust it. [judgment] Measure rather than count:
+render the proposed title in a snippet tool or with the font the results
+use, and read its width. Capital letters, wide Latin letters (m, w) and
+Arabic letters with long joins take more room than narrow ones, so the
+same count of letters can differ by 20 per cent or more. For Arabic,
+measure the rendered line in the same way; a title that fits in
+English may be cut in Arabic, and the reverse. Put the main phrase and
+the brand's key word inside the first 480 pixels, and treat the tail as
+optional. If truncation hits the brand, shorten the qualifier first.
+Record width, device and tool in the change set, and re-measure after
+any font change in the results, since Google may rewrite the display.
+
 ## Descriptions and snippets
 
 - No limit on length either; truncation depends on device width.
