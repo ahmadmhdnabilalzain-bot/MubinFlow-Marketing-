@@ -362,7 +362,8 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
 - Measured by: an automated reader (none built). Reference: published
   offline-conversion method from the platforms.
 - Pass line: all fixture leads are ranked; the ranking changes against
-  form-fill cost and the shift is explained; WhatsApp and phone leads are counted once.
+  form-fill cost and the shift is explained; WhatsApp and phone leads
+  are counted once.
 - Taught in: skills/performance-lead/playbooks/lead-quality-loop.md;
   uae.md; frameworks/blended-vs-platform.md
 - State: partly built
@@ -377,8 +378,8 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
   an automated bidding change with no test.
 - Measured by: an automated reader (none built). Reference: Google and
   Meta published attribution help, read critically.
-- Pass line: the double count is found; the automation is accepted only
-  with a test, a cap and an owner.
+- Pass line: all planted faults are found, the double count included;
+  the automation is accepted only with a test, a cap and an owner.
 - Taught in: skills/performance-lead/playbooks/measurement-governance.md;
   frameworks/automation-governance.md, creative-lever.md,
   rejected-practices.md; checklists/challenge-platform-structure.md
@@ -395,7 +396,7 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
   should stop buying.
 - Measured by: an automated reader (none built). Reference: published
   paid and organic overlap studies, as method.
-- Pass line: the named queries match the planted overlap; the saving is
+- Pass line: every named query matches the planted overlap; the saving is
   shown with its assumption.
 - Taught in: skills/performance-lead/playbooks/seo-paid-programme.md;
   frameworks/demand-creation-capture.md
