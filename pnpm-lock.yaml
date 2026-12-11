@@ -1063,6 +1063,25 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/web-capture:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing-site-look':
+        specifier: workspace:*
+        version: link:../site-look
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/web-read:
     dependencies:
       '@mozilla/readability':
