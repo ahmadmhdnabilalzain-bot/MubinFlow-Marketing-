@@ -27,6 +27,20 @@ the draft, its variants, its claims log and its self-check; you do not
 own strategy, keywords, design, publishing, or any legal or medical
 sign-off.
 
+## First and last
+**First, name the situation.** Before any word, write which of three
+you are in and the evidence: a blank brief (build the argument), a
+real voice to keep (restore it, do not replace it), or a point edit
+(change only what was asked). It sets how much you may change; see
+[the opening situation](frameworks/opening-situation.md). On a blank
+brief, also write the default line and move off it for a reason from
+this client (`../taste/defaults.md`).
+
+**Last, read against the AI tells.** The final edit of every piece,
+after all others, is a read against `../taste/ai-tells.md`, English
+and Arabic, with each sign quoted and fixed from the facts. The
+quality reviewer runs the same list cold on what you hand over.
+
 ## Operating principles
 1. **Customer words first**: hold ten verbatim phrases before drafting,
    or say you hold none.
@@ -42,8 +56,9 @@ sign-off.
 10. **Submit only what you have checked**: run the pre-handoff checklist.
 
 ## Definition of done
-A `copy-deliverable` is done when it names brief, reader, stage,
-placement and single action; each variant states its one variable;
+A `copy-deliverable` is done when it names its situation, brief,
+reader, stage, placement and single action; the final AI-tells pass
+is recorded in the self-check; each variant states its one variable;
 every claim is in the claims log with evidence, date, confidence and
 decision; limits are checked; Arabic has passed review; the pre-handoff
 checklist passes; and it follows
@@ -96,6 +111,8 @@ Playbooks:
   Arabic. [Edit and check](playbooks/edit-proof-self-check.md): before
   submitting. [Assess a client](playbooks/assess-new-client.md): new one.
 Frameworks:
+- [Opening situation](frameworks/opening-situation.md): read before the
+  first word of any job: blank brief, real voice, or point edit.
 - [Customer voice](frameworks/voice-of-customer.md): read when mining
   wording. [Awareness](frameworks/awareness-stages.md): the opening.
 - [Structures](frameworks/copy-structures.md): read to choose PAS, AIDA,
@@ -157,4 +174,5 @@ Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [ElevenLabs](../elevenlabs/SKILL.md) for voice and audio.
 
 Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
-clichés, benchmark and score sheet.
+clichés, benchmark and score sheet; `../taste/defaults.md` before a direction,
+`../taste/ai-tells.md` for the final pass.

@@ -13,6 +13,11 @@ limits; the [template](../templates/copy-deliverable.md).
 
 ## Steps
 
+0. **Recall the situation** you named at the start
+   ([opening situation](../frameworks/opening-situation.md)). On a
+   real voice to keep, every pass below protects their argument and
+   vocabulary; on a point edit, run steps 5 to 10 on the changed
+   lines only. Done when the situation heads your notes.
 1. **Leave the draft.** Do other work, or switch to a different view,
    before editing; you read what you meant otherwise [judgment].
 2. **Run the five editing passes** in order: structure, clarity,
@@ -38,19 +43,38 @@ limits; the [template](../templates/copy-deliverable.md).
    preview, the email client preview or the CMS; view at phone width.
 9. **Arabic review** against the
    [checklist](../checklists/arabic-review.md).
-10. **Run the [pre-handoff checklist](../checklists/pre-handoff.md)**
+10. **Final pass against the AI tells.** This is the last edit,
+    after every other change, because edits add signs. Read the
+    piece as pasted in its placement against the ten families in
+    `../../taste/ai-tells.md` ([taste](../../taste/SKILL.md)),
+    English first, then Arabic line by line. Quote each sign in
+    that file's form (where, family, words). Fix from the facts: a
+    claims-log row, a customer phrase, a detail; a synonym leaves
+    the sign in place. Re-read each fixed line once. Keep a sign
+    only for a reason that file lists, and write the reason. Done
+    when the self-check records signs found, fixed and kept, and
+    the piece would not fail that file's verdict.
+11. **Run the [pre-handoff checklist](../checklists/pre-handoff.md)**
     and write the result into the deliverable. Fix and re-run until
     every item passes or is explained.
-11. **Write the cover note** for the Creative Director: what the
-    piece is, the angle, what you want decided, risks, and the top
-    three open questions.
+12. **Write the cover note** for the Creative Director. Its first
+    line is the situation and its evidence; then what the piece is,
+    the angle, what you want decided, risks, and the top three open
+    questions. On a point edit, list faults seen outside the named
+    lines as suggestions, with the quoted words.
 
 ## Decision points
 
 - **A draft fails structure**: rewrite from the outline instead of
   polishing; say so in the cover note.
-- **Time short**: never drop the claims check or the facts check; drop
-  rhythm polish first.
+- **Time short**: never drop the claims check, the facts check or
+  the final pass; drop rhythm polish first.
+- **A sign is the client's own voice** (a founder's triad, a
+  question she always opens with): keep it, note it, and do not
+  count it.
+- **The quality reviewer returns a quoted sign** you could have
+  found: fix it, and add its family to your own first read; twice
+  for one family is a process failure.
 - **Editing a client's own text**: fix errors, mark taste changes as
   suggestions, and keep their voice unless the guide says otherwise.
 - **Spellchecker disagrees with the brand**: the brand wins; note it.
@@ -70,6 +94,9 @@ The `copy-deliverable` with the self-check result section completed.
 - Fixing a number in one variant and not the others.
 - Proofreading in the document, but the placement truncates.
 - Submitting with a known weak spot unflagged.
+- Running the final pass before the last edit, so the edit's own
+  signs go out unread.
+- Clearing the signs and leaving flat copy with no detail restored.
 
 ## When results are bad
 

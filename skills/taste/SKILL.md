@@ -82,6 +82,8 @@ detectors or platform labels; labelling rules live in
 - [Gulf clichés](gulf-cliches.md): read when a brief is set in the
   Gulf, or when an idea reaches for a skyline, lantern or dune.
 - [Benchmark method](benchmark.md): read before generating routes.
+- [Defaults](defaults.md): read before committing to any direction.
+- [AI tells](ai-tells.md): read when editing or judging any copy.
 - [Award principles](award-principles.md): read when scoring ideas
   and when a route feels safe.
 - [Score sheet](score-sheet.md): read when judging, and at hand-off.

@@ -2,6 +2,12 @@
 
 Verified: 2026-12-06
 
+The shared list of signs, in English and Arabic, with the rule for
+a pass or a fail, is `../../taste/ai-tells.md` in the
+[taste](../../taste/SKILL.md) pack; the final pass of every piece
+runs against it. This file keeps the copywriter's reasons and
+procedure.
+
 Use as the last read before submitting any draft, human or assistant
 made. The aim is not to hide machine help; it is to remove generic,
 inflated, hollow writing, which readers distrust whoever wrote it.
