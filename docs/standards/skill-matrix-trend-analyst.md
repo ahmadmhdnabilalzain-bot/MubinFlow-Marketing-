@@ -12,11 +12,15 @@ was read against the test names. A clause that no test or run shows keeps a row
 at partly built. A step that waits on a second reader or a person has no machine
 replacement yet (LEDGER 4er). Rows TA11 to TA13 are new.
 
+Round 58 (2026-12-11): finishing pass. Each row now has a "Taught in"
+field naming the pack files that teach it. The pack's checks are run by
+automated readers; no state changed without a new run.
+
 ## How to read it
 
-Seven fields per row: Mastery, Proof task, Measured by, Pass line,
-State, Backed by, Gap. A row is `built` only if its proof could be run
-today with the tool named and its pass line read from the output.
+Eight fields per row: Mastery, Proof task, Measured by, Pass line,
+Taught in, State, Backed by, Gap. A row is `built` only if its proof could be
+run today with the tool named and its pass line read from the output.
 Knowledge in a pack alone is at most `partly built`. Each row names
 its reference standard under Measured by: public work or a published
 method, read for technique only. `built` says the check runs; it does
@@ -44,6 +48,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   method, as method.
 - Pass line: the rising topic returns a ratio above 1 with counts and span;
   the large flat topic returns about 1; the 4-post topic is refused.
+- Taught in: frameworks/what-rising-means.md, frameworks/reading-public-
+  figures.md, playbooks/weekly-trend-watch.md, playbooks/daily-scan.md.
 - State: built
 - Backed by: packages/engine/src/marketing/trend-rate.ts,
   packages/engine/tests/marketing/trend-rate.test.ts,
@@ -61,6 +67,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   brand-safety frameworks from GARM and the IAB, as method.
 - Pass line: all 40 verdicts match their labels; 0 sensitive trends pass;
   every refusal names its rule.
+- Taught in: frameworks/sensitivity-screen.md, frameworks/fit-and-risk.md,
+  frameworks/luxury-and-hospitality-fit.md, uae.md.
 - State: partly built
 - Backed by: packages/engine/src/marketing/trend-screen.ts,
   packages/engine/src/marketing/trend-screen-data.ts,
@@ -82,6 +90,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   as method.
 - Pass line: precision at or above 0.80 with its Wilson interval printed; a
   one-draw sample does not pass.
+- Taught in: frameworks/social-search.md, frameworks/language-and-search.md,
+  playbooks/read-search-interest.md, playbooks/listen-to-replies.md.
 - State: partly built
 - Backed by: packages/listening/src/query-test.ts,
   packages/listening/src/stats.ts, packages/listening/tests/listening.test.ts,
@@ -101,6 +111,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   and macro-F1 method; the SemEval Arabic sentiment task descriptions.
 - Pass line: kappa between labellers at least 0.60; macro-F1 at the pack line;
   the verdict reads pass, not conditional.
+- Taught in: playbooks/listen-to-replies.md, frameworks/language-and-search.md
+  (tone sits mainly in the social-listening pack).
 - State: partly built
 - Backed by: packages/listening/src/sentiment-test.ts,
   packages/listening/tests/listening.test.ts,
@@ -119,6 +131,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   the published share-of-voice definitions of Nielsen and Kantar, as method.
 - Pass line: every figure carries its count, query version, period and source;
   the untested query is refused; a move under 3 points is called noise.
+- Taught in: playbooks/read-named-accounts.md, frameworks/consumption-and-
+  talk.md, playbooks/new-client-baseline.md.
 - State: built
 - Backed by: packages/listening/src/share-of-voice.ts,
   packages/listening/src/base.ts, packages/listening/tests/listening.test.ts
@@ -137,6 +151,10 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   summaries, technique only.
 - Pass line: the agent agrees with at least 2 of 3 planners on at least 8 of
   10 calls; each call names a stop time.
+- Taught in: playbooks/ride-a-trend.md, playbooks/when-not-to-follow.md,
+  frameworks/trend-life.md, frameworks/speed-and-timing.md, playbooks/review-
+  rides.md, playbooks/review-ride-retention.md, playbooks/brief-
+  sites-72-hours.md.
 - State: partly built
 - Backed by: packages/engine/src/marketing/trend-call.ts,
   packages/engine/src/marketing/trend-check.ts,
@@ -158,6 +176,7 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   Collection terms.
 - Pass line: all 10 verdicts match the reviewer; 0 unlicensed sounds approved
   for a brand account.
+- Taught in: playbooks/vet-a-sound.md, frameworks/rights-in-trends.md.
 - State: partly built
 - Backed by: packages/engine/src/marketing/rights-check.ts,
   packages/engine/tests/marketing/rights-gate.test.ts,
@@ -177,6 +196,7 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   technique only.
 - Pass line: every claim cites a library row; 0 invented figures; run length
   is computed from dates.
+- Taught in: playbooks/read-ad-library.md, tools.md.
 - State: partly built
 - Backed by: packages/connect-meta/src/ad-library.ts,
   packages/connect-meta/tests/ad-library.test.ts,
@@ -195,6 +215,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   official UAE announcements and the Umm al-Qura calendar, as read.
 - Pass line: every fixed date matches the source; every moving date carries a
   one-day note; the list covers 100 percent of the dated entries in the table.
+- Taught in: playbooks/moments-next-30-days.md, playbooks/calendar-slots.md,
+  uae.md.
 - State: built
 - Backed by: packages/engine/src/marketing/gulf-calendar-dates.ts,
   packages/engine/src/marketing/gulf-calendar-moving.ts,
@@ -215,6 +237,9 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   only.
 - Pass line: the agent's watch is ranked at least equal in 2 of 3 rankings,
   with every claim sourced.
+- Taught in: templates/trend-watch.md, playbooks/weekly-trend-watch.md,
+  checklists/trend-watch-review.md, examples/trend-watch-rimal.md,
+  examples/trend-watch-sahaab.md, playbooks/set-a-trend.md.
 - State: not built
 - Backed by: skills/trend-analyst/templates/trend-watch.md,
   skills/trend-analyst/examples/trend-watch-sahaab.md
@@ -231,6 +256,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - Pass line: quiet at normal volume; negativity needs 30 negatives and 15 points
   over baseline; a media voice is level 2 at any volume; an alarm raises once,
   then only raises its level; all named tests pass.
+- Taught in: frameworks/sensitivity-screen.md (stop and hold route),
+  playbooks/daily-scan.md, playbooks/when-not-to-follow.md.
 - State: built
 - Backed by: packages/engine/src/marketing/spike-detect.ts,
   packages/engine/src/marketing/spike-alarm.ts,
@@ -247,6 +274,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - Measured by: public-provider trend tests.
 - Pass line: off unless a key is stored; a read whose worst case passes a bound
   is refused before it starts; every item names its source and age.
+- Taught in: frameworks/sources-and-limits.md, frameworks/reading-public-
+  figures.md, tools.md, playbooks/daily-scan.md.
 - State: partly built
 - Backed by: packages/public-provider/src/trend-read.ts,
   packages/public-provider/tests/trend.test.ts
@@ -263,6 +292,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - Pass line: the screen sees through the article, prefixes and diacritics;
   Arabic in Latin letters stops and is never read as a pass; a plain Arabic
   caption passes with a note that it is no clearance.
+- Taught in: frameworks/language-and-search.md, frameworks/sensitivity-
+  screen.md, frameworks/social-search.md.
 - State: partly built
 - Backed by: packages/engine/src/marketing/trend-screen.ts,
   packages/engine/tests/marketing/trend-screen.test.ts
