@@ -131,10 +131,27 @@ version where the full one fails.
 - **6 m stone façade.** A mock-up at 1:10 (a 600 mm mark) is judged at
   one tenth of the viewing distance: a 30 m view becomes 3 m. A
   stonemason's trial on a real sample slab comes before approval.
-  The relief version widens strokes and opens counters to the
-  mason's minimum, set from the trial, not from the screen
-  [judgment]; hairlines are removed because stone and shadow close
-  them.
+  The relief version widens strokes and opens counters; the numbers
+  come from this method, then the trial confirms or moves them
+  [judgment]:
+  1. Ask the mason for the thinnest stroke that survives carving and
+     weather, call it m mm (typically 15 to 25 mm for a hard stone
+     cut by machine; the trial sets it). Every stroke is at least m.
+  2. Counter (the open space inside a letter or between strokes) at
+     least 1.5 x the stroke it sits beside, because shadow in a cut
+     closes about half a stroke on each side. With m = 20 mm, strokes
+     of 20 mm need counters of 30 mm or more.
+  3. Scale check: the 600 mm mock-up at 1:10 shows these at 2 mm and
+     3 mm, so draw them to that and view at 3 m.
+  4. Dots: keep the dot count the calligrapher states for the style;
+     on the relief, each dot is at least m wide and the gap between a
+     dot and its letter at least 1.5 x m. Never drop a dot to save
+     space; if it will not fit, enlarge the whole mark or choose a
+     fewer-dot word. Dots that close in shadow are the first failure.
+  5. Hairlines are removed because stone and shadow close them.
+  6. Record m, the counter rule and the dot count in the construction
+     sheet, with the date and the mason's name, and change them only
+     from a new trial.
 
 Test with at least five automated readers (one briefed as a
 practising calligrapher) at 16 px and at 3 m, with OCR read-back,

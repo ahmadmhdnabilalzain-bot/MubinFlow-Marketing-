@@ -88,18 +88,18 @@ sentence and send the point to the managing director. Replace with a
 considered use in a gallery, wall or edition where the text is
 treated with respect, after a cultural review.
 
-**Unprovable superlatives.** "Best maamoul in Dubai", "number one",
+**Unprovable superlatives.** "Best date cake in Sharjah", "number one",
 "most trusted". No evidence stands behind them, and advertising law
 treats unsubstantiated superlatives as risk [judgment]. Replace with a
-fact the shop can show: "hand-rolled by Umm Nada", only if true, or
+fact the shop can show: "baked by Sara, minute on the tag", only if true, or
 "ask for a taste".
 
-**Inflated numbers.** "We sold 10,000 boxes" when the ledger says
-1,150. A figure stated to the public must come from the client's own
+**Inflated numbers.** "We sold 4,000 trays" when the ledger says
+640. A figure stated to the public must come from the client's own
 records, with the period. Replace with the true number and its
 period, or with a ratio from the ledger. Never round up for effect.
 
-**An undisclosed gift to a creator.** A free box sent to a creator
+**An undisclosed gift to a creator.** A free tray sent to a creator
 with the line "no need to say it is a gift". Platforms have paid
 partnership labels for it, and the undisclosed link misleads
 [S78]. Replace with a labelled partnership: the label on, the gift
