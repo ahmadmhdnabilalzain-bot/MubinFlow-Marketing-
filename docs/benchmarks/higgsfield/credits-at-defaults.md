@@ -7,12 +7,22 @@ second figure beside the first it is given as shown (it reads as a
 reduced price; the page does not say). The host's estimate at plan time
 decides; this is a guide for sizing.
 
-Credit value, from the public plan page: Starter 270 credits for USD 19
-(0.070 each), Plus 1,200 for USD 45 (0.0375), Ultra 3,000 for USD 90
-(0.030), billed yearly. The API list price per second (see
+Credit value. Two figures for Plus were in our files: 0.0375 (1,200
+credits for USD 45, first read) and 0.049 (USD 59 for 1,200, the
+upscale guide). The plan page read through the connector on 2026-12-11
+shows Plus at 1,000 credits a month: USD 49 billed monthly (0.049) or
+USD 29 billed yearly (0.029, a campaign price ending 2026-12-13).
+Ultra: 3,000 credits, USD 129 monthly (USD 89 first month) or USD 59
+yearly. Neither 0.0375 nor 1,200 credits for USD 45 appears there.
+**0.049 holds** for sizing: it is the monthly list price, it matches
+the guide, and a campaign rate is not a plan to rely on. The page also
+prints "1,200 credits per month" in an inner field beside the 1,000
+headline; unresolved, so credit counts are per plan page at purchase.
+Starter was not on the page read: 0.070 is the older figure, not
+re-read. The API list price per second (see
 `video-seedance.md`) is far lower than the app's credits for the same
 clip: 5 s of Seedance 2.5 is USD 0.59 by the API list and 80 credits
-(USD 2.40 to 3.00) in the app. Plan for the API route where we call it.
+(USD 3.92 at 0.049) in the app. Plan for the API route where we call it.
 
 ## Video (defaults as the page showed them)
 

@@ -72,7 +72,11 @@ sample, not a ranking.
   not published. Connector tools `upscale_image`, `upscale_video`; no
   row on the public API explore page, so these are connector only.
 - Credits to dollars in Higgsfield's own guide: Plus at USD 59 for
-  1,200 credits, about USD 0.049 a credit. The ByteDance credit prices
+  1,200 credits, about USD 0.049 a credit. The plan page read on
+  2026-12-11 gives USD 49 for 1,000 monthly, also 0.049; 0.049
+  holds (see `../higgsfield/credits-at-defaults.md`). The credit count
+  differs (1,000 against 1,200); the price per credit does not.
+  The ByteDance credit prices
   per resolution: not found (the table read was for a Topaz preset).
 - A free allowance: 10 credits once at sign-up on a new account.
 

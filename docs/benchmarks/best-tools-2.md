@@ -97,16 +97,17 @@ upscale is never a default. Picks below apply once it is asked.
 
 ### 8b. Video
 
-- Best: Topaz upscale (Astra-class) through Higgsfield for generated
-  film. Viewed: fal's four-way comparison of one fox clip put Topaz
-  first, SeedVR second, Simalabs third, Bytedance last (heavy sharpening
-  and haloing). Vendors and Comfy also rate it strongest here.
-  Topaz said the Astra interface closes after 2026-09-30 and moves to
-  its web product; the Higgsfield route is read live, not assumed.
-- Fall-back: SeedVR2 on a RunPod GPU (viewed second; natural softness,
-  low artefacts). Not Bytedance's upscaler: viewed last, over-sharp.
-  A vendor roundup says SeedVR2 can over-sharpen clean generated clips;
-  the viewed clip did not show it. One clip only.
+- Best: SeedVR2 for generated film. Evidence: one clip only. fal's
+  four-way comparison of one 720p fox clip viewed SeedVR second, with
+  natural softness and low artefacts; Bytedance's upscaler last (heavy
+  sharpening, haloing). A vendor roundup says SeedVR2 can over-sharpen
+  clean generated clips; the viewed clip did not show it. Route: fal
+  (held, 4do) or a RunPod GPU.
+- Challenger: FLUX 3 upscale (the faithful, precise setting), listed
+  on fal and in Higgsfield's upscale page. Not yet viewed by us; the
+  proof is queued in `launch-gate.md` (SeedVR2 against FLUX 3).
+- Dropped: Topaz, by the owner's decision (`LEDGER.md` 4do). It is not
+  a pick, a fall-back or a route. Not Bytedance's upscaler either.
 - Judgment remains for faces and type: the viewed clip had no original
   beside it. Proof: one of our clips, before and after at 100 per
   cent, hands and type checked.
@@ -160,8 +161,8 @@ PBR, 4K pack), Hunyuan3D v3, Tripo H3.1 (also multiview), Meshy.
    Higgsfield whether they are coming before any direct account.
 4. Microsoft Foundry or Vercel AI Gateway: MAI-Image-2.7, tied top on
    picture edits; not needed while GPT Image 2.6 holds the tie.
-5. fal and OpenAI direct keys: not held. Higgsfield reaches both makers'
-   models, so no gap today.
+5. OpenAI direct key: not held. Higgsfield reaches the maker's
+   models, so no gap today. A fal.ai key is held (4do).
 
 ## Open (not done in this unit)
 
