@@ -8,6 +8,8 @@ Use when a plan asks for a still. Facts:
 (4 per model): `samples-pictures*.md` [S89]. Words on a picture are
 never asked of a model (house rule); Arabic is set by the designer.
 
+Example details are not defaults.
+
 ## Structure that held in the best viewed stills
 
 1. **Format and lens**: ratio, a lens in millimetres, distance, angle.

@@ -9,6 +9,8 @@ be changed. Facts: `docs/benchmarks/higgsfield/video-tools-and-editing.md`,
 `samples-video-tools*.md` [S89]; our comparisons:
 `docs/benchmarks/higgsfield-tools.md`.
 
+Example details are not defaults.
+
 ## Motion transfer and replacement (Genjutsu, Isekai, Restyle)
 
 - Inputs: one source video (4 to 30 s) and images of what goes in (up to

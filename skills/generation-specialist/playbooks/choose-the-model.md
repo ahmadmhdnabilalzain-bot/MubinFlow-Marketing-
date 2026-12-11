@@ -101,7 +101,8 @@ differs, say so in `why`.
   Hunyuan3D v3.
 - Never use a Flash, Lite, Mini, Turbo, Fast or Draft variant, or a
   Draft Mode render, for a client asset. Seedance 2.5 Flash, GPT Image
-  2.6 Flare and Rodin Fast are not routes in this pack.
+  2.6 Flare and Rodin Fast are not routes in this pack: Flare exists
+  but is never offered.
 
 ## When the ranking is wrong for the job
 

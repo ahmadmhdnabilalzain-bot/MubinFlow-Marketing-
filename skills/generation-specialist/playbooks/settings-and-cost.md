@@ -40,7 +40,8 @@ ceilings); `production-plan` destinations. Dated field facts:
      `output_format` (mp4 or mov) is on text to video [S10]. 4K: the pages
      disagree and it is never set unless the client asks in writing
      (`LEDGER.md` 4dc; [model facts](../frameworks/model-facts.md)).
-   - GPT Image 2.6: variant (Flare or Sunburst), `quality`, `complexity`,
+   - GPT Image 2.6: variant (Sunburst; Flare is never offered),
+     `quality`, `complexity`,
      size or ratio, `background`, `output_format` [S1][S24].
    - Nano Banana 2.1 (cartoon characters only): resolution (1K default,
      2K, 4K), ratio, thinking level, references [S5][S24][S42].
@@ -55,8 +56,8 @@ ceilings); `production-plan` destinations. Dated field facts:
    A failed or moderated request is not charged and a queued one cancelled
    before it starts is refunded [S16][S19]; do not count those as spent,
    but do not plan on them either.
-5. No cheap tests inside the estimate: no 480p draft, no Flash, no Flare
-   or small-size trial on client work (`LEDGER.md` 4db). Each attempt is
+5. No cheap tests inside the estimate: no 480p draft, no Flash, no small-size
+   trial on client work (`LEDGER.md` 4db). Each attempt is
    the chosen model at the delivery size [judgment].
 6. Sum the assets into `total` and compare with the money reserved for the
    piece. Done when total is at or under it; if over, remove an asset, cut
@@ -78,14 +79,16 @@ ceilings); `production-plan` destinations. Dated field facts:
 - Audio: on by default; switch off when a bed or a voice will be laid, so
   no stray sound is paid for or has to be removed [S23].
 - Quality and variant on pictures: Sunburst and `high` to `max` cost more
-  and run longer; the chosen variant is the one used, with no Flare or
-  medium trial on client work (`LEDGER.md` 4db) [S1][S24].
+  and run longer; the chosen variant is the one used, with no medium
+  trial on client work (`LEDGER.md` 4db) [S1][S24].
 - References: more references do not cost more per se but lower
   stability above the stable range [S7].
 - Failed and moderated requests: not charged [S16].
 
 ## Decision points
 
+- A proof clip is costed as one short clip at the delivery tier, its own
+  line in the estimate, never a free test [judgment].
 - The estimate exceeds the reserve by under 10 per cent: trim a duration
   before asking for money [judgment].
 - Over by more, with every film at the needed tier, the levers in order of

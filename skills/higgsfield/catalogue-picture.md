@@ -49,16 +49,16 @@ route.
 
 ## Choosing in one line
 
-Campaign product shot or ad with references: Marketing Studio Flare
-or Sunburst. Ad concepts from a brief: Ads Studio. Fashion and
+Campaign product shot or ad with references: Marketing Studio
+Sunburst. Ad concepts from a brief: Ads Studio. Fashion and
 portrait: Soul 2. Cinematic mood still: Soul Cinema. Logos, icons,
 palette control and flat product shots: Recraft. Exact English text on
-picture: Ideogram, then check. Fast cheap exploration: Z-Image Turbo.
-Edit of a supplied picture: Qwen Image 3 edit or Marketing Studio
-with references. Rules and routes: choosing-a-model.md.
+picture: Ideogram, then check. Edit of a supplied picture: Qwen Image 3 edit or
+Marketing Studio with references. Rules and routes: choosing-a-model.md.
 
-## Cheap-first path
+## Cheap models: a fact, not a route
 
-Explore with Z-Image Turbo or Soul 2 at 720p, then re-make the chosen
-idea on the finishing model. Seeds are model-specific: a seed from
-one model does not carry to another.
+Z-Image Turbo and Soul at 720p are the catalogue's cheap entries. They
+are not a client route: no draft or smaller-size trial before the
+final (`LEDGER.md` 4db). Seeds are model-specific: a seed from one
+model does not carry to another.
