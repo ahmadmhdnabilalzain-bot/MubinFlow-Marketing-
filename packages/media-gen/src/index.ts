@@ -246,3 +246,13 @@ export type { Refused as TakeRefused, TakeIn } from "./takes-types";
 export * from "./takes-log";
 export * from "./takes-ladder";
 export * from "./takes-rate";
+export {
+  estimateHfTool, hfToolBody, runHfTool,
+} from "./hf-tool-common";
+export type { HfTool } from "./hf-tool-common";
+export {
+  GENJUTSU_MOTION, GENJUTSU_RESTYLE, GENJUTSU_SWAP, listRestylePresets,
+} from "./hf-tool-genjutsu";
+export {
+  HF_CONNECTOR_ONLY, HF_TOOLS, isConnectorOnly,
+} from "./hf-tool-index";
