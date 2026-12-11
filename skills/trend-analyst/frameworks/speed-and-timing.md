@@ -41,7 +41,8 @@ chain before you recommend a ride.
   ridden on Friday morning or Monday: say which. See
   [uae](../uae.md) and the working-week file of the market pack.
 - Ramadan moves evening attention late; a ride timed for 9 pm may be
-  at its best after iftar and again after midnight [judgment].
+  at its best after iftar and again after midnight [judgment]. Hours
+  and the chain: [Ramadan hours](ramadan-hours.md).
 - Search data on charts of 30 days or more use UTC; hourly data for
   7 days or less use the viewer's local time [S1]. Convert to Gulf
   time (UTC+4) before you quote an hour.

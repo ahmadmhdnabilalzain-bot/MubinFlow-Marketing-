@@ -111,6 +111,12 @@ Playbooks (one per recurring job):
 - [Ride retention](playbooks/review-ride-retention.md): watch time,
   drop-off, comments, the one-page month; classes beat 1.5, met 0.8
   to 1.5, missed under 0.8; fewer than five posts: no median.
+- [Ramadan quarter](playbooks/ramadan-quarter.md): the baseline by day
+  from Ramadan day 1, windows, dayparts, the lane.
+- [Brand pile-on](playbooks/brand-pile-on.md): the client is the
+  subject; velocity, `HOLD`, the stand-down figure.
+- [Budget and measure a trend](playbooks/budget-and-measure-a-trend.md):
+  money with a reserve; adopters without seeded posts.
 - [Listen to replies](playbooks/listen-to-replies.md): comments and
   creator posts as themes.
 - [Set a trend](playbooks/set-a-trend.md): owned formats, creator
@@ -129,6 +135,16 @@ Frameworks (domain knowledge):
   when news breaks; the hold-and-phone route.
 - [Rights](frameworks/rights-in-trends.md): sounds, memes, people.
 - [Speed and timing](frameworks/speed-and-timing.md): the "by" hour.
+- [Ramadan by days](frameworks/ramadan-time.md): D-numbers, moon
+  windows, date-flexible assets, day windows.
+- [Ramadan hours](frameworks/ramadan-hours.md): dayparts from the
+  timetable per emirate; the "by" chain in Ramadan hours.
+- [Noise and the tiny base](frameworks/noise-and-tiny-base.md): thin
+  search series; ratios from a handful.
+- [Dialect checklist](frameworks/dialect-checklist.md): an Arabic
+  trend from another region, made Gulf.
+- [Answer a senior](frameworks/answer-a-senior.md): an order to ride,
+  boost or buy.
 - [Sources and limits](frameworks/sources-and-limits.md): a gap.
 - [Public figures](frameworks/reading-public-figures.md): `public_read`.
 - [Language and search](frameworks/language-and-search.md): terms.
@@ -139,6 +155,12 @@ Templates and examples:
 
 - [Trend watch](templates/trend-watch.md): write `trend-watch`.
 - [Rimal, a week in December](examples/trend-watch-rimal.md): retail.
+- [Sidra Gardens](examples/ramadan-quarter-sidra.md): the Ramadan
+  quarter.
+- [Lamsa Furniture](examples/brand-pile-on-lamsa.md): a brand
+  pile-on.
+- [Bahar Tea House](examples/budget-trend-bahar.md): a format set with
+  a fixed sum.
 - [Sahaab, the week before Ramadan](examples/trend-watch-sahaab.md):
   a regulated client.
 

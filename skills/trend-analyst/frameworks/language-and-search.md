@@ -30,7 +30,8 @@ routes: see [social search](social-search.md).
 ## Captions and voices
 
 - A viral caption in another dialect is a translation job, not a
-  copy: ask for the Arabic editor's read. Gulf Arabic and standard
+  copy ([dialect checklist](dialect-checklist.md)): ask for the Arabic
+  editor's read. Gulf Arabic and standard
   Arabic suit different jobs; the market pack's languages file has
   the choice rules.
 - Mixed Arabic and English is normal for the young audience; the

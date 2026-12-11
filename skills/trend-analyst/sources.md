@@ -223,3 +223,44 @@ author. A tag in the pack points to a block here.
 - supports: active ads of any Page shown; paid-partnership branded content
   included; no results or spend for commercial ads; Report and API for
   political and EU ads
+
+## S23
+- title: Gulf Arabic
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Gulf_Arabic
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: Gulf Arabic is a dialect continuum, not fully intelligible
+  outside the Gulf, with city (hadari) and desert (badawi) types
+
+## S24
+- title: Emirati Arabic
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Emirati_Arabic
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: Emirati Arabic is a group of local varieties (Abu Dhabi,
+  Dubai coast, east coast, Ras Al Khaimah, Bedouin, mountain)
+
+## S25
+- title: International Astronomical Center
+- publisher: International Astronomical Center, Abu Dhabi
+- url: https://astronomycenter.net/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: the centre serves crescent-sighting and prayer-time
+  information to the media; dates stay estimates until announced
+
+## S26
+- title: FAQ about Google Trends data (second read)
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: terms with low volume appear as 0; statistical noise is
+  most visible on low-interest queries; one-off spikes are not real
+  searches; use relative comparison against common terms
