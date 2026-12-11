@@ -109,7 +109,14 @@ async function lacksSource(env: MarketingToolEnv,
  * to escalate. The summary names a field by its path or its last word. */
 async function askedField(env: MarketingToolEnv, i: MarketingEscalateInput):
   Promise<string | null> {
-  if (i.reason !== "missing-input") return null;
+  return i.reason !== "missing-input" ? null
+    : marketingBriefFieldIn(env, i.summary);
+}
+
+/** The field of the signed brief's questions that `said` names, or
+ * null: `escalate` and `consult` both refuse what is already asked. */
+export async function marketingBriefFieldIn(env: MarketingToolEnv,
+  said: string): Promise<string | null> {
   const { run, ports } = env;
   const l = await ports.store.list(run.client, "document", (d) =>
     d.envelope.artifact === "client-brief"
@@ -117,12 +124,12 @@ async function askedField(env: MarketingToolEnv, i: MarketingEscalateInput):
   const top = l.ok ? l.records.map((r) => r.record).sort((a, b) =>
     b.envelope.version - a.envelope.version)[0] : undefined;
   if (top === undefined) return null;
-  const said = i.summary.toLowerCase();
+  const low = said.toLowerCase();
   const hit = marketingBriefAsks(top.body).find((a) => {
     const last = a.field.split(".").filter((x) => !/^\d+$/.test(x))
       .at(-1) ?? a.field;
-    return said.includes(a.field.toLowerCase())
-      || said.includes(last.toLowerCase());
+    return low.includes(a.field.toLowerCase())
+      || low.includes(last.toLowerCase());
   });
   return hit?.field ?? null;
 }

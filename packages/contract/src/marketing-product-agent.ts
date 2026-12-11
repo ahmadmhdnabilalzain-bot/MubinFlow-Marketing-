@@ -17,7 +17,7 @@ export const MarketingTask = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
   agent: MarketingAgentId,
-  artifact: MarketingArtifactId,
+  artifact: z.union([MarketingArtifactId, z.literal("consult")]),
   step: z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/),
   todo: marketingProse(2000),
   builtFrom: z.array(MarketingRef),
@@ -30,12 +30,17 @@ export const MarketingTask = z.strictObject({
   ]),
   blockedReason: z.enum([
     "no-progress", "budget", "run-bound", "facts-unreadable", "failed-run",
+    "consult",
   ]).optional(),
+  /** Why a task waits, where the reason alone does not say. */
+  blockedNote: text(1, 200).optional(),
   blockedAt: Timestamp.optional(),
   createdAt: Timestamp,
 }).superRefine((t, ctx) => {
   const blocked = t.state === "blocked";
-  for (const f of ["blockedReason", "blockedAt"] as const) {
+  for (const f of ["blockedReason", "blockedAt", "blockedNote"] as
+    const) {
+    if (f === "blockedNote" && blocked) continue;
     if (blocked && t[f] === undefined) {
       ctx.addIssue({ code: "custom", path: [f],
         message: "a blocked task says why and when" });

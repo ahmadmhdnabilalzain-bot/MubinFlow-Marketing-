@@ -92,6 +92,7 @@ export * from "./marketing-assessment";
 export * from "./marketing-attention-case";
 export * from "./marketing-attention-lists";
 export * from "./marketing-attention-rules";
+export * from "./marketing-consult";
 export * from "./marketing-entry";
 export * from "./marketing-envelope";
 export * from "./marketing-expert-decides";

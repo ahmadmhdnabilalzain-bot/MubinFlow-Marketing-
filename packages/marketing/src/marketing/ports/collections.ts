@@ -36,6 +36,7 @@ import {
   MarketingExpertChoice, MarketingExpertUse,
   MarketingConnectorLedger, MarketingMediaAttempt,
   MarketingFinishingAct, MarketingServicePrice,
+  MarketingConsult,
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
   marketingPublicAccountKey, marketingPublicPostKey,
   MarketingGrowthTargets, MarketingPublishedFigures,
@@ -176,6 +177,8 @@ export const MARKETING_COLLECTIONS = {
   "post-judgement": def(MarketingPostJudgement, (r) => r.post, true),
   "learning-note": def(MarketingLearningNote, (r) => r.week, true),
   alarm: def(MarketingAlarm, marketingAlarmKey),
+  // A question from one agent to a colleague, and the answer.
+  consult: def(MarketingConsult, (r) => r.id),
   standing: def(MarketingTargetStanding,
     (r) => `${r.platform}/${r.measure}`),
 } as const;
