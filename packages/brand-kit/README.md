@@ -64,3 +64,18 @@ and checked by code. `buildKit(decision)` returns the kit or throws
   listed in `pending` with the next step). One table, `file-matrix.ts`,
   names every file. No native `.ai` is written: SVG and PDF masters
   open in Illustrator (see `notes/hand-over.md` in the kit).
+- Print PDFs, vector (`print/<slug>-<lockup>-vector.pdf`, `pdf-lib`,
+  MIT, no Ghostscript needed). One PDF per lockup, one page per
+  version: `colour`, `colour-spot` (only when a colour in use has a
+  `spot` name), `one-colour`, `one-colour-spot` (only when the ink has
+  one), `black` (K 100) and `reversed` (white, knocked out). Colours
+  are DeviceCMYK from each colour's `cmyk` field; where it is absent
+  the naive sRGB conversion is used and the file names the colours
+  "converted from sRGB, no profile" in its Subject. A `spot` name
+  (for example a Pantone name) becomes a Separation colour space
+  whose fallback is that colour's CMYK. Artwork is outlines, so no
+  font object is written. TrimBox and MediaBox are the artwork box
+  grown by the lockup's clear space; there is no bleed and no marks.
+  **Not PDF/X:** no output intent profile is embedded, and no
+  conformance is claimed. The Ghostscript PDF/X-3 and X-4 files stay
+  as they were. Spot names are references; confirm with the printer.

@@ -60,6 +60,11 @@ export const MATRIX: Row[] = [
   { id: "pdf-x4", use: "print with transparency",
     spec: "CMYK, output intent, marked PDF/X-4", status: "gs",
     paths: printed("x4") },
+  { id: "print-vector", use: "print, any printer",
+    spec: "vector PDF, DeviceCMYK, spot where named, outlines, one page " +
+      "per version, trim at clear space; NOT PDF/X (no output intent)",
+    status: "made", paths: (slug, lks) => lks.map((l) =>
+      `print/${slug}-${l}-vector.pdf`) },
   { id: "ai-native", use: "editing in Illustrator",
     spec: "not written: SVG and PDF masters open in Illustrator",
     status: "none", paths: fixed() },
