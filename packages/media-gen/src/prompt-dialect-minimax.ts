@@ -2,14 +2,18 @@
 // (platform.minimax.io/docs/guides/video-generation) and Hailuo AI
 // Studio's own notes, "Every good AI video prompt is the same six
 // sentences" and "camera movement cheat sheet" (both 21 Jul 2026).
-// From them: 4 to 15 whole seconds, 768P or 2K, prompt at most 7000
-// characters, audio on by default; six blocks (subject, one action,
+// From them: 4 to 15 whole seconds, 480P, 768P or 2K by model (client
+// work does not use 480P, 4db), prompt at most 7000 characters, audio
+// on by default; six blocks (subject, one action,
 // setting, camera, lighting, style), subject and action before
 // decoration; one camera move per clip, said once; pin what must not
 // change ("the lighting stays constant"); positive wording beats
 // negation; no scripted dialogue in a six-second clip; plain language
 // for the camera is read as well as the bracket commands, and one
-// grammar should be used per prompt. Not found: shot windows, a
+// grammar should be used per prompt. From the create reference (see
+// makers-video-kling-minimax.md): a first or last frame and subject
+// references cannot be mixed in one request; prompt-refs.ts refuses
+// the mix. Not found: shot windows, a
 // "Palette lock" label, hard cuts, a multi-shot form: dropped. The
 // bracket camera form ([Push in]) needs the camera word at the move;
 // the dialect type cannot place it, so plain language is used. The

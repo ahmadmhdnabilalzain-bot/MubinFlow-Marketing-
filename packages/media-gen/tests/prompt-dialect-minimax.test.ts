@@ -55,4 +55,28 @@ describe("minimax, from the maker's notes", () => {
   it("writes sound as one short line", () => {
     expect(m().prompt).toContain("Sound: oven fan hum.");
   });
+  it("refuses a first frame mixed with subject references", () => {
+    const refs = [
+      { tag: "@Image 1", kind: "image" as const,
+        role: "first-frame" as const, use: "" },
+      { tag: "@Image 2", kind: "image" as const,
+        role: "appearance" as const, use: "the tin" }];
+    const r = buildPrompt(film({ family: "minimax", seconds: 8,
+      mode: "references", refs }));
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.refusals.map((x) => x.code)).toContain("refs-mix");
+      expect(r.refusals.find((x) => x.code === "refs-mix")?.message)
+        .toMatch(/cannot mix/);
+    }
+  });
+  it("takes subject references alone, and frames alone", () => {
+    const ref = { tag: "@Image 1", kind: "image" as const,
+      role: "appearance" as const, use: "the tin" };
+    expect(buildPrompt(film({ family: "minimax", seconds: 8,
+      mode: "references", refs: [ref] })).ok).toBe(true);
+    expect(buildPrompt(film({ family: "minimax", seconds: 8,
+      mode: "frames", refs: [{ ...ref, role: "first-frame" as const,
+        use: "" }] })).ok).toBe(true);
+  });
 });
