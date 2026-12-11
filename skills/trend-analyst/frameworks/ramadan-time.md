@@ -35,6 +35,19 @@ averaged 2.9, and 6.3 / 2.9 = 2.17: a planner that uses that ratio
 curve. Two ratios of 1.07 and 1.08 three weeks apart show the same
 curve: call it season, "no new rising", and send it to the calendar.
 
+Where "alike" sits [judgment]:
+
+| Ratio against last year's same D | Call |
+|---|---|
+| 0.85 to 1.25, weeks within 0.15 | alike: season, calendar |
+| above 1.25, under 2.0 | between: a sign; re-read in 7 days |
+| 2.0 or more, three days above | a rise over the season |
+| below 0.85 | a fall: say it, check for a data gap |
+
+Method: write each ratio to two places, take the spread (highest minus
+lowest), then read the table. A spread over 0.15 is not alike even if
+each ratio is near 1.
+
 ## Windows, never days
 
 Until the announcement every moon date is a window: the estimate
@@ -82,6 +95,20 @@ belongs to the evening of the day before the number [judgment].
 The 27th night is a common belief, not an announced event: [judgment].
 Treat each row as a window of seven days around the date shown.
 
+## Two hours set from the window
+
+- Confirm-by for a press alert: the press hour minus the printer's
+  re-set time; ask the printer, and where none is given use 4 hours of
+  the team's own working time. Never later than the close of the day
+  before the press hour. Press Thu 12:00, team Mon to Thu 09:00 to
+  16:00: 3 hours on Thu and 1 hour back from Wed 16:00 is Wed 15:00.
+  Write it as "confirm by Wed 15:00 Gulf".
+- End of a lane: Eid is 1 to 3 Shawwal, plus day 30 of Ramadan when the
+  month has 30 days [S8 in the market pack]. Until the announcement
+  take the late edge of the window: Eid day 1 on Fri 03-12, day 3 on
+  Sun 03-14, so the lane ends Mon 03-15, the day after. On the
+  announcement, move the end to the day after the third day.
+
 ## Date-flexible assets
 
 Keep every asset able to carry a different day 1 until the evening of
@@ -93,7 +120,7 @@ the announcement.
 - **Print**: no date, or the wording above; a sticker or insert with
   the confirmed date is cheaper than a reprint. The printed date is
   the client's decision: send the Account Manager the alert, with the
-  press hour, and the safe wording.
+  press hour, the confirm-by hour and the safe wording.
 - **Digital**: schedule by D-number with a placeholder, not by date;
   keep two builds ready, day 1 on estimate and on estimate + 1.
 - **Bookings and offers**: open on a window, "from day 20 of Ramadan",

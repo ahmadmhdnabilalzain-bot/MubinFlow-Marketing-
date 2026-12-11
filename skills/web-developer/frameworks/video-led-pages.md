@@ -57,7 +57,8 @@ need to be turned by the visitor.
    seeking stutters. 60 to 90 frames in webp or avif, drawn to a
    `<canvas>` 2D context.
    - Tool: `ImageBitmap` preload in chunks, one draw per frame.
-   - Weight: 600 KB total on a phone or move to a loop. [judgment]
+   - Weight: 1.5 MB total on a phone, about 25 KB a frame at 60
+     frames, or move to a loop. [judgment]
    - Done when: the first frame shows with no wait, later frames load
      in the background, and the sequence stops loading on `Save-Data`.
 6. **Reduced motion removes the video bytes, not the box.** Under

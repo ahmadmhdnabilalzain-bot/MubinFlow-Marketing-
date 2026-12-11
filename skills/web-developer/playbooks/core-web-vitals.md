@@ -49,6 +49,31 @@ under 10% for render delay. [S3] Find the largest part first.
 - Render delay: blocking CSS or JavaScript and font blocking. Use
   `font-display`. [S8][S9]
 
+### A target of about 1.2 s, worked
+
+The field good line is 2.5 s; 1.2 s is a stricter target a client or
+ad lead sets. Ask: lab on a throttled profile, or field at the 75th
+percentile? Write which. Method: split the target by the four shares,
+turn load time into bytes, then check the page against each part.
+
+Invented page: a booking landing page, target 1.2 s on the throttled
+profile (here 1.6 Mbit/s and 150 ms round trip, the profile in use;
+write yours).
+
+| Part | Share | Seconds | What it needs |
+|---|---|---|---|
+| First byte | 40% | 0.48 | cached HTML at the edge; one hop |
+| Load delay | 10% | 0.12 | hero in the HTML, preloaded |
+| Load time | 40% | 0.48 | bytes = 1.6 Mbit/s x 0.48 s = 96 KB |
+| Render delay | 10% | 0.12 | no blocking script, font swap |
+
+The 96 KB is for the whole first load of the hero's dependencies
+after the round trip, so aim for a hero of about 60 KB (AVIF, sized
+to the slot), two font files of 30 KB at most, and inline critical
+CSS. If a part misses, move the saving to it from another part and
+re-test. Done when the lab run shows the four parts and the sum is
+1.2 s or less on three runs; field data comes later. [judgment]
+
 ## INP
 
 INP is good at 200 ms or less and poor above 500 ms. [S2]

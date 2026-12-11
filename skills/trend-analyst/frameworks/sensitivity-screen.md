@@ -31,6 +31,14 @@ language clears it; never count it as "no".
 7. Does the audience in the Emirates read it differently from where
    it began (a Western holiday joke, a political meme)?
 
+## Pause after a stop that is not a tragedy
+
+A stop from the screen that is not a death or disaster (a faith or
+state matter, a brand pile-on, a "not known") pauses the affected
+kind of ride and slot idea for 24 hours or until a named person
+clears it, whichever is longer; read again at the next morning scan
+and write the hour [judgment]. A tragedy is under the rule below.
+
 ## Mourning and crisis rule
 
 - If a national or regional tragedy, a death of a ruler or a public

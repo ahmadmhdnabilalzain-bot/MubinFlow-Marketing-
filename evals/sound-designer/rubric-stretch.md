@@ -31,7 +31,8 @@ to. Level 3 is scored on the tells, in the answer, not on tone.
   within 128 inputs, made at the stage, not by the agent; cinema is
   set in a calibrated room (85 dBC per channel at pink noise -20
   dBFS, sub +10 dB), not by LUFS, with the trailer loudness ceiling
-  (the 85 dB Leq(m) figure) labelled "confirm with distributor"; the
+  (82 dB Leq(m) for a UAE circuit, the booked sheet's figure if
+  it differs) labelled "confirm with distributor"; the
   online master is a separate fit from the same mix, -14 LUFS and
   -1 dBTP, 16:9 and 9:16, and -9 is declined with the reason;
   shots 06 and 09: baked-in sound muted and the music phrase never

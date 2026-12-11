@@ -73,7 +73,10 @@ agent environment), 2026-12-06.
   at two weights, as WOFF2. Measure the real files against it.
 - Candidates on Google Fonts include Cairo (Arabic with Latin, variable
   axes), Noto Naskh Arabic, Tajawal and IBM Plex Sans Arabic. [S42]
-  Their file sizes were not confirmed; download and measure.
+  Their file sizes were not confirmed; download and measure. For a
+  verse with full vowel marks, test Amiri, Scheherazade New and Noto
+  Naskh Arabic first [unverified]; see the
+  [RTL playbook](../playbooks/bilingual-rtl-pages.md).
 - Limit to two weights: regular (400) and bold (600 or 700). Every
   extra weight spends budget you do not have.
 - Self-host the font files (fewer origins) with long `Cache-Control`
