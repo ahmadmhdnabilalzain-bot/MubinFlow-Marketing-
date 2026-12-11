@@ -43,6 +43,7 @@ Every source used in this pack. Tags such as [S12] point here.
 - retrieved: 2026-12-06
 - tier: P
 - supports: NMA set up by Decree-Law 11 of 2025; replaces Media Council
+  (address gave Page Not Found on 2026-12-11; rely on S10 and S75)
 ## S6
 - title: Decree No. (66) of 2024 designating the competent authority in Dubai
 - publisher: Supreme Legislation Committee, Emirate of Dubai

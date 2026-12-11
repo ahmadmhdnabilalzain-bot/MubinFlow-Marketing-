@@ -128,7 +128,7 @@ Practical rules for the agent:
 
 ## Banned content and prior-approval list (older guide)
 
-Source: the National Media Council's Advertising Guide [S18]. It was
+Source: the old National Media Council's Advertising Guide [S18]. It was
 written before Decree-Law 55 of 2023 and is undated; the NMA that now
 regulates media (see [map of regulators](map-of-regulators.md)) has
 not republished a replacement that I could open. Treat the list as

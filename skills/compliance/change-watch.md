@@ -30,7 +30,8 @@ UAE, federal and emirate
   on the account; Article 33(6) and 33(7) disclosure. Official dates:
   31 Oct 2024 (Executive Regulation), 29 May 2025 (penalties). No
   permit enforcement date and no fixed label wording found on an
-  official page; the 1 Feb 2026 press date is unverified. Issuer:
+  official page; the 1 Feb 2026 press date is unverified (the NMA permit
+  page, re-read 2026-12-11, gives no start date). Issuer:
   National Media Authority [S171][S172][S177][S176]. Re-read
   2026-12-11. Files:
   advertiser-and-creator-permits, permit-chain-check. Next: 2027-01-10.
