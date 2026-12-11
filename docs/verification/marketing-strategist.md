@@ -135,3 +135,27 @@ opened (200) but is a script portal; the outdoor advertising manual
 was not found on it, so outdoor permit lead times stay unverified.
 Meta partnership-ads and TikTok Spark pages were already cited (S55,
 S56); no change.
+
+## Finishing pass (round 58, 2026-12-11)
+
+Checked by automated readers: `node tools/validate-pack.mjs
+skills/marketing-strategist` (pass), `node tools/check-lines.mjs` and
+`node --test tools/*.test.mjs`.
+
+- Router: all 80 files in the pack are linked from SKILL.md; no dead
+  link. No file was removed: none is covered by a newer judgement file.
+- Sources: all 63 entries are cited by at least one file; none removed.
+- Matrix: `docs/standards/skill-matrix-marketing-strategist.md` now has
+  21 rows and a "Taught in" field per row; rows MS16 to MS21 cover
+  creators, offline and events, lifecycle and funnel, offer and naming,
+  B2B and hiring, and working method.
+- Lines where a person reads, approves or checks something (left as
+  written; round 46 meant to remove them): SKILL.md 57 and 73
+  (a person releases); playbooks/effectiveness-case.md 50 (a person
+  signs); frameworks/brand-and-activation.md 77 (a person checks 50);
+  frameworks/named-rejections.md 43 (a person checks model claims);
+  frameworks/concept-generation-and-validation.md 69 and
+  frameworks/ai-in-strategy-work.md 63 (a person's check or reading);
+  frameworks/media-buying-brief.md 68 (a person negotiates and signs);
+  evals questions.md 14, rubric-cu.md 52 (human sample).
+
