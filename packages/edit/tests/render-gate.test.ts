@@ -45,7 +45,7 @@ describe("render gate", () => {
     });
     it(`${name} refuses a file that is missing`, async () => {
       const r = await render(cut(), { ...opts(), narration:
-        undefined } as RenderOptions);
+        undefined } as unknown as RenderOptions);
       expect(r.ok).toBe(false);
       expect(JSON.stringify(r.refusals)).toContain("no file none.mp4");
     });
