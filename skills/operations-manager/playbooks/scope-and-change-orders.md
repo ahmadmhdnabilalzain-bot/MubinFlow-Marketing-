@@ -14,7 +14,8 @@ and the cost of the change. This playbook is that evidence and the
 rule that work does not start before the signature.
 
 **Inputs:** `proposal` (scope, exclusions, rounds, change control),
-`resource-confirmation`, `task-log`, time entries, approvals trail,
+`resource-confirmation`, `task-log`, the effort record (one host row
+for each finished task: `kind`, `jobRef`, `runs`, `cost`), approvals trail,
 `project-plan`, rate card, capacity table.
 
 **Output:** a creep finding with numbers, a priced change, and a hold
@@ -34,7 +35,8 @@ manager.
 
 ## Detect from hours and approvals
 
-Weekly, per client, from the log and time entries:
+Weekly, per client, from the log and the effort record (read with
+`artifact_read`, `ops-review`, part `effort`):
 
 - **Burn**: hours logged to date / hours sold to date (pro rata by
   working days). Amber at 1.10, red at 1.20 [judgment].

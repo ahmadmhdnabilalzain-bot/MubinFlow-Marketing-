@@ -10,6 +10,7 @@ import { marketingKeyedId } from "./common";
 import { marketingPlatformsOf } from "./toolhost-leaders";
 import { marketingEscalationTodo } from "./orchestrator-todo";
 import { refusal } from "./toolhost-docs";
+import { marketingEffortBook } from "./effort";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -38,8 +39,18 @@ export async function marketingToolTask(env: MarketingToolEnv,
       : marketingRefuse("store-failed", w.message);
   });
   if (r.ok && i.status === "blocked") await tellOperator(env, run.task.id);
+  if (r.ok && i.status === "done") await bookEffort(env);
   return r.ok ? marketingOk({ output: { state: r.state } })
     : refusal(r.code, r.message);
+}
+
+/** The effort row of the task just done; the host's, never an agent's. */
+async function bookEffort(env: MarketingToolEnv) {
+  const { run, ports } = env;
+  const t = await ports.store.get(run.client, "task", run.task.id);
+  if (t.ok && t.record.state === "done") {
+    await marketingEffortBook(env, t.record);
+  }
 }
 
 async function tellOperator(env: MarketingToolEnv, ref: string) {

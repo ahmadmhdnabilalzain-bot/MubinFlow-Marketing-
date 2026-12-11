@@ -21,6 +21,9 @@ import { marketingFiveCheck } from "./toolhost-five";
 import {
   marketingAccountsCheck, marketingCoverageCheck,
 } from "./toolhost-coverage";
+import {
+  MARKETING_EFFORT_READERS, marketingEffortView,
+} from "./effort";
 import { marketingBriefCheck } from "./toolhost-brief";
 import { marketingTargetsCheck } from "./toolhost-targets";
 import { marketingCiteCheck, marketingCiteSweep } from "./toolhost-cite";
@@ -73,6 +76,17 @@ async function editorMayRead(env: MarketingToolEnv,
     ? "built" : null;
 }
 
+/** The effort view, for the agents who plan the work. */
+async function effortRead(env: MarketingToolEnv,
+  i: MarketingArtifactReadInput): Promise<MarketingToolAnswer> {
+  if (!MARKETING_EFFORT_READERS.includes(env.run.agent)) {
+    return marketingToolNo("not-your-document", "not yours to read");
+  }
+  const v = await marketingEffortView(env, i.part?.period);
+  return v === null ? marketingToolNo("store-failed", "no rows read")
+    : marketingOk({ output: { part: "effort", ...v } });
+}
+
 /** `artifact_read`: a document of the task's client that the caller
  * produces, reviews, signs or consumes. */
 export async function marketingToolRead(env: MarketingToolEnv,
@@ -81,6 +95,7 @@ export async function marketingToolRead(env: MarketingToolEnv,
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
   }
+  if (i.part?.kind === "effort") return effortRead(env, i);
   const via = mayRead(run.agent, i.artifact) ? null
     : await editorMayRead(env, i);
   if (!mayRead(run.agent, i.artifact) && via === null) {
