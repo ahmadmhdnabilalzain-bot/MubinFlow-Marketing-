@@ -487,6 +487,12 @@
       "minTopicFiles": 9,
       "minSources": 11,
       "minQuestions": 20
+    },
+    "web-library": {
+      "kind": "shared",
+      "minTopicFiles": 4,
+      "minSources": 5,
+      "minQuestions": 15
     }
   }
 }
