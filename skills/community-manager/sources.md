@@ -331,7 +331,7 @@ bot wall), so the law's articles were not read there.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: S
-- supports: Media Council advertiser permit announced July 2025;
+- supports: Media Council (now the NMA) permit announced July 2025;
   anyone posting promotional content; standard and visitor types
 
 ## S36
