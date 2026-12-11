@@ -55,12 +55,18 @@ our own test, never a promise.
 3. An existing film into Arabic: dubbing (ElevenLabs or Seed Audio 1.5),
    then a listen by a person; see
    `../../sound-designer/playbooks/dub-an-arabic-film.md`.
+   Direct route (2026-12-11): speech is ElevenLabs direct, from our
+   code, not a Higgsfield wrapper whose Arabic is not stated. Dubbing
+   of a finished film is ElevenLabs dubbing (`ar`), then a listen
+   (`../../elevenlabs/dubbing.md`); Seed Audio 1.5 is the fall-back.
 4. A spokesperson whose lips must match: make the voice first, then
    Intone (a still and one to six recordings) or Sync lip-sync
    (`sync_so`, modes bounce, loop, cut_off, silence, remap) on the clip
    [video-tools file]. Lip-sync to Arabic phonemes is not stated by
    either page [not found]; run a proof clip and look at the mouth on
-   the long vowels and the emphatic consonants.
+   the long vowels, the emphatic consonants and the pharyngeal sounds
+   (ayn and ha): the mouth is read on those, and no sample page
+   shows any of them settled [best-tools-2, 2026-12-10].
 5. A song or sung tagline: Music v2.5 takes custom lyrics; the platform
    states no quality figure for Arabic singing, and slurred or invented
    words are the known tell [music-craft]. Prefer an instrumental bed
