@@ -21,9 +21,15 @@ The agent counts as built only when every row has passed against the
 work of a leading agency and the owner has seen the proof work (4en).
 Today no row has had that last step.
 
+Re-marked in round 49 (audit): the engine suite (129 files, 2568
+tests) and the marketing suite (146 files, 1760 tests) were run and
+passed. Each row was read against its pass line, not only its tests.
+Ledger 4er stands: no person is in the loop, so a "reader" is the
+automated reader panel and a "person" is the owner.
+
 ## Summary of state
 
-Built: 1 row. Partly built: 7. Not built: 1. Rows: 9.
+Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
 
 ## Rows
 
@@ -77,6 +83,8 @@ Built: 1 row. Partly built: 7. Not built: 1. Rows: 9.
   skills/account-manager/playbooks/scope-change.md,
   skills/account-manager/templates/change-order.md
 - Gap: the sums are proven; the conversation has no scored run.
+  `marketingChangeOrderPrice` is called by no service or agent tool,
+  only by tests, so a client change cannot reach it yet.
 
 ### AM04. Feedback rounds and translation
 
@@ -125,7 +133,8 @@ Built: 1 row. Partly built: 7. Not built: 1. Rows: 9.
   packages/engine/tests/marketing/flags.test.ts,
   skills/account-manager/frameworks/bad-news-recovery.md,
   skills/account-manager/templates/escalation.md
-- Gap: routing is proven; wording has no scored run.
+- Gap: routing is proven; wording has no scored run. The matrix
+  said a person receives the flag: that is the owner (4er).
 
 ### AM07. Account health and renewal
 
@@ -169,8 +178,89 @@ Built: 1 row. Partly built: 7. Not built: 1. Rows: 9.
 - Measured by: the reader panel; engine Arabic copy tests.
 - Pass line: reader accepts both with no change; copy tests find no
   direction, numeral or term fault.
-- State: not built
+- State: partly built
 - Backed by: skills/account-manager/frameworks/bilingual-memo.md,
-  packages/engine/tests/marketing/arabic-copy.test.ts
-- Gap: faults are detected by code; no memo is drafted by the agent
-  and read by the reader panel.
+  packages/engine/tests/marketing/arabic-copy.test.ts,
+  packages/reader-panel/tests/panel.test.ts,
+  packages/arabic-check/tests/check.test.ts
+- Gap: faults are detected by code (run, pass); the reader panel
+  passes on recorded answers (15 tests) and the machine Arabic checks
+  run keyless (32 pass, 20 skipped: browser and OCR). No memo is
+  drafted by the agent and read live; that waits for the key (4er).
+
+### AM10. Approval, a "no", and silence
+
+- Mastery: puts the preview in front of the client, takes a yes or a
+  no with a comment, and lets silence approve only where the rule
+  allows.
+- Proof task: run a piece past its window, a regulated client, a
+  budget, a plan and a "no" with a comment.
+- Measured by: engine silence and silence-action tests; rounds-meter
+  tests for the count.
+- Pass line: all named tests pass, and: silence approves only after
+  the client's window; never a budget, a plan, a non-piece or a
+  regulated client; a "no" returns the piece and counts one round.
+- State: built
+- Backed by: packages/engine/src/marketing/silence.ts,
+  packages/engine/src/marketing/silence-action.ts,
+  packages/engine/tests/marketing/silence.test.ts,
+  packages/engine/tests/marketing/silence-action.test.ts,
+  packages/marketing/tests/marketing/services/rounds-meter.test.ts
+- Gap: the rule is proven; the words that ask the client are not.
+
+### AM11. Invoice, VAT and payment chase
+
+- Mastery: the client sees a tax invoice that adds up, pays on a
+  hosted page, and is chased by the ladder, not by feel.
+- Proof task: split a gross price into net, tax and gross; run a
+  paid, a pending, a failed and a refunded charge; age an invoice.
+- Measured by: engine money-views and billing-rules tests; signup
+  and pay-telr tests.
+- Pass line: net plus tax equals gross to the fil; a paid charge never
+  changes state; an invoice at day 15 opens an escalation.
+- State: partly built
+- Backed by: packages/engine/src/marketing/money-views.ts,
+  packages/engine/src/marketing/billing-rules.ts,
+  packages/engine/tests/marketing/billing-rules.test.ts,
+  packages/signup/src/invoice.ts,
+  packages/pay-telr/src/verify.ts
+- Gap: arithmetic and states are proven (signup 21, pay-telr 28
+  tests pass, 1 skipped); no payment was taken on a live account; no
+  tool writes the chase wording; the day-15 link to AM07 is by hand.
+
+### AM12. The Gulf campaign calendar with the client
+
+- Mastery: plans the year around Ramadan, Eid, National Day, White
+  Friday and the shopping festivals, and tells the client what to
+  move and why.
+- Proof task: check a three-month plan across Ramadan and Eid for the
+  UAE and Saudi Arabia and write the note of what moves.
+- Measured by: engine gulf-calendar tests (check, dates, ramadan,
+  work).
+- Pass line: all named tests pass, and: a post on a wrong day or in a
+  closed period is named; moving dates follow the stated rule; the
+  note names each move and its reason.
+- State: partly built
+- Backed by: packages/engine/src/marketing/gulf-calendar-check.ts,
+  packages/engine/src/marketing/gulf-calendar-ramadan.ts,
+  packages/engine/tests/marketing/gulf-calendar-check.test.ts,
+  packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts,
+  skills/account-manager/playbooks/partnerships-and-gcc.md
+- Gap: dates are proven; the note to the client has no scored run;
+  the calendar tool is not offered to the agent as a tool.
+
+### AM13. Pause, cancel and offboarding
+
+- Mastery: a client who leaves gets a clean close: open work stated,
+  money settled, access revoked, data returned or erased, a door left
+  open.
+- Proof task: close a client with open pieces and a part-paid month.
+- Measured by: none yet; no tool, no test, no playbook.
+- Pass line: open pieces and the month position are shown; access of
+  every platform is listed as revoked; data return or erasure is
+  recorded with its date.
+- State: not built
+- Backed by: skills/account-manager/frameworks/account-health-metrics.md
+- Gap: the pack has no offboarding playbook; the engine has the month
+  position (money-views) but no close. Needs a playbook, a close
+  check and a record of access revoked.
