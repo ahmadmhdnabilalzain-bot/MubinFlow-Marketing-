@@ -310,3 +310,21 @@ one-paragraph unit a worker could take, with the quality test it
 must pass to be as good as the paid one (4eb: never a weaker
 result to save money). Write it to `docs/plan/cost-audit.md` (under
 300 lines). No code change, no sign-up, no paid call.
+
+## LT1. Thirty clients at once (load test, free)
+
+Prove how the system behaves with 30 clients working at the same
+time, with no paid call: a stand-in model in place of the real one
+(answers in a fixed time drawn from a realistic spread, 20 to 90
+seconds a task, and a fixed small output that passes its schema).
+Drive 30 fictional clients through onboarding to the content
+calendar through `packages/worker-service` and `packages/queue` as
+production would. Measure: tasks a minute, time from intake to
+calendar per client, the slowest step, waits on locks or the store,
+and where per-vendor rate limits (Anthropic, Higgsfield,
+ElevenLabs, Google) would bind at 30 clients (from each vendor's
+published limits, cited). Fix nothing outside the test; report each
+bottleneck with its cause and a proposed fix. Files: a new
+`packages/worker-service/tests/load-30.test.ts` (skipped unless
+`LOAD_TEST=1`), helpers beside it, and `docs/plan/load-30.md` with
+the results (under 300 lines).
