@@ -102,6 +102,12 @@ Playbooks:
   welcome and the set-up walk-through.
 - [Kick-off meeting](playbooks/kickoff-meeting.md): read when
   preparing the kick-off note and any call the client chooses.
+- [Regulated launch path](playbooks/regulated-launch-path.md): read
+  when a permit gates a dated public launch.
+- [Blocked account recovery](playbooks/blocked-account-recovery.md):
+  read when an ad account is disabled or assets sit with a third party.
+- [Takeover baseline](playbooks/takeover-baseline.md): read when a
+  client quotes a previous agency's return or moves agencies.
 - [Scope check](playbooks/contract-scope-handoff.md): read when
   checking terms, budgets and approver; no deposit step.
 
@@ -126,6 +132,8 @@ Frameworks:
   before requesting access to any platform.
 - [Data protection at intake](frameworks/data-protection-at-intake.md):
   read when a client shares customer data, or before an NDA.
+- [Enterprise onboarding](frameworks/enterprise-onboarding.md): read
+  when one client has many brands, markets or agencies.
 - [Risk flags](frameworks/risk-flags.md): read when scoring an
   onboarding for risk or deciding to hold it.
 - [Expectations, first 14 days](frameworks/expectations-14-days.md):
@@ -156,6 +164,13 @@ Examples:
   qualify-with-conditions decision and its reasoning.
 - [Visibility baseline: Sahaab](examples/visibility-baseline-worked.md):
   read for search and AI-search baseline, and who pulls what.
+
+- [Launch path: Najm Residences](examples/regulated-launch-worked.md):
+  read for a permit-gated launch worked backward.
+- [Blocked account: Souq Bakery](examples/blocked-account-worked.md):
+  read for the first 24 hours of a recovery.
+- [Takeover: Oasis Linen](examples/takeover-worked.md): read for a
+  return claim reduced to arithmetic.
 
 Checklists:
 - [Pre-handoff](checklists/pre-handoff.md): read before every hand-off.

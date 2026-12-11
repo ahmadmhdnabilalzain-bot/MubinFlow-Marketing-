@@ -71,6 +71,12 @@ nothing can be proven later without a starting number.
    list. Done when the analyst acknowledges. Name the share-of-search
    figure in the same hand-off, with its definition of share.
 
+## Takeover from another agency
+
+When the client quotes a previous agency's return, read the
+[takeover baseline](takeover-baseline.md) first: it reduces the claim
+to arithmetic and sets the exports for the week.
+
 ## Decision points
 
 - A figure the client brief marks "Not known:" is no value, never 0
