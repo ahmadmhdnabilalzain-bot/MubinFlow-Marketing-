@@ -15,7 +15,10 @@ async function start(lang: OcrLang): Promise<Worker> {
   if (!hasOcrData()) throw new Error(missingReason());
   const w = await createWorker(lang, 1, { langPath: TESSDATA_DIR,
     gzip: false, cacheMethod: "none" });
-  await w.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_BLOCK });
+  // No learning between images: one word read in one block must not
+  // change how the next block is read, so order cannot change counts.
+  await w.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_BLOCK,
+    classify_enable_learning: "0", classify_enable_adaptive_matcher: "0" });
   return w;
 }
 

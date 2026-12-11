@@ -19,6 +19,8 @@ function fromArgs(a: string[]): CheckInput {
   if (digits) base.digits = digits;
   const sizes = flag(a, "--sizes");
   if (sizes) base.sizes = sizes.split(",").map(Number);
+  const max = flag(a, "--max-blocks");
+  if (max) base.pageOptions = { maxBlocks: Number(max) };
   const font = flag(a, "--font");
   if (font) base.font = font;
   if (/^https?:|^file:/.test(input)) return { ...base, page: { url: input } };

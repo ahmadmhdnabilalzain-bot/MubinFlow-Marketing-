@@ -2,6 +2,7 @@
 // and what it met. The order is the client's: intake, onboarding,
 // strategy, calendar, post, post-production, approval, publishing,
 // report.
+import type { Pilot } from "@payroll/marketing-pilot";
 import { read } from "@payroll/marketing-web-read";
 import { memoryRecords } from "@payroll/marketing-worker-service";
 import { reviewArabic } from "./arabic";
@@ -16,7 +17,7 @@ import {
   reviewersOf,
 } from "./evidence";
 import {
-  list, standInExport, standInPublishingLog, standInQuota, tick, worker,
+  list, tick, worker,
 } from "./later";
 import { probesOf } from "./probes";
 import type { Probed } from "./recorded";
@@ -56,21 +57,27 @@ async function documentStages(c: Ctx) {
     "copy and design of both pieces released; one piece generated");
 }
 
-/** The pieces' files, which no agent step makes, and the post the
- * host's service makes of them. */
+/** The pieces' files, which the designer's own export made, and the
+ * post the host's service makes of them. */
 async function productionStages(c: Ctx) {
-  const none = await tick(c, memoryRecords());
   const media = await c.p.ports.store.list(CLIENT, "media-job");
-  const files = await Promise.all([standInExport(c),
-    standInExport(c, "nuq-202612-002")]);
+  const exported = await exports(c);
   const recs = memoryRecords();
   const made = await tick(c, recs);
-  c.trace.stage("post-production", false, "stand-in", "the export acts "
-    + "were written by hand");
+  c.trace.stage("post-production", exported.length === 2, "host",
+    "the designer's export made the pictures, one act each");
   c.trace.stage("post-made", made.posts.length === 2, "host", "the "
     + "service made two posts and two held actions from the files");
-  return { files, made, recs, waitingBefore: none.waiting.map((w) =>
-    w.why), mediaJobs: media.ok ? media.records.length : -1 };
+  return { exported, made, recs,
+    mediaJobs: media.ok ? media.records.length : -1 };
+}
+
+/** The picture-export acts the designer's calls recorded. */
+async function exports(c: Ctx) {
+  const l = await c.p.ports.store.list(CLIENT, "finishing-act" as never);
+  return !l.ok ? [] : l.records.map((r) => r.record as Record<string,
+    any>).filter((a) => a.act === "export-picture"
+    && a.outcome === "done");
 }
 
 /** The client's release of the held posts, then the worker. */
@@ -85,19 +92,18 @@ async function publishStages(c: Ctx) {
     "the client released both held posts through the queue");
   c.clock.hours(4.5);
   const first = await worker(c).runDue({});
-  await standInQuota(c);
   const second = await worker(c).runDue({});
   const posts = await list(c, "post");
   t.stage("publish", posts.filter((p) => p.state === "public").length
     === 2, "host", "both posts public on the demonstration Instagram "
-    + "once a daily limit was set by hand");
+    + "within the limit its capabilities state");
   return { first, second, posts };
 }
 
-/** The first report: the publishing log by hand, then a walk. */
+/** The first report: the service writes the log, then a walk. */
 async function reportStage(c: Ctx) {
   const before = await held(c, REPORTS);
-  await standInPublishingLog(c);
+  await tick(c);
   await driveAll(c);
   const after = await held(c, REPORTS);
   c.trace.stage("report", after.length > 0, "driver", `reports made: ${
@@ -127,7 +133,10 @@ export type Evidence = Awaited<ReturnType<typeof run>>;
 export async function run() {
   const site = await serveSite();
   const heard: Probed[] = [];
-  const o = await open(probesOf(site.url), heard);
+  const box: { p?: Pilot } = {};
+  const o = await open(probesOf(site.url, () => box.p?.ports.files,
+    heard), heard);
+  box.p = o.p;
   const c: Ctx = { p: o.p, trace: new Trace(), site: site.url,
     decisions: [], heard, clock: o.clock };
   try {

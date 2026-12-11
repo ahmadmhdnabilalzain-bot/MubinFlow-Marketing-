@@ -81,6 +81,7 @@
 .meta span { color: var(--gold); font-weight: 600; }
 .doc { display: flex; gap: 1rem; align-items: flex-start; }
 .doc .mono { inline-size: 72px; flex: none; }
+.mono text { font-family: var(--f-display); font-weight: 500; }
 .doc p { margin-block-end: 0.35em; }
 .role { color: var(--gold); font-weight: 600; }
 .foot {

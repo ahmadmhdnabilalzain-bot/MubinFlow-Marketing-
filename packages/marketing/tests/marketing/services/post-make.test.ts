@@ -115,4 +115,33 @@ describe("a signed piece becomes a post", () => {
         x.payload.ref === p.id && x.state === "held");
       expect(held).toHaveLength(1);
     });
+  it("publishes every language of the copy and sets the Arabic flag "
+    + "from the words", async () => {
+    const r = await rigged();
+    await put(r, "design-deliverable", {}, KEY);
+    await put(r, "copy-deliverable", SIGNED, KEY);
+    await exported(r, 1, "instagram.carousel-item", `${r.client}/media/a1.jpg`);
+    await marketingMakePosts(S(r) as any, r.client);
+    const [p] = await posts(r);
+    expect(p.words).toContain("AC Repair Abu Dhabi");
+    expect(p.words).toMatch(/[\u0600-\u06FF]/);
+    const a = (await actions(r)).find((x: any) => x.payload.ref === p.id);
+    expect(a.carriesArabic).toBe(true);
+  });
+  it("sets the flag false for words with no Arabic", async () => {
+    const r = await rigged();
+    await put(r, "design-deliverable", {}, KEY);
+    const d: any = document("copy-deliverable", r.client, SIGNED);
+    d.body.assets = d.body.assets.filter((b: any) => b.language === "en");
+    d.body.attentionCase[0].assets = d.body.assets.map((b: any) =>
+      b.assetId);
+    const w = await S(r).create(r.client, "document", { ...d, key: KEY });
+    expect(w.ok ? "" : w.message).toBe("");
+    await exported(r, 1, "instagram.carousel-item", `${r.client}/media/a1.jpg`);
+    await marketingMakePosts(S(r) as any, r.client);
+    const [p] = await posts(r);
+    expect(p.words).not.toMatch(/[\u0600-\u06FF]/);
+    const a = (await actions(r)).find((x: any) => x.payload.ref === p.id);
+    expect(a.carriesArabic).toBe(false);
+  });
 });

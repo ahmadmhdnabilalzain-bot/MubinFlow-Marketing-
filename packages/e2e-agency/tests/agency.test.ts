@@ -11,15 +11,28 @@ describe("one invented client through the whole agency", () => {
     const reached = (n: string) => ev.c.trace.stages.find((s) =>
       s.name === n)?.reached;
     for (const n of ["site", "intake", "onboarding", "strategy",
-      "calendar", "post", "post-made", "approval", "publish",
+      "calendar", "post", "post-production", "post-made", "approval", "publish",
       "arabic-review", "report", "report-sent"]) {
       expect(reached(n), n).toBe(true);
     }
-    expect(reached("post-production")).toBe(false);
+    expect(reached("post-production")).toBe(true);
     expect(ev.posts.map((p) => p.state)).toEqual(["public", "public"]);
     expect(ev.posts.every((p) => typeof p.platformPostId === "string"))
       .toBe(true);
   }, 900_000);
+
+  it("starts the reports from a log the host wrote, within stated "
+    + "limits, with the Arabic rules applied", () => {
+    expect(ev.docs.some((d) => d.artifact === "publishing-log")).toBe(true);
+    expect(ev.reports.after.length).toBeGreaterThan(0);
+    expect(ev.first.ok && ev.first.results.every((r) =>
+      r.code !== "no-limit-known")).toBe(true);
+    const posts = ev.actions.filter((a) => a.payload?.type === "post");
+    expect(posts.length).toBe(2);
+    expect(posts.every((a) => a.carriesArabic === true)).toBe(true);
+    expect(ev.posts.every((p) => /[\u0600-\u06FF]/.test(p.words ?? "")
+      && /[A-Za-z]/.test(p.words ?? ""))).toBe(true);
+  });
 
   it("matches the stand-in list, no more and no less", () => {
     expect(findingsOf(ev).sort()).toEqual(Object.keys(STANDINS).sort());

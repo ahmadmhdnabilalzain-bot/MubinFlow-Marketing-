@@ -54,17 +54,17 @@ export function marketingPreflightOffers(input: unknown):
   const first = words[0];
   const tf = marketingPreflightTermsCheck(text, today,
     p.data.terms ?? [], ["refund", "returns"]);
-  const people = tf.filter((x) => x.rule === "terms-out-of-date");
+  const reads = tf.filter((x) => x.rule === "terms-out-of-date");
   const holds: MarketingPreflightFinding[] = tf.filter(
-    (x) => !people.includes(x));
+    (x) => !reads.includes(x));
   if (first === undefined) return marketingPreflightResult("offers",
-    holds, people);
+    holds, reads);
   const add = (rule: string, reason: string, source = SRC) =>
     holds.push({ rule, reason, source, place: first.place });
   if (offer === undefined) {
     add("offer-without-record", "The piece reads as an offer and no "
       + "offer record (price, terms, end date) is attached.");
-    return marketingPreflightResult("offers", holds, people);
+    return marketingPreflightResult("offers", holds, reads);
   }
   if (!PRICE_RE.test(text) && offer.price === undefined) add(
     "offer-price-not-shown", "No price is shown with the offer.");
@@ -79,5 +79,5 @@ export function marketingPreflightOffers(input: unknown):
   if (was.length > 0 && offer.earlierPrice === undefined) add(
     "earlier-price-not-recorded", "An earlier price is named and no "
     + "record of when it was charged is attached.");
-  return marketingPreflightResult("offers", holds, people);
+  return marketingPreflightResult("offers", holds, reads);
 }

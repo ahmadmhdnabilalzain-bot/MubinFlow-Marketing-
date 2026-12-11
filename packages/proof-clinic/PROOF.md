@@ -172,6 +172,36 @@ allows OFL fonts), used at build to copy files. `esbuild`,
 - site-judge has no throttle and records no INP; `scripts/measure.ts`
   in this package covers both until the judge does.
 
+## Round 51 (PF1)
+
+Fault: on the Arabic doctors page four letters (the initials in the
+doctor monograms: ل, ع, م, س) were drawn in DejaVu Sans. The monogram
+SVG text named `Georgia,serif`, which is not a loaded face.
+
+Fix: the monogram text takes the page face (`.mono text` in
+`src/css/parts.css`: `var(--f-display)`, so IBM Plex Sans Arabic in
+Arabic and Fraunces in English). IBM Plex Sans Arabic (OFL 1.1) is
+already fetched by the existing asset step and covers all four
+letters, so no new font file is needed. Test: `tests/faces.test.ts`
+(4 tests, one per Arabic page) asks Chromium which font drew each
+element that holds an Arabic letter, SVG text included, and fails if
+any is not a loaded face. It failed on two pages before the fix.
+
+`packages/arabic-check` on `/ar/doctors/`, western digits (the
+page's own set):
+
+| build | verdict | `face-not-loaded` | other errors |
+|---|---|---|---|
+| before | failed | 4 (DejaVu Sans) | 0 (see note) |
+| after | unsure | 0 | 0 |
+
+The before run used an Arabic-Indic digit brief by mistake, so its
+five digit findings are left out; the face finding is the same under
+any brief. The 13 remaining findings are warnings: words the OCR did not read
+at 17 px (nav, skip link, buttons). The run used the checker with the
+inline-SVG text fix (AC2, item 1) applied locally, because the
+checker as committed stops on this page.
+
 ## Round 48 (RES1): machine checks only
 
 Date 2026-12-11. Nothing in the site was changed. Arabic check:

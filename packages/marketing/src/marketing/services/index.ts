@@ -47,6 +47,9 @@ export * from "./records-ledger";
 export * from "./records-attempt";
 export * from "./records-act";
 export * from "./post-make";
+export * from "./publishing-log";
+export { marketingGateActions, type MarketingGateConfig }
+  from "./gate-queue";
 export { marketingPieceIdOf } from "./piece-id";
 export * from "./records-price";
 export * from "./machine-rates";
@@ -57,6 +60,8 @@ export * from "./figures-learning";
 export { marketingExpectedForPost } from "./toolhost-calendar";
 export { marketingFigureSteps } from "./orchestrator-figures";
 export * from "./compose";
+export type { GatePiece, GatePorts, GateResult }
+  from "./gate-types";
 export * from "./prepublish";
 export * from "./prepublish-rules";
 export * from "./intake-guard-secrets";

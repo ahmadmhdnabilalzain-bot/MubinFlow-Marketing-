@@ -1,11 +1,11 @@
 // The platform and sector gate: restricted sectors, by words in the
 // piece or by what the client record declares. A banned sector holds;
 // a sector that needs an authority's approval holds until the approval
-// is on record and in date; others go to a person. Sources: Executive
+// is on record and in date; others go to a blind reader. Sources: Executive
 // Regulation Art. 33 items 9 and 10 (S73; local-reads s8.2) and Meta
 // Health and wellness (local-reads s3): weight-loss ads are for people
-// aged 18 or over. Meta's own sector lists are not held here: a person
-// reads the platform's current page.
+// aged 18 or over. Meta's own sector lists are not held here: the
+// blind reader is given the platform's current page by the caller.
 import { z } from "zod";
 import {
   marketingPreflightBad, marketingPreflightDate,
@@ -34,7 +34,8 @@ const Input = z.strictObject({
     ref: z.string().min(1).max(200),
     expiresOn: marketingPreflightDate.optional(),
   })).max(50).default([]),
-  /** A written exception for a banned sector, from a named person. */
+  /** A written exception for a banned sector: the client's own legal
+   * line. */
   exceptions: z.array(z.strictObject({
     sector: z.string().min(1).max(40),
     by: z.string().min(1).max(100),
@@ -54,16 +55,16 @@ function bySector(hits: MarketingPreflightHit[]) {
 
 type In = z.infer<typeof Input>;
 type Out = { holds: MarketingPreflightFinding[];
-  people: MarketingPreflightFinding[] };
+  reads: MarketingPreflightFinding[] };
 
 function banned(f: In, text: string, o: Out): void {
   for (const [sector, h] of bySector(
     marketingPreflightScan(text, MARKETING_BANNED_SECTORS))) {
     const ex = f.exceptions.find((e) => e.sector === sector);
-    (ex ? o.people : o.holds).push(marketingPreflightFinding(
+    (ex ? o.reads : o.holds).push(marketingPreflightFinding(
       ex ? "banned-sector-exception" : "banned-sector", ex
         ? `${sector}: a written exception from ${ex.by} is on record; `
-        + "a person confirms it applies."
+        + "a blind reader confirms it applies."
         : `${sector} promotion is barred in any wording.`, h));
   }
 }
@@ -94,16 +95,16 @@ function others(f: In, text: string, o: Out): void {
       o.holds.push(marketingPreflightFinding("weight-loss-audience-age",
         "Weight-loss ads must be aimed at people aged 18 or over; the "
         + "audience age is under 18 or not set.", h));
-    } else o.people.push(marketingPreflightFinding("sector-for-a-person",
-      `${sector} is a restricted topic: a person reads the platform's `
-      + "current policy and decides.", h));
+    } else o.reads.push(marketingPreflightFinding("sector-for-a-reader",
+      `${sector} is a restricted topic: a blind reader reads the `
+      + "platform's current policy and rules.", h));
   }
 }
 
 function termsGate(f: In, text: string, o: Out): void {
   for (const x of marketingPreflightTermsCheck(text, f.today,
     f.terms ?? [], ["delivery", "warranty"])) {
-    (x.rule === "terms-out-of-date" ? o.people : o.holds).push(x);
+    (x.rule === "terms-out-of-date" ? o.reads : o.holds).push(x);
   }
 }
 
@@ -114,10 +115,10 @@ export function marketingPreflightPolicy(input: unknown):
   if (!p.success) return marketingPreflightBad();
   const text = marketingPreflightText(
     marketingStripClientQuotes(p.data.text));
-  const o: Out = { holds: [], people: [] };
+  const o: Out = { holds: [], reads: [] };
   banned(p.data, text, o);
   approvals(p.data, text, o);
   others(p.data, text, o);
   termsGate(p.data, text, o);
-  return marketingPreflightResult("policy", o.holds, o.people);
+  return marketingPreflightResult("policy", o.holds, o.reads);
 }

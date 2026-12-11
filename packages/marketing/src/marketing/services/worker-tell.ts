@@ -35,7 +35,7 @@ export function marketingWorkerWhom(
   return { persons: ["operator"], kind: "operator-advice" };
 }
 
-/** Puts an item in each named person's inbox; the owner is the
+/** Puts an item in each recipient's inbox; the owner is the
  * client's signed-in owner. Failing to tell is not a failure to act. */
 export async function marketingWorkerTell(
   deps: MarketingWorkerDeps, client: string, owner: string,

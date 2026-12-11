@@ -19,6 +19,7 @@
     "@payroll/marketing-connect-google": "workspace:*",
     "@payroll/marketing-connect-meta": "workspace:*",
     "@payroll/marketing-field-library": "workspace:*",
+    "@payroll/marketing-finish": "workspace:*",
     "@payroll/marketing-host-file": "workspace:*",
     "@payroll/marketing-host-pg": "workspace:*",
     "@payroll/marketing-media-studio": "workspace:*",

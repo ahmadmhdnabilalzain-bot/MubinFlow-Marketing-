@@ -85,6 +85,8 @@ export type ProdHost = Omit<PgHost, "close"> & {
   brandKit: { build: typeof buildKit;
     write: typeof writeKit };
   vault2?: never; vendors: Vendors; queue: HostQueue;
+  /** The model session the agents and the release gate read with. */
+  session: ModelSession;
   alerts: { book: AlertBook; notifiers: Notifier[]; port:
     ReturnType<typeof healthPort> };
   /** Every part, on, off or not connected, and why. */
@@ -295,6 +297,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     : "database");
   parts.on("health", "the queue's tables and the cost records");
   return { finishing, operator, alerts, queue, terms, site,
+    session: model.session,
     useCallback: (fn: NonNullable<typeof cb.fn>) => { cb.fn = fn; },
     brandKit: { build: buildKit, write: writeKit } };
 }
