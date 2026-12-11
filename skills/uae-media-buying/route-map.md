@@ -58,7 +58,8 @@ These bands are agency rules of thumb, not published figures.
 - Strategist: choose routes and the control design.
 - Performance lead and PPC specialist: price, build the buy sheet,
   and run measurement; they never place the order.
-- A person: signs and pays; compliance reviews creative first.
+- The client: releases, signs and pays (release level, LEDGER 4a);
+  the compliance agent reviews creative first.
 
 ## When the standard move is wrong
 

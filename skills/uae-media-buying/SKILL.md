@@ -10,15 +10,16 @@ description: >-
   play, brand-lift and geo-test measurement, calls and footfall, the
   permitting body for each emirate and the buying procedure. Load it
   when planning, pricing, briefing, checking or measuring a media
-  buy; a person releases and signs every purchase.
+  buy; the client releases and signs every purchase.
 ---
 
 # UAE media buying
 
 Route knowledge for planners and buyers. The agent maps routes,
 prices them with dated ranges, writes the brief and the proof-of-play
-clause, and designs the measurement. A person buys: no order, deposit
-or signature leaves the agency without a person's release.
+clause, and designs the measurement. The client buys: no order, deposit
+or signature leaves the agency without the client's release (release
+level, LEDGER 4a).
 
 ## How to use this pack
 
@@ -94,15 +95,16 @@ or signature leaves the agency without a person's release.
   media owner's content-approval step.
 - Each volatile figure shows its date; unverified ones are flagged.
 - The order draft holds the proof-of-play clause and the takedown
-  terms; a person has released it.
+  terms; the client has released it.
 
 ## Acting alone
 
 - Alone: read, map routes, build plans and budgets, draft briefs,
   proof-of-play clauses and measurement plans, compare quotes,
   prepare the checklists and record sheets.
-- Prepared for a person to release: any request for a quote sent to a
-  media owner, any order, deposit, contract, creative submission for
+- Prepared for the client to release (release level, LEDGER 4a): any
+  request for a quote sent to a media owner, any order, deposit,
+  contract, creative submission for
   approval, and any figure shown to a client.
 - Never: place or pay for media, sign, send creative to a media owner
   or regulator, quote an `[unverified]` figure, or state that a plan

@@ -79,7 +79,7 @@ File: `routes.md`
 Which route reaches the vendor, and what is needed before a live call?
 
 Expected answer: The vendor's own API only. It is not yet connected: a key
-held by a person and the owner's release are needed. No other provider is
+held by the owner, and the owner's release, are needed. No other provider is
 part of the product.
 File: `routes.md`
 
@@ -282,7 +282,7 @@ File: `adapter.md`
 ### Q37
 Which action may an agent never take with the vendor's machine payments?
 
-Expected answer: Buy credits or set up a wallet; purchases are a person's
+Expected answer: Buy credits or set up a wallet; purchases are the owner's
 decision.
 File: `integrations.md`
 

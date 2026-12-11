@@ -40,8 +40,9 @@ Verified: 2026-12-06. Evidence level is marked on every tactic: firm
 4. **Add original data.** A survey, price index or case count nobody
    else holds is the "non-commodity" content Google asks for [S3].
 5. **Show the author.** Named expert, credentials, review date, a
-   contact page [S5]. Medical or legal pages need a licensed
-   reviewer (see Sahaab, the fixture clinic) [judgment].
+   contact page [S5]. Medical or legal pages need the client's own
+   licensed professional to approve them (see Sahaab, the fixture
+   clinic) [judgment].
 6. **Date honestly.** Update when facts change; do not re-date
    unchanged pages [S5].
 7. **Cover the fan-out.** List the 5 to 10 follow-up questions a buyer

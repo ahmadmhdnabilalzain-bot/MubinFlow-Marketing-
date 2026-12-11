@@ -64,5 +64,7 @@ scaled 16:9 (see formats).
 - Testing the file, not the playout: a wall's player may rescale
   or recompress; test through the owner's system.
 
-A person with site access does the test; the agent writes the card
-spec and the report.
+The media owner's operator plays the card on site and returns
+photos; the agent writes the card spec, and the image readers
+(`packages/image-score`) and the reader panel read the photos back
+and write the report.

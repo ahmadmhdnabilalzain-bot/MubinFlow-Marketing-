@@ -11,7 +11,8 @@ Verified: 2026-12-10
   UTF-8 text; normalise for matching only (remove diacritics,
   unify alef forms) and keep the original.
 - Dialect: Khaleeji comments differ from Modern Standard Arabic;
-  classifiers trained on MSA misread them [judgment]. Sample by hand.
+  classifiers trained on MSA misread them [judgment]. Test a sample
+  with the reader panel (`packages/reader-panel`).
 
 ## Regions and parameters
 

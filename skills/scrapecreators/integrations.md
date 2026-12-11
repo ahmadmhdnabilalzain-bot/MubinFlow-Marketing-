@@ -15,7 +15,8 @@ person can choose one.
 - Claude Code: `claude mcp add --transport http scrape-creators
   <address>` then `/mcp` and Authenticate. Team and Enterprise plans
   need an organisation owner to add it first. [S28]
-- Use: interactive research by a person. It spends the same credits.
+- Use: interactive research by the client's own user. It spends the
+  same credits.
 
 ## CLI
 
@@ -28,7 +29,7 @@ person can choose one.
 - Agent sign-up: `auth signup --provider github --no-browser` with
   the user's permission; the user approves on GitHub and the key is
   saved. A key already in `SCRAPECREATORS_API_KEY` needs no browser.
-  [S2] A person must do the sign-up; the agent does not create
+  [S2] The owner does the sign-up; the agent does not create
   accounts or buy credits (SKILL.md, Acting alone).
 
 ## Agent skill
@@ -45,7 +46,7 @@ conflicts with the spending rules here [judgment].
   Endpoints `GET /mpp/packs` and `POST /mpp/buy-credits?pack=`; packs
   are fixed (freelance USD 47 for 25,000; business USD 497 for
   500,000); credits go to the team behind the `x-api-key`. [S30]
-- Rule: never. Purchases are a person's decision (SKILL.md). Do not
+- Rule: never. Purchases are the owner's decision (SKILL.md). Do not
   configure a wallet or a payer key for an agent.
 - A separate third-party marketplace (FluxA AgentMarket) sells
   per-call access; it is not this API. [S2]

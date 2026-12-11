@@ -147,7 +147,7 @@ One Dubai kitchen, no dine-in. All figures are assumptions [judgment].
   [compliance](../compliance/SKILL.md), file `food-supplements-cosmetics.md`.
 - Abu Dhabi: coverage in 2026 said promotion of unhealthy food and
   fast food is restricted; policy and approval steps are not
-  confirmed, so stop and ask a person before any Abu Dhabi fast-food
+  confirmed, so stop and ask the client before any Abu Dhabi fast-food
   campaign. Same compliance file.
 - Menu, price and delivery-time claims, and messages to past customers,
   follow general advertising and consent rules. See
