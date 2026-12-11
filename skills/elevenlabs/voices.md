@@ -2,7 +2,8 @@
 
 Verified: 2026-12-10
 
-A voice is chosen by ear, then recorded as an id. The product's adapter
+A voice is chosen by the automated listening check (`packages/audio-check`,
+captions read-back, reader panel), then recorded as an id. The product's adapter
 takes a voice id; it cannot list, audition or create voices today.
 
 ## Kinds of voice
@@ -58,8 +59,9 @@ either [S10]. This governs Arabic: see
 
 1. Write the brief: language and form, gender, age feel, energy,
    pace, what the voice must not sound like [judgment].
-2. A person shortlists 3 to 5 voices in the app by ear, using the
-   client's own line, not the demo text.
+2. Shortlist 3 to 5 voices from the client's brand sheet or the library
+   labels; each is checked on the client's own line, not the demo text, by
+   `packages/audio-check` and a captions read-back.
 3. Generate the same 15-second excerpt on each, same model and seed;
    include one line with a number, one with a brand name and one in
    Arabic if Arabic is needed [judgment].
@@ -70,7 +72,7 @@ either [S10]. This governs Arabic: see
    delivery line.
 6. Record the voice id, name, model and settings in the job notes. Check
    that the voice's licence allows commercial use for this client; where
-   the library page says nothing, ask a person [unverified].
+   the library page says nothing, refuse the voice [unverified].
 
 ## Consent file for a cloned voice
 

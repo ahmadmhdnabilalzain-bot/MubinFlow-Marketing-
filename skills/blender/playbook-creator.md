@@ -53,7 +53,8 @@ at 4K or 1080p, and the destination.
   reframe; above that the image softens. Shoot 4K for punch-ins.
   [judgment]
 - **Loop**: the end can match the start frame for replays; plan it.
-- **Trend sound**: needs a licence; hold for a person (compliance).
+- **Trend sound**: needs a licence; hold: the client holds the licence
+  (compliance).
 - **Retime for energy**: ramp silent B-roll only.
 
 ## Quality gate

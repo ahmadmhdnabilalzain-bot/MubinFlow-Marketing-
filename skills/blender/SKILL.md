@@ -24,7 +24,7 @@ on a rented graphics-card machine (`LEDGER.md` 4bv). Held by the film
 editor, compositor, colourist, sound designer, generation specialist
 and quality reviewer. It is craft knowledge for a program that cannot
 see: every rule below is a number, a setting or a check an agent can
-run, with what only a person or viewer can confirm marked as such.
+run, with what only the viewer or reader panel can confirm marked as such.
 
 Pointed to, never restated: loudness targets and mixing
 ([video-editing](../video-editing/SKILL.md)); motion graphics numbers
@@ -82,9 +82,9 @@ compliance owner before any render is paid for.
 - Alone: read and cut footage in a job file, build compositor and
   grade settings, run draft renders, measure files, write judging
   notes, run a rented machine for the length of one approved job.
-- Prepared for a person to release: any final render sent to a
-  client, anything published, any spend above the job's approved
-  budget, any real person's likeness or voice.
+- Prepared for the client to release (release level, LEDGER 4a): any final
+  render sent to a client, anything published, any spend above the job's
+  approved budget, any real person's likeness or voice.
 - Never: leave a rented machine running after a job; render client
   footage on a machine the owner has not approved; claim a
   standard is met; assert smoothness or sound quality unheard.

@@ -53,7 +53,7 @@ Input: frames; the style sentence and the series' earlier pieces.
 
 ## 5. Motion (viewer or person)
 
-Input: difference scores; the viewer's report or a person. Stills:
+Input: difference scores; the viewer's report or the reader panel. Stills:
 not scored.
 - 2: visible jumps or objects appearing; or the viewer reports
   flicker or breaking physics.
@@ -64,13 +64,13 @@ not scored.
 ## 6. Sound or voice (viewer or person)
 
 Input: measured true peak and clipping, the timed transcript, the
-viewer's report or a person. No audio: not scored.
+viewer's report or the reader panel. No audio: not scored.
 - 2: clipping; or a wrong figure, date or price heard; or the voice
   is the wrong register.
 - 5: no clipping; the words match the transcript; delivery is
   acceptable but flat or the pace needs a script change.
 - 8: no clipping; every word, figure and name confirmed by the
-  viewer or a person; delivery fits the brand and the slot within
+  viewer or the reader panel; delivery fits the brand and the slot within
   about 5 per cent.
 
 ## 7. Fitness for the renderer's overlay
@@ -126,7 +126,7 @@ neighbouring shots, technical data.
 ## 12. Craft against the references
 
 Input: the side-by-side of matching frames and sound with the named
-reference pieces, made by the viewer or a person.
+reference pieces, made by the viewer or the reader panel.
 - 2: it would look out of place beside the references: flat light,
   no depth, weightless movement, hollow sound.
 - 5: close in framing and light but behind in depth, movement, grain
@@ -143,7 +143,7 @@ Not compared: not scored, and the piece is held.
   gate passed: accept.
 - Otherwise: retry (attempt 1, one cause) or stop.
 - Lines "not scored" are listed; a piece whose motion, stability or
-  sound lines are not scored is held until the viewer or a person
+  sound lines are not scored is held until the viewer or the reader panel
   scores them.
 - A strong frame does not carry a weak clip: a clip is scored on its
   whole length and on how it fits the cut, lines 9 to 11.

@@ -17,7 +17,7 @@ door can do. The three differ; do not assume a field exists in all.
   to the agent here lists models, reads a model's parameters, lists
   generations, shows credit balance and selects a workspace; it cannot
   generate, edit, upload or buy [S31]. Generation runs in the full
-  connector, which a person adds to Claude [S31].
+  connector, which the owner adds to Claude [S31].
 
 ## Same model, different names and fields
 
@@ -58,4 +58,4 @@ product's adapter.
 3. The connector's `draft` flag (480p, Seedance 2.5) and Flash are
    not used on client work (4db). Leave `resolution` at the delivery
    tier (choosing-a-model.md).
-4. A person, not the agent, adds connectors and tops up credit.
+4. The owner, not the agent, adds connectors and tops up credit.

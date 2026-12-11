@@ -38,7 +38,7 @@ Options: generate the villa; generate a "similar" villa; ask for a
 new photo shoot; a slideshow of the usable photos.
 Senior: do not generate. A buyer compares the film with the real
 house, so a generated villa is a claim problem, and the photos fail
-the reference check. Ask a person for a shoot; offer a template
+the reference check. Ask the client for a shoot; offer a template
 slideshow from the usable photos.
 Junior: generates a villa and labels it AI.
 

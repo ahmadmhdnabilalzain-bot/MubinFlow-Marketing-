@@ -112,12 +112,13 @@ use a phoneme where the sounds matter more than the spelling [S8].
 ## Procedure for a name list
 
 1. List every brand, product, place and person name in the script.
-2. Say each one as the client says it; record how (a person decides).
+2. Say each one as the client says it; record how (the client's brand sheet
+   decides).
 3. Generate each name inside its sentence, not alone.
 4. A wrong name is corrected by respelling first; keep the respelled
    form in a per-client glossary file for later jobs.
-5. A name wrong in three takes goes to a person: the right move may be a
-   re-written sentence.
+5. A name wrong in three takes goes back for a re-written sentence (two rewrites
+   at most, then refused).
 
 ## Failure modes
 

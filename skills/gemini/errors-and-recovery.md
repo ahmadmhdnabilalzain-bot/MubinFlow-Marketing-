@@ -68,8 +68,8 @@ model made no image [S14].
 
 - Two attempts on one step fail: stop and report (attempt budget).
 - 403 or 402: nothing to retry; tell the operator.
-- A blocked output on a client's own footage: ask for a person to review
-  the material before changing it.
+- A blocked output on a client's own footage: report it to the client; do not
+  change the material.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

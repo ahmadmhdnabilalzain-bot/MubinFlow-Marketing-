@@ -63,7 +63,7 @@ list below and one change, and the cause is recorded as a lesson (4dt, 4eb).
 A fixed `seed` makes comparison fair; it does not guarantee identical
 audio [S2]. Compare takes only with the same seed, then change the seed
 to get alternatives. Record the seed, model, voice id and settings next
-to each file so a person can ask for the same take again.
+to each file so the same take can be asked for again.
 
 ## Cheap tells that settings caused
 

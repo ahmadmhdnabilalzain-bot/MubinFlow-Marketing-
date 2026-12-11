@@ -77,4 +77,4 @@ ad concepts, each rendered as one image.
   charged per image [S29]; the adapter keeps only `images[0]`
   (adapter.md).
 - `enhance_prompt` true without a preset: 422.
-- A person in the second reference without release: do not send.
+- A person in the second reference without a signed release: do not send.

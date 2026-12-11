@@ -11,8 +11,9 @@ for craft, never reproduced.
 
 No brand's film was viewed in building this pack: no observations of a named
 brand are made here, and none may be invented by an agent. Observations come
-from pieces someone has actually viewed (a reference scout, the viewer or a
-person); the agent never writes what a film contains from memory. [unverified]
+from pieces the viewer or the reader panel has actually viewed (a reference
+scout, `packages/viewer-av`); the agent never writes what a film contains from
+memory. [unverified]
 
 ## Before the first request: the reference sheet
 
@@ -38,14 +39,14 @@ and records on the sheet which observation each request answers.
 
 ## After the render: the side-by-side
 
-Owner: the viewer or a person makes the comparison. The agent never
+Owner: the viewer or the reader panel makes the comparison. The agent never
 says it watched.
 
 - Pick matching frames from the piece and from each reference: the
   opening, the product reveal, a detail, the pack shot, the close.
 - The comparison covers framing, light, depth, movement, grain,
   colour, sound and cut rhythm, and the product's truth.
-- Until the viewer or a person has made it, the piece has no score for
+- Until the viewer or the reader panel has made it, the piece has no score for
   craft: write "craft: not compared" and hold.
 
 The agent's contribution: supplies the frames and the sheet (shots,
