@@ -19,7 +19,13 @@ preset cannot serve it.
 ## Three measures per person
 
 1. **Hue**: the average of the skin sample sits within 10 degrees of
-   the skin line on the vectorscope [judgment].
+   the skin line on the vectorscope [judgment]. The skin line is
+   about 123 degrees on a standard scope (reading-scopes.md), so the
+   band is 113 to 133 degrees. Against a figure: a sample at 131 is 8
+   off, inside; one at 136 is 13 off, outside, so rotate it toward
+   123 until it is within 5 (to 128) and read again. A sample at 133
+   or 113 is on the edge: move it. Method: take the reading, subtract
+   123, compare the size of the gap with 10.
 2. **Level**: the face luma sits in a band that depends on the person
    and the light. Starting bands (percent of range): lighter skin 55 to
    70, medium 40 to 60, darker 25 to 50 [judgment]. These agree with
@@ -66,9 +72,10 @@ that survives all three passes.
 ## Worked mini-example
 
 Two shots of one scene: a woman in MST 4 (face luma 52 per cent,
-angle 118 degrees) and a man in MST 8 (face luma 31 per cent, angle
-127 degrees). Both are inside 10 degrees of the line and inside their
-bands. Leave them. A move to bring the man to 45 per cent would turn
+angle 118 degrees, 5 off the line of 123) and a man in MST 8 (face
+luma 31 per cent, angle 127 degrees, 4 off). Both are inside 10
+degrees of the line (the 113 to 133 band) and inside their bands.
+Leave them. A move to bring the man to 45 per cent would turn
 him grey. Done when each person is judged against their own band.
 
 ## Failure modes

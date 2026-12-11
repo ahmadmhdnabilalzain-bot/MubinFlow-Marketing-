@@ -29,6 +29,10 @@ voice ([comment crisis](../playbooks/run-a-comment-crisis.md)).
 
 ## Arabic (same four sentences, read by the Arabic Editor)
 
+Marked unreviewed until read. Unreviewed Arabic is a draft and is never
+posted, at night or in the day; at night only the approved Arabic line
+posts (incident run sheet, rule 10).
+
 ## Do not include
 
 Cause, blame, a number of affected people not confirmed, a refund or

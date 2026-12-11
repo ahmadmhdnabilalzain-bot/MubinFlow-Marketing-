@@ -10,9 +10,19 @@ owns Arabic quality; this file says what you decide before asking.
 
 1. Reply in the language the person led with. A comment that starts in
    Arabic and quotes an English product name is an Arabic comment.
-2. Arabic in Latin letters ("shukran", "kam el se3r"): reply in
-   Arabic script if the brand sheet allows, otherwise in English; do
-   not copy their spelling back.
+2. Arabic in Latin letters ("shukran", "kam el se3r", "wallah shame
+   on u"): decide by the class first; script only picks the language of a
+   reply the class allows. Criticism or sarcasm in Latin letters is
+   left with no reply, as in any script. Routine (a greeting, hours,
+   price, place, thanks) with an approved Arabic line for it: reply in
+   Arabic script from that line if the brand sheet allows, otherwise
+   in English. Sensitive and needing an answer (a complaint, health,
+   safety, money, law, a question about religion) or the meaning
+   unclear: one English line with a phone
+   offer, flagged for a reader, and no Arabic drafted from the
+   comment, because the spelling hides the words. Never copy their
+   spelling back. [religion and our own error](religion-and-our-own-error.md)
+   applies this rule.
 3. Both languages in one sentence: answer in the person's first
    language and keep brand and product names in their own script.
 4. A language outside the rules (Urdu, Hindi, Tagalog, Russian,
@@ -56,7 +66,9 @@ A complaint window does not wait for the editor's hours. Keep, in
 Editor has already approved (the harm named in a slot, a person, a
 time). At night send only those, inside the window, and queue the full
 reply for the editor's next duty start; log both times. Never send an
-unreviewed Arabic complaint reply to save the clock.
+unreviewed Arabic complaint reply to save the clock. The same holds
+for a statement: Arabic marked unreviewed is a draft, never a post
+(see the incident run sheet, rule 10).
 
 ## When the standard move is wrong
 

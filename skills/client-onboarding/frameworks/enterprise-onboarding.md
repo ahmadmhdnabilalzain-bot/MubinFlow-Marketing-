@@ -16,7 +16,16 @@ client's own people) and the date it can be met.
 ## Waves with gates
 
 1. Choose wave 1 by a stated rule: the largest spend, the cleanest
-   ownership, one market. Two or three brands.
+   ownership, one market. Two or three brands. The three rules can
+   disagree, so apply them in this order (the tie-break): first drop
+   any brand with an asset owned outside the group (a distributor, a
+   previous agency): it cannot pass the entry gate, so it goes on the
+   status page as blocked, and its consent request starts now. Then
+   keep one market: take the market with the most spend left, so one
+   data law, one VAT basis and one language set carry over. Then take
+   the largest spend in that market, up to three brands. Method: write
+   the brands in a table, strike the blocked, group by market, sum
+   each market, take the top market's three largest.
 2. Entry gate for each wave: owner of record confirmed, a named
    approver per brand, access path agreed, procurement rules read.
 3. Exit gate: access verified by read-back, baseline dated with
@@ -86,6 +95,64 @@ contact another agency directly.
 Firm, warm and dated: the status page promise, wave 1 brands and
 dates, what is needed from the client's own people this week, and
 what is declined and why. Through the account manager.
+
+## Worked example: Rawa Foods Holding (invented)
+
+Monday 14 December 2026. Eight brands, five markets, AED 38.0 million
+media a year, ten ad accounts. The group marketing head, Hessa, wants
+"all eight onboarded" for the board on Thursday 21 January 2027.
+
+| Brand | Market | Spend, AED m | Owner of record |
+|---|---|---|---|
+| Bayt Dairy | UAE | 9.0 | Group |
+| Nakhla Snacks | Saudi | 7.5 | Distributor |
+| Dar Coffee | Kuwait | 6.0 | Group |
+| Safa Water | UAE | 5.5 | Group |
+| Zahra Spices | UAE | 5.0 | Group |
+| Marj Juices | Qatar | 3.0 | Distributor |
+| Hala Sweets | Oman | 1.5 | Group |
+| Wadi Oils | Bahrain | 0.5 | Group |
+
+Largest spend alone picks Bayt, Nakhla and Dar (22.5, 59 per cent).
+Apply the tie-break. Strike Nakhla and Marj: distributor-owned,
+blocked. Group the rest by market: UAE 19.5, Kuwait 6.0, Oman 1.5,
+Bahrain 0.5. UAE leads. Wave 1 is Bayt Dairy, Safa Water, Zahra
+Spices: 19.5 / 38.0 = 51 per cent of spend, one market.
+
+Date arithmetic, Monday to Friday weeks, Friday 1 January a holiday
+(an estimate until announced), each client step counted in working
+days after the request:
+
+- Wave 1 request sent Tue 15 Dec. Access, 5 days: 16, 17, 18, 21, 22
+  Dec, so Tue 22 Dec. Baseline, 5 days: 23, 24, 25, 28, 29 Dec, so
+  Tue 29 Dec. Briefs signed, 3 days: 30, 31 Dec and 4 Jan (1 Jan is
+  lost), so Mon 4 Jan. Wave 1 exits Mon 4 Jan.
+- Wave 2 starts Tue 5 Jan. Access: 6, 7, 8, 11, 12 Jan. Baseline:
+  13, 14, 15, 18, 19 Jan. Briefs: 20, 21, 22 Jan. Earliest exit Fri
+  22 Jan, one day after the board. Add a five-day buffer (25 to 29
+  Jan): promise Fri 29 Jan.
+- Distributors: consent asked Wed 16 Dec; no date promised until the
+  distributor replies; each shown as blocked with the next check date.
+
+Status page for 21 January (all eight brands): access state, owner of
+record, flags, next date. Baselines: three brands only.
+
+Message to Hessa (about 150 words, through the account manager):
+
+Dear Hessa, for the board on Thursday 21 January you will have a
+status page for all eight brands: access state, owner of record, risk
+flags and next date. Full
+baselines and signed briefs will be ready for three brands: Bayt
+Dairy, Safa Water and Zahra Spices. We chose them because the group
+owns their accounts, they share one market and they carry 51 per cent
+of spend. They finish on Monday 4 January if your team grants
+access by Tuesday 22 December; please send your named administrators
+and one procurement contact this week. We cannot promise all eight
+baselines by 21 January: access depends on your own people and on two
+distributors who own the accounts for Nakhla Snacks and Marj Juices,
+and we will not take a shared administrator login from anyone. Dar
+Coffee, Hala Sweets and Wadi Oils finish by Friday 29 January; the two
+distributor brands follow their consent.
 
 ## Failure modes
 

@@ -65,14 +65,16 @@ SDR (masters-and-spec); never at cinema levels.
 
 ## Worked arithmetic
 
-A dusk aerial reads median 41, floor 4, ceiling 97, 3.1 per cent at or
-above 98 (display-referred BT.709, 8-bit). The filmed hero reads
-median 34, floor 2, ceiling 90. Match the generated to the filmed.
-A power move on normalised luma: p = ln 0.34 / ln 0.41 = 1.21.
-Check: 0.04 to the power 1.21 is 0.020 (floor 2); 0.97 to 1.21 is
-0.964 (ceiling 96.4). Pixels at 1.0 stay at 1.0, so a soft sky window
-compresses 100 to 96 into 93 or below. A global gain of 34 over 41
-(0.83) would drop the ceiling to about 80 and flatten the picture.
+Method: take the hero's median over the clip's median as p, check the
+floor and ceiling raised to p. Invented numbers: a dusk aerial reads
+median 47, floor 5, ceiling 98, 2.4 per cent at or above 98
+(display-referred BT.709, 8-bit). The filmed hero reads median 38,
+floor 3, ceiling 92. Match the generated to the filmed. A power move
+on normalised luma: p = ln 0.38 / ln 0.47 = 1.28. Check: 0.05 to the
+power 1.28 is 0.022 (floor 2); 0.98 to 1.28 is 0.974 (ceiling 97.4).
+Pixels at 1.0 stay at 1.0, so a soft sky window compresses 100 to 97
+into 94 or below. A global gain of 38 over 47 (0.81) would drop the
+ceiling to about 79 and flatten the picture.
 Re-read after the move; the engine's power acts in its own space.
 
 ## Failure modes

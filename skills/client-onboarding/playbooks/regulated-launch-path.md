@@ -67,17 +67,20 @@ it. Write both numbers and label the five as judgment.
 
 Holiday gap: list every public holiday and the Friday between the
 first teaser and the go-live date, and add the days to the buffer
-(New Year's Day 2027 falls on a Friday). Write the gap as a line of
+(count each; New Year's Day 2027 falls on a Friday). Write the gap as a line of
 the path, never as a footnote.
 
 ## Step 3: move the wished date, in words
 
 When the wished date fails the path, say so once and give two dates:
 
-- "Teasers cannot go live on 21 December: the permit number does not
-  exist yet. If the number is with us by 4 January, the earliest live
-  date is 13 January. If it is later, add one working day for each
-  day of delay."
+- Formula: earliest live date = permit-number date plus the path's
+  working days to go-live (freeze, approval; the worked example uses
+  7), each later arrival day adding one working day. Sentence: "The
+  advert cannot go live on the date asked: the permit number for this
+  project is not in hand. If the number is with us by DATE A, the
+  earliest live date is DATE B. If it is later, add one working day
+  for each day of delay." The worked example gives real dates.
 - Never write "we will push the regulator". Never give a date that
   needs the permit to arrive early.
 

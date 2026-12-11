@@ -58,15 +58,18 @@ client wants made.
    real swatch under a named neutral light. Until it comes, grade the
    cap to the sheet's hue and saturation within 8 degrees and 8 points
    and say so.
-3. Worked arithmetic: the sheet gives hue 46, saturation 62. A graded
-   cap reads hue 52, saturation 79. Hue is 6 off, inside 8. Saturation
-   is 17 over, 9 past the limit: bring it to 70 or below, a scale of
-   70 over 79 (0.89, an 11 per cent reduction) in a window set before
-   the look. Amber glass hue 31 reads 38: 7 off, kept.
-4. "Make the gold pop" is not met by saturation. Build it from
+3. Worked arithmetic (invented lid): the sheet gives hue 38,
+   saturation 55. A graded bronze lid reads hue 44, saturation 72.
+   Method: hue gap = reading minus sheet; saturation limit = sheet
+   plus 8; scale = limit over reading. Hue is 6 off, inside 8.
+   Saturation is 17 over, 9 past the limit of 63: bring it to 63 or
+   below, a scale of 63 over 72 (0.875, a 12.5 per cent reduction) in
+   a window set before the look. Olive glass hue 92 reads 98: 6 off,
+   kept.
+4. "Make the gold pop" (or glow) is not met by saturation. Build it from
    contrast around the cap, a clean specular within hue, a darker
    surround and highlight shape. Keep red halation off the cap.
-5. A candle or flare that clips at 1.8 per cent is brought under 1 per
+5. A candle or flare that clips at 2.4 per cent is brought under 1 per
    cent by a soft shoulder on that light only.
 6. Thin gold edges lose chroma in 4:2:0: check the edge on the
    re-encoded file, not the master.
