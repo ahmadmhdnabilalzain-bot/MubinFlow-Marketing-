@@ -1,6 +1,7 @@
 "use server";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { cookiePath } from "../lib/base-path";
 import { config, kit } from "../server/host";
 import { PKCE_COOKIE, SESSION_COOKIE } from "../server/seat";
 import { authOf } from "../server/auth";
@@ -8,7 +9,7 @@ import { loadServer } from "../server/load";
 import type { directoryOf } from "../server/directory";
 
 const cookieOptions = () => ({ httpOnly: true, sameSite: "lax" as const,
-  secure: process.env.NODE_ENV === "production", path: "/",
+  secure: process.env.NODE_ENV === "production", path: cookiePath(),
   maxAge: 60 * 60 * 12 });
 
 /** The development form: a person from the list, behind the flag. */
@@ -53,7 +54,7 @@ export async function sendSignInLink(form: FormData) {
     if (!r.ok) redirect("/sign-in?error=link-failed");
     (await cookies()).set(PKCE_COOKIE, r.verifier, { httpOnly: true,
       sameSite: "lax", secure: process.env.NODE_ENV === "production",
-      path: "/auth", maxAge: 600 });
+      path: cookiePath("/auth"), maxAge: 600 });
   }
   const to = new URLSearchParams({ sent: "1" });
   if (auth.scripted) to.set("for", email);

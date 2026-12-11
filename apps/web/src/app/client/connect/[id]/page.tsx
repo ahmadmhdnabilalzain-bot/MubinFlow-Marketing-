@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { withBase } from "../../../../lib/base-path";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { Badge } from "../../../../components/ui/badge";
@@ -56,7 +57,7 @@ export default async function Connect({ params }:
       : !typed ? <p role="status" data-testid="need-address"
         className="mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
         {t("needAddress")}</p>
-        : <a href={`/client/connect/${platform}/go`}
+        : <a href={withBase(`/client/connect/${platform}/go`)}
           data-testid="agree" className={
             "mt-4 flex min-h-12 items-center justify-center rounded-xl "
             + "bg-accent px-4 font-medium text-accent-ink"

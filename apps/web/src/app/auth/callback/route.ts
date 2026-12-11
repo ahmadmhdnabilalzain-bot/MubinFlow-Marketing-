@@ -4,6 +4,7 @@
 // host's Identity. A code with no verifier, or an address the product
 // does not know, opens nothing.
 import { NextResponse, type NextRequest } from "next/server";
+import { cookiePath, withBase } from "../../../lib/base-path";
 import { authOf } from "../../../server/auth";
 import { loadServer } from "../../../server/load";
 import { config, kit } from "../../../server/host";
@@ -11,9 +12,9 @@ import { PKCE_COOKIE, SESSION_COOKIE } from "../../../server/seat";
 import type { directoryOf } from "../../../server/directory";
 
 const back = (req: NextRequest, error: string) => {
-  const r = NextResponse.redirect(new URL(`/sign-in?error=${error}`,
+  const r = NextResponse.redirect(new URL(withBase(`/sign-in?error=${error}`),
     req.url), 303);
-  r.cookies.delete({ name: PKCE_COOKIE, path: "/auth" });
+  r.cookies.delete({ name: PKCE_COOKIE, path: cookiePath("/auth") });
   return r;
 };
 
@@ -33,10 +34,10 @@ export async function GET(req: NextRequest) {
   const s = k.signIn({ key: who.signer.userId, signer: who.signer,
     client: who.client });
   if (!s.ok) return back(req, "refused");
-  const r = NextResponse.redirect(new URL("/", req.url), 303);
+  const r = NextResponse.redirect(new URL(withBase("/"), req.url), 303);
   r.cookies.set(SESSION_COOKIE, s.session, { httpOnly: true,
     sameSite: "lax", secure: process.env.NODE_ENV === "production",
-    path: "/", maxAge: 60 * 60 * 12 });
-  r.cookies.delete({ name: PKCE_COOKIE, path: "/auth" });
+    path: cookiePath(), maxAge: 60 * 60 * 12 });
+  r.cookies.delete({ name: PKCE_COOKIE, path: cookiePath("/auth") });
   return r;
 }

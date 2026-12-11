@@ -1,4 +1,5 @@
 import { percent, type CostRow } from "@payroll/marketing-watch";
+import { withBase } from "../../../lib/base-path";
 import { Badge } from "../../ui/badge";
 import { Card } from "../../ui/card";
 import { aed } from "../../../lib/format";
@@ -17,7 +18,8 @@ export async function CostList({ rows, label, link }: {
         : p < 100 ? "warn" as const : "bad" as const;
       return <li key={c.name}>
         <div className="mb-1 flex flex-wrap items-center gap-2">
-          {link ? <a href={link(c.name)} className="font-medium underline">
+          {link ? <a href={withBase(link(c.name))}
+            className="font-medium underline">
             {c.name}</a> : <span className="font-medium">{c.name}</span>}
           {p !== null && p >= 100 ? <Badge tone="bad">{t.over}</Badge>
             : p !== null && p >= 80 ? <Badge tone="warn">{t.at80}</Badge>

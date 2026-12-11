@@ -1,5 +1,6 @@
 import type { GrantRow, HealthSnapshot, ReadRow }
   from "@payroll/marketing-watch";
+import { withBase } from "../../../lib/base-path";
 import { lapsing } from "@payroll/marketing-watch";
 import { Badge } from "../../ui/badge";
 import { Card } from "../../ui/card";
@@ -33,7 +34,8 @@ export async function Reads({ rows, link }: { rows: ReadRow[];
   return <Card className="p-0"><ul>{rows.map((r) => <li key={r.client}
     className={"flex flex-wrap items-center justify-between gap-2 "
       + "border-b border-line p-3 last:border-0"}>
-    {link ? <a href={`/operator/health/${encodeURIComponent(r.client)}`}
+    {link ? <a href={withBase(
+      `/operator/health/${encodeURIComponent(r.client)}`)}
       className="font-medium underline">{r.client}</a>
       : <span className="font-medium">{r.client}</span>}
     <span className="flex items-center gap-2 text-sm text-ink-2">

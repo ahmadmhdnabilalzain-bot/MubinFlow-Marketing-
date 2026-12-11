@@ -2,6 +2,7 @@
 // it is for, with its caption and its hour. A picture, a carousel
 // (swipe) or a film. The words are shown as written, in their own
 // language (`dir="auto"`); only the labels are ours.
+import { withBase } from "../../lib/base-path";
 import { getLocale, getTranslations } from "next-intl/server";
 import { frameFor } from "../../client/frames";
 import { dateTime } from "../../lib/format";
@@ -10,9 +11,9 @@ import type { PostView } from "../../server/data/mine-types";
 import { cn } from "../../lib/cn";
 
 const FILM = /\.(mp4|webm)$/i;
-const url = (client: string, ref: string) =>
+const url = (client: string, ref: string) => withBase(
   `/api/file/${encodeURIComponent(client)}/${ref.split("/")
-    .map(encodeURIComponent).join("/")}`;
+    .map(encodeURIComponent).join("/")}`);
 
 export async function PieceFrame({ post, client }:
   { post: PostView; client: string }) {

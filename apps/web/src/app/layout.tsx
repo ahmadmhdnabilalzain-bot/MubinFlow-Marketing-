@@ -5,7 +5,7 @@ import { dirOf, isLocale } from "../i18n/config";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "MubinFlow Marketing", template: "%s · MubinFlow" },
+  title: { default: "MubinFlow - Marketing", template: "%s · MubinFlow" },
   robots: { index: false, follow: false, nocache: true,
     googleBot: { index: false, follow: false } },
 };
