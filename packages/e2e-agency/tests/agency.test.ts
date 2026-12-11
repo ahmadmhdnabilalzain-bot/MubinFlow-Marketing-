@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { findingsOf } from "../src/findings";
+import { STANDINS } from "../src/later";
+import { run, type Evidence } from "../src/run";
+
+let ev: Evidence;
+
+describe("one invented client through the whole agency", () => {
+  it("runs to its furthest reachable step", async () => {
+    ev = await run();
+    const reached = (n: string) => ev.c.trace.stages.find((s) =>
+      s.name === n)?.reached;
+    for (const n of ["site", "intake", "onboarding", "strategy",
+      "calendar", "post", "post-made", "approval", "publish",
+      "arabic-review", "report", "report-sent"]) {
+      expect(reached(n), n).toBe(true);
+    }
+    expect(reached("post-production")).toBe(false);
+    expect(ev.posts.map((p) => p.state)).toEqual(["public", "public"]);
+    expect(ev.posts.every((p) => typeof p.platformPostId === "string"))
+      .toBe(true);
+  }, 900_000);
+
+  it("matches the stand-in list, no more and no less", () => {
+    expect(findingsOf(ev).sort()).toEqual(Object.keys(STANDINS).sort());
+  });
+
+  it("uses no live model and no outside host", () => {
+    const hosts = ev.c.trace.stages.map((s) => s.how);
+    expect(hosts).not.toContain("live");
+    expect(ev.c.site.startsWith("http://127.0.0.1:")).toBe(true);
+  });
+});
