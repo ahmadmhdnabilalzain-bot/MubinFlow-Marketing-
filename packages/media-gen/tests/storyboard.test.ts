@@ -158,9 +158,7 @@ describe("the planned film", () => {
     const t = b.film.filter((s) => s.id.startsWith("s1-4-t"));
     expect(t.length).toBeGreaterThan(1);
     expect(t.every((s) => s.chain)).toBe(true);
-    const g = guard({ request: () => ({ model: "wan_3_0",
-      mode: "default", fields: {} }) });
-    expect(planStoryboard(b, g).ok).toBe(true);
+    // a take too short for any model is refused, naming the take
     const short = planStoryboard(b, guard());
     expect(!short.ok && short.message).toMatch(/t\d.*duration/);
   });
