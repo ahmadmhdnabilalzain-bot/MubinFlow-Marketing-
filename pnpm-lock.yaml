@@ -1202,6 +1202,19 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/piece-post:
+    dependencies:
+      '@payroll/marketing-delivery-profiles':
+        specifier: workspace:*
+        version: link:../delivery-profiles
+      '@payroll/marketing-package-plan':
+        specifier: workspace:*
+        version: link:../package-plan
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/pilot:
     dependencies:
       '@payroll/contract':
