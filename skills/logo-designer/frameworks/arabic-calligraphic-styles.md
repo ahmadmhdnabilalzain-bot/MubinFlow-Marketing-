@@ -57,7 +57,7 @@ its tight spacing needs checking against the 16 px render.
    Diwani for that form.
 2. Name the hand in the route, with the reason in one line.
 3. Check joins. Letters must join in the export: shape with
-   `shapeArabic` in `packages/vector-kit` (harfbuzzjs) [S28][S25].
+   `outlineText` in `packages/vector-kit` (harfbuzzjs) [S28][S25].
    Never join with a tatweel bar when a joining character is the
    cleaner tool; the W3C Arabic requirements prefer the zero width
    joiner [S25].

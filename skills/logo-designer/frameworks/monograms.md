@@ -29,7 +29,7 @@ mean either.
    initial, medial and final shapes; a single letter in a mark uses its
    isolated form, or the initial form of the first letter of the name.
    Record which form and why. A single letter alone is allowed in a
-   mark; a whole word is shaped with `shapeArabic` and never typed as
+   mark; a whole word is shaped with `outlineText` and never typed as
    separate letters [S25].
 4. Build on the construction grid inside a keyline frame (circle,
    square, rounded square): see construction and grids.

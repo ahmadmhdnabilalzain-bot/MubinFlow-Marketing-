@@ -59,7 +59,7 @@ this page is judgment and says so.
    Naskh it is the pen nib and the stem swells and thins around it.
 4. Draw the letters in their forms. Write each letter of the name in
    the form it takes in the word, from the shaping engine
-   (`shapeArabic` in `packages/vector-kit`, HarfBuzz), then redraw
+   (`outlineText` in `packages/vector-kit`, HarfBuzz), then redraw
    over the outline [S29]. Never draw an isolated form where a joined
    form belongs; a single letter alone (a monogram) takes one of the
    four forms by choice and is recorded.
