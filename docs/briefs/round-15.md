@@ -101,3 +101,23 @@ scenario, ending with the pack files you used. No scoring.
   `finish-sync.md`. From Sync's own pages, find whether a job that
   ends with no change (NO_OP or the like) is billed, the minimum
   billed length, and rounding. Dated, sourced, or "not found".
+
+## Independent questions (IQ)
+
+Our scenarios are written by the packs' own authors, so a high score
+shows a pack answers its own tests. Write new scenarios without
+reading `skills/` or `evals/` (other than the one scenarios file
+named below, for its format only) or `docs/assessment/`. Work from
+the makers' and Higgsfield's own pages (`docs/benchmarks/` and the
+live web) and from what a senior producer in the UAE meets on real
+briefs. Each scenario: a client brief in a few lines, what the agent
+must hand over, and a rubric of five to eight lines, each with what
+0, 2 and 3 look like and the dated source behind it. Format as in
+`evals/generation-specialist/scenarios-hf.md`.
+
+- **IQ1** pictures and edits: ten scenarios (IQ1-1 to IQ1-10) in
+  `evals/generation-specialist/scenarios-iq-pictures.md` and
+  `rubric-iq-pictures.md`.
+- **IQ2** film, speech and sound: ten scenarios (IQ2-1 to IQ2-10) in
+  `evals/generation-specialist/scenarios-iq-film.md` and
+  `rubric-iq-film.md`.
