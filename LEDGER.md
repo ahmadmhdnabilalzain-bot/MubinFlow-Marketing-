@@ -2874,3 +2874,14 @@ The owner's words are in
   sub sessions running in parallel"
 - **Meaning**: the lead fills the 30 slots (4dj) at once with
   non-overlapping units instead of rounds of six.
+
+### 4do. Topaz dropped; fal.ai studied as one key for many (owner, 2026-12-11)
+
+- **Owner's words**: "Topaz is useless i tried it before ignore it
+  Btw what about fal.ai ? Would it get your more access with the
+  api?"
+- **Meaning**: no Topaz adapter, key or study. Upscaling and frame
+  rate come from routes on fal.ai, Higgsfield or the makers. The lead
+  maps fal.ai's current catalogue against the gaps in Higgsfield's
+  public API (unit FA1 in `docs/briefs/round-10.md`) before
+  recommending whether a fal.ai key replaces any direct key.
