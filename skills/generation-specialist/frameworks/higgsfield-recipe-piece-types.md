@@ -11,7 +11,7 @@ the recipes beside this file; the bar is
 
 ## Real product, short vertical ad (9:16, 10 to 20 s)
 
-- Seedance 2.5 `omni_reference`: draft at 480p, finish 1080p, bitrate
+- Seedance 2.5 `omni_reference`: 1080p, no draft, bitrate
   high, sound on; roles for every reference; one beat per 3 to 5 s.
 - Check: the product against the plate in the first and last frame of
   each beat; composite the true packshot if a label must be read.

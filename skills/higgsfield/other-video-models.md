@@ -21,7 +21,7 @@ catalogue [S97].
   frame) and optional `end_image_url`; `aspect_ratio` explicitly sets
   the output size; Fast has the same four tiers as text, Pro 720p and
   1080p.
-- Use for quick drafts at high nominal tiers; check text and hands.
+- Check text and hands; not a draft tier on client work (4db).
 
 ## MiniMax H3
 

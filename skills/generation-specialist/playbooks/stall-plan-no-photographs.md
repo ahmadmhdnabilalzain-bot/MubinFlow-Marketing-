@@ -30,8 +30,8 @@ limits](queues-and-limits.md)).
    date and what moves if it is late.
 4. While waiting, do what does not need the missing picture: sequence
    work that is true without it, for example an invented setting with no
-   product, voice, music, the empty plate for a later composite, drafts at
-   the lowest tier to test motion (Seedance 2.5 draft at 480p) [S31].
+   product, voice, music, the empty plate for a later composite. No draft
+   or cheaper-tier test renders: the chosen model only (`LEDGER.md` 4db).
 5. Offer the fall-back ladder to the Creative Director, in this order,
    each cheaper and slower to approve than the last:
    1. Hold the shot and move the date.
@@ -81,7 +81,7 @@ box front, and a cup in the foreground for the lid shot's place.
 - Inventing the missing side and hoping the label is right.
 - Asking for "more pictures" with no list.
 - Waiting past the date without telling anyone.
-- Spending the reserve on drafts of the blocked shot.
+- Spending the reserve on trial renders of the blocked shot.
 
 ## Effort
 

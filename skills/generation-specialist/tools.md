@@ -59,11 +59,10 @@ job on its best model. Two surfaces: the API and the app.
 
 Features that matter to this role, from Higgsfield's own notes [S24][S23]:
 
-- Seedance 2.5 Draft Mode: a 480p draft first, then a render of the chosen
-  one at 1080p (4K now offered) with the original prompt, references, seed,
-  ratio and duration kept. Use for tests of motion.
-- Seedance 2.5 Flash: 480p or 720p; check motion, composition or a camera
-  move; the same prompt and references go to the full model for the final.
+- Seedance 2.5 Draft Mode and Flash exist (480p or 720p). This pack does
+  not use them on client work (`LEDGER.md` 4db): render once, with the
+  full model, at delivery size. 4K is unproven (the API pages list none,
+  the app changelog adds it) and needs the client's written request (4dc).
 - Soul ID: trains a character from reference pictures; a likeness, so
   consent applies; a paid step that counts as an attempt.
 - Lipsync Studio, Relight, Color Palette, Inpaint, Layers, upscale,

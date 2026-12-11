@@ -48,11 +48,12 @@ be changed. Facts: `docs/benchmarks/higgsfield/video-tools-and-editing.md`,
 
 ## Enlarge, frame rate, HDR, reframe
 
-- Topaz video (1080p or 2160p) after acceptance; FPS Boost (ByteDance or
-  Topaz) for smoother motion; Hyperion SDR to HDR; Reframe to 9:16 with
-  an anchor frame. Check each shot for flicker (two of three viewed Topaz
-  films flickered). Topaz image: Standard V2 or High Fidelity V2, creativity
-  low, face enhancement off unless a person checks the face.
+- Upscale after acceptance, to the delivery size only (4dc): ByteDance
+  upscale on Higgsfield, or the fal.ai routes in
+  `docs/benchmarks/makers/finish-upscale.md` (FLUX 3 faithful, Crystal,
+  ByteDance). Topaz is dropped (`LEDGER.md` 4do). FPS Boost (ByteDance)
+  for smoother motion; Hyperion SDR to HDR; Reframe to 9:16 with an
+  anchor frame. Check each shot for flicker and for redrawn text.
 
 ## Cut-out and relight of stills
 

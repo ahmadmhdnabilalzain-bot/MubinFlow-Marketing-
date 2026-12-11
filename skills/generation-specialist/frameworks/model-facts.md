@@ -77,8 +77,8 @@ the estimate comes from the host per exact request.
 - Finishing and edit tools listed: Sync Lipsync 3 (modes bounce, loop,
   cut_off, silence, remap; up to 100 segments; speaker detection), Higgsfield
   Intone (talking head, one or two characters, voices 2 to 30 s in all),
-  dubbing (ElevenLabs or Seed Audio; Arabic `ara` listed), Reframe, Topaz
-  upscale and HDR, Bytedance upscale (presets incl. aigc), Video Deflicker,
+  dubbing (ElevenLabs or Seed Audio; Arabic `ara` listed), Reframe, HDR,
+  Bytedance upscale (presets incl. aigc; Topaz dropped, 4do), Video Deflicker,
   Genjutsu motion transfer and object replacement, Isekai (replaces people
   with the people in photos; consent first), Ad Multiplier (hook or CTA
   only, or whole recreate, 4 to 30 s source) [S31].

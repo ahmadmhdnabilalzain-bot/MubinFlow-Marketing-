@@ -84,10 +84,28 @@ differences only, and say which fields and clauses must be identical.
 
 ## Scenario PM11: take apart a sample
 
-Open `docs/benchmarks/higgsfield/samples-pictures.md`, sample P01. Apply
-the reverse steps and rebuild for a developer's tower at blue hour with
-client photographs; give the table, the idea kept, the surface replaced,
-the fault carried and how you avoid it.
+Sample P01, given in full here (the files it came from are not
+readable by you). GPT Image 2.6 Sunburst, Low, 1344x752; viewed mark
+9 of 10. Prompt, as far as the feed shows it (849 characters in all):
+"Very wide static shot at first light on a treeless rocky hilltop in
+Upper Mesopotamia eleven thousand years ago. One tall monolithic
+limestone pillar in the shape of a capital letter T, about five metres
+high, stands upright on the summit, newly set in the ground, with a
+faint low relief of a long arm and a small fox on its side. At its
+foot, tiny in the fra..." Reviewer's notes:
+- Frame: very wide, slightly low angle, anamorphic depth feel; pillar
+  right of centre, a small figure left of centre.
+- Light: cold dawn, soft skylight, low valley mist, a faint warm glow
+  along the horizon. Colour: muted cold teal and slate grey with one
+  warm orange line at the horizon.
+- Detail: tactile limestone, layered mist, fine film grain; no text.
+- Faults: the carved arm looks slightly floating, not set into the
+  stone; the mist on the far right edge looks slightly artificial.
+- Why it works: the small figure against the monolith gives scale; the
+  grade reads as period atmosphere; exact dimensions anchor the shape.
+Apply the reverse steps and rebuild for a developer's tower at blue
+hour with client photographs; give the table, the idea kept, the
+surface replaced, the fault carried and how you avoid it.
 
 ## Scenario PM12: a long film
 

@@ -37,10 +37,11 @@ anatomy](../frameworks/film-prompt-anatomy.md); words:
    resolution for the destination, bitrate mode, audio on or off [S11].
    Done when each costly field is set ([settings and
    cost](settings-and-cost.md)).
-6. For several tries of one idea use the draft route: a draft at 480p, then
-   the render of the chosen one at the delivery tier, keeping prompt,
-   references and seed; or the Flash variant to check motion and the
-   camera move [S24]. A draft is a paid attempt and counts.
+6. No draft route and no Flash on client work (`LEDGER.md` 4db). Fix the
+   motion in the prompt and the still, render once at the delivery tier,
+   and if it fails read the
+   [fault catalogue](../frameworks/fault-catalogue.md) before a second
+   attempt. Every render counts.
 7. Write accept rows: the first frame equals the still; the product's shape
    and label unchanged at the last frame; only the named things move; the
    ending state reached; sound as asked (see [accept

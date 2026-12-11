@@ -45,8 +45,8 @@ Read this when planning many generations at once or handling a 429.
 A batch of N film variants is N queue slots. Work out wall time as
 `ceil(N / concurrency) x per-job minutes` and measure the per-job
 minutes yourself; the pages give none [judgment]. When the client
-deadline is tight, run drafts at 480p or 720p with 4 to 5 seconds, which
-cost and finish faster, and only finish the winners (choosing-a-model.md).
+deadline is tight, cut the number of variants and start the longest
+jobs first; do not drop to a cheaper tier (4db; choosing-a-model.md).
 
 ## Failure modes
 

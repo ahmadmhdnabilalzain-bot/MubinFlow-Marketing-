@@ -115,8 +115,9 @@ Read on 2026-12-10.
   reference to video, video edit, video extend [S9].
 - Duration 4 to 30 seconds, default 5 [S10][S11]; sound is on by default
   and can be turned off; up to 50 references per clip [S25]. Resolution
-  480p, 720p (default) or 1080p on the API pages read [S10]; 4K added in the app
-  on 2026-11-11, 4 to 30 seconds, bitrate affects detail and cost [S24].
+  480p, 720p (default) or 1080p on the API pages read [S10]; the app
+  changelog says 4K was added on 2026-11-11 [S24]. The pages disagree:
+  4K is unproven and never set unless the client asks in writing (4dc).
 - `bitrate_mode` standard or high (default high); `generate_audio` default
   true; text to video has `aspect_ratio` (16:9 default; 4:3, 1:1, 3:4,
   9:16, 21:9) and `output_format` mp4 or mov [S10].
@@ -172,7 +173,7 @@ account decides what the plan may name.
 Seeds: Higgsfield says it does not expose seed, steps or CFG on most
 models; identity is held by references and anchor images, so "make this
 again" means reusing an asset, not a number [S23]. Where the host does
-show a seed (Seedance Draft keeps it [S24]), record it in `settings`.
+show a seed, record it in `settings`.
 Reliable Arabic or English lettering on a pack, a sign or a screen: not
 asked of any model (the renderer does it). A model's Arabic claim is proved
 by [the Arabic text test](../playbooks/arabic-text-model-test.md) first.

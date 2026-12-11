@@ -99,9 +99,9 @@ lifecycle control; webhooks plus polling for production [S61].
 - 2026-12-07 "Happy Wan" and "Happy Wan Prime" (Alibaba): up to 45 s
   at 1080p, up to 50 images, 10 videos, 10 audio clips, modes for
   references, frames, edit and extend. The API's Wan 3.0 pages read
-  today allow 30 s and fewer references [S40][S62]; whether "Happy
-  Wan" is the API's Wan 3.0 is a guess [judgment]: the consumer
-  product and the API differ.
+  today allow 30 s and fewer references [S40][S62]. Happy Wan is a
+  separate model from Wan 3.0 (connector ids `happy_wan`, 2 to 45 s;
+  wan-and-happy-horse.md), not the API's Wan 3.0.
 - 2026-12-05 Higgsfield Arena: a public blind-comparison ranking of
   video models with per-criterion win rates [S62]; treat it as one
   prior, not our own test.

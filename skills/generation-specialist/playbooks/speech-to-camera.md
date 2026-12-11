@@ -59,8 +59,8 @@ where one exists, consent on file for any real face or voice, the
      promise word-exact lips.
    - Route B, in the same pass: write the dialogue inside the film prompt in
      braces, with the language and the manner reinforced before it [S7].
-     Use only for a short, simple English line with no figures, when a
-     cheap draft passes the transcript check.
+     Use only for a short, simple English line with no figures, when the
+     first render passes the transcript check.
 5. For Route B write: "Dialogue language: natural conversational English
    with a neutral accent. The woman says calmly: {Fresh roast, at your door
    in two days.}" [S7]. If the language drifts, repeat the language and the
