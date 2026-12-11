@@ -107,3 +107,29 @@ result; the reply-time threshold that decides form against chat.
 Not confirmed on a Meta page: the creative-diversity score and entity
 grouping reported by trade sources; whether text disclaimers and AI Brief
 exist in a given account.
+
+## Finishing pass round 58 (2026-12-11)
+
+Router, matrix and note brought up to date; checked by automated
+readers and the repository checkers, not by a person.
+
+- Router: every one of the 89 files under `skills/ppc-specialist` is
+  linked from `SKILL.md`; 0 dead links. No file was removed: no
+  judgement file is covered by a newer one.
+- Sources: every one of the 217 entries in `sources.md` is cited by a
+  remaining file; none removed.
+- Matrix `docs/standards/skill-matrix-ppc-specialist.md` is version 2:
+  each of the 17 rows has a "Taught in" field naming the pack files
+  that teach it, and wording that leaned on a second reader or a human
+  panel now says "automated readers" or names the gap.
+- Coverage added since the map above: search-term waste review, build
+  from plan, Meta account setup, formats, retargeting ladder, rules,
+  bids and budgets, lead routes, WhatsApp message costs, Google lead
+  signals and scaling rules, channel rejections, direct publisher
+  buys, trafficking and tag QA, post-campaign review, and the ad-ops
+  frameworks (insertion order, make-goods, pacing, discrepancies,
+  fraud ladder, media maths). All are in the matrix rows PP01 to PP17.
+- Findings (not rewritten): `frameworks/arabic-ad-copy.md` line 151
+  has the client's reader confirm a dialect phrase; the line
+  `frameworks/meta-retargeting-ladder.md` 61 asks for a person's
+  review in a sensitive sector. Both are release steps by design.
