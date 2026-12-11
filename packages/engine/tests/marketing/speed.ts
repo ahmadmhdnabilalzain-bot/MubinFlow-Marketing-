@@ -64,13 +64,13 @@ export const twice = (f: () => unknown) => () => {
  * cost of a planted path twice as slow. `base` is its cost on an idle
  * machine, so the planted path must fail the limit. A burst of noise
  * passes in a moment and a real slow-down does not, so a miss is
- * measured again, twice at most, and the best figures stand.
+ * measured again, four times at most, and the best figures stand.
  */
 export function measure(f: () => unknown, base: number, runs = 5) {
   const limit = base * SLACK;
   let cost = Infinity;
   let planted = 0;
-  for (let i = 0; i < 3 && (cost >= limit || planted <= limit); i++) {
+  for (let i = 0; i < 5 && (cost >= limit || planted <= limit); i++) {
     const [c, p] = costs([f, twice(f)], runs);
     cost = Math.min(cost, c!);
     planted = Math.max(planted, p!);

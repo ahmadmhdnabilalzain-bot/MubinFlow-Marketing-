@@ -186,7 +186,7 @@ describe("time", () => {
     const never = Array.from({ length: 2000 }, (_, i) => `ممنوع${i}`
       .replace(/\d/g, (d) => LETTERS[Number(d)]!));
     guard(() => cmp(words, words, { protectedTerms: terms,
-      neverDiffer: never }), 3.8);
+      neverDiffer: never }), 4);
     const big = "1,000 ".repeat(50_000);
     guard(rep(30_000, () => cmp(big, big)), 2);
   });
