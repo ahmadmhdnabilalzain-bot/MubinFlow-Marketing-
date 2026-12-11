@@ -12,8 +12,10 @@ import type {
   MarketingGateResult, MarketingPreflightFinding,
   MarketingPreflightRefusal,
 } from "./preflight-common";
-import { marketingPreflightTermsCheck } from "./preflight-terms";
-import { MARKETING_OFFER_WORDS, MARKETING_WAS_WORDS } from
+import { marketingPreflightTermsCheck, marketingStripClientQuotes }
+  from "./preflight-terms";
+import { MARKETING_OFFER_WORDS, MARKETING_WAS_WORDS,
+  marketingSaveIsKeep } from
   "./preflight-words-more";
 
 const SRC = "S12 Cabinet Decision 66 of 2023 (price display)";
@@ -44,8 +46,11 @@ export function marketingPreflightOffers(input: unknown):
   const p = Input.safeParse(input);
   if (!p.success) return marketingPreflightBad();
   const { today, offer } = p.data;
-  const text = marketingPreflightText(p.data.text);
-  const words = marketingPreflightScan(text, MARKETING_OFFER_WORDS);
+  const text = marketingPreflightText(
+    marketingStripClientQuotes(p.data.text));
+  const words = marketingPreflightScan(text, MARKETING_OFFER_WORDS)
+    .filter((w) => !(w.entry.term === "save"
+      && marketingSaveIsKeep(text, w.place.end)));
   const first = words[0];
   const tf = marketingPreflightTermsCheck(text, today,
     p.data.terms ?? [], ["refund", "returns"]);

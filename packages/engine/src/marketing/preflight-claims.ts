@@ -20,7 +20,7 @@ import { marketingArabicNormalise } from "./arabic-normalise";
 import {
   MARKETING_CHILD_WORDS, MARKETING_ENDORSEMENT,
   MARKETING_RISK_REDUCTION, MARKETING_SAFETY_CHILD,
-  MARKETING_SAFETY_STRONG, marketingOrdinalFirst,
+  MARKETING_SAFETY_STRONG, marketingOrdinalFirst, marketingOriginFirst,
 } from "./preflight-words-child";
 
 const Evidence = z.strictObject({
@@ -99,12 +99,13 @@ function judge(h: MarketingPreflightHit, ev: Ev[], text: string,
   return null;
 }
 
-/** Drops an ordinal "first" and any hit inside a longer hit. */
+/** Drops an ordinal or origin "first" and any hit inside a longer hit. */
 function tidy(hits: MarketingPreflightHit[], text: string):
   MarketingPreflightHit[] {
   const len = (h: MarketingPreflightHit) => h.place.end - h.place.start;
   return hits.filter((h) => !(h.entry.term === "first"
-    && marketingOrdinalFirst(text, h.place.end)))
+    && (marketingOrdinalFirst(text, h.place.end)
+    || marketingOriginFirst(text, h.place.start, h.place.end))))
     .filter((h, _i, all) => !all.some((o) => o !== h
       && o.place.start <= h.place.start && o.place.end >= h.place.end
       && len(o) > len(h)));

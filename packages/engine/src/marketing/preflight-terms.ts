@@ -39,6 +39,9 @@ export const MARKETING_TERMS_MAX_AGE_DAYS = 365;
 
 /** Wording that promises a refund whatever the reason. */
 const ANY = "refund-any";
+/** A bare "guarantee": a refund promise unless the sentence is a
+ * stated warranty (a period, a maker, or the word warranty). */
+const PLAIN = "guarantee-plain";
 export const MARKETING_TERMS_WORDS: readonly T[] = [
   en("money back guarantee", ANY), en("satisfaction guarantee", ANY),
   en("satisfaction guaranteed", ANY), en("full refund", ANY),
@@ -53,6 +56,7 @@ export const MARKETING_TERMS_WORDS: readonly T[] = [
   en("shipping", "delivery"), en("next day", "delivery"),
   en("same day", "delivery"), en("warranty", "warranty"),
   en("lifetime guarantee", "warranty"),
+  en("guarantee", PLAIN), en("guaranteed", PLAIN), ar("ضمان", PLAIN),
   ar("ضمان استرجاع المال", ANY), ar("ضمان استرداد الاموال", ANY),
   ar("ضمان الرضا", ANY), ar("استرداد كامل", ANY),
   ar("استرجاع كامل", ANY), ar("بدون اسئلة", ANY),
@@ -62,6 +66,33 @@ export const MARKETING_TERMS_WORDS: readonly T[] = [
   ar("شحن", "delivery"), ar("ضمان لمدة", "warranty"),
   ar("كفالة", "warranty"), ar("ضمان مدى الحياة", "warranty"),
 ];
+
+const WARRANTY_LIKE = new RegExp("\\bwarrant|manufacturer|\\d+\\s*"
+  + "(?:year|yr|month)|\\b(?:one|two|three|five) (?:year|month)|lifetime"
+  + "|كفاله|لمده|سنه|سنتين|شهر|مدى الحياه");
+
+/** The few words around a hit (the comparable text has no
+ * punctuation, so a sentence cannot be found). */
+function nearby(text: string, start: number, end: number): string {
+  const before = text.slice(0, start).trim().split(/\s+/).slice(-3);
+  const after = text.slice(end).trim().split(/\s+/).slice(0, 4);
+  return [...before, ...after].join(" ");
+}
+
+const QUOTE_MARK = new RegExp("(?:client material|from the client'?s "
+  + "(?:own )?(?:material|site|page|website)|من مواد العميل)\\s*[:：-]"
+  + "\\s*([^.!?\\n؟]*)[.!?؟]?", "giu");
+const REPORTS = new RegExp("\\b(?:shows?|reads?|says?|displays?|carries"
+  + "|states?)\\b|يظهر|يعرض|مكتوب|يقول", "iu");
+
+/** Removes lines marked as a quote of the client's own material that
+ * report what it shows ("Client material: the site shows a Money Back
+ * Guarantee badge"): a report is evidence, not a promise we make. An
+ * unmarked line, or a marked one that reports nothing, stays. */
+export function marketingStripClientQuotes(raw: string): string {
+  return raw.replace(QUOTE_MARK, (all, line: string) =>
+    REPORTS.test(line) ? " " : all);
+}
 
 const KIND_OF: Record<string, string[]> = {
   [ANY]: ["refund", "returns"], refund: ["refund", "returns"],
@@ -95,7 +126,8 @@ function refundDays(text: string): number | undefined {
   return m ? num(m[1]) : undefined;
 }
 
-const W_A = /(\d+)\s+(year|yr|month)s?\s+(?:warranty|guarantee)/;
+const W_A = new RegExp("(\\d+)\\s*(year|yr|month)s?\\s+(?:\\w+\\s+)?"
+  + "(?:warranty|guarantee)");
 const W_B = new RegExp("(?:warranty|guarantee)\\s+(?:of|for)\\s+(\\d+)"
   + "\\s+(year|yr|month)s?");
 
@@ -178,7 +210,9 @@ export function marketingPreflightTermsCheck(text: string, today: string,
   }
   const seen = new Set<string>();
   for (const hit of marketingPreflightScan(text, MARKETING_TERMS_WORDS)) {
-    const topic = hit.entry.topic;
+    let topic = hit.entry.topic;
+    if (topic === PLAIN) topic = WARRANTY_LIKE.test(nearby(text,
+      hit.place.start, hit.place.end)) ? "warranty" : ANY;
     const need = KIND_OF[topic] ?? [];
     if (!need.some((k) => kinds.includes(k))) continue;
     const c: Ctx = { text, excerpt: hit.place.excerpt, terms: good };

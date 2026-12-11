@@ -16,7 +16,8 @@ import type {
   MarketingGateResult, MarketingPreflightFinding,
   MarketingPreflightHit, MarketingPreflightRefusal,
 } from "./preflight-common";
-import { marketingPreflightTermsCheck } from "./preflight-terms";
+import { marketingPreflightTermsCheck, marketingStripClientQuotes }
+  from "./preflight-terms";
 import {
   MARKETING_APPROVAL_SECTORS, MARKETING_BANNED_SECTORS,
   MARKETING_PERSON_SECTORS,
@@ -111,7 +112,8 @@ export function marketingPreflightPolicy(input: unknown):
   MarketingGateResult | MarketingPreflightRefusal {
   const p = Input.safeParse(input);
   if (!p.success) return marketingPreflightBad();
-  const text = marketingPreflightText(p.data.text);
+  const text = marketingPreflightText(
+    marketingStripClientQuotes(p.data.text));
   const o: Out = { holds: [], people: [] };
   banned(p.data, text, o);
   approvals(p.data, text, o);

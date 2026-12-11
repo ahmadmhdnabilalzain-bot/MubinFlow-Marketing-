@@ -38,6 +38,13 @@ with no source or date is no evidence.
 - Such wording with no terms on record holds with "terms needed".
   Ask the client for the policy page; never write terms for them.
 
+A plain "guarantee", "guaranteed" or "ضمان" is read as a refund
+promise and held against a limiting refund policy; with a period or a
+maker ("1-year manufacturer warranty") it is a warranty and passes
+when the terms say the same. To report the client's own badge, mark
+the line "Client material: the site shows a ... badge": a marked
+report is not a promise we make.
+
 ## Fixing a hold
 
 Narrow the line to what the terms give ("refund for faulty items

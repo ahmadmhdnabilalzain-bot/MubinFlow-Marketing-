@@ -24,10 +24,21 @@ export const MARKETING_OFFER_WORDS: readonly T[] = [
   en("while stock lasts", "stock", FREE),
   en("clearance", "offer", S12), en("special price", "offer", S12),
   ar("خصم", "offer", S12), ar("تخفيض", "offer", S12),
-  ar("تخفيضات", "offer", S12), ar("عرض", "offer", S12),
+  ar("تخفيضات", "offer", S12), ar("وفر", "offer", S12), ar("عرض", "offer", S12),
   ar("مجانا", "offer", FREE), ar("مجاني", "offer", FREE),
   ar("لفترة محدودة", "offer", FREE), ar("حتى نفاد الكمية", "stock", FREE),
 ];
+
+const KEEP_NEXT = new Set(["this", "it", "these", "them", "that", "for",
+  "post", "reel", "video", "to", "the"]);
+
+/** True when "save" asks the reader to keep a post ("save this", "save
+ * for later") and so is no offer word. "save 20%" and "save AED 100"
+ * are offers. `end` is where the word ends in `text`. */
+export function marketingSaveIsKeep(text: string, end: number): boolean {
+  const next = text.slice(end).trim().split(/\s+/)[0] ?? "";
+  return KEEP_NEXT.has(next);
+}
 
 /** Words that point at an earlier price. */
 export const MARKETING_WAS_WORDS: readonly T[] = [
