@@ -16,6 +16,9 @@ import {
 import { marketingMajorOf } from "./queue-docs";
 import { marketingBriefUnknownOf } from "./orchestrator-facts";
 import {
+  marketingAssumedFactsOf, marketingProvisionalOf,
+} from "./assumed-facts";
+import {
   marketingGatherFacts, type MarketingFacts, type MarketingItemFacts,
 } from "./queue-facts";
 import {
@@ -42,6 +45,8 @@ function haveOf(d: MarketingStoredDocument): MarketingHaveDoc {
     ...(d.key === undefined ? {} : { key: d.key }),
     reviewedBy: e.reviews.map((r) => r.by),
     ...(e.returns === undefined ? {} : { returns: e.returns }),
+    ...(marketingProvisionalOf(d).length === 0 ? {}
+      : { provisional: marketingProvisionalOf(d) }),
     approved: e.approval !== undefined };
 }
 
@@ -66,6 +71,7 @@ async function documentEntries(r: Reads, client: string, today: string,
     standing: st.records.map((x) => x.record),
     briefUnknown: marketingBriefUnknownOf(docs.records.map((x) =>
       x.record)),
+    ...marketingAssumedFactsOf(docs.records.map((x) => x.record)),
     ...(lvl.why ? { hold: lvl.why.reason === "paused" ? "paused" as const
       : "no-plan" as const } : {}) });
   if (!steps.ok) return [];

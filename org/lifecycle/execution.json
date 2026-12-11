@@ -142,6 +142,7 @@
         }
       ],
       "needsFields": [
+        "budget.mediaMonthly",
         "budget.platformPayer"
       ],
       "cadence": "per-campaign",

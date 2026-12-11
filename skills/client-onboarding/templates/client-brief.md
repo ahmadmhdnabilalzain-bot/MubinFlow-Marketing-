@@ -39,7 +39,8 @@ here: the marketing strategy owns it.
 - Licence authority and licence number; mainland or free zone (each
   may be "Not known:").
 - Address and phone as the client publishes them.
-- Website address; one line on what the business sells and to whom.
+- Website address; a short paragraph on what the business sells, to
+  whom and how (up to about 150 words).
 - Markets served: emirates, cities, other countries.
 - Languages of customers, with the share if known.
 - Service lines contracted; contract start date (YYYY-MM-DD).
@@ -65,11 +66,15 @@ like to them at day 90.
 - Value of one customer (AED), first visit and twelve-month.
 - Close rate at each step from lead to sale (percentages).
 - Capacity ceiling: the most the business can serve a month.
+- A baseline, target, target date or cost ceiling the client has not
+  given may be assumed: its value, the basis and a dated source (see
+  [the assumed path](../frameworks/assumed-path.md)). It is marked
+  assumed; the client confirms or replaces it on the set-up screen.
 
 ## 5. Budget
-- Media budget per month (AED).
+- Media budget per month (AED); agency fee per month (AED). Either may
+  be assumed, with basis and dated source, and is then provisional.
 - VAT basis of the figures: included | excluded.
-- Agency fee per month (AED).
 - Who pays the platforms: client card | agency card | invoiced | "Not
   known:".
 - Results the media buys at the ceiling: media / ceiling, with the
@@ -99,6 +104,9 @@ one of: stated | observed | assumed.
 
 ## 8. Offer and sales process
 - Price points (AED) and margin as a percentage.
+- Hero products and whether each is in stock now, with the source and
+  date of the check (a business that sells no goods writes "Not
+  applicable:" and why).
 - Enquiry channels, who answers, opening hours.
 - Response time to an enquiry: one typical figure with its unit
   (minutes or hours), then the range in words.

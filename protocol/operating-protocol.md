@@ -168,6 +168,21 @@ Use the pack's template. Keep every heading, in order. Fill every
 field, or write "Not known:" and how it will be found, or "Not
 applicable:" and why. Never leave a field blank or invent a value.
 
+In the `client-brief` a goal, target, date, cost ceiling or media
+budget the client has not given may be assumed instead of left "Not
+known:": write `assumed` with its basis and a dated source (a pack
+benchmark, the plan's own sizing); it is never the client's word and
+is shown as assumed wherever it is read. A document built on one is
+written `provisional`, with `provisional` in its envelope naming each
+assumed field; every target resting on one says so. Nothing
+provisional is released or approved as final, and nothing built on it
+is published or paid for, until the client confirms or replaces each
+assumption; an answer makes the documents that rest on it again. The
+payer, the approver and every other fact only the client holds are
+never assumed. The offer records whether the hero products are in
+stock, with source and date; a plan or build that promotes a product
+out of stock is held. The business is a short paragraph.
+
 A template's header lines for reviews, sign-off, approval, client
 approval and release are for a reader of the Markdown form. In the
 document you submit they are absent: the host adds each when the

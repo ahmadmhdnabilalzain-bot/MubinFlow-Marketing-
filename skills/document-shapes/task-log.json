@@ -6,7 +6,7 @@
     "type": "object",
     "properties": {
       "rowsTo": {"$ref": "#/$defs/__schema2"},
-      "rows": {"$ref": "#/$defs/__schema18"}
+      "rows": {"$ref": "#/$defs/__schema19"}
     },
     "required": ["rowsTo", "rows"],
     "additionalProperties": false,
@@ -181,6 +181,12 @@
             "items": {"$ref": "#/$defs/__schema16"}
           },
           "returns": {"type": "integer", "minimum": 0, "maximum": 20},
+          "provisional": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema17"}
+          },
           "changed": {
             "maxItems": 100,
             "type": "array",
@@ -409,24 +415,33 @@
         "required": ["id", "by", "version", "text", "rule", "kind", "state"],
         "additionalProperties": false
       },
-      "__schema18": {
+      "__schema17": {
+        "type": "object",
+        "properties": {
+          "field": {"type": "string", "minLength": 1, "maxLength": 120},
+          "basis": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["field", "basis"],
+        "additionalProperties": false
+      },
+      "__schema19": {
         "type": "object",
         "properties": {
           "moves": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema19"}
+            "items": {"$ref": "#/$defs/__schema20"}
           },
           "times": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema21"}
+            "items": {"$ref": "#/$defs/__schema22"}
           }
         },
         "required": ["moves", "times"],
         "additionalProperties": false
       },
-      "__schema19": {
+      "__schema20": {
         "type": "object",
         "properties": {
           "n": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
@@ -443,13 +458,13 @@
               {"type": "string", "const": "client"}
             ]
           },
-          "from": {"$ref": "#/$defs/__schema20"},
-          "to": {"$ref": "#/$defs/__schema20"}
+          "from": {"$ref": "#/$defs/__schema21"},
+          "to": {"$ref": "#/$defs/__schema21"}
         },
         "required": ["n", "taskId", "artifactId", "owner", "from", "to"],
         "additionalProperties": false
       },
-      "__schema20": {
+      "__schema21": {
         "type": "string",
         "enum": [
           "queued",
@@ -461,7 +476,7 @@
           "cancelled"
         ]
       },
-      "__schema21": {
+      "__schema22": {
         "type": "object",
         "properties": {
           "n": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},

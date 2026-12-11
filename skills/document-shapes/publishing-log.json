@@ -15,32 +15,32 @@
       "publishedPosts": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema19"}
+        "items": {"$ref": "#/$defs/__schema20"}
       },
       "contentAsPublished": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema22"}
+        "items": {"$ref": "#/$defs/__schema23"}
       },
       "tracking": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema28"}
+        "items": {"$ref": "#/$defs/__schema29"}
       },
       "signOffAndRelease": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema29"}
+        "items": {"$ref": "#/$defs/__schema30"}
       },
       "checks": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema32"}
+        "items": {"$ref": "#/$defs/__schema33"}
       },
       "reading": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema33"}
+        "items": {"$ref": "#/$defs/__schema34"}
       }
     },
     "required": [
@@ -206,6 +206,12 @@
             "items": {"$ref": "#/$defs/__schema17"}
           },
           "returns": {"type": "integer", "minimum": 0, "maximum": 20},
+          "provisional": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema18"}
+          },
           "changed": {
             "maxItems": 100,
             "type": "array",
@@ -448,14 +454,23 @@
         "required": ["id", "by", "version", "text", "rule", "kind", "state"],
         "additionalProperties": false
       },
-      "__schema19": {
+      "__schema18": {
         "type": "object",
         "properties": {
-          "logId": {"$ref": "#/$defs/__schema20"},
+          "field": {"type": "string", "minLength": 1, "maxLength": 120},
+          "basis": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["field", "basis"],
+        "additionalProperties": false
+      },
+      "__schema20": {
+        "type": "object",
+        "properties": {
+          "logId": {"$ref": "#/$defs/__schema21"},
           "calendarId": {"type": "string", "minLength": 1, "maxLength": 60},
           "platform": {"type": "string", "minLength": 1, "maxLength": 40},
-          "planned": {"$ref": "#/$defs/__schema21"},
-          "published": {"$ref": "#/$defs/__schema21"},
+          "planned": {"$ref": "#/$defs/__schema22"},
+          "published": {"$ref": "#/$defs/__schema22"},
           "method": {"type": "string", "minLength": 1, "maxLength": 200}
         },
         "required": [
@@ -468,17 +483,17 @@
         ],
         "additionalProperties": false
       },
-      "__schema20": {"type": "string", "minLength": 1, "maxLength": 60},
-      "__schema21": {"type": "string", "description": "YYYY-MM-DD HH:MM"},
-      "__schema22": {
+      "__schema21": {"type": "string", "minLength": 1, "maxLength": 60},
+      "__schema22": {"type": "string", "description": "YYYY-MM-DD HH:MM"},
+      "__schema23": {
         "type": "object",
         "properties": {
-          "logId": {"$ref": "#/$defs/__schema20"},
+          "logId": {"$ref": "#/$defs/__schema21"},
           "formatAndLength": {
             "type": "object",
             "properties": {
-              "format": {"$ref": "#/$defs/__schema23"},
-              "length": {"$ref": "#/$defs/__schema24"}
+              "format": {"$ref": "#/$defs/__schema24"},
+              "length": {"$ref": "#/$defs/__schema25"}
             },
             "required": ["format", "length"],
             "additionalProperties": false
@@ -486,25 +501,25 @@
           "assets": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema27"}
+            "items": {"$ref": "#/$defs/__schema28"}
           },
           "captionLanguages": {"type": "string", "enum": ["ar", "en", "both"]}
         },
         "required": ["logId", "formatAndLength", "assets", "captionLanguages"],
         "additionalProperties": false
       },
-      "__schema23": {"type": "string", "minLength": 1, "maxLength": 40},
-      "__schema24": {
+      "__schema24": {"type": "string", "minLength": 1, "maxLength": 40},
+      "__schema25": {
         "type": "object",
         "properties": {
-          "value": {"$ref": "#/$defs/__schema25"},
-          "unit": {"$ref": "#/$defs/__schema26"}
+          "value": {"$ref": "#/$defs/__schema26"},
+          "unit": {"$ref": "#/$defs/__schema27"}
         },
         "required": ["value", "unit"],
         "additionalProperties": false
       },
-      "__schema25": {"type": "number"},
-      "__schema26": {
+      "__schema26": {"type": "number"},
+      "__schema27": {
         "type": "string",
         "enum": [
           "count",
@@ -523,13 +538,13 @@
           "points"
         ]
       },
-      "__schema27": {"type": "string", "minLength": 1, "maxLength": 120},
-      "__schema28": {
+      "__schema28": {"type": "string", "minLength": 1, "maxLength": 120},
+      "__schema29": {
         "anyOf": [
           {
             "type": "object",
             "properties": {
-              "logId": {"$ref": "#/$defs/__schema20"},
+              "logId": {"$ref": "#/$defs/__schema21"},
               "link": {"type": "string", "minLength": 1, "maxLength": 300},
               "utm": {
                 "type": "object",
@@ -562,7 +577,7 @@
           {
             "type": "object",
             "properties": {
-              "logId": {"$ref": "#/$defs/__schema20"},
+              "logId": {"$ref": "#/$defs/__schema21"},
               "notApplicable": {
                 "type": "string",
                 "minLength": 1,
@@ -574,10 +589,10 @@
           }
         ]
       },
-      "__schema29": {
+      "__schema30": {
         "type": "object",
         "properties": {
-          "logId": {"$ref": "#/$defs/__schema20"},
+          "logId": {"$ref": "#/$defs/__schema21"},
           "signOff": {
             "type": "object",
             "properties": {
@@ -601,8 +616,8 @@
           "release": {
             "type": "object",
             "properties": {
-              "level": {"$ref": "#/$defs/__schema30"},
-              "standingRelease": {"$ref": "#/$defs/__schema31"}
+              "level": {"$ref": "#/$defs/__schema31"},
+              "standingRelease": {"$ref": "#/$defs/__schema32"}
             },
             "required": ["level"],
             "additionalProperties": false
@@ -611,18 +626,18 @@
         "required": ["logId", "signOff", "clientApproval", "release"],
         "additionalProperties": false
       },
-      "__schema30": {
+      "__schema31": {
         "anyOf": [
           {"type": "number", "const": 0},
           {"type": "number", "const": 1},
           {"type": "number", "const": 2}
         ]
       },
-      "__schema31": {"type": "string", "minLength": 1, "maxLength": 120},
-      "__schema32": {
+      "__schema32": {"type": "string", "minLength": 1, "maxLength": 120},
+      "__schema33": {
         "type": "object",
         "properties": {
-          "logId": {"$ref": "#/$defs/__schema20"},
+          "logId": {"$ref": "#/$defs/__schema21"},
           "thirtyMinuteCheck": {
             "oneOf": [
               {
@@ -658,15 +673,15 @@
         "required": ["logId", "thirtyMinuteCheck", "deviations"],
         "additionalProperties": false
       },
-      "__schema33": {
+      "__schema34": {
         "type": "object",
         "properties": {
-          "logId": {"$ref": "#/$defs/__schema20"},
-          "reach": {"$ref": "#/$defs/__schema34"},
-          "views": {"$ref": "#/$defs/__schema34"},
-          "saves": {"$ref": "#/$defs/__schema34"},
-          "comments": {"$ref": "#/$defs/__schema34"},
-          "linkTaps": {"$ref": "#/$defs/__schema34"}
+          "logId": {"$ref": "#/$defs/__schema21"},
+          "reach": {"$ref": "#/$defs/__schema35"},
+          "views": {"$ref": "#/$defs/__schema35"},
+          "saves": {"$ref": "#/$defs/__schema35"},
+          "comments": {"$ref": "#/$defs/__schema35"},
+          "linkTaps": {"$ref": "#/$defs/__schema35"}
         },
         "required": [
           "logId",
@@ -678,7 +693,7 @@
         ],
         "additionalProperties": false
       },
-      "__schema34": {
+      "__schema35": {
         "type": "object",
         "properties": {
           "value": {

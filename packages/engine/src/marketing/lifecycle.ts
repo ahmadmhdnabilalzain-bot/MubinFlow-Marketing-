@@ -37,6 +37,10 @@ import { marketingMovesFor } from "./lifecycle-moves";
 import type { MarketingBlocked, MarketingStep }
   from "./lifecycle-moves";
 import { marketingSourceReopens } from "./source-reopen";
+import {
+  marketingHoldProvisional,
+  marketingProvisionalReopens,
+} from "./lifecycle-provisional";
 import { MARKETING_TRIGGERED, MarketingTrigger } from "./triggers";
 
 export type { MarketingBlocked, MarketingStep } from "./lifecycle-moves";
@@ -61,6 +65,8 @@ export type MarketingHaveDoc = MarketingHave & {
   returns?: number;
   /** The document waits for a source to read the leaders' figures. */
   waitsForSource?: boolean;
+  /** The assumed brief fields the document was written on. */
+  provisional?: readonly string[];
 };
 
 const Doc = z.object({
@@ -77,6 +83,7 @@ const Doc = z.object({
   returns: z.number().int().min(0).optional(),
   /** The document waits for a source to read the leaders' figures. */
   waitsForSource: z.boolean().optional(),
+  provisional: z.array(z.string()).optional(),
 });
 const Facts = z.object({
   client: MarketingClientId,
@@ -93,6 +100,11 @@ const Facts = z.object({
   standing: z.array(z.unknown()).optional(),
   triggers: z.array(z.unknown()).optional(),
   briefUnknown: z.array(z.string()).optional(),
+  /** The fields of the signed brief that hold an assumed value. */
+  briefAssumed: z.array(z.string()).optional(),
+  /** Promoted products held back by the brief's stock record. */
+  stockHolds: z.array(z.strictObject({ product: z.string(),
+    why: z.enum(["out-of-stock", "not-on-record"]) })).optional(),
   /** A source can read public accounts now for this client. */
   sourceReady: z.boolean().optional(),
 });
@@ -356,15 +368,18 @@ function assemble(have: D[], given: z.output<typeof Facts>):
   const moves = live.map((d) => marketingMovesFor(d, f));
   const t = triggered(index, seenOf(have), f);
   const starts = selfStarts(live, index, f);
-  const again = marketingSourceReopens(live, f.sourceReady)
+  const again = [...marketingSourceReopens(live, f.sourceReady),
+    ...marketingProvisionalReopens(live, f.briefAssumed ?? [])]
     .filter((s) => may(s.artifact, f));
   const held = awaiting([...starts, ...t.steps, ...again],
     f.briefUnknown ?? []);
+  const mv = marketingHoldProvisional(moves.flatMap((m) => m.steps),
+    live, f);
+  const go = marketingHoldProvisional(held.go, live, f);
   return { ok: true,
-    steps: [...moves.flatMap((m) => m.steps).sort(compare),
-      ...held.go.sort(compare)],
+    steps: [...mv.steps.sort(compare), ...go.steps.sort(compare)],
     blocked: [...moves.flatMap((m) => m.blocked), ...t.blocked,
-      ...held.wait].sort(compare) };
+      ...held.wait, ...mv.blocked, ...go.blocked].sort(compare) };
 }
 
 /** Starts split by whether the client's answers are all in: a start

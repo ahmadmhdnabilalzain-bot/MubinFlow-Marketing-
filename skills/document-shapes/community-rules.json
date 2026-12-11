@@ -20,12 +20,12 @@
               "channels": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema19"}
+                "items": {"$ref": "#/$defs/__schema20"}
               },
               "languages": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema20"}
+                "items": {"$ref": "#/$defs/__schema21"}
               },
               "otherLanguages": {
                 "type": "string",
@@ -58,13 +58,13 @@
                 "minItems": 3,
                 "maxItems": 3,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema21"}
+                "items": {"$ref": "#/$defs/__schema22"}
               },
               "avoid": {
                 "minItems": 3,
                 "maxItems": 3,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema22"}
+                "items": {"$ref": "#/$defs/__schema23"}
               },
               "arabicRegister": {
                 "type": "string",
@@ -82,7 +82,7 @@
       "responseMatrix": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema23"}
+        "items": {"$ref": "#/$defs/__schema24"}
       },
       "moderationRules": {
         "type": "object",
@@ -112,7 +112,7 @@
           "levels": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema24"}
+            "items": {"$ref": "#/$defs/__schema25"}
           },
           "outOfHoursRule": {
             "type": "string",
@@ -342,6 +342,12 @@
             "items": {"$ref": "#/$defs/__schema17"}
           },
           "returns": {"type": "integer", "minimum": 0, "maximum": 20},
+          "provisional": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema18"}
+          },
           "changed": {
             "maxItems": 100,
             "type": "array",
@@ -584,11 +590,20 @@
         "required": ["id", "by", "version", "text", "rule", "kind", "state"],
         "additionalProperties": false
       },
-      "__schema19": {"type": "string", "minLength": 1, "maxLength": 60},
-      "__schema20": {"type": "string", "enum": ["en", "ar"]},
-      "__schema21": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema18": {
+        "type": "object",
+        "properties": {
+          "field": {"type": "string", "minLength": 1, "maxLength": 120},
+          "basis": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["field", "basis"],
+        "additionalProperties": false
+      },
+      "__schema20": {"type": "string", "minLength": 1, "maxLength": 60},
+      "__schema21": {"type": "string", "enum": ["en", "ar"]},
       "__schema22": {"type": "string", "minLength": 1, "maxLength": 80},
-      "__schema23": {
+      "__schema23": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema24": {
         "type": "object",
         "properties": {
           "type": {"type": "string", "minLength": 1, "maxLength": 80},
@@ -621,7 +636,7 @@
         "required": ["type", "handler", "window", "replyPattern"],
         "additionalProperties": false
       },
-      "__schema24": {
+      "__schema25": {
         "type": "object",
         "properties": {
           "level": {"type": "integer", "minimum": 1, "maximum": 4},
@@ -634,8 +649,8 @@
           "deadline": {
             "type": "object",
             "properties": {
-              "value": {"$ref": "#/$defs/__schema25"},
-              "unit": {"$ref": "#/$defs/__schema26"}
+              "value": {"$ref": "#/$defs/__schema26"},
+              "unit": {"$ref": "#/$defs/__schema27"}
             },
             "required": ["value", "unit"],
             "additionalProperties": false
@@ -644,8 +659,8 @@
         "required": ["level", "who", "route", "deadline"],
         "additionalProperties": false
       },
-      "__schema25": {"type": "number"},
-      "__schema26": {
+      "__schema26": {"type": "number"},
+      "__schema27": {
         "type": "string",
         "enum": [
           "count",
