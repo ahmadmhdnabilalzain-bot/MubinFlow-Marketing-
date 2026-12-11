@@ -55,10 +55,23 @@ Keep beats to one per 2 to 3 seconds; four beats in 5 s turn to mush
 - Seedance 2.5 edit follows the source framing and takes no duration
   [S17].
 
+## Words do not set the output (read 2026-12-11)
+
+Ratio, length, resolution, HDR and "4K" written in a prompt change
+nothing on Kling 4.0: set the field. A set `duration` or ratio beats
+the prompt. Only with `adaptive` does a ratio named in the prompt win.
+
 ## References in prompts
 
 Name the role of each reference in words ("the tin from the first
-picture, the kitchen from the second"). Cinema Studio uses explicit
+picture, the kitchen from the second").
+On Kling 4.0 give every input an `id` and call it `@id` in the prompt
+with its job ("keep the room of @image_1", "pace of @video_1, not its
+background"); an unexplained input is guessed at. Keyframes: first
+frame first, last frame last in the list, order stated in the plan.
+For a held render (room, finish, light): "keep the framing, furniture
+and light of the first frame unchanged", and one `@id` per render.
+Cinema Studio uses explicit
 one-based tokens that must match media type [S27].
 
 ## Product shots, specifically

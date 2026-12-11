@@ -87,6 +87,20 @@ Layer 6: a one-shot proof first; check each shot's first and last
 frame against the design block; redo one shot, not the sequence.
 Changing the product, the room or the length changes the spec only.
 
+## Reference route for a stitched 45 s (read 2026-12-11)
+
+- Fields: `mode` `generate`, `image_references` (up to 50) and no
+  `start_image`; 1080p; `aspect_ratio` set; `generate_audio` false
+  per shot when voice and bed are laid in post (happy-wan-api.md).
+- Prime is unproven, so the first test is one shot on standard and
+  one on Prime at these settings, `served_model` read on each.
+- Two joins to compare on the hardest shot: open each shot on its
+  accepted still (references repeated), or `video_extend` from the
+  accepted clip. Keep the one whose first and last frames match.
+- Quote: maker USD 0.05 to 0.28 a second (45 s at 1080p USD 9.00,
+  Prime 12.60); on Higgsfield 33.75 credits per 5 s, about 304 for
+  45 s (`../../higgsfield/pricing-and-estimates.md`).
+
 ## Faults seen and fixes
 
 - Flicker in particles (liquid, dust): shorten the shot or reduce the
