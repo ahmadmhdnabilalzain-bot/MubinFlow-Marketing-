@@ -24,6 +24,24 @@ limits, API, pitfalls.
   mid-flight; shared budgets with different strategies show as
   misconfigured [S20].
 
+## Build dry run and search-term waste report
+
+- Use: write a Search campaign as a plan, check it against Google's
+  ad limits, print every change it would make, and report spend with
+  no result. It lives in the Google connector, beside the read-only
+  Google Ads calls.
+- Read the result: a dry run is either "not ready" with a list of
+  faults, or a numbered list of changes, campaign and ads paused,
+  none sent. The waste report gives spend read, spend proposed away,
+  its share, and each proposed negative with a reason (no conversion,
+  wrong intent, brand leak).
+- Limits: it checks shape, not truth or policy; it reads search terms
+  the connector returned and cannot see why a term converted or not;
+  a write needs a separately approved writer and a person's release.
+- Pitfall: a brand-leak proposal assumes a brand campaign exists.
+  See [build](playbooks/build-from-plan.md) and
+  [waste review](playbooks/search-term-waste-review.md).
+
 ## Google Merchant Center, Google tag, Tag Assistant
 
 - Use: product feeds, tag firing, enhanced conversions set-up

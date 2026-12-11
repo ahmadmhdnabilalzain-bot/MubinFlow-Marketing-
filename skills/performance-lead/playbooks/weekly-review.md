@@ -29,6 +29,13 @@ feed.
 4. **Read each channel against its guardrail.** Mark it green
    (inside target), amber (between target and floor) or red (beyond
    the floor, or a stop-loss hit).
+4a. **Read the waste share, not the list.** The PPC specialist's
+   search-term review gives the share of Search spend proposed as
+   negatives. Under 5 per cent is tidy; over 15 per cent sends you to
+   structure and match types, not to more negatives [judgment]. If a
+   large line's proof is still the platform's count, decide whether
+   to call a lift test
+   ([when to call one](../frameworks/when-to-call-a-lift-test.md)).
 5. **Diagnose every red and every amber that persists two weeks**
    in order ([diagnosis](underperformance-diagnosis.md)); do not
    propose fixes before the layer is named.
