@@ -736,6 +736,19 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/pay-telr:
+    dependencies:
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-signup':
+        specifier: workspace:*
+        version: link:../signup
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/pilot:
     dependencies:
       '@payroll/contract':
