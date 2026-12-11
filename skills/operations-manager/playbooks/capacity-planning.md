@@ -67,6 +67,64 @@ start date. Do not accept the account and hope.
   batching or interruptions.
 - Leave: approved leave is never reassigned work "just this once".
 
+## Smoothing, worked weekly (never a period average)
+
+A four-week average hides the weeks that break. Build the table by
+person by week, then test the plan against the 80 per cent line.
+
+1. **Available hours** = contracted hours per day x working days, less
+   leave, less the meeting and admin share. Example, Monday to Friday
+   with 15 per cent admin: a normal week is 8 x 5 = 40 hours, 34 after
+   admin. A Ramadan week at 6 hours a day is 30, 25.5 after admin. A
+   Ramadan week with two leave days is 6 x 3 = 18, 15.3 after admin.
+   Four weeks: 34, 34, 25.5, 15.3 = 108.8 hours.
+2. **Demand** = estimate x measured ratio. Ratio = hours logged over
+   hours estimated on the last six like jobs (533 / 410 = 1.30). Weekly
+   estimates 14, 22, 24, 18 become 18.2, 28.6, 31.2, 23.4 = 101.4.
+3. **Load** = demand / available, by week: 53.5, 84.1, 122.4, 152.9
+   per cent; the period is 101.4 / 108.8 = 93.2. The red cells are the
+   Ramadan weeks, where hours fall and the work does not.
+4. **Show three views** so the cause is plain: estimate only 71.7 per
+   cent (78 / 108.8); default ratio 1.25, 89.6; measured 1.30, 93.2.
+   Sign on the measured view only.
+5. **The line in hours.** 80 per cent of 108.8 is 87.0 hours. Gap =
+   101.4 - 87.0 = 14.4 hours. Moving work earlier helps only where a
+   week has headroom: week 1 holds 27.2 hours at 80 per cent, so 9.0 hours
+   can be pulled forward from weeks 3 and 4 (copy that does not wait for
+   a brief), and the gap stays 14.4 because moving does not create
+   hours.
+6. **Close the gap.** Use the approved list, the freelancer's free
+   weeks and the rate card. About 15 hours of an approved freelancer at
+   AED 190 is AED 2,850. Add the reviewer's time for that work: 15 per
+   cent, about 2.3 hours back on the lead. Then 101.4 - 15 + 2.3 = 88.7
+   hours against 87.0: still 1.6 hours, 81.5 per cent. Say the residual
+   red, name who decides (the Managing Director) and what is accepted.
+7. **Second person, same test.** A designer with 76 estimated hours x
+   1.2 = 91.2 against 119 available is 76.6 per cent: passes.
+8. **Refuse a supplier who fails the checks:** an expired permit, or a
+   quote more than 30 per cent over the rate card (260 against 180 is 44
+   per cent over) [judgment]. The contract is signed by the Managing
+   Director before work; access carries an expiry date.
+9. Approved leave is never cancelled; the leave week is planned around.
+
+## When the client's releaser or approver is away
+
+The releaser's hours are demand, and their absence is a closed door.
+
+- Count each review window as demand on the client's side: two windows
+  of 3 hours a week is 6 hours; if the plan needs more review than the
+  windows offer, the date moves, not the window.
+- If the approver is out in week N and has named no deputy, no
+  deliverable that needs a release may be dated in week N. The condition
+  to proceed is a named deputy approver, in writing, before the plan is
+  signed. Without it, move the dated review to the week before or the
+  week after, and show the new dates as forecasts.
+- Review windows fall in the client's own working days and hours (a
+  government-linked reviewer follows the government week); see
+  [service levels](client-service-levels.md).
+- A condition names its owner and date. The account manager gives the
+  client the answer; operations does not.
+
 ## Quality gate
 
 Hours reconcile to a calendar; every red cell has an owner and a

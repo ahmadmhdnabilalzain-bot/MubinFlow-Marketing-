@@ -117,6 +117,8 @@ security form: read client assurance.
   when hours pass hours sold or a request is outside scope.
 - [Client service levels](playbooks/client-service-levels.md): read to
   set response times, triage tiers, escalation and breach reports.
+- [Service levels in Arabic](playbooks/service-levels-arabic.md): read for
+  the Arabic lines and the editor hand-off.
 - [Client offboarding](playbooks/client-offboarding.md): read when a
   client leaves: handback, access removal, deletion list.
 - [Retrospective meeting](playbooks/meeting-retro.md): read to chair a
@@ -155,6 +157,10 @@ security form: read client assurance.
 - [Daleel answers](examples/answers-daleel.md)
 - [Rimal ops-review](examples/ops-review-rimal.md): read for computed metrics.
 - [Daleel SOP](examples/sop-daleel.md): read for a finished SOP.
+- [Manar service levels](examples/service-levels-manar.md): read for a
+  tiered sheet with its remedy priced.
+- [Wrong post](examples/incident-wrong-post-sahaab.md): read for the first
+  30 minutes.
 - [Sahaab resources](examples/resource-confirmation-sahaab.md): read for one.
 - [Tharwa bottleneck](examples/bottleneck-tharwa.md): read for the method.
 - [Tharwa questionnaire](examples/questionnaire-tharwa.md): read for one.

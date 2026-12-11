@@ -56,6 +56,81 @@ development status, so pin the version you use [S50].
 - A step with side effects (post, email, spend) is never retried
   without first checking whether the first attempt happened.
 
+## When a cap is crossed: the arithmetic
+
+Spend is logged as cumulative AED at the end of each hour. Find the clock
+time a control should have fired by linear interpolation inside the hour:
+
+time = hour start + (limit - spend at start) / (spend at end - spend at
+start) x 60 minutes.
+
+Example, a budget of AED 12,000 and cumulative spend 5,600, 8,900,
+13,700 at 03:00, 04:00, 05:00:
+- 70 per cent is 8,400: (8,400 - 5,600) / (8,900 - 5,600) = 0.85, so
+  about 03:51.
+- 100 per cent is 12,000: (12,000 - 8,900) / (13,700 - 8,900) = 0.65, so
+  about 04:39.
+- Final 18,400 is 6,400 over, 53 per cent over the cap. If retries are
+  70 per cent of runs (2,170 of 3,100) the cost of retries is about 70
+  per cent of the spend: AED 12,880.
+
+The cause is the retry loop, not demand: retries share of runs first,
+then the error code (429 is a rate limit), then the provider's status.
+
+### Account-level cap
+
+Provider spend caps are for the whole organisation: reaching one pauses
+every client's agents until the month turns [S14]. Project it:
+
+- Headroom = cap - spent. USD 12,000 - 10,900 = USD 1,100 (AED 4,040 at
+  3.6725).
+- Days left of headroom = headroom / daily rate = 1,100 / 280 = 3.9, so
+  day 22 + 3.9 reaches the cap near day 26.
+- Need for the rest of the month = days x rate = 8 x 280 = USD 2,240;
+  gap = 2,240 - 1,100 = USD 1,140 (about AED 4,190).
+- Any request to raise one client's cap is checked against headroom: a
+  rise to AED 25,000 (about USD 1,800 more than spent) exceeds USD 1,100
+  and is refused.
+- Options for the owner: ask the provider for a higher tier or limit;
+  throttle non-urgent work to the batch interface and the prompt cache
+  [S13]; hold low-priority clients' runs; do not spend through the gap.
+
+## Send steps: idempotency and delivery checks
+
+A timeout on a send is unknown, not failed: the provider may have accepted
+it. Never retry a send on a timeout alone [S90][S91].
+
+1. Give each message its own key: campaign id + recipient id + message
+   version, one per recipient, not per batch. Store it with the run id
+   before the call, and pass it to the provider where it takes one.
+2. Before any repeat, look up the key: provider message id and delivery
+   status from the provider's own status callbacks or the log. Accepted,
+   sent, delivered or read means do not resend.
+3. A key with no accepted record is a candidate for resend, nothing more.
+4. Resends go in rate-limited batches under the release of the client's
+   authorised user (level 1) and a stated budget in AED.
+5. Reconcile after the run: contacts targeted = received once + received
+   twice or more + never. In the example: 2,600 = 2,006 + 214 + 380.
+
+Those received once are not touched. Those received twice or more go to
+the account manager for the client; no automatic apology. Watch opt-outs
+and the platform's quality rating for the next days after a duplicate
+send, and report both to the account manager.
+
+## Controls that stop a run
+
+- Caps per run, per agent per day and per client per month, enforced
+  before the call, not only alerted.
+- Alerts at 70 per cent go to a named on-call phone, not a shared
+  mailbox (see [watch rules](../playbooks/watch-rules.md)).
+- The 100 per cent stop is a kill switch: the run stops by itself.
+- Retry only transient, idempotent steps; backoff with jitter; stop
+  after three failures; never retry a limit that will not clear [S14].
+- After a material error the sending agent is demoted to level 0 until
+  review; severity as S2 or higher, blameless review in five working days
+  with dated actions [S52]. Log what was stopped; tell the manager and
+  account manager at once.
+
 ## Release queue
 
 Every agent output that leaves the agency or touches a client system

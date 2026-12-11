@@ -78,6 +78,27 @@ announced (`packages/queue/src/budget.ts`).
    with no action in two months is loosened or removed; a day that went
    wrong with no alert gets a new rule.
 
+## Hard stop and who is woken
+
+An alert that nobody reads is not a control. The two budget rules work
+as a pair:
+
+1. **70 per cent** (client-budget-80 in the table is the day's view; a
+   monthly model budget uses 70): pages a named on-call phone, the
+   primary, with a secondary if there is no acknowledgement in 5
+   minutes for a spend alert [S89]. A shared mailbox is a log, not a
+   route.
+2. **100 per cent** is a hard stop and a kill switch: the run halts by
+   itself at the line, before the next call, with no one needed to
+   press. Do not build a "hard stop" that only alerts.
+3. **Per-run and per-agent daily caps** sit under the client cap, so one
+   loop cannot spend a month.
+
+For each rota, name the primary and secondary, their phone numbers and
+the hours covered, and test the page each month. If the line is crossed
+the owner of the notifier is told, and the same alert is not repeated by
+hand.
+
 ## Decision points
 
 - Alerts every day on one rule: the number is wrong or the cause is

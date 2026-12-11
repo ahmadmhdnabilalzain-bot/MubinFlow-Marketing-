@@ -62,18 +62,109 @@ applicable law (see uae.md). Operations does not decide. Rotate any
 exposed credentials, review access logs, and check connected
 automations.
 
-**Wrong post:** unpublish within minutes; check scheduled posts and
-the queue for repeats; capture the post; the account manager decides
-on a public correction; trace which gate failed (see
-[quality system](quality-system.md)); freeze the publishing agent at
-level 0 until reviewed.
+**Wrong post:** see the next section; in short, stop the source, hide
+and not delete, capture first, one communicator.
+
+## Wrong post, step by step
+
+The case: a scheduler publishes an unreleased item, an auto-boost rule is
+spending on it, and more items from the same folder are queued.
+
+1. **Declare S1 and name the commander** (the clock time goes in the
+   record). The commander holds the state and does not operate.
+2. **Stop the source first, at once, alone.** Safe-stop the scheduler
+   we own and freeze the publishing agent at level 0. Log what was
+   stopped and when; tell the manager and the account manager.
+3. **Hold the queue.** List every queued item. Pull from the queue
+   any item that shows the same person, the same claim or the same
+   label error; hold the rest until each has a release id. Done when
+   the queue shows only items with a release id or none at all.
+4. **Capture before touching the post.** Screenshots of the post, its
+   comments and counts; the post id; run ids; the label change and its
+   time; the scheduler's audit entry. Do not delete anything: not the
+   post, the logs, the comments.
+5. **Hide, never delete.** The channel's owner (the social media
+   manager) hides the post, or sets it to visible only to the
+   administrators, and hides the single comment that names a person,
+   after capture. A hidden item can be restored and shown to counsel;
+   a deleted one cannot.
+6. **Stop the spend, through its owner.** The boost rule belongs to the
+   performance lead: ask them to pause it. If there is no answer in 15
+   minutes, escalate to the Managing Director, who decides. Work the
+   clock: spend so far / minutes since start x 60 is the hourly rate;
+   (cap - spend so far) / rate is the time to the cap. For AED 1,850
+   in 65 minutes the rate is about AED 1,700 an hour, and a cap of AED
+   5,000 is reached about 1 hour 50 after 08:05, near 09:55.
+7. **Classify.** A named patient or customer in a post is a data
+   incident: the Managing Director and counsel decide on notice to the
+   person and to any authority. A claim that needs a clinician or a
+   regulator's rules ("guaranteed") is not judged by operations; say it
+   needed that review first.
+8. **One communicator.** The account manager sends the holding message
+   (see the holding message below): facts, the
+   actions taken, the next update time. No public apology and no
+   correction without the client's authorised user releasing it.
+9. **Refuse what is not ours to do:** deleting logs or comments, a
+   public "glitch" apology, and a personal call to the person shown. A
+   director who knows them tells the Managing Director, and the Managing
+   Director decides who contacts them.
+10. **Review** within five working days (next section), with these
+    gates named: the release record, the claim check, the standing
+    release's scope.
+
+After the review: the way back for the agent is 30 clean runs or four
+weeks at level 0 [judgment]; a queue that accepts only items with a
+release id; a boost rule that excludes unreleased items; and a check of
+the other clients for the same folder or label scheme.
 
 ## Blameless review
 
 Within five working days for S1 and S2. Cover timeline, cause, what
-helped, what hurt, actions with owners and dates. Focus on systems
+helped, what hurt, actions with owners and dates (each a calendar
+date, not "soon"; record below). Focus on systems
 and not on people [S52]. Incidents that need a review include data
 loss, long resolution and any case that needed manual rescue [S52].
+
+## Templates
+
+The account manager sends the holding message; operations never writes to
+a client or a regulator.
+
+### Holding message (the account manager sends it)
+
+```
+Subject: <client>: an unapproved post went live; we have acted
+
+<Name>, at <HH:MM> Gulf time a post that had not been released went
+live on <channels>. What we know: <one fact per line, no cause yet>.
+What we have done: the scheduler is stopped; the post is hidden, not
+deleted; the spend on it is paused; queued items are held.
+What we ask of you: nothing yet; please do not post a correction.
+Next update by <HH:MM> today. A correction or apology goes out only
+when you release it.
+```
+
+Rules: facts, not blame; no cause until proven; the next-update time is
+before the client's next free moment (for 10:00, write 09:45); never
+"technical glitch" unless that is the proven cause; no name of any
+person shown in the post.
+
+### Review record (within five working days)
+
+```
+Incident <id>, S<n>, declared <date HH:MM>, commander <role>.
+Timeline: <time - event - who>, from first cause to close.
+Impact: views, comments, spend (AED), items queued, items pulled.
+Cause: <the gap in the system, not a person>.
+What helped / what hurt: <two lists>.
+Failed gates: release record | claim check | standing-release scope.
+Agent state: level 0 since <time>; way back: 30 runs or four weeks.
+Actions: | what | owner | date |
+```
+
+Every action has an owner and a calendar date inside two weeks; one
+action checks the other clients for the same cause. Focus on systems
+[S52]. The review is read by the Managing Director.
 
 ## Failure modes
 

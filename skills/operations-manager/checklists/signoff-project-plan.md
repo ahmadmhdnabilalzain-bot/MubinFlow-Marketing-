@@ -9,6 +9,10 @@ sign-off note.
 4. [ ] Float on the critical path is at least 15 per cent.
 5. [ ] Load per person is at or below 80 per cent each week, or the
        exception has a decision and a name.
+5a. [ ] Each client approver and releaser has a named deputy for every
+        leave week; where none is named, no release-dependent date
+        falls in that week. Their review windows are counted as
+        demand, and review windows sit inside their working days.
 6. [ ] The constraint stage has the lowest planned load.
 7. [ ] Client approval tasks exist with a stated service level (two
        working days; see

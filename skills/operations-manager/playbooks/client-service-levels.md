@@ -100,6 +100,72 @@ Monthly, per client, from the log:
 - Remedies (credits, extra hours) are in the contract only; operations
   prices them and the Managing Director decides.
 
+## Set each target from the log, and name its attainment
+
+A target and the percentile it came from are one number. State both.
+
+1. Take the turnaround as raised to answered, net of recorded client
+   waits (the paused clock), for the tier, with n. Net figures are the
+   agency's to promise; gross figures show the client's share.
+2. Pick the attainment first, then read that percentile. An 85 per cent
+   attainment target uses the 85th percentile; a 95 per cent target uses
+   the 95th. Mixing them (the 85th percentile with a 95 per cent
+   promise) builds in a miss. This follows the practice of setting
+   objectives on percentiles, not means [S88].
+3. Example, tier 3, n = 46 (above 20, so percentages are usable): net
+   median 1.5 working days, 85th 2.8, 95th 3.9. Offer 3 working days
+   at 85 per cent attainment; about 7 of 46 (15 per cent) will miss. Or 4
+   days at 95 per cent. Never 99.9 per cent, and never the best month
+   (net 85th of 2.0, n = 14): a figure from one good month is a hope.
+4. A month with an outage day (net 85th 3.4, n = 16) stays in the data;
+   say what the outage was and do not trim it.
+5. Under 20 items: say "indicative", and state the count (2 of 3 met
+   30 minutes, one took 52 minutes: n = 3).
+
+## Hours, the overlap and out-of-hours tier 1
+
+- State service hours in Gulf time. For a government-linked client the
+  reviewers keep the government week, so write both weeks and the
+  overlap: agency 09:00 to 18:00, reviewers Monday to Thursday 07:30 to
+  15:30 and Friday to 12:00, so the shared window is 09:00 to 15:30 and
+  on Friday 09:00 to 12:00. In Ramadan the agency day is 09:00 to 15:00,
+  so Monday to Thursday overlap shrinks to 09:00 to 15:00. Put no review
+  window where the reviewer is away.
+- A tier 1 promise outside service hours exists only with a named
+  on-call rota: a primary and a secondary, a phone number each, and
+  paging response times agreed in advance (typically minutes for a
+  user-facing system) [S89]. With nobody on call the promise is
+  "next service hour", and the sheet says so. A one-in-three miss with
+  nobody on call (52 minutes at 22:10) is the evidence.
+- Acknowledge 30 minutes and update every 2 hours for tier 1; tier 2
+  acknowledge in 2 service hours (8 of 9 met).
+
+## Price the remedy before it is offered
+
+A credit clause is a cost line. Operations prices it from the log; the
+Managing Director and counsel decide.
+
+- Expected misses a month = volume a month x (1 - attainment). Tier 3:
+  46 over three months is 15.3 a month; at 85 per cent about 2.3
+  misses (7 of 46 over three months).
+- Cost = misses x credit. At 10 per cent of a AED 55,000 fee, a credit
+  is AED 5,500; 2.3 x 5,500 is about AED 12,800 a month: 23 per cent
+  of the fee. At a 48 per cent delivery margin, margin is AED 26,400, so
+  the credit takes about half of it.
+- Propose a total cap (for example 10 per cent of one month's fee, AED
+  5,500) and credit as a discount on the next invoice, the sole remedy
+  for that miss. The clause, and any wording that the Arabic text
+  prevails, go to counsel [S83].
+- Never write "guarantee", "99.9 per cent" or "no cap". 99.9 per cent
+  availability of a 30-day month is about 43 minutes of failure a month,
+  which a people-and-agents service cannot promise [S88].
+- Also price the target against the margin: a clause that costs more
+  than the month's margin is declined.
+
+The Arabic lines and the editor hand-off are in
+[service levels in Arabic](service-levels-arabic.md); a worked sheet is
+the [Manar example](../examples/service-levels-manar.md).
+
 ## Worked example (Sahaab Skin Clinic)
 
 Faisal complains approvals take 6 days. Sheet agreed: approvals within

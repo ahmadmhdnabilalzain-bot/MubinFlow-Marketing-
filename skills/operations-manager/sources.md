@@ -108,7 +108,7 @@
 - publisher: Anthropic
 - url: https://platform.claude.com/docs/en/api/rate-limits
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-11
 - tier: P
 - supports: spend caps by tier, 429 behaviour, ramp limits
 ## S15
@@ -639,3 +639,35 @@
 - retrieved: 2026-12-11
 - tier: P
 - supports: alert on symptoms; page only on what needs action; low noise
+## S88
+- title: Service Level Objectives (Site Reliability Engineering, ch. 4)
+- publisher: Google SRE
+- url: https://sre.google/sre-book/service-level-objectives/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: objectives on percentiles, not means; SLI, SLO, SLA kept apart
+## S89
+- title: Being On-Call (Site Reliability Engineering, ch. 11)
+- publisher: Google SRE
+- url: https://sre.google/sre-book/being-on-call/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: paging response in minutes; primary and secondary on call
+## S90
+- title: Idempotent requests (API reference)
+- publisher: Stripe
+- url: https://docs.stripe.com/api/idempotent_requests
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: a client key lets a request be retried without a second effect
+## S91
+- title: Timeouts, retries and backoff with jitter
+- publisher: Amazon Builders' Library
+- url: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+- published: 2019-12-05
+- retrieved: 2026-12-11
+- tier: P
+- supports: a timeout does not prove no side effect; idempotent retries; jitter
