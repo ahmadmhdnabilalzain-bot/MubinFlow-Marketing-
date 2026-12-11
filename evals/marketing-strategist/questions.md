@@ -9,12 +9,9 @@ Expected: Creative, the Page and the dates of every active ad; not
   The page does not name the UAE, so this is an inference.
 File: playbooks/competitor-watch.md
 
-### Q2: A page's robots file asks automated readers to keep out. What
-  does the watch do?
-Expected: A person reads it in a browser, or it is left out; the watch
-  says which under Method and limits. It never signs in, buys or
-  contacts anyone.
-File: playbooks/competitor-watch.md
+### Q2: A page's robots file asks automated readers to keep out. What does the
+watch do? Expected: It is left out; the watch says so under Method and limits.
+It never signs in, buys or contacts anyone. File: playbooks/competitor-watch.md
 
 ### Q3: A rival's active ads go from 6 to 14. What may the watch say?
 Expected: That the count rose and that more creative variants are

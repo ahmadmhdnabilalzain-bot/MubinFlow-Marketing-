@@ -59,7 +59,8 @@ use sources 1 to 4 plus interviews. [judgment]
   [judgment]
 - Languages: English and Modern Standard Arabic as a minimum; add
   Urdu or Hindi only where the audience needs it (Daleel). Have the
-  translation back-translated by a second person and tested with
+  translation back-translated by the three-reader panel
+  (`packages/reader-panel`) and tested by the client with
   five people. Show the respondent's language choice on the first
   screen; do not auto-switch by browser.
 - Screeners: residency in the emirate, age band, category use in the
@@ -111,8 +112,8 @@ customer base.
   glosses, keep the Arabic quote beside the English. Strip names
   before sharing.
 - A client's own customers are contacted by the client, with the
-  client's consent line; the agency never messages them. A person
-  releases every outreach.
+  client's consent line; the agency never messages them. The client
+  releases every outreach (LEDGER 4a).
 
 ## How it feeds the dossier
 

@@ -2,7 +2,7 @@
 
 Worked output of the
 [offline and earned media](../frameworks/offline-and-earned-media.md)
-framework. Prepared for a person to buy; the agent books nothing.
+framework. Prepared for the client to buy; the agent books nothing.
 
 ## Job and test
 

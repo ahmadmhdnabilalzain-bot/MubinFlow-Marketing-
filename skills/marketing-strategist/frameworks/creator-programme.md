@@ -69,8 +69,8 @@ screenshots. Done when each shortlisted creator has those four items.
 
 ## Contract clauses (the senior list)
 
-The contract is drafted by the client's counsel or a person at the
-agency; the strategist lists what the programme needs and why.
+The contract is drafted by the client's counsel or the Account Manager's
+contract template; the strategist lists what the programme needs and why.
 
 1. Permit: the creator's advertiser permit number and validity on
    file, matched to the posting account. Rules, who is exempt and how

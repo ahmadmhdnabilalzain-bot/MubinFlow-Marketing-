@@ -26,10 +26,10 @@ use a model's list of ideas as evidence: it is a list of candidates.
    and annoyances in which the category appears. Keep those that fit
    the category and the brand's real capability. Done when each context
    has a count of mentions and a source.
-4. **Combine** frames and contexts into many short concept lines
-   (a model may draft them; a person prunes). Aim for 30 or more
-   before pruning to 5 to 8. Done when each survivor names a buyer, a
-   moment and a benefit in one sentence.
+4. **Combine** frames and contexts into many short concept lines (a model may
+   draft them; an automated reader prunes against the brief). Aim for 30 or more
+   before pruning to 5 to 8. Done when each survivor names a buyer, a moment and
+   a benefit in one sentence.
 5. **Validate against customer talk.** A good concept is mentioned
    lightly: some buyers already say it. No mention at all means too far
    out or unwanted; heavy mention means it is taken. Then run a cheap
@@ -66,7 +66,7 @@ reviews or chat lines far faster than bespoke code; this replaces the
 older tooling in the courses [judgment]. Rules: use only data the client
 may use and people consented to ([S61]); strip names and numbers first;
 read a sample of 50 lines yourself and compare with the model's tags;
-keep the quote beside each tag so a person can check it. See
+keep the quote beside each tag so an automated reader can check it. See
 [AI in strategy work](ai-in-strategy-work.md).
 
 ## Worked mini-example: Rimal Roastery (fixture)

@@ -71,7 +71,7 @@ under it, one line per field says what a senior fills in.
 - What could not be seen, one line each: spend, impressions, private
   groups, closed apps; "Not known:" and how it will be found.
 - One entry per page that forbids automated reading: Page, Handled
-  (read by a person, or left out), Why.
+  (left out), Why.
 
 ## Open items
 | Item | Owner | Due |

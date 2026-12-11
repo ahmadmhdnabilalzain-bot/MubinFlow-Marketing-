@@ -54,7 +54,7 @@ Tharwa: 1,900 contacts never emailed; Daleel: 31 per cent rebook).
 ## UAE and Gulf points
 
 - Consent: PDPL and marketing-message rules apply to WhatsApp, email
-  and SMS; a person confirms the consent basis. Route to the
+  and SMS; the client confirms the consent basis. Route to the
   compliance pack; never state that a list is compliant.
 - Arabic and English by customer language, kept on the record.
 - Ramadan and Eid shift send times to the evening; weekends are Saturday
@@ -71,9 +71,9 @@ Tharwa: 1,900 contacts never emailed; Daleel: 31 per cent rebook).
 
 ## Worked example: Rimal Roastery
 
-List 9,400, consent on record for 6,100. Reorder inside 90 days 34 per
-cent. Plan: a replenishment prompt at day 21 and 35 (whole beans last
-about that long: `[unverified]`, the founder confirms), a subscription
-offer after order two, a win-back at day 75 capped at the contribution
-of AED 53.59 an order. Holdout: 10 per cent of the 6,100. A person
-approves sends. The CRM specialist builds the flows in Klaviyo.
+List 9,400, consent on record for 6,100. Reorder inside 90 days 34 per cent.
+Plan: a replenishment prompt at day 21 and 35 (whole beans last about that long:
+`[unverified]`, the founder confirms), a subscription offer after order two, a
+win-back at day 75 capped at the contribution of AED 53.59 an order. Holdout: 10
+per cent of the 6,100. The client approves sends (release level, LEDGER 4a). The
+CRM specialist builds the flows in Klaviyo.

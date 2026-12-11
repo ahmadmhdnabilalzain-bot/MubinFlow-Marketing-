@@ -40,7 +40,7 @@ step is wasted: fix the biggest leak first.
    point, how many extra leads, and what is that worth at contribution?
    The largest value goes first.
 3. Run the cheap checks yourself: a lab speed test, a mobile walk-
-   through, a call mystery-shop and a WhatsApp reply-time test (a person
+   through, a call mystery-shop and a WhatsApp reply-time test (the client
    places these; the agent writes the script).
 4. List the fix per leak with owner, effort (hours or days), and the
    metric that proves it; send the speed and page items to the CRO

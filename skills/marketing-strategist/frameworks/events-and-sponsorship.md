@@ -7,7 +7,7 @@ organiser. Fees and permits are `[unverified]`.
 ## When to use
 
 When a client asks to sponsor, exhibit or host. Planning only: the
-agent writes the case, the lead list and the measurement; a person
+agent writes the case, the lead list and the measurement; the client
 signs, pays and invites. The agent never contacts organisers,
 guests or press.
 
@@ -39,7 +39,7 @@ guests or press.
 5. Activation: what makes people stop (a demo, a test, a gift worth
    having) and how every contact is recorded with consent: see
    [compliance](../../compliance/SKILL.md) on consent.
-6. Follow-up: contacts get a person's message within two working days;
+6. Follow-up: contacts get the client's message within two working days;
    after a week interest halves. [judgment]
 
 ## Sponsorship rules

@@ -28,7 +28,7 @@ review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
 2. **Map the offer.** For each rival record what is sold, price or price
    signal, guarantee, booking route, hours and speed to respond. Phone
    or message two of them as a customer only after the client agrees
-   and a person releases the outreach. Done
+   and the client releases the outreach (LEDGER 4a). Done
    when a side-by-side offer table exists with the client in it.
 3. **Map positioning.** Read each home page, top ads and bio. Write the
    promise in one sentence each, then place them on two axes chosen from

@@ -34,13 +34,13 @@ lists, public reviews, search results, search-interest tools.
 - Sign in to no rival's account, buy nothing, contact no one, and
   never ask a customer or an employee of a rival for anything. Calling
   or messaging a rival as a customer is a different job: it needs the
-  client's agreement and a person's release, as in the analysis.
+  client's agreement and the client's release (LEDGER 4a), as in the analysis.
 - Copy no words or pictures. Describe what is seen and restate the idea
   in new words. Quote at most 25 words, in quotation marks, only where
   the exact wording is the finding.
 - A robots file asks automated readers to keep out; it is not access
   control [S48]. A page whose robots file or terms forbid automated
-  reading is read by a person in a browser, or left out. The watch
+  reading is left out; no one reads it round the rule. The watch
   names every such page under Method and limits and says which.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
@@ -115,7 +115,7 @@ counsel before acting. See [compliance](../../compliance/SKILL.md).
    and a date, and the over-reading list has at least one row.
 8. **State method and limits.** The pages visited with dates; what
    could not be seen (spend, impressions, private groups, closed
-   apps); the pages read by a person or left out. Done when a reader
+   apps); the pages left out. Done when a reader
    can repeat the reading, and the watch fits a five-minute read.
 
 ## Decision points

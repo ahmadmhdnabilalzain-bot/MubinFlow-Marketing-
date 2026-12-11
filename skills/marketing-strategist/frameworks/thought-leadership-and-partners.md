@@ -18,13 +18,13 @@ matter more.
 2. **Choose a point of view the firm can defend with data** it owns
    (anonymised case patterns, client counts, filings volume). Test it
    with the rival test: could a rival say it? If so, sharpen.
-3. **Assign the voice.** The partner or founder is the face (Hessa,
-   fixture); the agency drafts, the expert approves every claim. Tax
+3. **Assign the voice.** The partner or founder is the face (Hessa, fixture);
+   the agency drafts, the expert, the client's own, approves every claim. Tax
    and legal content is dated and accurate; no promise of an outcome.
-4. **Choose formats and cadence**: a monthly owned article or note,
-   a quarterly data piece, one talk or panel a quarter, LinkedIn
-   posts from the person, a sector newsletter. A person attends events
-   and speaks; the agent prepares the abstract, script and slides.
+4. **Choose formats and cadence**: a monthly owned article or note, a quarterly
+   data piece, one talk or panel a quarter, LinkedIn posts from the person, a
+   sector newsletter. The client's expert attends events and speaks; the agent
+   prepares the abstract, script and slides.
 5. **Measure it as a pipeline input, not likes**: qualified leads
    mentioning the content, share of branded search, replies from named
    target accounts, content assisted deals at 60 to 90 days. Set a pass
@@ -43,9 +43,9 @@ matter more.
 2. **Map the partners** by audience overlap and incentive fit: who
    already serves your buyer a month before or after you? Score 1 to 5
    on overlap, trust and capacity. Pick two or three, not twelve.
-3. **Design the offer**: what each side gives, a written scope, an
-   introduction process, a referral reward that follows rules for the
-   sector, and who owns the leads. A person agrees and signs terms.
+3. **Design the offer**: what each side gives, a written scope, an introduction
+   process, a referral reward that follows rules for the sector, and who owns
+   the leads. The client agrees and signs terms; the signature stays theirs.
 4. **Enable them**: a one-page explainer, a co-branded case, a lead
    form that tags the source, and a monthly meeting.
 5. **Measure** introductions, qualified leads, close rate, cost to
@@ -66,8 +66,8 @@ matter more.
 
 Point of view: "first-year corporate tax registration: the five filings
 founders miss", from anonymised cases. Voice: Hessa. Cadence: one
-monthly note, one quarterly data piece, one panel a quarter (a person
-attends). Partners: two banks' small-business desks and one law firm,
+monthly note, one quarterly data piece, one panel a quarter (the client's
+expert attends). Partners: two banks' small-business desks and one law firm,
 chosen on overlap. Pass line: 25 qualified leads a month in total, with
 a share from content and partners reported separately. Cost cap AED 900
 per qualified lead.

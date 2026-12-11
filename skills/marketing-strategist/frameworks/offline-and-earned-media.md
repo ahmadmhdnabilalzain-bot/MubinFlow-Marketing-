@@ -1,11 +1,11 @@
 # Offline and earned media: out-of-home, radio, press
 
-Verified: 2026-12-10. Authority pages and rate cards could not be
-opened in this build; permit and price facts are `[unverified]` or
-`[judgment]`. Planning only: the strategist decides when, where and
-how it is measured. A person buys and releases every booking. Creative
-craft and specs go to the out-of-home pack when it exists; until then,
-hand the brief to the Creative Director.
+Verified: 2026-12-10. Authority pages and rate cards could not be opened in this
+build; permit and price facts are `[unverified]` or `[judgment]`. Planning only:
+the strategist decides when, where and how it is measured. The client buys and
+releases every booking (LEDGER 4a). Creative craft and specs go to the
+out-of-home pack when it exists; until then, hand the brief to the Creative
+Director.
 
 ## When to use, when not
 
@@ -83,7 +83,7 @@ Do not report impressions from the media owner as results.
   a person, a local first, a response to a public event. A launch of
   an ordinary product is not news.
 - Embargo, spokesperson, photo pack and fact sheet go in one
-  package. Journalists are contacted by a person; the agent prepares
+  package. Journalists are contacted by the client; the agent prepares
   the list, release and Q and A and never sends them.
 - Paid placement labelled as editorial: label per the compliance
   pack; ask if a piece is marked as advertorial.
@@ -123,5 +123,5 @@ weeks, AED 9,000 [judgment]; Arabic first, number in large digits,
 one QR to a short form. Control: Al Ain gets no boards. Pass line:
 Abu Dhabi branded search up by more than Al Ain by 20 points and
 calls 15 per cent above baseline. Bought and released by Khalid's
-team with a person, not the agent. Result: to measure in the first
+team, not the agent (LEDGER 4a). Result: to measure in the first
 real job.

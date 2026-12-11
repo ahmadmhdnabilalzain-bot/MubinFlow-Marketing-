@@ -149,13 +149,13 @@ skills/marketing-strategist` (pass), `node tools/check-lines.mjs` and
   21 rows and a "Taught in" field per row; rows MS16 to MS21 cover
   creators, offline and events, lifecycle and funnel, offer and naming,
   B2B and hiring, and working method.
-- Lines where a person reads, approves or checks something (left as
-  written; round 46 meant to remove them): SKILL.md 57 and 73
-  (a person releases); playbooks/effectiveness-case.md 50 (a person
-  signs); frameworks/brand-and-activation.md 77 (a person checks 50);
-  frameworks/named-rejections.md 43 (a person checks model claims);
-  frameworks/concept-generation-and-validation.md 69 and
-  frameworks/ai-in-strategy-work.md 63 (a person's check or reading);
-  frameworks/media-buying-brief.md 68 (a person negotiates and signs);
-  evals questions.md 14, rubric-cu.md 52 (human sample).
+- Round 60 (decision 4er): the person lines are reworded. Model
+  claims, samples and Arabic are checked by automated readers
+  (`packages/reader-panel`, `packages/arabic-check`). Release lines
+  say the client releases (release level, LEDGER 4a). Contract
+  signatures and negotiation stay the client's. A page whose robots
+  file forbids automated reading is left out. About 60 lines changed
+  across the pack and its evals. Kept: the Account Manager and
+  managing director as agent roles, "reviewers" as agent roles, and
+  the word "person" meaning a human subject (a persona, a founder).
 

@@ -82,7 +82,7 @@ launch day (L).
    search lift as a read, conversion lift where audience size allows
    (S12). Say in advance what result counts as a pass.
 6. **Write the approvals strip**: item, approver (client, compliance
-   owner, authority), lead time, date needed, date due. A person
+   owner, authority), lead time, date needed, date due. The client
    submits; the agent prepares.
 7. **Run the launch war-room rhythm**: daily 15-minute check in the
    first week with the Performance Lead; stop and scale triggers
@@ -108,7 +108,7 @@ box artwork and creator permits by mid-January, boards not used (media
 AED 35,000 a month cannot carry a boards plan), evening-weighted paid
 social from L, an email and WhatsApp send to the 6,100 consented
 addresses at L plus 1 [judgment]. Pass line: blended efficiency of at
-least 4, as the brief sets. A person confirms the dates once announced.
+least 4, as the brief sets. The client confirms the dates once announced.
 
 ## Effort
 
