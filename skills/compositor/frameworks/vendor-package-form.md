@@ -23,6 +23,9 @@ Range: full for EXR; limited only inside the proxy
 Frame rate: 24            Frame padding: 4 digits
 Size: <w> x <h> per master; one composition per delivery size
 Name: <film>_<shot>_<task>_v<nnn>.<frame>.exr
+HDR master: <none, or transfer curve (PQ or HLG), primaries (BT.2020
+       container; mastering display, such as P3-D65), peak nits,
+       grade owner (the Colourist, named)>
 Plate decode: once, by <vendor or tool>, to linear
 Proxy: H.264, labelled PROXY, one encode
 Returns: shot folder, EXR sequence, proxy, return note, element ids
@@ -78,6 +81,10 @@ LED wall loop   7680 x 1080 own composition (4 x 16:9)  V-A  extra
 - Social deliveries stay at the network's size ([delivery profiles](
   ../../platform-specs/SKILL.md)); 4K only where the client asked in
   writing for a network that keeps it.
+- An HDR master is a grade, not a conversion: the vendor returns
+  ACEScg EXR; the named grade owner sets the transfer curve, the
+  primaries and the peak, and the vendor never picks them [judgment].
+  A row with no HDR line is delivered SDR and says so.
 - A re-composition is a new row of work with its own hours, measures
   and check; it is never free.
 
@@ -85,4 +92,5 @@ LED wall loop   7680 x 1080 own composition (4 x 16:9)  V-A  extra
 
 - A vendor working in sRGB 8-bit "because it is faster".
 - A matrix with the vertical and the LED loop as crops.
+- An HDR delivery with no curve, primaries or grade owner written.
 - A return looked at before it is counted.
